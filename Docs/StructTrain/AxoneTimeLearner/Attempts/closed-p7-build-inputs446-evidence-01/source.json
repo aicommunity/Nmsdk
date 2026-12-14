@@ -1,0 +1,111 @@
+{
+  "kind": "axone_full_P7_actual_build_inputs446_source",
+  "schema_version": 1,
+  "root_commit": "82e5cceaabfc767b9b0cdac2d060bda49a96a2f6",
+  "bin_commit": "e0d4450ca23fe83d4d96d1e37055c7bdebfdf571",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-build446/prepare-build-inputs446.py",
+  "entry_record": {
+    "sha256": "f39020184f02153b48b2bf8d85646af2eb73d45c39803a9426240e1be15c2344",
+    "bytes": 11420
+  },
+  "files": [
+    {
+      "name": "prepare-build-inputs446.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-build446/prepare-build-inputs446.py",
+      "bytes": 11420,
+      "sha256": "f39020184f02153b48b2bf8d85646af2eb73d45c39803a9426240e1be15c2344"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "native_test_extension.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+      "bytes": 28418,
+      "sha256": "2e12eca8f3fa069604f9056f6b80a8e44995905e760a11ecd4487c3fb2583324",
+      "source_commit": "112ae76f7060d37495817857adb3788f85b68e6f"
+    },
+    {
+      "name": "builder.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+      "bytes": 31933,
+      "sha256": "fe8268c65c2ce384242331bc546881b3d6b078c86b9664809f091cdda71f4efc"
+    },
+    {
+      "name": "p7_common_corpus.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_common_corpus.py",
+      "bytes": 7147,
+      "sha256": "d33e407d7314776618543f94d630d0ee32787879ca7d3a694360859d67cbac5b"
+    }
+  ],
+  "packs": [
+    {
+      "name": "current-root.pack",
+      "repository_path": "",
+      "bytes": 6822103,
+      "sha256": "6c602cc01e6791c8c99307f833b981b784c64ea5cdbdc7ee85f00065349a390d",
+      "finite_named_files": 2549,
+      "descendant_trees": 224,
+      "objects": 2773,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "qualified394-root.pack",
+      "repository_path": "",
+      "bytes": 35568,
+      "sha256": "e1a84b88320f8cae77f4d88b056797ed447631e8cb24416fb96a887c223a3192",
+      "finite_named_files": 1,
+      "descendant_trees": 3,
+      "objects": 6,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "current-bin.pack",
+      "repository_path": "Bin",
+      "bytes": 12431987,
+      "sha256": "00600a71209cd0574d648193a2067527967292a414cf694983bb7305c6102aec",
+      "finite_named_files": 36674,
+      "descendant_trees": 50,
+      "objects": 36708,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "accepted437-root.pack",
+      "repository_path": "",
+      "bytes": 37466,
+      "sha256": "428c64e0468d309a131b8536aa112a7884399a8becbf29b27654abbc343ee290",
+      "finite_named_files": 2,
+      "descendant_trees": 3,
+      "objects": 7,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "frozen373-root.pack",
+      "repository_path": "",
+      "bytes": 920495,
+      "sha256": "97f84f8be9923a9256f975d46d63f532cfda50984182840a9d1813796ca627d0",
+      "finite_named_files": 218,
+      "descendant_trees": 17,
+      "objects": 236,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-build-inputs-and-source-quotas-v1.json",
+  "policy_record": {
+    "sha256": "fda6480e7d03190b497756d018d434d90c5f76f35d10dd40fc4fc7b8743c41bc",
+    "bytes": 3238
+  },
+  "packet_verification": {
+    "bytes": 2501,
+    "sha256": "1e27cfa2f90f4aa0e0c7febaf6d02c399335a735f471592ee939ab81bcfde4c7",
+    "name": "isolated-packet-verification.json"
+  }
+}

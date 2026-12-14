@@ -1,0 +1,226 @@
+{
+    "kind":  "axone_native195_closed_process_failure_snapshot",
+    "schema_version":  1,
+    "observed_utc":  "2026-12-07T04:56:29.7419851Z",
+    "compiled_root":  "732244a2a3cb8c120225db88d2a6e19ebfb1a3d7",
+    "expected":  195,
+    "observed":  195,
+    "passed":  175,
+    "failed":  20,
+    "failure_categories":  {
+                               "startup_packet":  13,
+                               "bank_write_assertion":  6,
+                               "fixture_output":  1,
+                               "unclassified":  0
+                           },
+    "failures":  [
+                     {
+                         "test":  "AxoneArborTrainingCohortCheck.RejectsDuplicateReceiversAndControllerNamesBeforeInsertion",
+                         "wall_ms":  8696,
+                         "category":  "fixture_output",
+                         "errors":  [
+                                        "unknown file: error: C++ exception with description \"axone_probe_fixture_output\" thrown in the test body."
+                                    ]
+                     },
+                     {
+                         "test":  "AxonePrivatePeerContinuationCheck.ActualNsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver",
+                         "wall_ms":  82038,
+                         "category":  "bank_write_assertion",
+                         "errors":  [
+                                        "C:\\Projects\\nmsdk-axone-sdks\\732244a2\\Tests\\Integration\\Libraries\\../Support/AxonePrivatePeerContinuationChecks.inc(75): error: Value of: bank",
+                                        "  Actual: false",
+                                        "Expected: true"
+                                    ]
+                     },
+                     {
+                         "test":  "AxonePrivatePeerContinuationCheck.ActualRsBankReplacementRefreshesOnlyItsRetainedFeedbackReceiver",
+                         "wall_ms":  81446,
+                         "category":  "bank_write_assertion",
+                         "errors":  [
+                                        "C:\\Projects\\nmsdk-axone-sdks\\732244a2\\Tests\\Integration\\Libraries\\../Support/AxonePrivatePeerContinuationChecks.inc(75): error: Value of: bank",
+                                        "  Actual: false",
+                                        "Expected: true"
+                                    ]
+                     },
+                     {
+                         "test":  "AxoneArborInterleavedTrainingCheck.TwoManagedRecipientsUseTheirDifferentCompletePackets",
+                         "wall_ms":  9549,
+                         "category":  "startup_packet",
+                         "errors":  [
+                                        "unknown file: error: C++ exception with description \"axone_training_pattern_changed\" thrown in the test body."
+                                    ]
+                     },
+                     {
+                         "test":  "AxoneArborInterleavedTrainingCheck.FourManagedRecipientsKeepEveryOriginalReferenceFamily",
+                         "wall_ms":  24699,
+                         "category":  "startup_packet",
+                         "errors":  [
+                                        "unknown file: error: C++ exception with description \"axone_training_pattern_changed\" thrown in the test body."
+                                    ]
+                     },
+                     {
+                         "test":  "AxoneArborInterleavedTrainingCheck.EightManagedRecipientsRetainOnePhysicalArbor",
+                         "wall_ms":  72241,
+                         "category":  "startup_packet",
+                         "errors":  [
+                                        "unknown file: error: C++ exception with description \"axone_training_pattern_changed\" thrown in the test body."
+                                    ]
+                     },
+                     {
+                         "test":  "AxoneArborInterleavedTrainingCheck.SixteenManagedRecipientsKeepTheirOriginalBudgets",
+                         "wall_ms":  238126,
+                         "category":  "startup_packet",
+                         "errors":  [
+                                        "unknown file: error: C++ exception with description \"axone_training_pattern_changed\" thrown in the test body."
+                                    ]
+                     },
+                     {
+                         "test":  "AxoneArborInterleavedTrainingCheck.TwoLocalRecipientsAlternateDifferentWholePackets",
+                         "wall_ms":  9593,
+                         "category":  "startup_packet",
+                         "errors":  [
+                                        "unknown file: error: C++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body."
+                                    ]
+                     },
+                     {
+                         "test":  "AxoneArborInterleavedTrainingCheck.FourLocalRecipientsKeepTheirFractionalState",
+                         "wall_ms":  25286,
+                         "category":  "startup_packet",
+                         "errors":  [
+                                        "unknown file: error: C++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body."
+                                    ]
+                     },
+                     {
+                         "test":  "AxoneArborInterleavedTrainingCheck.EightLocalRecipientsReachJointPassiveReadout",
+                         "wall_ms":  75646,
+                         "category":  "startup_packet",
+                         "errors":  [
+                                        "unknown file: error: C++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body."
+                                    ]
+                     },
+                     {
+                         "test":  "AxoneArborInterleavedTrainingCheck.SixteenLocalRecipientsRetainAllPhysicalReceivers",
+                         "wall_ms":  252105,
+                         "category":  "startup_packet",
+                         "errors":  [
+                                        "unknown file: error: C++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body."
+                                    ]
+                     },
+                     {
+                         "test":  "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster",
+                         "wall_ms":  11633,
+                         "category":  "startup_packet",
+                         "errors":  [
+                                        "unknown file: error: C++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body."
+                                    ]
+                     },
+                     {
+                         "test":  "AxoneArborInterleavedTrainingCheck.ManagedAndLocalAlgorithmsShareOneClosedStepSchedule",
+                         "wall_ms":  11564,
+                         "category":  "startup_packet",
+                         "errors":  [
+                                        "unknown file: error: C++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body."
+                                    ]
+                     },
+                     {
+                         "test":  "AxoneArborInterleavedTrainingCheck.ActualNsBankWritesAreValidatedBeforeTheLocalPeerResumes",
+                         "wall_ms":  131491,
+                         "category":  "bank_write_assertion",
+                         "errors":  [
+                                        "C:\\Projects\\nmsdk-axone-sdks\\732244a2\\Tests\\Integration\\Libraries\\../Support/AxoneArborInterleavedTrainingChecks.inc(86): error: Value of: bank",
+                                        "  Actual: false",
+                                        "Expected: true"
+                                    ]
+                     },
+                     {
+                         "test":  "AxoneArborInterleavedTrainingCheck.ActualRsBankWritesAreValidatedBeforeTheLocalPeerResumes",
+                         "wall_ms":  128437,
+                         "category":  "bank_write_assertion",
+                         "errors":  [
+                                        "C:\\Projects\\nmsdk-axone-sdks\\732244a2\\Tests\\Integration\\Libraries\\../Support/AxoneArborInterleavedTrainingChecks.inc(86): error: Value of: bank",
+                                        "  Actual: false",
+                                        "Expected: true"
+                                    ]
+                     },
+                     {
+                         "test":  "AxoneArborInterleavedTrainingCheck.APreparedOrOpenTrainingWindowCannotCrossTheFinalBarrier",
+                         "wall_ms":  11759,
+                         "category":  "startup_packet",
+                         "errors":  [
+                                        "unknown file: error: C++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body."
+                                    ]
+                     },
+                     {
+                         "test":  "AxoneArborInterleavedTrainingCheck.PartialInterruptionKeepsTheActualPhysicsAndClosesOwnHelpers",
+                         "wall_ms":  11336,
+                         "category":  "startup_packet",
+                         "errors":  [
+                                        "unknown file: error: C++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body."
+                                    ]
+                     },
+                     {
+                         "test":  "AxoneArborInterleavedTrainingCheck.AForeignMatrixWriteCannotBeAdmittedAsAnOwnedPacketSelection",
+                         "wall_ms":  10561,
+                         "category":  "startup_packet",
+                         "errors":  [
+                                        "unknown file: error: C++ exception with description \"axone_local_source_pattern_changed\" thrown in the test body."
+                                    ]
+                     },
+                     {
+                         "test":  "AxonePrivateMutationManagedCheck.ActualNsNormalizationWritesHaveADistinctDomain",
+                         "wall_ms":  24348,
+                         "category":  "bank_write_assertion",
+                         "errors":  [
+                                        "C:\\Projects\\nmsdk-axone-sdks\\732244a2\\Tests\\Integration\\Libraries\\../Support/AxonePrivateMutationManagedChecks.inc(25): error: Value of: banks",
+                                        "  Actual: false",
+                                        "Expected: true"
+                                    ]
+                     },
+                     {
+                         "test":  "AxonePrivateMutationManagedCheck.ActualRsNormalizationWritesHaveADistinctDomain",
+                         "wall_ms":  24213,
+                         "category":  "bank_write_assertion",
+                         "errors":  [
+                                        "C:\\Projects\\nmsdk-axone-sdks\\732244a2\\Tests\\Integration\\Libraries\\../Support/AxonePrivateMutationManagedChecks.inc(25): error: Value of: banks",
+                                        "  Actual: false",
+                                        "Expected: true"
+                                    ]
+                     }
+                 ],
+    "closed_primary_records":  [
+                                   {
+                                       "path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\interleaved-foundations195-732244a2-01\\native-gate\\process\\stdout.log",
+                                       "bytes":  61393,
+                                       "sha256":  "e13cc90ff4dacae9ac4ab8d23cbf3d6876b8acabdaf243372d5d7cacab294506"
+                                   },
+                                   {
+                                       "path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\interleaved-foundations195-732244a2-01\\result.json",
+                                       "bytes":  2890,
+                                       "sha256":  "91c47195bd777918d06e00c3d911294900a69d081796204ef47e7c68b1b4127a"
+                                   },
+                                   {
+                                       "path":  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\interleaved-foundations195-732244a2-01\\native-gate\\process\\result.json",
+                                       "bytes":  1149,
+                                       "sha256":  "d13cd87346f51b609569a9049e3579968ace7948de9b6790f3afed6b5fed7dd9"
+                                   }
+                               ],
+    "native_process_all_closed":  true,
+    "native_process_times":  {
+                                 "creation_filetime":  "134410664168646268",
+                                 "exit_filetime":  "134410928247974042",
+                                 "kernel_time_100ns":  "295156250",
+                                 "user_time_100ns":  "262979687500"
+                             },
+    "native_wall_seconds":  26412.767236200045,
+    "outer_owner_record":  {
+                               "path":  "C:\\Projects\\nmsdk-axone-control\\interleaved195270-native-owner-02\\result.json",
+                               "bytes":  5872,
+                               "sha256":  "806db24c09e9b66a76eb079dab26d4563ba458fea6686ab75cfd59c01153e9f3"
+                           },
+    "outer_owner_finished_at_snapshot":  false,
+    "outer_owner_accepted":  false,
+    "tests_repeated":  false,
+    "models_executed_by_snapshot":  false,
+    "scientific_verdict":  null,
+    "full_P8_accepted":  false
+}

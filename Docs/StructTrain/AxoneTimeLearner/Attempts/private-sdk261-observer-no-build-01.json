@@ -1,0 +1,11 @@
+{
+  "kind": "axone_retained_P7_query_only_build_auxiliaries",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "processes_stopped": false,
+  "job_limits_changed": false,
+  "producer_source_commit": "ce7def2ee29790f77d791f5d43e3da7780ab3fb6",
+  "auxiliaries": [],
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\observe-private-peer261-build.py\", line 38, in <module>\n    prior=read(owner);assert not prior['finished'],'build_never_started'\n                             ^^^^^^^^^^^^^^^^^^^^^\nAssertionError: build_never_started\n"
+}

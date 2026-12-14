@@ -1,0 +1,18 @@
+{
+  "kind": "axone_P8_activity_peer_case_wrapper",
+  "schema_version": 1,
+  "node": "MINIPC",
+  "source_files": 17,
+  "production_directory": "production722",
+  "case_id": "p8s_span50_r01_same_o7_uniform_activity_plastic_seq",
+  "Native_allowed": true,
+  "models_allowed": true,
+  "first_claim_consumption_allowed": true,
+  "new_reservations_allowed": false,
+  "automatic_retry_allowed": false,
+  "capacity_service_root": "b7c6afcb902ddd3a8e878ca30bb2ffebe42fd4bb",
+  "capacity_ready_record": {"bytes":2399,"sha256":"bd0a4eed5599d953ce31fac6c1e37829f002883d0aa539832fedece24a003314"},
+  "limits": {"memory_bytes":8589934592,"maximum_processes":32,"maximum_wall_seconds":118800},
+  "native_limits": {"memory_bytes":6442450944,"maximum_processes":16,"maximum_wall_seconds":108000},
+  "primary_limits": {"maximum_primary_bytes":6442450944,"maximum_log_bytes":67108864,"minimum_free_bytes":68719476736,"guard_poll_seconds":1.0}
+}

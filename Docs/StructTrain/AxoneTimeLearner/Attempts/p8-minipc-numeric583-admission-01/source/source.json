@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "root_commit": "f2688203fd67743c0676c09c1ffd30bf6a07df31",
+  "files": [
+    {
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "bytes": 13498,
+      "sha256": "4dba627f1222a6306715be20b8f5034f4fc2cfeccdc09c2c8c80abdc6afbfed3",
+      "name": "prepare-minipc-numerical583.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer583/prepare-minipc-numerical583.py"
+    },
+    {
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    }
+  ],
+  "bin_commit": "b4b8d84e2d1796683ea67028f103e83b776ebcad",
+  "kind": "axone_P8_peer583_source",
+  "entry_record": {
+    "sha256": "4dba627f1222a6306715be20b8f5034f4fc2cfeccdc09c2c8c80abdc6afbfed3",
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-minipc-numerical583.py",
+    "bytes": 13498
+  },
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 47825,
+      "sha256": "0ce46cb6088dbf7b681724ebb221c5a4ee0eb158562f09ca5c4168f883a0da85",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 24066,
+      "sha256": "c6c7fada5f4baeae8c4b9cef19eab9aa20da8d5ac8e6699d59534101ce2608a2",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-minipc-numerical-admission583-v1.json"
+}

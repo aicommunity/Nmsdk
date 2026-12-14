@@ -1,0 +1,20 @@
+setUpClass (readiness324_source_checks.PacketReadinessRuntimeContract) ... ERROR
+
+======================================================================
+ERROR: setUpClass (readiness324_source_checks.PacketReadinessRuntimeContract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\packet-readiness324-source-01\tools\test_packet_readiness_runtime_contract.py", line 23, in setUpClass
+    cls.value = contract.contract(cls.source, cls.metadata)
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\packet-readiness324-source-01\tools\packet_readiness_runtime_contract.py", line 89, in contract
+    need((source / name).read_bytes().replace(b'\r\n', b'\n') == git(CACHE / 'Bin', 'show', BIN + ':' + name[4:]), 'source_configuration_changed')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\packet-readiness324-source-01\tools\packet_readiness_runtime_contract.py", line 44, in need
+    raise ValueError('packet_readiness21_' + reason)
+ValueError: packet_readiness21_source_configuration_changed
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.253s
+
+FAILED (errors=1)

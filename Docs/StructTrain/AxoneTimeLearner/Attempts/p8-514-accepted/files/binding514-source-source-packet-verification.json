@@ -1,0 +1,38 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "3cd49d98cf7d94f3bf3239fdbb49931a9afcdd8b",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-bind514/prepare-repaired-candidates514.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_repaired_runtime_binding.py",
+        "Scripts/StructTrain/AxoneTimeLearner/test_p8_repaired_runtime_binding.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+      ],
+      "verified_selected_objects": 11,
+      "blobs": 4,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "1830542942e70c629473424013dbaa04b6b28fa0",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-repaired-runtime514-preparation-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

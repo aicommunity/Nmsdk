@@ -1,0 +1,105 @@
+{
+    "kind":  "axone_bound_main_p6_build_dispatch_snapshot",
+    "schema_version":  1,
+    "observed_utc":  "2026-12-05T05:49:22.1124298Z",
+    "source_root_commit":  "0e7b1271b5339578553c04e29d41995f4ad7f8fa",
+    "bin_commit":  "552278c42bfce4ccde6b05bd70a5d0ba923fe7a6",
+    "source_closure":  {
+                           "root":  {
+                                        "head":  "0e7b1271b5339578553c04e29d41995f4ad7f8fa",
+                                        "status":  ""
+                                    },
+                           "Bin":  {
+                                       "recorded_gitlink":  "552278c42bfce4ccde6b05bd70a5d0ba923fe7a6",
+                                       "head":  "552278c42bfce4ccde6b05bd70a5d0ba923fe7a6",
+                                       "status":  ""
+                                   },
+                           "Libraries/Nmsdk-MotionControlLib":  {
+                                                                    "recorded_gitlink":  "85e4494e8596b0998feebff7da2f8d421a6df66f",
+                                                                    "head":  "85e4494e8596b0998feebff7da2f8d421a6df66f",
+                                                                    "status":  ""
+                                                                },
+                           "Libraries/Nmsdk-PulseLib":  {
+                                                            "recorded_gitlink":  "e97098bbb2110162163e4407aaa6f45a433c2467",
+                                                            "head":  "e97098bbb2110162163e4407aaa6f45a433c2467",
+                                                            "status":  ""
+                                                        },
+                           "Libraries/Rdk-BasicLib":  {
+                                                          "recorded_gitlink":  "2927cad5a7456b301217b7abb228f12c9a359ea9",
+                                                          "head":  "2927cad5a7456b301217b7abb228f12c9a359ea9",
+                                                          "status":  ""
+                                                      },
+                           "Libraries/Rdk-CvBasicLib":  {
+                                                            "recorded_gitlink":  "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+                                                            "head":  "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+                                                            "status":  ""
+                                                        },
+                           "Libraries/Rdk-HardwareLib":  {
+                                                             "recorded_gitlink":  "de40b008e990105856726e01230dde19f42a90a9",
+                                                             "head":  "de40b008e990105856726e01230dde19f42a90a9",
+                                                             "status":  ""
+                                                         },
+                           "Rdk":  {
+                                       "recorded_gitlink":  "daaf283632517911c08d8544b871b82e5a751945",
+                                       "head":  "daaf283632517911c08d8544b871b82e5a751945",
+                                       "status":  ""
+                                   }
+                       },
+    "both_main_and_bound_admission_contract_sources_verified":  true,
+    "build_phase":  "full_sdk_build",
+    "full_sdk_compiled":  false,
+    "build_finished":  false,
+    "build_complete":  false,
+    "compiler_jobs":  6,
+    "observed_build_processes":  [
+                                     {
+                                         "ProcessId":  16808,
+                                         "ParentProcessId":  13712,
+                                         "CreationDate":  "\/Date(1796449575511)\/",
+                                         "Name":  "cmake.exe"
+                                     },
+                                     {
+                                         "ProcessId":  14144,
+                                         "ParentProcessId":  16476,
+                                         "CreationDate":  "\/Date(1796449754825)\/",
+                                         "Name":  "cl.exe"
+                                     },
+                                     {
+                                         "ProcessId":  16404,
+                                         "ParentProcessId":  16476,
+                                         "CreationDate":  "\/Date(1796449756568)\/",
+                                         "Name":  "cl.exe"
+                                     },
+                                     {
+                                         "ProcessId":  12456,
+                                         "ParentProcessId":  16476,
+                                         "CreationDate":  "\/Date(1796449757030)\/",
+                                         "Name":  "cl.exe"
+                                     },
+                                     {
+                                         "ProcessId":  17028,
+                                         "ParentProcessId":  16476,
+                                         "CreationDate":  "\/Date(1796449757881)\/",
+                                         "Name":  "cl.exe"
+                                     },
+                                     {
+                                         "ProcessId":  3820,
+                                         "ParentProcessId":  16476,
+                                         "CreationDate":  "\/Date(1796449761223)\/",
+                                         "Name":  "cl.exe"
+                                     },
+                                     {
+                                         "ProcessId":  1728,
+                                         "ParentProcessId":  16476,
+                                         "CreationDate":  "\/Date(1796449762006)\/",
+                                         "Name":  "cl.exe"
+                                     }
+                                 ],
+    "scientific_main_p6_dispatch_requested":  false,
+    "first_group_requested":  0,
+    "remaining_planned_groups":  25,
+    "original_prestart_owner_preserved":  true,
+    "original_prestart_error":  "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\bound-main-p6-203-run.py\", line 38, in \u003cmodule\u003e\n    with OwnedWorker(python=sys.executable,entry=ctl/\u0027bound-main-p6-203-steps.py\u0027,arguments=[],\n         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        output=data/\u0027Reviews\u0027/(\u0027bound-main-p6-full-run-\u0027+short+\u0027-01\u0027),memory_bytes=32*1024**3,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        maximum_processes=160,maximum_wall_seconds=35*86400)as w:job=w.wait()\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\73847de2\\Scripts\\StructTrain\\AxoneTimeLearner\\windows_owned_worker.py\", line 39, in __init__\n    need(type(maximum_processes) is int and 1 \u003c= maximum_processes \u003c= 64,\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         \u0027owned_worker_process_limit\u0027)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\73847de2\\Scripts\\StructTrain\\AxoneTimeLearner\\windows_owned_worker.py\", line 23, in need\n    raise RuntimeError(reason)\nRuntimeError: owned_worker_process_limit\n",
+    "prepared_source_repeated":  false,
+    "snapshot_is_not_completed_build_or_admission":  true
+}

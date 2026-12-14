@@ -1,0 +1,68 @@
+{
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 63759,
+      "sha256": "cde42c34931d4fdf1e809c26a6d71f623ba3905d51505ab96dc8267438ac8af8",
+      "finite_named_files": 5,
+      "descendant_trees": 5,
+      "objects": 12,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 198276,
+      "sha256": "17a4fcfafcace0f6713531c33c2e8abf7f00f9303dd3cb06a4df808869bc4888",
+      "finite_named_files": 22,
+      "descendant_trees": 14,
+      "objects": 37,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "kind": "axone_P8_peer737_source",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/prepare-conduction-runtime737.json",
+  "files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "bytes": 3388,
+      "name": "Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer737/prepare-conduction-runtime737.py",
+      "sha256": "9e21dd5f5a00cd1251fd72cf105515ea384800acae872eb006f33eae86fcdec8",
+      "bytes": 9692,
+      "name": "prepare-conduction-runtime737.py"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "bytes": 6891,
+      "name": "p8_peer_control_support.py"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_local_cohort_dispatch.py",
+      "sha256": "a64c73b66120f9c3d057548fd5977b154f5355c17b7bad18884776612d32689b",
+      "bytes": 31302,
+      "name": "p8_local_cohort_dispatch.py"
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-conduction-runtime737.py",
+    "bytes": 9692,
+    "sha256": "9e21dd5f5a00cd1251fd72cf105515ea384800acae872eb006f33eae86fcdec8"
+  },
+  "schema_version": 1,
+  "bin_commit": "9b26c01d4ff49251c95fa1691f9f06dd2c5bc3ca",
+  "root_commit": "2938032369252549d023d8268cfb4451ce7100a3"
+}

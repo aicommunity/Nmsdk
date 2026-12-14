@@ -1,0 +1,52 @@
+{
+  "kind": "axone_archived_wiring_audit_owner",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-24ecefb1-e5a3-49c8-b764-6ab51dbf1f5c",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410619193228391",
+      "exit_filetime": "134410619574637902",
+      "kernel_time_100ns": "10468750",
+      "user_time_100ns": "232500000"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 38.23596309998538
+  },
+  "verification": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\axon-wiring281-all260-01\\verification.json",
+    "bytes": 371082,
+    "sha256": "ad41c49225fedb9878fbf52336911c81398b9e7d855d1f6e5e0864fed7840ef6"
+  },
+  "cases": 260,
+  "totals": {
+    "segments": 3380,
+    "internal_synapses": 6760,
+    "unconnected_zero_inputs": 6760,
+    "unconnected_zero_weight_inputs": 6760,
+    "rest_outputs_zero": 6760,
+    "internal_trainers": 0,
+    "direct_segment_wirings": 3380
+  },
+  "source_tests": {
+    "tests_run": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "kind": "axone_main_runtime_recovery_source_qualification",
+  "schema_version": 1,
+  "root_commit": "b89afe6f9950d27c19e8232457f0f11935f7b54a",
+  "analysis_complete": true,
+  "p4_scientific_root": "696fc1a72bd6e5be97ed305c82c7c4689e32df1d",
+  "models_executed": false,
+  "cpp_compiled": false,
+  "unit_tests_executed_now": 4,
+  "producer_sha256": "4dfb5c5fa4a44f502ab6b5eb3114aeb8cb028060404977383f0b8acb7735b5a9",
+  "memory_admission_checked": true,
+  "reused_memory_admission_tests": 30,
+  "memory_admission_qualification_sha256": "6c7915e6da27768d124336bfd10ea67c4e4bef92565a5dd523e7e19423297da0",
+  "main_p4_recovery_scripts_checked": true,
+  "p4_scientific_modules": {
+    "Bin": "288e070b803d556b4d05f8df0085ffdbea8bda7b",
+    "Libraries/Nmsdk-PulseLib": "65e4c4ffdf00acade9715c5c6afb4c7d63980ebe",
+    "Rdk": "ed148a2a1775739151443713cb2f3ec04cfeb41c"
+  },
+  "production_library_trees": {
+    "Libraries/Nmsdk-PulseLib": "ee3da5ae934aadf795860f678c22de288501d24d",
+    "Rdk": "24d5ee91ca7bd203cbb57e4b1810aed26553ae5d"
+  },
+  "scientific_delta_paths": [
+    "Bin",
+    "Docs/StructTrain/AxoneTimeLearner/MainMemoryAdmissionProtocol.ru.md",
+    "Libraries/Nmsdk-PulseLib",
+    "Rdk",
+    "Scripts/StructTrain/AxoneTimeLearner/run_main_native_group.py",
+    "Scripts/StructTrain/AxoneTimeLearner/test_main_native_group.py"
+  ],
+  "original_p4_conditions_unchanged": true,
+  "reused_capsule_tests": 17,
+  "prior_capsule_qualification_sha256": "42e665a1741d927de424f3c887f96963befe54a951f95b45ed4a3bfbbd70f74b",
+  "reused_control_lookup_tests": 32,
+  "prior_control_qualification_sha256": "5917106b5640bfcdae871e28ae44dae778718a16ea051f124dc8efac639e4fd8",
+  "original_p4_staged_helpers": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\Seal-Server15Attempt-main-group-matrix-control-v2.py",
+      "sha256": "f72695c4f2831c0808276bcad7f1c7d7dbe66b6a3ae9b06e80683c5a85dd4e8c"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\main_group_matrix_publication-main-recovery-v2.py",
+      "sha256": "542388714370aeb6394069e8347dd3a3241dd0ad0fe62617bdb025269d0b2778"
+    }
+  ],
+  "powershell_parsed": [
+    "Resume-Server15MainGroupMatrix.ps1",
+    "Launch-Server15MainGroupRecovery.ps1",
+    "Initialize-Server15-reference-v2.ps1"
+  ],
+  "parsed_python": 4,
+  "source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/runtime_execution_capsule.py",
+      "bytes": 8110,
+      "sha256": "616fbdda7e3db57d3a40d50d705aa0f0f51beaa4b2c533d2236d96e4f5a48a19"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_runtime_execution_capsule.py",
+      "bytes": 5085,
+      "sha256": "13e7b6561617b6ba99e5850d6e3941ae5df721e55aacff07c70656d7889fa39f"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Prepare-Server15MainRuntimeRecovery.py",
+      "bytes": 9730,
+      "sha256": "4dfb5c5fa4a44f502ab6b5eb3114aeb8cb028060404977383f0b8acb7735b5a9"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Resume-Server15MainGroupMatrix.ps1",
+      "bytes": 20336,
+      "sha256": "d9acb3737c5975be494dff1cb5ee3cfe90a81cb1182102c96599197cdfc7b173"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Launch-Server15MainGroupRecovery.ps1",
+      "bytes": 7203,
+      "sha256": "aef52195fa80416f0b8659b84fc14b94d23749b0267f9056c78225640c19d7aa"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Initialize-Server15-reference-v2.ps1",
+      "bytes": 19272,
+      "sha256": "44ee67300bff97729cf711d96a0bfa191471117f0fdf18027ef753420d8b99fb"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_main_queue_inventory.py",
+      "bytes": 3066,
+      "sha256": "4d7ff6c6cad733c851d73b3b050d529624639a1a0237e8d9bef4c7a34c083e87"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/execution/runtime-capsule-v1.json",
+      "bytes": 476,
+      "sha256": "11e055ea78084cf4d4bc443b3a38095d56343d71aabf35db711cf434cf7a151a"
+    },
+    {
+      "workspace_path": "Docs/StructTrain/AxoneTimeLearner/MainMatrixRuntimeRecoveryProtocol.ru.md",
+      "bytes": 9670,
+      "sha256": "5983d346b3e43937367b134c473e72790faded84da6ac2883253e68867a94073"
+    }
+  ],
+  "queue_inventory_guard_checked": true,
+  "source_branch": "work/axone_timelearner/94-local-evaluation-lineage-controller",
+  "bin_source_branch": "work/axone_timelearner/93-local-evaluation-lineage-recovery"
+}

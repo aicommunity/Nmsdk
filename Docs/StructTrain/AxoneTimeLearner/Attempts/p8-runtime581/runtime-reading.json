@@ -1,0 +1,373 @@
+{
+  "Native_replayed": false,
+  "actual_closed_Native": {
+    "all_processes_closed": true,
+    "capture_ready_read": {
+      "first_errors": [],
+      "io_refusals": 0,
+      "maximum_retry_seconds": 2.0,
+      "retries_extend_process_wall_budget": false
+    },
+    "child_resumed": true,
+    "cooperative_capture": "completed",
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\TimeLearner-0d24207f-b27b-4ee6-be7d-d18e97c5dfdc",
+    "job_pids_after_main_signal": [],
+    "kind": "timelearner_windows_process_result",
+    "memory_limit_semantics": "job_committed_virtual_memory",
+    "natural_job_closure_grace_seconds": 0.25,
+    "observed_module_files": 45,
+    "process_times": {
+      "creation_filetime": "134414543999033435",
+      "exit_filetime": "134414544029811445",
+      "kernel_time_100ns": "1718750",
+      "user_time_100ns": "2031250"
+    },
+    "reason": "exit_zero",
+    "returncode": 0,
+    "runtime_provenance": "loaded_files_captured",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "thread_limit_enforced": false,
+    "validity": "valid",
+    "wall_budget_scope": "whole_attempt_including_preparation",
+    "wall_seconds": 7.67979630001355
+  },
+  "actual_closed_owner": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\AxoneWorker-59546c8b-ae51-46d3-9ca7-c7f8d6bafef0",
+    "job_pids_after_main_signal": [],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134414543903266255",
+      "exit_filetime": "134414544110520159",
+      "kernel_time_100ns": "15937500",
+      "user_time_100ns": "15625000"
+    },
+    "reason": "main_exited",
+    "returncode": 0,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 20.73910390000674
+  },
+  "actual_known_code_mappings": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer580-minipc-01\\runtime\\Test_PulseLib_StorageComponents.exe",
+      "sha256": "0170c0e17f6dde78a276a557ccc35689dc5eb0e55ee4f7ef51963374c03ff752",
+      "size": 34576384
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer580-minipc-01\\runtime\\Qt5SerialPort.dll",
+      "sha256": "dd712a412e2d5fd5f879d38bb70d9e79007fea402192d57924e2ee742de7831d",
+      "size": 75760
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer580-minipc-01\\runtime\\boost_thread-vc143-mt-x64-1_92.dll",
+      "sha256": "888daf831a99765a9ccd30dfebb80ba4b9f41dd4f1eb5e0ee4dae976bbfd1801",
+      "size": 75776
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer580-minipc-01\\runtime\\gtest.dll",
+      "sha256": "aee129ca43f27156249da7ef6588acc0cf2af4fe200003e04ad8e2816e13d394",
+      "size": 446976
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer580-minipc-01\\runtime\\boost_program_options-vc143-mt-x64-1_92.dll",
+      "sha256": "0ed8ce00326a94a9c567a641085a44dfa46dd870d678e8c32fbce9b261895528",
+      "size": 344576
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer580-minipc-01\\runtime\\boost_filesystem-vc143-mt-x64-1_92.dll",
+      "sha256": "6d89282137dcaf126aa7fcbc95cda64a15cfe09631e8b218d807a55ca83f8325",
+      "size": 144896
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer580-minipc-01\\runtime\\glog.dll",
+      "sha256": "581d695ed23d13ea89a0666a419779e4c4f1b5647acf67cf34facfeefd8638ac",
+      "size": 211456
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer580-minipc-01\\runtime\\gflags.dll",
+      "sha256": "bf8b3487c630483b9ce052903760c6f14a2f219d9947f05d10a118a704d42792",
+      "size": 121344
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer580-minipc-01\\runtime\\Qt5Core.dll",
+      "sha256": "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a",
+      "size": 6023664
+    }
+  ],
+  "assets": 20,
+  "basis": {
+    "bytes": 16368,
+    "path": "Y:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-longwall-runtime519-01\\runtime.json",
+    "sha256": "ff1be4cd886b7d9f4dfc6925dde37a65396b7bd7c5db875345565fa0f939fc80"
+  },
+  "boundary_files": 45,
+  "compiled_fixture_context": {
+    "binding": {
+      "bytes": 5784,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer579-minipc-01\\fixture-alias.json",
+      "sha256": "858e739d52e5db541102ad494aa58de0514822c3feeb1d2add9654e5d831e278"
+    },
+    "compiled_fixture_path_only": true,
+    "execution_SDK": "C:\\Projects\\nmsdk-axone-sdks\\p8-longwall516-01",
+    "execution_SDK_root": "fd6950fad4623217ed9661ad6aca8c5d676f0c8e",
+    "original_686_commit_attested": false,
+    "preparation": {
+      "bytes": 672,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer579-minipc-01\\verification.json",
+      "sha256": "10ae0eab8c988e5248cafc2bf5b2453d1120325505752cc28726e08340f4e4a8"
+    }
+  },
+  "complete": true,
+  "deployment": {
+    "bytes": 3710,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer580-minipc-01\\deployment.json",
+    "sha256": "86dd6ff99898730d91ebed6ac0defe48ba6d3adb9b13ee6a412ea787c37c9206"
+  },
+  "mappings_are_point_in_time_or_poll_set_not_lifetime_closure": true,
+  "numerical_equivalence_attested": false,
+  "observed_files": 45,
+  "other_actual_mappings": [
+    {
+      "path": "C:\\Windows\\System32\\ntdll.dll",
+      "sha256": "7506e16aad8457c41b51983d98eb7fedf58b3f9a0cf006bc4702d83637adf0e6",
+      "size": 2575072
+    },
+    {
+      "path": "C:\\Windows\\System32\\kernel32.dll",
+      "sha256": "4851a2b1b4feda8c7ed37d2fae1452bc16cfee8b302268898793f162bb39466f",
+      "size": 862048
+    },
+    {
+      "path": "C:\\Windows\\System32\\KernelBase.dll",
+      "sha256": "fdc5194a65b53456e86d50a1d287f2f3687ba3ccda787bd6d4344cf5c479a1e5",
+      "size": 4279784
+    },
+    {
+      "path": "C:\\Windows\\System32\\apphelp.dll",
+      "sha256": "41b8e3241c7df94f46198523ab21360122217c370b8d421883c3d5cd577368b3",
+      "size": 686976
+    },
+    {
+      "path": "C:\\Windows\\System32\\ws2_32.dll",
+      "sha256": "6ace654983133a117277e790766251e1afafc480888d1071377debbe8dc00f65",
+      "size": 549424
+    },
+    {
+      "path": "C:\\Windows\\System32\\ucrtbase.dll",
+      "sha256": "451c810612d344d6727d165bf859ac11b5519cd0b771d6adbad38abea30d06a2",
+      "size": 1399664
+    },
+    {
+      "path": "C:\\Windows\\System32\\rpcrt4.dll",
+      "sha256": "ef2659839f09392846c24488d498f6cf0da8a34db433f07fc7e374d46f16f538",
+      "size": 1182960
+    },
+    {
+      "path": "C:\\Windows\\System32\\setupapi.dll",
+      "sha256": "3e6c25f5816099e77e0d739b0b433279d19e0bb5c507fe2a6102920dce71b597",
+      "size": 4846552
+    },
+    {
+      "path": "C:\\Windows\\System32\\msvcrt.dll",
+      "sha256": "e045e776fe219818f50793ceb5024cb020f3e6a04c04d97a7712e4117025e9d9",
+      "size": 716144
+    },
+    {
+      "path": "C:\\Windows\\System32\\advapi32.dll",
+      "sha256": "0b8c3a5f8af0ff25eb8b21a08222e7987d3c3fff1da05dba85297972a82991f6",
+      "size": 795272
+    },
+    {
+      "path": "C:\\Windows\\System32\\sechost.dll",
+      "sha256": "491d49236344977589ab79614220671124b56d98dd8167a5335180d32e1d4d9f",
+      "size": 716176
+    },
+    {
+      "path": "C:\\Windows\\System32\\msvcp140.dll",
+      "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9",
+      "size": 557728
+    },
+    {
+      "path": "C:\\Windows\\System32\\vcruntime140.dll",
+      "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+      "size": 124544
+    },
+    {
+      "path": "C:\\Windows\\System32\\vcruntime140_1.dll",
+      "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
+      "size": 49792
+    },
+    {
+      "path": "C:\\Windows\\System32\\dbghelp.dll",
+      "sha256": "547a1a6b57ca6c3d77bf8a1ab1096377c11e7c35d28622463729daf28841e578",
+      "size": 2317664
+    },
+    {
+      "path": "C:\\Windows\\System32\\combase.dll",
+      "sha256": "760ac8db83a3c80bdb488068a9fe487b1446018748c5f1f8f740b4486e22bb2c",
+      "size": 3892144
+    },
+    {
+      "path": "C:\\Windows\\System32\\oleaut32.dll",
+      "sha256": "3b1e3a9338a0d56dff16ad80423654eb6d63d16f0672666d5f7de6a90b7b1e86",
+      "size": 920320
+    },
+    {
+      "path": "C:\\Windows\\System32\\msvcp_win.dll",
+      "sha256": "d22385d1f536586558bccd7bdbe5e1360fee2ced0d2f49d1b2187c0a182e61bc",
+      "size": 657792
+    },
+    {
+      "path": "C:\\Windows\\System32\\shlwapi.dll",
+      "sha256": "4b067b964b15fcaacbeea09f5334081e381b2ecf9fffa585ea114eaf998e6dad",
+      "size": 449352
+    },
+    {
+      "path": "C:\\Windows\\System32\\ole32.dll",
+      "sha256": "2509fd10b84cb83c840dc4c6fdc146665a78b274ab84d334b0c70ebc32ec6d19",
+      "size": 1716416
+    },
+    {
+      "path": "C:\\Windows\\System32\\mpr.dll",
+      "sha256": "05bf511e77fc4f6e410325a6c07b607e0f80fa9bdc5d4312ce68eab5293801d0",
+      "size": 161712
+    },
+    {
+      "path": "C:\\Windows\\System32\\gdi32.dll",
+      "sha256": "772c73e294a4c5f5e0d4146288af95287a85c074d3aee3fa9f320dc010d7dbfe",
+      "size": 187456
+    },
+    {
+      "path": "C:\\Windows\\System32\\userenv.dll",
+      "sha256": "5159a51ea327fb87691887a4e2fd1073ee27ca4f89fa32139ddcb0748098b6e4",
+      "size": 232544
+    },
+    {
+      "path": "C:\\Windows\\System32\\win32u.dll",
+      "sha256": "afe2fc25fe61706bc77d41d3e77aecaa3a40f561a4281a8abed70eba3c9cd245",
+      "size": 182696
+    },
+    {
+      "path": "C:\\Windows\\System32\\gdi32full.dll",
+      "sha256": "dac9c548bdfd23a0e6b8150869c4868a94484f25c9fb3459efda80cb1b8a01a3",
+      "size": 1241264
+    },
+    {
+      "path": "C:\\Windows\\System32\\version.dll",
+      "sha256": "cea99f212af557a9613150c5509631403ed0f05f5d9a06ac42039bd59b40e39a",
+      "size": 55192
+    },
+    {
+      "path": "C:\\Windows\\System32\\netapi32.dll",
+      "sha256": "d5b12248b116177329bf72cb517d515637cf2476dff1c159a0e1e7d28420be09",
+      "size": 117160
+    },
+    {
+      "path": "C:\\Windows\\System32\\user32.dll",
+      "sha256": "9e95e83a4877d9729d120f2305e34869e44c5ca6157c50bbeaa246dd345f2263",
+      "size": 2008232
+    },
+    {
+      "path": "C:\\Windows\\System32\\shell32.dll",
+      "sha256": "896f4aeb5b662316c27d1cbbe11af16fd9d7cbb8b0c92047dd90e9f20e986ce3",
+      "size": 8306176
+    },
+    {
+      "path": "C:\\Windows\\System32\\winmm.dll",
+      "sha256": "cd0c643cbd7e7a782c45e327be7247fb70901b67cf71e54adada277815656342",
+      "size": 236760
+    },
+    {
+      "path": "C:\\Windows\\System32\\msvcp140_1.dll",
+      "sha256": "bfad5aef4c63a669e3c140655cdfdf395b6c979b400a447bd5dcb65ed8826c3d",
+      "size": 35952
+    },
+    {
+      "path": "C:\\Windows\\System32\\netutils.dll",
+      "sha256": "71e1eb4a3027cf348d71bfdfebf0ede76d05d521293250d627417f7c2d9478d8",
+      "size": 63336
+    },
+    {
+      "path": "C:\\Windows\\System32\\srvcli.dll",
+      "sha256": "6170dddf6a03b2b3e9520e301fb3a06fae7fb4c617b2c7d7cceb2160e829fd4d",
+      "size": 146080
+    },
+    {
+      "path": "C:\\Windows\\System32\\cryptbase.dll",
+      "sha256": "40d40726b56dc36594a5f66aa6e768bcb8a0606dec64b70a4a17f40063091ebf",
+      "size": 70104
+    },
+    {
+      "path": "C:\\Windows\\System32\\cfgmgr32.dll",
+      "sha256": "2c6ffd5c4969b22247b6cabd02de320f8ff674f1e589831181b0dd3b3a723817",
+      "size": 357584
+    },
+    {
+      "path": "C:\\Windows\\System32\\imm32.dll",
+      "sha256": "a0a5953dbe06dc43af9bc617139bf2cfe1c3976403f9682ee8d8d470a94a2364",
+      "size": 224232
+    }
+  ],
+  "runtime": {
+    "bytes": 16675,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer580-minipc-01\\runtime.json",
+    "sha256": "4289c85a7f7f48d4f0268c008526a52265b2f83e0897aaa7643a8233e39de0e8"
+  },
+  "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "same_INI_and_semantic_flags_and_compiler_bytes": true,
+  "scientific_dispatch_admitted": false,
+  "source_closure": {
+    "Bin": {
+      "head": "e079fc8d44b29ae2434548ba9eafe65a06f2b8a9",
+      "recorded_gitlink": "e079fc8d44b29ae2434548ba9eafe65a06f2b8a9",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "head": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+      "recorded_gitlink": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+      "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+      "status": ""
+    },
+    "root": {
+      "head": "fd6950fad4623217ed9661ad6aca8c5d676f0c8e",
+      "status": ""
+    }
+  }
+}

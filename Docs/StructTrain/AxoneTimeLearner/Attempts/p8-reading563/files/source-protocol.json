@@ -1,0 +1,27 @@
+{
+  "kind": "axone_P8_whole_span200_TrainCal563_reading",
+  "schema_version": 1,
+  "node": "AQUA3060",
+  "execution_node": "AQUA3060",
+  "actual_parent_attempt": "p8-traincal562-n15-span200-r01-cohost-01",
+  "parent_root": "361ad6b607aafe1003e8c577906cba76a123615a",
+  "closed_actor_helper_checks": 11,
+  "maximum_wait_seconds": 118800,
+  "maximum_output_bytes": 268435456,
+  "maximum_archive_bytes": 8589934592,
+  "maximum_archive_files": 50000,
+  "Native_allowed": false,
+  "models_allowed": false,
+  "compiler_allowed": false,
+  "new_claims_allowed": false,
+  "new_reservations_allowed": false,
+  "TrainCalTest_replay_allowed": false,
+  "threshold_selection_allowed": false,
+  "full_P8_accepted": false,
+  "limits": {
+    "memory_bytes": 4294967296,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 129600
+  },
+  "qualified_whole_Train_reader_root": "2f3046eab76657f052677faa8830f2cccd35be76314d"
+}

@@ -1,0 +1,12 @@
+{
+    "kind":  "axone_identified_old_read_only_query",
+    "observed_utc":  "2026-12-06T11:19:20.8288851Z",
+    "pid":  15372,
+    "creation_ms":  1796544357986,
+    "executable":  "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "parent_pid":  13916,
+    "decoded_script_sha256_utf16le":  "004a21b0d10ae364bce1452b802218edac65a83b91ae801a55f653eb9e698c1c",
+    "decoded_script":  "$ProgressPreference=\u0027SilentlyContinue\u0027\n$paths=@(\u0027C:\\Projects\\nmsdk-axone-control\\combined-sdk255-build-owner-01\\build-controller\\result.json\u0027,\u0027E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\build-axone-admission-1d437b4b-01\\result.json\u0027,\u0027C:\\Projects\\nmsdk-axone-control\\p7-build255-auxiliary-observer-01\\result.json\u0027,\u0027E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\cohort-foundations258-artifact-admission-01\\verification.json\u0027,\u0027E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\cohort-foundations258-artifact-admission-01\\result.json\u0027,\u0027E:\\Nmsdk-AxoneTimeLearner-Data\\Builds\\build-axone-admission-1d437b4b-01\\build-result.json\u0027,\u0027C:\\Projects\\nmsdk-axone-control\\private-peers259-source-qualification-01\\result.json\u0027,\u0027E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\private-peers259-syntax-01\\syntax.json\u0027,\u0027C:\\Projects\\nmsdk-axone-control\\peer-main-queue250-authority-n15-01\\result.json\u0027)\nforeach($p in $paths){ if(Test-Path -LiteralPath $p){ $s=Get-Content -Raw -LiteralPath $p; [pscustomobject]@{path=$p;text=$s} | ConvertTo-Json -Compress -Depth 40 } else { [pscustomobject]@{path=$p;missing=$true}|ConvertTo-Json -Compress }}",
+    "target_children_observed":  0,
+    "source_scope":  "old_AX_metadata_read_query_only"
+}

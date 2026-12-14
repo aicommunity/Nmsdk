@@ -1,0 +1,97 @@
+test_dirty_original_is_rejected_without_target_metadata_changes (test_portable_git_scope.SparseScope.test_dirty_original_is_rejected_without_target_metadata_changes) ... ERROR
+test_exact_original_sparse_flags_and_working_bytes_are_preserved (test_portable_git_scope.SparseScope.test_exact_original_sparse_flags_and_working_bytes_are_preserved) ... ERROR
+test_existing_backup_cannot_be_overwritten (test_portable_git_scope.SparseScope.test_existing_backup_cannot_be_overwritten) ... ERROR
+test_original_and_target_alias_are_rejected_before_backup (test_portable_git_scope.SparseScope.test_original_and_target_alias_are_rejected_before_backup) ... ERROR
+
+======================================================================
+ERROR: test_dirty_original_is_rejected_without_target_metadata_changes (test_portable_git_scope.SparseScope.test_dirty_original_is_rejected_without_target_metadata_changes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\portable-startup315-bundle-01\tools\test_portable_git_scope.py", line 19, in setUp
+    self.run_git(self.source,'init','--initial-branch=scope_fixture')
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\portable-startup315-bundle-01\tools\test_portable_git_scope.py", line 35, in run_git
+    return subprocess.check_output([self.git,'-c','core.hooksPath='+str(self.root/'no-hooks'),'-C',str(repo),'--work-tree='+str(repo),*args],stderr=subprocess.PIPE,
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\TeamFoundation\\Team Explorer\\Git\\cmd\\git.exe', '-c', 'core.hooksPath=E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\portable-startup315-bundle-01\\fixtures\\tmpw04emfzb\\no-hooks', '-C', 'E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\portable-startup315-bundle-01\\fixtures\\tmpw04emfzb\\source', '--work-tree=E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\portable-startup315-bundle-01\\fixtures\\tmpw04emfzb\\source', 'init', '--initial-branch=scope_fixture']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_exact_original_sparse_flags_and_working_bytes_are_preserved (test_portable_git_scope.SparseScope.test_exact_original_sparse_flags_and_working_bytes_are_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\portable-startup315-bundle-01\tools\test_portable_git_scope.py", line 19, in setUp
+    self.run_git(self.source,'init','--initial-branch=scope_fixture')
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\portable-startup315-bundle-01\tools\test_portable_git_scope.py", line 35, in run_git
+    return subprocess.check_output([self.git,'-c','core.hooksPath='+str(self.root/'no-hooks'),'-C',str(repo),'--work-tree='+str(repo),*args],stderr=subprocess.PIPE,
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\TeamFoundation\\Team Explorer\\Git\\cmd\\git.exe', '-c', 'core.hooksPath=E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\portable-startup315-bundle-01\\fixtures\\tmp0jpk0pni\\no-hooks', '-C', 'E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\portable-startup315-bundle-01\\fixtures\\tmp0jpk0pni\\source', '--work-tree=E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\portable-startup315-bundle-01\\fixtures\\tmp0jpk0pni\\source', 'init', '--initial-branch=scope_fixture']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_existing_backup_cannot_be_overwritten (test_portable_git_scope.SparseScope.test_existing_backup_cannot_be_overwritten)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\portable-startup315-bundle-01\tools\test_portable_git_scope.py", line 19, in setUp
+    self.run_git(self.source,'init','--initial-branch=scope_fixture')
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\portable-startup315-bundle-01\tools\test_portable_git_scope.py", line 35, in run_git
+    return subprocess.check_output([self.git,'-c','core.hooksPath='+str(self.root/'no-hooks'),'-C',str(repo),'--work-tree='+str(repo),*args],stderr=subprocess.PIPE,
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\TeamFoundation\\Team Explorer\\Git\\cmd\\git.exe', '-c', 'core.hooksPath=E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\portable-startup315-bundle-01\\fixtures\\tmpkt7wmpdm\\no-hooks', '-C', 'E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\portable-startup315-bundle-01\\fixtures\\tmpkt7wmpdm\\source', '--work-tree=E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\portable-startup315-bundle-01\\fixtures\\tmpkt7wmpdm\\source', 'init', '--initial-branch=scope_fixture']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_original_and_target_alias_are_rejected_before_backup (test_portable_git_scope.SparseScope.test_original_and_target_alias_are_rejected_before_backup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\portable-startup315-bundle-01\tools\test_portable_git_scope.py", line 19, in setUp
+    self.run_git(self.source,'init','--initial-branch=scope_fixture')
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Nmsdk-AxoneTimeLearner-Data\Reviews\portable-startup315-bundle-01\tools\test_portable_git_scope.py", line 35, in run_git
+    return subprocess.check_output([self.git,'-c','core.hooksPath='+str(self.root/'no-hooks'),'-C',str(repo),'--work-tree='+str(repo),*args],stderr=subprocess.PIPE,
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\TeamFoundation\\Team Explorer\\Git\\cmd\\git.exe', '-c', 'core.hooksPath=E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\portable-startup315-bundle-01\\fixtures\\tmpu3rtaz7t\\no-hooks', '-C', 'E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\portable-startup315-bundle-01\\fixtures\\tmpu3rtaz7t\\source', '--work-tree=E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\portable-startup315-bundle-01\\fixtures\\tmpu3rtaz7t\\source', 'init', '--initial-branch=scope_fixture']' returned non-zero exit status 128.
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.184s
+
+FAILED (errors=4)

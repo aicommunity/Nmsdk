@@ -1,0 +1,11 @@
+{
+  "kind": "axone_robustness_engineering_pipeline_source_qualification",
+  "schema_version": 1,
+  "root_commit": "dcafa86bbc35fbe64b7a61d8a03fb3a8b74176ac",
+  "analysis_complete": false,
+  "models_executed": false,
+  "cpp_compiled": false,
+  "real_P7_native_or_P6_lineage_admitted": false,
+  "producer_sha256": "10030c39dfe2cb9c18392931003becf3afe8847fffa2cf93c4147b219ac38d8d",
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\Prepare-Server15RobustnessControlAggregate-source-01.py\", line 123, in main\n    need(closed['returncode'] == 0 and closed['execution'] == 'completed' and closed['validity'] == 'valid' and\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         closed['all_processes_closed'] is True and not closed.get('descendants_terminated') and\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         ('Ran '+str(count)+' tests').encode() in log and b'\\nOK\\n' in log.replace(b'\\r\\n', b'\\n') and\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         b'skipped' not in log.lower(), 'P7_batch_actual_tests_failed:'+name)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\Prepare-Server15RobustnessControlAggregate-source-01.py\", line 26, in need\n    raise RuntimeError(reason)\nRuntimeError: P7_batch_actual_tests_failed:test_robustness_control_aggregate.py\n"
+}

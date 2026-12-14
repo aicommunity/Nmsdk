@@ -1,0 +1,195 @@
+{
+  "kind": "axone_P7_successor279_bounded_source_owner",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-2d74a741-f977-4788-968f-930620bd983b",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410574664344983",
+      "exit_filetime": "134410575007248336",
+      "kernel_time_100ns": "11875000",
+      "user_time_100ns": "8593750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 34.46360460005235
+  },
+  "qualification": {
+    "kind": "axone_P7_successor279_source_qualification",
+    "finished": true,
+    "complete": true,
+    "models_executed": false,
+    "P7_scientific_admitted": false,
+    "root_commit": "ed801725a447c067ebf4a6fb88015dfddd39f82f",
+    "base_projection": "C:\\Projects\\nmsdk-axone-control\\authority-handoff251-qualification-04\\source",
+    "source_projection_is_not_SDK": true,
+    "source_files_verified": 784,
+    "phase": "consumer_source_accepted_full_P6_and_P7_runtime_still_required",
+    "test_owned_job": {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-a21c9791-f34d-4310-8e75-b473935418f9",
+      "all_processes_closed": true,
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134410574842097970",
+        "exit_filetime": "134410574878920913",
+        "kernel_time_100ns": "2031250",
+        "user_time_100ns": "29375000"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "main_exited",
+      "wall_seconds": 3.830382400075905
+    },
+    "tests": {
+      "kind": "axone_P7_successor279_source_checks",
+      "complete": true,
+      "tests_run": 112,
+      "modules": {
+        "test_queue_authority_handoff": 20,
+        "test_pipeline_authority_handoff": 24,
+        "test_distributed_main_completion": 13,
+        "test_robustness_distributed_handoff": 11,
+        "test_robustness_native_contract": 24,
+        "test_technical_queue_provenance": 20
+      },
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "models_executed": false,
+      "scientific_matrix_complete": false,
+      "P7_scientific_admitted": false
+    },
+    "tests_passed": 112,
+    "actual_authority_evidence_records": [
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue236-authority-n15-01\\result.json",
+        "bytes": 3851,
+        "sha256": "ad9ea9176f84290d675ef467bbf8ae3befb38603f02389bd02900abc92be0e01"
+      },
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\queue-authority246-source-qualification-01\\result.json",
+        "bytes": 1734,
+        "sha256": "1bd62b5b454fd320f59da797a0a915ac36654c144b30e7732056f2cdf7bc6000"
+      },
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\queue-authority246-source-qualification-01\\launch-fence.json",
+        "bytes": 640,
+        "sha256": "d1a32bc309e72370e20b5cad28f40b1518e9f663b54ed4656351854e299f3d7a"
+      },
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue246-authority-n15-01\\result.json",
+        "bytes": 5898,
+        "sha256": "0fb6c6b5679a1870dc8678e4e8549e09f1d717940a210fb2193a92c1def2e1b0"
+      },
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\qualified-science235-first-finalization-01\\result.json",
+        "bytes": 1622,
+        "sha256": "1298582adfe70d9d0553813badf119b263e8e2a656311ef33a0438f876215a6a"
+      },
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\queue-pipeline250-source-qualification-03\\result.json",
+        "bytes": 2911,
+        "sha256": "c0be648334a088d5de9a709cbf01b7d4f985728a84b13b010415f27935d5abb3"
+      },
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\queue-pipeline250-fence-02\\result.json",
+        "bytes": 2430,
+        "sha256": "5fc43dac443209f63755572b67b05aa6795f29393e744b240afb562db5263d0a"
+      },
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\queue-pipeline250-g01-transport-release-03\\transport-complete.json",
+        "bytes": 9084,
+        "sha256": "32939b67df22e2ab280857979ec8e63418ec72b5a986b9e6c41a052f7ebe870f"
+      },
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue250-authority-n15-01\\result.json",
+        "bytes": 80458,
+        "sha256": "3d64bef52989c5901995093e44acea49cb47d1ba9b5daec28db0008f2f05aa0d"
+      },
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\technical-queue272-source-qualification-01\\result.json",
+        "bytes": 2027,
+        "sha256": "9b8fc3e2ad84698fa1cee228bacd2d3195331b7af300cda636670b7405f809a3"
+      },
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\technical-queue272-source-owner-01\\result.json",
+        "bytes": 3193,
+        "sha256": "6090be7318432afc4d1ae8cdf856757e46db6561f61f84fc0e80c8b0c599b4eb"
+      },
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\technical-queue272-fence-01\\result.json",
+        "bytes": 49031,
+        "sha256": "abd1e8e7a01c66b78c5d19615b7582d723cc35b808f3a474ba8f670e5f7c494d"
+      },
+      {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\technical-queue272-fence-01\\result.json",
+        "bytes": 809,
+        "sha256": "10702fb99a6ab7159bcc82563e1357c0aa14b232d2fdc3f82156581cbbf18246"
+      },
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\technical-queue272-handoff-owner-01\\result.json",
+        "bytes": 1483,
+        "sha256": "658e8f64215f658da1245db7e4a04431708e94c0cd12204530db05fe60bb5caa"
+      },
+      {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\technical-group271-02\\technical-closure.json",
+        "bytes": 48287,
+        "sha256": "e1388737e46d9bb5ed7098906a6b567d445a0db4e79beb0d965f2a09fc0222e4"
+      },
+      {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\technical-group271-02\\result.json",
+        "bytes": 810,
+        "sha256": "483e4dd088ccd15acdd715893cd32badb3404d1f78ce179d6c6bedeb9de37623"
+      },
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\technical-queue272-source-qualification-01\\source-files.json",
+        "bytes": 8095,
+        "sha256": "f73f8a4d587506866e64915d475d4701c49d84d2b804d3de62414eb782536699"
+      },
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\technical-queue272-fence-01\\tickets-inventory.json",
+        "bytes": 985,
+        "sha256": "8360cdef801446aea03fa126af26897773c3f94ca79d5fa7a58f3174fa7c92d1"
+      },
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\technical-queue272-fence-01\\claims-inventory.json",
+        "bytes": 40221,
+        "sha256": "72a5cc3810f7cdcfa3647f323a4e6d6bede641a00f3275b081437cdbad6c2ab3"
+      }
+    ],
+    "actual_incomplete_P6_rejected": true,
+    "compiled_SDKs_unchanged": true,
+    "base_and_projection_unchanged": true,
+    "scientific_queue_modified": false,
+    "Native_controls_repeated": false,
+    "generated_protocol": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p7-successor279-source-qualification-02\\published\\Bin\\Configs\\SpikeSamples\\StructTrain\\AxoneTimeLearner\\protocols\\P7-technical-authority-source-v1.json",
+      "bytes": 5448,
+      "sha256": "d021cb63f4d585e989d2f1bdbf4ecc0ae9db0f86c8fe3865e0ec21f4b297d202"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "complete": true,
+  "constructor_header_sha256": "36b6b1a70c9fc98f812498cee54df59e6b4a599260ffceeec1f45783026708f9",
+  "existing_default_synapse_children_do_not_establish_a_synaptic_cause": true,
+  "initial_potential_and_output_from_Reset": true,
+  "membrane_sum_is_LT_neural_input": true,
+  "parameters": [
+    {
+      "LT_input_divisor": 1,
+      "frequency_hz": 20000,
+      "initial_LT_potential": 0.0,
+      "initial_output": 0.0,
+      "input_column": 2,
+      "ordered_channel_paths": [
+        "$.Segment1.Soma.ExcChannel",
+        "$.Segment1.Soma.InhChannel"
+      ],
+      "output_column": 3,
+      "pulse_amplitude": 1.0,
+      "segment": "Leaf1.Segment1",
+      "soma_column": 4,
+      "threshold": 0.02,
+      "threshold_off": 0.0,
+      "time_constant_s": 0.00144
+    },
+    {
+      "LT_input_divisor": 1,
+      "frequency_hz": 20000,
+      "initial_LT_potential": 0.0,
+      "initial_output": 0.0,
+      "input_column": 7,
+      "ordered_channel_paths": [
+        "$.Segment2.Soma.ExcChannel",
+        "$.Segment2.Soma.InhChannel"
+      ],
+      "output_column": 8,
+      "pulse_amplitude": 1.0,
+      "segment": "Leaf1.Segment2",
+      "soma_column": 9,
+      "threshold": 0.02,
+      "threshold_off": 0.0,
+      "time_constant_s": 0.00144
+    },
+    {
+      "LT_input_divisor": 1,
+      "frequency_hz": 20000,
+      "initial_LT_potential": 0.0,
+      "initial_output": 0.0,
+      "input_column": 12,
+      "ordered_channel_paths": [
+        "$.Segment3.Soma.ExcChannel",
+        "$.Segment3.Soma.InhChannel"
+      ],
+      "output_column": 13,
+      "pulse_amplitude": 1.0,
+      "segment": "Leaf1.Segment3",
+      "soma_column": 14,
+      "threshold": 0.02,
+      "threshold_off": 0.0,
+      "time_constant_s": 0.00144
+    }
+  ],
+  "physical_profile_sha256": "ba00e2d0ceae81ec87dc428b1dd9a2718e31d66f4db6747f3a4053a5484e83ab",
+  "qualified_channel_order": true,
+  "sources": [
+    {
+      "name": "Core/NPulseMembraneCommon.cpp",
+      "record": {
+        "bytes": 6816,
+        "sha256": "0f0e8aecf7523040e8338f1afd06ae477fa4b81366541bd76abb9ba42ea9aa46"
+      },
+      "repository": "Libraries/Nmsdk-PulseLib",
+      "revision": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4"
+    },
+    {
+      "name": "Core/NPulseLTZoneCommon.cpp",
+      "record": {
+        "bytes": 8340,
+        "sha256": "34bef36f4022bc3858d310d3855c99ea081f9582557d8ffe7c69d5299ea7f1da"
+      },
+      "repository": "Libraries/Nmsdk-PulseLib",
+      "revision": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4"
+    },
+    {
+      "name": "Core/NPulseLTZone.cpp",
+      "record": {
+        "bytes": 18658,
+        "sha256": "58c0767c755eb86eedee8219c78c478a106ced9ea4d411f51872733e97b5706e"
+      },
+      "repository": "Libraries/Nmsdk-PulseLib",
+      "revision": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4"
+    },
+    {
+      "name": "Core/NPulseChannelCommon.cpp",
+      "record": {
+        "bytes": 5856,
+        "sha256": "4c65ab06880f1047e87865cd3797e78f966f4af02df13022c1f5410b76f950f0"
+      },
+      "repository": "Libraries/Nmsdk-PulseLib",
+      "revision": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4"
+    },
+    {
+      "name": "Core/Engine/UContainer.cpp",
+      "record": {
+        "bytes": 112988,
+        "sha256": "329efb41b42d18533dc4c1d6ef4b05fa89491500b86658bbc99028ef30a84cf8"
+      },
+      "repository": "Rdk",
+      "revision": "d59225a760d62de3ebb5843a0355e8130d6d0dc0"
+    }
+  ]
+}

@@ -89,9 +89,144 @@ def inventory(attempt, maximum_bytes, maximum_files):
 
 
 def terminal(attempt, role):
+    if role == 'analysis' and read(attempt/'result.json').get('kind') == 'axone_accounted_frozen_parent_catalog':
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('accounted_catalog_archive',Path(__file__).with_name('accounted_parent_catalog.py'))
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        module.inventory(read(attempt/'result.json'))
+        return dict(role='analysis',analysis_complete=True,process_closure='not_captured_for_auxiliary_analysis_process',
+            all_parent_models_accounted=True,p6_full_numeric_completion=False,p7_matrix_admitted=False,scientific_verdict=None)
+    if role == 'analysis' and read(attempt/'result.json').get('kind') == 'axone_completed_distributed_main_evaluation_matrix':
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('distributed_completion_terminal',Path(__file__).with_name('distributed_main_completion.py'))
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        document=read(attempt/'result.json');module.inventory(document)
+        return dict(role='analysis',analysis_complete=True,process_closure='not_captured_for_auxiliary_analysis_process',scientific_verdict=None)
     if role == "native":
         document = read(attempt/"result.json")
-        require(document.get("kind") == "axone_server15_native_gate" and
+        if document.get('kind') == 'axone_P8_detached_leaf_D4_case':
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('detached_leaf_D4_archive',Path(__file__).with_name('p8_leaf_replay_archive.py'))
+            contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+            return contract.terminal(attempt)
+        if document.get('kind') == 'axone_P8_frozen480_Evaluation_case':
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('standalone_frozen480_archive',Path(__file__).with_name('p8_frozen480_archive.py'))
+            contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+            return contract.terminal(attempt)
+        if document.get('kind') == 'axone_P8_activity_case' and document.get('execution_node','AQUA3060') not in ('AQUA3060','MINIPC'):
+            raise ValueError('unsupported_activity_execution_node')
+        if document.get('kind') == 'axone_P8_activity_archive_probe' and document.get('execution_node','AQUA3060') != 'AQUA3060':
+            raise ValueError('unsupported_activity_probe_node')
+        if document.get('kind') == 'axone_P8_activity_case' and document.get('execution_node') == 'MINIPC':
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('MINIPC_activity_P8_archive',Path(__file__).with_name('p8_activity_peer_archive.py'))
+            contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+            return contract.terminal(attempt)
+        if document.get('kind') in ('axone_P8_activity_case','axone_P8_activity_archive_probe'):
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('activity_P8_case_archive',Path(__file__).with_name('p8_activity_case_archive.py'))
+            contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+            return contract.terminal(attempt)
+        if document.get('kind') == 'axone_P8_rewired_R2_case':
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('rewired_P8_case_archive',Path(__file__).with_name('p8_rewired_case_archive.py'))
+            contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+            return contract.terminal(attempt)
+        if document.get('kind') == 'axone_P8_passive_conduction_D1_negative_case':
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('negative_D1_conduction_archive',Path(__file__).with_name('p8_conduction_negative_archive.py'))
+            contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+            return contract.terminal(attempt)
+        if document.get('kind') == 'axone_P8_passive_conduction_D1_case':
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('passive_D1_conduction_archive',Path(__file__).with_name('p8_conduction_diagnostic_archive.py'))
+            contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+            return contract.terminal(attempt)
+        if document.get('kind') == 'axone_P8_fixed_header_numerical_case':
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('fixed_header_P8_numerical_archive',Path(__file__).with_name('p8_fixed_numerical_archive.py'))
+            contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+            return contract.terminal(attempt)
+        if document.get('kind') == 'axone_P8_frozen_Evaluation_case':
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('frozen_p8_Evaluation_archive_contract',Path(__file__).with_name('p8_frozen_evaluation_archive.py'))
+            contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+            return contract.terminal(attempt)
+        if document.get('kind') == 'axone_P8_local_cohort_case':
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('cohort_p8_case_archive_contract',Path(__file__).with_name('p8_cohort_case_archive.py'))
+            contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+            return contract.terminal(attempt)
+        document = read(attempt/"result.json")
+        if document.get('kind') == 'axone_windows_peer_cohost_p8_local_traincal_native_gate':
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('peer_local_p8_traincal_archive_contract',Path(__file__).with_name('p8_peer_local_traincal_archive.py'))
+            contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+            return contract.terminal(attempt)
+        if document.get('kind') == 'axone_windows_cohost_p8_traincal_native_gate':
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('cohost_p8_traincal_archive_contract',Path(__file__).with_name('p8_cohost_traincal200_archive.py'))
+            contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+            return contract.terminal(attempt)
+        if document.get('kind') == 'axone_windows_peer_p8_traincal_native_gate':
+            import importlib.util
+            scope=document.get('execution_scope')
+            contracts={
+                'P8_first_private_span50_TrainCal':'p8_peer_traincal_archive.py',
+                'P8_first_private_span100_TrainCal':'p8_peer_traincal100_archive.py',
+                'P8_first_private_span480_TrainCal_MINIPC':'p8_minipc_traincal480_archive.py',
+            }
+            if scope not in contracts:raise ValueError('unsupported_peer_TrainCal_archive_scope')
+            contract_name=contracts[scope]
+            spec=importlib.util.spec_from_file_location('peer_p8_traincal_archive_contract',Path(__file__).with_name(contract_name))
+            contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+            return contract.terminal(attempt)
+        peer_p8_control = document.get('kind') == 'axone_windows_peer_p8_numerical_control_native_gate'
+        if peer_p8_control:
+            import importlib.util
+            contract_name = ('p8_minipc_numerical_archive.py'
+                if document.get('execution_node') == 'MINIPC' else 'p8_peer_numerical_archive.py')
+            spec=importlib.util.spec_from_file_location('peer_p8_numerical_archive_contract',Path(__file__).with_name(contract_name))
+            contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
+            return contract.terminal(attempt)
+        delegated = document.get("kind") == "axone_cpp_metadata_native_gate"
+        node_control = document.get("kind") == "axone_windows_node_control_native_gate"
+        node_conduction = document.get('kind') == 'axone_windows_node_conduction_native_gate'
+        node_startup = document.get('kind') == 'axone_windows_portable_startup17_native_gate'
+        node_readiness = document.get('kind') == 'axone_windows_portable_readiness21_native_gate'
+        require(document.get("kind") == "axone_server15_native_gate" or delegated or node_control or node_conduction or node_startup or node_readiness,
+                "unsupported_native_gate_kind")
+        if node_startup or node_readiness:
+            import importlib.util
+            module_name='portable_readiness21_native' if node_readiness else 'portable_startup17_native'
+            spec=importlib.util.spec_from_file_location(module_name+'_archive_contract',Path(__file__).with_name(module_name+'.py'))
+            portable=importlib.util.module_from_spec(spec);spec.loader.exec_module(portable)
+            portable.terminal(document)
+            require(record(attempt/'first-native-claim.json')==document.get('first_native_claim_record'),'portable_native_claim_bytes_changed')
+            portable.claim(read(attempt/'first-native-claim.json'))
+        if delegated:
+            require(document.get("execution_scope") == "cpp_metadata_only" and document.get("models_executed") is False and
+                    document.get("execution_node") in ("AQUA3060", "MINIPC", "RYZEN7-5825U") and
+                    document.get("expected_cases") == 17 and document.get("selected_test_id") is None,
+                    "delegated_metadata_scope_changed")
+        if node_control:
+            require(document.get('execution_scope') in ('windows_node_serial_m4_v1','windows_node_parallel_m4_v1') and
+                    document.get('models_requested') is True and document.get('models_executed') in (True,False,None) and
+                    document.get('scientific_matrix_executed') is False and
+                    document.get('execution_node') in ('MINIPC','RYZEN7-5825U') and document.get('expected_cases')==1 and
+                    document.get('selected_test_id')=='P5LocalM4/AxoneLocalM4Study.MeasuresEveryLocalEventAndExportsTheFinalFrozenGraph/aligned_teacher_frozen',
+                    'node_control_native_scope_changed')
+        if node_conduction:
+            require(document.get('execution_scope')=='windows_node_p1_envelope_v1' and
+                document.get('compiled_root_commit')=='2afbe2145151b9f11f9a93649ec1d3a34cb1ae77' and
+                document.get('execution_node') in ('MINIPC','RYZEN7-5825U') and
+                document.get('models_requested') is True and document.get('models_executed') in (True,False,None) and
+                document.get('learning_performed') is False and document.get('classification_evaluated') is False and
+                document.get('expected_cases')==1 and type(document.get('selected_test_id')) is str and
+                document['selected_test_id']=='P1OperatingEnvelope/AxoneBurstDiagnostic.CapturesDeclaredBurstAndLengthCondition/'+document['case_id'],
+                'node_conduction_native_scope_changed')
+        require(
                 (document.get("complete") is True or bool(document.get("error"))),
                 "native_attempt_not_terminal")
         process = attempt/"native-gate/process"
@@ -105,15 +240,55 @@ def terminal(attempt, role):
             closure = "bound_windows_job_closed"
             process_evidence = {name: owned.get(name) for name in
                                 ("execution", "validity", "runtime_provenance", "cooperative_capture")}
-        return {"role": role, "process_closure": closure, "process_evidence": process_evidence,
+        if (node_startup or node_readiness) and document['native_checks_passed']:
+            require(closure=='bound_windows_job_closed' and process_evidence==dict(execution='completed',validity='valid',
+                runtime_provenance='loaded_files_captured',cooperative_capture='completed'),'portable_native_actual_process_required')
+            specification=read(attempt/'native-gate/specification.json')
+            require(specification.get('expected_test_ids')==list(portable.TESTS) and specification.get('maximum_wall_seconds')==portable.WALL and
+                specification.get('process_limits')==dict(memory_bytes=portable.MEMORY,maximum_processes=8) and
+                specification.get('cooperative_runtime_capture') is True and specification.get('schema_version')==7,
+                'portable_native_exact_native_specification_required')
+        status = {"role": role, "process_closure": closure, "process_evidence": process_evidence,
                 "complete": document.get("complete"),
                 "validity": document.get("gate", {}).get("validity"),
                 "assertion_status": document.get("gate", {}).get("assertion_status"),
                 "native_checks_passed": document.get("native_checks_passed"),
                 "scientific_verdict": None}
+        if delegated:
+            status.update(execution_node=document["execution_node"],execution_scope="cpp_metadata_only",models_executed=False)
+        if node_control:
+            status.update(execution_node=document['execution_node'],execution_scope=document['execution_scope'],
+                          models_requested=True,models_executed=document['models_executed'],scientific_matrix_executed=False)
+        if node_conduction:
+            status.update(execution_node=document['execution_node'],execution_scope=document['execution_scope'],
+                models_requested=True,models_executed=document['models_executed'],learning_performed=False,classification_evaluated=False)
+        if node_startup or node_readiness:
+            status.update(execution_node=document['execution_node'],execution_scope=document['execution_scope'],
+                models_requested=True,models_executed=document['models_executed'],scientific_matrix_executed=False,classification_evaluated=False)
+        return status
     if role == "analysis":
         document = read(attempt/"result.json")
-        require(document.get("kind") in ("axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
+        require(document.get("kind") in ("axone_feedback_first_reference_independent_reading", "axone_dendritic_policy_analysis", "axone_foundation_integration_analysis", "axone_source_binding_integration_analysis", "axone_binding_identity_analysis", "axone_factory_diagnostic_analysis", "axone_p1_sparse_baseline_analysis",
+                                        "axone_main_case_pipeline", "axone_main_matrix_dispatch",
+                                        "axone_capture_failed_training_payload_analysis",
+                                        "axone_main_evaluation_pipeline", "axone_main_evaluation_native_group_execution",
+                                        "axone_windows_node_group_control_execution", "axone_windows_node_group_control_analysis",
+                                        "axone_node_conduction_group_execution", "axone_node_conduction_analysis",
+                                        "axone_node_conduction_matrix_analysis",
+                                        "axone_capture_backend_group_execution",
+                                        "axone_capture_backend_group_analysis",
+                                        "axone_node_conduction_retained_failure_analysis",
+                                        "axone_main_analysis_quantity_qualification", "axone_main_pipeline_source_preparation",
+                                        "axone_main_native_group_execution",
+                                        "axone_main_group_matrix_dispatch",
+                                        "axone_local_evaluation_native_group_execution",
+                                        "axone_local_evaluation_group_matrix_dispatch",
+                                        "axone_interrupted_p6_calibration_analysis",
+                                        "axone_interrupted_p4_training_readback",
+                                        "axone_main_physical_recovery_source_preparation",
+                                        "axone_main_physical_recovery_analysis",
+                                        "axone_archive_lineage_qt_probe",
+                                        "axone_compiled_training_lineage_probe",
                                         "axone_regeneration_diagnostic_analysis",
                                         "axone_calibrated_delay_input_generation",
                                         "axone_conduction_matrix_analysis", "axone_conduction_figures",
@@ -124,8 +299,59 @@ def terminal(attempt, role):
                                         "axone_managed_training_figures", "axone_managed_m4_pilot_analysis",
                                         "axone_numerical_refinement_analysis", "axone_uniform_node_profile_analysis",
                                         "axone_native_readout_analysis", "axone_managed_m4_pilot_figures",
-                                        "axone_network_archive_analysis", "axone_local_training_analysis",
+                                        "axone_network_archive_analysis", "axone_local_training_analysis", "axone_main_training_analysis", "axone_main_evaluation_analysis",
+                                        "axone_main_canonical_phase_analysis",
+                                        "axone_arbor_archive_sandbox_analysis",
+                                        "axone_arbor_archive_sandbox_figures",
+                                        "axone_windows_owned_worker_qualification",
+                                        "axone_windows_group_coordinator_qualification",
+                                        "axone_coordinator_memory_qualification",
+                                        "axone_interrupted_p6_prefix_preservation",
+                                        "axone_lineage_evaluation_recovery_source_preparation",
+                                        "axone_native_group_admission_qualification",
+                                        "axone_native_group_control_execution",
+                                        "axone_native_group_control_analysis",
+                                        "axone_native_group_control_source_qualification",
+                                        "axone_robustness_window_source_qualification",
+                                        "axone_robustness_window_reader_source_qualification",
+                                        "axone_robustness_batch_reader_source_qualification",
+                                        "axone_robustness_parent_binding_source_qualification",
+                                        "axone_robustness_native_contract_source_qualification",
+                                        "axone_robustness_resource_projection_source_qualification",
+                                        "axone_robustness_engineering_pipeline_source_qualification",
+                                        "axone_robustness_engineering_pipeline",
+                                        "axone_robustness_batch_analysis",
+                                        "axone_robustness_window_control_case_analysis",
+                                        "axone_robustness_control_execution",
+                                        "axone_robustness_native_group_execution",
+                                        "axone_robustness_native_group_pipeline",
+                                        "axone_robustness_group_reader_recovery",
+                                        "axone_robustness_group_matrix_slice",
+                                        "axone_robustness_window_control_analysis",
+                                        "axone_framed_artifact_interop_qualification",
+                                        "axone_robustness_execution_source_preparation",
+                                        "axone_arbor_attachment_source_preparation",
+                                        "axone_trained_arbor_transfer_source_preparation",
+                                        "axone_trained_arbor_transfer_analysis",
+                                        "axone_trained_arbor_runtime_source_preparation",
+                                        "axone_trained_arbor_transfer_dispatch",
+                                        "axone_trained_arbor_dispatch_source_preparation",
+                                        "axone_local_feedback_mechanism_analysis",
+                                        "axone_local_feedback_mechanism_execution",
+                                        "axone_conduction_operating_envelope_source_preparation",
+                                        "axone_conduction_runtime_source_preparation",
+                                        "axone_conduction_native_groups_source_preparation",
+                                        "axone_conduction_native_group_execution",
+                                        "axone_conduction_operating_envelope_analysis",
+                                        "axone_conduction_matrix_source_preparation",
+                                        "axone_conduction_independent_reader_dispatch",
+                                        "axone_conduction_matrix_dispatch",
+                                        "axone_trained_arbor_growth_binding",
+                                        "axone_trained_arbor_growth_analysis",
+                                        "axone_trained_arbor_growth_dispatch",
+                                        "axone_trained_arbor_growth_matrix_slice",
                                         "axone_learned_readout_analysis", "axone_local_training_figures",
+                                        "axone_p5_synthesis_preparation", "axone_p5_synthesis_figures",
                                         "axone_threshold_calibration_analysis", "axone_threshold_calibration_figures",
                                         "axone_native_probe_cost_analysis", "axone_archive_comparison_trace_diagnostic",
                                         "axone_unified_validation_summary", "axone_native_probe_cost_figures",
@@ -134,7 +360,19 @@ def terminal(attempt, role):
                                         "axone_receiver_kernel_analysis", "axone_receiver_kernel_figures",
                                         "axone_canonical_study_analysis", "axone_canonical_study_figures",
                                         "axone_canonical_target_clock_analysis", "axone_canonical_metadata_replay_analysis",
-                                        "passive_dendritic_transfer_analysis", "passive_dendritic_transfer_figures") and
+                                        "axone_typed_source_guard_analysis", "passive_dendritic_transfer_analysis",
+                                        "passive_dendritic_transfer_figures",
+                                        "axone_local_m4_training_analysis", "axone_local_m4_initialization_analysis", "axone_local_m4_shared_reader_analysis",
+                                        "axone_all_spans_local_m4_training_analysis", "axone_all_spans_local_m4_initialization_analysis",
+                                        "axone_all_spans_local_m4_training_summary",
+                                        "axone_local_feedback_m4_control_analysis",
+                                        "axone_long_stream_readout_analysis", "axone_all_spans_robustness_source_preparation",
+                                        "axone_all_spans_local_m4_evaluation_analysis", "axone_all_spans_local_m4_evaluation_source_preparation",
+                                        "axone_all_spans_local_m4_evaluation_summary",
+                                        "axone_all_span_local_evaluation_pipeline", "axone_local_evaluation_pipeline_source_preparation",
+                                        "axone_all_span_local_evaluation_matrix", "axone_local_evaluation_matrix_source_preparation",
+                                        "axone_local_m4_evaluation_analysis", "axone_local_m4_evaluation_preparation",
+                                        "axone_local_m4_evaluation_reader_analysis") and
                 type(document.get("analysis_complete")) is bool, "analysis_not_terminal")
         return {"role": role, "analysis_complete": document["analysis_complete"],
                 "process_closure": "not_captured_for_auxiliary_analysis_process",

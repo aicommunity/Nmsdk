@@ -1,0 +1,55 @@
+{
+  "gate": {
+    "assertion_status": "passed",
+    "execution": "completed",
+    "inventory": {
+      "assertion_status": "passed",
+      "expected": 1,
+      "failed_test_ids": [],
+      "observed": 1,
+      "sha256": "a1b5fb21192aaa7f8ac609422cac9b870a509b9bf303a819629260671bbe761f"
+    },
+    "kind": "timelearner_native_test_gate_result",
+    "reason": "complete_declared_test_inventory",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid"
+  },
+  "models_executed": false,
+  "numerical_equivalence_attested": false,
+  "process": {
+    "all_processes_closed": true,
+    "capture_ready_read": {
+      "first_errors": [],
+      "io_refusals": 0,
+      "maximum_retry_seconds": 2.0,
+      "retries_extend_process_wall_budget": false
+    },
+    "child_resumed": true,
+    "cooperative_capture": "completed",
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\TimeLearner-0d24207f-b27b-4ee6-be7d-d18e97c5dfdc",
+    "job_pids_after_main_signal": [],
+    "kind": "timelearner_windows_process_result",
+    "memory_limit_semantics": "job_committed_virtual_memory",
+    "natural_job_closure_grace_seconds": 0.25,
+    "observed_module_files": 45,
+    "process_times": {
+      "creation_filetime": "134414543999033435",
+      "exit_filetime": "134414544029811445",
+      "kernel_time_100ns": "1718750",
+      "user_time_100ns": "2031250"
+    },
+    "reason": "exit_zero",
+    "returncode": 0,
+    "runtime_provenance": "loaded_files_captured",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "thread_limit_enforced": false,
+    "validity": "valid",
+    "wall_budget_scope": "whole_attempt_including_preparation",
+    "wall_seconds": 7.67979630001355
+  }
+}

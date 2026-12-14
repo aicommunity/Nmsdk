@@ -1,0 +1,92 @@
+{
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/publish-closed-activity701.json",
+  "files": [
+    {
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388
+    },
+    {
+      "sha256": "aa214847e9334c8e32d841e1dbd29a6ee8dc0392f9093b395dd62f99e4043ab4",
+      "name": "publish-closed-activity701.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer701/publish-closed-activity701.py",
+      "bytes": 5021
+    },
+    {
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "name": "p8_peer_control_support.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "bytes": 6891
+    },
+    {
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882
+    },
+    {
+      "sha256": "432dde5d8fd8f3b19352ad590a1ef2fca400c713eb74e57d99c87278e5698715",
+      "name": "p8_activity_case_archive.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_activity_case_archive.py",
+      "bytes": 12481
+    },
+    {
+      "sha256": "ae8bd611e03883c65d14a14d56a8d609230ea7d4c5152b1511c48ad5238d6401",
+      "name": "p8_activity_publication.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_activity_publication.py",
+      "bytes": 8580
+    },
+    {
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5",
+      "name": "p8_peer_closed_transport.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+      "bytes": 6800
+    },
+    {
+      "sha256": "bab8fe671a0d86d4b0d45b17697a2900db7c20a8499a42b28cff0c50d4adba5a",
+      "name": "p8_server15_cohost_resources.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_server15_cohost_resources.py",
+      "bytes": 7485
+    },
+    {
+      "sha256": "5f1905225819a4c2c934b7af8fb60c700194519bfb940ed7a9add5a684c99b46",
+      "name": "Seal-Server15Attempt.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "bytes": 33160
+    }
+  ],
+  "root_commit": "4f1f05d885ca32d23b106ef3d34b90d583686146",
+  "kind": "axone_P8_peer701_source",
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 70068,
+      "sha256": "87cec75c7d0a4517ca5dcc65044c6a5c96f4458108e4d2aa211607386d4053a7",
+      "finite_named_files": 9,
+      "descendant_trees": 5,
+      "objects": 16,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 27055,
+      "sha256": "e48aae58e1eac9dc5a3716563134be31abe618872b59a08a3ce69cda23a400f4",
+      "finite_named_files": 5,
+      "descendant_trees": 12,
+      "objects": 18,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 5021,
+    "sha256": "aa214847e9334c8e32d841e1dbd29a6ee8dc0392f9093b395dd62f99e4043ab4",
+    "path": "C:\\Projects\\nmsdk-axone-control\\publish-closed-activity701.py"
+  },
+  "schema_version": 1,
+  "bin_commit": "da12de0813c2e04e4501eb1662934a2b2371b787"
+}

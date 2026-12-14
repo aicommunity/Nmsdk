@@ -1,0 +1,109 @@
+{
+  "kind": "axone_P7_host_operational_source",
+  "schema_version": 1,
+  "phase": "common",
+  "root_commit": "81e0b973c36b43d097fafd12a02721128f4cc19e",
+  "bin_commit": "3f6a2a62d3afa31e20ff2060f2f980fec4b643f7",
+  "files": [
+    {
+      "name": "p7_host_control_operations.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_host_control_operations.py",
+      "bytes": 35118,
+      "sha256": "e870e62d755a9f31a657c7f0269d5897b5e3e81cb4b730c33619fd85fa67c2df"
+    },
+    {
+      "name": "test_p7_host_control_operations.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p7_host_control_operations.py",
+      "bytes": 4509,
+      "sha256": "f709c66bc0b08cd64d0999d5a7c37717c0fa4470464a00b5c1188e7f134eec96"
+    },
+    {
+      "name": "test_p7_host_waiting_console.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p7_host_waiting_console.py",
+      "bytes": 3390,
+      "sha256": "13b2087c1c14a49a22ed29b43f4cd287207f0499695dec39c4bb1bcfdfe2b240"
+    },
+    {
+      "name": "controller-p7-host456.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/controller-p7-host456.py",
+      "bytes": 249,
+      "sha256": "b1dbf3223b53bc29095db835683adfc21176da23df026bef020c934aeabbd9a8"
+    },
+    {
+      "name": "aggregate-owner-p7-host456.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/aggregate-owner-p7-host456.py",
+      "bytes": 248,
+      "sha256": "cf46f57b22c3f5e54dd17e4806144dbb2e2a4e72c1f492cc4db4655af8be4e19"
+    },
+    {
+      "name": "aggregate-reader-p7-host456.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/aggregate-reader-p7-host456.py",
+      "bytes": 245,
+      "sha256": "6965bc973983aa1f946d36b50ca6d1247a094241af07c7c2ea2163c28813aff3"
+    },
+    {
+      "name": "run-p7-host456-03.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/run-p7-host456-03.py",
+      "bytes": 246,
+      "sha256": "82a406cbc9f897b2675be53d64a3a45bb9ce649610df245e562afe8792d73c3c"
+    },
+    {
+      "name": "prepare-p7-host456-03.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/prepare-p7-host456-03.py",
+      "bytes": 248,
+      "sha256": "a9f5564c17e4ea035566661e933b8ebb51a48429d2f7d2878c65534a3624f0ac"
+    },
+    {
+      "name": "aggregate-p7-host456-03.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/aggregate-p7-host456-03.py",
+      "bytes": 248,
+      "sha256": "e4e7337ae5d6d595894cc01c72c0244aacd93ec0067b84bfc474e1c8f2224858"
+    },
+    {
+      "name": "read-p7-host456-03.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-host456/read-p7-host456-03.py",
+      "bytes": 249,
+      "sha256": "adc12c5525e9125c40533f3010f39694854f5058fb495ffa5b8f1cba43fb333d"
+    }
+  ],
+  "registration_tool": {
+    "name": "Register-AxoneOwnedPipeline.ps1",
+    "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+    "bytes": 3388,
+    "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+  },
+  "packs": [
+    {
+      "name": "host-root.pack",
+      "repository_path": "",
+      "bytes": 50382,
+      "sha256": "9c6ff72428d8e63e2b0df4b8554dacf05e14aeab8a04a3df77f69b22dfdfdaaa",
+      "finite_named_files": 11,
+      "descendant_trees": 5,
+      "objects": 18,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "host-bin.pack",
+      "repository_path": "Bin",
+      "bytes": 20516,
+      "sha256": "7b074dbf3cabf0b96d925a3f4c5d6bfb54a5ebd5e915cae4a23501af93ffa470",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-host-operational-admission-v3.json",
+  "policy_record": {
+    "sha256": "441574c7c4c816219fe50eaa3f2f8fef55f32685a22078c61f70faf61904ad02",
+    "bytes": 2798
+  },
+  "packet_verification": {
+    "name": "isolated-packet-verification.json",
+    "sha256": "b6a1d34123d1b59caa562aaebb8a51b456d9d573354a614acd0d808cfcb38efd",
+    "bytes": 1988
+  }
+}

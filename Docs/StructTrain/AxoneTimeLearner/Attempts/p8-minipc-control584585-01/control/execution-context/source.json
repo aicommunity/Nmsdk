@@ -1,0 +1,62 @@
+{
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\run-minipc-numerical584.py",
+    "sha256": "ed9f76c7978a43e91e166a630d6d14b585fad77ca0e92cf3b58740b0ea3e8c9b",
+    "bytes": 17535
+  },
+  "root_commit": "ea53633717736f6a80efce200b23e29ba20b82a3",
+  "bin_commit": "0830e82894284a06bc2288e8ca9a4b28e9761e1f",
+  "kind": "axone_P8_peer584_source",
+  "schema_version": 1,
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-minipc-numerical-control584-v1.json",
+  "files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer584/run-minipc-numerical584.py",
+      "sha256": "ed9f76c7978a43e91e166a630d6d14b585fad77ca0e92cf3b58740b0ea3e8c9b",
+      "name": "run-minipc-numerical584.py",
+      "bytes": 17535
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "name": "p8_peer_control_support.py",
+      "bytes": 6891
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 51500,
+      "sha256": "8460efc54f119e45022c0843126261f0944cb40ddba14e7ba1ba3fb65d04e73d",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 28083,
+      "sha256": "58829acf6965e19d1bb1947e9983184eedec8a987e85c8ac0941c26bbdfee4d5",
+      "finite_named_files": 2,
+      "descendant_trees": 7,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ]
+}

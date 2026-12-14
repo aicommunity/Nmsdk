@@ -1,0 +1,55 @@
+{
+  "kind": "axone_growth_dispatch_publication_verification",
+  "schema_version": 1,
+  "root_commit": "40db324b72ea4afe4359c0ad9983796f78003c87",
+  "module_commits": {
+    "": "40db324b72ea4afe4359c0ad9983796f78003c87",
+    "Bin": "155444532ce5c1a4eb369e02e66fcab4852f1ef6",
+    "Libraries/Nmsdk-PulseLib": "a6bb7b55b988e7b864482e2d50a3f052567e6875",
+    "Rdk": "672b45c700f06530c958a07babad6fec91d1a365"
+  },
+  "all_six_contracts_equal_to_generated": true,
+  "only_source_records_changed": true,
+  "registered_members_rechecked": 233,
+  "all_registered_member_bytes_match": true,
+  "contracts": [
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-prepared-arbor-attachment-v5.json",
+      "bytes": 16261,
+      "sha256": "b312f6cc2124a11b7b685f258ad0fcb84b50c8ac96f740cb474573310840cc3c",
+      "native_cases": 15
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-arbor-foundations-v7.json",
+      "bytes": 23218,
+      "sha256": "60506d9003bb5fe99266b1f793fd7d4c07fce1eb8351e792747f4ce01a598f6b",
+      "native_cases": 106
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-single-receiver-arbor-binding-v1.json",
+      "bytes": 46493,
+      "sha256": "7a77729ed2b659d7df50c857049c1dcaf59a0a17c547c333c1170eb34cc24f5e",
+      "native_cases": 8
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-trained-arbor-transfer-admission-v1.json",
+      "bytes": 46239,
+      "sha256": "dc13be8d9afa878f1ad863aa15cf91225ae97ff024f5b7f35acb36654e5f28d5",
+      "native_cases": 5
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-trained-arbor-growth-admission-v4.json",
+      "bytes": 63698,
+      "sha256": "727eff7d0aded3b3afaf7d234eeb7dad21e6da8789e5420af61fad45305aaed7",
+      "native_cases": 6
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-trained-arbor-growth-foundations-v2.json",
+      "bytes": 72576,
+      "sha256": "926838f4e2548c9ce2934e4703756dce53bcc2a2de3af87f04d2710f596e7b07",
+      "native_cases": 120
+    }
+  ],
+  "models_executed": false,
+  "actual_growth_runtime_admitted": false
+}

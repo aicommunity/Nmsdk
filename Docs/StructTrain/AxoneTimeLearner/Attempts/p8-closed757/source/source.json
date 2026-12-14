@@ -1,0 +1,68 @@
+{
+  "kind": "axone_P8_peer757_source",
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "prepare-leaf-runtime757.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer757/prepare-leaf-runtime757.py",
+      "bytes": 9749,
+      "sha256": "a548dde97dcf1d58f14dc54de2226cf644fd0dc300a514d379ed519473a8e66a"
+    },
+    {
+      "name": "p8_peer_control_support.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "bytes": 6891,
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    {
+      "name": "p8_local_cohort_dispatch.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_local_cohort_dispatch.py",
+      "bytes": 31302,
+      "sha256": "a64c73b66120f9c3d057548fd5977b154f5355c17b7bad18884776612d32689b"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 64582,
+      "sha256": "62de8dc7443d964b2e124e6b89cc35621d87192fccfb3efd5799277fafb2e262",
+      "finite_named_files": 5,
+      "descendant_trees": 5,
+      "objects": 12,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 29534,
+      "sha256": "ae2a23c1714137a81e185ce946f376d706a1f7002c8c4f85bad7a3b41929ed1e",
+      "finite_named_files": 4,
+      "descendant_trees": 11,
+      "objects": 17,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/prepare-leaf-runtime757.json",
+  "entry_record": {
+    "bytes": 9749,
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-leaf-runtime757.py",
+    "sha256": "a548dde97dcf1d58f14dc54de2226cf644fd0dc300a514d379ed519473a8e66a"
+  },
+  "root_commit": "fa649ba9541ca4e2dd74821c7b3c71372853a873",
+  "schema_version": 1,
+  "bin_commit": "ce0839c6af84d9c5318ad6841f26127382a5f294"
+}

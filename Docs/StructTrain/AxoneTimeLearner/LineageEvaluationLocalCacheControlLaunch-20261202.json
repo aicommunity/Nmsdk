@@ -1,0 +1,14 @@
+﻿{
+    "wrapper":  "$output=\u0027C:\\Projects\\nmsdk-axone-control\\lineage-evaluation-v4-control-03\u0027\n$rootCommit=\u00279bf4d743a38436ffc808f4af7931f2a74d44a6bf\u0027\n$producer=\u0027C:\\Projects\\nmsdk-axone-control\\lineage-evaluation-v4-next-source-03\\Validate-Server15LineageEvaluationRecoveryReference.ps1\u0027\n$preparationPath=\u0027C:\\Projects\\nmsdk-axone-control\\lineage-evaluation-recovery-source-02\\result.json\u0027\n$sealSha=\u0027fe4f258aa5af4c2b558bdbc6082cb90f522cb3a33c1a1afe87f7f84628e18112\u0027\n$initializerSha=\u002785060c238f6a3d7a33eace72bd60f6fea2f5c4ad123dd2a020392db9da5f7a7c\u0027\n$ErrorActionPreference=\u0027Stop\u0027;$ProgressPreference=\u0027SilentlyContinue\u0027\ntry {\n    \u0026 $producer -RootCommit $rootCommit -PreparationPath $preparationPath -SealSha256 $sealSha -InitializerSha256 $initializerSha *\u003e \"$output\\controller.log\"\n    if($LASTEXITCODE){throw \u0027Control producer returned a failure\u0027}\n} catch {\n    $_|Out-String|Add-Content -LiteralPath \"$output\\controller.log\"\n    if(!(Test-Path -LiteralPath \"$output\\state.json\")){\n        @{kind=\u0027axone_lineage_evaluation_recovery_controls\u0027;schema_version=1;root_commit=$rootCommit;\n          process_id=$PID;finished=$true;complete=$false;error=$_.Exception.Message}|\n            ConvertTo-Json|Set-Content -LiteralPath \"$output\\state.json\" -Encoding UTF8\n    }\n    exit 1\n}",
+    "schema_version":  1,
+    "kind":  "axone_lineage_evaluation_control_launch",
+    "seal_sha256":  "fe4f258aa5af4c2b558bdbc6082cb90f522cb3a33c1a1afe87f7f84628e18112",
+    "process_id":  9252,
+    "preparation_sha256":  "b90c788e7986f933fb92d5ced700da50a6c6f5c9d540cfea83018925fe09789a",
+    "root_commit":  "9bf4d743a38436ffc808f4af7931f2a74d44a6bf",
+    "initializer_sha256":  "85060c238f6a3d7a33eace72bd60f6fea2f5c4ad123dd2a020392db9da5f7a7c",
+    "process_creation_utc":  "2026-12-01T23:14:06.3733540Z",
+    "preparation_path":  "C:\\Projects\\nmsdk-axone-control\\lineage-evaluation-recovery-source-02\\result.json",
+    "controller_sha256":  "91bbb21057efcfa2d7b9212fc1142020bfb591c0c8fc9ed619d069d8a104d7c1",
+    "launch_producer_sha256":  "aa8401300f79334bff3a769230ddd7e56480d8343f948b5ac293cdcae0790fe9"
+}

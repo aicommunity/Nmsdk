@@ -1,0 +1,68 @@
+{
+  "kind": "axone_P8_training_inputs486_source",
+  "schema_version": 1,
+  "root_commit": "808f7851f2224dd2d48f864d4adef367656f6806",
+  "bin_commit": "55ada6d040d15ed03995f5afce3a686735069d7f",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-training-input-bindings486-v1.json",
+  "files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-training486/qualify-training-inputs486.py",
+      "sha256": "197daf25abc74f20d9162b9a05fc444bb7d473ee860c450abec1c97d3c58e2e2",
+      "bytes": 12776,
+      "name": "qualify-training-inputs486.py"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_training_input_bindings.py",
+      "sha256": "5c16c5084288e1231fec429cdd0f766f93938f027e28456f8bdf5575d47e95b5",
+      "bytes": 9088,
+      "name": "p8_training_input_bindings.py"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p8_training_input_bindings.py",
+      "sha256": "f309c78bea497d152dd011d404aa0940b4457ceb640d6e2b86c80833de4aa096",
+      "bytes": 7924,
+      "name": "test_p8_training_input_bindings.py"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_common_input_panels.py",
+      "sha256": "2c6a2bb5a0025a5590f92c1cf866a4781f94da7f70e1991a1b2cd742b5ae8fa9",
+      "bytes": 9396,
+      "name": "p8_common_input_panels.py"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 50663,
+      "sha256": "fc09d7b6a1c4c82fa628d79757cea5ca52e56b9a79b78c58a695f2c3867614c6",
+      "finite_named_files": 5,
+      "descendant_trees": 5,
+      "objects": 12,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 32515,
+      "sha256": "3324cbb3e90d0351cfac6952b8e0ae6b4ac09e30501c8553ab3cae95842dcaba",
+      "finite_named_files": 52,
+      "descendant_trees": 7,
+      "objects": 61,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\qualify-training-inputs486.py",
+    "sha256": "197daf25abc74f20d9162b9a05fc444bb7d473ee860c450abec1c97d3c58e2e2",
+    "bytes": 12776
+  }
+}

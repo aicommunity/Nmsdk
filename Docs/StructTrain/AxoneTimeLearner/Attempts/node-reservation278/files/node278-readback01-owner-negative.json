@@ -1,0 +1,32 @@
+{
+  "kind": "axone_node278_readback_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-6336525e-18df-4dec-adee-110bd602ec02",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410564574104986",
+      "exit_filetime": "134410564582577704",
+      "kernel_time_100ns": "781250",
+      "user_time_100ns": "1250000"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 0.9728227000450715
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\snapshot-node278.py\", line 78, in main\n    state['owned_job']=job;save(OUT/'result.json',state);assert natural(job);proof=read(REVIEW/'verification.json');assert proof['finished']and proof['complete'];state.update(complete=True,verification=proof)\n                                                                ~~~~~~~^^^^^\nAssertionError\n"
+}

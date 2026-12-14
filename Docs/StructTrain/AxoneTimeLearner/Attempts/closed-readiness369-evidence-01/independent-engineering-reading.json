@@ -1,0 +1,133 @@
+{
+  "capture": {
+    "boundary_files": 46,
+    "complete": true,
+    "cooperative_handshake_bound": true,
+    "declared_runtime_files_not_observed": [
+      "c:\\projects\\nmsdk-axone-runtimes\\686dbaf1-readiness21-n14-01\\boost_atomic-vc143-mt-x64-1_92.dll",
+      "c:\\projects\\nmsdk-axone-runtimes\\686dbaf1-readiness21-n14-01\\boost_chrono-vc143-mt-x64-1_92.dll",
+      "c:\\projects\\nmsdk-axone-runtimes\\686dbaf1-readiness21-n14-01\\boost_container-vc143-mt-x64-1_92.dll",
+      "c:\\projects\\nmsdk-axone-runtimes\\686dbaf1-readiness21-n14-01\\boost_date_time-vc143-mt-x64-1_92.dll",
+      "c:\\projects\\nmsdk-axone-runtimes\\686dbaf1-readiness21-n14-01\\gmock.dll",
+      "c:\\projects\\nmsdk-axone-runtimes\\686dbaf1-readiness21-n14-01\\gmock_main.dll",
+      "c:\\projects\\nmsdk-axone-runtimes\\686dbaf1-readiness21-n14-01\\gtest_main.dll",
+      "c:\\projects\\nmsdk-axone-runtimes\\686dbaf1-readiness21-n14-01\\libcurl.dll",
+      "c:\\projects\\nmsdk-axone-runtimes\\686dbaf1-readiness21-n14-01\\z.dll"
+    ],
+    "declared_runtime_files_observed": 9,
+    "lifetime_loader_closure_attested": false,
+    "node_file_existence_checked_on_server15": false,
+    "observed_files": 46
+  },
+  "classification_evaluated": false,
+  "engineering_gate_accepted": false,
+  "execution_junit_consistent": true,
+  "full_P8_accepted": false,
+  "independent_reading_complete": true,
+  "junit": {
+    "all_tests_passed": false,
+    "complete": true,
+    "inventory": {
+      "assertion_status": "failed",
+      "expected": 21,
+      "failed_test_ids": [
+        "AxoneArborInterleavedTrainingCheck.ReceiverDrivenFeedbackNeedsNoTeacherRoster"
+      ],
+      "observed": 21,
+      "sha256": "843af7103d5139f67c7c70bc5cc41666525dad83ff406bad1643b228638659cd"
+    },
+    "status": "complete"
+  },
+  "models_executed_by_reader": false,
+  "original_models_executed": null,
+  "original_native_checks_passed": false,
+  "original_negative_outcomes_preserved": true,
+  "original_node_owner": {
+    "complete": false,
+    "finished": true,
+    "full_P8_accepted": false,
+    "kind": "axone_portable_readiness21_owned_node",
+    "models_executed": null,
+    "native21_repeated": false,
+    "native_result_record": {
+      "bytes": 1745,
+      "sha256": "52bc6800b9cc998dc66b6bfa6111648a83a40db0063c7f799b0bcfbbe0467b6c"
+    },
+    "owned_job": {
+      "all_processes_closed": true,
+      "child_resumed": true,
+      "descendants_at_main_exit": [
+        13488
+      ],
+      "descendants_terminated": false,
+      "execution": "process_error",
+      "job_name": "Local\\AxoneWorker-c99f07fa-9cd0-491d-9553-b1d0320eb1d1",
+      "job_pids_after_main_signal": [
+        13488
+      ],
+      "kind": "axone_windows_owned_worker_result",
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "ownership_scope": "bound_windows_worker_job",
+      "process_times": {
+        "creation_filetime": "134411759820249011",
+        "exit_filetime": "134412023218734568",
+        "kernel_time_100ns": "37647343750",
+        "user_time_100ns": "17204531250"
+      },
+      "reason": "main_exited",
+      "returncode": 1,
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "validity": "valid",
+      "wall_seconds": 26339.886220800225
+    }
+  },
+  "original_process": {
+    "all_processes_closed": true,
+    "capture_ready_read": {
+      "first_errors": [],
+      "io_refusals": 0,
+      "maximum_retry_seconds": 2.0,
+      "retries_extend_process_wall_budget": false
+    },
+    "child_resumed": true,
+    "cooperative_capture": "completed",
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "process_error",
+    "job_name": "Local\\TimeLearner-c34ff226-7038-484a-bec4-72a51f1d5eb0",
+    "job_pids_after_main_signal": [],
+    "kind": "timelearner_windows_process_result",
+    "memory_limit_semantics": "job_committed_virtual_memory",
+    "natural_job_closure_grace_seconds": 0.25,
+    "observed_module_files": 46,
+    "process_times": {
+      "creation_filetime": "134411766234287930",
+      "exit_filetime": "134412022928336231",
+      "kernel_time_100ns": "508593750",
+      "user_time_100ns": "253814531250"
+    },
+    "reason": "nonzero_exit",
+    "returncode": 1,
+    "runtime_provenance": "loaded_files_captured",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "thread_limit_enforced": false,
+    "validity": "valid",
+    "wall_budget_scope": "whole_attempt_including_preparation",
+    "wall_seconds": 25685.293426800054
+  },
+  "process_binding": {
+    "actual_pid": 5712,
+    "all_processes_closed": true,
+    "creation_filetime": "134411766234287930",
+    "original_limits_preserved": true
+  },
+  "runtime_binding": {
+    "compiled_contents_equal": true,
+    "deployment_paths_preserved": true,
+    "fingerprint": "bc7b6eaaf8d8b19c15a35d0ed4ff29892649e06e1c9f412639fad0d7fa578c0c",
+    "node_path_existence_checked_on_server15": false
+  }
+}

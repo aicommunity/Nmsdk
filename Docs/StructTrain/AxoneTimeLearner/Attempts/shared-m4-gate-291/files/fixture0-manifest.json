@@ -1,0 +1,64 @@
+{
+  "available_memory_bytes_before": 25606467584,
+  "created_utc": "2026-12-07T01:00:17.694380+00:00",
+  "group_id": "d6778ecc-a921-4859-8afe-44b730cd0747",
+  "kind": "axone_windows_group_manifest",
+  "owner": {
+    "creation_filetime": "134410787970282879",
+    "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "pid": 14376
+  },
+  "pool_id": "203ab533-e493-432d-87d5-c8f4f05992a6",
+  "reserved_memory_bytes": 1879048192,
+  "reserved_output_bytes": 8388608,
+  "schema_version": 1,
+  "scientific_execution_authorized": false,
+  "workers": [
+    {
+      "arguments": [
+        "--source-root",
+        "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\shared-m4-gate291-source-01\\job-fixtures\\11ecf77c7230\\fake-sdk",
+        "--runtime",
+        "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\shared-m4-gate291-source-01\\job-fixtures\\11ecf77c7230\\data\\Runtime\\2d04abb4-shared-m4-slots-v1\\span25_ns_r2_relative",
+        "--cache",
+        "C:\\Projects\\nmsdk-axone-builds\\2d04abb4-axone-shared-release-01\\CMakeCache.txt",
+        "--protocol",
+        "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\shared-m4-gate291-source-01\\job-fixtures\\11ecf77c7230\\external-recipe.json",
+        "--data-root",
+        "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\shared-m4-gate291-source-01\\job-fixtures\\11ecf77c7230\\data",
+        "--output",
+        "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\shared-m4-gate291-source-01\\job-fixtures\\11ecf77c7230\\data\\NativeChecks\\shared-m4-span25-ns-r2-relative-01",
+        "--archive-id",
+        "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+        "--expected-root-commit",
+        "2d04abb47fb0feca0782f0986bd7c254aa43c8aa",
+        "--partition",
+        "all",
+        "--case-id",
+        "SharedM4/AxoneArborSharedM4Check.CapturesEveryM4TrialWithActualNsOrRsAndFreshLiveReadout/span25_ns_r2_relative",
+        "--wall-seconds",
+        "86400",
+        "--memory-bytes",
+        "1073741824",
+        "--native-group-ticket",
+        "../native-0.json"
+      ],
+      "case_id": "span25_ns_r2_relative",
+      "entry": {
+        "bytes": 1967,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\shared-m4-gate291-source-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\shared_m4_group_probe.py",
+        "sha256": "73e85cbb67ce8621c40983405b0aa8aa87b485626a6563d1690f4d47cb6dc27b"
+      },
+      "job_name": "Local\\AxoneWorker-9fef5eb9-77d6-4557-9882-d0ef5f8b44f4",
+      "maximum_processes": 32,
+      "maximum_wall_seconds": 87000,
+      "memory_bytes": 1342177280,
+      "output": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\shared-m4-gate291-source-01\\job-fixtures\\11ecf77c7230\\registry\\groups\\d6778ecc-a921-4859-8afe-44b730cd0747\\w0",
+      "python": {
+        "bytes": 105696,
+        "path": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "sha256": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203"
+      }
+    }
+  ]
+}

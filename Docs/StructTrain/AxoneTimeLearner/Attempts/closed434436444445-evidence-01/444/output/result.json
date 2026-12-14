@@ -1,0 +1,116 @@
+{
+  "actual_decoder_tests_observed": 6,
+  "artifact_admission_complete": true,
+  "artifact_proof": {
+    "bytes": 1440,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\decoder-pure6-297733-e9d93b-n15-01\\artifact-admission.json",
+    "sha256": "b4e081a42a2f4c2650af96ea1c7ea72d74f45b24574846d2169d28c79a4988b8"
+  },
+  "calibration_requested": false,
+  "capacity_ticket": {
+    "bytes": 753,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\decoder-pure6-297733-e9d93b-n15-01.json",
+    "sha256": "4bc2b45fb22a4b527842ddbfdfe968932fa1058cc260e84793b7c94aeeb7437b"
+  },
+  "classification_requested": false,
+  "compiler_executed": false,
+  "complete": true,
+  "execution_node": "AQUA3060",
+  "execution_scope": "pure_evaluation_decoder6",
+  "expected_cases": 6,
+  "finished": true,
+  "first_claim_record": {
+    "bytes": 2793,
+    "sha256": "378ada9af0705840d85b85fa08ffd1c567c11ffbf575f655eb0e298ed0362a99"
+  },
+  "full_P8_accepted": false,
+  "gate": {
+    "assertion_status": "passed",
+    "execution": "completed",
+    "inventory": {
+      "assertion_status": "passed",
+      "expected": 6,
+      "failed_test_ids": [],
+      "observed": 6,
+      "sha256": "5c80bac48031f659c794d7320f6d083d73c571da112191722fea2e1de5404dd1"
+    },
+    "kind": "timelearner_native_test_gate_result",
+    "reason": "complete_declared_test_inventory",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid"
+  },
+  "kind": "axone_server15_native_gate",
+  "models_executed": false,
+  "native_checks_passed": true,
+  "native_launch_consumed": true,
+  "native_process": {
+    "all_processes_closed": true,
+    "capture_ready_read": {
+      "first_errors": [],
+      "io_refusals": 0,
+      "maximum_retry_seconds": 2.0,
+      "retries_extend_process_wall_budget": false
+    },
+    "child_resumed": true,
+    "cooperative_capture": "completed",
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\TimeLearner-597b976b-aa8c-449a-9b5c-4f15feb007e5",
+    "job_pids_after_main_signal": [],
+    "kind": "timelearner_windows_process_result",
+    "memory_limit_semantics": "job_committed_virtual_memory",
+    "natural_job_closure_grace_seconds": 0.25,
+    "observed_module_files": 44,
+    "process_times": {
+      "creation_filetime": "134413054904206489",
+      "exit_filetime": "134413054929772200",
+      "kernel_time_100ns": "1093750",
+      "user_time_100ns": "2187500"
+    },
+    "reason": "exit_zero",
+    "returncode": 0,
+    "runtime_provenance": "loaded_files_captured",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "thread_limit_enforced": false,
+    "validity": "valid",
+    "wall_budget_scope": "whole_attempt_including_preparation",
+    "wall_seconds": 7.512613900005817
+  },
+  "producer_root": "7b65ae34d195ab622df74f27f4bd22537a725068",
+  "quantity_settled": false,
+  "resource_report": {
+    "atomic_byte_ceiling_enforced": false,
+    "calls": 42,
+    "filesystem_samples": 3,
+    "first_stop": null,
+    "kind": "axone_main_output_guard_report",
+    "latest": {
+      "files": 25,
+      "free_bytes": 1673797337088,
+      "log_bytes": 1751,
+      "total_bytes": 86019
+    },
+    "limits": {
+      "guard_poll_seconds": 1.0,
+      "maximum_log_bytes": 16777216,
+      "maximum_memory_bytes": 2147483648,
+      "maximum_primary_bytes": 67108864,
+      "maximum_wall_seconds": 300,
+      "minimum_free_bytes": 68719476736
+    },
+    "maximum_observed_bytes": 86019,
+    "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+    "pid": 8924,
+    "process_termination_performed_by_this_guard": false,
+    "schema_version": 1,
+    "stop_requested": false
+  },
+  "runtime_fingerprint": "98fee166ef388b70a4cfe25e0b3bbced2eae09e8f0820df2c343e517592d99dc",
+  "scientific_verdict": null,
+  "selected_test_id": null,
+  "source_runtime_unchanged": true,
+  "training_requested": false
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "188b7f182964cf2d9d361a4e9fa128b278793b68",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-parent497/qualify-parent-helpers497.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_scientific_artifact_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_streaming_calibration_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/test_p8_scientific_parent_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/framed_artifacts.py",
+        "Scripts/StructTrain/AxoneTimeLearner/joint_calibration_observation.py",
+        "Scripts/StructTrain/AxoneTimeLearner/joint_calibration_series.py",
+        "Scripts/StructTrain/AxoneTimeLearner/durable_arbor_store_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/native_threshold_proposal_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/test_joint_calibration_observation.py",
+        "Scripts/StructTrain/TimeLearner/model_identity.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+      ],
+      "verified_selected_objects": 20,
+      "blobs": 12,
+      "trees": 6,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "fc2ebd0130770b72ae91cd74984c6af452d6db1e",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-parent497-helper-qualification-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

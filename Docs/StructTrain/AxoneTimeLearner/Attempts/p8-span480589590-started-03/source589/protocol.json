@@ -1,0 +1,53 @@
+{
+  "kind": "axone_P8_peer589_first_span480_MINIPC_TrainCal",
+  "schema_version": 1,
+  "node": "MINIPC",
+  "case_id": "p8s_span480_r01_same_o7_uniform_managed_seq",
+  "attempt_id": "p8-traincal583-n14-span480-r01-seq-01",
+  "actual_configuration": {
+    "bytes": 39709,
+    "sha256": "bd7b55930cf8c34e04a230eb91b4d5888366e129fd89506368127b2d441b032c"
+  },
+  "configuration_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-TrainCal-inputs-v1/p8s_span480_r01_same_o7_uniform_managed_seq-583-n14.json",
+  "physical_execution_sha256": "35b23993c419c29e47f530d3e93ea88738e355c9b0c9d2f556d89246d933ecb0",
+  "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "native_ID": "AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration",
+  "placement_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/platform-placement-v1/p8s_span480_r01_same_o7_uniform_managed_seq-588-n8.json",
+  "actual_placement": {
+    "bytes": 4527,
+    "sha256": "13ec8f6d72e910f3ec509e0ace3dfa09aa30bf0394d707acf04260b3126d82d9"
+  },
+  "first_claim_schema_version": 2,
+  "current_owner_kernel_binding_required": true,
+  "minimum_run_available_memory_bytes": 2147483648,
+  "memory_guard_controls_required": 3,
+  "qualified581_runtime_required": true,
+  "compiled_fixture_context_required": true,
+  "source588_root": "ac899146114de20018de8136f48ba4686599c7ed",
+  "native_limits": {
+    "memory_bytes": 6442450944,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 108000
+  },
+  "primary_limits": {
+    "maximum_primary_bytes": 6442450944,
+    "maximum_log_bytes": 67108864,
+    "minimum_free_bytes": 68719476736,
+    "guard_poll_seconds": 1
+  },
+  "minimum_available_memory_bytes": 12884901888,
+  "maximum_host_wait_seconds": 7200,
+  "Native_allowed": true,
+  "only_declared_first_TrainCal_allowed": true,
+  "compiler_allowed": false,
+  "independent_Test_allowed": false,
+  "Train25_reexecution_allowed": false,
+  "automatic_native_retry_allowed": false,
+  "P7_results_required": false,
+  "full_P8_accepted": false,
+  "limits": {
+    "memory_bytes": 8589934592,
+    "maximum_processes": 32,
+    "maximum_wall_seconds": 118800
+  }
+}

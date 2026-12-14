@@ -1,0 +1,23 @@
+{
+  "kind": "axone_robustness_execution_source_preparation",
+  "schema_version": 1,
+  "root_commit": "a671f5325f399978b796f8715d24300f2e1ac1b4",
+  "branch": "work/axone_timelearner/98-robustness-execution",
+  "analysis_complete": false,
+  "models_executed": false,
+  "native_build_started": false,
+  "parent_models_bound": false,
+  "event_tests_use_fixtures_only": true,
+  "producer_sha256": "7d83da29ad4d77ea944a048771be7b52a0efd2595e633f15808e755989e92d30",
+  "checks": [
+    {
+      "id": "all_five_existing_corpora_independently_validated",
+      "passed": true
+    },
+    {
+      "id": "all_six_execution_source_files_reproduced_bytewise",
+      "passed": true
+    }
+  ],
+  "failure": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\arbor-source-refresh-transport-01\\Prepare-Server15RobustnessExecutionSource.py\", line 123, in main\n    need(test.returncode == 0 and b'Ran 16 tests' in test.stderr and b'skipped' not in test.stderr,\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         'P7_execution_tests_failed:'+test.stderr.decode(errors='replace')[-5000:])\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\arbor-source-refresh-transport-01\\Prepare-Server15RobustnessExecutionSource.py\", line 27, in need\n    raise RuntimeError(reason)\nRuntimeError: P7_execution_tests_failed:F...............\r\n======================================================================\r\nFAIL: test_all_five_spans_retain_every_presentation (__main__.RobustnessExecutionPlanTests.test_all_five_spans_retain_every_presentation)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Projects\\nmsdk-axone-control\\robustness-execution-source-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\test_robustness_execution_plan.py\", line 61, in test_all_five_spans_retain_every_presentation\r\n    self.assertEqual(plan['group_count'], 469)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: 470 != 469\r\n\r\n----------------------------------------------------------------------\r\nRan 16 tests in 0.701s\r\n\r\nFAILED (failures=1)\r\n\n"
+}

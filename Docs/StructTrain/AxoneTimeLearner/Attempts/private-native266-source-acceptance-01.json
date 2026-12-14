@@ -1,0 +1,58 @@
+{
+  "kind": "axone_private_peer175_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "compilers_executed": false,
+  "new_physical_tests_executed": 0,
+  "root_commit": "98c82956747d240e4b8d9bb464230e33c0eebd4e",
+  "compiled_root_commit": "ce7def2ee29790f77d791f5d43e3da7780ab3fb6",
+  "source_files_verified": 5,
+  "phase": "completed_artifact_admission_and_real175_native_execution_still_required",
+  "checks_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-31c91bc5-808f-4b85-9a92-fc8e166fd687",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410345435809730",
+      "exit_filetime": "134410345719768000",
+      "kernel_time_100ns": "102812500",
+      "user_time_100ns": "84843750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 28.437237599981017
+  },
+  "checks": {
+    "kind": "axone_private_peer175_source_checks",
+    "tests_run": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "complete": true,
+    "models_executed": false,
+    "new_physical_tests_executed": 0,
+    "real_compiled_source_root": "ce7def2ee29790f77d791f5d43e3da7780ab3fb6",
+    "metadata_tools_root": "98c82956747d240e4b8d9bb464230e33c0eebd4e",
+    "physical_cases_declared": 175
+  },
+  "physical_tests_declared": 175,
+  "compiled_SDK_unchanged": true,
+  "source_projection_unchanged": true,
+  "generated_protocol": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\private-peer-native266-source-qualification-01\\published\\Bin\\Configs\\SpikeSamples\\StructTrain\\AxoneTimeLearner\\protocols\\P8-private-peer-foundations-ce7def2e-v2.json",
+    "bytes": 656015,
+    "sha256": "a989c70d2374ca60eb050b0ffc4079783783baa693bf90351c30b62e1412dcd3"
+  }
+}

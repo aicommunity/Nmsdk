@@ -1,0 +1,1898 @@
+{
+  "kind": "axone_p1_runtime_publication_receipt",
+  "schema_version": 1,
+  "publication_root_commit": "512c4a969db6bf949ec78816a1837b0241b009c1",
+  "module_commits": {
+    "Bin": "954f5bad6d8c5bb53f88d52c81d1b38b54543a0c",
+    "Libraries/Nmsdk-PulseLib": "e97098bbb2110162163e4407aaa6f45a433c2467",
+    "Rdk": "daaf283632517911c08d8544b871b82e5a751945"
+  },
+  "generated_files_verified": 470,
+  "declared_source_files_verified": 1017,
+  "conditions": 468,
+  "models_executed_by_verifier": false,
+  "numerical_conduction_experiments_executed": false,
+  "component_selected": false,
+  "file_records": {
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_cad_f2000_n3_m16_isi2ms_d2ms_r0.json": {
+      "bytes": 5727,
+      "sha256": "1da6ab04c7111df6cad4e529705b7105e89137d3d042a51f37aac6a72e6580fa"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_cad_f2000_n3_m16_isi2ms_d2ms_r1.json": {
+      "bytes": 5727,
+      "sha256": "3366cb56dad9a5ed1fc7a6646ff8c83a331e3363c91411fcf9480dde8d608566"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_cad_f2000_n3_m16_isi2ms_d2ms_r2.json": {
+      "bytes": 5727,
+      "sha256": "aa8fe890911e9c26b24e51680ea56831fb067278c3f01d6c3c33fee7e1a6cbf9"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_cad_f2000_n3_m2_isi2ms_d2ms_r0.json": {
+      "bytes": 5457,
+      "sha256": "08f98690177786a6c1975e30e70bace5d0e013974f49ec4e9da7b23f35c5278e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_cad_f2000_n3_m2_isi2ms_d2ms_r1.json": {
+      "bytes": 5457,
+      "sha256": "edad33c6bbd6ab3e2afdd94c72c03d33c084cef172c158f0cb22e63679d12a74"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_cad_f2000_n3_m2_isi2ms_d2ms_r2.json": {
+      "bytes": 5457,
+      "sha256": "a6c81d040105223f6899b1b20e500f858ce03ae69b68792177dd2e5bb9ec9c0d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_cad_f2000_n3_m4_isi2ms_d2ms_r0.json": {
+      "bytes": 5495,
+      "sha256": "bcdb9e4b3fa139f8f5cf2b397127513ca39d5d7f9715bb90f2e17fc0c1abf3ff"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_cad_f2000_n3_m4_isi2ms_d2ms_r1.json": {
+      "bytes": 5495,
+      "sha256": "0fbddf85d63c93063060473cfdc480e8baa5d98bfa2d07a4411c52506b65118d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_cad_f2000_n3_m4_isi2ms_d2ms_r2.json": {
+      "bytes": 5495,
+      "sha256": "cb39b4616bb57ff23f334fcfb720d2f671d1b96aeeac5b7c0bc8c8928a7a2f97"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_cad_f2000_n3_m8_isi2ms_d2ms_r0.json": {
+      "bytes": 5571,
+      "sha256": "0b39c90ca9d5c50379f1e7ddbebf107fe6649344e243a65bf9f045da982398c8"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_cad_f2000_n3_m8_isi2ms_d2ms_r1.json": {
+      "bytes": 5571,
+      "sha256": "fca8b48b03ee24bcf50ae9f028a3b47431f8268670fa0ec804b9c873e798c593"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_cad_f2000_n3_m8_isi2ms_d2ms_r2.json": {
+      "bytes": 5571,
+      "sha256": "9e055864dae1220711b390abd018470ce3e8cb7499311a83b14facecc964b10a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_chain_f2000_n3_m16_isi2ms_d0ms_r0.json": {
+      "bytes": 5723,
+      "sha256": "a000a4ce39565d3c31ad8b3863ac1526d2a3876423358947caecabe28ca72a54"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_chain_f2000_n3_m16_isi2ms_d0ms_r1.json": {
+      "bytes": 5723,
+      "sha256": "f4b856b3ee7a73a0c340998ce48d7d390ff84a92bd2230a14fcd105648eaad33"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_chain_f2000_n3_m16_isi2ms_d0ms_r2.json": {
+      "bytes": 5723,
+      "sha256": "77ec294ea459121c4fc1c78e95d2b7cb95cfb68c9f26b02ef8d06c406212b3d3"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_chain_f2000_n3_m2_isi2ms_d0ms_r0.json": {
+      "bytes": 5453,
+      "sha256": "4fdb3e40703661d3edc5eb8312d540cefcb7a8ee72d95e92d7228a3aa0b50e7a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_chain_f2000_n3_m2_isi2ms_d0ms_r1.json": {
+      "bytes": 5453,
+      "sha256": "89dc84baaca60998124c5f6abfe8310b53e84ec54d5afc24a37c63cb7ac580b5"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_chain_f2000_n3_m2_isi2ms_d0ms_r2.json": {
+      "bytes": 5453,
+      "sha256": "f65f8da884fd488cedc7d89bb8fe06236a5befe97bf78b9ccb32c66afd3758ad"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_chain_f2000_n3_m4_isi2ms_d0ms_r0.json": {
+      "bytes": 5491,
+      "sha256": "503be2e4e550060b15246fbd80d57d82bba68f30ba5ef2f5d030b701cd1eac40"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_chain_f2000_n3_m4_isi2ms_d0ms_r1.json": {
+      "bytes": 5491,
+      "sha256": "b869ceced59c1812e04d82c1ae27e85b21f3fe719cacf7b740eb4f4a5292d3bb"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_chain_f2000_n3_m4_isi2ms_d0ms_r2.json": {
+      "bytes": 5491,
+      "sha256": "f9c4027142ce32e1b01053530539d8da05e1d93234110f73215a3ff789093cba"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_chain_f2000_n3_m8_isi2ms_d0ms_r0.json": {
+      "bytes": 5567,
+      "sha256": "935ad7710a89f6f9ec081a288bca9cefdea982117a2bac369445e8b06b72548c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_chain_f2000_n3_m8_isi2ms_d0ms_r1.json": {
+      "bytes": 5567,
+      "sha256": "ab983df586153ec547e878818c24573801f3f2a61d2bc3f5ef9e997266596026"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/coarse_dense_chain_f2000_n3_m8_isi2ms_d0ms_r2.json": {
+      "bytes": 5567,
+      "sha256": "fcb1242c552c5aadd3dcf22ac369d59bcc684b76ba5b78fa580d190e50b99040"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_cad_f20000_n3_continuous_m4_isi2ms_d2ms_r0.json": {
+      "bytes": 5737,
+      "sha256": "2e0520749e5bb71978b02b1bf747ef65a471a5887a544f0de5803b45e3c8e45e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_cad_f20000_n3_continuous_m4_isi2ms_d2ms_r1.json": {
+      "bytes": 5737,
+      "sha256": "dd005ff78ee0f5b08c053b8c9c0f279906fbf9eef7462f3d55203f4f430efa67"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_cad_f20000_n3_continuous_m4_isi2ms_d2ms_r2.json": {
+      "bytes": 5737,
+      "sha256": "4b35b49eea0ca7959a56919a37cda6c345b8bfa507014e32c2a34b3a161b5e97"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_cad_f20000_n3_continuous_span480_d2ms_r0.json": {
+      "bytes": 5997,
+      "sha256": "67223457712adf8baa10175d77274d2321c6a8cb63b7c0672fb16e16fd97fb45"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_cad_f20000_n3_continuous_span480_d2ms_r1.json": {
+      "bytes": 5997,
+      "sha256": "4fe8476d417d36966b7aa9ea060f57ced4d6ad1092ee468f557553c104e7dd89"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_cad_f20000_n3_continuous_span480_d2ms_r2.json": {
+      "bytes": 5997,
+      "sha256": "b2290a764fd2298d731513f98fed7b8ad56a12690f8ac2f8cf0f5418b6628a92"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_cad_f2000_n3_continuous_m4_isi2ms_d2ms_r0.json": {
+      "bytes": 5721,
+      "sha256": "ff79c16b307d51dfda87f1fe07690ad6d5a166c949525bc3933667feba0f5797"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_cad_f2000_n3_continuous_m4_isi2ms_d2ms_r1.json": {
+      "bytes": 5721,
+      "sha256": "41bc9d0534508458f1cd36d06ea4eaf7b8135408373978b93befff7ccd6f35c6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_cad_f2000_n3_continuous_m4_isi2ms_d2ms_r2.json": {
+      "bytes": 5721,
+      "sha256": "dadf446dd3968e3ee2e71d967284abeecd6e3798489eae2b20e72103d95853fc"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_cad_f2000_n3_continuous_span480_d2ms_r0.json": {
+      "bytes": 5981,
+      "sha256": "66d77ea9e8d276503619998cbaf7a331643156fb2242c0d9504e3cf974fc285e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_cad_f2000_n3_continuous_span480_d2ms_r1.json": {
+      "bytes": 5981,
+      "sha256": "2319e5c1bc724fb0788c104402febc6f87139137a45bcc721ea34f4a7913c9e3"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_cad_f2000_n3_continuous_span480_d2ms_r2.json": {
+      "bytes": 5981,
+      "sha256": "2054aca60431a605ca2e2bc22eff16c4af8f6a4fe460db324a69d92be218e8fd"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_cad_f40000_n3_continuous_m4_isi2ms_d2ms_r0.json": {
+      "bytes": 5737,
+      "sha256": "1dd427a29a946bfc56db9c6079d3e505fc3193978217d2678c80b6be8d5c5b77"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_cad_f40000_n3_continuous_m4_isi2ms_d2ms_r1.json": {
+      "bytes": 5737,
+      "sha256": "2452987c00ee8015eabd5f5f4313c5c4a9ee3ea212bede6cb37643dc1d283a06"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_cad_f40000_n3_continuous_m4_isi2ms_d2ms_r2.json": {
+      "bytes": 5737,
+      "sha256": "8c6dd850d9a8bcd014adedc2d1f6063eaeca323080c9e72a35b4935a955747d1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_cad_f40000_n3_continuous_span480_d2ms_r0.json": {
+      "bytes": 5999,
+      "sha256": "1afd8cd972b013a85878a85702c2357911d277930ca16b5f063bc7bdf413e0df"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_cad_f40000_n3_continuous_span480_d2ms_r1.json": {
+      "bytes": 5999,
+      "sha256": "02dd6e4cca7d4df7941e253fc2c03c0ab266ac70120dc79ef208ab38bf3ceca2"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_cad_f40000_n3_continuous_span480_d2ms_r2.json": {
+      "bytes": 5999,
+      "sha256": "84077693ad11fcc124883358e8b3026f3f1f7b39fdb1bb3aa7e2abf49cd21ecb"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_chain_f20000_n3_continuous_m4_isi2ms_d0ms_r0.json": {
+      "bytes": 5733,
+      "sha256": "ef25b9d5c490dd5236b85bc6000fbf81f3c4c2a75a67aa3a431cdebafda71788"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_chain_f20000_n3_continuous_m4_isi2ms_d0ms_r1.json": {
+      "bytes": 5733,
+      "sha256": "c3bf86594fa2cf2cdee924de9c82356300d815bab367e20f814de23443310e1b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_chain_f20000_n3_continuous_m4_isi2ms_d0ms_r2.json": {
+      "bytes": 5733,
+      "sha256": "609c44eb612906545e11883462f16ba2333c159f8e291071207784b7555bb7f7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_chain_f20000_n3_continuous_span480_d0ms_r0.json": {
+      "bytes": 5993,
+      "sha256": "ac23c8ef959864d6373b6982c8728a213d814cf096b0b0c3f84e4da435eb4be2"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_chain_f20000_n3_continuous_span480_d0ms_r1.json": {
+      "bytes": 5993,
+      "sha256": "7ff74d28d812da01a9b98b16b45b367d17a05ca2d1554274c6d8a7ff7a02c751"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_chain_f20000_n3_continuous_span480_d0ms_r2.json": {
+      "bytes": 5993,
+      "sha256": "f599c2c38244fc37d68483980bc161d56d69fac0eb0525d56e1a39429bbe157a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_chain_f2000_n3_continuous_m4_isi2ms_d0ms_r0.json": {
+      "bytes": 5717,
+      "sha256": "01e779be5862b9cf31fd51f8d12e96c39a50d55245d48dce56c6825726d3da76"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_chain_f2000_n3_continuous_m4_isi2ms_d0ms_r1.json": {
+      "bytes": 5717,
+      "sha256": "23faa30689edaf018cafcda7656fb95e62caa63761c740a995b7c6ec1fde0558"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_chain_f2000_n3_continuous_m4_isi2ms_d0ms_r2.json": {
+      "bytes": 5717,
+      "sha256": "b96fe43e5e3ebcdb5675f83525857d17da12e0be28290728d74cb4032e6690f1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_chain_f2000_n3_continuous_span480_d0ms_r0.json": {
+      "bytes": 5977,
+      "sha256": "f70e450e78e991f76692740c19cdc13f618fee3d2d12b77247b67d8ed366e152"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_chain_f2000_n3_continuous_span480_d0ms_r1.json": {
+      "bytes": 5977,
+      "sha256": "403dff222aaa3943bc708c87dbc59f87343dc25bcf238bd33db01733db27e2ca"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_chain_f2000_n3_continuous_span480_d0ms_r2.json": {
+      "bytes": 5977,
+      "sha256": "a0805f6481a77d9a200f0f46fc4a44e84ad79d74250105262d60270737dbc66f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_chain_f40000_n3_continuous_m4_isi2ms_d0ms_r0.json": {
+      "bytes": 5733,
+      "sha256": "740f53df4b8ef5f35ab211faa05c102e7f3cf73a091e0a00b11b9fe75b4ecf0d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_chain_f40000_n3_continuous_m4_isi2ms_d0ms_r1.json": {
+      "bytes": 5733,
+      "sha256": "06092815e6d9f1d73fec28e7d1e2004f5199dcf34680a6d3f70bc7ffe4931907"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_chain_f40000_n3_continuous_m4_isi2ms_d0ms_r2.json": {
+      "bytes": 5733,
+      "sha256": "86e454bd6b6c565a87ee5e5d3c855cc88866eed72a65e9d430010ab33d557d06"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_chain_f40000_n3_continuous_span480_d0ms_r0.json": {
+      "bytes": 5995,
+      "sha256": "38801c02541525a0bf7edc1e09f03ed19f3c0febd00cd3e105acc1df51c95c0a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_chain_f40000_n3_continuous_span480_d0ms_r1.json": {
+      "bytes": 5995,
+      "sha256": "98d50821e5454c9bae0e06fddaf7ee832ade02f7a65790d3c2f2f57050e1bc74"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/continuous_history_chain_f40000_n3_continuous_span480_d0ms_r2.json": {
+      "bytes": 5995,
+      "sha256": "c235565d188a0ce73892bffe6ff850cce0217e0bb8039c405c739ba500859f6a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d100ms_r0.json": {
+      "bytes": 5770,
+      "sha256": "86190de2214f66539657bd7f5325e5df58fbaff1169877154213fddad3a06f08"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d100ms_r1.json": {
+      "bytes": 5770,
+      "sha256": "94f27f220a95b78c32e686372eb309193baf1ac1b0530cda7defbcc896d8be79"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d100ms_r2.json": {
+      "bytes": 5770,
+      "sha256": "fe37436c932374f961b86fac0d21b783e56fcfa5cfa98922c2980462bef02024"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d10ms_r0.json": {
+      "bytes": 5768,
+      "sha256": "ec6a49beb9bfddedd8c342edc722ff98c2d9cdce23ce961cd1116ec47c1539bc"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d10ms_r1.json": {
+      "bytes": 5768,
+      "sha256": "19410183e17b8991a1d055ed1a09c313ef0dc9aaf222705dcb46e584d114865d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d10ms_r2.json": {
+      "bytes": 5768,
+      "sha256": "0ea064e93f901de968e603ca93f77db5e0c148ddfee202607c1d799a1f2ad020"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d1ms_r0.json": {
+      "bytes": 5766,
+      "sha256": "0358d2d71a5f6c327032170bbab6eaaae08c4a29d16515d2cf553b6a5fcf7847"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d1ms_r1.json": {
+      "bytes": 5766,
+      "sha256": "b67fd15eccb847eb0fed97bf306f7d405667ba605a82ed69b75869ddd4eea90a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d1ms_r2.json": {
+      "bytes": 5766,
+      "sha256": "932756bc7dfbef14fb493f5634325512eb4a81c9b4ed8b02a434bddf95cedfe1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d20ms_r0.json": {
+      "bytes": 5768,
+      "sha256": "076f06ecc468d1f57ffb532fe555a82e8652ccb7f15c5886e83c3c86c994fc99"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d20ms_r1.json": {
+      "bytes": 5768,
+      "sha256": "78f8702fcede79770efe5f04795e85b5068ba30a2816933f40f37e6490e2b41b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d20ms_r2.json": {
+      "bytes": 5768,
+      "sha256": "329318faace4ae057b401f69d054a777973cbb165cd771e6548cec06e002e05c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d250ms_r0.json": {
+      "bytes": 5771,
+      "sha256": "32c36922fb9b5cb3aa3533f528e1384619bfd58ac95e75d53e9d4e5ee1e8c1f6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d250ms_r1.json": {
+      "bytes": 5771,
+      "sha256": "11c555c1694096f35f2bed8826cd3857da80819d0bab734f51a7b5bf46d335b1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d250ms_r2.json": {
+      "bytes": 5771,
+      "sha256": "7db10de6d4d9e478af1c2610fbdc62a9c3407a8c40988061ccf2b8031640989d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d2ms_r0.json": {
+      "bytes": 5766,
+      "sha256": "6aa49100092429d73749e459df8c2ca4019c33ebcb2fa94588d765d86894d8b0"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d2ms_r1.json": {
+      "bytes": 5766,
+      "sha256": "2106674a4bf3c5502113bddc24d1816e73432d6a46ebd20219e144e3f75d4aff"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d2ms_r2.json": {
+      "bytes": 5766,
+      "sha256": "ab8924bf8bbdb82570544496233cee31ca783e0e33bbe3f92c53693ff627b802"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d500ms_r0.json": {
+      "bytes": 5770,
+      "sha256": "f04a5fcaec8a6f2b3e256b1fd5126114e5adafd6da2f180d2438d5d4f9014985"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d500ms_r1.json": {
+      "bytes": 5770,
+      "sha256": "f89060543e2651a2d8f55f6376b1af1cb065da68f5e1c328230040679930b96a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d500ms_r2.json": {
+      "bytes": 5770,
+      "sha256": "4802ff2b236766cdfe44892c6569463efe579542e26a77bea51677257ad8d3d6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d50ms_r0.json": {
+      "bytes": 5768,
+      "sha256": "befa6d08ab972d905738b0eeca57dbb82388aee63b3dd44f2f819f7603a225b6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d50ms_r1.json": {
+      "bytes": 5768,
+      "sha256": "3f70de6c268dc2bf59735b3a8041ce567a2d6d1a9eff67bb1a44872add568f0c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span25_d50ms_r2.json": {
+      "bytes": 5768,
+      "sha256": "c50fff65ce4ebce53d4f8774ef655a81431767dbb0d5c4f44bf8d26db178b23c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d100ms_r0.json": {
+      "bytes": 5760,
+      "sha256": "ab7a8b672eda1d2f658e6d1000569e4be1762db091d62f771ee8aaa12b0f5387"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d100ms_r1.json": {
+      "bytes": 5760,
+      "sha256": "41e7de34f6277cf60f317c22c9fdfba0d77c4ad5bbf2de617a0515b932a9d07a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d100ms_r2.json": {
+      "bytes": 5760,
+      "sha256": "834b21393691000f29440550271a3c462a0c39eca1120bbe623405601f274fe9"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d10ms_r0.json": {
+      "bytes": 5758,
+      "sha256": "2d6edf256794b1671d365eb8fa509a99b1a35aecbb32d6582cf651d9cdccc24e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d10ms_r1.json": {
+      "bytes": 5758,
+      "sha256": "7c3bee99e0d37eacd971b64b685972d36e52fbd2cc9aed23a5b17b4da7827a19"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d10ms_r2.json": {
+      "bytes": 5758,
+      "sha256": "50678bcd7f733467fa46c133ce5ba49ae23c99e1bcb4d062eba9a52bdbdb25b9"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d1ms_r0.json": {
+      "bytes": 5756,
+      "sha256": "ea4a477b4599c67e29a483885388b0ab7947d649045909f44e5148d6df03deb9"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d1ms_r1.json": {
+      "bytes": 5756,
+      "sha256": "5bb088a197824d30f4ec0a526a94d712886446da20ec1f305269147e04b8db4d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d1ms_r2.json": {
+      "bytes": 5756,
+      "sha256": "00aaabdb4e8e85a92d6f8556974a9acee8f5c2cccbe239c4b3f00bb9d5114b85"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d20ms_r0.json": {
+      "bytes": 5758,
+      "sha256": "cd46aafe96ea5ec952caaff85f9a43af8c26a07411e927805c27cfd939fb1298"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d20ms_r1.json": {
+      "bytes": 5758,
+      "sha256": "f1d8a7153bbab70ecb5d8730802b68ac43cba0d769cca7404daf02c6c6b25f23"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d20ms_r2.json": {
+      "bytes": 5758,
+      "sha256": "0c993a85ef72a5a2530364eb03b5a391d3113961ab8143a15943c11613d4546a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d250ms_r0.json": {
+      "bytes": 5761,
+      "sha256": "40b1c9f8f7eff0f938742149c7b338e0020cd65fc3b4a6ca2a3892ed6fc106d9"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d250ms_r1.json": {
+      "bytes": 5761,
+      "sha256": "2b9c18f4c8b2627b8c534faeeacfce3b536f87dc2c3539debd2ea7abdf86bed9"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d250ms_r2.json": {
+      "bytes": 5761,
+      "sha256": "8a78aea2522d52fbd6badc5a5ffc0833b857c4be63c0b44fa1e739e3a618992b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d2ms_r0.json": {
+      "bytes": 5756,
+      "sha256": "d6bb9ced5807e5dea8e52a81874047367551b6d69b5437f6c0a803d3b318d536"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d2ms_r1.json": {
+      "bytes": 5756,
+      "sha256": "7fdea1190c18786afe5afdba0715420c8702a9911340b4037d5ef40a40c73a6b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d2ms_r2.json": {
+      "bytes": 5756,
+      "sha256": "824f12b4061927c104da7592635a96ceb8895fda67334afd1df9f1c40cde7721"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d500ms_r0.json": {
+      "bytes": 5760,
+      "sha256": "4f898219dc01921d5abe684fb8210413609f1f4d0f19eec1f9c41f544ae0b38c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d500ms_r1.json": {
+      "bytes": 5760,
+      "sha256": "e824757abbedf437c9ca12ef32ae01aeee9636cd392c9937bda5b453d9ffb804"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d500ms_r2.json": {
+      "bytes": 5760,
+      "sha256": "e13ebb225b54ff9d462139dfb959b1090a3e362fed671868a3d51ca1f9f89623"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d50ms_r0.json": {
+      "bytes": 5758,
+      "sha256": "d3ae46608b05f118cbf7458b70edd69447ffc2f72a281167e225b737ea02a867"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d50ms_r1.json": {
+      "bytes": 5758,
+      "sha256": "4d8b187c6174068efda12f841e2b9cc6f5b710b06f79115ab58e6db7d544539f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f20000_n2_span480_d50ms_r2.json": {
+      "bytes": 5758,
+      "sha256": "4c8ddc0400b4f603f96142184c8d7de34d62d996d40f87e83a898eaae6fad9bf"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d100ms_r0.json": {
+      "bytes": 5763,
+      "sha256": "2bbfc137ee13665c0e3c13c2ada4c8ce19ae53e163ab97e5fbfc522c2818f55d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d100ms_r1.json": {
+      "bytes": 5763,
+      "sha256": "1b9d4fc55588af35428e17ef63cea0aa6fc66a15ae1a0dfc36dc18ef5c3178f0"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d100ms_r2.json": {
+      "bytes": 5763,
+      "sha256": "17ef81266bd1b22a63a5412f92f84c53f7c762f43e4f994fa7dbc687d42c1525"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d10ms_r0.json": {
+      "bytes": 5761,
+      "sha256": "b726f12f679ad21e4bf54f7b9947e47bdc3e5fce5635c44d12607ed1562997c9"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d10ms_r1.json": {
+      "bytes": 5761,
+      "sha256": "53ccb72e1e9706b61a4575a9d0d5d973113f92e31fcbd09d72614628a06b6a93"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d10ms_r2.json": {
+      "bytes": 5761,
+      "sha256": "69167b793b9afc0f0468cabccd09e0a34711dd80b265a356d9bfbfe940cb296c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d1ms_r0.json": {
+      "bytes": 5759,
+      "sha256": "01eacd9824a77db37d06d951cb822bf99ef8cf34370dd282b30732c5c0069eb6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d1ms_r1.json": {
+      "bytes": 5759,
+      "sha256": "43ce232a4e2556b95081f6bc273f4be83b09164e8d5675027312c0d9fb46177e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d1ms_r2.json": {
+      "bytes": 5759,
+      "sha256": "49c3bbe860e6c84f1d32a717b24579dd208222bd840f8936cd087c1253b1481f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d20ms_r0.json": {
+      "bytes": 5761,
+      "sha256": "8751d5e9467bf57b9920f19eb7a544eb9e458e349e4715a7257ce5de55a2d001"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d20ms_r1.json": {
+      "bytes": 5761,
+      "sha256": "a4c76c80a2f54edeb7c2bc940ade91cffabd652615921d492d2c70040586bf43"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d20ms_r2.json": {
+      "bytes": 5761,
+      "sha256": "14789679c596f563ceeb247dfb292ec786ce7d4a21e510b94656584c7e90d99f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d250ms_r0.json": {
+      "bytes": 5764,
+      "sha256": "1e9e2783acf4230a524751194b5fd1bb58279efd8a010b78e67e714be52124dd"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d250ms_r1.json": {
+      "bytes": 5764,
+      "sha256": "717db0068bec1de4a450ca5c040359a92d338bd7439be6358115841acc1a09eb"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d250ms_r2.json": {
+      "bytes": 5764,
+      "sha256": "0f0e7b7c88ae6b394bab174f03f707d2b49d0d303904330497c02b731f1825c3"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d2ms_r0.json": {
+      "bytes": 5759,
+      "sha256": "3f27ee0987ba7db2655aa93321ae0bd26464885b035047a9331ae3039169cb16"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d2ms_r1.json": {
+      "bytes": 5759,
+      "sha256": "33587d984b64b4ffe8ce9f08818709f364b26aca1c0aa0cb67bd325cab588857"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d2ms_r2.json": {
+      "bytes": 5759,
+      "sha256": "9ca8d6cea434a1399acfbcf6d6dc502969c70c3faafde6068aa03d56cf55a97b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d500ms_r0.json": {
+      "bytes": 5763,
+      "sha256": "fa11b2859d53154b604a5bd99de41617546110b9b763ddc4370e5fd9db0ab183"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d500ms_r1.json": {
+      "bytes": 5763,
+      "sha256": "cf710a581225f9f831b4f17e85ebafe33d0df7b99364f970a33b354d93391e55"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d500ms_r2.json": {
+      "bytes": 5763,
+      "sha256": "b28274484602363bdfc30559351055a38a147225f865275837e1c843203d7bb5"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d50ms_r0.json": {
+      "bytes": 5761,
+      "sha256": "12c68750bc6d7f114745e68cde8f0cb827421b144a0da9c745a0f18c20e6f9ac"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d50ms_r1.json": {
+      "bytes": 5761,
+      "sha256": "d359185ecd613c1045b53bba64cf716c6badc81bd46d719e3b22b398e8fcf028"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span25_d50ms_r2.json": {
+      "bytes": 5761,
+      "sha256": "5f470608ba0180cba11c8a68a1f99bfec7a605f6f98950be4fe91dedf65d9751"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d100ms_r0.json": {
+      "bytes": 5752,
+      "sha256": "21ab1dd0ff5c3369d6477a163f1a0bcf8ebe091ddd870af4ab7871f2d9985fce"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d100ms_r1.json": {
+      "bytes": 5752,
+      "sha256": "f302ef0f4d5d7294ca91a9b767e6bdc4f67cccd70abf8184fb0abc5933e35d73"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d100ms_r2.json": {
+      "bytes": 5752,
+      "sha256": "d752277a2a7c0c62953b759ca462ace90562ac451bc937b1a329ee1f27b91257"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d10ms_r0.json": {
+      "bytes": 5750,
+      "sha256": "6f8097840f8bd45ec86e6e3ae61634b58509dbb78fece3eabc71a9cdd62aeb93"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d10ms_r1.json": {
+      "bytes": 5750,
+      "sha256": "d7cdf710d0ebcb2c779021be0cd0f4f5a3fe13e685c4994ad32c08e2405e5d44"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d10ms_r2.json": {
+      "bytes": 5750,
+      "sha256": "e9db07c5eabf5f8fddf77b99f14edd98dab09928a5666cdd1efbc193497c8230"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d1ms_r0.json": {
+      "bytes": 5748,
+      "sha256": "f44eb3201b4fd5a5319d2ef8a3e79d5b31d5fc106fca251f54e1394ef05585c1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d1ms_r1.json": {
+      "bytes": 5748,
+      "sha256": "fd1f98265bc18fb805502c18008f5259f1581f2b2c22d185434db668c812866e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d1ms_r2.json": {
+      "bytes": 5748,
+      "sha256": "95a68c8adbef6e7e6466ca5027a43f3ac469e774946c5fa819ff069705e3d41d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d20ms_r0.json": {
+      "bytes": 5750,
+      "sha256": "2301027d56cec241bc0d43aeb0e3e91826cf110c8db58e81d36e6d119dcfd1a1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d20ms_r1.json": {
+      "bytes": 5750,
+      "sha256": "b7424cf1550f2c19ed4136d7b656883845c0350b577f16f7117526b17c303e03"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d20ms_r2.json": {
+      "bytes": 5750,
+      "sha256": "edd9729969e9d0c5109295c023a1e1bdfd9e8376127a37d5b1194c665139f17c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d250ms_r0.json": {
+      "bytes": 5753,
+      "sha256": "972403c7c681f351708d2ea28188291acae27b02366930089411474e9391dcb4"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d250ms_r1.json": {
+      "bytes": 5753,
+      "sha256": "bfe79334c49976498b4873ac639d772b3e1c4816bc22e3cb38f85860cba12cdd"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d250ms_r2.json": {
+      "bytes": 5753,
+      "sha256": "654f42232c620fffacb7e343bc99fc3d713886ce20085d9f621cf231650ed2a0"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d2ms_r0.json": {
+      "bytes": 5748,
+      "sha256": "5f0b382f23e2eaddca7bdf3399fdd438e8b17915484e1935b3031baf954d812d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d2ms_r1.json": {
+      "bytes": 5748,
+      "sha256": "a27b3a1e8d6d24103b00b6e04f4ca9366b70ce996d0a1605b19c57f13fa6df9e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d2ms_r2.json": {
+      "bytes": 5748,
+      "sha256": "b5317117fb59fa0b04293ef0c2235780d97066ee869690e7a4bc7ec0781de24e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d500ms_r0.json": {
+      "bytes": 5752,
+      "sha256": "e5c4425216aa61304a1e4b08927b5774df00ab1188b514d2d818c3cd87a23e9c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d500ms_r1.json": {
+      "bytes": 5752,
+      "sha256": "50d85a243c263e21530e04e9c3466894667daadebcd6abe9c5af72b833c2f196"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d500ms_r2.json": {
+      "bytes": 5752,
+      "sha256": "949864d582f6ddcfd3ff1c8098159a34406321d5d373fc6b641773e5fd912b1d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d50ms_r0.json": {
+      "bytes": 5750,
+      "sha256": "2d81179d73a0e273dec262d7888f00080ce1288227a64e0db1da2e1f058623e4"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d50ms_r1.json": {
+      "bytes": 5750,
+      "sha256": "8ec8d3d022315ff9175ee60768cd7fcf32b2f4ebd5c181c91b3d500804c20bd7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f2000_n2_span480_d50ms_r2.json": {
+      "bytes": 5750,
+      "sha256": "534dce7c454d9ffcd5abf4cc9e6d1d9d11ed487894d4a2fa3d5467c9cb0ceac2"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d100ms_r0.json": {
+      "bytes": 5772,
+      "sha256": "a60fc5609c3dad574d66002286fada18dbc6cd3f6ad71d6b95ec8d2798dcaae9"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d100ms_r1.json": {
+      "bytes": 5772,
+      "sha256": "e884f88fb4b49508baf28d31bebdeccb48a0e1361e6649682343b50c1577ac6c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d100ms_r2.json": {
+      "bytes": 5772,
+      "sha256": "94de1229f7d4f9772257ea21990649092c27269725ef53f0999a5a26277a9ef1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d10ms_r0.json": {
+      "bytes": 5770,
+      "sha256": "f18ffd5c22014e2dc363e0094e1d17888e34ceb771bd2799fb0746b42f712509"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d10ms_r1.json": {
+      "bytes": 5770,
+      "sha256": "f5df45f2cc5a17b9c7820125edecbd06d135d8749a0984355108c7a8e611df2c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d10ms_r2.json": {
+      "bytes": 5770,
+      "sha256": "f0753f497b19d5e619ad759501775c3c58bde2b2bd2867a5cf4fd0abd95b0b97"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d1ms_r0.json": {
+      "bytes": 5768,
+      "sha256": "1b79000ece6ead72a3ff39aa07dbf32bf8adbbdf2877f4043a3b9df402577df7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d1ms_r1.json": {
+      "bytes": 5768,
+      "sha256": "df56ad51262da813f7875a705b025d5cd29e7e74a52852c663f8f4603f761624"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d1ms_r2.json": {
+      "bytes": 5768,
+      "sha256": "3712b0233aa32439a703a616c49c362b5c6feb80a38c468c56270ebecb265b29"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d20ms_r0.json": {
+      "bytes": 5770,
+      "sha256": "0cafacc69ae0a8d38f345f071cf05941fe5618794f3e1bd23f036063aa9b09b8"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d20ms_r1.json": {
+      "bytes": 5770,
+      "sha256": "80bef4c437c1576f804cb1d1a5d85594b4bc42f6ac842a41fedc04036a6a4aad"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d20ms_r2.json": {
+      "bytes": 5770,
+      "sha256": "36ec7e9d554b39560dc957534d3860e0628235d2853c55bda4e94ea6e40975df"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d250ms_r0.json": {
+      "bytes": 5773,
+      "sha256": "4c58ff911fd48161421499b5d6d6073f1826001edd37d418d87c984b6e6e8f10"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d250ms_r1.json": {
+      "bytes": 5773,
+      "sha256": "1b9ef93c8764383202d76d487328d73edab03c276ebc3f60ed6ada2599c9c00c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d250ms_r2.json": {
+      "bytes": 5773,
+      "sha256": "2f55c6a472e1519fd791141495ea78b754be2559fc5689ff465f40c25d067e05"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d2ms_r0.json": {
+      "bytes": 5768,
+      "sha256": "a4be8550beb7f668334cd5effbc3662d45b69cb6b1879ffcf62e20ecbda75b10"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d2ms_r1.json": {
+      "bytes": 5768,
+      "sha256": "baddf3eec12d43a3df84d21207b0700c6d52d8980f7ea2665ce139f9f5d30b03"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d2ms_r2.json": {
+      "bytes": 5768,
+      "sha256": "feb28d7c8794a0585a120b156248b9e908c5adf9d9fc2024916ae1b4302ee483"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d500ms_r0.json": {
+      "bytes": 5772,
+      "sha256": "e5c1f8c99749ed6ffc6bf83635863c23cdd5a06b0f644b706b25accc94248931"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d500ms_r1.json": {
+      "bytes": 5772,
+      "sha256": "0cd1f041615126087c4d3eef6db8538a92ec8f124fcbd0c113b24824064ee514"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d500ms_r2.json": {
+      "bytes": 5772,
+      "sha256": "1bc476a11488308fade3c02f231913473bbfc008a826bb191d383da6dca709d3"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d50ms_r0.json": {
+      "bytes": 5770,
+      "sha256": "6e0146e439bf682ad003935d3a4718062f8dd7ebf24a0a1f9feed92632e0ed94"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d50ms_r1.json": {
+      "bytes": 5770,
+      "sha256": "e85dd2fb5c96c0b33c1364dde7672bbde48bc8614a0734e7c65134d9d73c9ca8"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span25_d50ms_r2.json": {
+      "bytes": 5770,
+      "sha256": "9b92b7f3f3e3e69cd67accd25fbb4b367233d77c9d91571028dc1c840f38e0e9"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d100ms_r0.json": {
+      "bytes": 5762,
+      "sha256": "511f8be30b0161e11e7911a0d038c13f8d093e640c52ccbe08f471e9f2bcd39a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d100ms_r1.json": {
+      "bytes": 5762,
+      "sha256": "b6dffa775e81cd1d9881182e5536950e0969f972429e39ec7f92c884e8c878d6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d100ms_r2.json": {
+      "bytes": 5762,
+      "sha256": "5e51df3a6bb63b30b6f1e155d03e9357c2947c6bbb38a2e37ee7fb2ab66e1622"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d10ms_r0.json": {
+      "bytes": 5760,
+      "sha256": "3881e9306e481cdc04b2b271bfdaa439e046ac3e430c523c85e72f9a9547838e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d10ms_r1.json": {
+      "bytes": 5760,
+      "sha256": "d89ee4c34ff622cb02e6ffae8b832e120cc3c9b87f7032513939f3517808f7eb"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d10ms_r2.json": {
+      "bytes": 5760,
+      "sha256": "17ad04a71efb72b0d3c27fd07088cc9724e2032f240bec3297921b198e4f4c23"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d1ms_r0.json": {
+      "bytes": 5758,
+      "sha256": "baeb88a874a16278a3898b4acc48e3a8b6c0b63533a5184f08101228a421e533"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d1ms_r1.json": {
+      "bytes": 5758,
+      "sha256": "1e6dffe9d10b5ed9ff3ff5dda54c0c348e4a405a47f2ba2b2aad4a3095a270a8"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d1ms_r2.json": {
+      "bytes": 5758,
+      "sha256": "dafc606234cb519613a2433aee13ce9009680626badb6f634c50e9779bce7868"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d20ms_r0.json": {
+      "bytes": 5760,
+      "sha256": "84fcda6d595f4212a1cb2ebae3ea17538f554ce594b09d0d0eb87777c0e52129"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d20ms_r1.json": {
+      "bytes": 5760,
+      "sha256": "4179aba15a4d0e97d398c2d6318d4aa5b664af3272f4368e3eb5c6e04795f050"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d20ms_r2.json": {
+      "bytes": 5760,
+      "sha256": "c9c2eb4231c0afa4d0660e2299278fed3133c21dbce0e08fe66e287d0d08fe27"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d250ms_r0.json": {
+      "bytes": 5763,
+      "sha256": "a66c86975257e6548857327e2ce74667df9100a1b29b949cb736e1046aa307dc"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d250ms_r1.json": {
+      "bytes": 5763,
+      "sha256": "e567e075e7587c06fb2ad6617c02f5d5a7ba751c8c248d9ba8ac6c7ab16e3615"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d250ms_r2.json": {
+      "bytes": 5763,
+      "sha256": "a1bac764559af77221d1fa36af8bcdc3201f5965428d62fab08cd020850cfe00"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d2ms_r0.json": {
+      "bytes": 5758,
+      "sha256": "414a9c445cd34055b920d75f73862e3ae2b565d101d9ff4bd8be9d59e937d31e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d2ms_r1.json": {
+      "bytes": 5758,
+      "sha256": "b80817d9f324955b9c877a295e3f5d6273abd03c817148f7dd082b19906820f2"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d2ms_r2.json": {
+      "bytes": 5758,
+      "sha256": "0a9c070f5374cd2b857199a4710f373bb3ae8706db3d62235f302fde8b0673c3"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d500ms_r0.json": {
+      "bytes": 5762,
+      "sha256": "be06fc9401b80e7de8ca309495c9fda180f4434abd427f4ec25ba254b1f79a6f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d500ms_r1.json": {
+      "bytes": 5762,
+      "sha256": "974dd152f733fbfe35fe19e87d5d6223729add2d3ff55e79f237a9dbe3ad33ae"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d500ms_r2.json": {
+      "bytes": 5762,
+      "sha256": "09a7519c18d231ee97d56a2eaa4970bbfb89d39587d22eaabc66e522767bab54"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d50ms_r0.json": {
+      "bytes": 5760,
+      "sha256": "53a5f4cf3a7805c16494621701f3d0d7b2737849acfac4fb8c1857cb5734ee3b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d50ms_r1.json": {
+      "bytes": 5760,
+      "sha256": "e8953b5939c63599f41b07c5e439374faadcdf92f9019eac9f65379d64dd25c0"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_cad_f40000_n2_span480_d50ms_r2.json": {
+      "bytes": 5760,
+      "sha256": "0dcd8679e5ce06a1a53f62fa350e4c712b26b325ead0c5ccd5e99618275d772c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d100ms_r0.json": {
+      "bytes": 5768,
+      "sha256": "475b425f358bf739b921fe3e9c8173eeef6a47511713b1970df2b2e518be7f76"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d100ms_r1.json": {
+      "bytes": 5768,
+      "sha256": "d04dec3ed8726600136955e36af59517259e4213d7274e6fc7fabd9dad35ca11"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d100ms_r2.json": {
+      "bytes": 5768,
+      "sha256": "4def92e263e516eaa841a75a1057557eab009dbf25101a7d87ceca981f157503"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d10ms_r0.json": {
+      "bytes": 5766,
+      "sha256": "ba507a82965cf6e05c65d0247bdcf90cc028603b90954443e3714c0ac9825328"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d10ms_r1.json": {
+      "bytes": 5766,
+      "sha256": "eca2d4babd89bf682980fa479ba022efccd58cdb653e01a0c608355da06565f7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d10ms_r2.json": {
+      "bytes": 5766,
+      "sha256": "5af69c0d40f352c84916641fc310728e18e44879eb74d9bc92250bc4bc24da1b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d1ms_r0.json": {
+      "bytes": 5764,
+      "sha256": "9d9747f0e96777814adb4a05094d8384360903543806037b3426d103ee9b93f2"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d1ms_r1.json": {
+      "bytes": 5764,
+      "sha256": "f00138ea8998d8b248022312e511e6596b6cf2d5f6b98febf536f7f2b6199298"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d1ms_r2.json": {
+      "bytes": 5764,
+      "sha256": "e74e254daf055cecefe6986ac3a8f620ac3e77f47995f5b44d871e75720eaf53"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d20ms_r0.json": {
+      "bytes": 5766,
+      "sha256": "55184c6c07ce32d5acd90eb1662cd3c4e6a1c19ec96e5ae24e8e25760e6bbe8c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d20ms_r1.json": {
+      "bytes": 5766,
+      "sha256": "5b95fb7680131fadf419c30ad67d57891dd74f6c636a76fe99c553878d95cc88"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d20ms_r2.json": {
+      "bytes": 5766,
+      "sha256": "444ddc98fe5eb32d935de5386a04c3bc605980a96c12837186c47a9a0ac38cec"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d250ms_r0.json": {
+      "bytes": 5769,
+      "sha256": "042cfa6f0b2f2dc60ebf2ec6471696085885f3b7bd867f865fa3815fa0ccb85a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d250ms_r1.json": {
+      "bytes": 5769,
+      "sha256": "2ef3180d6d400f779e7ad07a4d90c849465ec98a1e9cdca0a07b70ff97579368"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d250ms_r2.json": {
+      "bytes": 5769,
+      "sha256": "f21fd0773aeb680399cef384576540414e594e3a704ce747587f5b2793377c30"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d2ms_r0.json": {
+      "bytes": 5764,
+      "sha256": "3898416f6b6fa32b95f0e94f2f96a3eeb0969728210885ec9c63cfa302af3266"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d2ms_r1.json": {
+      "bytes": 5764,
+      "sha256": "c9a64b5851ec9d2380026a390afa7d781c678a868d1d4e399833119b8e9d2907"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d2ms_r2.json": {
+      "bytes": 5764,
+      "sha256": "2acf532276e5195b039af791e13a759f2b9dcc4d45cc6591e7a902365890b5e7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d500ms_r0.json": {
+      "bytes": 5768,
+      "sha256": "be54802b8a8bbb17de2f07094c63c767146708424b17842f6d2f5629c638f4c6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d500ms_r1.json": {
+      "bytes": 5768,
+      "sha256": "73a9d662416cbd4cb277c0f4cc90cb97e1bd4a2389d99df5a4c8ef7eea72c44f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d500ms_r2.json": {
+      "bytes": 5768,
+      "sha256": "19da250eb4c0ceb7e334541aa855bfae1d46a970499667404e268fb9a3eff764"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d50ms_r0.json": {
+      "bytes": 5766,
+      "sha256": "7849da190a9d77cd047da01c2bdcd834360ce97fbb609c164ec78ebaf0d3b882"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d50ms_r1.json": {
+      "bytes": 5766,
+      "sha256": "9e0b1489e77bc177c1626e8d6b177b0b4eaeb85aa3821ca1116f3bee9ee8db6d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span25_d50ms_r2.json": {
+      "bytes": 5766,
+      "sha256": "89166f037b6acb4ea6c1a9cc771fbfcf58258673d9349041ea3acfcbe1dea384"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d100ms_r0.json": {
+      "bytes": 5758,
+      "sha256": "88f920818d4b45e077025755ef54866b07638f19a1252a32ed8d8c8298c9c5e7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d100ms_r1.json": {
+      "bytes": 5758,
+      "sha256": "efc68b077e54123087b91d2a73974ac1e17045e523d9f3e3a461d1ade5ddd6c8"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d100ms_r2.json": {
+      "bytes": 5758,
+      "sha256": "2589cfdb68a3abb6d8f1a8373f80395e26a28ca892f645e0c23d649bc454bf44"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d10ms_r0.json": {
+      "bytes": 5756,
+      "sha256": "45f753b59b990d2359ff88e0d05a2c1a217cace88134988694f47a2024df7fcb"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d10ms_r1.json": {
+      "bytes": 5756,
+      "sha256": "789681816372d07397a6ec64a5d474a3720ecde8563500f89b84084f9d078c56"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d10ms_r2.json": {
+      "bytes": 5756,
+      "sha256": "98848a94958c1a005c887f4639381ba2d9be2ce545dd88e40d2a5fe52723d2e5"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d1ms_r0.json": {
+      "bytes": 5754,
+      "sha256": "d4cb7959dfa1e489fe5112360f1a5ed69f3f67b54c2d9d9e3fff8d5471810495"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d1ms_r1.json": {
+      "bytes": 5754,
+      "sha256": "1257a1d29b79904bfd443398a21fcdda3be24b67e6395c8603477b62193374e3"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d1ms_r2.json": {
+      "bytes": 5754,
+      "sha256": "822dad719f2e0ab04da536be14cc5f92a557aac1606ff7f67c968f396b189be6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d20ms_r0.json": {
+      "bytes": 5756,
+      "sha256": "0e970e6b228e4d462a41b685ec7af77ea0102b08865b8065d88ccec479cdf85b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d20ms_r1.json": {
+      "bytes": 5756,
+      "sha256": "6339978cd2863a899e3b7892ac72096a1275b1b8944c440f9195c852b61c32cc"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d20ms_r2.json": {
+      "bytes": 5756,
+      "sha256": "17bdb4e9db5b0f0ea4f42703b885200051ff995fb235d3fd4341c2e29e6680a3"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d250ms_r0.json": {
+      "bytes": 5759,
+      "sha256": "09bc42970702c19ff5fbc45bf70266a89f83a5b49cfd616719314490cbab1f3f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d250ms_r1.json": {
+      "bytes": 5759,
+      "sha256": "fcc489867c18163b674dee27f6b7af726fe370e25e59393cd71547cc787b1f2b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d250ms_r2.json": {
+      "bytes": 5759,
+      "sha256": "3d6542bf080c1237b843940fdc11d9539ddebb79f82b9080e98497980415068d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d2ms_r0.json": {
+      "bytes": 5754,
+      "sha256": "3fec5a8a817c6f49cef88655e3d7c0e6a960f0a83277783d79c941c0e29e7c94"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d2ms_r1.json": {
+      "bytes": 5754,
+      "sha256": "4bd613c9ececd0734928130b4c0452a64871644ec3e9b31d1b14158cf0edce45"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d2ms_r2.json": {
+      "bytes": 5754,
+      "sha256": "cf0244244e80e0c6d3e53ff4d45535c11d671e5337af267bc57c20765e698ad4"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d500ms_r0.json": {
+      "bytes": 5758,
+      "sha256": "8ada1f6f98bd862e5a3a62e07133154352895ebd2287e1d26d86c28c854fd515"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d500ms_r1.json": {
+      "bytes": 5758,
+      "sha256": "3bff4c24e74665b7432af23020759d2f33cb56c3e8d8e511d804dede5e91b63f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d500ms_r2.json": {
+      "bytes": 5758,
+      "sha256": "ccf133412cd3b00e31e7e189a1e2053d29a5b2af7893b407018f47a325bab1a2"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d50ms_r0.json": {
+      "bytes": 5756,
+      "sha256": "a95ac0c313940fd1da1038857b694671b86ae463c8c1ccc4ecc65fb891aa40c8"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d50ms_r1.json": {
+      "bytes": 5756,
+      "sha256": "09b0a32aeae6e9cfc85bafe2d3c9ccb6fadb0204799ffb34cb7346de9cf4be8e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f20000_n0_span480_d50ms_r2.json": {
+      "bytes": 5756,
+      "sha256": "7a97a45db7441ff2eb576a0f40879f1366087abb95bb2ead77b7b5d907818afe"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d100ms_r0.json": {
+      "bytes": 5761,
+      "sha256": "1df28a8654b10f5fc7fd49d41db1e0dfa5e3d1fe6e16a1756a2dee2773d12f35"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d100ms_r1.json": {
+      "bytes": 5761,
+      "sha256": "57cc919632131c12d90c7a38af78a7c4836ad2ff56cb6664d4d90f3abdd77cff"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d100ms_r2.json": {
+      "bytes": 5761,
+      "sha256": "19c20f3d7f631dae8ec4bc9742f45bb7f613fe828b428e5c450e0e7ada28575b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d10ms_r0.json": {
+      "bytes": 5759,
+      "sha256": "4e8bb6bf909bda5f85d0be372c3933c9fea74f60b0372de91c388dfeebe67a64"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d10ms_r1.json": {
+      "bytes": 5759,
+      "sha256": "1e09cddcbd1fb5aa8669dc314b0d025fe346d883a0435d22c5b524a3279efedc"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d10ms_r2.json": {
+      "bytes": 5759,
+      "sha256": "28c98fa9c6d8f4fe61625b4f8d5089f58036e5b22f380fbaf3efbf4ffe20c871"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d1ms_r0.json": {
+      "bytes": 5757,
+      "sha256": "466cca0d9cbc85d64976209f09f01be4fe5520e004d18537829c2bfb0a2528fa"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d1ms_r1.json": {
+      "bytes": 5757,
+      "sha256": "fffb66ee6f44a5658598d56eda7160e3dc88f3af582067cab348b00084dce04e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d1ms_r2.json": {
+      "bytes": 5757,
+      "sha256": "412f74181dec781d27bc1d182786e1e71668b2f9853c375dfc0b5460dab4c590"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d20ms_r0.json": {
+      "bytes": 5759,
+      "sha256": "7bc0df2e99189ce193444cfeaee3d90ef479a1c6ae016ac7a33b7306543f9e85"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d20ms_r1.json": {
+      "bytes": 5759,
+      "sha256": "021c484d9fcdf1ae22a6fdc9f234d7984b620d4b95276bdc0d6d31d5aead6afb"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d20ms_r2.json": {
+      "bytes": 5759,
+      "sha256": "174aca0cb67b612d83990af7bc25602b0601ddf62b47adf3397e5598bb58b412"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d250ms_r0.json": {
+      "bytes": 5762,
+      "sha256": "47357104091736469752decfb0bca2229e6984e50e93fa146b37ad2065c502dc"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d250ms_r1.json": {
+      "bytes": 5762,
+      "sha256": "14558e51e8398871e263a2b41c3ae18d75b986cf84fda84b04776e0ae004922d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d250ms_r2.json": {
+      "bytes": 5762,
+      "sha256": "76bae6742f4f84ce60e04fa85d8775cb9f88245fb4190877de16ebf7e5f4f921"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d2ms_r0.json": {
+      "bytes": 5757,
+      "sha256": "f9eeca2668c3d7b8b078f78f23abb6b1b82b08e831e38a108407b4bb32f57c65"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d2ms_r1.json": {
+      "bytes": 5757,
+      "sha256": "3b4248d76d2b3b2680c217c81198f12ddc56707b200fad4d5ed2fcd5346967cb"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d2ms_r2.json": {
+      "bytes": 5757,
+      "sha256": "c4cc7c6f81004638360266bcb7e71402e04a5802b958f2ea27538ceca154558a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d500ms_r0.json": {
+      "bytes": 5761,
+      "sha256": "242a9b51e9547687b8f36bc0ccffcbc578dc2ee62bd9f1f431583f61da912659"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d500ms_r1.json": {
+      "bytes": 5761,
+      "sha256": "3be1b74d0e9068696ce72e9d4bdfcbefe498f8560009415e0596474e6a46bd7f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d500ms_r2.json": {
+      "bytes": 5761,
+      "sha256": "81134d4f0219427b6b92562a39fc14817204c37c9fadbed5d1585096cc8b1fc8"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d50ms_r0.json": {
+      "bytes": 5759,
+      "sha256": "9af4843d26df246e165b9f3ccfd27ebd191bdf6397f5e5478d1a4ef103b8b384"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d50ms_r1.json": {
+      "bytes": 5759,
+      "sha256": "735e92409fc3912d6d903fd8a4afbffa656bae945b0ee11ad9d66962f905f766"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span25_d50ms_r2.json": {
+      "bytes": 5759,
+      "sha256": "aa010d2e7fa77436433c2f58b2b30ecc07d6353b903143e2796028b5f928c133"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d100ms_r0.json": {
+      "bytes": 5750,
+      "sha256": "ac70f37bdde3bbd51f344656b27c3c97632890f770a321b1568f6927a9fc5e27"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d100ms_r1.json": {
+      "bytes": 5750,
+      "sha256": "2a291ffd51b198fbe2c43348479ddbceadc78e08f5893ea99f536923d643ddbd"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d100ms_r2.json": {
+      "bytes": 5750,
+      "sha256": "f5d765a58ff2a88228b2a0e305595938174982ea4718a3e8911160a0f8dc866c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d10ms_r0.json": {
+      "bytes": 5748,
+      "sha256": "a6baa4203a0c2eaf8ddb3ee88d7bae0088d39219b71c739f70b8efb846907ef9"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d10ms_r1.json": {
+      "bytes": 5748,
+      "sha256": "463c14c0299817fe62b9d684830dfba2f1989b9ef6e93d5178c21e74e81a15a1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d10ms_r2.json": {
+      "bytes": 5748,
+      "sha256": "2bfb926a5d6a4882b1c68c9aba7d9bbd56fab233121f9bc4465bce70cd6682f7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d1ms_r0.json": {
+      "bytes": 5746,
+      "sha256": "9e165b5ebbd7c56c12941f1a6224aa5efdb32ff73003c7e257973c682a6bd75b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d1ms_r1.json": {
+      "bytes": 5746,
+      "sha256": "3003df95a4233e9f9a34b2db06beb9de5f4edeadf579f24acfc764abfa9f46b5"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d1ms_r2.json": {
+      "bytes": 5746,
+      "sha256": "248c64741d550630417a783c3c73e11222bd1df8293691ab72c981b99bced801"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d20ms_r0.json": {
+      "bytes": 5748,
+      "sha256": "287f6dd5cd8e7dd9d056b1f57cf4979aba85bfd0e82e2cb38b4587febf274224"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d20ms_r1.json": {
+      "bytes": 5748,
+      "sha256": "63b1d81e9d789147ad37671e418fea7df1ce569c182160fba5aaf26d979e4e80"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d20ms_r2.json": {
+      "bytes": 5748,
+      "sha256": "12a60d17aefc16d3becc9da10862ab506cfc3c1bf92c4c5506e6cfceb358480d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d250ms_r0.json": {
+      "bytes": 5751,
+      "sha256": "a16e650b629393d5af1fc148bd06c855899b9b2c8bdb83fe4a9eeb27035ae4a5"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d250ms_r1.json": {
+      "bytes": 5751,
+      "sha256": "28349c630d3187a56b9f4fd041a0ea0a55b53b7cfa27e2df32048f6cfe7d47b6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d250ms_r2.json": {
+      "bytes": 5751,
+      "sha256": "8ef9012a70e300f94d45bb324922c1174fc698ae0a4170cd4b51c6013afe297d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d2ms_r0.json": {
+      "bytes": 5746,
+      "sha256": "e9b57d0b0bb45d45239fe43adc8e5d23ae9cb5cb70867c4cc5f2f4a64feec491"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d2ms_r1.json": {
+      "bytes": 5746,
+      "sha256": "0bbe57d0f7b751a8ebde7146a3e9515811830ecf1743eb8f62663b52bc5cedf1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d2ms_r2.json": {
+      "bytes": 5746,
+      "sha256": "15c35bcdcccc4de67c2cd6951b36ce5e27dcacda3e8dc2f51e889a40aacf92c2"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d500ms_r0.json": {
+      "bytes": 5750,
+      "sha256": "6afc02282e8e9364ac2c4db483ac8168a5d3df02b76a55889c43a432b4525e4a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d500ms_r1.json": {
+      "bytes": 5750,
+      "sha256": "912cf6b4c880608107ee9e719a8f2ac5f0fbee8bd06703c8d671502667aec29d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d500ms_r2.json": {
+      "bytes": 5750,
+      "sha256": "82603a592b0232764e6651476bccac52d115ffb32a76b2b9470a80ed58271db7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d50ms_r0.json": {
+      "bytes": 5748,
+      "sha256": "2a12ca6c97c35a61817376a8b0f82d9981c61458542623d6b7ee05bcbaee6c5b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d50ms_r1.json": {
+      "bytes": 5748,
+      "sha256": "c80951e1acba7f6b723b19428f7c2781cb698f98608dc3a68a6b912fe3927feb"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f2000_n0_span480_d50ms_r2.json": {
+      "bytes": 5748,
+      "sha256": "6dd93c5da3058c6ef6043ff92a5b72d9fe351c31093860117210b2e80b9b86ef"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d100ms_r0.json": {
+      "bytes": 5770,
+      "sha256": "aaad2cd166814b3b2532c7c06fd1f657cedf16620b222777ca19e3054c7c65b8"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d100ms_r1.json": {
+      "bytes": 5770,
+      "sha256": "ef13a5f4110ca6b571179059bd1b64fe09e06bf3cac61792176d402fc9c68dcf"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d100ms_r2.json": {
+      "bytes": 5770,
+      "sha256": "6ce541d0d4c83204c23d0d0a6f80f12b4ba7288e640e2624e305071487bc3f8c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d10ms_r0.json": {
+      "bytes": 5768,
+      "sha256": "5acb78f10d4dbf03fde550690df9c0aeb200a95088be4ce9739d8b72908ebd81"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d10ms_r1.json": {
+      "bytes": 5768,
+      "sha256": "3f4d40117d2ad3c4801f5ea0276463ee0de3addeab3bb60d23b32d71105fd65b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d10ms_r2.json": {
+      "bytes": 5768,
+      "sha256": "aa91daa0c4155067f3f035268b2970700a805ed5743485ef2dba26464f45df92"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d1ms_r0.json": {
+      "bytes": 5766,
+      "sha256": "88da01a48dc729e111919f799d11f29c0e3c78d5990718064f799d0c686933fb"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d1ms_r1.json": {
+      "bytes": 5766,
+      "sha256": "e0716189f45638f5d088f94c6bfde464a1fba3dc8d5b86ac357b3db98c47ffd0"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d1ms_r2.json": {
+      "bytes": 5766,
+      "sha256": "2c5f32c47a67d49d3758d089bd8fd4486fadfcc70378ec292026bdc0c57238db"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d20ms_r0.json": {
+      "bytes": 5768,
+      "sha256": "c2891d5e13b418d23b8b60f5dff7b03035efc310c1390daf529fdbfdcbaabe33"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d20ms_r1.json": {
+      "bytes": 5768,
+      "sha256": "61ec74a9af83059a70dd286bc05b2bee963acafbff708e96aa7aafb603df1797"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d20ms_r2.json": {
+      "bytes": 5768,
+      "sha256": "97fe9edbe67aea567a23c129f357b3fe7cf3e6f21919c36f5f9c6f4004e9ec07"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d250ms_r0.json": {
+      "bytes": 5771,
+      "sha256": "a2b4d8e7215a4326974bebd0e81efe01999a51dfbedeaa6ded8ef251be0ec3c3"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d250ms_r1.json": {
+      "bytes": 5771,
+      "sha256": "94e4d41a10c2b93b11e2c830c736edf98d309dd516912fed0ecbcf6db83a3851"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d250ms_r2.json": {
+      "bytes": 5771,
+      "sha256": "2538e2be2089714e82a0047d8888dd629f74aad1664aa1a6d6be3af85b849549"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d2ms_r0.json": {
+      "bytes": 5766,
+      "sha256": "89aed514c0c79847ed6990c7d92d43d880843b423b8ad993c4c25d1c9c1460ac"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d2ms_r1.json": {
+      "bytes": 5766,
+      "sha256": "10a39895c00f9b686c678998937f109ed6bf58add331c3e853da154c6300c27d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d2ms_r2.json": {
+      "bytes": 5766,
+      "sha256": "e0450be4268d4ed0226997e8c7e6bf6390a5819ce543c9cb08c540fdbf12ca29"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d500ms_r0.json": {
+      "bytes": 5770,
+      "sha256": "5b3899b9253a3d7ebe3b32573482cd26367c6843c3a7140717414b85ba73fd17"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d500ms_r1.json": {
+      "bytes": 5770,
+      "sha256": "545dfccb202c8b608143b23861464d0b53b811495b8fb07e809d2173b8001437"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d500ms_r2.json": {
+      "bytes": 5770,
+      "sha256": "eab550eb54a0c5405d2d2c55250f5bcd11bc74fcdc76a1f92824a9701ffdf9ec"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d50ms_r0.json": {
+      "bytes": 5768,
+      "sha256": "5bda16a9a5eba5f482095c429a85e3d2e0c3438f17232b68810e6a6b08c6d0b5"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d50ms_r1.json": {
+      "bytes": 5768,
+      "sha256": "b8498caa46e943fe4c5f9ca1ecc2e34e1812e9404a40d2a12611644075870f83"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span25_d50ms_r2.json": {
+      "bytes": 5768,
+      "sha256": "f2d4bc85253e279c500a479b847e58fc5db8ec718b09d747566f2606d728ba1e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d100ms_r0.json": {
+      "bytes": 5760,
+      "sha256": "9e293a18254ad225857d5b2323b4dd908b3583965644c1c63b608cc75ae320e3"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d100ms_r1.json": {
+      "bytes": 5760,
+      "sha256": "f5ca296f23a44a702f8783ae496168f7cf611838a045646ecbb9c428f7dcd487"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d100ms_r2.json": {
+      "bytes": 5760,
+      "sha256": "66fcbc01fddb61c14975d25f605c8dcff5caf7cf05bfc282bfdc079b58ca4733"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d10ms_r0.json": {
+      "bytes": 5758,
+      "sha256": "c1f6152bfe0ba553e1ca920da6b72d6aa0472a7d1896308ec59a0bc2c49e6617"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d10ms_r1.json": {
+      "bytes": 5758,
+      "sha256": "c63d353a69a45d7fa7639e0c6185428251af800a238bc15a84fd328728d5c9a1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d10ms_r2.json": {
+      "bytes": 5758,
+      "sha256": "6c33194f941acd2caf671dbff164c7c1d60c0ce1a48351ab6ff41ca666a2cf45"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d1ms_r0.json": {
+      "bytes": 5756,
+      "sha256": "4a9155756a4135073e72dc1a9fff8907dd4be023731537b04e3c0f9607385778"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d1ms_r1.json": {
+      "bytes": 5756,
+      "sha256": "f1e0c241127c7d0064368bcc54ab17d821516b373d468c4f408d5716af4c0e8b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d1ms_r2.json": {
+      "bytes": 5756,
+      "sha256": "b194ad2bef5574331121d20bd8cea7dfc7f98732f3572bcc94bcc20ef816d11e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d20ms_r0.json": {
+      "bytes": 5758,
+      "sha256": "7baf33613f3e2641270eede6272cff4cb662d6301e396b25095e9cf38206a2fa"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d20ms_r1.json": {
+      "bytes": 5758,
+      "sha256": "46daacbf8cd7ae6001f8bb8f4d28c1784735183e62957c42aa17c4faaee3b558"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d20ms_r2.json": {
+      "bytes": 5758,
+      "sha256": "0674993b70d77db3e2d9f690044b0777dee06262b3dcebc838a7db454f23940f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d250ms_r0.json": {
+      "bytes": 5761,
+      "sha256": "65b37aca12782a56a18734e3fc71387198e39a393c664f0c2aaf1193bed2f66a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d250ms_r1.json": {
+      "bytes": 5761,
+      "sha256": "3d7e3babf0c8d4feff3846f45c0ea584a9f32c1972c6114bc06d8f9ea6d7ca66"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d250ms_r2.json": {
+      "bytes": 5761,
+      "sha256": "5b7ca8a7e73294c834a28cb1a4848fa06e7f2242d41aec4bf24e0656be353c4a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d2ms_r0.json": {
+      "bytes": 5756,
+      "sha256": "d9798d7ca65edff6ee82e16e2d294602234cc82442ce38affc6f8f24e10da47d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d2ms_r1.json": {
+      "bytes": 5756,
+      "sha256": "75b644256100a606d59751975142da1208168218f44f120209bad7c4e6e0542d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d2ms_r2.json": {
+      "bytes": 5756,
+      "sha256": "de5c1721222b432d1887039dba01dcf98383e3ba6ad63c5caf465f7e7232d2c6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d500ms_r0.json": {
+      "bytes": 5760,
+      "sha256": "28e3b738a17b9e1881701934be4bc8e02ec6eda2489ab07db104ef66629c8083"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d500ms_r1.json": {
+      "bytes": 5760,
+      "sha256": "81277dc107182d24a75aeab91b438ffdcc08e600c8a0d836ea912e7d905ad068"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d500ms_r2.json": {
+      "bytes": 5760,
+      "sha256": "049139e12855eb1c08b6b7862fa0d06723ec83ba3442ebca8d7576155684f488"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d50ms_r0.json": {
+      "bytes": 5758,
+      "sha256": "0745a779e33c2d7da3dc5f65992dff53b9e9d4c5224cbe495bf1945e397db8f6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d50ms_r1.json": {
+      "bytes": 5758,
+      "sha256": "ce744e1d89553839a4d4e616e992569e0ee1ce51ee8aba8f9899fa8c14a8ae66"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/delay_range_ideal_f40000_n0_span480_d50ms_r2.json": {
+      "bytes": 5758,
+      "sha256": "6a1112d5c9d880508106c8ef751b2ea248adab6ede62737ee57f38bd3fe2aea9"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f20000_n3_span100_d2ms_r0.json": {
+      "bytes": 5787,
+      "sha256": "e1d01b558bcc847f6efd4fd9f2767a5c684dfa5b9903ef461bd513383f80e54c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f20000_n3_span100_d2ms_r1.json": {
+      "bytes": 5787,
+      "sha256": "d760639b6bffa2d6a9abbe1f02aa17b76b9ca0c598a4f27e4895bdde02947503"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f20000_n3_span100_d2ms_r2.json": {
+      "bytes": 5787,
+      "sha256": "80e8ac84fca768fe26c6e72ff0221050f684e8609f8c70dcf3791a540d376bee"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f20000_n3_span200_d2ms_r0.json": {
+      "bytes": 5786,
+      "sha256": "f66795702a8e5a2df070dba5a4128234928008258f52bf6bd3c5165cfb21c54a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f20000_n3_span200_d2ms_r1.json": {
+      "bytes": 5786,
+      "sha256": "0f04a0a41a944aa87e3bc60bc7e005ed324fdb8593bfc6f71a4561d943f9b04b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f20000_n3_span200_d2ms_r2.json": {
+      "bytes": 5786,
+      "sha256": "7b931aa21106dcf21424f418f61ffc9376deef4fcba3f8603dbdd3ee1116ed9a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f20000_n3_span25_d2ms_r0.json": {
+      "bytes": 5783,
+      "sha256": "af73cd5c898b7f9686a80612ec3817a3d4bcde3fb9a071a0bac1d025272d28ea"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f20000_n3_span25_d2ms_r1.json": {
+      "bytes": 5783,
+      "sha256": "c7bb38eb38ad9dd875f12c161c1807389ebfa6c1a5020f712585a0c3f75e5203"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f20000_n3_span25_d2ms_r2.json": {
+      "bytes": 5783,
+      "sha256": "0c14042cbe5b9cbb59e5fa40e1f224cdd8b6b27eba3629774d55b2af30e27fb0"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f20000_n3_span480_d2ms_r0.json": {
+      "bytes": 5773,
+      "sha256": "afbf77457c1e9886100b94e84334a9c2be4a94b7ab62826d4696bab07c1379d6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f20000_n3_span480_d2ms_r1.json": {
+      "bytes": 5773,
+      "sha256": "3498185b4d3892d8c534566763297b00842746d83a1a86695cc4ad59f8d7029f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f20000_n3_span480_d2ms_r2.json": {
+      "bytes": 5773,
+      "sha256": "2d74e57db99a75d39d69acf2aa36c69f7c96e87385227542877731cf2f768e36"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f20000_n3_span50_d2ms_r0.json": {
+      "bytes": 5782,
+      "sha256": "20930743e6222c93f91ab9a4c5910194bb9f986cc67ed646490ad0bac88923db"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f20000_n3_span50_d2ms_r1.json": {
+      "bytes": 5782,
+      "sha256": "db8d35b04e3636de3e7559e3d108373db2b26b0d9907d6b1b3766cd4b158745b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f20000_n3_span50_d2ms_r2.json": {
+      "bytes": 5782,
+      "sha256": "2e8ec838513145bb372271d3aabdbd9b60476bafcde6d42d0257459b271889f1"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f2000_n3_span100_d2ms_r0.json": {
+      "bytes": 5779,
+      "sha256": "3bb3034cf5f3c45bcc0ee6aea4da6c9a1a8b428caa56f5fcde85932ba065aa29"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f2000_n3_span100_d2ms_r1.json": {
+      "bytes": 5779,
+      "sha256": "cb6d132be32e0bbbeeba6b5a1ba50350d77ea6dbe193826e942fb8f01ab7af54"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f2000_n3_span100_d2ms_r2.json": {
+      "bytes": 5779,
+      "sha256": "596db959e2528f42d643900925f795a69d880a97ad620fb5b6b1c116f897f96c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f2000_n3_span200_d2ms_r0.json": {
+      "bytes": 5778,
+      "sha256": "5cb43653ff10c1751053d23a8dd955bf66d8adb638545fddf61e78eee3ab23a8"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f2000_n3_span200_d2ms_r1.json": {
+      "bytes": 5778,
+      "sha256": "266f0568243d6175ece3f0a0dba90eeea2e6522509811b16eac2bdd488dabaf9"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f2000_n3_span200_d2ms_r2.json": {
+      "bytes": 5778,
+      "sha256": "9a5f8d27b0ce5b6658ff08fd521429b04e35328ca7bd0dd46962209a6e6056ec"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f2000_n3_span25_d2ms_r0.json": {
+      "bytes": 5776,
+      "sha256": "42d3fadb526c6643575e024e2676335f8372c49c59a85048b0115e3f44aa472b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f2000_n3_span25_d2ms_r1.json": {
+      "bytes": 5776,
+      "sha256": "38deca617ca734eadf56dfe306717ea676941c1a2e121e57656c65a80bb7eefa"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f2000_n3_span25_d2ms_r2.json": {
+      "bytes": 5776,
+      "sha256": "d115da8ab9b4792fada915ad3207be142438d9cafce788ed632ce9c34a25212f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f2000_n3_span480_d2ms_r0.json": {
+      "bytes": 5765,
+      "sha256": "daab57e820bd654f78dbb303272577a3c3ee6d3ae9b7de8b75d648ad5b0029ee"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f2000_n3_span480_d2ms_r1.json": {
+      "bytes": 5765,
+      "sha256": "c9f2447008792bb1d09b0c70709236e2a1827f3bf1ea2d7214fafcaf32e27b3e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f2000_n3_span480_d2ms_r2.json": {
+      "bytes": 5765,
+      "sha256": "f03b041bbee009ec5dbc3d9b8b05d8ca48148b20506bf373ae328b9ca03ecdc4"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f2000_n3_span50_d2ms_r0.json": {
+      "bytes": 5774,
+      "sha256": "eb92d0b03d11f51d086bfcd0ab8f4f22504288068fb1ed7367b3ffe087321884"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f2000_n3_span50_d2ms_r1.json": {
+      "bytes": 5774,
+      "sha256": "830cf8e86cf249ac91491472305e898eed1c52cde8ae646d5f7457d60ed5d2ac"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f2000_n3_span50_d2ms_r2.json": {
+      "bytes": 5774,
+      "sha256": "44935a888e7d258f7450f78295c71b4aac377aafcc1d799bcd6a1b535caaf415"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f40000_n3_span100_d2ms_r0.json": {
+      "bytes": 5787,
+      "sha256": "1bd53192ab3880361aebacac1974ef6f5efd26a37a997a8c2a70829c4de1c0f3"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f40000_n3_span100_d2ms_r1.json": {
+      "bytes": 5787,
+      "sha256": "c70a6f0a85eff345f9798d75d634bbcbfb00aaedefb1008b8308e71d8476fbec"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f40000_n3_span100_d2ms_r2.json": {
+      "bytes": 5787,
+      "sha256": "2f9590f7c73f673a18a5c0b956f90d0be337c16454f4a8610405b19dec13b92f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f40000_n3_span200_d2ms_r0.json": {
+      "bytes": 5788,
+      "sha256": "afab9add9755c5a715d3d4aa24644248b3d0d5d2d9c2a5ae28ef75d643a4baeb"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f40000_n3_span200_d2ms_r1.json": {
+      "bytes": 5788,
+      "sha256": "a9567ba73bd8005f22b0dae3de93305ec49f5a165e6ae71aac4eb83d28d1d51f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f40000_n3_span200_d2ms_r2.json": {
+      "bytes": 5788,
+      "sha256": "82897909b90f1601ff7362867caa6c709783563ac052307bb71f59a7556df99c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f40000_n3_span25_d2ms_r0.json": {
+      "bytes": 5785,
+      "sha256": "d92b956172e4f4a756389dd6a3e507322e84467cdf1c91596c7c0aa66134da18"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f40000_n3_span25_d2ms_r1.json": {
+      "bytes": 5785,
+      "sha256": "18176f3a53b0427db57d7be19a124c5827e4414a3e63131dd9732ca679633b09"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f40000_n3_span25_d2ms_r2.json": {
+      "bytes": 5785,
+      "sha256": "e3a3e29873d854f8536f474282a573bc7c55f4e06709a820f25f4c0d70a0ed1d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f40000_n3_span480_d2ms_r0.json": {
+      "bytes": 5775,
+      "sha256": "200440aafe20ea6b85e4d7746a22c5e52b617e90b4dc4713834d05599b074017"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f40000_n3_span480_d2ms_r1.json": {
+      "bytes": 5775,
+      "sha256": "39a2d8ec6ac8c880bc065419f9ccf51ae3bf139b919aa45b445edba9b903ef6f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f40000_n3_span480_d2ms_r2.json": {
+      "bytes": 5775,
+      "sha256": "0aea0533a492b3d3e2ee1e55727c5eb7cd3e802d36929551941f81c708abf787"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f40000_n3_span50_d2ms_r0.json": {
+      "bytes": 5783,
+      "sha256": "14434bbb8a971e85bd7356c6494c604265dae830405c6694fc76f9c39913d090"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f40000_n3_span50_d2ms_r1.json": {
+      "bytes": 5783,
+      "sha256": "7863e5c643eb2f88a0d9a7a48f6dc2a0e6adb24408e3f42bcfbbbd73c5688e40"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_cad_f40000_n3_span50_d2ms_r2.json": {
+      "bytes": 5783,
+      "sha256": "21ea5e3c29c9e7e221a9a2ab4cbb53bc65c81c44d691b50eda0de79600ba09d7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f20000_n3_span100_d0ms_r0.json": {
+      "bytes": 5783,
+      "sha256": "a88916c245086b8c3e200bc8e29fb372a4d4c34bb2796b9c7ae4f50f5a31b94f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f20000_n3_span100_d0ms_r1.json": {
+      "bytes": 5783,
+      "sha256": "583677a1f0abd8bd46b91dea524772c7af52c55158444a07bf62e40dfc8b255e"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f20000_n3_span100_d0ms_r2.json": {
+      "bytes": 5783,
+      "sha256": "0c2eeb317b31b93ece4bc32f14d48e97d17294e2738efcfac90aa2d4d44373aa"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f20000_n3_span200_d0ms_r0.json": {
+      "bytes": 5782,
+      "sha256": "8ef97b285768d6d58fcf4c626ea9c62247a3e70274ea6f1c939d3cc263626dfa"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f20000_n3_span200_d0ms_r1.json": {
+      "bytes": 5782,
+      "sha256": "9bf765f2baa8f3477c67b7b6ea1a386b3a7b6802fcd4c892af2cec8522404996"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f20000_n3_span200_d0ms_r2.json": {
+      "bytes": 5782,
+      "sha256": "1a8b1e2b8b2690704ec18f919b4ed48efade64ffd0af2948f34902dc74be8488"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f20000_n3_span25_d0ms_r0.json": {
+      "bytes": 5779,
+      "sha256": "a4aad2cd3d8886a7f131f73a8306db96976035445584d32c6fb71e7589d8b51f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f20000_n3_span25_d0ms_r1.json": {
+      "bytes": 5779,
+      "sha256": "e85d5249ab9af65c7d99ed6ca2a4f45cf0b9c27530c00d40880ea0cefb874b84"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f20000_n3_span25_d0ms_r2.json": {
+      "bytes": 5779,
+      "sha256": "0c520c0edfb65020452271a89e14ca489d5c362cf3bb2a2872975b9bd75c5a4c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f20000_n3_span480_d0ms_r0.json": {
+      "bytes": 5769,
+      "sha256": "7fe163b0e8ac211f0f662e272af2c281a3a573a5ddb3a4964079f92a805bebb9"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f20000_n3_span480_d0ms_r1.json": {
+      "bytes": 5769,
+      "sha256": "1f8d8ad53f8eddabd43c54153ccf023fe6e9250a338695f8b8db66717f98cf6f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f20000_n3_span480_d0ms_r2.json": {
+      "bytes": 5769,
+      "sha256": "4a8ea379be22bcf9f36dbb838e0447c1e735ac82559e107f639b9363465dd086"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f20000_n3_span50_d0ms_r0.json": {
+      "bytes": 5778,
+      "sha256": "182fb5c8a83d8510d9af9b15beb3d4b3c98c29f8568c28a1a0e16182e06fbcfe"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f20000_n3_span50_d0ms_r1.json": {
+      "bytes": 5778,
+      "sha256": "da988dbff146295554158958bef1ee7df127e974b47ee37b84105a98b653eab6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f20000_n3_span50_d0ms_r2.json": {
+      "bytes": 5778,
+      "sha256": "46fc8707bc61cac92d6058ed4dc17dcdbc34c776e51ec8f73fdb882b96407e45"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f2000_n3_span100_d0ms_r0.json": {
+      "bytes": 5775,
+      "sha256": "1614a17b9fb86bd4768bf34933f46af1cc290dbd02a5ec9a052a52d6aa330bc8"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f2000_n3_span100_d0ms_r1.json": {
+      "bytes": 5775,
+      "sha256": "f436c6397b099940454d14857943ec9480daf6865590d70ac87e35449fb1e83b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f2000_n3_span100_d0ms_r2.json": {
+      "bytes": 5775,
+      "sha256": "ffa80f2f5c99749064bfdd356000d797d9867fb32cb26733b80122e50c8dd2d0"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f2000_n3_span200_d0ms_r0.json": {
+      "bytes": 5774,
+      "sha256": "c64440bc0819ee46e35f159c7ccf5f8688361fc035745b4c3e6441f201669247"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f2000_n3_span200_d0ms_r1.json": {
+      "bytes": 5774,
+      "sha256": "6529e288a4f6580cffbef23d070cbc45b96c133385744973bbe8c315778198c0"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f2000_n3_span200_d0ms_r2.json": {
+      "bytes": 5774,
+      "sha256": "3f58b841471dd355c9d117bf26f700c0e5e604c41c01dae047ca4a547c3804ad"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f2000_n3_span25_d0ms_r0.json": {
+      "bytes": 5772,
+      "sha256": "543113432fcbc90ba2b74e8eba7e7193d34df0557e920e46d00557e23344c676"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f2000_n3_span25_d0ms_r1.json": {
+      "bytes": 5772,
+      "sha256": "42349f55e73bd46c03e95d6b070bf956b9e5c39d3d05b7f16de0a423e472d7a6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f2000_n3_span25_d0ms_r2.json": {
+      "bytes": 5772,
+      "sha256": "11f4e8007a3a71907e2b76283af83c92bfad6324dd81466ee928eae0ea68d909"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f2000_n3_span480_d0ms_r0.json": {
+      "bytes": 5761,
+      "sha256": "a1db1ba0b2cf34a3b2df0b209a7d0c490220c88f44c3114a87ad1691d13424b6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f2000_n3_span480_d0ms_r1.json": {
+      "bytes": 5761,
+      "sha256": "b747b06111965383939a24802803ae6bfea58ae93be25d03bb8aa0cc26a11654"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f2000_n3_span480_d0ms_r2.json": {
+      "bytes": 5761,
+      "sha256": "21fb1b30ed3fee8d3478056d11fd9555fdfdfd0bacf8be93b458e51878f20956"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f2000_n3_span50_d0ms_r0.json": {
+      "bytes": 5770,
+      "sha256": "f6f8c40f5ece96f1bad29754efe5b7062df4ccdaeafc48cb58a1364d7d9430d9"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f2000_n3_span50_d0ms_r1.json": {
+      "bytes": 5770,
+      "sha256": "eb6750935e847ae7c833bef834785d9c708c053fae5eaf6ce32b9ead27688745"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f2000_n3_span50_d0ms_r2.json": {
+      "bytes": 5770,
+      "sha256": "cab330fa16019dbafc1e867f07855a993dca946bd71d50c23f1a5b24f0484615"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f40000_n3_span100_d0ms_r0.json": {
+      "bytes": 5783,
+      "sha256": "00bc5ddd6b3b59f8929acb7b549d779457b87285b8f4152fdccd46ad74604ec5"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f40000_n3_span100_d0ms_r1.json": {
+      "bytes": 5783,
+      "sha256": "b8925b9bd5faf07467e49574c8a97e549dbeed258b0d6225cc529706713226ca"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f40000_n3_span100_d0ms_r2.json": {
+      "bytes": 5783,
+      "sha256": "97703a3e10eda10c1eb382f4cdf72ab63f6a127829e3aeabbb8ac7a7ceecace0"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f40000_n3_span200_d0ms_r0.json": {
+      "bytes": 5784,
+      "sha256": "2afb0c87c0810411fa9f26236bb9b7a74c1148f3fb2d982feba3880b3520f244"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f40000_n3_span200_d0ms_r1.json": {
+      "bytes": 5784,
+      "sha256": "ad00f189c9a23a6456649e03e8853bd2292db565a61088e2072ab31350091061"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f40000_n3_span200_d0ms_r2.json": {
+      "bytes": 5784,
+      "sha256": "17df55a3854c7184eef3578c3e63677c4db10f94c36566defce50168cb9e00d9"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f40000_n3_span25_d0ms_r0.json": {
+      "bytes": 5781,
+      "sha256": "73a1dc573f9d1651c8e9ee736e05fe1e708d7c5d804fef62f4d79d0b5411188b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f40000_n3_span25_d0ms_r1.json": {
+      "bytes": 5781,
+      "sha256": "964bbc605a1e2e77d89f399b2743d181f45d827026e87996c97847deee64fe74"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f40000_n3_span25_d0ms_r2.json": {
+      "bytes": 5781,
+      "sha256": "d7247b252c325801c4f7dc858d0e1bc6822effa70c46aa02ca19a038bbb9e0c7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f40000_n3_span480_d0ms_r0.json": {
+      "bytes": 5771,
+      "sha256": "1c6df18119354a5acc559e6e6c416efd63e9b8da02529d36b78634cf7e02310b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f40000_n3_span480_d0ms_r1.json": {
+      "bytes": 5771,
+      "sha256": "1179cf622c88ea43fc0288c1169011dcc7785d13cc97967aa3a9e8748d8f9b75"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f40000_n3_span480_d0ms_r2.json": {
+      "bytes": 5771,
+      "sha256": "6f0896e2518aeaeb33562027f5d16b983c5a2836dbf6985f4b9222cf4829e38d"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f40000_n3_span50_d0ms_r0.json": {
+      "bytes": 5779,
+      "sha256": "bf4ad2675da98e8ab3cbcbed77ee3138c819d69cef0220c95c4092fa478c2974"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f40000_n3_span50_d0ms_r1.json": {
+      "bytes": 5779,
+      "sha256": "680b85d82d8894e38689fb88bc9b398d09d06292df8b70f30ac71e912d3f6f1c"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/historical_grid_chain_f40000_n3_span50_d0ms_r2.json": {
+      "bytes": 5779,
+      "sha256": "86d8e75c63c738192156aae250dc4487ba602f2ff3387853549195c9467d4f43"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_cad_f20000_n31_span100_d2ms_r0.json": {
+      "bytes": 5771,
+      "sha256": "0d444c1a88801499253263148b54cf2cbf6e7fd4501914be521225c3817986f5"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_cad_f20000_n31_span100_d2ms_r1.json": {
+      "bytes": 5771,
+      "sha256": "ce4e48b23e02303f9fb2e70eee2107306cfc96333f8a76cde09db989ae23c2b2"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_cad_f20000_n31_span100_d2ms_r2.json": {
+      "bytes": 5771,
+      "sha256": "1d3084e0b2f26e788205a1696ef8bcc54295279070550cda16c5af690d0ff297"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_cad_f20000_n31_span200_d2ms_r0.json": {
+      "bytes": 5770,
+      "sha256": "395539f9a637c3959273f702279369ee2ef3baf71f87dbdbcb2ee811dc2eedb0"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_cad_f20000_n31_span200_d2ms_r1.json": {
+      "bytes": 5770,
+      "sha256": "7dcfdd54e64f1f145821762a4eb617395ad1c7ab326cbcb993f6d3519d946b21"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_cad_f20000_n31_span200_d2ms_r2.json": {
+      "bytes": 5770,
+      "sha256": "6c53bbe34eb804ba0509301c021de42c13f97a219174eadb74d3cae02e0a6451"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_cad_f20000_n31_span25_d2ms_r0.json": {
+      "bytes": 5767,
+      "sha256": "bfc5999c0932cc928571f3d349e2367dec0db6b52164ddab97f5b34dab2844fd"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_cad_f20000_n31_span25_d2ms_r1.json": {
+      "bytes": 5767,
+      "sha256": "2eeadcfc96fe48b65d647f0acd8055810f32be43fcf46fc038bbc668e75e1ca3"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_cad_f20000_n31_span25_d2ms_r2.json": {
+      "bytes": 5767,
+      "sha256": "bc5b5aff15ccd33283e630946b2db1594547e000d37b23e5115cdc653030ddf7"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_cad_f20000_n31_span480_d2ms_r0.json": {
+      "bytes": 5757,
+      "sha256": "af0f45d7d2f29a8c55275560bacb6a58e6594f791f23b494717df9817849b0dd"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_cad_f20000_n31_span480_d2ms_r1.json": {
+      "bytes": 5757,
+      "sha256": "3e6b788f6d0a8b71287114f835072c8f736322a93abdd840d88f82dcb84b59a6"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_cad_f20000_n31_span480_d2ms_r2.json": {
+      "bytes": 5757,
+      "sha256": "fe4b658ed6a542ed7d265daa451ac45062241a2fd4ac9e63f1c91c1340c0c92a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_cad_f20000_n31_span50_d2ms_r0.json": {
+      "bytes": 5766,
+      "sha256": "ed2197fe27eaa91b2e918095c22884eeee009ad02f219aa12ad5fc61b13a390f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_cad_f20000_n31_span50_d2ms_r1.json": {
+      "bytes": 5766,
+      "sha256": "f442e2312a0317fcd3c13488b5b9b610ef845433243b326e17cab6a39d0f229a"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_cad_f20000_n31_span50_d2ms_r2.json": {
+      "bytes": 5766,
+      "sha256": "ba28f543c3398e10039149b6f03d18ca02e59fe202619edbf6438989468f8241"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_chain_f20000_n31_span100_d0ms_r0.json": {
+      "bytes": 5767,
+      "sha256": "3cc782de31deff622a2ea270fd763886fbb467235cb0dcb4a271ac9fb8d6f7ab"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_chain_f20000_n31_span100_d0ms_r1.json": {
+      "bytes": 5767,
+      "sha256": "9c32cb33945ddfd9c06e319597d1d1ce7e16992bca547d49ae7d4d9462a584be"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_chain_f20000_n31_span100_d0ms_r2.json": {
+      "bytes": 5767,
+      "sha256": "175efa92915cf40728bf8b228b75113b2122d95295e4aee3bb85d0e410c8d824"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_chain_f20000_n31_span200_d0ms_r0.json": {
+      "bytes": 5766,
+      "sha256": "edf140022f2754fcdf2d14e0f5a74ae19396581f9f8d37fab42415737dee2653"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_chain_f20000_n31_span200_d0ms_r1.json": {
+      "bytes": 5766,
+      "sha256": "65c8c7826719969c36081e34a65a000efd26c3d7fd1a722b1b7086102a8b420b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_chain_f20000_n31_span200_d0ms_r2.json": {
+      "bytes": 5766,
+      "sha256": "c5925f935e1fe79edc2eb64a54de1cd6e4eac4c95a636c41f0e19b7e1ee3ae23"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_chain_f20000_n31_span25_d0ms_r0.json": {
+      "bytes": 5763,
+      "sha256": "9cf9798a7288ef3186c6ac67f13a501e1941727073d02e8daeb73858ec62f646"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_chain_f20000_n31_span25_d0ms_r1.json": {
+      "bytes": 5763,
+      "sha256": "c46cb7550f43462bcdb2fc366d3070a2491c453d93d4d1792b3f639dec8b0e3b"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_chain_f20000_n31_span25_d0ms_r2.json": {
+      "bytes": 5763,
+      "sha256": "966c6a12ffdfe50b9f0f698cfe87f52e15791c77e166745ef35c8b8c0bb3ceaa"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_chain_f20000_n31_span480_d0ms_r0.json": {
+      "bytes": 5753,
+      "sha256": "487ce125344d48af177d4b137de3a0cebb4a376396beed05cf7c136dce9cf76f"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_chain_f20000_n31_span480_d0ms_r1.json": {
+      "bytes": 5753,
+      "sha256": "85253fae10dec2a2851b6bd5af04907931410fc983d23954fa2662d7a3966393"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_chain_f20000_n31_span480_d0ms_r2.json": {
+      "bytes": 5753,
+      "sha256": "3898dfdc37580a104452879ec288c8ad3ef0377b6db5618657fb2071ed65c3e8"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_chain_f20000_n31_span50_d0ms_r0.json": {
+      "bytes": 5762,
+      "sha256": "67705bbfb69f98813e843cd9b6e282f98f2636ab8e8ed9361ac464dfaf1410b3"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_chain_f20000_n31_span50_d0ms_r1.json": {
+      "bytes": 5762,
+      "sha256": "58e0517ff3329cd78de4d9e61c6cc41f852d6a1dc0a36db5863974993006bd46"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/cases/long_chain_chain_f20000_n31_span50_d0ms_r2.json": {
+      "bytes": 5762,
+      "sha256": "2ff369c3f89759a9062cf8374b2ced78db02dce557440f9864896e98b02ba187"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/operating-envelope-runtime-v1/conditions.json": {
+      "bytes": 169978,
+      "sha256": "667123297b2934a98c127ccb95d5fbf145a1db43ddf8b2df502d5d171c866986"
+    },
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P1-operating-envelope-runtime-v1.json": {
+      "bytes": 396188,
+      "sha256": "b9aedec9ffb616908e759c77b273bdacdcce18bc955cc537c598e9f3c96303a1"
+    }
+  }
+}

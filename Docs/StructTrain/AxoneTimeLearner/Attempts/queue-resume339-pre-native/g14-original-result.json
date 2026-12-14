@@ -1,0 +1,15 @@
+{
+  "kind": "axone_peer_main_group_execution",
+  "finished": true,
+  "complete": false,
+  "models_executed": null,
+  "group_ordinal": 14,
+  "compiled_root_commit": "b80d969ba8fdd93227673bb6a48047aa28b70c42",
+  "execution_node": "RYZEN7-5825U",
+  "all_owned_worker_jobs_closed": false,
+  "local_staging_root": "C:\\Projects\\nmsdk-axone-staging\\peer-main-b80d969b-g14-n14-01",
+  "training_repeated": false,
+  "original_g00_repeated": false,
+  "local_staging_is_archive_authority": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\Run-AxonePeerMainEvaluationGroup.py\", line 93, in main\n    samples=two_memory_samples();p.need(all(enough(s)for s in samples),'group_actual_memory');write(local/'memory-before.json',samples)\n                                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\qualified-science234-source-01\\peer_main_evaluation.py\", line 15, in need\n    if not v:raise ValueError('peer_main_evaluation_'+reason)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: peer_main_evaluation_group_actual_memory\n"
+}

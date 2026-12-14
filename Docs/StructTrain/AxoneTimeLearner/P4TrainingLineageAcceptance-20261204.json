@@ -1,0 +1,99 @@
+{
+  "kind": "axone_training_lineage_sdk_engineering_receipt",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "model_executed_by_recorder": false,
+  "classification_evaluated": false,
+  "main_M4_evaluation_performed": false,
+  "engineering_M": 2,
+  "native_cases": 2,
+  "matched_calibration_window_pairs": 9,
+  "samples_per_window": 601,
+  "all_calibration_samples_equal": true,
+  "all_calibration_decisions_equal": true,
+  "threshold": 0.0035480404510312147,
+  "strict_parent_lineage_roundtrip_and_rejections_checked_by_native_test": true,
+  "archive_pointer": {
+    "kind": "axone_server15_archive_pointer",
+    "schema_version": 1,
+    "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+    "computer": "AQUA3060",
+    "authoritative_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+    "volume_serial": "CC129017",
+    "attempt_relative": "NativeChecks/training-lineage-a08a37e9-01",
+    "manifest_relative": "Seals/training-lineage-a08a37e9-01/manifest.json",
+    "manifest": {
+      "bytes": 31215,
+      "sha256": "62638647fff05c7370021d56c52f913a9693a2303f30944fae6aced56ad5c4f5"
+    },
+    "file_count": 132,
+    "total_bytes": 73499149,
+    "integrity": "two_equal_full_inventories",
+    "status": {
+      "role": "native",
+      "process_closure": "bound_windows_job_closed",
+      "process_evidence": {
+        "execution": "completed",
+        "validity": "valid",
+        "runtime_provenance": "loaded_files_captured",
+        "cooperative_capture": "completed"
+      },
+      "complete": true,
+      "validity": "valid",
+      "assertion_status": "passed",
+      "native_checks_passed": true,
+      "scientific_verdict": null
+    },
+    "scientific_verdict": null
+  },
+  "trace_pairs": [
+    {
+      "window": 0,
+      "sha256": "b4e41955141f574616656e59f8626a9ad872c5fdbc887d58d6aa0e16670537c5",
+      "samples": 601
+    },
+    {
+      "window": 1,
+      "sha256": "8e0e829d03ddeb41523823ac840780bff5ae551a69935f099e1008cb69026e4a",
+      "samples": 601
+    },
+    {
+      "window": 2,
+      "sha256": "1641f208cdd8a2e3403af609ae444357084081d2eb3f5b3f2f480a4c925c1ab7",
+      "samples": 601
+    },
+    {
+      "window": 3,
+      "sha256": "a403ea80fe447469d31d75cbac05e67ec7d40c097e85146a06a774a526d800bc",
+      "samples": 601
+    },
+    {
+      "window": 4,
+      "sha256": "745d459fae3d2bf0e04d0a7b8217d977b27cbf9738c3ef4cf60f1aa5c7f5f721",
+      "samples": 601
+    },
+    {
+      "window": 5,
+      "sha256": "93cfe9f830e86c250e3c379ef4ac1b17c68b09f4b4bed06c0112eb210b9410b2",
+      "samples": 601
+    },
+    {
+      "window": 6,
+      "sha256": "02419e24d1d30b3fd8fca21b08c6c6b2968c8564b40618a45481f7d955fc8eea",
+      "samples": 601
+    },
+    {
+      "window": 7,
+      "sha256": "df0ff418a0319e55149936fc4c2bbab84532910e09614951a89203b372b916c5",
+      "samples": 601
+    },
+    {
+      "window": 8,
+      "sha256": "62af1542e96391a4a0a58a4fe8b2ca8be56156d3cb55c8f51bec7ca2b00f2333",
+      "samples": 601
+    }
+  ],
+  "producer_sha256": "03774506e4356aad72200d033b1b7af71794c113a1cd2e9749c31c613a9a0ce8",
+  "canonical_reader_sha256": "d09cee240b12c3b0989ffc33b5a4443f1dfcb4d081f668c1a52c251675f8714d",
+  "scientific_verdict": null
+}

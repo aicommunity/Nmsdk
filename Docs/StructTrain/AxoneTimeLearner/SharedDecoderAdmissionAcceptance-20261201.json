@@ -1,0 +1,29 @@
+{
+  "kind": "axone_server15_native_gate",
+  "schema_version": 1,
+  "source_commit": "039cc70ef5406b62e54f9e1208ce9a4a7dc756f1",
+  "partition": "all",
+  "selected_test_id": null,
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "scientific_verdict": null,
+  "complete": true,
+  "native_checks_passed": true,
+  "expected_cases": 5,
+  "gate": {
+    "kind": "timelearner_native_test_gate_result",
+    "schema_version": 1,
+    "execution": "completed",
+    "validity": "valid",
+    "assertion_status": "passed",
+    "reason": "complete_declared_test_inventory",
+    "inventory": {
+      "expected": 5,
+      "observed": 5,
+      "failed_test_ids": [],
+      "assertion_status": "passed",
+      "sha256": "39bf12aad9024a117ce6aa5937b1073aa0e36b8a79a5947a91d1aea4305c4c10"
+    },
+    "scientific_verdict": null
+  },
+  "runtime_fingerprint": "a06faa32966c665ad0aaeeda8a21def5f34352db20cb5e6181ba4a093c5f8b09"
+}

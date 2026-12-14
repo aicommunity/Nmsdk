@@ -1,0 +1,31 @@
+{
+  "kind": "axone_main_g04_numeric_aggregate",
+  "case_ids": [
+    "axone_span100_c25pf_rs_canonical_b2048",
+    "axone_span100_c25pf_rs_canonical_b512",
+    "axone_span100_c25pf_rs_hetero_s00_b2048",
+    "axone_span100_c25pf_rs_hetero_s01_b2048",
+    "axone_span100_c25pf_rs_hetero_s02_b2048",
+    "axone_span100_c25pf_rs_hetero_s03_b2048",
+    "axone_span100_c25pf_rs_hetero_s04_b2048",
+    "axone_span100_c25pf_rs_hetero_s05_b2048",
+    "axone_span100_c25pf_rs_hetero_s06_b2048",
+    "axone_span100_c25pf_rs_hetero_s07_b2048"
+  ],
+  "conditions": 10,
+  "actual_windows": 3170,
+  "actual_samples": 95103170,
+  "accepted_classifiers": 10,
+  "independent_counts": {
+    "TP": 10,
+    "FP": 0,
+    "FN": 0,
+    "TN": 2560,
+    "target_trials_with_outside_spikes": 0
+  },
+  "finalizer_record": {
+    "bytes": 31255,
+    "sha256": "e6b7cc26b5a2971a79cce69fee16dd5b47b5a19892257846e596fa441ba5a250"
+  },
+  "models_executed": false
+}

@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "C:\Projects\nmsdk-axone-control\probe-peer-session528.py", line 182, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ~~~~^^
+  File "C:\Projects\nmsdk-axone-control\probe-peer-session528.py", line 172, in main
+    need(not sys.argv[1:],'explicit_peer_readiness');own,p=declaration();OUT.mkdir(exist_ok=False)
+                                                           ~~~~~~~~~~~^^
+  File "C:\Projects\nmsdk-axone-control\probe-peer-session528.py", line 82, in declaration
+    path.read_bytes()==blob(RECEIVER,own['root_commit'],row['workspace_path']),'source_bytes')
+                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\nmsdk-axone-control\probe-peer-session528.py", line 67, in blob
+    def blob(repo,commit,path):return git(repo,'show',commit+':'+path)
+                                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\nmsdk-axone-control\probe-peer-session528.py", line 63, in git
+    need(done.returncode==0 and len(done.stdout)+len(done.stderr)<=4*MIB,'bounded_git_read')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\nmsdk-axone-control\probe-peer-session528.py", line 35, in need
+    if not condition:raise ValueError('P8_peer528_'+reason)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: P8_peer528_bounded_git_read

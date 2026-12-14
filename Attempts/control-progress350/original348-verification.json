@@ -1,0 +1,53 @@
+{
+  "actual_priority_class": 16384,
+  "compiler_executed": false,
+  "complete": false,
+  "copied_new_sdk": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\prepare-retained-readiness21-348.py\", line 188, in worker\n    repositories,pack_total=independent_stores(portable.SDK,before,retained_files)\n                            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\prepare-retained-readiness21-348.py\", line 121, in independent_stores\n    meta=target/'.git';assert meta.is_dir() and (meta/'shallow').read_bytes()==(state['head']+'\\n').encode('ascii')\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "kind": "axone_retained_readiness21_bundle_preparation",
+  "models_executed": false,
+  "native21_started": false,
+  "old_inventory_repeated": false,
+  "predecessor": {
+    "closed_job": {
+      "all_processes_closed": true,
+      "child_resumed": true,
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "execution": "timeout",
+      "job_name": "Local\\AxoneWorker-73c7f00c-6640-4328-baa5-88dbdc5b7b4d",
+      "job_pids_after_main_signal": [],
+      "kind": "axone_windows_owned_worker_result",
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "ownership_scope": "bound_windows_worker_job",
+      "process_times": {
+        "creation_filetime": "134411283288671478",
+        "exit_filetime": "134411427291286872",
+        "kernel_time_100ns": "2932968750",
+        "user_time_100ns": "1979218750"
+      },
+      "reason": "timeout",
+      "returncode": 1460,
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "validity": "valid",
+      "wall_seconds": 14400.080220300006
+    },
+    "original_negative_preserved": true,
+    "owner": {
+      "bytes": 2065,
+      "path": "C:\\Projects\\nmsdk-axone-control\\portable-readiness331-owner-01\\result.json",
+      "sha256": "145e42dc24f62462944861c6f40554b063160d0854d6c63884e3ff28d0936aef"
+    }
+  },
+  "retained_namespace_written": false,
+  "source_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests_run": 26
+  }
+}

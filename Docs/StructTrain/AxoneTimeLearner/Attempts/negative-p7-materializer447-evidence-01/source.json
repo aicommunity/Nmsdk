@@ -1,0 +1,89 @@
+{
+  "kind": "axone_bounded_P7_materialization447_source",
+  "schema_version": 1,
+  "root_commit": "a789c4cfe25ec9980658146252621016de5fce70",
+  "bin_commit": "587ef236cffacf48c114d6c27aa6cdf8348f17ed",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-materializer447/qualify-materializer447.py",
+  "entry_record": {
+    "bytes": 6297,
+    "sha256": "337aab0163f8cb85b6b16a3402fbc630792c7e5f0e502f6fe86b3b8425150560"
+  },
+  "files": [
+    {
+      "name": "qualify-materializer447.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p7-materializer447/qualify-materializer447.py",
+      "bytes": 6297,
+      "sha256": "337aab0163f8cb85b6b16a3402fbc630792c7e5f0e502f6fe86b3b8425150560"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "native_test_extension.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+      "bytes": 28418,
+      "sha256": "2e12eca8f3fa069604f9056f6b80a8e44995905e760a11ecd4487c3fb2583324",
+      "source_commit": "112ae76f7060d37495817857adb3788f85b68e6f"
+    },
+    {
+      "name": "p7_bounded_materialization.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p7_bounded_materialization.py",
+      "bytes": 6125,
+      "sha256": "49217a66b07fe7cb4776468c20021f467c3af4648359530cff2403384f36bf60"
+    },
+    {
+      "name": "test_p7_bounded_materialization.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p7_bounded_materialization.py",
+      "bytes": 6238,
+      "sha256": "a6f8aa3f1363386aa0a165bf1f68f66592de1273e0b93a5e9a0b95776f80229e"
+    }
+  ],
+  "packs": [
+    {
+      "name": "current-root.pack",
+      "repository_path": "",
+      "bytes": 5878922,
+      "sha256": "2917229ba4438530b7dfeb94cacfc13da290785eed0f413173339cd07ad70771",
+      "finite_named_files": 2330,
+      "descendant_trees": 208,
+      "objects": 2539,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "qualified394-root.pack",
+      "repository_path": "",
+      "bytes": 35568,
+      "sha256": "e1a84b88320f8cae77f4d88b056797ed447631e8cb24416fb96a887c223a3192",
+      "finite_named_files": 1,
+      "descendant_trees": 3,
+      "objects": 6,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "current-bin.pack",
+      "repository_path": "Bin",
+      "bytes": 19024,
+      "sha256": "7872f7c5a0ba4a1c1510dd2e0e6b04a31a3ab4cdccfe5e3b0ee39223198a2cae",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-bounded-source-materialization-v1.json",
+  "policy_record": {
+    "bytes": 443,
+    "sha256": "42c79222cbc78ff042c20e6e9ef017731059873969833cb4146b61436410249c"
+  },
+  "packet_verification": {
+    "bytes": 1491,
+    "name": "isolated-packet-verification.json",
+    "sha256": "40795497be98cc2e48e0313184dcb190c8fd3d21d9efc2d7b1ecee86fefadd31"
+  }
+}

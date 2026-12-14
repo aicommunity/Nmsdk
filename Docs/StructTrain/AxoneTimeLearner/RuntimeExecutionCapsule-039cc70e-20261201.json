@@ -1,0 +1,299 @@
+{
+  "kind": "axone_execution_runtime_capsule",
+  "schema_version": 1,
+  "preparation_complete": true,
+  "source_directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\039cc70e-release-01",
+  "execution_directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\039cc70e-execution-01",
+  "policy": {
+    "kind": "axone_execution_runtime_policy",
+    "schema_version": 1,
+    "excluded_extensions": [
+      ".exp",
+      ".ilk",
+      ".lib",
+      ".pdb"
+    ],
+    "required_files": [
+      "NeuroModelerConsole.exe",
+      "NeuroModelerConsole.ini",
+      "Qt5Core.dll",
+      "Qt5SerialPort.dll",
+      "Test_PulseLib_StorageComponents.exe"
+    ],
+    "maximum_total_runtime_copy_bytes": 17179869184,
+    "all_other_files_and_relative_paths_preserved": true,
+    "model_execution_allowed": false,
+    "native_loaded_file_capture_still_required": true
+  },
+  "copies": 11,
+  "source_inventory": {
+    "boost_atomic-vc143-mt-x64-1_92.dll": {
+      "bytes": 15872,
+      "sha256": "4c99052994f6eab7960be68fbb9edcbd31a811e316864b86e694120025c46349"
+    },
+    "boost_chrono-vc143-mt-x64-1_92.dll": {
+      "bytes": 35840,
+      "sha256": "03cdfe1d3356131375e2ea3c5f48029d6e5d6321a8bfe6b78ca75e2906e113d8"
+    },
+    "boost_container-vc143-mt-x64-1_92.dll": {
+      "bytes": 54784,
+      "sha256": "fe6ad69b6e6f755382dcec8a7a7126b4e27ad29d891c879c84b121a3a5cef8d1"
+    },
+    "boost_date_time-vc143-mt-x64-1_92.dll": {
+      "bytes": 10240,
+      "sha256": "41c5fe9569b24fa6962d53f537cb95e94cea681cfcf2db8c1fb2ef4709a0ce7e"
+    },
+    "boost_filesystem-vc143-mt-x64-1_92.dll": {
+      "bytes": 144896,
+      "sha256": "6d89282137dcaf126aa7fcbc95cda64a15cfe09631e8b218d807a55ca83f8325"
+    },
+    "boost_program_options-vc143-mt-x64-1_92.dll": {
+      "bytes": 344576,
+      "sha256": "0ed8ce00326a94a9c567a641085a44dfa46dd870d678e8c32fbce9b261895528"
+    },
+    "boost_thread-vc143-mt-x64-1_92.dll": {
+      "bytes": 75776,
+      "sha256": "888daf831a99765a9ccd30dfebb80ba4b9f41dd4f1eb5e0ee4dae976bbfd1801"
+    },
+    "gflags.dll": {
+      "bytes": 121344,
+      "sha256": "bf8b3487c630483b9ce052903760c6f14a2f219d9947f05d10a118a704d42792"
+    },
+    "glog.dll": {
+      "bytes": 211456,
+      "sha256": "581d695ed23d13ea89a0666a419779e4c4f1b5647acf67cf34facfeefd8638ac"
+    },
+    "gmock.dll": {
+      "bytes": 515072,
+      "sha256": "e18e5e6c9d330886fd73577dd57c16b0bfeb1ab5f2ec78cb4a6aea5f50f35269"
+    },
+    "gmock_main.dll": {
+      "bytes": 515072,
+      "sha256": "f9a8f6ca3aa69feee8ed39e692756cf116f4f49bc3f0420adc52eaa0c9d9809f"
+    },
+    "gtest.dll": {
+      "bytes": 446976,
+      "sha256": "aee129ca43f27156249da7ef6588acc0cf2af4fe200003e04ad8e2816e13d394"
+    },
+    "gtest_main.dll": {
+      "bytes": 75776,
+      "sha256": "895ef6578c6af96cc633507342d1f6b2f4bc7054eac3f9ddb39ff6da193a9ad2"
+    },
+    "Lib.CMake/NeuroModelerConsole.exp": {
+      "bytes": 1718330,
+      "sha256": "df19f1b5ee0d8c0d7d4db29ac44a00aebf795be057c276e4a851bb605fa46a0b"
+    },
+    "Lib.CMake/NeuroModelerConsole.lib": {
+      "bytes": 2898382,
+      "sha256": "ae9bc2057633e743cb24abe29adc0712739fc0900cf88dec931656683962ea99"
+    },
+    "Lib.CMake/Nmsdk-MotionControlLib.core.lib": {
+      "bytes": 170703626,
+      "sha256": "2ac92941f510af8170affe309f9a2f6c1c0a3f2ec54fa843458ab765558f6bc2"
+    },
+    "Lib.CMake/Nmsdk-PulseLib.core.lib": {
+      "bytes": 787197148,
+      "sha256": "aa5d83bf16afbc8cf8f5ca438f322d1e634d6bca1ef4071198fb30322a789df5"
+    },
+    "Lib.CMake/Rdk-BasicLib.qt.lib": {
+      "bytes": 82315870,
+      "sha256": "4457af7b65f03fbb604f13f78981e32d3e5e55b912930c5653ee680615ced5c3"
+    },
+    "Lib.CMake/Rdk-CvBasicLib.qt.lib": {
+      "bytes": 195536676,
+      "sha256": "d70940ee2467164b4ad2cdbe1e5e11e17b6821700fb678971f6b5034c9334f24"
+    },
+    "Lib.CMake/Rdk-HardwareLib.gui.lib": {
+      "bytes": 76896274,
+      "sha256": "01e92592a1a1002dfa2631f40fd483acabea821e708c2df1a94a3ed39f56faec"
+    },
+    "Lib.CMake/Rdk-HardwareLib.qt.lib": {
+      "bytes": 85798142,
+      "sha256": "6154b20c1527dc3e744fb57a4bba78eb939d61bcad284a7ea56ac4fe4c090750"
+    },
+    "Lib.CMake/rdk.static.qt.lib": {
+      "bytes": 263971192,
+      "sha256": "9b91a12f3aa3fc5c438d3e4aa0e935f7fbd164cc0cf9d4fac3e388582e8d0734"
+    },
+    "Lib.CMake/Test_PulseLib_StorageComponents.exp": {
+      "bytes": 1735406,
+      "sha256": "7f3c49f694fc8cc939e09b9de43e4a33dec05c8aa9fa7de70983911321e52d12"
+    },
+    "Lib.CMake/Test_PulseLib_StorageComponents.lib": {
+      "bytes": 3010602,
+      "sha256": "1f66b46420155e52e2284c732f3c7a34ed749d82a3a6b0a44493c32f3ea00de0"
+    },
+    "libcurl.dll": {
+      "bytes": 741888,
+      "sha256": "225f985766e34bf9c7672798678de0f80cddb2291124b185830fafc620a718db"
+    },
+    "NeuroModelerConsole.exe": {
+      "bytes": 13102592,
+      "sha256": "1b815550eb5ef351bd1ad4f9a523f339055e1ad01e1c1ff3da39486336ea8e76"
+    },
+    "NeuroModelerConsole.ini": {
+      "bytes": 434,
+      "sha256": "f95a6231bea3f9f167a7891b774362553ca35843a62249dc0571bdd30b4b785b"
+    },
+    "qt.conf": {
+      "bytes": 33,
+      "sha256": "52ed9add5c4def7a30c99bc18714f9f9c560acd10801f495a59cd60b51cdce3b"
+    },
+    "Qt5Core.dll": {
+      "bytes": 6023664,
+      "sha256": "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a"
+    },
+    "Qt5SerialPort.dll": {
+      "bytes": 75760,
+      "sha256": "dd712a412e2d5fd5f879d38bb70d9e79007fea402192d57924e2ee742de7831d"
+    },
+    "Test_PulseLib_StorageComponents.exe": {
+      "bytes": 31722496,
+      "sha256": "8d99f4098c1b517c3b237a0325eb152f424f6c2f91b24c060520161cea1e16bb"
+    },
+    "z.dll": {
+      "bytes": 91136,
+      "sha256": "248584833236a40cc54597140e7865f907b90816ab69da60730f7b5ee2354feb"
+    }
+  },
+  "execution_inventory": {
+    "boost_atomic-vc143-mt-x64-1_92.dll": {
+      "bytes": 15872,
+      "sha256": "4c99052994f6eab7960be68fbb9edcbd31a811e316864b86e694120025c46349"
+    },
+    "boost_chrono-vc143-mt-x64-1_92.dll": {
+      "bytes": 35840,
+      "sha256": "03cdfe1d3356131375e2ea3c5f48029d6e5d6321a8bfe6b78ca75e2906e113d8"
+    },
+    "boost_container-vc143-mt-x64-1_92.dll": {
+      "bytes": 54784,
+      "sha256": "fe6ad69b6e6f755382dcec8a7a7126b4e27ad29d891c879c84b121a3a5cef8d1"
+    },
+    "boost_date_time-vc143-mt-x64-1_92.dll": {
+      "bytes": 10240,
+      "sha256": "41c5fe9569b24fa6962d53f537cb95e94cea681cfcf2db8c1fb2ef4709a0ce7e"
+    },
+    "boost_filesystem-vc143-mt-x64-1_92.dll": {
+      "bytes": 144896,
+      "sha256": "6d89282137dcaf126aa7fcbc95cda64a15cfe09631e8b218d807a55ca83f8325"
+    },
+    "boost_program_options-vc143-mt-x64-1_92.dll": {
+      "bytes": 344576,
+      "sha256": "0ed8ce00326a94a9c567a641085a44dfa46dd870d678e8c32fbce9b261895528"
+    },
+    "boost_thread-vc143-mt-x64-1_92.dll": {
+      "bytes": 75776,
+      "sha256": "888daf831a99765a9ccd30dfebb80ba4b9f41dd4f1eb5e0ee4dae976bbfd1801"
+    },
+    "gflags.dll": {
+      "bytes": 121344,
+      "sha256": "bf8b3487c630483b9ce052903760c6f14a2f219d9947f05d10a118a704d42792"
+    },
+    "glog.dll": {
+      "bytes": 211456,
+      "sha256": "581d695ed23d13ea89a0666a419779e4c4f1b5647acf67cf34facfeefd8638ac"
+    },
+    "gmock.dll": {
+      "bytes": 515072,
+      "sha256": "e18e5e6c9d330886fd73577dd57c16b0bfeb1ab5f2ec78cb4a6aea5f50f35269"
+    },
+    "gmock_main.dll": {
+      "bytes": 515072,
+      "sha256": "f9a8f6ca3aa69feee8ed39e692756cf116f4f49bc3f0420adc52eaa0c9d9809f"
+    },
+    "gtest.dll": {
+      "bytes": 446976,
+      "sha256": "aee129ca43f27156249da7ef6588acc0cf2af4fe200003e04ad8e2816e13d394"
+    },
+    "gtest_main.dll": {
+      "bytes": 75776,
+      "sha256": "895ef6578c6af96cc633507342d1f6b2f4bc7054eac3f9ddb39ff6da193a9ad2"
+    },
+    "libcurl.dll": {
+      "bytes": 741888,
+      "sha256": "225f985766e34bf9c7672798678de0f80cddb2291124b185830fafc620a718db"
+    },
+    "NeuroModelerConsole.exe": {
+      "bytes": 13102592,
+      "sha256": "1b815550eb5ef351bd1ad4f9a523f339055e1ad01e1c1ff3da39486336ea8e76"
+    },
+    "NeuroModelerConsole.ini": {
+      "bytes": 434,
+      "sha256": "f95a6231bea3f9f167a7891b774362553ca35843a62249dc0571bdd30b4b785b"
+    },
+    "qt.conf": {
+      "bytes": 33,
+      "sha256": "52ed9add5c4def7a30c99bc18714f9f9c560acd10801f495a59cd60b51cdce3b"
+    },
+    "Qt5Core.dll": {
+      "bytes": 6023664,
+      "sha256": "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a"
+    },
+    "Qt5SerialPort.dll": {
+      "bytes": 75760,
+      "sha256": "dd712a412e2d5fd5f879d38bb70d9e79007fea402192d57924e2ee742de7831d"
+    },
+    "Test_PulseLib_StorageComponents.exe": {
+      "bytes": 31722496,
+      "sha256": "8d99f4098c1b517c3b237a0325eb152f424f6c2f91b24c060520161cea1e16bb"
+    },
+    "z.dll": {
+      "bytes": 91136,
+      "sha256": "248584833236a40cc54597140e7865f907b90816ab69da60730f7b5ee2354feb"
+    }
+  },
+  "excluded_files": {
+    "Lib.CMake/NeuroModelerConsole.exp": {
+      "bytes": 1718330,
+      "sha256": "df19f1b5ee0d8c0d7d4db29ac44a00aebf795be057c276e4a851bb605fa46a0b"
+    },
+    "Lib.CMake/NeuroModelerConsole.lib": {
+      "bytes": 2898382,
+      "sha256": "ae9bc2057633e743cb24abe29adc0712739fc0900cf88dec931656683962ea99"
+    },
+    "Lib.CMake/Nmsdk-MotionControlLib.core.lib": {
+      "bytes": 170703626,
+      "sha256": "2ac92941f510af8170affe309f9a2f6c1c0a3f2ec54fa843458ab765558f6bc2"
+    },
+    "Lib.CMake/Nmsdk-PulseLib.core.lib": {
+      "bytes": 787197148,
+      "sha256": "aa5d83bf16afbc8cf8f5ca438f322d1e634d6bca1ef4071198fb30322a789df5"
+    },
+    "Lib.CMake/Rdk-BasicLib.qt.lib": {
+      "bytes": 82315870,
+      "sha256": "4457af7b65f03fbb604f13f78981e32d3e5e55b912930c5653ee680615ced5c3"
+    },
+    "Lib.CMake/Rdk-CvBasicLib.qt.lib": {
+      "bytes": 195536676,
+      "sha256": "d70940ee2467164b4ad2cdbe1e5e11e17b6821700fb678971f6b5034c9334f24"
+    },
+    "Lib.CMake/Rdk-HardwareLib.gui.lib": {
+      "bytes": 76896274,
+      "sha256": "01e92592a1a1002dfa2631f40fd483acabea821e708c2df1a94a3ed39f56faec"
+    },
+    "Lib.CMake/Rdk-HardwareLib.qt.lib": {
+      "bytes": 85798142,
+      "sha256": "6154b20c1527dc3e744fb57a4bba78eb939d61bcad284a7ea56ac4fe4c090750"
+    },
+    "Lib.CMake/rdk.static.qt.lib": {
+      "bytes": 263971192,
+      "sha256": "9b91a12f3aa3fc5c438d3e4aa0e935f7fbd164cc0cf9d4fac3e388582e8d0734"
+    },
+    "Lib.CMake/Test_PulseLib_StorageComponents.exp": {
+      "bytes": 1735406,
+      "sha256": "7f3c49f694fc8cc939e09b9de43e4a33dec05c8aa9fa7de70983911321e52d12"
+    },
+    "Lib.CMake/Test_PulseLib_StorageComponents.lib": {
+      "bytes": 3010602,
+      "sha256": "1f66b46420155e52e2284c732f3c7a34ed749d82a3a6b0a44493c32f3ea00de0"
+    }
+  },
+  "source_bytes": 1726107331,
+  "execution_bytes": 54325683,
+  "total_execution_copy_bytes": 597582513,
+  "parent_unchanged_after_copy": true,
+  "model_executed": false,
+  "cpp_compiled": false,
+  "native_loaded_file_capture_still_required": true,
+  "producer_sha256": "616fbdda7e3db57d3a40d50d705aa0f0f51beaa4b2c533d2236d96e4f5a48a19"
+}

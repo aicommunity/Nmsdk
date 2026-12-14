@@ -1,0 +1,67 @@
+{
+  "admission": {
+    "attempt_id": "p8-peer689-aqua3060-01",
+    "automatic_retry_allowed": false,
+    "capacity_ticket": {
+      "bytes": 763,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\p8-peer689-aqua3060-01.json",
+      "sha256": "356bf008e171806193daa1b08a5b188c43acfc8cfa1fa14cf33fb2c123c4288e"
+    },
+    "case_id": "p8s_span25_r01_same_o7_uniform_activity_plastic_seq",
+    "central_capacity_admission": {
+      "kind": "axone_main_disk_admission",
+      "native_worker_lock_still_required": true,
+      "quantities": {
+        "capacity_bytes": 8589934592,
+        "committed_bytes": 0,
+        "reserved_bytes": 8589934592
+      },
+      "schema_version": 1,
+      "ticket": {
+        "attempt_id": "p8-peer689-aqua3060-01",
+        "case_id": "p8s_span25_r01_same_o7_uniform_activity_plastic_seq",
+        "created_utc_unix": 1797035070.7873354,
+        "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+        "kind": "axone_main_disk_reservation",
+        "owner_nonce": "e68347ab7b0c4131be1ab4e1a1b63b64",
+        "owner_pid_at_reservation": 14180,
+        "pool_id": "f34cd6c4-2006-426d-98e3-ed4d802d402b",
+        "purpose": "native",
+        "registry_directory": "C:\\Projects\\nmsdk-axone-control\\p8-activity689-fixture-capacity-v1",
+        "reserved_bytes": 8589934592,
+        "root_commit": "fd6950fad4623217ed9661ad6aca8c5d676f0c8e",
+        "schema_version": 1,
+        "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+        "token": "6fec0e8f-79e2-46ba-82f3-7560f6e7ee6a",
+        "volume_serial": "CC129017"
+      },
+      "ticket_record": {
+        "bytes": 763,
+        "sha256": "356bf008e171806193daa1b08a5b188c43acfc8cfa1fa14cf33fb2c123c4288e"
+      }
+    },
+    "complete": true,
+    "execution_node": "AQUA3060",
+    "first_claim": "E:\\Nmsdk-AxoneTimeLearner-Data\\PrimaryClaims\\P8PrivateTrainCal\\2f6d3733be8c1ebc3ad86e7c9e45e2ad8444a366ff7f9fa7745806b61d3571a7\\first-native-claim.json",
+    "first_claim_consumed": false,
+    "independent_Test_admitted": false,
+    "native_ID": "AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration",
+    "native_limits": {
+      "maximum_processes": 16,
+      "maximum_wall_seconds": 108000,
+      "memory_bytes": 6442450944
+    },
+    "outer_limits": {
+      "maximum_processes": 32,
+      "maximum_wall_seconds": 118800,
+      "memory_bytes": 8589934592
+    },
+    "physical_execution_sha256": "2f6d3733be8c1ebc3ad86e7c9e45e2ad8444a366ff7f9fa7745806b61d3571a7",
+    "runtime_case": {
+      "bytes": 34283,
+      "sha256": "a4e3d91faedc7842d3095c0a1c3f55d091b5d5dc527beca3fd822c5882e025b4"
+    },
+    "scientific_runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c"
+  },
+  "not_scientific_authority": true
+}

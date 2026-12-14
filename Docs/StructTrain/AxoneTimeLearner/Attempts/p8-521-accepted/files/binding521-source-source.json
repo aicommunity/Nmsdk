@@ -1,0 +1,62 @@
+{
+  "kind": "axone_P8_bind521_source",
+  "schema_version": 1,
+  "root_commit": "df065eefff885779b26770e7e3788c5563d0e4fb",
+  "bin_commit": "118e6fc52c9e3e8e4984606a5c81b814cbd6e0a2",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-longwall-binding521-v1.json",
+  "files": [
+    {
+      "bytes": 6273,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_longwall_runtime_binding.py",
+      "name": "p8_longwall_runtime_binding.py",
+      "sha256": "f364a772d61f92d2b6e57c6113a0a8f15da5df6cb4176c0ddd62a9a5b8754964"
+    },
+    {
+      "bytes": 5437,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p8_longwall_runtime_binding.py",
+      "name": "test_p8_longwall_runtime_binding.py",
+      "sha256": "7171465dae70704e9c84d57e446bc364b18c280d4fb5aacf1468f79877000817"
+    },
+    {
+      "bytes": 10715,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-bind521/prepare-longwall-candidates521.py",
+      "name": "prepare-longwall-candidates521.py",
+      "sha256": "fa4807b74e5549d91ddead72c2c8d4d1ac5844d13e36d9781515e1ec707a5558"
+    },
+    {
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 46979,
+      "sha256": "8122561776b0e381d0244cbfd0ce1bd375f8f5f70e83721a3685c08e65e8a480",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 21711,
+      "sha256": "07206ff15b87c503cb1c1ffe84dd8e7dc2c2d81adbd33349c3dc3b711dedab95",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-longwall-candidates521.py",
+    "bytes": 10715,
+    "sha256": "fa4807b74e5549d91ddead72c2c8d4d1ac5844d13e36d9781515e1ec707a5558"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "axone_closed_queue299_runtime_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed_by_owner": false,
+  "producer_root": "24fc3a1dd020555039f836d5cb0dfe5037b76956",
+  "error": "Traceback (most recent call last):\n  File \"E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\closed-queue299-source-01\\source\\closed_queue_launch299.py\", line 75, in main\n    with OwnedWorker(python=sys.executable,entry=directory/'Run-Server15PeerMainClosedQueue.py',\n         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        arguments=['--output',str(C/'peer-main-queue299-authority-n15-01')],output=D/'Reviews/closed-queue299-authority-job-01',\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        memory_bytes=12*1024**3,maximum_processes=64,maximum_wall_seconds=int(remaining)+1800) as worker:\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\b80d969b\\Scripts\\StructTrain\\AxoneTimeLearner\\windows_owned_worker.py\", line 41, in __init__\n    need(type(maximum_wall_seconds) in (int,float) and\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         0 < maximum_wall_seconds <= 7*86400, 'owned_worker_wall_limit')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\b80d969b\\Scripts\\StructTrain\\AxoneTimeLearner\\windows_owned_worker.py\", line 23, in need\n    raise RuntimeError(reason)\nRuntimeError: owned_worker_wall_limit\n"
+}

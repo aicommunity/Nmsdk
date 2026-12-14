@@ -1,0 +1,41 @@
+{
+  "calibration_requested": false,
+  "classification_requested": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\run-symmetric-native492.py\", line 159, in case_worker\n    ticket=pool.reserve(ATTEMPT,CASE,old['compiled_base_root'],p['reserved_bytes'],uuid.uuid4().hex)\n  File \"C:\\Projects\\nmsdk-axone-sdks\\686dbaf1\\Scripts\\StructTrain\\AxoneTimeLearner\\main_capacity.py\", line 95, in reserve\n    return self.reserve_many(requests)[attempt_id]\n           ~~~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\686dbaf1\\Scripts\\StructTrain\\AxoneTimeLearner\\main_capacity.py\", line 108, in reserve_many\n    need(type(r['attempt_id']) is str and re.fullmatch('[a-z][a-z0-9-]{1,95}',r['attempt_id']) and\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         type(r['case_id']) is str and re.fullmatch('[a-z0-9_]+',r['case_id']),'main_capacity_attempt_identity')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\686dbaf1\\Scripts\\StructTrain\\AxoneTimeLearner\\main_capacity.py\", line 21, in need\n    raise ValueError(reason)\nValueError: main_capacity_attempt_identity\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "model_construction_allowed": true,
+  "native_checks_passed": false,
+  "native_launch_consumed": false,
+  "physical_calculations": 0,
+  "resource_report": {
+    "atomic_byte_ceiling_enforced": false,
+    "calls": 0,
+    "filesystem_samples": 0,
+    "first_stop": null,
+    "kind": "axone_main_output_guard_report",
+    "latest": {
+      "files": 6,
+      "free_bytes": 1670700257280,
+      "log_bytes": 0,
+      "total_bytes": 145447
+    },
+    "limits": {
+      "guard_poll_seconds": 1.0,
+      "maximum_log_bytes": 16777216,
+      "maximum_memory_bytes": 2147483648,
+      "maximum_primary_bytes": 134217728,
+      "maximum_wall_seconds": 300,
+      "minimum_free_bytes": 68719476736
+    },
+    "maximum_observed_bytes": 145447,
+    "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+    "pid": null,
+    "process_termination_performed_by_this_guard": false,
+    "schema_version": 1,
+    "stop_requested": false
+  },
+  "scientific_verdict": null,
+  "training_requested": false
+}

@@ -1,0 +1,92 @@
+{
+  "baseline_numerical_equivalence_for_recorded_window": true,
+  "cleanup_accepted": false,
+  "complete": true,
+  "dense": {
+    "complete": true,
+    "current_binary64_sha256": "486fa43e488aae1e269cf7a2c478768fd7e9373da68ca6ee4bd7f05f1f620bfa",
+    "differing_scalars": 0,
+    "epsilon_used": false,
+    "explicit_reader_fault_injected": false,
+    "first_differences": [],
+    "framed_verifications": [
+      {
+        "frame_count": 80,
+        "raw_bytes": 5195905,
+        "stored_bytes": 238493,
+        "verified": true
+      },
+      {
+        "frame_count": 80,
+        "raw_bytes": 5195905,
+        "stored_bytes": 238493,
+        "verified": true
+      }
+    ],
+    "original_binary64_sha256": "486fa43e488aae1e269cf7a2c478768fd7e9373da68ca6ee4bd7f05f1f620bfa",
+    "primary_files_modified": false,
+    "rows": 30001,
+    "scalars": 450015
+  },
+  "feedback": {
+    "complete": true,
+    "current_binary64_sha256": "98fc3f47b603f0dcc4a717f2d6a9ef5d9a0ba1892060be5e648d62ac4941dff4",
+    "differing_scalars": 0,
+    "epsilon_used": false,
+    "explicit_reader_fault_injected": false,
+    "first_differences": [],
+    "framed_verifications": [
+      {
+        "frame_count": 15,
+        "raw_bytes": 965991,
+        "stored_bytes": 144500,
+        "verified": true
+      },
+      {
+        "frame_count": 15,
+        "raw_bytes": 965991,
+        "stored_bytes": 144500,
+        "verified": true
+      }
+    ],
+    "original_binary64_sha256": "98fc3f47b603f0dcc4a717f2d6a9ef5d9a0ba1892060be5e648d62ac4941dff4",
+    "primary_files_modified": false,
+    "rows": 30001,
+    "scalars": 210007
+  },
+  "initial_fingerprints_equal": true,
+  "one_ULP_fault": {
+    "complete": true,
+    "current_binary64_sha256": "680c9e1488c1136c127e00b78554946a17b489ebc79cd1b14c525d931b98da8f",
+    "differing_scalars": 1,
+    "epsilon_used": false,
+    "explicit_reader_fault_injected": true,
+    "first_differences": [
+      {
+        "column": "R01_soma0",
+        "current_binary64": "0000000000000001",
+        "original_binary64": "0000000000000000",
+        "tick": 0
+      }
+    ],
+    "framed_verifications": [
+      {
+        "frame_count": 80,
+        "raw_bytes": 5195905,
+        "stored_bytes": 238493,
+        "verified": true
+      },
+      {
+        "frame_count": 80,
+        "raw_bytes": 5195905,
+        "stored_bytes": 238493,
+        "verified": true
+      }
+    ],
+    "original_binary64_sha256": "486fa43e488aae1e269cf7a2c478768fd7e9373da68ca6ee4bd7f05f1f620bfa",
+    "primary_files_modified": false,
+    "rows": 30001,
+    "scalars": 450015
+  },
+  "whole_D1_execution_accepted": false
+}

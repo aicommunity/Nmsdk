@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "C:\Projects\nmsdk-axone-control\run-symmetric-native492.py", line 246, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ~~~~^^
+  File "C:\Projects\nmsdk-axone-control\run-symmetric-native492.py", line 212, in main
+    if sys.argv[1:]==['--seal']:return seal_worker(lifecycle,old)
+                                       ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Projects\nmsdk-axone-control\run-symmetric-native492.py", line 192, in seal_worker
+    lifecycle.archive_sealer.seal(SimpleNamespace(**args,attempt=OUT,role='native',seal_id=ATTEMPT))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\nmsdk-axone-control\decoder-native444-source-01\archive_sealer.py", line 317, in seal
+    status = terminal(attempt, args.role)
+  File "C:\Projects\nmsdk-axone-control\decoder-native444-source-01\archive_sealer.py", line 112, in terminal
+    require(document.get("kind") == "axone_server15_native_gate" or delegated or node_control or node_conduction or node_startup or node_readiness,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "unsupported_native_gate_kind")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\nmsdk-axone-control\decoder-native444-source-01\archive_sealer.py", line 17, in require
+    raise RuntimeError(reason)
+RuntimeError: unsupported_native_gate_kind

@@ -1,0 +1,16 @@
+{
+  "Cal_executed": false,
+  "Train_executed": false,
+  "classification_attested": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\run-frozen-evaluation522.py\", line 225, in case_worker\n    monitor=lifecycle.guard(limits);save(OUT/'resource-preflight.json',monitor.preflight())\n  File \"C:\\Projects\\nmsdk-axone-control\\decoder-native444-source-01\\qualified_native_lifecycle417.py\", line 226, in guard\n    return OutputBudgetGuard(OUT, OUT/'resource-cancel.json', dict(\n        maximum_wall_seconds=policy['native_limits']['maximum_wall_seconds'],\n        maximum_memory_bytes=policy['native_limits']['memory_bytes'], **policy['primary_limits']))\n  File \"C:\\Projects\\nmsdk-axone-sdks\\686dbaf1\\Scripts\\StructTrain\\AxoneTimeLearner\\main_execution_budget.py\", line 97, in __init__\n    validate_limits(limits)\n    ~~~~~~~~~~~~~~~^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\686dbaf1\\Scripts\\StructTrain\\AxoneTimeLearner\\main_execution_budget.py\", line 90, in validate_limits\n    need(type(limits.get(name)) is int and lower <= limits[name] <= upper, 'main_resource_limit:'+name)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\686dbaf1\\Scripts\\StructTrain\\AxoneTimeLearner\\main_execution_budget.py\", line 21, in need\n    raise ValueError(reason)\nValueError: main_resource_limit:maximum_wall_seconds\n",
+  "execution_scope": "P8_frozen_post_Cal_Evaluation",
+  "finished": true,
+  "full_P8_accepted": false,
+  "independent_Evaluation_reading_complete": false,
+  "independent_Test_requested": true,
+  "kind": "axone_server15_native_gate",
+  "native_checks_passed": false,
+  "native_launch_consumed": false,
+  "schema_version": 1
+}

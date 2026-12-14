@@ -1,0 +1,49 @@
+{
+  "actual_active_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 171798691840,
+      "committed_bytes": 0,
+      "reserved_bytes": 171798691840
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "p8-activity691-n8-span50-r01-uniform-activity-frozen-01",
+      "case_id": "p8s_span50_r01_same_o7_uniform_activity_frozen_seq",
+      "created_utc_unix": 1797035693.5184152,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "44b4de8e3e6347daab3a656892530cd4",
+      "owner_pid_at_reservation": 9916,
+      "pool_id": "4e019ed5-1239-4bf6-8a10-80a75cd722e2",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\p8-activity691-capacity-v1",
+      "reserved_bytes": 8589934592,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "35f622f6-3c0a-4a75-85fc-4e8806e9f1c8",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 786,
+      "sha256": "13aa52e62187b0ade2f935eedc6e93669823bb2556c909973456ef50294687f2"
+    }
+  },
+  "allocation_state": "reserved",
+  "complete": true,
+  "new_reservations_created": false,
+  "permanent_claim_absent": true,
+  "request": {
+    "bytes": 2135,
+    "path": "Y:\\Nmsdk-AxoneTimeLearner-Data\\Controls\\p8-activity50-capacity714-01\\requests\\4423f4ce55894463ba6700704b9d582c.json",
+    "sha256": "4d901833b3a246d0892df21011ca03a477a10e8d979a8c5d27f77a1974c40202"
+  },
+  "response": {
+    "bytes": 2002,
+    "path": "Y:\\Nmsdk-AxoneTimeLearner-Data\\Controls\\p8-activity50-capacity714-01\\responses\\4423f4ce55894463ba6700704b9d582c.json",
+    "sha256": "af0fdd612e3539dbca7da9149688b815e92ca0ab49e6313d193a7d3ba62c9f21"
+  },
+  "scientific_execution_authority_attested": false
+}

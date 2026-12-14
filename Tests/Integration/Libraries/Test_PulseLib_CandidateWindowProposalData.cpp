@@ -38,6 +38,15 @@ TEST(CandidateWindowProposalData,StrictDataRoundtripDoesNotMintOpaqueReferenceOr
     EXPECT_EQ(EncodeCandidateWindowProposalData(DecodeCandidateWindowProposalData(encoded)),encoded);
     EXPECT_EQ(EncodeCandidateWindowProposalData(DecodeCandidateWindowProposalData(QJsonDocument(encoded).toJson())),encoded);
 }
+TEST(CandidateWindowProposalData,DeclaredEnvelopePolicyIdHasASeparateBoundDataRecipe) {
+    auto r=UntrustedData();const auto oldRecipe=r.windowRecipeId;r.policyId="declared-native-envelope-window-v2";
+    CandidateWindowPolicy policy;policy.schemaVersion=2;policy.policyId=r.policyId;policy.coordinateMode="declared_native_frame_interval";
+    policy.maximumFeatureTerms=64;policy.inputs.resize(2);
+    for(auto& row:policy.inputs) {row.hardLastFrame=400;row.maximumWindowFrames=401;}
+    r.policyBinding=DataHash(EncodeCandidateWindowPolicy(policy));r.computation=CalculateCandidateWindowArithmetic(policy,r.reference,r.candidate);BindData(r);
+    const auto encoded=EncodeCandidateWindowProposalData(r);EXPECT_EQ(EncodeCandidateWindowProposalData(DecodeCandidateWindowProposalData(encoded)),encoded);
+    EXPECT_NE(r.windowRecipeId,oldRecipe);EXPECT_EQ(r.computation.window->firstFrame,0u);EXPECT_EQ(r.computation.window->lastFrame,400u);
+}
 TEST(CandidateWindowProposalData,BooleanSchemaCannotEqualOne) {
     auto wire=EncodeCandidateWindowProposalData(UntrustedData());wire["schema_version"]=true;
     EXPECT_THROW(DecodeCandidateWindowProposalData(wire),std::invalid_argument);

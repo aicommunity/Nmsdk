@@ -1,0 +1,46 @@
+{
+  "kind": "axone_P8_peer577_owned_startup_diagnostic",
+  "schema_version": 1,
+  "node": "MINIPC",
+  "actual_parent_root": "0926add9a4cba770d68fbfa224afdef7d84a30b0",
+  "actual_parent_bin": "43b8af08d5d283bc127c358ffbf0f8d5765f707e",
+  "closed574_proof": {
+    "bytes": 1224,
+    "sha256": "bdfe702fd230e4602b684796b96d8c0413b0e9401109a816dec7f31e1cbdc06e"
+  },
+  "debugger": {
+    "bytes": 177672,
+    "sha256": "ca102877214d4fb6340758a10bb649a1cbdd3bb68689ee7c05302c7e39186a28"
+  },
+  "expected_runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "pure_Native_ID": "AxoneArborEvaluationDecoder.PreservesM4BitsAndPrimaryProjection",
+  "diagnostic_only": true,
+  "new_pure_decoder_invocations": 1,
+  "existing_process_attachment_allowed": false,
+  "global_debugger_or_registry_changes_allowed": false,
+  "compiler_allowed": false,
+  "models_allowed": false,
+  "Train_allowed": false,
+  "Cal_allowed": false,
+  "Test_allowed": false,
+  "Native_allowed": true,
+  "scientific_Native_allowed": false,
+  "new_claims_allowed": false,
+  "new_reservations_allowed": false,
+  "debugger_may_terminate_its_own_child_at_captured_exception": true,
+  "cooperative_runtime_capture_and_normal_gate_admission_attested": false,
+  "maximum_debugger_wall_seconds": 180,
+  "maximum_log_bytes": 8388608,
+  "numerical_equivalence_attested": false,
+  "scientific_dispatch_admitted": false,
+  "full_P8_accepted": false,
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 900
+  },
+  "maximum_dump_bytes": 268435456,
+  "heavy_relative_directory": "Reviews/p8-cpp577-diagnostic-heavy-01",
+  "heavy_dump_only_in_identified_15E": true,
+  "capture_first_CPP_and_fast_fail": true
+}

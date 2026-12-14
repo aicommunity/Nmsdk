@@ -1,0 +1,32 @@
+{
+  "artifact_directories": {},
+  "asan_options": "",
+  "cooperative_runtime_capture": true,
+  "data_inputs": [
+    {
+      "bytes": 40003,
+      "name": "P8_private_train_cal_case",
+      "path": "D:\\Nmsdk-AxoneTimeLearner-Activity691\\production723\\p8-activity691-n8-span50-r01-uniform-activity-frozen-01\\inputs\\runtime-case.json",
+      "sha256": "c8fd55778c6651b95d0bc8f92b13c04f21dadacc1a4644cd9542403e69c929db"
+    },
+    {
+      "bytes": 1074213,
+      "name": "P8_receiver_reference",
+      "path": "D:\\Nmsdk-AxoneTimeLearner-Activity691\\production723\\p8-activity691-n8-span50-r01-uniform-activity-frozen-01\\inputs\\receiver-reference.json",
+      "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726"
+    }
+  ],
+  "expected_test_ids": [
+    "AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration"
+  ],
+  "kind": "timelearner_native_test_gate",
+  "maximum_wall_seconds": 108000,
+  "process_limits": {
+    "maximum_processes": 16,
+    "memory_bytes": 6442450944
+  },
+  "runtime_manifest": "D:\\Nmsdk-AxoneTimeLearner-Activity691\\production723\\p8-activity691-n8-span50-r01-uniform-activity-frozen-01\\runtime.json",
+  "schema_version": 8,
+  "source_root": "C:\\Projects\\nmsdk-axone-sdks\\p8-longwall516-01",
+  "worker_lock": "D:\\Nmsdk-AxoneTimeLearner-Activity691\\production723\\p8-activity691-n8-span50-r01-uniform-activity-frozen-01\\native-worker.lock"
+}

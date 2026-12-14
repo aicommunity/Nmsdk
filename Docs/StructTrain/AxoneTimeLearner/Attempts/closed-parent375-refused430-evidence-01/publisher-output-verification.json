@@ -1,0 +1,27 @@
+{
+  "capacity_ticket": {
+    "bytes": 739,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\accounted-parents310-375-01.json",
+    "sha256": "f7fd220b9c4c14c67646b08c30cd3afb7ba35abc3b2cd903843e4d6d6edef306"
+  },
+  "compiler_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\publish-accounted-parents375.py\", line 148, in worker\n    value=finalization.collect(collector,controls,local,own['root_commit'],reader_hash)\n  File \"C:\\Projects\\nmsdk-axone-control\\accounted-publication375-source-01\\accounted_parent_finalization.py\", line 42, in collect\n    progress=collection.collect_ready(collector,before['queue'],local_closeout)\n  File \"C:\\Projects\\nmsdk-axone-control\\accounted-publication375-source-01\\accounted_parent_collection.py\", line 169, in collect_ready\n    rows.append(collector.direct(case['case_id'],'P4',native,analysis))\n                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\accounted-publication375-source-01\\accounted_parent_collection.py\", line 119, in direct\n    reader = lineage.load('collection_P7_parent_reader',Path(__file__).with_name('Analyze-Server15RobustnessBatch.py'))\n  File \"C:\\Projects\\nmsdk-axone-control\\postcal-binding367-source-01\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\main_evaluation_lineage.py\", line 30, in load\n    spec=importlib.util.spec_from_file_location(name,path);value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value);return value\n                                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"<frozen importlib._bootstrap_external>\", line 1023, in exec_module\n  File \"<frozen importlib._bootstrap_external>\", line 1160, in get_code\n  File \"<frozen importlib._bootstrap_external>\", line 1218, in get_data\nFileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Projects\\\\nmsdk-axone-control\\\\accounted-publication375-source-01\\\\Analyze-Server15RobustnessBatch.py'\n",
+  "finished": true,
+  "kind": "axone_accounted_parent_catalog_publication_worker",
+  "models_executed": false,
+  "original_wait": {
+    "original_identity": {
+      "creation_filetime": "134411169634910052",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "pid": 10720
+    },
+    "original_process_not_adopted": true,
+    "retained_original_handle_signalled": true
+  },
+  "p6_full_numeric_completion": false,
+  "p7_computations_executed": false,
+  "scientific_matrix_complete": false,
+  "selected_parent_still_requires_full_archive_verification": true,
+  "training_repeated": false
+}

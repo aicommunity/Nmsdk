@@ -1,0 +1,22 @@
+{
+  "kind": "axone_retained_receiver_feedback_diagnosis_protocol",
+  "schema_version": 1,
+  "cases": ["ReceiverDrivenFeedbackNeedsNoTeacherRoster", "TwoLocalRecipientsAlternateDifferentWholePackets"],
+  "limits": {"memory_bytes": 3221225472, "maximum_processes": 8, "maximum_wall_seconds": 900},
+  "closed_records": {
+    "seal_manifest": {"path": "E:/Nmsdk-AxoneTimeLearner-Data/Seals/readiness21-686-n14-01/manifest.json", "bytes": 271222, "sha256": "089559ba3af6f7904bacf8770763c53a40ec85733a5d9bc483840ea1fdd3dcf2"},
+    "independent_reading": {"path": "E:/Nmsdk-AxoneTimeLearner-Data/Reviews/readiness21-lifecycle369-01/verification.json", "bytes": 884, "sha256": "a70627987f2c8c6a65fd9f67439af61669638d2db71ce44d310b458adcd9f7a8"},
+    "independent_reader_owner": {"path": "C:/Projects/nmsdk-axone-control/readiness21-lifecycle369-owner-01/result.json", "bytes": 1258, "sha256": "e3999ea5a43ead87f3d0dd5ee78b7bdc33b22e6c6be8f99325b404166bba3d09"},
+    "compiled_local_rule_source": {"path": "C:/Projects/nmsdk-axone-sdks/686dbaf1/Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneLocalTimingRule.cpp", "bytes": 3108, "sha256": "27341470de265f11ebd6a4fe9ee7889e1dd4374a60f0018fa65107be9bf586dc"}
+  },
+  "scope": "Cross-read two original retained cases: all 66 sealed members, 24 complete 601-sample windows, post-detach session event and edit journals. Check 14-column raw CSV mapping, exact source ticks, feedback origin, both delayed routes, declared local trace rule and delay rounding. Diagnose quiet own-feedback independently of the teacher control; preserve original assertion failure and OutsideTolerance outcomes.",
+  "journal_location": "cohort.sessions contains before_detach records; closed_training_cohort was captured before Detach and has no closed-session journals",
+  "potential_units": "arbitrary_model_units",
+  "models_executed": false,
+  "training_repeated": false,
+  "cal_or_test_performed": false,
+  "original_21_may_be_repeated": false,
+  "original_failed_assertion_may_be_promoted": false,
+  "full_P8_accepted": false,
+  "required_next_control": "New explicitly declared active ReceiverActivity positive control, with physical receiving response, measured origin/delivery and causal delay update; separate passive ReceiverActivity zero-update control. No hidden teacher and no weakened somatic packet measurement."
+}

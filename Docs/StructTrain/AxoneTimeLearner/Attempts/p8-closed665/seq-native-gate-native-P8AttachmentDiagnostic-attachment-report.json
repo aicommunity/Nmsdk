@@ -1,0 +1,77 @@
+{
+    "attached": true,
+    "classification_evaluated": false,
+    "clock_advanced": false,
+    "controller_name": "P8Trainer_R01",
+    "controller_version": 2,
+    "delay_authority_acquired": false,
+    "dependencies": {
+        "affected_receivers": [
+            "Neuron"
+        ],
+        "affected_sections": [
+            "Leaf1",
+            "Leaf2",
+            "Leaf3",
+            "Leaf4"
+        ],
+        "changed_objects": [
+            "Axon.Leaf1.Delay1",
+            "Axon.Leaf2.Delay1",
+            "Axon.Leaf3.Delay1",
+            "Axon.Leaf4.Delay1"
+        ],
+        "complete": true,
+        "feed_forward_safe": true,
+        "full_model_sha256": "d4b25917a112093a76180267a720a1a6e3e213001b0eed07fbee8a19cdc04794",
+        "has_cycle_between_conservative_groups": false,
+        "has_receiver_feedback_to_axon_or_source": false,
+        "kind": "axone_tree_dependency_audit",
+        "model_calculated": false,
+        "model_edited": false,
+        "model_reset": false,
+        "native_listeners_checked": 312,
+        "property_edges_read": 312,
+        "receivers_discovered": 2,
+        "schema_version": 1,
+        "scope": "conservative native section closure; no permission or training-certificate transfer",
+        "source_roots_discovered": 1
+    },
+    "kind": "axone_arbor_training_controller_attachment",
+    "old_certificates_reused": false,
+    "path_mapping": [
+        {
+            "arbor_path_id": "axon_p1",
+            "delay": "Leaf1.Delay1",
+            "port": "p1",
+            "training_path_id": "axon_p1"
+        },
+        {
+            "arbor_path_id": "axon_p2",
+            "delay": "Leaf2.Delay1",
+            "port": "p2",
+            "training_path_id": "axon_p2"
+        },
+        {
+            "arbor_path_id": "axon_p3",
+            "delay": "Leaf3.Delay1",
+            "port": "p3",
+            "training_path_id": "axon_p3"
+        },
+        {
+            "arbor_path_id": "axon_p4",
+            "delay": "Leaf4.Delay1",
+            "port": "p4",
+            "training_path_id": "axon_p4"
+        }
+    ],
+    "physical_rollback_verified": false,
+    "receiver_id": "R01",
+    "recovery_required": false,
+    "retained_lifetimes_verified": true,
+    "retained_physics_verified": true,
+    "root_reset_performed": false,
+    "schema_version": 1,
+    "shared_parameters_edited": false,
+    "training_performed": false
+}

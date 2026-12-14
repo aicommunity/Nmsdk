@@ -1,0 +1,48 @@
+{
+  "Native_executed": false,
+  "complete": true,
+  "finished": true,
+  "full_P8_accepted": false,
+  "models_executed": false,
+  "new_claims_created": false,
+  "new_reservations_created": false,
+  "result": {
+    "Native_replayed": false,
+    "complete": true,
+    "failures": [],
+    "publications": [
+      {
+        "attempt_id": "p8-evaluation613-n15-span200-r01-seq-01",
+        "authoritative_target": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-evaluation613-n15-span200-r01-seq-01",
+        "case_id": "p8eval_span200_r01_same_o7_uniform_managed_seq",
+        "original_bytes": 170859659,
+        "original_files": 1671,
+        "publication": {
+          "bytes": 386541,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-evaluation613-n15-span200-r01-seq-01\\case-publication.json",
+          "sha256": "a80c0aad741b38fcdcb1f42f74a8dd777f4589b3ea7a6561cc886d7b6f90bc91"
+        },
+        "scientific_TrainCal_semantics_read": false,
+        "seal_quantity_and_independent_reading_still_required": true,
+        "status": {
+          "aggregate_parent_terminal_required_for_independent_case": false,
+          "complete": true,
+          "execution_node": "AQUA3060",
+          "execution_scope": "P8_frozen_model_Evaluation",
+          "full_P8_accepted": false,
+          "independent_Evaluation_data_semantics_read": false,
+          "native_checks_passed": true,
+          "original_native_startup_proven": true,
+          "original_scientific_owner_closed": true,
+          "positive_closed_Native_evidence_complete": true,
+          "process_closure": "bound_windows_job_closed",
+          "provenance_issues": [],
+          "publication_record_durable": true,
+          "reported_models_executed": true,
+          "role": "native",
+          "scientific_verdict": null
+        }
+      }
+    ]
+  }
+}

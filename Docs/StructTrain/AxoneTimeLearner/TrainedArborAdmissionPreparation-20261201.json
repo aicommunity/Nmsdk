@@ -1,0 +1,73 @@
+{
+  "kind": "axone_trained_arbor_admission_preparation",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "root_commit": "79f35f27e9b072db006e776e015759c3a994beba",
+  "producer_sha256": "a20d3f2a674d009af8da681b0da9e4d16d108bdb56c2122ca6ef550996febfd1",
+  "models_executed": false,
+  "native_build_started": false,
+  "native_controller_started": false,
+  "checks": [
+    {
+      "id": "all_published_source_records_match_final_root_and_gitlinks",
+      "passed": true,
+      "records": 167
+    },
+    {
+      "id": "two_PowerShell_parses_and_exact_committed_producer_staging",
+      "passed": true
+    }
+  ],
+  "module_commits": {
+    "Bin": "6fc00746ca11fea9da8b390097adaacb442b5881",
+    "Libraries/Nmsdk-PulseLib": "f52f07a07acf38596692c845b257a69d8e4b694b",
+    "Rdk": "bf03889b70bc0f274b57f0e1c2f27af5562e98b1"
+  },
+  "staged_files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Validate-Server15TrainedArborAdmission.ps1",
+      "path": "C:\\Projects\\nmsdk-axone-control\\Validate-Server15TrainedArborAdmission-v1.ps1",
+      "bytes": 9002,
+      "sha256": "cf30340e3f49ac7feda37fef2fb165998ce89c19c145cd0c3467153eb6fc831b"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Launch-Server15TrainedArborAdmission.ps1",
+      "path": "C:\\Projects\\nmsdk-axone-control\\Launch-Server15TrainedArborAdmission-v1.ps1",
+      "bytes": 3476,
+      "sha256": "5e9b0c61533b31515847dffd90bc7a4a5aa3f0ebdbaf5ce39bdd972a9a7dfe3c"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "path": "C:\\Projects\\nmsdk-axone-control\\Seal-Server15TrainedArborAdmission-v1.py",
+      "bytes": 16763,
+      "sha256": "08c4cf04d0129454cdc073e93280ffc4dadaea8279b4b80a8788430b7c37d2b0"
+    }
+  ],
+  "protocols": [
+    {
+      "protocol_id": "P8-trained-arbor-transfer-admission-v1",
+      "expected_test_ids": [
+        "AxoneArborTransferPlan.DeclaresAllFiftyOutcomesWithExactHistoricalInputs",
+        "AxoneArborTransferPlan.SourceDeclarationCannotExecute",
+        "AxoneArborTransferPlan.ATrueFlagCannotSupplyMissingTrainingParents",
+        "AxoneArborTransferPlan.RejectsAnInputVectorCopiedFromAnotherDuration",
+        "AxoneArborTransferPlan.CannotSilentlyDropNegativeTrainingOutcomes"
+      ],
+      "model_calculate_called_by_tests": false
+    },
+    {
+      "protocol_id": "P8-single-receiver-arbor-binding-v1",
+      "expected_test_ids": [
+        "AxoneArborBindingCheck.PreservesEveryObjectParameterAndClockWithoutResetOrCalculation",
+        "AxoneArborBindingCheck.KeepsTheExistingArchiveGraphAndImageClosure",
+        "AxoneArborBindingCheck.RejectsAnEmptyObservationIdentifierWithoutMutation",
+        "AxoneArborBindingCheck.CannotHideAnAdditionalPhysicalReceiver",
+        "AxoneArborBindingCheck.RejectsADuplicateReceivingPathInsteadOfRepairingIt",
+        "AxoneArborBindingCheck.RequiresAnExplicitResetAndLeavesTheRunningPacketAlone",
+        "AxoneArborBindingCheck.PreservesTheDeclaredPrimaryTreeOutputBoundary",
+        "AxoneArborBindingCheck.KeepsTheWholeSingleReceiverWaveformInTheJointReadout"
+      ],
+      "model_calculate_called_by_tests": true
+    }
+  ]
+}

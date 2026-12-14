@@ -1,0 +1,81 @@
+{
+  "kind": "axone_p8_joint_calibration_source",
+  "root_commit": "e00bd9b3b91fb0700cfeddb323035884d97ebc86",
+  "bin_commit": "7f861f28c9ac29cf81fe21578c86f7e0be36c1f8",
+  "pulse_commit": "7e24d4f51883000d89be211dd0a5af9cdea19ef5",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/arbor-joint-calibration-376/qualify-joint-calibration376.py",
+  "entry_record": {
+    "sha256": "eeeb3f6949a7b987bcd1e2d1528af31b9c14e20d8de5906429ea325723ee2532",
+    "bytes": 14026
+  },
+  "files": [
+    {
+      "name": "qualify-joint-calibration376.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/arbor-joint-calibration-376/qualify-joint-calibration376.py",
+      "bytes": 14026,
+      "sha256": "eeeb3f6949a7b987bcd1e2d1528af31b9c14e20d8de5906429ea325723ee2532"
+    },
+    {
+      "name": "p8_common_input_panels.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_common_input_panels.py",
+      "bytes": 9396,
+      "sha256": "2c6a2bb5a0025a5590f92c1cf866a4781f94da7f70e1991a1b2cd742b5ae8fa9"
+    },
+    {
+      "name": "p8_joint_calibration.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_joint_calibration.py",
+      "bytes": 4565,
+      "sha256": "f4bf651db681f7c95e8d9028a237d3fd29ec4f8a5692cf908dbfe1fc5fa251ba"
+    },
+    {
+      "name": "test_p8_joint_calibration.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_p8_joint_calibration.py",
+      "bytes": 4910,
+      "sha256": "813c0df6520167d0b44d5aa8e5b5fcf04e5a73a191c6e5148c2b5dc96eb39823"
+    },
+    {
+      "name": "native_test_extension.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+      "bytes": 28418,
+      "sha256": "2e12eca8f3fa069604f9056f6b80a8e44995905e760a11ecd4487c3fb2583324"
+    },
+    {
+      "name": "owned_compiler_auxiliaries.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/owned_compiler_auxiliaries.py",
+      "bytes": 6159,
+      "sha256": "fd7bf273c1c4c5c2dc731607fb268a4d14846eed7aec11dd98e05987dc77c704"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    }
+  ],
+  "packs": [
+    {
+      "name": "joint-calibration376-root-01.pack",
+      "repository_path": "",
+      "bytes": 277095,
+      "sha256": "bcb3b8e9740d95b2334a1acaa0a5f17d4eed7c08f46ce0a1dec1d1cf4e814971"
+    },
+    {
+      "name": "joint-calibration376-bin-01.pack",
+      "repository_path": "Bin",
+      "bytes": 17300,
+      "sha256": "7c4d598ef905fd0d1883e69e8778a958a72a1b29154f9878c35a5aeead852e14"
+    },
+    {
+      "name": "joint-calibration376-pulse-01.pack",
+      "repository_path": "Libraries/Nmsdk-PulseLib",
+      "bytes": 27812,
+      "sha256": "7d8ec10b5fc84b84bef894236fa4ea953279925df5117a3616b9094fe715292f"
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-joint-threshold-calibration-source-v1.json",
+  "policy_record": {
+    "sha256": "f032c49e69b6ac233a12a755ed8727e5b01ca59ac7c05fbf094e43c362d39e25",
+    "bytes": 2746
+  },
+  "models_executed": false
+}

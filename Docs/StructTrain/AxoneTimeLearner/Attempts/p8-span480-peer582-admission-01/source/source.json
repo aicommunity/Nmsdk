@@ -1,0 +1,56 @@
+{
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 47800,
+      "sha256": "cab17f4b930374e03c1a7710dde376562481ca4277d98e6470231abe5945491b",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 35798,
+      "sha256": "6f185a17c0eed2b3a812df0faefc7beb3d66e376417788bdea36c46d2072d3f9",
+      "finite_named_files": 2,
+      "descendant_trees": 7,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "sha256": "92b28bd07461d200b309bfb0656853bcfbf6eb6cda677953c557115c7503743c",
+    "bytes": 13913,
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-span480-peer582.py"
+  },
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-span480-peer582-admission-v1.json",
+  "root_commit": "10e979be501a8166c4392ea39584e2e25805dfb3",
+  "kind": "axone_P8_peer582_source",
+  "bin_commit": "14fee5fef141fc6314706c7e987ffb46e87f580e",
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "name": "prepare-span480-peer582.py",
+      "bytes": 13913,
+      "sha256": "92b28bd07461d200b309bfb0656853bcfbf6eb6cda677953c557115c7503743c",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer582/prepare-span480-peer582.py"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    }
+  ],
+  "schema_version": 1
+}

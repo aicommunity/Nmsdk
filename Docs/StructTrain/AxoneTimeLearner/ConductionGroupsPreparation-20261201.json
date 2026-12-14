@@ -1,0 +1,64 @@
+{
+  "kind": "axone_conduction_native_groups_source_preparation",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "root_commit": "eb74e0d78324c73b45c1134033641a04ba64f41c",
+  "producer_sha256": "d9b7e7f04fc906f0ea160c051bea5b3c045c264aeb42f1207c5b7716d1627778",
+  "models_executed": false,
+  "native_build_started": false,
+  "actual_metadata_admission_executed": false,
+  "actual_ten_worker_control_executed": false,
+  "scientific_matrix_complete": false,
+  "module_commits": {
+    "Bin": "5dae52d1ef02fe2c191b951fcaee25f26e86e1ac",
+    "Libraries/Nmsdk-PulseLib": "7f29386ff3dbf57b4645f58e0538fbf6e6ad3ce7",
+    "Rdk": "73d5192219ed7291f653638ab159d4c6c4543e94"
+  },
+  "source_files": 1133,
+  "parsed_python": 1102,
+  "unit_tests": 86,
+  "source_checks": 2,
+  "legacy_trace_conditions": 90,
+  "checks": [
+    {
+      "file": "test_conduction_operating_envelope.py",
+      "tests": 16,
+      "passed": true
+    },
+    {
+      "file": "test_conduction_runtime.py",
+      "tests": 23,
+      "passed": true
+    },
+    {
+      "file": "test_main_group_admission.py",
+      "tests": 26,
+      "passed": true
+    },
+    {
+      "file": "test_conduction_native_groups.py",
+      "tests": 21,
+      "passed": true
+    },
+    {
+      "id": "real_unrelated_native_archive_refused_as_P1_metadata_admission",
+      "passed": true
+    },
+    {
+      "id": "unbound_source_protocol_cannot_execute",
+      "passed": true
+    },
+    {
+      "id": "independent_CSV_association_and_node_physics_of_90_real_prior_captures",
+      "passed": true,
+      "conditions": 90
+    }
+  ],
+  "conditions": 468,
+  "generated_files": 471,
+  "exact_replay": true,
+  "source_declaration": {
+    "bytes": 413675,
+    "sha256": "d025591ab7bcb0c287056b486dae133aa037ed3aea149b5e960886cad33fbc1f"
+  }
+}

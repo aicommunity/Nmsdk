@@ -1,0 +1,79 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "00c8c1d41c19204bd9faf084f4658bc20c1f23ec",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/full_bound_p7_build.py",
+        "Scripts/StructTrain/AxoneTimeLearner/full_bound_p7_artifacts.py"
+      ],
+      "verified_selected_objects": 7,
+      "blobs": 2,
+      "trees": 3,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "",
+      "commit": "4bd84ca765e4967d3cc3cab9c016a2702af1ff8e",
+      "scopes": [
+        "Tests/Integration"
+      ],
+      "verified_selected_objects": 236,
+      "blobs": 218,
+      "trees": 17,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "",
+      "commit": "82e5cceaabfc767b9b0cdac2d060bda49a96a2f6",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner",
+        "Scripts/StructTrain/TimeLearner",
+        "Tests/Integration"
+      ],
+      "verified_selected_objects": 2773,
+      "blobs": 2549,
+      "trees": 224,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "",
+      "commit": "112ae76f7060d37495817857adb3788f85b68e6f",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py"
+      ],
+      "verified_selected_objects": 6,
+      "blobs": 1,
+      "trees": 3,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "e0d4450ca23fe83d4d96d1e37055c7bdebfdf571",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P7-build-inputs-and-source-quotas-v1.json",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7"
+      ],
+      "verified_selected_objects": 36708,
+      "blobs": 36674,
+      "trees": 50,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

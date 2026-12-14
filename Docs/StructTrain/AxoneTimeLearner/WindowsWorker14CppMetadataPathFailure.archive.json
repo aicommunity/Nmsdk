@@ -1,0 +1,36 @@
+{
+  "kind": "axone_server15_archive_pointer",
+  "schema_version": 1,
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "computer": "AQUA3060",
+  "authoritative_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+  "volume_serial": "CC129017",
+  "attempt_relative": "NativeChecks/main-evaluation-admission-full-2afbe214-n14-02",
+  "manifest_relative": "Seals/main-evaluation-admission-full-2afbe214-n14-02/manifest.json",
+  "manifest": {
+    "bytes": 3427,
+    "sha256": "7042e2dcabd0e0a663aa2a4ed061a31fbba96240b608c2a78652866aea45bd02"
+  },
+  "file_count": 15,
+  "total_bytes": 645339,
+  "integrity": "two_equal_full_inventories",
+  "status": {
+    "role": "native",
+    "process_closure": "bound_windows_job_closed",
+    "process_evidence": {
+      "execution": "process_error",
+      "validity": "invalid_or_incomplete",
+      "runtime_provenance": null,
+      "cooperative_capture": null
+    },
+    "complete": true,
+    "validity": "incomplete_test_observation",
+    "assertion_status": "not_assessed",
+    "native_checks_passed": false,
+    "scientific_verdict": null,
+    "execution_node": "RYZEN7-5825U",
+    "execution_scope": "cpp_metadata_only",
+    "models_executed": false
+  },
+  "scientific_verdict": null
+}

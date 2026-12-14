@@ -1,0 +1,24 @@
+{
+  "kind": "axone_bank_feedback_source_manifest",
+  "root_commit": "bde6ea95e0309026eceed16a097b097993d5f87f",
+  "bin_commit": "f89e1e6380397e0a215de0a2dd189cd0517cf101",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/native175-repair-284/qualify-bank-feedback-285.py",
+  "entry_record": {
+    "bytes": 14680,
+    "sha256": "03cb2fb4a831151781a6457454cdbac9cbcd44014de9968132e565b11d2c3693"
+  },
+  "packs": [
+    {
+      "name": "bank-feedback285-root.pack",
+      "bytes": 164004,
+      "sha256": "0da0f078d09fbc7f9a287f162160fd76bdabb5bf4b53ac0959b535dbdc0fb42f",
+      "repository": "root"
+    },
+    {
+      "name": "bank-feedback285-bin.pack",
+      "bytes": 9313,
+      "sha256": "780958315a2bc46bba865080c99de897552638f1b038e995bbf3aadc50b40100",
+      "repository": "Bin"
+    }
+  ]
+}

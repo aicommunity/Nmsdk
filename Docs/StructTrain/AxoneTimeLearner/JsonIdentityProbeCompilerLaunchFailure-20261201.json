@@ -1,0 +1,15 @@
+{
+  "kind": "axone_json_identity_qt_probe",
+  "schema_version": 1,
+  "analysis_complete": false,
+  "root_commit": "ffed90fedae842104fde752dc45c669e8e0f1eb9",
+  "models_executed": false,
+  "neuron_models_created": 0,
+  "cpp_sdk_compiled": false,
+  "standalone_cpp_compiled": false,
+  "scientific_verdict": null,
+  "native_job_closure_attested": false,
+  "producer_sha256": "42db38af27a73d735f86b52f7bcbc45e64d5b2d6ee138187eac9bda97e7d604b",
+  "compiler_returncode": 1,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\Prepare-Server15JsonIdentityProbe-01.py\", line 64, in main\n    v['compiler_returncode']=q.returncode;need(q.returncode==0,'json_probe_compilation_failed')\n                                          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\Prepare-Server15JsonIdentityProbe-01.py\", line 26, in need\n    if not value:raise RuntimeError(reason)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: json_probe_compilation_failed\n"
+}

@@ -1,0 +1,104 @@
+{
+  "kind": "axone_interrupted_p6_calibration_analysis",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "model_executed": false,
+  "new_training": false,
+  "classification_evaluated": false,
+  "failed_native_accepted": false,
+  "scientific_verdict": null,
+  "producer_sha256": "dbbdcef34cafe25f7e515f49d7669b1622a1d208155fcef4442938ca9785a462",
+  "complete_calibrations": 8,
+  "partial_managed_calibrations": 2,
+  "verified_complete_windows": 136,
+  "verified_complete_samples": 4080136,
+  "mutation_checks_passed": 2,
+  "reader_dependencies": {
+    "Scripts/StructTrain/AxoneTimeLearner/main_evaluation_lineage.py": "21d7c2adb1f08cf4e79a171192ee0fcd137f6f5b76978d6d3e1cc14fcbe2c871",
+    "Scripts/StructTrain/AxoneTimeLearner/main_capacity.py": "ca50c24c6460913ab3db790a26ae341c191894bede0c2749d0be91a6a38d96fc",
+    "Scripts/StructTrain/AxoneTimeLearner/main_execution_budget.py": "b503fa32ab64367fdb9336d13a45d00c73085b16508d88f89a13c9c0c33eb770",
+    "Scripts/StructTrain/AxoneTimeLearner/all_span_local_evaluation.py": "a8991759651678731817854f0817f47cef6a70ba02bf4081297bed5972874568",
+    "Scripts/StructTrain/TimeLearner/__init__.py": "3ae9d4d5d19fd781ecba11907d899b2383714019aa048fb10c945ad1d7415221",
+    "Scripts/StructTrain/TimeLearner/native_evidence.py": "47d62aed57c93f8bbb9976e968cb849021a142c7380bf6d5ed84ddb2bc210a9e",
+    "Scripts/StructTrain/TimeLearner/model_identity.py": "d09cee240b12c3b0989ffc33b5a4443f1dfcb4d081f668c1a52c251675f8714d",
+    "Scripts/StructTrain/TimeLearner/runtime.py": "3f08542d3a6384bf3878f15b98ed2d120597d992aca34fea7eac19644e9a95b5",
+    "Scripts/StructTrain/AxoneTimeLearner/p5_reader_registration.py": "14273ba06ecd6a9e65cbc751bbbd644d36f8ab456fe38fde41ca1e5cabf8bcb5"
+  },
+  "archive_pointer": {
+    "kind": "axone_server15_archive_pointer",
+    "schema_version": 1,
+    "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+    "computer": "AQUA3060",
+    "authoritative_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+    "volume_serial": "CC129017",
+    "attempt_relative": "Experiments/p6-interrupted-calibration-d72d40bf-analysis-02",
+    "manifest_relative": "Seals/p6-interrupted-calibration-d72d40bf-analysis-02/manifest.json",
+    "manifest": {
+      "bytes": 2266,
+      "sha256": "f9408dc14bf277ebc31341905424a5f00c40f098560ec874c30f187a4aac6061"
+    },
+    "file_count": 9,
+    "total_bytes": 256519,
+    "integrity": "two_equal_full_inventories",
+    "status": {
+      "role": "analysis",
+      "analysis_complete": true,
+      "process_closure": "not_captured_for_auxiliary_analysis_process",
+      "scientific_verdict": null
+    },
+    "scientific_verdict": null
+  },
+  "archive_adapter_sha256": "fe4f258aa5af4c2b558bdbc6082cb90f522cb3a33c1a1afe87f7f84628e18112",
+  "cases": [
+    {
+      "case_id": "span25_hetero_activity_frozen",
+      "calibration_reuse_verified": true,
+      "native_manifest_sha256": "52fdeef5055af03aa0d3a9db460f67bddf223e6e231153def4198e0190c4ad17"
+    },
+    {
+      "case_id": "span25_hetero_activity_plastic",
+      "calibration_reuse_verified": true,
+      "native_manifest_sha256": "a1e6de1ff22432cb8c775ea2e68524f883f87d3d7e230f0a9a6b34503f1fa4aa"
+    },
+    {
+      "case_id": "span25_hetero_managed",
+      "calibration_reuse_verified": false,
+      "native_manifest_sha256": "e16ddb6ee37eb8564f800152dd03a14eb69e960fa6e60dd3de47c18232de69bc"
+    },
+    {
+      "case_id": "span25_hetero_teacher_frozen",
+      "calibration_reuse_verified": true,
+      "native_manifest_sha256": "7f18ef868050a7c353666d54954e8d3a0718d1708dcf0bbd67f773193998b343"
+    },
+    {
+      "case_id": "span25_hetero_teacher_plastic",
+      "calibration_reuse_verified": true,
+      "native_manifest_sha256": "7f95545452c535c054beb9d1ec499e45d7a3dbf8a2e54ce9d5c2440e6040815b"
+    },
+    {
+      "case_id": "span25_uniform_activity_frozen",
+      "calibration_reuse_verified": true,
+      "native_manifest_sha256": "57094d0b1d12652cb05be70fc64c7d93c624e59799a77d1df5dd8882e9bfe6e2"
+    },
+    {
+      "case_id": "span25_uniform_activity_plastic",
+      "calibration_reuse_verified": true,
+      "native_manifest_sha256": "9f773f0d6d1a6f9b97d647858d6f3bc81cdd74306ffe4c334ba0e14aa8c0dd28"
+    },
+    {
+      "case_id": "span25_uniform_managed",
+      "calibration_reuse_verified": false,
+      "native_manifest_sha256": "0efc8e9fed466b391ad360eca7c0837fa3dfed9d381caf78b571c81ee0700929"
+    },
+    {
+      "case_id": "span25_uniform_teacher_frozen",
+      "calibration_reuse_verified": true,
+      "native_manifest_sha256": "8da0abcbe04d224b165b73577a91b1e6d48998e0ccde4fa509350a2a6218bbc2"
+    },
+    {
+      "case_id": "span25_uniform_teacher_plastic",
+      "calibration_reuse_verified": true,
+      "native_manifest_sha256": "96c9698e9b99eacc8d6878d6296a33e2df0c07934e55bb7d71bb524c4c2ba55f"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\run-conduction-D1-740.py",
+    "sha256": "f9baff9bb6ad46b03a980f62154f4ab7753b11f46a3a1c444e6c4ca0861d0a29",
+    "bytes": 12179
+  },
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 64573,
+      "sha256": "2f5b63882a00229d2bfef4ef212a4ed0de4caf1666c0585eff7b062fa6ee2ca0",
+      "finite_named_files": 5,
+      "descendant_trees": 5,
+      "objects": 12,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 33155,
+      "sha256": "cefa61a8a668ec492bafd641859b3d2b700344e27c6231ce8b219683f5479352",
+      "finite_named_files": 23,
+      "descendant_trees": 14,
+      "objects": 37,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "kind": "axone_P8_peer740_source",
+  "schema_version": 1,
+  "root_commit": "3dcd8cc0613aa16e397292505e6414c902afe50d",
+  "bin_commit": "b68bb78daa3c1e8e79f3b118f29a62596361862f",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/run-conduction-D1-740.json",
+  "files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer740/run-conduction-D1-740.py",
+      "sha256": "f9baff9bb6ad46b03a980f62154f4ab7753b11f46a3a1c444e6c4ca0861d0a29",
+      "name": "run-conduction-D1-740.py",
+      "bytes": 12179
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "name": "p8_peer_control_support.py",
+      "bytes": 6891
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_local_cohort_dispatch.py",
+      "sha256": "a64c73b66120f9c3d057548fd5977b154f5355c17b7bad18884776612d32689b",
+      "name": "p8_local_cohort_dispatch.py",
+      "bytes": 31302
+    }
+  ]
+}

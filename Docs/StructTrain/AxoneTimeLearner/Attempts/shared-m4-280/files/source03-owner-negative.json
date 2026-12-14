@@ -1,0 +1,680 @@
+{
+  "kind": "axone_shared_m4_bounded_source_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-2f3ba5a5-e5ad-46d4-8739-f111945274bd",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410598851536704",
+      "exit_filetime": "134410600328102311",
+      "kernel_time_100ns": "6093750",
+      "user_time_100ns": "8281250"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 147.71732709999196
+  },
+  "qualification": {
+    "kind": "axone_shared_m4_source_qualification",
+    "finished": true,
+    "complete": false,
+    "models_executed": false,
+    "new_physical_tests_executed": 0,
+    "full_SDK_compiled": false,
+    "root_commit": "53d4be3c087bce6de1dbe69e25d82ead1c403da6",
+    "pulse_commit": "67de11685dbbdbf6da35a5507b976c165af7474a",
+    "input_bin_commit": "5b23cc86b5d8295d6e91b71186b0fd96abe869f4",
+    "cpp_namespace_files": 614,
+    "new_native_cases_declared": 80,
+    "production_Core_unchanged": true,
+    "prior_native_declarations_unchanged": true,
+    "phase": "source_checks_and_single_changed_test_unit",
+    "test_owned_job": {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-a800d6ef-35b6-4539-b503-23327dfa6386",
+      "all_processes_closed": true,
+      "execution": "completed",
+      "validity": "valid",
+      "returncode": 0,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134410596063650854",
+        "exit_filetime": "134410596068219868",
+        "kernel_time_100ns": "468750",
+        "user_time_100ns": "3125000"
+      },
+      "job_pids_after_main_signal": [],
+      "descendants_at_main_exit": [],
+      "descendants_terminated": false,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "main_exited",
+      "wall_seconds": 0.5249516000039876
+    },
+    "checks": {
+      "kind": "axone_shared_m4_source_checks",
+      "complete": true,
+      "tests_run": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "models_executed": false
+    },
+    "source14_repeated": false,
+    "source14_inputs_unchanged": true,
+    "source14_evidence": [
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\shared-m4-280-source-qualification-02\\result.json",
+        "bytes": 3894,
+        "sha256": "86d412a356422c3154de42b70f29dc1720e92b2706c09d29dbf9344a42542009"
+      },
+      {
+        "path": "C:\\Projects\\nmsdk-axone-control\\shared-m4-280-source-qualification-02\\source-files.json",
+        "bytes": 159736,
+        "sha256": "b3ee5cdbe981a644a411d5eecc0780f5f3cc0e275d408f05599dfc47cccab6b4"
+      },
+      {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\shared-m4-280-source-checks-02\\checks.json",
+        "bytes": 170,
+        "sha256": "246c070d0fa20d47432f8e63f38f235ae5fd06d04fb06fdb1e5e04b7a4aa9168"
+      },
+      {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\shared-m4-280-source-checks-02\\result.json",
+        "bytes": 808,
+        "sha256": "048215981a9dd49bd084358ef510d635b07ef80316adc2c493c90ea0abb6aac1"
+      }
+    ],
+    "syntax_owned_job": {
+      "kind": "axone_windows_owned_worker_result",
+      "schema_version": 1,
+      "ownership_scope": "bound_windows_worker_job",
+      "job_name": "Local\\AxoneWorker-42f1540c-d182-480e-9452-6bf948ef2f9e",
+      "all_processes_closed": true,
+      "execution": "descendants_remaining",
+      "validity": "valid",
+      "returncode": 0,
+      "child_resumed": true,
+      "scientific_verdict": null,
+      "loaded_native_files_captured_by_this_wrapper": false,
+      "process_times": {
+        "creation_filetime": "134410599011202741",
+        "exit_filetime": "134410600324240542",
+        "kernel_time_100ns": "781250",
+        "user_time_100ns": "937500"
+      },
+      "job_pids_after_main_signal": [
+        13908
+      ],
+      "descendants_at_main_exit": [
+        13908
+      ],
+      "descendants_terminated": true,
+      "natural_job_closure_grace_seconds": 0.25,
+      "reason": "descendants_remaining",
+      "wall_seconds": 131.6427825000137
+    },
+    "syntax": {
+      "kind": "axone_shared_m4_actual_msvc_syntax",
+      "finished": true,
+      "complete": true,
+      "models_executed": false,
+      "native_tests_executed": false,
+      "full_SDK_compiled": false,
+      "object_files_emitted": false,
+      "published_CMake": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\shared-m4-280-source-qualification-03\\source\\Tests\\Integration\\Libraries\\CMakeLists.txt",
+        "bytes": 17861,
+        "sha256": "e94736bc40d7a0eb0a1fef3ecbfd164bfc323809528992c23618d201dc9c41c0"
+      },
+      "published_CMake_added_definition": "/DNMSDK_AXONE_CORPUS_ROOT=\"C:/Projects/nmsdk-axone-control/shared-m4-280-source-qualification-03/source\"",
+      "short_and_long_compiler_names_same_file": true,
+      "returncode": 0,
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp",
+      "source": {
+        "path": "C:\\Projects\\nmsdk-axone-control\\shared-m4-280-source-qualification-03\\source\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp",
+        "bytes": 115692,
+        "sha256": "8385de85753204b5c0835cce76b8e656c0c935f7f35238f0e5ddd2e6a1313600"
+      },
+      "arguments": [
+        "/nologo",
+        "/TP",
+        "-DBOOST_ATOMIC_DYN_LINK",
+        "-DBOOST_ATOMIC_NO_LIB",
+        "-DBOOST_CHRONO_DYN_LINK",
+        "-DBOOST_CHRONO_NO_LIB",
+        "-DBOOST_CONTAINER_DYN_LINK",
+        "-DBOOST_CONTAINER_NO_LIB",
+        "-DBOOST_DATE_TIME_DYN_LINK",
+        "-DBOOST_DATE_TIME_NO_LIB",
+        "-DBOOST_FILESYSTEM_DYN_LINK=1",
+        "-DBOOST_FILESYSTEM_NO_LIB",
+        "-DBOOST_PROGRAM_OPTIONS_DYN_LINK",
+        "-DBOOST_PROGRAM_OPTIONS_NO_LIB",
+        "-DBOOST_THREAD_DYN_LINK",
+        "-DBOOST_THREAD_NO_LIB",
+        "-DBOOST_THREAD_USE_DLL",
+        "-DGFLAGS_IS_A_DLL=1",
+        "-DGLOG_NO_ABBREVIATED_SEVERITIES",
+        "-DGLOG_USE_GFLAGS",
+        "-DGLOG_USE_GLOG_EXPORT",
+        "-DGTEST_LINKED_AS_SHARED_LIBRARY=1",
+        "-DLIBRDK_LIBRARY_EXPORT",
+        "-DNOMINMAX",
+        "-DNO_MOTION_CONTROL",
+        "-DQT_CONCURRENT_LIB",
+        "-DQT_CORE_LIB",
+        "-DQT_NETWORK_LIB",
+        "-DQT_NO_DEBUG",
+        "-DQT_NO_VERSION_TAGGING",
+        "-DQT_SERIALPORT_LIB",
+        "-DQT_SQL_LIB",
+        "-DRDK_LIB_CVS_REVISION=0",
+        "-DRDK_QT",
+        "-DRDK_UNICODE_RUN",
+        "-DRDK_USE_GLOG",
+        "-DRDK_USE_SQL",
+        "-IC:\\Projects\\nmsdk-axone-builds\\feb4102c-arbor-local-sequence-release-01\\Tests\\Integration\\Libraries\\Test_PulseLib_StorageComponents_autogen\\include",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Rdk\\Deploy\\Include",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Rdk\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Libraries",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Rdk\\ThirdParty",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Libraries\\Rdk-HardwareLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Libraries\\Rdk-HardwareLib\\Core\\Board",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Libraries\\Rdk-HardwareLib\\Core\\Links",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Libraries\\Rdk-HardwareLib\\Core\\Transport",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Libraries\\Rdk-HardwareLib\\Core\\Protocol",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Libraries\\Rdk-HardwareLib\\Core\\Catalog",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Libraries\\Rdk-HardwareLib\\Core\\Assembly",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Libraries\\Rdk-HardwareLib\\Core\\Devices",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Libraries\\Rdk-HardwareLib\\Core\\Wheeled",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Libraries\\Rdk-BasicLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Libraries\\Nmsdk-MotionControlLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Libraries\\Rdk-CvBasicLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-control\\shared-m4-280-source-qualification-03\\source\\Libraries\\Nmsdk-PulseLib\\Core",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtCore",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\.\\mkspecs\\win32-msvc",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtNetwork",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtSql",
+        "-external:IC:\\Projects\\nmsdk-axone-deps\\v143-5cad-localqt-tests\\x64-windows\\include",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtSerialPort",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtConcurrent",
+        "-external:W0",
+        "/DWIN32",
+        "/D_WINDOWS",
+        "/GR",
+        "/EHsc",
+        "/O2",
+        "/Ob2",
+        "/DNDEBUG",
+        "-std:c++20",
+        "-MD",
+        "/W4",
+        "/wd4996",
+        "/bigobj",
+        "C:\\Projects\\nmsdk-axone-control\\shared-m4-280-source-qualification-03\\source\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneNativeProbe.cpp",
+        "/DNMSDK_AXONE_CORPUS_ROOT=\"C:/Projects/nmsdk-axone-control/shared-m4-280-source-qualification-03/source\"",
+        "/IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Libraries\\Nmsdk-PulseLib\\Core",
+        "/IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Libraries\\Nmsdk-PulseLib\\Core\\TimeLearner",
+        "/IC:\\Projects\\nmsdk-axone-sdks\\3fad7436\\Tests\\Integration\\Libraries",
+        "/Zs"
+      ],
+      "compiler": {
+        "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\cl.exe",
+        "bytes": 851936,
+        "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad"
+      },
+      "context_cache": {
+        "path": "C:\\Projects\\nmsdk-axone-builds\\feb4102c-arbor-local-sequence-release-01\\CMakeCache.txt",
+        "bytes": 43848,
+        "sha256": "d30ec45b0b853425e46cb4dd35c682bda8696c89e1777867893665b51cc17e43"
+      },
+      "actual_translation_units_syntax_checked": 1,
+      "auxiliary_observations": [
+        {
+          "unix": 1796586312.3696785,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586314.3703325,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586316.3707497,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586318.371796,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586320.3721728,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586322.372444,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586324.3726666,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586326.3736973,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586328.3746727,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586330.3758197,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586332.3763433,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586334.3767543,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586336.3774304,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586338.378544,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586340.3795755,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586342.3805654,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586344.380992,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586346.3816607,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586348.382554,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586350.3834484,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586352.3840332,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586354.384243,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586356.3854618,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586358.385661,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586360.386675,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586362.387632,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586364.3882194,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586366.3885715,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586368.3889658,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586370.3899083,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586372.3905306,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586374.3912418,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586376.3916676,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586378.3928292,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586380.3932505,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586382.3943179,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586384.3949986,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586386.3954813,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586388.3963296,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586390.3970168,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586392.397861,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586394.3982155,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586396.3986464,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586398.3993204,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586400.3997898,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586402.4006824,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586404.4015465,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586406.4018958,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586408.4023285,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586410.40335,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586412.4035752,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586414.404584,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586416.4053617,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586418.4064822,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586420.4073544,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586422.407593,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586424.408636,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586426.409148,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586428.409514,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        },
+        {
+          "unix": 1796586430.4100761,
+          "job_member_pids": [
+            6928,
+            13908
+          ]
+        }
+      ],
+      "job_other_members_before_main_exit": [
+        6928,
+        13908
+      ]
+    },
+    "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\shared-m4-280-source-03\\qualify-shared-m4-280.py\", line 93, in worker\n    assert natural(job)and syntax['complete']and syntax['returncode']==0\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\shared-m4-280-source-03\\qualify-shared-m4-280.py\", line 106, in main\n    state['owned_job']=job;save(out/'result.json',state);proof=read(OUT/'result.json');state['qualification']=proof;assert natural(job)and proof['finished']and proof['complete'];state['complete']=True\n                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

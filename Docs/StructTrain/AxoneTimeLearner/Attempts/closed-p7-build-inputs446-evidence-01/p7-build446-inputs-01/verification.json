@@ -1,0 +1,85 @@
+{
+  "actual35602_Git_readback": {
+    "owner": {
+      "bytes": 1212,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p7-config445-readback-owner-01\\result.json",
+      "sha256": "daf6852452038a9f15eedde3beefc142b827020df45589551d11ec7c38e031b3"
+    },
+    "proof": {
+      "bytes": 1433,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-config445-git-readback-01\\verification.json",
+      "sha256": "75bda75da3685a1ed1c2c9533a7c0489cf973a779930d54aabfab3d18843747e"
+    }
+  },
+  "actual_source_qualification_complete": true,
+  "actual_source_quotas": {
+    "combined_build_and_source_budget_bytes": 1073741824,
+    "complete": true,
+    "conditions_removed_to_fit": false,
+    "existing_10000_member_materializer_inadequate": true,
+    "future_compiler_output_size_known": false,
+    "measured_common_source_bytes": 147811791,
+    "remaining_build_budget_bytes": 925930033,
+    "required_materialization": "bounded declared OID reads for all members; no Git archive traversal",
+    "source_budget_bytes": 536870912,
+    "source_scopes": [
+      {
+        "bytes": 8098442,
+        "commit": "e0d4450ca23fe83d4d96d1e37055c7bdebfdf571",
+        "files": 1031,
+        "maximum_file_bytes": 210341,
+        "measured_from_actual_Git_object_sizes": true,
+        "scope": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6"
+      },
+      {
+        "bytes": 135796070,
+        "commit": "e0d4450ca23fe83d4d96d1e37055c7bdebfdf571",
+        "files": 35642,
+        "maximum_file_bytes": 780606,
+        "measured_from_actual_Git_object_sizes": true,
+        "scope": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7"
+      },
+      {
+        "bytes": 3917279,
+        "commit": "4bd84ca765e4967d3cc3cab9c016a2702af1ff8e",
+        "files": 218,
+        "maximum_file_bytes": 572073,
+        "measured_from_actual_Git_object_sizes": true,
+        "scope": "Tests/Integration"
+      }
+    ]
+  },
+  "bin_commit": "e0d4450ca23fe83d4d96d1e37055c7bdebfdf571",
+  "compiled_sdk_unchanged": true,
+  "compiler_executed": false,
+  "complete": true,
+  "derivative436": {
+    "bytes": 623,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\closed-p7-derivative436-01\\publication.json",
+    "sha256": "f9a9c404c2a892a84857d0f695f9e61f584eab3b1fe85bd8ca54a445a8d50e43"
+  },
+  "finished": true,
+  "first_build_and_execution_SDK_still_required": true,
+  "groups": 1674,
+  "models_executed": false,
+  "old_suites_repeated": false,
+  "parent_bindings": 310,
+  "partial_numeric_parents": 10,
+  "prior_compiler_execution_core_unchanged": {
+    "compile_link_execution_prefix_identical": true,
+    "compiler_executed": false,
+    "compiler_functions": 9,
+    "full_builder_source_equivalence_claimed": false
+  },
+  "producer_root": "82e5cceaabfc767b9b0cdac2d060bda49a96a2f6",
+  "qualified_dependency_records": 79,
+  "scientific_P7_admitted": false,
+  "scientific_conditions": 16740,
+  "sdk_created": false,
+  "source434": {
+    "bytes": 604,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\bound-p7-author434-02\\publication.json",
+    "sha256": "b583aaeabe9fe125cd82dc85b06b6e73a69dd7b67cea4129f7e94e6c4a059498"
+  },
+  "unchanged_published_P7_tree": "36efc792f19e2bdb1a3e652ed33df4e63d1e89bf"
+}

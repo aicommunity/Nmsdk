@@ -1,0 +1,39 @@
+{
+  "kind": "axone_closed_reader319_runtime_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed_by_owner": false,
+  "producer_root": "d0ca39fd8e95b111ef01ef1bc8917c61a395c8c1",
+  "owned_process": {
+    "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "creation_filetime": "134411169634910052",
+    "pid": 10720,
+    "job_name": "Local\\AxoneWorker-cf95cc11-5a29-4e95-abce-4fbb366a8d5d",
+    "suspended_until_limits_applied": true
+  },
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-cf95cc11-5a29-4e95-abce-4fbb366a8d5d",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134411169634910052",
+      "exit_filetime": "134412834953933367",
+      "kernel_time_100ns": "973593750",
+      "user_time_100ns": "5405156250"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 166528.62594270008
+  }
+}

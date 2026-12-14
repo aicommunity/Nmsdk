@@ -1,0 +1,45 @@
+{
+  "actual_checks": 8,
+  "checks": [
+    {
+      "accepted": true,
+      "control": "all56_actual_local_modes_and_shared_managed_inputs"
+    },
+    {
+      "accepted": true,
+      "control": "eight_actual_seq_roundrobin_pairs_differ_only_in_schedule"
+    },
+    {
+      "control": "runtime_execution_allowed",
+      "reason": "p8_private_science_source_case_changed",
+      "rejected": true
+    },
+    {
+      "control": "source_ISI_one_ULP",
+      "reason": "p8_private_science_source_case_changed",
+      "rejected": true
+    },
+    {
+      "control": "teacher_one_ULP",
+      "reason": "p8_private_science_source_case_changed",
+      "rejected": true
+    },
+    {
+      "control": "Cal_target",
+      "reason": "p8_private_science_source_case_changed",
+      "rejected": true
+    },
+    {
+      "control": "independent_Test_access",
+      "reason": "p8_private_science_source_case_changed",
+      "rejected": true
+    },
+    {
+      "control": "physical_key",
+      "reason": "p8_private_science_source_case_changed",
+      "rejected": true
+    }
+  ],
+  "complete": true,
+  "models_executed": false
+}

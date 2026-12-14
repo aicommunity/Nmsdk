@@ -1,0 +1,12 @@
+{
+  "kind": "axone_main_runtime_recovery_source_qualification",
+  "schema_version": 1,
+  "root_commit": "8d8783a3bc48ad9a0a2f747b39649bac33d8ae5e",
+  "analysis_complete": false,
+  "p4_scientific_root": "dc62491351152e4562af6eca54f111a27b114461",
+  "models_executed": false,
+  "cpp_compiled": false,
+  "unit_tests_executed_now": 0,
+  "producer_sha256": "6a4a381d5b6dedf29e060aeb7e38683b8cae0b502c0dbaef65ae664b1a0f2145",
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\Prepare-Server15MainRuntimeRecovery-01.py\", line 84, in main\n    raw=git(ROOT,'show',SCIENTIFIC+':'+SCRIPTS+name);need(path.read_bytes()==raw,'p4_recovery_original_helper_changed')\n                                                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\Prepare-Server15MainRuntimeRecovery-01.py\", line 27, in need\n    if not value:raise RuntimeError(reason)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: p4_recovery_original_helper_changed\n"
+}

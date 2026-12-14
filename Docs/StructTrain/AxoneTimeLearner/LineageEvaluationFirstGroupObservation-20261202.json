@@ -1,0 +1,88 @@
+{
+  "kind": "axone_p6_first_group_live_observation",
+  "schema_version": 1,
+  "observed_utc": "2026-12-02T00:28:09.126129+00:00",
+  "execution_root_commit": "e61b9117958195a44f1b07d0f298c6d9ad79cb84",
+  "controller_process_id": 4252,
+  "span_ms": 25,
+  "actual_native_processes": 10,
+  "all_ten_native_processes_observed_live": true,
+  "calibration_complete_not_yet_attested": true,
+  "classification_complete": false,
+  "process_closure_attested": false,
+  "scientific_matrix_complete": false,
+  "new_p5_training": false,
+  "group_directory": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\local-p6-native-e61b9117-span25-01",
+  "native_processes": [
+    {
+      "case_id": "span25_hetero_activity_frozen",
+      "process_id": 12220,
+      "parent_process_id": 13940,
+      "creation_utc": "2026-12-02T00:26:06.6342920Z",
+      "executable": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p6-alme-e61b9117-020-01\\Test_PulseLib_StorageComponents.exe"
+    },
+    {
+      "case_id": "span25_hetero_activity_plastic",
+      "process_id": 14800,
+      "parent_process_id": 12820,
+      "creation_utc": "2026-12-02T00:26:06.7107630Z",
+      "executable": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p6-alme-e61b9117-021-01\\Test_PulseLib_StorageComponents.exe"
+    },
+    {
+      "case_id": "span25_hetero_managed",
+      "process_id": 16772,
+      "parent_process_id": 5564,
+      "creation_utc": "2026-12-02T00:26:06.7616510Z",
+      "executable": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p6-alme-e61b9117-022-01\\Test_PulseLib_StorageComponents.exe"
+    },
+    {
+      "case_id": "span25_hetero_teacher_frozen",
+      "process_id": 13484,
+      "parent_process_id": 10420,
+      "creation_utc": "2026-12-02T00:26:06.3234950Z",
+      "executable": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p6-alme-e61b9117-023-01\\Test_PulseLib_StorageComponents.exe"
+    },
+    {
+      "case_id": "span25_hetero_teacher_plastic",
+      "process_id": 15760,
+      "parent_process_id": 11840,
+      "creation_utc": "2026-12-02T00:26:06.0222670Z",
+      "executable": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p6-alme-e61b9117-024-01\\Test_PulseLib_StorageComponents.exe"
+    },
+    {
+      "case_id": "span25_uniform_activity_frozen",
+      "process_id": 14036,
+      "parent_process_id": 11788,
+      "creation_utc": "2026-12-02T00:26:06.2036290Z",
+      "executable": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p6-alme-e61b9117-025-01\\Test_PulseLib_StorageComponents.exe"
+    },
+    {
+      "case_id": "span25_uniform_activity_plastic",
+      "process_id": 8088,
+      "parent_process_id": 13864,
+      "creation_utc": "2026-12-02T00:26:05.8945440Z",
+      "executable": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p6-alme-e61b9117-026-01\\Test_PulseLib_StorageComponents.exe"
+    },
+    {
+      "case_id": "span25_uniform_managed",
+      "process_id": 8332,
+      "parent_process_id": 13476,
+      "creation_utc": "2026-12-02T00:26:06.7308600Z",
+      "executable": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p6-alme-e61b9117-027-01\\Test_PulseLib_StorageComponents.exe"
+    },
+    {
+      "case_id": "span25_uniform_teacher_frozen",
+      "process_id": 3616,
+      "parent_process_id": 3388,
+      "creation_utc": "2026-12-02T00:26:06.7812810Z",
+      "executable": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p6-alme-e61b9117-028-01\\Test_PulseLib_StorageComponents.exe"
+    },
+    {
+      "case_id": "span25_uniform_teacher_plastic",
+      "process_id": 16968,
+      "parent_process_id": 11924,
+      "creation_utc": "2026-12-02T00:26:06.7841100Z",
+      "executable": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\p6-alme-e61b9117-029-01\\Test_PulseLib_StorageComponents.exe"
+    }
+  ]
+}

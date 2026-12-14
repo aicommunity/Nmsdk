@@ -1,0 +1,64 @@
+{
+  "kind": "axone_arbor_independent_syntax_readback",
+  "complete": true,
+  "root_commit": "feb4102c24bcf19c7a0c8f394fa6ccb074c4a3f7",
+  "syntax_files_checked": 2,
+  "compiler_returncodes": [
+    0,
+    0
+  ],
+  "source_unchanged": true,
+  "context_source_unchanged": true,
+  "full_sdk_compiled": false,
+  "models_executed": false,
+  "native_tests_executed": false,
+  "original_failed_owner_preserved": true,
+  "original_syntax_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-713556a6-0542-4851-a4a4-d9a104b0e789",
+    "all_processes_closed": true,
+    "execution": "descendants_remaining",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409450283710485",
+      "exit_filetime": "134409451353251064",
+      "kernel_time_100ns": "7343750",
+      "user_time_100ns": "7968750"
+    },
+    "job_pids_after_main_signal": [
+      3292
+    ],
+    "descendants_at_main_exit": [
+      3292
+    ],
+    "descendants_terminated": true,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "descendants_remaining",
+    "wall_seconds": 107.361349600018
+  },
+  "terminated_auxiliary_identity": "unknown; no VCTIP attribution made",
+  "scope": "Actual syntax evidence only; failed supervisor result remains failed",
+  "evidence": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-syntax-218-01\\result.json",
+      "bytes": 12347,
+      "sha256": "d24f6e738aae9adf43e444180ba05573512dee8c723fcbe4bdeac8e7896d0d46"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-local-sequence-syntax-218-owner-01\\result.json",
+      "bytes": 2704,
+      "sha256": "dd8a634adc2fbbe0c6dde4ab8c93d93fc35a00350ac4b2d406b86cfa7e9690a6"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\arbor-local-sequence-build-218-owner-01\\result.json",
+      "bytes": 613,
+      "sha256": "012381e6f55e587438be113961628ba59b3c988871a8604821c9cf80e163e59a"
+    }
+  ]
+}

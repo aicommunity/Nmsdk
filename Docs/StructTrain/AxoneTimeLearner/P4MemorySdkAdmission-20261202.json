@@ -1,0 +1,135 @@
+{
+  "kind": "axone_P4_memory_sdk_admission",
+  "schema_version": 1,
+  "root_commit": "5c1638dd29560b806a1d551e2d5d38e741169d99",
+  "analysis_complete": true,
+  "models_executed": false,
+  "controls_reexecuted": false,
+  "existing_real_controls_reverified": true,
+  "native_admission_cases": 9,
+  "native_admission_manifest_sha256": "059b3e8dbfbadbb90289c3cab356cc8994f966c45b283a7df4d5d70bebe54773",
+  "native_admission": {
+    "compiled_cpp_records_compared": [
+      "Libraries/Nmsdk-PulseLib/Core/NAxoneDelay.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/NAxoneTreeChain.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/NAxoneTreeChain.h",
+      "Libraries/Nmsdk-PulseLib/Core/NDatasetBase.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/NDatasetMatrix.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/NNeuronAxoneTimeLearner.h",
+      "Libraries/Nmsdk-PulseLib/Core/NPulseGenerator.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneLocalTimingRule.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneLocalTimingRule.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneLocalTraining.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneLocalTraining.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneManagedTraining.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneManagedTraining.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeModelBuilder.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeModelBuilder.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeProbe.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNativeProbe.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneNetworkArchive.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneReceiverEdit.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneReceiverEdit.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/FinalVerification.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelArchive.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ModelIdentity.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelBuilder.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelBuilder.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelEditor.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/NativeModelEditor.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ProbeEvidenceJson.cpp",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ProbeEvidenceJson.h",
+      "Libraries/Nmsdk-PulseLib/Core/TimeLearner/ProbeObservation.cpp",
+      "Rdk/Core/Engine/UContainer.cpp",
+      "Rdk/Core/Engine/UModule.cpp",
+      "Rdk/Core/Engine/UModule.h",
+      "Tests/Integration/Libraries/CMakeLists.txt",
+      "Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp",
+      "Tests/Integration/Libraries/Test_PulseLib_AxoneLocalTimingRule.cpp",
+      "Tests/Integration/Libraries/Test_PulseLib_AxoneLocalTraining.cpp",
+      "Tests/Integration/Libraries/Test_PulseLib_AxoneManagedPilot.cpp",
+      "Tests/Integration/Libraries/Test_PulseLib_AxoneManagedTraining.cpp",
+      "Tests/Integration/Libraries/Test_PulseLib_AxoneNativeProbe.cpp",
+      "Tests/Integration/Libraries/Test_PulseLib_AxoneReceiverEdit.cpp",
+      "Tests/Integration/Libraries/Test_PulseLib_AxoneTimeLearner.cpp",
+      "Tests/Integration/Libraries/Test_PulseLib_CompositeTraining.cpp",
+      "Tests/Integration/Support/AxoneMainEvaluationPlan.h",
+      "Tests/Integration/Support/AxoneMainTrainingPlan.h",
+      "Tests/Integration/Support/AxoneStudyArtifacts.h",
+      "Tests/Integration/Support/ConsoleLikeInit.h"
+    ],
+    "production_library_trees": {
+      "Libraries/Nmsdk-PulseLib": "ee3da5ae934aadf795860f678c22de288501d24d",
+      "Rdk": "24d5ee91ca7bd203cbb57e4b1810aed26553ae5d"
+    },
+    "scope": "declaration_admission_not_model_training"
+  },
+  "ten_worker_admission": {
+    "kind": "axone_main_group_control_admission",
+    "schema_version": 1,
+    "control_pointer": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-039cc70e-analysis-01\\pointer.archive.json",
+      "bytes": 823,
+      "sha256": "d4b2c4ba23c931d592ac779fd5070bacfae6d7a0a86b1babb8fa3add579e4063"
+    },
+    "control_manifest_sha256": "92ba45d1f70f413a18b5c5cf80cd035794f8aa5a704934e2ddbeb8d5a721e1ca",
+    "execution_pointer": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-039cc70e-execution-02\\pointer.archive.json",
+      "bytes": 827,
+      "sha256": "f095275c022493bb515c4420aabdc39fac08dc1ef2ee8cd8ec0c86e9d9328ae4"
+    },
+    "current_root_commit": "5c1638dd29560b806a1d551e2d5d38e741169d99",
+    "workers": 10,
+    "windows": 99,
+    "compiled_cpp_records_compared": 51,
+    "production_library_trees": {
+      "Libraries/Nmsdk-PulseLib": "ee3da5ae934aadf795860f678c22de288501d24d",
+      "Rdk": "24d5ee91ca7bd203cbb57e4b1810aed26553ae5d"
+    },
+    "models_executed_by_verifier": false
+  },
+  "source_closure": {
+    "root": {
+      "head": "5c1638dd29560b806a1d551e2d5d38e741169d99",
+      "status": ""
+    },
+    "Bin": {
+      "recorded_gitlink": "3e2b799f1c8fd41e5f4ce43aeafb2f698c67f9c8",
+      "head": "3e2b799f1c8fd41e5f4ce43aeafb2f698c67f9c8",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "recorded_gitlink": "65e4c4ffdf00acade9715c5c6afb4c7d63980ebe",
+      "head": "65e4c4ffdf00acade9715c5c6afb4c7d63980ebe",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "recorded_gitlink": "ed148a2a1775739151443713cb2f3ec04cfeb41c",
+      "head": "ed148a2a1775739151443713cb2f3ec04cfeb41c",
+      "status": ""
+    }
+  }
+}

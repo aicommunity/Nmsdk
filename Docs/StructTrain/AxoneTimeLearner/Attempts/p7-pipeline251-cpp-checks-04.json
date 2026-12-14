@@ -1,0 +1,658 @@
+{
+  "kind": "axone_P7_authority_handoff_CPP_source",
+  "finished": true,
+  "complete": true,
+  "models_created": 0,
+  "P7_native_binding_admitted": false,
+  "full_SDK_compiled": false,
+  "commands": [
+    {
+      "label": "schema2-compile",
+      "arguments": [
+        "/nologo",
+        "/std:c++20",
+        "/EHsc",
+        "/O2",
+        "/MD",
+        "/DNDEBUG",
+        "/DQT_CORE_LIB",
+        "/DQT_NO_DEBUG",
+        "/IC:\\Qt\\5.15.2\\msvc2019_64\\include",
+        "/IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtCore",
+        "C:\\Projects\\nmsdk-axone-control\\authority-handoff251-qualification-04\\source\\Tests\\Integration\\Support\\AxoneRetainedP7ParentProbe.cpp",
+        "/FoE:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\authority-handoff251-cpp-04\\artifacts\\retained-parent.obj",
+        "/FeE:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\authority-handoff251-cpp-04\\artifacts\\retained-parent.exe",
+        "/link",
+        "/LIBPATH:C:\\Qt\\5.15.2\\msvc2019_64\\lib",
+        "Qt5Core.lib"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "actual-canonical-TU-syntax",
+      "arguments": [
+        "/nologo",
+        "/TP",
+        "-DBOOST_ATOMIC_DYN_LINK",
+        "-DBOOST_ATOMIC_NO_LIB",
+        "-DBOOST_CHRONO_DYN_LINK",
+        "-DBOOST_CHRONO_NO_LIB",
+        "-DBOOST_CONTAINER_DYN_LINK",
+        "-DBOOST_CONTAINER_NO_LIB",
+        "-DBOOST_DATE_TIME_DYN_LINK",
+        "-DBOOST_DATE_TIME_NO_LIB",
+        "-DBOOST_FILESYSTEM_DYN_LINK=1",
+        "-DBOOST_FILESYSTEM_NO_LIB",
+        "-DBOOST_PROGRAM_OPTIONS_DYN_LINK",
+        "-DBOOST_PROGRAM_OPTIONS_NO_LIB",
+        "-DBOOST_THREAD_DYN_LINK",
+        "-DBOOST_THREAD_NO_LIB",
+        "-DBOOST_THREAD_USE_DLL",
+        "-DGFLAGS_IS_A_DLL=1",
+        "-DGLOG_NO_ABBREVIATED_SEVERITIES",
+        "-DGLOG_USE_GFLAGS",
+        "-DGLOG_USE_GLOG_EXPORT",
+        "-DGTEST_LINKED_AS_SHARED_LIBRARY=1",
+        "-DLIBRDK_LIBRARY_EXPORT",
+        "-DNOMINMAX",
+        "-DNO_MOTION_CONTROL",
+        "-DQT_CONCURRENT_LIB",
+        "-DQT_CORE_LIB",
+        "-DQT_NETWORK_LIB",
+        "-DQT_NO_DEBUG",
+        "-DQT_NO_VERSION_TAGGING",
+        "-DQT_SERIALPORT_LIB",
+        "-DQT_SQL_LIB",
+        "-DRDK_LIB_CVS_REVISION=0",
+        "-DRDK_QT",
+        "-DRDK_UNICODE_RUN",
+        "-DRDK_USE_GLOG",
+        "-DRDK_USE_SQL",
+        "-DNMSDK_AXONE_CORPUS_ROOT=\"C:/Projects/nmsdk-axone-control/authority-handoff251-qualification-04/source\"",
+        "-IC:\\Projects\\nmsdk-axone-builds\\3cafcc70-retained-p7-release-01\\Tests\\Integration\\Libraries\\Test_PulseLib_StorageComponents_autogen\\include",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Rdk\\Deploy\\Include",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Rdk\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Libraries",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Rdk\\ThirdParty",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Libraries\\Rdk-HardwareLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Libraries\\Rdk-HardwareLib\\Core\\Board",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Libraries\\Rdk-HardwareLib\\Core\\Links",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Libraries\\Rdk-HardwareLib\\Core\\Transport",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Libraries\\Rdk-HardwareLib\\Core\\Protocol",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Libraries\\Rdk-HardwareLib\\Core\\Catalog",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Libraries\\Rdk-HardwareLib\\Core\\Assembly",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Libraries\\Rdk-HardwareLib\\Core\\Devices",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Libraries\\Rdk-HardwareLib\\Core\\Wheeled",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Libraries\\Rdk-BasicLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Libraries\\Nmsdk-MotionControlLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Libraries\\Rdk-CvBasicLib\\Core",
+        "-IC:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Libraries\\Nmsdk-PulseLib\\Core",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtCore",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\.\\mkspecs\\win32-msvc",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtNetwork",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtSql",
+        "-external:IC:\\Projects\\nmsdk-axone-deps\\v143-5cad-localqt-tests\\x64-windows\\include",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtSerialPort",
+        "-external:IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtConcurrent",
+        "-external:W0",
+        "/DWIN32",
+        "/D_WINDOWS",
+        "/GR",
+        "/EHsc",
+        "/O2",
+        "/Ob2",
+        "/DNDEBUG",
+        "-std:c++20",
+        "-MD",
+        "/W4",
+        "/wd4996",
+        "/bigobj",
+        "C:\\Projects\\nmsdk-axone-control\\authority-handoff251-qualification-04\\source\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneCanonicalStudy.cpp",
+        "/IC:\\Projects\\nmsdk-axone-sdks\\3cafcc70\\Tests\\Integration\\Libraries",
+        "/Zs"
+      ],
+      "returncode": 0
+    }
+  ],
+  "auxiliary_observations": [
+    {
+      "unix": 1796531565.0149252,
+      "job_member_pids": [
+        17148,
+        5776,
+        7112
+      ]
+    },
+    {
+      "unix": 1796531567.0167036,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531569.0405505,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531571.0713909,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531573.1197348,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531575.1703916,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531577.230445,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531579.2468877,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531581.27499,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531583.3052537,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531585.3445923,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531587.3774436,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531589.4228826,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531591.4645982,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531593.4986813,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531595.559191,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531597.586844,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531599.6259506,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531601.6776,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531603.727089,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531605.7762175,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531607.804396,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531609.841145,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531611.8770359,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531613.9292712,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531615.980303,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531618.0246177,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531620.0675344,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531622.1156867,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531624.1637638,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531626.1818802,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531628.2209785,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531630.2688222,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531632.2944093,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531634.350324,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531636.3935215,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531638.433379,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531640.4838703,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531642.531947,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531644.580235,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531646.6092303,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531648.647256,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531650.6894448,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531652.7297204,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531654.7706444,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531656.8199549,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531658.8508606,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531660.8955088,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531662.918352,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531664.9527442,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531667.0042927,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531669.0169473,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531671.040153,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531673.0942154,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531675.1482162,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531677.1937447,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531679.2404857,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531681.2962723,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    },
+    {
+      "unix": 1796531683.329914,
+      "job_member_pids": [
+        17148,
+        5776
+      ]
+    }
+  ],
+  "probe_returncode": 0,
+  "probe": {
+    "P7_native_binding_admitted": false,
+    "actual_retained_parents": 10,
+    "checks": [
+      "actual_parent_axone_span100_c1000pf_ns_canonical_b128",
+      "schema2_all54_batches_axone_span100_c1000pf_ns_canonical_b128",
+      "actual_parent_axone_span100_c1000pf_ns_canonical_b2048",
+      "schema2_all54_batches_axone_span100_c1000pf_ns_canonical_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_canonical_b512",
+      "schema2_all54_batches_axone_span100_c1000pf_ns_canonical_b512",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s00_b2048",
+      "schema2_all54_batches_axone_span100_c1000pf_ns_hetero_s00_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s01_b2048",
+      "schema2_all54_batches_axone_span100_c1000pf_ns_hetero_s01_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s02_b2048",
+      "schema2_all54_batches_axone_span100_c1000pf_ns_hetero_s02_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s03_b2048",
+      "schema2_all54_batches_axone_span100_c1000pf_ns_hetero_s03_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s04_b2048",
+      "schema2_all54_batches_axone_span100_c1000pf_ns_hetero_s04_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s05_b2048",
+      "schema2_all54_batches_axone_span100_c1000pf_ns_hetero_s05_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s06_b2048",
+      "schema2_all54_batches_axone_span100_c1000pf_ns_hetero_s06_b2048",
+      "original_native_not_promoted",
+      "composite_native_not_promoted",
+      "new_tail_capture_required",
+      "diagnostic_classifier_not_promoted",
+      "changed_trace_digest_rejected",
+      "changed_observation_digest_rejected",
+      "changed_physical_digest_rejected",
+      "changed_prefix_chronology_rejected",
+      "missing_tail_window_rejected",
+      "different_original_train_rejected",
+      "changed_postcal_graph_rejected",
+      "different_frequency_rejected",
+      "schema2_shape_is_not_catalog_admission",
+      "original_not_renamed_to_tail",
+      "global_original_attestation_not_promoted",
+      "original_pointer_stays_failed",
+      "schema2_dropped_batch_group_rejected",
+      "schema2_wrong_sample_count_rejected",
+      "schema2_changed_corpus_rejected",
+      "schema2_wrong_span_rejected",
+      "schema2_different_selected_model_rejected",
+      "schema2_missing_window_reset_rejected",
+      "catalog_shape_is_not_actual_Native_admission",
+      "catalog_missing_case_rejected",
+      "catalog_duplicate_case_rejected",
+      "catalog_missing_group_rejected",
+      "catalog_unclosed_group_rejected",
+      "catalog_old_native_promotion_rejected",
+      "catalog_classifier_promotion_rejected",
+      "catalog_different_selected_pointer_rejected",
+      "catalog_changed_original_plan_rejected",
+      "catalog_wrong_direct_kernel_rejected",
+      "actual_successor_provenance_without_queue_completion",
+      "CPP_control_path_uses_qualified_successor",
+      "queue_control_shape_only_supported",
+      "retained_control_shape_only_supported",
+      "actual_closed_retained_owner_control",
+      "successor_changed_predecessor_digest_rejected",
+      "failed_predecessor_cannot_be_promoted",
+      "foreign_authority_implementation_rejected",
+      "under_enrolled_authority_qualification_rejected",
+      "terminated_authority_qualification_rejected",
+      "running_old_authority_launch_fence_rejected",
+      "changed_launch_fence_predecessor_rejected",
+      "different_bootstrap_node_rejected",
+      "foreign_authority_evidence_path_rejected",
+      "missing_authority_evidence_rejected",
+      "science_execution_by_authority_rejected",
+      "incomplete_queue_control_rejected",
+      "duplicate_queue_group_rejected",
+      "tail_owner_original_promotion_rejected",
+      "terminated_tail_reader_rejected",
+      "missing_tail_reader_rejected",
+      "CPP_pipeline_has_eight_immutable_proofs",
+      "pipeline246_failure_cannot_disappear",
+      "pipeline246_foreign_failure_rejected",
+      "pipeline246_finished_cannot_be_rewritten",
+      "pipeline235_finished_cannot_be_rewritten",
+      "pipeline_numeric_barrier_cannot_be_waived",
+      "pipeline_under_enrolled_source_rejected",
+      "pipeline_changed_release_digest_rejected",
+      "pipeline_model_stops_rejected",
+      "pipeline_foreign_observer_pid_rejected",
+      "pipeline_reused_observer_pid_rejected",
+      "pipeline_reader249_stop_rejected",
+      "pipeline_changed235_bytes_rejected",
+      "pipeline_release_not_numeric_attestation",
+      "pipeline_release_not_classifier_attestation",
+      "pipeline_missing_native_transport_case_rejected",
+      "catalog_selected_observations_bound",
+      "catalog_different_counts_rejected",
+      "catalog_different_physical_archive_rejected",
+      "catalog_different_train_status_rejected",
+      "actual_unclosed_main_queue_blocks_CPP_admission"
+    ],
+    "checks_passed": 94,
+    "global_catalog_fixture_is_source_only": true,
+    "kind": "axone_retained_p7_parent_metadata_probe",
+    "loaded_qt_core": "C:\\Qt\\5.15.2\\msvc2019_64\\bin\\Qt5Core.dll",
+    "models_created": 0,
+    "schema2_batches_checked": 540
+  },
+  "probe_executable": {
+    "bytes": 346112,
+    "sha256": "ae92c22f83191853b7fcf180e367aec1a6ea08a65998d817c79e76ecf7115c61"
+  },
+  "actual_canonical_translation_unit_syntax_checked": true,
+  "compiler": {
+    "bytes": 851936,
+    "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad"
+  },
+  "cache": {
+    "bytes": 43711,
+    "sha256": "96063229d0649d8fbaefe7c13110e8a8a11f0b247a89ef0d8aab88bdd95e9490"
+  },
+  "job_other_members_before_main_exit": [
+    17148,
+    5776
+  ]
+}

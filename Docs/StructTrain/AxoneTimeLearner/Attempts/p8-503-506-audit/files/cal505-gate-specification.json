@@ -1,0 +1,50 @@
+{
+  "artifact_directories": {},
+  "asan_options": "",
+  "cooperative_runtime_capture": true,
+  "data_inputs": [
+    {
+      "bytes": 36034,
+      "name": "P8_private_train_cal_case",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-scientific495-span25-r01-seq-01\\runtime-case.json",
+      "sha256": "7f59257d3c537c1b59ef84d9e7c46fb16e2421786fc020ddb8daf628078440a9"
+    },
+    {
+      "bytes": 1074213,
+      "name": "P8_receiver_reference",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\common-conditions-full-89d084b1-01\\native-gate\\native\\AxoneReceiverKernel\\independent_c25pf\\receiver-archive.json",
+      "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726"
+    },
+    {
+      "bytes": 537247,
+      "name": "P8_retained_training_physics",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-retained499-training-01\\rest-physics-source.json",
+      "sha256": "0d73a03e8d79f2275b9c27a412a1616fd744cee1187326a2607a8a0f483ebe69"
+    },
+    {
+      "bytes": 20600,
+      "name": "P8_retained_training_report",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal505-span25-r01-seq-01\\original-training-report.json",
+      "sha256": "5990482269179a86b570f3111cd5ab60171a9b2fc87db9980e463eb52ff8bf8a"
+    },
+    {
+      "bytes": 2896,
+      "name": "P8_Cal_continuation_admission",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal505-span25-r01-seq-01\\Cal-only-admission.json",
+      "sha256": "3c7ae9c0ba621db9cc18f2d0c4bb5601dd5f228fcf41cf516254d28d5bbbbea6"
+    }
+  ],
+  "expected_test_ids": [
+    "AxoneP8ScientificTrainCal.ContinuesCalibrationFromIndependentlyReadTrainingWithoutTrain"
+  ],
+  "kind": "timelearner_native_test_gate",
+  "maximum_wall_seconds": 7200,
+  "process_limits": {
+    "maximum_processes": 16,
+    "memory_bytes": 6442450944
+  },
+  "runtime_manifest": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-cal-runtime502-artifact-01\\runtime.json",
+  "schema_version": 8,
+  "source_root": "C:\\Projects\\nmsdk-axone-sdks\\686dbaf1",
+  "worker_lock": "E:\\Nmsdk-AxoneTimeLearner-Data\\Locks\\native-worker.lock"
+}

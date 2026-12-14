@@ -163,6 +163,7 @@ set_tests_properties(PulseLib_StimulusSubset PROPERTIES
     WORKING_DIRECTORY "${DEPLOY_ROOT}" LABELS "unit;timelearner")
 
 add_executable(Test_PulseLib_StorageComponents
+    ${CMAKE_SOURCE_DIR}/Rdk/Tests/Unit/Engine/UComponent/Test_UComponent_Lifecycle.cpp
     Test_PulseLib_AxoneLifecycle.cpp
     Test_PulseLib_AxoneConductionObservation.cpp
     Test_PulseLib_AxoneSegmentDiagnostic.cpp
@@ -182,6 +183,9 @@ add_executable(Test_PulseLib_StorageComponents
     Test_PulseLib_AxoneMeasuredVerification.cpp
     Test_PulseLib_AxoneReceiverEdit.cpp
     Test_PulseLib_AxoneNativeProbe.cpp
+    Test_PulseLib_AxoneP8ScientificTrainCal.cpp
+    Test_PulseLib_AxoneP8ScientificEvaluation.cpp
+    Test_PulseLib_AxoneP8LeafReplay.cpp
     Test_PulseLib_AxoneManagedTraining.cpp
     Test_PulseLib_AxoneLocalTraining.cpp
     Test_PulseLib_AxoneManagedPilot.cpp
@@ -254,6 +258,7 @@ add_executable(Test_PulseLib_StorageComponents
 option(NMSDK_BUILD_RECORDED_MODEL_INPUT_TESTS
     "Enable explicitly staged recorded-model tests for owned native gates" OFF)
 set_source_files_properties(Test_PulseLib_AxoneCommonInputCorpus.cpp Test_PulseLib_AxoneCanonicalStudy.cpp
+    Test_PulseLib_AxoneNativeProbe.cpp
     Test_PulseLib_PassiveDendriticTransfer.cpp PROPERTIES
     COMPILE_DEFINITIONS "NMSDK_AXONE_CORPUS_ROOT=\"${CMAKE_SOURCE_DIR}\"")
 if(NMSDK_BUILD_RECORDED_MODEL_INPUT_TESTS)
@@ -299,7 +304,7 @@ set_target_properties(Test_PulseLib_StorageComponents PROPERTIES
 # output and frozen input references. Keep their cases in the executable for
 # those gates, without starting hours of experiments through generic CTest.
 add_test(NAME PulseLib_StorageComponents COMMAND Test_PulseLib_StorageComponents
-    --gtest_filter=-NativeRecordedRecoveryArchive.*:AxoneCanonicalStudy.*:P3Passive/PassiveDendriticTransfer.*:PassiveTransferFeatureCheck.*:RecognitionSomaLayoutCheck.*)
+    --gtest_filter=-NativeRecordedRecoveryArchive.*:AxoneCanonicalStudy.*:P3Passive/PassiveDendriticTransfer.*:PassiveTransferFeatureCheck.*:RecognitionSomaLayoutCheck.*:P5LocalM4/AxoneLocalM4Study.*:P5AllSpansLocalM4/AxoneLocalM4Study.*:P6LocalM4/AxoneLocalM4Evaluation.*:P6AllSpansLocalM4/AxoneLocalM4Evaluation.*:P4Main/AxoneMainStudy.*:P6Main/AxoneMainEvaluation.*:P4Dendritic/MainDendriticStudy.*:AxoneP8ScientificTrainCal.*:AxoneP8ScientificEvaluation.*:AxoneP8LeafReplay.*)
 set_tests_properties(PulseLib_StorageComponents PROPERTIES WORKING_DIRECTORY "${DEPLOY_ROOT}")
 
 add_executable(PulseLibIntervalTuner

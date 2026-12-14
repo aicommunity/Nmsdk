@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P8_batch549_source",
+  "schema_version": 1,
+  "root_commit": "01e4c7f6080c119111778b7c068ae4d7a0495763",
+  "bin_commit": "a5752e7a7efef072e05f93beb891b192bb53133c",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-local-batch549-v1.json",
+  "files": [
+    {
+      "name": "qualify-local-delay-batches549.py",
+      "bytes": 14785,
+      "sha256": "f4904bc628294df699f877c2c5cb51313564c4564ad1d37a9f12e6862612e094",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-batch549/qualify-local-delay-batches549.py"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    },
+    {
+      "name": "p8_local_batch_reading.py",
+      "bytes": 4253,
+      "sha256": "33486451b5913a9bebe66d343c1b68c762f75ad5d831ce8579424fda28567968",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_local_batch_reading.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 46625,
+      "sha256": "8b56add7752abefce748caa8923fbbe154a5e008ac482ceeb8cbca6e3fecc379",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22732,
+      "sha256": "5a89677b4d058f45300abe32d4e7ac182a1b2f05b3c31d23105c1659d5096562",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 14785,
+    "sha256": "f4904bc628294df699f877c2c5cb51313564c4564ad1d37a9f12e6862612e094",
+    "path": "C:\\Projects\\nmsdk-axone-control\\qualify-local-delay-batches549.py"
+  }
+}

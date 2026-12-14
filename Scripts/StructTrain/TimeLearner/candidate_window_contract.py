@@ -15,6 +15,7 @@ from .response_domain_evidence import _same, _text
 
 MAX = 2**53-1
 POLICY_ID = 'reference-anchored-candidate-window-v1'
+DECLARED_ENVELOPE_POLICY_ID = 'declared-native-envelope-window-v2'
 POLICY_FIELDS = set(('schema_version policy_id seed_rule coordinate_mode '
     'proposals_per_logical_request maximum_feature_terms inputs').split())
 INPUT_FIELDS = set(('delay_frames_per_segment base_left_guard_frames base_right_guard_frames '
@@ -89,9 +90,10 @@ def grid(value):
 
 def validate_policy(policy, inputs, maximum_samples):
     keys(policy,POLICY_FIELDS,'candidate_window_policy_fields')
-    require(bounded_count(policy['schema_version'])==1 and policy['policy_id']==POLICY_ID
+    strategy = (bounded_count(policy['schema_version']), policy['policy_id'], policy['coordinate_mode'])
+    require(strategy in ((1, POLICY_ID, 'relative_native_frame_interval'),
+                         (2, DECLARED_ENVELOPE_POLICY_ID, 'declared_native_frame_interval'))
             and policy['seed_rule']=='immutable_reference_full_before'
-            and policy['coordinate_mode']=='relative_native_frame_interval'
             and bounded_count(policy['proposals_per_logical_request'])==1,'candidate_window_unknown_policy_or_strategy')
     maximum=bounded_count(maximum_samples); budget=bounded_count(policy['maximum_feature_terms'],positive=True)
     require(type(policy['inputs']) is list and len(policy['inputs'])==inputs and 2<=inputs<=budget//3
@@ -101,6 +103,11 @@ def validate_policy(policy, inputs, maximum_samples):
         for key in INPUT_FIELDS:bounded_count(item[key])
         require(item['hard_first_frame']<item['hard_last_frame']<maximum and item['maximum_window_frames']>=2,
                 'candidate_window_invalid_declared_envelope')
+        if policy['schema_version']==2:
+            require(all(item[key]==0 for key in INPUT_FIELDS-{'hard_first_frame','hard_last_frame','maximum_window_frames'}),
+                    'candidate_window_declared_envelope_has_prediction_guards')
+            require(item['hard_last_frame']-item['hard_first_frame']<item['maximum_window_frames'],
+                    'candidate_window_declared_envelope_exceeds_width')
     return policy
 
 
@@ -199,8 +206,11 @@ def calculate_window(policy, seed, candidate):
     if after[index]['length']<before[index]['length']:shift=-shift
     uncertainty=_add(_add(_multiply(lengths,p['length_guard_frames']),_multiply(synapses,p['synapse_count_guard_frames'])),
         _add(_multiply(resistances,p['resistance_change_guard_frames']),_multiply(changed_c,p['capacitance_change_guard_frames'])))
-    low=_signed_add(_signed_add(first,shift),-_add(p['base_left_guard_frames'],uncertainty))
-    high=_signed_add(_signed_add(last,shift),_add(p['base_right_guard_frames'],uncertainty))
+    if policy['schema_version']==2:
+        low,high=p['hard_first_frame'],p['hard_last_frame']
+    else:
+        low=_signed_add(_signed_add(first,shift),-_add(p['base_left_guard_frames'],uncertainty))
+        high=_signed_add(_signed_add(last,shift),_add(p['base_right_guard_frames'],uncertainty))
     require(0<=low<high and low>=p['hard_first_frame'] and high<=p['hard_last_frame'],
             'candidate_window_outside_declared_envelope')
     require(_add(high-low,1)<=p['maximum_window_frames'],'candidate_window_width_exceeds_policy')
@@ -223,7 +233,8 @@ def instance_content(record):
 def validate_proposal_data(record):
     keys(record,PROPOSAL_FIELDS,'candidate_window_proposal_fields')
     require(record['kind']=='composite_candidate_window_proposal_v1' and bounded_count(record['schema_version'])==1
-            and record['policy_id']==POLICY_ID and record['purpose'] in ('search','final'),'candidate_window_proposal_schema_or_purpose')
+            and record['policy_id'] in (POLICY_ID, DECLARED_ENVELOPE_POLICY_ID)
+            and record['purpose'] in ('search','final'),'candidate_window_proposal_schema_or_purpose')
     for key in ('source_origin','owner_family_binding','reference_proof_id','protocol_binding','policy_binding',
                 'candidate_binding','candidate_model_revision','window_recipe_id','measurement_instance_id'):hash_id(record[key])
     for key in ('reference_group_id','attempt_id','run_id','trial_id','group_id','input_id'):_text(record[key])

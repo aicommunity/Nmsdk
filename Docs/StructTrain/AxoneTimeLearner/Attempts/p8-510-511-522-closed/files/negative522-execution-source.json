@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P8_evaluation522_source",
+  "schema_version": 1,
+  "root_commit": "3e94b4e6f63b53f3fe71db4375005401aca20ca3",
+  "bin_commit": "3838f3f923fc5044f31fe4cafa7dafa6e17ef852",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-frozen-evaluation522-v1.json",
+  "files": [
+    {
+      "bytes": 5762,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_native_evaluation_request.py",
+      "sha256": "62581eb5d32856dc7aba5d29e4b8908040bff32921676b7172949e66ad0b0e84",
+      "name": "p8_native_evaluation_request.py"
+    },
+    {
+      "bytes": 22399,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-evaluation522/run-frozen-evaluation522.py",
+      "sha256": "c59f61d3242103383974a46788801cd03ef79dcf7bef04d4b42ffbc25719bc5f",
+      "name": "run-frozen-evaluation522.py"
+    },
+    {
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "name": "bounded_windows_job_membership.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 48275,
+      "sha256": "66932b26c31b48ccc8a2f34df4d35b45d21edb644322a7b3a1491c642bcc1dc5",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22045,
+      "sha256": "189dcaa34d6596ccec78fd2f780b3337b2347ff37821727a27a9e81b25fd3150",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 22399,
+    "sha256": "c59f61d3242103383974a46788801cd03ef79dcf7bef04d4b42ffbc25719bc5f",
+    "path": "C:\\Projects\\nmsdk-axone-control\\run-frozen-evaluation522.py"
+  }
+}

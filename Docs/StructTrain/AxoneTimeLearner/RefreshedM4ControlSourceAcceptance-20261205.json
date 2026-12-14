@@ -1,0 +1,39 @@
+{
+  "kind": "axone_m4_control_source_refresh",
+  "schema_version": 1,
+  "source_root_commit": "8867cb8f25224dae1d9d13cde90b854d7197475a",
+  "models_executed": false,
+  "build_repeated": false,
+  "metadata_guards_passed": 9,
+  "original_protocol_sha256": "a9a1280562927a038d831f996111cc7062625a0cfa64812115ac7750c8a0781b",
+  "new_protocol_sha256": "e4dbe007311f08d4fd5c8d0b792dcb7235c9697ab0ac505b8ab79f03052ac727",
+  "new_protocol_bytes": 968495,
+  "source_records": 3505,
+  "changed_source_records": 289,
+  "scientific_parameters_unchanged": true,
+  "source_test_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-564c0540-5125-46c3-9fc3-d160b363b16a",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409195161211646",
+      "exit_filetime": "134409195162864994",
+      "kernel_time_100ns": "468750",
+      "user_time_100ns": "468750"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 0.24016500008292496
+  }
+}

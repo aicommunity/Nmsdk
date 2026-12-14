@@ -1,0 +1,112 @@
+{
+  "kind": "axone_frozen_control_pipeline_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "old_boundary_tests_repeated": false,
+  "old_execution_tests_repeated": false,
+  "compiler_repeated": false,
+  "physical_1plus10_qualified": false,
+  "metadata_handoff_performed": false,
+  "full_P8_accepted": false,
+  "retained_boundary_tests": {
+    "tests_run": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "origin": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\shared-m4-controls292-source-01\\verification.json",
+      "bytes": 1572,
+      "sha256": "00f3c9095bdd889fc9d4fe4a6c7ebb68f82d29959825e085af2750cc53dfbbe3"
+    }
+  },
+  "source_tests": {
+    "tests_run": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "preflight": {
+    "compiled_root": "2d04abb47fb0feca0782f0986bd7c254aa43c8aa",
+    "execution_root": "00cd3d87431e65f5dea44a0d049d540979ae4dcc",
+    "plan": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\frozen-control297-source-02\\plan.json",
+      "bytes": 4113,
+      "sha256": "878b95ac4c9cb94c1123055337e5d93d34c61818ed0496ec342b3d8a2cbb40fb"
+    },
+    "external_protocol": {
+      "bytes": 970351,
+      "sha256": "65a0103ec45c5e184fad992d16bf90c5583aa90e586ec0d67a96f118ae9ccb43"
+    },
+    "baseline": {
+      "bytes": 1047,
+      "sha256": "c51c642c9486bb454453b9dca6a9c919ce9a53e34296c43793e95458427f1f8b"
+    },
+    "quantities": {
+      "reserved_bytes": 0,
+      "committed_bytes": 0,
+      "capacity_bytes": 68719476736
+    },
+    "runtime_files": 23,
+    "models_executed": false
+  },
+  "actual_sdk_kernel_limits_abi": {
+    "flags": 8712,
+    "memory_bytes": 3221225472,
+    "maximum_processes": 64,
+    "peak_job_memory_bytes": 0
+  },
+  "producer_root": "4262eac2ec9e4948c3b96d2bf908b0d8e8487b10",
+  "source_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/frozen_m4_control_pipeline.py",
+      "bytes": 19219,
+      "sha256": "886336d429232baec82819960051416683b5c12a4d327df639c7c5e5e7011531"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_frozen_m4_control_pipeline.py",
+      "bytes": 3638,
+      "sha256": "f4ecf18a332faeb5f965f8a0bc43be906abe8380e376843cf753a37d8b88ef9a"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/frozen-control-pipeline-298/qualify-frozen-control-pipeline-298.py",
+      "bytes": 8159,
+      "sha256": "83b1f80f7c07797a10cd7eda8191657482bcf40d86d11dc3839b4266e223f526"
+    }
+  ],
+  "ast_files": 3,
+  "all_five_sdks_unchanged": true,
+  "inherited_boundary_function_unchanged": true,
+  "launch": {
+    "bytes": 1291,
+    "sha256": "176023dc7b3025c027d522933fcccf5db0c019c7faaba1379a1d79c360701a15"
+  },
+  "unqualified_cli_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-8d848b23-d964-42a0-9823-881241038c0a",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410853339079497",
+      "exit_filetime": "134410853342237629",
+      "kernel_time_100ns": "937500",
+      "user_time_100ns": "781250"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 0.39551149995531887
+  },
+  "unqualified_cli_rejected_before_outputs": true,
+  "pipeline_source_accepted": true,
+  "runtime_requires_publication_and_direct_parent_owned_job": true
+}

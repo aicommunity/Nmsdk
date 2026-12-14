@@ -1,0 +1,334 @@
+{
+  "kind": "timelearner_Classic_first_frozen_cadence_batch_scientific_evidence",
+  "schema_version": 1,
+  "complete_conditions": 8,
+  "declared_full_conditions": 32,
+  "complete_observations": 64,
+  "independent_original_native_manifests_reaudited": true,
+  "all8_paired_first_trial_responses_preserved": true,
+  "model_revision": "4828251e68816f070c724eee7fb2fdde615a035a877431e66ee1823cf175eeaa",
+  "threshold": 0.008765648135529838,
+  "new_Train": false,
+  "calibration_protocol": "historical_same_matrix_threshold_frozen_before_cadence_tests",
+  "primary_archive": {
+    "object": "objects/sha256/16/16aff22094a34bc679857f3e77516bfda05d8d3c40fa5a3a8ea63eed470bd34d",
+    "sha256": "16aff22094a34bc679857f3e77516bfda05d8d3c40fa5a3a8ea63eed470bd34d",
+    "bytes": 4183812
+  },
+  "independent_report": {
+    "path": "/media/user/Data/Nmsdk-StructTrainExpArchive/experiments/2026-11-29/Classic-cadence-batch0-independent-report-fr1496.json",
+    "size": 9760,
+    "sha256": "34a8e26a021308049002fd56c8ecd0b93db470d2ceadbea175047692128f2df3"
+  },
+  "gallery": {
+    "cache": "cache/timelearner/Classic-cadence-batch0-report-fr1496",
+    "index": "cache/timelearner/Classic-cadence-batch0-report-fr1496/figures/index.html",
+    "files": 332,
+    "bytes": 119508394,
+    "png_count": 128,
+    "all_files_independently_verified_on_M40": true,
+    "manifest": {
+      "bytes": 219585,
+      "sha256": "89b8fab8790b25bfb0a332b7bd7afcbed99dd05d8c9fb6ac1b9d0df0ab295435"
+    },
+    "selected_visual_review": [
+      {
+        "name": "classic-short-r0-preserve-4.png",
+        "bytes": 240701,
+        "sha256": "05842537f6ac71f377daf5b5149e01666a0978bff59ed89db9df32d3f4a117b9"
+      },
+      {
+        "name": "classic-short-r0-preserve-4-positive-full.png",
+        "bytes": 217839,
+        "sha256": "bf06534c8130777fcb71ff445f872f2b7903f1d2b4dae50255fd9b79f8ba49ea"
+      },
+      {
+        "name": "classic-short-r0-reset-4-positive-full.png",
+        "bytes": 184715,
+        "sha256": "76c85b05ea4a42c1c5bff25255c3a3c7e7a26bef1f63002b2133ae18b53caebe"
+      },
+      {
+        "name": "classic-short-r1-preserve-7.png",
+        "bytes": 240916,
+        "sha256": "a7cd059f14a76a01d9fca0d123738da0a4f7f2daaedbe4d65869b25258e6a537"
+      },
+      {
+        "name": "classic-short-r1-preserve-7-positive-full.png",
+        "bytes": 190748,
+        "sha256": "e9ab36465348fff1a8b2d8010f975a01c8b9fe5b83ebec6956e2a45b8a14a6bb"
+      },
+      {
+        "name": "classic-short-r1-reset-7-positive-full.png",
+        "bytes": 171399,
+        "sha256": "80a281344d103dc17affe13d0dd7c960f7f94f8429879974fdb9ad1040ae8238"
+      },
+      {
+        "name": "classic-long-r1-reset-7-positive-full.png",
+        "bytes": 170156,
+        "sha256": "7597e72a103e4459bf425314e7ff6c636dd3679803fff65d4b41ff2ed083b2ea"
+      }
+    ],
+    "visual_review_complete": false
+  },
+  "conditions": [
+    {
+      "phase": "long-r0-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "condition_fingerprint": "8fb8c86eb8521c2381a411d10bb7861c771b6d30331a17ca847838c51c559604",
+      "target_trial_id": "Classic-Rs-frozen-cadence/fr1244/long-r0-reset/rotation-0/position-0",
+      "target_source_observation": {
+        "path": "primary/classic-long-r0-reset-0.json",
+        "bytes": 1815638,
+        "sha256": "f89e484b24fedf216e4af2ed0c82c77fed5aa623de36e6a54125564de0519327"
+      },
+      "target_stimulus_ms": [
+        0.0,
+        80.0,
+        240.0,
+        480.0
+      ],
+      "target_spike_ms": [
+        483.5
+      ],
+      "target_event_count": 1,
+      "false_positive_trials": []
+    },
+    {
+      "phase": "long-r0-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "condition_fingerprint": "bef368f1788a18d02bb242233b90d8303fb667a2c8e31d2aae65e1db18100a53",
+      "target_trial_id": "Classic-Rs-frozen-cadence/fr1244/long-r0-preserve/rotation-0/position-0",
+      "target_source_observation": {
+        "path": "primary/classic-long-r0-preserve-0.json",
+        "bytes": 1815644,
+        "sha256": "3b23f67543f8f49ae303fc25ac01581c661683bb3cb685793bb72fe1f3907f5b"
+      },
+      "target_stimulus_ms": [
+        0.0,
+        80.0,
+        240.0,
+        480.0
+      ],
+      "target_spike_ms": [
+        483.5
+      ],
+      "target_event_count": 1,
+      "false_positive_trials": []
+    },
+    {
+      "phase": "long-r1-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "condition_fingerprint": "e583a2bdb47025b890141374e44162f45bdbf57302428cc20332d7e677c1c5d2",
+      "target_trial_id": "Classic-Rs-frozen-cadence/fr1244/long-r1-reset/rotation-1/position-7",
+      "target_source_observation": {
+        "path": "primary/classic-long-r1-reset-7.json",
+        "bytes": 2276358,
+        "sha256": "2d137e7cf5d66a6045fa9a08e5dda003731694fbd5994797a82dc7173a030f30"
+      },
+      "target_stimulus_ms": [
+        0.0,
+        80.00000000000007,
+        240.00000000000023,
+        479.99999999999864
+      ],
+      "target_spike_ms": [
+        483.4999999999994
+      ],
+      "target_event_count": 1,
+      "false_positive_trials": []
+    },
+    {
+      "phase": "long-r1-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "condition_fingerprint": "4283e596b4f06afd4bb48bd1b26f24aa62378f7923829ef418c9638e65e3ae59",
+      "target_trial_id": "Classic-Rs-frozen-cadence/fr1244/long-r1-preserve/rotation-1/position-7",
+      "target_source_observation": {
+        "path": "primary/classic-long-r1-preserve-7.json",
+        "bytes": 2296693,
+        "sha256": "bd9a9305db91e1e40fea8041ca71318e8191528ffa3134000f952ea29661101a"
+      },
+      "target_stimulus_ms": [
+        0.0,
+        80.00000000000007,
+        240.00000000000023,
+        479.99999999999864
+      ],
+      "target_spike_ms": [
+        483.4999999999994
+      ],
+      "target_event_count": 1,
+      "false_positive_trials": []
+    },
+    {
+      "phase": "short-r0-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "condition_fingerprint": "ed3fee5039afd03dccaad64985ca03ef21c574b16e1ea6f04fcabc7e6c01025b",
+      "target_trial_id": "Classic-Rs-frozen-cadence/fr1244/short-r0-reset/rotation-0/position-0",
+      "target_source_observation": {
+        "path": "primary/classic-short-r0-reset-0.json",
+        "bytes": 598953,
+        "sha256": "7210c603ce94bbb18829b881c5d700845921f2eb2a5b6e3ce61153f318cbb8c0"
+      },
+      "target_stimulus_ms": [
+        0.0,
+        80.0,
+        240.0,
+        480.0
+      ],
+      "target_spike_ms": [
+        483.5
+      ],
+      "target_event_count": 1,
+      "false_positive_trials": []
+    },
+    {
+      "phase": "short-r0-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 6
+      },
+      "condition_fingerprint": "8562c9ce28ee13c82caa3f497fa0a9c336e2a05f1a39db3c1137c7beac5843af",
+      "target_trial_id": "Classic-Rs-frozen-cadence/fr1244/short-r0-preserve/rotation-0/position-0",
+      "target_source_observation": {
+        "path": "primary/classic-short-r0-preserve-0.json",
+        "bytes": 598959,
+        "sha256": "c0f03e625d6ccb59c1745cdb9f1c17707f3691a61e397686d982459b54474611"
+      },
+      "target_stimulus_ms": [
+        0.0,
+        80.0,
+        240.0,
+        480.0
+      ],
+      "target_spike_ms": [
+        483.5
+      ],
+      "target_event_count": 1,
+      "false_positive_trials": [
+        {
+          "trial_id": "Classic-Rs-frozen-cadence/fr1244/short-r0-preserve/rotation-0/position-4",
+          "sample_id": "phasea-row-4",
+          "stimulus_ms": [
+            0.0,
+            20.000000000000018,
+            240.00000000000023,
+            480.0
+          ],
+          "spike_ms": [
+            243.50000000000006
+          ],
+          "source_observation": {
+            "path": "primary/classic-short-r0-preserve-4.json",
+            "bytes": 641369,
+            "sha256": "e7c01fccf3c60843cf4b7bdf93b643fbd15ba2dda8e4eb0ef873de721124be37"
+          }
+        }
+      ]
+    },
+    {
+      "phase": "short-r1-reset",
+      "counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7
+      },
+      "condition_fingerprint": "a86f215f0b84e117b559ebf899cd6064fb1500608e93889ba6c252ec5e44dbc2",
+      "target_trial_id": "Classic-Rs-frozen-cadence/fr1244/short-r1-reset/rotation-1/position-7",
+      "target_source_observation": {
+        "path": "primary/classic-short-r1-reset-7.json",
+        "bytes": 2267363,
+        "sha256": "4b375bdf800433ce705bc84d789a0a3f18e3f810abacca884335c2934c5d8c3d"
+      },
+      "target_stimulus_ms": [
+        0.0,
+        80.00000000000007,
+        240.00000000000023,
+        480.00000000000045
+      ],
+      "target_spike_ms": [
+        483.5000000000003
+      ],
+      "target_event_count": 1,
+      "false_positive_trials": []
+    },
+    {
+      "phase": "short-r1-preserve",
+      "counts": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 0,
+        "TN": 6
+      },
+      "condition_fingerprint": "fd0e1839bf55dac3b2361bbdf59109055d6a032e7ac545f30f679f9a1ce8b8c4",
+      "target_trial_id": "Classic-Rs-frozen-cadence/fr1244/short-r1-preserve/rotation-1/position-7",
+      "target_source_observation": {
+        "path": "primary/classic-short-r1-preserve-7.json",
+        "bytes": 2343479,
+        "sha256": "3f6a9eadbba18cc027647ec3e62a4e521016b31260a28e0eafe8b00273ac7d91"
+      },
+      "target_stimulus_ms": [
+        0.0,
+        80.00000000000007,
+        240.00000000000023,
+        480.00000000000045
+      ],
+      "target_spike_ms": [
+        243.50000000000006,
+        483.5000000000003
+      ],
+      "target_event_count": 2,
+      "false_positive_trials": [
+        {
+          "trial_id": "Classic-Rs-frozen-cadence/fr1244/short-r1-preserve/rotation-1/position-3",
+          "sample_id": "phasea-row-4",
+          "stimulus_ms": [
+            0.0,
+            20.000000000000018,
+            239.99999999999977,
+            480.0
+          ],
+          "spike_ms": [
+            243.50000000000006
+          ],
+          "source_observation": {
+            "path": "primary/classic-short-r1-preserve-3.json",
+            "bytes": 628857,
+            "sha256": "8707192743bb9c3935ba0bc8cc6469aa2a1627f7974f7f147ed67a722cccd277"
+          }
+        }
+      ]
+    }
+  ],
+  "classification_is_not_single_spike_or_timing_certificate": true,
+  "continuous_stream_causal_assignment_not_established": true,
+  "full_mode_matrix_accepted": false,
+  "scientific_verdict": null
+}

@@ -1,0 +1,58 @@
+{
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\run-symmetric-native492.py\", line 232, in main\n    sealed=run(['--seal'],C/'p8-symmetric492-seal-01',2*GIB,16,1800);state['seal_job']=sealed;need(natural(sealed),'seal_failed_native_preserved')\n                                                                                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\run-symmetric-native492.py\", line 45, in need\n    if not value:raise ValueError('P8_symmetric492_'+reason)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P8_symmetric492_seal_failed_native_preserved\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "native_checks_passed": false,
+  "native_job": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "process_error",
+    "job_name": "Local\\AxoneWorker-8829a0f5-851b-4fed-8f29-92a4c2f0edc7",
+    "job_pids_after_main_signal": [],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134413722165130537",
+      "exit_filetime": "134413722285604295",
+      "kernel_time_100ns": "23437500",
+      "user_time_100ns": "33906250"
+    },
+    "reason": "main_exited",
+    "returncode": 1,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 12.058954100008123
+  },
+  "physical_calculations": 0,
+  "seal_job": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "process_error",
+    "job_name": "Local\\AxoneWorker-07201c1a-2aac-4aaf-8fe0-b8c8163a3d34",
+    "job_pids_after_main_signal": [],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134413722285812542",
+      "exit_filetime": "134413722303767568",
+      "kernel_time_100ns": "1093750",
+      "user_time_100ns": "1562500"
+    },
+    "reason": "main_exited",
+    "returncode": 1,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 1.818459099973552
+  }
+}

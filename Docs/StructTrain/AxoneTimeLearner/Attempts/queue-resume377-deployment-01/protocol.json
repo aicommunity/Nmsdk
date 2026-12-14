@@ -1,0 +1,19 @@
+{
+  "kind": "axone_closed_readiness_node14_resumption_protocol",
+  "schema_version": 1,
+  "node": "RYZEN7-5825U",
+  "source_qualification_producer": "174170e8c61427766897a4c3b658dc0b8ef3a3a1",
+  "unchanged_source_manifest_sha256": "bf7b7998692c15e56db4b2dfe2efe50db8280ea4f01f466f8411dbf7504d55c5",
+  "unchanged_poller_sha256": "a8e8735e994998bf4e9b2243aacc25c8fb343889c6861af689fb71bf20c16838",
+  "old_groups_to_preserve_and_skip": [4, 7, 9, 14],
+  "first_readiness21_must_be_closed_and_independently_read": true,
+  "closed_lifecycle_record": {"bytes": 884, "sha256": "a70627987f2c8c6a65fd9f67439af61669638d2db71ce44d310b458adcd9f7a8"},
+  "original_engineering_failure_must_be_preserved": true,
+  "native_may_be_repeated": false,
+  "train_may_be_repeated": false,
+  "source_runtime_limits_claims_fence_or_deadline_may_change": false,
+  "new_output": "C:\\Projects\\nmsdk-axone-control\\peer-main-queue236-node-n14-03",
+  "principal": {"user": "user", "interactive_logon_type": 3, "run_level": 0},
+  "scheduler_time_limit": "PT0S",
+  "scope": "Resume unchanged previously qualified P6 node poller after the separate readiness21 lifecycle; preserve all four permanent old claims including pre-Native-negative group14; independent old b80d969b P6 runtime is unchanged"
+}

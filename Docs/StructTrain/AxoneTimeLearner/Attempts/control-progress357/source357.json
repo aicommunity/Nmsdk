@@ -1,0 +1,114 @@
+{
+  "kind": "axone_portable_stage357_source_manifest",
+  "root_commit": "4f406c47b4eb167c6390427c8ff59139b62bb513",
+  "bin_commit": "5bbe192b25b839f3e689bf179ccf0798cb566aa7",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/portable-readiness21-357/qualify-portable-stage357.py",
+  "entry_record": {
+    "bytes": 7236,
+    "sha256": "2dc0e94697930716b6dc5f4d32d88c12153ace28c4fc5e34dbfaf697b785894c"
+  },
+  "files": [
+    {
+      "name": "portable_index_cache.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/portable_index_cache.py",
+      "bytes": 3341,
+      "sha256": "de32cc39499b6f8d652a886c41596684a98e50488deb543b725f6def2506f368"
+    },
+    {
+      "name": "test_portable_index_cache.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_portable_index_cache.py",
+      "bytes": 5667,
+      "sha256": "a97b618c9e409309459e0502a46a2801ee918b921a4fa770063a639ed7ef51ce"
+    },
+    {
+      "name": "portable_parallel_inventory.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/portable_parallel_inventory.py",
+      "bytes": 4999,
+      "sha256": "813c01ff06afc8b68f0a7d2a4a174d1e38bb12abdf0e0ca3546b1ae8cedf1937"
+    },
+    {
+      "name": "test_portable_parallel_inventory.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_portable_parallel_inventory.py",
+      "bytes": 4510,
+      "sha256": "9047e20d3ee05f2a85f81b3a4c9365982ec17aa8853cdf16d777116bfd006bf2"
+    },
+    {
+      "name": "portable_readiness21.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/portable_readiness21.py",
+      "bytes": 5870,
+      "sha256": "e134f990c51a678a73a8b27e64f04b28bcac1199056662786521d2528d269b2b"
+    },
+    {
+      "name": "test_portable_readiness21.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_portable_readiness21.py",
+      "bytes": 5760,
+      "sha256": "179ba984b97dff7a3ff4960c46f5b643729f374815f7f1e38e371fc0d6ec8d23"
+    },
+    {
+      "name": "portable_recovered_bundle_admission.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/portable_recovered_bundle_admission.py",
+      "bytes": 5399,
+      "sha256": "e58858bdd3978f29e242dba0b3e187c2654999374c7d3716a2eadf92b3934dd1"
+    },
+    {
+      "name": "test_portable_recovered_bundle_admission.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_portable_recovered_bundle_admission.py",
+      "bytes": 5700,
+      "sha256": "3561b7b4aa8512226b1aecb1a1aba877c7b146ff7b7f899e357f7b2f1776fa4a"
+    },
+    {
+      "name": "stage-node-readiness21-357.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/portable-readiness21-357/stage-node-readiness21-357.py",
+      "bytes": 14913,
+      "sha256": "8413b8d6273c7e88f5dcbd326b6f502eb8fbcf09522dfa4b9350a07c0a064710"
+    },
+    {
+      "name": "qualify-portable-stage357.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/portable-readiness21-357/qualify-portable-stage357.py",
+      "bytes": 7236,
+      "sha256": "2dc0e94697930716b6dc5f4d32d88c12153ace28c4fc5e34dbfaf697b785894c"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root357.pack",
+      "bytes": 217475,
+      "sha256": "7459079037e1aec3976347a34172946f54d41df0be51f56273175211776405f7",
+      "repository_path": ""
+    },
+    {
+      "name": "bin357.pack",
+      "bytes": 17065,
+      "sha256": "f991fe1dbf67389860b6ed0b486797d8fbd76fcb178b3d729bcb0da4f4fae3b5",
+      "repository_path": "Bin"
+    }
+  ],
+  "actual_bundle_records": {
+    "index": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Exchange\\Readiness21\\326-03\\index.json",
+      "bytes": 1503,
+      "sha256": "d53e919de12b2df69d23c0ae45cf2c534d6ede6e6e827435209ec7b46c3452f2"
+    },
+    "owner": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\closed-readiness356-owner-01\\result.json",
+      "bytes": 1482,
+      "sha256": "8c94011d048053eca5963ce1df0ea8562ad9f171d6409323578720b5de2e7fe8"
+    },
+    "proof": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\closed-readiness356-01\\verification.json",
+      "bytes": 1668,
+      "sha256": "e504b66a0427be48efd3e85c05249112dfde98e621af96a0bb7ccbe01faf963a"
+    },
+    "original": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\retained-readiness350-owner-01\\result.json",
+      "bytes": 1263,
+      "sha256": "fa116c2f945ab3d5de631dc233b3b7e1d4793806fe9b5943e7eb37b430a148c4"
+    }
+  }
+}

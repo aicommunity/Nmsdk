@@ -11,6 +11,7 @@
 #include "NPulseSynapseCommon.h"
 #include "../../../Rdk/Core/Engine/UClassImageRegistry.h"
 #include "../Support/ConsoleLikeInit.h"
+#include "../Support/AxoneBankFeedbackControl.h"
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QDir>
@@ -29,6 +30,7 @@
 #include <locale>
 #include <sstream>
 #include <stdexcept>
+#include <type_traits>
 
 namespace {
 using namespace RDK;using namespace NMSDK;using namespace NMSDK::TimeLearner;
@@ -39,6 +41,7 @@ protected:
     UEPtr<NDatasetMatrix> dataset;UEPtr<NPulseGeneratorTransit> source;UEPtr<NPulseNeuron> receiver;
     UEPtr<NAxoneTreeChain> tree;UEPtr<NNeuronAxoneTimeLearner> trainer;ULongTime originalTime=0;
     std::ostringstream csv;unsigned artifact=0;
+    virtual double ReceiverFeedbackGain()const{return 2.;}
     template<class T> UEPtr<T> Take(const char* image,const char* name){
         auto result=dynamic_pointer_cast<T>(storage->TakeObject(image));Need(bool(result),"managed_fixture_factory");
         result->Name=name;result->SetEnvironment(environment);result->SetGlobalTimeStep(2000);
@@ -51,7 +54,7 @@ protected:
         model=dynamic_pointer_cast<UNet>(environment->GetModel());ASSERT_TRUE(model);model->SetGlobalTimeStep(2000);environment->GetTime().SetTime(0);
         const std::string suffix=::testing::UnitTest::GetInstance()->current_test_info()->name();
         StorageProfileSpec profile;profile.name="AxoneManaged_"+suffix;profile.neuronBaseClass="NSPNeuronGen";profile.frequencyHz=2000;
-        profile.initialThreshold=1.;profile.body.feedbackGain=2.;profile.body.excChannel.capacity=1e-9;profile.body.inhChannel.capacity=1e-9;
+        profile.initialThreshold=1.;profile.body.feedbackGain=ReceiverFeedbackGain();profile.body.excChannel.capacity=1e-9;profile.body.inhChannel.capacity=1e-9;
         const auto images=RegisterStorageProfile(storage,environment,profile);
         NativeModelSpec spec;spec.frequencyHz=2000;spec.neuronClass=images.neuronClass;spec.initialIsi={.01,.08};
         spec.inputs={{1,1,86e6},{1,1,86e6}};spec.allocatedCableLengths={1,1};spec.editPolicy.maximumCableLength=1;
@@ -192,6 +195,9 @@ TEST_F(AxoneManagedTrainingCheck, ResistanceSearchRetainsOneSynapseAndFixedRefer
     EXPECT_DOUBLE_EQ(receiver->GetComponentL<NPulseSynapseCommon>("Dendrite2_1.ExcSynapse1",true)->Resistance.GetData(),86e6);
     ASSERT_TRUE(report["final_certificate"].isObject());
 }
+
+#include "../Support/AxoneFeedbackFeasibilityChecks.inc"
+#include "../Support/AxonePrivateMutationManagedChecks.inc"
 
 QString LearnedBytesSha(const QByteArray& bytes){return QString::fromLatin1(QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex());}
 void LearnedWrite(const QString& path,const QByteArray& bytes){QFile file(path);Need(file.open(QIODevice::WriteOnly|QIODevice::NewOnly) &&
@@ -357,16 +363,19 @@ protected:
             {"receiver_model_identity_after",result.physical.receiverModelIdentityAfter},{"source_events",LearnedEvents(result.physical.sourceEvents)},
             {"neuron_output_events",LearnedEvents(result.physical.neuronEvents)}}).toJson());
     }
-    QJsonObject Calibrate(AxoneThresholdCalibrationConfig config){
+    std::vector<QByteArray> lastCalibrationTraces;
+    QJsonObject Calibrate(AxoneThresholdCalibrationConfig config,const std::string& prefix=""){
+        lastCalibrationTraces.clear();
         AxoneThresholdCalibration calibration(physical,config);unsigned count=0;
         while(const auto presentation=calibration.Next()){
             Need(count<config.maximumPresentations,"calibration_fixture_budget");PreparePattern(presentation->request);calibration.Begin();
             for(unsigned tick=0;tick<=600;++tick){model->Calculate();Need(calibration.Observe(),"calibration_fixture_observation");environment->IncreaseModelTimeByStep();}
-            auto measured=calibration.Finish();RecordRecognition("calibration-probe"+std::to_string(count++),presentation->purpose,presentation->threshold,measured);
+            auto measured=calibration.Finish();lastCalibrationTraces.push_back(QByteArray::fromStdString(calibrationCsv.str()));
+            RecordRecognition(prefix+"calibration-probe"+std::to_string(count++),presentation->purpose,presentation->threshold,measured);
         }
         // Explicit source restoration is outside the observer and is not an
         // uncounted evaluation. The selected model has a fresh resting source.
-        PreparePattern(config.trials[0]);const auto report=calibration.Report();Save("calibration.json",QJsonDocument(report).toJson());
+        PreparePattern(config.trials[0]);const auto report=calibration.Report();Save(prefix+"calibration.json",QJsonDocument(report).toJson());
         Need(report["actual_presentations"].toInt()==int(count) && report["completed_observations"].toInt()==int(count),"calibration_fixture_actual_counts");return report;
     }
     std::pair<std::vector<QByteArray>,QJsonObject> IndependentMatrix(const std::string& phase){
@@ -384,6 +393,34 @@ protected:
         Save(phase+"-assessment.json",QJsonDocument(assessment.evidence).toJson());return {raw,assessment.evidence};
     }
 };
+TEST_F(AxoneCalibrationCheck, ExternalJournalPreservesEveryTraceDecisionAndArchiveLineage){
+    Start(Configuration());const auto trained=Run();ASSERT_TRUE(trainer->IsTrained());const auto original=Detach(trained,true);
+    const auto full=Calibrate(CalibrationConfig(),"retained-");const auto fullTraces=lastCalibrationTraces;
+    ColdImport(original);auto config=CalibrationConfig();config.retainFullJournal=false;
+    const auto external=Calibrate(config,"external-");
+    ASSERT_TRUE(full["calibration_complete"].toBool());ASSERT_TRUE(external["calibration_complete"].toBool());
+    EXPECT_EQ(fullTraces,lastCalibrationTraces);
+    auto expected=full;QJsonArray journal;
+    for(const auto& row:full["journal"].toArray()) {
+        auto entry=row.toObject();entry["observation_sha256"]=NmsdkTools::CanonicalModelDataSha256(entry["observation"]);
+        entry.remove("observation");journal.append(entry);
+    }
+    expected["journal"]=journal;EXPECT_EQ(expected,external);
+    auto parents=lineage;parents["source_input_fingerprint_sha256"]=QString(64,QLatin1Char('c'));
+    parents["parent_training_manifest_sha256"]=QString(64,QLatin1Char('a'));
+    parents["parent_training_analysis_sha256"]=QString(64,QLatin1Char('b'));
+    const auto archived=NmsdkTools::ExportAxoneNetworkArchive(physical,parents);
+    Save("evaluation-archive.json",QJsonDocument(archived).toJson());ColdImport(archived);
+    EXPECT_EQ(NmsdkTools::ExportAxoneNetworkArchive(physical,parents)["lineage"],QJsonValue(parents));
+    auto invalid=parents;invalid["parent_training_analysis_sha256"]="invalid";
+    EXPECT_THROW(NmsdkTools::ExportAxoneNetworkArchive(physical,invalid),NmsdkTools::ModelArchiveError);
+    invalid=parents;invalid["undeclared_parent"]=QString(64,QLatin1Char('a'));
+    EXPECT_THROW(NmsdkTools::ExportAxoneNetworkArchive(physical,invalid),NmsdkTools::ModelArchiveError);
+    invalid=parents;invalid["source_input_fingerprint_sha256"]=QString(63,QLatin1Char('a'));
+    EXPECT_THROW(NmsdkTools::ExportAxoneNetworkArchive(physical,invalid),NmsdkTools::ModelArchiveError);
+    invalid=parents;invalid["training_exact"]=true;
+    EXPECT_THROW(NmsdkTools::ExportAxoneNetworkArchive(physical,invalid),NmsdkTools::ModelArchiveError);
+}
 TEST_F(AxoneCalibrationCheck, SharedMeasuredProposalNeedsActualSpikesAndFreshFullConfirmation){
     Start(Configuration());const auto trained=Run();ASSERT_TRUE(trainer->IsTrained());const auto original=Detach(trained,true);
     const auto calibration=Calibrate(CalibrationConfig());ASSERT_TRUE(calibration["calibration_complete"].toBool());EXPECT_TRUE(calibration["export_ready"].toBool());

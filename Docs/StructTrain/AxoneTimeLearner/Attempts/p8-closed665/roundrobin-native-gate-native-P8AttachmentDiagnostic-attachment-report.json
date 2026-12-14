@@ -1,0 +1,192 @@
+{
+    "attached": true,
+    "attachment_rollback_verified": false,
+    "attachments": [
+        {
+            "attached": true,
+            "classification_evaluated": false,
+            "clock_advanced": false,
+            "controller_name": "P8Trainer_R01",
+            "controller_version": 2,
+            "delay_authority_acquired": false,
+            "dependencies": {
+                "affected_receivers": [
+                    "Neuron"
+                ],
+                "affected_sections": [
+                    "Leaf1",
+                    "Leaf2",
+                    "Leaf3",
+                    "Leaf4"
+                ],
+                "changed_objects": [
+                    "Axon.Leaf1.Delay1",
+                    "Axon.Leaf2.Delay1",
+                    "Axon.Leaf3.Delay1",
+                    "Axon.Leaf4.Delay1"
+                ],
+                "complete": true,
+                "feed_forward_safe": true,
+                "full_model_sha256": "d4b25917a112093a76180267a720a1a6e3e213001b0eed07fbee8a19cdc04794",
+                "has_cycle_between_conservative_groups": false,
+                "has_receiver_feedback_to_axon_or_source": false,
+                "kind": "axone_tree_dependency_audit",
+                "model_calculated": false,
+                "model_edited": false,
+                "model_reset": false,
+                "native_listeners_checked": 312,
+                "property_edges_read": 312,
+                "receivers_discovered": 2,
+                "schema_version": 1,
+                "scope": "conservative native section closure; no permission or training-certificate transfer",
+                "source_roots_discovered": 1
+            },
+            "kind": "axone_arbor_training_controller_attachment",
+            "old_certificates_reused": false,
+            "path_mapping": [
+                {
+                    "arbor_path_id": "axon_p1",
+                    "delay": "Leaf1.Delay1",
+                    "port": "p1",
+                    "training_path_id": "axon_p1"
+                },
+                {
+                    "arbor_path_id": "axon_p2",
+                    "delay": "Leaf2.Delay1",
+                    "port": "p2",
+                    "training_path_id": "axon_p2"
+                },
+                {
+                    "arbor_path_id": "axon_p3",
+                    "delay": "Leaf3.Delay1",
+                    "port": "p3",
+                    "training_path_id": "axon_p3"
+                },
+                {
+                    "arbor_path_id": "axon_p4",
+                    "delay": "Leaf4.Delay1",
+                    "port": "p4",
+                    "training_path_id": "axon_p4"
+                }
+            ],
+            "physical_rollback_verified": false,
+            "receiver_id": "R01",
+            "recovery_required": false,
+            "retained_lifetimes_verified": true,
+            "retained_physics_verified": true,
+            "root_reset_performed": false,
+            "schema_version": 1,
+            "shared_parameters_edited": false,
+            "training_performed": false
+        },
+        {
+            "attached": true,
+            "classification_evaluated": false,
+            "clock_advanced": false,
+            "controller_name": "P8Trainer_R02",
+            "controller_version": 2,
+            "delay_authority_acquired": false,
+            "dependencies": {
+                "affected_receivers": [
+                    "Receiver_R02"
+                ],
+                "affected_sections": [
+                    "R02_Leaf1",
+                    "R02_Leaf2",
+                    "R02_Leaf3",
+                    "R02_Leaf4"
+                ],
+                "changed_objects": [
+                    "Axon.R02_Leaf1.Delay1",
+                    "Axon.R02_Leaf2.Delay1",
+                    "Axon.R02_Leaf3.Delay1",
+                    "Axon.R02_Leaf4.Delay1"
+                ],
+                "complete": true,
+                "feed_forward_safe": true,
+                "full_model_sha256": "7bc5b9f56e261072a765a30854e7399b87bbe8e31515dce2ebe73f4bb49bc329",
+                "has_cycle_between_conservative_groups": false,
+                "has_receiver_feedback_to_axon_or_source": false,
+                "kind": "axone_tree_dependency_audit",
+                "model_calculated": false,
+                "model_edited": false,
+                "model_reset": false,
+                "native_listeners_checked": 312,
+                "property_edges_read": 312,
+                "receivers_discovered": 2,
+                "schema_version": 1,
+                "scope": "conservative native section closure; no permission or training-certificate transfer",
+                "source_roots_discovered": 1
+            },
+            "kind": "axone_arbor_training_controller_attachment",
+            "old_certificates_reused": false,
+            "path_mapping": [
+                {
+                    "arbor_path_id": "axon_p1",
+                    "delay": "R02_Leaf1.Delay1",
+                    "port": "R02_p1",
+                    "training_path_id": "axon_R02_p1"
+                },
+                {
+                    "arbor_path_id": "axon_p2",
+                    "delay": "R02_Leaf2.Delay1",
+                    "port": "R02_p2",
+                    "training_path_id": "axon_R02_p2"
+                },
+                {
+                    "arbor_path_id": "axon_p3",
+                    "delay": "R02_Leaf3.Delay1",
+                    "port": "R02_p3",
+                    "training_path_id": "axon_R02_p3"
+                },
+                {
+                    "arbor_path_id": "axon_p4",
+                    "delay": "R02_Leaf4.Delay1",
+                    "port": "R02_p4",
+                    "training_path_id": "axon_R02_p4"
+                }
+            ],
+            "physical_rollback_verified": false,
+            "receiver_id": "R02",
+            "recovery_required": false,
+            "retained_lifetimes_verified": true,
+            "retained_physics_verified": true,
+            "root_reset_performed": false,
+            "schema_version": 1,
+            "shared_parameters_edited": false,
+            "training_performed": false
+        }
+    ],
+    "classifier_accepted": false,
+    "controllers_remaining": 2,
+    "declared_controllers": 2,
+    "declared_feedback_rosters": 0,
+    "delay_authority_acquired_on_attachment": false,
+    "detachments": [
+    ],
+    "feedback_admission_current": false,
+    "feedback_attachments": [
+    ],
+    "foreign_revision_bypass_permitted": false,
+    "fresh_joint_evaluation_required": true,
+    "helpers_remaining": 0,
+    "interleaved_physical_coordinator_implemented": false,
+    "interleaved_training_performed": false,
+    "kind": "axone_arbor_training_controller_cohort",
+    "partial_probe_result_retained_by_cohort": false,
+    "phase": "Attached",
+    "physical_steps_performed_by_cohort": 0,
+    "private_peer_continuation_implemented": true,
+    "private_reference_barrier_established": false,
+    "private_step_open": false,
+    "reason": "",
+    "recovery_required": false,
+    "run_id": "P8_engineering_attachment_only",
+    "sample_sink_remains_callers_responsibility": true,
+    "schema_version": 1,
+    "sessions": [
+    ],
+    "shared_plasticity_performed": false,
+    "verified_private_steps": [
+    ]
+}

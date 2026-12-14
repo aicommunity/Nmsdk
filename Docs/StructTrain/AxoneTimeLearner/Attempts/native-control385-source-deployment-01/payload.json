@@ -1,0 +1,188 @@
+{
+  "kind": "axone_native_control385_local_payload",
+  "root_commit": "1c567e6f5ca0e740cd3cc1dcb4f56a46e669dcee",
+  "bin_commit": "b69eae399e452fdff5b6491659d9e1bd11754526",
+  "roles": [
+    {
+      "id": "artifact383",
+      "folder": "native-control385-artifact383-source-01",
+      "entry": "admit-arbor-runtime380.py",
+      "descriptor": {
+        "bytes": 1963,
+        "sha256": "63fbb7e4e6f55c54a63d2aac02e3d698dfb2a71ccdb57985bc0f95b3f73e3d50"
+      },
+      "entry_record": {
+        "bytes": 16755,
+        "sha256": "ea1ff15136277a16c044546eab09b91c48fdd31db3a0d064f6ba7dda28f1a6da"
+      },
+      "file_count": 3
+    },
+    {
+      "id": "native384",
+      "folder": "native-control385-native384-source-01",
+      "entry": "run-arbor-native384.py",
+      "descriptor": {
+        "bytes": 2187,
+        "sha256": "75f85a5035f185981e8d56a12be93da490bc3f2af14d6fccebd4ac0d33587cb7"
+      },
+      "entry_record": {
+        "bytes": 23338,
+        "sha256": "2ccee56a5fda99e4e27474c335fa2eef55ddc357f6a3e8590a0e712bd7891a77"
+      },
+      "file_count": 4
+    },
+    {
+      "id": "qualification385",
+      "folder": "native-control385-source-01",
+      "entry": "qualify-native-control385.py",
+      "descriptor": {
+        "bytes": 2645,
+        "sha256": "9b3a8c952531e4d928bb5e43c4deae107e4e12e0c5500128c29bc70d6d624fad"
+      },
+      "entry_record": {
+        "bytes": 12696,
+        "sha256": "9c65614678d44174d658d568650ecaf6f5c75f3e8d34cb4a437a32332fd81168"
+      },
+      "file_count": 3
+    }
+  ],
+  "packs": [
+    {
+      "name": "native-control385-root-01.pack",
+      "repository_path": "",
+      "bytes": 353808,
+      "sha256": "53861ae322ec11abaaf5400bcd24ce6452e1fd21c4a9216e95c6276af4065cc0"
+    },
+    {
+      "name": "native-control385-bin-01.pack",
+      "repository_path": "Bin",
+      "bytes": 26375,
+      "sha256": "b199936b80f1fbc9f9af786a98ef3be2ca54256e09c02939e60956dfeae2c013"
+    }
+  ],
+  "files": [
+    {
+      "name": "artifact383/admit-arbor-runtime380.py",
+      "bytes": 16755,
+      "sha256": "ea1ff15136277a16c044546eab09b91c48fdd31db3a0d064f6ba7dda28f1a6da"
+    },
+    {
+      "name": "artifact383/native_test_extension.py",
+      "bytes": 28418,
+      "sha256": "2e12eca8f3fa069604f9056f6b80a8e44995905e760a11ecd4487c3fb2583324"
+    },
+    {
+      "name": "artifact383/native-control385-bin-01.pack",
+      "bytes": 26375,
+      "sha256": "b199936b80f1fbc9f9af786a98ef3be2ca54256e09c02939e60956dfeae2c013"
+    },
+    {
+      "name": "artifact383/native-control385-root-01.pack",
+      "bytes": 353808,
+      "sha256": "53861ae322ec11abaaf5400bcd24ce6452e1fd21c4a9216e95c6276af4065cc0"
+    },
+    {
+      "name": "artifact383/protocol.json",
+      "bytes": 4184,
+      "sha256": "17ede3793f808156f63d47acc4d556091911cee2383ccc202b2f0edd5c2251b2"
+    },
+    {
+      "name": "artifact383/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "artifact383/source.json",
+      "bytes": 1963,
+      "sha256": "63fbb7e4e6f55c54a63d2aac02e3d698dfb2a71ccdb57985bc0f95b3f73e3d50"
+    },
+    {
+      "name": "native384/archive_sealer.py",
+      "bytes": 28828,
+      "sha256": "dad9a57dfb53b38cbbefb67d94a7af565398c9bfcff7161cc1f340648eb5e0db"
+    },
+    {
+      "name": "native384/native_test_extension.py",
+      "bytes": 28418,
+      "sha256": "2e12eca8f3fa069604f9056f6b80a8e44995905e760a11ecd4487c3fb2583324"
+    },
+    {
+      "name": "native384/native-control385-bin-01.pack",
+      "bytes": 26375,
+      "sha256": "b199936b80f1fbc9f9af786a98ef3be2ca54256e09c02939e60956dfeae2c013"
+    },
+    {
+      "name": "native384/native-control385-root-01.pack",
+      "bytes": 353808,
+      "sha256": "53861ae322ec11abaaf5400bcd24ce6452e1fd21c4a9216e95c6276af4065cc0"
+    },
+    {
+      "name": "native384/protocol.json",
+      "bytes": 7437,
+      "sha256": "ac1105eb91947c19ae96ab8dea58a6e8613fe90a705c3441b0bd6aa9e9a8a482"
+    },
+    {
+      "name": "native384/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "native384/run-arbor-native384.py",
+      "bytes": 23338,
+      "sha256": "2ccee56a5fda99e4e27474c335fa2eef55ddc357f6a3e8590a0e712bd7891a77"
+    },
+    {
+      "name": "native384/source.json",
+      "bytes": 2187,
+      "sha256": "75f85a5035f185981e8d56a12be93da490bc3f2af14d6fccebd4ac0d33587cb7"
+    },
+    {
+      "name": "qualification385/native_test_extension.py",
+      "bytes": 28418,
+      "sha256": "2e12eca8f3fa069604f9056f6b80a8e44995905e760a11ecd4487c3fb2583324"
+    },
+    {
+      "name": "qualification385/native-control385-bin-01.pack",
+      "bytes": 26375,
+      "sha256": "b199936b80f1fbc9f9af786a98ef3be2ca54256e09c02939e60956dfeae2c013"
+    },
+    {
+      "name": "qualification385/native-control385-root-01.pack",
+      "bytes": 353808,
+      "sha256": "53861ae322ec11abaaf5400bcd24ce6452e1fd21c4a9216e95c6276af4065cc0"
+    },
+    {
+      "name": "qualification385/protocol.json",
+      "bytes": 1714,
+      "sha256": "29dc5b78da63da42c3983513d7442ed1c08318e3e571af485cf3154aa3a97495"
+    },
+    {
+      "name": "qualification385/qualify-native-control385.py",
+      "bytes": 12696,
+      "sha256": "9c65614678d44174d658d568650ecaf6f5c75f3e8d34cb4a437a32332fd81168"
+    },
+    {
+      "name": "qualification385/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "qualification385/source.json",
+      "bytes": 2645,
+      "sha256": "9b3a8c952531e4d928bb5e43c4deae107e4e12e0c5500128c29bc70d6d624fad"
+    },
+    {
+      "name": "_packs/native-control385-bin-01.pack",
+      "bytes": 26375,
+      "sha256": "b199936b80f1fbc9f9af786a98ef3be2ca54256e09c02939e60956dfeae2c013"
+    },
+    {
+      "name": "_packs/native-control385-root-01.pack",
+      "bytes": 353808,
+      "sha256": "53861ae322ec11abaaf5400bcd24ce6452e1fd21c4a9216e95c6276af4065cc0"
+    }
+  ],
+  "metadata_only": true,
+  "source_probes_executed": false,
+  "server_deployed": false
+}

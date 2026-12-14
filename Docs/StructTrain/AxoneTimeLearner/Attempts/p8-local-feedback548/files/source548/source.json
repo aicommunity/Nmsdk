@@ -1,0 +1,62 @@
+{
+  "kind": "axone_P8_feedback548_source",
+  "schema_version": 1,
+  "root_commit": "7288955e524f18eebb99948836e176a5f0365d7a",
+  "bin_commit": "1023315a52250414e0ba559c1f9489073d013a6f",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-local-feedback548-v1.json",
+  "files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-feedback548/qualify-local-feedback548.py",
+      "bytes": 14934,
+      "sha256": "67a228334613c6a35fed210164323a5f03e0345628d210607421f4629a5259c6",
+      "name": "qualify-local-feedback548.py"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "name": "bounded_windows_job_membership.py"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_local_feedback_reading.py",
+      "bytes": 8440,
+      "sha256": "9086b22ad5865874210bb651c4e7920d315076177679a667ac56b4a2f6d64f3c",
+      "name": "p8_local_feedback_reading.py"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "bytes": 29687,
+      "sha256": "3bd92687fcb8ceaf90521ea9c7edc3bb80e7dc80e1f217e460d96c45b1b51e32",
+      "name": "Seal-Server15Attempt.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 54539,
+      "sha256": "6633b26df0c19c8400f153f576bd9c7d46822b99a532e53c251c8a6d0d5457db",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22761,
+      "sha256": "99474e383a5b1d84d75edf9fbf78422663199e8694247e0b7415a36f79d95a78",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 14934,
+    "path": "C:\\Projects\\nmsdk-axone-control\\qualify-local-feedback548.py",
+    "sha256": "67a228334613c6a35fed210164323a5f03e0345628d210607421f4629a5259c6"
+  }
+}

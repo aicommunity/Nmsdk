@@ -1,0 +1,35 @@
+{
+  "kind": "axone_conduction_operating_envelope_source_preparation",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "root_commit": "c9476f809771f52c28b75ecfdd316c6ecd5970fc",
+  "producer_sha256": "e5bfff068f7c438719f489bcda76568a0b67e7897bcdbd786af085c14ca60a34",
+  "models_executed": false,
+  "native_build_started": false,
+  "native_metadata_checks_executed": false,
+  "scientific_matrix_complete": false,
+  "module_commits": {
+    "Bin": "98cc352446057f5002bbdd5cdaa83688fc42039c",
+    "Libraries/Nmsdk-PulseLib": "498d3d3e6bd98b1aa4c61a14bf0cfc418d3ac8cb",
+    "Rdk": "3f1f8b346a81392ce030765c5e6064f3268567c6"
+  },
+  "source_files": 34,
+  "parsed_python": 5,
+  "unit_tests": 16,
+  "skipped": 0,
+  "conditions": 468,
+  "cold_repeat_groups": 156,
+  "family_counts": {
+    "coarse_dense": 24,
+    "continuous_history": 36,
+    "delay_range": 288,
+    "historical_grid": 90,
+    "long_chain": 30
+  },
+  "generated_files": 471,
+  "exact_replay": true,
+  "source_declaration": {
+    "bytes": 152137,
+    "sha256": "1987b3dd81d60cf8bd0a5895b60b5d3cee910c87e0c583f088d19d4516fb38fa"
+  }
+}

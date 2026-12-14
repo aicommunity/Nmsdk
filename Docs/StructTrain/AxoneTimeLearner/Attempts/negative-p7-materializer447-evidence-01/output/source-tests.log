@@ -1,0 +1,41 @@
+test_byte_quota_refuses_whole_scope_before_any_write (test_p7_bounded_materialization.BoundedP7MaterializationTests.test_byte_quota_refuses_whole_scope_before_any_write) ... ok
+test_corrupted_last_blob_is_detected_before_writing_it (test_p7_bounded_materialization.BoundedP7MaterializationTests.test_corrupted_last_blob_is_detected_before_writing_it) ... ERROR
+test_existing_source_is_never_overwritten (test_p7_bounded_materialization.BoundedP7MaterializationTests.test_existing_source_is_never_overwritten) ... ok
+test_file_quota_refuses_whole_scope_before_any_write (test_p7_bounded_materialization.BoundedP7MaterializationTests.test_file_quota_refuses_whole_scope_before_any_write) ... ok
+test_full_scope_above_old_ten_thousand_limit_is_accounted (test_p7_bounded_materialization.BoundedP7MaterializationTests.test_full_scope_above_old_ten_thousand_limit_is_accounted) ... ok
+test_listing_rejects_traversal_duplicate_symlink_and_oversized_member (test_p7_bounded_materialization.BoundedP7MaterializationTests.test_listing_rejects_traversal_duplicate_symlink_and_oversized_member) ... ok
+test_measured_source_binding_refuses_changed_roster (test_p7_bounded_materialization.BoundedP7MaterializationTests.test_measured_source_binding_refuses_changed_roster) ... ok
+test_missing_unrelated_blob_does_not_trigger_archive_traversal (test_p7_bounded_materialization.BoundedP7MaterializationTests.test_missing_unrelated_blob_does_not_trigger_archive_traversal) ... ERROR
+test_real_git_round_trip_preserves_every_byte (test_p7_bounded_materialization.BoundedP7MaterializationTests.test_real_git_round_trip_preserves_every_byte) ... ok
+
+======================================================================
+ERROR: test_corrupted_last_blob_is_detected_before_writing_it (test_p7_bounded_materialization.BoundedP7MaterializationTests.test_corrupted_last_blob_is_detected_before_writing_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Projects\nmsdk-axone-control\p7-materializer447-source-01\test_p7_bounded_materialization.py", line 82, in test_corrupted_last_blob_is_detected_before_writing_it
+    target.write_bytes(zlib.compress(header+b'\0'+bytes([raw[0]^1])+raw[1:]))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\pathlib\_abc.py", line 641, in write_bytes
+    with self.open(mode='wb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-materializer447-01\\fixtures\\ax447-dc1jp3au\\repo\\.git\\objects\\18\\ce742e8731336ad4acac49e0d79cdaf3b4819b'
+
+======================================================================
+ERROR: test_missing_unrelated_blob_does_not_trigger_archive_traversal (test_p7_bounded_materialization.BoundedP7MaterializationTests.test_missing_unrelated_blob_does_not_trigger_archive_traversal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Projects\nmsdk-axone-control\p7-materializer447-source-01\test_p7_bounded_materialization.py", line 59, in test_missing_unrelated_blob_does_not_trigger_archive_traversal
+    self.own_blob('Docs/unrelated.txt').unlink()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 746, in unlink
+    os.unlink(self)
+    ~~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Отказано в доступе: 'E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-materializer447-01\\fixtures\\ax447-ezsipabo\\repo\\.git\\objects\\45\\4cbf1771623523c07e2b49396ad75a201880b5'
+
+----------------------------------------------------------------------
+Ran 9 tests in 5.008s
+
+FAILED (errors=2)

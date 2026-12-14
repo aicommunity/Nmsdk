@@ -1,0 +1,116 @@
+{
+  "accepted_parent": {
+    "closed_provenance": {
+      "Native_seconds": 16679.30594240001,
+      "Train_reexecuted": false,
+      "accepted_runtime_fingerprint": "8ac2cb1013b10420c77243cd03cf9a247dc2a78023e245abd6a21c7956ddb610",
+      "complete": true,
+      "exact_closed_actors": 2,
+      "explicit_continuation": {
+        "bytes": 4306,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\PrimaryClaims\\P8CalContinuations\\621a326a3a03d365bb46f133bfe3d2a513d12fc8d81b0134066d5b2e252888f8\\unstarted-cal-after505-continuation-01.json",
+        "sha256": "9430b6e374144348b8ae175ef4af183f3dc50dd60439d00862d24217d9536e59"
+      },
+      "independent_zeroCal506_bound": true,
+      "models_executed": false,
+      "original495_and505_negatives_preserved": true,
+      "original_Train499_acceptance_reused": true,
+      "original_first_claim": {
+        "bytes": 3704,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\PrimaryClaims\\P8CalContinuations\\621a326a3a03d365bb46f133bfe3d2a513d12fc8d81b0134066d5b2e252888f8\\first-native-claim.json",
+        "sha256": "fd7c1896ec5a4cbb21fbf4bc7adba9e2e0173ede05b72cfd76565af2d5c5607b"
+      },
+      "pointer": {
+        "bytes": 1051,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-cal510-span25-r01-seq-01\\pointer.archive.json",
+        "sha256": "0046a71c270acc4097cab5071484928e0a70d8c1316a18ceb5e008e51768def5"
+      },
+      "whole_seal_and_quantity_settlement_checked": true
+    },
+    "original_Train_and_Cal_not_reexecuted": true,
+    "reader_owner": {
+      "bytes": 813,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-continued-cal511-reading-01\\owner.json",
+      "sha256": "65bb84341818721ff76b07293be889b9054637a0b66197c98cfb5a01305de02d"
+    },
+    "reader_proof": {
+      "bytes": 1897,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-continued-cal511-reading-01\\verification.json",
+      "sha256": "673c3a24061bb8e677360c2f3fa7b74514bdc21add72f9c5f69c1d5376307b16"
+    },
+    "reading": {
+      "bytes": 10648,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-continued-cal511-reading-01\\Cal-reading.json",
+      "sha256": "8c233013e89a4e2243b5c7e3ebca929b9adc460739a390753923c42975c12d97"
+    }
+  },
+  "closed_window": {
+    "bytes": 367,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-evaluation525-span25-r01-seq-01\\native-gate\\native\\P8ScientificEvaluation\\IndependentTest_0.json.zlib",
+    "sha256": "be57eddb5b113ebb9f648490cbc9d2232e41fb993895888d2b9fdbd33c3069dd"
+  },
+  "complete": true,
+  "controls": [
+    {
+      "field": "time",
+      "reason": "joint_cal_observation_sample_clock",
+      "rejected": true
+    },
+    {
+      "field": "soma",
+      "reason": "p8_scientific_dense_native_frame_scalar_disagreement",
+      "rejected": true
+    },
+    {
+      "field": "lt_potential",
+      "reason": "p8_scientific_dense_native_frame_scalar_disagreement",
+      "rejected": true
+    }
+  ],
+  "original_inputs_unchanged": true,
+  "reading": {
+    "all_frozen_receiver_and_tree_images_checked": true,
+    "begin": 0.0,
+    "complete": true,
+    "end": 1.5,
+    "every_native_frame_compared": true,
+    "ordinal": 0,
+    "phase": "IndependentTest",
+    "potential_units": "arbitrary_model_units",
+    "rows": [
+      {
+        "calibration_state": "Confirmed",
+        "classification": "TP",
+        "label": "target",
+        "native_observation_sha256": "61679ea563bcb0657fbde558ccf74b16f80446c29a05f3dd147a2d01aaac2cb8",
+        "native_spike_onset_ticks": [
+          694
+        ],
+        "native_waveform_sha256": "983a0937cc5a3cc3a9e006edd547f2b0e8405db1e0ca7405b026a04422721fee",
+        "ordinal": 0,
+        "phase": "IndependentTest",
+        "receiver_id": "R01",
+        "response": {
+          "criterion_met": true,
+          "early": 0,
+          "inside": 1,
+          "late": 0,
+          "target": true
+        },
+        "sample_id": "matrix_7",
+        "target_outside": false,
+        "terminal_packet_counts": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "threshold": 0.054520671118012246
+      }
+    ],
+    "samples": 30001,
+    "scalars": 450015,
+    "source_and_terminal_and_neuron_events_reconstructed": true
+  },
+  "whole_Evaluation_accepted": false
+}

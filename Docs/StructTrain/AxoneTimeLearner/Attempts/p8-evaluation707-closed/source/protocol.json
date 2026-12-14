@@ -1,0 +1,39 @@
+{
+  "limits": {
+    "maximum_wall_seconds": 170400,
+    "memory_bytes": 8589934592,
+    "maximum_processes": 32
+  },
+  "Native_allowed": true,
+  "native_limits": {
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 159600,
+    "memory_bytes": 6442450944
+  },
+  "models_allowed": true,
+  "new_reservations_allowed": false,
+  "kind": "axone_P8_frozen480_scientific_execution",
+  "first_claim_consumption_allowed": true,
+  "schema_version": 1,
+  "primary_limits": {
+    "guard_poll_seconds": 1.0,
+    "maximum_log_bytes": 67108864,
+    "maximum_primary_bytes": 6442450944,
+    "minimum_free_bytes": 68719476736
+  },
+  "node": "AQUA3060",
+  "qualification": {
+    "directory": "C:\\Projects\\nmsdk-axone-control\\p8-peer706-aqua3060-01",
+    "owner": {
+      "bytes": 811,
+      "sha256": "0b9d9990582e4a9a7b712b873da054fe06e7e00c26da890d6b5948b06278f8f8"
+    },
+    "proof": {
+      "bytes": 5350,
+      "sha256": "a335d6b5d2e76ce498fd08124a71e6c405857f4e86ee4c2544de351c6505e124"
+    }
+  },
+  "Train_allowed": false,
+  "Cal_allowed": false,
+  "automatic_retry_allowed": false
+}

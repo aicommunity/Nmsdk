@@ -1,0 +1,39 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "59b600a1b2c83b14d136ebbf2d462f40515e9cd8",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer784/export-word784.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer784/render-owned784.ps1"
+      ],
+      "verified_selected_objects": 12,
+      "blobs": 5,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "5acc4ce26916351f84027267206edbcd9738c58d",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/export-word784.json"
+      ],
+      "verified_selected_objects": 9,
+      "blobs": 1,
+      "trees": 6,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

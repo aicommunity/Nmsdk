@@ -1,0 +1,42 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "3dcd8cc0613aa16e397292505e6414c902afe50d",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer740/run-conduction-D1-740.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_local_cohort_dispatch.py"
+      ],
+      "verified_selected_objects": 12,
+      "blobs": 5,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "b68bb78daa3c1e8e79f3b118f29a62596361862f",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/run-conduction-D1-740.json",
+        "Docs/StructTrain/AxoneTimeLearner/Attempts/p8-admission741",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/conduction-diagnostics-v1/D1-span50-r01-hetero-teacher-plastic-inputs.json",
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/conduction-diagnostics-v1/D1-span50-r01-hetero-teacher-plastic-control.json"
+      ],
+      "verified_selected_objects": 37,
+      "blobs": 23,
+      "trees": 14,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

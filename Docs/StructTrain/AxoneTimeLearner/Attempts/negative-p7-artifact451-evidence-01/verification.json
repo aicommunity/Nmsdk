@@ -1,0 +1,16 @@
+{
+  "compiler_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\admit-retained-codegen451.py\", line 292, in worker\n    state.update(audit(own,policy))\n                 ~~~~~^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\admit-retained-codegen451.py\", line 268, in audit\n    build_owner=gate['owner'], build_proof=gate['proof'], build_worker_identity=policy['build_worker_identity'],\n                                                                                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'build_worker_identity'\n",
+  "executable_invoked": false,
+  "finished": true,
+  "models_executed": false,
+  "native_execution_allowed": false,
+  "new_source_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests_run": 8
+  },
+  "scientific_P7_admitted": false
+}

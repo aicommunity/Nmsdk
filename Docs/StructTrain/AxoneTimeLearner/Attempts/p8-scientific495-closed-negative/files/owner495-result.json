@@ -1,0 +1,72 @@
+{
+  "capacity_settlement": {
+    "capacity_bytes": 103079215104,
+    "committed_bytes": 21677356508,
+    "exceeded_reservation": false,
+    "over_capacity": false,
+    "reserved_bytes": 0
+  },
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\run-first-traincal495.py\", line 232, in main\n    need(natural(closed) and result['complete'] and result['native_checks_passed'],'TrainCal_failed_no_automatic_retraining')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\run-first-traincal495.py\", line 44, in need\n    if not condition:raise ValueError('P8_scientific495_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P8_scientific495_TrainCal_failed_no_automatic_retraining\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "independent_Test_executed": false,
+  "independent_TrainCal_reading_complete": false,
+  "native_checks_passed": false,
+  "native_job": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\AxoneWorker-6cf81661-1c72-4504-8912-7f4568e75989",
+    "job_pids_after_main_signal": [],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134413740624010379",
+      "exit_filetime": "134413789059116968",
+      "kernel_time_100ns": "2553281250",
+      "user_time_100ns": "1337656250"
+    },
+    "reason": "main_exited",
+    "returncode": 0,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 4843.477314700023
+  },
+  "pointer": {
+    "bytes": 1068,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-scientific495-span25-r01-seq-01\\pointer.archive.json",
+    "sha256": "8b9b691bf730d024a25fbaf0b099c8611c1ccd7ee0f6e0d602d6d6e18fc1099f"
+  },
+  "quantity_settled": true,
+  "seal_job": {
+    "all_processes_closed": true,
+    "child_resumed": true,
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\AxoneWorker-3aba0e8b-9091-442d-8b96-357cdd895b94",
+    "job_pids_after_main_signal": [],
+    "kind": "axone_windows_owned_worker_result",
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "ownership_scope": "bound_windows_worker_job",
+    "process_times": {
+      "creation_filetime": "134413789059444547",
+      "exit_filetime": "134413789268964689",
+      "kernel_time_100ns": "11406250",
+      "user_time_100ns": "10937500"
+    },
+    "reason": "main_exited",
+    "returncode": 0,
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "validity": "valid",
+    "wall_seconds": 20.96307880000677
+  }
+}

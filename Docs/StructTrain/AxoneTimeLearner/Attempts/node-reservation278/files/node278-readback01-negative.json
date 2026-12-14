@@ -1,0 +1,7 @@
+{
+  "kind": "axone_node278_compact_readback",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\snapshot-node278.py\", line 39, in worker\n    assert process['state']==4 and process['instances']==1 and process['triggers']==0 and process['limit']=='PT96H'and len(process['processes'])==1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

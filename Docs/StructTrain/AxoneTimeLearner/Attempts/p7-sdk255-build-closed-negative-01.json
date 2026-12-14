@@ -1,0 +1,191 @@
+{
+  "kind": "axone_retained_P7_explicit_checkout_closure_build_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "old_scientific_jobs_restarted": false,
+  "compilation_of_242_repeated": false,
+  "compiler_jobs": 1,
+  "phase": "first_full_single_compiler_build",
+  "current_P7_source_accepted": true,
+  "feedback248_source_accepted": true,
+  "completed244_artifacts_reused_without_build": true,
+  "prerequisite_evidence": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\authority-handoff251-completed-readback-01\\result.json",
+      "bytes": 1943,
+      "sha256": "b0baa97d17b9e8df080f946dc9cca43db6024e4e9ef52eaf4666f6f6d8ec41db"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p7-completed-artifact253-owner-01\\result.json",
+      "bytes": 1543,
+      "sha256": "b953029b0f9bac957802caaace228ee5008494305d364960c154ef89c9580e6a"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-control\\feedback-cohort248-source-qualification-01\\result.json",
+      "bytes": 25385,
+      "sha256": "517b570a920649cc9ced4156e90c3fa2aa0c2f3e2050cc926ea0636dcb8895bd"
+    }
+  ],
+  "root_commit": "1d437b4b11aa0d069bc42c2a471318b0a0160761",
+  "bin_commit": "41f4fe174bea3d5ee572b74a41ae7341ebcb3ab5",
+  "original_243_and_244_failures_preserved": true,
+  "accepted286_and94_source_results_reused_without_replay": true,
+  "explicit_missing_source_blobs_checked": 48,
+  "prepare_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-ac6be79c-b900-4246-bb4c-88adf9d58faf",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410059183395994",
+      "exit_filetime": "134410062031564451",
+      "kernel_time_100ns": "156250",
+      "user_time_100ns": "781250"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 284.9340733999852
+  },
+  "available_memory_before_build": 19355066368,
+  "build_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-be2ffd64-4d45-44e6-a521-123acb6fdaee",
+    "all_processes_closed": true,
+    "execution": "descendants_remaining",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410062276785627",
+      "exit_filetime": "134410176967499348",
+      "kernel_time_100ns": "3750000",
+      "user_time_100ns": "4375000"
+    },
+    "job_pids_after_main_signal": [
+      12512,
+      7140
+    ],
+    "descendants_at_main_exit": [
+      7140,
+      12512
+    ],
+    "descendants_terminated": true,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "descendants_remaining",
+    "wall_seconds": 11469.408922699979
+  },
+  "full_build_result": {
+    "kind": "axone_P7_P8_full_application_build",
+    "root_commit": "1d437b4b11aa0d069bc42c2a471318b0a0160761",
+    "finished": true,
+    "complete": true,
+    "models_executed": false,
+    "compiler_jobs": 1,
+    "full_sdk_compiled": true,
+    "actual_P7_translation_unit_compiled": true,
+    "actual_P8_translation_unit_compiled": true,
+    "source_before": {
+      "root": {
+        "head": "1d437b4b11aa0d069bc42c2a471318b0a0160761",
+        "status": ""
+      },
+      "Bin": {
+        "recorded_gitlink": "41f4fe174bea3d5ee572b74a41ae7341ebcb3ab5",
+        "head": "41f4fe174bea3d5ee572b74a41ae7341ebcb3ab5",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "recorded_gitlink": "ba6fea61abe586f6710ce14fcb82b7084fed8132",
+        "head": "ba6fea61abe586f6710ce14fcb82b7084fed8132",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "status": ""
+      }
+    },
+    "phase": "runtime_and_one_plus_ten_still_required",
+    "build_root": "C:\\Projects\\nmsdk-axone-builds\\1d437b4b-axone-admission-release-01",
+    "runtime_root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\1d437b4b-axone-admission-release-01",
+    "evidence_root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Builds\\build-axone-admission-1d437b4b-01",
+    "build_profile_returncode": 0,
+    "source_after": {
+      "root": {
+        "head": "1d437b4b11aa0d069bc42c2a471318b0a0160761",
+        "status": ""
+      },
+      "Bin": {
+        "recorded_gitlink": "41f4fe174bea3d5ee572b74a41ae7341ebcb3ab5",
+        "head": "41f4fe174bea3d5ee572b74a41ae7341ebcb3ab5",
+        "status": ""
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+        "status": ""
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "recorded_gitlink": "ba6fea61abe586f6710ce14fcb82b7084fed8132",
+        "head": "ba6fea61abe586f6710ce14fcb82b7084fed8132",
+        "status": ""
+      },
+      "Libraries/Rdk-BasicLib": {
+        "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+        "status": ""
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+        "status": ""
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+        "head": "de40b008e990105856726e01230dde19f42a90a9",
+        "status": ""
+      },
+      "Rdk": {
+        "recorded_gitlink": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "head": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+        "status": ""
+      }
+    }
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\prepare-and-build-combined-sdk255-02.py\", line 87, in <module>\n    assert natural(job)and built['complete']and built['full_sdk_compiled']and built['actual_P7_translation_unit_compiled']and built['actual_P8_translation_unit_compiled']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

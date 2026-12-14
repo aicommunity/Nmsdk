@@ -1,0 +1,123 @@
+{
+  "Cal_allowed": false,
+  "Test_allowed": false,
+  "attempt_id": "p8-conduction740-n15-span50-r01-hetero-teacher-plastic-d1-01",
+  "automatic_retry_allowed": false,
+  "baseline_diagnosis": {
+    "bytes": 14037,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-teacher50-observation731-01\\plastic\\diagnosis.json",
+    "sha256": "055b0f52a8b5339e9972834b6a1aee2e609956b75c579a5708ef60c3bd5296f4"
+  },
+  "case_id": "p8diag_span50_r01_same_o7_hetero_teacher_plastic_d1",
+  "causal_localization_attested": false,
+  "data_inputs": [
+    {
+      "bytes": 39985,
+      "name": "P8_private_train_cal_case",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-local596-n8-span50-r01-hetero-teacher-plastic-01\\inputs\\runtime-case.json",
+      "sha256": "09bfa6ae78a2350f90223316af76ec1a884ff3c096dc61a7f033e1b480e3b4c2"
+    },
+    {
+      "bytes": 1074213,
+      "name": "P8_receiver_reference",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-local596-n8-span50-r01-hetero-teacher-plastic-01\\inputs\\receiver-reference.json",
+      "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726"
+    },
+    {
+      "bytes": 599,
+      "name": "P8_conduction_diagnostic_control",
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-conduction741-D1-admission-01\\diagnostic-control.json",
+      "sha256": "686735a5f4330bdeaf9a8ef780a1657c66b356f39438fcf8361a23c485811251"
+    }
+  ],
+  "execution_node": "AQUA3060",
+  "expected_common_dense_scalars": 450015,
+  "expected_samples": 30001,
+  "expected_windows": 1,
+  "first_claim": "E:\\Nmsdk-AxoneTimeLearner-Data\\PrimaryClaims\\P8ConductionPassiveDiagnostics\\e87144a88974de52b9f8ccd2d683ece5e587c65d4a780f9bfb20d5d6005d4197\\first-native-claim.json",
+  "full_training_allowed": false,
+  "kind": "axone_P8_conduction_D1_inputs",
+  "maximum_log_bytes": 67108864,
+  "maximum_primary_bytes": 536870912,
+  "minimum_free_bytes": 68719476736,
+  "native_ID": "AxoneP8ConductionPassive.CapturesFirstReferenceWithPassiveIntermediateSites",
+  "native_limits": {
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 3600,
+    "memory_bytes": 2147483648
+  },
+  "numerical_equivalence_attested": false,
+  "original_archive_pointer": {
+    "bytes": 1398,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-local596-n8-span50-r01-hetero-teacher-plastic-01\\pointer.archive.json",
+    "sha256": "57d4bc5b9003265e3c916287720e263cf5112faa9f5c2e0735b7730d45b87a28"
+  },
+  "original_attempt_id": "p8-local596-n8-span50-r01-hetero-teacher-plastic-01",
+  "original_scientific_claim_reuse_allowed": false,
+  "outer_limits": {
+    "maximum_processes": 32,
+    "maximum_wall_seconds": 5400,
+    "memory_bytes": 4294967296
+  },
+  "physical_definition": {
+    "INI_sha256": "8f3a4bd6c3c1bb8ad2d60146b68ba9c8c174f861d83e42f90a6969983fed5ae2",
+    "executable_sha256": "25031e0f474a7e02a5e4e65ffbafd4a398c5e56aa2afcedc1e9e945c33f6d072",
+    "execution_node": "AQUA3060",
+    "frequency_hz": 20000,
+    "input_bytes": [
+      {
+        "bytes": 39985,
+        "name": "P8_private_train_cal_case",
+        "sha256": "09bfa6ae78a2350f90223316af76ec1a884ff3c096dc61a7f033e1b480e3b4c2"
+      },
+      {
+        "bytes": 1074213,
+        "name": "P8_receiver_reference",
+        "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726"
+      },
+      {
+        "bytes": 599,
+        "name": "P8_conduction_diagnostic_control",
+        "sha256": "686735a5f4330bdeaf9a8ef780a1657c66b356f39438fcf8361a23c485811251"
+      }
+    ],
+    "input_index": 0,
+    "kind": "axone_P8_passive_conduction_first_reference_D1",
+    "library_sha256": [
+      "03cdfe1d3356131375e2ea3c5f48029d6e5d6321a8bfe6b78ca75e2906e113d8",
+      "0ed8ce00326a94a9c567a641085a44dfa46dd870d678e8c32fbce9b261895528",
+      "225f985766e34bf9c7672798678de0f80cddb2291124b185830fafc620a718db",
+      "248584833236a40cc54597140e7865f907b90816ab69da60730f7b5ee2354feb",
+      "41c5fe9569b24fa6962d53f537cb95e94cea681cfcf2db8c1fb2ef4709a0ce7e",
+      "4c99052994f6eab7960be68fbb9edcbd31a811e316864b86e694120025c46349",
+      "581d695ed23d13ea89a0666a419779e4c4f1b5647acf67cf34facfeefd8638ac",
+      "6d89282137dcaf126aa7fcbc95cda64a15cfe09631e8b218d807a55ca83f8325",
+      "888daf831a99765a9ccd30dfebb80ba4b9f41dd4f1eb5e0ee4dae976bbfd1801",
+      "895ef6578c6af96cc633507342d1f6b2f4bc7054eac3f9ddb39ff6da193a9ad2",
+      "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a",
+      "aee129ca43f27156249da7ef6588acc0cf2af4fe200003e04ad8e2816e13d394",
+      "bf8b3487c630483b9ce052903760c6f14a2f219d9947f05d10a118a704d42792",
+      "dd712a412e2d5fd5f879d38bb70d9e79007fea402192d57924e2ee742de7831d",
+      "e18e5e6c9d330886fd73577dd57c16b0bfeb1ab5f2ec78cb4a6aea5f50f35269",
+      "f9a8f6ca3aa69feee8ed39e692756cf116f4f49bc3f0420adc52eaa0c9d9809f",
+      "fe6ad69b6e6f755382dcec8a7a7126b4e27ad29d891c879c84b121a3a5cef8d1"
+    ],
+    "native_ID": "AxoneP8ConductionPassive.CapturesFirstReferenceWithPassiveIntermediateSites",
+    "original_case_id": "p8s_span50_r01_same_o7_hetero_teacher_plastic_seq",
+    "purpose": "CapturingReferences",
+    "samples": 30001,
+    "schema_version": 1,
+    "source_packet_policy": "whole_M4_on_every_path"
+  },
+  "physical_execution_sha256": "e87144a88974de52b9f8ccd2d683ece5e587c65d4a780f9bfb20d5d6005d4197",
+  "reserved_bytes": 1073741824,
+  "runtime_fingerprint": "817c45f293d1627be17c6b7eeacaa7da3c3c43e88dd55f93ca7332e6bd4e6e7e",
+  "runtime_manifest": {
+    "bytes": 21045,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-conduction737-runtime-candidate-01\\runtime.json",
+    "sha256": "bd8dd88038e1e6892acf50e88234796a2ccf8a42c9adcb70fee085e2ced7b2a1"
+  },
+  "schema_version": 1,
+  "source_commit": "fd6950fad4623217ed9661ad6aca8c5d676f0c8e",
+  "source_root": "C:\\Projects\\nmsdk-axone-sdks\\p8-longwall516-01"
+}

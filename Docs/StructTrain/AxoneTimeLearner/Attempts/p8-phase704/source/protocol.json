@@ -1,0 +1,36 @@
+{
+  "kind": "axone_P8_saved_span480_phase_preparation",
+  "schema_version": 1,
+  "node": "AQUA3060",
+  "Native_allowed": false,
+  "models_allowed": false,
+  "Train_allowed": false,
+  "Cal_allowed": false,
+  "new_reservations_allowed": false,
+  "first_claim_consumption_allowed": false,
+  "scope": {
+    "pointer_relative": "Seals/p8-traincal583-n14-span480-r01-seq-01/pointer.archive.json",
+    "reader_proof": {
+      "bytes": 3443,
+      "sha256": "92ac29a3402c149ef76f8b527d38a0cade942780ccaca206d9aa224bc23366a3"
+    },
+    "reader_owner": {
+      "bytes": 839,
+      "sha256": "a5b9aa276e67cb53221f39dfd2ee57bb792cc3adcf4e2144f103ad0141855d82"
+    },
+    "attempt_relative": "NativeChecks/p8-traincal583-n14-span480-r01-seq-01",
+    "review_relative": "Reviews/p8-whole-span480-TrainCal645-reading-01",
+    "reader_owner_relative": "Reviews/p8-span480645-accepted-metadata-01/owner.json",
+    "case_id": "p8s_span480_r01_same_o7_uniform_managed_seq",
+    "span_ms": 480,
+    "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+    "volume_serial": "CC129017",
+    "reader_root": "5c749eb511ed75542c4e070a4b4ef0bb9f3afdb8",
+    "reader_bin": "e8983a4cfb223cefcd8dff4aced57f590f42558e"
+  },
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_wall_seconds": 1800,
+    "maximum_processes": 16
+  }
+}

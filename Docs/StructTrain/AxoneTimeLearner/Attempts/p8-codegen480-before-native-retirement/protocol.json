@@ -1,0 +1,118 @@
+{
+  "kind": "axone_P8_historical_request_single_TU_codegen480",
+  "schema_version": 1,
+  "compiled_base_root": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+  "compiled_submodule_heads": {
+    "Libraries/Rdk-HardwareLib": "de40b008e990105856726e01230dde19f42a90a9",
+    "Rdk": "d59225a760d62de3ebb5843a0355e8130d6d0dc0",
+    "Libraries/Nmsdk-MotionControlLib": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+    "Libraries/Nmsdk-PulseLib": "a4ea9b145a6b2c2e69aa45d251c915b26b06f4b4",
+    "Libraries/Rdk-CvBasicLib": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+    "Libraries/Rdk-BasicLib": "2927cad5a7456b301217b7abb228f12c9a359ea9"
+  },
+  "build": "C:\\Projects\\nmsdk-axone-builds\\686dbaf1-axone-packet-ready-release-01",
+  "compiler": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\cl.exe",
+  "compiler_record": {
+    "bytes": 851936,
+    "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad"
+  },
+  "compiler_environment_record": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\native-extension361-build-04\\compiler-environment.json",
+    "bytes": 5491,
+    "sha256": "42102501fd126c2dd46b8b41c1aa526a87047c94f9621ec77bfa4dc82a8a6f14"
+  },
+  "qualified_helpers": {
+    "native_test_extension.py": {
+      "bytes": 28418,
+      "sha256": "2e12eca8f3fa069604f9056f6b80a8e44995905e760a11ecd4487c3fb2583324"
+    },
+    "owned_compiler_auxiliaries.py": {
+      "bytes": 6159,
+      "sha256": "fd7bf273c1c4c5c2dc731607fb268a4d14846eed7aec11dd98e05987dc77c704"
+    },
+    "qualified_compile394.py": {
+      "bytes": 26821,
+      "sha256": "d07b1d56de3917416df182985a2242ccecf166b2dd0bbf67c9eb81974a756933"
+    }
+  },
+  "compiler_lifecycle_qualification": {
+    "owner": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\compiler-lifecycle373-owner-02\\result.json",
+      "bytes": 1258,
+      "sha256": "1f4d289c8df9b38ddea960fcfaa97f683f2600f93ff6a7504605baff3fa17a71"
+    },
+    "proof": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\compiler-lifecycle373-02\\verification.json",
+      "bytes": 859,
+      "sha256": "3f8c02a03ad3e47457ed218ee675301ac5daeb9e38f8350e51994942339236dc"
+    }
+  },
+  "external_header_roots": [
+    "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.40.33807",
+    "C:/Program Files (x86)/Windows Kits/10/Include",
+    "C:/Qt/5.15.2/msvc2019_64",
+    "C:/Projects/nmsdk-axone-deps/v143-5cad-localqt-tests/x64-windows/include"
+  ],
+  "carried394_inputs": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\arbor-store394-build-01\\carried-inputs.json",
+    "bytes": 37402,
+    "sha256": "f5c1d6dcc9f8d618ba58ee27b119b4f8f59bb4b3efe8161021d7f18da95b9e8f"
+  },
+  "carried394_templates": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\arbor-store394-build-01\\compiler-templates.json",
+    "bytes": 7227,
+    "sha256": "32634a14d0d59b9be7888985a4b48d459b79b360862384542bb457e4aead4dbd"
+  },
+  "limits": {
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 7200,
+    "memory_bytes": 6442450944
+  },
+  "maximum_output_bytes": 2147483648,
+  "compiler_auxiliary_wait_seconds": 1800,
+  "compiler_allowed": true,
+  "link_allowed": true,
+  "test_bodies_allowed": false,
+  "models_allowed": false,
+  "full_P8_accepted": false,
+  "P7_results_required": false,
+  "new_codegen_units": 1,
+  "carried442_objects": 94,
+  "test_ids": [
+    "AxoneArborHistoricalRequestMatrix.DecodesEveryPublishedRequestWithoutCreatingModels"
+  ],
+  "input_panels": 400,
+  "phase_requests": 1920,
+  "accepted442": {
+    "owner": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\evaluation-decoder442-owner-01\\result.json",
+      "sha256": "e5273b52b484d9a728a211dec0b84b960398a70f950d83905f8eac3067776c90",
+      "bytes": 1212
+    },
+    "proof": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\evaluation-decoder442-build-01\\verification.json",
+      "sha256": "23a0a76894615f1f460e09b340e3030e68efaa85cb5f173bb845eac352679ea5",
+      "bytes": 4064
+    }
+  },
+  "accepted442_source_index": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\evaluation-decoder442-build-01\\materialized-source.json",
+    "sha256": "9bf2250635eec4a1815998fd7eb39fa557f1813e30c38851eff44977b2647eec",
+    "bytes": 111084
+  },
+  "accepted442_build_plan": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\evaluation-decoder442-build-01\\build-plan.json",
+    "sha256": "75e74008a0ef9bb30eda3bbd2a9aebe75c1c8ccc124db108cc9107e2f6b4308b",
+    "bytes": 58979
+  },
+  "accepted442_consumed_headers": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\evaluation-decoder442-build-01\\consumed-header-inputs.json",
+    "sha256": "9af013aa72925094b276d6b3bff108441869f5008208651d1f999d409a99769b",
+    "bytes": 118072
+  },
+  "accepted479_proof": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-native-requests479-01\\verification.json",
+    "sha256": "c872fd4885bc052af5ca39ca347f20410e44b15efb1ee906f39489d1c1a9145b",
+    "bytes": 1841
+  }
+}

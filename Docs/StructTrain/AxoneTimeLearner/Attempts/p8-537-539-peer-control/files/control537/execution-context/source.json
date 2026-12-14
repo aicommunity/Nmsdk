@@ -1,0 +1,62 @@
+{
+  "kind": "axone_P8_peer537_source",
+  "schema_version": 1,
+  "root_commit": "bc94a73952b3cf5e843614fc23894b766bf3cf7f",
+  "bin_commit": "e3f48d51590a06c8814d83710da60085a0ef3f04",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-peer-numerical-control537-v1.json",
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "run-peer-numerical-control537.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer537/run-peer-numerical-control537.py",
+      "bytes": 15632,
+      "sha256": "531d8fc2b2ad7ab945d8726d462193d02c08f9ce5e812db900e5fb56cb3fb482"
+    },
+    {
+      "name": "p8_peer_control_support.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "bytes": 6624,
+      "sha256": "f8a4d905984599bc4133614a7ca067e82af67104546dd5ec7a47c962630b9060"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 49200,
+      "sha256": "0f36e50b68a08089b41df1b7e95f2b90fd12d6a4f133f2af1fffdf4e816cd4cb",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 26397,
+      "sha256": "657b689b3805f6f9adec0d042bcef20c47161b62456ce92c875e457ba0ddd83e",
+      "finite_named_files": 2,
+      "descendant_trees": 7,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\run-peer-numerical-control537.py",
+    "bytes": 15632,
+    "sha256": "531d8fc2b2ad7ab945d8726d462193d02c08f9ce5e812db900e5fb56cb3fb482"
+  }
+}

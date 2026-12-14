@@ -1,0 +1,35 @@
+{
+  "kind": "axone_P7_authority_handoff_CPP_source",
+  "finished": true,
+  "complete": false,
+  "models_created": 0,
+  "P7_native_binding_admitted": false,
+  "full_SDK_compiled": false,
+  "commands": [
+    {
+      "label": "schema2-compile",
+      "arguments": [
+        "/nologo",
+        "/std:c++20",
+        "/EHsc",
+        "/O2",
+        "/MD",
+        "/DNDEBUG",
+        "/DQT_CORE_LIB",
+        "/DQT_NO_DEBUG",
+        "/IC:\\Qt\\5.15.2\\msvc2019_64\\include",
+        "/IC:\\Qt\\5.15.2\\msvc2019_64\\include\\QtCore",
+        "C:\\Projects\\nmsdk-axone-control\\authority-handoff251-qualification-03\\source\\Tests\\Integration\\Support\\AxoneRetainedP7ParentProbe.cpp",
+        "/FoE:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\authority-handoff251-cpp-03\\artifacts\\retained-parent.obj",
+        "/FeE:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\authority-handoff251-cpp-03\\artifacts\\retained-parent.exe",
+        "/link",
+        "/LIBPATH:C:\\Qt\\5.15.2\\msvc2019_64\\lib",
+        "Qt5Core.lib"
+      ],
+      "returncode": 0
+    }
+  ],
+  "auxiliary_observations": [],
+  "probe_returncode": 1,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\authority-handoff251-qualification-03\\source\\Scripts\\StructTrain\\AxoneTimeLearner\\Operations\\authority-handoff-251\\run-authority-handoff251-cpp.py\", line 35, in <module>\n    state['probe_returncode']=done.returncode;save();assert done.returncode==0\n                                                            ^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

@@ -1,0 +1,101 @@
+{
+  "Native_executed": false,
+  "complete": true,
+  "controls": {
+    "Native_executed": false,
+    "actual_OwnedCohort_controls592593_not_repeated": true,
+    "actual_configurations_read": 10,
+    "claims_created": false,
+    "complete": true,
+    "resource_boundary_controls": [
+      {
+        "label": "start_exact",
+        "reason": null
+      },
+      {
+        "label": "start_low",
+        "reason": "minimum_available_physical_memory"
+      },
+      {
+        "label": "run_exact",
+        "reason": null
+      },
+      {
+        "label": "run_low",
+        "reason": "minimum_available_physical_memory"
+      },
+      {
+        "label": "disk_low",
+        "reason": "minimum_disk_headroom"
+      },
+      {
+        "label": "quota",
+        "reason": "aggregate_primary_quota"
+      }
+    ],
+    "semantic_faults_rejected": [
+      "initial",
+      "target_policy",
+      "target",
+      "plasticity",
+      "teacher",
+      "Test_leak",
+      "node",
+      "attempt",
+      "method",
+      "native_ID",
+      "budget",
+      "quantity",
+      "existing_claim"
+    ]
+  },
+  "critical_source_records": {
+    "bounded_windows_job_membership.py": {
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    "execute-local-cohort-case.py": {
+      "bytes": 475,
+      "sha256": "32117b79f996c1f9649c6c2e72f0e69a6b29a48f444371f08523361521a0d72b"
+    },
+    "p8_local_cohort_dispatch.py": {
+      "bytes": 31302,
+      "sha256": "a64c73b66120f9c3d057548fd5977b154f5355c17b7bad18884776612d32689b"
+    },
+    "p8_longwall_output_guard.py": {
+      "bytes": 2607,
+      "sha256": "4e25bcf818d751cb227c78c413f5d602a5fd48f86283c45b2a35f6c9bcc82406"
+    },
+    "p8_owned_cohort.py": {
+      "bytes": 8146,
+      "sha256": "015fc8436f4850a423307ad191e608cc738ffa38975ed0047027a3c4df5ec4b8"
+    },
+    "p8_peer_closed_transport.py": {
+      "bytes": 6800,
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5"
+    },
+    "p8_peer_control_support.py": {
+      "bytes": 6891,
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e"
+    },
+    "p8_private_claim_ownership.py": {
+      "bytes": 3675,
+      "sha256": "7537c507066a19d59b4524afe92bca66a695f48fc82cd5942d0c80de7850f1be"
+    },
+    "p8_server15_cohost_resources.py": {
+      "bytes": 7485,
+      "sha256": "bab8fe671a0d86d4b0d45b17697a2900db7c20a8499a42b28cff0c50d4adba5a"
+    },
+    "prepare-minipc-runtime580.py": {
+      "bytes": 19487,
+      "sha256": "418a514943e138d7475e2e9ad51e75436d1be00585763c5d0b85e052a672e14c"
+    }
+  },
+  "finished": true,
+  "first_claim_consumed": false,
+  "full_P8_accepted": false,
+  "models_executed": false,
+  "producer_bin": "c3a47cbed925a04a997af37356278db839a6da1b",
+  "producer_root": "ca62303e707c3d56aabe0391ca24b2a80a9e5fce",
+  "production_dispatch_admitted": false
+}

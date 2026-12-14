@@ -1,0 +1,195 @@
+{
+  "Native_executed": false,
+  "cases": {
+    "roundrobin": {
+      "Native_executed": false,
+      "archive_pointer": {
+        "bytes": 1223,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-traincal679-n15-span25-r02-managed-roundrobin-01\\pointer.archive.json",
+        "sha256": "9a1c5a4092f0cfa6de00bf65d1bf3588e372e13d7b18d72784a3fdd939862013"
+      },
+      "closed_case_accounted": true,
+      "data_semantics_complete": true,
+      "eligible": true,
+      "full_P8_accepted": false,
+      "full_reading": {
+        "bytes": 7470,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-rewired-R2-844-reading-01\\roundrobin\\full-reading.json",
+        "sha256": "cb7b1e892359b63667ef4f1106203a71ce7499d8042d4f6f39ea771da5257e4c"
+      },
+      "independent_Test_performed": false,
+      "native_cold_import_performed": false,
+      "negative_controls": [
+        "port",
+        "bank",
+        "physics",
+        "hash"
+      ],
+      "status": {
+        "actual_runtime_capture_complete": true,
+        "assertion_status": "passed",
+        "complete": true,
+        "execution_node": "AQUA3060",
+        "execution_scope": "P8_fixed_native_R2_technical_repeat",
+        "full_P8_accepted": false,
+        "full_numeric_TrainCal_reading_eligible": true,
+        "models_executed": true,
+        "process_closure": "bound_windows_job_closed",
+        "role": "native",
+        "scientific_reading_complete": false,
+        "scientific_verdict": null,
+        "technical_repeat_lineage_preserved": true,
+        "validity": "valid"
+      },
+      "workflow_complete": true
+    },
+    "seq": {
+      "Native_executed": false,
+      "archive_pointer": {
+        "bytes": 1209,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-traincal679-n15-span25-r02-managed-seq-01\\pointer.archive.json",
+        "sha256": "c24280cff3a78ee38da86e7b9a039b6bb33a4938da6efd27acdb7a533a27aded"
+      },
+      "closed_case_accounted": true,
+      "data_semantics_complete": true,
+      "eligible": true,
+      "full_P8_accepted": false,
+      "full_reading": {
+        "bytes": 6646,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-rewired-R2-843-reading-01\\seq\\full-reading.json",
+        "sha256": "64ac3539c20c3aca5930046ebbf66e84d84d16c540e935e30d596e119ccdb52f"
+      },
+      "independent_Test_performed": false,
+      "native_cold_import_performed": false,
+      "negative_controls": [
+        "port",
+        "bank",
+        "physics",
+        "hash"
+      ],
+      "status": {
+        "actual_runtime_capture_complete": true,
+        "assertion_status": "passed",
+        "complete": true,
+        "execution_node": "AQUA3060",
+        "execution_scope": "P8_fixed_native_R2_technical_repeat",
+        "full_P8_accepted": false,
+        "full_numeric_TrainCal_reading_eligible": true,
+        "models_executed": true,
+        "process_closure": "bound_windows_job_closed",
+        "role": "native",
+        "scientific_reading_complete": false,
+        "scientific_verdict": null,
+        "technical_repeat_lineage_preserved": true,
+        "validity": "valid"
+      },
+      "workflow_complete": true
+    }
+  },
+  "complete": true,
+  "finished": true,
+  "full_P8_accepted": false,
+  "full_TrainCal_data_semantics_complete": true,
+  "independent_Test_performed": false,
+  "native_cold_import_performed": false,
+  "new_claims_created": false,
+  "new_reservations_created": false,
+  "previous_sequential_reading_reused": true,
+  "prior_failure": {
+    "Native_executed": false,
+    "cases": {
+      "roundrobin": {
+        "Native_executed": false,
+        "archive_pointer": {
+          "bytes": 1223,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-traincal679-n15-span25-r02-managed-roundrobin-01\\pointer.archive.json",
+          "sha256": "9a1c5a4092f0cfa6de00bf65d1bf3588e372e13d7b18d72784a3fdd939862013"
+        },
+        "closed_case_accounted": true,
+        "data_semantics_complete": false,
+        "eligible": true,
+        "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\read-full-rewired-R2-684.py\", line 50, in read_one\n    readout=module.read_parent(root,configuration,output,original_store_root=original_store)\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-reader646-context-frozen-01\\modules\\p8_interleaved_parent_reading.py\", line 20, in read_parent\n    train,physical=read_interleaved_primary(study,condition,output)\n                   ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-reader646-context-frozen-01\\modules\\p8_interleaved_training_reading.py\", line 49, in read_interleaved_primary\n    checked=stream.consume(study.root,value)\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-reader646-context-frozen-01\\modules\\p8_interleaved_training_reading.py\", line 21, in consume\n    checked=super().consume(root,value)\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-reader646-context-frozen-01\\modules\\p8_scientific_parent_reading.py\", line 217, in consume\n    need(rs==expected['model_sha256'] and threshold(receiver)[0]==expected['threshold'],'fixed_receiving_bank_and_receiver_physics')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-reader646-context-frozen-01\\modules\\p8_scientific_parent_reading.py\", line 28, in need\n    if not condition:raise ValueError('p8_scientific_parent_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: p8_scientific_parent_fixed_receiving_bank_and_receiver_physics\n",
+        "full_P8_accepted": false,
+        "independent_Test_performed": false,
+        "native_cold_import_performed": false,
+        "status": {
+          "actual_runtime_capture_complete": true,
+          "assertion_status": "passed",
+          "complete": true,
+          "execution_node": "AQUA3060",
+          "execution_scope": "P8_fixed_native_R2_technical_repeat",
+          "full_P8_accepted": false,
+          "full_numeric_TrainCal_reading_eligible": true,
+          "models_executed": true,
+          "process_closure": "bound_windows_job_closed",
+          "role": "native",
+          "scientific_reading_complete": false,
+          "scientific_verdict": null,
+          "technical_repeat_lineage_preserved": true,
+          "validity": "valid"
+        },
+        "workflow_complete": false
+      },
+      "seq": {
+        "Native_executed": false,
+        "archive_pointer": {
+          "bytes": 1209,
+          "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-traincal679-n15-span25-r02-managed-seq-01\\pointer.archive.json",
+          "sha256": "c24280cff3a78ee38da86e7b9a039b6bb33a4938da6efd27acdb7a533a27aded"
+        },
+        "closed_case_accounted": true,
+        "data_semantics_complete": false,
+        "eligible": true,
+        "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\read-full-rewired-R2-684.py\", line 50, in read_one\n    readout=module.read_parent(root,configuration,output,original_store_root=original_store)\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-reader646-context-frozen-01\\modules\\p8_scientific_parent_reading.py\", line 348, in read_parent\n    value=study.json('train'+str(ordinal)+'.json');train.consume(study.root,value);study.accept_frame(value['traces']['dense'])\n                                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-reader646-context-frozen-01\\modules\\p8_scientific_parent_reading.py\", line 217, in consume\n    need(rs==expected['model_sha256'] and threshold(receiver)[0]==expected['threshold'],'fixed_receiving_bank_and_receiver_physics')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-reader646-context-frozen-01\\modules\\p8_scientific_parent_reading.py\", line 28, in need\n    if not condition:raise ValueError('p8_scientific_parent_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: p8_scientific_parent_fixed_receiving_bank_and_receiver_physics\n",
+        "full_P8_accepted": false,
+        "independent_Test_performed": false,
+        "native_cold_import_performed": false,
+        "status": {
+          "actual_runtime_capture_complete": true,
+          "assertion_status": "passed",
+          "complete": true,
+          "execution_node": "AQUA3060",
+          "execution_scope": "P8_fixed_native_R2_technical_repeat",
+          "full_P8_accepted": false,
+          "full_numeric_TrainCal_reading_eligible": true,
+          "models_executed": true,
+          "process_closure": "bound_windows_job_closed",
+          "role": "native",
+          "scientific_reading_complete": false,
+          "scientific_verdict": null,
+          "technical_repeat_lineage_preserved": true,
+          "validity": "valid"
+        },
+        "workflow_complete": false
+      }
+    },
+    "complete": false,
+    "finished": true,
+    "full_P8_accepted": false,
+    "full_TrainCal_data_semantics_complete": false,
+    "independent_Test_performed": false,
+    "native_cold_import_performed": false,
+    "new_claims_created": false,
+    "new_reservations_created": false,
+    "producer_root": "45740c2d587584f46e323e6f2ec93f35707bba98",
+    "scientific_TrainCal_cases_read": 0,
+    "scientific_condition_success_not_required_for_completion": true
+  },
+  "producer_root": "5d7cee7ff23932f8b823ef6142bffe8f5787db29",
+  "scientific_TrainCal_cases_read": 2,
+  "scientific_condition_success_not_required_for_completion": true,
+  "updated_modules": {
+    "p8_interleaved_managed_journal.py": {
+      "bytes": 11024,
+      "sha256": "7050ff01cd7c129206cced51d824727bea7b18db181f4db9e56ac29cfb1c5fa9"
+    },
+    "p8_interleaved_parent_reading.py": {
+      "bytes": 2677,
+      "sha256": "f9759dc493bc094138b3c7a7fb8dd966692110862a4958644eb2286016db74c1"
+    },
+    "p8_scientific_parent_reading.py": {
+      "bytes": 46404,
+      "sha256": "6327dd4f27f71e577b3d63b7fc432874de84de0ea90dcae8b82b19b2bd9f9773"
+    }
+  }
+}

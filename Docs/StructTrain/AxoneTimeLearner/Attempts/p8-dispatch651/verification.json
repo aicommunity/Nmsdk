@@ -1,0 +1,204 @@
+{
+  "Native_executed": false,
+  "actual_combined_memory_guard_preflight": {
+    "lane": {
+      "minimum_available_before_start_bytes": 2147483648,
+      "minimum_available_during_run_bytes": 2147483648,
+      "name": "P8_original_R2_pair647_AQUA3060",
+      "only_own_cancel_file_written": true
+    },
+    "memory": {
+      "available_physical_bytes": 24160354304,
+      "logical_processors": 12,
+      "total_physical_bytes": 34207805440
+    },
+    "output": {
+      "files": 0,
+      "free_bytes": 247219306496,
+      "log_bytes": 0,
+      "total_bytes": 0
+    }
+  },
+  "actual_configurations_read": 2,
+  "actual_resource_snapshot": {
+    "available_physical_bytes": 24160256000,
+    "logical_processors": 12,
+    "total_physical_bytes": 34207805440
+  },
+  "combined_guard_report": {
+    "atomic_byte_ceiling_enforced": false,
+    "calls": 0,
+    "cohost_memory_guard": {
+      "actual_OS_provider": false,
+      "lane": {
+        "minimum_available_before_start_bytes": 2147483648,
+        "minimum_available_during_run_bytes": 2147483648,
+        "name": "P8_original_R2_pair647_AQUA3060",
+        "only_own_cancel_file_written": true
+      },
+      "latest": {
+        "available_physical_bytes": 24160354304,
+        "logical_processors": 12,
+        "total_physical_bytes": 34207805440
+      },
+      "minimum_observed_available_bytes": null,
+      "only_own_cancel_file_written": true,
+      "process_termination_performed_by_this_guard": false,
+      "samples": 0
+    },
+    "filesystem_samples": 0,
+    "first_stop": null,
+    "kind": "axone_main_output_guard_report",
+    "latest": {
+      "files": 0,
+      "free_bytes": 247219306496,
+      "log_bytes": 0,
+      "total_bytes": 0
+    },
+    "limits": {
+      "guard_poll_seconds": 1.0,
+      "maximum_log_bytes": 67108864,
+      "maximum_memory_bytes": 6442450944,
+      "maximum_primary_bytes": 6442450944,
+      "maximum_wall_seconds": 187200,
+      "minimum_free_bytes": 68719476736
+    },
+    "maximum_observed_bytes": 0,
+    "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+    "pid": null,
+    "process_termination_performed_by_this_guard": false,
+    "schema_version": 1,
+    "stop_requested": false,
+    "wall_ownership": {
+      "actual_Native_wall_seconds": 187200,
+      "elapsed_time_termination_owner": "qualified_windows_Native_Job_backend",
+      "kind": "axone_P8_explicit_longwall_file_guard_adapter",
+      "legacy_constructor_wall_projection": 86400,
+      "nonwall_validation_and_sampling_unchanged": true,
+      "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+      "schema_version": 1,
+      "this_guard_enforces_elapsed_time": false
+    }
+  },
+  "complete": true,
+  "critical_source_records": {
+    "bounded_windows_job_membership.py": {
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    "execute-original-r2-case.py": {
+      "bytes": 418,
+      "sha256": "bba73787546c06e57c26b832f60798536ffce2efcb7bc1a38226509d968dcfb3"
+    },
+    "p8_local_cohort_dispatch.py": {
+      "bytes": 31302,
+      "sha256": "a64c73b66120f9c3d057548fd5977b154f5355c17b7bad18884776612d32689b"
+    },
+    "p8_longwall_output_guard.py": {
+      "bytes": 2607,
+      "sha256": "4e25bcf818d751cb227c78c413f5d602a5fd48f86283c45b2a35f6c9bcc82406"
+    },
+    "p8_original_r2_admission.py": {
+      "bytes": 6030,
+      "sha256": "16b5d847344f7c5088e3ccd512a61775da953301e96335dcff36bfb6912d2a14"
+    },
+    "p8_original_r2_dispatch.py": {
+      "bytes": 24313,
+      "sha256": "cc282220ba12cc334bf71b7d7c486477802cadf89d9244c7cd588d05f69cd929"
+    },
+    "p8_owned_cohort.py": {
+      "bytes": 8146,
+      "sha256": "015fc8436f4850a423307ad191e608cc738ffa38975ed0047027a3c4df5ec4b8"
+    },
+    "p8_peer_closed_transport.py": {
+      "bytes": 6800,
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5"
+    },
+    "p8_peer_control_support.py": {
+      "bytes": 6891,
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e"
+    },
+    "p8_private_claim_ownership.py": {
+      "bytes": 3675,
+      "sha256": "7537c507066a19d59b4524afe92bca66a695f48fc82cd5942d0c80de7850f1be"
+    },
+    "p8_server15_cohost_resources.py": {
+      "bytes": 7485,
+      "sha256": "bab8fe671a0d86d4b0d45b17697a2900db7c20a8499a42b28cff0c50d4adba5a"
+    }
+  },
+  "finished": true,
+  "first_claim_consumed": false,
+  "full_P8_accepted": false,
+  "longwall_guard": {
+    "atomic_byte_ceiling_enforced": false,
+    "calls": 0,
+    "filesystem_samples": 0,
+    "first_stop": null,
+    "kind": "axone_main_output_guard_report",
+    "latest": {
+      "files": 0,
+      "free_bytes": 247219306496,
+      "log_bytes": 0,
+      "total_bytes": 0
+    },
+    "limits": {
+      "guard_poll_seconds": 1.0,
+      "maximum_log_bytes": 67108864,
+      "maximum_memory_bytes": 6442450944,
+      "maximum_primary_bytes": 6442450944,
+      "maximum_wall_seconds": 187200,
+      "minimum_free_bytes": 68719476736
+    },
+    "maximum_observed_bytes": 0,
+    "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+    "pid": null,
+    "process_termination_performed_by_this_guard": false,
+    "schema_version": 1,
+    "stop_requested": false,
+    "wall_ownership": {
+      "actual_Native_wall_seconds": 187200,
+      "elapsed_time_termination_owner": "qualified_windows_Native_Job_backend",
+      "kind": "axone_P8_explicit_longwall_file_guard_adapter",
+      "legacy_constructor_wall_projection": 86400,
+      "nonwall_validation_and_sampling_unchanged": true,
+      "runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+      "schema_version": 1,
+      "this_guard_enforces_elapsed_time": false
+    }
+  },
+  "new_tickets_created": false,
+  "producer_bin": "cb296251a44e73ba2d6f668416878c4397ccc5ae",
+  "producer_root": "b9e5ea4c9781c99c507fbef102d3c537d7aa5807",
+  "resource_controls": [
+    {
+      "label": "start_exact",
+      "reason": null
+    },
+    {
+      "label": "start_low",
+      "reason": "minimum_available_physical_memory"
+    },
+    {
+      "label": "run_exact",
+      "reason": null
+    },
+    {
+      "label": "run_low",
+      "reason": "minimum_available_physical_memory"
+    },
+    {
+      "label": "disk_start_low",
+      "reason": "minimum_disk_headroom"
+    },
+    {
+      "label": "disk_run_low",
+      "reason": "minimum_disk_headroom"
+    },
+    {
+      "label": "quota",
+      "reason": "aggregate_primary_quota"
+    }
+  ],
+  "scientific_dispatch_admitted": false
+}

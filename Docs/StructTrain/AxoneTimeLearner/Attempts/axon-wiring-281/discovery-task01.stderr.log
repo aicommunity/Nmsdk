@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\Projects\nmsdk-axone-control\inspect-axon-wiring-281.py", line 124, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Projects\nmsdk-axone-control\inspect-axon-wiring-281.py", line 101, in main
+    source()
+    ~~~~~~^^
+  File "C:\Projects\nmsdk-axone-control\inspect-axon-wiring-281.py", line 42, in source
+    manifest = small(M)
+  File "C:\Projects\nmsdk-axone-control\inspect-axon-wiring-281.py", line 29, in small
+    assert Path(path).stat().st_size <= 1024**2
+           ~~~~~~~~~~~~~~~^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 515, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 3] Системе не удается найти указанный путь: 'C:\\Projects\\nmsdk-axone-control\\axon-wiring281-discovery-source-01\\source.json'

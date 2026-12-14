@@ -1,0 +1,41 @@
+{
+  "kind": "axone_bank_feedback_source_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-810f15c2-c0d9-4a9c-b48a-de8afedacb94",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410692289378974",
+      "exit_filetime": "134410692502896137",
+      "kernel_time_100ns": "3750000",
+      "user_time_100ns": "4218750"
+    },
+    "job_pids_after_main_signal": [
+      4164
+    ],
+    "descendants_at_main_exit": [
+      4164
+    ],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 21.447540399967693
+  },
+  "verification": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\bank-feedback285-source-01\\verification.json",
+    "bytes": 46411,
+    "sha256": "758c4a8f37e9bc0b73290247c7be2ce32a57c4c4df316f16b136ee66f82d2b92"
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-bank-feedback-285.py\", line 256, in main\n    assert job['execution'] == 'completed' and job['validity'] == 'valid' and job['returncode'] == 0\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

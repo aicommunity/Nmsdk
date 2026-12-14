@@ -1,0 +1,67 @@
+{
+  "kind": "axone_arbor_refresh_source_archive_receipts",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "models_executed": false,
+  "sealer_source_qualification": {
+    "kind": "axone_arbor_source_sealer_registration_qualification",
+    "schema_version": 1,
+    "root_commit": "4b4a803d1c3b1dcd99c3294a9ad9bbe8625885e0",
+    "previous_root_commit": "533ab7ae96eb65e505452f65d5430f6570bb2737",
+    "sealer_sha256": "e07e3c8287608bfed323588ad9d491235344311a54f4913ace6bb90fa806f1a0",
+    "only_one_registered_kind_added": true,
+    "checks_passed": 4,
+    "models_executed": false,
+    "original_rejection": {
+      "producer_sha256": "fe4f258aa5af4c2b558bdbc6082cb90f522cb3a33c1a1afe87f7f84628e18112",
+      "reason": "analysis_not_terminal",
+      "seal_created": false,
+      "source_result_analysis_complete": true
+    }
+  },
+  "archives": [
+    {
+      "pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\arbor-refresh-foundations-732f71ff-source-01\\pointer.archive.json",
+      "pointer_sha256": "1a102a14251b86e8d444c470c75ba15a8e2e9db8bec1f107b572d6482778693c",
+      "manifest_sha256": "ada01a7523c397b7ec20d13de6d780b31b32e71560bb6d38e33f46695c25d9a2",
+      "file_count": 67,
+      "total_bytes": 1228541,
+      "status": {
+        "role": "analysis",
+        "analysis_complete": true,
+        "process_closure": "not_captured_for_auxiliary_analysis_process",
+        "scientific_verdict": null
+      },
+      "readback_verified": true
+    },
+    {
+      "pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\arbor-refresh-transfer-3951a407-source-01\\pointer.archive.json",
+      "pointer_sha256": "8375a0c3cb88c54e66e51bebba3770da87702b78e4c74e043f9ebfe110fe43c9",
+      "manifest_sha256": "b489f80926a5c1232474446949485b7593d8d8dc251030552a72b64059ee918e",
+      "file_count": 280,
+      "total_bytes": 2643259,
+      "status": {
+        "role": "analysis",
+        "analysis_complete": true,
+        "process_closure": "not_captured_for_auxiliary_analysis_process",
+        "scientific_verdict": null
+      },
+      "readback_verified": true
+    },
+    {
+      "pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\arbor-refresh-runtime-533ab7ae-source-01\\pointer.archive.json",
+      "pointer_sha256": "fe96c4ce62a03ae6de21e7b18c5f8496d3557bceae26cebe7870dca2f79d703f",
+      "manifest_sha256": "7e52ecace936d02b09a128175fb85a1a7156d48fff96d63c389b9a6c45c4d489",
+      "file_count": 1136,
+      "total_bytes": 9954863,
+      "status": {
+        "role": "analysis",
+        "analysis_complete": true,
+        "process_closure": "not_captured_for_auxiliary_analysis_process",
+        "scientific_verdict": null
+      },
+      "readback_verified": true
+    }
+  ],
+  "observed_utc": "2026-12-02T01:23:00.580444+00:00"
+}

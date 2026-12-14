@@ -1,0 +1,109 @@
+{
+  "producer_commit": "6d987c7dcf7220dc8c13a078f38b66e5f0630db7",
+  "bin_commit": "3c28da00e6d9421a948f64f874c5c3a27a84bd49",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/g06-audit-265/audit-g06-prefix265-03.py",
+  "protocol_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-g06-retained-prefix-audit-v2.json",
+  "entry_record": {
+    "bytes": 17899,
+    "sha256": "661f0f00b541f9294b56215bbc726fee9026b7eece28d08c462e5b1ec80d41ef"
+  },
+  "root_pack": {
+    "name": "265-root-04.pack",
+    "bytes": 38545,
+    "sha256": "28ca346cb6fc4f7a0daafd18a4bb7f0c5d7f7426e331487e3ac29693f22609ea"
+  },
+  "bin_pack": {
+    "name": "265-bin-04.pack",
+    "bytes": 14065,
+    "sha256": "4c1a10aac284bacefaa1bda9709aaa18bdbf083a4065ff2e3eb2bf4400f49f74"
+  },
+  "dependencies": {
+    "partial": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\partial-p6-source225\\partial_main_evaluation_audit.py",
+      "bytes": 6754,
+      "sha256": "2ba4eff55d3aeb13f44cf01937e097608354cab0b93686eecdda1e8dac5fcbf3"
+    },
+    "codec": {
+      "path": "C:\\Projects\\nmsdk-axone-sdks\\b80d969b\\Scripts\\StructTrain\\AxoneTimeLearner\\Analyze-Server15CanonicalStudy.py",
+      "bytes": 27615,
+      "sha256": "6d949508c96569f1c724e9ac5c9e276c6660e61511c7be69d8402a759d2f6150"
+    },
+    "checker": {
+      "path": "C:\\Projects\\nmsdk-axone-sdks\\b80d969b\\Scripts\\StructTrain\\AxoneTimeLearner\\main_evaluation_audit.py",
+      "bytes": 14866,
+      "sha256": "2b07cc682e6952e4520511fec49c2e25bf90a593f4413ca4cbca7cbe071ca07e"
+    },
+    "seal": {
+      "path": "C:\\Projects\\nmsdk-axone-sdks\\b80d969b\\Scripts\\StructTrain\\AxoneTimeLearner\\Seal-Server15Attempt.py",
+      "bytes": 26337,
+      "sha256": "4a035a2bb11a6c6be6d5aa0ebf1dcc0fea4a76105a0c0ffe0233f67ba0b4b973"
+    },
+    "analysis_seal": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\partial-p6-source225\\Seal-Server15Attempt.py",
+      "bytes": 26802,
+      "sha256": "174ec7685d8d41d0bf26f3ebbcad37c0caca249bd9301e0071ff8a18ac6361b5"
+    }
+  },
+  "recipe": {
+    "kind": "axone_g06_retained_prefix_numeric_audit_protocol",
+    "schema_version": 2,
+    "analysis_execution_allowed": true,
+    "runtime_execution_allowed": false,
+    "new_native_execution_allowed": false,
+    "training_repeated": false,
+    "calibration_repeated": false,
+    "original_failures_promoted": false,
+    "compiled_root_commit": "b80d969ba8fdd93227673bb6a48047aa28b70c42",
+    "case_ids": [
+      "axone_span200_c1000pf_ns_hetero_s05_b2048",
+      "axone_span200_c1000pf_ns_hetero_s06_b2048",
+      "axone_span200_c1000pf_ns_hetero_s07_b2048",
+      "axone_span200_c1000pf_ns_hetero_s08_b2048",
+      "axone_span200_c1000pf_ns_hetero_s09_b2048",
+      "axone_span200_c1000pf_rs_canonical_b128",
+      "axone_span200_c1000pf_rs_canonical_b2048",
+      "axone_span200_c1000pf_rs_canonical_b512",
+      "axone_span200_c1000pf_rs_hetero_s00_b2048",
+      "axone_span200_c1000pf_rs_hetero_s01_b2048"
+    ],
+    "ordinals": [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69
+    ],
+    "partial_auditor_source_commit": "2d04f864c50668c291dc60a165a0fe94d2f7835a",
+    "partial_auditor_git_blob": "5c4ab7908c3c3d6d87213e0b734d09668653a017",
+    "maximum_memory_bytes": 2147483648,
+    "maximum_wall_seconds": 21600,
+    "maximum_processes": 8,
+    "minimum_available_physical_bytes": 4294967296,
+    "maximum_output_bytes": 67108864,
+    "complete_Test_attested": false,
+    "classifier_acceptance_attested": false,
+    "scope": "Every retained complete prefix sample and identity; report missing and interrupted windows separately; no new model execution",
+    "context_resolution": "same frozen source selector generator and bound-parent checks as the actual full b80 P6 reader",
+    "original_failed_analysis_preserved": true,
+    "analysis_archive_adapter": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\partial-p6-source225\\Seal-Server15Attempt.py",
+      "bytes": 26802,
+      "sha256": "174ec7685d8d41d0bf26f3ebbcad37c0caca249bd9301e0071ff8a18ac6361b5",
+      "original_b80_archive_adapter_changed": false
+    }
+  },
+  "owner_name": "g06-prefix265-owner-03",
+  "ordinals": [
+    61,
+    63,
+    65,
+    67,
+    69
+  ],
+  "attempt_suffix": 1
+}

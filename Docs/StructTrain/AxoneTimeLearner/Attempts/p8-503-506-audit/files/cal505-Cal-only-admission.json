@@ -1,0 +1,65 @@
+{
+  "Cal_execution_allowed": true,
+  "Train_reexecution_allowed": false,
+  "execution_case_id": "p8cal_span25_r01_same_o7_uniform_managed_seq",
+  "full_P8_accepted": false,
+  "independent_Test_allowed": false,
+  "independent_training_reading": {
+    "bytes": 2206,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-retained499-training-01\\training-reading.json",
+    "sha256": "8d64aaffdf908181bda6be8f1e474dd6735e69427b8ad5faf18e2801120c4d31"
+  },
+  "kind": "axone_p8_Cal_continuation_runtime_admission",
+  "original_case_id": "p8s_span25_r01_same_o7_uniform_managed_seq",
+  "original_case_record": {
+    "bytes": 36034,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-scientific495-span25-r01-seq-01\\runtime-case.json",
+    "sha256": "7f59257d3c537c1b59ef84d9e7c46fb16e2421786fc020ddb8daf628078440a9"
+  },
+  "original_sealed_pointer": {
+    "bytes": 1068,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-scientific495-span25-r01-seq-01\\pointer.archive.json",
+    "sha256": "8b9b691bf730d024a25fbaf0b099c8611c1ccd7ee0f6e0d602d6d6e18fc1099f"
+  },
+  "physical_Cal_sha256": "621a326a3a03d365bb46f133bfe3d2a513d12fc8d81b0134066d5b2e252888f8",
+  "resource_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 21677356508,
+      "reserved_bytes": 8589934592
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "p8-cal505-span25-r01-seq-01",
+      "case_id": "p8cal_span25_r01_same_o7_uniform_managed_seq",
+      "created_utc_unix": 1796909091.2539039,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "8aaabddde0f34e308aa9228247b568fa",
+      "owner_pid_at_reservation": 16772,
+      "pool_id": "61b76a22-0d56-4557-bf0b-507226847cf3",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\bound-runtime-control-primary-capacity-v1",
+      "reserved_bytes": 8589934592,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "ee8b875b-7e73-4ab5-996d-f3fcb1b5c56b",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 768,
+      "sha256": "cb2f145ffefb939baf31d0bd1a26dd5804c018ef2b0ec091a99e1aadc6c9be77"
+    }
+  },
+  "rest_physics_source": {
+    "bytes": 537247,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-retained499-training-01\\rest-physics-source.json",
+    "sha256": "0d73a03e8d79f2275b9c27a412a1616fd744cee1187326a2607a8a0f483ebe69"
+  },
+  "runtime_fingerprint": "5636c1f48ad1c0bb33c1a1ce96107134cdba570a7cbe6c3cc8e53e83920d69f5",
+  "schema_version": 1,
+  "training_report_sha256": "9fa6dbb98d241703e52654c6c8f530f350dbd57fb62ccad52a688aac765be883"
+}

@@ -1,0 +1,116 @@
+{
+  "kind": "axone_retained_g09_postclosure_consolidation",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "Native_repeated": false,
+  "Train_repeated": false,
+  "original_result_modified": false,
+  "forced_disconnect": false,
+  "user_Y_mapping_changed": false,
+  "numeric_reader_executed": false,
+  "scientific_matrix_complete": false,
+  "kernel_before": [
+    {
+      "job_name": "Local\\AxoneWorker-d97d48b4-d518-4538-a210-03e44a150fe4",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\TimeLearner-1cb2f873-da24-42a7-a199-ab0966594cdd",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\AxoneWorker-cd52d177-638c-479b-bc66-4f9fc387d481",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\TimeLearner-4c825286-5b97-4fa6-b46f-7a1c402d052e",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\AxoneWorker-93fd260a-fe43-4f34-ba98-a18795d9a182",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\TimeLearner-d11bd057-e5ca-4889-a8df-fc4b562c51eb",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\AxoneWorker-a3cd9f93-c082-4ce4-b72a-fb1c77411671",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\TimeLearner-06a492a0-e4dd-4080-accf-bced06f69c57",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\AxoneWorker-8afa970c-b466-4179-9c52-35e7cc575035",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\TimeLearner-2cf23ea0-920d-476b-b064-e0d952392ac3",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\AxoneWorker-ec7bff12-0a82-4ade-8ea9-735022786229",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\TimeLearner-ef0bbb23-1950-4f8e-a7e7-d4b6bc4f6ab1",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\AxoneWorker-1c112c6d-7132-4518-b7d1-f51753e9af37",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\TimeLearner-b1a6f66e-8f55-47b3-bac4-3729c81fb66c",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\AxoneWorker-96f2f5bf-44e5-4cb3-b1d8-4f8f8adbad7a",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\TimeLearner-b4c13998-dbcd-41d8-92c6-72daf6353ddb",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\AxoneWorker-6b86cacd-af51-4a18-96dd-a5cc12e52fa3",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\TimeLearner-67414940-eee8-46e3-a222-5c04a68c19ad",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\AxoneWorker-e00884b4-546f-4436-b99f-b5b6d647214d",
+      "kernel_state": "object_absent",
+      "pids": []
+    },
+    {
+      "job_name": "Local\\TimeLearner-3eae9ff1-2e4f-49ae-84a3-16b743d2f9cb",
+      "kernel_state": "object_absent",
+      "pids": []
+    }
+  ],
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\consolidate-retained-g09-295.py\", line 127, in worker\n    save(OUT/'alias-release.json',release);assert code==0 and after['error']==2250\n                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

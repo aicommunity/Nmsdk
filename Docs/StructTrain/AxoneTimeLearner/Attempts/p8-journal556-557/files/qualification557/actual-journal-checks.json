@@ -1,0 +1,430 @@
+{
+  "actual_checks": 44,
+  "complete": true,
+  "current_report_guard_remains_strict": true,
+  "explicit_report_profile": "legacy_P5_without_peer_transitions_v1",
+  "negative_controls": [
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "missing_required_current_peer_transitions",
+      "reason": "p8_local_journal_current_report_requires_explicit_empty_peer_transitions",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "phase",
+      "reason": "p8_local_journal_every_journal_presentation_matches_actual_window",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "omitted_journal_window",
+      "reason": "p8_local_journal_every_journal_presentation_matches_actual_window",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "budget",
+      "reason": "p8_local_journal_actual_declared_local_domain_and_counts",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "completed_count",
+      "reason": "p8_local_journal_counts_from_ordered_actual_presentations",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "plasticity",
+      "reason": "p8_local_journal_actual_declared_local_domain_and_counts",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "terminal_revision",
+      "reason": "p8_local_journal_actual_terminal_revision_epoch",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "reused_actual_trial",
+      "reason": "p8_local_journal_ordered_actual_phases_and_unique_trials",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "events_outside_plastic_phase",
+      "reason": "p8_local_journal_no_local_events_outside_plastic_phase",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "invented_certificate",
+      "reason": "p8_local_journal_final_residuals_from_actual_reference_and_final_observations",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "missing_required_current_peer_transitions",
+      "reason": "p8_local_journal_current_report_requires_explicit_empty_peer_transitions",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "phase",
+      "reason": "p8_local_journal_every_journal_presentation_matches_actual_window",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "omitted_journal_window",
+      "reason": "p8_local_journal_every_journal_presentation_matches_actual_window",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "budget",
+      "reason": "p8_local_journal_actual_declared_local_domain_and_counts",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "completed_count",
+      "reason": "p8_local_journal_counts_from_ordered_actual_presentations",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "plasticity",
+      "reason": "p8_local_journal_actual_declared_local_domain_and_counts",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "terminal_revision",
+      "reason": "p8_local_journal_actual_terminal_revision_epoch",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "reused_actual_trial",
+      "reason": "p8_local_journal_ordered_actual_phases_and_unique_trials",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "events_outside_plastic_phase",
+      "reason": "p8_local_journal_no_local_events_outside_plastic_phase",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "invented_certificate",
+      "reason": "p8_local_journal_final_residuals_from_actual_reference_and_final_observations",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "missing_required_current_peer_transitions",
+      "reason": "p8_local_journal_current_report_requires_explicit_empty_peer_transitions",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "phase",
+      "reason": "p8_local_journal_every_journal_presentation_matches_actual_window",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "omitted_journal_window",
+      "reason": "p8_local_journal_every_journal_presentation_matches_actual_window",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "budget",
+      "reason": "p8_local_journal_actual_declared_local_domain_and_counts",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "completed_count",
+      "reason": "p8_local_journal_counts_from_ordered_actual_presentations",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "plasticity",
+      "reason": "p8_local_journal_actual_declared_local_domain_and_counts",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "terminal_revision",
+      "reason": "p8_local_journal_actual_terminal_revision_epoch",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "reused_actual_trial",
+      "reason": "p8_local_journal_ordered_actual_phases_and_unique_trials",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "events_outside_plastic_phase",
+      "reason": "p8_local_journal_no_local_events_outside_plastic_phase",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "invented_certificate",
+      "reason": "p8_local_journal_final_residuals_from_actual_reference_and_final_observations",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "missing_required_current_peer_transitions",
+      "reason": "p8_local_journal_current_report_requires_explicit_empty_peer_transitions",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "phase",
+      "reason": "p8_local_journal_every_journal_presentation_matches_actual_window",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "omitted_journal_window",
+      "reason": "p8_local_journal_every_journal_presentation_matches_actual_window",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "budget",
+      "reason": "p8_local_journal_actual_declared_local_domain_and_counts",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "completed_count",
+      "reason": "p8_local_journal_counts_from_ordered_actual_presentations",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "plasticity",
+      "reason": "p8_local_journal_actual_declared_local_domain_and_counts",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "terminal_revision",
+      "reason": "p8_local_journal_actual_terminal_revision_epoch",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "reused_actual_trial",
+      "reason": "p8_local_journal_ordered_actual_phases_and_unique_trials",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "events_outside_plastic_phase",
+      "reason": "p8_local_journal_no_local_events_outside_plastic_phase",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "invented_certificate",
+      "reason": "p8_local_journal_final_residuals_from_actual_reference_and_final_observations",
+      "rejected": true
+    }
+  ],
+  "new_P8_local_Train_attested": false,
+  "original548_proof": {
+    "bytes": 951,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-local-feedback548-qualification-01\\verification.json",
+    "sha256": "f6cd27ffc623e1160d12987d24e18510df6b39a82a0f1ca0b6581d4c7b89e73b"
+  },
+  "original556_failure": {
+    "bytes": 855,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-local-journal556-qualification-01\\verification.json",
+    "sha256": "47e48cf239fe8331a2d7ba76d8bb53c43469600a5f29f097f872205e327cdca5"
+  },
+  "positive_histories": [
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "dense_or_feedback_rereading_attested": false,
+      "full_metadata_identity_components_checked": true,
+      "reading": {
+        "all_phase_budgets_and_actual_journal_transitions_checked": true,
+        "auxiliary_images_and_cleanup_attested_by_this_function": false,
+        "batch_arithmetic_attested_by_this_function": false,
+        "complete": true,
+        "complete_physical_windows": 128,
+        "delay_edits": 29,
+        "dense_observations_attested_by_this_function": false,
+        "exact": false,
+        "feedback_delivery_attested_by_this_function": false,
+        "final_certificate": {
+          "all_four_residuals_recomputed": true,
+          "exact": false,
+          "initial_references_available": true,
+          "present": true
+        },
+        "full_P8_accepted": false,
+        "journalled_presentations": 128,
+        "learning_presentations": 120,
+        "state": "OutsideTolerance",
+        "valid_observations": 128,
+        "whole_local_training_semantics_accepted": false,
+        "windows": 128
+      },
+      "source_study": {
+        "bytes": 316065,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_teacher_plastic\\study.json",
+        "sha256": "527685e19d680ccfe2b6ff79566300be34c2dd19d30a5448226646831451682f"
+      },
+      "source_training": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "training.json.zlib",
+        "raw_bytes": 2348411,
+        "raw_sha256": "5d35a98a2204a86cad4d3f42489a0a27f085fc865900b456f90875ed437e7eb5",
+        "stored_bytes": 43742,
+        "stored_sha256": "de16b8c6dd44681b2cbe94a6295f1370ec3775311110e98e226bbdf43aa41240"
+      }
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "dense_or_feedback_rereading_attested": false,
+      "full_metadata_identity_components_checked": true,
+      "reading": {
+        "all_phase_budgets_and_actual_journal_transitions_checked": true,
+        "auxiliary_images_and_cleanup_attested_by_this_function": false,
+        "batch_arithmetic_attested_by_this_function": false,
+        "complete": true,
+        "complete_physical_windows": 128,
+        "delay_edits": 0,
+        "dense_observations_attested_by_this_function": false,
+        "exact": false,
+        "feedback_delivery_attested_by_this_function": false,
+        "final_certificate": {
+          "all_four_residuals_recomputed": true,
+          "exact": false,
+          "initial_references_available": true,
+          "present": true
+        },
+        "full_P8_accepted": false,
+        "journalled_presentations": 128,
+        "learning_presentations": 120,
+        "state": "OutsideTolerance",
+        "valid_observations": 128,
+        "whole_local_training_semantics_accepted": false,
+        "windows": 128
+      },
+      "source_study": {
+        "bytes": 316061,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_teacher_frozen\\study.json",
+        "sha256": "c2bbece454ce85cf9cecaa89aa2482f55aa93d4e16443712cbc3f3f0fc253677"
+      },
+      "source_training": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "training.json.zlib",
+        "raw_bytes": 2280766,
+        "raw_sha256": "ac0e9efe7eb3538914b46e4f340048b85c499a6e0a26ded5a845d784ce79ec3c",
+        "stored_bytes": 33139,
+        "stored_sha256": "fb7d08e5449fd2344071439569a7cd2a87100a73319d5830a5cf719ad77ea197"
+      }
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "dense_or_feedback_rereading_attested": false,
+      "full_metadata_identity_components_checked": true,
+      "reading": {
+        "all_phase_budgets_and_actual_journal_transitions_checked": true,
+        "auxiliary_images_and_cleanup_attested_by_this_function": false,
+        "batch_arithmetic_attested_by_this_function": false,
+        "complete": true,
+        "complete_physical_windows": 128,
+        "delay_edits": 0,
+        "dense_observations_attested_by_this_function": false,
+        "exact": false,
+        "feedback_delivery_attested_by_this_function": false,
+        "final_certificate": {
+          "all_four_residuals_recomputed": true,
+          "exact": false,
+          "initial_references_available": true,
+          "present": true
+        },
+        "full_P8_accepted": false,
+        "journalled_presentations": 128,
+        "learning_presentations": 120,
+        "state": "OutsideTolerance",
+        "valid_observations": 128,
+        "whole_local_training_semantics_accepted": false,
+        "windows": 128
+      },
+      "source_study": {
+        "bytes": 316063,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_activity_plastic\\study.json",
+        "sha256": "95937bf7af4006749e8346e21a3849854e65913de566dec85246ca4d69ba54d0"
+      },
+      "source_training": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "training.json.zlib",
+        "raw_bytes": 1837919,
+        "raw_sha256": "b59de968261d76578919c4f80f2a1666c84637271ec8bcbc82dcf3c4544636bf",
+        "stored_bytes": 27227,
+        "stored_sha256": "4c8eb92bcec9ef707b7594fc6506090bf2b7e2d37441bfe92530444daed24bcf"
+      }
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "dense_or_feedback_rereading_attested": false,
+      "full_metadata_identity_components_checked": true,
+      "reading": {
+        "all_phase_budgets_and_actual_journal_transitions_checked": true,
+        "auxiliary_images_and_cleanup_attested_by_this_function": false,
+        "batch_arithmetic_attested_by_this_function": false,
+        "complete": true,
+        "complete_physical_windows": 128,
+        "delay_edits": 0,
+        "dense_observations_attested_by_this_function": false,
+        "exact": false,
+        "feedback_delivery_attested_by_this_function": false,
+        "final_certificate": {
+          "all_four_residuals_recomputed": true,
+          "exact": false,
+          "initial_references_available": true,
+          "present": true
+        },
+        "full_P8_accepted": false,
+        "journalled_presentations": 128,
+        "learning_presentations": 120,
+        "state": "OutsideTolerance",
+        "valid_observations": 128,
+        "whole_local_training_semantics_accepted": false,
+        "windows": 128
+      },
+      "source_study": {
+        "bytes": 316062,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_activity_frozen\\study.json",
+        "sha256": "58151f8a0ca70da5f8a6adc420aaa051df8a2d23478f18f99210855a0bcb36b0"
+      },
+      "source_training": {
+        "encoding": "qt-qcompress-zlib-v1",
+        "path": "training.json.zlib",
+        "raw_bytes": 1837902,
+        "raw_sha256": "c5f3d3491c51f6352dd7d6577361e4dbf079eb491f96cb11554dfed22dd32282",
+        "stored_bytes": 27228,
+        "stored_sha256": "143e1b385af0368638c3ef1b72472a926f7f2b81e4c6b45277b01e032730d2b5"
+      }
+    }
+  ],
+  "whole_local_training_reader_attested": false
+}

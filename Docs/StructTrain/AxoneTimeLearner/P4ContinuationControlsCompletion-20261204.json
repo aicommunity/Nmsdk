@@ -1,0 +1,72 @@
+{
+  "kind": "axone_p4_continuation_controls",
+  "schema_version": 1,
+  "compiled_root_commit": "5c2f63ac1761a8941a3b2f1797ac07023c8ef240",
+  "producer_root_commit": "49922477b89f7bbd9999a289cb85b3095974e6e3",
+  "producer_sha256": "0636a04eca978a5ff73c276c7bc5c0555115860719a96121ab4e01a36a60e59d",
+  "finished": true,
+  "complete": true,
+  "primary_training_started": false,
+  "classification_evaluated": false,
+  "actual_nine_cpp_checks_passed": true,
+  "actual_one_ten_process_parity_passed": true,
+  "phase": "actual_controls_accepted_main_matrix_binding_pending",
+  "workers": [
+    {
+      "result_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p4-continuation-parity-execution-5c2f63ac-job-02\\result.json",
+      "bytes": 813,
+      "sha256": "9e7c3eeef52ae3bcbdffeb45d05ee1439dad5d33513da8082a526a3c43ad15d6"
+    },
+    {
+      "result_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p4-continuation-parity-analysis-5c2f63ac-job-01\\result.json",
+      "bytes": 809,
+      "sha256": "61ade87022b022dc38e3b4e5a1d95b3c386db670c50bc0e5959b4f8f6185752b"
+    }
+  ],
+  "nine_cpp_checks_reused_without_execution": true,
+  "runtime_capsule": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\runtime-capsule-5c2f63ac-01\\capsule.json",
+    "bytes": 11158,
+    "sha256": "9b862873d14987afc6bc9d0be77053c3fb262e12da414633fb0b6723d5d05d21"
+  },
+  "native_admission_pointer": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\main-axone-admission-full-5c2f63ac-01\\pointer.archive.json",
+    "bytes": 1068,
+    "sha256": "150f1e6d24c4c2a4096f2b70c07146067c81a82a1f087cce0d84bcc47222f323"
+  },
+  "control_execution_pointer": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-5c2f63ac-execution-02\\pointer.archive.json",
+    "bytes": 827,
+    "sha256": "4018a757fb88cebfabb9cc2c548c3c977bc807de8d62cc582811a37315c9722d"
+  },
+  "control_analysis_pointer": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-5c2f63ac-analysis-01\\pointer.archive.json",
+    "bytes": 823,
+    "sha256": "9d68912d79301b59241cc5c704cd8ac6f4e0b5b799c3495aede0122fe5f8eac6"
+  },
+  "control_admission": {
+    "kind": "axone_main_group_control_admission",
+    "schema_version": 1,
+    "control_pointer": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-5c2f63ac-analysis-01\\pointer.archive.json",
+      "bytes": 823,
+      "sha256": "9d68912d79301b59241cc5c704cd8ac6f4e0b5b799c3495aede0122fe5f8eac6"
+    },
+    "control_manifest_sha256": "486f7cbe89e4a6d88b459db31fa67b05421cd4c24fbf3d53075296262800db6d",
+    "execution_pointer": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\native-group-control-5c2f63ac-execution-02\\pointer.archive.json",
+      "bytes": 827,
+      "sha256": "4018a757fb88cebfabb9cc2c548c3c977bc807de8d62cc582811a37315c9722d"
+    },
+    "current_root_commit": "5c2f63ac1761a8941a3b2f1797ac07023c8ef240",
+    "control_root_commit": "5c2f63ac1761a8941a3b2f1797ac07023c8ef240",
+    "workers": 10,
+    "windows": 99,
+    "compiled_cpp_records_compared": 186,
+    "production_library_trees": {
+      "Libraries/Nmsdk-PulseLib": "5f73547e0cc58d4980916d0005d53ea05171369d",
+      "Rdk": "24d5ee91ca7bd203cbb57e4b1810aed26553ae5d"
+    },
+    "models_executed_by_verifier": false
+  }
+}

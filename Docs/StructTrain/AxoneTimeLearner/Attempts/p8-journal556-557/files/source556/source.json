@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P8_journal556_source",
+  "schema_version": 1,
+  "root_commit": "dcdeb03de2670363e6b10b5cf3d63bd029fa3f61",
+  "bin_commit": "c20f9d70fe0c31c8df6bda97a54c9f5b6d864c0c",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-local-phase-journal556-qualification-v1.json",
+  "files": [
+    {
+      "name": "qualify-local-journal556.py",
+      "bytes": 12343,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-journal556/qualify-local-journal556.py",
+      "sha256": "a217fc6bae455681f50382f4e5e0b5556e07a4c82ec1385283b780c58946ef4a"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    {
+      "name": "p8_local_journal_reading.py",
+      "bytes": 11323,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_local_journal_reading.py",
+      "sha256": "2bd9eb10bc608c1a529a96aa9a3ab7b4362f10017546e857d69db70faa7f54ff"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 48039,
+      "sha256": "dc38c86729fe75130ccf1ece889fec6b3dfb2f4549e26b5b2789d225c2dc720b",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22824,
+      "sha256": "5c05d2e338da9f22455890774cf119243faebd5f4765fd6a2696fd1a592ee1c7",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 12343,
+    "sha256": "a217fc6bae455681f50382f4e5e0b5556e07a4c82ec1385283b780c58946ef4a",
+    "path": "C:\\Projects\\nmsdk-axone-control\\qualify-local-journal556.py"
+  }
+}

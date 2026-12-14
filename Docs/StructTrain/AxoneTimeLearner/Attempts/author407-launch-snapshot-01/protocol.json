@@ -1,0 +1,68 @@
+{
+  "kind": "axone_full_P7_authoring_controller",
+  "schema_version": 1,
+  "actual_authoring_allowed": true,
+  "compiler_allowed": false,
+  "models_allowed": false,
+  "limits": {
+    "maximum_wall_seconds": 172800,
+    "maximum_processes": 16,
+    "memory_bytes": 2147483648
+  },
+  "frozen_test_source": {
+    "kind": "axone_closed_cpp_test_scope",
+    "schema_version": 1,
+    "root_commit": "4bd84ca765e4967d3cc3cab9c016a2702af1ff8e",
+    "bin_commit": "3bfa7aeb3730caff3182da8e6e8e0367a54fbad9",
+    "scope": "Tests/Integration",
+    "tree_oid": "7be5429f03512cf3de779e35a6e3b6aa5f4e2719",
+    "accepted_owner": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\native-extension373-owner-01\\result.json",
+      "bytes": 1274,
+      "sha256": "d1fae078e3cdabf11be45fc450bf08afc1314e3e6be44ec02e082e054aaafd12"
+    },
+    "accepted_proof": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\native-extension373-build-01\\verification.json",
+      "bytes": 2466,
+      "sha256": "0e0eac048b1fc5ec97510a4d608abcf11206cfe3f6e8baf65d06dd5b77f3630b"
+    },
+    "accepted_inventory": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\native-extension373-build-01\\extension-source-files.json",
+      "bytes": 42046,
+      "sha256": "dfebe1c51ac1551249d7067e9cb9bfb570718a5028b9d5ef3019cf81a9aaf65d"
+    }
+  },
+  "qualification": {
+    "owner": {
+      "sha256": "2c9b186adfeddecd6cb72d12a94daadfc8f7c5ee44efe9622789429e38cf198b",
+      "bytes": 1242,
+      "path": "C:\\Projects\\nmsdk-axone-control\\author407-qualification-owner-01\\result.json"
+    },
+    "proof": {
+      "sha256": "8cc67042e013c970a32fad2b7da24e10b89f2de175274647f2b3bb95bd501ee0",
+      "bytes": 1139,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\author407-qualification-01\\verification.json"
+    },
+    "source_records": {
+      "author-bound-p7407.py": {
+        "bytes": 13849,
+        "sha256": "55ea30ef5d63830bc530a79c9a199461b576073c6aeb8feacf489fdb84fd30a5"
+      },
+      "p7_authoring_pipeline.py": {
+        "bytes": 5746,
+        "sha256": "0125383722671fd85c82f0b15ebaf112fa14f568744259efada14e33391817cd"
+      },
+      "native_test_extension.py": {
+        "bytes": 30906,
+        "sha256": "7cd4280267d43b340b4aa8a47bc0b86051cf0e951d5b38a1df7842e3031f921f"
+      },
+      "native_extension_sources.py": {
+        "bytes": 3728,
+        "sha256": "cf32c50975384a9b03056a27bea2dac0e02635dbdb536b7cb0d969d96c33847d"
+      }
+    },
+    "qualified_root_commit": "62958d6cf95685d2c7fe38d64f24dfd1fa516fb0",
+    "qualified_bin_commit": "2f09cf6903fb52332e266d990309c97661f5a661"
+  },
+  "scientific_P7_admitted": false
+}

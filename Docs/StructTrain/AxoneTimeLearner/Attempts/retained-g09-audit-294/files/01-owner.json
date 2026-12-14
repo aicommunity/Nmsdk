@@ -1,0 +1,37 @@
+{
+  "kind": "axone_retained_g09_readonly_audit_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-df262e20-81f5-48e7-979c-196cadd13b2b",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410815690130793",
+      "exit_filetime": "134410815694706185",
+      "kernel_time_100ns": "468750",
+      "user_time_100ns": "3281250"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 0.4827597998082638
+  },
+  "verification": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\retained-g09-audit294-01\\verification.json",
+    "bytes": 585,
+    "sha256": "e6af909c40245578d521991f53eb89178dce555756a2a808a559db55ca6212c7"
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\audit-retained-g09-294.py\", line 153, in main\n    assert natural(job) and proof['finished'] and proof['complete']; state['complete']=True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

@@ -1,0 +1,305 @@
+{
+  "kind": "axone_followup_profile_input",
+  "schema_version": 1,
+  "selection_rule": "recovery-followup-next-ranked-v1",
+  "source_analysis_manifest_sha256": "060efac48c61fa82d8c4f12796d15dc6e3d966f53240316c2e2dbc5cfdb3bc98",
+  "source_analysis_result_sha256": "f3f552ba6f32c7c3c3d7014501c30310400b4022b9419458b378116a3a808b9b",
+  "source_model_commit": "9a6b648b573f3b988247aead34557e108e04e94a",
+  "selection_available": true,
+  "selected_profile": {
+    "capacity_f": 2.5e-11,
+    "lt_time_constant_s": 0.00144,
+    "membrane_base_image": "NPMembraneBio",
+    "ltzone_base_image": "NPLTZone",
+    "threshold": 0.02,
+    "threshold_off": 0,
+    "pulse_amplitude": 1,
+    "UseLTZIntegtation": true,
+    "UseSpikeStabilizer": true
+  },
+  "ranking": [
+    {
+      "capacity_f": 1e-09,
+      "lt_time_constant_s": 0.00036,
+      "controls_eligible": true,
+      "clean_pair_conditions": [
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 2
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 4
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 8
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 16
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 32
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 80
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 2
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 4
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 8
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 16
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 32
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 80
+        }
+      ],
+      "clean_pair_count": 12,
+      "clean_2ms_frequency_count": 2,
+      "parameter_changes_from_baseline": 1,
+      "rank": [
+        -2,
+        -12,
+        1,
+        0.0,
+        1.3862943611198906
+      ]
+    },
+    {
+      "capacity_f": 2.5e-11,
+      "lt_time_constant_s": 0.00144,
+      "controls_eligible": true,
+      "clean_pair_conditions": [
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 2
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 4
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 8
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 16
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 32
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 80
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 2
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 4
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 8
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 16
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 32
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 80
+        }
+      ],
+      "clean_pair_count": 12,
+      "clean_2ms_frequency_count": 2,
+      "parameter_changes_from_baseline": 1,
+      "rank": [
+        -2,
+        -12,
+        1,
+        3.6888794541139363,
+        0.0
+      ]
+    },
+    {
+      "capacity_f": 2.5e-10,
+      "lt_time_constant_s": 0.00144,
+      "controls_eligible": true,
+      "clean_pair_conditions": [
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 4
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 8
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 16
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 32
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 80
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 4
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 8
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 16
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 32
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 80
+        }
+      ],
+      "clean_pair_count": 10,
+      "clean_2ms_frequency_count": 0,
+      "parameter_changes_from_baseline": 1,
+      "rank": [
+        0,
+        -10,
+        1,
+        1.3862943611198906,
+        0.0
+      ]
+    },
+    {
+      "capacity_f": 1e-09,
+      "lt_time_constant_s": 0.00144,
+      "controls_eligible": true,
+      "clean_pair_conditions": [
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 16
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 32
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 80
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 32
+        },
+        {
+          "frequency_hz": 40000,
+          "gap_ms": 80
+        }
+      ],
+      "clean_pair_count": 5,
+      "clean_2ms_frequency_count": 0,
+      "parameter_changes_from_baseline": 0,
+      "rank": [
+        0,
+        -5,
+        0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "capacity_f": 2.5e-10,
+      "lt_time_constant_s": 0.00036,
+      "controls_eligible": false,
+      "clean_pair_conditions": [
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 2
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 16
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 32
+        },
+        {
+          "frequency_hz": 20000,
+          "gap_ms": 80
+        }
+      ],
+      "clean_pair_count": 4,
+      "clean_2ms_frequency_count": 1,
+      "parameter_changes_from_baseline": 2,
+      "rank": [
+        -1,
+        -4,
+        2,
+        1.3862943611198906,
+        1.3862943611198906
+      ]
+    },
+    {
+      "capacity_f": 2.5e-11,
+      "lt_time_constant_s": 0.00036,
+      "controls_eligible": false,
+      "clean_pair_conditions": [],
+      "clean_pair_count": 0,
+      "clean_2ms_frequency_count": 0,
+      "parameter_changes_from_baseline": 2,
+      "rank": [
+        0,
+        0,
+        2,
+        3.6888794541139363,
+        1.3862943611198906
+      ]
+    }
+  ],
+  "full_packet_conduction_verified": false,
+  "final_carrier_choice": false,
+  "interpretation": "A deterministic exploratory follow-up input; not an independently confirmed optimum or physiological morphology calibration.",
+  "initial_profile_input": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P1/recovery-selected-profile-v1.json",
+  "initial_profile_sha256": "5c9b911f228105025c76331065d0098187c00dac33ab3735cb095ad486882c1c",
+  "selected_original_rank": 2,
+  "previous_chain_analysis_pointer": "Docs/StructTrain/AxoneTimeLearner/Attempts/recovery-followup-full-e275cdf7-01-analysis-01.archive.json",
+  "previous_chain_analysis_manifest_sha256": "f147f5aac5d887fef0d2b5a6086455412393f330bebf44eaff819e2d529362dd",
+  "prospective_rule": "After the first ranked profile failed propagation past node one, evaluate the next previously eligible ranked profile. This is exploratory and not independent discovery validation.",
+  "chain_conduction_accepted": false
+}

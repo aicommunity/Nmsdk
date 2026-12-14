@@ -1,0 +1,121 @@
+{
+  "kind": "axone_lineage_evaluation_v4_operations_source_qualification",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "models_executed": false,
+  "new_training": false,
+  "root_commit": "ffd25d679413ccd0ed6be0580d05b88faf54d60a",
+  "scientific_root_commit": "0ee781a152f60fc3840c2ad1333aa7f75958361a",
+  "records": [
+    {
+      "path": "Bind-Server15LineageEvaluationRecovery.py",
+      "bytes": 13751,
+      "sha256": "849e2f7f33f0ee73f1f00ef1bd0482149208cf1219687777ff1acce5bddef129"
+    },
+    {
+      "path": "Initialize-Server15-reference-v1.ps1",
+      "bytes": 16446,
+      "sha256": "a82fcbe3572622b7080f6eaa28c9064c51158315aec3cbcf0128bab3f581885d"
+    },
+    {
+      "path": "Validate-Server15LineageEvaluationRecoveryReference.ps1",
+      "bytes": 11785,
+      "sha256": "818c5cc06bf7c50e5bfe24426b0f4225c0fac0502e4b97413c0781a130d52820"
+    },
+    {
+      "path": "Launch-Server15LineageEvaluationRecoveryReference.ps1",
+      "bytes": 3891,
+      "sha256": "5a2e69a2dbd3f6308cf3513a14e78db4a6fa10ee9cdfbe27f7c890ce2e6ed4b3"
+    },
+    {
+      "path": "Run-Server15LineageEvaluationMatrix.ps1",
+      "bytes": 10674,
+      "sha256": "418a5011e0c2111e49ed644f3752d57e0add5d6de9f104edf2a9a010fe71b239"
+    },
+    {
+      "path": "Launch-Server15LineageEvaluationMatrix.ps1",
+      "bytes": 4551,
+      "sha256": "8f818a6ddf482f5fd8eb908edc78e458e555dd1cd51a950dd94a1b1e3bb38a88"
+    }
+  ],
+  "powershell_parse": "parsed=5",
+  "concurrent_wall_forecast": {
+    "kind": "axone_p6_concurrent_whole_process_wall_forecast",
+    "schema_version": 1,
+    "observed_protocol_id": "P6-all-spans-local-m4-evaluation-v3",
+    "observed_span_ms": 25,
+    "observed_concurrent_processes": 10,
+    "source_calibration_manifest_sha256": "f9408dc14bf277ebc31341905424a5f00c40f098560ec874c30f187a4aac6061",
+    "observations": [
+      {
+        "case_id": "span25_hetero_activity_frozen",
+        "complete_windows": 17,
+        "whole_process_wall_seconds": 1382.694643200026,
+        "process_record_sha256": "84e71eb068719a20d14b60ee2e45a6ccf5e9f21587bdad6f111bc7b2e7151f32",
+        "native_manifest_sha256": "52fdeef5055af03aa0d3a9db460f67bddf223e6e231153def4198e0190c4ad17"
+      },
+      {
+        "case_id": "span25_hetero_activity_plastic",
+        "complete_windows": 17,
+        "whole_process_wall_seconds": 1355.4976499000331,
+        "process_record_sha256": "67e4122dcdf1c48610b8d8b645f0c0fa34bf41a65bd026c223c6f30e063171f1",
+        "native_manifest_sha256": "a1e6de1ff22432cb8c775ea2e68524f883f87d3d7e230f0a9a6b34503f1fa4aa"
+      },
+      {
+        "case_id": "span25_hetero_teacher_frozen",
+        "complete_windows": 17,
+        "whole_process_wall_seconds": 1363.3538375000353,
+        "process_record_sha256": "692849526bf8ec660054ff9c5680142ea2770d6594e047df7806dfafda556b47",
+        "native_manifest_sha256": "7f18ef868050a7c353666d54954e8d3a0718d1708dcf0bbd67f773193998b343"
+      },
+      {
+        "case_id": "span25_hetero_teacher_plastic",
+        "complete_windows": 17,
+        "whole_process_wall_seconds": 1372.1156128000002,
+        "process_record_sha256": "64c6481ce569a3e49108c83473182273a41f1a2dc1ad72d203fa9d7ccb58cca5",
+        "native_manifest_sha256": "7f95545452c535c054beb9d1ec499e45d7a3dbf8a2e54ce9d5c2440e6040815b"
+      },
+      {
+        "case_id": "span25_uniform_activity_frozen",
+        "complete_windows": 17,
+        "whole_process_wall_seconds": 1353.9436804000288,
+        "process_record_sha256": "755797faa832078bbcf57391ff7d376fb1252dd64547f5acc4666f809e382523",
+        "native_manifest_sha256": "57094d0b1d12652cb05be70fc64c7d93c624e59799a77d1df5dd8882e9bfe6e2"
+      },
+      {
+        "case_id": "span25_uniform_activity_plastic",
+        "complete_windows": 17,
+        "whole_process_wall_seconds": 1363.7602175000357,
+        "process_record_sha256": "7b19835a833196366f641be1e4b2fb1892974c0ddf5659d66d2b2a51e45e9f47",
+        "native_manifest_sha256": "9f773f0d6d1a6f9b97d647858d6f3bc81cdd74306ffe4c334ba0e14aa8c0dd28"
+      },
+      {
+        "case_id": "span25_uniform_teacher_frozen",
+        "complete_windows": 17,
+        "whole_process_wall_seconds": 1380.502076899982,
+        "process_record_sha256": "bc7eeafa2ecba0013704a9a0ff78f347e33f5c0cafc224de23137e5a138aea8a",
+        "native_manifest_sha256": "8da0abcbe04d224b165b73577a91b1e6d48998e0ccde4fa509350a2a6218bbc2"
+      },
+      {
+        "case_id": "span25_uniform_teacher_plastic",
+        "complete_windows": 17,
+        "whole_process_wall_seconds": 1375.6215093999635,
+        "process_record_sha256": "26266f08b67c9beca7481a2557c2cb50cbcd03a2a762363cf6538949b6db94e7",
+        "native_manifest_sha256": "96c9698e9b99eacc8d6878d6296a33e2df0c07934e55bb7d71bb524c4c2ba55f"
+      }
+    ],
+    "includes_startup_and_io": true,
+    "isolated_algorithm_time_measured": false,
+    "current_v4_cost_measured": false,
+    "maximum_windows": 317,
+    "safety_factor": 2,
+    "additional_seconds": 900,
+    "uncapped_wall_seconds": 52467,
+    "recommended_wall_seconds": 52467,
+    "wall_forecast_capped": false
+  },
+  "retained_previous_claims": 20,
+  "compiled_sdk_or_native_models_started": false,
+  "previous_qualification_sha256": "318bafb1746464562c4b2830cad5b759c713d8511db91d5ffdde347eedceb01d",
+  "unchanged_forecast_and_launch_code_verified_bytewise": true
+}

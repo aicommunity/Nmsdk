@@ -1,0 +1,68 @@
+test_01_all310_typed_requests_preserve_all_four_evidence_classes (test_bound_p7_authoring.BoundP7Authoring.test_01_all310_typed_requests_preserve_all_four_evidence_classes) ... ok
+test_02_missing_duplicate_and_promoted_catalogues_are_refused (test_bound_p7_authoring.BoundP7Authoring.test_02_missing_duplicate_and_promoted_catalogues_are_refused) ... ok
+test_03_unrelated_producer_or_publication_path_is_refused (test_bound_p7_authoring.BoundP7Authoring.test_03_unrelated_producer_or_publication_path_is_refused) ... ok
+test_04_partial_states_retain_gaps_and_unknown_runtime (test_bound_p7_authoring.BoundP7Authoring.test_04_partial_states_retain_gaps_and_unknown_runtime) ... ok
+test_05_exact_final_publication_is_reconstructed_from_closed_documents (test_bound_p7_authoring.BoundP7Authoring.test_05_exact_final_publication_is_reconstructed_from_closed_documents) ... ok
+test_06_unclosed_failed_and_forced_publisher_cannot_author (test_bound_p7_authoring.BoundP7Authoring.test_06_unclosed_failed_and_forced_publisher_cannot_author) ... ok
+test_07_changed_marker_paths_settlement_or_counts_are_refused (test_bound_p7_authoring.BoundP7Authoring.test_07_changed_marker_paths_settlement_or_counts_are_refused) ... ok
+test_08_physical_metadata_digest_and_size_are_checked_before_parse (test_bound_p7_authoring.BoundP7Authoring.test_08_physical_metadata_digest_and_size_are_checked_before_parse) ... ok
+test_09_catalogue_reference_requires_closed_publication_before_selected_access (test_bound_p7_authoring.BoundP7Authoring.test_09_catalogue_reference_requires_closed_publication_before_selected_access) ... ok
+test_10_failed_global_handoff_prevents_every_selected_reader (test_bound_p7_authoring.BoundP7Authoring.test_10_failed_global_handoff_prevents_every_selected_reader) ... ok
+test_11_request_omissions_reordering_and_state_edits_are_refused (test_bound_p7_authoring.BoundP7Authoring.test_11_request_omissions_reordering_and_state_edits_are_refused) ... ok
+test_12_full_resource_projection_keeps_all16740_references_and1674_groups (test_bound_p7_authoring.BoundP7Authoring.test_12_full_resource_projection_keeps_all16740_references_and1674_groups) ... ERROR
+test_13_changed_last_direct_binding_is_refused_before_any_output (test_bound_p7_authoring.BoundP7Authoring.test_13_changed_last_direct_binding_is_refused_before_any_output) ... FAIL
+test_14_partial_cannot_be_promoted_or_omitted_after_full_reader (test_bound_p7_authoring.BoundP7Authoring.test_14_partial_cannot_be_promoted_or_omitted_after_full_reader) ... ok
+test_15_changed_composite_pointer_is_refused (test_bound_p7_authoring.BoundP7Authoring.test_15_changed_composite_pointer_is_refused) ... ok
+test_16_closed_evidence_mutation_is_caught_before_write (test_bound_p7_authoring.BoundP7Authoring.test_16_closed_evidence_mutation_is_caught_before_write) ... ok
+test_17_legacy_scope_keeps_existing_resolution_without_implicit_catalogue (test_bound_p7_authoring.BoundP7Authoring.test_17_legacy_scope_keeps_existing_resolution_without_implicit_catalogue) ... ok
+test_18_open_catalogue_calls_real_handoff_before_consuming_its_catalogue (test_bound_p7_authoring.BoundP7Authoring.test_18_open_catalogue_calls_real_handoff_before_consuming_its_catalogue) ... ok
+
+======================================================================
+ERROR: test_12_full_resource_projection_keeps_all16740_references_and1674_groups (test_bound_p7_authoring.BoundP7Authoring.test_12_full_resource_projection_keeps_all16740_references_and1674_groups)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Projects\nmsdk-axone-control\bound-p7-authoring406-source-02\test_bound_p7_authoring.py", line 157, in test_12_full_resource_projection_keeps_all16740_references_and1674_groups
+    actual, bound, gate = authoring.bind_request(None, self.request, inputs, None, None, None)
+                          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\nmsdk-axone-control\bound-p7-authoring406-source-02\bound_p7_authoring.py", line 150, in bind_request
+    same_bindings(gate, actual)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Projects\nmsdk-axone-control\bound-p7-authoring406-source-02\bound_p7_authoring.py", line 128, in same_bindings
+    retained.shape(binding)
+    ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Projects\nmsdk-axone-control\postcal-binding367-source-01\source\Scripts\StructTrain\AxoneTimeLearner\retained_p7_parent.py", line 32, in shape
+    c.reference_contract(evidence['completed_main_catalog'])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\nmsdk-axone-control\bound-p7-authoring406-source-02\distributed_main_completion.py", line 381, in reference_contract
+    need(specification.get('kind')=='axone_distributed_main_completion_reference'and
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        type(specification.get('schema_version'))is int and specification['schema_version']==1 and
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        specification.get('complete_original_runtime_attestation')is False and
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        specification.get('original_runtime_uncertainty_preserved')is True and
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        type(specification.get('reader_producer_root'))is str and re.fullmatch('[0-9a-f]{40}',specification['reader_producer_root']),'typed_handoff_reference')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\nmsdk-axone-control\bound-p7-authoring406-source-02\distributed_main_completion.py", line 27, in need
+    if not value:raise ValueError('distributed_main_completion_'+reason)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: distributed_main_completion_typed_handoff_reference
+
+======================================================================
+FAIL: test_13_changed_last_direct_binding_is_refused_before_any_output (test_bound_p7_authoring.BoundP7Authoring.test_13_changed_last_direct_binding_is_refused_before_any_output)
+----------------------------------------------------------------------
+ValueError: distributed_main_completion_typed_handoff_reference
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Projects\nmsdk-axone-control\bound-p7-authoring406-source-02\test_bound_p7_authoring.py", line 189, in test_13_changed_last_direct_binding_is_refused_before_any_output
+    with self.assertRaisesRegex(ValueError, 'same_full_direct_or_partial_binding'): authoring.same_bindings(self.gate, actual)
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "same_full_direct_or_partial_binding" does not match "distributed_main_completion_typed_handoff_reference"
+
+----------------------------------------------------------------------
+Ran 18 tests in 9.696s
+
+FAILED (failures=1, errors=1)

@@ -1,0 +1,68 @@
+{
+  "kind": "axone_P8_peer544_source",
+  "schema_version": 1,
+  "root_commit": "b5a3e040a832faa71c37102ae7245e458c796331",
+  "bin_commit": "cd4412d7f9a95626f853af5dbd11f0f0cdb53eb8",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-peer-closed-training-prefix544-v1.json",
+  "files": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "bytes": 3388
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer544/publish-closed-training-prefix544.py",
+      "name": "publish-closed-training-prefix544.py",
+      "sha256": "d146dcef1c2c77bd96e83eeb3bcb1cbd773ef834e9789369b10812ab4a17b14e",
+      "bytes": 9003
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "name": "p8_peer_control_support.py",
+      "sha256": "f8a4d905984599bc4133614a7ca067e82af67104546dd5ec7a47c962630b9060",
+      "bytes": 6624
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "bytes": 1882
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+      "name": "p8_peer_closed_transport.py",
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5",
+      "bytes": 6800
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 49709,
+      "sha256": "8925c81040ff85ea8f9be66bc862f5e76b43f08553be55391ff62f26f554ae53",
+      "finite_named_files": 5,
+      "descendant_trees": 5,
+      "objects": 12,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22769,
+      "sha256": "75b85e5b310888ecc915fe621a41f58cd8dd94d11191654252f7a749b551fb42",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "sha256": "d146dcef1c2c77bd96e83eeb3bcb1cbd773ef834e9789369b10812ab4a17b14e",
+    "bytes": 9003,
+    "path": "C:\\Projects\\nmsdk-axone-control\\publish-closed-training-prefix544.py"
+  }
+}

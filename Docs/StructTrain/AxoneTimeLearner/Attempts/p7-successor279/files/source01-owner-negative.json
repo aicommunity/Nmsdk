@@ -1,0 +1,40 @@
+{
+  "kind": "axone_P7_successor279_bounded_source_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-237e1b17-0db6-4df3-bad0-915738e01491",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410572932127854",
+      "exit_filetime": "134410573121281889",
+      "kernel_time_100ns": "5625000",
+      "user_time_100ns": "4062500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 21.90466939995531
+  },
+  "qualification": {
+    "kind": "axone_P7_successor279_source_qualification",
+    "finished": true,
+    "complete": false,
+    "models_executed": false,
+    "P7_scientific_admitted": false,
+    "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-p7-successor279.py\", line 29, in worker\n    accepted=read(BASE.parent/'result.json');assert accepted['finished']and accepted['complete']and accepted['Python_tests_passed']==286\n                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-p7-successor279.py\", line 79, in main\n    assert natural(job)and proof['finished']and proof['complete'];state['complete']=True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

@@ -1,0 +1,45 @@
+{
+  "kind": "axone_P7_authority_handoff_source_qualification",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "P7_scientific_admitted": false,
+  "full_runtime_accepted": false,
+  "source_projection_is_not_SDK": true,
+  "stages": [
+    {
+      "stage": "tests",
+      "owned_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-29932764-c4c3-4442-9d86-ccaeedb1eb7e",
+        "all_processes_closed": true,
+        "execution": "process_error",
+        "validity": "valid",
+        "returncode": 1,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134410034051804800",
+          "exit_filetime": "134410035201311326",
+          "kernel_time_100ns": "11718750",
+          "user_time_100ns": "460156250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 115.03526350005995
+      },
+      "naturally_closed": false
+    }
+  ],
+  "root_commit": "80fa4e01c225a34afcaf7ba2ff2a0031da3ba92d",
+  "bin_commit": "f3e266df0b781205df3a18e31cb19169c6b06f69",
+  "source_files_verified": 779,
+  "Integration_scope_files": 201,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-authority-handoff251.py\", line 61, in <module>\n    assert natural(job),label+'_job_not_naturally_closed'\n           ~~~~~~~^^^^^\nAssertionError: tests_job_not_naturally_closed\n"
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "axone_P8_alignment833",
+  "node": "AQUA3060",
+  "limits": {
+    "memory_bytes": 1073741824,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 600
+  },
+  "Native_allowed": false,
+  "models_allowed": false,
+  "learning_allowed": false,
+  "Test_allowed": false,
+  "new_claims_allowed": false,
+  "new_tickets_allowed": false,
+  "scope": "post_hoc_original_Train_only",
+  "spans": [
+    25,
+    100,
+    200,
+    480
+  ],
+  "tau_ticks": 400,
+  "rate_ticks": 100,
+  "lead_ticks": 60,
+  "reference": 40,
+  "neighborhood": [
+    -1,
+    0,
+    1
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "Train_reexecuted": false,
+  "actual_Cal_admission": {
+    "bytes": 3497,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal510-span25-r01-seq-01\\Cal-only-admission.json",
+    "sha256": "75ec02669c871a8cbe52ce6b6dc0bb9b3b21144283624c1d7b11da74e316c286"
+  },
+  "actual_post_Cal_export_exists": true,
+  "calibration_requested": true,
+  "capacity_ticket": {
+    "bytes": 766,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\p8-cal510-span25-r01-seq-01.json",
+    "sha256": "857db0fe17c9d54fbc331980d4a66dac2fec9b9c2bc813704856cdfacea36530"
+  },
+  "classification_requested": false,
+  "complete": true,
+  "continuation_claim_record": {
+    "bytes": 4306,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\PrimaryClaims\\P8CalContinuations\\621a326a3a03d365bb46f133bfe3d2a513d12fc8d81b0134066d5b2e252888f8\\unstarted-cal-after505-continuation-01.json",
+    "sha256": "9430b6e374144348b8ae175ef4af183f3dc50dd60439d00862d24217d9536e59"
+  },
+  "execution_node": "AQUA3060",
+  "execution_scope": "P8_retained_Train_Cal_only",
+  "expected_cases": 1,
+  "finished": true,
+  "first_claim_record": {
+    "bytes": 3704,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\PrimaryClaims\\P8CalContinuations\\621a326a3a03d365bb46f133bfe3d2a513d12fc8d81b0134066d5b2e252888f8\\first-native-claim.json",
+    "sha256": "fd7c1896ec5a4cbb21fbf4bc7adba9e2e0173ede05b72cfd76565af2d5c5607b"
+  },
+  "full_P8_accepted": false,
+  "gate": {
+    "assertion_status": "passed",
+    "data_inputs": {
+      "descriptor": {
+        "kernel_closure_attested": false,
+        "kind": "timelearner_collector_required_files",
+        "roles": {
+          "input0": {
+            "bytes": 36034,
+            "maximum_bytes": 67108864,
+            "relative_path": "runtime-case.json",
+            "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-scientific495-span25-r01-seq-01",
+            "sha256": "7f59257d3c537c1b59ef84d9e7c46fb16e2421786fc020ddb8daf628078440a9",
+            "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-scientific495-span25-r01-seq-01\\runtime-case.json",
+            "staged_name": "P8_private_train_cal_case"
+          },
+          "input1": {
+            "bytes": 1074213,
+            "maximum_bytes": 67108864,
+            "relative_path": "receiver-archive.json",
+            "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\common-conditions-full-89d084b1-01\\native-gate\\native\\AxoneReceiverKernel\\independent_c25pf",
+            "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726",
+            "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\common-conditions-full-89d084b1-01\\native-gate\\native\\AxoneReceiverKernel\\independent_c25pf\\receiver-archive.json",
+            "staged_name": "P8_receiver_reference"
+          },
+          "input2": {
+            "bytes": 537247,
+            "maximum_bytes": 67108864,
+            "relative_path": "rest-physics-source.json",
+            "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-retained499-training-01",
+            "sha256": "0d73a03e8d79f2275b9c27a412a1616fd744cee1187326a2607a8a0f483ebe69",
+            "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-retained499-training-01\\rest-physics-source.json",
+            "staged_name": "P8_retained_training_physics"
+          },
+          "input3": {
+            "bytes": 20600,
+            "maximum_bytes": 67108864,
+            "relative_path": "original-training-report.json",
+            "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal510-span25-r01-seq-01",
+            "sha256": "5990482269179a86b570f3111cd5ab60171a9b2fc87db9980e463eb52ff8bf8a",
+            "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal510-span25-r01-seq-01\\original-training-report.json",
+            "staged_name": "P8_retained_training_report"
+          },
+          "input4": {
+            "bytes": 3497,
+            "maximum_bytes": 67108864,
+            "relative_path": "Cal-only-admission.json",
+            "root": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal510-span25-r01-seq-01",
+            "sha256": "75ec02669c871a8cbe52ce6b6dc0bb9b3b21144283624c1d7b11da74e316c286",
+            "source_path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-cal510-span25-r01-seq-01\\Cal-only-admission.json",
+            "staged_name": "P8_Cal_continuation_admission"
+          }
+        },
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "test_success_attested": false
+      },
+      "native_execution_attested": false,
+      "scientific_verdict": null,
+      "source_bytes_unchanged": true,
+      "staged_bytes_unchanged": true
+    },
+    "execution": "completed",
+    "inventory": {
+      "assertion_status": "passed",
+      "expected": 1,
+      "failed_test_ids": [],
+      "observed": 1,
+      "sha256": "4ad489f73f0d8f552dc0bcb060c94305f082cd6f1da6321f19ee8bb379eea20a"
+    },
+    "kind": "timelearner_native_test_gate_result",
+    "reason": "complete_declared_test_inventory",
+    "schema_version": 2,
+    "scientific_verdict": null,
+    "validity": "valid"
+  },
+  "independent_Cal_reading_complete": false,
+  "kind": "axone_server15_native_gate",
+  "native_checks_passed": true,
+  "native_launch_consumed": true,
+  "native_process": {
+    "all_processes_closed": true,
+    "capture_ready_read": {
+      "first_errors": [],
+      "io_refusals": 0,
+      "maximum_retry_seconds": 2.0,
+      "retries_extend_process_wall_budget": false
+    },
+    "child_resumed": true,
+    "cooperative_capture": "completed",
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "execution": "completed",
+    "job_name": "Local\\TimeLearner-625d02b4-5f7f-46d6-8e63-dffd32b32e0b",
+    "job_pids_after_main_signal": [],
+    "kind": "timelearner_windows_process_result",
+    "memory_limit_semantics": "job_committed_virtual_memory",
+    "natural_job_closure_grace_seconds": 0.25,
+    "observed_module_files": 46,
+    "process_times": {
+      "creation_filetime": "134413856905328770",
+      "exit_filetime": "134414023649980743",
+      "kernel_time_100ns": "16406250",
+      "user_time_100ns": "166556562500"
+    },
+    "reason": "exit_zero",
+    "returncode": 0,
+    "runtime_provenance": "loaded_files_captured",
+    "schema_version": 1,
+    "scientific_verdict": null,
+    "thread_limit_enforced": false,
+    "validity": "valid",
+    "wall_budget_scope": "whole_attempt_including_preparation",
+    "wall_seconds": 16679.30594240001
+  },
+  "physical_Cal_sha256": "621a326a3a03d365bb46f133bfe3d2a513d12fc8d81b0134066d5b2e252888f8",
+  "resource_report": {
+    "atomic_byte_ceiling_enforced": false,
+    "calls": 296010,
+    "filesystem_samples": 16382,
+    "first_stop": null,
+    "kind": "axone_main_output_guard_report",
+    "latest": {
+      "files": 355,
+      "free_bytes": 1671524782080,
+      "log_bytes": 688,
+      "total_bytes": 23631349
+    },
+    "limits": {
+      "guard_poll_seconds": 1.0,
+      "maximum_log_bytes": 67108864,
+      "maximum_memory_bytes": 6442450944,
+      "maximum_primary_bytes": 6442450944,
+      "maximum_wall_seconds": 21600,
+      "minimum_free_bytes": 68719476736
+    },
+    "maximum_observed_bytes": 23631349,
+    "overshoot_may_include_writes_between_samples_and_shutdown_metadata": true,
+    "pid": 3808,
+    "process_termination_performed_by_this_guard": false,
+    "schema_version": 1,
+    "stop_requested": false
+  },
+  "schema_version": 1,
+  "scientific_verdict": null,
+  "selected_test_id": "AxoneP8ScientificTrainCal.ContinuesCalibrationFromIndependentlyReadTrainingWithoutTrain",
+  "source_runtime_unchanged": true,
+  "unstarted_Cal505_proof": {
+    "bytes": 2517,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-cal505-boundary506-01\\unstarted-Cal505-proof.json",
+    "sha256": "3a1afae927b3db0ee2a3b12fa8e4d7f6175e3c5fdb9095fc014578b9104bd735"
+  }
+}

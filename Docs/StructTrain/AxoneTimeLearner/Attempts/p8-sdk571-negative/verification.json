@@ -1,0 +1,12 @@
+{
+  "Native_executed": false,
+  "compiler_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\export-minipc-sdk-snapshot571.py\", line 83, in worker\n    row=pack(repo,head,DEST/('sdk-'+str(n)+'.pack'),str(n));row['repository_path']='' if part=='root' else part\n  File \"C:\\Projects\\nmsdk-axone-control\\export-minipc-sdk-snapshot571.py\", line 41, in pack\n    raw=ctx.command('-C',str(repo),'ls-tree','-r','-t','-z','--full-tree',head)\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer571-source-01\\p8_peer_control_support.py\", line 70, in command\n    need(len(done.stdout)+len(done.stderr)<=4*MIB,'bounded_git_output')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer571-source-01\\p8_peer_control_support.py\", line 25, in need\n    if not condition:raise ValueError('P8_peer_control_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P8_peer_control_bounded_git_output\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "models_executed": false,
+  "numerical_equivalence_attested": false,
+  "original_SDK_modified": false,
+  "runtime_admitted": false
+}

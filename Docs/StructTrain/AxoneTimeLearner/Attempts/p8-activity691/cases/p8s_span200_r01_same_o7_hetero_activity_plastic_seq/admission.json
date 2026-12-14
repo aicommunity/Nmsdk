@@ -1,0 +1,88 @@
+{
+  "attempt_id": "p8-activity691-n15-span200-r01-hetero-activity-plastic-01",
+  "automatic_retry_allowed": false,
+  "candidate": {
+    "bytes": 38749,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-local-cohort565-inputs-01\\generated\\Bin\\Configs\\SpikeSamples\\StructTrain\\AxoneTimeLearner\\P8\\longwall-runtime-candidates-v1\\p8s_span200_r01_same_o7_hetero_activity_plastic_seq.json",
+    "sha256": "38bd4c5ce12286c85165168cc704f01c72a61f90c724df81f04879da8dd10118"
+  },
+  "capacity_ticket": {
+    "bytes": 788,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\p8-activity691-n15-span200-r01-hetero-activity-plastic-01.json",
+    "sha256": "6cc25ce76f8362950dd3c4958a88cb82a99411a2c3967877909977bff02e4ea6"
+  },
+  "case_id": "p8s_span200_r01_same_o7_hetero_activity_plastic_seq",
+  "central_capacity_admission": {
+    "kind": "axone_main_disk_admission",
+    "native_worker_lock_still_required": true,
+    "quantities": {
+      "capacity_bytes": 171798691840,
+      "committed_bytes": 0,
+      "reserved_bytes": 171798691840
+    },
+    "schema_version": 1,
+    "ticket": {
+      "attempt_id": "p8-activity691-n15-span200-r01-hetero-activity-plastic-01",
+      "case_id": "p8s_span200_r01_same_o7_hetero_activity_plastic_seq",
+      "created_utc_unix": 1797035693.802379,
+      "disk_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "kind": "axone_main_disk_reservation",
+      "owner_nonce": "3a48ad4f06d849ee9afad3af01c6a1e6",
+      "owner_pid_at_reservation": 9916,
+      "pool_id": "4e019ed5-1239-4bf6-8a10-80a75cd722e2",
+      "purpose": "native",
+      "registry_directory": "C:\\Projects\\nmsdk-axone-control\\p8-activity691-capacity-v1",
+      "reserved_bytes": 8589934592,
+      "root_commit": "686dbaf1267f2844f9eab939038617f0e9f7ae5c",
+      "schema_version": 1,
+      "storage_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "token": "8e04e469-5559-4266-9ebc-92616d856bfa",
+      "volume_serial": "CC129017"
+    },
+    "ticket_record": {
+      "bytes": 788,
+      "sha256": "6cc25ce76f8362950dd3c4958a88cb82a99411a2c3967877909977bff02e4ea6"
+    }
+  },
+  "complete": true,
+  "exact_config_Git_publication_and_live_resources_still_required": true,
+  "execution_node": "AQUA3060",
+  "first_claim": "E:\\Nmsdk-AxoneTimeLearner-Data\\PrimaryClaims\\P8PrivateTrainCal\\58ac1380cdfe820a5918fe1fde22ec110c77eb273d00e3798392cc40d77eb987\\first-native-claim.json",
+  "first_claim_consumed": false,
+  "generated_config_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/actual-TrainCal-inputs-v1/p8s_span200_r01_same_o7_hetero_activity_plastic_seq-691.json",
+  "independent_Test_admitted": false,
+  "initial": "hetero",
+  "method": "activity_plastic",
+  "native_ID": "AxoneP8ScientificTrainCal.ExecutesPublishedTrainingAndJointCalibration",
+  "native_limits": {
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 108000,
+    "memory_bytes": 6442450944
+  },
+  "outer_limits": {
+    "maximum_processes": 32,
+    "maximum_wall_seconds": 118800,
+    "memory_bytes": 8589934592
+  },
+  "physical_execution_sha256": "58ac1380cdfe820a5918fe1fde22ec110c77eb273d00e3798392cc40d77eb987",
+  "producer_bin": "634f752d13df154010cf4b1b066e9a3899a8491d",
+  "producer_root": "987919bb380526387f58ff8bd4096e4c905bc461",
+  "receiver_reference": {
+    "bytes": 1074213,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\common-conditions-full-89d084b1-01\\native-gate\\native\\AxoneReceiverKernel\\independent_c25pf\\receiver-archive.json",
+    "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726"
+  },
+  "runtime_case": {
+    "bytes": 40141,
+    "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer691-aqua3060-01\\p8s_span200_r01_same_o7_hetero_activity_plastic_seq\\runtime-case.json",
+    "sha256": "11244859b57a48ddb8f607ecf5eb516bf726efd7910cbdb7e9b5e82027d2e266"
+  },
+  "scientific_dispatch_admitted": false,
+  "scientific_runtime_fingerprint": "c1a0ad778f91b386f3f33a463221dd321473da9ab97d4fbd2b1fcc85edbf8d6c",
+  "source": {
+    "bytes": 32991,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-local-cohort565-inputs-01\\generated\\Bin\\Configs\\SpikeSamples\\StructTrain\\AxoneTimeLearner\\P8\\private-scientific-source-v1\\p8s_span200_r01_same_o7_hetero_activity_plastic_seq.json",
+    "sha256": "7bc34fd785e38bf52c22cc45e5be08c17413e2312a3172a4a9d5710354c9f8d7"
+  },
+  "span_ms": 200
+}

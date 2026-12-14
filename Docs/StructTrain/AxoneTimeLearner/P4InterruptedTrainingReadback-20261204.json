@@ -1,0 +1,714 @@
+{
+  "kind": "axone_interrupted_p4_training_readback",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "root_commit": "3aa9e3c8ebc56b260fca210c4076527e9ba30e98",
+  "models_executed": false,
+  "new_training": false,
+  "original_native_failure_accepted": false,
+  "missing_final_archive_reconstructed": false,
+  "cold_import_verified": false,
+  "classification_evaluated": false,
+  "scientific_verdict": null,
+  "producer": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\p4-lineage-repair-producers-176-01\\Analyze-Server15InterruptedP4Training.py",
+    "bytes": 12465,
+    "sha256": "3b6c3097eccbe1aedb4620fb06cf791cc8fa14d85d6221012f3e5030c10499cf"
+  },
+  "cases": [
+    {
+      "case_id": "axone_span25_c1000pf_ns_canonical_b128",
+      "attempt_id": "am-3aa9e3c8-000-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-3aa9e3c8-000-01\\pointer.archive.json",
+        "bytes": 1035,
+        "sha256": "7cb4a7e7e94cd8aba9f14c310076fc76b9e732b0d42b62ec56b38d12e888c3d6"
+      },
+      "native_manifest_sha256": "c27b63eb9ded955a5c8665931d33e1e8487d1240094632f095c908b5ce3fea94",
+      "study": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\am-3aa9e3c8-000-01\\native-gate\\native\\AxoneMainTraining\\axone_span25_c1000pf_ns_canonical_b128\\study.json",
+        "bytes": 4436,
+        "sha256": "d44edcf71d44c2bb455e553aaecae832b888c9fd50c5b2f0b488de42890ff5b1"
+      },
+      "training_report_raw_sha256": "4a29b067f316e609f1be357a78dc4cf00c97730c9d2057cbb695531c2a30f496",
+      "saved_windows": 1,
+      "saved_samples": 30001,
+      "training_state": "InvalidObservation",
+      "observed_exact": false,
+      "final_revision": "acf3a5d13b1e13a5d5d5dd9717dcb38e627218433f918febb7fb91c2170abbfa",
+      "final_parameters": [
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        }
+      ],
+      "final_identities": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p4-interrupted-training-176-01\\axone_span25_c1000pf_ns_canonical_b128\\observed-physical-identities.json",
+        "bytes": 665431,
+        "sha256": "7fb012e26dc1ef1571532694801ce95d982236ab1a2fb8230fa0227c65a2b63b"
+      },
+      "missing_final_archive": true,
+      "source_input_fingerprint_sha256": "3740f29914944d41eb06d8c07e6194b020da152e72ebd438f92b5de0747e4665",
+      "primary_claim": {
+        "bytes": 6686,
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-training-primary-claims-v1\\c3ccf7e848a811a25f82baf086f74f7a614b97ea7dacc3c5f9507cb31ed0306b\\claim.json",
+        "sha256": "ae22eeeb45efd0a46009a30333c202f7a79df62a1ba442aac4b379fa5a0e3026"
+      },
+      "original_failure": "invalid_axone_lineage: source_input_fingerprint_sha256",
+      "outer_job": "Local\\AxoneWorker-a959b074-a9da-4c80-b4b8-6a6b7f6c5a63",
+      "native_job": "Local\\TimeLearner-db23539c-d654-4e32-af94-5721f4d216b7"
+    },
+    {
+      "case_id": "axone_span25_c1000pf_ns_canonical_b2048",
+      "attempt_id": "am-3aa9e3c8-002-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-3aa9e3c8-002-01\\pointer.archive.json",
+        "bytes": 1035,
+        "sha256": "d755596a2176c29591d72055270531d2946ba609c7e61383f0f00f3fa8aa163d"
+      },
+      "native_manifest_sha256": "730c5630b0fe524b955f4313b5437aa5331e472f48b75c77479eaf8f00f5499b",
+      "study": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\am-3aa9e3c8-002-01\\native-gate\\native\\AxoneMainTraining\\axone_span25_c1000pf_ns_canonical_b2048\\study.json",
+        "bytes": 4437,
+        "sha256": "e6131dff7d20333f6e0274fd46342c964ac36b8cb25b8a4e7641d3a1d52af93f"
+      },
+      "training_report_raw_sha256": "007c5725201f0391c354c94bf010c9261a1d2141bc5aaa6c3ba5b6759358e296",
+      "saved_windows": 1,
+      "saved_samples": 30001,
+      "training_state": "InvalidObservation",
+      "observed_exact": false,
+      "final_revision": "acf3a5d13b1e13a5d5d5dd9717dcb38e627218433f918febb7fb91c2170abbfa",
+      "final_parameters": [
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        }
+      ],
+      "final_identities": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p4-interrupted-training-176-01\\axone_span25_c1000pf_ns_canonical_b2048\\observed-physical-identities.json",
+        "bytes": 665431,
+        "sha256": "7fb012e26dc1ef1571532694801ce95d982236ab1a2fb8230fa0227c65a2b63b"
+      },
+      "missing_final_archive": true,
+      "source_input_fingerprint_sha256": "4717b187362652a5fac0da3a0f44506f2c8f950f9a2b15f162eb446dc5b650b3",
+      "primary_claim": {
+        "bytes": 6688,
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-training-primary-claims-v1\\fa702c0d1de9500db27a02202739410da374b1c13a6a5c463d9cce8d8b74f488\\claim.json",
+        "sha256": "e0b8942e1c73560a9019abac3d2526f13aff39cfe80cb229d68e6f03d6d4751c"
+      },
+      "original_failure": "invalid_axone_lineage: source_input_fingerprint_sha256",
+      "outer_job": "Local\\AxoneWorker-d89c625b-65e2-46ac-8246-efd6f2de2bf7",
+      "native_job": "Local\\TimeLearner-f50088d5-2133-4058-a77a-e61d50091114"
+    },
+    {
+      "case_id": "axone_span25_c1000pf_ns_canonical_b512",
+      "attempt_id": "am-3aa9e3c8-001-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-3aa9e3c8-001-01\\pointer.archive.json",
+        "bytes": 1035,
+        "sha256": "c7bf98ae560038fa84d56757a001e55ef22e4114b4478f07b665f3a5d8220c90"
+      },
+      "native_manifest_sha256": "bf8ab812abee4b93cf586cfe729dc8e1fe7cf8b3f7f53b312cd77e37abcf3c57",
+      "study": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\am-3aa9e3c8-001-01\\native-gate\\native\\AxoneMainTraining\\axone_span25_c1000pf_ns_canonical_b512\\study.json",
+        "bytes": 4436,
+        "sha256": "3d84d7808cb7435729d998937ae0e2f98f5b53a3b89f5c9154726b23a9392cce"
+      },
+      "training_report_raw_sha256": "c41d8111b8618211c2db89d476eaca2814f58fcfeba3d47602538231dd6ae17a",
+      "saved_windows": 1,
+      "saved_samples": 30001,
+      "training_state": "InvalidObservation",
+      "observed_exact": false,
+      "final_revision": "acf3a5d13b1e13a5d5d5dd9717dcb38e627218433f918febb7fb91c2170abbfa",
+      "final_parameters": [
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        }
+      ],
+      "final_identities": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p4-interrupted-training-176-01\\axone_span25_c1000pf_ns_canonical_b512\\observed-physical-identities.json",
+        "bytes": 665431,
+        "sha256": "7fb012e26dc1ef1571532694801ce95d982236ab1a2fb8230fa0227c65a2b63b"
+      },
+      "missing_final_archive": true,
+      "source_input_fingerprint_sha256": "f731d3ebc713871ad2e593a3f1b5cf42e3d7548f25cdc454856c3bad66bbfe59",
+      "primary_claim": {
+        "bytes": 6686,
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-training-primary-claims-v1\\14dcb037dfdbc4cad16fb66b103762c631bf7b6efd276075d1b9ea19c22d3e8e\\claim.json",
+        "sha256": "c54898ab615183e4df21cffa78ae43bc902f28e86cbffbce3f687231f26a550e"
+      },
+      "original_failure": "invalid_axone_lineage: source_input_fingerprint_sha256",
+      "outer_job": "Local\\AxoneWorker-b2cbde86-b5f2-4711-b500-95ad9fb5dd8d",
+      "native_job": "Local\\TimeLearner-e0b26b60-7fdc-4cf3-a8d6-a1d2dae11e26"
+    },
+    {
+      "case_id": "axone_span25_c1000pf_rs_canonical_b128",
+      "attempt_id": "am-3aa9e3c8-013-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-3aa9e3c8-013-01\\pointer.archive.json",
+        "bytes": 1035,
+        "sha256": "9e6500d0ce5ebf0ae793cd3a3969e44fd292bab27ad8ad9fc17ba195cbc384bb"
+      },
+      "native_manifest_sha256": "a5b40f0ca0dd178c7216005682f236d495094c959711a9fc3932acdd42307736",
+      "study": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\am-3aa9e3c8-013-01\\native-gate\\native\\AxoneMainTraining\\axone_span25_c1000pf_rs_canonical_b128\\study.json",
+        "bytes": 4436,
+        "sha256": "7651f29176a2f472a51af1bb8c7273a2f2d0cb65a214252f0f54a7efb7e5437a"
+      },
+      "training_report_raw_sha256": "99807dcdc01ff5947e9d98fd25d594bc0fae10d8dc83ebce1c831a071e1c51c7",
+      "saved_windows": 1,
+      "saved_samples": 30001,
+      "training_state": "InvalidObservation",
+      "observed_exact": false,
+      "final_revision": "acf3a5d13b1e13a5d5d5dd9717dcb38e627218433f918febb7fb91c2170abbfa",
+      "final_parameters": [
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        }
+      ],
+      "final_identities": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p4-interrupted-training-176-01\\axone_span25_c1000pf_rs_canonical_b128\\observed-physical-identities.json",
+        "bytes": 665431,
+        "sha256": "7fb012e26dc1ef1571532694801ce95d982236ab1a2fb8230fa0227c65a2b63b"
+      },
+      "missing_final_archive": true,
+      "source_input_fingerprint_sha256": "42dbaeec728bff5312b347495e02d3c34b4565e56a7ead73bdd922569f063a88",
+      "primary_claim": {
+        "bytes": 6686,
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-training-primary-claims-v1\\65d3f511db40d871b059ed9278a77fd4f7eef5cf28596c29f84365531d297c6d\\claim.json",
+        "sha256": "9dabc46d593045a52ed4b7ea52ea2a5096d10ce9b29927a8c89737545abe819f"
+      },
+      "original_failure": "invalid_axone_lineage: source_input_fingerprint_sha256",
+      "outer_job": "Local\\AxoneWorker-3f2c5911-5d14-4cb0-8a13-33f7f3cda5d2",
+      "native_job": "Local\\TimeLearner-3a7c5076-1176-4e09-a14e-855656e18183"
+    },
+    {
+      "case_id": "axone_span25_c25pf_ns_canonical_b128",
+      "attempt_id": "am-3aa9e3c8-026-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-3aa9e3c8-026-01\\pointer.archive.json",
+        "bytes": 1036,
+        "sha256": "b72ce8f50b72e9e29412ba2ea3201db0e7ee373479c91e7908cff22fc1d45b7e"
+      },
+      "native_manifest_sha256": "4c0e5b0ffbc0b54cfd4c8d708fb1a740b8239ee87e78641136f8f9b58470f364",
+      "study": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\am-3aa9e3c8-026-01\\native-gate\\native\\AxoneMainTraining\\axone_span25_c25pf_ns_canonical_b128\\study.json",
+        "bytes": 25620,
+        "sha256": "90daaac62f82db6fb48ed55a2e90a6ee1afb8b13bab7a05cb1e4ca52e01d161f"
+      },
+      "training_report_raw_sha256": "db4741df1aed956827e4566504f58b17104a8b51174da4baae9c88c3ff35b0b9",
+      "saved_windows": 14,
+      "saved_samples": 420014,
+      "training_state": "Exact",
+      "observed_exact": true,
+      "final_revision": "78167a248dac26cf25f263f9013d337bf2860d44afaafc5899e2d5a2d1820ef8",
+      "final_parameters": [
+        {
+          "delay_ticks": 540,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 455,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 293,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        }
+      ],
+      "final_identities": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p4-interrupted-training-176-01\\axone_span25_c25pf_ns_canonical_b128\\observed-physical-identities.json",
+        "bytes": 665114,
+        "sha256": "bcfebbc2a6673c979d75988dc4ecbc80669b58c1539137dbdd9cf7adcec0eabf"
+      },
+      "missing_final_archive": true,
+      "source_input_fingerprint_sha256": "73bb54c6e2ccbdf2499fae720d578f8b30668366289edeb03bc335c23ed4a94d",
+      "primary_claim": {
+        "bytes": 6664,
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-training-primary-claims-v1\\f1f2c525503e639e23748bb29ec39fd09be8253983284ae4ccab488040460849\\claim.json",
+        "sha256": "15239b855a9acd1aa89d3dc0ff9db1f2a78fe2abbfc11313727c2a4936fe7129"
+      },
+      "original_failure": "invalid_axone_lineage: source_input_fingerprint_sha256",
+      "outer_job": "Local\\AxoneWorker-29a9942b-0d7f-4478-9072-28e0f129172c",
+      "native_job": "Local\\TimeLearner-a64c395d-5641-4586-a16d-6423d6ee1a96"
+    },
+    {
+      "case_id": "axone_span25_c25pf_ns_canonical_b2048",
+      "attempt_id": "am-3aa9e3c8-028-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-3aa9e3c8-028-01\\pointer.archive.json",
+        "bytes": 1036,
+        "sha256": "0d1c44ff544d62aff00c7407f226aa1b756e406b0b7151c17d138bca4ee6fe2a"
+      },
+      "native_manifest_sha256": "c9a98a8d63847eb7b66bab62448687cf471946ffa9f98cc13d0accf840c129af",
+      "study": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\am-3aa9e3c8-028-01\\native-gate\\native\\AxoneMainTraining\\axone_span25_c25pf_ns_canonical_b2048\\study.json",
+        "bytes": 25621,
+        "sha256": "44449e98fefd80857b99b14dc1503f147217f83d06ccbc4d369575d186b92bfc"
+      },
+      "training_report_raw_sha256": "43f94e40536364c52c3d1156909e377af7f5bd9a03ea36c5ff9502e8c465a0da",
+      "saved_windows": 14,
+      "saved_samples": 420014,
+      "training_state": "Exact",
+      "observed_exact": true,
+      "final_revision": "78167a248dac26cf25f263f9013d337bf2860d44afaafc5899e2d5a2d1820ef8",
+      "final_parameters": [
+        {
+          "delay_ticks": 540,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 455,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 293,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        }
+      ],
+      "final_identities": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p4-interrupted-training-176-01\\axone_span25_c25pf_ns_canonical_b2048\\observed-physical-identities.json",
+        "bytes": 665114,
+        "sha256": "bcfebbc2a6673c979d75988dc4ecbc80669b58c1539137dbdd9cf7adcec0eabf"
+      },
+      "missing_final_archive": true,
+      "source_input_fingerprint_sha256": "ec1e9c34dead2b4b7a559bee2a1e65b5101cfa673b5709960c410f21782ddf39",
+      "primary_claim": {
+        "bytes": 6666,
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-training-primary-claims-v1\\b9667c011f04a0ef29828688882fb0d6798a1b2a9ef88ebc27e50b06401ebb0b\\claim.json",
+        "sha256": "3ab06baed75159b36270461abd52bcedffeb9f90fee21b965116dbf11b98e52b"
+      },
+      "original_failure": "invalid_axone_lineage: source_input_fingerprint_sha256",
+      "outer_job": "Local\\AxoneWorker-0c63e9a3-21cf-4a2f-8862-d8627eee8c46",
+      "native_job": "Local\\TimeLearner-92a0240f-f0bd-461c-8490-a1834ecefc41"
+    },
+    {
+      "case_id": "axone_span25_c25pf_ns_canonical_b512",
+      "attempt_id": "am-3aa9e3c8-027-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-3aa9e3c8-027-01\\pointer.archive.json",
+        "bytes": 1036,
+        "sha256": "865c5ab3f889317276a664745d7f8309c27b3b998be722d197a5475d7d2e0f1a"
+      },
+      "native_manifest_sha256": "77d63758f2ea996b7f64c6310c9b4bb10a89b4da8a9b7570d83ef7ac0743385f",
+      "study": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\am-3aa9e3c8-027-01\\native-gate\\native\\AxoneMainTraining\\axone_span25_c25pf_ns_canonical_b512\\study.json",
+        "bytes": 25620,
+        "sha256": "00a764ed9322d6c61f72b46d4ea0cbe07b41e2e0801f09197ccc3e5b2b07f1cc"
+      },
+      "training_report_raw_sha256": "a59effb4f7df76f7983a57dabe179710581721387787b9fc1e78dc2980921d2d",
+      "saved_windows": 14,
+      "saved_samples": 420014,
+      "training_state": "Exact",
+      "observed_exact": true,
+      "final_revision": "78167a248dac26cf25f263f9013d337bf2860d44afaafc5899e2d5a2d1820ef8",
+      "final_parameters": [
+        {
+          "delay_ticks": 540,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 455,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 293,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        }
+      ],
+      "final_identities": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p4-interrupted-training-176-01\\axone_span25_c25pf_ns_canonical_b512\\observed-physical-identities.json",
+        "bytes": 665114,
+        "sha256": "bcfebbc2a6673c979d75988dc4ecbc80669b58c1539137dbdd9cf7adcec0eabf"
+      },
+      "missing_final_archive": true,
+      "source_input_fingerprint_sha256": "cfc2b8e1f0a487c26b8dd8bac21b6b8009e11101be35f291397fe759afb6e873",
+      "primary_claim": {
+        "bytes": 6664,
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-training-primary-claims-v1\\c9b125288b8e935ac2439920577ccaff19f6bee490590c84d33f9f1901ae0888\\claim.json",
+        "sha256": "b79ad4fdf6813dc2b209723d94f846a64df3c7d294dca8576d8e654878be8ddc"
+      },
+      "original_failure": "invalid_axone_lineage: source_input_fingerprint_sha256",
+      "outer_job": "Local\\AxoneWorker-d7ec1f08-61f3-4149-b71f-ff97c599b466",
+      "native_job": "Local\\TimeLearner-08e1b2ef-6f82-49a0-aeed-239f29091afb"
+    },
+    {
+      "case_id": "axone_span25_c25pf_rs_canonical_b128",
+      "attempt_id": "am-3aa9e3c8-039-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-3aa9e3c8-039-01\\pointer.archive.json",
+        "bytes": 1036,
+        "sha256": "1e6b83196e31a51bad931bee66f1d513cc95e79db3ef214f1941806d112f5524"
+      },
+      "native_manifest_sha256": "c8d0b8b8fdf2b14180a4d35c956be186c2089c62f9f3c414b43564102760bdb1",
+      "study": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\am-3aa9e3c8-039-01\\native-gate\\native\\AxoneMainTraining\\axone_span25_c25pf_rs_canonical_b128\\study.json",
+        "bytes": 25620,
+        "sha256": "f742fa1944e8dcf1705e9852d4a45e6c99a5b7bc5b954571f59a82f51672d0cd"
+      },
+      "training_report_raw_sha256": "0a13f3650c2da5b910e6c1245e21fff999997705592c12c0b4d0dede10e54a92",
+      "saved_windows": 14,
+      "saved_samples": 420014,
+      "training_state": "Exact",
+      "observed_exact": true,
+      "final_revision": "78167a248dac26cf25f263f9013d337bf2860d44afaafc5899e2d5a2d1820ef8",
+      "final_parameters": [
+        {
+          "delay_ticks": 540,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 455,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 293,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        }
+      ],
+      "final_identities": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p4-interrupted-training-176-01\\axone_span25_c25pf_rs_canonical_b128\\observed-physical-identities.json",
+        "bytes": 665114,
+        "sha256": "bcfebbc2a6673c979d75988dc4ecbc80669b58c1539137dbdd9cf7adcec0eabf"
+      },
+      "missing_final_archive": true,
+      "source_input_fingerprint_sha256": "516ff183cf8d96efbe375b3c6aeea385c9b74363d99edd3785bddbdc07bd8c50",
+      "primary_claim": {
+        "bytes": 6664,
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-training-primary-claims-v1\\eac5ed7e47ccd9fbe8d5e13e46a92779294ebfdf8b521fc5bf912c9a3d80a512\\claim.json",
+        "sha256": "4d38d0f64cf6f69b97b6d6a485e933daff66a09440ff41497bd61fe72a31882d"
+      },
+      "original_failure": "invalid_axone_lineage: source_input_fingerprint_sha256",
+      "outer_job": "Local\\AxoneWorker-747d87ac-6ccb-40df-bca7-f9352a5bbb1f",
+      "native_job": "Local\\TimeLearner-8ad5bc6d-3f28-4e25-8fa9-d68ff4708d27"
+    },
+    {
+      "case_id": "axone_span25_c25pf_rs_canonical_b2048",
+      "attempt_id": "am-3aa9e3c8-041-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-3aa9e3c8-041-01\\pointer.archive.json",
+        "bytes": 1036,
+        "sha256": "bf775cb231747bd49eac9ad7711cee4b7a3ec88cbcdfb48770c2c3087d16a4aa"
+      },
+      "native_manifest_sha256": "509bacc86f96b555e1613bb93a07f2e39b8a91f8571df8763d28f4768cbc11fd",
+      "study": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\am-3aa9e3c8-041-01\\native-gate\\native\\AxoneMainTraining\\axone_span25_c25pf_rs_canonical_b2048\\study.json",
+        "bytes": 25621,
+        "sha256": "6ff298dae98b17ba42f31b925a9e1536ed4054d88d54832a3e6c11cfb3fbe66b"
+      },
+      "training_report_raw_sha256": "71e3b5b0fe207cc795d425c9a048a3135647c3816f0df5fc171a9efc99750fde",
+      "saved_windows": 14,
+      "saved_samples": 420014,
+      "training_state": "Exact",
+      "observed_exact": true,
+      "final_revision": "78167a248dac26cf25f263f9013d337bf2860d44afaafc5899e2d5a2d1820ef8",
+      "final_parameters": [
+        {
+          "delay_ticks": 540,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 455,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 293,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        }
+      ],
+      "final_identities": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p4-interrupted-training-176-01\\axone_span25_c25pf_rs_canonical_b2048\\observed-physical-identities.json",
+        "bytes": 665114,
+        "sha256": "bcfebbc2a6673c979d75988dc4ecbc80669b58c1539137dbdd9cf7adcec0eabf"
+      },
+      "missing_final_archive": true,
+      "source_input_fingerprint_sha256": "7d3d7f8acaec173e8545e28a506b70b6cb36c4b490fd7a015d8917b5c52ba303",
+      "primary_claim": {
+        "bytes": 6666,
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-training-primary-claims-v1\\59371d43f6baf23ef7e68b8ecb48bf5889500f6173fc5271a2f8f762776d2676\\claim.json",
+        "sha256": "1fecdb610b36927ae814a27fb55cd4e3ae4edf35579f1b562f9a9d1647985df2"
+      },
+      "original_failure": "invalid_axone_lineage: source_input_fingerprint_sha256",
+      "outer_job": "Local\\AxoneWorker-520472e8-839f-4389-a09d-129a4734f4b9",
+      "native_job": "Local\\TimeLearner-4e0eb478-8b44-4dd7-a03e-c6a3901d3278"
+    },
+    {
+      "case_id": "axone_span25_c25pf_rs_canonical_b512",
+      "attempt_id": "am-3aa9e3c8-040-01",
+      "native_pointer": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\am-3aa9e3c8-040-01\\pointer.archive.json",
+        "bytes": 1036,
+        "sha256": "e8b24473d1b87903082e0981fdf2b51dfbf8d6860e48e107a69a6e8657773073"
+      },
+      "native_manifest_sha256": "d1781bd90574b5f6cce63be8288e941d1c927cd60bb4068e8da50dd16d815db4",
+      "study": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\am-3aa9e3c8-040-01\\native-gate\\native\\AxoneMainTraining\\axone_span25_c25pf_rs_canonical_b512\\study.json",
+        "bytes": 25620,
+        "sha256": "2f9f041d2f764f36bced23f0f919fc584a636f929770ef18370e4a51b8a8d9f2"
+      },
+      "training_report_raw_sha256": "225946a0623ba710e033adfc180d9325ae2abeb116b3955100f9a2dc276929a7",
+      "saved_windows": 14,
+      "saved_samples": 420014,
+      "training_state": "Exact",
+      "observed_exact": true,
+      "final_revision": "78167a248dac26cf25f263f9013d337bf2860d44afaafc5899e2d5a2d1820ef8",
+      "final_parameters": [
+        {
+          "delay_ticks": 540,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 455,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 293,
+          "synapses": 1,
+          "resistance": 86000000.0
+        },
+        {
+          "delay_ticks": 40,
+          "synapses": 1,
+          "resistance": 86000000.0
+        }
+      ],
+      "final_identities": {
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p4-interrupted-training-176-01\\axone_span25_c25pf_rs_canonical_b512\\observed-physical-identities.json",
+        "bytes": 665114,
+        "sha256": "bcfebbc2a6673c979d75988dc4ecbc80669b58c1539137dbdd9cf7adcec0eabf"
+      },
+      "missing_final_archive": true,
+      "source_input_fingerprint_sha256": "fae46738253d0f28907a583ef83b2fe7a3a93ac8e254be2d7d8bb13dea5bad7b",
+      "primary_claim": {
+        "bytes": 6664,
+        "path": "C:\\Projects\\nmsdk-axone-control\\main-training-primary-claims-v1\\86d28302798c3545c62a8c2b647f85e9f54c6611712a37b66a09a889362460a7\\claim.json",
+        "sha256": "e4503e3995f756ada93f45da07eba76f27969093c4692208690ab47c5e3b63ca"
+      },
+      "original_failure": "invalid_axone_lineage: source_input_fingerprint_sha256",
+      "outer_job": "Local\\AxoneWorker-a1d0c82b-6c0e-42f9-b26f-635bf8c30727",
+      "native_job": "Local\\TimeLearner-0efe9501-d702-420f-9754-992ee9cdd7c7"
+    }
+  ],
+  "group_id": "1491f0bb-8dda-455b-8332-049ad3842fb7",
+  "group_result": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-native-3aa9e3c8-c00-01\\result.json",
+    "bytes": 9543,
+    "sha256": "e8b72594ca9895b0c18175a4173a66a212e69e51a1f8b2c8adb47f1cdc51d926"
+  },
+  "group_run": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\main-native-3aa9e3c8-c00-01\\group-run.json",
+    "bytes": 12182,
+    "sha256": "251030463c95c3b3a9b88d40481d52859d591350160c79424f0dc054fc55f679"
+  },
+  "native_intervals_filetime": [
+    [
+      134408366816186793,
+      134408367651589143
+    ],
+    [
+      134408366811855823,
+      134408367643028641
+    ],
+    [
+      134408366817077441,
+      134408367665869810
+    ],
+    [
+      134408366811453606,
+      134408367665800314
+    ],
+    [
+      134408366817031032,
+      134408373553739787
+    ],
+    [
+      134408366816179554,
+      134408373570406010
+    ],
+    [
+      134408366815273980,
+      134408373457173216
+    ],
+    [
+      134408366815959899,
+      134408373325125816
+    ],
+    [
+      134408366816064487,
+      134408373549985773
+    ],
+    [
+      134408366815036051,
+      134408373550437658
+    ]
+  ],
+  "all_ten_native_processes_overlapped": true,
+  "total_saved_windows": 88,
+  "source_closure": {
+    "root": {
+      "head": "3aa9e3c8ebc56b260fca210c4076527e9ba30e98",
+      "status": ""
+    },
+    "Bin": {
+      "recorded_gitlink": "c79aa34dfe5729269e89b6107c486a7c577206bc",
+      "head": "c79aa34dfe5729269e89b6107c486a7c577206bc",
+      "status": ""
+    },
+    "Libraries/Nmsdk-MotionControlLib": {
+      "recorded_gitlink": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "head": "85e4494e8596b0998feebff7da2f8d421a6df66f",
+      "status": ""
+    },
+    "Libraries/Nmsdk-PulseLib": {
+      "recorded_gitlink": "65e4c4ffdf00acade9715c5c6afb4c7d63980ebe",
+      "head": "65e4c4ffdf00acade9715c5c6afb4c7d63980ebe",
+      "status": ""
+    },
+    "Libraries/Rdk-BasicLib": {
+      "recorded_gitlink": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "head": "2927cad5a7456b301217b7abb228f12c9a359ea9",
+      "status": ""
+    },
+    "Libraries/Rdk-CvBasicLib": {
+      "recorded_gitlink": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "head": "c471297811367abd348c6258bdaeaf8e1a40c7bd",
+      "status": ""
+    },
+    "Libraries/Rdk-HardwareLib": {
+      "recorded_gitlink": "de40b008e990105856726e01230dde19f42a90a9",
+      "head": "de40b008e990105856726e01230dde19f42a90a9",
+      "status": ""
+    },
+    "Rdk": {
+      "recorded_gitlink": "ed148a2a1775739151443713cb2f3ec04cfeb41c",
+      "head": "ed148a2a1775739151443713cb2f3ec04cfeb41c",
+      "status": ""
+    }
+  },
+  "reader_dependencies": [
+    {
+      "path": "C:\\Projects\\nmsdk-axone-sdks\\3aa9e3c8\\Scripts\\StructTrain\\AxoneTimeLearner\\main_training_audit.py",
+      "bytes": 33203,
+      "sha256": "5eddd2384dedbf331f1787e2a5b291db92fce8d8c5d416d1f40024bdfb18109a"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-sdks\\3aa9e3c8\\Scripts\\StructTrain\\AxoneTimeLearner\\Analyze-Server15CanonicalStudy.py",
+      "bytes": 27615,
+      "sha256": "6d949508c96569f1c724e9ac5c9e276c6660e61511c7be69d8402a759d2f6150"
+    },
+    {
+      "path": "C:\\Projects\\nmsdk-axone-sdks\\3aa9e3c8\\Scripts\\StructTrain\\AxoneTimeLearner\\Seal-Server15Attempt.py",
+      "bytes": 17582,
+      "sha256": "967d5d604d2ef35cbc3daed115bfb7350dd844b9f8d3fef429c272abad83b39d"
+    }
+  ],
+  "scope": "Saved Train evidence only. Failed Native is not accepted. No final exported model or cold import is attested."
+}

@@ -1,0 +1,67 @@
+{
+    "Cal_executed": false,
+    "Test_executed": false,
+    "artifacts": [
+        {
+            "encoding": "identity",
+            "path": "case.json",
+            "raw_bytes": 55122,
+            "raw_sha256": "fc57bdd371e293cc2569e009a25da8d014941030c714bc1d2e40b7f64c918fa1",
+            "stored_bytes": 55122,
+            "stored_sha256": "fc57bdd371e293cc2569e009a25da8d014941030c714bc1d2e40b7f64c918fa1"
+        },
+        {
+            "encoding": "qt-qcompress-zlib-v1",
+            "path": "before-attachment.json.zlib",
+            "raw_bytes": 1353994,
+            "raw_sha256": "43f9d65bdcfacce27a4f57e37016fdf1e0cc5e112255b3490d79a52b3810b81e",
+            "stored_bytes": 27089,
+            "stored_sha256": "27bb305c6f696955437640713658686cc61ec727ed8defad87a35fc459cce891"
+        },
+        {
+            "encoding": "identity",
+            "path": "dependencies-before-attachment.json",
+            "raw_bytes": 3159,
+            "raw_sha256": "ed8540d143cd2a60668a2da91efa5f742bec8ea6c26a6c0e2cfeaae223e064fb",
+            "stored_bytes": 3159,
+            "stored_sha256": "ed8540d143cd2a60668a2da91efa5f742bec8ea6c26a6c0e2cfeaae223e064fb"
+        },
+        {
+            "encoding": "qt-qcompress-zlib-v1",
+            "path": "detachment.json.zlib",
+            "raw_bytes": 8905,
+            "raw_sha256": "297114bf125310f75ec1966f9da3b34e9a5a2b852a537bdc715c70c84f41f290",
+            "stored_bytes": 1471,
+            "stored_sha256": "981ad12213bc1ae18330bf26fa738885e89ba0305124633f60e71c06310097a1"
+        },
+        {
+            "encoding": "identity",
+            "path": "attachment-report.json",
+            "raw_bytes": 7302,
+            "raw_sha256": "dc021a13b68a194c0c32e4fc9d44bd79ba1885b79b0a8d487e53f372ae71e174",
+            "stored_bytes": 7302,
+            "stored_sha256": "dc021a13b68a194c0c32e4fc9d44bd79ba1885b79b0a8d487e53f372ae71e174"
+        },
+        {
+            "encoding": "qt-qcompress-zlib-v1",
+            "path": "after-attachment.json.zlib",
+            "raw_bytes": 1353994,
+            "raw_sha256": "43f9d65bdcfacce27a4f57e37016fdf1e0cc5e112255b3490d79a52b3810b81e",
+            "stored_bytes": 27089,
+            "stored_sha256": "27bb305c6f696955437640713658686cc61ec727ed8defad87a35fc459cce891"
+        }
+    ],
+    "attached": true,
+    "case_id": "p8s_span25_r02_cyclic_o0_uniform_managed_roundrobin",
+    "clock_unchanged": true,
+    "detached_after_success": true,
+    "diagnostic_collection_complete": true,
+    "full_P8_accepted": false,
+    "full_physical_identity_restored": true,
+    "kind": "axone_p8_managed_attachment_diagnostic",
+    "physical_calculations": 0,
+    "recovery_required": false,
+    "schedule": "safe_step_round_robin",
+    "schema_version": 1,
+    "scientific_training_performed": false
+}

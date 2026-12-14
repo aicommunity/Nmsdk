@@ -1,0 +1,56 @@
+{
+  "kind": "axone_native384_source",
+  "root_commit": "1c567e6f5ca0e740cd3cc1dcb4f56a46e669dcee",
+  "bin_commit": "b69eae399e452fdff5b6491659d9e1bd11754526",
+  "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/arbor-native-384/run-arbor-native384.py",
+  "entry_record": {
+    "bytes": 23338,
+    "sha256": "2ccee56a5fda99e4e27474c335fa2eef55ddc357f6a3e8590a0e712bd7891a77"
+  },
+  "files": [
+    {
+      "name": "run-arbor-native384.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/arbor-native-384/run-arbor-native384.py",
+      "bytes": 23338,
+      "sha256": "2ccee56a5fda99e4e27474c335fa2eef55ddc357f6a3e8590a0e712bd7891a77"
+    },
+    {
+      "name": "native_test_extension.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_test_extension.py",
+      "bytes": 28418,
+      "sha256": "2e12eca8f3fa069604f9056f6b80a8e44995905e760a11ecd4487c3fb2583324"
+    },
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "archive_sealer.py",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "bytes": 28828,
+      "sha256": "dad9a57dfb53b38cbbefb67d94a7af565398c9bfcff7161cc1f340648eb5e0db"
+    }
+  ],
+  "packs": [
+    {
+      "name": "native-control385-root-01.pack",
+      "repository_path": "",
+      "bytes": 353808,
+      "sha256": "53861ae322ec11abaaf5400bcd24ce6452e1fd21c4a9216e95c6276af4065cc0"
+    },
+    {
+      "name": "native-control385-bin-01.pack",
+      "repository_path": "Bin",
+      "bytes": 26375,
+      "sha256": "b199936b80f1fbc9f9af786a98ef3be2ca54256e09c02939e60956dfeae2c013"
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-first-joint-native23-source-v1.json",
+  "policy_record": {
+    "bytes": 7437,
+    "sha256": "ac1105eb91947c19ae96ab8dea58a6e8613fe90a705c3441b0bd6aa9e9a8a482"
+  },
+  "models_executed": false
+}

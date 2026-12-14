@@ -1,0 +1,83 @@
+{
+  "auxiliary": {
+    "entire_job_closure_still_required": true,
+    "kind": "axone_compiler_auxiliary_lifecycle",
+    "observation": {
+      "all_nonconsole_auxiliaries_closed_naturally": true,
+      "console_hosts_deferred_to_enclosing_owned_worker": [
+        {
+          "creation_filetime": "134414119132458539",
+          "executable": "C:\\Windows\\System32\\conhost.exe",
+          "pid": 11688
+        }
+      ],
+      "entire_job_closure_still_required": true,
+      "identity_query_errors": [],
+      "observed_nonconsole_auxiliary_identities": [
+        {
+          "creation_filetime": "134414119473036759",
+          "executable": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+          "pid": 14728
+        }
+      ],
+      "processes_terminated_by_this_helper": false
+    },
+    "operation_completed": true,
+    "processes_terminated_by_this_scope": false
+  },
+  "compiled_object": {
+    "compile_result": {
+      "response": {
+        "bytes": 3421,
+        "sha256": "464c337f58dce8f04fd4f0ab345a3ec5dccbc820f374c06c1470a85e63f6032c"
+      },
+      "returncode": 0
+    },
+    "compiler": {
+      "bytes": 851936,
+      "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad"
+    },
+    "object": {
+      "bytes": 6671300,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-peer-numerical534-build-01\\peer-numerical.obj",
+      "sha256": "92e17c63a1b6472d6ac2f2a272da4080acd6b90a1f67f97e9a90671d6162a333"
+    },
+    "source": {
+      "bytes": 10328,
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-peer-numerical534-build-01\\source\\Tests\\Integration\\Libraries\\Test_PulseLib_AxoneP8PeerNumericalControl.cpp",
+      "sha256": "3403a229ea330dc056c373d6f4e50cb80500fc48d75d58b861fda193ba6b7c86"
+    }
+  },
+  "compiled_units": 1,
+  "compiler_executed": true,
+  "complete": true,
+  "consumed_headers": 1414,
+  "executable": {
+    "bytes": 34611712,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-peer-numerical534-build-01\\runtime\\Test_PulseLib_StorageComponents.exe",
+    "sha256": "d0acc0df42ac74c76b94ba803c8d13448dfc56e822120e5f88a26ab6b735bef1"
+  },
+  "finished": true,
+  "full_P8_accepted": false,
+  "initial_resource_admission": {
+    "available_physical_bytes": 25352646656,
+    "disk_free_bytes": 1671482667008,
+    "required_disk_with_reserve_bytes": 35433480192,
+    "required_memory_with_reserve_bytes": 8589934592
+  },
+  "linked_required_tests": 1,
+  "models_executed": false,
+  "new_executable_linked": true,
+  "new_source_root": "1dd827d41ef418036794b2ff43093294a7193195",
+  "numerical_equivalence_attested": false,
+  "old_objects_recompiled": false,
+  "original_models_not_executed": true,
+  "original_scientific_runtime_unchanged": true,
+  "producer_bin": "1228e2865417ded517227042129527a95609aad8",
+  "producer_root": "1dd827d41ef418036794b2ff43093294a7193195",
+  "retained507_objects": 96,
+  "retained_source_root": "7b1fb7cf99e6b243780e16aa1d9d0dc284d788f3",
+  "source_files": 648,
+  "successful_new_OBJ_saved": true,
+  "test_bodies_executed": false
+}

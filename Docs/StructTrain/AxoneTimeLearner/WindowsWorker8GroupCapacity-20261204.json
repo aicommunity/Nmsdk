@@ -1,0 +1,90 @@
+{
+  "kind": "axone_node_group_capacity_observation",
+  "schema_version": 1,
+  "execution_node": "MINIPC",
+  "producer_root_commit": "364a22d531e9e17fb5ab6723b47c082cba0f2056",
+  "producer_records": [
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-AxoneNodeGroupControl.py",
+      "canonical_lf_bytes": 12372,
+      "canonical_lf_sha256": "ec1b413ee5776bbd7f175a39f2c1843fa3f1dbf462eec27328c575669eaddfd9"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-AxoneNodeGroupSlot.py",
+      "canonical_lf_bytes": 11025,
+      "canonical_lf_sha256": "7176327457f01f970dbb1178f1ff232800053530429cceabec915bdb7ce87773"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/node_group_control.py",
+      "canonical_lf_bytes": 7452,
+      "canonical_lf_sha256": "25986746c2c9e32a62154d0b225fa31981ad897984fe0f6c8de9cf591bfea156"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/node_archive_drive.py",
+      "canonical_lf_bytes": 2208,
+      "canonical_lf_sha256": "e0c78a290eb0c7382aa5309abf285239e8222e063c24f2d5d7dad23aaf6c7e7e"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/windows_group_coordinator.py",
+      "canonical_lf_bytes": 7633,
+      "canonical_lf_sha256": "24af446ba1a5f773fc081ac53a9a645fca6100c6b445294f07f02ef95d2ae4f9"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/windows_group_reservation.py",
+      "canonical_lf_bytes": 17390,
+      "canonical_lf_sha256": "0addf8bcd096c3087e290f215a1ae1134532a82855ef78bf7007f2f7d523b546"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/windows_owned_worker.py",
+      "canonical_lf_bytes": 11179,
+      "canonical_lf_sha256": "c53b5f9587ed60c173806d46c8c2a459cfcb2472c1bbfd19a255362df5288e4b"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-AxoneMetadataWorker.py",
+      "canonical_lf_bytes": 10581,
+      "canonical_lf_sha256": "3294aed33747ad03d9f450fc960d8c0e147c6f38f7c327ff204a20f136b22120"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Launch-AxoneNodeGroupControl.ps1",
+      "canonical_lf_bytes": 1696,
+      "canonical_lf_sha256": "9cb1ccae5a10f50f31a64bc2f0facedf11241e9ad04f4c1ae4919d2df7508ea3"
+    }
+  ],
+  "execution_limits": {
+    "native_memory_bytes": 1073741824,
+    "worker_memory_bytes": 1342177280,
+    "coordinator_memory_bytes": 536870912,
+    "aggregate_memory_bytes": 13958643712,
+    "minimum_free_memory_bytes": 2147483648,
+    "native_wall_seconds": 1800,
+    "worker_wall_seconds": 2100,
+    "barrier_wall_seconds": 300,
+    "maximum_processes": 8,
+    "maximum_workers": 10,
+    "maximum_primary_bytes": 67108864,
+    "maximum_log_bytes": 2097152,
+    "reserved_primary_bytes": 268435456,
+    "group_metadata_bytes": 134217728,
+    "minimum_local_free_bytes": 34359738368,
+    "minimum_archive_free_bytes": 68719476736
+  },
+  "samples": [
+    {
+      "available_physical_bytes": 23236046848,
+      "total_physical_bytes": 33718480896,
+      "monotonic_seconds": 1997897.7635061,
+      "utc": "2026-12-04T17:49:05.830438+00:00"
+    },
+    {
+      "available_physical_bytes": 23234609152,
+      "total_physical_bytes": 33718480896,
+      "monotonic_seconds": 1997898.7645097,
+      "utc": "2026-12-04T17:49:06.831429+00:00"
+    }
+  ],
+  "capacity_available": true,
+  "local_free_bytes": 160101232640,
+  "archive_free_bytes": 1756555665408,
+  "created_utc": "2026-12-04T17:49:06.910727+00:00",
+  "models_executed": false
+}

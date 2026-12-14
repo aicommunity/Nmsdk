@@ -1,0 +1,43 @@
+{
+  "kind": "axone_peer_reader_CLI_recovery_source_qualification",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "numeric_reader_executed": false,
+  "test_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-0739b4cf-a43b-4a78-94e6-a2974fccd12a",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134409998332959990",
+      "exit_filetime": "134409998376407223",
+      "kernel_time_100ns": "1093750",
+      "user_time_100ns": "2187500"
+    },
+    "job_pids_after_main_signal": [
+      1384
+    ],
+    "descendants_at_main_exit": [
+      1384
+    ],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 4.486275899922475
+  },
+  "tests_passed": 8,
+  "producer_source_commit": "236b4edffdd289560c42cc42a478cedc8e40c439",
+  "compiled_source_unchanged": true,
+  "original_science_source_unchanged": true,
+  "source_projection_unchanged": true,
+  "original_ten_Native_passes_and_CLI_failures_checked": true,
+  "frozen_reader_numerics_unchanged": true
+}

@@ -1,0 +1,287 @@
+{
+  "kind": "axone_first_node_conduction_acceptance",
+  "schema_version": 1,
+  "complete": true,
+  "accepted_conditions": 20,
+  "total_conditions": 468,
+  "remaining_conditions": 448,
+  "native_producer_root": "08c632e035c2945b5aa6b1d5659cd2919dae86c1",
+  "analysis_producer_root": "a3d4a8366c637e1d8c81df0806b03cc804af6aa4",
+  "independent_full_csv_audit": true,
+  "models_executed_by_readers": false,
+  "input_events": 152,
+  "output_events": 808,
+  "complete_one_to_one_cases": 0,
+  "parents": [
+    {
+      "group_id": "p1-node-b000",
+      "analysis_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b000-analysis-03\\pointer.archive.json",
+      "analysis_pointer_sha256": "71f394d7bbb0f8e3a326f43202ea3a63d2c569a513814959d5242b23a03334c8",
+      "owned_reader_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-f38c4f5b-dc01-4946-a67f-75454ad03b48",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134408910415099308",
+          "exit_filetime": "134408910663151098",
+          "kernel_time_100ns": "46562500",
+          "user_time_100ns": "36406250"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 24.987125800107606
+      },
+      "historical_dependency_differences": [
+        "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+        "Scripts/StructTrain/AxoneTimeLearner/main_evaluation_lineage.py"
+      ]
+    },
+    {
+      "group_id": "p1-node-b001",
+      "analysis_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1-node-b001-analysis-03\\pointer.archive.json",
+      "analysis_pointer_sha256": "699f2250d838eaf7df6eff6b43f2058d4e4f8a630be85b1ffc41f808d2b34119",
+      "owned_reader_job": {
+        "kind": "axone_windows_owned_worker_result",
+        "schema_version": 1,
+        "ownership_scope": "bound_windows_worker_job",
+        "job_name": "Local\\AxoneWorker-4c264217-1b15-4d88-a5cc-cf4484c947ad",
+        "all_processes_closed": true,
+        "execution": "completed",
+        "validity": "valid",
+        "returncode": 0,
+        "child_resumed": true,
+        "scientific_verdict": null,
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "process_times": {
+          "creation_filetime": "134408910667009916",
+          "exit_filetime": "134408910837716463",
+          "kernel_time_100ns": "46250000",
+          "user_time_100ns": "33437500"
+        },
+        "job_pids_after_main_signal": [],
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "reason": "main_exited",
+        "wall_seconds": 17.211260700016282
+      },
+      "historical_dependency_differences": [
+        "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py",
+        "Scripts/StructTrain/AxoneTimeLearner/main_evaluation_lineage.py"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "coarse_dense_cad_f2000_n3_m16_isi2ms_d2ms_r0",
+      "carrier": "NAxoneChainAndDelay",
+      "input_count": 16,
+      "output_count": 40,
+      "complete_one_to_one": false,
+      "execution_node": "MINIPC",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-000-01\\pointer.archive.json",
+      "native_manifest_sha256": "413d8999ee2e83957f0fd4434d1bfacef00d907a4855943cef84d7405f38e2f4"
+    },
+    {
+      "id": "coarse_dense_cad_f2000_n3_m16_isi2ms_d2ms_r1",
+      "carrier": "NAxoneChainAndDelay",
+      "input_count": 16,
+      "output_count": 40,
+      "complete_one_to_one": false,
+      "execution_node": "MINIPC",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-001-01\\pointer.archive.json",
+      "native_manifest_sha256": "2636a296a6500f4584dbcce594869559ef5f5985ecdb0200dd560c07e259c088"
+    },
+    {
+      "id": "coarse_dense_cad_f2000_n3_m16_isi2ms_d2ms_r2",
+      "carrier": "NAxoneChainAndDelay",
+      "input_count": 16,
+      "output_count": 40,
+      "complete_one_to_one": false,
+      "execution_node": "MINIPC",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-002-01\\pointer.archive.json",
+      "native_manifest_sha256": "5b28fc389f3513eea741d63911406e67c7220c8cba9d58a099d68b7ced525ceb"
+    },
+    {
+      "id": "coarse_dense_cad_f2000_n3_m2_isi2ms_d2ms_r0",
+      "carrier": "NAxoneChainAndDelay",
+      "input_count": 2,
+      "output_count": 40,
+      "complete_one_to_one": false,
+      "execution_node": "MINIPC",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-003-01\\pointer.archive.json",
+      "native_manifest_sha256": "bbadda2b614358c66ae1d99dc2e2e18813a7408ed4c366584ebf4b5649d7c282"
+    },
+    {
+      "id": "coarse_dense_cad_f2000_n3_m2_isi2ms_d2ms_r1",
+      "carrier": "NAxoneChainAndDelay",
+      "input_count": 2,
+      "output_count": 40,
+      "complete_one_to_one": false,
+      "execution_node": "MINIPC",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-004-01\\pointer.archive.json",
+      "native_manifest_sha256": "bdb9632d5b15b1bbdb51687a459a7c63927a8d2b5c1f63dea00c78a491ee8313"
+    },
+    {
+      "id": "coarse_dense_cad_f2000_n3_m2_isi2ms_d2ms_r2",
+      "carrier": "NAxoneChainAndDelay",
+      "input_count": 2,
+      "output_count": 40,
+      "complete_one_to_one": false,
+      "execution_node": "MINIPC",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-005-01\\pointer.archive.json",
+      "native_manifest_sha256": "4763650d7e0965a3dd9647e4c5d9dc0b4ea78348cefb40ecdccdb07ed000c9e8"
+    },
+    {
+      "id": "coarse_dense_cad_f2000_n3_m4_isi2ms_d2ms_r0",
+      "carrier": "NAxoneChainAndDelay",
+      "input_count": 4,
+      "output_count": 40,
+      "complete_one_to_one": false,
+      "execution_node": "MINIPC",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-006-01\\pointer.archive.json",
+      "native_manifest_sha256": "588a5477771f7e026204fe9467684e28899e71bf0e3bb6c1e2109b48c75475dd"
+    },
+    {
+      "id": "coarse_dense_cad_f2000_n3_m4_isi2ms_d2ms_r1",
+      "carrier": "NAxoneChainAndDelay",
+      "input_count": 4,
+      "output_count": 40,
+      "complete_one_to_one": false,
+      "execution_node": "MINIPC",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-007-01\\pointer.archive.json",
+      "native_manifest_sha256": "500a7a343ec179187c20e38b41ff6683885ae76b373f4cd81a302c33ace196c3"
+    },
+    {
+      "id": "coarse_dense_cad_f2000_n3_m4_isi2ms_d2ms_r2",
+      "carrier": "NAxoneChainAndDelay",
+      "input_count": 4,
+      "output_count": 40,
+      "complete_one_to_one": false,
+      "execution_node": "MINIPC",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-008-01\\pointer.archive.json",
+      "native_manifest_sha256": "8421d7dae4e06aff6d766868a47f9a7f032025d9301bee6f87ebe62f734ef794"
+    },
+    {
+      "id": "coarse_dense_cad_f2000_n3_m8_isi2ms_d2ms_r0",
+      "carrier": "NAxoneChainAndDelay",
+      "input_count": 8,
+      "output_count": 40,
+      "complete_one_to_one": false,
+      "execution_node": "MINIPC",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-009-01\\pointer.archive.json",
+      "native_manifest_sha256": "844f7a60ecd6a6d7d1b9b595eb019c0e342eafd30795e4025f3526308f502fb5"
+    },
+    {
+      "id": "coarse_dense_cad_f2000_n3_m8_isi2ms_d2ms_r1",
+      "carrier": "NAxoneChainAndDelay",
+      "input_count": 8,
+      "output_count": 40,
+      "complete_one_to_one": false,
+      "execution_node": "RYZEN7-5825U",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-010-01\\pointer.archive.json",
+      "native_manifest_sha256": "bdc4111536a7549bcdb7d17bd777011877f9596395bd4c696dde540fe30c2068"
+    },
+    {
+      "id": "coarse_dense_cad_f2000_n3_m8_isi2ms_d2ms_r2",
+      "carrier": "NAxoneChainAndDelay",
+      "input_count": 8,
+      "output_count": 40,
+      "complete_one_to_one": false,
+      "execution_node": "RYZEN7-5825U",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-011-01\\pointer.archive.json",
+      "native_manifest_sha256": "6349b56aef3e20e234fe6865f402f4ab34058372dfafd046de61c194d2a9bd4d"
+    },
+    {
+      "id": "coarse_dense_chain_f2000_n3_m16_isi2ms_d0ms_r0",
+      "carrier": "NAxoneChain",
+      "input_count": 16,
+      "output_count": 41,
+      "complete_one_to_one": false,
+      "execution_node": "RYZEN7-5825U",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-012-01\\pointer.archive.json",
+      "native_manifest_sha256": "e20fc63b87c06135ef8398e2a8bf62c46b7db49b43532c80b5810b697fd01dea"
+    },
+    {
+      "id": "coarse_dense_chain_f2000_n3_m16_isi2ms_d0ms_r1",
+      "carrier": "NAxoneChain",
+      "input_count": 16,
+      "output_count": 41,
+      "complete_one_to_one": false,
+      "execution_node": "RYZEN7-5825U",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-013-01\\pointer.archive.json",
+      "native_manifest_sha256": "f769f452a8a4b2b3d584bda222a474b829ff2d13441d86d05bc0d8568a8a545f"
+    },
+    {
+      "id": "coarse_dense_chain_f2000_n3_m16_isi2ms_d0ms_r2",
+      "carrier": "NAxoneChain",
+      "input_count": 16,
+      "output_count": 41,
+      "complete_one_to_one": false,
+      "execution_node": "RYZEN7-5825U",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-014-01\\pointer.archive.json",
+      "native_manifest_sha256": "5d6f4702ed80c5192a691383583243925ed9e6929e6f805a0be5f93dc68667ea"
+    },
+    {
+      "id": "coarse_dense_chain_f2000_n3_m2_isi2ms_d0ms_r0",
+      "carrier": "NAxoneChain",
+      "input_count": 2,
+      "output_count": 41,
+      "complete_one_to_one": false,
+      "execution_node": "RYZEN7-5825U",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-015-01\\pointer.archive.json",
+      "native_manifest_sha256": "73895ae11600cf5876e2a52a2ae647a13eff56ad5217c81f368236ba5e1220b7"
+    },
+    {
+      "id": "coarse_dense_chain_f2000_n3_m2_isi2ms_d0ms_r1",
+      "carrier": "NAxoneChain",
+      "input_count": 2,
+      "output_count": 41,
+      "complete_one_to_one": false,
+      "execution_node": "RYZEN7-5825U",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-016-01\\pointer.archive.json",
+      "native_manifest_sha256": "cd9e5f28aedab44299f64bfbb94537984cb3728e59edb9af2a431ec16a9b21fa"
+    },
+    {
+      "id": "coarse_dense_chain_f2000_n3_m2_isi2ms_d0ms_r2",
+      "carrier": "NAxoneChain",
+      "input_count": 2,
+      "output_count": 41,
+      "complete_one_to_one": false,
+      "execution_node": "RYZEN7-5825U",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-017-01\\pointer.archive.json",
+      "native_manifest_sha256": "8ed61e3cb7c46f384be4d0c444aff8388c580ec16dbebf0c67468062dadf054e"
+    },
+    {
+      "id": "coarse_dense_chain_f2000_n3_m4_isi2ms_d0ms_r0",
+      "carrier": "NAxoneChain",
+      "input_count": 4,
+      "output_count": 41,
+      "complete_one_to_one": false,
+      "execution_node": "RYZEN7-5825U",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-018-01\\pointer.archive.json",
+      "native_manifest_sha256": "819f6ec76ccea5d1aacfae14a136e4dc6d1c35146abaef3fbeeb1bb1fa794e50"
+    },
+    {
+      "id": "coarse_dense_chain_f2000_n3_m4_isi2ms_d0ms_r1",
+      "carrier": "NAxoneChain",
+      "input_count": 4,
+      "output_count": 41,
+      "complete_one_to_one": false,
+      "execution_node": "RYZEN7-5825U",
+      "native_pointer": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p1n-2afbe214-019-01\\pointer.archive.json",
+      "native_manifest_sha256": "e43a27b3a956af7ffd258e83dbc90a052dba405b1764ce54b92c7cb568e3a697"
+    }
+  ]
+}

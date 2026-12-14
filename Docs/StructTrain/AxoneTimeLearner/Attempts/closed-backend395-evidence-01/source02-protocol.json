@@ -1,0 +1,68 @@
+{
+  "kind": "axone_backend_runtime_metadata_projection_protocol",
+  "schema_version": 2,
+  "native_execution_allowed": false,
+  "compiler_execution_allowed": false,
+  "old_native_retry_allowed": false,
+  "potential_units": "arbitrary_model_units",
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 1800
+  },
+  "backend_sha256": "27bc6dfa1772a1b5fc9a162b873719d687644f183e258ce6b6c3f0fabecc3137",
+  "qualified_helper": {
+    "bytes": 28418,
+    "sha256": "2e12eca8f3fa069604f9056f6b80a8e44995905e760a11ecd4487c3fb2583324"
+  },
+  "failed_owner": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\arbor-native384-owner-01\\result.json",
+    "bytes": 2686,
+    "sha256": "bbdc525ace7380522d74ef3a40e726d06ec324f4b82f723fe33b08ac84ccf38c"
+  },
+  "failed_terminal": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\joint-cal-own-feedback23-9475c9f5-n15-01\\result.json",
+    "bytes": 5770,
+    "sha256": "4f5f44ad5ad4d27af8b59068fbd858e3ad51041f97f09ba7699f1bf78be3100d"
+  },
+  "failed_claim": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\arbor-native384-first-native-claims-v1\\joint-cal-own-feedback23-9475c9f5-n15-01\\claim.json",
+    "bytes": 6548,
+    "sha256": "dba808f9f8f6a1117d827fac30f6fefdc9897f254980bb4710cfc9a61906cfd7"
+  },
+  "failed_seal_proof": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\arbor-native384-seal-job-01\\verification.json",
+    "bytes": 479,
+    "sha256": "74c46d2edc8185a45c0af96cb32c48e3ab01f6125e5d97c82e11dad9b404ad7a"
+  },
+  "failed_archive_pointer": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\joint-cal-own-feedback23-9475c9f5-n15-01\\pointer.archive.json",
+    "bytes": 1056,
+    "sha256": "b7bd602a983eb328fc27939fd34d1897dba48773dc341a777984aeccc5dba83d"
+  },
+  "original_artifact_owner": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\arbor-artifacts389-owner-01\\result.json",
+    "bytes": 1290,
+    "sha256": "f62cf13c715a1afa8ad2f6906169516b418d2a058fcce03fab1f79f35c39c2c1"
+  },
+  "original_artifact_proof": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\arbor-artifacts389-01\\verification.json",
+    "bytes": 11716,
+    "sha256": "2b25f94f0ccb16c0a9ad5c2a1fc3a4c0dae76f1c3cc53bfca9f5acefce569f89"
+  },
+  "original_runtime": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\arbor-artifacts389-01\\runtime.json",
+    "bytes": 14127,
+    "sha256": "5f33a87cbb0074f4174a8115d9112a16dbdd7b274dfb3a3fa8ded83c0ded362b"
+  },
+  "prior_metadata_failure_owner": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\arbor-backend395-owner-01\\result.json",
+    "bytes": 1310,
+    "sha256": "6bd6358e392a655b517b8ffc693fe469c30b1164ed96e632315b9d3c5e72e60e"
+  },
+  "prior_metadata_failure_proof": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\arbor-backend395-01\\verification.json",
+    "bytes": 948,
+    "sha256": "eefcdba1602cc3ee7424b3d111f342142cae61828906ba43249acd3805086442"
+  }
+}

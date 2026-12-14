@@ -1,0 +1,59 @@
+{
+    "kind":  "axone_store5_witness418_live_launch_receipts",
+    "schema_version":  1,
+    "utc":  "2026-12-09T03:09:57.8442576Z",
+    "files":  [
+                  {
+                      "name":  "main-source.json",
+                      "source":  "C:\\Projects\\nmsdk-axone-control\\store5-witness418-source-01\\source.json",
+                      "bytes":  2961,
+                      "sha256":  "1cd7e622dfe1f7bda16728bb25941382b405815704d5c95894d0394a6e050ee4"
+                  },
+                  {
+                      "name":  "actual-job-request.json",
+                      "source":  "C:\\Projects\\nmsdk-axone-control\\store5-witness418-job-01\\request.json",
+                      "bytes":  708,
+                      "sha256":  "88183ac756b7765b8c72f25c318f4f63b0a3bd8a59d55b32a14d6717959af7d4"
+                  },
+                  {
+                      "name":  "actual-job-owned-process.json",
+                      "source":  "C:\\Projects\\nmsdk-axone-control\\store5-witness418-job-01\\owned-process.json",
+                      "bytes":  271,
+                      "sha256":  "345327451a9fa3d23f9bf6eaef172e578e7c4be43b336e7e04232fe3b570ce44"
+                  },
+                  {
+                      "name":  "actual-job-limits-before-exec.json",
+                      "source":  "C:\\Projects\\nmsdk-axone-control\\store5-witness418-job-01\\limits-before-exec.json",
+                      "bytes":  105,
+                      "sha256":  "1a1d2d5c098d125bd9859e706e60de169c9d19c13600eef4ec3322701ede6e5a"
+                  },
+                  {
+                      "name":  "actual-task-wrapper.ps1",
+                      "source":  "C:\\Projects\\nmsdk-axone-control\\AX418-Observe-Store5-Kernel-Witness-n15-01.ps1",
+                      "bytes":  671,
+                      "sha256":  "9e07bf3344b6a2415b39a3d0f63e3a2d8aa6657c5c65994a35d099938d361ceb"
+                  }
+              ],
+    "raw_bytes":  4716,
+    "original_kernel_identities":  [
+                                       {
+                                           "pid":  9984,
+                                           "creation_filetime":  "134412592516278467",
+                                           "private":  18919424,
+                                           "cpu":  2.15625,
+                                           "live":  true
+                                       },
+                                       {
+                                           "pid":  17196,
+                                           "creation_filetime":  "134412592534797738",
+                                           "private":  22007808,
+                                           "cpu":  0.875,
+                                           "live":  true
+                                       }
+                                   ],
+    "actual_job_closed":  false,
+    "native_execution_attested":  false,
+    "claim_exists":  false,
+    "models_executed_by_collector":  false,
+    "old_tasks_repeated":  false
+}

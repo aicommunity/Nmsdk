@@ -1,0 +1,59 @@
+{
+  "root_commit": "24fc3a1dd020555039f836d5cb0dfe5037b76956",
+  "bin_commit": "b046ce5035722b3b4f7b950d6512e2495efe87c4",
+  "entry_record": {
+    "bytes": 9746,
+    "sha256": "c1e005b66628cb246e91467f9ee2521325902f31a5082bd2e3ef99f32f966595"
+  },
+  "files": [
+    {
+      "bytes": 3866,
+      "sha256": "94a8b7868d250a8825d38e3ec910427296369926073462caf4ea2790c12b5a8d",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/closed_queue_recovery.py"
+    },
+    {
+      "bytes": 4814,
+      "sha256": "4a0509a9cf4387cbd4b09545505080f3f64e1459fbdc2b54ee2a02d3849c9d04",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/closed_queue_launch299.py"
+    },
+    {
+      "bytes": 4959,
+      "sha256": "63a3ab97ed88ba0736ce69db6da2a6922d2d2cd66383b5f42fb1043e14906f53",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/test_closed_queue_recovery.py"
+    },
+    {
+      "bytes": 15079,
+      "sha256": "b84785c1eb1dc95c0852a84116f83c462fc5ca8558d021cfd222227d33e58301",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15PeerMainClosedQueue.py"
+    },
+    {
+      "bytes": 9746,
+      "sha256": "c1e005b66628cb246e91467f9ee2521325902f31a5082bd2e3ef99f32f966595",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/closed-queue-299/qualify-closed-queue299.py"
+    },
+    {
+      "bytes": 1742,
+      "sha256": "c68e47675818307665befb0bb9adba837797ce19585c9f9b1939319a5f4f8299",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/closed-queue-299/register-closed-queue299.ps1"
+    }
+  ],
+  "packs": [
+    {
+      "name": "closed-queue299-root.pack",
+      "bytes": 230722,
+      "sha256": "e84613f8bdf4dcebc25c7a18734d5a5952a88772117b13679f471835a03fc3ef",
+      "repository_path": "."
+    },
+    {
+      "name": "closed-queue299-bin.pack",
+      "bytes": 14680,
+      "sha256": "341f14cfe06f85e17388df049df343b69355ce739bfda942fe6cfb00d8d65988",
+      "repository_path": "Bin"
+    }
+  ],
+  "protocol_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-closed-queue-recovery299-v1.json",
+  "protocol_record": {
+    "bytes": 1006,
+    "sha256": "ec2777e80959822f00926c9f2fcaaa726e315ea5521b72e1a1adf3ae0fc13cc3"
+  }
+}

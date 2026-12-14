@@ -1,0 +1,62 @@
+{
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 58679,
+      "sha256": "7192e1eb336f8d74ae2d65e1b82410728936441e1b6a32cd2dbb47f6e429ffe3",
+      "finite_named_files": 4,
+      "descendant_trees": 5,
+      "objects": 11,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 38736,
+      "sha256": "fec9e41eec80f3e74ed0cd3eb8b2f7f03164dfd6193ddb4acdcd147975372410",
+      "finite_named_files": 13,
+      "descendant_trees": 16,
+      "objects": 31,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "root_commit": "b7fbc285026c4234fe1ec8f701f607b62cefa6ed",
+  "bin_commit": "64963eb4988ad3715fb4ad18b270fda89d9be766",
+  "schema_version": 1,
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\gate828.py",
+    "bytes": 15661,
+    "sha256": "a440f44aebb49c8973f912e4d36989634f7554bcdb5f76b44b57599a4fb7bc5b"
+  },
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979"
+    },
+    {
+      "name": "gate828.py",
+      "bytes": 15661,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer828/gate828.py",
+      "sha256": "a440f44aebb49c8973f912e4d36989634f7554bcdb5f76b44b57599a4fb7bc5b"
+    },
+    {
+      "name": "p8_peer_control_support.py",
+      "bytes": 6891,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    }
+  ],
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/gate828.json",
+  "kind": "axone_P8_peer828_source"
+}

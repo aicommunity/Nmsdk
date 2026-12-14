@@ -1,0 +1,58 @@
+{
+  "Native_allowed": false,
+  "case_ids": [
+    "p8s_span50_r01_same_o7_uniform_activity_plastic_seq",
+    "p8s_span50_r01_same_o7_uniform_activity_frozen_seq"
+  ],
+  "claims_change_allowed": false,
+  "current_owner": {
+    "actual_named_Job_membership": true,
+    "current_kernel_identity": {
+      "creation_filetime": "134415187402969097",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+    },
+    "identity": {
+      "creation_filetime": "134415187402969097",
+      "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "job_name": "Local\\AxoneWorker-03a3660c-5b46-4b6a-b51f-40909e2d56d5",
+      "pid": 10348,
+      "suspended_until_limits_applied": true
+    },
+    "identity_record": {
+      "bytes": 271,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer714-aqua3060-01\\owned-job\\owned-process.json",
+      "sha256": "2c006a75107e7dfcebb61b93759767211531c4d88a805f5d4aa660d6485f1657"
+    },
+    "kernel_limits": {
+      "flags": 8712,
+      "maximum_processes": 16,
+      "memory_bytes": 1073741824,
+      "peak_job_memory_bytes": 63098880
+    },
+    "kind": "axone_current_owned_coordinator_observation",
+    "models_executed_by_this_function": false,
+    "process_created_or_stopped_by_this_function": false,
+    "request": {
+      "bytes": 728,
+      "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer714-aqua3060-01\\owned-job\\request.json",
+      "sha256": "397900487d8c639de6ab1bf1816325c52a8be60f47dcd73a869564e5e10a21ff"
+    },
+    "schema_version": 1
+  },
+  "kind": "axone_activity50_capacity_service_ready",
+  "maximum_requests": 32,
+  "maximum_wait_seconds": 86400,
+  "metadata_controls_rejected": [
+    "p8s_span50_r01_same_o7_uniform_activity_plastic_seq:execution_node",
+    "p8s_span50_r01_same_o7_uniform_activity_plastic_seq:physical_execution_sha256",
+    "p8s_span50_r01_same_o7_uniform_activity_plastic_seq:ticket_record",
+    "p8s_span50_r01_same_o7_uniform_activity_frozen_seq:execution_node",
+    "p8s_span50_r01_same_o7_uniform_activity_frozen_seq:physical_execution_sha256",
+    "p8s_span50_r01_same_o7_uniform_activity_frozen_seq:ticket_record"
+  ],
+  "models_allowed": false,
+  "new_reservations_allowed": false,
+  "producer_bin": "dc3c4f43dca515b7ec32cdb40e8a83e80c1e635b",
+  "producer_root": "b7c6afcb902ddd3a8e878ca30bb2ffebe42fd4bb",
+  "schema_version": 1
+}

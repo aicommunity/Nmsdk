@@ -1,0 +1,206 @@
+{
+  "cases": {
+    "p8-activity691-n15-span25-r01-uniform-activity-frozen-01": {
+      "existing_copy": false,
+      "source_bytes": 54425205,
+      "source_files": 659,
+      "status": {
+        "Native_executed": true,
+        "actual_runtime_capture_complete": false,
+        "assertion_status": "not_assessed",
+        "automatic_native_retry_allowed": false,
+        "complete": false,
+        "diagnostic_probe_capture_verified": false,
+        "execution_node": "AQUA3060",
+        "execution_scope": "P8_activity_TrainCal",
+        "full_P8_accepted": false,
+        "full_numeric_TrainCal_reading_eligible": false,
+        "models_executed": true,
+        "process_closure": "bound_windows_job_closed",
+        "role": "native",
+        "scientific_reading_complete": false,
+        "scientific_verdict": null,
+        "validity": "incomplete_test_observation"
+      }
+    },
+    "p8-activity691-n15-span25-r01-uniform-activity-plastic-01": {
+      "existing_copy": true,
+      "source_bytes": 54505568,
+      "source_files": 659,
+      "status": {
+        "Native_executed": true,
+        "actual_runtime_capture_complete": false,
+        "assertion_status": "not_assessed",
+        "automatic_native_retry_allowed": false,
+        "complete": false,
+        "diagnostic_probe_capture_verified": false,
+        "execution_node": "AQUA3060",
+        "execution_scope": "P8_activity_TrainCal",
+        "full_P8_accepted": false,
+        "full_numeric_TrainCal_reading_eligible": false,
+        "models_executed": true,
+        "process_closure": "bound_windows_job_closed",
+        "role": "native",
+        "scientific_reading_complete": false,
+        "scientific_verdict": null,
+        "validity": "incomplete_test_observation"
+      }
+    }
+  },
+  "complete": true,
+  "finished": true,
+  "full_P8_accepted": false,
+  "models_executed": false,
+  "new_claims_created": false,
+  "new_reservations_created": false,
+  "prior_failures": {
+    "701": {
+      "owner": {
+        "all_processes_closed": true,
+        "child_resumed": true,
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "execution": "process_error",
+        "job_name": "Local\\AxoneWorker-b2ae8469-f9ac-4fda-80e0-f86376378342",
+        "job_pids_after_main_signal": [],
+        "kind": "axone_windows_owned_worker_result",
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "ownership_scope": "bound_windows_worker_job",
+        "process_times": {
+          "creation_filetime": "134415127257417073",
+          "exit_filetime": "134416203516998498",
+          "kernel_time_100ns": "260781250",
+          "user_time_100ns": "330937500"
+        },
+        "reason": "main_exited",
+        "returncode": 1,
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "validity": "valid",
+        "wall_seconds": 107623.71777310013
+      },
+      "verification": {
+        "Native_executed": false,
+        "complete": false,
+        "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\publish-closed-activity701.py\", line 55, in worker\n    prepared=publication.prepare_archive(primary,data_root=D,binding_path=binding_path,contract=contract)\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer701-source-01\\p8_activity_publication.py\", line 92, in prepare_archive\n    status=contract.terminal(destination)\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer701-source-01\\p8_activity_case_archive.py\", line 142, in terminal\n    need(audit_junit(primary/'native-gate/native.xml',[native_id],full_names=True)==gate['inventory'],'one_exact_test_inventory')\n         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\p8-longwall516-01\\Scripts\\StructTrain\\TimeLearner\\native_gate.py\", line 95, in audit_junit\n    root = ET.parse(path).getroot()\n           ~~~~~~~~^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\xml\\etree\\ElementTree.py\", line 1219, in parse\n    tree.parse(source, parser)\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\xml\\etree\\ElementTree.py\", line 562, in parse\n    source = open(source, \"rb\")\nFileNotFoundError: [Errno 2] No such file or directory: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\NativeChecks\\\\p8-activity691-n15-span25-r01-uniform-activity-plastic-01\\\\native-gate\\\\native.xml'\n",
+        "finished": true,
+        "full_P8_accepted": false,
+        "new_claims_created": false,
+        "new_reservations_created": false,
+        "scientific_reading_complete": false
+      }
+    },
+    "702": {
+      "owner": {
+        "all_processes_closed": true,
+        "child_resumed": true,
+        "descendants_at_main_exit": [],
+        "descendants_terminated": false,
+        "execution": "process_error",
+        "job_name": "Local\\AxoneWorker-186d34a9-713e-4c91-aede-b5a56f6359ec",
+        "job_pids_after_main_signal": [],
+        "kind": "axone_windows_owned_worker_result",
+        "loaded_native_files_captured_by_this_wrapper": false,
+        "natural_job_closure_grace_seconds": 0.25,
+        "ownership_scope": "bound_windows_worker_job",
+        "process_times": {
+          "creation_filetime": "134415129068347794",
+          "exit_filetime": "134416203538802240",
+          "kernel_time_100ns": "134218750",
+          "user_time_100ns": "178125000"
+        },
+        "reason": "main_exited",
+        "returncode": 1,
+        "schema_version": 1,
+        "scientific_verdict": null,
+        "validity": "valid",
+        "wall_seconds": 107444.8201264001
+      },
+      "verification": {
+        "Native_executed": false,
+        "complete": false,
+        "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\read-full-activity702.py\", line 79, in worker\n    support.need(observed['state']!='closed','publisher_closed_before_all_publications_no_replay_authority')\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer702-source-01\\p8_peer_control_support.py\", line 25, in need\n    if not condition:raise ValueError('P8_peer_control_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: P8_peer_control_publisher_closed_before_all_publications_no_replay_authority\n",
+        "finished": true,
+        "full_P8_accepted": false,
+        "full_TrainCal_data_semantics_complete": false,
+        "independent_Test_performed": false,
+        "new_claims_created": false,
+        "new_reservations_created": false
+      }
+    }
+  },
+  "published": {
+    "p8-activity691-n15-span25-r01-uniform-activity-frozen-01": {
+      "Native_replayed": false,
+      "archive": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-activity691-n15-span25-r01-uniform-activity-frozen-01",
+      "archive_pointer": {
+        "bytes": 1323,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-activity691-n15-span25-r01-uniform-activity-frozen-01\\pointer.archive.json",
+        "sha256": "afae519641014bcac3a01dd9c9af4cdbb7b7070e0890604c8501cf964799dd5f"
+      },
+      "attempt_id": "p8-activity691-n15-span25-r01-uniform-activity-frozen-01",
+      "case_id": "p8s_span25_r01_same_o7_uniform_activity_frozen_seq",
+      "complete": true,
+      "existing_commit_reused": false,
+      "new_claims_created": false,
+      "new_reservations_created": false,
+      "quantity_settled": true,
+      "scientific_reading_complete": false,
+      "status": {
+        "Native_executed": true,
+        "actual_runtime_capture_complete": false,
+        "assertion_status": "not_assessed",
+        "automatic_native_retry_allowed": false,
+        "complete": false,
+        "diagnostic_probe_capture_verified": false,
+        "execution_node": "AQUA3060",
+        "execution_scope": "P8_activity_TrainCal",
+        "full_P8_accepted": false,
+        "full_numeric_TrainCal_reading_eligible": false,
+        "models_executed": true,
+        "process_closure": "bound_windows_job_closed",
+        "role": "native",
+        "scientific_reading_complete": false,
+        "scientific_verdict": null,
+        "validity": "incomplete_test_observation"
+      }
+    },
+    "p8-activity691-n15-span25-r01-uniform-activity-plastic-01": {
+      "Native_replayed": false,
+      "archive": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-activity691-n15-span25-r01-uniform-activity-plastic-01",
+      "archive_pointer": {
+        "bytes": 1325,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\p8-activity691-n15-span25-r01-uniform-activity-plastic-01\\pointer.archive.json",
+        "sha256": "470b3e7d1b694b352d8bfdaa4bbcd3b647b28f9b1cfaada39ac01f8e43453721"
+      },
+      "attempt_id": "p8-activity691-n15-span25-r01-uniform-activity-plastic-01",
+      "case_id": "p8s_span25_r01_same_o7_uniform_activity_plastic_seq",
+      "complete": true,
+      "existing_commit_reused": false,
+      "new_claims_created": false,
+      "new_reservations_created": false,
+      "quantity_settled": true,
+      "scientific_reading_complete": false,
+      "status": {
+        "Native_executed": true,
+        "actual_runtime_capture_complete": false,
+        "assertion_status": "not_assessed",
+        "automatic_native_retry_allowed": false,
+        "complete": false,
+        "diagnostic_probe_capture_verified": false,
+        "execution_node": "AQUA3060",
+        "execution_scope": "P8_activity_TrainCal",
+        "full_P8_accepted": false,
+        "full_numeric_TrainCal_reading_eligible": false,
+        "models_executed": true,
+        "process_closure": "bound_windows_job_closed",
+        "role": "native",
+        "scientific_reading_complete": false,
+        "scientific_verdict": null,
+        "validity": "incomplete_test_observation"
+      }
+    }
+  },
+  "scientific_reading_complete": false
+}

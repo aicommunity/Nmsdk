@@ -1,0 +1,17 @@
+{
+  "compiler_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\prepare-startup17-bundle-310-02.py\", line 100, in worker\n    projected=projection.copy_current_sdk(portable.SDK,stage/'sdk',before['d23db61e'],git_program=GIT,\n        inventory=portable.inventory,functional=portable.functional,maximum_bytes=portable.MAX_BYTES,temporary=OUT/'git-packs')\n  File \"E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\portable-startup310-bundle-02\\tools\\portable_sdk_projection.py\", line 13, in copy_current_sdk\n    dest=target/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source/name,dest)\n                                                                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\shutil.py\", line 262, in copyfile\n    with open(dst, 'wb') as fdst:\n         ~~~~^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Reviews\\\\portable-startup310-bundle-02\\\\package\\\\sdk\\\\Docs\\\\StructTrain\\\\TimeLearner\\\\ValidationPlans\\\\ElderN1ClassicAfterTrainA2-20261112\\\\completed\\\\worker\\\\native-stock-cold7\\\\Classic-stock-cold7-N1\\\\runs\\\\train\\\\native\\\\train_stopped_summary.json.archive.json'\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "kind": "axone_portable_startup310_bundle_preparation",
+  "models_executed": false,
+  "native17_started": false,
+  "old_inventory_repeated": false,
+  "source_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests_run": 10
+  }
+}

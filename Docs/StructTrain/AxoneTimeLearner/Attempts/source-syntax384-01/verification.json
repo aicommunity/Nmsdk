@@ -1,0 +1,58 @@
+{
+    "kind":  "axone_short_server_source_ast_observation",
+    "schema_version":  1,
+    "utc":  "2026-12-08T14:53:32.1563447Z",
+    "computer":  "AQUA3060",
+    "source_root_commit":  "115d4e713849222c0e22afe990290f1feb2681ed",
+    "sources":  [
+                    {
+                        "workspace_path":  "Scripts/StructTrain/AxoneTimeLearner/Operations/arbor-native-383/admit-arbor-runtime380.py",
+                        "name":  "admit-arbor-runtime380.py",
+                        "bytes":  16755,
+                        "sha256":  "ea1ff15136277a16c044546eab09b91c48fdd31db3a0d064f6ba7dda28f1a6da",
+                        "git_blob":  "5a82087071f69d7a0bc8ce8a03ee7a87864fdf55"
+                    },
+                    {
+                        "workspace_path":  "Scripts/StructTrain/AxoneTimeLearner/Operations/arbor-native-384/run-arbor-native384.py",
+                        "name":  "run-arbor-native384.py",
+                        "bytes":  23338,
+                        "sha256":  "2ccee56a5fda99e4e27474c335fa2eef55ddc357f6a3e8590a0e712bd7891a77",
+                        "git_blob":  "bd8d15ffeff857de7b33798d9cd60e78c0d4eed9"
+                    }
+                ],
+    "process":  {
+                    "pid":  6740,
+                    "creation_filetime":  "134412152119465648",
+                    "exit_code":  0,
+                    "root_process_exited":  true,
+                    "retained_handle":  true,
+                    "whole_job_ownership_claimed":  false,
+                    "wall_seconds":  0.20741009999999999
+                },
+    "python":  {
+                   "path":  "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+                   "bytes":  105696,
+                   "sha256":  "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203"
+               },
+    "command":  "import ast,sys;[ast.parse(open(p,mode=chr(114)+chr(98)).read(),filename=p) for p in sys.argv[1:]];print(len(sys.argv)-1)",
+    "parsed_files":  2,
+    "complete":  true,
+    "logs":  [
+                 {
+                     "name":  "stdout.log",
+                     "bytes":  3,
+                     "sha256":  "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b"
+                 },
+                 {
+                     "name":  "stderr.log",
+                     "bytes":  0,
+                     "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                 }
+             ],
+    "target_modules_imported":  false,
+    "models_executed":  false,
+    "compiler_executed":  false,
+    "source_tests_executed":  false,
+    "main_dispatch_qualified":  false,
+    "full_P8_accepted":  false
+}

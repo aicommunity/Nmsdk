@@ -9,6 +9,8 @@
 #include <cstdlib>
 #include <stdexcept>
 #include <string>
+#include <memory>
+#include "AxoneFramedArtifact.h"
 
 namespace NmsdkTests {
 // Keep every actual sample while bounding resident memory to one window.
@@ -40,6 +42,13 @@ public:
             {"encoding",compressed?"qt-qcompress-zlib-v1":"identity"}};records.append(record);return record;
     }
     QJsonObject Json(const std::string& name,const QJsonObject& value,bool compressed=true){return Write(name,QJsonDocument(value).toJson(),compressed);}
+    std::unique_ptr<AxoneFramedArtifact> BeginFramed(const std::string& name,std::uint64_t maximumRawBytes){
+        return std::make_unique<AxoneFramedArtifact>(QDir(directory),name,maximumRawBytes);
+    }
+    QJsonObject FinishFramed(AxoneFramedArtifact& writer){
+        Need(writer.Directory()==QDir(directory).absolutePath(),"axone_study_foreign_stream");
+        const auto record=writer.Finish();records.append(record);return record;
+    }
     void Finish(QJsonObject summary){
         Need(!summary.contains("artifacts"),"axone_study_summary_artifacts_reserved");summary["artifacts"]=records;
         Json("study.json",summary,false);

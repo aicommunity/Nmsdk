@@ -1,0 +1,17 @@
+Note: Google Test filter = P7Control/AxoneRobustnessWindowControl.ReplaysOneWholeFrozenParentBatch/serial_0
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from P7Control/AxoneRobustnessWindowControl
+[ RUN      ] P7Control/AxoneRobustnessWindowControl.ReplaysOneWholeFrozenParentBatch/serial_0
+unknown file: error: C++ exception with description "canonical_input_missing" thrown in SetUp().
+
+[  FAILED  ] P7Control/AxoneRobustnessWindowControl.ReplaysOneWholeFrozenParentBatch/serial_0, where GetParam() = "serial_0" (456 ms)
+[----------] 1 test from P7Control/AxoneRobustnessWindowControl (456 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (456 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] P7Control/AxoneRobustnessWindowControl.ReplaysOneWholeFrozenParentBatch/serial_0, where GetParam() = "serial_0"
+
+ 1 FAILED TEST

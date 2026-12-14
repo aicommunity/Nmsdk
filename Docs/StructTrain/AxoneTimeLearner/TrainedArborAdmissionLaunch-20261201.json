@@ -1,0 +1,11 @@
+﻿{
+    "wrapper":  "$output=\u0027C:\\Projects\\nmsdk-axone-control\\trained-arbor-admission-01\u0027\n$rootCommit=\u002779f35f27e9b072db006e776e015759c3a994beba\u0027\n$producer=\u0027C:\\Projects\\nmsdk-axone-control\\Validate-Server15TrainedArborAdmission-v1.ps1\u0027\n$sealSha=\u002708c4cf04d0129454cdc073e93280ffc4dadaea8279b4b80a8788430b7c37d2b0\u0027\n$ErrorActionPreference=\u0027Stop\u0027;$ProgressPreference=\u0027SilentlyContinue\u0027\n$state=@{kind=\u0027axone_trained_arbor_admission_sequence\u0027;schema_version=1;root_commit=$rootCommit;\n    process_id=$PID;started_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);complete=$false;finished=$false;\n    component_and_decoder_checks_passed=$false;trained_M4_transfer_executed=$false;scientific_matrix_complete=$false}\n$state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath \"$output\\state.json\" -Encoding UTF8\ntry {\n    \u0026 $producer -RootCommit $rootCommit -SealSha256 $sealSha *\u003e \"$output\\controller.log\"\n    $state.complete=$true;$state.component_and_decoder_checks_passed=$true\n} catch {$state.error=$_.Exception.Message;$_|Out-String|Add-Content -LiteralPath \"$output\\controller.log\"}\nfinally {$state.finished=$true;$state.finished_utc=[DateTime]::UtcNow.ToString(\u0027o\u0027);\n    $state|ConvertTo-Json -Depth 8|Set-Content -LiteralPath \"$output\\state.json\" -Encoding UTF8}",
+    "schema_version":  1,
+    "kind":  "axone_trained_arbor_admission_launch",
+    "seal_sha256":  "08c4cf04d0129454cdc073e93280ffc4dadaea8279b4b80a8788430b7c37d2b0",
+    "process_id":  16508,
+    "root_commit":  "79f35f27e9b072db006e776e015759c3a994beba",
+    "process_creation_utc":  "2026-12-01T05:58:50.9309030Z",
+    "producer_sha256":  "cf30340e3f49ac7feda37fef2fb165998ce89c19c145cd0c3467153eb6fc831b",
+    "launch_producer_sha256":  "5e9b0c61533b31515847dffd90bc7a4a5aa3f0ebdbaf5ce39bdd972a9a7dfe3c"
+}

@@ -1,0 +1,736 @@
+{
+  "actual_checks": 37,
+  "complete": true,
+  "current_P8_coordinator_cleanup_execution_attested": false,
+  "current_native_event_table_guard_remains_strict": true,
+  "full_P8_accepted": false,
+  "managed_regression": {
+    "Cal_dense_scalars": 7650255,
+    "archive_graph": {
+      "all_final_physical_nodes_match": true,
+      "class_images": 39,
+      "complete": true,
+      "full_typed_graph_nodes": 178,
+      "native_XML_roundtrip_attested": false,
+      "source_is_last_declared_Cal_packet": true,
+      "source_matches_declared_packet": true
+    },
+    "artifact_bytes": {
+      "complete": true,
+      "files": 49,
+      "raw_bytes": 103476905,
+      "semantic_window_audits_not_attested": true,
+      "stored_bytes": 4258665
+    },
+    "calibration": {
+      "complete": true,
+      "final_receiver_fingerprints": {
+        "R01": {
+          "model_sha256": "8430089bd60559bff38cace7c7698f43d8c61c00efbcf52ac5d0c09900afc3db",
+          "threshold": 1.0
+        }
+      },
+      "full_P8_accepted": false,
+      "full_native_samples": 510017,
+      "independent_Test_performed": false,
+      "models_executed": false,
+      "only_declared_threshold_parameter_changed": true,
+      "peak_features_retained_instead_of_full_window_history": true,
+      "receivers": 1,
+      "recipient_outcomes": [
+        {
+          "candidate_projection_read": false,
+          "characterization_proposal_independently_recomputed": true,
+          "confirmation_projection_read": false,
+          "proposal_sha256": "0aafb74b7f2c61c761a0c7d00f227c6bb81449de62c93d7073f05088a44f5de0",
+          "receiver_id": "R01",
+          "state": "NoMeasuredGap",
+          "threshold": 1
+        }
+      ],
+      "tree_sha256": "799dd230c4d3744c8e0bb8e6f806cf182e47bbaf141d2a592d05c10d8d835959",
+      "windows": 17
+    },
+    "case_id": "p8s_span50_r01_same_o7_uniform_managed_seq",
+    "closed_native_provenance_attested_by_reader": false,
+    "complete": true,
+    "export": {
+      "archive_sha256": "f0f77642e4c40091fc5633099d510cc68ae57171a4ca4a2b5f00b4508a536ba8",
+      "artifact_export_integrity_complete": true,
+      "calibration_report_sha256": "6c6a47ad9e246e46349b69dec503a8d7941f1d56147908127b361bf607d892ed",
+      "case_id": "p8s_span50_r01_same_o7_uniform_managed_seq",
+      "complete": true,
+      "export_manifest_sha256": "40d42f9aa9bc897ffda73f22f3b1a6e36d5b647dc7dae96e88ffcc2e1889669a",
+      "freeze_sha256": "1a992e8cb82c5cc6c125ff4465863179bc0bfe444ca3d12b12db5ac422f1b4ac",
+      "full_P8_accepted": false,
+      "independent_Test_performed": false,
+      "native_XML_to_model_roundtrip_attested": false,
+      "native_cold_import_performed": false,
+      "recipient_states": [
+        "NoMeasuredGap"
+      ],
+      "whole_TrainCal_semantics_accepted": false
+    },
+    "fresh_joint": {
+      "complete": true,
+      "readings": [
+        {
+          "all_recipients_read": true,
+          "ordinal": 0,
+          "scalars": 450015
+        }
+      ],
+      "windows": 1
+    },
+    "full_P8_accepted": false,
+    "independent_Test_performed": false,
+    "models_executed": false,
+    "native_cold_import_performed": false,
+    "store": {
+      "actual_store_root": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p8-traincal541-n14-span50-r01-seq-01\\native-gate\\native\\P8ScientificCalStore",
+      "bytes": 2224677,
+      "closed_transport_and_origin_binding_attested_by_this_function": false,
+      "complete": true,
+      "explicit_relocation": true,
+      "files": 69,
+      "original_report_rewritten": false,
+      "original_report_root": "C:/Projects/nmsdk-axone-control/p8-peer541-ryzen7-5825u-01/native-gate/native/P8ScientificCalStore"
+    },
+    "training": {
+      "complete": true,
+      "dense_scalars": 450015,
+      "independent_Test_performed": false,
+      "normalization_changes_allowed": false,
+      "receiver_outcomes": [
+        {
+          "all_actual_transactions_and_terminal_residuals_checked": true,
+          "complete": true,
+          "delay_edits": 0,
+          "exact": false,
+          "presentations": 1,
+          "receiver_id": "R01",
+          "search_order_reimplemented": false,
+          "state": "InvalidObservation",
+          "valid_observations": 0
+        }
+      ],
+      "terminal_packet_counts": [
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "windows": 1
+    },
+    "whole_TrainCal_data_semantics_read": true
+  },
+  "negative_controls": [
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "current_capture_requires_serialized_native_event_tables",
+      "reason": "p8_scientific_parent_current_native_source_terminal_and_reason_tables_required",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "wrong_feedback_mode",
+      "reason": "p8_local_train_exact_local_auxiliary_roster",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "typed_route_delay",
+      "reason": "p8_local_train_typed_feedback_route_is_only_declared_40tick_FIFO",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "fixed_reference_delay",
+      "reason": "p8_scientific_parent_fixed_reference_delay",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "missing_feedback_stream",
+      "reason": "p8_local_train_both_actual_local_streams_required",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "missing_journal_without_explicit_policy",
+      "reason": "p8_local_feedback_bounded_phase_journal_or_explicit_unrecorded_terminal_events",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "field": "phase_journal_disagrees_with_all_measured_windows",
+      "reason": "p8_local_journal_every_journal_presentation_matches_actual_window",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "current_capture_requires_serialized_native_event_tables",
+      "reason": "p8_scientific_parent_current_native_source_terminal_and_reason_tables_required",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "wrong_feedback_mode",
+      "reason": "p8_local_train_exact_local_auxiliary_roster",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "typed_route_delay",
+      "reason": "p8_local_train_typed_feedback_route_is_only_declared_40tick_FIFO",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "fixed_reference_delay",
+      "reason": "p8_scientific_parent_fixed_reference_delay",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "missing_feedback_stream",
+      "reason": "p8_local_train_both_actual_local_streams_required",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "missing_journal_without_explicit_policy",
+      "reason": "p8_local_feedback_bounded_phase_journal_or_explicit_unrecorded_terminal_events",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "field": "phase_journal_disagrees_with_all_measured_windows",
+      "reason": "p8_local_journal_every_journal_presentation_matches_actual_window",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "current_capture_requires_serialized_native_event_tables",
+      "reason": "p8_scientific_parent_current_native_source_terminal_and_reason_tables_required",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "wrong_feedback_mode",
+      "reason": "p8_local_train_exact_local_auxiliary_roster",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "typed_route_delay",
+      "reason": "p8_local_train_typed_feedback_route_is_only_declared_40tick_FIFO",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "fixed_reference_delay",
+      "reason": "p8_scientific_parent_fixed_reference_delay",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "missing_feedback_stream",
+      "reason": "p8_local_train_both_actual_local_streams_required",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "missing_journal_without_explicit_policy",
+      "reason": "p8_local_feedback_bounded_phase_journal_or_explicit_unrecorded_terminal_events",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "field": "phase_journal_disagrees_with_all_measured_windows",
+      "reason": "p8_local_journal_every_journal_presentation_matches_actual_window",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "current_capture_requires_serialized_native_event_tables",
+      "reason": "p8_scientific_parent_current_native_source_terminal_and_reason_tables_required",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "wrong_feedback_mode",
+      "reason": "p8_local_train_exact_local_auxiliary_roster",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "typed_route_delay",
+      "reason": "p8_local_train_typed_feedback_route_is_only_declared_40tick_FIFO",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "fixed_reference_delay",
+      "reason": "p8_scientific_parent_fixed_reference_delay",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "missing_feedback_stream",
+      "reason": "p8_local_train_both_actual_local_streams_required",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "missing_journal_without_explicit_policy",
+      "reason": "p8_local_feedback_bounded_phase_journal_or_explicit_unrecorded_terminal_events",
+      "rejected": true
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "field": "phase_journal_disagrees_with_all_measured_windows",
+      "reason": "p8_local_journal_every_journal_presentation_matches_actual_window",
+      "rejected": true
+    }
+  ],
+  "new_P8_local_Train_attested": false,
+  "original558_failure": {
+    "bytes": 1234,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-local-stream558-qualification-01\\verification.json",
+    "sha256": "3f98c7bee3356bc6ec85910db9517a88204e77f7f42eb0d38c73397c6ed8ce69"
+  },
+  "original559_failure": {
+    "bytes": 1233,
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-local-stream559-qualification-01\\verification.json",
+    "sha256": "dfaef2451997313a95fe92108db659bbf02139d49fb6337946a5f933e9e0c1ee"
+  },
+  "positive_histories": [
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "current_P8_coordinator_cleanup_execution_attested": false,
+      "exact_numeric_token_adaptation": true,
+      "original_primary_rewritten": false,
+      "reading": {
+        "all_actual_local_windows_feedback_batches_and_journal_read": true,
+        "all_phase_budgets_and_actual_journal_transitions_checked": true,
+        "auxiliary_images_and_cleanup_attested_by_this_function": false,
+        "batch_arithmetic_attested_by_this_function": false,
+        "batch_readings": 120,
+        "complete": true,
+        "complete_physical_windows": 128,
+        "delay_edits": 29,
+        "dense_observations_attested_by_this_function": false,
+        "derived_actor_projections_retained": false,
+        "exact": false,
+        "feedback_delivery_attested_by_this_function": false,
+        "feedback_windows": 128,
+        "final_certificate": {
+          "all_four_residuals_recomputed": true,
+          "exact": false,
+          "initial_references_available": true,
+          "present": true
+        },
+        "full_P8_accepted": false,
+        "journalled_presentations": 128,
+        "learning_presentations": 120,
+        "measured_local_events": 2400,
+        "original_missing_terminal_journals": 0,
+        "paired_scalars": 84482816,
+        "receiver_id": "R01",
+        "state": "OutsideTolerance",
+        "typed_auxiliary": {
+          "auxiliary_dynamic_lifetimes_independently_replayed": false,
+          "complete": true,
+          "every_tick_FIFO_and_origin_still_requires_paired_data": true,
+          "native_identity_checks_are_native_attestations": true,
+          "teacher_normalized_image_checked": true,
+          "teacher_runtime_state_independently_present_in_static_image": false,
+          "typed_routes": 4
+        },
+        "valid_observations": 128,
+        "whole_local_training_semantics_accepted": false,
+        "windows": 128
+      },
+      "source_study": {
+        "bytes": 316065,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_teacher_plastic\\study.json",
+        "sha256": "527685e19d680ccfe2b6ff79566300be34c2dd19d30a5448226646831451682f"
+      }
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "current_P8_coordinator_cleanup_execution_attested": false,
+      "exact_numeric_token_adaptation": true,
+      "original_primary_rewritten": false,
+      "reading": {
+        "all_actual_local_windows_feedback_batches_and_journal_read": true,
+        "all_phase_budgets_and_actual_journal_transitions_checked": true,
+        "auxiliary_images_and_cleanup_attested_by_this_function": false,
+        "batch_arithmetic_attested_by_this_function": false,
+        "batch_readings": 120,
+        "complete": true,
+        "complete_physical_windows": 128,
+        "delay_edits": 0,
+        "dense_observations_attested_by_this_function": false,
+        "derived_actor_projections_retained": false,
+        "exact": false,
+        "feedback_delivery_attested_by_this_function": false,
+        "feedback_windows": 128,
+        "final_certificate": {
+          "all_four_residuals_recomputed": true,
+          "exact": false,
+          "initial_references_available": true,
+          "present": true
+        },
+        "full_P8_accepted": false,
+        "journalled_presentations": 128,
+        "learning_presentations": 120,
+        "measured_local_events": 2400,
+        "original_missing_terminal_journals": 0,
+        "paired_scalars": 84482816,
+        "receiver_id": "R01",
+        "state": "OutsideTolerance",
+        "typed_auxiliary": {
+          "auxiliary_dynamic_lifetimes_independently_replayed": false,
+          "complete": true,
+          "every_tick_FIFO_and_origin_still_requires_paired_data": true,
+          "native_identity_checks_are_native_attestations": true,
+          "teacher_normalized_image_checked": true,
+          "teacher_runtime_state_independently_present_in_static_image": false,
+          "typed_routes": 4
+        },
+        "valid_observations": 128,
+        "whole_local_training_semantics_accepted": false,
+        "windows": 128
+      },
+      "source_study": {
+        "bytes": 316061,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_teacher_frozen\\study.json",
+        "sha256": "c2bbece454ce85cf9cecaa89aa2482f55aa93d4e16443712cbc3f3f0fc253677"
+      }
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "current_P8_coordinator_cleanup_execution_attested": false,
+      "exact_numeric_token_adaptation": true,
+      "original_primary_rewritten": false,
+      "reading": {
+        "all_actual_local_windows_feedback_batches_and_journal_read": true,
+        "all_phase_budgets_and_actual_journal_transitions_checked": true,
+        "auxiliary_images_and_cleanup_attested_by_this_function": false,
+        "batch_arithmetic_attested_by_this_function": false,
+        "batch_readings": 120,
+        "complete": true,
+        "complete_physical_windows": 128,
+        "delay_edits": 0,
+        "dense_observations_attested_by_this_function": false,
+        "derived_actor_projections_retained": false,
+        "exact": false,
+        "feedback_delivery_attested_by_this_function": false,
+        "feedback_windows": 128,
+        "final_certificate": {
+          "all_four_residuals_recomputed": true,
+          "exact": false,
+          "initial_references_available": true,
+          "present": true
+        },
+        "full_P8_accepted": false,
+        "journalled_presentations": 128,
+        "learning_presentations": 120,
+        "measured_local_events": 1920,
+        "original_missing_terminal_journals": 0,
+        "paired_scalars": 84482816,
+        "receiver_id": "R01",
+        "state": "OutsideTolerance",
+        "typed_auxiliary": {
+          "auxiliary_dynamic_lifetimes_independently_replayed": false,
+          "complete": true,
+          "every_tick_FIFO_and_origin_still_requires_paired_data": true,
+          "native_identity_checks_are_native_attestations": true,
+          "teacher_normalized_image_checked": false,
+          "teacher_runtime_state_independently_present_in_static_image": false,
+          "typed_routes": 4
+        },
+        "valid_observations": 128,
+        "whole_local_training_semantics_accepted": false,
+        "windows": 128
+      },
+      "source_study": {
+        "bytes": 316063,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_activity_plastic\\study.json",
+        "sha256": "95937bf7af4006749e8346e21a3849854e65913de566dec85246ca4d69ba54d0"
+      }
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "current_P8_coordinator_cleanup_execution_attested": false,
+      "exact_numeric_token_adaptation": true,
+      "original_primary_rewritten": false,
+      "reading": {
+        "all_actual_local_windows_feedback_batches_and_journal_read": true,
+        "all_phase_budgets_and_actual_journal_transitions_checked": true,
+        "auxiliary_images_and_cleanup_attested_by_this_function": false,
+        "batch_arithmetic_attested_by_this_function": false,
+        "batch_readings": 120,
+        "complete": true,
+        "complete_physical_windows": 128,
+        "delay_edits": 0,
+        "dense_observations_attested_by_this_function": false,
+        "derived_actor_projections_retained": false,
+        "exact": false,
+        "feedback_delivery_attested_by_this_function": false,
+        "feedback_windows": 128,
+        "final_certificate": {
+          "all_four_residuals_recomputed": true,
+          "exact": false,
+          "initial_references_available": true,
+          "present": true
+        },
+        "full_P8_accepted": false,
+        "journalled_presentations": 128,
+        "learning_presentations": 120,
+        "measured_local_events": 1920,
+        "original_missing_terminal_journals": 0,
+        "paired_scalars": 84482816,
+        "receiver_id": "R01",
+        "state": "OutsideTolerance",
+        "typed_auxiliary": {
+          "auxiliary_dynamic_lifetimes_independently_replayed": false,
+          "complete": true,
+          "every_tick_FIFO_and_origin_still_requires_paired_data": true,
+          "native_identity_checks_are_native_attestations": true,
+          "teacher_normalized_image_checked": false,
+          "teacher_runtime_state_independently_present_in_static_image": false,
+          "typed_routes": 4
+        },
+        "valid_observations": 128,
+        "whole_local_training_semantics_accepted": false,
+        "windows": 128
+      },
+      "source_study": {
+        "bytes": 316062,
+        "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\p5-local-span50-full-0a8795fa-01\\native-gate\\native\\AxoneAllSpansLocalM4\\span50_uniform_activity_frozen\\study.json",
+        "sha256": "58151f8a0ca70da5f8a6adc420aaa051df8a2d23478f18f99210855a0bcb36b0"
+      }
+    }
+  ],
+  "withheld_journal_format_controls": [
+    {
+      "case_id": "span50_uniform_teacher_plastic",
+      "fixture_withheld_existing_native_journal": true,
+      "original_journal_preserved": true,
+      "reading": {
+        "actual_origin_events": [
+          {
+            "end_tick": 1131,
+            "onset_tick": 1111,
+            "peak": 1.0,
+            "right_censored": false
+          }
+        ],
+        "complete": true,
+        "cross_host_binary64_equivalence_attested": false,
+        "delay_edit_application_attested": false,
+        "dense_scalars": 450015,
+        "every_actual_local_edge_and_trace_state_checked": true,
+        "every_feedback_sample_checked": true,
+        "feedback_delay_ticks": 40,
+        "feedback_scalars": 210007,
+        "framed_verification": [
+          {
+            "frame_count": 80,
+            "raw_bytes": 5204647,
+            "stored_bytes": 201240,
+            "verified": true
+          },
+          {
+            "frame_count": 15,
+            "raw_bytes": 965991,
+            "stored_bytes": 144500,
+            "verified": true
+          }
+        ],
+        "full_P8_accepted": false,
+        "full_typed_feedback_context_attested": false,
+        "increments_s": [
+          0.003218443704734906,
+          0.003218443704734906,
+          0.003218443704734906,
+          0.003218443704734906
+        ],
+        "local_events": 20,
+        "mathematical_absolute_tolerance": 2e-13,
+        "mathematical_relative_tolerance": 3e-11,
+        "mode": "physical_teacher",
+        "models_executed": false,
+        "plastic_phase": true,
+        "receiver_id": "R01",
+        "recorded_local_journal_attested": false,
+        "samples": 30001,
+        "sparse_event_recurrence": true,
+        "unrecorded_native_event_lists_invented": false,
+        "whole_P8_training_semantics_accepted": false
+      }
+    },
+    {
+      "case_id": "span50_uniform_teacher_frozen",
+      "fixture_withheld_existing_native_journal": true,
+      "original_journal_preserved": true,
+      "reading": {
+        "actual_origin_events": [
+          {
+            "end_tick": 1131,
+            "onset_tick": 1111,
+            "peak": 1.0,
+            "right_censored": false
+          }
+        ],
+        "complete": true,
+        "cross_host_binary64_equivalence_attested": false,
+        "delay_edit_application_attested": false,
+        "dense_scalars": 450015,
+        "every_actual_local_edge_and_trace_state_checked": true,
+        "every_feedback_sample_checked": true,
+        "feedback_delay_ticks": 40,
+        "feedback_scalars": 210007,
+        "framed_verification": [
+          {
+            "frame_count": 80,
+            "raw_bytes": 5204647,
+            "stored_bytes": 201240,
+            "verified": true
+          },
+          {
+            "frame_count": 15,
+            "raw_bytes": 965991,
+            "stored_bytes": 144500,
+            "verified": true
+          }
+        ],
+        "full_P8_accepted": false,
+        "full_typed_feedback_context_attested": false,
+        "increments_s": [
+          0.003218443704734906,
+          0.003218443704734906,
+          0.003218443704734906,
+          0.003218443704734906
+        ],
+        "local_events": 20,
+        "mathematical_absolute_tolerance": 2e-13,
+        "mathematical_relative_tolerance": 3e-11,
+        "mode": "physical_teacher",
+        "models_executed": false,
+        "plastic_phase": true,
+        "receiver_id": "R01",
+        "recorded_local_journal_attested": false,
+        "samples": 30001,
+        "sparse_event_recurrence": true,
+        "unrecorded_native_event_lists_invented": false,
+        "whole_P8_training_semantics_accepted": false
+      }
+    },
+    {
+      "case_id": "span50_uniform_activity_plastic",
+      "fixture_withheld_existing_native_journal": true,
+      "original_journal_preserved": true,
+      "reading": {
+        "actual_origin_events": [],
+        "complete": true,
+        "cross_host_binary64_equivalence_attested": false,
+        "delay_edit_application_attested": false,
+        "dense_scalars": 450015,
+        "every_actual_local_edge_and_trace_state_checked": true,
+        "every_feedback_sample_checked": true,
+        "feedback_delay_ticks": 40,
+        "feedback_scalars": 210007,
+        "framed_verification": [
+          {
+            "frame_count": 80,
+            "raw_bytes": 5204647,
+            "stored_bytes": 201240,
+            "verified": true
+          },
+          {
+            "frame_count": 15,
+            "raw_bytes": 965991,
+            "stored_bytes": 144475,
+            "verified": true
+          }
+        ],
+        "full_P8_accepted": false,
+        "full_typed_feedback_context_attested": false,
+        "increments_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_events": 16,
+        "mathematical_absolute_tolerance": 2e-13,
+        "mathematical_relative_tolerance": 3e-11,
+        "mode": "receiver_activity",
+        "models_executed": false,
+        "plastic_phase": true,
+        "receiver_id": "R01",
+        "recorded_local_journal_attested": false,
+        "samples": 30001,
+        "sparse_event_recurrence": true,
+        "unrecorded_native_event_lists_invented": false,
+        "whole_P8_training_semantics_accepted": false
+      }
+    },
+    {
+      "case_id": "span50_uniform_activity_frozen",
+      "fixture_withheld_existing_native_journal": true,
+      "original_journal_preserved": true,
+      "reading": {
+        "actual_origin_events": [],
+        "complete": true,
+        "cross_host_binary64_equivalence_attested": false,
+        "delay_edit_application_attested": false,
+        "dense_scalars": 450015,
+        "every_actual_local_edge_and_trace_state_checked": true,
+        "every_feedback_sample_checked": true,
+        "feedback_delay_ticks": 40,
+        "feedback_scalars": 210007,
+        "framed_verification": [
+          {
+            "frame_count": 80,
+            "raw_bytes": 5204647,
+            "stored_bytes": 201240,
+            "verified": true
+          },
+          {
+            "frame_count": 15,
+            "raw_bytes": 965991,
+            "stored_bytes": 144475,
+            "verified": true
+          }
+        ],
+        "full_P8_accepted": false,
+        "full_typed_feedback_context_attested": false,
+        "increments_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_events": 16,
+        "mathematical_absolute_tolerance": 2e-13,
+        "mathematical_relative_tolerance": 3e-11,
+        "mode": "receiver_activity",
+        "models_executed": false,
+        "plastic_phase": true,
+        "receiver_id": "R01",
+        "recorded_local_journal_attested": false,
+        "samples": 30001,
+        "sparse_event_recurrence": true,
+        "unrecorded_native_event_lists_invented": false,
+        "whole_P8_training_semantics_accepted": false
+      }
+    }
+  ]
+}

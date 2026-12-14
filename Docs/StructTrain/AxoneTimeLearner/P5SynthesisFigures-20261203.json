@@ -1,0 +1,56 @@
+{
+  "kind": "axone_p5_synthesis_figures",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "models_executed": false,
+  "classification_evaluated": false,
+  "raw_waveform_samples_reaudited": 0,
+  "png_visual_qa_performed": false,
+  "files": [
+    {
+      "name": "p5_final_errors.png",
+      "bytes": 173006,
+      "sha256": "9db354e83b2fe78cdd04c8c1c5eefe7e5069ea77beb51f26653f8f4acb22c86a"
+    },
+    {
+      "name": "p5_final_errors.svg",
+      "bytes": 52441,
+      "sha256": "f17768d5319f2b75a4dd0e5ba13fced4c22155ad4e6b4697cdaeab80acb618fd"
+    },
+    {
+      "name": "p5_final_delays.png",
+      "bytes": 317644,
+      "sha256": "6c19f069ae34c952fffbb6fc01e6c1cb50deb922d4829ab6e9e809e74779c334"
+    },
+    {
+      "name": "p5_final_delays.svg",
+      "bytes": 113567,
+      "sha256": "ea7cfce3f7b4e391c449decc67fe293751c8bb0ed2d91b4f578362d11a82e03e"
+    },
+    {
+      "name": "p5_local_mechanisms.png",
+      "bytes": 161461,
+      "sha256": "1616f8d66f891633e2c15c8705454a2748c89598394df2e5a1a41bad76047b9e"
+    },
+    {
+      "name": "p5_local_mechanisms.svg",
+      "bytes": 78311,
+      "sha256": "aef539e3b409c68fff4c4b8b563b486ecd8edb24a88c3af88098fad54cbc9065"
+    }
+  ],
+  "dataset_sha256": "80a8da81efed4b18ed7720e0400754fbdef7bfbf866d53e44db8fd1213f703b7",
+  "counts": {
+    "conditions": 50,
+    "exact": 10,
+    "outside_tolerance": 40,
+    "actual_training_windows": 5260,
+    "classification_evaluated": false
+  },
+  "renderer": {
+    "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+    "matplotlib": "3.10.7",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0"
+  },
+  "scope": "All retained P5 conditions; selected original initial/final metadata and prior journal decomposition. No new Train, Cal or Test."
+}

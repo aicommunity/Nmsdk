@@ -1,0 +1,27 @@
+{
+    "kind":  "axone_interleaved195_metadata_startup_refusal",
+    "finished":  true,
+    "complete":  false,
+    "task":  "AX270-First-Interleaved195-n15-01",
+    "task_state":  3,
+    "task_last_result":  1,
+    "controller_producer":  "6c81009b382786b2dd5ca18984667e400faddb72",
+    "Native195_started":  false,
+    "compiler_repeated":  false,
+    "artifact_projection_started":  false,
+    "absent_paths_verified":  [
+                                  "E:\\Nmsdk-AxoneTimeLearner-Data\\NativeChecks\\interleaved-foundations195-732244a2-01",
+                                  "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\interleaved-foundations195-732244a2-01",
+                                  "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\interleaved-foundations195-732244a2-01",
+                                  "E:\\Nmsdk-AxoneTimeLearner-Data\\Runtime\\732244a2-interleaved-foundations-projection-01",
+                                  "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\interleaved195270-artifact-admission-01",
+                                  "C:\\Projects\\nmsdk-axone-control\\interleaved195270-native-owner-01\\result.json"
+                              ],
+    "empty_owner_directory":  "C:\\Projects\\nmsdk-axone-control\\interleaved195270-native-owner-01",
+    "original_stderr":  {
+                            "path":  "C:\\Projects\\nmsdk-axone-control\\AX270-First-Interleaved195-n15-01.stderr.log",
+                            "sha256":  "911f9034451d1647899ecee656c14d9a7600659ce5960eef9f2ed9938d8b08aa",
+                            "bytes":  1136,
+                            "text":  "Traceback (most recent call last):\r\n  File \"C:\\Projects\\nmsdk-axone-control\\run-first-interleaved195270.py\", line 175, in \u003cmodule\u003e\r\n    raise SystemExit(artifact_worker()if sys.argv[1:]else main())\r\n                                                          ~~~~^^\r\n  File \"C:\\Projects\\nmsdk-axone-control\\run-first-interleaved195270.py\", line 83, in main\r\n    original_build_job=record(DATA/\u0027Reviews/build-axone-admission-732244a2-01/result.json\u0027),\r\n                       ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Projects\\nmsdk-axone-control\\run-first-interleaved195270.py\", line 27, in record\r\n    with path.open(\u0027rb\u0027)as f:digest=hashlib.file_digest(f,\u0027sha256\u0027).hexdigest()\r\n         ~~~~~~~~~^^^^^^\r\n  File \"C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\pathlib\\_local.py\", line 537, in open\r\n    return io.open(self, mode, buffering, encoding, errors, newline)\r\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nFileNotFoundError: [Errno 2] No such file or directory: \u0027E:\\\\Nmsdk-AxoneTimeLearner-Data\\\\Reviews\\\\build-axone-admission-732244a2-01\\\\result.json\u0027\r\n"
+                        }
+}

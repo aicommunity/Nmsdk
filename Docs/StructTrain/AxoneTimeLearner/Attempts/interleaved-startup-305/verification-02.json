@@ -1,0 +1,24 @@
+{
+  "kind": "axone_interleaved_startup305_source_and_syntax",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "native_tests_executed": false,
+  "object_files_emitted": false,
+  "runtime_linked": false,
+  "full_P8_accepted": false,
+  "syntax": [],
+  "prior_precompiler_refusal": {
+    "owner": {
+      "bytes": 1610,
+      "sha256": "c8c0ae1a89621088d9cb6aef87f687d999b61c9c18af7b7aaeaeb03e67fd3795"
+    },
+    "verification": {
+      "bytes": 2326,
+      "sha256": "087c0de41e005d82eb0a1d066c002f590d59f5935ab999f17faf9ed42be293b5"
+    },
+    "compiler_repeated": false,
+    "original_failure_preserved": true
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\qualify-interleaved-startup-305-02.py\", line 151, in worker\n    assert test_text.count('TEST_F(AxoneArborInterleavedTrainingCheck, ') == 24\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

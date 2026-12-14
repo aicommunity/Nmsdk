@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P8_codegen534_source",
+  "schema_version": 1,
+  "root_commit": "1dd827d41ef418036794b2ff43093294a7193195",
+  "bin_commit": "1228e2865417ded517227042129527a95609aad8",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-peer-numerical-codegen534-v1.json",
+  "files": [
+    {
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneP8PeerNumericalControl.cpp",
+      "sha256": "3403a229ea330dc056c373d6f4e50cb80500fc48d75d58b861fda193ba6b7c86",
+      "bytes": 10328,
+      "name": "Test_PulseLib_AxoneP8PeerNumericalControl.cpp"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-codegen534/compile-peer-numerical-control534.py",
+      "sha256": "3990d58c515f2eece6fb798540d52b6e4d9cbd76788f27df5f4b1c7674881737",
+      "bytes": 14917,
+      "name": "compile-peer-numerical-control534.py"
+    },
+    {
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 52314,
+      "sha256": "6ff57c14c01fe80365077f5da1b98d96fc6af36cd4bd3e3f54a351e87534d6c5",
+      "finite_named_files": 3,
+      "descendant_trees": 8,
+      "objects": 13,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22405,
+      "sha256": "57a4157b9df25dce5a1801e7be683bb7a2803908d69384485eb79a5915266023",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 14917,
+    "path": "C:\\Projects\\nmsdk-axone-control\\compile-peer-numerical-control534.py",
+    "sha256": "3990d58c515f2eece6fb798540d52b6e4d9cbd76788f27df5f4b1c7674881737"
+  }
+}

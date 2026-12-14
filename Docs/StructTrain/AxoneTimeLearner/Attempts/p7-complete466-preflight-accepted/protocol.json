@@ -1,0 +1,110 @@
+{
+  "kind": "axone_P7_complete_cpp_control_protocol",
+  "schema_version": 1,
+  "runtime_execution_allowed": true,
+  "new_source_tests": 8,
+  "retained_capacity_source_tests": 11,
+  "old_source_suites_repeated": false,
+  "resource_profile": {
+    "kind": "axone_P7_explicit_host_resource_profile",
+    "schema_version": 1,
+    "profile_id": "P7-host23-group22p5-free2-v1",
+    "execution_root": "4683d09e347a2fcbfe3e8cdf60458204e24365ba",
+    "serial_native_cases": 1,
+    "parallel_native_cases": 10,
+    "native_memory_bytes": 1073741824,
+    "slot_memory_bytes": 2147483648,
+    "coordinator_memory_bytes": 536870912,
+    "group_memory_capacity_bytes": 22548578304,
+    "group_reserved_memory_bytes": 22011707392,
+    "minimum_free_memory_bytes": 2147483648,
+    "outer_allowance_bytes": 536870912,
+    "minimum_host_available_bytes": 24696061952,
+    "controller_memory_bytes": 23622320128,
+    "child_memory_bytes": 25769803776,
+    "outer_memory_bytes": 27917287424,
+    "maximum_processes": 64,
+    "minimum_free_disk_bytes": 68719476736,
+    "host_memory_monitor_semantics": "polled_available_physical_not_atomic",
+    "automatic_native_retry_allowed": false,
+    "scientific_P7_admitted": false
+  },
+  "capacity_profile": {
+    "kind": "axone_P7_exact_input_bundle_capacity",
+    "schema_version": 1,
+    "profile_id": "P7-exact-inputs64-bytes32MiB-v1",
+    "base_blob_oid": "1c0ab10134a48bdf84a9b4fbd80edb05e371ba19",
+    "maximum_members": 64,
+    "maximum_source_bytes": 33554432,
+    "maximum_bundle_bytes": 67108864,
+    "native_gate_maximum_roles": 8,
+    "package_schema_version": 1,
+    "all_original_declarations_required": true,
+    "native_execution_attested": false,
+    "scientific_execution_authorized": false
+  },
+  "scientific_scope": {
+    "groups": 1674,
+    "main_P6_partial": 10,
+    "conditions": 16740,
+    "main_P6_numeric": 300,
+    "parents": 310
+  },
+  "actual_control": {
+    "serial": 1,
+    "windows_per_case": 19,
+    "parallel": 10,
+    "samples_per_case": 570019
+  },
+  "actual_role_entries": 6,
+  "compiler_execution_allowed": false,
+  "automatic_native_retry_allowed": false,
+  "scientific_P7_admitted": false,
+  "full_scientific_matrix_execution_allowed": false,
+  "profile_covers_all310_parent_declaration_counts": false,
+  "original_control05_negative_preserved": true,
+  "frozen_sdk_rebuild_allowed": false,
+  "control_family_domain": "P7-complete-cpp-corpus02-input64-v1",
+  "retained460_source_tests": 8,
+  "exact_new_gate_paths": 11,
+  "legacy_archive_original32_preserved": true,
+  "missing_new_receipt_fallback_allowed": false,
+  "retained461_source_tests": 3,
+  "artifact465": {
+    "owner": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-artifact465-01\\owner.json",
+      "sha256": "fdc14d6f2d438364acd8261d116229455e39ae7f2b88bce3fe0fe5e44b012273",
+      "bytes": 837
+    },
+    "proof": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-artifact465-01\\verification.json",
+      "sha256": "6ddf7fdbaa587581152a6db1ea1f67db92ec49f116dd3d00eb633113601bcd08",
+      "bytes": 5255
+    },
+    "identity": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p7-artifact465-job-01\\owned-process.json",
+      "sha256": "68403bc596712e3cf4ab133e3b87d89a4ef1a407537d037b4907aa29df034adf",
+      "bytes": 270
+    },
+    "runtime": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-artifact465-01\\runtime.json",
+      "sha256": "febca3edddec2698044ee875254f42e673b7d4ee0196d62bc233849a518df49f",
+      "bytes": 16901
+    },
+    "context": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p7-artifact465-01\\complete-macro-context.json",
+      "sha256": "21f38316a544e8377f3314dd51059a69bcdcdc52bb3c58338b79b1d4cac899bc",
+      "bytes": 39330
+    },
+    "source": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\p7-artifact465-source-01\\source.json",
+      "sha256": "13768acfe43089dc77d99e66e0a6700806b1263fa6a15865d1173afcd35a2378",
+      "bytes": 1537
+    },
+    "controller": {
+      "path": "C:\\Projects\\nmsdk-axone-control\\admit-complete-corpus465.py",
+      "sha256": "fc185f8056675f758bdedc60cf1044add32db28fd932ba3396313522f1a32512",
+      "bytes": 21232
+    }
+  }
+}

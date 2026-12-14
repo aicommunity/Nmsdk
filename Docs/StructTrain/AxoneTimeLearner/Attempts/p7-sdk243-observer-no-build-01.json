@@ -1,0 +1,11 @@
+{
+  "kind": "axone_retained_P7_query_only_build_auxiliaries",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "processes_stopped": false,
+  "job_limits_changed": false,
+  "producer_source_commit": "35612239497e96d4a16c95927cc8bf86250039a1",
+  "auxiliaries": [],
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\observe-retained-p7-build243.py\", line 33, in <module>\n    prior=read(owner);assert not prior['finished'],'build_never_started'\n                             ^^^^^^^^^^^^^^^^^^^^^\nAssertionError: build_never_started\n"
+}

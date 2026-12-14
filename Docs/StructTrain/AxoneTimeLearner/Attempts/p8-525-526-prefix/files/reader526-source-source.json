@@ -1,0 +1,56 @@
+{
+  "kind": "axone_P8_reading526_source",
+  "schema_version": 1,
+  "root_commit": "921f02ef08c6aa6e7721d0f2a74792eb8f70839b",
+  "bin_commit": "33a99ef7d4cf8b1c2467912a137ab3f15a074a58",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-evaluation-reading526-v1.json",
+  "files": [
+    {
+      "bytes": 16804,
+      "sha256": "15e873bbfbcd0836e26e139d074b938b19eafd535ebc5c3578bb0cd461b7efd8",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_scientific_evaluation_reading.py",
+      "name": "p8_scientific_evaluation_reading.py"
+    },
+    {
+      "bytes": 11695,
+      "sha256": "219cee972aa6f605a92fa1486ce03234ea3d5aa2dff7155816aecf488a16d04b",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-reading526/read-first-evaluation-window526.py",
+      "name": "read-first-evaluation-window526.py"
+    },
+    {
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "name": "bounded_windows_job_membership.py"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 48716,
+      "sha256": "d3df245e5aeaa0c5f0b7051a904699ba8febdc5b88f7fb2246e30f7778892294",
+      "finite_named_files": 3,
+      "descendant_trees": 5,
+      "objects": 10,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 22029,
+      "sha256": "45eaefe9e4748a905c8022aaba305eb7c60bd35279f21b4c84e22134fff87c39",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\read-first-evaluation-window526.py",
+    "sha256": "219cee972aa6f605a92fa1486ce03234ea3d5aa2dff7155816aecf488a16d04b",
+    "bytes": 11695
+  }
+}

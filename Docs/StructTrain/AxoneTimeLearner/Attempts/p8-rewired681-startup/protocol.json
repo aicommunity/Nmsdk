@@ -1,0 +1,51 @@
+{
+  "kind": "axone_P8_rewired_R2_dispatch",
+  "schema_version": 1,
+  "stage": 681,
+  "mode": "dispatch",
+  "node": "AQUA3060",
+  "native_limits": {
+    "memory_bytes": 6442450944,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 187200
+  },
+  "case_owner_limits": {
+    "memory_bytes": 8589934592,
+    "maximum_processes": 32,
+    "maximum_wall_seconds": 198000
+  },
+  "primary_limits": {
+    "maximum_primary_bytes": 6442450944,
+    "maximum_log_bytes": 67108864,
+    "minimum_free_bytes": 68719476736,
+    "guard_poll_seconds": 1.0
+  },
+  "minimum_start_available_bytes": 17179869184,
+  "minimum_run_available_bytes": 2147483648,
+  "aggregate_primary_bytes": 12884901888,
+  "minimum_disk_free_bytes": 68719476736,
+  "old_scientific_output_headroom_bytes": 25769803776,
+  "maximum_parallel": 2,
+  "limits": {
+    "memory_bytes": 12884901888,
+    "maximum_processes": 64,
+    "maximum_wall_seconds": 199800
+  },
+  "Native_allowed": true,
+  "new_tickets_allowed": false,
+  "automatic_retry_allowed": false,
+  "independent_Test_allowed": false,
+  "full_P8_accepted": false,
+  "qualification": {
+    "directory": "C:\\Projects\\nmsdk-axone-control\\p8-peer680-aqua3060-01",
+    "producer_root": "ed3129cc8abd2361c82ea0b908a6fa07313eec81",
+    "proof": {
+      "bytes": 6557,
+      "sha256": "42fd397a1dccda88e9c8001b3f469ab7b14925d575a25dca625975fd6f559167"
+    },
+    "owner": {
+      "bytes": 808,
+      "sha256": "73577c886358c173321bfa3ea86465726260bc7cbc3ed28bf58298b09327a66c"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "kind": "axone_P8_runtime519_source",
+  "schema_version": 1,
+  "root_commit": "93428124159385951c5b49d68557686d3fd4cc9c",
+  "bin_commit": "ae51726f918c743e45757cb98d3db0f74433ae1d",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-longwall-runtime519-v1.json",
+  "files": [
+    {
+      "bytes": 11918,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-runtime519/prepare-longwall-runtime519.py",
+      "name": "prepare-longwall-runtime519.py",
+      "sha256": "0f7ae0675cd587042a66fb6864be320cf907606803f03e123c1fcd6334c12d1e"
+    },
+    {
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    }
+  ],
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 43336,
+      "sha256": "afce258d3349795ebde6e72f1ea142fbc86f82bf5f0211cfb08eb7194bdb31af",
+      "finite_named_files": 2,
+      "descendant_trees": 5,
+      "objects": 9,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 21762,
+      "sha256": "2bb9b9dde115d315fc8f57c4b6f1b63477e700dd9374af9ba7cdda8ee8967fd0",
+      "finite_named_files": 1,
+      "descendant_trees": 5,
+      "objects": 8,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "entry_record": {
+    "bytes": 11918,
+    "path": "C:\\Projects\\nmsdk-axone-control\\prepare-longwall-runtime519.py",
+    "sha256": "0f7ae0675cd587042a66fb6864be320cf907606803f03e123c1fcd6334c12d1e"
+  }
+}

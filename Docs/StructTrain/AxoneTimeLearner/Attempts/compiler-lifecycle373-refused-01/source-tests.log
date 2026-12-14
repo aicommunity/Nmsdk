@@ -1,0 +1,13 @@
+test_01_operation_error_drains_children_before_propagating (test_compiler_lifecycle.CompilerLifecycle.test_01_operation_error_drains_children_before_propagating) ... ok
+test_02_success_still_requires_whole_job_natural_closure (test_compiler_lifecycle.CompilerLifecycle.test_02_success_still_requires_whole_job_natural_closure) ... ok
+test_03_observer_error_preserves_both_errors_in_the_ledger (test_compiler_lifecycle.CompilerLifecycle.test_03_observer_error_preserves_both_errors_in_the_ledger) ... ok
+test_04_profile_reuse_does_not_invoke_a_shell_or_dump_the_environment (test_compiler_lifecycle.CompilerLifecycle.test_04_profile_reuse_does_not_invoke_a_shell_or_dump_the_environment) ... ok
+test_05_changed_profile_hash_refuses_before_reuse (test_compiler_lifecycle.CompilerLifecycle.test_05_changed_profile_hash_refuses_before_reuse) ... ok
+test_06_profile_options_and_unknown_variables_are_rejected (test_compiler_lifecycle.CompilerLifecycle.test_06_profile_options_and_unknown_variables_are_rejected) ... ok
+test_07_different_compiler_or_architecture_is_rejected (test_compiler_lifecycle.CompilerLifecycle.test_07_different_compiler_or_architecture_is_rejected) ... ok
+test_08_inherited_injected_options_are_removed (test_compiler_lifecycle.CompilerLifecycle.test_08_inherited_injected_options_are_removed) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.574s
+
+OK

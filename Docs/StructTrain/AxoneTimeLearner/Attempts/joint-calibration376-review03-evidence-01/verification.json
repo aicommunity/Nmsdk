@@ -1,0 +1,15 @@
+{
+  "compiler_executed": false,
+  "complete": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\review-closed-joint-calibration376.py\", line 147, in worker\n    ns=namespace('sdk_namespace_before');source=RETAINED/'source';records=read(RETAINED/'source-records.json')['records']\n  File \"C:\\Projects\\nmsdk-axone-control\\review-closed-joint-calibration376.py\", line 90, in namespace\n    size=path.stat().st_size;assert count<100000 and total+size<=8*1024**3\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "finished": true,
+  "full_P8_accepted": false,
+  "generation_repeated": false,
+  "kind": "axone_joint_calibration_closed_source_artifact_review",
+  "models_executed": false,
+  "native_fixture_bodies_executed": false,
+  "original_forced_helper_preserved": true,
+  "original_whole_qualification_accepted": false,
+  "scientific_Cal_Test_performed": false,
+  "tests_repeated": false
+}

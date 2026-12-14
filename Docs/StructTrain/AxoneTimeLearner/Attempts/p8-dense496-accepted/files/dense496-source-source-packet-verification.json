@@ -1,0 +1,43 @@
+{
+  "kind": "axone_isolated_git_source_packet_verification",
+  "schema_version": 1,
+  "complete": true,
+  "checks": [
+    {
+      "repository_path": "",
+      "commit": "4976423141b08a741d6a1e03dfe5e01c2d7a365a",
+      "scopes": [
+        "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-dense496/qualify-dense-window496.py",
+        "Scripts/StructTrain/AxoneTimeLearner/p8_scientific_dense_reading.py",
+        "Scripts/StructTrain/AxoneTimeLearner/framed_artifacts.py",
+        "Scripts/StructTrain/AxoneTimeLearner/joint_calibration_observation.py",
+        "Scripts/StructTrain/AxoneTimeLearner/durable_arbor_store_reading.py",
+        "Scripts/StructTrain/TimeLearner/native_evidence.py",
+        "Scripts/StructTrain/TimeLearner/probe_diagnostics.py",
+        "Scripts/StructTrain/TimeLearner/model_identity.py",
+        "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+      ],
+      "verified_selected_objects": 17,
+      "blobs": 9,
+      "trees": 6,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    },
+    {
+      "repository_path": "Bin",
+      "commit": "f45c5f60d6f3e7258a7cd0ae114c528994ac173b",
+      "scopes": [
+        "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P8-dense496-window-qualification-v1.json"
+      ],
+      "verified_selected_objects": 8,
+      "blobs": 1,
+      "trees": 5,
+      "gitlink_records": [],
+      "all_selected_objects_present": true,
+      "alternates_or_remotes_used": false
+    }
+  ],
+  "project_code_or_tests_executed": false,
+  "builds_or_models_executed": false
+}

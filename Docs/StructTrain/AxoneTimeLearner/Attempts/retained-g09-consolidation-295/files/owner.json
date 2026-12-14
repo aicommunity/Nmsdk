@@ -1,0 +1,37 @@
+{
+  "kind": "axone_retained_g09_postclosure_consolidation_owner",
+  "finished": true,
+  "complete": false,
+  "models_executed": false,
+  "owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-8bcfd026-d67e-422e-a78a-a6d387ed0aff",
+    "all_processes_closed": true,
+    "execution": "process_error",
+    "validity": "valid",
+    "returncode": 1,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134410821122005466",
+      "exit_filetime": "134410821144716699",
+      "kernel_time_100ns": "2031250",
+      "user_time_100ns": "4062500"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 2.287228500004858
+  },
+  "verification": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\retained-g09-consolidation295-01\\verification.json",
+    "bytes": 3642,
+    "sha256": "50eedb8d732d945a286f537ef270e824fc845420b6b2717a2bf2c0f70096a391"
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\consolidate-retained-g09-295.py\", line 169, in main\n    assert job['execution']=='completed' and job['validity']=='valid' and job['returncode']==0 and job['all_processes_closed'] and not job['descendants_terminated']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

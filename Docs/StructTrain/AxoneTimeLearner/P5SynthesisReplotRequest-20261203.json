@@ -1,0 +1,27 @@
+{
+  "kind": "axone_p5_synthesis_replot_request",
+  "schema_version": 1,
+  "root_commit": "170b267c66383c7acce2ff2cc2426330b4bcb9ac",
+  "original_qualified_root": "7db3d72353a94b59ef2012e076e14e5de8da32b4",
+  "original_qualification_sha256": "293f991bb1a8a383bc9fee801fb7699c67e269a83e2d4a5e96860743dbbe8ede",
+  "dataset_sha256": "80a8da81efed4b18ed7720e0400754fbdef7bfbf866d53e44db8fd1213f703b7",
+  "changed_source_paths": [
+    "Scripts/StructTrain/AxoneTimeLearner/Plot-Server15P5Synthesis.py"
+  ],
+  "published_plot_sha256": "c938a1490ce445dceb88cf1eadc299e45d1ca83e3068819c7dbcb880ee34aef6",
+  "bootstrap_sha256": "71fbdf50561a39a65c794f9dbdcf710cc107c16a88b1f0a6d2d9ef410eee1054",
+  "arguments": [
+    "--dataset",
+    "C:\\Projects\\nmsdk-axone-control\\p5-synthesis-source-01\\dataset.json",
+    "--dataset-sha256",
+    "80a8da81efed4b18ed7720e0400754fbdef7bfbf866d53e44db8fd1213f703b7",
+    "--site-packages",
+    "C:\\Projects\\nmsdk-axone-analysis\\py313-mpl3107\\Lib\\site-packages",
+    "--output",
+    "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\p5-synthesis-170b267c-01"
+  ],
+  "reason": "Visual review: highest 480 ms markers clipped at upper axis; add explicit upper margin. Metadata and models are not repeated.",
+  "original_figure_output": "E:\\Nmsdk-AxoneTimeLearner-Data\\Experiments\\p5-synthesis-7db3d723-01",
+  "models_executed": false,
+  "metadata_recollected": false
+}

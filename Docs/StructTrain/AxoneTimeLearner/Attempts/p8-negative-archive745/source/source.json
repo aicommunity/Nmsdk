@@ -1,0 +1,92 @@
+{
+  "entry_record": {
+    "bytes": 8016,
+    "path": "C:\\Projects\\nmsdk-axone-control\\archive-negative-conduction745.py",
+    "sha256": "1ed8e6dc25552e6686011fba755782a55f1106616ff0726cbe9a04a7d755a878"
+  },
+  "kind": "axone_P8_peer745_source",
+  "bin_commit": "ad65cd7c776fdf09c7f51eca4efd0c61dfc437e2",
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/archive-negative-conduction745.json",
+  "root_commit": "38867e44ca784420fc1c28e50cdb553462667fa5",
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 80133,
+      "sha256": "f84764a5d84316787ee5dabcc1b40e8f37327b8aa320be5df2cd3ec6241e61ce",
+      "finite_named_files": 9,
+      "descendant_trees": 6,
+      "objects": 17,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 50519,
+      "sha256": "6d35095631fc009aafccfdc77f3df17fe4c80333594cfa1bec7ddbc4dbed2aeb",
+      "finite_named_files": 39,
+      "descendant_trees": 20,
+      "objects": 60,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "schema_version": 1,
+  "files": [
+    {
+      "name": "Register-AxoneOwnedPipeline.ps1",
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "bytes": 3388,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "name": "archive-negative-conduction745.py",
+      "sha256": "1ed8e6dc25552e6686011fba755782a55f1106616ff0726cbe9a04a7d755a878",
+      "bytes": 8016,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer745/archive-negative-conduction745.py"
+    },
+    {
+      "name": "p8_peer_control_support.py",
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "bytes": 6891,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py"
+    },
+    {
+      "name": "bounded_windows_job_membership.py",
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "bytes": 1882,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py"
+    },
+    {
+      "name": "p8_peer_closed_transport.py",
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5",
+      "bytes": 6800,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py"
+    },
+    {
+      "name": "p8_conduction_negative_archive.py",
+      "sha256": "39c263adb2e3a52356d130eaaf429dde2c5be57d5e4b08534431a10b4caaf3ff",
+      "bytes": 9014,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_conduction_negative_archive.py"
+    },
+    {
+      "name": "Seal-Server15Attempt.py",
+      "sha256": "28bcc4dba2e10a20f22baf952aa9a5f827f72d3753064ffbb1f12d60d512aa43",
+      "bytes": 35175,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py"
+    },
+    {
+      "name": "run-conduction-D1-740.py",
+      "sha256": "f9baff9bb6ad46b03a980f62154f4ab7753b11f46a3a1c444e6c4ca0861d0a29",
+      "bytes": 12179,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer740/run-conduction-D1-740.py"
+    },
+    {
+      "name": "p8_local_cohort_dispatch.py",
+      "sha256": "a64c73b66120f9c3d057548fd5977b154f5355c17b7bad18884776612d32689b",
+      "bytes": 31302,
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_local_cohort_dispatch.py"
+    }
+  ]
+}

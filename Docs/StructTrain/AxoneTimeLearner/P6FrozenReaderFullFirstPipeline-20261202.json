@@ -1,0 +1,80 @@
+{
+  "kind": "axone_all_span_local_evaluation_pipeline",
+  "schema_version": 1,
+  "condition_id": "span25_hetero_activity_frozen",
+  "root_commit": "41f4f1c4632c520791c84e19d747b8e751b0d879",
+  "attempt_id": "alme-41f4f1c4-020-01",
+  "analysis_id": "alme-41f4f1c4-020-01-analysis-01",
+  "analysis_only": false,
+  "native_preexecuted": true,
+  "group_admission": {
+    "kind": "axone_local_evaluation_preexecuted_group_admission",
+    "schema_version": 1,
+    "group_pointer": {
+      "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\local-p6-native-41f4f1c4-span25-01\\pointer.archive.json",
+      "bytes": 810,
+      "sha256": "08e91be482d843b3e43a26bd5818163dbc110e145ca79b3985449c540ea739eb"
+    },
+    "root_commit": "41f4f1c4632c520791c84e19d747b8e751b0d879",
+    "group_id": "3060faaf-e521-4a0a-a922-59d8f26c52b7",
+    "span_ms": 25,
+    "native_cases": 10,
+    "all_owned_jobs_closed": true,
+    "new_model_executed": false,
+    "independent_evaluation_audit_attested": false
+  },
+  "analysis_complete": true,
+  "native_controller_started": false,
+  "native_process_closure_verified": true,
+  "independent_evaluation_audit_complete": true,
+  "finished": true,
+  "scientific_matrix_complete": false,
+  "metadata_reservation_automatically_released": false,
+  "metadata_ticket": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\alme-41f4f1c4-020-01-pipeline-01-metadata.json",
+    "bytes": 763,
+    "sha256": "7c2463896e3075559e7bc72a9c2d6f22944498385c6fac71578d0dd3ba47b599"
+  },
+  "native_pointer": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-020-01\\pointer.archive.json",
+    "bytes": 1039,
+    "sha256": "4c8c8e548855e1675324d98804df8ff98963f82cf575bd961f6898d0b19043b4"
+  },
+  "reader_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-74a1a453-23c3-482d-be1e-755e244874db",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134407111643675507",
+      "exit_filetime": "134407113413563676",
+      "kernel_time_100ns": "111093750",
+      "user_time_100ns": "1578125000"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 177.1504098000005
+  },
+  "metadata_peak_bytes": 221024,
+  "metadata_stop_reason": null,
+  "final_guard_after_job_closure": true,
+  "analysis_pointer": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\alme-41f4f1c4-020-01-analysis-01\\pointer.archive.json",
+    "bytes": 804,
+    "sha256": "19ffe39d44a670f39cb3078e70c8172b1025619c0869213d9f14018f7e42fe98"
+  },
+  "classification_evaluated": true,
+  "classifier_accepted_before_test": false,
+  "diagnostic_evaluation": true,
+  "finished_utc": "2026-12-02T18:55:44.447580+00:00"
+}

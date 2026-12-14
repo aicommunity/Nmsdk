@@ -1,0 +1,77 @@
+{
+  "compiler_or_scientific_process_terminated": false,
+  "controlled_auxiliary_termination": true,
+  "entire_job_closure_still_required": true,
+  "kind": "axone_owned_compiler_completion",
+  "observation": {
+    "all_nonconsole_auxiliaries_closed_naturally": false,
+    "console_hosts_deferred_to_enclosing_owned_worker": [
+      {
+        "creation_filetime": "134415005236800004",
+        "executable": "C:\\Windows\\System32\\conhost.exe",
+        "pid": 1236
+      }
+    ],
+    "controlled_idle_vctip_exit_accounted": true,
+    "entire_job_closure_still_required": true,
+    "identity_query_errors": [],
+    "observed_nonconsole_auxiliary_identities": [],
+    "processes_terminated_by_this_helper": false
+  },
+  "operation_completed": true,
+  "original_worker_terminated": false,
+  "retirement": {
+    "console_closed_naturally": true,
+    "console_identity": null,
+    "console_pid": null,
+    "controlled_exit_code": 9002,
+    "documents": {
+      "auxiliary_natural_exit_attested": false,
+      "no_active_codegen_or_scientific_child": true,
+      "observed_members": [
+        {
+          "creation_filetime": "134415005236716971",
+          "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "pid": 16636,
+          "running": true
+        },
+        {
+          "creation_filetime": "134415005236800004",
+          "executable": "C:\\Windows\\System32\\conhost.exe",
+          "pid": 1236,
+          "running": true
+        },
+        {
+          "creation_filetime": "134415005521535404",
+          "executable": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe",
+          "pid": 17384,
+          "running": true
+        }
+      ],
+      "original_Job": "Local\\AxoneWorker-c721d772-d75d-4d2d-93b9-4e27c8be1f2d",
+      "protected_artifacts": {
+        "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-fixed-header668-control-build-01\\peercontrol.obj": {
+          "bytes": 6671338,
+          "sha256": "48fba2d37657183cbba2d3581c9823a1ca4776cc487ee760a412359ad05ca1d6"
+        },
+        "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\p8-fixed-header668-control-build-01\\runtime\\Test_PulseLib_StorageComponents.exe": {
+          "bytes": 34634240,
+          "sha256": "bc1c2a653f77cef5f903106bda3d9e17ea24e04c66a64e0b509558be7364d7e5"
+        }
+      }
+    },
+    "identity": {
+      "creation_filetime": "134415005521535404",
+      "executable": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\vctip.exe"
+    },
+    "no_worker_children_verified": true,
+    "pid": 17384,
+    "same_handle_exit_times": {
+      "creation_filetime": "134415005521535404",
+      "exit_filetime": "134415005716968511",
+      "kernel_time_100ns": "1562500",
+      "user_time_100ns": "7812500"
+    },
+    "same_process_handle_used": true
+  }
+}

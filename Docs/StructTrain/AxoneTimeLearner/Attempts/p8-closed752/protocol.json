@@ -1,0 +1,16 @@
+{
+  "kind": "axone_P8_saved_FP_timing752",
+  "node": "AQUA3060",
+  "Native_allowed": false,
+  "models_allowed": false,
+  "threshold_change_allowed": false,
+  "new_claims_allowed": false,
+  "maximum_selected_windows": 9,
+  "TN_neighbors_per_FP": 3,
+  "selection": "L1 distance of three source interspike intervals in ticks; tie by ordinal; post-hoc",
+  "limits": {
+    "memory_bytes": 2147483648,
+    "maximum_processes": 16,
+    "maximum_wall_seconds": 1800
+  }
+}

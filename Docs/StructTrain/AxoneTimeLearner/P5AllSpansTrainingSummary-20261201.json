@@ -1,0 +1,1305 @@
+{
+  "kind": "axone_all_spans_local_m4_training_summary",
+  "schema_version": 1,
+  "analysis_complete": true,
+  "model_executed": false,
+  "classification_evaluated": false,
+  "scientific_verdict": null,
+  "producer_sha256": "f93b1b1227a00f2e1ac3aefdcb0f402dc53ec917135db728e0e4eecb002fd71a",
+  "scientific_conditions": 50,
+  "native_cases": 55,
+  "builder_checks": 5,
+  "cold_cases": 50,
+  "by_span": {
+    "25": {
+      "conditions": 10,
+      "exact": 2,
+      "states": {
+        "Exact": 2,
+        "OutsideTolerance": 8
+      },
+      "actual_training_windows": 1052
+    },
+    "50": {
+      "conditions": 10,
+      "exact": 2,
+      "states": {
+        "Exact": 2,
+        "OutsideTolerance": 8
+      },
+      "actual_training_windows": 1052
+    },
+    "100": {
+      "conditions": 10,
+      "exact": 2,
+      "states": {
+        "Exact": 2,
+        "OutsideTolerance": 8
+      },
+      "actual_training_windows": 1052
+    },
+    "200": {
+      "conditions": 10,
+      "exact": 2,
+      "states": {
+        "Exact": 2,
+        "OutsideTolerance": 8
+      },
+      "actual_training_windows": 1052
+    },
+    "480": {
+      "conditions": 10,
+      "exact": 2,
+      "states": {
+        "Exact": 2,
+        "OutsideTolerance": 8
+      },
+      "actual_training_windows": 1052
+    }
+  },
+  "conditions": [
+    {
+      "id": "span25_uniform_managed",
+      "span_ms": 25,
+      "method": "managed",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "uniform",
+      "presentations": 14,
+      "state": "Exact",
+      "exact": true,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        540,
+        455,
+        293,
+        40
+      ],
+      "first_trace_sha256": "a43eb072001a220437a32ab19f5fa878b839e107464aa7389f68f8dce722b938"
+    },
+    {
+      "id": "span25_uniform_teacher_plastic",
+      "span_ms": 25,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        284,
+        284,
+        284,
+        40
+      ],
+      "first_trace_sha256": "a43eb072001a220437a32ab19f5fa878b839e107464aa7389f68f8dce722b938"
+    },
+    {
+      "id": "span25_uniform_teacher_frozen",
+      "span_ms": 25,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "first_trace_sha256": "a43eb072001a220437a32ab19f5fa878b839e107464aa7389f68f8dce722b938"
+    },
+    {
+      "id": "span25_uniform_activity_plastic",
+      "span_ms": 25,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "first_trace_sha256": "a43eb072001a220437a32ab19f5fa878b839e107464aa7389f68f8dce722b938"
+    },
+    {
+      "id": "span25_uniform_activity_frozen",
+      "span_ms": 25,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "first_trace_sha256": "a43eb072001a220437a32ab19f5fa878b839e107464aa7389f68f8dce722b938"
+    },
+    {
+      "id": "span25_hetero_managed",
+      "span_ms": 25,
+      "method": "managed",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "hetero",
+      "presentations": 14,
+      "state": "Exact",
+      "exact": true,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        540,
+        455,
+        293,
+        40
+      ],
+      "first_trace_sha256": "bad5c9c80aadff84a708981c012bb5136408b7a7775ac16f3e22fe5edc209c96"
+    },
+    {
+      "id": "span25_hetero_teacher_plastic",
+      "span_ms": 25,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        284,
+        284,
+        284,
+        40
+      ],
+      "first_trace_sha256": "bad5c9c80aadff84a708981c012bb5136408b7a7775ac16f3e22fe5edc209c96"
+    },
+    {
+      "id": "span25_hetero_teacher_frozen",
+      "span_ms": 25,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "first_trace_sha256": "bad5c9c80aadff84a708981c012bb5136408b7a7775ac16f3e22fe5edc209c96"
+    },
+    {
+      "id": "span25_hetero_activity_plastic",
+      "span_ms": 25,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "first_trace_sha256": "bad5c9c80aadff84a708981c012bb5136408b7a7775ac16f3e22fe5edc209c96"
+    },
+    {
+      "id": "span25_hetero_activity_frozen",
+      "span_ms": 25,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "first_trace_sha256": "bad5c9c80aadff84a708981c012bb5136408b7a7775ac16f3e22fe5edc209c96"
+    },
+    {
+      "id": "span50_uniform_managed",
+      "span_ms": 50,
+      "method": "managed",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "uniform",
+      "presentations": 14,
+      "state": "Exact",
+      "exact": true,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        1040,
+        876,
+        540,
+        40
+      ],
+      "first_trace_sha256": "1521226a8c1ae8497044527c58bd736b9ae73d8b29df83cc5c73cb9e8e5b3f0c"
+    },
+    {
+      "id": "span50_uniform_teacher_plastic",
+      "span_ms": 50,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        593,
+        593,
+        593,
+        40
+      ],
+      "first_trace_sha256": "1521226a8c1ae8497044527c58bd736b9ae73d8b29df83cc5c73cb9e8e5b3f0c"
+    },
+    {
+      "id": "span50_uniform_teacher_frozen",
+      "span_ms": 50,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "first_trace_sha256": "1521226a8c1ae8497044527c58bd736b9ae73d8b29df83cc5c73cb9e8e5b3f0c"
+    },
+    {
+      "id": "span50_uniform_activity_plastic",
+      "span_ms": 50,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "first_trace_sha256": "1521226a8c1ae8497044527c58bd736b9ae73d8b29df83cc5c73cb9e8e5b3f0c"
+    },
+    {
+      "id": "span50_uniform_activity_frozen",
+      "span_ms": 50,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "first_trace_sha256": "1521226a8c1ae8497044527c58bd736b9ae73d8b29df83cc5c73cb9e8e5b3f0c"
+    },
+    {
+      "id": "span50_hetero_managed",
+      "span_ms": 50,
+      "method": "managed",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "hetero",
+      "presentations": 14,
+      "state": "Exact",
+      "exact": true,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        1040,
+        876,
+        540,
+        40
+      ],
+      "first_trace_sha256": "14006649a7623c2d392c7f0e20ec652d6550b8df184e6470fcf581c0c528bcf7"
+    },
+    {
+      "id": "span50_hetero_teacher_plastic",
+      "span_ms": 50,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        593,
+        593,
+        593,
+        40
+      ],
+      "first_trace_sha256": "14006649a7623c2d392c7f0e20ec652d6550b8df184e6470fcf581c0c528bcf7"
+    },
+    {
+      "id": "span50_hetero_teacher_frozen",
+      "span_ms": 50,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "first_trace_sha256": "14006649a7623c2d392c7f0e20ec652d6550b8df184e6470fcf581c0c528bcf7"
+    },
+    {
+      "id": "span50_hetero_activity_plastic",
+      "span_ms": 50,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "first_trace_sha256": "14006649a7623c2d392c7f0e20ec652d6550b8df184e6470fcf581c0c528bcf7"
+    },
+    {
+      "id": "span50_hetero_activity_frozen",
+      "span_ms": 50,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "first_trace_sha256": "14006649a7623c2d392c7f0e20ec652d6550b8df184e6470fcf581c0c528bcf7"
+    },
+    {
+      "id": "span100_uniform_managed",
+      "span_ms": 100,
+      "method": "managed",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "uniform",
+      "presentations": 14,
+      "state": "Exact",
+      "exact": true,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        2040,
+        1706,
+        1040,
+        40
+      ],
+      "first_trace_sha256": "1218f1204ba3cf1a7a8ad612077af27cff7ece528712f9b031cbb4f6b5d34b78"
+    },
+    {
+      "id": "span100_uniform_teacher_plastic",
+      "span_ms": 100,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        214,
+        214,
+        214,
+        40
+      ],
+      "first_trace_sha256": "1218f1204ba3cf1a7a8ad612077af27cff7ece528712f9b031cbb4f6b5d34b78"
+    },
+    {
+      "id": "span100_uniform_teacher_frozen",
+      "span_ms": 100,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "first_trace_sha256": "1218f1204ba3cf1a7a8ad612077af27cff7ece528712f9b031cbb4f6b5d34b78"
+    },
+    {
+      "id": "span100_uniform_activity_plastic",
+      "span_ms": 100,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "first_trace_sha256": "1218f1204ba3cf1a7a8ad612077af27cff7ece528712f9b031cbb4f6b5d34b78"
+    },
+    {
+      "id": "span100_uniform_activity_frozen",
+      "span_ms": 100,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "first_trace_sha256": "1218f1204ba3cf1a7a8ad612077af27cff7ece528712f9b031cbb4f6b5d34b78"
+    },
+    {
+      "id": "span100_hetero_managed",
+      "span_ms": 100,
+      "method": "managed",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "hetero",
+      "presentations": 14,
+      "state": "Exact",
+      "exact": true,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        2040,
+        1706,
+        1040,
+        40
+      ],
+      "first_trace_sha256": "d8c100ed4a6ca537e1b4c75af382e7154058c9d5d6039497b7296c748b412fc2"
+    },
+    {
+      "id": "span100_hetero_teacher_plastic",
+      "span_ms": 100,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        214,
+        215,
+        216,
+        40
+      ],
+      "first_trace_sha256": "d8c100ed4a6ca537e1b4c75af382e7154058c9d5d6039497b7296c748b412fc2"
+    },
+    {
+      "id": "span100_hetero_teacher_frozen",
+      "span_ms": 100,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "first_trace_sha256": "d8c100ed4a6ca537e1b4c75af382e7154058c9d5d6039497b7296c748b412fc2"
+    },
+    {
+      "id": "span100_hetero_activity_plastic",
+      "span_ms": 100,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "first_trace_sha256": "d8c100ed4a6ca537e1b4c75af382e7154058c9d5d6039497b7296c748b412fc2"
+    },
+    {
+      "id": "span100_hetero_activity_frozen",
+      "span_ms": 100,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "first_trace_sha256": "d8c100ed4a6ca537e1b4c75af382e7154058c9d5d6039497b7296c748b412fc2"
+    },
+    {
+      "id": "span200_uniform_managed",
+      "span_ms": 200,
+      "method": "managed",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "uniform",
+      "presentations": 14,
+      "state": "Exact",
+      "exact": true,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        4040,
+        3374,
+        2040,
+        40
+      ],
+      "first_trace_sha256": "62ad1eee33f431a0e99a98deda33449438a011059f4d02390aa5547ee065d9e0"
+    },
+    {
+      "id": "span200_uniform_teacher_plastic",
+      "span_ms": 200,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        16,
+        16,
+        16,
+        40
+      ],
+      "first_trace_sha256": "62ad1eee33f431a0e99a98deda33449438a011059f4d02390aa5547ee065d9e0"
+    },
+    {
+      "id": "span200_uniform_teacher_frozen",
+      "span_ms": 200,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "first_trace_sha256": "62ad1eee33f431a0e99a98deda33449438a011059f4d02390aa5547ee065d9e0"
+    },
+    {
+      "id": "span200_uniform_activity_plastic",
+      "span_ms": 200,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "first_trace_sha256": "62ad1eee33f431a0e99a98deda33449438a011059f4d02390aa5547ee065d9e0"
+    },
+    {
+      "id": "span200_uniform_activity_frozen",
+      "span_ms": 200,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "first_trace_sha256": "62ad1eee33f431a0e99a98deda33449438a011059f4d02390aa5547ee065d9e0"
+    },
+    {
+      "id": "span200_hetero_managed",
+      "span_ms": 200,
+      "method": "managed",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "hetero",
+      "presentations": 14,
+      "state": "Exact",
+      "exact": true,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        4040,
+        3374,
+        2040,
+        40
+      ],
+      "first_trace_sha256": "46af7b808d92ad840b7a1ff6a4e9a7debc6d9a5374d2c8515bf8356e56171de0"
+    },
+    {
+      "id": "span200_hetero_teacher_plastic",
+      "span_ms": 200,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        15,
+        16,
+        16,
+        40
+      ],
+      "first_trace_sha256": "46af7b808d92ad840b7a1ff6a4e9a7debc6d9a5374d2c8515bf8356e56171de0"
+    },
+    {
+      "id": "span200_hetero_teacher_frozen",
+      "span_ms": 200,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "first_trace_sha256": "46af7b808d92ad840b7a1ff6a4e9a7debc6d9a5374d2c8515bf8356e56171de0"
+    },
+    {
+      "id": "span200_hetero_activity_plastic",
+      "span_ms": 200,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "first_trace_sha256": "46af7b808d92ad840b7a1ff6a4e9a7debc6d9a5374d2c8515bf8356e56171de0"
+    },
+    {
+      "id": "span200_hetero_activity_frozen",
+      "span_ms": 200,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "first_trace_sha256": "46af7b808d92ad840b7a1ff6a4e9a7debc6d9a5374d2c8515bf8356e56171de0"
+    },
+    {
+      "id": "span480_uniform_managed",
+      "span_ms": 480,
+      "method": "managed",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "uniform",
+      "presentations": 14,
+      "state": "Exact",
+      "exact": true,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        9640,
+        8040,
+        4840,
+        40
+      ],
+      "first_trace_sha256": "5107b4aeded0474cb1470a06e5b33149af5556d44ff5789f2294854503853dbc"
+    },
+    {
+      "id": "span480_uniform_teacher_plastic",
+      "span_ms": 480,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        2,
+        2,
+        2,
+        40
+      ],
+      "first_trace_sha256": "5107b4aeded0474cb1470a06e5b33149af5556d44ff5789f2294854503853dbc"
+    },
+    {
+      "id": "span480_uniform_teacher_frozen",
+      "span_ms": 480,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "first_trace_sha256": "5107b4aeded0474cb1470a06e5b33149af5556d44ff5789f2294854503853dbc"
+    },
+    {
+      "id": "span480_uniform_activity_plastic",
+      "span_ms": 480,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "first_trace_sha256": "5107b4aeded0474cb1470a06e5b33149af5556d44ff5789f2294854503853dbc"
+    },
+    {
+      "id": "span480_uniform_activity_frozen",
+      "span_ms": 480,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "uniform",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "final_ticks": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "first_trace_sha256": "5107b4aeded0474cb1470a06e5b33149af5556d44ff5789f2294854503853dbc"
+    },
+    {
+      "id": "span480_hetero_managed",
+      "span_ms": 480,
+      "method": "managed",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "hetero",
+      "presentations": 14,
+      "state": "Exact",
+      "exact": true,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        9640,
+        8040,
+        4840,
+        40
+      ],
+      "first_trace_sha256": "6207b479162e952931fcf3c331853b8a4ca2a43b7c92eafab3a971b251527881"
+    },
+    {
+      "id": "span480_hetero_teacher_plastic",
+      "span_ms": 480,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        2,
+        2,
+        2,
+        40
+      ],
+      "first_trace_sha256": "6207b479162e952931fcf3c331853b8a4ca2a43b7c92eafab3a971b251527881"
+    },
+    {
+      "id": "span480_hetero_teacher_frozen",
+      "span_ms": 480,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "first_trace_sha256": "6207b479162e952931fcf3c331853b8a4ca2a43b7c92eafab3a971b251527881"
+    },
+    {
+      "id": "span480_hetero_activity_plastic",
+      "span_ms": 480,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "first_trace_sha256": "6207b479162e952931fcf3c331853b8a4ca2a43b7c92eafab3a971b251527881"
+    },
+    {
+      "id": "span480_hetero_activity_frozen",
+      "span_ms": 480,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "initial_state_id": "hetero",
+      "presentations": 128,
+      "state": "OutsideTolerance",
+      "exact": false,
+      "initial_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "final_ticks": [
+        100,
+        140,
+        220,
+        40
+      ],
+      "first_trace_sha256": "6207b479162e952931fcf3c331853b8a4ca2a43b7c92eafab3a971b251527881"
+    }
+  ],
+  "parents": [
+    {
+      "span_ms": 25,
+      "analysis_pointer": "Seals/p5-local-span25-full-0a8795fa-01-analysis-03/pointer.archive.json",
+      "analysis_pointer_sha256": "c71e2aa3f04e68fb02b18d1b5d89fc6c5b608767b68361519667ca5be83b4fbb",
+      "native_pointer": "Seals/p5-local-span25-full-0a8795fa-01/pointer.archive.json",
+      "native_manifest_sha256": "3eb38a0ecbe2dea57aa41597651bc582551386e4ba220eb446baa09e245d08c6"
+    },
+    {
+      "span_ms": 50,
+      "analysis_pointer": "Seals/p5-local-span50-full-0a8795fa-01-analysis-01/pointer.archive.json",
+      "analysis_pointer_sha256": "d0b58e9ff9b1fbb8959aba89c0a125d56fb8070011196a0c1cff8c654d8159bc",
+      "native_pointer": "Seals/p5-local-span50-full-0a8795fa-01/pointer.archive.json",
+      "native_manifest_sha256": "f265af04fa9d5b05b8118529d64477b8358506d8f533074b60e9b42114d5c25f"
+    },
+    {
+      "span_ms": 100,
+      "analysis_pointer": "Seals/p5-local-span100-full-0a8795fa-01-analysis-01/pointer.archive.json",
+      "analysis_pointer_sha256": "6f9a38f80a1a03b52955e0ebf9ca831bb1b200175938896f771fa7e277e084ca",
+      "native_pointer": "Seals/p5-local-span100-full-0a8795fa-01/pointer.archive.json",
+      "native_manifest_sha256": "4e319275934d661e51933d7367461449d1d44a3a359b4a25ce8467d98b3eaaa6"
+    },
+    {
+      "span_ms": 200,
+      "analysis_pointer": "Seals/p5-local-span200-full-0a8795fa-01-analysis-01/pointer.archive.json",
+      "analysis_pointer_sha256": "ed2c0889d5aedd417c6be58f2284896ea078756b06050df5e951006e6b6bf768",
+      "native_pointer": "Seals/p5-local-span200-full-0a8795fa-01/pointer.archive.json",
+      "native_manifest_sha256": "b59ae0fa1a17423465b924b6023ea06c3298962e7488b95c280ab26f8cfed137"
+    },
+    {
+      "span_ms": 480,
+      "analysis_pointer": "Seals/p5-local-span480-full-0a8795fa-01-analysis-01/pointer.archive.json",
+      "analysis_pointer_sha256": "2520bf9d07319e8fcbbcf145045785a3afc8a67da2b8923f432823bcd5503c53",
+      "native_pointer": "Seals/p5-local-span480-full-0a8795fa-01/pointer.archive.json",
+      "native_manifest_sha256": "1b422277fdae56986dbffc6e35c0cfef9d5bf2b2916ab23832dbebd18fc01ef4"
+    }
+  ],
+  "actual_training_windows": 5260,
+  "actual_training_samples": 157805260,
+  "cold_analysis_pointer_sha256": "5a4b2e75923cfbfb72c4a3bde0b3a78e4a6122d2077d7bdde4384ec9ab0bf3e9",
+  "calibration_and_test_executed": false,
+  "cross_method_comparison_performed": false,
+  "scope": "Complete descriptive P5 training inventory; Exact is not a classification result or a completion requirement."
+}

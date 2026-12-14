@@ -1,0 +1,116 @@
+{
+  "kind": "axone_P8_peer702_source",
+  "bin_commit": "50422bbf95d5009a957442c94e33b4a666ffc43d",
+  "schema_version": 1,
+  "policy_workspace_path": "Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P8/operations-v1/read-full-activity702.json",
+  "packs": [
+    {
+      "name": "root.pack",
+      "repository_path": "",
+      "bytes": 83304,
+      "sha256": "f2b8255b8c4252589d35ca4f480493e1fbc414a65a025fc4efaf84654ea1bcaa",
+      "finite_named_files": 13,
+      "descendant_trees": 5,
+      "objects": 20,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    },
+    {
+      "name": "Bin.pack",
+      "repository_path": "Bin",
+      "bytes": 40388,
+      "sha256": "4c9df166edd9d9fcece0f65511e6529393d5c5d4186d3abedc621d8e36787970",
+      "finite_named_files": 8,
+      "descendant_trees": 14,
+      "objects": 24,
+      "all_scope_trees_included": true,
+      "gitlink_records": []
+    }
+  ],
+  "root_commit": "8369f002cc3cef4888e7552812ee6e3bfa846873",
+  "files": [
+    {
+      "sha256": "b8623f4bb986f38925be6054be98046950dafc1df34ceb446d338721c54ac979",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Register-AxoneOwnedPipeline.ps1",
+      "bytes": 3388,
+      "name": "Register-AxoneOwnedPipeline.ps1"
+    },
+    {
+      "sha256": "4f467fa1fabe58f425187fa6ec13cd8c27f49ac39d387fcb6b45a0966b466353",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Operations/p8-peer702/read-full-activity702.py",
+      "bytes": 6228,
+      "name": "read-full-activity702.py"
+    },
+    {
+      "sha256": "9cd7eaca66c96fe775435c587c021954a982b7d850070a89c0d3c602f9905a4e",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_control_support.py",
+      "bytes": 6891,
+      "name": "p8_peer_control_support.py"
+    },
+    {
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bounded_windows_job_membership.py",
+      "bytes": 1882,
+      "name": "bounded_windows_job_membership.py"
+    },
+    {
+      "sha256": "ae8bd611e03883c65d14a14d56a8d609230ea7d4c5152b1511c48ad5238d6401",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_activity_publication.py",
+      "bytes": 8580,
+      "name": "p8_activity_publication.py"
+    },
+    {
+      "sha256": "432dde5d8fd8f3b19352ad590a1ef2fca400c713eb74e57d99c87278e5698715",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_activity_case_archive.py",
+      "bytes": 12481,
+      "name": "p8_activity_case_archive.py"
+    },
+    {
+      "sha256": "d7a65ba770781bd636c430de648b876c8d0480c4aafb9863b6f2ab9eff54f1a5",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_peer_closed_transport.py",
+      "bytes": 6800,
+      "name": "p8_peer_closed_transport.py"
+    },
+    {
+      "sha256": "642d85efae461d4141a3531c9efd57def03c653e0b5cc93b786ece5046630286",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_activity_semantics.py",
+      "bytes": 5642,
+      "name": "p8_activity_semantics.py"
+    },
+    {
+      "sha256": "5f1905225819a4c2c934b7af8fb60c700194519bfb940ed7a9add5a684c99b46",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py",
+      "bytes": 33160,
+      "name": "Seal-Server15Attempt.py"
+    },
+    {
+      "sha256": "bab8fe671a0d86d4b0d45b17697a2900db7c20a8499a42b28cff0c50d4adba5a",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_server15_cohost_resources.py",
+      "bytes": 7485,
+      "name": "p8_server15_cohost_resources.py"
+    },
+    {
+      "sha256": "0fb1dc3611d1734e95d48ca555d61ccf7fe91ba789fed4f96aa1908fce0912fb",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_cohort_independent_reading.py",
+      "bytes": 12124,
+      "name": "p8_cohort_independent_reading.py"
+    },
+    {
+      "sha256": "1487fab9a698eafe2cf9ef251d19c537393c237b51cf1c510ec990f73e9d28de",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_cohort_case_archive.py",
+      "bytes": 18778,
+      "name": "p8_cohort_case_archive.py"
+    },
+    {
+      "sha256": "451d3eb481fc0e32fa200ba7ed7b377ef9ec2da5f0b5d12cf4c53d0c173efd39",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p8_interleaved_reader_context.py",
+      "bytes": 2632,
+      "name": "p8_interleaved_reader_context.py"
+    }
+  ],
+  "entry_record": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\read-full-activity702.py",
+    "sha256": "4f467fa1fabe58f425187fa6ec13cd8c27f49ac39d387fcb6b45a0966b466353",
+    "bytes": 6228
+  }
+}

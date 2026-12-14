@@ -1,0 +1,80 @@
+{
+  "kind": "axone_retained_p7_parent_cpp_metadata_worker",
+  "finished": true,
+  "complete": true,
+  "models_created": 0,
+  "P7_native_binding_admitted": false,
+  "compiler_returncode": 0,
+  "probe_returncode": 0,
+  "checks_passed": 26,
+  "actual_retained_parents": 10,
+  "probe": {
+    "P7_native_binding_admitted": false,
+    "actual_retained_parents": 10,
+    "checks": [
+      "actual_parent_axone_span100_c1000pf_ns_canonical_b128",
+      "actual_parent_axone_span100_c1000pf_ns_canonical_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_canonical_b512",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s00_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s01_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s02_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s03_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s04_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s05_b2048",
+      "actual_parent_axone_span100_c1000pf_ns_hetero_s06_b2048",
+      "original_native_not_promoted",
+      "composite_native_not_promoted",
+      "new_tail_capture_required",
+      "diagnostic_classifier_not_promoted",
+      "changed_trace_digest_rejected",
+      "changed_observation_digest_rejected",
+      "changed_physical_digest_rejected",
+      "changed_prefix_chronology_rejected",
+      "missing_tail_window_rejected",
+      "different_original_train_rejected",
+      "changed_postcal_graph_rejected",
+      "different_frequency_rejected",
+      "schema2_shape_is_not_catalog_admission",
+      "original_not_renamed_to_tail",
+      "global_original_attestation_not_promoted",
+      "original_pointer_stays_failed"
+    ],
+    "checks_passed": 26,
+    "global_catalog_fixture_is_source_only": true,
+    "kind": "axone_retained_p7_parent_metadata_probe",
+    "loaded_qt_core": "C:\\Qt\\5.15.2\\msvc2019_64\\bin\\Qt5Core.dll",
+    "models_created": 0
+  },
+  "compiler_profile": {
+    "path": "C:\\Projects\\nmsdk-axone-builds\\b80d969b-main-peer-host-release-01\\CMakeCache.txt",
+    "bytes": 43756,
+    "sha256": "9a39c63b711283f03219e90f2630b7022b481eb13aaded26a94ddd4e6d0c7f6c"
+  },
+  "dependencies": [
+    {
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.40.33807\\bin\\Hostx64\\x64\\cl.exe",
+      "bytes": 851936,
+      "sha256": "7ee39836589d0359e76a672799998e2dcd4f063a32befcce4f526c04ffa0a3ad"
+    },
+    {
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Auxiliary\\Build\\vcvars64.bat",
+      "bytes": 39,
+      "sha256": "6b516d8fcf543c14b2d861e1f45661e0029230fe0dc48e86ce78522801822209"
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\lib\\Qt5Core.lib",
+      "bytes": 2965236,
+      "sha256": "745b11319d24cac1d2427ffb52bdba6aed7ad51fc1b62e7d8f7aaecbd54b360c"
+    },
+    {
+      "path": "C:\\Qt\\5.15.2\\msvc2019_64\\bin\\Qt5Core.dll",
+      "bytes": 6023664,
+      "sha256": "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a"
+    }
+  ],
+  "executable": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\retained-p7-parent239-cpp-qualification-01\\artifacts\\retained_p7_parent_probe.exe",
+    "bytes": 124928,
+    "sha256": "dbc245021d595aa7578dba86ec9ad8104e9470930ff4e37b63c121a2fbb55972"
+  }
+}

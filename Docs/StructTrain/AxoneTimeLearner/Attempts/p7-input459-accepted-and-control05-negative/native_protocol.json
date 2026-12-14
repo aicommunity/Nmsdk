@@ -1,0 +1,1822 @@
+{
+  "control_plan_record": {
+    "bytes": 1403,
+    "sha256": "a3ab1a755ec8fedd16e4775d72e02d1e27b5cb099c57e88115399ada297cede7",
+    "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-control-v1/plan.json"
+  },
+  "controlled_condition_id": "span50_uniform_teacher_plastic__batch021",
+  "engineering_only": true,
+  "expected_test_ids": [
+    "P7Control/AxoneRobustnessWindowControl.ReplaysOneWholeFrozenParentBatch/serial_0",
+    "P7Control/AxoneRobustnessWindowControl.ReplaysOneWholeFrozenParentBatch/parallel_0",
+    "P7Control/AxoneRobustnessWindowControl.ReplaysOneWholeFrozenParentBatch/parallel_1",
+    "P7Control/AxoneRobustnessWindowControl.ReplaysOneWholeFrozenParentBatch/parallel_2",
+    "P7Control/AxoneRobustnessWindowControl.ReplaysOneWholeFrozenParentBatch/parallel_3",
+    "P7Control/AxoneRobustnessWindowControl.ReplaysOneWholeFrozenParentBatch/parallel_4",
+    "P7Control/AxoneRobustnessWindowControl.ReplaysOneWholeFrozenParentBatch/parallel_5",
+    "P7Control/AxoneRobustnessWindowControl.ReplaysOneWholeFrozenParentBatch/parallel_6",
+    "P7Control/AxoneRobustnessWindowControl.ReplaysOneWholeFrozenParentBatch/parallel_7",
+    "P7Control/AxoneRobustnessWindowControl.ReplaysOneWholeFrozenParentBatch/parallel_8",
+    "P7Control/AxoneRobustnessWindowControl.ReplaysOneWholeFrozenParentBatch/parallel_9"
+  ],
+  "kind": "axone_robustness_window_control_contract",
+  "primary_scientific_replicates": 0,
+  "protocol_id": "P7-window-1plus10-control-v1",
+  "runtime_execution_allowed": true,
+  "schema_version": 1,
+  "source_model_count": 310,
+  "source_records": [
+    {
+      "canonical_lf_bytes": 158260,
+      "canonical_lf_sha256": "349bd1b67f0f112e27a8c800b3db7ca29f725ed11c38741a3233820f784b93be",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span100_f20000.json"
+    },
+    {
+      "canonical_lf_bytes": 158593,
+      "canonical_lf_sha256": "7c08e2766c8073cd4e049bce3e667b472d562315648af35bf46c3e9cfb72f6f3",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span200_f20000.json"
+    },
+    {
+      "canonical_lf_bytes": 157301,
+      "canonical_lf_sha256": "bc4ea470fe6871d16504921c06b9789f4fad291b3e9d6d0b8294162f420f6f21",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span25_f20000.json"
+    },
+    {
+      "canonical_lf_bytes": 157048,
+      "canonical_lf_sha256": "1bc3576f3616aac59b493ca57f8277775f000738c369ad9139ebb6e1dc8092dc",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span480_f20000.json"
+    },
+    {
+      "canonical_lf_bytes": 157442,
+      "canonical_lf_sha256": "5ff332532701ae6644b91a8b716cb06e21374350bdaebd0089ba5b5fb78a0da6",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-inputs-v1/span50_f20000.json"
+    },
+    {
+      "canonical_lf_bytes": 15615,
+      "canonical_lf_sha256": "546395a320c0659b8c2a1bb369132aebfc8783b1f8f9eb84472f6e301526151f",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/main-matrix-26x10-v1/plan.json"
+    },
+    {
+      "canonical_lf_bytes": 556782,
+      "canonical_lf_sha256": "c151999835295e4a1ecfc977bd4371366633cecb1019a4890fd7f11f2b1c88ab",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/all-spans-robustness-execution-source-v1/span50_f20000.json"
+    },
+    {
+      "canonical_lf_bytes": 779336,
+      "canonical_lf_sha256": "641d5f442b86ecd75794e9a60229ac15284e6988c251e10f9fee6466913d96b0",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/all-spans-robustness-source-v1/span50_f20000.json"
+    },
+    {
+      "canonical_lf_bytes": 2666,
+      "canonical_lf_sha256": "e288a34468eabd857aa0f0961f8189ae01d2b9efc3ce75b493ed3d0039944085",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/engineering-pipeline-source-v1/compute-predecessor.json"
+    },
+    {
+      "canonical_lf_bytes": 533,
+      "canonical_lf_sha256": "10ae06ce669d581466633ae4b76b22deaab0f17db873e180aa6a8c8feab2ccd0",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/group-plan-source-v1/profile.json"
+    },
+    {
+      "canonical_lf_bytes": 14547,
+      "canonical_lf_sha256": "9fc8990ba3b41753cda8275c84ecc75ae940fb13be1c7afd3849c1b593bc7ef4",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batch-source-v1/span50_f20000.json"
+    },
+    {
+      "canonical_lf_bytes": 1958,
+      "canonical_lf_sha256": "72958fa774f327972c9ffd20fab8865a11d104c5a1f03d3570894ef371c65990",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch008.json"
+    },
+    {
+      "canonical_lf_bytes": 1958,
+      "canonical_lf_sha256": "83e8d667c56ffb33c538672223e81fb8d7168bf7bd080996ba88eeaa5d3a5e94",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch009.json"
+    },
+    {
+      "canonical_lf_bytes": 1958,
+      "canonical_lf_sha256": "c3850e186f07effa1ac003c327c12dfad0ef5956b5429d432a5b9c807c28fbc7",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch010.json"
+    },
+    {
+      "canonical_lf_bytes": 1958,
+      "canonical_lf_sha256": "92f62e24de7e3a84fe319ba7e0db8f2b4d71cc28df15ba8a4bad838cba1ed476",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch011.json"
+    },
+    {
+      "canonical_lf_bytes": 1958,
+      "canonical_lf_sha256": "5117b458413ccf224e3b93180be30269f523f140f6a0213ece5867f1d73bb249",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch012.json"
+    },
+    {
+      "canonical_lf_bytes": 1958,
+      "canonical_lf_sha256": "0ceb762b42aed750476007912f9a8ac0a1201aae4e6ee1bffa2c88c40b90f880",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch013.json"
+    },
+    {
+      "canonical_lf_bytes": 1958,
+      "canonical_lf_sha256": "ebc986d95cc0f5514cf4bc47b7c7647f3da9b771bbf532ed594e0a7963d95455",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch014.json"
+    },
+    {
+      "canonical_lf_bytes": 1958,
+      "canonical_lf_sha256": "2e2d86a04c7972a8ba9f926920dd4423caf0633367d1bfce77b9267de4b1d2e2",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch015.json"
+    },
+    {
+      "canonical_lf_bytes": 1958,
+      "canonical_lf_sha256": "afcd7ba1a59c263b67d395619c37916301235a44f94f50531d9214358ca764e3",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch016.json"
+    },
+    {
+      "canonical_lf_bytes": 1958,
+      "canonical_lf_sha256": "bf509af93b5b56711c56741d9f57d1f3bcb708b1448b9dbdf9125082c3cdaa8c",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch017.json"
+    },
+    {
+      "canonical_lf_bytes": 1958,
+      "canonical_lf_sha256": "24549c4e90c1bb613e887e13f93485500019411b1c0f149edbcf12765a75e325",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch018.json"
+    },
+    {
+      "canonical_lf_bytes": 1958,
+      "canonical_lf_sha256": "4f894d4291d32ff59d3259a6651075acba84580101eedc5451b7a62b4c0185c3",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch019.json"
+    },
+    {
+      "canonical_lf_bytes": 1958,
+      "canonical_lf_sha256": "b1e22722dc91562d587ca82149c5a2cb50e4a1a05e202642d126bde8c35caf38",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch020.json"
+    },
+    {
+      "canonical_lf_bytes": 1958,
+      "canonical_lf_sha256": "37faff928ae78771e4c6380fb322dbff66890f336d2f6b528ebb47eebd423b87",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch021.json"
+    },
+    {
+      "canonical_lf_bytes": 1901,
+      "canonical_lf_sha256": "f283da8f9bd4e3e82529a4635dcf276a1e4e64858272c2c7ee5be6a0b33df6f9",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch022.json"
+    },
+    {
+      "canonical_lf_bytes": 1889,
+      "canonical_lf_sha256": "899b132817a7f581a6d82ad67f8ff30662052263db1f8432165beeca10452750",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch023.json"
+    },
+    {
+      "canonical_lf_bytes": 1885,
+      "canonical_lf_sha256": "e34a8385d1122d4493c1b233152815ff842793b5632cc43029284bc8bd0be3bd",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch024.json"
+    },
+    {
+      "canonical_lf_bytes": 1889,
+      "canonical_lf_sha256": "6744d5b21cf1c04499aa11503a86442292ad7ea2a8b01bacd98429b4f77aa1b0",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch025.json"
+    },
+    {
+      "canonical_lf_bytes": 1885,
+      "canonical_lf_sha256": "9b72e503cd3c4ed406bb79a56a28c8f4dbe1db20c3930cdfeb9bd7777b60e766",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch026.json"
+    },
+    {
+      "canonical_lf_bytes": 1889,
+      "canonical_lf_sha256": "bd99d2ffca85e7ef33ceaa9f759ef98bba8408539a57625921aa0e2eefa59e17",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch027.json"
+    },
+    {
+      "canonical_lf_bytes": 1885,
+      "canonical_lf_sha256": "b9a48e982d5b770099297c49be567737980fbee6006986291c23f9c47be80d43",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch028.json"
+    },
+    {
+      "canonical_lf_bytes": 1889,
+      "canonical_lf_sha256": "8b6a0ed215b97692de9441be5e951588d9290ac3a5936ff9d0908c1769431780",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch029.json"
+    },
+    {
+      "canonical_lf_bytes": 1885,
+      "canonical_lf_sha256": "1c677f9f37650faf4fdd64e6995d47a1c32632b771776dcd8b7910f554bb21e6",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch030.json"
+    },
+    {
+      "canonical_lf_bytes": 1889,
+      "canonical_lf_sha256": "429f0e89204f2ed1e3bcea7ea5857fbf4dd80651fc0bd792f8613a23a7eda0e3",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch031.json"
+    },
+    {
+      "canonical_lf_bytes": 1885,
+      "canonical_lf_sha256": "a8df16041527c3fb4a663441794b3629912259ca34bc7a2e2c3c43568ae48ad7",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch032.json"
+    },
+    {
+      "canonical_lf_bytes": 1889,
+      "canonical_lf_sha256": "9ebe934cfa37ace8c18055e55887870ebcf043a520c75d471344ea36d099d46f",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch033.json"
+    },
+    {
+      "canonical_lf_bytes": 1885,
+      "canonical_lf_sha256": "d1c3b1b9c3b638394898da0b6b3d6337255f92b310dc768e6cd79adfa59362c7",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch034.json"
+    },
+    {
+      "canonical_lf_bytes": 1889,
+      "canonical_lf_sha256": "765cf11f2c746dbf8f4403d705f250d5243e17507ba60f7133ac4767f06368b7",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch035.json"
+    },
+    {
+      "canonical_lf_bytes": 1885,
+      "canonical_lf_sha256": "5d10ba7e3c0ceece9c4d94a273b55101cfcaa8a188cea3350b7698b7dfe2128b",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch036.json"
+    },
+    {
+      "canonical_lf_bytes": 1889,
+      "canonical_lf_sha256": "11092dc78bd4359d3c8390f8e9b0b9fade50b22825f98010e7425e9d13fa1d1f",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch037.json"
+    },
+    {
+      "canonical_lf_bytes": 1885,
+      "canonical_lf_sha256": "eea22670b73d082e148bf5c58b96db2de13ba4ef0e612a58fe6151d9207a8558",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch038.json"
+    },
+    {
+      "canonical_lf_bytes": 1889,
+      "canonical_lf_sha256": "5196a296909556df5ada79d3c84f842d54edb29b03373755a0d6c64e3d45fe07",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch039.json"
+    },
+    {
+      "canonical_lf_bytes": 1885,
+      "canonical_lf_sha256": "f73c6260ea66208a24b9feaf630f5cfdc28f31793be3f4014f1428ae0756eecd",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch040.json"
+    },
+    {
+      "canonical_lf_bytes": 1889,
+      "canonical_lf_sha256": "56bdbd4f0b211313f8393833cc9a0610d4d754d5c64aa9dd8bd5956e39a87b38",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch041.json"
+    },
+    {
+      "canonical_lf_bytes": 1885,
+      "canonical_lf_sha256": "c825cf3c9dcc37223572c50a60a93cb8aae1b60f4d3aaca01d1e3a57fcc45442",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch042.json"
+    },
+    {
+      "canonical_lf_bytes": 1889,
+      "canonical_lf_sha256": "be23be5253eab8e5e925c4d2fcf22edb5704c466fd51e5ad0e070692524418b5",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch043.json"
+    },
+    {
+      "canonical_lf_bytes": 1885,
+      "canonical_lf_sha256": "9e09a9a7674351dae8451e1b4ce744456649e3d02ecefac398bc5b92277b768e",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch044.json"
+    },
+    {
+      "canonical_lf_bytes": 1889,
+      "canonical_lf_sha256": "ec24f392b94839e687735628f9a39cd52aa7dff065fecbe55f851fcb773a0f5d",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch045.json"
+    },
+    {
+      "canonical_lf_bytes": 1885,
+      "canonical_lf_sha256": "9542907f5ff0763da588d27a03e1267b51c45b5b86cfcf820f92d0c60e790768",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch046.json"
+    },
+    {
+      "canonical_lf_bytes": 1889,
+      "canonical_lf_sha256": "6d58e4c752facc03f5fd96b3a44aec351456bb38eae89f35145ae142b0c84b69",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch047.json"
+    },
+    {
+      "canonical_lf_bytes": 1885,
+      "canonical_lf_sha256": "7603bc74bed48c9dab9a8c69be998e9945f723234f9939d393ca921adbca0c1c",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch048.json"
+    },
+    {
+      "canonical_lf_bytes": 1889,
+      "canonical_lf_sha256": "83cc04682048d7b327bbaaa3fda5f3501c41d3f3fbdeb2e9735b81b56413b0ef",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch049.json"
+    },
+    {
+      "canonical_lf_bytes": 1885,
+      "canonical_lf_sha256": "54d14ed5f3842b05e7512a1756e4b7f59d474c60866f2c361748e6c7916cae3a",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch050.json"
+    },
+    {
+      "canonical_lf_bytes": 1889,
+      "canonical_lf_sha256": "e44f25184c99eb934389396e1a97eb832db8a5014f2700c72d53117904e885dc",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch051.json"
+    },
+    {
+      "canonical_lf_bytes": 1885,
+      "canonical_lf_sha256": "01a5034df98f0f50ce5ac87aa550bcc1cf5677d801fea4707bce3a616e108af2",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch052.json"
+    },
+    {
+      "canonical_lf_bytes": 1885,
+      "canonical_lf_sha256": "567b9199ee41196d66832b52864f8cf09b5016c907bf5f4b09ef668b7cbca894",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_frozen__batch053.json"
+    },
+    {
+      "canonical_lf_bytes": 1932,
+      "canonical_lf_sha256": "1325a375fc02ac3bbb3b5de8ab2d967ab8c0a8a354f84d5c762c430736c1684a",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch000.json"
+    },
+    {
+      "canonical_lf_bytes": 1942,
+      "canonical_lf_sha256": "160d779831ed6306f6433c5db70de14e8ec93eb4584182b542df0a3671223893",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch001.json"
+    },
+    {
+      "canonical_lf_bytes": 1942,
+      "canonical_lf_sha256": "e8a9194267e446bdf27dc23d50104b232b65ab777fe9c88c96d92395722a9331",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch002.json"
+    },
+    {
+      "canonical_lf_bytes": 1942,
+      "canonical_lf_sha256": "37f4f75327c06c19cf031a35edac6f46a4e472242a7c736e59f3dd155dd63e2e",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch003.json"
+    },
+    {
+      "canonical_lf_bytes": 1942,
+      "canonical_lf_sha256": "7114124ca2fbf4fb4135b8a739f9e7a5de041a4686a3edf1027b3fb5251de6ee",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch004.json"
+    },
+    {
+      "canonical_lf_bytes": 1956,
+      "canonical_lf_sha256": "bd2dfe23607729e6439e8e5570f22fd5bfd6efdf2c8f766c9e29ebc4570e902a",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch005.json"
+    },
+    {
+      "canonical_lf_bytes": 1961,
+      "canonical_lf_sha256": "a9634f54076f0838f1379b5cea690b1d66b92d6a1c8292f3ac33becfb98dddd3",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch006.json"
+    },
+    {
+      "canonical_lf_bytes": 1961,
+      "canonical_lf_sha256": "6e7da664e19bbf45c50989bde5a925f06be332ff728cd111d84c89b8db10b069",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch007.json"
+    },
+    {
+      "canonical_lf_bytes": 1961,
+      "canonical_lf_sha256": "1ab3c23ef6b376eb775428f3d5fc8eebf1fc3e93ae5310393d286e6565598d1e",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch008.json"
+    },
+    {
+      "canonical_lf_bytes": 1961,
+      "canonical_lf_sha256": "80739afa884a1b4d9b75ff1d0fafcad2f25246ab95e4ebe4f6455f1147d1ca42",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch009.json"
+    },
+    {
+      "canonical_lf_bytes": 1961,
+      "canonical_lf_sha256": "14e7bca2cf908294b493bdcccdc4c2865239d71840ec9d77fdda01746d420675",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch010.json"
+    },
+    {
+      "canonical_lf_bytes": 1961,
+      "canonical_lf_sha256": "cd508c75f475e6e149d4be4011874f8cc6e09c54d4f13ac311579bd0ec0ec742",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch011.json"
+    },
+    {
+      "canonical_lf_bytes": 1961,
+      "canonical_lf_sha256": "3ab05b82836f26b9bc00fb881b71fd9c097a1330c7840d4e9d837df860650c76",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch012.json"
+    },
+    {
+      "canonical_lf_bytes": 1961,
+      "canonical_lf_sha256": "1a6f08e1af5644b009e6ab0ce6ab43a847236e434740dd27ae3d726baefcd224",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch013.json"
+    },
+    {
+      "canonical_lf_bytes": 1961,
+      "canonical_lf_sha256": "24cfa9874ac2cbf3561ccfeea3955acb1faf04d6e684b56849fddfc627691d1b",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch014.json"
+    },
+    {
+      "canonical_lf_bytes": 1961,
+      "canonical_lf_sha256": "26c13639ad02f9a898df9c0dc6d9c0b72444fbdbf4ef5f476bc19bee26d22f7a",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch015.json"
+    },
+    {
+      "canonical_lf_bytes": 1961,
+      "canonical_lf_sha256": "005e85b4025009148685beea8a3c1d15db52e8d7913ebc3ee65a3d485006d475",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch016.json"
+    },
+    {
+      "canonical_lf_bytes": 1961,
+      "canonical_lf_sha256": "cd29aae73921e4f7e397f89743548efb84d09cada4d9c0642a28af6c1e39ba43",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch017.json"
+    },
+    {
+      "canonical_lf_bytes": 1961,
+      "canonical_lf_sha256": "2c2e2410e7339e1885496852dc789aa17d966ca48cf16e6336431f4e9796fd12",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch018.json"
+    },
+    {
+      "canonical_lf_bytes": 1961,
+      "canonical_lf_sha256": "ed967203b6af15dff462d602c324662e1ec06da522b7f1c4d3cdb3acd4565f78",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch019.json"
+    },
+    {
+      "canonical_lf_bytes": 1961,
+      "canonical_lf_sha256": "9e92ee1e14824b167c1293e142ca41f78da140bced453fe912b714186d70f40d",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch020.json"
+    },
+    {
+      "canonical_lf_bytes": 1961,
+      "canonical_lf_sha256": "6a3c7b659286a4d486145daf9939d202d0927f99469e243ecd9056ac9c519c43",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch021.json"
+    },
+    {
+      "canonical_lf_bytes": 1904,
+      "canonical_lf_sha256": "707d63097357013b13506d6b367a2b6b61eafc50d62bd2c5e336232301632a1c",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch022.json"
+    },
+    {
+      "canonical_lf_bytes": 1892,
+      "canonical_lf_sha256": "f7eafa8379343844ecd826a658bed24b2876a5f2b32b58e895599094168dff86",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch023.json"
+    },
+    {
+      "canonical_lf_bytes": 1888,
+      "canonical_lf_sha256": "d5f80737bb77dbba89eb210da6172b0990bccca48d6e3398a4e049f9e182771c",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch024.json"
+    },
+    {
+      "canonical_lf_bytes": 1892,
+      "canonical_lf_sha256": "5c3d1457908172d3d562de085cff07cfee714ad66d73cf17d6646a2cddd4f98c",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch025.json"
+    },
+    {
+      "canonical_lf_bytes": 1888,
+      "canonical_lf_sha256": "bc3c5e967de14b085bfb5bfb9f07d7a0c497160d44142d41e09653991396d4f9",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch026.json"
+    },
+    {
+      "canonical_lf_bytes": 1892,
+      "canonical_lf_sha256": "21296c9d29813d0e9e6738cde56dc90fac98a94324fcacfdcd7a13a5955d4922",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch027.json"
+    },
+    {
+      "canonical_lf_bytes": 1888,
+      "canonical_lf_sha256": "d8287449da7ef2590e5bc943fbcad5513251c1b755b7ad592ffaa50b538e9157",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch028.json"
+    },
+    {
+      "canonical_lf_bytes": 1892,
+      "canonical_lf_sha256": "8ed3b7d09557d1053c5a1ba173772b1014aca7cbe8dab106f512ddfc9112a2a0",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch029.json"
+    },
+    {
+      "canonical_lf_bytes": 1888,
+      "canonical_lf_sha256": "0de31a825521d994f4f530a78901c71a45e1bfdbdca9e39bfe49923413855a03",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch030.json"
+    },
+    {
+      "canonical_lf_bytes": 1892,
+      "canonical_lf_sha256": "f513d3efcf6024a689530e0e4dd70385c0276ae7240e16c485a2c9df6beea871",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch031.json"
+    },
+    {
+      "canonical_lf_bytes": 1888,
+      "canonical_lf_sha256": "afe2860390200d81cf33f5f1c1436d72b1589362407068dfde50bbcf5af52dc1",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch032.json"
+    },
+    {
+      "canonical_lf_bytes": 1892,
+      "canonical_lf_sha256": "07dc075a734e1823e4fa8ef3849a65b742f474268ed6bf94d85b57842c7fe219",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch033.json"
+    },
+    {
+      "canonical_lf_bytes": 1888,
+      "canonical_lf_sha256": "fc683a460dba0c16e83ba9acda7794a65e5e69dfb9417c4538994a05428fcfb5",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch034.json"
+    },
+    {
+      "canonical_lf_bytes": 1892,
+      "canonical_lf_sha256": "5ac151d66f2e67dda06b7280f1f4cd99d7357d1178825f49eb7b4d9e77ceeb18",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch035.json"
+    },
+    {
+      "canonical_lf_bytes": 1888,
+      "canonical_lf_sha256": "3cc3895332eba41f69170b4c989e4036ee6acf4f4f94b7a372fba98e7002ba61",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch036.json"
+    },
+    {
+      "canonical_lf_bytes": 1892,
+      "canonical_lf_sha256": "80c37c72ba85f7f2094f29736706edd4469b3707797f52efb6d3ae7d6c35a44e",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch037.json"
+    },
+    {
+      "canonical_lf_bytes": 1888,
+      "canonical_lf_sha256": "48d5e39f99a7862247b706eed89d1cb8cf06a5339b89c692cde7d131638c0b01",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch038.json"
+    },
+    {
+      "canonical_lf_bytes": 1892,
+      "canonical_lf_sha256": "4e6f24154141a41578a790970af913e4e23ea2bf160fc8895818e1b68ba23d99",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch039.json"
+    },
+    {
+      "canonical_lf_bytes": 1888,
+      "canonical_lf_sha256": "74f7072fd021a206bbef536512eec218ffc43ab47c2c0ea09d1e2241c80e539a",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch040.json"
+    },
+    {
+      "canonical_lf_bytes": 1892,
+      "canonical_lf_sha256": "604b1cdf2fad018efdcfb9f93f89e92c9f2a62e75faabf655d7bf41fe652273c",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch041.json"
+    },
+    {
+      "canonical_lf_bytes": 1888,
+      "canonical_lf_sha256": "5ff9800351eb2f84f78deee241b8dc8dc015c1523a01e606a5137f2580df9713",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch042.json"
+    },
+    {
+      "canonical_lf_bytes": 1892,
+      "canonical_lf_sha256": "0d2dd9f7a2ccac919999367fb8a31b787eff212bc8cc8aec820824db691195f7",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch043.json"
+    },
+    {
+      "canonical_lf_bytes": 1888,
+      "canonical_lf_sha256": "1c2f5eca679cf8bec3fc361853ea9a1db1d06dd0602b021b7df5d09730e471ad",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch044.json"
+    },
+    {
+      "canonical_lf_bytes": 1892,
+      "canonical_lf_sha256": "af8adf93adb79730d878f28e45ae13a609c521f3b26c0d8936da5b74e7581e21",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch045.json"
+    },
+    {
+      "canonical_lf_bytes": 1888,
+      "canonical_lf_sha256": "554931fd56bde60be1385461f3df93c3d872326df8efe78c0de770609cce080d",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch046.json"
+    },
+    {
+      "canonical_lf_bytes": 1892,
+      "canonical_lf_sha256": "2fb9447266633b298cee0afb2718affad95a4836320a944c1e7dae0384162f78",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch047.json"
+    },
+    {
+      "canonical_lf_bytes": 1888,
+      "canonical_lf_sha256": "bda648a5a70fd13aff6b49145be09dfe15161c18e8e02c888878ab2bab0b204a",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch048.json"
+    },
+    {
+      "canonical_lf_bytes": 1892,
+      "canonical_lf_sha256": "876bb74218527e05e90472a2fe1047395b51a34f226b2045b2004a74248bccf7",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch049.json"
+    },
+    {
+      "canonical_lf_bytes": 1888,
+      "canonical_lf_sha256": "850c75ae9b880378d5dd3ca437487ceb65aada70e89f0c6981f35cd87b19da4c",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch050.json"
+    },
+    {
+      "canonical_lf_bytes": 1892,
+      "canonical_lf_sha256": "cc9e9b2dff56ebc73e71c1142072d5b1dda012721ac91a652261db7108488094",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch051.json"
+    },
+    {
+      "canonical_lf_bytes": 1888,
+      "canonical_lf_sha256": "0d87e5373035d0e8789766ea43a6b22fb4ad8ce2bb4c82ee4e1cd9f2d7bafb43",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch052.json"
+    },
+    {
+      "canonical_lf_bytes": 1888,
+      "canonical_lf_sha256": "d3b27e9e8fb6f697bae14a710b8678b3538b37e6652dbbaa03cbda8061a9b96e",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/bound-conditions/span50_uniform_teacher_plastic__batch053.json"
+    },
+    {
+      "canonical_lf_bytes": 3491,
+      "canonical_lf_sha256": "b10bf3e52193554c99c4b3d7809045359af28656af4513f5b620910b4be3d87d",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch008.json"
+    },
+    {
+      "canonical_lf_bytes": 3491,
+      "canonical_lf_sha256": "06ad9918be41e1cb53e715e8fb30923e9d1db754c5885aae9c573dbd87bde72b",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch009.json"
+    },
+    {
+      "canonical_lf_bytes": 3491,
+      "canonical_lf_sha256": "1e354eb4b44b7f22eea2f1f9a5747caaf9bd8404a3939cc8505b4db76d296a9a",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch010.json"
+    },
+    {
+      "canonical_lf_bytes": 3491,
+      "canonical_lf_sha256": "17e5f05a6b594bd90c84bdaf88196e3d44a43d651b7f575837bce450a18950c0",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch011.json"
+    },
+    {
+      "canonical_lf_bytes": 3491,
+      "canonical_lf_sha256": "7ac050b4468cfa4387dd601999e408399125fe3567e685f6cf6e3242bfc3887e",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch012.json"
+    },
+    {
+      "canonical_lf_bytes": 3491,
+      "canonical_lf_sha256": "e752580d7471b3e9d39bbc56bc1ac3009ad47e30f9261e3e2e20852984d4d5c0",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch013.json"
+    },
+    {
+      "canonical_lf_bytes": 3491,
+      "canonical_lf_sha256": "f3d4c4c3be37bfd13992e1eafcdf0f6a11496aed511b3706b9337d7d7b0eab50",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch014.json"
+    },
+    {
+      "canonical_lf_bytes": 3491,
+      "canonical_lf_sha256": "fab3a3ee6a996b94a06cf17f3d93892ddf9c19f7bb9be3a398d6dcfec9c95e2d",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch015.json"
+    },
+    {
+      "canonical_lf_bytes": 3491,
+      "canonical_lf_sha256": "f17750e7982217e9c4e6764545ebf147ae220a82d1c08ae2ed3663376df1c3e9",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch016.json"
+    },
+    {
+      "canonical_lf_bytes": 3491,
+      "canonical_lf_sha256": "b9e76508cc77ff3596903094c7a9782da24db7fbdb833bcedb165088f33ee73e",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch017.json"
+    },
+    {
+      "canonical_lf_bytes": 3491,
+      "canonical_lf_sha256": "61c0b16a8e11dca452018495fb11cf07522c973e58beca5d45d8278f0a6f4711",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch018.json"
+    },
+    {
+      "canonical_lf_bytes": 3491,
+      "canonical_lf_sha256": "e9a1a71a0a4e7350cf820ff490332d768eb1ec0fbaceaa63c31e09741c5d849c",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch019.json"
+    },
+    {
+      "canonical_lf_bytes": 3491,
+      "canonical_lf_sha256": "f98ff4d86ba55dd2b27b6d68a4192515dcce2d2ec7087d89d16bb45c278afec0",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch020.json"
+    },
+    {
+      "canonical_lf_bytes": 3491,
+      "canonical_lf_sha256": "e7057205e9761dc0b9aaca840f612597a9625e131c38dc1707292789eff2c742",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch021.json"
+    },
+    {
+      "canonical_lf_bytes": 3434,
+      "canonical_lf_sha256": "154c5d4591e3b39a7a270e3fdf87ac0045967a3c78424e936d698a76990e994a",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch022.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "b9dba3f158ee612430af4ef286b78ceadf28e3954f0975b657612cdc783ca20e",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch023.json"
+    },
+    {
+      "canonical_lf_bytes": 3418,
+      "canonical_lf_sha256": "c7fce9ed1eeba5300e46e56c18d2cdf032b4af0a47961ff92680b67620ed29f7",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch024.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "e4529048d952325cf0ce55a1c4873fc8bfd8f2c7f73c41160ef3d7844da42036",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch025.json"
+    },
+    {
+      "canonical_lf_bytes": 3418,
+      "canonical_lf_sha256": "7839a5afbc953fb3a2944d0b519c49198a2ba75c8d83bc489d20a0135f4073b0",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch026.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "7fba1e79052db87c5b56e76310672dcb988878989432efa377ac74235226ade0",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch027.json"
+    },
+    {
+      "canonical_lf_bytes": 3418,
+      "canonical_lf_sha256": "8cf14c95e3854350ec50ed9db94795a265d1ce49f6266b6466a643e2ecee54e8",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch028.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "672d9f419bdc510e8d1dd73ed3c177aa78d6b432a0663e3e98b1c89d59533d4d",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch029.json"
+    },
+    {
+      "canonical_lf_bytes": 3418,
+      "canonical_lf_sha256": "79189994d4ba017d6660cee790cd7fad95e39b7fea527865f1bf4b6322f7255f",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch030.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "e1a5a241c27c1bdf52b88f06011f86c0475a5a6bf12fddb8328ae0edbb367804",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch031.json"
+    },
+    {
+      "canonical_lf_bytes": 3418,
+      "canonical_lf_sha256": "4f997747223ecb538aac79b39e3ad1c5840add0fe6a02130c74e12de844f312b",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch032.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "5db9c8dea67cda3a9873fe8514e5456440e5c65ea054d9a5447b3cb3f42c1ad3",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch033.json"
+    },
+    {
+      "canonical_lf_bytes": 3418,
+      "canonical_lf_sha256": "0bf4eb630c90a629dae1e2353c7e549a2c770b4f218da2346d28bf2f6dce8e43",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch034.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "43474e6d590e20c04a9c976691961e9e3fccae7066f62b4ca1386351210157df",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch035.json"
+    },
+    {
+      "canonical_lf_bytes": 3418,
+      "canonical_lf_sha256": "fdfdd9be9225abb771b54a4ed7cd97c546d1df4f437d6b423710f90eace49a8c",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch036.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "4d7c42d9d5e8e80e45dbfec698aa7401e1d61e0c3c19d118a800cc1254d355e5",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch037.json"
+    },
+    {
+      "canonical_lf_bytes": 3418,
+      "canonical_lf_sha256": "9b55b074a8f5f3f6b05a3793f91b8e4bf2cf9815dcc22751cb4670afd7221d25",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch038.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "b36cc89cd8490ef74cb9954c55014a6e4cad698848cd3dda7ece345f409a531b",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch039.json"
+    },
+    {
+      "canonical_lf_bytes": 3418,
+      "canonical_lf_sha256": "7c0ae0e6cb10426d1f1342ea40c914421088ba515bf7527c933f7eaf93b9e722",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch040.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "dfe72cd33cc931669387bfa7fed9f72c1466f153f32992d2343e3dd8898d9cc3",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch041.json"
+    },
+    {
+      "canonical_lf_bytes": 3418,
+      "canonical_lf_sha256": "764f57855cd1abbda4af070d0ca51c121e4616445c75fe21be5f1b1160985268",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch042.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "425220a811a48df4c92f233b05cb1696076284c4c14c59716d15cd3fea82569d",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch043.json"
+    },
+    {
+      "canonical_lf_bytes": 3418,
+      "canonical_lf_sha256": "bda1921af3ecc80f1f3486bc8b4cfd882cefbf9a6615899cbb48f3ac90cd0fc6",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch044.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "d99857f0ff71779e04e33e1d6c898edb461358dde45474fa866a0ad40c76d113",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch045.json"
+    },
+    {
+      "canonical_lf_bytes": 3418,
+      "canonical_lf_sha256": "831af27f6a666c67e78ed963194909c0e1d42e6d0e380024ce65f54fd97bd445",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch046.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "2887da38d4b3000926397a5421e33d1c98ee33a2aff56fe807fde1e1f33c43b4",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch047.json"
+    },
+    {
+      "canonical_lf_bytes": 3418,
+      "canonical_lf_sha256": "813318a6215f8df2a0529bffe8ef3852f7ecee6ea9018b810e2615f9404609b1",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch048.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "bd12cbee04b817fe118b7e4ba4f3eb747bb0f97143d7e050d7e8fc5f0d888b95",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch049.json"
+    },
+    {
+      "canonical_lf_bytes": 3418,
+      "canonical_lf_sha256": "b59b8c419d06a508cc19030c0d2fd60cfae325bec032eb231d57a787d1e10819",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch050.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "9df24fcda94a4c0c8304008d8693d4e6608fd8fba02da87cbef173ae86de2411",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch051.json"
+    },
+    {
+      "canonical_lf_bytes": 3418,
+      "canonical_lf_sha256": "d1ec9c3dcb1276a122b739e17280e525249c88c9b09db9012e81c38a88a68f4a",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch052.json"
+    },
+    {
+      "canonical_lf_bytes": 3418,
+      "canonical_lf_sha256": "53179194ba79a88b2fe01a8190dc89fb05d8d631f3c2d4c5c57f0ffd3f478608",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_frozen__batch053.json"
+    },
+    {
+      "canonical_lf_bytes": 3466,
+      "canonical_lf_sha256": "f1463dd53e58161a38de7e8c3204f3484ddb014cadab6b8447086eaba0823a45",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch000.json"
+    },
+    {
+      "canonical_lf_bytes": 3476,
+      "canonical_lf_sha256": "f0e8b8d10a5dd5cab582e5a1b76945d9d683f16e039888ec0f78f05e4fe16a9a",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch001.json"
+    },
+    {
+      "canonical_lf_bytes": 3476,
+      "canonical_lf_sha256": "ffb61f44214ccfd897cfa13ed2ea8e8958a3cb453214c3773de6b0f570767c1d",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch002.json"
+    },
+    {
+      "canonical_lf_bytes": 3476,
+      "canonical_lf_sha256": "60a7ce0955235f318d10b7b49c8fe4e423847fc1de2f803e32fe56b825a72807",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch003.json"
+    },
+    {
+      "canonical_lf_bytes": 3476,
+      "canonical_lf_sha256": "59c30c8df2ca7c519d207b123fc748b05d46b67361632d56d97aad0b3efc2289",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch004.json"
+    },
+    {
+      "canonical_lf_bytes": 3490,
+      "canonical_lf_sha256": "b3d9dab44ea2efa936fe64a5861119c833543454a3e29d57c7d0c17e72a1088b",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch005.json"
+    },
+    {
+      "canonical_lf_bytes": 3495,
+      "canonical_lf_sha256": "3c41f483fd146065915448e4785538fe7f1b7aedc3d570401dbf02061d3e70f2",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch006.json"
+    },
+    {
+      "canonical_lf_bytes": 3495,
+      "canonical_lf_sha256": "9ad488b754721f3be43afd3e05ffd29bae56b4431f3aea4e6fd7ee3106c90327",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch007.json"
+    },
+    {
+      "canonical_lf_bytes": 3495,
+      "canonical_lf_sha256": "c3f87bc5fd0a7d9f0cdb8c0777aa43117ebd8e6e9d843ee1b3e9d0a8ece01736",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch008.json"
+    },
+    {
+      "canonical_lf_bytes": 3495,
+      "canonical_lf_sha256": "4625911e4f0d85cd3e9c4470ff217b916ba1ff198b34157f5d94c763a9a25edb",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch009.json"
+    },
+    {
+      "canonical_lf_bytes": 3495,
+      "canonical_lf_sha256": "a9d4b02985e1fa284a5957eb793dac740beef3619e211c121229ce5fe197fc4f",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch010.json"
+    },
+    {
+      "canonical_lf_bytes": 3495,
+      "canonical_lf_sha256": "910cade4283ca9be892f018a442c0f6d93fa4d2a0863e15eebc44ce694e79e39",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch011.json"
+    },
+    {
+      "canonical_lf_bytes": 3495,
+      "canonical_lf_sha256": "08b530998985ddce1432aa49451877a34e4796da8d03c3c80e67d13357318a19",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch012.json"
+    },
+    {
+      "canonical_lf_bytes": 3495,
+      "canonical_lf_sha256": "22246bf616eed7380dbf227102fc7bde7cd6b54a4f473f9936d65e5226c43b30",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch013.json"
+    },
+    {
+      "canonical_lf_bytes": 3495,
+      "canonical_lf_sha256": "936217212bb38dce95d04433fe182d522be917d3a42da95f24f73275b428ae11",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch014.json"
+    },
+    {
+      "canonical_lf_bytes": 3495,
+      "canonical_lf_sha256": "4f63668cdd75f844155cc5a12de9e0295034774a04aa4413b9d440ef314965ca",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch015.json"
+    },
+    {
+      "canonical_lf_bytes": 3495,
+      "canonical_lf_sha256": "2ea87afa2b1e384879ec86e4a92da3e6eb146b59854d60b204b4fbd8e41aa358",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch016.json"
+    },
+    {
+      "canonical_lf_bytes": 3495,
+      "canonical_lf_sha256": "6c3329ba8397487eea14b941f4a80bb87b2cd4cd9a6b23a726647537dc6da39f",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch017.json"
+    },
+    {
+      "canonical_lf_bytes": 3495,
+      "canonical_lf_sha256": "d2815d401cdaafeeaac1f407b3ccd5662531e0d0db57e7766c374d27f113968e",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch018.json"
+    },
+    {
+      "canonical_lf_bytes": 3495,
+      "canonical_lf_sha256": "6bba04633c45c2723a77fcfe9b773231c90dc476f384cb78f91aaf113bbc62cf",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch019.json"
+    },
+    {
+      "canonical_lf_bytes": 3495,
+      "canonical_lf_sha256": "e479c264baa7f78131c43939b6a769af984b2bd39a84bff6c157c74e63239f91",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch020.json"
+    },
+    {
+      "canonical_lf_bytes": 3495,
+      "canonical_lf_sha256": "d2ca168fdc6178da83f4f0ed3cd9f8f7ec18a147f93fbebd3d3698efa958367b",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch021.json"
+    },
+    {
+      "canonical_lf_bytes": 3438,
+      "canonical_lf_sha256": "e9353e810e01e8009c71189bf71e186f2ab6386dc2c6c7e5d0791ee168350dba",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch022.json"
+    },
+    {
+      "canonical_lf_bytes": 3426,
+      "canonical_lf_sha256": "afb1622cce70a2b020ad0196dfbeebc66ecd70951ba97d499fcdeb0b9efbb590",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch023.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "a7a9c03602de20de179ac75ee4540d4477936ea7d6e821f7b66d214e798ed524",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch024.json"
+    },
+    {
+      "canonical_lf_bytes": 3426,
+      "canonical_lf_sha256": "de284c074327f56379bce9b0bc9fd1a5a1cf50cc7e415ef1ec2c980df97bf0a7",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch025.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "4114f0c11e9e4291e1980cf66b406b7f68952648642030e2b8476508d2db4148",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch026.json"
+    },
+    {
+      "canonical_lf_bytes": 3426,
+      "canonical_lf_sha256": "7eec815858e50eb7adfe4a65d6d465c8f4b8867097e31bc6bb719dcb56491348",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch027.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "877e724be13934ee35b9a9067ac8a20c2700f8099900586ba619df8cf03865c4",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch028.json"
+    },
+    {
+      "canonical_lf_bytes": 3426,
+      "canonical_lf_sha256": "4556841f4d7dc8b73d9ba7bd1dccf60bd0eb6991ff26c2fc5de9da12453a669b",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch029.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "16cf8eb7059a33dcddecdd313881536a10e3d67116adfdd5733456e9d7b8e290",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch030.json"
+    },
+    {
+      "canonical_lf_bytes": 3426,
+      "canonical_lf_sha256": "1380df3feb21d58f0871c5405a8d7567c51d0e74cd69e6c2591f9b08a742c24f",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch031.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "b7e376dac465356ae6896363c6a0b72f89ae4a44cde08dc241d8c65b4be18397",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch032.json"
+    },
+    {
+      "canonical_lf_bytes": 3426,
+      "canonical_lf_sha256": "78a62ba92488425871660fc516bd6c75e58c76e819facf23917aba547ee28197",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch033.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "c6c129e706dcdd6cdc505199d83440c9c8f2ad28aca6eb9d65697bb3f76ae6ff",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch034.json"
+    },
+    {
+      "canonical_lf_bytes": 3426,
+      "canonical_lf_sha256": "da90b2b6afb7a2222e48227c00350932e7134c5603641b36922e41f4ee1f9203",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch035.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "f8578ff54a0d7061831fc751e7fb1fa3ce0ee64db7227ada74410c12aa4ba594",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch036.json"
+    },
+    {
+      "canonical_lf_bytes": 3426,
+      "canonical_lf_sha256": "d3edcad8b149f298cb59c2a9f9181b871a75049c0b37274d7a62c540173d4e40",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch037.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "0a5db36c65fe224d2dc8f4fa3429c424ae0d1f36fcb08b9fb55a092ce96bfa1b",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch038.json"
+    },
+    {
+      "canonical_lf_bytes": 3426,
+      "canonical_lf_sha256": "6824d2b0f146b3c8f0e76c23b2ae15bcc6cef2b3ed2e5dbe643a20bbfd4926c3",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch039.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "1b117686b357d867c5d27a9d04259dbcdf12742a67b532a75fe1fe0de0178ef2",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch040.json"
+    },
+    {
+      "canonical_lf_bytes": 3426,
+      "canonical_lf_sha256": "64557a27caf1b8f1b9c08b8cb7adb993823b320fc44f04994544b3e84ef4341e",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch041.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "a05529ffeebe593077b4a60508dc4803dc37e5ca58a1262f44775dace3766e59",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch042.json"
+    },
+    {
+      "canonical_lf_bytes": 3426,
+      "canonical_lf_sha256": "9d8de2c6d0cbd39470250ea3bd6762ee337cb230952e447db7117d9cdd1b0589",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch043.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "aba74018e994a3f9f8ec5dce3a246ffcffdf624d77411a33587f9072fbece809",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch044.json"
+    },
+    {
+      "canonical_lf_bytes": 3426,
+      "canonical_lf_sha256": "7fb6d047dbbe5f8adeeac7737ceadfec29574b0e7138f7e52e71811ca21a3438",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch045.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "b2c26851e4754fbb05b6f3edea09507eebcdd4b2e1cb77329883b2b56c9a558d",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch046.json"
+    },
+    {
+      "canonical_lf_bytes": 3426,
+      "canonical_lf_sha256": "2822ffe2c9f8e48d3a9259615f7e1c63d59f8ed1336bcb85d96dd18d1bed29f5",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch047.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "5a4c5662b319fabb3a80f47e22f77be5c6b8c3f5c8c7c244009c4351db164bcd",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch048.json"
+    },
+    {
+      "canonical_lf_bytes": 3426,
+      "canonical_lf_sha256": "df218f9a527b854bd3f07fb710f98209df2e3bdbcbfcef8944bcbb8942131a7a",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch049.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "01281aa4e4179e263996de390ec0fc18d3bf24a618534c7f610a6438e50d6e81",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch050.json"
+    },
+    {
+      "canonical_lf_bytes": 3426,
+      "canonical_lf_sha256": "1ffa777fbb25a7e10c88061b44e9b05dee3daf27b2bf24ecdfe5e78a3d87efa9",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch051.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "54e6572699b1ec6a5c5221c46d3430e78be9a092cd75b4d4b02b468a13b80653",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch052.json"
+    },
+    {
+      "canonical_lf_bytes": 3422,
+      "canonical_lf_sha256": "73a1f3986165a19a121fd4b70262bf63c3b2fe78749e6cf9d23b4d98daf1988d",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/conditions/span50_uniform_teacher_plastic__batch053.json"
+    },
+    {
+      "canonical_lf_bytes": 14573,
+      "canonical_lf_sha256": "3a6e854337c24f818ba8e394e16dab88b5ce416d2ad0b1f1b4cd0dd0ad5ba474",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/index.json"
+    },
+    {
+      "canonical_lf_bytes": 2733,
+      "canonical_lf_sha256": "2eea54f102ad4b15404c61b3e0350f88782379fbd50c31719e1049fe1032b794",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/parents/span50_uniform_teacher_frozen.json"
+    },
+    {
+      "canonical_lf_bytes": 2738,
+      "canonical_lf_sha256": "74cf2f0f4b32368e1c79ea81f2c3ce04aa936fa2a794579fa367d0f722fac498",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/parents/span50_uniform_teacher_plastic.json"
+    },
+    {
+      "canonical_lf_bytes": 82224,
+      "canonical_lf_sha256": "e3e080b5f155bcefb1e9ea7b39b4442c60f43f68f0aae0206aaaf5d1517180b0",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard000.json"
+    },
+    {
+      "canonical_lf_bytes": 82764,
+      "canonical_lf_sha256": "d7578d0df01e1a909522712cd58c4044beafd8ff3945f2cc0f0cf8fba7e3ce9f",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard001.json"
+    },
+    {
+      "canonical_lf_bytes": 82524,
+      "canonical_lf_sha256": "fba697c1d2afb8dc8352e0e1d5bbc1f2f8bbb891aa104b9b63364244ae4a136b",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard002.json"
+    },
+    {
+      "canonical_lf_bytes": 82464,
+      "canonical_lf_sha256": "a0c407f5466307d90b9e99424438cdd2a420bc4c87c2c377e087dfa3ae72dc9a",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard003.json"
+    },
+    {
+      "canonical_lf_bytes": 82764,
+      "canonical_lf_sha256": "fd864f2877f014d4989409f0cb74bff43d4b4046d174f770852f2fbe999fca5f",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard004.json"
+    },
+    {
+      "canonical_lf_bytes": 81816,
+      "canonical_lf_sha256": "4033baba8fffae4547752851bd3a4768b73549bb0ac5c6018aaa0205130a78b3",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard005.json"
+    },
+    {
+      "canonical_lf_bytes": 81620,
+      "canonical_lf_sha256": "3abc3495534dcc970c3f231a06ef4aca1ac12f8439ab93212c9f37b7c703c95e",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard006.json"
+    },
+    {
+      "canonical_lf_bytes": 81740,
+      "canonical_lf_sha256": "c1b2b4c8731eb3fce161674a6af3f7d78b6db0c28d6efceb64adf52598972c9b",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard007.json"
+    },
+    {
+      "canonical_lf_bytes": 81200,
+      "canonical_lf_sha256": "c4b850b5ea7c0a89a1222fe4581b3383190ff83d3d001ee8fb81fd7897221cb4",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard008.json"
+    },
+    {
+      "canonical_lf_bytes": 81740,
+      "canonical_lf_sha256": "99a9d7d35b21758cba4b5b4ba56f69c319d73415817c0bc3d8d3374dd79eedd4",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard009.json"
+    },
+    {
+      "canonical_lf_bytes": 81740,
+      "canonical_lf_sha256": "7f92b58054a6fcef764050bd605f1ed997b077b66f3661ab1b2988040e2c9c5b",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard010.json"
+    },
+    {
+      "canonical_lf_bytes": 82256,
+      "canonical_lf_sha256": "4d520326d47bc0b2c8ba51a186dafd2e8bc36a42d779e3c1d6fab975addcb77a",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard011.json"
+    },
+    {
+      "canonical_lf_bytes": 82764,
+      "canonical_lf_sha256": "0715df277fd572cb1ddf06716a49f502dd4b23cb725079485bdd4438b521a7cb",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard012.json"
+    },
+    {
+      "canonical_lf_bytes": 82508,
+      "canonical_lf_sha256": "acefa1ad2ccbc7e5c542cc30a6ff9d9a86ac6418d7e7387848295e9fdb436824",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard013.json"
+    },
+    {
+      "canonical_lf_bytes": 82480,
+      "canonical_lf_sha256": "3649c25f56b6bfc20d1037711f66985b523f3feb3df57b1e769edaeb975c845b",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard014.json"
+    },
+    {
+      "canonical_lf_bytes": 82764,
+      "canonical_lf_sha256": "2b1204cdad3ae875d7e1d3fee05f7c85e65062c77fb3fef3aa5d1fc308c88cae",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard015.json"
+    },
+    {
+      "canonical_lf_bytes": 81752,
+      "canonical_lf_sha256": "b363c996ddd976ad8ae3e837aff6bc63c637ae9be546063af7c36d005d5f29a6",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard016.json"
+    },
+    {
+      "canonical_lf_bytes": 81652,
+      "canonical_lf_sha256": "3e9df427d0c4778c58a0c2f181bb4f643fa14554cdb03930bf2b50112aff5286",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard017.json"
+    },
+    {
+      "canonical_lf_bytes": 81740,
+      "canonical_lf_sha256": "3fe3982e5e5e67062ba7e880db18870631fef176e09a8154610391eecff52751",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard018.json"
+    },
+    {
+      "canonical_lf_bytes": 81200,
+      "canonical_lf_sha256": "dd29c1f435ffb645914877926bd5a1bc512a3ff792f5832473e15bb7510a6ad2",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard019.json"
+    },
+    {
+      "canonical_lf_bytes": 81740,
+      "canonical_lf_sha256": "f34d938119875cc2cd4976146849a63413f9a1015c401318b61cf18241bf7b34",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard020.json"
+    },
+    {
+      "canonical_lf_bytes": 81708,
+      "canonical_lf_sha256": "144209083728a7bcaeb078510b61d64a80ec32cdc773b181d8ee80d3da316780",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard021.json"
+    },
+    {
+      "canonical_lf_bytes": 81776,
+      "canonical_lf_sha256": "ef77477c874501f1991defb7aa2b1d6ef67befa8a4357874ba1f3eabca48506d",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard022.json"
+    },
+    {
+      "canonical_lf_bytes": 82252,
+      "canonical_lf_sha256": "f04cb2dba6991ff260ada0a033ecd78d77dfa072d6b5d7c895a68ed02a148f7f",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard023.json"
+    },
+    {
+      "canonical_lf_bytes": 81980,
+      "canonical_lf_sha256": "92dc6f8ffc80d4838c84ef2fd5ac305fc5764b32a53f7680879e5d210ace9ab5",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard024.json"
+    },
+    {
+      "canonical_lf_bytes": 81984,
+      "canonical_lf_sha256": "46312cb791219d0ccec6ce8d7f50c94e7df44e583c0acd96510459032b9c6d39",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard025.json"
+    },
+    {
+      "canonical_lf_bytes": 82252,
+      "canonical_lf_sha256": "7a81e1b601cee1b6e51d25badd89832ff766731944217712cc63382edfda14ad",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard026.json"
+    },
+    {
+      "canonical_lf_bytes": 81176,
+      "canonical_lf_sha256": "8f857c58278659243f05494a689840f6b4b897ecf413aff6dcbaccbf4b1f752a",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard027.json"
+    },
+    {
+      "canonical_lf_bytes": 81172,
+      "canonical_lf_sha256": "068ddac52b0a845f42a45dfa058ffa8a5a601ccad555b2ed65d692168e7e4502",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard028.json"
+    },
+    {
+      "canonical_lf_bytes": 81228,
+      "canonical_lf_sha256": "cde409b2a15af10fd26f2a3a6f58b47017c3d4bb5ccf12d218b5868d07f93d40",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard029.json"
+    },
+    {
+      "canonical_lf_bytes": 80688,
+      "canonical_lf_sha256": "fdb1df9a113e739dcb2147e36fb4bc27541182482dc484bf0de29cc8b11be79f",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard030.json"
+    },
+    {
+      "canonical_lf_bytes": 81228,
+      "canonical_lf_sha256": "fb0ea043c67efe23b3608fbe797889516f17324e51e5a8dafb874ceb6307fd7d",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard031.json"
+    },
+    {
+      "canonical_lf_bytes": 81276,
+      "canonical_lf_sha256": "d2370b74b96e91214c85fcb0fe91d46b8e085cbf4dce8b5ea4e8e49c7d8cf849",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard032.json"
+    },
+    {
+      "canonical_lf_bytes": 82320,
+      "canonical_lf_sha256": "aae786ec450591f9bd05375b37f5cdc0cd56734b20f134ce45d933fe3c483ffd",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard033.json"
+    },
+    {
+      "canonical_lf_bytes": 82764,
+      "canonical_lf_sha256": "0ef3cbadfbab9d38cb8b7c57a41876a82a76ee82d3cae059c7e46a5975f0d0a8",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard034.json"
+    },
+    {
+      "canonical_lf_bytes": 82476,
+      "canonical_lf_sha256": "84becfb039214f98dd0703e3aeb2aac855736978fe039f89aad5e8f55f4eceaf",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard035.json"
+    },
+    {
+      "canonical_lf_bytes": 82512,
+      "canonical_lf_sha256": "6fe75be043bbf9ddc69e56e4069dfe2cb2211136d3f1bc88ed65cd3f8505358d",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard036.json"
+    },
+    {
+      "canonical_lf_bytes": 82764,
+      "canonical_lf_sha256": "bf80a5d8d1870b588c40087635e864c35e9ef2d83b19eca9017ec3d832394098",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard037.json"
+    },
+    {
+      "canonical_lf_bytes": 81624,
+      "canonical_lf_sha256": "c8b6dcd93d97f98d1215fbf67da4be17e9f7c7209044951c0a1b179d30b2313c",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard038.json"
+    },
+    {
+      "canonical_lf_bytes": 81716,
+      "canonical_lf_sha256": "34dec79b2993b104c7002a4c21cfcc4e9aff301bfd18ebcc5ec53e4bda7e0fca",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard039.json"
+    },
+    {
+      "canonical_lf_bytes": 81740,
+      "canonical_lf_sha256": "64788a5dbe10f8c538ce5443439473a2ec33b4fbfe163f8b7e3003b387b4f089",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard040.json"
+    },
+    {
+      "canonical_lf_bytes": 81200,
+      "canonical_lf_sha256": "f7d2595bb94e9309477fd34191a37a140a35108901bc05710a79dc9e6a9958be",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard041.json"
+    },
+    {
+      "canonical_lf_bytes": 81740,
+      "canonical_lf_sha256": "80426b778e9692da352b18fe82b6665fcf3c7f8ed82bcc6a7c78e7c9b1f6d626",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard042.json"
+    },
+    {
+      "canonical_lf_bytes": 81676,
+      "canonical_lf_sha256": "0f953dfb0aa928b08694d65e6995ad0956937094a78229bad543dd4c4f269d71",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard043.json"
+    },
+    {
+      "canonical_lf_bytes": 81840,
+      "canonical_lf_sha256": "bbfaf4918c87d20b19f132e5b5789c0c7dad452461840a356287252ec59d7216",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard044.json"
+    },
+    {
+      "canonical_lf_bytes": 82252,
+      "canonical_lf_sha256": "5552554f7f7584e7bd23908bf4b72aab8493ef9be0cd65b88c2f44f5f508d019",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard045.json"
+    },
+    {
+      "canonical_lf_bytes": 81948,
+      "canonical_lf_sha256": "8874df0fc2f4966689add9d4347397dce60666a5063a40670fe60f9153e50145",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard046.json"
+    },
+    {
+      "canonical_lf_bytes": 82016,
+      "canonical_lf_sha256": "63cae37e445c49e3b969b607d9b103a20ee7ff3227ed0ae0cd56598fef17ad86",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard047.json"
+    },
+    {
+      "canonical_lf_bytes": 82252,
+      "canonical_lf_sha256": "38580c501379a9432a479e3514c8dfae079fc396df324ce4c397eb7858c553b6",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard048.json"
+    },
+    {
+      "canonical_lf_bytes": 81056,
+      "canonical_lf_sha256": "4ea188554411df2698e178913de9d90f01fa322b3817aa720817549827af5f66",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard049.json"
+    },
+    {
+      "canonical_lf_bytes": 81228,
+      "canonical_lf_sha256": "f6bda85d7cbac2450950673eee8bbe2f1e34dd4457b7398bc9e4cbdc64e74eaf",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard050.json"
+    },
+    {
+      "canonical_lf_bytes": 81228,
+      "canonical_lf_sha256": "702823620018b66d64c5df16d2132e67a8d75978efd2470c730738df3c56fc2b",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard051.json"
+    },
+    {
+      "canonical_lf_bytes": 80688,
+      "canonical_lf_sha256": "c30c9b5d9762bb5786e5c301095fa4a25667a3f8c06951aacfae7ce7ae409a4b",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard052.json"
+    },
+    {
+      "canonical_lf_bytes": 81228,
+      "canonical_lf_sha256": "e877864fd21cb84b77d8c60797d342cba6c766f6bd8d9847bdfd275f41a95f52",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard053.json"
+    },
+    {
+      "canonical_lf_bytes": 80588,
+      "canonical_lf_sha256": "c1f15374591718a312a625b226b28984ad38c04d566af1d8f031a239b03d53db",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard054.json"
+    },
+    {
+      "canonical_lf_bytes": 76320,
+      "canonical_lf_sha256": "b7feddf70372620d27061beac16fadedd02e18dadd4f99cf389f706e537aa6d9",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard055.json"
+    },
+    {
+      "canonical_lf_bytes": 76756,
+      "canonical_lf_sha256": "0ae10884db54d0572e3fb9a329c5bdccedc0f2b8b22128458a30b80192fcff88",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard056.json"
+    },
+    {
+      "canonical_lf_bytes": 76268,
+      "canonical_lf_sha256": "bcf4e7b9d6b5d3b80ffb7d094640df0804ef3fd78fc2a2fd23e72bc73feaff1c",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard057.json"
+    },
+    {
+      "canonical_lf_bytes": 76776,
+      "canonical_lf_sha256": "37880fb6e52d852a389e877b59946a79b0135179d476104aac3d06a66a310f2b",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard058.json"
+    },
+    {
+      "canonical_lf_bytes": 75820,
+      "canonical_lf_sha256": "0b59f4f937fae039e47e80e8ab2c7187b2d2912f839970851287cc53e7810e80",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard059.json"
+    },
+    {
+      "canonical_lf_bytes": 76208,
+      "canonical_lf_sha256": "a8bba48e8cb1d5b5544d9f4575b373c7a9c8e252bc9ec8868e1bb9d938a21a54",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard060.json"
+    },
+    {
+      "canonical_lf_bytes": 76276,
+      "canonical_lf_sha256": "5b2203eca7741b71d0e69f17b47b6c85f40504d00d32e88f6d3a3ec532e1d05c",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard061.json"
+    },
+    {
+      "canonical_lf_bytes": 76692,
+      "canonical_lf_sha256": "8ce9324a1fd19fb06d82dd291d70fcbd6b7f87a14bd2eb6baba0b02a7e849e8c",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard062.json"
+    },
+    {
+      "canonical_lf_bytes": 76072,
+      "canonical_lf_sha256": "a0e750fa9c25da8be5face9f1f2b1bfa33fed64e87ebe90a0d6d5ae11fcbb1f3",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard063.json"
+    },
+    {
+      "canonical_lf_bytes": 76124,
+      "canonical_lf_sha256": "6e25bfb90bd8fc108ac78e60087c3fd55f4bb29e7618da94c2c41683cab15ddb",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard064.json"
+    },
+    {
+      "canonical_lf_bytes": 30084,
+      "canonical_lf_sha256": "510d938b6afa5063e675342e55d7c10913a8f3393e1896fa1e0da11134668b65",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-batches-v1/shards/shard065.json"
+    },
+    {
+      "canonical_lf_bytes": 1403,
+      "canonical_lf_sha256": "a3ab1a755ec8fedd16e4775d72e02d1e27b5cb099c57e88115399ada297cede7",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-control-v1/plan.json"
+    },
+    {
+      "canonical_lf_bytes": 106620,
+      "canonical_lf_sha256": "a51aa12e1da3b5c643ec6a03c01ea8dd8758e1045b0ee06128eb1ef258378721",
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P7/window-native-v1/contracts/shard065.json"
+    },
+    {
+      "canonical_lf_bytes": 27615,
+      "canonical_lf_sha256": "6d949508c96569f1c724e9ac5c9e276c6660e61511c7be69d8402a759d2f6150",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15CanonicalStudy.py"
+    },
+    {
+      "canonical_lf_bytes": 13554,
+      "canonical_lf_sha256": "345168f1034eef3623e7a960458aaa4ab5558907f5d32124726743cd8b0fadad",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15LongStreamReadout.py"
+    },
+    {
+      "canonical_lf_bytes": 21594,
+      "canonical_lf_sha256": "3c2787a120ac59202f34c5c7d2e43f66a54231ea60b5b3e5708eba88afa99628",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15RobustnessBatch.py"
+    },
+    {
+      "canonical_lf_bytes": 271,
+      "canonical_lf_sha256": "324925db756af26fb96491967e1ddadf1ed0e46922ad1090cdf961b4aa482879",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15RobustnessControlAggregate.py"
+    },
+    {
+      "canonical_lf_bytes": 10378,
+      "canonical_lf_sha256": "01e4135bf894a7e6fcc085b0d6f7fd93ace16bf3af23ed0f6b26ca42e27afd92",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Analyze-Server15RobustnessWindowControl.py"
+    },
+    {
+      "canonical_lf_bytes": 3898,
+      "canonical_lf_sha256": "3ce7cc73f6256fc07ff718296b21cecaa5d30be0d5d073e499826d8fe3df3db3",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Read-Server15DistributedMainCompletion.py"
+    },
+    {
+      "canonical_lf_bytes": 49039,
+      "canonical_lf_sha256": "01e4053a32ef9db21f42dc3fa8693423a9b9805040412f11ba9ff069c6348878",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Run-Server15NativeGate.py"
+    },
+    {
+      "canonical_lf_bytes": 28828,
+      "canonical_lf_sha256": "dad9a57dfb53b38cbbefb67d94a7af565398c9bfcff7161cc1f340648eb5e0db",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15Attempt.py"
+    },
+    {
+      "canonical_lf_bytes": 3660,
+      "canonical_lf_sha256": "e29258f08617a46a4fb893ef5fdfa896cbe2fd35bbc21b80ff771b4875cce5a7",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/Seal-Server15CompletedMainEvaluation.py"
+    },
+    {
+      "canonical_lf_bytes": 6997,
+      "canonical_lf_sha256": "58570b709f54e4a2490f59395d4b5107d7792ad49053cd59cba5f1883e4952eb",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/accounted_compute_handoff.py"
+    },
+    {
+      "canonical_lf_bytes": 26032,
+      "canonical_lf_sha256": "b078486e8b83383bcc24900aa85e25cdb9a0756393b3ca77d27d1740f04584ed",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/accounted_parent_catalog.py"
+    },
+    {
+      "canonical_lf_bytes": 14293,
+      "canonical_lf_sha256": "da954693f27f4204223b700b2003dbe8a54ee70a13fb6f240856098bc47a3792",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/accounted_parent_collection.py"
+    },
+    {
+      "canonical_lf_bytes": 4724,
+      "canonical_lf_sha256": "88adaaf785bbb0559e3d0ac9ecfb054dd00e377757d14b0363cb9386bd3557a0",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/accounted_parent_publication.py"
+    },
+    {
+      "canonical_lf_bytes": 35520,
+      "canonical_lf_sha256": "6f9fd1c0933cc1f9387357850309158c912fc44d38ce872dea3573f04e7f30a2",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/all_span_local_evaluation.py"
+    },
+    {
+      "canonical_lf_bytes": 17012,
+      "canonical_lf_sha256": "137f58ad7b99d7bddb9c6c4e4bb44d9e4f9cf27ae924a6c3507ef6a8eed0597c",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bind_robustness_batches.py"
+    },
+    {
+      "canonical_lf_bytes": 10324,
+      "canonical_lf_sha256": "b2b82f7decf99ceee4ad99eca0e2f4282cfb27c6754e911d5c0170466a74c209",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/bound_p7_authoring.py"
+    },
+    {
+      "canonical_lf_bytes": 40785,
+      "canonical_lf_sha256": "f16807e967a48aae2eeedbd060a10b54bcc37001738e81a5d974489538985f95",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/distributed_main_completion.py"
+    },
+    {
+      "canonical_lf_bytes": 21094,
+      "canonical_lf_sha256": "180b430a67a93fefe58be43369b89a27cd003af8889e604305359226dc482b92",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_canonical_phase.py"
+    },
+    {
+      "canonical_lf_bytes": 14170,
+      "canonical_lf_sha256": "7aacf9de6ef4779350413b4afefea81b0655bee23d5edd948a9bef4fef86f5a5",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_evaluation_completed.py"
+    },
+    {
+      "canonical_lf_bytes": 4550,
+      "canonical_lf_sha256": "c578bb035dd2b3955b62b93e8e370144dcd86bc1460bb0cf7d1ac4a049bf5ee8",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_evaluation_group_state.py"
+    },
+    {
+      "canonical_lf_bytes": 10387,
+      "canonical_lf_sha256": "ec2ea5eea26b30d4d3f22d4f092e83db4004093e2b12a1273d0d63a9bff6b925",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_evaluation_lineage.py"
+    },
+    {
+      "canonical_lf_bytes": 8782,
+      "canonical_lf_sha256": "6b25f0ff814444e4e6bb300c3e9dc3373d6fff560dbe4851e877e67651a05887",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_evaluation_matrix.py"
+    },
+    {
+      "canonical_lf_bytes": 10026,
+      "canonical_lf_sha256": "204a26897f5860ccdc7e26dc8c0938d9c0c7b0337658604738d32a389dcf2325",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_execution_budget.py"
+    },
+    {
+      "canonical_lf_bytes": 21968,
+      "canonical_lf_sha256": "8e9bf0718424f8928d3d9b4b3e3487e125ed4ca272e49773596ff46650e77867",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_group_admission.py"
+    },
+    {
+      "canonical_lf_bytes": 11437,
+      "canonical_lf_sha256": "542388714370aeb6394069e8347dd3a3241dd0ad0fe62617bdb025269d0b2778",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_group_matrix_publication.py"
+    },
+    {
+      "canonical_lf_bytes": 6383,
+      "canonical_lf_sha256": "cc71e192703e318acd3e7645eb276a27de207d50d8325ef373b46053246abdc6",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_native_group_state.py"
+    },
+    {
+      "canonical_lf_bytes": 10695,
+      "canonical_lf_sha256": "6cdd10367e1d4cb3e8ec54e5d54eadf0c7d2dc791bbfc24b8ca14d6cafcea99b",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/main_retained_training_parent.py"
+    },
+    {
+      "canonical_lf_bytes": 11305,
+      "canonical_lf_sha256": "e4322e28616c6221e25d52f300175d86c1fb4cbf55c3123f455779b149cbabed",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_group_admission.py"
+    },
+    {
+      "canonical_lf_bytes": 6438,
+      "canonical_lf_sha256": "ebf21ab5088fdd96f7e491c9634c42c31f0a15a7eb4ed607ccf9f045de2739ee",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/native_input_bundle.py"
+    },
+    {
+      "canonical_lf_bytes": 8592,
+      "canonical_lf_sha256": "bf544f05dceb5bb594fc3a70c373e20f2fc1585b9adc9ff833a3a38398f394cc",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/p4_completed_handoff.py"
+    },
+    {
+      "canonical_lf_bytes": 10344,
+      "canonical_lf_sha256": "b3ffbb83a5e7c1e8654661547948cb50606331c115ef0d27e64ef6bd3bc8f828",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/peer_main_evaluation.py"
+    },
+    {
+      "canonical_lf_bytes": 7376,
+      "canonical_lf_sha256": "e1e04a097fe526e36d202d74229c647bd5bb5a89a04256dec7f096be4e5bd623",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/peer_main_pipeline_queue.py"
+    },
+    {
+      "canonical_lf_bytes": 3935,
+      "canonical_lf_sha256": "e2fc4a652037562f770a49db41312acc2561e62cf49242d0b70cdc23e45e7deb",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/peer_main_queue.py"
+    },
+    {
+      "canonical_lf_bytes": 5704,
+      "canonical_lf_sha256": "eb68c76fc044141357c6e67393f8a8a22321b403bcbbff09c7c0436dedca3444",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/peer_main_technical_closure.py"
+    },
+    {
+      "canonical_lf_bytes": 19389,
+      "canonical_lf_sha256": "6ca7ef7ee42bf46075d88805c606f19670ff4b966a41c0a5755f4b0333756b1a",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/retained_p7_parent.py"
+    },
+    {
+      "canonical_lf_bytes": 9180,
+      "canonical_lf_sha256": "9eaad3aad7b8b4c23d7e5ce5221c76517e46c7e4ae680d855a0cb8d2f5aa237e",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/retained_postcal_import.py"
+    },
+    {
+      "canonical_lf_bytes": 13419,
+      "canonical_lf_sha256": "b985c5a0035c01187e8f9ac29e435350782ef8161af1bcf4721c0ad8dbff25c9",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/retained_postcal_p7_parent.py"
+    },
+    {
+      "canonical_lf_bytes": 8756,
+      "canonical_lf_sha256": "c5f083783aefbe16fcf32a2f3d0ff5067aac402b7cf1f9fc448fc06a975a8591",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/retained_postcal_parent.py"
+    },
+    {
+      "canonical_lf_bytes": 8732,
+      "canonical_lf_sha256": "45b641017faccc772c6a1abffc72e5d843d1b8c884462957803ace7dd13ce8ce",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/retained_postcal_state.py"
+    },
+    {
+      "canonical_lf_bytes": 12370,
+      "canonical_lf_sha256": "c456ca950a0de77c1cc51f6558dfb659ca1d81d2cedbf3fdf7df3f9c2ca5f6fd",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/robustness_archived_group.py"
+    },
+    {
+      "canonical_lf_bytes": 9459,
+      "canonical_lf_sha256": "5631f5d7175dabb836622c15d7b659668e6f9455be5a4081b44a92422b58c5ce",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/robustness_batch_reader.py"
+    },
+    {
+      "canonical_lf_bytes": 3793,
+      "canonical_lf_sha256": "a964b08e9a2d2175e3a42fa48a3ad0a3dfe279925a547f17c02348801eb70747",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/robustness_batches.py"
+    },
+    {
+      "canonical_lf_bytes": 20005,
+      "canonical_lf_sha256": "350808a6e182f8333985c1dbe30201696bef3968fa1e2e6391ac6699468f8947",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/robustness_compute_guard.py"
+    },
+    {
+      "canonical_lf_bytes": 21023,
+      "canonical_lf_sha256": "9b08192cec6f456e45766b2d2b8f63b1a0dbdd1c01e04714cc014668e5006676",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/robustness_control_aggregate.py"
+    },
+    {
+      "canonical_lf_bytes": 13908,
+      "canonical_lf_sha256": "fc753df23ac7b0c9cf1fcc70e893fc9ef6e3cd95258263d86fb86a3eda7c303e",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/robustness_execution_plan.py"
+    },
+    {
+      "canonical_lf_bytes": 14234,
+      "canonical_lf_sha256": "08773320ed258bd0be600395c740ed15d87284fe3717c66536726a448d0fdb21",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/robustness_group_admission.py"
+    },
+    {
+      "canonical_lf_bytes": 8368,
+      "canonical_lf_sha256": "c19d36ddfa6c38c45a6d06639be1d73717cc5786c715184626723417c416b839",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/robustness_group_plan.py"
+    },
+    {
+      "canonical_lf_bytes": 9121,
+      "canonical_lf_sha256": "6877378ab57631558c4bb687ed6a10bec2811aff1d776350815915e61a1d45ee",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/robustness_group_resume.py"
+    },
+    {
+      "canonical_lf_bytes": 18327,
+      "canonical_lf_sha256": "596035a1b4b13a69ef7831b90a564652038b966fafb83b60968ab830be7580be",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/robustness_native_contract.py"
+    },
+    {
+      "canonical_lf_bytes": 3192,
+      "canonical_lf_sha256": "635f79cd0127006b6611684ac5e3281884d63d8ed812559d8fed6fc1ed072e39",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/robustness_parent_corpus.py"
+    },
+    {
+      "canonical_lf_bytes": 7912,
+      "canonical_lf_sha256": "2fd29211f4337fbc1a77774a86e907dec6e4c277068a48697362f3ba5facc8ca",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/robustness_primary_claim.py"
+    },
+    {
+      "canonical_lf_bytes": 14236,
+      "canonical_lf_sha256": "0a73d7ba0445de28723d2c04a5d514838f27b09dc5fbf4f519d8560a5ace4eba",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/robustness_runtime_projection.py"
+    },
+    {
+      "canonical_lf_bytes": 9856,
+      "canonical_lf_sha256": "134332c05ba25567f7385bf80ac3ee888db77a88971fb9036c3e007ab15d3280",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/robustness_window_control.py"
+    },
+    {
+      "canonical_lf_bytes": 10079,
+      "canonical_lf_sha256": "91c2e0c9655ba7b90657c65dae391c9620d9f95fd1a56a03c71a03d79c8e5c7d",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/robustness_window_reader.py"
+    },
+    {
+      "canonical_lf_bytes": 22710,
+      "canonical_lf_sha256": "b7c11d35af1dc4dde844e449e1619fef5658481259c159bfed573d3bb678cfc5",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/run_main_evaluation_pipeline.py"
+    },
+    {
+      "canonical_lf_bytes": 9033,
+      "canonical_lf_sha256": "28927ba73a5a11017a6a153d31a5dc310ee1c266ab9702ccee9b5897b7137c93",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/run_main_matrix_batch.py"
+    },
+    {
+      "canonical_lf_bytes": 18011,
+      "canonical_lf_sha256": "f4e23bb0b54a06a8e59e2420373a8a689f362ef7ed19de90bc01ea3529952bd4",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/run_main_matrix_case.py"
+    },
+    {
+      "canonical_lf_bytes": 5834,
+      "canonical_lf_sha256": "3f0b0c37a3948ce2ee891c11f04b0fca6e955ea65b52cdc44002469dc2c3edcf",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/run_robustness_control_aggregate.py"
+    },
+    {
+      "canonical_lf_bytes": 18983,
+      "canonical_lf_sha256": "74975e8bd948763c2a2ff3ac98fe27a504eedf1ff942cb9f51782625c698098c",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/run_robustness_control_controller.py"
+    },
+    {
+      "canonical_lf_bytes": 4957,
+      "canonical_lf_sha256": "82d454d2fe1d95780e2ad0e56729e6a73028297d33fe5b9db421ac58eb943050",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/run_robustness_control_slot.py"
+    },
+    {
+      "canonical_lf_bytes": 18650,
+      "canonical_lf_sha256": "5c0ef9cfff1d2f4f3bead9527c01fa5f3b04e9c989da64ded77ee43c555a1582",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/run_robustness_engineering_pipeline.py"
+    },
+    {
+      "canonical_lf_bytes": 12400,
+      "canonical_lf_sha256": "c077891e306d54f3dd40d3fd50d3576083222cfab3f9cd2d630f396ae9b72c12",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/run_robustness_group_matrix.py"
+    },
+    {
+      "canonical_lf_bytes": 26665,
+      "canonical_lf_sha256": "1980920cdc9f08ebfd55f92e55e755a359223efa4e70ee1ccf8e07d5c1c6f2df",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/run_robustness_native_group.py"
+    },
+    {
+      "canonical_lf_bytes": 9178,
+      "canonical_lf_sha256": "a9fdcbeb91e06abfc5d27c6b9efaa89077fd8e257c344529d6e1fba3ec25997c",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/technical_queue_provenance.py"
+    },
+    {
+      "canonical_lf_bytes": 7633,
+      "canonical_lf_sha256": "24af446ba1a5f773fc081ac53a9a645fca6100c6b445294f07f02ef95d2ae4f9",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/windows_group_coordinator.py"
+    },
+    {
+      "canonical_lf_bytes": 17390,
+      "canonical_lf_sha256": "0addf8bcd096c3087e290f215a1ae1134532a82855ef78bf7007f2f7d523b546",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/windows_group_reservation.py"
+    },
+    {
+      "canonical_lf_bytes": 11179,
+      "canonical_lf_sha256": "c53b5f9587ed60c173806d46c8c2a459cfcb2472c1bbfd19a255362df5288e4b",
+      "workspace_path": "Scripts/StructTrain/AxoneTimeLearner/windows_owned_worker.py"
+    },
+    {
+      "canonical_lf_bytes": 90611,
+      "canonical_lf_sha256": "fcf43849a415b5a9a1feaa44e07e1a1553608bb9077294ba860ab49f030cc70a",
+      "workspace_path": "Tests/Integration/Libraries/Test_PulseLib_AxoneCanonicalStudy.cpp"
+    },
+    {
+      "canonical_lf_bytes": 16913,
+      "canonical_lf_sha256": "c31d3ae8bf892965f68ba711c2cda94b14856b19db6f5611751541c01a4f73cf",
+      "workspace_path": "Tests/Integration/Support/AxoneAccountedParentCatalogPlan.h"
+    },
+    {
+      "canonical_lf_bytes": 1300,
+      "canonical_lf_sha256": "e0cf288371f3afa42af1cc87c75c4f7d70c890bac674bd740931fc86235b4fc7",
+      "workspace_path": "Tests/Integration/Support/AxoneAccountedParentReference.h"
+    },
+    {
+      "canonical_lf_bytes": 35717,
+      "canonical_lf_sha256": "ca030e751574f8c7c16dfeb440bbdcdc85e102a6d8e709f40ad20e228acc159d",
+      "workspace_path": "Tests/Integration/Support/AxoneRetainedP7ParentPlan.h"
+    },
+    {
+      "canonical_lf_bytes": 9511,
+      "canonical_lf_sha256": "08d104bc0dac64663a70f87ebfd262127787fbf2f34a91156c067b8e3b5cd79c",
+      "workspace_path": "Tests/Integration/Support/AxoneRetainedPostCalImportPlan.h"
+    },
+    {
+      "canonical_lf_bytes": 6814,
+      "canonical_lf_sha256": "bc95aa2a2aa1f39ade1c2afdab2548d71b820d616c4ccdc4034b0b65655a738e",
+      "workspace_path": "Tests/Integration/Support/AxoneRetainedPostCalP7ParentPlan.h"
+    },
+    {
+      "canonical_lf_bytes": 41866,
+      "canonical_lf_sha256": "cb90d22fb17aa67edc12889a3797fa7f86fc9230b3711a85957b793cedb756eb",
+      "workspace_path": "Tests/Integration/Support/AxoneRobustnessWindow.inc"
+    },
+    {
+      "canonical_lf_bytes": 15097,
+      "canonical_lf_sha256": "02d79a992b37522daf9e296e0a9aec6b9242bcee10afd73dd524cada1c194d77",
+      "workspace_path": "Tests/Integration/Support/AxoneRobustnessWindowPlan.h"
+    },
+    {
+      "canonical_lf_bytes": 3330,
+      "canonical_lf_sha256": "efb2ee8ad8b4f0eb399a4724bfde56c5588b88aea427cb21cc000d5f53aefd01",
+      "workspace_path": "Tests/Integration/Support/AxoneStudyArtifacts.h"
+    }
+  ],
+  "source_scope": "all-310-parents-v1",
+  "source_task_count": 16740
+}

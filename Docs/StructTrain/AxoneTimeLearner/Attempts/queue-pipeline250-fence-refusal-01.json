@@ -1,0 +1,41 @@
+{
+  "kind": "axone_queue_pipeline_exact_observer_fence",
+  "finished": true,
+  "complete": false,
+  "models_stopped": false,
+  "Native_restarted": false,
+  "old_original_results_modified": false,
+  "targets": [
+    {
+      "role": "queue246",
+      "pid": 14896,
+      "identity": {
+        "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "creation_filetime": "134409946345126803"
+      },
+      "python_image": {
+        "bytes": 105696,
+        "sha256": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203"
+      },
+      "suspended": true,
+      "terminated": false,
+      "resume_status": 0
+    },
+    {
+      "role": "first235",
+      "pid": 5264,
+      "identity": {
+        "executable": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "creation_filetime": "134409772357409098"
+      },
+      "python_image": {
+        "bytes": 105696,
+        "sha256": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203"
+      },
+      "suspended": true,
+      "terminated": false,
+      "resume_status": 0
+    }
+  ],
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\fence-old-observers250.py\", line 43, in <module>\n    children=json.loads(result.stdout or b'[]');assert not children,'owned_observer_has_a_live_child';row['no_child_processes_verified']=True\n                                                       ^^^^^^^^^^^^\nAssertionError: owned_observer_has_a_live_child\n"
+}

@@ -1,0 +1,53 @@
+{
+  "Native_replayed": false,
+  "complete": true,
+  "models_executed": false,
+  "negative_controls": [
+    {
+      "field": "pid",
+      "reason": "p8_peer_closed_transport_actual_closed_bound_actor",
+      "rejected": true
+    },
+    {
+      "field": "creation",
+      "reason": "p8_peer_closed_transport_actual_closed_bound_actor",
+      "rejected": true
+    },
+    {
+      "field": "wall",
+      "reason": "p8_peer_closed_transport_exact_request_budget",
+      "rejected": true
+    }
+  ],
+  "positive_actors": [
+    {
+      "closed": {
+        "bytes": 812,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer537-ryzen7-5825u-01\\owned-job\\result.json",
+        "sha256": "ebcef7d6c4296bf7df3a88c9b21a9f3f2326e4347cd36cb9ebeb3abe105b4f7c"
+      },
+      "identity": {
+        "creation_filetime": "134414156533471474",
+        "executable": "C:\\Projects\\nmsdk-axone-tools\\python313-3.13.17\\python.exe",
+        "job_name": "Local\\AxoneWorker-eddffd31-67fc-4474-b2e3-f4c607b82286",
+        "pid": 1140,
+        "suspended_until_limits_applied": true
+      }
+    },
+    {
+      "closed": {
+        "bytes": 1137,
+        "path": "C:\\Projects\\nmsdk-axone-control\\p8-peer537-ryzen7-5825u-01\\native-gate\\process\\result.json",
+        "sha256": "2bfbceeb78cea7e48e4312e3ffa05a9398caf238e66ee65fe2449c0f26863f3c"
+      },
+      "identity": {
+        "creation_filetime": "134414156670663827",
+        "executable": "C:\\Projects\\nmsdk-axone-control\\p8-peer537-ryzen7-5825u-01\\runtime\\Test_PulseLib_StorageComponents.exe",
+        "job_name": "Local\\TimeLearner-70a3691c-b790-4bae-ae13-2194093686eb",
+        "pid": 7312,
+        "runtime_fingerprint": "cb47f8bd8284d0caa4bdee910d8376e772e2faf8ed5ce9516aad489bd052c439",
+        "suspended_until_limits_applied": true
+      }
+    }
+  ]
+}

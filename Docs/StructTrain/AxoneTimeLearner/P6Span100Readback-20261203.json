@@ -1,0 +1,932 @@
+{
+  "kind": "axone_p6_span100_selected_metadata_readback",
+  "schema_version": 1,
+  "observed_utc": "2026-12-03T09:58:18.504724+00:00",
+  "execution_root_commit": "41f4f1c4632c520791c84e19d747b8e751b0d879",
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "volume_serial": "CC129017",
+  "scope": "Pinned pointers, sealed manifests and their selected Native/analysis/group results; pipeline reader closures are read back and hashed, not claimed sealed by this record. No new full raw-data audit, model execution or threshold fitting.",
+  "P6_complete": false,
+  "verified_span_ms": 100,
+  "verified_conditions": 10,
+  "span100_windows": 2898,
+  "span100_samples": 86942898,
+  "matrix_observation": {
+    "accepted_conditions": 30,
+    "span_ms": 200,
+    "finished": false,
+    "scientific_matrix_complete": false
+  },
+  "group": {
+    "pointer": {
+      "path": "Seals/local-p6-native-41f4f1c4-span100-01/pointer.archive.json",
+      "bytes": 812,
+      "sha256": "feae09cf2f56e87da0586205c3a2a8e68863fd725addcd64ba85deaac5e95667"
+    },
+    "manifest": {
+      "path": "Seals/local-p6-native-41f4f1c4-span100-01/manifest.json",
+      "bytes": 1576,
+      "sha256": "c3b16e433ed7846e7c73d8daa63566b29e3591f51d9991458e95666493a2ba9b"
+    },
+    "result": {
+      "path": "Experiments/local-p6-native-41f4f1c4-span100-01/result.json",
+      "bytes": 15951,
+      "sha256": "6d98779c59af3e52bac275bba453eab21dd1995818d6754d6f9d2012c3429eea"
+    },
+    "group_run": {
+      "path": "Experiments/local-p6-native-41f4f1c4-span100-01/group-run.json",
+      "bytes": 12078,
+      "sha256": "6b5cd7c1fe659445d63dbe72cf77dec5725b2595c84e82fedbb1d94f530bfa06"
+    },
+    "all_ten_workers_closed_with_code_zero": true,
+    "forced_descendant_termination": false
+  },
+  "rows": [
+    {
+      "case_id": "span100_uniform_managed",
+      "span_ms": 100,
+      "method": "managed",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "training_state": "Exact",
+      "training_complete": true,
+      "classifier_accepted_before_test": true,
+      "diagnostic_evaluation": false,
+      "source_corpus_sha256": "349bd1b67f0f112e27a8c800b3db7ca29f725ed11c38741a3233820f784b93be",
+      "training_source_configuration_record": {
+        "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_uniform_managed.json",
+        "canonical_lf_bytes": 3842,
+        "canonical_lf_sha256": "fcecfd868f6f549fd5e8c141ca2f9cf9bec81f11c988cd98ccb37674aee3a121"
+      },
+      "actual_evaluation_windows": 317,
+      "actual_samples": 9510317,
+      "calibration": {
+        "confirmed": true,
+        "state": "Confirmed",
+        "threshold": 0.05067540982818551,
+        "lower_bound": 0.0436849865318083,
+        "upper_bound": 0.05766583312456272,
+        "target_minimum_inside": 0.05766583312456272,
+        "target_maximum_outside": 0.02883291621118053,
+        "foil_maximum_full": 0.0436849865318083
+      },
+      "independent_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "terminal_packet_extra_test_windows": 32,
+      "terminal_packet_loss_test_windows": 0,
+      "cold_target_replay_all_samples_equal": true,
+      "analysis": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-007-01-analysis-01/pointer.archive.json",
+          "bytes": 804,
+          "sha256": "073fb9f5c37c9aefae2238e9b604784e76cf7195bed1c9138d4ee1eb42d43e1d"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-007-01-analysis-01/manifest.json",
+          "bytes": 1008,
+          "sha256": "ad5695b57a02e5b2bb00f07e7954d0ff1d17236d2d58b9f87dfde1c3d40c07a5"
+        },
+        "result": {
+          "path": "Experiments/alme-41f4f1c4-007-01-analysis-01/result.json",
+          "bytes": 7634,
+          "sha256": "1a6c21fa2d438ee575bf4627181a0a9491757f47c110f50c2254d1d5b05563e0"
+        }
+      },
+      "native": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-007-01/pointer.archive.json",
+          "bytes": 1040,
+          "sha256": "639d25ee8e59f29f6a318bfba54549b168740c566ed112057031493bd1e134a8"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-007-01/manifest.json",
+          "bytes": 218513,
+          "sha256": "08e080042ad6dd3adf92143334d9fc64c112a36e3b5d43ebcc0ab71a06977e57"
+        }
+      },
+      "pipeline": {
+        "path": "Experiments/pipeline-alme-41f4f1c4-007-01/result.json",
+        "bytes": 3118,
+        "sha256": "ea8cfb1f5bb231b3a6d0c345499d6609a1c1b7c71b47ffa37b27a2def3318beb"
+      },
+      "reader_job_closure": {
+        "execution": "completed",
+        "returncode": 0,
+        "all_processes_closed": true,
+        "reason": "main_exited"
+      },
+      "fp_wilson95_descriptive": {
+        "negative_trials": 256,
+        "false_positives": 0,
+        "rate": 0.0,
+        "lower": 0.0,
+        "upper": 0.01478385642587143,
+        "z": 1.959963984540054,
+        "scope": "Fixed Test panel; initial conditions are not pooled; not an estimate of training variability."
+      }
+    },
+    {
+      "case_id": "span100_uniform_teacher_plastic",
+      "span_ms": 100,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "training_state": "OutsideTolerance",
+      "training_complete": false,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "source_corpus_sha256": "349bd1b67f0f112e27a8c800b3db7ca29f725ed11c38741a3233820f784b93be",
+      "training_source_configuration_record": {
+        "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_uniform_teacher_plastic.json",
+        "canonical_lf_bytes": 3869,
+        "canonical_lf_sha256": "279755a85dbfb66bd2ffe0748c8e4f7b6af4263daf64a03d3b09f62ef84bf46b"
+      },
+      "actual_evaluation_windows": 283,
+      "actual_samples": 8490283,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.057533251980137146,
+        "upper_bound": 0.04325229989139817,
+        "target_minimum_inside": 0.04325229989139817,
+        "target_maximum_outside": 0.04325230199810934,
+        "foil_maximum_full": 0.057533251980137146
+      },
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "terminal_packet_extra_test_windows": 32,
+      "terminal_packet_loss_test_windows": 0,
+      "cold_target_replay_all_samples_equal": true,
+      "analysis": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-009-01-analysis-01/pointer.archive.json",
+          "bytes": 804,
+          "sha256": "ae25c7cc4e0ce6338ba4210acee6d32eb581d25c50d8555867d46ad262d2ddc3"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-009-01-analysis-01/manifest.json",
+          "bytes": 1008,
+          "sha256": "4540569613702a585d727e18ccfeca277c46a4b91cd70bba5ff1cec471e176b1"
+        },
+        "result": {
+          "path": "Experiments/alme-41f4f1c4-009-01-analysis-01/result.json",
+          "bytes": 7662,
+          "sha256": "408601b787a574e9bb9230a5e01e354e325cbd02b41473b369347872858493ab"
+        }
+      },
+      "native": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-009-01/pointer.archive.json",
+          "bytes": 1039,
+          "sha256": "e93071e8ec4cdec3671177ae28857288ce7eb14fc3a06b3b03ec949007619615"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-009-01/manifest.json",
+          "bytes": 203115,
+          "sha256": "9134b57ee8e542662b5fcff64f45264853fb17d853a780e4e0818c5ba8eb86dc"
+        }
+      },
+      "pipeline": {
+        "path": "Experiments/pipeline-alme-41f4f1c4-009-01/result.json",
+        "bytes": 3126,
+        "sha256": "b908c82f9d67e3c2cf6cb95e30e6fe6d3c4c9e87a9dd0e832fc3e2fc06c05b25"
+      },
+      "reader_job_closure": {
+        "execution": "completed",
+        "returncode": 0,
+        "all_processes_closed": true,
+        "reason": "main_exited"
+      },
+      "fp_wilson95_descriptive": null
+    },
+    {
+      "case_id": "span100_uniform_teacher_frozen",
+      "span_ms": 100,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "training_state": "OutsideTolerance",
+      "training_complete": false,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "source_corpus_sha256": "349bd1b67f0f112e27a8c800b3db7ca29f725ed11c38741a3233820f784b93be",
+      "training_source_configuration_record": {
+        "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_uniform_teacher_frozen.json",
+        "canonical_lf_bytes": 3868,
+        "canonical_lf_sha256": "874f0c09952c427c406d9f3c6a9a44ca820a713f7f3b6bb0637bc402eda00110"
+      },
+      "actual_evaluation_windows": 283,
+      "actual_samples": 8490283,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.05956724469588148,
+        "upper_bound": 0.05766583242236101,
+        "target_minimum_inside": 0.05766583242236101,
+        "target_maximum_outside": 0.05766583523116775,
+        "foil_maximum_full": 0.05956724469588148
+      },
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "terminal_packet_extra_test_windows": 32,
+      "terminal_packet_loss_test_windows": 0,
+      "cold_target_replay_all_samples_equal": true,
+      "analysis": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-008-01-analysis-01/pointer.archive.json",
+          "bytes": 804,
+          "sha256": "5f8c85551b865b08ea6cbd81232534ab70518236056cfe3283b514fc50bf9d52"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-008-01-analysis-01/manifest.json",
+          "bytes": 1008,
+          "sha256": "243521398edb205ffab597decd9b568f014a16166646f2c9f5be807ac712c05c"
+        },
+        "result": {
+          "path": "Experiments/alme-41f4f1c4-008-01-analysis-01/result.json",
+          "bytes": 7659,
+          "sha256": "23f96c1dbda9ee7842648ca6dbb17830b44a331354a4de353e8f5bad44c02bfa"
+        }
+      },
+      "native": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-008-01/pointer.archive.json",
+          "bytes": 1039,
+          "sha256": "2b2cce46b2b7a416b2ff52a15ffb95ae360ee7e15ed4e76ff853564cfe92728b"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-008-01/manifest.json",
+          "bytes": 202256,
+          "sha256": "eb46bc59e15d6516514a988919a56ed10f0f8c16fbde2e21d58ebef0d123eb0c"
+        }
+      },
+      "pipeline": {
+        "path": "Experiments/pipeline-alme-41f4f1c4-008-01/result.json",
+        "bytes": 3125,
+        "sha256": "4d051e999ee3df74e50f798dea6bb87286b90a9db07777234141b87f8d1420d3"
+      },
+      "reader_job_closure": {
+        "execution": "completed",
+        "returncode": 0,
+        "all_processes_closed": true,
+        "reason": "main_exited"
+      },
+      "fp_wilson95_descriptive": null
+    },
+    {
+      "case_id": "span100_uniform_activity_plastic",
+      "span_ms": 100,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "training_state": "OutsideTolerance",
+      "training_complete": false,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "source_corpus_sha256": "349bd1b67f0f112e27a8c800b3db7ca29f725ed11c38741a3233820f784b93be",
+      "training_source_configuration_record": {
+        "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_uniform_activity_plastic.json",
+        "canonical_lf_bytes": 3872,
+        "canonical_lf_sha256": "0eb4abe7056771fe75c79f3b28b2c8b4c05eb95e466335ce50c8950144acfdc6"
+      },
+      "actual_evaluation_windows": 283,
+      "actual_samples": 8490283,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.05956724469588148,
+        "upper_bound": 0.05766583242236101,
+        "target_minimum_inside": 0.05766583242236101,
+        "target_maximum_outside": 0.05766583523116775,
+        "foil_maximum_full": 0.05956724469588148
+      },
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "terminal_packet_extra_test_windows": 32,
+      "terminal_packet_loss_test_windows": 0,
+      "cold_target_replay_all_samples_equal": true,
+      "analysis": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-006-01-analysis-01/pointer.archive.json",
+          "bytes": 804,
+          "sha256": "8c389709ac033024b38ba0fbac9339597cd60e7cebe2a9a9f7fa965ff61a1f09"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-006-01-analysis-01/manifest.json",
+          "bytes": 1008,
+          "sha256": "fdce5f6308c5868fa536cca76e2ed31ece8b0ebf5f9ea62e4b901f1a0e4a2f4b"
+        },
+        "result": {
+          "path": "Experiments/alme-41f4f1c4-006-01-analysis-01/result.json",
+          "bytes": 7663,
+          "sha256": "ee60d7f99d30ccd60a2660928fbb83ad52e7428a7ca8cf2a0ff72dcecbc59715"
+        }
+      },
+      "native": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-006-01/pointer.archive.json",
+          "bytes": 1039,
+          "sha256": "58acc05b48f372fc1decb6adf55df5f884e5a61c487fd5fb3feadf94d582f62c"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-006-01/manifest.json",
+          "bytes": 203975,
+          "sha256": "09a01d5f78df9050640eb01e583edf644498f4ba5a98aa6fa0437021aaef661f"
+        }
+      },
+      "pipeline": {
+        "path": "Experiments/pipeline-alme-41f4f1c4-006-01/result.json",
+        "bytes": 3126,
+        "sha256": "362cc936fd51709979c184367b47f037ba3a6af65127105fc823e14b2f65c6fe"
+      },
+      "reader_job_closure": {
+        "execution": "completed",
+        "returncode": 0,
+        "all_processes_closed": true,
+        "reason": "main_exited"
+      },
+      "fp_wilson95_descriptive": null
+    },
+    {
+      "case_id": "span100_uniform_activity_frozen",
+      "span_ms": 100,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "training_state": "OutsideTolerance",
+      "training_complete": false,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "source_corpus_sha256": "349bd1b67f0f112e27a8c800b3db7ca29f725ed11c38741a3233820f784b93be",
+      "training_source_configuration_record": {
+        "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_uniform_activity_frozen.json",
+        "canonical_lf_bytes": 3871,
+        "canonical_lf_sha256": "2c98ecf736489a22e790c3453443d532954d681e9645fd3505d00fdec2794ec4"
+      },
+      "actual_evaluation_windows": 283,
+      "actual_samples": 8490283,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.05956724469588148,
+        "upper_bound": 0.05766583242236101,
+        "target_minimum_inside": 0.05766583242236101,
+        "target_maximum_outside": 0.05766583523116775,
+        "foil_maximum_full": 0.05956724469588148
+      },
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "terminal_packet_extra_test_windows": 32,
+      "terminal_packet_loss_test_windows": 0,
+      "cold_target_replay_all_samples_equal": true,
+      "analysis": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-005-01-analysis-01/pointer.archive.json",
+          "bytes": 804,
+          "sha256": "9c772367f0117c7ef81c1fe17b61a2a1ea9a3fd88a47973579e06b3cfef6eb8c"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-005-01-analysis-01/manifest.json",
+          "bytes": 1008,
+          "sha256": "8a1a9883390c1639f37790cc3ecab3282194dd2d1b4b8cd4b1ad5bd16ae4b2d0"
+        },
+        "result": {
+          "path": "Experiments/alme-41f4f1c4-005-01-analysis-01/result.json",
+          "bytes": 7662,
+          "sha256": "b054005ddb6a6e491fd4490ae2fd412df9db655bcdbe8404a573c82f8fca17d8"
+        }
+      },
+      "native": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-005-01/pointer.archive.json",
+          "bytes": 1039,
+          "sha256": "d99b32c91b60146b4f9a3e5c34698e43a552af8b00aadd51455814b458faa285"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-005-01/manifest.json",
+          "bytes": 203116,
+          "sha256": "91aed6dc13fa965ca7f5717529f5836f2cfc11c7498cbf535c6b4ab4cebd8718"
+        }
+      },
+      "pipeline": {
+        "path": "Experiments/pipeline-alme-41f4f1c4-005-01/result.json",
+        "bytes": 3126,
+        "sha256": "2d7f797975c727b61053f825aed2835af858fa7d48b0889aed9bcfa6b2cfcb04"
+      },
+      "reader_job_closure": {
+        "execution": "completed",
+        "returncode": 0,
+        "all_processes_closed": true,
+        "reason": "main_exited"
+      },
+      "fp_wilson95_descriptive": null
+    },
+    {
+      "case_id": "span100_hetero_managed",
+      "span_ms": 100,
+      "method": "managed",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "training_state": "Exact",
+      "training_complete": true,
+      "classifier_accepted_before_test": true,
+      "diagnostic_evaluation": false,
+      "source_corpus_sha256": "349bd1b67f0f112e27a8c800b3db7ca29f725ed11c38741a3233820f784b93be",
+      "training_source_configuration_record": {
+        "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_hetero_managed.json",
+        "canonical_lf_bytes": 3843,
+        "canonical_lf_sha256": "0bb26bedb194076f1d74c89a5cad4c1e3f9010967efeb44565de0a9b8eed78ad"
+      },
+      "actual_evaluation_windows": 317,
+      "actual_samples": 9510317,
+      "calibration": {
+        "confirmed": true,
+        "state": "Confirmed",
+        "threshold": 0.05067540982818551,
+        "lower_bound": 0.0436849865318083,
+        "upper_bound": 0.05766583312456272,
+        "target_minimum_inside": 0.05766583312456272,
+        "target_maximum_outside": 0.02883291621118053,
+        "foil_maximum_full": 0.0436849865318083
+      },
+      "independent_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "terminal_packet_extra_test_windows": 32,
+      "terminal_packet_loss_test_windows": 0,
+      "cold_target_replay_all_samples_equal": true,
+      "analysis": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-002-01-analysis-01/pointer.archive.json",
+          "bytes": 804,
+          "sha256": "ad134a86cf056116d37383c60abc0b247b930925e89afd159d661d579d1a5cb3"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-002-01-analysis-01/manifest.json",
+          "bytes": 1008,
+          "sha256": "4a1a0d26fb3bb44e99e3ef3497117876cecd926cfa47cb22775d619dd3434c1e"
+        },
+        "result": {
+          "path": "Experiments/alme-41f4f1c4-002-01-analysis-01/result.json",
+          "bytes": 7632,
+          "sha256": "ab9405ad56b3f260bb1a3606fe01f91c68e848c58c32378632da00201565e151"
+        }
+      },
+      "native": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-002-01/pointer.archive.json",
+          "bytes": 1040,
+          "sha256": "bbee0513296efa4aa94bf527b2f6d91c50a612ff46bb36e0f25ac0f3bc32738a"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-002-01/manifest.json",
+          "bytes": 217553,
+          "sha256": "aac8b6f95f92d5b89e19f1920c3fdaeb5ac8a939801c8a8f14399a1eff956b79"
+        }
+      },
+      "pipeline": {
+        "path": "Experiments/pipeline-alme-41f4f1c4-002-01/result.json",
+        "bytes": 3118,
+        "sha256": "f5d793f0e7c7fe8228f76f87053bfeeef69282570d6f6eea798251ad0ece1abe"
+      },
+      "reader_job_closure": {
+        "execution": "completed",
+        "returncode": 0,
+        "all_processes_closed": true,
+        "reason": "main_exited"
+      },
+      "fp_wilson95_descriptive": {
+        "negative_trials": 256,
+        "false_positives": 0,
+        "rate": 0.0,
+        "lower": 0.0,
+        "upper": 0.01478385642587143,
+        "z": 1.959963984540054,
+        "scope": "Fixed Test panel; initial conditions are not pooled; not an estimate of training variability."
+      }
+    },
+    {
+      "case_id": "span100_hetero_teacher_plastic",
+      "span_ms": 100,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "training_state": "OutsideTolerance",
+      "training_complete": false,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "source_corpus_sha256": "349bd1b67f0f112e27a8c800b3db7ca29f725ed11c38741a3233820f784b93be",
+      "training_source_configuration_record": {
+        "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_hetero_teacher_plastic.json",
+        "canonical_lf_bytes": 3870,
+        "canonical_lf_sha256": "51bfbe278eab4b004098ebb82c1163f78e5f81658706685abe887efe4b3c7d89"
+      },
+      "actual_evaluation_windows": 283,
+      "actual_samples": 8490283,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.057559841849812915,
+        "upper_bound": 0.043156924943574926,
+        "target_minimum_inside": 0.043156924943574926,
+        "target_maximum_outside": 0.04315692705302465,
+        "foil_maximum_full": 0.057559841849812915
+      },
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "terminal_packet_extra_test_windows": 32,
+      "terminal_packet_loss_test_windows": 0,
+      "cold_target_replay_all_samples_equal": true,
+      "analysis": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-004-01-analysis-01/pointer.archive.json",
+          "bytes": 804,
+          "sha256": "4ad7b600393777e76fe9c2915e7e1e13e5eae5ef245e4e52ecebcaa40dbba297"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-004-01-analysis-01/manifest.json",
+          "bytes": 1008,
+          "sha256": "f7c2137af54453714e1941824ffd2773cdf072edaaa913d81e8953370fa16e5a"
+        },
+        "result": {
+          "path": "Experiments/alme-41f4f1c4-004-01-analysis-01/result.json",
+          "bytes": 7662,
+          "sha256": "26fbb3459c756b503df2270702b5d2c32b5e6e5f54b2af203674c6b2e5ebb786"
+        }
+      },
+      "native": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-004-01/pointer.archive.json",
+          "bytes": 1039,
+          "sha256": "7a5091fc67713ab5916151abad85005628b1f2f404eec373ebc7c278ec090af5"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-004-01/manifest.json",
+          "bytes": 202257,
+          "sha256": "872523fd124adfc392e95e0297e814462611f4c8176ae33a0cb53ed8772699aa"
+        }
+      },
+      "pipeline": {
+        "path": "Experiments/pipeline-alme-41f4f1c4-004-01/result.json",
+        "bytes": 3126,
+        "sha256": "2c5e069c763e56cc7e503c624dd6d573b66b92f37156c8a400821575a0d1c6b1"
+      },
+      "reader_job_closure": {
+        "execution": "completed",
+        "returncode": 0,
+        "all_processes_closed": true,
+        "reason": "main_exited"
+      },
+      "fp_wilson95_descriptive": null
+    },
+    {
+      "case_id": "span100_hetero_teacher_frozen",
+      "span_ms": 100,
+      "method": "physical_teacher",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "training_state": "OutsideTolerance",
+      "training_complete": false,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "source_corpus_sha256": "349bd1b67f0f112e27a8c800b3db7ca29f725ed11c38741a3233820f784b93be",
+      "training_source_configuration_record": {
+        "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_hetero_teacher_frozen.json",
+        "canonical_lf_bytes": 3869,
+        "canonical_lf_sha256": "f72f9c6f56d7b4d26baa798e5af3876eea07098a087a1fe17e41a15643aa4340"
+      },
+      "actual_evaluation_windows": 283,
+      "actual_samples": 8490283,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.03836306239335299,
+        "upper_bound": 0.017480794944219863,
+        "target_minimum_inside": 0.017480794944219863,
+        "target_maximum_outside": 0.01748084938203598,
+        "foil_maximum_full": 0.03836306239335299
+      },
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "terminal_packet_extra_test_windows": 32,
+      "terminal_packet_loss_test_windows": 0,
+      "cold_target_replay_all_samples_equal": true,
+      "analysis": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-003-01-analysis-01/pointer.archive.json",
+          "bytes": 804,
+          "sha256": "e3e8b3b441d98f1807e119cd297cd32e7d0eb285371c6bdcc9e5415f6b4ddcc2"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-003-01-analysis-01/manifest.json",
+          "bytes": 1008,
+          "sha256": "ed0889f67de0cec3eaa00092803439458eba850b2e44cfb54271f48281cdf3bc"
+        },
+        "result": {
+          "path": "Experiments/alme-41f4f1c4-003-01-analysis-01/result.json",
+          "bytes": 7659,
+          "sha256": "2736ac29a573a0f06f813e9d51ac4ef81c60484a3ca2d93f63a57d0c6ab19428"
+        }
+      },
+      "native": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-003-01/pointer.archive.json",
+          "bytes": 1039,
+          "sha256": "b9eacfa491eee7348ec8a37c4ba32204d15d4e1c3d4e5f83194dfe542a56ecca"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-003-01/manifest.json",
+          "bytes": 201398,
+          "sha256": "01faff5311f13893943c0d90f01a257c4d000bfcddbe46c290c00721d8dbec84"
+        }
+      },
+      "pipeline": {
+        "path": "Experiments/pipeline-alme-41f4f1c4-003-01/result.json",
+        "bytes": 3125,
+        "sha256": "cc63019f21db73c2631192feb67ecac41df6cbec436c6ac89634839427cd42f2"
+      },
+      "reader_job_closure": {
+        "execution": "completed",
+        "returncode": 0,
+        "all_processes_closed": true,
+        "reason": "main_exited"
+      },
+      "fp_wilson95_descriptive": null
+    },
+    {
+      "case_id": "span100_hetero_activity_plastic",
+      "span_ms": 100,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": true,
+      "training_state": "OutsideTolerance",
+      "training_complete": false,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "source_corpus_sha256": "349bd1b67f0f112e27a8c800b3db7ca29f725ed11c38741a3233820f784b93be",
+      "training_source_configuration_record": {
+        "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_hetero_activity_plastic.json",
+        "canonical_lf_bytes": 3873,
+        "canonical_lf_sha256": "8950daf0ce39138854990446b373a561095c1cd3e5c40e7f85abb145136d1d9f"
+      },
+      "actual_evaluation_windows": 283,
+      "actual_samples": 8490283,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.03836306239335299,
+        "upper_bound": 0.017480794944219863,
+        "target_minimum_inside": 0.017480794944219863,
+        "target_maximum_outside": 0.01748084938203598,
+        "foil_maximum_full": 0.03836306239335299
+      },
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "terminal_packet_extra_test_windows": 32,
+      "terminal_packet_loss_test_windows": 0,
+      "cold_target_replay_all_samples_equal": true,
+      "analysis": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-001-01-analysis-01/pointer.archive.json",
+          "bytes": 804,
+          "sha256": "9505b1eb31ae05006865c2e93aa57afe38df18340e0832ec3620a007bb3a92d4"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-001-01-analysis-01/manifest.json",
+          "bytes": 1008,
+          "sha256": "59cbd44585d7ebdb90ceac4c2e7b6fa063386c4475f16864d7b3abdf170380d6"
+        },
+        "result": {
+          "path": "Experiments/alme-41f4f1c4-001-01-analysis-01/result.json",
+          "bytes": 7663,
+          "sha256": "9d9b53b166fc5db16935c6ab8873ae61884a8235ebbe754e8b410ccd0b28735d"
+        }
+      },
+      "native": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-001-01/pointer.archive.json",
+          "bytes": 1039,
+          "sha256": "7537d601fe563fa50725657d1d0931f69487209f2c997ab6a23eff4a21da079d"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-001-01/manifest.json",
+          "bytes": 203117,
+          "sha256": "0ec200d4ee212e91a140e3ee9c090537f028f5b8af01a1e25d3e007204fb38d6"
+        }
+      },
+      "pipeline": {
+        "path": "Experiments/pipeline-alme-41f4f1c4-001-01/result.json",
+        "bytes": 3126,
+        "sha256": "cbdbca107cb825536f39e9a2694d080a6b906706ccbc44357cd66f0634105440"
+      },
+      "reader_job_closure": {
+        "execution": "completed",
+        "returncode": 0,
+        "all_processes_closed": true,
+        "reason": "main_exited"
+      },
+      "fp_wilson95_descriptive": null
+    },
+    {
+      "case_id": "span100_hetero_activity_frozen",
+      "span_ms": 100,
+      "method": "receiver_activity",
+      "role": "rule_comparison",
+      "plasticity_enabled": false,
+      "training_state": "OutsideTolerance",
+      "training_complete": false,
+      "classifier_accepted_before_test": false,
+      "diagnostic_evaluation": true,
+      "source_corpus_sha256": "349bd1b67f0f112e27a8c800b3db7ca29f725ed11c38741a3233820f784b93be",
+      "training_source_configuration_record": {
+        "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/all-spans-local-m4-source-v1/span100_hetero_activity_frozen.json",
+        "canonical_lf_bytes": 3872,
+        "canonical_lf_sha256": "934da40745ade3e1313b321c48eb3d7048ecdfed054ac798830d2579983cb50e"
+      },
+      "actual_evaluation_windows": 283,
+      "actual_samples": 8490283,
+      "calibration": {
+        "confirmed": false,
+        "state": "NoMeasuredGap",
+        "threshold": 1,
+        "lower_bound": 0.03836306239335299,
+        "upper_bound": 0.017480794944219863,
+        "target_minimum_inside": 0.017480794944219863,
+        "target_maximum_outside": 0.01748084938203598,
+        "foil_maximum_full": 0.03836306239335299
+      },
+      "independent_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 256,
+        "target_trials_with_outside_spikes": 0
+      },
+      "historical_counts": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "target_trials_with_outside_spikes": 0
+      },
+      "terminal_packet_extra_test_windows": 32,
+      "terminal_packet_loss_test_windows": 0,
+      "cold_target_replay_all_samples_equal": true,
+      "analysis": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-000-01-analysis-01/pointer.archive.json",
+          "bytes": 804,
+          "sha256": "db2cabac8173a28e0123f225fedb30f24387a98d04cee37f5346582415bc6f53"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-000-01-analysis-01/manifest.json",
+          "bytes": 1008,
+          "sha256": "bb44c89458e168775fb0f7309ab73080e6bbae0af95a085d8e8a4d5a540329c6"
+        },
+        "result": {
+          "path": "Experiments/alme-41f4f1c4-000-01-analysis-01/result.json",
+          "bytes": 7662,
+          "sha256": "731f613739ee084153764c231ef532b2e0f540c8bb65cc49d2d1435c79a27188"
+        }
+      },
+      "native": {
+        "pointer": {
+          "path": "Seals/alme-41f4f1c4-000-01/pointer.archive.json",
+          "bytes": 1039,
+          "sha256": "fcc54fbae56b457cd1d8bd4397e8b356408e745d717f56db1c7d598fedb55500"
+        },
+        "manifest": {
+          "path": "Seals/alme-41f4f1c4-000-01/manifest.json",
+          "bytes": 202255,
+          "sha256": "c93f28bdd6c36e51b66226920c3e3fbd801d6ae33e6f740be8b29c47b2a16223"
+        }
+      },
+      "pipeline": {
+        "path": "Experiments/pipeline-alme-41f4f1c4-000-01/result.json",
+        "bytes": 3125,
+        "sha256": "4986626cad132f13af7a2dcabaa70d3c798cbf359e84b5fe0bc46ea0a31cb4a1"
+      },
+      "reader_job_closure": {
+        "execution": "completed",
+        "returncode": 0,
+        "all_processes_closed": true,
+        "reason": "main_exited"
+      },
+      "fp_wilson95_descriptive": null
+    }
+  ]
+}

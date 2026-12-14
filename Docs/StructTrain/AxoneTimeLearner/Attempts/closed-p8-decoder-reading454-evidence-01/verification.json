@@ -1,0 +1,151 @@
+{
+  "allocation": {
+    "actual_bytes": 257090,
+    "capacity_registry_changed_by_reader": false,
+    "complete": true,
+    "current_quantities": {
+      "capacity_bytes": 103079215104,
+      "committed_bytes": 21604472042,
+      "reserved_bytes": 0
+    },
+    "pointer": {
+      "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+      "attempt_relative": "NativeChecks/decoder-pure6-297733-e9d93b-n15-01",
+      "authoritative_root": "E:\\Nmsdk-AxoneTimeLearner-Data",
+      "computer": "AQUA3060",
+      "file_count": 36,
+      "integrity": "two_equal_full_inventories",
+      "kind": "axone_server15_archive_pointer",
+      "manifest": {
+        "bytes": 6599,
+        "sha256": "7fd84b5e3f83cb902eecadb2914a2980ae5e80f51059d062a372cdc53c80d321"
+      },
+      "manifest_relative": "Seals/decoder-pure6-297733-e9d93b-n15-01/manifest.json",
+      "schema_version": 1,
+      "scientific_verdict": null,
+      "status": {
+        "assertion_status": "passed",
+        "complete": true,
+        "native_checks_passed": true,
+        "process_closure": "bound_windows_job_closed",
+        "process_evidence": {
+          "cooperative_capture": "completed",
+          "execution": "completed",
+          "runtime_provenance": "loaded_files_captured",
+          "validity": "valid"
+        },
+        "role": "native",
+        "scientific_verdict": null,
+        "validity": "valid"
+      },
+      "total_bytes": 257090,
+      "volume_serial": "CC129017"
+    },
+    "registry_read_only": true,
+    "requested_bytes": 134217728,
+    "state": "committed",
+    "ticket_record": {
+      "bytes": 753,
+      "sha256": "4bc2b45fb22a4b527842ddbfdfe968932fa1058cc260e84793b7c94aeeb7437b"
+    },
+    "token": "3039236b-e2dd-4ee1-a395-419eac6b3e0e"
+  },
+  "archive_bytes": 257090,
+  "archive_files": 36,
+  "base_sdk_unchanged": true,
+  "capture": {
+    "boundary_files": 44,
+    "complete": true,
+    "cooperative_handshake_bound": true,
+    "declared_runtime_files_not_observed": [
+      "e:\\nmsdk-axonetimelearner-data\\reviews\\evaluation-decoder442-build-01\\runtime\\boost_atomic-vc143-mt-x64-1_92.dll",
+      "e:\\nmsdk-axonetimelearner-data\\reviews\\evaluation-decoder442-build-01\\runtime\\boost_chrono-vc143-mt-x64-1_92.dll",
+      "e:\\nmsdk-axonetimelearner-data\\reviews\\evaluation-decoder442-build-01\\runtime\\boost_container-vc143-mt-x64-1_92.dll",
+      "e:\\nmsdk-axonetimelearner-data\\reviews\\evaluation-decoder442-build-01\\runtime\\boost_date_time-vc143-mt-x64-1_92.dll",
+      "e:\\nmsdk-axonetimelearner-data\\reviews\\evaluation-decoder442-build-01\\runtime\\gmock.dll",
+      "e:\\nmsdk-axonetimelearner-data\\reviews\\evaluation-decoder442-build-01\\runtime\\gmock_main.dll",
+      "e:\\nmsdk-axonetimelearner-data\\reviews\\evaluation-decoder442-build-01\\runtime\\gtest_main.dll",
+      "e:\\nmsdk-axonetimelearner-data\\reviews\\evaluation-decoder442-build-01\\runtime\\libcurl.dll",
+      "e:\\nmsdk-axonetimelearner-data\\reviews\\evaluation-decoder442-build-01\\runtime\\z.dll"
+    ],
+    "declared_runtime_files_observed": 9,
+    "lifetime_loader_closure_attested": false,
+    "node_file_existence_checked_on_server15": false,
+    "observed_files": 44
+  },
+  "classification_evaluated": false,
+  "compiler_executed": false,
+  "complete": true,
+  "consumed_headers": 577,
+  "current_loaded_files_rehashed": 44,
+  "engineering_execution": {
+    "classification_evaluated": false,
+    "engineering_gate_accepted": true,
+    "execution_junit_consistent": true,
+    "full_P8_accepted": false,
+    "independent_reading_complete": true,
+    "models_executed_by_reader": false,
+    "original_models_executed": false,
+    "original_native_checks_passed": true
+  },
+  "external_kernel_handle_retained_by_this_reader": false,
+  "final_owner_quantity_settled": true,
+  "finished": true,
+  "full_P8_accepted": false,
+  "immutable_archive_checked_twice": true,
+  "independent_archive_reading_complete": true,
+  "junit": {
+    "all_tests_passed": true,
+    "complete": true,
+    "inventory": {
+      "assertion_status": "passed",
+      "expected": 6,
+      "failed_test_ids": [],
+      "observed": 6,
+      "sha256": "5c80bac48031f659c794d7320f6d083d73c571da112191722fea2e1de5404dd1"
+    },
+    "status": "complete"
+  },
+  "materialized_git_blobs": 643,
+  "models_executed": false,
+  "native_repeated": false,
+  "original_native_externally_witnessed_live": false,
+  "original_preseal_quantity_settled": false,
+  "physical_model_windows": 0,
+  "physical_model_windows_applicable": false,
+  "process": {
+    "actual_pid": 8924,
+    "all_processes_closed": true,
+    "complete": true,
+    "creation_filetime": "134413054904206489",
+    "exact_runtime_and_process_records_bound": true,
+    "execution": "completed",
+    "full_P8_accepted": false,
+    "junit_and_scientific_windows_verified_by_this_component": false,
+    "loaded_module_capture_verified_by_this_component": false,
+    "native_executed_by_reader": false,
+    "native_limits": {
+      "maximum_processes": 16,
+      "maximum_wall_seconds": 300,
+      "memory_bytes": 2147483648
+    },
+    "physical_runtime_bytes_verified_by_this_component": false,
+    "returncode": 0,
+    "unforced": true
+  },
+  "producer_root": "7faca44cba6da7b08e2449e0c807a67c589e787c",
+  "pure_cases": 6,
+  "readonly_original_artifact_prefix_AST_reused": true,
+  "runtime_fingerprint": "98fee166ef388b70a4cfe25e0b3bbced2eae09e8f0820df2c343e517592d99dc",
+  "scientific_P8_accepted": false,
+  "unchanged_archive_primitives": [
+    "need",
+    "private",
+    "record",
+    "read",
+    "bound",
+    "member",
+    "snapshot",
+    "allocation"
+  ]
+}

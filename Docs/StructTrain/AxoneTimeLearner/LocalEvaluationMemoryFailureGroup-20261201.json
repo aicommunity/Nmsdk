@@ -1,0 +1,19 @@
+{
+  "all_owned_worker_jobs_closed": false,
+  "analysis_complete": false,
+  "cases": {},
+  "classification_evaluated": false,
+  "controller_process_closure_captured": false,
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-sdks\\f0f01afb\\Scripts\\StructTrain\\AxoneTimeLearner\\run_local_evaluation_native_group.py\", line 100, in run\n    h.need((os.cpu_count() or 0)>=10 and memory.available_physical>=17*GIB,\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        'local_native_group_cpu_and_memory_before_claims')\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-sdks\\f0f01afb\\Scripts\\StructTrain\\AxoneTimeLearner\\main_evaluation_lineage.py\", line 21, in need\n    if not value:raise RuntimeError(reason)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: local_native_group_cpu_and_memory_before_claims\n",
+  "finished": true,
+  "independent_evaluation_audit_complete": false,
+  "kind": "axone_local_evaluation_native_group_execution",
+  "metadata_reservation_automatically_released": false,
+  "native_group_complete": false,
+  "new_training": false,
+  "producer_sha256": "9cc0101ea495c989c67baf924c272cd0dacdba916c6ab18fdefa991e32eee9cc",
+  "root_commit": "f0f01afb3f2bbfc4328dc12114fecb63bb55c8c1",
+  "schema_version": 1,
+  "scientific_matrix_complete": false,
+  "span_ms": 25
+}

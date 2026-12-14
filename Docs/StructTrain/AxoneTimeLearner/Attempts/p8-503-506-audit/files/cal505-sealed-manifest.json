@@ -1,0 +1,200 @@
+{
+  "kind": "axone_server15_attempt_manifest",
+  "schema_version": 1,
+  "archive_id": "7d37d9df-beda-4bdd-9cc2-7068e364f154",
+  "volume_serial": "CC129017",
+  "attempt_relative": "NativeChecks/p8-cal505-span25-r01-seq-01",
+  "status": {
+    "role": "native",
+    "process_closure": "bound_windows_job_closed",
+    "process_evidence": {
+      "execution": "process_error",
+      "validity": "valid",
+      "runtime_provenance": "loaded_files_captured",
+      "cooperative_capture": "completed"
+    },
+    "complete": true,
+    "validity": "valid",
+    "assertion_status": "failed",
+    "native_checks_passed": false,
+    "scientific_verdict": null
+  },
+  "files": {
+    "Cal-only-admission.json": {
+      "bytes": 2896,
+      "sha256": "3c7ae9c0ba621db9cc18f2d0c4bb5601dd5f228fcf41cf516254d28d5bbbbea6"
+    },
+    "execution-bounded_windows_job_membership.py": {
+      "bytes": 1882,
+      "sha256": "6409ff2b67e160f33395f12f828acfd772ecc9e904b9a4eb7018f884b91ba0ac"
+    },
+    "execution-protocol.json": {
+      "bytes": 1566,
+      "sha256": "e698232bff32ab9b5a8ec76d4de0a5f8ab5c6a5029ec8753bbf69c6438468141"
+    },
+    "execution-run-retained-cal505.py": {
+      "bytes": 24599,
+      "sha256": "663853828a25c3f4774d450da626bfc506e6abdd6be186a34142bef1dc5094f5"
+    },
+    "execution-source.json": {
+      "bytes": 1767,
+      "sha256": "7ac3e8e5f83b94ad727365e222c501916fe23c5fd42722a6e79be6acc431fb8f"
+    },
+    "first-native-claim.json": {
+      "bytes": 3704,
+      "sha256": "fd7c1896ec5a4cbb21fbf4bc7adba9e2e0173ede05b72cfd76565af2d5c5607b"
+    },
+    "gate-specification.json": {
+      "bytes": 2141,
+      "sha256": "38b05e369ed11d6ad2106551db7edc672d9d0da76e628d7fb64b6d71572fa9d7"
+    },
+    "native-gate/data-inputs-after.json": {
+      "bytes": 2983,
+      "sha256": "80c4abb63697374840dad2bb58c244bcb4c6c4b0e6c141b9ae02292d21e57894"
+    },
+    "native-gate/data-inputs-before.json": {
+      "bytes": 2983,
+      "sha256": "80c4abb63697374840dad2bb58c244bcb4c6c4b0e6c141b9ae02292d21e57894"
+    },
+    "native-gate/native/P8ScientificCalContinuation/study.json": {
+      "bytes": 288,
+      "sha256": "55bb4018991c21de37c7939ccfe2f5497fadccbd52cacb2a3f7cd27ed5015b43"
+    },
+    "native-gate/native-inputs/descriptor.json": {
+      "bytes": 2721,
+      "sha256": "47afb7c316e93395252b0da1d660a807f5f56914e045876afedb0814ea6d4e05"
+    },
+    "native-gate/native-inputs/P8_Cal_continuation_admission": {
+      "bytes": 2896,
+      "sha256": "3c7ae9c0ba621db9cc18f2d0c4bb5601dd5f228fcf41cf516254d28d5bbbbea6"
+    },
+    "native-gate/native-inputs/P8_private_train_cal_case": {
+      "bytes": 36034,
+      "sha256": "7f59257d3c537c1b59ef84d9e7c46fb16e2421786fc020ddb8daf628078440a9"
+    },
+    "native-gate/native-inputs/P8_receiver_reference": {
+      "bytes": 1074213,
+      "sha256": "577c04fa3014f970f7c7e23d7aa1e4e64bd6303ab8be85d43b43a5459572b726"
+    },
+    "native-gate/native-inputs/P8_retained_training_physics": {
+      "bytes": 537247,
+      "sha256": "0d73a03e8d79f2275b9c27a412a1616fd744cee1187326a2607a8a0f483ebe69"
+    },
+    "native-gate/native-inputs/P8_retained_training_report": {
+      "bytes": 20600,
+      "sha256": "5990482269179a86b570f3111cd5ab60171a9b2fc87db9980e463eb52ff8bf8a"
+    },
+    "native-gate/native.test-events-log/EventsLog/NeuroModeler.AQUA3060.User.log.INFO.20261210-162456.13964": {
+      "bytes": 295,
+      "sha256": "cf57097b4f197bf2ba77f995f91c63ffbdef20002eea8f18a59ac584688f1054"
+    },
+    "native-gate/native.xml": {
+      "bytes": 1020,
+      "sha256": "e8c4f3b197d494cb3b658885d4e9e2505273cf8d1b68c9c7c286d282056e897e"
+    },
+    "native-gate/process/boundary-loaded-files.json": {
+      "bytes": 7881,
+      "sha256": "d3404a316cc706b96fa3f7561db557afba0b2aabc3c8aefd3b9bf7a9df9a315a"
+    },
+    "native-gate/process/capture-ack.json": {
+      "bytes": 127,
+      "sha256": "ae38c324c74c48fb7340db6b3639de8866d6466c2a95af18d900030dc0276cc3"
+    },
+    "native-gate/process/capture-ready.json": {
+      "bytes": 111,
+      "sha256": "addbd32f6a88d0c7f0deee02999e45a055ebac683fe1ffe340a1559dbb07a2f8"
+    },
+    "native-gate/process/limits-after.json": {
+      "bytes": 114,
+      "sha256": "ed483eccd415be971e37e3d49ce159b5f2c8772d458ae0a48b787673c862792a"
+    },
+    "native-gate/process/limits-before-exec.json": {
+      "bytes": 107,
+      "sha256": "c196cb499e3eae117a300dd77d44c63edd03f6df3116326e94560d44187a51fc"
+    },
+    "native-gate/process/loaded-files.json": {
+      "bytes": 7881,
+      "sha256": "d3404a316cc706b96fa3f7561db557afba0b2aabc3c8aefd3b9bf7a9df9a315a"
+    },
+    "native-gate/process/module-observation-errors.json": {
+      "bytes": 663,
+      "sha256": "a7222ac79a42ed32402f7857d557f82b46b79f2b4712adf1cd45dd35166d24fb"
+    },
+    "native-gate/process/owned-process.json": {
+      "bytes": 411,
+      "sha256": "544b0001cb93158a5facad6f472f713bd24e6f2e07bd15d1e3c1bd6354e8b13d"
+    },
+    "native-gate/process/partial-loaded-files.json": {
+      "bytes": 7881,
+      "sha256": "d3404a316cc706b96fa3f7561db557afba0b2aabc3c8aefd3b9bf7a9df9a315a"
+    },
+    "native-gate/process/request.json": {
+      "bytes": 17039,
+      "sha256": "274c8acd971dcdb7efee486c0dd71b931969f12820db5e4267233d7ec639ca5f"
+    },
+    "native-gate/process/resource-preflight.json": {
+      "bytes": 122,
+      "sha256": "2f928fca71d5b6a50b72afe80635bf62e9d0fdc95d58b05f3d8a7f145d791f84"
+    },
+    "native-gate/process/result.json": {
+      "bytes": 1140,
+      "sha256": "79074f5f6c54f66469536b0eb73ec3526aee944f721c9a44f96add14c6008f45"
+    },
+    "native-gate/process/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-gate/process/stdout.log": {
+      "bytes": 943,
+      "sha256": "69a6a3d74bab19fc4bf90c82d6e3221e1d6fe01c4a7edbb1345403debb327888"
+    },
+    "native-gate/result.json": {
+      "bytes": 3662,
+      "sha256": "3edd12a7865609f714e70f1104857f8d395f1370d1d41da2bd0dc9a2af2dca33"
+    },
+    "native-gate/runtime.json": {
+      "bytes": 15632,
+      "sha256": "e761ee4519cb39ba0f762d953d05a03303a7b2ebce62a90322486dcf398ca33b"
+    },
+    "native-gate/specification.json": {
+      "bytes": 2141,
+      "sha256": "38b05e369ed11d6ad2106551db7edc672d9d0da76e628d7fb64b6d71572fa9d7"
+    },
+    "original-training-report.json": {
+      "bytes": 20600,
+      "sha256": "5990482269179a86b570f3111cd5ab60171a9b2fc87db9980e463eb52ff8bf8a"
+    },
+    "previous503-504-not-started.json": {
+      "bytes": 1004,
+      "sha256": "2472fa49c02323ab165763b17b7044368f91425639e0faeea30b67c2c0388913"
+    },
+    "progress.json": {
+      "bytes": 126,
+      "sha256": "297b3f76f7ebd08bcd4e68692c4310aeec84e28ee29dc5c11617ca1fc4d9ac2d"
+    },
+    "resource-preflight.json": {
+      "bytes": 89,
+      "sha256": "0fc6810e09cf6971e1c0c1bda48a03b7b992f02b446109d99e4349a34878563d"
+    },
+    "result.json": {
+      "bytes": 7425,
+      "sha256": "59bb7f410a0a1e53c9b9f53e2dfd3cd74e6ab4b08203da4e963a1e139867f559"
+    },
+    "whole-worker-job.json": {
+      "bytes": 810,
+      "sha256": "e2fb4c2eb4cab607d9ba6994d7d1c04a9610d29d744a7dfc9806b93e75773abe"
+    }
+  },
+  "file_count": 41,
+  "total_bytes": 1815744,
+  "producer": {
+    "path": "C:\\Projects\\nmsdk-axone-control\\decoder-native444-source-01\\archive_sealer.py",
+    "bytes": 28828,
+    "sha256": "dad9a57dfb53b38cbbefb67d94a7af565398c9bfcff7161cc1f340648eb5e0db"
+  },
+  "marker": {
+    "bytes": 417,
+    "sha256": "0a116b89ea17f8a716f306960a3f6eb8f2945cb3a4a5281dca43c5caa731f7b4"
+  },
+  "created_utc": "2026-12-10T13:25:09.396251+00:00"
+}

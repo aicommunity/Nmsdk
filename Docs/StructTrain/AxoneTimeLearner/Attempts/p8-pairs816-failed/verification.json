@@ -1,0 +1,180 @@
+{
+  "classification_evaluated": false,
+  "complete": false,
+  "declarations": [
+    {
+      "attempts": [
+        "p8-activity691-n8-span50-r01-uniform-activity-frozen-01",
+        "p8-activity691-n8-span50-r01-uniform-activity-plastic-01"
+      ],
+      "feedback": "activity",
+      "initial": "uniform",
+      "isi_binary64_be": [
+        "3f511114a5538c19",
+        "3fa5555673aa1bc8",
+        "3f711111f621afd3",
+        "3f711111f621afd3"
+      ],
+      "matched_managed": "p8-traincal541-n14-span50-r01-seq-01",
+      "prototype_ticks": [
+        21,
+        188,
+        521,
+        1021
+      ],
+      "source_ticks": [
+        21,
+        855,
+        938,
+        1021
+      ],
+      "span_ms": 50
+    },
+    {
+      "attempts": [
+        "p8-local596-n15-span25-r01-hetero-teacher-frozen-01",
+        "p8-local596-n15-span25-r01-hetero-teacher-plastic-01"
+      ],
+      "feedback": "teacher",
+      "initial": "hetero",
+      "isi_binary64_be": [
+        "3f41111059d0920f",
+        "3f95555318abc870",
+        "3f61110f46efd38d",
+        "3f61110f46efd38d"
+      ],
+      "matched_managed": "p8-scientific495-span25-r01-seq-01",
+      "prototype_ticks": [
+        11,
+        94,
+        261,
+        511
+      ],
+      "source_ticks": [
+        11,
+        428,
+        469,
+        511
+      ],
+      "span_ms": 25
+    },
+    {
+      "attempts": [
+        "p8-local596-n8-span100-r01-hetero-teacher-frozen-01",
+        "p8-local596-n8-span100-r01-hetero-teacher-plastic-01"
+      ],
+      "feedback": "teacher",
+      "initial": "hetero",
+      "isi_binary64_be": [
+        "3f61110f46efd38d",
+        "3fb55554c62af21c",
+        "3f8111109e88c1b0",
+        "3f8111109e88c1b0"
+      ],
+      "matched_managed": "p8-traincal551-n14-span100-r01-seq-01",
+      "prototype_ticks": [
+        42,
+        376,
+        1042,
+        2042
+      ],
+      "source_ticks": [
+        42,
+        1709,
+        1875,
+        2042
+      ],
+      "span_ms": 100
+    },
+    {
+      "attempts": [
+        "p8-local596-n15-span200-r01-hetero-teacher-frozen-01",
+        "p8-local596-n15-span200-r01-hetero-teacher-plastic-01"
+      ],
+      "feedback": "teacher",
+      "initial": "hetero",
+      "isi_binary64_be": [
+        "3f711111f621afd3",
+        "3fc5555821294574",
+        "3f9111134dba9df6",
+        "3f9111134dba9df6"
+      ],
+      "matched_managed": "p8-traincal562-n15-span200-r01-cohost-01",
+      "prototype_ticks": [
+        84,
+        750,
+        2084,
+        4084
+      ],
+      "source_ticks": [
+        84,
+        3417,
+        3751,
+        4084
+      ],
+      "span_ms": 200
+    },
+    {
+      "attempts": [
+        "p8-local596-n8-span480-r01-hetero-teacher-frozen-01",
+        "p8-local596-n8-span480-r01-hetero-teacher-plastic-01"
+      ],
+      "feedback": "teacher",
+      "initial": "hetero",
+      "isi_binary64_be": [
+        "3f847ae147ae147b",
+        "3fd999999999999a",
+        "3fa47ae147ae147b",
+        "3fa47ae147ae147b"
+      ],
+      "matched_managed": "p8-traincal583-n14-span480-r01-seq-01",
+      "prototype_ticks": [
+        200,
+        1800,
+        5000,
+        9800
+      ],
+      "source_ticks": [
+        200,
+        8200,
+        9000,
+        9800
+      ],
+      "span_ms": 480
+    },
+    {
+      "attempts": [
+        "p8-activity691-n15-span25-r01-uniform-activity-frozen-01",
+        "p8-activity691-n15-span25-r01-uniform-activity-plastic-01"
+      ],
+      "feedback": "activity",
+      "initial": "uniform",
+      "isi_binary64_be": [
+        "3f41111059d0920f",
+        "3f95555318abc870",
+        "3f61110f46efd38d",
+        "3f61110f46efd38d"
+      ],
+      "matched_managed": "p8-scientific495-span25-r01-seq-01",
+      "prototype_ticks": [
+        11,
+        94,
+        261,
+        511
+      ],
+      "source_ticks": [
+        11,
+        428,
+        469,
+        511
+      ],
+      "span_ms": 25
+    }
+  ],
+  "error": "Traceback (most recent call last):\n  File \"C:\\Projects\\nmsdk-axone-control\\pairs816.py\", line 50, in worker\n    result=pairs.read_pair(archives,*params,raw,files,refs[50])\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer816-source-01\\p8_paired_train.py\", line 95, in read_pair\n    samples=[read_points(a,span,feedback+'_'+k,initial) for a,k in zip(archives,roles)]\n             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-peer816-source-01\\p8_train_points.py\", line 41, in read_points\n    delays=tree.observe(e['tree_model_identity'],rid,frozen=not target['plasticity_enabled'])\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-reader607-context-frozen-01\\modules\\p8_scientific_parent_reading.py\", line 63, in observe\n    need(actor==self.ids[0] and not frozen,'first_training_actor')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Projects\\nmsdk-axone-control\\p8-reader607-context-frozen-01\\modules\\p8_scientific_parent_reading.py\", line 28, in need\n    if not condition:raise ValueError('p8_scientific_parent_'+reason)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: p8_scientific_parent_first_training_actor\n",
+  "finished": true,
+  "models_executed": false,
+  "negative_controls": [],
+  "observations": [],
+  "partial_run_accepted": false
+}

@@ -1,0 +1,548 @@
+{
+  "actual_terminal_packet_counts": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "all_dense_scalars_read": true,
+  "all_four_actual_terminal_events": [
+    [
+      {
+        "end_tick": 213,
+        "onset_tick": 189,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 1047,
+        "onset_tick": 1023,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 1130,
+        "onset_tick": 1109,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 1220,
+        "onset_tick": 1195,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 1299,
+        "onset_tick": 1277,
+        "peak": 1.0,
+        "right_censored": false
+      }
+    ],
+    [
+      {
+        "end_tick": 253,
+        "onset_tick": 229,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 1087,
+        "onset_tick": 1063,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 1170,
+        "onset_tick": 1149,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 1260,
+        "onset_tick": 1235,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 1339,
+        "onset_tick": 1317,
+        "peak": 1.0,
+        "right_censored": false
+      }
+    ],
+    [
+      {
+        "end_tick": 333,
+        "onset_tick": 309,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 1167,
+        "onset_tick": 1143,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 1250,
+        "onset_tick": 1229,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 1340,
+        "onset_tick": 1315,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 1419,
+        "onset_tick": 1397,
+        "peak": 1.0,
+        "right_censored": false
+      }
+    ],
+    [
+      {
+        "end_tick": 153,
+        "onset_tick": 129,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 987,
+        "onset_tick": 963,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 1070,
+        "onset_tick": 1049,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 1160,
+        "onset_tick": 1135,
+        "peak": 1.0,
+        "right_censored": false
+      },
+      {
+        "end_tick": 1239,
+        "onset_tick": 1217,
+        "peak": 1.0,
+        "right_censored": false
+      }
+    ]
+  ],
+  "attempt_id": "p8-local596-n8-span50-r01-hetero-teacher-frozen-01",
+  "capture_complete": true,
+  "case_id": "p8s_span50_r01_same_o7_hetero_teacher_frozen_seq",
+  "causal_explanation_established": false,
+  "complete_physical_windows": 0,
+  "declared_initial_delay_ticks": [
+    100,
+    140,
+    220,
+    40
+  ],
+  "delay_edits": 0,
+  "dense_scalars_read": 450015,
+  "events_discarded_or_data_modified": false,
+  "independent_Test_performed": false,
+  "input_index": 0,
+  "journal_entries": 0,
+  "learning_presentations": 0,
+  "method": "frozen",
+  "models_executed": false,
+  "native_capture_reasons": [
+    "axone_probe_terminal_packet_loss_extra_or_censored"
+  ],
+  "native_training_reason": "axone_local_complete_physical_packet_required",
+  "native_training_state": "InvalidObservation",
+  "observation": {
+    "burst_assignments": [
+      {
+        "channel": 0,
+        "validity": "ambiguous",
+        "waves": [
+          {
+            "amplitude": 0.05766583242236101,
+            "plateau_end": 0.0107,
+            "raw_potential": 0.05766583242236101,
+            "relative_to_trial_start": 0.0107,
+            "stimulus_id": "",
+            "time": 0.0107
+          },
+          {
+            "amplitude": 0.05766583242236101,
+            "plateau_end": 0.0524,
+            "raw_potential": 0.05766583242236101,
+            "relative_to_trial_start": 0.0524,
+            "stimulus_id": "",
+            "time": 0.0524
+          },
+          {
+            "amplitude": 0.058604897534128786,
+            "plateau_end": 0.05665,
+            "raw_potential": 0.058604897534128786,
+            "relative_to_trial_start": 0.05665,
+            "stimulus_id": "",
+            "time": 0.05665
+          },
+          {
+            "amplitude": 0.05861691418990189,
+            "plateau_end": 0.06095,
+            "raw_potential": 0.05861691418990189,
+            "relative_to_trial_start": 0.06095,
+            "stimulus_id": "",
+            "time": 0.06095
+          },
+          {
+            "amplitude": 0.05884513027420424,
+            "plateau_end": 0.06505,
+            "raw_potential": 0.05884513027420424,
+            "relative_to_trial_start": 0.06505,
+            "stimulus_id": "",
+            "time": 0.06505
+          }
+        ]
+      },
+      {
+        "channel": 1,
+        "validity": "ambiguous",
+        "waves": [
+          {
+            "amplitude": 0.05766583242236101,
+            "plateau_end": 0.0127,
+            "raw_potential": 0.05766583242236101,
+            "relative_to_trial_start": 0.0127,
+            "stimulus_id": "",
+            "time": 0.0127
+          },
+          {
+            "amplitude": 0.05766583242236101,
+            "plateau_end": 0.0544,
+            "raw_potential": 0.05766583242236101,
+            "relative_to_trial_start": 0.0544,
+            "stimulus_id": "",
+            "time": 0.0544
+          },
+          {
+            "amplitude": 0.058604897534128786,
+            "plateau_end": 0.05865,
+            "raw_potential": 0.058604897534128786,
+            "relative_to_trial_start": 0.05865,
+            "stimulus_id": "",
+            "time": 0.05865
+          },
+          {
+            "amplitude": 0.05861691418990189,
+            "plateau_end": 0.06295,
+            "raw_potential": 0.05861691418990189,
+            "relative_to_trial_start": 0.06295,
+            "stimulus_id": "",
+            "time": 0.06295
+          },
+          {
+            "amplitude": 0.05884513027420424,
+            "plateau_end": 0.06705,
+            "raw_potential": 0.05884513027420424,
+            "relative_to_trial_start": 0.06705,
+            "stimulus_id": "",
+            "time": 0.06705
+          }
+        ]
+      },
+      {
+        "channel": 2,
+        "validity": "ambiguous",
+        "waves": [
+          {
+            "amplitude": 0.05766583242236101,
+            "plateau_end": 0.0167,
+            "raw_potential": 0.05766583242236101,
+            "relative_to_trial_start": 0.0167,
+            "stimulus_id": "",
+            "time": 0.0167
+          },
+          {
+            "amplitude": 0.05766583242236101,
+            "plateau_end": 0.0584,
+            "raw_potential": 0.05766583242236101,
+            "relative_to_trial_start": 0.0584,
+            "stimulus_id": "",
+            "time": 0.0584
+          },
+          {
+            "amplitude": 0.058604897534128786,
+            "plateau_end": 0.06265,
+            "raw_potential": 0.058604897534128786,
+            "relative_to_trial_start": 0.06265,
+            "stimulus_id": "",
+            "time": 0.06265
+          },
+          {
+            "amplitude": 0.05861691418990189,
+            "plateau_end": 0.06695,
+            "raw_potential": 0.05861691418990189,
+            "relative_to_trial_start": 0.06695,
+            "stimulus_id": "",
+            "time": 0.06695
+          },
+          {
+            "amplitude": 0.05884513027420424,
+            "plateau_end": 0.07105,
+            "raw_potential": 0.05884513027420424,
+            "relative_to_trial_start": 0.07105,
+            "stimulus_id": "",
+            "time": 0.07105
+          }
+        ]
+      },
+      {
+        "channel": 3,
+        "validity": "ambiguous",
+        "waves": [
+          {
+            "amplitude": 0.05766583242236101,
+            "plateau_end": 0.0077,
+            "raw_potential": 0.05766583242236101,
+            "relative_to_trial_start": 0.0077,
+            "stimulus_id": "",
+            "time": 0.0077
+          },
+          {
+            "amplitude": 0.05766583242236101,
+            "plateau_end": 0.0494,
+            "raw_potential": 0.05766583242236101,
+            "relative_to_trial_start": 0.0494,
+            "stimulus_id": "",
+            "time": 0.0494
+          },
+          {
+            "amplitude": 0.058604897534128786,
+            "plateau_end": 0.05365,
+            "raw_potential": 0.058604897534128786,
+            "relative_to_trial_start": 0.05365,
+            "stimulus_id": "",
+            "time": 0.05365
+          },
+          {
+            "amplitude": 0.05861691418990189,
+            "plateau_end": 0.05795,
+            "raw_potential": 0.05861691418990189,
+            "relative_to_trial_start": 0.05795,
+            "stimulus_id": "",
+            "time": 0.05795
+          },
+          {
+            "amplitude": 0.05884513027420424,
+            "plateau_end": 0.06205,
+            "raw_potential": 0.05884513027420424,
+            "relative_to_trial_start": 0.06205,
+            "stimulus_id": "",
+            "time": 0.06205
+          }
+        ]
+      }
+    ],
+    "complete": true,
+    "end_reason": "axone_physical_capture_rejected",
+    "first_stimulus_time": 0.00105,
+    "peaks": [
+      {
+        "amplitude": null,
+        "candidate_count": 0,
+        "delay_from_stimulus": null,
+        "input_id": "axon_p1",
+        "plateau_end": null,
+        "raw_potential": null,
+        "relative_to_trial_start": null,
+        "stimulus_id": "pulse0",
+        "time": null,
+        "validity": "ambiguous"
+      },
+      {
+        "amplitude": null,
+        "candidate_count": 0,
+        "delay_from_stimulus": null,
+        "input_id": "axon_p2",
+        "plateau_end": null,
+        "raw_potential": null,
+        "relative_to_trial_start": null,
+        "stimulus_id": "pulse1",
+        "time": null,
+        "validity": "ambiguous"
+      },
+      {
+        "amplitude": null,
+        "candidate_count": 0,
+        "delay_from_stimulus": null,
+        "input_id": "axon_p3",
+        "plateau_end": null,
+        "raw_potential": null,
+        "relative_to_trial_start": null,
+        "stimulus_id": "pulse2",
+        "time": null,
+        "validity": "ambiguous"
+      },
+      {
+        "amplitude": null,
+        "candidate_count": 0,
+        "delay_from_stimulus": null,
+        "input_id": "axon_p4",
+        "plateau_end": null,
+        "raw_potential": null,
+        "relative_to_trial_start": null,
+        "stimulus_id": "pulse3",
+        "time": null,
+        "validity": "ambiguous"
+      }
+    ],
+    "reasons": [
+      "model_revision_changed",
+      "burst_ambiguous:0",
+      "burst_ambiguous:1",
+      "burst_ambiguous:2",
+      "burst_ambiguous:3",
+      "peak_ambiguous:axon_p1",
+      "peak_ambiguous:axon_p2",
+      "peak_ambiguous:axon_p3",
+      "peak_ambiguous:axon_p4",
+      "axone_probe_terminal_packet_loss_extra_or_censored"
+    ],
+    "sample_count": 30001,
+    "schema_version": 3,
+    "specification": {
+      "baseline": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "begin": 0,
+      "effective_model_revision": "829b993a4278dcb26225f9e17b34fdf99c25946115cc2f9b5bfbcef3132274ca",
+      "end": 1.5,
+      "expected_stimulus_ids": [
+        "pulse0",
+        "pulse1",
+        "pulse2",
+        "pulse3"
+      ],
+      "maximum_sample_gap": 5e-05,
+      "maximum_samples": 30001,
+      "minimum_amplitude": 1e-06,
+      "pattern_hash": "337944539771c43e4fed4deb986de274889d2e26a68aee01a20b9458eb8905c2",
+      "peak_selection": "assigned_burst_wave",
+      "record_spikes": false,
+      "run_id": "P8_scientific_local_R01",
+      "sample_id": "matrix_7",
+      "schema_version": 3,
+      "stimulus_profile": {
+        "amplitude": 1,
+        "frequency_deviation": 0,
+        "frequency_hz": 20000,
+        "generator_class": "NPulseGeneratorTransit",
+        "pulse_length": 0.001,
+        "use_pattern_output": false,
+        "use_transit_signal": false
+      },
+      "time_frame": "absolute_model_time",
+      "trial_id": "local-presentation0",
+      "wave_assignment": "ordered_whole_burst",
+      "windows": [
+        {
+          "begin": 0,
+          "channel": 0,
+          "end": 1.5,
+          "input_id": "axon_p1",
+          "stimulus_id": "pulse0"
+        },
+        {
+          "begin": 0,
+          "channel": 1,
+          "end": 1.5,
+          "input_id": "axon_p2",
+          "stimulus_id": "pulse1"
+        },
+        {
+          "begin": 0,
+          "channel": 2,
+          "end": 1.5,
+          "input_id": "axon_p3",
+          "stimulus_id": "pulse2"
+        },
+        {
+          "begin": 0,
+          "channel": 3,
+          "end": 1.5,
+          "input_id": "axon_p4",
+          "stimulus_id": "pulse3"
+        }
+      ]
+    },
+    "spike_count": null,
+    "spikes": [],
+    "stimuli": [
+      {
+        "id": "pulse0",
+        "relative_to_trial_start": 0.00105,
+        "time": 0.00105
+      },
+      {
+        "id": "pulse1",
+        "relative_to_trial_start": 0.04275,
+        "time": 0.04275
+      },
+      {
+        "id": "pulse2",
+        "relative_to_trial_start": 0.0469,
+        "time": 0.0469
+      },
+      {
+        "id": "pulse3",
+        "relative_to_trial_start": 0.05105,
+        "time": 0.05105
+      }
+    ],
+    "valid": false
+  },
+  "onset_only_constant_shift_subsequences": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "packet_preserved": false,
+  "serialized_native_terminal_channels": 1,
+  "source_events": [
+    {
+      "end_tick": 41,
+      "onset_tick": 21,
+      "peak": 1.0,
+      "right_censored": false
+    },
+    {
+      "end_tick": 875,
+      "onset_tick": 855,
+      "peak": 1.0,
+      "right_censored": false
+    },
+    {
+      "end_tick": 958,
+      "onset_tick": 938,
+      "peak": 1.0,
+      "right_censored": false
+    },
+    {
+      "end_tick": 1041,
+      "onset_tick": 1021,
+      "peak": 1.0,
+      "right_censored": false
+    }
+  ],
+  "valid_observations": 0,
+  "window_purpose": "CapturingReferences"
+}

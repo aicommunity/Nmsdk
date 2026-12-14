@@ -1,0 +1,130 @@
+{
+  "kind": "axone_lineage_evaluation_recovery_source_preparation",
+  "schema_version": 1,
+  "root_commit": "6e33528e691738ba6c448a4da98635721ae61672",
+  "analysis_complete": true,
+  "models_executed": false,
+  "new_training": false,
+  "checks": [
+    {
+      "id": "fifty_v4_designs_equal_v3_except_explicit_recovery_and_namespace",
+      "passed": true
+    },
+    {
+      "id": "test_local_evaluation_json_recovery.py",
+      "tests": 5,
+      "passed": true,
+      "models_executed": false
+    },
+    {
+      "id": "test_local_evaluation_group_publication.py",
+      "tests": 30,
+      "passed": true,
+      "models_executed": false
+    },
+    {
+      "id": "test_local_evaluation_pipeline.py",
+      "tests": 16,
+      "passed": true,
+      "models_executed": false
+    },
+    {
+      "id": "test_local_evaluation_batch.py",
+      "tests": 16,
+      "passed": true,
+      "models_executed": false
+    },
+    {
+      "id": "test_local_evaluation_native_groups.py",
+      "tests": 30,
+      "passed": true,
+      "models_executed": false
+    },
+    {
+      "id": "test_local_evaluation_group_admission.py",
+      "tests": 22,
+      "passed": true,
+      "models_executed": false
+    },
+    {
+      "id": "test_main_group_admission.py",
+      "tests": 26,
+      "passed": true,
+      "models_executed": false
+    }
+  ],
+  "parsed_python": 1135,
+  "source_files": 5981,
+  "source_modules": {
+    "Bin": "07e644bc5f13317657fc2898d2a54fcfa329abaa",
+    "Libraries/Nmsdk-PulseLib": "579d82af09294db793fcef2242e5ba49b6d41546",
+    "Rdk": "daaf283632517911c08d8544b871b82e5a751945"
+  },
+  "generated_files": [
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/manifest.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span100_hetero_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span100_hetero_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span100_hetero_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span100_hetero_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span100_hetero_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span100_uniform_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span100_uniform_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span100_uniform_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span100_uniform_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span100_uniform_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span200_hetero_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span200_hetero_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span200_hetero_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span200_hetero_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span200_hetero_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span200_uniform_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span200_uniform_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span200_uniform_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span200_uniform_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span200_uniform_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span25_hetero_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span25_hetero_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span25_hetero_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span25_hetero_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span25_hetero_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span25_uniform_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span25_uniform_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span25_uniform_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span25_uniform_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span25_uniform_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span480_hetero_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span480_hetero_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span480_hetero_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span480_hetero_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span480_hetero_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span480_uniform_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span480_uniform_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span480_uniform_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span480_uniform_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span480_uniform_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span50_hetero_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span50_hetero_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span50_hetero_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span50_hetero_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span50_hetero_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span50_uniform_activity_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span50_uniform_activity_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span50_uniform_managed.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span50_uniform_teacher_frozen.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P6/all-spans-local-m4-evaluation-source-v4/span50_uniform_teacher_plastic.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-all-spans-local-m4-evaluation-admission-v4.json",
+    "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P6-all-spans-local-m4-evaluation-source-v4.json"
+  ],
+  "control_files": [
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/P5/native-group-ten-control-v1/plan.json",
+      "bytes": 1534,
+      "sha256": "1c1a47f82cd2b032a4a7b6fec6c35eeb0e4d8bd38b5ef476b7883754e93b6bad"
+    },
+    {
+      "workspace_path": "Bin/Configs/SpikeSamples/StructTrain/AxoneTimeLearner/protocols/P5-local-m4-observer-control-v3.json",
+      "bytes": 663324,
+      "sha256": "2e4931f332bd6eeba2bdb8ddccce41f5f33f9bc6dbd01ea561ba2fdcd121f975"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "kind": "axone_retained_reader312_reanalysis",
+  "finished": true,
+  "complete": true,
+  "models_executed": false,
+  "training_repeated": false,
+  "native_repeated": false,
+  "original_reader_promoted": false,
+  "original_reservation_released": false,
+  "active_queue_modified": false,
+  "full_P6_accepted": false,
+  "capacity_ticket": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reservations\\MainDisk\\peer-main-b80d969b-103-01-analysis-closure312-01.json",
+    "bytes": 778,
+    "sha256": "142a8ac008f7da82e180dccb88c0da4966d24a7d033d9b8abc765514aa842676"
+  },
+  "reader_owned_job": {
+    "kind": "axone_windows_owned_worker_result",
+    "schema_version": 1,
+    "ownership_scope": "bound_windows_worker_job",
+    "job_name": "Local\\AxoneWorker-0fcef0d2-b8a8-44ed-949e-22ba762e34dc",
+    "all_processes_closed": true,
+    "execution": "completed",
+    "validity": "valid",
+    "returncode": 0,
+    "child_resumed": true,
+    "scientific_verdict": null,
+    "loaded_native_files_captured_by_this_wrapper": false,
+    "process_times": {
+      "creation_filetime": "134411088419237763",
+      "exit_filetime": "134411091048331401",
+      "kernel_time_100ns": "108281250",
+      "user_time_100ns": "2165781250"
+    },
+    "job_pids_after_main_signal": [],
+    "descendants_at_main_exit": [],
+    "descendants_terminated": false,
+    "natural_job_closure_grace_seconds": 0.25,
+    "reason": "main_exited",
+    "wall_seconds": 263.0179871999426
+  },
+  "analysis_capacity_commit": {
+    "reserved_bytes": 86637543424,
+    "committed_bytes": 25907399623,
+    "capacity_bytes": 824633720832,
+    "exceeded_reservation": false,
+    "over_capacity": false,
+    "native_execution_attested": false
+  },
+  "producer_root": "f8bc65d1956a045907eb7b09140da9a5192a3f3a",
+  "new_analysis_pointer": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Seals\\peer-main-b80d969b-103-01-analysis-closure312-01\\pointer.archive.json",
+    "bytes": 838,
+    "sha256": "7cdc856dac32d69f7de378a701f3d180c9586de9ed0f9613838a9ab88cacdf27"
+  },
+  "derived_group_result": {
+    "path": "E:\\Nmsdk-AxoneTimeLearner-Data\\Reviews\\retained-reader312-reanalysis-01\\derived-group-result.json",
+    "bytes": 33360,
+    "sha256": "b40c875d3ac1fc2eff97d58718fc3ba283c1fd5781e3f686f3bd9b24573ce470"
+  },
+  "old_nine_readers_retained": true,
+  "unchanged_numeric_outcomes": true,
+  "source_unchanged": true,
+  "safe_metadata_queue_admission_still_required": true
+}
