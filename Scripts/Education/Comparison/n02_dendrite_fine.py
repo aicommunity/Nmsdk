@@ -4,8 +4,14 @@ from midpoint import store_pair
 
 target='Results/N02-dendrites/Fine'
 folder=root/target
+grid=json.loads((folder/'Grid.json').read_text(encoding='utf-8'))
 batches=json.loads(spec.read_text())['batches']
-rate=64000
+rate=grid['Hz']
+fine_batches=grid['batches']
+assert grid['parent']==spec.relative_to(root).as_posix()
+assert fine_batches==[dict(b,hz=[rate]) for b in batches]
+assert grid['FractionalModelTime']==1 and grid['matlab_mode']=='A_fine'
+
 
 def setup(d,b):
     prepare(d,b,rate)
@@ -13,7 +19,7 @@ def setup(d,b):
     comp=tree.find('Model/Components')
     for i,c in enumerate(b['cases']):
         for j,t in enumerate(c['stimulus']['start_s']):
-            setp(comp.find(f'A{i:02d}P{j:02d}'),Delay=(round(rate*t)-.1)/rate)
+            setp(comp.find(f'A{i:02d}P{j:02d}'),Delay=(round(rate*t)-grid['delay_advance_ticks'])/rate)
     store_pair(tree,d)
     f=d/'project.ini'
     buf=f.read_bytes()
@@ -50,7 +56,7 @@ def collect(work):
     folder.mkdir(exist_ok=True,parents=True)
     version=digest(exe)
     records=[]
-    for b in batches:
+    for b in fine_batches:
         group=b['group']
         for trial in (1,2):
             d=work/group/str(trial)

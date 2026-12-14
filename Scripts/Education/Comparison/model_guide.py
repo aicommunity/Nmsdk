@@ -1,0 +1,84 @@
+"""Link every selected experiment to its protocol, measured evidence and scope."""
+import json
+from pathlib import Path
+from functools import lru_cache
+from model_selection import read,root,base,unique,check,generate
+import table2022
+
+def protocol(r):
+    path=r['protocol']
+    spec=json.loads((root/path).read_text(encoding='utf-8-sig'))
+    g=r['group'];uid=r['case'];hz=int(r['Hz'])
+    if r['publication']=='2022':
+        check(hz in spec['rates_Hz'] and r['series']=='C2',r)
+        b=unique([b for b in table2022.batches if b['group']==g])
+        c=unique([c for c in table2022.settings(b) if c['id']=='C2_'+uid])
+    else:
+        if 'batches' not in spec:
+            check(hz in spec['rates_Hz'] and g==spec['group'],r)
+            spec=json.loads((root/spec['parent']).read_text())
+        b=unique([b for b in spec['batches'] if b['group']==g and hz in b['hz']])
+        c=unique([c for c in b['cases'] if c['id']==uid])
+    return b,c
+
+@lru_cache(None)
+def source(path):
+    check(path.endswith('.csv'),path)
+    return read(path[:-4])
+
+def build():
+    publications={r['id']:r for r in read('Publications/Publications')}
+    anchors=read(base)
+    selected=read('Model-History/Selection')
+    check([[str(v) if v is not None else '' for v in x] for x in generate()]==
+          [list(r.values())[:-1] for r in selected],'stale selection')
+    results=[]
+    for r in selected:
+        a=anchors[int(r['anchor'])-2]
+        check(all(a[k]==r[k] for k in ('publication','group','case')),r)
+        for path,nums in [('evidence','rows'),('curve_table','curve_rows')]:
+            if r[path]:
+                data=source(r[path])
+                check(r[nums] and all(2<=int(i)<=len(data)+1 for i in r[nums].split()),r)
+        b,c=protocol(r)
+        for k in ['Ns','Nd','Mode']:
+            check(str(c[k])==a[k],(r,k))
+        variant=c['properties'].get('ModelVariant')
+        check(('' if variant is None else str(variant))==a['ModelVariant'],r)
+        sites=c.get('sites',[])
+        if r['publication']=='2015' and r['case']=='Motor':sites=[1,-1]
+        if a['Nsyn']!=str(c['Nsyn']):check(len(sites)==int(a['Nsyn']),r)
+        native={'BioMidpoint Bio2Midpoint':'NSPNeuronBio и NSPNeuronBio2 · Midpoint',
+                'IaFMidpoint':'NPulseNeuronIaF · IaFMidpoint'}.get(r['native'],r['native'])
+        if r['native']=='IaFMidpoint':
+            native+=' + NPulseChannelIaFGrid, NPulseLTZoneIaFGrid, NPulseSynapseMidpoint'
+        elif r['group'] in ('ModGen','ModGenSyn'):
+            native+=' + NPulseChannelZeroStart, NPLTZone, NPSynapseBio'
+        elif r['group']=='Pairs':
+            native+=' + NPulseChannelMidpoint, NPulseSynapseMidpoint'
+        elif r['publication'] in ('N02','N03','2022'):
+            native+=' + NPulseChannelMidpoint, NPulseLTZoneMidpoint, NPulseSynapseMidpoint'
+        if r['group']=='Y2021T200K2':native+=' · NPulseSynapseProfile, NPulseLTZoneProfile'
+        if r['publication']=='N01':native+=' · NPulseChannelV01Midpoint, NPulseLTZoneMidpoint'
+        limits={'N01':'Времена импульсов согласованы. Потенциал тела выходит за допуск. Сохранена шкала модели v0.1.',
+                'N02':'Проверены условия схемы NeuroMatlab. Сверка рисунков авторской редакции 2012 года вынесена в отдельное исследование.',
+                'N03':'Сопоставление по авторской рукописи. Проверяется потенциал дендрита.',
+                '2015':'Поздняя схема N05 2021 года. Параметры рисунка 10 статьи 2015 года однозначно не установлены.',
+                '2022':'Серия C2 основана на схеме SLX. Это отдельная проверка от расчёта C3 по тексту статьи.'}
+        note=limits[r['publication']]
+        if r['group'] in ('Pairs','Y2021T200K2'):
+            note+=' Требуется предварительный расчёт обратной связи. Эталонные ядра связаны вне UNet.'
+        if r['group']=='Pairs':note+=' Передаются моменты переключения внутри шага.'
+        if r['group'] in ('ModGen','ModGenSyn'):note+=' Подпороговый режим. Фронты и ширина входа проверены на сетке 64 кГц.'
+        if variant==4:note+=' Активность многосостоянийного сегмента может сохраняться до тормозного импульса.'
+        results.append(dict(r,component=native,inputs=a['Nsyn'],sites=sites,case_spec=c,
+                     conditions={k:v for k,v in b.items() if k not in ('cases','hz','frequency_hz','native')},
+                     note=note))
+    return dict(papers={k:v for k,v in publications.items() if k in {r['publication'] for r in selected}},cases=results)
+
+def page():
+    template=Path(__file__).with_name('model_guide.html').read_text(encoding='utf-8')
+    return template.replace('__DATA__',json.dumps(build(),ensure_ascii=False,allow_nan=False).replace('<',r'\u003c'))
+
+if __name__=='__main__':
+    (root/'Model-History/Guide-RU.html').write_bytes(page().encode())

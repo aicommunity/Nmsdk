@@ -148,6 +148,7 @@ def generate():
         elif g in ('ModGen','ModGenSyn'):
             hz=64000
             series=series[:4]+'A_fine-0'
+            protocol=long+'/Grid.json'
             path=long+'/Summary'
             src=[unique([x for x in match(path) if x['mode']=='A_fine' and int(x['Hz'])==hz])]
             check(src[0]['peak_pass']==src[0]['curve_pass']=='True',src)
