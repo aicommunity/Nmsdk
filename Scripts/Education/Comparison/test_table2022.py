@@ -1,0 +1,84 @@
+"""Validate the archived Table2022 experiment without launching any model."""
+import unittest
+from table2022_results import *
+
+class TestTable2022(unittest.TestCase):
+    def test_runs(self):
+        self.assertEqual(len(matlab()),152)
+        records=rows(dest/'CppRuns.csv')
+        self.assertEqual(len(records),90)
+        for b in batches:
+            for hz in cfg['rates_Hz']:
+                group=b['group']
+                logs=[r for r in records if r['group']==group and int(r['Hz'])==hz]
+                self.assertEqual([r['trial'] for r in logs],['1','2'])
+                with np.load(dest/'Cpp'/f'{group}-{hz}.npz') as raw:
+                    data=dict(raw)
+                self.assertEqual({r['sha256'] for r in logs},{digest(data)})
+                self.assertEqual({int(r['signals']) for r in logs},{len(data)})
+                self.assertEqual(len(data['clock']),round(hz*b['stop_s']))
+                self.assertTrue(all(np.isfinite(v).all() for v in data.values()))
+
+    def test_factors(self):
+        graphs=rows(dest/'Graphs.csv')
+        self.assertEqual(len(graphs),74)
+        self.assertEqual({r['profile']:int(r['events']) for r in graphs if r['case']=='CSNM'},
+                         dict(C2=1,C2Swap=4,C3Swap=3,C3=11))
+        for fig,lim in zip(cfg['figures'],[.00005,.0007,.001,.14]):
+            def error(k):
+                return max(abs(float(r['delta'])) for r in graphs
+                           if r['profile']==k and r['group'].startswith('Fig'+str(fig)))
+            self.assertLess(error('C2'),lim)
+            self.assertGreater(error('C3'),lim*10)
+        self.assertEqual(len(rows(dest/'Factors.csv')),120)
+        self.assertEqual(len(rows(dest/'Comparison.csv')),5460)
+        self.assertEqual(len(rows(dest/'Measurements.csv')),2200)
+        self.assertEqual(len(rows(dest/'Summary.csv')),20)
+
+    def test_convergence(self):
+        replay=rows(dest/'Replay.csv')
+        self.assertEqual(len(replay),180)
+        self.assertTrue(all(r['pulse_equal']==r['reference_equal']=='True' for r in replay))
+        passed={(r['profile'],int(r['Hz'])):(int(r['response']),int(r['both']))
+                for r in rows(dest/'Summary.csv') if r['method']=='Midpoint'}
+        for hz in [16000,32000]:
+            self.assertEqual(passed['C2',hz],(36,36))
+        self.assertEqual(passed['C3',32000],(36,31))
+        gaps=[r for r in rows(dest/'Gaps.csv') if r['profile']=='C3' and r['Hz']=='32000'
+              and int(r['excess_samples'])>0]
+        self.assertEqual({r['case'] for r in gaps},{'IaF','S1D1','S1D2','S1D3','S2D3'})
+        for r in gaps:
+            self.assertLessEqual(float(r['max_before_last_au']),cfg['criteria']['waveform_au'])
+
+    def test_reload(self):
+        records=rows(dest/'Reload.csv')
+        self.assertEqual(len(records),2220)
+        for cycle in '123':
+            for file in ('Model_00.xml','Parameters_00.xml'):
+                observed={(r['group'],r['name'],int(r['inhibition']),float(r['gain'])) for r in records
+                          if r['cycle']==cycle and r['file']==file}
+                self.assertEqual(observed,{(b['group'],p+c['id'],int(c['id'].startswith('C3')),c['Gain'])
+                                           for b in batches for c in settings(b) for p in ['','N','B','M','T']})
+
+    def test_independent(self):
+        passive=rows(dest/'Passive.csv')
+        self.assertEqual(len(passive),52)
+        with np.load(dest/'Passive.npz') as data:
+            self.assertEqual(len(data.files),52)
+            for r in passive:
+                u=data['_'.join(r[k] for k in ('group','profile','case'))]
+                self.assertEqual(len(u),3200)
+                self.assertAlmostEqual(u.max(),float(r['peak_au']),places=12)
+                self.assertLess(float(r['quadrature_au']),1e-10)
+        with np.load(dest/'Independent.npz') as data:
+            self.assertEqual(len(data.files),44)
+            for r in rows(dest/'Events.csv'):
+                base='_'.join(r[k] for k in ('group','profile','case'))
+                ev=data[base+'_events_ms']
+                self.assertTrue(np.all(np.diff(ev)>0))
+                self.assertEqual(len(ev),int(r['count_python']))
+                self.assertEqual(len(data[base+'_potential']),3200)
+                self.assertAlmostEqual(ev[0],float(r['first_python_ms']),places=10)
+                self.assertLess(float(r['quadrature_ms']),1e-7)
+
+if __name__=='__main__':unittest.main()
