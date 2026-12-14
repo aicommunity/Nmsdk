@@ -8,13 +8,17 @@ class SelectionTest(unittest.TestCase):
         self.assertEqual([[str(x) if x is not None else '' for x in r] for r in rows],
                          [list(r.values())[:-1] for r in actual])
         self.assertEqual(sum(r[11] is not None for r in rows),82)
-        self.assertEqual(sum(r[12] is not None for r in rows),89)
-        self.assertEqual(sum(r[-1] is True for r in rows),73)
+        self.assertEqual(sum(r[12] is not None for r in rows),109)
+        self.assertEqual(sum(r[-1] is True for r in rows),93)
         failed=[r for r in rows if r[-1] is False]
         self.assertEqual(len(failed),16)
         self.assertTrue(all(r[12]>.0005 and r[11]<=.25 for r in failed))
         self.assertEqual(sum(r[0]=='N01' for r in failed),11)
         self.assertEqual({r[2] for r in failed if r[0]=='N02'},{'Receiver','SixA','SixB','LongA','LongB'})
+        size=[r for r in rows if r[1].startswith('SizeD')]
+        self.assertEqual(len(size),20)
+        self.assertEqual(sum(r[10] for r in size),93)
+        self.assertTrue(all(r[7]==32000 and r[8].endswith('_tol-0') and r[-1] for r in size))
         n03=[r for r in rows if r[0]=='N03']
         self.assertEqual(len(n03),6)
         self.assertTrue(all(r[11] is not None and 0<=r[12]<=.0005 for r in n03))

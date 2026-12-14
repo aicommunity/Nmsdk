@@ -13,6 +13,8 @@ if nargin==0
     run_all_experiments([],fullfile(base,'fixed1'),'Neuroinfo21Msk','^A_fixed$',[2000 4000 8000]);
     run_all_experiments([],fullfile(base,'paper2'),'Neuroinfo21Msk','^B_matrix$',[0 2000 4000 8000 16000 32000]);
     run_all_experiments([],fullfile(base,'legacy1'),'N02 .*/MultiSizeCells.mdl|N03 |MN_Renshow_system','^B_D[0-3]$|^B_T(150|600)$|^B_20_open$|^B_50$|^B_50_open$',0);
+    run_all_experiments([],fullfile(base,'sizebody1'),'N02 .*/MultiSizeCells.mdl','^B_D[0-3](_tol)?$',0,false,'1e-9');
+    export_runs(fullfile(base,'sizebody1'));
     run_all_experiments([],fullfile(base,'n01tol'),'N01 .*/(NeuronSizeActivity|PresynapticInhibition|SimpleNeuronTest)','^A_tol$',0);
     export_runs(fullfile(base,'n01tol'));
     run_all_experiments([],fullfile(base,'n02tol'),'N02 .*/(FFCharacteristic|LongDendriteCells)','^A_tol$',0);
@@ -134,6 +136,20 @@ for i=1:height(files)
         if derived
             [name,blocks,edits]=paper2022(loaded);
         end
+        sizeStudy=strcmp(name,'MultiSizeCells') && strcmp(selectMode,'^B_D[0-3](_tol)?$');
+        if sizeStudy
+            % Keep existing block numbers. Observe unused Potential ports on the copy.
+            for n=[1 2 3 4 6]
+                label=sprintf('Size%d Cell',n);
+                if n==1, label='Size Cell'; end
+                cellPath=[name '/' label];
+                ph=get_param(cellPath,'PortHandles');
+                assert(numel(ph.Outport)==3 && get_param(ph.Outport(3),'Line')==-1);
+                sink=add_block('built-in/Terminator',sprintf('%s/Body%d',name,n));
+                sh=get_param(sink,'PortHandles');
+                add_line(name,ph.Outport(3),sh.Inport(1),'autorouting','on');
+            end
+        end
         [ports,portMap]=instrument(blocks);
         assert(~isempty(ports),'No available signals');
         writetable(portMap,'ports.csv');
@@ -193,6 +209,7 @@ for i=1:height(files)
             modes={'A','A_tol'};
         elseif strcmp(name,'MultiSizeCells') && startsWith(rel,'N02 ')
             modes={'A','A_fixed','B_D3','B_D2','B_D1','B_D0'};
+            if sizeStudy, modes=[modes {'B_D3_tol','B_D2_tol','B_D1_tol','B_D0_tol'}]; end
         elseif strcmp(name,'PulseNeuronMembraneCapacityTest')
             modes={'A','A_fixed','B_T150','B_T600','A_tol','B_T150_tol','B_T600_tol'};
         elseif strcmp(name,'MN_Renshow_system')

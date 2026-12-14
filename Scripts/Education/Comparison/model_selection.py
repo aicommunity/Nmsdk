@@ -82,6 +82,17 @@ def generate():
             n,gap,curve,src,variant=table_case(match(path),match(paper+'/Measurements'),c=='IaF')
             series='C2'
             protocol='Experiments/Table2022.json'
+        elif g in ('SizeD0','SizeD1','SizeD2','SizeD3'):
+            path='Results/Inertia/Body/Comparison'
+            protocol='Results/Inertia/Body/Protocol.json'
+            series=series.replace('-0','_tol-0')
+            row=unique([x for x in read(path) if (x['series'],x['group'],x['cell'],int(x['Hz']))==
+                        (series,g,c,hz)])
+            n,gap=int(row['count']),float(row['event_ms'])
+            curve=max(float(row[k]) for k in ('MP','MA','PA'))
+            check(row['pass_curve']==row['pass_time']=='True' and float(row['frequency_pct'])<=1 and
+                  curve==float(row['maximum_au']) and n==int(r['matlab_n']),row)
+            src=[row]
         elif g=='FF50':
             path=common+'/Comparison'
             row=unique([x for x in direct if x['cell']==c and x['e']=='9'])
