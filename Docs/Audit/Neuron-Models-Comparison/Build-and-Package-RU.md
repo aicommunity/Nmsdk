@@ -773,3 +773,5 @@ python sc/comparison_index.py
 ## PulseLib 32b8aca
 
 Изменён NPulseLTZone.cpp. Для применения [ограничения MaxFrequency](Parameters/Elements/Limit/README-RU.md) пересобраны библиотека, NeuroModeler и NeuroModelerConsole. Новых бинарных зависимостей и изменений XML нет. Оба штатных приложения собраны с NMSDK_EDUCATION_TEST=OFF. SHA-256 файла NeuroModeler.exe равен `4579450a946c823edae9f3852ec549c42aa59023a920266649b6475b6c0fd378`, NeuroModelerConsole.exe — `6eb4e6c730efc9073dddab6a972baaf3d8acc33725c09f3ad59fa6dbab942d05`. Установщик не выпускался.
+
+Цели Test_IntervalScale и PulseLibIntervalTuner относятся к интеграционным тестам и не требуются при поставке приложения. [Порядок проверки на копиях](../Branch-History/Secondary-Sources-RU.md) включает запуск CTest и два полных перебора параметров TestTrain.

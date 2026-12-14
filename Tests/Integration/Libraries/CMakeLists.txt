@@ -42,6 +42,11 @@ set_target_properties(Test_PulseLib_StorageComponents PROPERTIES
 
 add_test(NAME PulseLib_StorageComponents COMMAND Test_PulseLib_StorageComponents)
 
+add_executable(Test_IntervalScale Test_IntervalScale.cpp)
+target_link_libraries(Test_IntervalScale PRIVATE rdk.static.qt)
+add_test(NAME PulseLib_IntervalScale COMMAND Test_IntervalScale
+    "${CMAKE_SOURCE_DIR}/Bin/Configs/Bakhshiev/TestTrain/Parameters_00.xml")
+
 add_executable(PulseLibIntervalTuner
     PulseLibIntervalTuner.cpp
 )

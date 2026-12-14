@@ -388,3 +388,5 @@ python -X utf8 Scripts/Education/Comparison/controls.py
 ### Ограничение частоты афферентного нейрона
 
 В PulseLib 32b8aca исправлена потеря ограничения MaxFrequency при использовании локальной копии потенциала. [Сопоставлены пять исторических реализаций и две современные сборки](../Neuron-Models-Comparison/Parameters/Elements/Limit/README-RU.md). Проверены восемь условий и копии 88 зон из девяти проектов Bin.
+
+[Повторный разбор 941 перехода](Secondary-Sources-RU.md) дал независимый образец LIF-Neuron и выявил потерю точности в утилите настройки интервалов.
