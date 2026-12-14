@@ -42,6 +42,13 @@ if nargin==0
     export_runs(fullfile(base,'newhalf'));
     run_all_experiments([],fullfile(base,'n05precision'),'MN_Renshow_system','^B_(50(_open)?|T345_open|T350_open)_long$',0,false,'1e-9');
     export_runs(fullfile(base,'n05precision'));
+    run_all_experiments([],fullfile(base,'pacebody1'),'N02 .*/PacemakerCells.mdl','^A(_tol)?$',0);
+    export_runs(fullfile(base,'pacebody1'));
+    for e=[7 9]
+        destBody=fullfile(base,sprintf('motorbody%d',e));
+        run_all_experiments([],destBody,'N05 .*/MN_Renshow_system.mdl','^B_50_long$',0,false,sprintf('1e-%d',e));
+        export_runs(destBody);
+    end
     run_all_experiments([],fullfile(base,'n05tol11'),'MN_Renshow_system','^B_T350_open_long$',0,false,'1e-11');
     export_runs(fullfile(base,'n05tol11'));
     open_mat_edges(fullfile(base,'n05tol11'),fullfile(base,'open35-bits.csv'));
@@ -146,6 +153,31 @@ for i=1:height(files)
                 ph=get_param(cellPath,'PortHandles');
                 assert(numel(ph.Outport)==3 && get_param(ph.Outport(3),'Line')==-1);
                 sink=add_block('built-in/Terminator',sprintf('%s/Body%d',name,n));
+                sh=get_param(sink,'PortHandles');
+                add_line(name,ph.Outport(3),sh.Inport(1),'autorouting','on');
+            end
+        end
+        if strcmp(name,'PacemakerCells') && strcmp(selectMode,'^A(_tol)?$')
+            count=0;
+            for j=1:numel(blocks)
+                cellPath=blocks{j};
+                if ~strcmp(get_param(cellPath,'Parent'),name) || ...
+                        ~contains(get_param(cellPath,'Name'),'Pacemaker'), continue; end
+                ph=get_param(cellPath,'PortHandles');
+                assert(numel(ph.Outport)==3 && get_param(ph.Outport(3),'Line')==-1);
+                sink=add_block('built-in/Terminator',sprintf('%s/Body%d',name,j));
+                sh=get_param(sink,'PortHandles');
+                add_line(name,ph.Outport(3),sh.Inport(1),'autorouting','on');
+                count=count+1;
+            end
+            assert(count==9);
+        end
+        if strcmp(name,'MN_Renshow_system') && strcmp(selectMode,'^B_50_long$')
+            labels={'Size3 Cell','Simple Cell'};
+            for j=1:2
+                ph=get_param([name '/' labels{j}],'PortHandles');
+                assert(numel(ph.Outport)==3 && get_param(ph.Outport(3),'Line')==-1);
+                sink=add_block('built-in/Terminator',sprintf('%s/Body%d',name,j));
                 sh=get_param(sink,'PortHandles');
                 add_line(name,ph.Outport(3),sh.Inport(1),'autorouting','on');
             end

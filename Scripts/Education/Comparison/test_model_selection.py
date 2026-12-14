@@ -8,8 +8,15 @@ class SelectionTest(unittest.TestCase):
         self.assertEqual([[str(x) if x is not None else '' for x in r] for r in rows],
                          [list(r.values())[:-1] for r in actual])
         self.assertEqual(sum(r[11] is not None for r in rows),82)
-        self.assertEqual(sum(r[12] is not None for r in rows),109)
-        self.assertEqual(sum(r[-1] is True for r in rows),93)
+        self.assertEqual(sum(r[12] is not None for r in rows),120)
+        self.assertEqual(sum(r[-1] is True for r in rows),104)
+        self.assertEqual(sum(r[11] is not None and r[-1] for r in rows),66)
+        pace=[r for r in rows if r[1].startswith('Pace')]
+        self.assertEqual(len(pace),9)
+        self.assertTrue(all(r[7]==32000 and r[8]=='013-A_tol-0' and r[-1] for r in pace))
+        pair=[r for r in rows if r[1]=='Y2021T200K2']
+        self.assertEqual({r[2]:r[10] for r in pair},{'Motor':734,'Renshaw':2208})
+        self.assertTrue(all(r[7]==32000 and r[8]=='016-B_50_long-0-tol9' and r[-1] for r in pair))
         failed=[r for r in rows if r[-1] is False]
         self.assertEqual(len(failed),16)
         self.assertTrue(all(r[12]>.0005 and r[11]<=.25 for r in failed))

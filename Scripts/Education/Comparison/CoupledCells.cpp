@@ -87,7 +87,7 @@ Change solve(Neuron &trial,const Neuron &start,Input u,double dt,Change incoming
     return b;
 }
 
-void run(const std::string &key) {
+void run(const std::string &key, bool body) {
     int hz,n,count,mode;
     std::cin >> hz >> n >> count >> mode;
     require(hz>0 && n>0 && count>0 && count<n && mode>=0 && mode<=4);
@@ -155,6 +155,8 @@ void run(const std::string &key) {
         };
         record(0,forward);
         record(1,response);
+        // Observe the accepted states only, after all within-step transitions.
+        if(body) std::cout << key << " body " << nextM.voltage() << ' ' << nextR.voltage() << '\n';
         std::swap(m,nextM);
         std::swap(r,nextR);
     }
@@ -162,11 +164,12 @@ void run(const std::string &key) {
     std::cout << key << " summary " << iterated << ' ' << maxRounds << '\n';
 }
 }
-int main() {
+int main(int argc, char **argv) {
     try {
         std::string key;
         std::cout << std::setprecision(17);
-        while(std::cin>>key) run(key);
+        require(argc==1 || (argc==2 && std::string(argv[1])=="--body"));
+        while(std::cin>>key) run(key,argc==2);
         return std::cin.eof()?0:1;
     } catch(const std::exception &e) {
         std::cerr << e.what() << '\n';
