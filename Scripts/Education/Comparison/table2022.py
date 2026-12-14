@@ -10,7 +10,7 @@ result='Results/Table2022'
 dest=root/result
 
 def cases(batch):
-    for k in ['C2','C3']:
+    for k in batch.get('profiles',['C2','C3']):
         for c in batch['cases']:
             if c['id']=='CSNM':
                 for i,g in enumerate(cfg['gains']):

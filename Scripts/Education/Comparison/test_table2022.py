@@ -50,6 +50,34 @@ class TestTable2022(unittest.TestCase):
         for r in gaps:
             self.assertLessEqual(float(r['max_before_last_au']),cfg['criteria']['waveform_au'])
 
+    def test_refinement(self):
+        from table2022_fine import out,subset,rates
+        runs=rows(out/'Runs.csv')
+        self.assertEqual(len(runs),12)
+        for hz in rates:
+            for b in subset():
+                group=b['group']
+                logs=[r for r in runs if int(r['Hz'])==hz and r['group']==group]
+                self.assertEqual([r['trial'] for r in logs],['1','2'])
+                with np.load(out/f'{group}-{hz}.npz') as raw:
+                    self.assertEqual({r['sha256'] for r in logs},{digest(dict(raw))})
+        comparisons=rows(out/'Pairs.csv')
+        self.assertEqual(len(comparisons),7*(4*6+3))
+        for hz in rates:
+            sample=[r for r in comparisons if int(r['Hz'])==hz]
+            self.assertTrue(all(r['response_pass']=='True' for r in sample))
+            failed={r['case'] for r in sample if r['waveform_pass']=='False'}
+            self.assertEqual(failed,set() if hz==64000 else {'IaF'})
+        controls=rows(out/'Feedback.csv')
+        self.assertEqual(len(controls),28)
+        for r in controls:
+            if int(r['Hz'])>=32000:
+                self.assertLess(float(r['residual_max_au']),5e-6)
+        resets=rows(out/'Reset.csv')
+        self.assertEqual(len(resets),21)
+        for r in resets:
+            self.assertLess(float(r['reconstruction_au']),1e-12)
+
     def test_reload(self):
         records=rows(dest/'Reload.csv')
         self.assertEqual(len(records),2220)
