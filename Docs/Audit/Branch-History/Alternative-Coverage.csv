@@ -1,0 +1,47 @@
+﻿commit,issue,kind,evidence,variants,common_cases,base_pass,alternative_pass,current_pass,selected_pass
+1699d365b9,Смена формы MDMatrix,common,Resize-Control.csv,base parallel current selected,1,0,1,0,1
+d27ba4c565,Самоожидание,common,Pause-Overlap.csv,f0d6078d0a d27ba4c565 29a574885d f78abae3af49,12,0,12,12,12
+561986e9f3,Кэш текста и атрибутов,common,XML-Alternatives.csv,f0d6078d0a 561986e9f3 29a574885d f78abae3af49,14,6,10,11,14
+2732a08a83,Потеря мантиссы,common,XML-Alternatives.csv,f0d6078d0a 2732a08a83 29a574885d f78abae3af49,14,6,10,11,14
+1ae99fef95,Точность MDMatrix,common,XML-Alternatives.csv,f0d6078d0a 1ae99fef95 29a574885d f78abae3af49,14,6,9,11,14
+1baf0a7956,Локаль,common,XML-Alternatives.csv,f0d6078d0a 1baf0a7956 29a574885d f78abae3af49,14,6,3,11,14
+cb6fe50da9,Целые числа,common,XML-Alternatives.csv,f0d6078d0a cb6fe50da9 29a574885d f78abae3af49,14,6,10,11,14
+8ebf64dd39,XML,common,XML-Alternatives.csv,f0d6078d0a 8ebf64dd39 29a574885d f78abae3af49,14,6,7,11,14
+da4f2b9ef6,Границы строк матрицы,common,XML-Alternatives.csv,f0d6078d0a da4f2b9ef6 29a574885d f78abae3af49,14,6,6,11,14
+26129caa57,Сравнение типов,related,Portable-Compare.csv,f0d6078d0a 26129caa57 29a574885d f78abae3af49,76,26,26,26,76
+99c58b01bb,Межплатформенные имена,related,Portable-Compare.csv,f0d6078d0a 99c58b01bb 29a574885d f78abae3af49,76,26,26,26,76
+b0a31b889c,Числовые теги Rdk,common,Numeric-Tags.csv,f0d6078d0a 1812624ff7 29a574885d f78abae3af49,30,30,30,30,30
+5adbd00115,Устаревший коэффициент синапса,common,Timing-Results.csv,Base Parallel Current Final,8,2,8,4,8
+746ea9ffe5,Новые дочерние элементы,common,Membrane-Children.csv,base parallel current selected,120,106,110,106,120
+e2757148a6,Готовность мембраны,common,Membrane-Wiring.csv,base parallel current selected,144,18,54,18,144
+8802d5de,Время генератора,common,Zone-Setters.csv,0d5f11094 8802d5de 50e3814 cdbd9a2322,28,24,24,24,28
+f974a15291,История событий,common,../Neuron-Models-Comparison/Results/PulseEvents/Traces.csv,Base Partial Current Final,1410,696,889,696,1410
+d9b6d1529a,Размерность генератора Multi,common,Event-Factorial.csv,Base Generator Current Final,1410,696,1055,696,1410
+1de63d057c,Очистка истории низкопороговой зоны,common,Event-Factorial.csv,Base Zone Current Final,1410,696,907,696,1410
+5834f28125,Типовая длительность,common,Duration-History.csv,base parallel current selected,256,256,216,256,256
+95b0a2a353,Конфигурации после пересохранения,config,Bin-Stages.csv,before alternative first_fix current,101,0,0,94,101
+70227d8989,Конфигурации,config,Bin-Stages.csv,before alternative first_fix current,2,0,0,2,2
+e037c56f18,Конфигурации,config,Bin-Stages.csv,before alternative first_fix current,56,0,0,56,56
+460e2f3ce9,Завершение такта при исключении,common,Calculation-Completion.csv,base stepping scope selected,13,1,13,5,13
+c7f296cd06,Внешняя пауза,common,Pause-Overlap.csv,f0d6078d0a c7f296cd06 29a574885d f78abae3af49,12,0,0,12,12
+272cb92390,Статические компоненты UNet,common,Static-Restore.csv,base parallel current selected,144,72,72,72,144
+3b0b124e,Выход непрерывной низкопороговой зоны,common,Continuous-History.csv,base parallel current selected,30,0,30,0,30
+2cfda44d73,Перемещение дочернего блока,common,Component-Moves.csv,base parallel current selected,12,2,12,2,12
+aaa8b9e159,Порядок расчёта,common,Order-History.csv,0d5f11094 aaa8b9e159 50e3814 407c2d6b57,1728,208,200,208,1728
+5423fc3207,Ручная схема,common,Order-History.csv,0d5f11094 5423fc3207 50e3814 407c2d6b57,1728,208,208,208,1728
+a81073c4af,Индекс мембран,common,Order-History.csv,0d5f11094 a81073c4af 50e3814 407c2d6b57,1728,208,1152,208,1728
+0dbfb27e07,Повторное сохранение и выход после расчёта,common,Console-Finish.csv,base parallel current selected,20,1,20,1,20
+3bae74719e,Промежуточное сохранение,common,Console-Interval.csv,base parallel current selected,40,2,20,2,40
+9d8bac51ca,Выходы источника и синапса при сбросе,common,Reset-Outputs.csv,Base Parallel Current Final,18,0,9,0,18
+c346ff7505,Поиск секций INI,common,Ini-Tests.csv,before parallel current final,8,6,2,2,8
+52a5132633,Имя при переименовании в INI,common,Ini-Rename.csv,f0d6078d0a 52a5132633 29a574885d f78abae3af49,48,0,0,0,48
+b34223ef11,Стандартный ввод и вывод координат MVector,compile,Vector-Four.csv,before alternative first_fix reviewed,,,,,
+f50c5341b9,Передача параметров kFast,common,Pack-Checks.csv,parent parallel current selected,128,32,32,32,128
+8c04814f74,Применение настроек после Build,common,Preinh-Registration.csv,02c89326bd 8c04814f74 current selected,16,0,16,0,16
+6f8342a5d7,Потеря накопленной концентрации при смене постоянных времени,common,Timing-Results.csv,Base Both Current Final,8,2,3,4,8
+4ddc162f4c,Отказ от некорректной формы MDMatrix,compile,Shape-Sources.csv,base parallel current selected,,,,,
+780ffc7fee,Настройки асимметричных каналов AsymRm,common,Pack-Checks.csv,parent parallel current selected,432,412,432,172,432
+7350f11a6c,Порядок установки InhibitionCoeff,common,Synapse-Instances.csv,75dfada3ec 7350f11a6c 50e3814 cdbd9a2322,120,88,120,120,120
+c4ab1d2beb,Подмена параметров на каждом такте,common,Synapse-Instances.csv,871097806f c4ab1d2beb 50e3814 cdbd9a2322,960,960,240,960,960
+4d93d8df09,Точность матрицы при редактировании в Qt,common,Editor-Results.csv,f0d6078d0a 4d93d8df09 29a574885d selected,9,2,3,6,9
+c7d2b19b26,Длительность расчёта консоли,common,Console-Duration-Four.csv,base parallel current selected,17,3,7,3,17

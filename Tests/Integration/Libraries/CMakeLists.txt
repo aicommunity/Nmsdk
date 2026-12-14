@@ -7,6 +7,7 @@ set(PULSELIB_TEST_OUTPUT_DIR "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
 add_executable(Test_PulseLib_StorageComponents
     Test_PulseLib_StorageComponents.cpp
     Test_PulseLib_NeuronGrowth.cpp
+    Test_PulseLib_ParameterLifecycle.cpp
     Test_PulseLib_Main.cpp
 )
 
@@ -112,6 +113,10 @@ if(NMSDK_CLASSIC_RUNTIME_DIR)
             RUNTIME_OUTPUT_DIRECTORY_RELEASE "${NMSDK_CLASSIC_RUNTIME_DIR}")
     endforeach()
 endif()
+add_executable(Test_IntervalScale Test_IntervalScale.cpp)
+target_link_libraries(Test_IntervalScale PRIVATE rdk.static.qt)
+add_test(NAME PulseLib_IntervalScale COMMAND Test_IntervalScale
+    "${CMAKE_SOURCE_DIR}/Bin/Configs/Bakhshiev/TestTrain/Parameters_00.xml")
 
 add_executable(PulseLibIntervalTuner
     PulseLibIntervalTuner.cpp

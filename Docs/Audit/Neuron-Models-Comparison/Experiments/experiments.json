@@ -1,0 +1,2186 @@
+{
+  "units": {
+    "potential": "dimensionless model coordinate, no factor of 1000",
+    "time": "s",
+    "electrical_parameters": "SI where applicable"
+  },
+  "repeat": 2,
+  "protocol": "synchronous distal drive on first branch",
+  "stimulus": {
+    "start": 0.1,
+    "width": 0.001,
+    "frequency": 5,
+    "amplitude": 1
+  },
+  "parameters_source": "Parameters/Parameter-Mapping.csv; overrides in cases are explicit experimental settings",
+  "initial": "rest except Mode 2/3 (reset), or explicit InitialPotential",
+  "signals": [
+    "input",
+    "potential",
+    "relay",
+    "event offset",
+    "channels",
+    "conductance",
+    "transmitter"
+  ],
+  "peak_window": "after first edge, Fig5 first edge +5..100 ms",
+  "thresholds": {
+    "peak_au": 0.0005,
+    "delay_ms": 0.25,
+    "frequency_pct": 1
+  },
+  "batches": [
+    {
+      "group": "Fig5",
+      "publication": "2022",
+      "profile": "C4",
+      "frequency_hz": [
+        2000,
+        4000,
+        8000,
+        16000,
+        32000
+      ],
+      "stop_s": 0.4,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "IaF",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 2,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "CSNM",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 3,
+          "Gain": 0.3,
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "group": "Fig6_S1",
+      "publication": "2022",
+      "profile": "C4",
+      "frequency_hz": [
+        2000,
+        4000,
+        8000,
+        16000,
+        32000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "S1D0",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "S1D1",
+          "Ns": 1,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "S1D2",
+          "Ns": 1,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "S1D3",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "group": "Fig6_S2",
+      "publication": "2022",
+      "profile": "C4",
+      "frequency_hz": [
+        2000,
+        4000,
+        8000,
+        16000,
+        32000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "S2D0",
+          "Ns": 2,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "S2D1",
+          "Ns": 2,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "S2D2",
+          "Ns": 2,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "S2D3",
+          "Ns": 2,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "group": "Fig6_S3",
+      "publication": "2022",
+      "profile": "C4",
+      "frequency_hz": [
+        2000,
+        4000,
+        8000,
+        16000,
+        32000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "S3D0",
+          "Ns": 3,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "S3D1",
+          "Ns": 3,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "S3D2",
+          "Ns": 3,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "S3D3",
+          "Ns": 3,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "group": "Fig6_S4",
+      "publication": "2022",
+      "profile": "C4",
+      "frequency_hz": [
+        2000,
+        4000,
+        8000,
+        16000,
+        32000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "S4D0",
+          "Ns": 4,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "S4D1",
+          "Ns": 4,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "S4D2",
+          "Ns": 4,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "S4D3",
+          "Ns": 4,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "group": "Fig7_K1",
+      "publication": "2022",
+      "profile": "C4",
+      "frequency_hz": [
+        2000,
+        4000,
+        8000,
+        16000,
+        32000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Syn1",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "Syn2",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 2,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "Syn3",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 3,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "Syn4",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 4,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "Syn5",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 5,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "group": "Fig7_K6",
+      "publication": "2022",
+      "profile": "C4",
+      "frequency_hz": [
+        2000,
+        4000,
+        8000,
+        16000,
+        32000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Syn6",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 6,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "Syn7",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 7,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "Syn8",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 8,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "Syn9",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 9,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "Syn10",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 10,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "group": "Fig8_S1",
+      "publication": "2022",
+      "profile": "C4",
+      "frequency_hz": [
+        2000,
+        4000,
+        8000,
+        16000,
+        32000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "S1D0",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "S1D1",
+          "Ns": 1,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "S1D2",
+          "Ns": 1,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "S1D3",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "group": "Fig8_S2",
+      "publication": "2022",
+      "profile": "C4",
+      "frequency_hz": [
+        2000,
+        4000,
+        8000,
+        16000,
+        32000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "S2D0",
+          "Ns": 2,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "S2D1",
+          "Ns": 2,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "S2D2",
+          "Ns": 2,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "S2D3",
+          "Ns": 2,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "group": "Grid_Fig5",
+      "publication": "2022",
+      "profile": "C5-grid",
+      "frequency_hz": [
+        2000,
+        4000,
+        8000
+      ],
+      "stop_s": 0.4,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "IaF",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 2,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "CSNM",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 3,
+          "Gain": 0.3,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        }
+      ]
+    },
+    {
+      "group": "Grid_Fig6_S1",
+      "publication": "2022",
+      "profile": "C5-grid",
+      "frequency_hz": [
+        2000,
+        4000,
+        8000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "S1D0",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "S1D1",
+          "Ns": 1,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "S1D2",
+          "Ns": 1,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "S1D3",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        }
+      ]
+    },
+    {
+      "group": "Grid_Fig6_S2",
+      "publication": "2022",
+      "profile": "C5-grid",
+      "frequency_hz": [
+        2000,
+        4000,
+        8000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "S2D0",
+          "Ns": 2,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "S2D1",
+          "Ns": 2,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "S2D2",
+          "Ns": 2,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "S2D3",
+          "Ns": 2,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        }
+      ]
+    },
+    {
+      "group": "Grid_Fig6_S3",
+      "publication": "2022",
+      "profile": "C5-grid",
+      "frequency_hz": [
+        2000,
+        4000,
+        8000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "S3D0",
+          "Ns": 3,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "S3D1",
+          "Ns": 3,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "S3D2",
+          "Ns": 3,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "S3D3",
+          "Ns": 3,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        }
+      ]
+    },
+    {
+      "group": "Grid_Fig6_S4",
+      "publication": "2022",
+      "profile": "C5-grid",
+      "frequency_hz": [
+        2000,
+        4000,
+        8000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "S4D0",
+          "Ns": 4,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "S4D1",
+          "Ns": 4,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "S4D2",
+          "Ns": 4,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "S4D3",
+          "Ns": 4,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        }
+      ]
+    },
+    {
+      "group": "Grid_Fig7_K1",
+      "publication": "2022",
+      "profile": "C5-grid",
+      "frequency_hz": [
+        2000,
+        4000,
+        8000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Syn1",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "Syn2",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 2,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "Syn3",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 3,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "Syn4",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 4,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "Syn5",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 5,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        }
+      ]
+    },
+    {
+      "group": "Grid_Fig7_K6",
+      "publication": "2022",
+      "profile": "C5-grid",
+      "frequency_hz": [
+        2000,
+        4000,
+        8000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Syn6",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 6,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "Syn7",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 7,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "Syn8",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 8,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "Syn9",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 9,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "Syn10",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 10,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        }
+      ]
+    },
+    {
+      "group": "Grid_Fig8_S1",
+      "publication": "2022",
+      "profile": "C5-grid",
+      "frequency_hz": [
+        2000,
+        4000,
+        8000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "S1D0",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "S1D1",
+          "Ns": 1,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "S1D2",
+          "Ns": 1,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "S1D3",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        }
+      ]
+    },
+    {
+      "group": "Grid_Fig8_S2",
+      "publication": "2022",
+      "profile": "C5-grid",
+      "frequency_hz": [
+        2000,
+        4000,
+        8000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "S2D0",
+          "Ns": 2,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "S2D1",
+          "Ns": 2,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "S2D2",
+          "Ns": 2,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "S2D3",
+          "Ns": 2,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        }
+      ]
+    },
+    {
+      "group": "Elements",
+      "publication": "2022",
+      "profile": "C4",
+      "frequency_hz": [
+        8000
+      ],
+      "stop_s": 0.2,
+      "detail": true,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Single",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "Lag",
+          "Ns": 2,
+          "Nd": 2,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "Ten",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 10,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "Relay",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "group": "Controls",
+      "publication": "2022",
+      "profile": "C1",
+      "frequency_hz": [
+        8000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Legacy",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "Long",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "group": "Bio2",
+      "publication": "2022",
+      "profile": "C4",
+      "frequency_hz": [
+        8000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio2",
+      "cases": [
+        {
+          "id": "Single",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "Long",
+          "Ns": 1,
+          "Nd": 3,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "Relay",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "group": "SLX",
+      "publication": "2022",
+      "profile": "C2",
+      "frequency_hz": [
+        8000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Gain",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 3,
+          "Gain": 0.3,
+          "properties": {}
+        },
+        {
+          "id": "Sum",
+          "Ns": 2,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "UseAveragePotential": false
+          }
+        },
+        {
+          "id": "Mean",
+          "Ns": 2,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "group": "Table",
+      "publication": "2022",
+      "profile": "C3",
+      "frequency_hz": [
+        8000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Ksi",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "UsePresynapticInhibition": true
+          }
+        },
+        {
+          "id": "Relay",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "UseGeneratorInertia": true
+          }
+        },
+        {
+          "id": "Both",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "UsePresynapticInhibition": true,
+            "UseGeneratorInertia": true
+          }
+        }
+      ]
+    },
+    {
+      "group": "Grid",
+      "publication": "2022",
+      "profile": "C5",
+      "frequency_hz": [
+        8000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Euler",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "IntegrationMethod": 1,
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "RK",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "LocateEvents": false
+          }
+        },
+        {
+          "id": "Zero",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "UseInitialPotential": true,
+            "InitialPotential": 0.0
+          }
+        },
+        {
+          "id": "R86",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "SynapseResistance": 86000000.0
+          }
+        }
+      ]
+    },
+    {
+      "group": "SizeA",
+      "publication": "2015",
+      "profile": "C3",
+      "frequency_hz": [
+        4000
+      ],
+      "stop_s": 0.4,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "L1",
+          "Ns": 1,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          }
+        },
+        {
+          "id": "L2",
+          "Ns": 2,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          }
+        },
+        {
+          "id": "L3",
+          "Ns": 3,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "group": "SizeB",
+      "publication": "2015",
+      "profile": "C3",
+      "frequency_hz": [
+        4000
+      ],
+      "stop_s": 0.4,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "L4",
+          "Ns": 4,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          }
+        },
+        {
+          "id": "L5",
+          "Ns": 5,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          }
+        },
+        {
+          "id": "L6",
+          "Ns": 6,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "group": "N01",
+      "publication": "N01",
+      "profile": "C3",
+      "frequency_hz": [
+        4000
+      ],
+      "stop_s": 0.4,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Simple",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          }
+        },
+        {
+          "id": "Size",
+          "Ns": 3,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          }
+        },
+        {
+          "id": "Preinh",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "UsePresynapticInhibition": true,
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "group": "N02F10",
+      "publication": "N02",
+      "profile": "C3",
+      "frequency_hz": [
+        2000
+      ],
+      "stop_s": 0.6,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Small",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          },
+          "stimulus": {
+            "frequency": 10
+          }
+        },
+        {
+          "id": "Large",
+          "Ns": 3,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          },
+          "stimulus": {
+            "frequency": 10
+          }
+        },
+        {
+          "id": "Long",
+          "Ns": 1,
+          "Nd": 4,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          },
+          "stimulus": {
+            "frequency": 10
+          }
+        },
+        {
+          "id": "Deep",
+          "Ns": 1,
+          "Nd": 6,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          },
+          "stimulus": {
+            "frequency": 10
+          }
+        }
+      ]
+    },
+    {
+      "group": "N02F20",
+      "publication": "N02",
+      "profile": "C3",
+      "frequency_hz": [
+        2000
+      ],
+      "stop_s": 0.6,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Small",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          },
+          "stimulus": {
+            "frequency": 20
+          }
+        },
+        {
+          "id": "Large",
+          "Ns": 3,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          },
+          "stimulus": {
+            "frequency": 20
+          }
+        },
+        {
+          "id": "Long",
+          "Ns": 1,
+          "Nd": 4,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          },
+          "stimulus": {
+            "frequency": 20
+          }
+        },
+        {
+          "id": "Deep",
+          "Ns": 1,
+          "Nd": 6,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          },
+          "stimulus": {
+            "frequency": 20
+          }
+        }
+      ]
+    },
+    {
+      "group": "N02F50",
+      "publication": "N02",
+      "profile": "C3",
+      "frequency_hz": [
+        2000
+      ],
+      "stop_s": 0.6,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Small",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          },
+          "stimulus": {
+            "frequency": 50
+          }
+        },
+        {
+          "id": "Large",
+          "Ns": 3,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          },
+          "stimulus": {
+            "frequency": 50
+          }
+        },
+        {
+          "id": "Long",
+          "Ns": 1,
+          "Nd": 4,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          },
+          "stimulus": {
+            "frequency": 50
+          }
+        },
+        {
+          "id": "Deep",
+          "Ns": 1,
+          "Nd": 6,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          },
+          "stimulus": {
+            "frequency": 50
+          }
+        }
+      ]
+    },
+    {
+      "group": "N03F10",
+      "publication": "N03",
+      "profile": "C3",
+      "frequency_hz": [
+        2000
+      ],
+      "stop_s": 0.6,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Standard",
+          "Ns": 2,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "MembraneCapacity": 1e-09,
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          },
+          "stimulus": {
+            "frequency": 10
+          }
+        },
+        {
+          "id": "Slow",
+          "Ns": 2,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "MembraneCapacity": 1e-08,
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          },
+          "stimulus": {
+            "frequency": 10
+          }
+        }
+      ]
+    },
+    {
+      "group": "N03F25",
+      "publication": "N03",
+      "profile": "C3",
+      "frequency_hz": [
+        2000
+      ],
+      "stop_s": 0.6,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Standard",
+          "Ns": 2,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "MembraneCapacity": 1e-09,
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          },
+          "stimulus": {
+            "frequency": 25
+          }
+        },
+        {
+          "id": "Slow",
+          "Ns": 2,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "MembraneCapacity": 1e-08,
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          },
+          "stimulus": {
+            "frequency": 25
+          }
+        }
+      ]
+    },
+    {
+      "group": "N03F50",
+      "publication": "N03",
+      "profile": "C3",
+      "frequency_hz": [
+        2000
+      ],
+      "stop_s": 0.6,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Standard",
+          "Ns": 2,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "MembraneCapacity": 1e-09,
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          },
+          "stimulus": {
+            "frequency": 50
+          }
+        },
+        {
+          "id": "Slow",
+          "Ns": 2,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "MembraneCapacity": 1e-08,
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.0117,
+            "ThresholdOff": 0.0
+          },
+          "stimulus": {
+            "frequency": 50
+          }
+        }
+      ]
+    },
+    {
+      "group": "Factory",
+      "publication": "2022",
+      "profile": "C0",
+      "frequency_hz": [
+        8000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Registered",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {}
+        },
+        {
+          "id": "IaFDefault",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 2,
+          "Gain": 1,
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "group": "FactoryBio2",
+      "publication": "2022",
+      "profile": "C0",
+      "frequency_hz": [
+        8000
+      ],
+      "stop_s": 0.2,
+      "detail": false,
+      "native": "Bio2",
+      "cases": [
+        {
+          "id": "Registered",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "group": "N03Mask",
+      "publication": "N03",
+      "profile": "C2",
+      "frequency_hz": [
+        2000
+      ],
+      "stop_s": 0.6,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Fast",
+          "Ns": 2,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "MembraneCapacity": 1e-09,
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "frequency": 25
+          }
+        },
+        {
+          "id": "PaperX10",
+          "Ns": 2,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "MembraneCapacity": 1e-08,
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "frequency": 25
+          }
+        },
+        {
+          "id": "MaskX100",
+          "Ns": 2,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 1,
+          "Gain": 1,
+          "properties": {
+            "MembraneCapacity": 1e-07,
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          },
+          "stimulus": {
+            "frequency": 25
+          }
+        }
+      ]
+    },
+    {
+      "group": "N02Mask",
+      "publication": "N02",
+      "profile": "C2",
+      "frequency_hz": [
+        4000
+      ],
+      "stop_s": 0.4,
+      "detail": false,
+      "native": "Bio",
+      "cases": [
+        {
+          "id": "Cell",
+          "Ns": 1,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          }
+        },
+        {
+          "id": "Cell3",
+          "Ns": 3,
+          "Nd": 0,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "PositiveRestPotential": 1.0,
+            "ThresholdOn": 0.001,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.0,
+            "SynapseResistance": 100000000.0,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UsePresynapticInhibition": true,
+            "InhibitionCoeff": 2.0
+          }
+        }
+      ]
+    }
+  ],
+  "reference_defaults": {
+    "Ns": 1,
+    "Nd": 0,
+    "Nsyn": 1,
+    "Mode": 0,
+    "ModelVariant": 0,
+    "Gain": 1,
+    "UseAveragePotential": true,
+    "SecretionTC": 0.001,
+    "DissociationTC": 0.005,
+    "SynapseResistance": 20000000.0,
+    "SynapseEMF": -0.07,
+    "SynapseWeight": 1,
+    "UsePresynapticInhibition": false,
+    "InhibitionCoeff": 1,
+    "PulseAmplitude": 1,
+    "MembraneResistance": 10000000.0,
+    "FeedbackResistance": 10000000.0,
+    "MembraneCapacity": 1e-09,
+    "PositiveRestPotential": 0.93,
+    "NegativeRestPotential": -1,
+    "InitialPotential": -0.07,
+    "UseInitialPotential": false,
+    "ThresholdOn": -0.055,
+    "ThresholdOff": -0.1,
+    "GeneratorTimeConstant": 0.005,
+    "UseGeneratorInertia": false,
+    "FeedbackCoefficient": 2,
+    "OutputAmplitude": 1,
+    "EnableSpikeGeneration": true,
+    "IaFTauM": 0.01,
+    "IaFCm": 2.5e-10,
+    "IaFRestPotential": -0.07,
+    "IaFResetPotential": -0.1,
+    "IaFThreshold": -0.055,
+    "IaFRestCurrent": 0,
+    "IntegrationMethod": 0,
+    "LocateEvents": true,
+    "Substeps": 1,
+    "MaskInhibitionCoefficients": [],
+    "DendriteCapacity": 0,
+    "SynapseSites": [],
+    "ZeroInitialChannels": false,
+    "DendriteFeedbackDepth": 0,
+    "SomaResistance": 0,
+    "AdditionalSomaNegativeOffset": 0,
+    "LocateConductanceCuts": false
+  },
+  "source_index": "Parameters/Parameter-Mapping.csv",
+  "criteria": {
+    "repeat": "bitwise series",
+    "spike_count": "exact",
+    "peak_au": 0.0005,
+    "delay_ms": 0.25,
+    "frequency_pct": 1
+  }
+}

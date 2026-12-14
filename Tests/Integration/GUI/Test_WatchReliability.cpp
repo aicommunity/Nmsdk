@@ -126,3 +126,28 @@ int main(int argc, char** argv)
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
 }
+
+#include "../../../App/NeuroModelerConsole/ModelTimeSaveSchedule.h"
+#include <limits>
+
+TEST(ModelTimeSaveSchedule, HandlesIndependentClocksResetAndSkippedIntervals)
+{
+    ModelTimeSaveSchedule schedule(2);
+    EXPECT_FALSE(schedule.observe(0, 4));
+    EXPECT_FALSE(schedule.observe(1, 0));
+    EXPECT_TRUE(schedule.observe(0, 6));
+    EXPECT_FALSE(schedule.observe(0, 6));
+    EXPECT_FALSE(schedule.observe(1, std::numeric_limits<double>::quiet_NaN()));
+    EXPECT_TRUE(schedule.observe(1, 12.5));
+    EXPECT_FALSE(schedule.observe(1, 12.6));
+    EXPECT_FALSE(schedule.observe(0, 0));
+    EXPECT_TRUE(schedule.observe(0, 2 - 1e-12));
+    EXPECT_TRUE(schedule.observe(1, 14.5));
+}
+
+TEST(ModelTimeSaveSchedule, DisabledByDefault)
+{
+    ModelTimeSaveSchedule schedule(0);
+    EXPECT_FALSE(schedule.observe(0, 0));
+    EXPECT_FALSE(schedule.observe(0, 100));
+}

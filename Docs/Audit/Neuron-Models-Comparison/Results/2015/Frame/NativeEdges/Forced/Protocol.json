@@ -1,0 +1,31 @@
+{
+  "publication": "CEUR 1452, paper 1 (2015), Fig. 10. Mechanism control, not a reconstruction of the plotted settings.",
+  "parent": "Experiments/Figure10.json",
+  "source": "MATLAB/Direct/Archive-Index.csv",
+  "model": "MN_Renshow_system",
+  "start_s": 0.15,
+  "stop_s_exclusive": 1.0,
+  "period_s": 0.02,
+  "pulse_s": 0.001,
+  "match_s": 0.00025,
+  "units": {"potential": "dimensionless", "time": "s", "conductance": "S"},
+  "series": {
+    "oldlong": {"group":"Y2015T200K1", "archive_key":"216-B_50_long-0", "hz":[8000,32000], "tol":1e-7},
+    "newlong": {"group":"Y2021T200K2", "archive_key":"016-B_50_long-0", "hz":[8000,32000], "tol":1e-7},
+    "n05precision": {"group":"Y2021T200K2", "archive_key":"016-B_50_long-0-tol9", "hz":[8000,32000,64000], "tol":1e-9}
+  },
+  "config": "Reuse parent topology, initial conditions, masks, generator and channel coefficients. At 64000 Hz use the same physical parameters as at 32000 Hz.",
+  "profiles": {
+    "self": ["PulseLib replay", "PulseLib replay", false, false],
+    "middle": ["MATLAB", "MATLAB", false, false],
+    "mean": ["MATLAB", "MATLAB", true, true],
+    "chain": ["MATLAB", "PulseLib", false, false],
+    "chain-return": ["MATLAB", "PulseLib", true, false],
+    "chain-forward": ["MATLAB", "PulseLib", false, true],
+    "chain-both": ["MATLAB", "PulseLib", true, true]
+  },
+  "profile_columns": ["return_source","forward_source","mean_return","mean_forward"],
+  "reference": {"source":"MATLAB","integration":"RK4","LocateConductanceCuts":[false,true]},
+  "closure": {"group":"Y2021T200K2","hz":32000,"mean_return":true,"mean_forward":true,"seed":"PulseLib both run 1","stop":"exact agreement of level, onset and offset on every tick"},
+  "repeat": 2
+}

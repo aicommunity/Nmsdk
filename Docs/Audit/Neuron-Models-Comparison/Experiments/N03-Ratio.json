@@ -1,0 +1,80 @@
+{
+  "batches": [
+    {
+      "group": "N03Ratio",
+      "source": "015",
+      "stop_s": 10.0,
+      "hz": [
+        8000,
+        32000
+      ],
+      "repeat": 2,
+      "interval_s": 0.3,
+      "active_s": 2.0,
+      "cases": [
+        {
+          "id": "Ten",
+          "Ns": 1,
+          "Nd": 1,
+          "Nsyn": 1,
+          "Mode": 0,
+          "Gain": 1,
+          "properties": {
+            "ModelVariant": 1,
+            "UseGeneratorInertia": true,
+            "GeneratorTimeConstant": 0.005,
+            "PositiveRestPotential": 1.0,
+            "NegativeRestPotential": -1.0,
+            "ThresholdOn": 1e-05,
+            "ThresholdOff": 0.0,
+            "FeedbackResistance": 100000000.0,
+            "FeedbackCoefficient": 1.7,
+            "SynapseResistance": 100000000.0,
+            "MembraneResistance": 10000000.0,
+            "MembraneCapacity": 1e-07,
+            "SecretionTC": 0.001,
+            "DissociationTC": 0.01,
+            "UseAveragePotential": true,
+            "UsePresynapticInhibition": false,
+            "InhibitionCoeff": 2.0,
+            "DendriteCapacity": 1e-08,
+            "ZeroInitialChannels": true
+          },
+          "stimulus": {
+            "start": 5.0,
+            "width": 0.001,
+            "frequency": 3.3333333333333335
+          },
+          "clipped": true,
+          "cell": "Either of the two N03 dendrites changed to 10 nF"
+        }
+      ],
+      "kind": "capacity",
+      "mode": "C",
+      "port": 1,
+      "ratio_modes_nF": {
+        "C_native": [
+          1,
+          100
+        ],
+        "C_slow10": [
+          1,
+          10
+        ],
+        "C_fast10": [
+          10,
+          100
+        ]
+      },
+      "reference_series": "Inertia.json N03T300, Mixed 1 nF and Slow 100 nF",
+      "stimulus_source": "NPulseGeneratorGrid for both trigger and train"
+    }
+  ],
+  "revision": "38938b6858dd26b4492f1f8e1c2b08bcbcd611a0",
+  "origin": "NeuroMatlab 38938b6. PulseNeuronMembraneCapacityTest. RC of the dendritic section, both ion channels changed together. Author text specifies a ratio of 10. C_native=1/100, C_slow10=1/10, C_fast10=10/100 nF. Soma unchanged.",
+  "units": "Seconds, dimensionless potentials, electrical parameters in SI.",
+  "method": "PulseLib S4 with exponential generator integration for linear drive, NArticleNeuron RK4. MATLAB ode45 as saved and separate RelTol=1e-7 control for frequency and capacity.",
+  "signals": "Recorded input and both output onsets, relay levels, native filter, reference body, N03 dendrite.",
+  "measurement": "From first input up to stop_s (exclusive), native SwitchOffset and NArticleNeuron event offset. First latency tolerance 0.25 ms, frequency 1%, equal counts, N03 peak tolerance 0.0005.",
+  "publication": "XX seminar Krasnoyarsk 2012, author manuscript, figure 4"
+}
