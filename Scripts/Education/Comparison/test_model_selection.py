@@ -1,0 +1,33 @@
+import unittest
+from model_selection import events, generate, read, times
+
+class SelectionTest(unittest.TestCase):
+    def test_published_rows(self):
+        rows=generate()
+        actual=read('Model-History/Selection')
+        self.assertEqual([[str(x) if x is not None else '' for x in r] for r in rows],
+                         [list(r.values())[:-1] for r in actual])
+        self.assertEqual(sum(r[11] is not None for r in rows),82)
+        self.assertEqual(sum(r[12] is not None for r in rows),48)
+        for group in {r[1] for r in rows}:
+            self.assertEqual(len({(r[7],r[8]) for r in rows if r[1]==group}),1)
+
+    def test_disagreeing_cpp_pair(self):
+        row=dict(zip(times,['0.15','0.15','0.30']),a='1',b='1',c='1')
+        with self.assertRaises(ValueError):
+            events(row,'abc')
+        row[times[2]]='0.25'
+        self.assertEqual(events(row,'abc'),(1,.25))
+        row['b']='2'
+        with self.assertRaises(ValueError):
+            events(row,'abc')
+
+    def test_no_spike_is_not_zero_delay(self):
+        row=dict(zip(times,['']*3),a='0',b='0',c='0')
+        self.assertEqual(events(row,'abc'),(0,None))
+        row[times[0]]='0'
+        with self.assertRaises(ValueError):
+            events(row,'abc')
+
+if __name__=='__main__':
+    unittest.main()

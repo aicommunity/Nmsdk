@@ -54,6 +54,8 @@ if nargin==0
     export_runs(fullfile(base,'n03ratio'));
     n03_resolution(fullfile(base,'n03resolution'));
     export_runs(fullfile(base,'n02tol'));
+    run_all_experiments([],fullfile(base,'n02fine1'),'N02 .*/LongDendriteCells','^A_fine$',0);
+    export_runs(fullfile(base,'n02fine1'));
     export_runs(fullfile(base,'baseline1'),fullfile(base,'primary1'),fullfile(base,'fixed1'),fullfile(base,'paper2'),fullfile(base,'legacy1'));
     return
 end
@@ -184,6 +186,8 @@ for i=1:height(files)
             modes={'A','A_fixed','B_ksi','B_average','B_ksi_average','B_subthreshold','B_gain'};
         elseif startsWith(rel,'N01 ') && any(strcmp(name,{'NeuronSizeActivity','PresynapticInhibition','SimpleNeuronTest'}))
             modes={'A','A_tol'};
+        elseif startsWith(rel,'N02 ') && startsWith(name,'LongDendriteCells') && strcmp(selectMode,'^A_fine$')
+            modes={'A_fine'};
         elseif startsWith(rel,'N02 ') && (startsWith(name,'FFCharacteristic') || startsWith(name,'LongDendriteCells') ...
                 || any(strcmp(name,{'ChemicalVersusElectricSynapse','OscillationSystem','PacemakerCells','PotentialDependentChannels'})))
             modes={'A','A_tol'};

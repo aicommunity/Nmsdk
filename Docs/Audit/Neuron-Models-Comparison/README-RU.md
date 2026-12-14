@@ -1,5 +1,7 @@
 # Сопоставление моделей нейрона в NeuroModeler
 
+[Проверенные настройки трёх реализаций для 120 условий опыта](Model-History/Selection-RU.md)
+
 [Выбор проекта по публикации и проверка 155 графиков в 29 проектах](Verified-Map-RU.md)
 
 [Карта публикаций, проектов, компонентов PulseLib и схем Simulink](Model-History/Project-Atlas-RU.md)
