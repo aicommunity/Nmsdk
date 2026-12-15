@@ -1292,6 +1292,137 @@ TEST_F(AxoneP8ScientificTrainCal, ExportsDevelopmentThresholdWithoutPresentation
                              {"independent_test",false},{"before",before},{"frozen",frozen}});
 }
 
+// A development-only measurement. Keep the saved A29 graph intact on disk.
+// In this isolated instance, take the receiver input from Delay2, driven
+// directly by Delay1. Segment2 and Segment3 no longer drive the receiver.
+// This is not an exportable Arbor binding or a training certificate.
+TEST_F(AxoneP8ScientificTrainCal, MeasuresShortDevelopmentBranches){
+    const auto pin=std::getenv("TIMELEARNER_SHORT_DEVELOPMENT_SHA256");
+    if(!pin)GTEST_SKIP()<<"Explicit short-branch experiment required";
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    const auto spec=Read(Input("short.json"));
+    Require(Sha(spec)==QString::fromLatin1(pin) &&
+            Sha(raw)=="7f130453f402fe782ab06ab3a32e45366ec3dbcf92faf3911ef8e555355fb161",
+            "short_development_input");
+    const auto request=ParseStrictNativeJsonBytes(spec,1024*1024);
+    const auto row=request["input"].toObject();
+    const auto ticks=row["expected_source_ticks"].toArray();
+    CommonPacket(row);
+    const auto delays=request["delays"].toArray();
+    const auto gain=request["gain"].toDouble();
+    const auto turnOn=request["turn_on"].toDouble();
+    const auto threshold=request["threshold"].toDouble();
+    Require(request.size()==6 && request["preflight"].isBool() &&
+            (ticks==QJsonArray{20,85,235,520} || ticks==QJsonArray{20,84,235,520}) &&
+            delays==QJsonArray{540,457,321,40} && gain>=1.6 && gain<=2.4 &&
+            turnOn>=.016 && turnOn<=.024 && threshold>0. && threshold<1.,
+            "short_development_scope");
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    const auto marker=model->OperationFailureSequence();
+    arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    Require(arbor.receivers.size()==1 && arbor.receivers.front().paths.size()==4,
+            "short_development_receiver");
+    auto& receiver=arbor.receivers.front();
+    auto zone=receiver.receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);
+    auto stem=arbor.tree->GetComponentL<NAxoneSegment>("Stem.Segment1",true);
+    auto source=arbor.dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);
+    Require(bool(zone) && bool(source) && bool(stem) && bool(stem->LTZone) && bool(stem->Soma) &&
+            zone->Threshold.GetData()==1. && stem->Soma->FeedbackGain.GetData()==2. &&
+            stem->LTZone->Threshold.GetData()==.02,"short_development_rest");
+    stem->Soma->FeedbackGain=gain;
+    stem->LTZone->Threshold=turnOn;
+    zone->Threshold=threshold;
+    struct Line {
+        UEPtr<NAxoneSegment> first;
+        UEPtr<NAxoneDelay> delay1,delay2;
+        UEPtr<NPulseSynapseCommon> contact;
+        UEPtr<NPulseMembrane> soma;
+    };
+    std::vector<Line> lines;
+    auto requireInput=[](auto target,auto sender){
+        std::vector<UCItem> registered;
+        target->GetCItem("Input",registered);
+        Require(registered.size()==1 && registered.front().Item==sender.Get() &&
+                registered.front().Name=="Output" && target->GetNumActiveInputs("Input")==1 &&
+                target->Input.GetDataSources().size()==1,"short_development_single_source");
+    };
+    auto connect=[&](auto target,auto old,auto sender){
+        requireInput(target,old);
+        const auto dest=target->GetLongName(model.Get());
+        Require(model->BreakLink(old->GetLongName(model.Get()),"Output",dest,"Input") &&
+                !target->Input.IsConnected() && target->Input.GetDataSources().empty(),
+                "short_development_disconnect");
+        Require(model->CreateLink(sender->GetLongName(model.Get()),"Output",dest,"Input"),
+                "short_development_connect");
+        requireInput(target,sender);
+    };
+    for(const auto& path:receiver.paths){
+        auto leaf=dynamic_pointer_cast<NAxoneChainAndDelay>(arbor.tree->GetPortComponent(path.port));
+        Require(bool(leaf) && leaf->NumNodes.GetData()==3,"short_development_leaf");
+        Line line{leaf->GetComponentL<NAxoneSegment>("Segment1",true),
+                  leaf->GetComponentL<NAxoneDelay>("Delay1",true),
+                  leaf->GetComponentL<NAxoneDelay>("Delay2",true),
+                  receiver.receiver->GetComponentL<NPulseSynapseCommon>(path.membranePath+".ExcSynapse1",true),
+                  receiver.receiver->GetComponentL<NPulseMembrane>(path.somaPath,true)};
+        auto second=leaf->GetComponentL<NAxoneSegment>("Segment2",true);
+        Require(line.first && second && line.delay1 && line.delay2 && line.contact && line.soma,
+                "short_development_components");
+        const auto count=delays[int(lines.size())].toInt();
+        line.delay1->DelayTime=std::nextafter(count/20000.,std::numeric_limits<double>::infinity());
+        Require(line.delay1->Build(),"short_development_delay_build");
+        connect(line.delay2,second,line.delay1);
+        connect(line.contact,leaf,line.delay2);
+        lines.push_back(line);
+    }
+    Packet(arbor,Doubles(row["isi_s"].toArray()));
+    Reset(arbor,true);
+    auto check=[&](){
+        Require(zone->Threshold.GetData()==threshold && stem->Soma->FeedbackGain.GetData()==gain &&
+                stem->LTZone->Threshold.GetData()==turnOn,"short_development_settings");
+        int index=0;
+        for(const auto& line:lines){
+            requireInput(line.delay1,line.first);
+            requireInput(line.delay2,line.delay1);
+            requireInput(line.contact,line.delay2);
+            Require(line.delay1->GetTimeStep()==20000 && line.delay2->GetTimeStep()==20000 &&
+                    std::floor(line.delay1->DelayTime.GetData()*20000.)==delays[index++].toInt() &&
+                    std::floor(line.delay2->DelayTime.GetData()*20000.)==40.,
+                    "short_development_delays");
+        }
+        NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);
+    };
+    check();
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("ShortBranch");
+    files->Json("request.json",request,false);
+    const bool preflight=request["preflight"].toBool();
+    if(!preflight){
+        auto trace=files->BeginFramed("trace.csv",64ull*1024*1024);
+        trace->Append("tick,time,source,stem,first0,d10,d20,soma0,first1,d11,d21,soma1,"
+                      "first2,d12,d22,soma2,first3,d13,d23,soma3,mean,potential,lt_output,output\n");
+        for(unsigned tick=0;tick<=30000;++tick){
+            model->Calculate();
+            NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);
+            std::ostringstream s;
+            s.imbue(std::locale::classic());
+            s<<std::setprecision(17)<<tick<<','<<environment->GetTime().GetDoubleTime()
+             <<','<<Scalar(source->Output.GetData())<<','<<Scalar(stem->Output.GetData());
+            for(const auto& line:lines)
+                s<<','<<Scalar(line.first->Output.GetData())<<','<<Scalar(line.delay1->Output.GetData())
+                 <<','<<Scalar(line.delay2->Output.GetData())<<','<<Scalar(line.soma->SumPotential.GetData());
+            s<<','<<zone->GetNeuralPotential()<<','<<zone->Potential.GetData()<<','<<Scalar(zone->Output.GetData())
+             <<','<<Scalar(receiver.receiver->Output.GetData())<<'\n';
+            trace->Append(QByteArray::fromStdString(s.str()));
+            environment->IncreaseModelTimeByStep();
+        }
+        files->FinishFramed(*trace);
+        check();
+    }
+    files->Finish(QJsonObject{{"kind","short_branch_development"},{"complete",true},
+                             {"archive",Sha(raw)},{"spec",Sha(spec)},{"windows",preflight?0:1},
+                             {"training_calls",0},{"calibration_calls",0},{"independent_test",false}});
+}
+
 TEST_F(AxoneP8ScientificTrainCal, ReadsOneUnlabelledCommonPacketAfterColdImport){
     if(!std::getenv("TIMELEARNER_COMMON_WINDOW"))GTEST_SKIP()<<"Explicit common packet required";
     auto logger=environment->GetLogger();ASSERT_TRUE(logger);
