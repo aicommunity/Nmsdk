@@ -70,6 +70,12 @@ class CommonComparison(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "reused input"):
                 self.d.verify((previous,))
 
+    def test_short_archived_interval_does_not_relax_new_grid(self):
+        old = packet((20, 41, 270, 520))
+        self.assertNotEqual(self.checksum, self.d.verify(EXCLUDED+(old,)))
+        with self.assertRaisesRegex(ValueError, "input grid"):
+            replace(self.d, test=(old,)+self.d.test[1:]).verify(EXCLUDED)
+
     def test_roles(self):
         d = self.d
         with self.assertRaisesRegex(ValueError, "reused input"):

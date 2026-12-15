@@ -35,10 +35,10 @@ class Packet:
     ticks: tuple
     isi: tuple
 
-    def identities(self):
+    def identities(self, *, historical=False):
         require(type(self.ticks) is tuple and len(self.ticks) == 4 and
                 all(type(t) is int and 0 < t <= END-WIDTH for t in self.ticks)
-                and all(b-a >= 40 for a, b in zip(self.ticks, self.ticks[1:]))
+                and all(b-a >= (1 if historical else 40) for a, b in zip(self.ticks, self.ticks[1:]))
                 and self.ticks[-1]-self.ticks[0] == 500, "input grid")
         require(type(self.isi) is tuple and len(self.isi) == 4 and
                 all(type(x) is float and math.isfinite(x) and x > 0 for x in self.isi),
@@ -76,7 +76,7 @@ class Design:
         """Check the entire split on the reader host, retaining target repeats."""
         banned = [set(), set(), set()]
         for p in excluded:
-            for s, k in zip(banned, p.identities()):
+            for s, k in zip(banned, p.identities(historical=True)):
                 s.add(k)
         require(all(banned), "historical exclusion set")
         history = digest([sorted(s) for s in banned])
