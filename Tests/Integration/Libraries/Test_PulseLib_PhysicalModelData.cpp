@@ -1054,12 +1054,12 @@ TEST(NativePhysicalPortableData,ResignedData1ScalarDeclarationsMustMatchTypedIde
 #include "TimeLearner/CapacitanceRegion.h"
 
 namespace {
-// Opt-in development experiment. The input is the unchanged D15 construction
-// job. Neither its learned state nor its calibration responses are loaded.
+// Opt-in development experiment. Accept only the signed D15 or D20
+// construction job. No previously trained state or responses are loaded.
 TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
 {
     const auto jobPath=qEnvironmentVariable("NMSDK_BRANCH_REGION_JOB");
-    if(jobPath.isEmpty()) GTEST_SKIP()<<"D15 development construction job not supplied";
+    if(jobPath.isEmpty()) GTEST_SKIP()<<"Development construction job not supplied";
     const auto output=qEnvironmentVariable("NMSDK_BRANCH_REGION_OUTPUT");
     ASSERT_FALSE(output.isEmpty());
     ASSERT_TRUE(QDir().mkdir(output))<<"A fresh output directory is required";
@@ -1077,22 +1077,25 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     QFile input(jobPath);
     ASSERT_TRUE(input.open(QIODevice::ReadOnly));
     const auto document=QJsonDocument::fromJson(input.readAll()).object();
-    ASSERT_EQ(document["sha256"],QJsonValue("89740af5dd951b80190a2d9b1b9eed7739bd34601ebb408b8e909aaa9356c52e"));
+    const auto selection=qEnvironmentVariable("NMSDK_BRANCH_REGION_PAIR");
+    const bool distalOnly=selection=="D59";
+    ASSERT_TRUE(selection.isEmpty() || selection=="D43" || selection=="D50" || distalOnly);
+    ASSERT_EQ(document["sha256"],QJsonValue(distalOnly ?
+        "3d888a74374717f78bd49e9b0174ae266327fbc0ff8ff3f8b0cbc08e6f9c6a64" :
+        "89740af5dd951b80190a2d9b1b9eed7739bd34601ebb408b8e909aaa9356c52e"));
     ASSERT_EQ(Signed(document),document);
     auto config=DecodeConfiguredNativeTraining(document["configuration"].toObject());
     const auto implementation=document["implementation_id"].toString().toStdString();
     ASSERT_TRUE(config.model.branch);
     ASSERT_EQ(config.model.frequencyHz,20000u);
     ASSERT_EQ(config.model.inputs.size(),4u);
-    for(const int i:{0,1})config.model.inputs[i].attachment=105;
-    config.model.allocatedCableLengths={105};
-    // D43 uses a single bounded correction relative to D32. The native
-    // edit below is applied directly to a fresh 25 pF model, however.
-    const auto selection=qEnvironmentVariable("NMSDK_BRANCH_REGION_PAIR");
+    const int distal=distalOnly ? 109 : 105;
+    const int middleSite=distalOnly ? 71 : 63;
+    for(const int i:{0,1})config.model.inputs[i].attachment=distal;
+    config.model.allocatedCableLengths={distal};
     const bool corrected=selection=="D50";
-    ASSERT_TRUE(selection.isEmpty() || selection=="D43" || corrected);
     const bool paired=selection=="D43" || corrected;
-    const double resistance=corrected ? 62717816. : 62068322.;
+    const double resistance=distalOnly ? 59404377. : (corrected ? 62717816. : 62068322.);
     if(corrected) {
         auto& bounds=config.search.bounds.at(2);
         ASSERT_EQ(bounds.minimumResistance,62068322.);
@@ -1100,17 +1103,22 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
         config.model.inputs[2].resistance=resistance;
         bounds.minimumResistance=bounds.maximumResistance=resistance;
     }
-    const std::vector<InputParameters> expected={{105,1,86e6},{105,1,86e6},{63,2,resistance},{1,1,86e6}};
+    const std::vector<InputParameters> expected={{distal,1,86e6},{distal,1,86e6},{middleSite,2,resistance},{1,1,86e6}};
     constexpr double originalDistal=1.0062069788596226;
-    const double scale=paired ? 1.020892332568987 : originalDistal;
+    // D59 is relative to the original 25 pF cable, leaving the middle
+    // path unchanged. D43 and D50 are bounded relative to D32.
+    const double scale=distalOnly ? 1.0233574593222557 :
+                       (paired ? 1.020892332568987 : originalDistal);
     const double middle=paired ? .9889206889693831 : 1.;
-    const double threshold=corrected ? .13308410270317067 :
+    const double threshold=distalOnly ? .1356904452181812 :
+                           corrected ? .13308410270317067 :
                            (paired ? .13357919030213278 : .13299789731909967);
-    const double limit=paired ? .021 : .02;
+    const double limit=distalOnly ? .04 : (paired ? .021 : .02);
     ASSERT_LE(std::abs(middle-1.),.02);
-    ASSERT_LE(std::abs(scale/originalDistal-1.),.02);
+    if(distalOnly) { ASSERT_LE(std::abs(scale-1.),limit); }
+    else { ASSERT_LE(std::abs(scale/originalDistal-1.),.02); }
     const auto region=SelectCapacitanceRegion(ProbeRouting::BranchSoloBurst,expected,1);
-    ASSERT_EQ(region.first,64);ASSERT_EQ(region.last,105);
+    ASSERT_EQ(region.first,middleSite+1);ASSERT_EQ(region.last,distal);
     std::map<std::string,double> scales;
     for(int k=region.first;k<=region.last;++k)scales.emplace("Dendrite1_"+std::to_string(k),scale);
     if(paired){
