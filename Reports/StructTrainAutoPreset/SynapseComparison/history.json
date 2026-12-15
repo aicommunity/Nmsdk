@@ -1,0 +1,200 @@
+{
+  "root": "d48c9f9f85395aad2ee3dbcb97230d92c23d8e49",
+  "report": "Reports/StructTrainClassic/TrainingReproducibility-20261123/training-assessment.json",
+  "pulse": "b18793c016d2ac53e9f13a4024d312506810598c",
+  "FR": [
+    {
+      "case": "learner-22",
+      "repeat": 1,
+      "iterations": 34,
+      "synapses": [
+        29,
+        15,
+        31,
+        31,
+        1
+      ],
+      "dendrites": [
+        18,
+        7,
+        20,
+        20,
+        1
+      ],
+      "directory": "Reports/StructTrainClassic/TrainingReproducibility-20261123/runs/FR/factor/learner-22-r1"
+    },
+    {
+      "case": "learner-22",
+      "repeat": 2,
+      "iterations": 34,
+      "synapses": [
+        29,
+        15,
+        31,
+        31,
+        1
+      ],
+      "dendrites": [
+        18,
+        7,
+        20,
+        20,
+        1
+      ],
+      "directory": "Reports/StructTrainClassic/TrainingReproducibility-20261123/runs/FR/factor/learner-22-r2"
+    },
+    {
+      "case": "learner-22",
+      "repeat": 3,
+      "iterations": 34,
+      "synapses": [
+        29,
+        15,
+        31,
+        31,
+        1
+      ],
+      "dendrites": [
+        18,
+        7,
+        20,
+        20,
+        1
+      ],
+      "directory": "Reports/StructTrainClassic/TrainingReproducibility-20261123/runs/FR/factor/learner-22-r3"
+    },
+    {
+      "case": "trainer-22",
+      "repeat": 1,
+      "iterations": 53,
+      "synapses": [
+        28,
+        14,
+        31,
+        31,
+        1
+      ],
+      "dendrites": [
+        17,
+        7,
+        20,
+        20,
+        1
+      ],
+      "directory": "Reports/StructTrainClassic/TrainingReproducibility-20261123/runs/FR/factor/trainer-22-r1"
+    },
+    {
+      "case": "trainer-22",
+      "repeat": 2,
+      "iterations": 53,
+      "synapses": [
+        28,
+        14,
+        31,
+        31,
+        1
+      ],
+      "dendrites": [
+        17,
+        7,
+        20,
+        20,
+        1
+      ],
+      "directory": "Reports/StructTrainClassic/TrainingReproducibility-20261123/runs/FR/factor/trainer-22-r2"
+    },
+    {
+      "case": "trainer-22",
+      "repeat": 3,
+      "iterations": 53,
+      "synapses": [
+        28,
+        14,
+        31,
+        31,
+        1
+      ],
+      "dendrites": [
+        17,
+        7,
+        20,
+        20,
+        1
+      ],
+      "directory": "Reports/StructTrainClassic/TrainingReproducibility-20261123/runs/FR/factor/trainer-22-r3"
+    }
+  ],
+  "code": [
+    "b18793c016d2ac53e9f13a4024d312506810598c:Core/NNeuronLearner.cpp:364:    synapse->Resistance = SynapseResistanceStep;",
+    "b18793c016d2ac53e9f13a4024d312506810598c:Core/NNeuronLearner.cpp:720:    synapse->Resistance = SynapseResistanceStep;",
+    "b18793c016d2ac53e9f13a4024d312506810598c:Core/NNeuronLearner.cpp:860: SynapseResistanceStep = 1.0e9;",
+    "b18793c016d2ac53e9f13a4024d312506810598c:Core/NNeuronLearner.cpp:1119:   synapse->Resistance = SynapseResistanceStep;",
+    "b18793c016d2ac53e9f13a4024d312506810598c:Core/NNeuronLearner.cpp:1208:  synapse->Resistance = SynapseResistanceStep;",
+    "b18793c016d2ac53e9f13a4024d312506810598c:Core/NPulseLibrary.cpp:223: syn->Resistance=2e7*4.3;",
+    "b18793c016d2ac53e9f13a4024d312506810598c:Core/NPulseSynapse.cpp:185: Resistance=100000000;"
+  ],
+  "paths": [
+    "Configs/StructTrainClassic/*Parameters*.xml",
+    "Configs/StructTrainAutoPreset/*Parameters*.xml",
+    "Configs/SpikeSamples/StructTrain/*Parameters*.xml"
+  ],
+  "Bin": {
+    "12b0e54c860685704357523480cff88535bc48e1": {
+      "1000000000": 825
+    },
+    "b8210b72c9b882bfa57754bc0dce3425273b2b7c": {
+      "1000000000": 306
+    },
+    "ac993d24943ea53ac5e652c2530428e362c93e95": {
+      "1000000000": 743
+    }
+  },
+  "previous": {
+    "IA": {
+      "resistance_ohm": [
+        86000000.0,
+        1000000000.0
+      ],
+      "multiple": 52,
+      "all86_multiple": 0
+    },
+    "IC": {
+      "resistance_ohm": [
+        86000000.0
+      ],
+      "multiple": 52,
+      "all86_multiple": 52
+    },
+    "IIA": {
+      "resistance_ohm": [
+        86000000.0,
+        1000000000.0
+      ],
+      "multiple": 52,
+      "all86_multiple": 0
+    },
+    "IIC": {
+      "resistance_ohm": [
+        86000000.0
+      ],
+      "multiple": 52,
+      "all86_multiple": 52
+    },
+    "IIIA": {
+      "resistance_ohm": [
+        86000000.0,
+        1000000000.0
+      ],
+      "multiple": 52,
+      "all86_multiple": 0
+    },
+    "IIIC": {
+      "resistance_ohm": [
+        86000000.0,
+        1000000000.0
+      ],
+      "multiple": 52,
+      "all86_multiple": 2
+    }
+  }
+}
