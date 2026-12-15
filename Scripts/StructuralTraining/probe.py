@@ -1,0 +1,51 @@
+"""Build the acceptance driver from a configured Release Ninja tree (Windows)."""
+import argparse
+from pathlib import Path
+import re
+import subprocess
+
+root=Path(__file__).resolve().parents[2]
+parser=argparse.ArgumentParser()
+parser.add_argument("build",type=Path)
+parser.add_argument("--diagnostic",action="store_true")
+parser.add_argument("--gui",action="store_true")
+parser.add_argument("--holdout",action="store_true")
+args=parser.parse_args()
+build=args.build.resolve()
+exe="NeuroModeler" if args.gui else "NeuroModelerConsole"
+target="StructuralGuiProbe" if args.gui else "StructuralSessionProbe"
+source=root/"App"/exe/"main.cpp"
+text=source.read_text(encoding="utf-8-sig")
+header=root/"Tests/Integration/GUI"/(target+".h")
+if args.diagnostic: target+="Diagnostic"
+if args.holdout: target+="Holdout"
+if args.gui:
+    key="    return a.exec();"
+    assert text.count(key)==1
+    text=text.replace(key,"    structural_test::schedule(w, AppCore.application);\n"+key)
+    text=text.replace("QProgressDialog* d(NULL);",f'#include "{header.as_posix()}"\nQProgressDialog* d(NULL);')
+else:
+    key=" AppCore.PostInit();"
+    assert text.count(key)==1
+    text=f'#include "{header.as_posix()}"\n'+text.replace(key,key+'''
+ if(qEnvironmentVariableIsSet("NMSDK_STRUCTURAL_PROBE"))
+ {
+    const int status=AppCore.application.GetProjectOpenFlag()?structural_test::probe():14;
+    std::_Exit(status);
+ }
+''')
+(build/(target+".cpp")).write_text(text,encoding="utf-8")
+ninja=(build/"build.ninja").read_text(encoding="utf-8")
+edges=[e for e in ninja.split("\n\n") if re.search(r"^build (?:.*\\"+exe+r".dir\\main.cpp.obj|.*\\"+exe+r".exe): ",e,re.M)]
+assert len(edges)==2,len(edges)
+e="\n\n".join("build "+z.split("\nbuild ")[-1].removeprefix("build ") for z in edges)
+e=re.sub(r" \|\| [^\n]+","",e)
+e=re.sub(r"  POST_BUILD = .*","  POST_BUILD = cd .",e)
+e=e.replace("  INCLUDES = ",f'  INCLUDES = -I"{source.parent}" -I"{root}/Libraries/Nmsdk-PulseLib" ')
+e=e.replace(r"..\..\Bin\Platform\Win"+"\\"+exe+".exe","runtime\\Release\\"+target+".exe")
+e=e.replace(exe+".exe",target+".exe").replace("main.cpp.obj",target+".cpp.obj")
+e=e.replace(str(source).replace(":","$:"),target+".cpp")
+assert " "+target+".cpp" in e
+path=build/(target+".ninja")
+path.write_text("include CMakeFiles/rules.ninja\n"+e+"\n",encoding="utf-8")
+subprocess.run(["ninja","-f",path.name],cwd=build,check=True)
