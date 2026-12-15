@@ -96,7 +96,33 @@ def _third_peak(trace, anchor):
     return peaks[0]
 
 
-def propose(initial, stimulus, *, min_resistance, max_length, max_contacts, tolerance):
+def _correct_one_section(one, response, middle, anchor, max_length):
+    """Correct a missed peak once, using the causal passive section equation."""
+    require(len(one) == len(response) and 7 <= anchor < len(response)-7,
+            'design_correction_clock')
+    peaks = [k for k in range(anchor-6,anchor+7)
+             if response[k] > max(0., response[k-1], response[k+1])]
+    require(len(peaks) == 1 and 2 < abs(peaks[0]-anchor) <= 6,
+            'design_correction_ambiguous')
+    tick = peaks[0]
+    new = middle-1 if tick > anchor else middle+1
+    require(1 < new < max_length-1, 'design_correction_bounds')
+    if new < middle:
+        projected = [(y-.8*(response[k-1] if k else 0.))/.2
+                     for k,y in enumerate(response)]
+    else:
+        projected = step._smooth(response,.2,1)
+    expected = _third_peak(projected,anchor)
+    direct = inp.isolated(one,new)
+    error = max(abs(a-b) for a,b in zip(projected,direct))
+    require(len(direct) == len(projected) and error <= 4.e-10
+            and expected == _third_peak(direct,anchor), 'design_correction_prediction')
+    return new, direct, dict(before_length=middle, before_tick=tick, after_length=new,
+                             after_tick=expected, max_error=error)
+
+
+def propose(initial, stimulus, *, min_resistance, max_length, max_contacts, tolerance,
+            correct_timing=False):
     """Estimate the middle site, its contacts, and then the shared distal site."""
     signal, edges = inp.input_series(stimulus)
     resistance, kinetics = _initial_parameters(initial, stimulus['frequency'])
@@ -115,6 +141,11 @@ def propose(initial, stimulus, *, min_resistance, max_length, max_contacts, tole
     # Isolate a single contact to estimate an integer count from the reference.
     single = inp.isolated(one, middle)
     k = step._peak(single,anchor-2,anchor+3)['tick']
+    require(type(correct_timing) is bool, 'design_correction_mode')
+    if correct_timing and not single[k] > max(single[k-1],single[k+1]):
+        middle, single, move = _correct_one_section(one, single, middle, anchor, max_length)
+        k = move['after_tick']
+        result.update(middle=middle, timing_correction=move)
     require(single[k] > max(single[k-1],single[k+1]), 'design_one_contact_out_of_time')
     reference = refs[2]['value']
     count = floor(reference/single[k])

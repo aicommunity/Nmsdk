@@ -43,3 +43,37 @@ class ColdDesign(TestCase):
         x[7] = x[8]
         with self.assertRaisesRegex(EvidenceError, 'unresolved_reference'):
             design.references(x,[1,6,11,16])
+
+
+class OneSection(TestCase):
+    def test_require_unique_neighbor(self):
+        for peaks in [[], [10], [12], [13,15]]:
+            signal = [float(k in peaks) for k in range(22)]
+            with self.assertRaisesRegex(EvidenceError, 'correction_ambiguous'):
+                design._correct_one_section([0.]*22, signal, 10, 10, 512)
+
+    def test_no_out_of_bounds_step(self):
+        for current, peak in [(2,13),(510,7)]:
+            v = [float(k == peak) for k in range(22)]
+            with self.assertRaisesRegex(EvidenceError, 'correction_bounds'):
+                design._correct_one_section([0.]*22, v, current, 10, 512)
+
+    def test_pure_passive_add_remove(self):
+        pulses = [float(10 <= i < 30)/86e6 for i in range(220)]
+        before = design.inp.isolated(pulses, 10)
+        peak = before.index(max(before))
+        for step in (1,-1):
+            anchor = peak+step*4
+            length, after, record = design._correct_one_section(pulses,before,10,anchor,512)
+            self.assertEqual(length,10+step)
+            self.assertEqual(after,design.inp.isolated(pulses,length))
+            self.assertLessEqual(record['max_error'],4.e-10)
+            self.assertLessEqual(abs(record['after_tick']-anchor),2)
+
+    def test_refuse_nonpassive_projection(self):
+        pulses = [float(10 <= i < 30)/86e6 for i in range(220)]
+        before = design.inp.isolated(pulses,10)
+        anchor = before.index(max(before))-4
+        before[2] += 1.e-6
+        with self.assertRaisesRegex(EvidenceError, 'correction_prediction'):
+            design._correct_one_section(pulses,before,10,anchor,512)
