@@ -32,6 +32,46 @@ void ConsumeInitialMeasuredPair(BoundedTrainingSession& session,const Verificati
     }
 }
 
+TEST(BoundedTrainingFirstBranchProposal, EditsOnlyOnceBeforeFreshEvidence)
+{
+    auto p=Protocol(4,ProbeRouting::BranchSoloBurst);
+    auto cfg=Configuration(4,Normalization::SynapseCount);
+    cfg.bounds.assign(4,{1,64,1,3,10.,10.});
+    cfg.bounds.back()={1,1,1,1,10.,10.};
+    const std::vector<InputParameters> start(4,{1,1,10.});
+    BoundedTrainingSession stock(References(p),cfg,start);
+    ASSERT_EQ(stock.NextAction()->kind,TrainingActionKind::Probe);
+    p.revision="reserve-group-v1/first-n0-v1/62/3/"+p.revision;
+    BoundedTrainingSession session(References(p),cfg,start);
+    const auto action=session.NextAction();
+    ASSERT_TRUE(action);ASSERT_EQ(action->kind,TrainingActionKind::Edit);
+    const std::vector<InputParameters> expected{{63,1,10.},{63,1,10.},{62,3,10.},{1,1,10.}};
+    EXPECT_EQ(action->parameters,expected);
+    EXPECT_EQ(session.Parameters(),start);
+    EXPECT_TRUE(session.Evidence().empty());
+    EXPECT_FALSE(session.SelectedMeasuredBoundary());
+    EXPECT_FALSE(session.Certificate());
+}
+
+TEST(BoundedTrainingFirstBranchProposal, RejectsInvalidSeedsAndInfeasibleNeighbour)
+{
+    auto cfg=Configuration(4,Normalization::SynapseCount);
+    cfg.bounds.assign(4,{1,64,1,3,10.,10.});
+    cfg.bounds.back()={1,1,1,1,10.,10.};
+    const std::vector<InputParameters> start(4,{1,1,10.});
+    for(const std::string bad:{"first-n0-v1/062/3","first-n0-v1/62/0","first-n0-v1/65/2",
+         "first-n0-v1/64/3","first-n0-v1/2/4","first-n0-v1/62/3/first-n0-v1/1/1",
+         "first-n0-v1/62","first-n0-v1/2/3x","first-n0-v2/2/1","first-n0-v1/99999999999/1"})
+    {
+        auto p=Protocol(4,ProbeRouting::BranchSoloBurst);
+        p.revision="experiment/"+bad+"/"+p.revision;
+        EXPECT_THROW(BoundedTrainingSession(References(p),cfg,start),std::invalid_argument)<<bad;
+    }
+    auto classic=Protocol(4,ProbeRouting::ClassicBurst);
+    classic.revision="experiment/first-n0-v1/62/3/"+classic.revision;
+    EXPECT_THROW(BoundedTrainingSession(References(classic),cfg,start),std::invalid_argument);
+}
+
 TEST(BoundedTrainingMeasuredBoundary,CompletedSelectionSurvivesAdvanceToFreshFinalVerification)
 {
     for(const auto routing:{ProbeRouting::ClassicBurst,ProbeRouting::BranchSoloBurst})
