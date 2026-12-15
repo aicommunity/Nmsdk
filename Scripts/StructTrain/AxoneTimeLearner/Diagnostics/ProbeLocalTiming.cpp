@@ -41,7 +41,10 @@ int main() {
               << "path,scope,offset,arrival,feedback,increment_ticks,initial,latent,rounded,residual,clipped\n";
     // The last physical path is fixed in AxoneLocalTraining::Apply.
     for (unsigned i=0; i+1<onsets.size(); ++i) {
-        for (bool single : {false,true}) for (int offset : {0,-1,1}) {
+        for (int mode : {0,1,2}) for (int offset : {0,-1,1}) {
+            const bool single = mode==1;
+            p.pairing = mode==2 ? NMSDK::TimeLearner::AxoneLocalPairing::LastArrivalBeforeFeedback
+                                : NMSDK::TimeLearner::AxoneLocalPairing::AllPairs;
             AxoneLocalTimingRule rule(p);
             double sum=0.;
             for (int tick=0; tick<=30000; ++tick) {
@@ -54,7 +57,7 @@ int main() {
             const int initial = delay[i]+offset;
             const double latent = std::clamp(initial+increment,1.,12000.);
             const int rounded = int(std::floor(latent+.5));
-            std::cout << i+1 << ',' << (single ? "single" : "packet") << ',' << offset << ','
+            std::cout << i+1 << ',' << (mode==2 ? "last" : single ? "single" : "packet") << ',' << offset << ','
                       << reference+offset << ',' << feedback << ',' << increment << ','
                       << initial << ',' << latent << ',' << rounded << ',' << latent-rounded
                       << ',' << (initial+increment!=latent) << '\n';
