@@ -7,8 +7,12 @@
 #include "TimeLearner/AxoneArborThresholdCalibration.h"
 #include "TimeLearner/AxoneArborObservationStore.h"
 #include "TimeLearner/AxoneTreeDependencies.h"
+#include "../../../Rdk/Core/Engine/UExceptionLogger.h"
 #include <cstdint>
 #include <cstring>
+#include <cmath>
+#include <limits>
+#include <set>
 
 namespace {
 using namespace NmsdkTests::P8Scientific;
@@ -73,6 +77,20 @@ protected:
         trainingJournal.append(files->Json(name+".json",record));Require(result.captureComplete,"p8_science_incomplete_training_window");
         Require(windows<=128*arbor.receivers.size(),"p8_science_training_budget");
     }
+    // The simulator only receives intervals and expected physical onsets.
+    // Identities, class membership and split assignment stay with the reader.
+    QJsonObject CommonPacket(const QJsonObject& row){
+        const auto ticks=Ticks(row["expected_source_ticks"].toArray());
+        const auto isi=Doubles(row["isi_s"].toArray());
+        Require(row.size()==2 && ticks.size()==4 && isi.size()==4 &&
+                ticks.front()==20 && ticks.back()==520,"common_packet_shape");
+        for(unsigned j=0;j<4;++j){
+            const auto prior=j?ticks[j-1]:0u;
+            Require(ticks[j]>=prior+(j?40u:20u) && ticks[j]<=520 &&
+                    isi[j]==double(ticks[j]-prior)/20000.,"common_packet_grid");
+        }
+        return QJsonObject{{"target_sample_id","common_input"},{"original_row",row}};
+    }
     void FreshJoint(){
         Reset(arbor,true);const auto frozen=Fingerprints(arbor);const auto recipients=frozen["recipients"].toArray();
         for(unsigned i=0;i<arbor.receivers.size();++i){const auto row=binding["receiver_targets"].toArray()[int(i)].toObject()["original_row"].toObject();
@@ -86,13 +104,16 @@ protected:
             const auto result=readout.Finish();auto record=JointJson(result);record["traces"]=dense->Close();files->Json(name+".json",record);
             Require(result.captureComplete&&result.samples==30001,"p8_science_joint_complete");}
     }
-    void Train(){
+    void Train(bool limitSingleManaged=false){
         const bool local=binding["method"]!=QJsonValue("managed");const auto schedule=condition["schedule"].toString();
+        if(limitSingleManaged)Require(!local && schedule=="complete_sessions" && arbor.receivers.size()==1,"a2_single_managed_scope");
         if(schedule=="complete_sessions"){
             if(!local){std::vector<AxoneArborManagedSequenceItem> items;for(unsigned i=0;i<arbor.receivers.size();++i)items.push_back({Controller(i,false),Managed(i)});
                 AxoneArborManagedSequence sequence("P8_scientific_managed",arbor,items);
                 for(unsigned i=0;i<items.size();++i){Packet(arbor,items[i].training.sourceIsi);Reset(arbor,true);sequence.StartNextReceiver();
-                    while(const auto p=sequence.Next()){dense->Open(arbor,"train"+std::to_string(windows));Reset(arbor,true);sequence.Begin();Calculate(p->presentation.request.endTick);
+                    while(const auto p=sequence.Next()){
+                        if(limitSingleManaged)Require(windows<128,"a2_window_limit");
+                        dense->Open(arbor,"train"+std::to_string(windows));Reset(arbor,true);sequence.Begin();Calculate(p->presentation.request.endTick);
                         SaveTraining(p->receiverId,p->presentation.purpose,p->presentation.inputIndex,sequence.Finish());}
                     sequence.CompleteReceiver();Require(!sequence.RecoveryRequired(),"p8_science_managed_detachment");}
                 trainingReport=sequence.Report();Require(sequence.Complete(),"p8_science_managed_sequence_terminal");
@@ -104,7 +125,7 @@ protected:
                         SaveTraining(p->receiverId,p->presentation.purpose,p->presentation.inputIndex,sequence.Finish());}
                     sequence.CompleteReceiver();Require(!sequence.RecoveryRequired(),"p8_science_local_detachment");}
                 trainingReport=sequence.Report();Require(sequence.Complete(),"p8_science_local_sequence_terminal");}
-            FreshJoint();
+            if(!limitSingleManaged || windows<128)FreshJoint();
         }else{
             Require(schedule=="safe_step_round_robin","p8_science_known_schedule");std::vector<AxoneArborInterleavedItem> items;
             for(unsigned i=0;i<arbor.receivers.size();++i){AxoneArborInterleavedItem item;item.controller=Controller(i,local);
@@ -125,6 +146,18 @@ protected:
             Require(sequence.Complete(),"p8_science_round_robin_final_barrier");trainingReport=sequence.Report();
         }
         files->Json("training-report.json",trainingReport);files->Json("training-windows.json",QJsonObject{{"windows",trainingJournal}});
+    }
+    QJsonObject RestoreTarget(const QJsonArray& isi,const QJsonArray& commonTicks={}){
+        if(commonTicks.isEmpty()){
+            Require(isi==QJsonArray{.00104167,.0416667,.00416667,.00416667} ||
+                    isi==QJsonArray{.000520833,.0208333,.00208333,.00208333},"a2_export_development_only");
+        }else CommonPacket({{"isi_s",isi},{"expected_source_ticks",commonTicks}});
+        Reset(arbor,true);
+        const auto before=Fingerprints(arbor);
+        Packet(arbor,Doubles(isi));
+        Reset(arbor,true);
+        Require(Fingerprints(arbor)==before,"a2_export_model_changed");
+        return NmsdkTools::ExportAxoneArborArchive(arbor);
     }
     QJsonObject Calibrate(){
         AxoneArborThresholdCalibrationConfig c;c.runId="P8_scientific_Cal";
@@ -263,6 +296,161 @@ TEST_F(AxoneP8ScientificTrainCal, BuildsSymmetricM4ArborWithoutCalculations){
             {"dependencies",dependencies},{"physical_calculations",0},{"common_stem_nodes",1},{"private_nodes_per_path",3},{"paths_per_receiver",4}});}
     files->Finish(QJsonObject{{"kind","axone_p8_symmetric_M4_construction"},{"schema_version",1},{"complete",true},{"reports",reports},{"physical_calculations",0},{"scientific_P8_complete",false}});
 }
+// Separate the managed search from calibration. Inputs consist solely of an
+// untrained passive graph, its initial identity and one declared target.
+TEST_F(AxoneP8ScientificTrainCal, BoundedManagedRecoveryFromPassiveArbor){
+    const bool common=std::getenv("TIMELEARNER_COMMON_TRAIN")!=nullptr;
+    if(!common && !std::getenv("TIMELEARNER_A2_SEARCH"))GTEST_SKIP()<<"Explicit training case required";
+    Require(!common || !std::getenv("TIMELEARNER_A2_SEARCH"),"ambiguous_training_case");
+    auto logger=environment->GetLogger();ASSERT_TRUE(logger);
+    struct RestoreMask {
+        UEPtr<UExceptionLogger> logger;
+        unsigned mask;
+        ~RestoreMask(){logger->SetDebugSysEventsMask(mask);}
+    } restore{logger.Get(),logger->GetDebugSysEventsMask()};
+    logger->SetDebugSysEventsMask(restore.mask & ~unsigned(RDK_SYS_DEBUG_PROPERTIES));
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("A2Managed");
+    dense=std::make_unique<DenseWindow>(*files);
+    const auto request=JsonInput("case.json");
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    Require(request["kind"]==QJsonValue(common?"common_axone_train_v1":"a2_single_managed_recovery") &&
+            request["archive_sha256"]==Sha(raw),"a2_archive_binding");
+    if(common)Require(request.size()==4 &&
+            Sha(raw)=="5e369478296d7c49bd94664481975f895034f26cf46e98cbec6e393214e818de",
+            "common_passive_start");
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    Require(archive["training_attested"]==QJsonValue(false) &&
+            archive["classifier_attested"]==QJsonValue(false),"a2_passive_input_required");
+    arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    Require(arbor.receivers.size()==1 && arbor.receivers.front().paths.size()==4 &&
+            Fingerprints(arbor)==request["initial"].toObject(),"a2_initial_graph");
+    auto stem=arbor.tree->GetComponentL<NAxoneChain>("Stem",true);
+    Require(bool(stem),"a2_stem");
+    CheckAxoneSectionRecovery(*stem,1,.00025);
+    for(const auto& path:arbor.receivers.front().paths){
+        auto leaf=arbor.tree->GetPortComponent(path.port);
+        Require(bool(leaf),"a2_leaf");
+        CheckAxoneSectionRecovery(*leaf,3,.00025);
+    }
+    const auto target=common?CommonPacket(request["input"].toObject()):request["target"].toObject();
+    const auto row=target["original_row"].toObject();
+    // Both rows are historical development targets. Never mix a row with
+    // another span's expected source ticks or a held-out target.
+    const auto isi=row["isi_s"].toArray();
+    const auto ticks=row["expected_source_ticks"].toArray();
+    const bool span50=isi==QJsonArray{.00104167,.0416667,.00416667,.00416667} &&
+                      ticks==QJsonArray{21,855,938,1021};
+    const bool span25=isi==QJsonArray{.000520833,.0208333,.00208333,.00208333} &&
+                      ticks==QJsonArray{11,428,469,511};
+    if(!common)Require(target["target_sample_id"]==QJsonValue("matrix_7") && (span50 || span25),
+                       "a2_target_mismatch");
+    condition["schedule"]="complete_sessions";
+    binding["method"]="managed";binding["receiver_targets"]=QJsonArray{target};
+    files->Json("case.json",request,false);
+    QJsonObject summary{{"kind",common?"common_managed_search_v1":"a2_managed_search"},{"complete",false},
+        {"threshold_fitted",false},{"independent_test",false},{"maximum_windows",128}};
+    try{
+        Train(true);
+        Reset(arbor,true);
+        const auto final=Fingerprints(arbor);
+        const auto saved=NmsdkTools::ExportAxoneArborArchive(arbor);
+        files->Json("final-arbor.json",saved);
+        files->Json("final-fingerprints.json",final);
+        Fresh();
+        arbor=NmsdkTools::ImportAxoneArborArchive(saved,*model);
+        NmsdkTools::VerifyModelIdentity(saved["graph"].toObject()["identity"].toObject(),model.Get());
+        Require(Fingerprints(arbor)==final,"a2_final_import_changed");
+        summary["complete"]=true;
+        summary["training_windows"]=int(windows);
+        summary["fresh_target_windows"]=int(windows<128);
+        summary["restored"]=true;
+    }catch(const std::exception& e){
+        summary["error"]=QString::fromUtf8(e.what());summary["windows_recorded"]=int(windows);
+        files->Finish(summary);throw;
+    }
+    files->Finish(summary);
+}
+
+// Calibrate a restored model in a separate process without a controller.
+// Neither calibration panel contains any independent negative inputs.
+TEST_F(AxoneP8ScientificTrainCal, CalibratesRestoredManagedDevelopmentModel){
+    const bool common=std::getenv("TIMELEARNER_COMMON_CAL")!=nullptr;
+    if(!common && !std::getenv("TIMELEARNER_A2_CAL"))GTEST_SKIP()<<"Explicit calibration required";
+    Require(!common || !std::getenv("TIMELEARNER_A2_CAL"),"ambiguous_calibration_case");
+    auto logger=environment->GetLogger();ASSERT_TRUE(logger);
+    struct RestoreMask {
+        UEPtr<UExceptionLogger> logger;
+        unsigned mask;
+        ~RestoreMask(){logger->SetDebugSysEventsMask(mask);}
+    } restore{logger.Get(),logger->GetDebugSysEventsMask()};
+    logger->SetDebugSysEventsMask(restore.mask & ~unsigned(RDK_SYS_DEBUG_PROPERTIES));
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("A2Cal");
+    dense=std::make_unique<DenseWindow>(*files);
+    const auto request=JsonInput("case.json");
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    const auto panel=Read(Input(common?"common-cal.json":"historical-cal.json"));
+    Require(request["kind"]==QJsonValue(common?"common_axone_cal_v1":"a2_development_calibration") &&
+            request["archive_sha256"]==Sha(raw) && request["panel_sha256"]==Sha(panel) &&
+            request["training_verified"]==QJsonValue(true) &&
+            request["independent_test"]==QJsonValue(false),"a2_cal_binding");
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    const auto before=Fingerprints(arbor);
+    Require(arbor.receivers.size()==1 && before==request["trained"].toObject(),"a2_cal_wrong_model");
+    calibrationDeclaration=ParseStrictNativeJsonBytes(panel,1024*1024);
+    const auto targets=calibrationDeclaration["recipients"].toArray();
+    const auto trials=calibrationDeclaration["trials"].toArray();
+    Require(calibrationDeclaration["kind"]==QJsonValue(common?"common_calibration_panel_v1":"axone_p8_joint_calibration_source") &&
+            calibrationDeclaration["frequency_hz"]==QJsonValue(20000) &&
+            calibrationDeclaration["end_tick"]==QJsonValue(30000) &&
+            targets.size()==1 && trials.size()==17 &&
+            trials[0].toObject()["isi_s"]==request["trained_isi_s"] &&
+            trials[0].toObject()["sample_id"]==targets[0].toObject()["target_sample_id"],"a2_cal_wrong_panel");
+    auto recipient=targets[0].toObject();
+    if(common){
+        Require(recipient["target_sample_id"]==QJsonValue("common_input") &&
+                recipient["minimum_threshold"].toDouble()==1e-9 &&
+                recipient["maximum_threshold"].toDouble()==1. &&
+                calibrationDeclaration["maximum_global_presentations"]==QJsonValue(51),
+                "common_calibration_settings");
+        std::set<std::vector<unsigned>> seen;
+        for(const auto& item:trials){
+            const auto v=item.toObject();
+            CommonPacket({{"isi_s",v["isi_s"]},{"expected_source_ticks",v["source_ticks"]}});
+            Require(seen.insert(Ticks(v["source_ticks"].toArray())).second,"common_duplicate_packet");
+        }
+    }
+    Require(recipient["receiver_id"]==QJsonValue("R01") && arbor.receivers.front().id=="R1","a2_cal_recipient_mapping");
+    recipient["receiver_id"]="R1";
+    calibrationDeclaration["recipients"]=QJsonArray{recipient};
+    files->Json("case.json",request,false);
+    QJsonObject summary{{"kind",common?"common_axone_calibration_v1":"a2_calibration_only"},{"complete",false},
+        {"training_calls",0},{"independent_test",false},{"maximum_windows",51}};
+    try{
+        const auto report=Calibrate();
+        Reset(arbor,false);
+        const auto final=Fingerprints(arbor);
+        Require(before["tree_sha256"]==final["tree_sha256"],"a2_cal_tree_changed");
+        const auto saved=RestoreTarget(request["trained_isi_s"].toArray(),
+            common?trials[0].toObject()["source_ticks"].toArray():QJsonArray{});
+        files->Json("final-arbor.json",saved);
+        files->Json("final-fingerprints.json",final);
+        Fresh();
+        arbor=NmsdkTools::ImportAxoneArborArchive(saved,*model);
+        NmsdkTools::VerifyModelIdentity(saved["graph"].toObject()["identity"].toObject(),model.Get());
+        Require(Fingerprints(arbor)==final,"a2_cal_restore_changed");
+        summary["complete"]=true;
+        summary["restored"]=true;
+        summary["calibration_confirmed"]=report["recipients"].toArray().at(0).toObject()["calibration_confirmed"];
+        summary["observations"]=report["completed_global_observations"];
+    }catch(const std::exception& e){
+        summary["error"]=QString::fromUtf8(e.what());files->Finish(summary);throw;
+    }
+    files->Finish(summary);
+}
+
 TEST_F(AxoneP8ScientificTrainCal, ExecutesPublishedTrainingAndJointCalibration){
     files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("P8ScientificTrainCal");dense=std::make_unique<DenseWindow>(*files);
     QJsonObject summary{{"kind","axone_p8_private_training_calibration_run"},{"schema_version",1},{"complete",false},{"scientific_P8_complete",false},{"independent_Test_executed",false}};
@@ -339,6 +527,384 @@ TEST_F(AxoneP8ScientificTrainCal, DiagnosesManagedControllerAttachmentWithoutCal
         summary["diagnostic_collection_complete"]=false;summary["reason"]=error.what();
         files->Finish(summary);throw;
     }
+}
+TEST_F(AxoneP8ScientificTrainCal, ReplaysRecordedReceiverBoundaryWithOneTranslatedPulse){
+    if(!std::getenv("TIMELEARNER_A3_RECEIVER"))GTEST_SKIP()<<"Explicit post hoc receiver diagnostic required";
+    const auto request=JsonInput("case.json");
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    const auto recorded=Read(Input("recorded.json"));
+    Require(request["kind"]==QJsonValue("a3_receiver_replay") &&
+            request["archive_sha256"]==Sha(raw) &&
+            Sha(recorded)=="d2e155542dcc536954a42bf511b05a9dc9d4415c2fc6f4d75cfb6ea5c2bdc3df",
+            "a3_recording_binding");
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    const auto observed=ParseStrictNativeJsonBytes(recorded,1024*1024);
+    const auto rows=observed["rows"].toArray();
+    const auto job=request["operation"].toString();
+    const bool intervene=(job=="translate");
+    Require(rows.size()==4 && observed["window_ticks"]==QJsonValue(2001) &&
+            (job=="control" || (intervene && request["control_verified"]==QJsonValue(true) &&
+              request["control_audit_sha256"].toString().size()==64)),"a3_scope");
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("A3Receiver");
+    files->Json("case.json",request,false);
+    QJsonArray windows;
+    const auto replay=[&](int index,int offset){
+        Fresh();
+        const auto row=rows[index].toObject();
+        const int ordinal=row["ordinal"].toInt(-1);
+        const auto ports=row["ports"].toArray();
+        Require(ports.size()==4 && (!offset || (ordinal==59 && (offset==1 || offset==-1))),
+                "a3_only_window59");
+        std::vector<std::vector<unsigned>> transitions;
+        for(const auto& port:ports){
+            auto edges=Ticks(port.toArray());
+            Require((edges.size()==8 || edges.size()==10) && edges.back()<=2000,"a3_complete_packet");
+            transitions.push_back(std::move(edges));
+        }
+        // Translate both edges of the first pulse on the first path.
+        // Leave every other event, including later pulses on that path, intact.
+        if(offset){
+            auto& first=transitions.front();
+            Require(first[0]==673 && first[1]==697 && first[2]>698,"a3_pulse");
+            first[0]=unsigned(673+offset);first[1]=unsigned(697+offset);
+        }
+        arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+        NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+        Require(arbor.receivers.size()==1 && arbor.receivers.front().paths.size()==4 &&
+                Fingerprints(arbor)==request["initial"].toObject(),"a3_receiver_binding");
+        auto& r=arbor.receivers.front();
+        auto zone=r.receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);
+        Require(bool(zone) && row["threshold"]==QJsonValue(.054520671118012246),"a3_frozen_threshold");
+        const auto marker=model->OperationFailureSequence();
+        zone->Threshold=row["threshold"].toDouble();
+        model->Init();
+        Reset(arbor,true);
+        const auto before=Fingerprints(arbor);
+        const auto name="receiver"+std::to_string(ordinal)+(offset>0?"later":offset<0?"earlier":"control");
+        dense=std::make_unique<DenseWindow>(*files);
+        dense->Open(arbor,name);
+        for(unsigned tick=0;tick<=2000;++tick){
+            // Drive the four ports externally. Only the receiver is evaluated.
+            for(unsigned j=0;j<4;++j){
+                const auto& edges=transitions[j];
+                const auto count=std::upper_bound(edges.begin(),edges.end(),tick)-edges.begin();
+                auto leaf=arbor.tree->GetPortComponent(r.paths[j].port);
+                Require(bool(leaf),"a3_terminal");
+                (*leaf->Output).Assign(1,1,double(count%2));
+            }
+            Require(r.receiver->Calculate(),"a3_receiver_step");
+            NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);
+            dense->Sample(tick,environment->GetTime().GetDoubleTime(),0.);
+            environment->IncreaseModelTimeByStep();
+        }
+        const auto trace=dense->Close();
+        dense.reset();
+        Require(Fingerprints(arbor)==before && zone->Threshold.GetData()==row["threshold"].toDouble(),
+                "a3_changed_receiver");
+        windows.append(QJsonObject{{"ordinal",ordinal},{"translated_by",offset},{"traces",trace},
+                                   {"fingerprints",before}});
+    };
+    if(intervene){replay(2,-1);replay(2,1);}
+    else for(int i=0;i<4;++i)replay(i,0);
+    files->Finish(QJsonObject{{"kind","a3_receiver_boundary"},{"complete",true},{"windows",windows},
+                             {"training",false},{"source_driven",false},{"independent_test",false}});
+}
+TEST_F(AxoneP8ScientificTrainCal, MeasuresHistoricalTeacherOnOneRestoredReference){
+    if(!std::getenv("TIMELEARNER_A4_TEACHER"))GTEST_SKIP()<<"Explicit A4 reference required";
+    auto logger=environment->GetLogger();ASSERT_TRUE(logger);
+    struct RestoreMask {
+        UEPtr<UExceptionLogger> logger;
+        unsigned mask;
+        ~RestoreMask(){logger->SetDebugSysEventsMask(mask);}
+    } restore{logger.Get(),logger->GetDebugSysEventsMask()};
+    logger->SetDebugSysEventsMask(restore.mask & ~unsigned(RDK_SYS_DEBUG_PROPERTIES));
+    const auto request=JsonInput("case.json");
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    const auto declared=Read(Input("teacher25.json"));
+    Require(request["kind"]==QJsonValue("a4_teacher_reference") && request["archive_sha256"]==Sha(raw) &&
+            Sha(declared)=="31bf9034ee6d40a34d3b27dcd7c7cbfc21f05fcaacda09f085b856d5037036a6",
+            "a4_historical_case");
+    binding=ParseStrictNativeJsonBytes(declared,1024*1024);
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    const auto before=Fingerprints(arbor);
+    Require(arbor.receivers.size()==1 && before==request["trained"].toObject(),"a4_receiver");
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("A4Teacher");
+    files->Json("case.json",request,false);
+    dense=std::make_unique<DenseWindow>(*files);
+    AxoneArborLocalSequenceItem item;
+    item.controller=Controller(0,true);
+    item.training=Local(0);
+    item.training.plasticityEnabled=false;
+    item.training.diagnosticReferenceOnly=true;
+    item.training.endTick=2000;
+    item.feedbackDelaySeconds.assign(4,.002);
+    item.auxiliaryPrefix="A4Feedback";
+    Require(item.training.feedbackMode==AxoneLocalFeedbackMode::PhysicalTeacher &&
+            item.training.teacherFirstIsi==.02999996 && item.training.rules.size()==4,
+            "a4_teacher_declaration");
+    // Compare the historical teacher with one lead derived from the training
+    // recording. This is a timing diagnostic, never a new training target.
+    if(request.contains("teacher_tick")){
+        Require(request["teacher_tick"]==QJsonValue(719) &&
+                request["training_audit"]==QJsonValue("7710018971293df91ff6008313460213f5f6f24912ec1ea0cebd4e6eb9b03c6a"),
+                "a4_unexpected_teacher_tick");
+        item.training.teacherFirstIsi=719./20000.;
+    }
+    AxoneArborLocalSequence sequence("A4_teacher",arbor,{item});
+    Packet(arbor,item.training.sourceIsi);Reset(arbor,true);
+    sequence.StartNextReceiver();
+    const auto p=sequence.Next();
+    Require(p && p->presentation.purpose=="CapturingReferences" &&
+            p->presentation.inputIndex==0 && p->presentation.request.endTick==2000,
+            "a4_reference_only");
+    dense->Open(arbor,"reference",true);
+    Reset(arbor,true);sequence.Begin();Calculate(2000);
+    const auto observation=sequence.Finish();
+    const auto traces=dense->Close();
+    Require(observation.captureComplete && observation.packetPreserved && !sequence.Next(),
+            "a4_complete_single_reference");
+    sequence.CompleteReceiver();
+    Require(sequence.Complete() && !sequence.RecoveryRequired(),"a4_cleanup");
+    const auto report=sequence.Report();
+    files->Json("sequence.json",report);
+    const auto session=report["receivers"].toArray().at(0).toObject()["training_at_closed_session"].toObject();
+    // Archive identity inspection requires a quiescent generator after cleanup.
+    Reset(arbor,true);
+    Require(session["state"]==QJsonValue("DiagnosticReferenceOnly") &&
+            session["training_complete"]==QJsonValue(false) && Fingerprints(arbor)==before,
+            "a4_unmodified_model");
+    files->Finish(QJsonObject{{"kind","a4_teacher_reference"},{"complete",true},
+                             {"training",false},{"independent_test",false},{"traces",traces}});
+}
+// Restore the target stimulus after the last foil without presenting it.
+// The result is a derivative archive; no classifier certificate is issued.
+TEST_F(AxoneP8ScientificTrainCal, RestoresTargetOfVerifiedDevelopmentCalibration){
+    if(!std::getenv("TIMELEARNER_A2_EXPORT"))GTEST_SKIP()<<"Explicit development re-export required";
+    const auto request=JsonInput("case.json");
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    Require(request["kind"]==QJsonValue("a2_restore_target") &&
+            request["archive_sha256"]==Sha(raw) && request["confirmed"]==QJsonValue(true) &&
+            request["cal_audit_sha256"].toString().size()==64,"a2_export_unbound_calibration");
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    Require(arbor.receivers.size()==1 && Fingerprints(arbor)==request["calibrated"].toObject(),
+            "a2_export_receiver");
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("A2Export");
+    files->Json("case.json",request,false);
+    const auto saved=RestoreTarget(request["trained_isi_s"].toArray());
+    files->Json("target-arbor.json",saved);
+    Fresh();
+    arbor=NmsdkTools::ImportAxoneArborArchive(saved,*model);
+    NmsdkTools::VerifyModelIdentity(saved["graph"].toObject()["identity"].toObject(),model.Get());
+    Require(Fingerprints(arbor)==request["calibrated"].toObject(),"a2_export_changed_receiver");
+    files->Finish(QJsonObject{{"kind","a2_target_restored"},{"complete",true},
+                             {"training_calls",0},{"windows",0},{"independent_test",false}});
+}
+// This measures stability near an already aligned solution, not acquisition.
+// The only contrast between the two runs is the delay write permission.
+TEST_F(AxoneP8ScientificTrainCal, PerturbsOneAlignedDelayAndMeasuresThreeLocalUpdates){
+    if(!std::getenv("TIMELEARNER_A4_PAIRED"))GTEST_SKIP()<<"Explicit A4 recovery contrast required";
+    auto logger=environment->GetLogger();ASSERT_TRUE(logger);
+    struct RestoreMask {
+        UEPtr<UExceptionLogger> logger;
+        unsigned mask;
+        ~RestoreMask(){logger->SetDebugSysEventsMask(mask);}
+    } restore{logger.Get(),logger->GetDebugSysEventsMask()};
+    logger->SetDebugSysEventsMask(restore.mask & ~unsigned(RDK_SYS_DEBUG_PROPERTIES));
+    const auto request=JsonInput("case.json");
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    const auto declared=Read(Input("teacher25.json"));
+    Require(request["kind"]==QJsonValue("a4_one_tick_contrast") && request["plasticity"].isBool() &&
+            request["archive_sha256"]==Sha(raw) &&
+            request["training_audit"]==QJsonValue("7710018971293df91ff6008313460213f5f6f24912ec1ea0cebd4e6eb9b03c6a") &&
+            Sha(declared)=="31bf9034ee6d40a34d3b27dcd7c7cbfc21f05fcaacda09f085b856d5037036a6",
+            "a4_paired_case");
+    binding=ParseStrictNativeJsonBytes(declared,1024*1024);
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    const auto before=Fingerprints(arbor);
+    Require(arbor.receivers.size()==1 && arbor.receivers.front().paths.size()==4 &&
+            before==request["trained"].toObject(),"a4_wrong_anchor");
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("A4Pair");
+    files->Json("case.json",request,false);
+    dense=std::make_unique<DenseWindow>(*files);
+    const auto marker=model->OperationFailureSequence();
+    auto leaf=arbor.tree->GetPortComponent(arbor.receivers.front().paths.front().port);
+    Require(bool(leaf),"a4_path");
+    auto delay=leaf->GetComponentL<NAxoneDelay>("Delay1",true);
+    Require(bool(delay) && std::floor(delay->DelayTime.GetData()*20000.)==620.,"a4_initial_ticks");
+    delay->DelayTime=std::nextafter(621./20000.,std::numeric_limits<double>::infinity());
+    Require(delay->Build(),"a4_rebuild_delay");
+    model->Init();
+    Reset(arbor,true);
+    NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);
+    Require(std::floor(delay->DelayTime.GetData()*20000.)==621.,"a4_applied_perturbation");
+    const auto displaced=Fingerprints(arbor);
+    files->Json("displaced-arbor.json",NmsdkTools::ExportAxoneArborArchive(arbor));
+    AxoneArborLocalSequenceItem item;
+    item.controller=Controller(0,true);
+    item.training=Local(0);
+    item.training.plasticityEnabled=request["plasticity"].toBool();
+    item.training.learningPresentations=3;
+    item.training.teacherFirstIsi=719./20000.;
+    item.training.endTick=2000;
+    for(auto& rule:item.training.rules)rule.pairing=AxoneLocalPairing::LastArrivalBeforeFeedback;
+    item.feedbackDelaySeconds.assign(4,.002);
+    item.auxiliaryPrefix="A4Pair";
+    AxoneArborLocalSequence sequence("A4_pair",arbor,{item});
+    Packet(arbor,item.training.sourceIsi);Reset(arbor,true);
+    sequence.StartNextReceiver();
+    while(const auto p=sequence.Next()){
+        Require(windows<11 && p->presentation.request.endTick==2000,"a4_pair_budget");
+        dense->Open(arbor,"train"+std::to_string(windows),true);
+        Reset(arbor,true);sequence.Begin();Calculate(2000);
+        SaveTraining(p->receiverId,p->presentation.purpose,p->presentation.inputIndex,sequence.Finish());
+    }
+    sequence.CompleteReceiver();
+    Require(sequence.Complete() && !sequence.RecoveryRequired(),"a4_pair_cleanup");
+    const auto report=sequence.Report();
+    files->Json("sequence.json",report);
+    const auto session=report["receivers"].toArray().at(0).toObject()["training_at_closed_session"].toObject();
+    Require(windows==11 && session["learning_presentations"]==QJsonValue(3) &&
+            session["edit_journal"].toArray().size()==3 &&
+            (session["state"]==QJsonValue("Exact") || session["state"]==QJsonValue("OutsideTolerance")),
+            "a4_pair_incomplete");
+    Reset(arbor,true);
+    const auto final=Fingerprints(arbor);
+    Require(final["recipients"]==before["recipients"] &&
+            final["source_model_sha256"]==before["source_model_sha256"] &&
+            (item.training.plasticityEnabled || displaced==final),"a4_pair_unowned_change");
+    const auto saved=NmsdkTools::ExportAxoneArborArchive(arbor);
+    files->Json("final-arbor.json",saved);
+    Fresh();
+    arbor=NmsdkTools::ImportAxoneArborArchive(saved,*model);
+    NmsdkTools::VerifyModelIdentity(saved["graph"].toObject()["identity"].toObject(),model.Get());
+    Require(Fingerprints(arbor)==final,"a4_pair_restore");
+    files->Finish(QJsonObject{{"kind","a4_local_recovery"},{"complete",true},{"windows",int(windows)},
+                             {"before",before},{"displaced",displaced},{"final",final},
+                             {"state",session["state"]},{"plasticity",item.training.plasticityEnabled},
+                             {"restored",true},{"independent_test",false}});
+}
+TEST_F(AxoneP8ScientificTrainCal, ProbesReceiverFeedbackBeforeDuringAndAfterThresholdCalibration){
+    if(!std::getenv("TIMELEARNER_A5_RECEIVER"))GTEST_SKIP()<<"Explicit A5 receiver probe required";
+    auto logger=environment->GetLogger();ASSERT_TRUE(logger);
+    struct RestoreMask {
+        UEPtr<UExceptionLogger> logger;
+        unsigned mask;
+        ~RestoreMask(){logger->SetDebugSysEventsMask(mask);}
+    } restore{logger.Get(),logger->GetDebugSysEventsMask()};
+    logger->SetDebugSysEventsMask(restore.mask & ~unsigned(RDK_SYS_DEBUG_PROPERTIES));
+    const auto request=JsonInput("case.json");
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    const auto declared=Read(Input("teacher25.json"));
+    Require(request["kind"]==QJsonValue("a5_receiver_probe") && request["archive_sha256"]==Sha(raw) &&
+            Sha(declared)=="31bf9034ee6d40a34d3b27dcd7c7cbfc21f05fcaacda09f085b856d5037036a6",
+            "a5_historical_case");
+    binding=ParseStrictNativeJsonBytes(declared,1024*1024);
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    const auto before=Fingerprints(arbor);
+    Require(arbor.receivers.size()==1 && before==request["trained"].toObject(),"a5_receiver");
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("A5Receiver");
+    files->Json("case.json",request,false);
+    dense=std::make_unique<DenseWindow>(*files);
+    auto zone=arbor.receivers.front().receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);
+    const double threshold=request["calibrated_threshold"].toDouble();
+    Require(bool(zone) && zone->Threshold.GetData()==1. && threshold>0. && threshold<1.,
+            "a5_threshold");
+    QJsonArray rows;
+    for(unsigned i=0;i<3;++i){
+        const auto name="receiver"+std::to_string(i);
+        const auto marker=model->OperationFailureSequence();
+        zone->Threshold=i==1 ? threshold : 1.;
+        model->Init();
+        Reset(arbor,true);
+        const auto expected=Fingerprints(arbor);
+        Require(expected==(i==1 ? request["calibrated"].toObject() : before),"a5_model");
+        AxoneArborLocalSequenceItem item;
+        item.controller=Controller(0,true);
+        item.training=Local(0);
+        item.training.plasticityEnabled=false;
+        item.training.feedbackMode=AxoneLocalFeedbackMode::ReceiverActivity;
+        item.training.teacherFirstIsi=0.;
+        item.training.endTick=2000;
+        item.feedbackDelaySeconds.assign(4,.002);
+        item.auxiliaryPrefix="A5Feedback";
+        AxoneArborLocalSequence sequence("A5_"+name,arbor,{item});
+        Packet(arbor,item.training.sourceIsi);Reset(arbor,true);
+        sequence.StartNextReceiver();
+        const auto p=sequence.Next();
+        Require(p && p->presentation.purpose=="CapturingReferences" &&
+                p->presentation.inputIndex==0 && p->presentation.request.endTick==2000,
+                "a5_first_reference");
+        dense->Open(arbor,name,true);
+        Reset(arbor,true);sequence.Begin();Calculate(2000);
+        const auto observation=sequence.Finish();
+        const auto traces=dense->Close();
+        // A spike may reset the somatic signal before its reference maximum.
+        // Preserve the native verdict even when the feedback pulse is measurable.
+        files->Json(name+"-observation.json",TrainJson(observation));
+        Require(observation.captureComplete && observation.packetPreserved,
+                "a5_physical_capture");
+        // Close only the recorded window. No fitting or delay update is requested.
+        sequence.Stop("single_receiver_probe");
+        Require(!sequence.RecoveryRequired() && !sequence.Complete(),"a5_cleanup");
+        const auto report=sequence.Report();
+        files->Json(name+"-session.json",report);
+        const auto attempt=report["interrupted_session"].toObject()["training_before_stop"].toObject();
+        Require(attempt["complete_physical_windows"]==QJsonValue(1) &&
+                attempt["learning_presentations"]==QJsonValue(0) &&
+                attempt["edit_journal"].toArray().isEmpty() &&
+                (i==1 || observation.evidence.observation.valid),"a5_packet_or_control");
+        Reset(arbor,true);
+        NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);
+        Require(Fingerprints(arbor)==expected,"a5_restoration");
+        rows.append(QJsonObject{{"threshold",zone->Threshold.GetData()},{"traces",traces},
+                                {"reference_valid",observation.evidence.observation.valid},
+                                {"fingerprints",expected}});
+    }
+    files->Finish(QJsonObject{{"kind","a5_receiver_probe"},{"complete",true},
+                             {"training",false},{"independent_test",false},{"probes",rows}});
+}
+TEST_F(AxoneP8ScientificTrainCal, ReadsOneUnlabelledCommonPacketAfterColdImport){
+    if(!std::getenv("TIMELEARNER_COMMON_WINDOW"))GTEST_SKIP()<<"Explicit common packet required";
+    auto logger=environment->GetLogger();ASSERT_TRUE(logger);
+    struct RestoreMask {
+        UEPtr<UExceptionLogger> logger;
+        unsigned mask;
+        ~RestoreMask(){logger->SetDebugSysEventsMask(mask);}
+    } restore{logger.Get(),logger->GetDebugSysEventsMask()};
+    logger->SetDebugSysEventsMask(restore.mask & ~unsigned(RDK_SYS_DEBUG_PROPERTIES));
+    const auto request=JsonInput("case.json");
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    Require(request.size()==5 && request["kind"]==QJsonValue("common_axone_window_v1") &&
+            request["archive_sha256"]==Sha(raw),"common_window_declaration");
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    Require(arbor.receivers.size()==1 && arbor.receivers.front().paths.size()==4 &&
+            Fingerprints(arbor)==request["frozen"].toObject(),"common_graph_mismatch");
+    auto zone=arbor.receivers.front().receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);
+    Require(bool(zone) && request["threshold"].isDouble() && request["threshold"].toDouble()>0. &&
+            zone->Threshold.GetData()==request["threshold"].toDouble(),"common_threshold_mismatch");
+    const auto row=CommonPacket(request["input"].toObject());
+    binding["receiver_targets"]=QJsonArray{row};
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("CommonWindow");
+    dense=std::make_unique<DenseWindow>(*files);
+    files->Json("case.json",request,false);
+    FreshJoint();
+    Reset(arbor,true);
+    const auto after=Fingerprints(arbor);
+    Require(after["tree_sha256"]==request["frozen"].toObject()["tree_sha256"] &&
+            after["recipients"]==request["frozen"].toObject()["recipients"] &&
+            zone->Threshold.GetData()==request["threshold"].toDouble(),"common_physics_changed");
+    files->Finish(QJsonObject{{"kind","common_axone_window_v1"},{"complete",true},
+                             {"training_calls",0},{"calibration_calls",0},{"after",after}});
 }
 TEST_F(AxoneP8ScientificTrainCal, ContinuesCalibrationFromIndependentlyReadTrainingWithoutTrain){
     files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("P8ScientificCalContinuation");dense=std::make_unique<DenseWindow>(*files);

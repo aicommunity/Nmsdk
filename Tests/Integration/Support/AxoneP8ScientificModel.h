@@ -72,6 +72,10 @@ inline AxoneArborBindings ConstructPrivateArbor(UNet& owner,const QJsonObject& b
     spec.receiver.initialIsi=Doubles(targets[0].toObject()["original_row"].toObject()["isi_s"].toArray());
     for(unsigned i=0;i<4;++i)spec.receiver.inputs.push_back({1,1,86e6});
     spec.nodeLtZoneClass=nodeClass;spec.nodeChannelCapacity=axon["node_channel_capacity_f"].toDouble();
+    if(axon.contains("local_recovery_tau_s")){
+        spec.localRecoveryTau=axon["local_recovery_tau_s"].toDouble(-1.);
+        Require(std::isfinite(spec.localRecoveryTau)&&spec.localRecoveryTau>=0.,"p8_science_local_recovery_tau");
+    }
     spec.internodeDelay=axon["initial_internode_delay_s"].toDouble();spec.maximumInternodeDelay=axon["maximum_internode_delay_s"].toDouble();
     spec.sourceAmplitude=sourceParameters["amplitude"].toDouble();spec.sourcePulseWidth=sourceParameters["pulse_width_s"].toDouble();
     spec.sourceRepeatDelay=sourceParameters["repeat_delay_s"].toDouble();spec.maximumPresentations=128;
@@ -117,7 +121,11 @@ inline AxoneArborBindings ConstructPrivateArbor(UNet& owner,const QJsonObject& b
     Require(arbor.tree->Build(),"p8_science_extended_tree_build");
     for(unsigned r=0;r<count;++r)for(unsigned i=0;i<4;++i){auto& receiver=arbor.receivers[r];
         auto leaf=dynamic_pointer_cast<NAxoneChainAndDelay>(arbor.tree->GetPortComponent(receiver.paths[i].port));Require(bool(leaf),"p8_science_private_CAD_leaf");
-        if(r){leaf->LTZoneClassName=nodeClass;Require(leaf->Build(),"p8_science_new_leaf_profile_build");NodeCapacity(leaf,3,spec.nodeChannelCapacity);}
+        if(r){
+            leaf->LTZoneClassName=nodeClass;Require(leaf->Build(),"p8_science_new_leaf_profile_build");
+            ConfigureAxoneSectionRecovery(*leaf,3,spec.localRecoveryTau);
+            NodeCapacity(leaf,3,spec.nodeChannelCapacity);
+        }
         const double ticks=initial[int(i)].toDouble(-1.);Require(ticks>=1&&ticks<=12000&&std::floor(ticks)==ticks,"p8_science_initial_delay_ticks");
         auto delay=leaf->GetComponentL<NAxoneDelay>("Delay1",true);Require(bool(delay),"p8_science_private_delay");delay->DelayTime=ticks/20000.;Require(delay->Build(),"p8_science_initial_delay_build");
         auto synapse=receiver.receiver->GetComponentL<NPulseSynapseCommon>(receiver.paths[i].membranePath+".ExcSynapse1",true);
@@ -127,6 +135,14 @@ inline AxoneArborBindings ConstructPrivateArbor(UNet& owner,const QJsonObject& b
         Require(owner.CreateLink("Axon."+terminal.substr(0,dot),terminal.substr(dot+1),receiver.receiver->GetName()+"."+receiver.paths[i].membranePath+".ExcSynapse1","Input"),"p8_science_private_bank_link");
     }
     owner.Init();owner.Reset();NmsdkTools::RequireNativeOperationsUnchanged(owner,marker);
+    auto stem=arbor.tree->GetComponentL<NAxoneChain>("Stem",true);
+    Require(bool(stem),"p8_science_shared_stem");
+    CheckAxoneSectionRecovery(*stem,1,spec.localRecoveryTau);
+    for(const auto& item:arbor.receivers)for(const auto& path:item.paths){
+        auto leaf=arbor.tree->GetPortComponent(path.port);
+        Require(bool(leaf),"p8_science_private_leaf");
+        CheckAxoneSectionRecovery(*leaf,3,spec.localRecoveryTau);
+    }
     Require(NmsdkTools::InspectAxoneArborBindings(arbor)["receivers"].toArray().size()==int(count),"p8_science_actual_full_roster");
     NmsdkTools::ModelBoundarySources basePorts;
     for(const auto& path:arbor.receivers[0].paths)basePorts[&arbor.tree->GetPortComponent(path.port)->Output]=QString::fromStdString(path.id);

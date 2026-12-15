@@ -127,6 +127,54 @@ TEST(AxoneLocalTimingRule, MultipleArrivalsContributeWithoutSelectingAnOrdinal)
     EXPECT_NEAR(rule.Observe(.005,false,true).delayIncrement,Kernel(.005,p)+Kernel(.003,p),1e-18);
 }
 
+TEST(AxoneLocalTimingRule, LastArrivalPairsOnceAndNeverPairsWithFuturePulses)
+{
+    AxoneLocalTimingParameters p;
+    p.pairing=AxoneLocalPairing::LastArrivalBeforeFeedback;
+    AxoneLocalTimingRule rule(p);
+    EXPECT_EQ(rule.Observe(.001,false,true).delayIncrement,0.);
+    EXPECT_EQ(rule.Observe(.002,true,false).delayIncrement,0.);
+    EXPECT_EQ(rule.Observe(.003,true,false).delayIncrement,0.);
+    EXPECT_NEAR(rule.Observe(.007,false,true).delayIncrement,Kernel(.004,p),1e-18);
+    EXPECT_EQ(rule.Observe(.008,false,true).delayIncrement,0.);
+    EXPECT_EQ(rule.Observe(.009,true,false).delayIncrement,0.);
+    rule.ResetDynamics(.010);
+    EXPECT_EQ(rule.Observe(.011,false,true).delayIncrement,0.);
+}
+
+TEST(AxoneLocalTimingRule, LastArrivalCoincidenceSupersedesEarlierEdge)
+{
+    AxoneLocalTimingParameters p;
+    p.pairing=AxoneLocalPairing::LastArrivalBeforeFeedback;
+    AxoneLocalTimingRule rule(p);
+    rule.Observe(.001,true,false);
+    const auto both=rule.Observe(.002,true,true);
+    EXPECT_NEAR(both.delayIncrement,Kernel(0.,p),1e-18);
+    EXPECT_EQ(both.afterEvents.arrival,0.);
+    EXPECT_EQ(rule.Observe(.003,false,true).delayIncrement,0.);
+    p.learningRate=0.;
+    AxoneLocalTimingRule frozen(p);
+    EXPECT_EQ(frozen.Observe(.001,true,true).delayIncrement,0.);
+    p.pairing=static_cast<AxoneLocalPairing>(99);
+    EXPECT_THROW((void)AxoneLocalTimingRule(p),std::invalid_argument);
+}
+
+TEST(AxoneLocalTimingRule, LastArrivalCorrectsOneTickWithAResidual)
+{
+    const AxoneLocalTimingParameters p{.02,.005,.001,.002,AxoneLocalPairing::LastArrivalBeforeFeedback};
+    for(int offset : {-1,0,1}){
+        AxoneLocalTimingRule rule(p);
+        rule.Observe(.01,true,false);
+        rule.Observe(double(700+offset)/20000,true,false);
+        const double change=rule.Observe(760./20000,false,true).delayIncrement*20000;
+        EXPECT_EQ(rule.Observe(double(776+offset)/20000,true,false).delayIncrement,0.);
+        if(!offset)EXPECT_NEAR(change,0.,1e-12);
+        else EXPECT_LT(change*offset,0.);
+        EXPECT_EQ(std::floor(100+offset+change+.5),100+offset);
+        EXPECT_EQ(std::floor(100+offset+3*change+.5),100);
+    }
+}
+
 TEST(AxoneLocalTimingRule, RejectsInvalidParametersAndDynamicsResetTime)
 {
     const double nan=std::numeric_limits<double>::quiet_NaN();
