@@ -1087,11 +1087,26 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     for(const int i:{0,1})config.model.inputs[i].attachment=105;
     config.model.allocatedCableLengths={105};
     const std::vector<InputParameters> expected={{105,1,86e6},{105,1,86e6},{63,2,62068322.},{1,1,86e6}};
-    constexpr double scale=1.0062069788596226, threshold=.13299789731909967;
+    // D43 uses a single bounded correction relative to D32. The native
+    // edit below is applied directly to a fresh 25 pF model, however.
+    const auto selection=qEnvironmentVariable("NMSDK_BRANCH_REGION_PAIR");
+    ASSERT_TRUE(selection.isEmpty() || selection=="D43");
+    const bool paired=selection=="D43";
+    constexpr double originalDistal=1.0062069788596226;
+    const double scale=paired ? 1.020892332568987 : originalDistal;
+    const double middle=paired ? .9889206889693831 : 1.;
+    const double threshold=paired ? .13357919030213278 : .13299789731909967;
+    const double limit=paired ? .021 : .02;
+    ASSERT_LE(std::abs(middle-1.),.02);
+    ASSERT_LE(std::abs(scale/originalDistal-1.),.02);
     const auto region=SelectCapacitanceRegion(ProbeRouting::BranchSoloBurst,expected,1);
     ASSERT_EQ(region.first,64);ASSERT_EQ(region.last,105);
     std::map<std::string,double> scales;
-    for(int k=64;k<=105;++k)scales.emplace("Dendrite1_"+std::to_string(k),scale);
+    for(int k=region.first;k<=region.last;++k)scales.emplace("Dendrite1_"+std::to_string(k),scale);
+    if(paired){
+        for(int k=2;k<region.first;++k)scales.emplace("Dendrite1_"+std::to_string(k),middle);
+        ASSERT_EQ(scales.size(),104u);
+    }
 
     Fixture f;
     const auto& core=NmsdkTests::InitEngineForPulseLibTests();
@@ -1127,7 +1142,7 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     const auto baseline=owner->CaptureBoundNativeCapacitanceBaseline();
     ASSERT_EQ(baseline["schema_version"],QJsonValue(2));
     ASSERT_EQ(f.CurrentIdentity(),before);
-    save("ready.json",{{"revision",before["sha256"]},{"scale",scale},{"threshold",threshold},
+    save("ready.json",{{"revision",before["sha256"]},{"scale",scale},{"threshold",threshold},{"middle",middle},{"limit",limit},
                        {"controller_observations",0},{"baseline",baseline["sha256"]}});
     if(qEnvironmentVariable("NMSDK_BRANCH_REGION_PRESENT")!="1")return;
 
@@ -1173,7 +1188,7 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     ASSERT_TRUE(consumed->observation && consumed->observation->complete);
     ASSERT_EQ(samples.size(),2001);
     ASSERT_EQ(f.CurrentIdentity(),before);
-    const auto edit=owner->ApplyNativeCapacitanceScale(baseline,scales,.02);
+    const auto edit=owner->ApplyNativeCapacitanceScale(baseline,scales,limit);
     ASSERT_EQ(edit.status,NativeEditStatus::Applied)<<edit.reason;
     const auto after=save("changed.json",f.CurrentIdentity());
     ASSERT_NE(after["sha256"],before["sha256"]);
