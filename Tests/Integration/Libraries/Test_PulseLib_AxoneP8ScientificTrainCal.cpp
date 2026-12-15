@@ -331,6 +331,69 @@ TEST_F(AxoneP8ScientificTrainCal, BoundedManagedRecoveryFromPassiveArbor){
     files->Finish(summary);
 }
 
+// Calibrate a frozen A2 development model in a new process. No controller
+// is attached, and the historical panel contains no independent Test inputs.
+TEST_F(AxoneP8ScientificTrainCal, CalibratesRestoredManagedDevelopmentModel){
+    if(!std::getenv("TIMELEARNER_A2_CAL"))GTEST_SKIP()<<"Explicit development calibration required";
+    auto logger=environment->GetLogger();ASSERT_TRUE(logger);
+    struct RestoreMask {
+        UEPtr<UExceptionLogger> logger;
+        unsigned mask;
+        ~RestoreMask(){logger->SetDebugSysEventsMask(mask);}
+    } restore{logger.Get(),logger->GetDebugSysEventsMask()};
+    logger->SetDebugSysEventsMask(restore.mask & ~unsigned(RDK_SYS_DEBUG_PROPERTIES));
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("A2Cal");
+    dense=std::make_unique<DenseWindow>(*files);
+    const auto request=JsonInput("case.json");
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    const auto panel=Read(Input("historical-cal.json"));
+    Require(request["kind"]==QJsonValue("a2_development_calibration") &&
+            request["archive_sha256"]==Sha(raw) && request["panel_sha256"]==Sha(panel) &&
+            request["training_verified"]==QJsonValue(true) &&
+            request["independent_test"]==QJsonValue(false),"a2_cal_binding");
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    const auto before=Fingerprints(arbor);
+    Require(arbor.receivers.size()==1 && before==request["trained"].toObject(),"a2_cal_wrong_model");
+    calibrationDeclaration=ParseStrictNativeJsonBytes(panel,1024*1024);
+    const auto targets=calibrationDeclaration["recipients"].toArray();
+    const auto trials=calibrationDeclaration["trials"].toArray();
+    Require(calibrationDeclaration["kind"]==QJsonValue("axone_p8_joint_calibration_source") &&
+            calibrationDeclaration["frequency_hz"]==QJsonValue(20000) &&
+            calibrationDeclaration["end_tick"]==QJsonValue(30000) &&
+            targets.size()==1 && trials.size()==17 &&
+            trials[0].toObject()["isi_s"]==request["trained_isi_s"] &&
+            trials[0].toObject()["sample_id"]==targets[0].toObject()["target_sample_id"],"a2_cal_wrong_panel");
+    auto recipient=targets[0].toObject();
+    Require(recipient["receiver_id"]==QJsonValue("R01") && arbor.receivers.front().id=="R1","a2_cal_recipient_mapping");
+    recipient["receiver_id"]="R1";
+    calibrationDeclaration["recipients"]=QJsonArray{recipient};
+    files->Json("case.json",request,false);
+    QJsonObject summary{{"kind","a2_calibration_only"},{"complete",false},
+        {"training_calls",0},{"independent_test",false},{"maximum_windows",51}};
+    try{
+        const auto report=Calibrate();
+        Reset(arbor,false);
+        const auto final=Fingerprints(arbor);
+        Require(before["tree_sha256"]==final["tree_sha256"],"a2_cal_tree_changed");
+        const auto saved=NmsdkTools::ExportAxoneArborArchive(arbor);
+        files->Json("final-arbor.json",saved);
+        files->Json("final-fingerprints.json",final);
+        Fresh();
+        arbor=NmsdkTools::ImportAxoneArborArchive(saved,*model);
+        NmsdkTools::VerifyModelIdentity(saved["graph"].toObject()["identity"].toObject(),model.Get());
+        Require(Fingerprints(arbor)==final,"a2_cal_restore_changed");
+        summary["complete"]=true;
+        summary["restored"]=true;
+        summary["calibration_confirmed"]=report["recipients"].toArray().at(0).toObject()["calibration_confirmed"];
+        summary["observations"]=report["completed_global_observations"];
+    }catch(const std::exception& e){
+        summary["error"]=QString::fromUtf8(e.what());files->Finish(summary);throw;
+    }
+    files->Finish(summary);
+}
+
 TEST_F(AxoneP8ScientificTrainCal, ExecutesPublishedTrainingAndJointCalibration){
     files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("P8ScientificTrainCal");dense=std::make_unique<DenseWindow>(*files);
     QJsonObject summary{{"kind","axone_p8_private_training_calibration_run"},{"schema_version",1},{"complete",false},{"scientific_P8_complete",false},{"independent_Test_executed",false}};
