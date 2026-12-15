@@ -301,9 +301,16 @@ TEST_F(AxoneP8ScientificTrainCal, BoundedManagedRecoveryFromPassiveArbor){
     }
     const auto target=request["target"].toObject();
     const auto row=target["original_row"].toObject();
-    Require(!target["target_sample_id"].toString().isEmpty() &&
-            row["isi_s"].toArray()==QJsonArray{.00104167,.0416667,.00416667,.00416667} &&
-            row["expected_source_ticks"].toArray()==QJsonArray{21,855,938,1021},"a2_target_mismatch");
+    // Both rows are historical development targets. Never mix a row with
+    // another span's expected source ticks or a held-out target.
+    const auto isi=row["isi_s"].toArray();
+    const auto ticks=row["expected_source_ticks"].toArray();
+    const bool span50=isi==QJsonArray{.00104167,.0416667,.00416667,.00416667} &&
+                      ticks==QJsonArray{21,855,938,1021};
+    const bool span25=isi==QJsonArray{.000520833,.0208333,.00208333,.00208333} &&
+                      ticks==QJsonArray{11,428,469,511};
+    Require(target["target_sample_id"]==QJsonValue("matrix_7") && (span50 || span25),
+            "a2_target_mismatch");
     condition["schedule"]="complete_sessions";
     binding["method"]="managed";binding["receiver_targets"]=QJsonArray{target};
     files->Json("case.json",request,false);
