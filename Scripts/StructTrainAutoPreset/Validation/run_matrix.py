@@ -81,7 +81,7 @@ def run(label,key,mode,rep,stock=False,seconds=None,patch=None,test=None,source=
     if test: env['AP_TEST']=test
     t=time.perf_counter()
     with (p/'console.log').open('wb') as log:
-        proc=subprocess.run(args,cwd=p,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=2400)
+        proc=subprocess.run(args,cwd=p,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=7200)
     info.update(wall=time.perf_counter()-t,exit=proc.returncode)
     if proc.returncode: raise RuntimeError((str(p),proc.returncode))
     if stock: info.update(graph(p))
