@@ -7,6 +7,7 @@
 #include "TimeLearner/AxoneArborThresholdCalibration.h"
 #include "TimeLearner/AxoneArborObservationStore.h"
 #include "TimeLearner/AxoneTreeDependencies.h"
+#include "../../../Rdk/Core/Engine/UExceptionLogger.h"
 #include <cstdint>
 #include <cstring>
 
@@ -86,13 +87,16 @@ protected:
             const auto result=readout.Finish();auto record=JointJson(result);record["traces"]=dense->Close();files->Json(name+".json",record);
             Require(result.captureComplete&&result.samples==30001,"p8_science_joint_complete");}
     }
-    void Train(){
+    void Train(bool limitSingleManaged=false){
         const bool local=binding["method"]!=QJsonValue("managed");const auto schedule=condition["schedule"].toString();
+        if(limitSingleManaged)Require(!local && schedule=="complete_sessions" && arbor.receivers.size()==1,"a2_single_managed_scope");
         if(schedule=="complete_sessions"){
             if(!local){std::vector<AxoneArborManagedSequenceItem> items;for(unsigned i=0;i<arbor.receivers.size();++i)items.push_back({Controller(i,false),Managed(i)});
                 AxoneArborManagedSequence sequence("P8_scientific_managed",arbor,items);
                 for(unsigned i=0;i<items.size();++i){Packet(arbor,items[i].training.sourceIsi);Reset(arbor,true);sequence.StartNextReceiver();
-                    while(const auto p=sequence.Next()){dense->Open(arbor,"train"+std::to_string(windows));Reset(arbor,true);sequence.Begin();Calculate(p->presentation.request.endTick);
+                    while(const auto p=sequence.Next()){
+                        if(limitSingleManaged)Require(windows<128,"a2_window_limit");
+                        dense->Open(arbor,"train"+std::to_string(windows));Reset(arbor,true);sequence.Begin();Calculate(p->presentation.request.endTick);
                         SaveTraining(p->receiverId,p->presentation.purpose,p->presentation.inputIndex,sequence.Finish());}
                     sequence.CompleteReceiver();Require(!sequence.RecoveryRequired(),"p8_science_managed_detachment");}
                 trainingReport=sequence.Report();Require(sequence.Complete(),"p8_science_managed_sequence_terminal");
@@ -104,7 +108,7 @@ protected:
                         SaveTraining(p->receiverId,p->presentation.purpose,p->presentation.inputIndex,sequence.Finish());}
                     sequence.CompleteReceiver();Require(!sequence.RecoveryRequired(),"p8_science_local_detachment");}
                 trainingReport=sequence.Report();Require(sequence.Complete(),"p8_science_local_sequence_terminal");}
-            FreshJoint();
+            if(!limitSingleManaged || windows<128)FreshJoint();
         }else{
             Require(schedule=="safe_step_round_robin","p8_science_known_schedule");std::vector<AxoneArborInterleavedItem> items;
             for(unsigned i=0;i<arbor.receivers.size();++i){AxoneArborInterleavedItem item;item.controller=Controller(i,local);
@@ -263,6 +267,70 @@ TEST_F(AxoneP8ScientificTrainCal, BuildsSymmetricM4ArborWithoutCalculations){
             {"dependencies",dependencies},{"physical_calculations",0},{"common_stem_nodes",1},{"private_nodes_per_path",3},{"paths_per_receiver",4}});}
     files->Finish(QJsonObject{{"kind","axone_p8_symmetric_M4_construction"},{"schema_version",1},{"complete",true},{"reports",reports},{"physical_calculations",0},{"scientific_P8_complete",false}});
 }
+// Separate the managed search from calibration. Inputs consist solely of an
+// untrained passive graph, its initial identity and one previously used target.
+TEST_F(AxoneP8ScientificTrainCal, BoundedManagedRecoveryFromPassiveArbor){
+    if(!std::getenv("TIMELEARNER_A2_SEARCH"))GTEST_SKIP()<<"Explicit A2 case required";
+    auto logger=environment->GetLogger();ASSERT_TRUE(logger);
+    struct RestoreMask {
+        UEPtr<UExceptionLogger> logger;
+        unsigned mask;
+        ~RestoreMask(){logger->SetDebugSysEventsMask(mask);}
+    } restore{logger.Get(),logger->GetDebugSysEventsMask()};
+    logger->SetDebugSysEventsMask(restore.mask & ~unsigned(RDK_SYS_DEBUG_PROPERTIES));
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("A2Managed");
+    dense=std::make_unique<DenseWindow>(*files);
+    const auto request=JsonInput("case.json");
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    Require(request["kind"]==QJsonValue("a2_single_managed_recovery") &&
+            request["archive_sha256"]==Sha(raw),"a2_archive_binding");
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    Require(archive["training_attested"]==QJsonValue(false) &&
+            archive["classifier_attested"]==QJsonValue(false),"a2_passive_input_required");
+    arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    Require(arbor.receivers.size()==1 && arbor.receivers.front().paths.size()==4 &&
+            Fingerprints(arbor)==request["initial"].toObject(),"a2_initial_graph");
+    auto stem=arbor.tree->GetComponentL<NAxoneChain>("Stem",true);
+    Require(bool(stem),"a2_stem");
+    CheckAxoneSectionRecovery(*stem,1,.00025);
+    for(const auto& path:arbor.receivers.front().paths){
+        auto leaf=arbor.tree->GetPortComponent(path.port);
+        Require(bool(leaf),"a2_leaf");
+        CheckAxoneSectionRecovery(*leaf,3,.00025);
+    }
+    const auto target=request["target"].toObject();
+    const auto row=target["original_row"].toObject();
+    Require(!target["target_sample_id"].toString().isEmpty() &&
+            row["isi_s"].toArray()==QJsonArray{.00104167,.0416667,.00416667,.00416667} &&
+            row["expected_source_ticks"].toArray()==QJsonArray{21,855,938,1021},"a2_target_mismatch");
+    condition["schedule"]="complete_sessions";
+    binding["method"]="managed";binding["receiver_targets"]=QJsonArray{target};
+    files->Json("case.json",request,false);
+    QJsonObject summary{{"kind","a2_managed_search"},{"complete",false},
+        {"threshold_fitted",false},{"independent_test",false},{"maximum_windows",128}};
+    try{
+        Train(true);
+        Reset(arbor,true);
+        const auto final=Fingerprints(arbor);
+        const auto saved=NmsdkTools::ExportAxoneArborArchive(arbor);
+        files->Json("final-arbor.json",saved);
+        files->Json("final-fingerprints.json",final);
+        Fresh();
+        arbor=NmsdkTools::ImportAxoneArborArchive(saved,*model);
+        NmsdkTools::VerifyModelIdentity(saved["graph"].toObject()["identity"].toObject(),model.Get());
+        Require(Fingerprints(arbor)==final,"a2_final_import_changed");
+        summary["complete"]=true;
+        summary["training_windows"]=int(windows);
+        summary["fresh_target_windows"]=int(windows<128);
+        summary["restored"]=true;
+    }catch(const std::exception& e){
+        summary["error"]=QString::fromUtf8(e.what());summary["windows_recorded"]=int(windows);
+        files->Finish(summary);throw;
+    }
+    files->Finish(summary);
+}
+
 TEST_F(AxoneP8ScientificTrainCal, ExecutesPublishedTrainingAndJointCalibration){
     files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("P8ScientificTrainCal");dense=std::make_unique<DenseWindow>(*files);
     QJsonObject summary{{"kind","axone_p8_private_training_calibration_run"},{"schema_version",1},{"complete",false},{"scientific_P8_complete",false},{"independent_Test_executed",false}};
