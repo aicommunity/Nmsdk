@@ -1,0 +1,152 @@
+"""Direct design for the 25 pF shared branch from one target.
+
+The recipe holds the untrained hardware specification and kernel only.
+Previous target intervals, observation windows and run name are removed.
+No calibration or evaluation packets are arguments of the fitting step.
+"""
+from copy import deepcopy
+from math import isfinite
+from pathlib import Path
+
+from . import common_dendritic_window as window
+from . import common_temporal_comparison as common
+from . import dendr_cold_design as design
+from .model_identity import canonical_model_sha256 as digest
+from .native_evidence import load, require
+from .native_pipeline_worker import audit_execution, validate_job
+
+
+# Complete target-free D2 declaration, including the original untrained archive.
+RECIPE = 'e796144c2c9099def3066741f9086701857aeb78b95ef09d2a145e265cb126b7'
+
+
+def recipe(original):
+    """Return a detached specification, refusing edits outside the three removed fields."""
+    data = deepcopy(original)
+    signature = data.pop('sha256')
+    require(digest(data) == signature, 'fit_template_digest')
+    cfg = data['configuration']
+    del cfg['run_id'], cfg['windows'], cfg['model']['initial_isi']
+    require(digest(data) == RECIPE, 'fit_unverified_recipe')
+    return data
+
+
+def initial_job(spec, target, run):
+    """The target supplies both the source and all four reference windows."""
+    require(digest(spec) == RECIPE, 'fit_unverified_recipe')
+    require(type(run) is str and run.strip(), 'fit_run')
+    p = window.decode(target)
+    job = deepcopy(spec)
+    c = job['configuration']
+    c['run_id'] = run
+    c['model']['initial_isi'] = list(p.isi)
+    c['windows'] = [dict(begin=max(0., t/common.HZ-.001), end=t/common.HZ+.06)
+                    for t in p.ticks]
+    job['sha256'] = digest(job)
+    validate_job('preflight', job)
+    return job
+
+
+def _snapshot_job(job, proposal):
+    """Materialize one design as physical DATA, never as native search convergence.
+
+    The native group reservation cannot fit in one byte. As in D15, the
+    resulting cold stop must be audited for zero probes and sampled frames.
+    """
+    require(proposal['status'] == 'check' and proposal['proposals'] == 1
+            and not proposal['test_used'] and not proposal['calibrated']
+            and not proposal['training_certificate'] and proposal['new_trials'] == 0,
+            'fit_no_proposal')
+    fixed = deepcopy(job)
+    del fixed['sha256']
+    c = fixed['configuration']
+    c['run_id'] += '/fixed'
+    c['composite_measurement']['maximum_total_primary_bytes'] = 1
+    inputs = []
+    for p in proposal['parameters']:
+        require(type(p['length']) is int and type(p['synapses']) is int and
+                p['resistance'] == int(p['resistance']), 'fit_discrete_parameters')
+        inputs.append(dict(attachment=p['length'], resistance=int(p['resistance']),
+                           synapses=p['synapses']))
+    model = c['model']
+    r = proposal['resistance']
+    bound = c['search']['bounds'][2]
+    require(len(inputs) == 4 and inputs[0] == inputs[1]
+            and inputs[0]['attachment'] == proposal['placement']['new_length']
+            and inputs[0]['attachment'] > inputs[2]['attachment'] > 1
+            and inputs[2]['attachment'] == proposal['middle']
+            and inputs[2]['resistance'] == r and inputs[2]['synapses'] == proposal['count']
+            and inputs[3] == model['inputs'][3]
+            and model['configured_minimum_resistance'] <= r <= bound['maximum_resistance'],
+            'fit_invalid_geometry')
+    bound.update(minimum_resistance=r, maximum_resistance=r)
+    model.update(inputs=inputs, allocated_cable_lengths=[inputs[0]['attachment']])
+    fixed['sha256'] = digest(fixed)
+    validate_job('train', fixed)
+    return fixed
+
+
+def fit(spec, target, run, preflight):
+    """Return the deterministic prediction and at most one fixed geometry.
+
+    Invalid inputs and unresolvable peaks fail closed. No alternate geometry,
+    tolerance, threshold or nearest example is tried.
+    """
+    job = initial_job(spec, target, run)
+    audit_execution('preflight', Path(preflight), job)
+    initial = load(Path(preflight)/'initial-state.json')
+    proposal, y = design.propose(initial, window.drive(target), min_resistance=8600000,
+                                 max_length=512, max_contacts=128, tolerance=1.e-5)
+    if proposal['status'] != 'check':
+        return proposal, y, None
+    require(len(y) == common.END+1 and all(isfinite(a) and 0 <= a < 1. for a in y),
+            'fit_reference_threshold')
+    require(abs(proposal['third']['offset']) <= 2 and
+            abs(proposal['third']['amplitude_error']) <= 1.e-5 and proposal['gap'] > 4.e-10,
+            'fit_proposal_bounds')
+    return proposal, y, _snapshot_job(job, proposal)
+
+
+def audit_snapshot(job, preflight, directory, conversion):
+    """Check a native assembly stop. A single control tick is not a training trial."""
+    from .physical_model_data_evidence import audit_physical_model_data
+    directory = Path(directory)
+    validate_job('train', job)
+    start = audit_execution('preflight', Path(preflight), job)
+    result = audit_execution('train', directory, job)
+    execution = load(directory/'execution.json')
+    stopped = load(directory/'train_stopped_state.json')
+    data = load(directory/'train_physical_model_data.json')
+    audit_physical_model_data(data)
+    # audit_execution checks recorded evidence, not the live process. Bind the
+    # diagnostic stop separately to the native round-trip and closure records.
+    conversion = Path(conversion)
+    converted = load(conversion/'model.json')
+    export = load(conversion/'execution.json')
+    audit_physical_model_data(converted, frozen=True)
+    require(export['sha256'] == digest({k:v for k,v in export.items() if k != 'sha256'})
+            and export['execution'] == 'completed' and export['physical_roundtrip_verified'] is True
+            and export['model_ticks'] == 0 and not export['training_certificate_transferred']
+            and not export['calibration_confirmed'] and not export['controller_checkpoint_created']
+            and export['model_sha256'] == converted['sha256']
+            and export['source_model_data_sha256'] == data['sha256']
+            and converted['source_model_data'] == data
+            and converted['model_revision'] == data['model_revision'], 'fit_snapshot_roundtrip')
+    folders = [Path(preflight), directory, conversion]
+    require(all(load(p.parent/'closed.json')['rc'] == 0 for p in folders)
+            and len({load(p.parent/'start.json')['exe'] for p in folders}) == 1,
+            'fit_snapshot_run')
+    require(job['configuration']['composite_measurement']['maximum_total_primary_bytes'] == 1
+            and result['completed_boundary'] is False and execution['execution'] == 'completed'
+            and result['training_audit']['package_digest_verified'] is True
+            and result['training_audit']['terminal_events'] == 0
+            and result['training_outcome'] == stopped['training_outcome'] == 'budget_exhausted'
+            and stopped['reason'] == 'native_composite_primary_byte_budget_exhausted'
+            and stopped['state_kind'] == data['source_boundary']['state_kind'] == 'diagnostic'
+            and execution['model_ticks'] == 1
+            and execution['native_execution_counts'] == {'native_trials': 0, 'sampled_frames': 0}
+            and data['configuration'] == job['configuration']
+            and data['parameters'] == stopped['trained_inputs']
+            and data['model_revision'] == stopped['model_revision'] == start['model_revision']
+            and data['certificate'] is None, 'fit_unverified_snapshot')
+    return data
