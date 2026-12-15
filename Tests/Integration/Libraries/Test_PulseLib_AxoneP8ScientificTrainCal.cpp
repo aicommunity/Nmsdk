@@ -1103,7 +1103,9 @@ TEST_F(AxoneP8ScientificTrainCal, ReadsInitialOrCorrectedSomaticTiming){
     if(!flag)GTEST_SKIP()<<"Explicit A22 development window required";
     const std::string mode(flag);
     const bool mean100=mode=="corrected_mean_100";
-    const bool corrected=mean100 || mode=="corrected";
+    // Reuse the passive common-window input on the development packet.
+    const bool meanDevelopment=mode=="corrected_mean_development";
+    const bool corrected=mean100 || meanDevelopment || mode=="corrected";
     Require(corrected || mode=="initial","a22_stage");
     auto logger=environment->GetLogger();ASSERT_TRUE(logger);
     struct RestoreMask {
@@ -1115,7 +1117,11 @@ TEST_F(AxoneP8ScientificTrainCal, ReadsInitialOrCorrectedSomaticTiming){
 
     const auto raw=Read(Input("arbor.json"),32*1024*1024);
     const auto spec=Read(Input("case.json"));
-    if(mean100){
+    if(meanDevelopment){
+        Require(Sha(raw)=="5e369478296d7c49bd94664481975f895034f26cf46e98cbec6e393214e818de" &&
+                Sha(spec)=="877bcc27aef186af44cdb6b9acc98b03242a616b10bbf202d91fb6e76c45cc91",
+                "a29_initial_graph_and_packet");
+    }else if(mean100){
         Require(Sha(raw)=="ad80dc689d2a5e597ed4d16195b9425dea77c7f9c6ffe099ae98d7118361d5cb" &&
                 Sha(spec)=="b65bc81ff6b2ed40724475bcab8d2f95a87f2f3bf79caee865ca8cd5f7f63aca",
                 "a27_initial_graph_and_packet");
@@ -1130,7 +1136,8 @@ TEST_F(AxoneP8ScientificTrainCal, ReadsInitialOrCorrectedSomaticTiming){
     NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
     const auto initial=Fingerprints(arbor);
     Require(arbor.receivers.size()==1 && arbor.receivers.front().paths.size()==4 &&
-            initial==request["initial"].toObject(),"a22_initial_physics");
+            initial==request[meanDevelopment?"frozen":"initial"].toObject(),"a22_initial_physics");
+    const auto target=meanDevelopment?CommonPacket(request["input"].toObject()):request["target"].toObject();
     files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("A22Soma");
     QJsonObject plan;
     if(corrected){
@@ -1138,10 +1145,12 @@ TEST_F(AxoneP8ScientificTrainCal, ReadsInitialOrCorrectedSomaticTiming){
         const auto pin=std::getenv("TIMELEARNER_A22_PROPOSAL_SHA256");
         Require(pin && Sha(bytes)==QString::fromLatin1(pin),"a22_bound_proposal");
         plan=ParseStrictNativeJsonBytes(bytes,1024*1024);
-        if(mean100){
+        if(mean100 || meanDevelopment){
+            const auto trace=meanDevelopment?
+                "929d5fa61b6718f61b45dd58930bfddb409fcf481983a64a27b526d0f9d605d9":
+                "117de9753c87a5f31fc033af3eae58ebdd9bfe9af4a2211f87e3283580dd7018";
             Require(plan["checked_through"]==QJsonValue(30000) &&
-                    plan["signal"].toString()=="117de9753c87a5f31fc033af3eae58ebdd9bfe9af4a2211f87e3283580dd7018",
-                    "a27_complete_passive_trace");
+                    plan["signal"].toString()==QString::fromLatin1(trace),"a27_complete_passive_trace");
         }
         const auto peaks=plan["peaks"].toArray(),delays=plan["delays"].toArray();
         const int cutoff=plan["observed_through"].toInt(-1);
@@ -1177,7 +1186,7 @@ TEST_F(AxoneP8ScientificTrainCal, ReadsInitialOrCorrectedSomaticTiming){
     for(const auto key:{"source_model_sha256","recipients","bindings_sha256"})
         Require(frozen[key]==initial[key],"a22_receiver_changed");
     dense=std::make_unique<DenseWindow>(*files);
-    binding["receiver_targets"]=QJsonArray{request["target"]};
+    binding["receiver_targets"]=QJsonArray{target};
     FreshJoint();
     Reset(arbor,true);
     Require(Fingerprints(arbor)==frozen,"a22_changed_during_readout");
