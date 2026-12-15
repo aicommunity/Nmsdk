@@ -1102,7 +1102,8 @@ TEST_F(AxoneP8ScientificTrainCal, ReadsInitialOrCorrectedSomaticTiming){
     const auto flag=std::getenv("TIMELEARNER_A22_SOMA");
     if(!flag)GTEST_SKIP()<<"Explicit A22 development window required";
     const std::string mode(flag);
-    const bool corrected=mode=="corrected";
+    const bool mean100=mode=="corrected_mean_100";
+    const bool corrected=mean100 || mode=="corrected";
     Require(corrected || mode=="initial","a22_stage");
     auto logger=environment->GetLogger();ASSERT_TRUE(logger);
     struct RestoreMask {
@@ -1114,9 +1115,15 @@ TEST_F(AxoneP8ScientificTrainCal, ReadsInitialOrCorrectedSomaticTiming){
 
     const auto raw=Read(Input("arbor.json"),32*1024*1024);
     const auto spec=Read(Input("case.json"));
-    Require(Sha(raw)=="5e369478296d7c49bd94664481975f895034f26cf46e98cbec6e393214e818de" &&
-            Sha(spec)=="4f743584d3444f2dc0ad5f739f10a1cd615a9a17e5986aaf4f35628547181d62",
-            "a22_initial_graph_and_packet");
+    if(mean100){
+        Require(Sha(raw)=="ad80dc689d2a5e597ed4d16195b9425dea77c7f9c6ffe099ae98d7118361d5cb" &&
+                Sha(spec)=="b65bc81ff6b2ed40724475bcab8d2f95a87f2f3bf79caee865ca8cd5f7f63aca",
+                "a27_initial_graph_and_packet");
+    }else{
+        Require(Sha(raw)=="5e369478296d7c49bd94664481975f895034f26cf46e98cbec6e393214e818de" &&
+                Sha(spec)=="4f743584d3444f2dc0ad5f739f10a1cd615a9a17e5986aaf4f35628547181d62",
+                "a22_initial_graph_and_packet");
+    }
     const auto request=ParseStrictNativeJsonBytes(spec,1024*1024);
     const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
     arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
@@ -1131,6 +1138,11 @@ TEST_F(AxoneP8ScientificTrainCal, ReadsInitialOrCorrectedSomaticTiming){
         const auto pin=std::getenv("TIMELEARNER_A22_PROPOSAL_SHA256");
         Require(pin && Sha(bytes)==QString::fromLatin1(pin),"a22_bound_proposal");
         plan=ParseStrictNativeJsonBytes(bytes,1024*1024);
+        if(mean100){
+            Require(plan["checked_through"]==QJsonValue(30000) &&
+                    plan["signal"].toString()=="117de9753c87a5f31fc033af3eae58ebdd9bfe9af4a2211f87e3283580dd7018",
+                    "a27_complete_passive_trace");
+        }
         const auto peaks=plan["peaks"].toArray(),delays=plan["delays"].toArray();
         const int cutoff=plan["observed_through"].toInt(-1);
         Require(plan["packet_checked"]==QJsonValue(true) && plan["samples"]==QJsonValue(30001) &&
