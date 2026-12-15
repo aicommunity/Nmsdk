@@ -79,8 +79,8 @@ def versions(labels):
                     planned=[rec[i][7],rec[i][9]] if ok else [1,1]
                     init=s[-1][2:4]==planned and all(identical([x[5:7]],[rc]) for x in s)
                     consistent=all(identical([x[5:7]],[rc]) for x in g)
-                    contacts=int(min([s[-1][3],g[-1][3]]+[a[3+7*i] for a in its]))
-                    expected=[86e6]*contacts+[1e9]*(int(g[-1][3])-contacts)
+                    seed_synapses=int(min([s[-1][3],g[-1][3]]+[a[3+7*i] for a in its]))
+                    expected=[86e6]*seed_synapses+[1e9]*(int(g[-1][3])-seed_synapses)
                     step=(g[-1][9::2]==expected and all(w==1 for w in g[-1][10::2]))
                     if fixed or m=='A':assert init and consistent and step,(l,job,i,init,consistent,step)
                     if rep==1:

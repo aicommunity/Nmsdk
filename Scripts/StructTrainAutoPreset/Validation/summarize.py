@@ -89,7 +89,7 @@ def summarize(levels,folder):
             vals=[name(v['key']),str(v['accepted_info']),fmt(v['A_train_s']),fmt(v['C_train_s']) if v['K'] else 'лимит',
                   fmt(v['K']),fmt(100*v['savings'],1) if v['K'] else '—',trip('max_ms',lambda x:fmt(x,1)),trip('unit_relmax',lambda x:fmt(100*x,2)),trip('spike',str)]
             text.append('| '+' | '.join(vals)+' |')
-        text+=['','### Конечные длины и контакты','',
+        text+=['','### Конечные длины и синапсы','',
                'В каждой ячейке первая строка содержит D, вторая — S. Звёздочка означает состояние к 100 с при продолжающемся обучении.','',
                '| Iris | A | B | C | Итерации A / C |','|---|---|---|---|---:|']
         for v in group:
