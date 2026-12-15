@@ -1094,6 +1094,86 @@ TEST_F(AxoneP8ScientificTrainCal, ReadsLimitingDevelopmentFoilAfterTerminalAlign
                              {"trial",trial},{"before",frozen},{"after",after},{"traces",traces}});
 }
 
+
+// The first process has no edit input. The second uses a correction derived
+// from that recording, then reimports the edited passive graph before reading.
+// No target times from a trained graph are accepted by either process.
+TEST_F(AxoneP8ScientificTrainCal, ReadsInitialOrCorrectedSomaticTiming){
+    const auto flag=std::getenv("TIMELEARNER_A22_SOMA");
+    if(!flag)GTEST_SKIP()<<"Explicit A22 development window required";
+    const std::string mode(flag);
+    const bool corrected=mode=="corrected";
+    Require(corrected || mode=="initial","a22_stage");
+    auto logger=environment->GetLogger();ASSERT_TRUE(logger);
+    struct RestoreMask {
+        UEPtr<UExceptionLogger> logger;
+        unsigned mask;
+        ~RestoreMask(){logger->SetDebugSysEventsMask(mask);}
+    } restore{logger.Get(),logger->GetDebugSysEventsMask()};
+    logger->SetDebugSysEventsMask(restore.mask & ~unsigned(RDK_SYS_DEBUG_PROPERTIES));
+
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    const auto spec=Read(Input("case.json"));
+    Require(Sha(raw)=="5e369478296d7c49bd94664481975f895034f26cf46e98cbec6e393214e818de" &&
+            Sha(spec)=="4f743584d3444f2dc0ad5f739f10a1cd615a9a17e5986aaf4f35628547181d62",
+            "a22_initial_graph_and_packet");
+    const auto request=ParseStrictNativeJsonBytes(spec,1024*1024);
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    const auto initial=Fingerprints(arbor);
+    Require(arbor.receivers.size()==1 && arbor.receivers.front().paths.size()==4 &&
+            initial==request["initial"].toObject(),"a22_initial_physics");
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("A22Soma");
+    QJsonObject plan;
+    if(corrected){
+        const auto bytes=Read(Input("proposal.json"));
+        const auto pin=std::getenv("TIMELEARNER_A22_PROPOSAL_SHA256");
+        Require(pin && Sha(bytes)==QString::fromLatin1(pin),"a22_bound_proposal");
+        plan=ParseStrictNativeJsonBytes(bytes,1024*1024);
+        const auto peaks=plan["peaks"].toArray(),delays=plan["delays"].toArray();
+        const int cutoff=plan["observed_through"].toInt(-1);
+        Require(plan["packet_checked"]==QJsonValue(true) && plan["samples"]==QJsonValue(30001) &&
+                peaks.size()==4 && delays.size()==4 && cutoff>0 && cutoff<=30000 &&
+                peaks.last()==QJsonValue(cutoff-1),"a22_peak_times");
+        const auto marker=model->OperationFailureSequence();
+        for(int i=0;i<4;++i){
+            const int k=peaks.at(i).toInt(-1);
+            Require(k>0 && k<cutoff && (!i || k>peaks.at(i-1).toInt()),"a22_order");
+            const int tick=40+cutoff-1-k;
+            Require(tick<=12000 && delays.at(i)==QJsonValue(tick),"a22_correction");
+            auto leaf=arbor.tree->GetPortComponent(arbor.receivers.front().paths.at(i).port);
+            Require(bool(leaf),"a22_leaf");
+            auto delay=leaf->GetComponentL<NAxoneDelay>("Delay1",true);
+            Require(bool(delay) && std::floor(delay->DelayTime.GetData()*20000.)==40.,"a22_delay");
+            if(i==3)continue;
+            delay->DelayTime=std::nextafter(double(tick)/20000.,std::numeric_limits<double>::infinity());
+            Require(delay->Build() && std::floor(delay->DelayTime.GetData()*20000.)==tick,"a22_delay_tick");
+        }
+        model->Init();
+        Reset(arbor,true);
+        const auto changed=Fingerprints(arbor);
+        const auto saved=NmsdkTools::ExportAxoneArborArchive(arbor);
+        files->Json("corrected-arbor.json",saved);
+        NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);
+        Fresh();
+        arbor=NmsdkTools::ImportAxoneArborArchive(saved,*model);
+        NmsdkTools::VerifyModelIdentity(saved["graph"].toObject()["identity"].toObject(),model.Get());
+        Require(Fingerprints(arbor)==changed,"a22_cold_restore");
+    }
+    const auto frozen=Fingerprints(arbor);
+    for(const auto key:{"source_model_sha256","recipients","bindings_sha256"})
+        Require(frozen[key]==initial[key],"a22_receiver_changed");
+    dense=std::make_unique<DenseWindow>(*files);
+    binding["receiver_targets"]=QJsonArray{request["target"]};
+    FreshJoint();
+    Reset(arbor,true);
+    Require(Fingerprints(arbor)==frozen,"a22_changed_during_readout");
+    files->Finish(QJsonObject{{"kind","a22_somatic_timing"},{"complete",true},
+                             {"training_calls",0},{"calibration_calls",0},{"independent_test",false},
+                             {"windows",1},{"corrected",corrected},{"proposal",plan},{"frozen",frozen}});
+}
+
 TEST_F(AxoneP8ScientificTrainCal, ReadsOneUnlabelledCommonPacketAfterColdImport){
     if(!std::getenv("TIMELEARNER_COMMON_WINDOW"))GTEST_SKIP()<<"Explicit common packet required";
     auto logger=environment->GetLogger();ASSERT_TRUE(logger);
