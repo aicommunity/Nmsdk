@@ -594,6 +594,14 @@ TEST_F(AxoneP8ScientificTrainCal, MeasuresHistoricalTeacherOnOneRestoredReferenc
     Require(item.training.feedbackMode==AxoneLocalFeedbackMode::PhysicalTeacher &&
             item.training.teacherFirstIsi==.02999996 && item.training.rules.size()==4,
             "a4_teacher_declaration");
+    // Compare the historical teacher with one lead derived from the training
+    // recording. This is a timing diagnostic, never a new training target.
+    if(request.contains("teacher_tick")){
+        Require(request["teacher_tick"]==QJsonValue(719) &&
+                request["training_audit"]==QJsonValue("7710018971293df91ff6008313460213f5f6f24912ec1ea0cebd4e6eb9b03c6a"),
+                "a4_unexpected_teacher_tick");
+        item.training.teacherFirstIsi=719./20000.;
+    }
     AxoneArborLocalSequence sequence("A4_teacher",arbor,{item});
     Packet(arbor,item.training.sourceIsi);Reset(arbor,true);
     sequence.StartNextReceiver();
