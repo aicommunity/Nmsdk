@@ -21,6 +21,8 @@ def versions(labels):
         assert tests['short']['recommended']==[] and tests['short']['shape']['D']==[1]*5
         assert len(tests['resize']['3']['D'])==4
         if fixed:
+            assert (folder/'widget.csv').read_text().splitlines()==[
+                '0,1,1,7,6','1,0,0,1,1','2,1,1,7,6','3,1,1,7,6','exit,0']
             assert tests['pattern']['equal4'] and tests['pattern']['3']['D']==[1]*5
             assert tests['toggle']['equal4'] and tests['reset']['equal3'] and tests['reset']['equal4']
             assert tests['cap']['recommended']==[3]*4+[1] and tests['cap']['flags']==[0]*4+[1]
@@ -48,6 +50,7 @@ def versions(labels):
                     assert r['train_s']==100 and not post and 'check_s' not in r and m!='B'
                 else:
                     assert post==finish and r['check_s']==.6665
+                    assert (r['max_ms'] is None)==bool(r['no_peak'])
                     assert len(values(job+'wave.csv'))==2666
                 if m=='B':
                     assert r['train_s']==r['iterations']==0 and start==finish
@@ -107,4 +110,3 @@ if __name__=='__main__':
     checks=versions(['I','II','III'])
     if '--create' in sys.argv:table(out/'physical_checks.csv',checks)
     manifest('--create' in sys.argv)
-

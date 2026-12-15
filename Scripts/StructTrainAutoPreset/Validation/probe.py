@@ -61,4 +61,3 @@ inject('CountIteration++;',r'''
 inject('SomaNeuronAmplitude(0, 0) += soma->SumPotential(0, 0);\n  }',(here/'observe.inc').read_text(encoding='utf8'))
 Path('Observed'+f).write_text(s,encoding='utf8')
 Path('ap.ninja').write_text('include CMakeFiles/rules.ninja\n'+e+'\n',encoding='utf8')
-

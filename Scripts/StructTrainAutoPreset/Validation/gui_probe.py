@@ -48,4 +48,3 @@ e=e.replace('  INCLUDES = ',f'  INCLUDES = -I"{source.parent}" -I"{root}/Librari
 e=e.replace('NeuroModeler.exe','APWidget.exe').replace('main.cpp.obj','APWidget.cpp.obj').replace(str(source).replace(':','$:'),'APWidget.cpp')
 assert ' APWidget.cpp' in e
 Path('widget.ninja').write_text('include CMakeFiles/rules.ninja\n'+e+'\n',encoding='utf8')
-
