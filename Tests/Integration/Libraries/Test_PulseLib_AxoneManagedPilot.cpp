@@ -8,6 +8,7 @@
 #include "../../../Rdk/Core/Engine/UClassImageRegistry.h"
 #include "../../../Rdk/Core/Engine/UExceptionLogger.h"
 #include "../Support/ConsoleLikeInit.h"
+#include "../Support/AxoneP8ScientificModel.h"
 #include "AxoneHistoricalTargets.inc"
 #include <QDir>
 #include <QFile>
@@ -70,6 +71,151 @@ protected:
         Need(file.open(QIODevice::WriteOnly|QIODevice::NewOnly) && file.write(bytes)==bytes.size() && file.flush(),"pilot_output_write");
     }
 };
+TEST_F(AxoneManagedBuilderCheck, RejectsSubsampleRecoveryBeforeChangingTheColdNetwork){
+    auto spec=Specification({50,25e-12,"bad_recovery"});
+    spec.localRecoveryTau=.5/Frequency;
+    built=ConstructAxoneLearnerModel(*model,spec);
+    EXPECT_EQ(built.status,NativeModelBuildStatus::Rejected);
+    EXPECT_FALSE(built.modelMayHaveChanged);
+    EXPECT_EQ(built.reason,"axone_builder_recovery_time_step");
+    EXPECT_EQ(model->GetNumComponents(),0);
+}
+
+TEST_F(AxoneManagedBuilderCheck, LocalRecoverySurvivesReinitializationOfAllThirteenNodes){
+    auto spec=Specification({50,25e-12,"cold_recovery"});
+    spec.localRecoveryTau=.00025;
+    built=ConstructAxoneLearnerModel(*model,spec);
+    ASSERT_EQ(built.status,NativeModelBuildStatus::Constructed)<<built.reason;
+    model->UnInit();model->Init();model->Reset();
+    const auto& b=built.bindings;
+    auto stem=b.tree->GetComponentL<NAxoneChain>("Stem",true);
+    ASSERT_TRUE(stem);
+    CheckAxoneSectionRecovery(*stem,1,spec.localRecoveryTau);
+    ASSERT_EQ(b.paths.size(),4u);
+    for(const auto& path:b.paths){
+        auto leaf=b.tree->GetPortComponent(path.port);
+        ASSERT_TRUE(leaf);
+        CheckAxoneSectionRecovery(*leaf,3,spec.localRecoveryTau);
+    }
+    EXPECT_EQ(InspectAxoneNativeModel(b),built.identity);
+}
+
+TEST_F(AxoneManagedBuilderCheck, RestoresPassiveArborWithoutAPresentation){
+    const auto input=std::getenv("TIMELEARNER_A1_ARCHIVE");
+    if(!input)GTEST_SKIP()<<"A1 requires a saved passive arbor";
+    auto read=[&](const QString& name){
+        QFile file(QDir(QString::fromLocal8Bit(input)).filePath(name));
+        Need(file.open(QIODevice::ReadOnly),"a1_archive");
+        return ParseStrictNativeJsonBytes(file.readAll(),32*1024*1024);
+    };
+    const auto archive=read("arbor.json");
+    auto b=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    ASSERT_EQ(b.receivers.size(),1u);
+    EXPECT_EQ(NmsdkTests::P8Scientific::Fingerprints(b),read("before.json"));
+    EXPECT_EQ(environment->GetTime().GetTime(),0u);
+}
+
+// Explicit opt-in. The passive graph receives a single packet. No label,
+// training step or threshold selection is available to the model.
+TEST_F(AxoneManagedBuilderCheck, CapturesOnePassiveP8ConductionWindow){
+    const auto input=std::getenv("TIMELEARNER_A1_INPUT");
+    if(!input)GTEST_SKIP()<<"A1 requires a dedicated input directory";
+    ASSERT_TRUE(std::getenv("TIMELEARNER_EXECUTION_OUTPUT"));
+    namespace science=NmsdkTests::P8Scientific;
+    auto read=[&](const QString& name){
+        QFile file(QDir(QString::fromLocal8Bit(input)).filePath(name));
+        Need(file.open(QIODevice::ReadOnly),"a1_input");
+        const auto doc=QJsonDocument::fromJson(file.readAll());
+        Need(doc.isObject(),"a1_input_json");return doc.object();
+    };
+    const auto binding=read("binding.json");
+    ASSERT_EQ(binding["receiver_count"].toInt(),1);
+    auto logger=environment->GetLogger();ASSERT_TRUE(logger);
+    struct RestoreMask {
+        UEPtr<UExceptionLogger> logger;
+        unsigned mask;
+        ~RestoreMask(){logger->SetDebugSysEventsMask(mask);}
+    } restore{logger.Get(),logger->GetDebugSysEventsMask()};
+    logger->SetDebugSysEventsMask(restore.mask & ~unsigned(RDK_SYS_DEBUG_PROPERTIES));
+    auto b=science::ConstructPrivateArbor(*model,binding,read("receiver.json"),"A1Passive");
+    science::Reset(b,true);
+    const auto before=science::Fingerprints(b);
+    const auto archive=NmsdkTools::ExportAxoneArborArchive(b);
+    Save("conduction","arbor.json",QJsonDocument(archive).toJson(QJsonDocument::Compact));
+    Save("conduction","before.json",QJsonDocument(before).toJson());
+    auto source=b.dataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);
+    auto& receiver=b.receivers.at(0);
+    auto zone=receiver.receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);
+    ASSERT_TRUE(source&&zone);
+    std::vector<UEPtr<NAxoneSegment>> segments;
+    std::vector<UEPtr<NAxoneDelay>> delays;
+    std::vector<UEPtr<NPulseMembrane>> somas;
+    std::vector<UEPtr<NPulseSynapseCommon>> banks;
+    std::vector<UEPtr<NAxoneCommon>> terminals;
+    std::ostringstream csv;
+    csv.imbue(std::locale::classic());
+    csv<<std::setprecision(17)<<"tick,time,source";
+    auto add=[&](const std::string& path){
+        auto seg=b.tree->GetComponentL<NAxoneSegment>(path,true);
+        Need(seg&&seg->Soma&&seg->LTZone&&seg->Inertial,"a1_segment");
+        segments.push_back(seg);
+        for(auto field:{"input","filter","feedback","soma","zone","output"})csv<<','<<path<<'.'<<field;
+    };
+    add("Stem.Segment1");
+    for(std::size_t k=0;k<receiver.paths.size();++k){
+        const auto& path=receiver.paths[k];
+        const auto prefix="Leaf"+std::to_string(k+1)+".";
+        for(int i=1;i<=3;++i)add(prefix+"Segment"+std::to_string(i));
+        for(int i=1;i<=2;++i){
+            auto delay=b.tree->GetComponentL<NAxoneDelay>(prefix+"Delay"+std::to_string(i),true);
+            ASSERT_TRUE(delay);delays.push_back(delay);
+        }
+        auto end=b.tree->GetPortComponent(path.port);
+        auto soma=receiver.receiver->GetComponentL<NPulseMembrane>(path.somaPath,true);
+        auto bank=receiver.receiver->GetComponentL<NPulseSynapseCommon>(path.membranePath+".ExcSynapse1",true);
+        ASSERT_TRUE(soma&&bank&&end);
+        ASSERT_EQ(bank->Input.GetDataSources().size(),1u);
+        ASSERT_EQ(bank->Input.GetDataSources().front(),&end->Output);
+        somas.push_back(soma);banks.push_back(bank);terminals.push_back(end);
+    }
+    ASSERT_EQ(segments.size(),13u);
+    for(unsigned i=1;i<=4;++i){
+        for(int j=1;j<=2;++j)csv<<",Leaf"<<i<<".Delay"<<j<<".input,Leaf"<<i<<".Delay"<<j<<".output";
+    }
+    for(unsigned i=1;i<=4;++i)
+        for(auto field:{"terminal","input","synapse","soma"})csv<<",Path"<<i<<'.'<<field;
+    csv<<",potential,response\n";
+    const auto marker=model->OperationFailureSequence();
+    for(unsigned tick=0;tick<=EndTick;++tick){
+        const double now=environment->GetTime().GetDoubleTime();
+        Need(std::abs(now-double(tick)/Frequency)<1e-12,"a1_clock");
+        model->Calculate();
+        Need(!model->HasOperationFailureSince(marker),"a1_calculate");
+        csv<<tick<<','<<now;
+        auto put=[&](double value){Need(std::isfinite(value),"a1_nonfinite");csv<<','<<value;};
+        auto emitScalar=[&](const auto& property){put(science::Scalar(property.GetData()));};
+        emitScalar(source->Output);
+        for(const auto& seg:segments){
+            emitScalar(seg->Inertial->Input);emitScalar(seg->Inertial->Output);
+            put(seg->Soma->Feedback.GetData());emitScalar(seg->Soma->SumPotential);
+            emitScalar(seg->LTZone->Output);emitScalar(seg->Output);
+        }
+        for(const auto& delay:delays){emitScalar(delay->Input);emitScalar(delay->Output);}
+        for(std::size_t i=0;i<terminals.size();++i){
+            emitScalar(terminals[i]->Output);emitScalar(banks[i]->Input);
+            emitScalar(banks[i]->Output);emitScalar(somas[i]->SumPotential);
+        }
+        put(zone->GetNeuralPotential());emitScalar(receiver.receiver->Output);csv<<'\n';
+        environment->IncreaseModelTimeByStep();
+    }
+    Save("conduction","trace.csv",QByteArray::fromStdString(csv.str()));
+    science::Reset(b,true);
+    const auto after=science::Fingerprints(b);
+    Save("conduction","after.json",QJsonDocument(after).toJson());
+    EXPECT_EQ(before,after);
+}
+
 TEST_F(AxoneManagedBuilderCheck, RejectsDendriticCableBeforeChangingTheColdNetwork){
     auto spec=Specification({480,1e-9,"invalid_cable"});spec.receiver.inputs[0].attachment=2;
     spec.receiver.allocatedCableLengths[0]=2;spec.receiver.editPolicy.maximumCableLength=2;
