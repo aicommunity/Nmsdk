@@ -22,7 +22,7 @@ class Prediction:
     mean: tuple[float, ...]
 
 
-def _active(edges: tuple[int, ...]) -> tuple[int, ...]:
+def _active(edges: tuple[int, ...], *, gain: float = 2., threshold: float = .02) -> tuple[int, ...]:
     """Recover, integrate both channels and apply the stabilised threshold."""
     exc, inh = -1., 1.
     state = potential = 0.
@@ -36,13 +36,13 @@ def _active(edges: tuple[int, ...]) -> tuple[int, ...]:
 
         # The membrane records the preceding zone output after both channels
         # run. Recovery and the channels thus consume output from tick - 2.
-        feedback = 2. * older
+        feedback = gain * older
         state += (pulse - state) / (5. if older and not pulse else 20.)
         exc += (state - 1. - feedback - exc) / 5.
         inh += (1. - feedback - inh) / 5.
-        drive = -.02 if previous else exc + inh
+        drive = -threshold if previous else exc + inh
         potential += (drive - potential) / (.00144 * 20000)
-        high = potential >= .02 or (previous and potential >= 0.)
+        high = potential >= threshold or (previous and potential >= 0.)
         if high != previous:
             result.append(tick)
         older, previous = previous, high
