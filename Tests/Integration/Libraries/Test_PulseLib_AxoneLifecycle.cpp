@@ -14,6 +14,7 @@
 #include "NPulseLTZone.h"
 #include "NPulseMembrane.h"
 #include "../../../Rdk/Core/Engine/UClassImageRegistry.h"
+#include "../../../Rdk/Core/Engine/UExceptionLogger.h"
 #include "../Support/ConsoleLikeInit.h"
 #include <QDir>
 #include <QFile>
@@ -667,6 +668,16 @@ const RecoveryWindow recoveryWindows[]={
 
 TEST_F(AxoneLifecycle, RecoveryAndStockMatchTheFiveTrainTargets)
 {
+    // Keep diagnostics, but avoid formatting all component properties on
+    // every tick. Restore the caller's mask on failures and exceptions too.
+    auto logger=environment->GetLogger();
+    ASSERT_TRUE(logger);
+    struct RestoreMask {
+        UEPtr<UExceptionLogger> logger;
+        unsigned mask;
+        ~RestoreMask(){logger->SetDebugSysEventsMask(mask);}
+    } restore{logger.Get(),logger->GetDebugSysEventsMask()};
+    logger->SetDebugSysEventsMask(restore.mask & ~unsigned(RDK_SYS_DEBUG_PROPERTIES));
     model->SetGlobalTimeStep(20000);
     auto data=Take<NDatasetMatrix>("NDatasetMatrix","DatasetMatrix");
     data->PulseGeneratorClassName="NPulseGeneratorTransit";
@@ -743,6 +754,15 @@ TEST_F(AxoneLifecycle, RecoveryAndStockMatchTheFiveTrainTargets)
             for(unsigned k=0;k<ends.size();++k)edge(k+1,tick,Scalar(ends[k]->Output.GetData()));
             environment->IncreaseModelTimeByStep();
         }
+        // Store the source and all eight terminals even when a check fails.
+        QJsonArray waves;
+        for(const auto& row:observed){
+            QJsonArray edges;
+            for(unsigned tick:row)edges.append(int(tick));
+            waves.append(edges);
+        }
+        RecordProperty("edges_ms_"+std::to_string(target.span),
+                       QJsonDocument(waves).toJson(QJsonDocument::Compact).toStdString());
         EXPECT_EQ(observed[0],target.source);
         for(unsigned k=0;k<ends.size();++k)
             EXPECT_EQ(observed[k+1],k<4?target.stock:target.local)<<"terminal "<<k;
