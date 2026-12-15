@@ -478,6 +478,87 @@ TEST_F(AxoneP8ScientificTrainCal, DiagnosesManagedControllerAttachmentWithoutCal
         files->Finish(summary);throw;
     }
 }
+TEST_F(AxoneP8ScientificTrainCal, ReplaysRecordedReceiverBoundaryWithOneTranslatedPulse){
+    if(!std::getenv("TIMELEARNER_A3_RECEIVER"))GTEST_SKIP()<<"Explicit post hoc receiver diagnostic required";
+    const auto request=JsonInput("case.json");
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    const auto recorded=Read(Input("recorded.json"));
+    Require(request["kind"]==QJsonValue("a3_receiver_replay") &&
+            request["archive_sha256"]==Sha(raw) &&
+            Sha(recorded)=="d2e155542dcc536954a42bf511b05a9dc9d4415c2fc6f4d75cfb6ea5c2bdc3df",
+            "a3_recording_binding");
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    const auto observed=ParseStrictNativeJsonBytes(recorded,1024*1024);
+    const auto rows=observed["rows"].toArray();
+    const auto job=request["operation"].toString();
+    const bool intervene=(job=="translate");
+    Require(rows.size()==4 && observed["window_ticks"]==QJsonValue(2001) &&
+            (job=="control" || (intervene && request["control_verified"]==QJsonValue(true) &&
+              request["control_audit_sha256"].toString().size()==64)),"a3_scope");
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("A3Receiver");
+    files->Json("case.json",request,false);
+    QJsonArray windows;
+    const auto replay=[&](int index,int offset){
+        Fresh();
+        const auto row=rows[index].toObject();
+        const int ordinal=row["ordinal"].toInt(-1);
+        const auto ports=row["ports"].toArray();
+        Require(ports.size()==4 && (!offset || (ordinal==59 && (offset==1 || offset==-1))),
+                "a3_only_window59");
+        std::vector<std::vector<unsigned>> transitions;
+        for(const auto& port:ports){
+            auto edges=Ticks(port.toArray());
+            Require((edges.size()==8 || edges.size()==10) && edges.back()<=2000,"a3_complete_packet");
+            transitions.push_back(std::move(edges));
+        }
+        // Translate both edges of the first pulse on the first path.
+        // Leave every other event, including later pulses on that path, intact.
+        if(offset){
+            auto& first=transitions.front();
+            Require(first[0]==673 && first[1]==697 && first[2]>698,"a3_pulse");
+            first[0]=unsigned(673+offset);first[1]=unsigned(697+offset);
+        }
+        arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+        NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+        Require(arbor.receivers.size()==1 && arbor.receivers.front().paths.size()==4 &&
+                Fingerprints(arbor)==request["initial"].toObject(),"a3_receiver_binding");
+        auto& r=arbor.receivers.front();
+        auto zone=r.receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);
+        Require(bool(zone) && row["threshold"]==QJsonValue(.054520671118012246),"a3_frozen_threshold");
+        const auto marker=model->OperationFailureSequence();
+        zone->Threshold=row["threshold"].toDouble();
+        model->Init();
+        Reset(arbor,true);
+        const auto before=Fingerprints(arbor);
+        const auto name="receiver"+std::to_string(ordinal)+(offset>0?"later":offset<0?"earlier":"control");
+        dense=std::make_unique<DenseWindow>(*files);
+        dense->Open(arbor,name);
+        for(unsigned tick=0;tick<=2000;++tick){
+            // Drive the four ports externally. Only the receiver is evaluated.
+            for(unsigned j=0;j<4;++j){
+                const auto& edges=transitions[j];
+                const auto count=std::upper_bound(edges.begin(),edges.end(),tick)-edges.begin();
+                auto leaf=arbor.tree->GetPortComponent(r.paths[j].port);
+                Require(bool(leaf),"a3_terminal");
+                (*leaf->Output).Assign(1,1,double(count%2));
+            }
+            Require(r.receiver->Calculate(),"a3_receiver_step");
+            NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);
+            dense->Sample(tick,environment->GetTime().GetDoubleTime(),0.);
+            environment->IncreaseModelTimeByStep();
+        }
+        const auto trace=dense->Close();
+        dense.reset();
+        Require(Fingerprints(arbor)==before && zone->Threshold.GetData()==row["threshold"].toDouble(),
+                "a3_changed_receiver");
+        windows.append(QJsonObject{{"ordinal",ordinal},{"translated_by",offset},{"traces",trace},
+                                   {"fingerprints",before}});
+    };
+    if(intervene){replay(2,-1);replay(2,1);}
+    else for(int i=0;i<4;++i)replay(i,0);
+    files->Finish(QJsonObject{{"kind","a3_receiver_boundary"},{"complete",true},{"windows",windows},
+                             {"training",false},{"source_driven",false},{"independent_test",false}});
+}
 TEST_F(AxoneP8ScientificTrainCal, ContinuesCalibrationFromIndependentlyReadTrainingWithoutTrain){
     files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("P8ScientificCalContinuation");dense=std::make_unique<DenseWindow>(*files);
     QJsonObject summary{{"kind","axone_p8_retained_training_Cal_continuation"},{"schema_version",1},{"complete",false},
