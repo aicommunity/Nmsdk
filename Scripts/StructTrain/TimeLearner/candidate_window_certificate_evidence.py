@@ -8,6 +8,7 @@ original execution's exported package bytes/digest and source-case binding.
 import re
 
 from .candidate_window_contract import METHOD
+from .sample_timing import record_timing
 from .composite_certificate_evidence import FIELDS as CERTIFICATE2_FIELDS, accepted_measurement_records
 from .composite_source_evidence import keys
 from .model_identity import canonical_model_sha256 as digest
@@ -86,9 +87,9 @@ def replay_candidate_window_certificate(package, archive_audit):
     for index,(reference,current,value) in enumerate(zip(references,finals,measured)):
         target=number(reference['measurement']['raw_potential']);error=number(value['raw_potential']-target)
         tolerance=number(absolute+relative*abs(target))
-        low=number(value['arrival']-anchor['plateau_end']) if index+1!=n else 0.
-        high=number(value['plateau_end']-anchor['arrival']) if index+1!=n else 0.
-        amplitude=abs(error)<=tolerance;timing=max(abs(low),abs(high))<=sync;exact &= amplitude and timing
+        low, high, timing = record_timing(protocol, sync, current, finals[-1],
+                                          self_reference=index+1==n, values=(value,anchor))
+        amplitude=abs(error)<=tolerance;exact &= amplitude and timing
         residuals.append(dict(input_id=protocol['inputs'][index]['id'],trial_id=current['logical_request']['trial_id'],
             effective_model_revision=current['native_group']['specification']['effective_model_revision'],
             target_raw_potential=target,measured_raw_potential=value['raw_potential'],amplitude_residual=error,

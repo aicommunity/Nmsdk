@@ -2732,8 +2732,9 @@ TEST(NativeCandidateWindowServiceBootstrap,ClassicIdentityAndCold7ExistBeforeFir
 TEST(NativeCandidateWindowServiceBootstrap,BranchIdentityAndCold7ExistBeforeFirstQueue){CandidateWindowServiceStartsBeforeAnyNativeQueue<NNeuronTimeLearnerBranch>();}
 
 namespace {
-template<class Owner> NativeTrainingPlan ActualWindowServicePlan(NativeCompositeFixture<Owner>& f,double sync=.2,bool repeat=true,bool c0=false) {
+template<class Owner> NativeTrainingPlan ActualWindowServicePlan(NativeCompositeFixture<Owner>& f,double sync=.2,bool repeat=true,bool c0=false,bool sampleGrid=false) {
     auto c=ActualCold7Declaration(f);c.runId="actual-native-window-service5";c.search.runId=c.runId;
+    if(sampleGrid)c.protocolRevision+="/sample-grid-v1/1/5";
     c.search.normalization=f.modelSpec.normalization;c.search.n0CandidateRepeats=repeat && c.search.normalization==Normalization::SynapseCount?2:1;
     c.search.maximumSweeps=1;c.search.tolerances.sync=sync;c.maximumWallSeconds=7200.;
     if(c0){c.recordCapacitanceHistory=true;c.capacitanceMaximumRelativeChange=.2;}
@@ -2894,6 +2895,47 @@ template<class Owner> void WindowServicePreservesClippedGroupBudget() {
         if(r.maximumGroupModelSeconds<plan.composite->maximumGroupModelSeconds){clipped=true;EXPECT_FALSE(r.consumed);EXPECT_NE(r.groupState,NativeMatchedOmissionState::Completed);}}
     EXPECT_TRUE(clipped);EXPECT_GT(service.CompositeSampledFrames(),0u);SaveWindowService(f,"actual-clipped-group-budget");
 }
+}
+TEST(NativeCandidateWindowService,BranchReservesFullGroupBeforeIssuingNextProbe)
+{
+    NativeCompositeFixture<NNeuronTimeLearnerBranch> f(2000,false,64,false,true);
+    auto c=ActualCold7Declaration(f);
+    c.protocolRevision="reserve-group-v1/"+c.protocolRevision+"/sample-grid-v1/1/5";
+    c.search.tolerances.sync=.2;
+    c.maximumModelSeconds=c.composite->maximumGroupModelSeconds+.1;
+    auto plan=MakeConfiguredNativeTrainingPlan(c);
+    plan.probe.onPrepared=f.prototype.onPrepared;
+    plan.probe.onSample=f.prototype.onSample;
+    ServiceStart(f,plan);
+    ServiceTicks(f);
+    const auto& service=f.owner->NativeTrainingController();
+    ASSERT_EQ(service.Outcome(),TrainingStatus::BudgetExhausted)<<service.Reason();
+    EXPECT_EQ(service.Reason(),"native_composite_insufficient_group_reserve");
+    EXPECT_FALSE(service.Certificate());
+    EXPECT_FALSE(service.References());
+    ASSERT_EQ(service.CompositeMeasurements().size(),1u);
+    EXPECT_EQ(service.CompositeMeasurements().front().groupState,NativeMatchedOmissionState::Completed);
+    EXPECT_EQ(f.preparations,4u);
+}
+TEST(NativeCandidateWindowService,BranchSampleGridChecksBothRepeatedSearchAndPortableFinal)
+{
+    NativeCompositeFixture<NNeuronTimeLearnerBranch> f(2000,false,64,false,true);
+    auto plan=ActualWindowServicePlan(f,.2,true,false,true);
+    f.owner->CalculateMode=0;
+    ServiceStart(f,plan);
+    ServiceTicks(f);
+    const auto& service=f.owner->NativeTrainingController();
+    ASSERT_TRUE(service.Search())<<service.Reason();
+    ASSERT_TRUE(service.Certificate())<<service.Reason();
+    ASSERT_TRUE(service.Certificate()->Exact());
+    ASSERT_EQ(service.Search()->CandidateRepeats().size(),1u);
+    EXPECT_EQ(service.Search()->CandidateRepeats()[0].trialIds.size(),2u);
+    auto checked=EncodeAndValidateNativeCandidateWindowServiceArchive(service);
+    const auto proof=CandidateWindowPortableTrainingProof::Replay(std::move(checked.second),
+        service.Plan().search.tolerances,f.Revision(),service.ModelEpoch());
+    ASSERT_TRUE(proof.Certificate());
+    EXPECT_NO_THROW(proof.RequireCertificate(EncodeTrainingCertificate(*service.Certificate())));
+    SaveWindowService(f,"sample-grid-v1");
 }
 TEST(NativeCandidateWindowService,ClassicN0CalculateMode0FreshAllNFinal){WindowServiceExact<NNeuronTimeLearner>(0);}
 TEST(NativeCandidateWindowService,BranchN0CalculateMode0FreshAllNFinal){WindowServiceExact<NNeuronTimeLearnerBranch>(0);}

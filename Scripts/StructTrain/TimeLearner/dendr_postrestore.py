@@ -10,6 +10,7 @@ from pathlib import Path
 
 from .model_identity import canonical_model_sha256 as digest
 from .native_evidence import load, require, count, number
+from .sample_timing import compare_timing, grid_rule, relative_plateau
 
 
 def signed(value):
@@ -67,7 +68,7 @@ def _schedule(job):
     return result
 
 
-def assess_pass(targets, measurements, *, relative, sync):
+def assess_pass(targets, measurements, *, relative, sync, protocol=None):
     """Use each input's initial amplitude and this pass's measured last input."""
     require(relative in (0., .01, .05) and number(sync) > 0 and len(targets) == len(measurements) == 4,
             'postrestore_criterion_declaration')
@@ -76,12 +77,12 @@ def assess_pass(targets, measurements, *, relative, sync):
     anchor = measurements[-1]; rows = []
     for i, (target, measured) in enumerate(zip(targets, measurements)):
         amplitude = number(number(measured['raw_potential'])-number(target)); tolerance = 1e-5+relative*abs(target)
-        low = 0. if i == 3 else number(measured['arrival']-anchor['plateau_end'])
-        high = 0. if i == 3 else number(measured['plateau_end']-anchor['arrival'])
+        low, high, within_timing = compare_timing(grid_rule(protocol, sync) if protocol else None,
+            sync, measured, anchor, measured.get('grid'), anchor.get('grid'), self_reference=i==3)
         rows.append(dict(input_index=i, target_raw_potential=target, measured_raw_potential=measured['raw_potential'],
             amplitude_residual=amplitude, amplitude_tolerance=tolerance, timing_residual_low=low,
             timing_residual_high=high, within_amplitude=abs(amplitude) <= tolerance,
-            within_timing=max(abs(low), abs(high)) <= sync))
+            within_timing=within_timing))
     within = all(r['within_amplitude'] and r['within_timing'] for r in rows)
     return dict(status='within_tolerance' if within else 'outside_tolerance', within_tolerance=within, residuals=rows)
 
@@ -160,6 +161,11 @@ def _read_group(directory, row, source, run_id, used, streamed):
         origin = next(e['time'] for e in before['packet']['observation']['stimuli'] if e['id'] == protocol['origin_stimulus_id'])
         measurement = None if maximum is None else dict(raw_potential=maximum['raw_potential'],
             arrival=number(maximum['time']-origin), plateau_end=number(maximum['plateau_end']-origin))
+        if measurement is not None and grid_rule(protocol):
+            ordinal = protocol['stimulus_ids'].index(protocol['origin_stimulus_id'])
+            frame = before['event_frames'][ordinal]
+            require(times[frame] == origin, 'postrestore_grid_origin_not_at_callback')
+            measurement['grid'] = relative_plateau(protocol, maximum, frame, times)
     return dict(phase=row['phase'], input_index=assigned, group_id=spec['group_id'], physical_windows=6,
         fresh_trial_ids=[r['native_evidence']['requested_specification']['trial_id'] for r in document['traces']],
         geometry_validity=geometry['validity'], measurement=measurement, portable=portable)
@@ -197,7 +203,7 @@ def audit(directory, job):
     targets = reference_amplitudes(source); sync = source['configuration']['search']['tolerances']['sync']; criteria = {}
     for name, relative in [('F',0.), ('F1',.01), ('F5',.05)]:
         passes = [assess_pass(targets, [g['measurement'] for g in groups if g['phase'] == 'pass'+str(i+1)],
-                             relative=relative, sync=sync) for i in range(job['passes'])]
+                             relative=relative, sync=sync, protocol=source['protocol']) for i in range(job['passes'])]
         criteria[name] = dict(passes=passes, all_declared_passes_within_tolerance=all(p['within_tolerance'] for p in passes),
             fresh_two_pass_convergence=job['passes'] == 2 and all(p['within_tolerance'] for p in passes))
     return dict(kind='dendr_timelearner2_postrestore_measurement_audit', schema_version=1, model_revision=source['model_revision'],

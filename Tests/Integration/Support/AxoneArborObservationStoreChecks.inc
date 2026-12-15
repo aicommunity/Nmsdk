@@ -58,7 +58,21 @@ TEST_F(AxoneArborObservationStoreCheck, ReopensRealJointCalDataAndRejectsCorrupt
         for(unsigned i=0;i<result.observations.size();++i){const auto loaded=store.LoadObservation(reference,b.receivers[i].id);
             EXPECT_EQ(NativeRecognitionTrialJson(loaded),NativeRecognitionTrialJson(result.observations[i]));
             const auto cold=AxoneArborObservationStore::ReadObservation(root,reference,b.receivers[i].id,expected[i].trial);
-            EXPECT_EQ(NativeRecognitionTrialJson(cold),NativeRecognitionTrialJson(result.observations[i]));}
+            const auto encoded=NativeRecognitionTrialJson(cold);
+            EXPECT_EQ(encoded,NativeRecognitionTrialJson(result.observations[i]));
+            if(!ordinal && !i){
+                EXPECT_EQ(encoded["schema_version"].toInt(),3);
+                EXPECT_EQ(encoded["soma_layout"].toString(),"full_physical_receiver");
+                EXPECT_TRUE(encoded["samples"].isArray());
+                const auto& request=expected[i].trial;
+                auto mixed=encoded;mixed["samples_ref"]=QJsonObject{{"path","other"}};
+                EXPECT_THROW(DecodeNativeRecognitionObservation(mixed,request),std::invalid_argument);
+                auto incomplete=encoded;incomplete.remove("soma_layout");
+                EXPECT_THROW(DecodeNativeRecognitionObservation(incomplete,request),std::invalid_argument);
+                auto wrong=request;wrong.somaLayout=RecognitionSomaLayout::LearnerTopology;
+                EXPECT_THROW(DecodeNativeRecognitionObservation(encoded,wrong),std::invalid_argument);
+                EXPECT_THROW(ValidateNativeRecognitionObservation(wrong,cold),std::invalid_argument);
+            }}
         EXPECT_TRUE(AxoneArborObservationStore::AuditWindow(root,reference)["complete"].toBool());
         if(firstReference.empty())firstReference=reference;return reference;};
     c.loadObservation=[&](const std::string& key,const std::string& receiver){return store.LoadObservation(key,receiver);};
