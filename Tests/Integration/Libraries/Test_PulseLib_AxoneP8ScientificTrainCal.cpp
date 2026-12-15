@@ -10,6 +10,8 @@
 #include "../../../Rdk/Core/Engine/UExceptionLogger.h"
 #include <cstdint>
 #include <cstring>
+#include <cmath>
+#include <limits>
 
 namespace {
 using namespace NmsdkTests::P8Scientific;
@@ -662,6 +664,92 @@ TEST_F(AxoneP8ScientificTrainCal, RestoresTargetOfVerifiedDevelopmentCalibration
     Require(Fingerprints(arbor)==request["calibrated"].toObject(),"a2_export_changed_receiver");
     files->Finish(QJsonObject{{"kind","a2_target_restored"},{"complete",true},
                              {"training_calls",0},{"windows",0},{"independent_test",false}});
+}
+// This measures stability near an already aligned solution, not acquisition.
+// The only contrast between the two runs is the delay write permission.
+TEST_F(AxoneP8ScientificTrainCal, PerturbsOneAlignedDelayAndMeasuresThreeLocalUpdates){
+    if(!std::getenv("TIMELEARNER_A4_PAIRED"))GTEST_SKIP()<<"Explicit A4 recovery contrast required";
+    auto logger=environment->GetLogger();ASSERT_TRUE(logger);
+    struct RestoreMask {
+        UEPtr<UExceptionLogger> logger;
+        unsigned mask;
+        ~RestoreMask(){logger->SetDebugSysEventsMask(mask);}
+    } restore{logger.Get(),logger->GetDebugSysEventsMask()};
+    logger->SetDebugSysEventsMask(restore.mask & ~unsigned(RDK_SYS_DEBUG_PROPERTIES));
+    const auto request=JsonInput("case.json");
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    const auto declared=Read(Input("teacher25.json"));
+    Require(request["kind"]==QJsonValue("a4_one_tick_contrast") && request["plasticity"].isBool() &&
+            request["archive_sha256"]==Sha(raw) &&
+            request["training_audit"]==QJsonValue("7710018971293df91ff6008313460213f5f6f24912ec1ea0cebd4e6eb9b03c6a") &&
+            Sha(declared)=="31bf9034ee6d40a34d3b27dcd7c7cbfc21f05fcaacda09f085b856d5037036a6",
+            "a4_paired_case");
+    binding=ParseStrictNativeJsonBytes(declared,1024*1024);
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    const auto before=Fingerprints(arbor);
+    Require(arbor.receivers.size()==1 && arbor.receivers.front().paths.size()==4 &&
+            before==request["trained"].toObject(),"a4_wrong_anchor");
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("A4Pair");
+    files->Json("case.json",request,false);
+    dense=std::make_unique<DenseWindow>(*files);
+    const auto marker=model->OperationFailureSequence();
+    auto leaf=arbor.tree->GetPortComponent(arbor.receivers.front().paths.front().port);
+    Require(bool(leaf),"a4_path");
+    auto delay=leaf->GetComponentL<NAxoneDelay>("Delay1",true);
+    Require(bool(delay) && std::floor(delay->DelayTime.GetData()*20000.)==620.,"a4_initial_ticks");
+    delay->DelayTime=std::nextafter(621./20000.,std::numeric_limits<double>::infinity());
+    Require(delay->Build(),"a4_rebuild_delay");
+    model->Init();
+    Reset(arbor,true);
+    NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);
+    Require(std::floor(delay->DelayTime.GetData()*20000.)==621.,"a4_applied_perturbation");
+    const auto displaced=Fingerprints(arbor);
+    files->Json("displaced-arbor.json",NmsdkTools::ExportAxoneArborArchive(arbor));
+    AxoneArborLocalSequenceItem item;
+    item.controller=Controller(0,true);
+    item.training=Local(0);
+    item.training.plasticityEnabled=request["plasticity"].toBool();
+    item.training.learningPresentations=3;
+    item.training.teacherFirstIsi=719./20000.;
+    item.training.endTick=2000;
+    for(auto& rule:item.training.rules)rule.pairing=AxoneLocalPairing::LastArrivalBeforeFeedback;
+    item.feedbackDelaySeconds.assign(4,.002);
+    item.auxiliaryPrefix="A4Pair";
+    AxoneArborLocalSequence sequence("A4_pair",arbor,{item});
+    Packet(arbor,item.training.sourceIsi);Reset(arbor,true);
+    sequence.StartNextReceiver();
+    while(const auto p=sequence.Next()){
+        Require(windows<11 && p->presentation.request.endTick==2000,"a4_pair_budget");
+        dense->Open(arbor,"train"+std::to_string(windows),true);
+        Reset(arbor,true);sequence.Begin();Calculate(2000);
+        SaveTraining(p->receiverId,p->presentation.purpose,p->presentation.inputIndex,sequence.Finish());
+    }
+    sequence.CompleteReceiver();
+    Require(sequence.Complete() && !sequence.RecoveryRequired(),"a4_pair_cleanup");
+    const auto report=sequence.Report();
+    files->Json("sequence.json",report);
+    const auto session=report["receivers"].toArray().at(0).toObject()["training_at_closed_session"].toObject();
+    Require(windows==11 && session["learning_presentations"]==QJsonValue(3) &&
+            session["edit_journal"].toArray().size()==3 &&
+            (session["state"]==QJsonValue("Exact") || session["state"]==QJsonValue("OutsideTolerance")),
+            "a4_pair_incomplete");
+    Reset(arbor,true);
+    const auto final=Fingerprints(arbor);
+    Require(final["recipients"]==before["recipients"] &&
+            final["source_model_sha256"]==before["source_model_sha256"] &&
+            (item.training.plasticityEnabled || displaced==final),"a4_pair_unowned_change");
+    const auto saved=NmsdkTools::ExportAxoneArborArchive(arbor);
+    files->Json("final-arbor.json",saved);
+    Fresh();
+    arbor=NmsdkTools::ImportAxoneArborArchive(saved,*model);
+    NmsdkTools::VerifyModelIdentity(saved["graph"].toObject()["identity"].toObject(),model.Get());
+    Require(Fingerprints(arbor)==final,"a4_pair_restore");
+    files->Finish(QJsonObject{{"kind","a4_local_recovery"},{"complete",true},{"windows",int(windows)},
+                             {"before",before},{"displaced",displaced},{"final",final},
+                             {"state",session["state"]},{"plasticity",item.training.plasticityEnabled},
+                             {"restored",true},{"independent_test",false}});
 }
 TEST_F(AxoneP8ScientificTrainCal, ContinuesCalibrationFromIndependentlyReadTrainingWithoutTrain){
     files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("P8ScientificCalContinuation");dense=std::make_unique<DenseWindow>(*files);
