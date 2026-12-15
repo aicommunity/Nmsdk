@@ -130,6 +130,16 @@ protected:
         }
         files->Json("training-report.json",trainingReport);files->Json("training-windows.json",QJsonObject{{"windows",trainingJournal}});
     }
+    QJsonObject RestoreTarget(const QJsonArray& isi){
+        Require(isi==QJsonArray{.00104167,.0416667,.00416667,.00416667} ||
+                isi==QJsonArray{.000520833,.0208333,.00208333,.00208333},"a2_export_development_only");
+        Reset(arbor,true);
+        const auto before=Fingerprints(arbor);
+        Packet(arbor,Doubles(isi));
+        Reset(arbor,true);
+        Require(Fingerprints(arbor)==before,"a2_export_model_changed");
+        return NmsdkTools::ExportAxoneArborArchive(arbor);
+    }
     QJsonObject Calibrate(){
         AxoneArborThresholdCalibrationConfig c;c.runId="P8_scientific_Cal";
         for(const auto& value:calibrationDeclaration["trials"].toArray()){const auto row=value.toObject();c.trials.push_back({row["sample_id"].toString().toStdString(),Doubles(row["isi_s"].toArray()),Ticks(row["source_ticks"].toArray()),30000});}
@@ -384,7 +394,7 @@ TEST_F(AxoneP8ScientificTrainCal, CalibratesRestoredManagedDevelopmentModel){
         Reset(arbor,false);
         const auto final=Fingerprints(arbor);
         Require(before["tree_sha256"]==final["tree_sha256"],"a2_cal_tree_changed");
-        const auto saved=NmsdkTools::ExportAxoneArborArchive(arbor);
+        const auto saved=RestoreTarget(request["trained_isi_s"].toArray());
         files->Json("final-arbor.json",saved);
         files->Json("final-fingerprints.json",final);
         Fresh();
@@ -627,6 +637,31 @@ TEST_F(AxoneP8ScientificTrainCal, MeasuresHistoricalTeacherOnOneRestoredReferenc
             "a4_unmodified_model");
     files->Finish(QJsonObject{{"kind","a4_teacher_reference"},{"complete",true},
                              {"training",false},{"independent_test",false},{"traces",traces}});
+}
+// Restore the target stimulus after the last foil without presenting it.
+// The result is a derivative archive; no classifier certificate is issued.
+TEST_F(AxoneP8ScientificTrainCal, RestoresTargetOfVerifiedDevelopmentCalibration){
+    if(!std::getenv("TIMELEARNER_A2_EXPORT"))GTEST_SKIP()<<"Explicit development re-export required";
+    const auto request=JsonInput("case.json");
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    Require(request["kind"]==QJsonValue("a2_restore_target") &&
+            request["archive_sha256"]==Sha(raw) && request["confirmed"]==QJsonValue(true) &&
+            request["cal_audit_sha256"].toString().size()==64,"a2_export_unbound_calibration");
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    Require(arbor.receivers.size()==1 && Fingerprints(arbor)==request["calibrated"].toObject(),
+            "a2_export_receiver");
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("A2Export");
+    files->Json("case.json",request,false);
+    const auto saved=RestoreTarget(request["trained_isi_s"].toArray());
+    files->Json("target-arbor.json",saved);
+    Fresh();
+    arbor=NmsdkTools::ImportAxoneArborArchive(saved,*model);
+    NmsdkTools::VerifyModelIdentity(saved["graph"].toObject()["identity"].toObject(),model.Get());
+    Require(Fingerprints(arbor)==request["calibrated"].toObject(),"a2_export_changed_receiver");
+    files->Finish(QJsonObject{{"kind","a2_target_restored"},{"complete",true},
+                             {"training_calls",0},{"windows",0},{"independent_test",false}});
 }
 TEST_F(AxoneP8ScientificTrainCal, ContinuesCalibrationFromIndependentlyReadTrainingWithoutTrain){
     files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("P8ScientificCalContinuation");dense=std::make_unique<DenseWindow>(*files);
