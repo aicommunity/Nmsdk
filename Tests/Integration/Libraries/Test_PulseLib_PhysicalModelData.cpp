@@ -1050,3 +1050,156 @@ TEST(NativePhysicalPortableData,ResignedData1ScalarDeclarationsMustMatchTypedIde
     }
 }
 }
+
+#include "TimeLearner/CapacitanceRegion.h"
+
+namespace {
+// Opt-in development experiment. The input is the unchanged D15 construction
+// job. Neither its learned state nor its calibration responses are loaded.
+TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
+{
+    const auto jobPath=qEnvironmentVariable("NMSDK_BRANCH_REGION_JOB");
+    if(jobPath.isEmpty()) GTEST_SKIP()<<"D15 development construction job not supplied";
+    const auto output=qEnvironmentVariable("NMSDK_BRANCH_REGION_OUTPUT");
+    ASSERT_FALSE(output.isEmpty());
+    ASSERT_TRUE(QDir().mkdir(output))<<"A fresh output directory is required";
+    auto save=[&](const QString& name,const QJsonObject& value) {
+        QFile f(QDir(output).filePath(name));
+        const auto data=QJsonDocument(value).toJson(QJsonDocument::Compact);
+        if(!f.open(QIODevice::WriteOnly|QIODevice::NewOnly) || f.write(data)!=data.size() || !f.flush())
+            throw std::runtime_error("region_output_failed");
+        f.close();
+        if(!f.open(QIODevice::ReadOnly))throw std::runtime_error("region_read_failed");
+        const auto reloaded=QJsonDocument::fromJson(f.readAll()).object();
+        if(reloaded!=value)throw std::runtime_error("region_json_roundtrip_failed");
+        return reloaded;
+    };
+    QFile input(jobPath);
+    ASSERT_TRUE(input.open(QIODevice::ReadOnly));
+    const auto document=QJsonDocument::fromJson(input.readAll()).object();
+    ASSERT_EQ(document["sha256"],QJsonValue("89740af5dd951b80190a2d9b1b9eed7739bd34601ebb408b8e909aaa9356c52e"));
+    ASSERT_EQ(Signed(document),document);
+    auto config=DecodeConfiguredNativeTraining(document["configuration"].toObject());
+    const auto implementation=document["implementation_id"].toString().toStdString();
+    ASSERT_TRUE(config.model.branch);
+    ASSERT_EQ(config.model.frequencyHz,20000u);
+    ASSERT_EQ(config.model.inputs.size(),4u);
+    for(const int i:{0,1})config.model.inputs[i].attachment=105;
+    config.model.allocatedCableLengths={105};
+    const std::vector<InputParameters> expected={{105,1,86e6},{105,1,86e6},{63,2,62068322.},{1,1,86e6}};
+    constexpr double scale=1.0062069788596226, threshold=.13299789731909967;
+    const auto region=SelectCapacitanceRegion(ProbeRouting::BranchSoloBurst,expected,1);
+    ASSERT_EQ(region.first,64);ASSERT_EQ(region.last,105);
+    std::map<std::string,double> scales;
+    for(int k=64;k<=105;++k)scales.emplace("Dendrite1_"+std::to_string(k),scale);
+
+    Fixture f;
+    const auto& core=NmsdkTests::InitEngineForPulseLibTests();
+    f.storage=core.storage;f.environment=core.environment;
+    f.environment->DestroyModel();f.environment->SetUseIndTimeStepFlag(false);
+    f.environment->GetTime().SetTime(0);
+    ASSERT_TRUE(f.environment->CreateModel("NModel"));
+    auto model=f.environment->GetModel();model->SetGlobalTimeStep(20000);
+    for(const auto& item:document["profile_archives"].toArray()) {
+        auto profile=item.toObject();
+        NmsdkTools::PrepareModelArchive(profile,f.storage,f.environment,
+            profile["metadata"].toObject()["implementation_id"].toString());
+    }
+    auto owner=dynamic_pointer_cast<NNeuronTimeLearnerBranch>(f.storage->TakeObject("NNeuronTimeLearnerBranch"));
+    ASSERT_TRUE(owner);owner->Name="TrainingOwner";
+    UEPtr<UContainer> part=owner;
+    ASSERT_NE(model->AddComponent(part),ForbiddenId);owner->SetGlobalTimeStep(20000);
+    owner->ControllerVersion=2;owner->CalculateMode=0;owner->StructureBuildMode=1;
+    owner->SyncCapacitanceTrim=0;owner->EnablePostTrainTuning=false;owner->AutoCalibrateFixedLTZThreshold=false;
+    owner->ControllerConfiguration=QJsonDocument(EncodeConfiguredNativeTraining(config)).toJson(QJsonDocument::Compact).toStdString();
+    owner->IsNeedToTrain=false;owner->Build();owner->Init();model->Init();model->Reset();
+    ASSERT_TRUE(owner->ConfiguredModelInitialized.GetData())<<owner->NativeModelEditFailure();
+    f.sourceNeuron=owner->GetComponentL<NPulseNeuron>("Neuron",true);
+    f.sourceDataset=owner->GetComponentL<NDatasetMatrix>("DatasetMatrix",true);
+    ASSERT_TRUE(f.sourceNeuron);ASSERT_TRUE(f.sourceDataset);
+    const auto before=save("initial.json",f.CurrentIdentity());
+    ASSERT_TRUE(before["valid"].toBool());
+    ASSERT_EQ(owner->ReadNativeParameters(),expected);
+    owner->BeginNativeTraining(MakeConfiguredNativeTrainingPlan(config));owner->IsNeedToTrain=false;
+    const auto& controller=owner->NativeTrainingController();
+    ASSERT_EQ(controller.State(),NativeTrainingState::Finished);
+    ASSERT_TRUE(controller.ObservedPackets().empty());
+    const auto baseline=owner->CaptureBoundNativeCapacitanceBaseline();
+    ASSERT_EQ(baseline["schema_version"],QJsonValue(2));
+    ASSERT_EQ(f.CurrentIdentity(),before);
+    save("ready.json",{{"revision",before["sha256"]},{"scale",scale},{"threshold",threshold},
+                       {"controller_observations",0},{"baseline",baseline["sha256"]}});
+    if(qEnvironmentVariable("NMSDK_BRANCH_REGION_PRESENT")!="1")return;
+
+    NativeProbeRequest req;
+    req.routing=ProbeRouting::BranchSoloBurst;req.activeInput=0;req.inputId="input0";
+    req.protocolRevision="branch-distal-capacitance-boundary-v1";
+    req.baseModelRevision=before["sha256"].toString().toStdString();
+    req.expectedInputIsi=config.model.initialIsi;
+    auto generator=f.sourceDataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);
+    ASSERT_TRUE(generator);
+    NmsdkTools::ModelRevisionObserver observer;
+    auto revision=[&](bool full) {
+        return observer.Read(f.sourceNeuron,{{&generator->Output,"burst"}},full).toStdString();
+    };
+    req.readModelRevision=[&]{return revision(false);};
+    req.readFullModelRevision=[&]{return revision(true);};
+    QJsonArray isi;
+    for(double interval:req.expectedInputIsi)isi.append(interval);
+    auto& spec=req.specification;
+    spec.runId="distal-region-boundary";spec.trialId=spec.runId+"/first";spec.sampleId=config.sampleId;
+    spec.patternHash=NmsdkTools::CanonicalModelDataSha256(isi).toStdString();
+    spec.end=.1;spec.maximumSampleGap=.00005;spec.maximumSamples=2001;
+    spec.stimulusProfile=config.stimulusProfile;
+    spec.expectedStimulusIds={"pulse0","pulse1","pulse2","pulse3"};
+    spec.windows={{"input0",0,0.,.061,"pulse0"}};
+    QJsonArray samples;
+    req.onSample=[&](const NativeProbeSample& x) {
+        if(x.potentials.size()!=1)throw std::runtime_error("region_unexpected_soma_count");
+        samples.append(QJsonArray{x.time,x.stimulus,x.potentials.front()});
+    };
+    save("issued.json",{{"base",before["sha256"]},{"active_input",0},{"max_samples",2001}});
+    owner->QueueNativeProbe(std::move(req));
+    std::optional<NativeProbeResult> consumed;
+    for(int tick=0;tick<2001 && !consumed;++tick) {
+        model->Calculate();f.environment->IncreaseModelTimeByStep();
+        consumed=owner->TakeNativeProbeResult();
+    }
+    QJsonArray reasons;
+    if(consumed)for(const auto& reason:consumed->reasons)reasons.append(QString::fromStdString(reason));
+    save("boundary.json",{{"samples",samples},{"reasons",reasons},{"consumed",bool(consumed)}});
+    ASSERT_TRUE(consumed);
+    ASSERT_EQ(consumed->status,NativeProbeStatus::Completed)<<QJsonDocument(reasons).toJson().toStdString();
+    ASSERT_TRUE(consumed->observation && consumed->observation->complete);
+    ASSERT_EQ(samples.size(),2001);
+    ASSERT_EQ(f.CurrentIdentity(),before);
+    const auto edit=owner->ApplyNativeCapacitanceScale(baseline,scales,.02);
+    ASSERT_EQ(edit.status,NativeEditStatus::Applied)<<edit.reason;
+    const auto after=save("changed.json",f.CurrentIdentity());
+    ASSERT_NE(after["sha256"],before["sha256"]);
+    std::string id;
+    const auto correction=ParseNativeCapacitanceState(
+        QJsonDocument(owner->OwnedNativeCapacitanceState()).toJson(QJsonDocument::Compact).toStdString(),id);
+    ASSERT_EQ(id,after["sha256"].toString().toStdString());
+    ASSERT_EQ(owner->ReadNativeParameters(),expected);
+    const auto solo=save("solo.json",CaptureNativePhysicalModelDataAtBoundary(*owner,
+        config,controller,expected,2,0,1,implementation,&correction));
+    ASSERT_TRUE(solo["data_only"].toBool() && solo["certificate"].isNull());
+    const auto restored=PrepareNativePhysicalModelData(solo,f.storage,f.environment,implementation);
+    ASSERT_EQ(restored->capacitanceState,owner->OwnedNativeCapacitanceState());
+    ASSERT_EQ(restored->modelRevision,id);ASSERT_EQ(restored->parameters,expected);
+    const auto recognition=save("recognition.json",ConvertNativeSoloPhysicalModelDataToRecognition(
+        solo,{}, {},f.storage,f.environment,implementation));
+    const auto candidate=save("candidate.json",CreateNativePhysicalThresholdCandidate(
+        recognition,threshold,f.storage,f.environment,implementation));
+    const auto frozen=PrepareNativeFrozenPhysicalModelData(candidate,f.storage,f.environment,implementation);
+    ASSERT_EQ(frozen->parameters,expected);
+    ASSERT_EQ(candidate["threshold"].toDouble(),threshold);
+    ASSERT_EQ(frozen->modelRevision,candidate["model_revision"].toString().toStdString());
+    ASSERT_FALSE(frozen->calibrationConfirmed);
+    ASSERT_EQ(f.CurrentIdentity(),after);
+    save("complete.json",{{"scale",scale},{"threshold",threshold},{"samples",samples.size()},
+        {"presentations_before_edit",1},{"presentations_after_edit",0},{"certificate",false},
+        {"calibration_confirmed",false},{"solo_revision",solo["model_revision"]},{"candidate_revision",candidate["model_revision"]}});
+}
+}
