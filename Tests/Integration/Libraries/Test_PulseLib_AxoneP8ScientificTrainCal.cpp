@@ -12,6 +12,7 @@
 #include <cstring>
 #include <cmath>
 #include <limits>
+#include <set>
 
 namespace {
 using namespace NmsdkTests::P8Scientific;
@@ -146,9 +147,11 @@ protected:
         }
         files->Json("training-report.json",trainingReport);files->Json("training-windows.json",QJsonObject{{"windows",trainingJournal}});
     }
-    QJsonObject RestoreTarget(const QJsonArray& isi){
-        Require(isi==QJsonArray{.00104167,.0416667,.00416667,.00416667} ||
-                isi==QJsonArray{.000520833,.0208333,.00208333,.00208333},"a2_export_development_only");
+    QJsonObject RestoreTarget(const QJsonArray& isi,const QJsonArray& commonTicks={}){
+        if(commonTicks.isEmpty()){
+            Require(isi==QJsonArray{.00104167,.0416667,.00416667,.00416667} ||
+                    isi==QJsonArray{.000520833,.0208333,.00208333,.00208333},"a2_export_development_only");
+        }else CommonPacket({{"isi_s",isi},{"expected_source_ticks",commonTicks}});
         Reset(arbor,true);
         const auto before=Fingerprints(arbor);
         Packet(arbor,Doubles(isi));
@@ -294,9 +297,11 @@ TEST_F(AxoneP8ScientificTrainCal, BuildsSymmetricM4ArborWithoutCalculations){
     files->Finish(QJsonObject{{"kind","axone_p8_symmetric_M4_construction"},{"schema_version",1},{"complete",true},{"reports",reports},{"physical_calculations",0},{"scientific_P8_complete",false}});
 }
 // Separate the managed search from calibration. Inputs consist solely of an
-// untrained passive graph, its initial identity and one previously used target.
+// untrained passive graph, its initial identity and one declared target.
 TEST_F(AxoneP8ScientificTrainCal, BoundedManagedRecoveryFromPassiveArbor){
-    if(!std::getenv("TIMELEARNER_A2_SEARCH"))GTEST_SKIP()<<"Explicit A2 case required";
+    const bool common=std::getenv("TIMELEARNER_COMMON_TRAIN")!=nullptr;
+    if(!common && !std::getenv("TIMELEARNER_A2_SEARCH"))GTEST_SKIP()<<"Explicit training case required";
+    Require(!common || !std::getenv("TIMELEARNER_A2_SEARCH"),"ambiguous_training_case");
     auto logger=environment->GetLogger();ASSERT_TRUE(logger);
     struct RestoreMask {
         UEPtr<UExceptionLogger> logger;
@@ -308,8 +313,11 @@ TEST_F(AxoneP8ScientificTrainCal, BoundedManagedRecoveryFromPassiveArbor){
     dense=std::make_unique<DenseWindow>(*files);
     const auto request=JsonInput("case.json");
     const auto raw=Read(Input("arbor.json"),32*1024*1024);
-    Require(request["kind"]==QJsonValue("a2_single_managed_recovery") &&
+    Require(request["kind"]==QJsonValue(common?"common_axone_train_v1":"a2_single_managed_recovery") &&
             request["archive_sha256"]==Sha(raw),"a2_archive_binding");
+    if(common)Require(request.size()==4 &&
+            Sha(raw)=="5e369478296d7c49bd94664481975f895034f26cf46e98cbec6e393214e818de",
+            "common_passive_start");
     const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
     Require(archive["training_attested"]==QJsonValue(false) &&
             archive["classifier_attested"]==QJsonValue(false),"a2_passive_input_required");
@@ -325,7 +333,7 @@ TEST_F(AxoneP8ScientificTrainCal, BoundedManagedRecoveryFromPassiveArbor){
         Require(bool(leaf),"a2_leaf");
         CheckAxoneSectionRecovery(*leaf,3,.00025);
     }
-    const auto target=request["target"].toObject();
+    const auto target=common?CommonPacket(request["input"].toObject()):request["target"].toObject();
     const auto row=target["original_row"].toObject();
     // Both rows are historical development targets. Never mix a row with
     // another span's expected source ticks or a held-out target.
@@ -335,12 +343,12 @@ TEST_F(AxoneP8ScientificTrainCal, BoundedManagedRecoveryFromPassiveArbor){
                       ticks==QJsonArray{21,855,938,1021};
     const bool span25=isi==QJsonArray{.000520833,.0208333,.00208333,.00208333} &&
                       ticks==QJsonArray{11,428,469,511};
-    Require(target["target_sample_id"]==QJsonValue("matrix_7") && (span50 || span25),
-            "a2_target_mismatch");
+    if(!common)Require(target["target_sample_id"]==QJsonValue("matrix_7") && (span50 || span25),
+                       "a2_target_mismatch");
     condition["schedule"]="complete_sessions";
     binding["method"]="managed";binding["receiver_targets"]=QJsonArray{target};
     files->Json("case.json",request,false);
-    QJsonObject summary{{"kind","a2_managed_search"},{"complete",false},
+    QJsonObject summary{{"kind",common?"common_managed_search_v1":"a2_managed_search"},{"complete",false},
         {"threshold_fitted",false},{"independent_test",false},{"maximum_windows",128}};
     try{
         Train(true);
@@ -364,10 +372,12 @@ TEST_F(AxoneP8ScientificTrainCal, BoundedManagedRecoveryFromPassiveArbor){
     files->Finish(summary);
 }
 
-// Calibrate a frozen A2 development model in a new process. No controller
-// is attached, and the historical panel contains no independent Test inputs.
+// Calibrate a restored model in a separate process without a controller.
+// Neither calibration panel contains any independent negative inputs.
 TEST_F(AxoneP8ScientificTrainCal, CalibratesRestoredManagedDevelopmentModel){
-    if(!std::getenv("TIMELEARNER_A2_CAL"))GTEST_SKIP()<<"Explicit development calibration required";
+    const bool common=std::getenv("TIMELEARNER_COMMON_CAL")!=nullptr;
+    if(!common && !std::getenv("TIMELEARNER_A2_CAL"))GTEST_SKIP()<<"Explicit calibration required";
+    Require(!common || !std::getenv("TIMELEARNER_A2_CAL"),"ambiguous_calibration_case");
     auto logger=environment->GetLogger();ASSERT_TRUE(logger);
     struct RestoreMask {
         UEPtr<UExceptionLogger> logger;
@@ -379,8 +389,8 @@ TEST_F(AxoneP8ScientificTrainCal, CalibratesRestoredManagedDevelopmentModel){
     dense=std::make_unique<DenseWindow>(*files);
     const auto request=JsonInput("case.json");
     const auto raw=Read(Input("arbor.json"),32*1024*1024);
-    const auto panel=Read(Input("historical-cal.json"));
-    Require(request["kind"]==QJsonValue("a2_development_calibration") &&
+    const auto panel=Read(Input(common?"common-cal.json":"historical-cal.json"));
+    Require(request["kind"]==QJsonValue(common?"common_axone_cal_v1":"a2_development_calibration") &&
             request["archive_sha256"]==Sha(raw) && request["panel_sha256"]==Sha(panel) &&
             request["training_verified"]==QJsonValue(true) &&
             request["independent_test"]==QJsonValue(false),"a2_cal_binding");
@@ -392,25 +402,39 @@ TEST_F(AxoneP8ScientificTrainCal, CalibratesRestoredManagedDevelopmentModel){
     calibrationDeclaration=ParseStrictNativeJsonBytes(panel,1024*1024);
     const auto targets=calibrationDeclaration["recipients"].toArray();
     const auto trials=calibrationDeclaration["trials"].toArray();
-    Require(calibrationDeclaration["kind"]==QJsonValue("axone_p8_joint_calibration_source") &&
+    Require(calibrationDeclaration["kind"]==QJsonValue(common?"common_calibration_panel_v1":"axone_p8_joint_calibration_source") &&
             calibrationDeclaration["frequency_hz"]==QJsonValue(20000) &&
             calibrationDeclaration["end_tick"]==QJsonValue(30000) &&
             targets.size()==1 && trials.size()==17 &&
             trials[0].toObject()["isi_s"]==request["trained_isi_s"] &&
             trials[0].toObject()["sample_id"]==targets[0].toObject()["target_sample_id"],"a2_cal_wrong_panel");
     auto recipient=targets[0].toObject();
+    if(common){
+        Require(recipient["target_sample_id"]==QJsonValue("common_input") &&
+                recipient["minimum_threshold"].toDouble()==1e-9 &&
+                recipient["maximum_threshold"].toDouble()==1. &&
+                calibrationDeclaration["maximum_global_presentations"]==QJsonValue(51),
+                "common_calibration_settings");
+        std::set<std::vector<unsigned>> seen;
+        for(const auto& item:trials){
+            const auto v=item.toObject();
+            CommonPacket({{"isi_s",v["isi_s"]},{"expected_source_ticks",v["source_ticks"]}});
+            Require(seen.insert(Ticks(v["source_ticks"].toArray())).second,"common_duplicate_packet");
+        }
+    }
     Require(recipient["receiver_id"]==QJsonValue("R01") && arbor.receivers.front().id=="R1","a2_cal_recipient_mapping");
     recipient["receiver_id"]="R1";
     calibrationDeclaration["recipients"]=QJsonArray{recipient};
     files->Json("case.json",request,false);
-    QJsonObject summary{{"kind","a2_calibration_only"},{"complete",false},
+    QJsonObject summary{{"kind",common?"common_axone_calibration_v1":"a2_calibration_only"},{"complete",false},
         {"training_calls",0},{"independent_test",false},{"maximum_windows",51}};
     try{
         const auto report=Calibrate();
         Reset(arbor,false);
         const auto final=Fingerprints(arbor);
         Require(before["tree_sha256"]==final["tree_sha256"],"a2_cal_tree_changed");
-        const auto saved=RestoreTarget(request["trained_isi_s"].toArray());
+        const auto saved=RestoreTarget(request["trained_isi_s"].toArray(),
+            common?trials[0].toObject()["source_ticks"].toArray():QJsonArray{});
         files->Json("final-arbor.json",saved);
         files->Json("final-fingerprints.json",final);
         Fresh();
