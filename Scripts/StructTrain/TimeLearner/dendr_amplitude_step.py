@@ -8,19 +8,54 @@ from . import dendr_shared_step as step
 from .native_evidence import number, require
 
 
-def sensitivity(g, length, scale):
-    """Distal drive and derivative in a single isolated path with resting input."""
+def sensitivity(g, length, scale, *, middle_scale=1.):
+    """Derivative with respect to the conductance multiplier of one active site.
+
+    Capacitance changes apply to sections 2 through length, including
+    the synaptic section. Section 1 and the soma retain the reference value.
+    """
+    require(type(length) is int and length >= 1 and number(scale) > 0 and
+            .98 <= number(middle_scale) <= 1.02 and (length > 1 or middle_scale == 1.),
+            'amplitude_invalid_region')
+    alpha = .2/middle_scale
     voltage, slope = [], []
     x = dx = 0.
     for value in g:
-        z = value*1e7
+        z = number(value)*1e7
         a = 1.+scale*z
-        require(z >= 0. and .2*a*a <= 1., 'amplitude_unstable_gain')
-        dx += .2*(z*(2.*a-1.-2.*a*x)-a*a*dx)
-        x += .2*a*(scale*z-a*x)
+        require(z >= 0. and alpha*a*a <= 1., 'amplitude_unstable_gain')
+        dx += alpha*(z*(2.*a-1.-2.*a*x)-a*a*dx)
+        x += alpha*a*(scale*z-a*x)
         voltage.append(x)
         slope.append(dx)
-    return step._smooth(voltage,.2,length), step._smooth(slope,.2,length)
+
+    def downstream(seq):
+        if middle_scale == 1.:
+            return step._smooth(seq, .2, length)
+        return step._smooth(step._smooth(seq, alpha, length-2), .2, 2)
+
+    return downstream(voltage), downstream(slope)
+
+
+def middle_step(g, length, middle_scale, resistance, anchor, reference):
+    """One local proposal for equal contacts in the middle region.
+
+    g is their combined conductance. The anchor must be measured on the
+    unchanged proximal path. Recompute the trace after rounding to ohms
+    and check the response to the whole packet separately.
+    """
+    require(type(length) is int and length >= 2 and type(anchor) is int and
+            2 <= anchor < len(g)-2 and number(reference) > 0 and
+            type(resistance) is int and resistance > 0, 'amplitude_step_arguments')
+    y, dy = sensitivity(g, length, 1., middle_scale=middle_scale)
+    k = max(range(anchor-2, anchor+3), key=y.__getitem__)
+    require(0 < k < len(g)-1 and y[k] > max(y[k-1], y[k+1]) and dy[k] > 0,
+            'amplitude_local_maximum_or_slope')
+    gain = 1.+(reference-y[k])/dy[k]
+    require(gain > 0, 'amplitude_outside_domain')
+    updated = round(resistance/gain)
+    require(50*abs(updated-resistance) <= resistance, 'amplitude_outside_domain')
+    return dict(tick=k, value=y[k], slope=dy[k], gain=gain, resistance=updated)
 
 
 def solve(g, length, anchor, reference, tolerance, maximum_scale):
