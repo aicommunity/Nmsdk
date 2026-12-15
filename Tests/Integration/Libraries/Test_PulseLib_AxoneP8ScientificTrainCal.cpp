@@ -1295,6 +1295,8 @@ TEST_F(AxoneP8ScientificTrainCal, ExportsDevelopmentThresholdWithoutPresentation
 // A development-only measurement. Keep the saved A29 graph intact on disk.
 // In this isolated instance, take the receiver input from Delay2, driven
 // directly by Delay1. Segment2 and Segment3 no longer drive the receiver.
+// In stem mode the first delay is also driven directly by the common
+// segment. The first branch segment remains observable but is bypassed.
 // This is not an exportable Arbor binding or a training certificate.
 TEST_F(AxoneP8ScientificTrainCal, MeasuresShortDevelopmentBranches){
     const auto pin=std::getenv("TIMELEARNER_SHORT_DEVELOPMENT_SHA256");
@@ -1312,11 +1314,21 @@ TEST_F(AxoneP8ScientificTrainCal, MeasuresShortDevelopmentBranches){
     const auto gain=request["gain"].toDouble();
     const auto turnOn=request["turn_on"].toDouble();
     const auto threshold=request["threshold"].toDouble();
-    Require(request.size()==6 && request["preflight"].isBool() &&
-            (ticks==QJsonArray{20,85,235,520} || ticks==QJsonArray{20,84,235,520}) &&
-            delays==QJsonArray{540,457,321,40} && gain>=1.6 && gain<=2.4 &&
-            turnOn>=.016 && turnOn<=.024 && threshold>0. && threshold<1.,
-            "short_development_scope");
+    const bool direct=request["source"].toString()=="stem";
+    const bool initial=threshold==1. && delays==QJsonArray{40,40,40,40};
+    if(direct){
+        Require(request.size()==7 &&
+                (ticks==QJsonArray{20,92,253,520} || (!initial && ticks==QJsonArray{20,93,253,520})) &&
+                (initial || (threshold>0. && threshold<1. && delays==QJsonArray{540,458,306,40})),
+                "stem_development_scope");
+    }else{
+        Require(!request.contains("source") && request.size()==6 &&
+                (ticks==QJsonArray{20,85,235,520} || ticks==QJsonArray{20,84,235,520}) &&
+                delays==QJsonArray{540,457,321,40} && threshold>0. && threshold<1.,
+                "short_development_scope");
+    }
+    Require(request["preflight"].isBool() && gain>=1.6 && gain<=2.4 && turnOn>=.016 && turnOn<=.024,
+            "short_development_settings_range");
     const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
     const auto marker=model->OperationFailureSequence();
     arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
@@ -1371,6 +1383,7 @@ TEST_F(AxoneP8ScientificTrainCal, MeasuresShortDevelopmentBranches){
         const auto count=delays[int(lines.size())].toInt();
         line.delay1->DelayTime=std::nextafter(count/20000.,std::numeric_limits<double>::infinity());
         Require(line.delay1->Build(),"short_development_delay_build");
+        if(direct)connect(line.delay1,line.first,stem);
         connect(line.delay2,second,line.delay1);
         connect(line.contact,leaf,line.delay2);
         lines.push_back(line);
@@ -1382,7 +1395,7 @@ TEST_F(AxoneP8ScientificTrainCal, MeasuresShortDevelopmentBranches){
                 stem->LTZone->Threshold.GetData()==turnOn,"short_development_settings");
         int index=0;
         for(const auto& line:lines){
-            requireInput(line.delay1,line.first);
+            requireInput(line.delay1,direct ? stem : line.first);
             requireInput(line.delay2,line.delay1);
             requireInput(line.contact,line.delay2);
             Require(line.delay1->GetTimeStep()==20000 && line.delay2->GetTimeStep()==20000 &&
