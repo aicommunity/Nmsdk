@@ -71,20 +71,19 @@ def _signal(ticks):
 
 
 def _trace(task):
-    """Finite projection, optionally with derivatives at the unscaled cable.
+    """Finite projection, optionally with derivatives at the supplied layout.
 
     The gradients are taken with respect to the two fractional capacitance
     changes and the common fractional gain of the middle contacts.
     """
     model, ticks, isolated, gradients = task
     m, length = model.site, model.length
-    if gradients and (model.middle or model.distal):
-        raise ValueError("derivatives require an unscaled cable")
     source = inp.transmitter(_signal(ticks), 20., 20.)
     y = [0.] * len(source)
     slopes = [[0.] * len(source) for _ in range(3)] if gradients else ()
     for j in range(m if isolated else length, -1, -1):
-        alpha = .2 / (1. + (model.distal if j > m else model.middle if j >= 2 else 0.))
+        scale = 1. + (model.distal if j > m else model.middle if j >= 2 else 0.)
+        alpha = .2 / scale
         multiplier = (2.e7 / model.resistance if j == m else
                       1.e7 / 86.e6 if not isolated and j in (1, length) else 0.)
         x = 0.
@@ -99,7 +98,7 @@ def _trace(task):
                 for index, col in enumerate(slopes):
                     deriv[index] += alpha * h * (col[k] - h * deriv[index])
                     if index == region:
-                        deriv[index] -= change
+                        deriv[index] -= change / scale
                     if index == 2 and j == m:
                         deriv[index] += alpha * z * (drive + h * (1. - x))
                     col[k] = deriv[index]
@@ -142,8 +141,8 @@ def _position(start, gaps, one_step, measure):
     return project(start.length, start.site, gaps, request).length, False
 
 
-def _clip(planes, level, left, right):
-    polygon = [(left, -.04), (right, -.04), (right, .04), (left, .04)]
+def _clip(planes, level, left, right, radius=.04):
+    polygon = [(left, -radius), (right, -radius), (right, radius), (left, radius)]
     for base, u, v in planes:
         cut = []
         for p, q in zip(polygon, polygon[1:] + polygon[:1]):
@@ -159,7 +158,8 @@ def _clip(planes, level, left, right):
             break
     return polygon
 
-def _two_regions(rows, anchor, tick, isolated_tick, reference):
+
+def _two_regions(rows, anchor, tick, isolated_tick, reference, *, limits=None):
     """Maximise the least linearised gap under the local peak constraints.
 
     Eliminate conductance using the required isolated amplitude. First try
@@ -171,6 +171,9 @@ def _two_regions(rows, anchor, tick, isolated_tick, reference):
     if abs(tick - anchor) > 2 or any(sd):
         raise ValueError("isolated path cannot be aligned")
     retained = None
+    local = limits is not None
+    left_limit, right_limit, radius, gain_low, gain_high = (
+        limits if local else (-.02, .02, .04, -.02, .02))
 
     def solve(k, offset):
         if sg[k] <= 0.:
@@ -178,8 +181,8 @@ def _two_regions(rows, anchor, tick, isolated_tick, reference):
         ratio = -sm[k] / sg[k]
         if ratio <= 0.:
             raise ValueError("unsupported middle derivative")
-        left = max(-.02, (-.02 - offset) / ratio)
-        right = min(.02, (.02 - offset) / ratio)
+        left = max(left_limit, (gain_low - offset) / ratio)
+        right = min(right_limit, (gain_high - offset) / ratio)
         for i in range(anchor - 3, anchor + 4):
             if i == k:
                 continue
@@ -206,23 +209,23 @@ def _two_regions(rows, anchor, tick, isolated_tick, reference):
 
         # Bound each plane on the whole rectangle. Exclude only those
         # whose minimum exceeds an upper bound on the optimum.
-        upper = min(a + max(left * b, right * b) + .04 * abs(c)
+        upper = min(a + max(left * b, right * b) + radius * abs(c)
                     for a, b, c in planes())
         if upper <= _EPS:
             return upper, None
         active = [(a, b, c) for a, b, c in planes()
-                  if a + min(left * b, right * b) - .04 * abs(c) <= upper + 2.e-12]
+                  if a + min(left * b, right * b) - radius * abs(c) <= upper + 2.e-12]
         if not active or len(active) > 500:
             raise ValueError("unsupported number of limiting constraints")
         # Bisection of the feasible margin, without further model evaluations.
         low = min(a for a, _, _ in active) - 1.e-12
         high = upper + 1.e-12
-        polygon = _clip(active, low, left, right)
+        polygon = _clip(active, low, left, right, radius)
         if not polygon:
             raise ValueError("empty initial polygon")
         for _ in range(53):
             trial = (low + high) / 2.
-            candidate = _clip(active, trial, left, right)
+            candidate = _clip(active, trial, left, right, radius)
             if candidate:
                 polygon, low = candidate, trial
             else:
@@ -235,8 +238,13 @@ def _two_regions(rows, anchor, tick, isolated_tick, reference):
             raise ValueError("no resolved linear interval")
         return gap, (u, v, offset + ratio * u)
 
-    gap, point = solve(isolated_tick, 0.)
-    if point is None and isolated_tick != tick:
+    offset = 0.
+    if local:
+        if sg[isolated_tick] <= 0.:
+            raise ValueError("no local amplitude sensitivity")
+        offset = (reference - sy[isolated_tick]) / sg[isolated_tick]
+    gap, point = solve(isolated_tick, offset)
+    if point is None and not local and isolated_tick != tick:
         retained = gap
         if sg[tick] <= 0.:
             raise ValueError("no local amplitude sensitivity")
@@ -269,12 +277,61 @@ def _threshold(rows, tick, last_input):
         raise ValueError("no resolved finite threshold")
     return top - bound, (top + bound) / 2.
 
-def propose(initial, ticks, *, map_tasks=map):
+
+def _refine(current, rows, anchor, reference, last_input, run):
+    """Use one local fit at the finite solution and keep the better verified gap."""
+    if current.mode != "coupled" or current.linear_gap < 1.1 * current.gap:
+        return current
+    model = current.selected
+    # The local variables are additive changes to nominal capacitance and
+    # a fractional change to the CURRENT conductance. Keep the global
+    # limits relative to the original unscaled model.
+    radius = min(.001, .04 - abs(model.distal))
+    if radius <= 0.:
+        return current
+    fraction = model.resistance / current.initial.resistance
+    limits = (max(-.001, -.02 - model.middle), min(.001, .02 - model.middle),
+              radius, max(.98 * fraction, model.resistance / 86000000) - 1.,
+              min(1.02 * fraction, model.resistance / 8600000) - 1.)
+    try:
+        step, predicted, _, _ = _two_regions(
+            rows, anchor, current.peak_tick, current.isolated_tick, reference,
+            limits=limits)
+        if predicted < 1.1 * current.gap:
+            return current
+        middle, distal, gain = step
+        trial = replace(model, middle=model.middle + middle,
+                        distal=model.distal + distal,
+                        resistance=round(model.resistance / (1. + gain)))
+        _validate_layout(trial, current.initial)
+    except ValueError:
+        # A non-admissible optional correction cannot replace an accepted fit.
+        return current
+
+    # Simulation errors must propagate. Only failure of the finite
+    # acceptance checks below is a reason to keep the original candidate.
+    final = [v[0] for v in run(trial, range(6))]
+    try:
+        error = _check_path(final[5], current.isolated_tick, anchor, reference)
+        gap, threshold = _threshold(final[:5], current.peak_tick, last_input)
+    except ValueError:
+        return current
+    if gap < 1.1 * current.gap:
+        return current
+    return replace(current, selected=trial, mode="coupled_refined", gap=gap,
+                   linear_gap=predicted, amplitude_error=error, threshold=threshold)
+
+
+def propose(initial, ticks, *, map_tasks=map, refine=False):
     """Produce one verified design, or raise ValueError on an unsupported case.
 
     map_tasks can be an executor's ordered map. Work items are independent
     model predictions, never native training or calibration presentations.
+    Set refine=True for one additional correction of a coupled fit if its
+    linear prediction exceeded the verified finite gap by at least 10%.
     """
+    if type(refine) is not bool:
+        raise ValueError("refine requires a boolean")
     packets = _packets(ticks)
     signal = dict(frequency=20000, samples=[[i / 20000., u]
                                            for i, u in enumerate(_signal(ticks))])
@@ -348,8 +405,12 @@ def propose(initial, ticks, *, map_tasks=map):
         selected = replace(start, length=length, distal=fit.relative_change)
         linear = fit.predicted_gap
 
-    final = [v[0] for v in run(selected, range(6))]
+    final_rows = run(selected, range(6), gradients=refine and coupled)
+    final = [v[0] for v in final_rows]
     error = _check_path(final[5], isolated_tick, anchor, reference)
     gap, threshold = _threshold(final[:5], tick, ticks[-1])
-    return Decision(start, selected, "coupled" if coupled else "distal",
-                    isolated_tick, tick, error, gap, threshold, linear, retained)
+    result = Decision(start, selected, "coupled" if coupled else "distal",
+                      isolated_tick, tick, error, gap, threshold, linear, retained)
+    if refine and coupled:
+        return _refine(result, final_rows, anchor, reference, ticks[-1], run)
+    return result

@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from dataclasses import replace
 
 from .. import dendr_region_design as design
@@ -75,3 +76,64 @@ class RegionDesignTest(unittest.TestCase):
         planes = [(1., 1., 0.), (1., -1., 0.)]
         self.assertTrue(design._clip(planes, .995, -.02, .02))
         self.assertFalse(design._clip(planes, 1.01, -.02, .02))
+
+
+    def test_refine_requires_explicit_boolean(self):
+        for value in (1, "false", None):
+            with self.assertRaisesRegex(ValueError, "boolean"):
+                design.propose({}, (), refine=value)
+
+    def test_local_derivatives_after_rescaling(self):
+        # A short cable suffices to check both capacitance columns and the
+        # conductance derivative independently of the optimisation.
+        model = design.Layout(5, 3, 50000000, -.015, .034)
+        packet = (20, 85, 235, 520)
+        y, middle, distal, gain = design._trace((model, packet, False, True))
+        self.assertEqual(y, design._trace((model, packet, False, False))[0])
+        for attr, slope in (("middle", middle), ("distal", distal), ("resistance", gain)):
+            step = 500 if attr == "resistance" else 1.e-5
+            values = []
+            for sign in (-1, 1):
+                m = replace(model, **{attr: getattr(model, attr) + sign * step})
+                values.append(design._trace((m, packet, False, False))[0])
+            den = -2. * step / model.resistance if attr == "resistance" else 2. * step
+            error = max(abs((b - a) / den - r) for a, b, r in zip(*values, slope))
+            self.assertLess(error, 4.e-10)
+            self.assertGreater(max(map(abs, slope)), 1.e-5)
+
+    def test_local_radius(self):
+        planes = [(1., 0., 1.)]
+        self.assertTrue(design._clip(planes, 1.002, -.001, .001))
+        self.assertFalse(design._clip(planes, 1.002, -.001, .001, .001))
+
+    def test_no_optional_run_without_predicted_benefit(self):
+        initial = design.Decision(self.base, self.base, "coupled", 5, 5,
+                                  0., .1, .35, .105, None)
+        def trial(state):
+            return design._refine(state, (), 5, .2, 4, lambda *_: self.fail())
+        self.assertIs(trial(initial), initial)
+        update = replace(initial, linear_gap=.2)
+        with patch.object(design, "_two_regions", return_value=((0., 0., 0.), .109, 5, None)):
+            self.assertIs(trial(update), update)
+        with patch.object(design, "_two_regions", side_effect=ValueError("infeasible")):
+            self.assertIs(trial(update), update)
+
+    def test_one_finite_check_and_rollback(self):
+        initial = design.Decision(self.base, self.base, "coupled", 5, 5,
+                                  0., .1, .35, .2, None)
+        for peak, accepted in ((.291, False), (.28, True), (.401, False)):
+            calls = []
+            def run(model, indices):
+                calls.append(model)
+                return [([0.] * 5 + [x] + [0.] * 4,)
+                        for x in [.4, peak, .25, .26, .27, .2]]
+            with patch.object(design, "_two_regions",
+                              return_value=((.0001, .0002, .0001), .12, 5, None)):
+                result = design._refine(initial, (), 5, .2, 4, run)
+            self.assertEqual(len(calls), 1)
+            if accepted:
+                self.assertEqual(result.selected, calls[0])
+                self.assertAlmostEqual(result.gap, .12)
+                self.assertEqual(result.mode, "coupled_refined")
+            else:
+                self.assertIs(result, initial)
