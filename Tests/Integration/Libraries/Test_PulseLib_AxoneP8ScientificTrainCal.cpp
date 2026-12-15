@@ -11,6 +11,7 @@
 #include <cstdint>
 #include <cstring>
 #include <cmath>
+#include <functional>
 #include <limits>
 #include <set>
 
@@ -104,7 +105,52 @@ protected:
         }
         return QJsonObject{{"target_sample_id","common_input"},{"original_row",row}};
     }
-    void FreshJoint(){
+    // Only the two development inputs may enable passive taps inside the arbor.
+    void ObserveDevelopmentStages(){
+        struct Stage {
+            QString name;
+            UEPtr<NAxoneCommon> component;
+            QJsonArray edges;
+            bool high=false;
+        };
+        std::vector<Stage> stages;
+        auto add=[&](const QString& name,auto component){
+            Require(bool(component) && component->GetTimeStep()==20000,"stage_binding");
+            stages.push_back({name,component,{},false});
+        };
+        auto stem=arbor.tree->GetComponentL<NAxoneChain>("Stem",true);
+        Require(bool(stem),"stage_stem");
+        add("stem",stem->GetComponentL<NAxoneSegment>("Segment1",true));
+        unsigned index=0;
+        for(const auto& path:arbor.receivers.front().paths){
+            auto leaf=dynamic_pointer_cast<NAxoneChainAndDelay>(arbor.tree->GetPortComponent(path.port));
+            Require(bool(leaf),"stage_leaf");
+            const auto prefix=QString("branch%1.").arg(++index);
+            for(int i=1;i<=3;++i){
+                add(prefix+"segment"+QString::number(i),
+                    leaf->GetComponentL<NAxoneSegment>("Segment"+std::to_string(i),true));
+                if(i<3)add(prefix+"delay"+QString::number(i),
+                    leaf->GetComponentL<NAxoneDelay>("Delay"+std::to_string(i),true));
+            }
+        }
+        // All transitions use the same post-Calculate sample as the dense trace.
+        FreshJoint([&](unsigned tick){
+            for(auto& stage:stages){
+                const auto& value=stage.component->Output.GetData();
+                Require(value.GetSize()==1 && (value(0,0)==0. || value(0,0)==1.),"stage_binary");
+                const bool high=value(0,0)==1.;
+                if(high!=stage.high)stage.edges.append(int(tick));
+                stage.high=high;
+            }
+        });
+        QJsonObject edges;
+        for(const auto& stage:stages){
+            Require(!stage.high && !edges.contains(stage.name),"stage_incomplete");
+            edges[stage.name]=stage.edges;
+        }
+        files->Json("stages.json",QJsonObject{{"edges",edges},{"end_exclusive",true}});
+    }
+    void FreshJoint(const std::function<void(unsigned)>& observe={}){
         Reset(arbor,true);const auto frozen=Fingerprints(arbor);const auto recipients=frozen["recipients"].toArray();
         for(unsigned i=0;i<arbor.receivers.size();++i){const auto row=binding["receiver_targets"].toArray()[int(i)].toObject()["original_row"].toObject();
             const auto isi=Doubles(row["isi_s"].toArray());Packet(arbor,isi);Reset(arbor,true);AxoneArborReadoutRequest q;
@@ -113,7 +159,9 @@ protected:
             for(const auto& r:recipients)q.expectedReceiverSha256.push_back(r.toObject()["model_sha256"].toString().toStdString());
             const auto name="joint"+std::to_string(i);dense->Open(arbor,name);q.onSample=[this](const AxoneArborSample& s){dense->Sample(s.tick,s.time,s.source);};
             AxoneArborReadout readout;readout.Begin(arbor,q);const auto marker=model->OperationFailureSequence();
-            for(unsigned tick=0;tick<=30000;++tick){model->Calculate();NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);Require(readout.Observe(),"p8_science_joint_observe");environment->IncreaseModelTimeByStep();}
+            for(unsigned tick=0;tick<=30000;++tick){model->Calculate();NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);Require(readout.Observe(),"p8_science_joint_observe");
+                if(observe)observe(tick);
+                environment->IncreaseModelTimeByStep();}
             const auto result=readout.Finish();auto record=JointJson(result);record["traces"]=dense->Close();files->Json(name+".json",record);
             Require(result.captureComplete&&result.samples==30001,"p8_science_joint_complete");}
     }
@@ -1270,7 +1318,14 @@ TEST_F(AxoneP8ScientificTrainCal, ReadsOneUnlabelledCommonPacketAfterColdImport)
     files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("CommonWindow");
     dense=std::make_unique<DenseWindow>(*files);
     files->Json("case.json",request,false);
-    FreshJoint();
+    if(std::getenv("TIMELEARNER_DEVELOPMENT_STAGES")){
+        const auto ticks=request["input"].toObject()["expected_source_ticks"].toArray();
+        Require(Sha(raw)=="7f130453f402fe782ab06ab3a32e45366ec3dbcf92faf3911ef8e555355fb161" &&
+                zone->Threshold.GetData()==1. &&
+                (ticks==QJsonArray{20,100,270,520} || ticks==QJsonArray{20,85,270,520}),
+                "development_stage_scope");
+        ObserveDevelopmentStages();
+    }else FreshJoint();
     Reset(arbor,true);
     const auto after=Fingerprints(arbor);
     Require(after["tree_sha256"]==request["frozen"].toObject()["tree_sha256"] &&
