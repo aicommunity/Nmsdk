@@ -1326,10 +1326,16 @@ TEST_F(AxoneP8ScientificTrainCal, MeasuresShortDevelopmentBranches){
     const bool initial=threshold==1. && delays==QJsonArray{40,40,40,40};
     if(direct && request.contains("center")){
         // Pin one development centre in the SHA-256-pinned request. The silent
-        // recording must use that centre. Only the two internal onsets
-        // may move, one at a time by a single tick, after the update.
+        // recording and saved model must use that centre. After the update
+        // shift one internal onset, or explicitly translate the internal pair.
         const auto center=request["center"].toArray();
-        Require(request.size()==8 && center.size()==4 && ticks.size()==4 &&
+        const bool joint=request.contains("joint_shift");
+        const int shift=request["joint_shift"].toInt(0);
+        if(joint){
+            Require(!initial && !snapshot && (shift==-1 || shift==1),
+                    "stem_development_joint");
+        }
+        Require(request.size()==(joint ? 9 : 8) && center.size()==4 && ticks.size()==4 &&
                 center[0].toInt()==20 && center[3].toInt()==520 &&
                 ticks[0]==center[0] && ticks[3]==center[3] && delays.size()==4,
                 "stem_development_center");
@@ -1339,9 +1345,12 @@ TEST_F(AxoneP8ScientificTrainCal, MeasuresShortDevelopmentBranches){
             Require(a>=20 && a<=520 && b>=20 && b<=520 &&
                     a-center[i-1].toInt()>=40 && b-ticks[i-1].toInt()>=40,
                     "stem_development_packet");
+            if(joint && i<3){
+                Require(b-a==shift,"stem_development_joint");
+            }
             distance+=std::abs(a-b);
         }
-        Require(distance<=(initial ? 0 : 1),"stem_development_neighbour");
+        Require(joint || distance<=(initial ? 0 : 1),"stem_development_neighbour");
         if(!initial){
             Require(threshold>0. && threshold<1. && delays[3].toInt()==40,
                     "stem_development_threshold");
