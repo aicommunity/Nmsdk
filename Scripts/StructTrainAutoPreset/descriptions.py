@@ -137,13 +137,15 @@ def classifier(p):
   old=load(p.with_name('README.md')).lstrip('\ufeff').split('<!-- end of control -->')[-1].strip()
   return ['# Iris. Контроль сетевой классификации','## Постановка','В данном проекте SpikeClassifier содержит три NNeuronTrainer. Сравните их реакции на одном и том же входе. Это отдельная сетевая задача. Числа ошибок опыта 51 → 61 относятся к одному нейрону и сюда не переносятся.','## Проверка','Откройте копию проекта. Начальный вектор классификатора в секундах — `0.1056 0.0667 0.1288 0.1417 0.2`. Сохраните пятый калибровочный вход и проследите за каждым из трёх тренеров. В исходном состоянии обучение включено, задано значение LTZThreshold 0,0047. Отдельно запишите ответы после окончания обучения.','## Ожидаемый результат','При успешном обучении формируется структура каждого нейрона. На повторном предъявлении фиксированного образца в режиме распознавания структура должна сохраняться. Проверьте согласие выхода классификатора с активностью отдельных нейронов. Случаи без ответа и с несколькими ответами учитывайте отдельно. Эталон точности для этой конфигурации в серии Ерёменко не измерялся.','<!-- end of control -->',old]
  return ['# Iris. Три класса по четыре примера','## Постановка','Архивный NClassifier объединяет 12 компонентов NNeuronTrainer. Первый индекс обозначает класс, второй — номер примера в классе. Цель проверки — проследить, как сеть объединяет ответы отдельных нейронов одного класса.','## Порядок проверки','1. Откройте рабочую копию каталога, так как включено автосохранение. Оставьте IsNeedToTrain = 0.\\n2. Сравните ответ на исходный InputPattern `0.0444 0.1083 0.0237 0.0333 0.2` с откликом на паттерн одного из тренеров. Задержки указаны в секундах, последняя относится к калибровочному входу.\\n3. Запишите активность тренеров по группам, решение Classifier и пороги LTZone. Повторите предъявление без изменения структуры.','## Ожидаемый результат','В модели должны оставаться три группы по четыре тренера. При неизменных начальных условиях ожидается повторяемый ответ без перестройки дендритов. Если отклика нет, проверьте пороги отдельных компонентов. В файле параметров встречается учебный порог 100. Отсутствие срабатывания само по себе не доказывает ошибку классификации. Контрольных значений точности для этой сети в опыте на одном нейроне нет.']
-projects=sorted(p for folder in (auto,classic) for p in folder.rglob('*.ini') if p.name.lower()=='project.ini')
+projects=sorted(p for folder in (auto,classic) for p in folder.rglob('*.ini') if p.name.lower()=='project.ini' and (auto/'Comparison') not in p.parents)
 projects.extend(next((root/n).glob('*.ini')) for n in ('SpikeSamples/Classifier/SpikeIrisClassifier','!OldConfigs/Test_3classes_4ex'))
 generated={}
 for p in projects:
  text='\n\n'.join(x for x in (build(p) if classic in p.parents or auto in p.parents else classifier(p)) if x)+'\n'
  old=p.parent.parent==classic
  dest=p.with_name('Description.rtf' if old else 'README.md')
+ # Manual classifier guides may have superseded the generated control block after a merge.
+ if p.parent.name=='SpikeIrisClassifier' and '<!-- end of control -->' not in load(dest): continue
  generated[dest]=text.encode('cp1251' if old else 'utf8')
  if not old:
   data=p.read_bytes()
