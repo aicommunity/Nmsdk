@@ -86,7 +86,7 @@ def _snapshot_job(job, proposal):
     return fixed
 
 
-def fit(spec, target, run, preflight):
+def fit(spec, target, run, preflight, *, correct_timing=False):
     """Return the deterministic prediction and at most one fixed geometry.
 
     Invalid inputs and unresolvable peaks fail closed. No alternate geometry,
@@ -96,7 +96,8 @@ def fit(spec, target, run, preflight):
     audit_execution('preflight', Path(preflight), job)
     initial = load(Path(preflight)/'initial-state.json')
     proposal, y = design.propose(initial, window.drive(target), min_resistance=8600000,
-                                 max_length=512, max_contacts=128, tolerance=1.e-5)
+                                 max_length=512, max_contacts=128, tolerance=1.e-5,
+                                 correct_timing=correct_timing)
     if proposal['status'] != 'check':
         return proposal, y, None
     require(len(y) == common.END+1 and all(isfinite(a) and 0 <= a < 1. for a in y),
