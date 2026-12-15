@@ -559,6 +559,67 @@ TEST_F(AxoneP8ScientificTrainCal, ReplaysRecordedReceiverBoundaryWithOneTranslat
     files->Finish(QJsonObject{{"kind","a3_receiver_boundary"},{"complete",true},{"windows",windows},
                              {"training",false},{"source_driven",false},{"independent_test",false}});
 }
+TEST_F(AxoneP8ScientificTrainCal, MeasuresHistoricalTeacherOnOneRestoredReference){
+    if(!std::getenv("TIMELEARNER_A4_TEACHER"))GTEST_SKIP()<<"Explicit A4 reference required";
+    auto logger=environment->GetLogger();ASSERT_TRUE(logger);
+    struct RestoreMask {
+        UEPtr<UExceptionLogger> logger;
+        unsigned mask;
+        ~RestoreMask(){logger->SetDebugSysEventsMask(mask);}
+    } restore{logger.Get(),logger->GetDebugSysEventsMask()};
+    logger->SetDebugSysEventsMask(restore.mask & ~unsigned(RDK_SYS_DEBUG_PROPERTIES));
+    const auto request=JsonInput("case.json");
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    const auto declared=Read(Input("teacher25.json"));
+    Require(request["kind"]==QJsonValue("a4_teacher_reference") && request["archive_sha256"]==Sha(raw) &&
+            Sha(declared)=="31bf9034ee6d40a34d3b27dcd7c7cbfc21f05fcaacda09f085b856d5037036a6",
+            "a4_historical_case");
+    binding=ParseStrictNativeJsonBytes(declared,1024*1024);
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    const auto before=Fingerprints(arbor);
+    Require(arbor.receivers.size()==1 && before==request["trained"].toObject(),"a4_receiver");
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("A4Teacher");
+    files->Json("case.json",request,false);
+    dense=std::make_unique<DenseWindow>(*files);
+    AxoneArborLocalSequenceItem item;
+    item.controller=Controller(0,true);
+    item.training=Local(0);
+    item.training.plasticityEnabled=false;
+    item.training.diagnosticReferenceOnly=true;
+    item.training.endTick=2000;
+    item.feedbackDelaySeconds.assign(4,.002);
+    item.auxiliaryPrefix="A4Feedback";
+    Require(item.training.feedbackMode==AxoneLocalFeedbackMode::PhysicalTeacher &&
+            item.training.teacherFirstIsi==.02999996 && item.training.rules.size()==4,
+            "a4_teacher_declaration");
+    AxoneArborLocalSequence sequence("A4_teacher",arbor,{item});
+    Packet(arbor,item.training.sourceIsi);Reset(arbor,true);
+    sequence.StartNextReceiver();
+    const auto p=sequence.Next();
+    Require(p && p->presentation.purpose=="CapturingReferences" &&
+            p->presentation.inputIndex==0 && p->presentation.request.endTick==2000,
+            "a4_reference_only");
+    dense->Open(arbor,"reference",true);
+    Reset(arbor,true);sequence.Begin();Calculate(2000);
+    const auto observation=sequence.Finish();
+    const auto traces=dense->Close();
+    Require(observation.captureComplete && observation.packetPreserved && !sequence.Next(),
+            "a4_complete_single_reference");
+    sequence.CompleteReceiver();
+    Require(sequence.Complete() && !sequence.RecoveryRequired(),"a4_cleanup");
+    const auto report=sequence.Report();
+    files->Json("sequence.json",report);
+    const auto session=report["receivers"].toArray().at(0).toObject()["training_at_closed_session"].toObject();
+    // Archive identity inspection requires a quiescent generator after cleanup.
+    Reset(arbor,true);
+    Require(session["state"]==QJsonValue("DiagnosticReferenceOnly") &&
+            session["training_complete"]==QJsonValue(false) && Fingerprints(arbor)==before,
+            "a4_unmodified_model");
+    files->Finish(QJsonObject{{"kind","a4_teacher_reference"},{"complete",true},
+                             {"training",false},{"independent_test",false},{"traces",traces}});
+}
 TEST_F(AxoneP8ScientificTrainCal, ContinuesCalibrationFromIndependentlyReadTrainingWithoutTrain){
     files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("P8ScientificCalContinuation");dense=std::make_unique<DenseWindow>(*files);
     QJsonObject summary{{"kind","axone_p8_retained_training_Cal_continuation"},{"schema_version",1},{"complete",false},
