@@ -2896,6 +2896,27 @@ template<class Owner> void WindowServicePreservesClippedGroupBudget() {
     EXPECT_TRUE(clipped);EXPECT_GT(service.CompositeSampledFrames(),0u);SaveWindowService(f,"actual-clipped-group-budget");
 }
 }
+TEST(NativeCandidateWindowService,BranchReservesFullGroupBeforeIssuingNextProbe)
+{
+    NativeCompositeFixture<NNeuronTimeLearnerBranch> f(2000,false,64,false,true);
+    auto c=ActualCold7Declaration(f);
+    c.protocolRevision="reserve-group-v1/"+c.protocolRevision+"/sample-grid-v1/1/5";
+    c.search.tolerances.sync=.2;
+    c.maximumModelSeconds=c.composite->maximumGroupModelSeconds+.1;
+    auto plan=MakeConfiguredNativeTrainingPlan(c);
+    plan.probe.onPrepared=f.prototype.onPrepared;
+    plan.probe.onSample=f.prototype.onSample;
+    ServiceStart(f,plan);
+    ServiceTicks(f);
+    const auto& service=f.owner->NativeTrainingController();
+    ASSERT_EQ(service.Outcome(),TrainingStatus::BudgetExhausted)<<service.Reason();
+    EXPECT_EQ(service.Reason(),"native_composite_insufficient_group_reserve");
+    EXPECT_FALSE(service.Certificate());
+    EXPECT_FALSE(service.References());
+    ASSERT_EQ(service.CompositeMeasurements().size(),1u);
+    EXPECT_EQ(service.CompositeMeasurements().front().groupState,NativeMatchedOmissionState::Completed);
+    EXPECT_EQ(f.preparations,4u);
+}
 TEST(NativeCandidateWindowService,BranchSampleGridChecksBothRepeatedSearchAndPortableFinal)
 {
     NativeCompositeFixture<NNeuronTimeLearnerBranch> f(2000,false,64,false,true);
