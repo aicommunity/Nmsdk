@@ -20,6 +20,7 @@ calibration=[]
 holdout=[]
 comparisons=[]
 alltests={}
+selective=[]
 decisions=[]
 missing=[]
 
@@ -114,8 +115,11 @@ for backend in ["Learner","Trainer"]:
                 calibration.append(dict(backend=backend,**score,**metrics(rows)))
         if number in ("MC03","MC05","MC06"):
             assert event("replaced")["seconds"]>0 and event("class")["seconds"]>0
+            selective.append(dict(backend=backend,case=number,loaded=sum(count),first_match=True,
+                                  prototype_seconds=event("replaced")["seconds"],frozen_after_prototype=sum(count)-1,
+                                  class_seconds=event("class")["seconds"],frozen_after_class=sum(count)-count[1]))
         test=select("panel")
-        alltests[name]={r["id"]:r["native"] for r in test}
+        alltests[name]={r["id"]:r for r in test}
         summary.append(dict(case=number,backend=backend,counts="/".join(map(str,count)),seconds=t["seconds"],
             steps=t["steps"],first_effective=t["effective"],**metrics(test)))
         for key,trials in [("train",select("first","train")),("panel",test),("held_out",select("other","panel"))]:
@@ -125,7 +129,11 @@ for backend in ["Learner","Trainer"]:
     left,right=alltests.get("MC05"+backend),alltests.get("MC06"+backend)
     if left and right:
         assert left.keys()==right.keys()
-        comparisons.append(dict(backend=backend,paired=len(left),changed=sum(left[i]!=right[i] for i in left)))
+        reference=alltests.get("MC03"+backend,{})
+        assert all(r["outputs"]==right[i]["outputs"] for i,r in reference.items()),backend
+        comparisons.append(dict(backend=backend,paired=len(left),
+            changed=sum(left[i]["native"]!=right[i]["native"] for i in left),
+            changed_spikes=sum(left[i]["outputs"]!=right[i]["outputs"] for i in left)))
 for case in ("Learner-restore","Trainer-restore","Learner-only","Learner-preset","Learner-second2","Learner-second3","MC01Learner-layout","MC01Trainer-layout"):
     items=collect(case)
     if items and case.endswith("-layout"):
@@ -136,9 +144,10 @@ save("decisions.csv",decisions)
 save("calibration.csv",calibration)
 save("holdout.csv",holdout)
 save("inhibition.csv",comparisons)
+save("selective.csv",selective)
 print("completed",len(summary),"missing",missing)
 if missing and not args.partial:raise SystemExit(1)
-lines=["# Контрольная серия MC01–MC10","","## Нативные решения на панели Iris","",
+lines=["# Контрольная серия MC01–MC10","","[Методика и выводы](Analysis.ru.md) · [Руководство](../../Docs/GUI/StructuralTraining/README.ru.md)","","## Нативные решения на панели Iris","",
        "Верным считается единственный ожидаемый класс. «Ошибка» означает единственный неверный класс. При нескольких выходах выбор победителя не подменяет исходное решение. N — число разных предъявлений после исключения пересечений с обучением. Время дано по модельным часам. Итерации сети учитывают общие границы предъявлений. Эффективные шаги в CSV относятся к первому прототипу.","",
        "| Опыт | Нейрон | Прототипы | Время, с | Итерации | N | Верно | Ошибка | Тишина | Несколько |",
        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|"]
@@ -147,6 +156,12 @@ for r in summary:
 lines+=["","## Парная проверка торможения",""]
 for c in comparisons:
     lines.append("- {backend} — состав ответивших классов изменился на {changed} из {paired} совпадающих входов MC05 и MC06.".format(**c))
+lines+=["","## MC07–MC09. Повторное открытие и выборочное обучение","",
+    "В MC07 сверяются все графы после загрузки и ответ на первый пример. В MC08 переобучается первый прототип после сдвига входа на 1 мс. В MC09 заново обучается второй класс. В обоих случаях физические структуры за пределами выбранной группы должны совпасть. Время дано в модельных секундах.","",
+    "| Опыт | Нейрон | MC07, графов | MC08, с | Без изменения | MC09, с | Без изменения |",
+    "|---|---|---:|---:|---:|---:|---:|"]
+for r in selective:
+    lines.append("| {case} | {backend} | {loaded} | {prototype_seconds} | {frozen_after_prototype} | {class_seconds} | {frozen_after_class} |".format(**r))
 lines+=["","## MC10. Девять калибровочных входов MC03","",
         "Сетка проверена на выходных импульсах сети при одном и том же пороге ИЛИ. Эти девять входов исключены из проверки. Основная панель выше измерена при фиксированном пороге 0,0115 В. Результаты сетки не переносятся на неё задним числом.","",
         "| Нейрон | Порог, В | Верно | Ошибка | Тишина | Несколько |",
