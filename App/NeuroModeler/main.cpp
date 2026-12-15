@@ -21,6 +21,7 @@
 
 #include "UGEngineControlWidget.h"
 #include "UGuiShellController.h"
+#include "../../Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/StructuralTrainingWorkspace.h"
 #include "UEngineControlStripWidget.h"
 #ifdef RDK_USE_LLM
 #include "NmsdkRegisterLlm.h"
@@ -395,6 +396,7 @@ int main(int argc, char *argv[])
     shell->setStrip(strip);
     strip->bindHost(&w);
     shell->installWindowMenuActions();
+    NMSDK::structural::ui::installStructuralTrainingMenu(w, AppCore.application);
     shell->loadSettings(QString::fromStdString(AppCore.guiShellPreset));
 
 #ifdef RDK_USE_LLM
