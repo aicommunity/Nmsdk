@@ -1302,9 +1302,10 @@ TEST_F(AxoneP8ScientificTrainCal, MeasuresShortDevelopmentBranches){
     const auto pin=std::getenv("TIMELEARNER_SHORT_DEVELOPMENT_SHA256");
     if(!pin)GTEST_SKIP()<<"Explicit short-branch experiment required";
     // A replayable development recipe is separate from the Arbor archive.
-    // Capture and restoration stop before packet injection or calculation.
+    // Only explicit replay proceeds past restoration to the recorded centre.
     const auto action=qgetenv("TIMELEARNER_STEM_MODEL");
-    const bool restoring=action=="restore",snapshot=restoring || action=="capture";
+    const bool replay=action=="replay";
+    const bool restoring=replay || action=="restore",snapshot=restoring || action=="capture";
     Require(snapshot || action.isEmpty(),"stem_model_action");
     const auto spec=restoring ? Read(Input("model.json"),64*1024*1024) : Read(Input("short.json"));
     Require(Sha(spec)==QString::fromLatin1(pin),"short_development_input");
@@ -1464,8 +1465,17 @@ TEST_F(AxoneP8ScientificTrainCal, MeasuresShortDevelopmentBranches){
         check();
         files->Json("model.json",bundle,false);
     }
-    files->Json("request.json",request,false);
-    const bool preflight=request["preflight"].toBool();
+    auto executed=request;
+    if(replay){
+        // The entire graph has already matched its frozen identity. There
+        // is no second configuration file and no delay or threshold update.
+        Packet(arbor,Doubles(row["isi_s"].toArray()));
+        Reset(arbor,true);
+        check();
+        executed["preflight"]=false;
+    }
+    files->Json("request.json",executed,false);
+    const bool preflight=executed["preflight"].toBool();
     if(!preflight){
         auto trace=files->BeginFramed("trace.csv",64ull*1024*1024);
         trace->Append("tick,time,source,stem,first0,d10,d20,soma0,first1,d11,d21,soma1,"
