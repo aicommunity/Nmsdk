@@ -70,9 +70,12 @@ def metrics(p,unit):
     applied='off' if r['mode']=='A' else ('none' if not rec else 'full' if all(x[15] for x in rec) else 'partial')
     r.update(state='complete' if ok else 'limit',preset=applied,builds=int(start[4]),preset_us=float(start[5]) if r['mode']!='A' else 0,
              train_s=round(float(stop[1])-float(start[1]),9),iterations=len(its),initial=shape(before),final=shape(after))
-    seq=[r['initial']]+its
+    # Also count the updates of the unfinished iteration on a censored run.
+    seq=[r['initial']]+its+[r['final']]
     for field in 'DS':
-        r['edits'+field]=sum(abs(b-a) for l,h in zip(seq,seq[1:]) for a,b in zip(l[field],h[field]))
+        changes=[sum(abs(l[field][j]-h[field][j]) for l,h in zip(seq,seq[1:])) for j in range(5)]
+        r['changes'+field]=changes
+        r['edits'+field]=sum(changes)
     if r['mode']=='B':assert before==after
     if not ok:return r
     assert after==graph[2] and events[-1][2]==start[4]

@@ -64,6 +64,8 @@ def collect(label):
                             for field in ('t','a','inputs'):
                                 ch[tag+'_'+field]=r[tag][field][j] if tag in r else None
                         ch['min_T'],ch['max_T']=r['tau_s'][j] if 'tau_s' in r else (None,None)
+                        ch['edits_D']=r['changesD'][j]
+                        ch['edits_S']=r['changesS'][j]
                         channels.append(ch)
                     for it in trace(p):iters.append(dict(version=label,key=k,mode=mode,rep=rep,**it))
         for p in src.glob('22-*-*'):
