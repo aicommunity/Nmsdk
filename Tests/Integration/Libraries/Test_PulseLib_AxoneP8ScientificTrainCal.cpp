@@ -22,6 +22,7 @@ protected:
     AxoneArborBindings arbor;QJsonObject condition,binding,calibrationDeclaration;ULongTime originalTime=0;
     std::unique_ptr<NmsdkTests::AxoneStudyArtifacts> files;std::unique_ptr<DenseWindow> dense;
     unsigned windows=0;QJsonArray trainingJournal;QJsonObject trainingReport;
+    void ReceiverFeedbackProbe(bool displaced);
     void SetUp()override{
         const auto& core=NmsdkTests::InitEngineForPulseLibTests();storage=core.storage;environment=core.environment;
         Require(storage&&environment,"p8_science_engine");originalTime=environment->GetTime().GetTime();
@@ -791,6 +792,15 @@ TEST_F(AxoneP8ScientificTrainCal, PerturbsOneAlignedDelayAndMeasuresThreeLocalUp
 }
 TEST_F(AxoneP8ScientificTrainCal, ProbesReceiverFeedbackBeforeDuringAndAfterThresholdCalibration){
     if(!std::getenv("TIMELEARNER_A5_RECEIVER"))GTEST_SKIP()<<"Explicit A5 receiver probe required";
+    ReceiverFeedbackProbe(false);
+}
+
+TEST_F(AxoneP8ScientificTrainCal, MeasuresReceiverFeedbackOnDisplacedArchive){
+    if(!std::getenv("TIMELEARNER_A11_RECEIVER"))GTEST_SKIP()<<"Explicit A11 receiver probe required";
+    ReceiverFeedbackProbe(true);
+}
+
+void AxoneP8ScientificTrainCal::ReceiverFeedbackProbe(bool displaced){
     auto logger=environment->GetLogger();ASSERT_TRUE(logger);
     struct RestoreMask {
         UEPtr<UExceptionLogger> logger;
@@ -801,7 +811,8 @@ TEST_F(AxoneP8ScientificTrainCal, ProbesReceiverFeedbackBeforeDuringAndAfterThre
     const auto request=JsonInput("case.json");
     const auto raw=Read(Input("arbor.json"),32*1024*1024);
     const auto declared=Read(Input("teacher25.json"));
-    Require(request["kind"]==QJsonValue("a5_receiver_probe") && request["archive_sha256"]==Sha(raw) &&
+    const QString kind=displaced ? "a11_receiver_probe" : "a5_receiver_probe";
+    Require(request["kind"]==kind && request["archive_sha256"]==Sha(raw) &&
             Sha(declared)=="31bf9034ee6d40a34d3b27dcd7c7cbfc21f05fcaacda09f085b856d5037036a6",
             "a5_historical_case");
     binding=ParseStrictNativeJsonBytes(declared,1024*1024);
@@ -810,7 +821,30 @@ TEST_F(AxoneP8ScientificTrainCal, ProbesReceiverFeedbackBeforeDuringAndAfterThre
     NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
     const auto before=Fingerprints(arbor);
     Require(arbor.receivers.size()==1 && before==request["trained"].toObject(),"a5_receiver");
-    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("A5Receiver");
+    // A verified, previously perturbed A4 archive is imported in each process.
+    // The correction, if any, is determined externally from the first recording.
+    const auto step=request["correction_ticks"];
+    const bool repair=displaced && step==QJsonValue(-1);
+    if(displaced){
+        Require((step==QJsonValue(0) || repair) && request["physical_windows"]==QJsonValue(1) &&
+                request["independent_test"]==QJsonValue(false) && request["plasticity"]==QJsonValue(false) &&
+                arbor.receivers.front().paths.size()==4,"a11_one_window");
+        const auto marker=model->OperationFailureSequence();
+        auto leaf=arbor.tree->GetPortComponent(arbor.receivers.front().paths.front().port);
+        Require(bool(leaf),"a11_first_path");
+        auto delay=leaf->GetComponentL<NAxoneDelay>("Delay1",true);
+        Require(bool(delay) && std::floor(delay->DelayTime.GetData()*20000.)==621.,"a11_displacement");
+        if(repair){
+            delay->DelayTime=std::nextafter((621.+step.toInt())/20000.,std::numeric_limits<double>::infinity());
+            Require(delay->Build(),"a11_rebuild");
+            model->Init();
+            Reset(arbor,true);
+            Require(Fingerprints(arbor)==request["original"].toObject(),"a11_restore_graph");
+        }
+        NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);
+    }
+    const auto configured=Fingerprints(arbor);
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>(displaced ? "A11Receiver" : "A5Receiver");
     files->Json("case.json",request,false);
     dense=std::make_unique<DenseWindow>(*files);
     auto zone=arbor.receivers.front().receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);
@@ -818,14 +852,20 @@ TEST_F(AxoneP8ScientificTrainCal, ProbesReceiverFeedbackBeforeDuringAndAfterThre
     Require(bool(zone) && zone->Threshold.GetData()==1. && threshold>0. && threshold<1.,
             "a5_threshold");
     QJsonArray rows;
-    for(unsigned i=0;i<3;++i){
+    for(unsigned i=displaced ? 1u : 0u;i<(displaced ? 2u : 3u);++i){
         const auto name="receiver"+std::to_string(i);
         const auto marker=model->OperationFailureSequence();
         zone->Threshold=i==1 ? threshold : 1.;
         model->Init();
         Reset(arbor,true);
         const auto expected=Fingerprints(arbor);
-        Require(expected==(i==1 ? request["calibrated"].toObject() : before),"a5_model");
+        auto target=i==1 ? request["calibrated"].toObject() : before;
+        if(displaced && !repair){
+            // The calibrated receiver is unchanged. Only the tree still
+            // contains the one-tick displacement.
+            target["tree_sha256"]=configured["tree_sha256"];
+        }
+        Require(expected==target,"receiver_probe_model");
         AxoneArborLocalSequenceItem item;
         item.controller=Controller(0,true);
         item.training=Local(0);
@@ -868,7 +908,7 @@ TEST_F(AxoneP8ScientificTrainCal, ProbesReceiverFeedbackBeforeDuringAndAfterThre
                                 {"reference_valid",observation.evidence.observation.valid},
                                 {"fingerprints",expected}});
     }
-    files->Finish(QJsonObject{{"kind","a5_receiver_probe"},{"complete",true},
+    files->Finish(QJsonObject{{"kind",kind},{"complete",true},
                              {"training",false},{"independent_test",false},{"probes",rows}});
 }
 TEST_F(AxoneP8ScientificTrainCal, ReadsOneUnlabelledCommonPacketAfterColdImport){
