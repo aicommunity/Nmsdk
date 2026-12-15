@@ -139,6 +139,21 @@ TEST_F(AxoneManagedBuilderCheck, CapturesOnePassiveP8ConductionWindow){
     } restore{logger.Get(),logger->GetDebugSysEventsMask()};
     logger->SetDebugSysEventsMask(restore.mask & ~unsigned(RDK_SYS_DEBUG_PROPERTIES));
     auto b=science::ConstructPrivateArbor(*model,binding,read("receiver.json"),"A1Passive");
+    // Keep the four-row source and its clock. For the archived 25 ms
+    // control, move the omitted row beyond a short observation horizon.
+    // A valid comparison requires all remaining measured ticks to match.
+    unsigned last=EndTick;
+    const auto omission=binding["omit_source_ordinal"];
+    if(!omission.isUndefined()){
+        const auto row=binding["receiver_targets"].toArray().at(0).toObject()["original_row"].toObject();
+        ASSERT_EQ(row["isi_s"].toArray(),(QJsonArray{.000520833,.0208333,.00208333,.00208333}));
+        ASSERT_TRUE(omission==QJsonValue(3) || omission==QJsonValue(4));
+        auto isi=science::Doubles(row["isi_s"].toArray());
+        if(omission==QJsonValue(3))isi[2]+=isi[3];
+        isi[3]=.125;
+        last=2000;
+        science::Packet(b,isi);
+    }
     science::Reset(b,true);
     const auto before=science::Fingerprints(b);
     const auto archive=NmsdkTools::ExportAxoneArborArchive(b);
@@ -187,7 +202,7 @@ TEST_F(AxoneManagedBuilderCheck, CapturesOnePassiveP8ConductionWindow){
         for(auto field:{"terminal","input","synapse","soma"})csv<<",Path"<<i<<'.'<<field;
     csv<<",potential,response\n";
     const auto marker=model->OperationFailureSequence();
-    for(unsigned tick=0;tick<=EndTick;++tick){
+    for(unsigned tick=0;tick<=last;++tick){
         const double now=environment->GetTime().GetDoubleTime();
         Need(std::abs(now-double(tick)/Frequency)<1e-12,"a1_clock");
         model->Calculate();
@@ -195,6 +210,11 @@ TEST_F(AxoneManagedBuilderCheck, CapturesOnePassiveP8ConductionWindow){
         csv<<tick<<','<<now;
         auto put=[&](double value){Need(std::isfinite(value),"a1_nonfinite");csv<<','<<value;};
         auto emitScalar=[&](const auto& property){put(science::Scalar(property.GetData()));};
+        if(!omission.isUndefined()){
+            const bool high=(tick>=11 && tick<31) || (tick>=428 && tick<448) ||
+                (omission==QJsonValue(4)?(tick>=469 && tick<489):(tick>=511 && tick<531));
+            Need(science::Scalar(source->Output.GetData())==double(high),"a1_omission_source_ticks");
+        }
         emitScalar(source->Output);
         for(const auto& seg:segments){
             emitScalar(seg->Inertial->Input);emitScalar(seg->Inertial->Output);
