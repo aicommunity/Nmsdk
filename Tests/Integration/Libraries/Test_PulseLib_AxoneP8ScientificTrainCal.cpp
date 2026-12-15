@@ -22,7 +22,7 @@ protected:
     AxoneArborBindings arbor;QJsonObject condition,binding,calibrationDeclaration;ULongTime originalTime=0;
     std::unique_ptr<NmsdkTests::AxoneStudyArtifacts> files;std::unique_ptr<DenseWindow> dense;
     unsigned windows=0;QJsonArray trainingJournal;QJsonObject trainingReport;
-    enum class Probe { ThresholdSeries, Displaced, Initial, TerminalAlignment };
+    enum class Probe { ThresholdSeries, Displaced, Initial, TerminalAlignment, TerminalReference };
     void ReceiverFeedbackProbe(Probe mode);
     QJsonObject ReceiverProbeRow(const QJsonObject& expected,const QJsonObject& traces,bool valid){
         // A cold import replaces the entire graph, including its LTZone.
@@ -822,6 +822,11 @@ TEST_F(AxoneP8ScientificTrainCal, MeasuresReceiverFeedbackAfterTerminalAlignment
     ReceiverFeedbackProbe(Probe::TerminalAlignment);
 }
 
+TEST_F(AxoneP8ScientificTrainCal, MeasuresSomaticPeaksAfterTerminalAlignment){
+    if(!std::getenv("TIMELEARNER_A17_REFERENCE"))GTEST_SKIP()<<"Explicit A17 reference probe required";
+    ReceiverFeedbackProbe(Probe::TerminalReference);
+}
+
 TEST_F(AxoneP8ScientificTrainCal, ReadsReceiverThresholdAfterGraphReplacement){
     if(!std::getenv("TIMELEARNER_A15_IMPORT"))GTEST_SKIP()<<"Explicit A15 import check required";
     const auto raw=Read(Input("arbor.json"),32*1024*1024);
@@ -846,7 +851,8 @@ TEST_F(AxoneP8ScientificTrainCal, ReadsReceiverThresholdAfterGraphReplacement){
 }
 
 void AxoneP8ScientificTrainCal::ReceiverFeedbackProbe(Probe mode){
-    const bool align=mode==Probe::TerminalAlignment;
+    const bool reference=mode==Probe::TerminalReference;
+    const bool align=mode==Probe::TerminalAlignment || reference;
     const bool initial=mode==Probe::Initial || align;
     const bool displaced=mode==Probe::Displaced;
     const bool single=mode!=Probe::ThresholdSeries;
@@ -860,8 +866,8 @@ void AxoneP8ScientificTrainCal::ReceiverFeedbackProbe(Probe mode){
     const auto request=JsonInput("case.json");
     const auto raw=Read(Input("arbor.json"),32*1024*1024);
     const auto declared=Read(Input("teacher25.json"));
-    const QString kind=align ? "a15_aligned_probe" : initial ? "a13_initial_probe" :
-                       displaced ? "a11_receiver_probe" : "a5_receiver_probe";
+    const QString kind=reference ? "a17_reference_probe" : align ? "a15_aligned_probe" :
+                       initial ? "a13_initial_probe" : displaced ? "a11_receiver_probe" : "a5_receiver_probe";
     Require(request["kind"]==kind && request["archive_sha256"]==Sha(raw) &&
             Sha(declared)=="31bf9034ee6d40a34d3b27dcd7c7cbfc21f05fcaacda09f085b856d5037036a6",
             "a5_historical_case");
@@ -936,7 +942,8 @@ void AxoneP8ScientificTrainCal::ReceiverFeedbackProbe(Probe mode){
         NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);
     }
     const auto configured=Fingerprints(arbor);
-    const auto directory=align ? "A15Receiver" : initial ? "A13Receiver" : displaced ? "A11Receiver" : "A5Receiver";
+    const auto directory=reference ? "A17Receiver" : align ? "A15Receiver" :
+                         initial ? "A13Receiver" : displaced ? "A11Receiver" : "A5Receiver";
     files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>(directory);
     files->Json("case.json",request,false);
     dense=std::make_unique<DenseWindow>(*files);
@@ -948,11 +955,12 @@ void AxoneP8ScientificTrainCal::ReceiverFeedbackProbe(Probe mode){
     for(unsigned i=single ? 1u : 0u;i<(single ? 2u : 3u);++i){
         const auto name="receiver"+std::to_string(i);
         const auto marker=model->OperationFailureSequence();
-        zone->Threshold=i==1 ? threshold : 1.;
+        const bool atOperatingThreshold=i==1 && !reference;
+        zone->Threshold=atOperatingThreshold ? threshold : 1.;
         model->Init();
         Reset(arbor,true);
         const auto expected=Fingerprints(arbor);
-        auto target=i==1 ? request["calibrated"].toObject() : before;
+        auto target=atOperatingThreshold ? request["calibrated"].toObject() : before;
         if((displaced && !repair) || align){
             // Only the axonal delay settings differ from the reference tree.
             target["tree_sha256"]=configured["tree_sha256"];
@@ -1006,7 +1014,7 @@ void AxoneP8ScientificTrainCal::ReceiverFeedbackProbe(Probe mode){
         Require(attempt["complete_physical_windows"]==QJsonValue(1) &&
                 attempt["learning_presentations"]==QJsonValue(0) &&
                 attempt["edit_journal"].toArray().isEmpty() &&
-                (i==1 || observation.evidence.observation.valid),"a5_packet_or_control");
+                (atOperatingThreshold || observation.evidence.observation.valid),"a5_packet_or_control");
         Reset(arbor,true);
         NmsdkTools::RequireNativeOperationsUnchanged(*model,observationMarker);
         rows.append(ReceiverProbeRow(expected,traces,observation.evidence.observation.valid));
