@@ -1,4 +1,5 @@
 #include "TimeLearnerProbeJob.h"
+#include "TimeLearner/SampleTiming.h"
 #include "TimeLearnerProbeEvidenceWriter.h"
 #include "TimeLearnerProbeChannelDiagnostics.h"
 #include "TimeLearnerFeedbackProfileImport.h"
@@ -145,6 +146,10 @@ ConfiguredNativeTraining IdleConfiguration(const Job& j,const std::vector<InputP
         PeakSelectionPolicy::IsolatedWindow:j.selection;
     c.maximumReferenceProbes=parameters.size();c.maximumModelSeconds=j.duration;c.maximumWallSeconds=j.wallSeconds;
     c.search.normalization=j.model.normalization;c.search.maximumProbes=1;c.search.maximumEdits=1;
+    // The idle owner validates this exact declaration even without a search.
+    // Carry over the signed grid instead of imposing the default sync tolerance.
+    if(const auto grid=ParseSampleTiming(j.protocolRevision,j.stimulus.frequencyHz,j.gap))
+        c.search.tolerances.sync=double(grid->numerator)/double(grid->denominator);
     c.search.maximumCandidatesPerInput=1;c.search.maximumSweeps=1;c.search.resistanceSubdivisionDepth=0;
     for(std::size_t i=0;i<parameters.size();++i) {
         const auto& p=parameters[i];c.model.inputs[i].resistance=p.resistance;

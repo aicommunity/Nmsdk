@@ -91,6 +91,59 @@ def audit_batch(directory, job, corpus, phase):
         native_process_attested=False, scientific_verdict=None)
 
 
+def target_peak_gap(observation):
+    """Compare disjoint intervals on a complete target trace, including a spiking control.
+
+    Only the nonspiking high-threshold gate below can stop a calibration.
+    """
+    o = observation
+    require(o.get('complete') is True and o.get('valid') is True and o.get('censored') is False
+        and o.get('label') == 'target' and o.get('reset_policy') == 'reset_per_trial'
+        and o.get('model_before') and o.get('model_before') == o.get('model_after')
+        and (o.get('threshold_potential_source') or {}).get('path') == '$.LTZone.Potential',
+        'dendr_target_trace_invalid')
+    f = number(o.get('frequency_hz'))
+    start = number(o.get('begin'))
+    samples = o.get('samples')
+    events = o.get('stimulus_times')
+    require(f in (2000,20000) and isinstance(samples,list) and len(samples) >= 2
+        and equal(number(o.get('end')) - start, (len(samples)-1)/f)
+        and isinstance(events,list) and len(events) == 4, 'dendr_target_trace_incomplete')
+    ticks = []
+    for event in events:
+        dt = number(event) - start
+        k = round(dt*f)
+        require(0 <= k < len(samples) and (not ticks or k > ticks[-1]) and equal(dt,k/f),
+            'dendr_target_event_off_grid')
+        ticks.append(k)
+    split = ticks[-1]
+    values = []
+    for k,s in enumerate(samples):
+        require(equal(number(s.get('time')) - start,k/f), 'dendr_target_sample_off_grid')
+        values.append(number(s.get('lt_potential')))
+    early = max(range(split), key=values.__getitem__)
+    late = max(range(split,len(values)), key=values.__getitem__)
+    return dict(early_maximum=values[early],post_last_maximum=values[late],
+        early_tick=early,post_last_tick=late,last_stimulus_tick=split,
+        target_gap=values[late]-values[early])
+
+
+def screen_target(observation,job,corpus):
+    """Necessary condition on the first target only. Never proposes a threshold."""
+    model = job['source_model_data']
+    require(model.get('threshold') == 100 and observation.get('spike_count') == 0
+        and observation.get('spike_times') == [] and observation.get('model_before') == model['model_revision']
+        and observation.get('sample_id') == 'matrix_0', 'dendr_target_high_threshold_required')
+    peaks = target_peak_gap(observation)
+    _check_observation(observation,job['trials'][0],corpus['patterns'][0],corpus['frequency_hz'])
+    require(all(s.get('lt_output') == 0 for s in observation['samples']), 'dendr_target_output_detected')
+    stop = peaks['early_maximum'] >= peaks['post_last_maximum']
+    return dict(kind='dendr_timelearner2_target_screen',schema_version=1,**peaks,
+        source_job_sha256=job['sha256'],source_model_revision=model['model_revision'],
+        status='nonseparable' if stop else 'requires_Cal_foils',threshold=None,
+        calibration_complete=False,Test_used=False,classification_assessed=False)
+
+
 def threshold_from_peaks(rows):
     """One predeclared candidate, including the target's early LT maximum."""
     require(len(rows) == 17 and sum(r['label'] == 'target' for r in rows) == 1 and
@@ -118,12 +171,12 @@ def propose_threshold(directory, job, corpus):
         'dendr_threshold_complete_nonspiking_characterisation_required')
     _,observations = load_physical_model_data_evaluation(Path(directory)/'evaluation.json'); rows=[]
     for o in observations:
-        anchor = number(o['stimulus_times'][-1]); samples=o['samples']
+        samples=o['samples']
         whole = max(number(s['lt_potential']) for s in samples)
         row=dict(sample_id=o['sample_id'],label=o['label'],whole_maximum=whole)
         if o['label'] == 'target':
-            row.update(early_maximum=max(number(s['lt_potential']) for s in samples if after(anchor,s['time'])),
-                post_last_maximum=max(number(s['lt_potential']) for s in samples if not after(anchor,s['time'])))
+            peaks = target_peak_gap(o)
+            row.update(early_maximum=peaks['early_maximum'],post_last_maximum=peaks['post_last_maximum'])
         rows.append(row)
     return dict(kind='dendr_timelearner2_Cal_threshold_proposal',schema_version=1,rows=rows,
         source_job_sha256=job['sha256'],source_model_revision=job['source_model_data']['model_revision'],
@@ -139,11 +192,23 @@ def Cal_passed(result):
 
 def audit_cold_target(directory,job,corpus):
     """Audit one true cold import without weakening the two-label scorer."""
+    model=job['source_model_data']
+    require(job == make_job(model,corpus,'ColdTarget',job['run_id']), 'dendr_cold_target_job_changed')
+    observation=_audit_single(directory,job,corpus['patterns'][0],corpus['frequency_hz'])
+    last=observation['stimulus_times'][-1];early=[t for t in observation['spike_times'] if after(last,t)]
+    hits=[t for t in observation['spike_times'] if not after(last,t)]
+    return dict(kind='dendr_timelearner2_single_cold_target_control',schema_version=1,physical_windows=1,
+        model_revision=model['model_revision'],classification='TP' if hits else 'FN',early_spikes=early,
+        window_spikes=hits,full_primary_checked=True,multilabel_criterion_assessed=False,
+        native_process_attested=False,scientific_verdict=None)
+
+
+def _audit_single(directory,job,pattern,frequency):
+    """Caller supplies the expected job rebuilt from the declaration."""
     from .native_pipeline_worker import COMMON_EXECUTION,EXECUTION_FIELDS,_artifact_records
     from .recognition_trial_evidence import _recognition_trial_batch
     directory=Path(directory);model=job['source_model_data']
-    require(job == make_job(model,corpus,'ColdTarget',job['run_id']), 'dendr_cold_target_job_changed')
-    execution=load(directory/'execution.json'); ticks=execution['model_ticks']; frequency=corpus['frequency_hz']
+    execution=load(directory/'execution.json'); ticks=execution['model_ticks']
     require(execution['sha256'] == digest({k:v for k,v in execution.items() if k != 'sha256'}) and
         set(execution) == COMMON_EXECUTION|EXECUTION_FIELDS['physical-model-evaluate'] and
         execution['kind'] == 'timelearner_native_physical_model_evaluation_execution' and
@@ -170,13 +235,45 @@ def audit_cold_target(directory,job,corpus):
     observation=load(directory/'trial-0.json')
     with _recognition_trial_batch(model,physical_data=True) as audit_trial:
         require(audit_trial(observation)['valid_observation'], 'dendr_cold_target_incomplete_window')
-    _check_observation(observation,trial,corpus['patterns'][0],frequency)
-    last=observation['stimulus_times'][-1];early=[t for t in observation['spike_times'] if after(last,t)]
-    hits=[t for t in observation['spike_times'] if not after(last,t)]
-    return dict(kind='dendr_timelearner2_single_cold_target_control',schema_version=1,physical_windows=1,
-        model_revision=model['model_revision'],classification='TP' if hits else 'FN',early_spikes=early,
-        window_spikes=hits,full_primary_checked=True,multilabel_criterion_assessed=False,
-        native_process_attested=False,scientific_verdict=None)
+    _check_observation(observation,trial,pattern,frequency)
+    return observation
+
+
+def calibration_queue(target_directory, model, corpus, run_id):
+    """After one ColdTarget at threshold 100, release either zero or exactly 16 jobs."""
+    require(model.get('threshold') == 100, 'dendr_target_high_threshold_required')
+    first = make_job(model,corpus,'ColdTarget',run_id)
+    observed = _audit_single(target_directory,first,corpus['patterns'][0],corpus['frequency_hz'])
+    result = screen_target(observed,first,corpus)
+    if result['status'] == 'nonseparable':
+        return result, []
+    panel = make_job(model,corpus,'characterisation',run_id)
+    require(panel['trials'][0] == first['trials'][0] and
+        {t['sample_id'] for t in panel['trials'][1:]} == {f'cal_{i:03}' for i in range(16)},
+        'dendr_threshold_Cal_only')
+    jobs = []
+    for trial in panel['trials'][1:]:
+        one = dict(first,trials=[trial])
+        del one['sha256']
+        one['sha256'] = digest(one)
+        jobs.append(one)
+    return result,jobs
+
+
+def collect_calibration(target_directory,foil_directories,model,corpus,run_id):
+    """Rebuild the queue and join independent cold trials. Confirmation remains separate."""
+    screen,jobs = calibration_queue(target_directory,model,corpus,run_id)
+    require(jobs and set(foil_directories) == {x['trials'][0]['sample_id'] for x in jobs},
+        'dendr_threshold_complete_Cal_required')
+    rows = [dict(sample_id='matrix_0',label='target',early_maximum=screen['early_maximum'],
+        post_last_maximum=screen['post_last_maximum'],whole_maximum=screen['post_last_maximum'])]
+    for job,pattern in zip(jobs,phase_patterns(corpus,'characterisation')[1:]):
+        o = _audit_single(foil_directories[pattern['id']],job,pattern,corpus['frequency_hz'])
+        require(o['spike_count'] == 0 and all(s['lt_output'] == 0 for s in o['samples']),
+            'dendr_threshold_complete_nonspiking_characterisation_required')
+        rows.append(dict(sample_id=o['sample_id'],label=o['label'],
+            whole_maximum=max(number(s['lt_potential']) for s in o['samples'])))
+    return dict(rows=rows,screen=screen,**threshold_from_peaks(rows),scientific_verdict=None)
 
 
 def replay_fingerprint(observation):
