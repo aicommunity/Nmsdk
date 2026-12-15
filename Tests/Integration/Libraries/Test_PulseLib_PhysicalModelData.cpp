@@ -1086,16 +1086,26 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     ASSERT_EQ(config.model.inputs.size(),4u);
     for(const int i:{0,1})config.model.inputs[i].attachment=105;
     config.model.allocatedCableLengths={105};
-    const std::vector<InputParameters> expected={{105,1,86e6},{105,1,86e6},{63,2,62068322.},{1,1,86e6}};
     // D43 uses a single bounded correction relative to D32. The native
     // edit below is applied directly to a fresh 25 pF model, however.
     const auto selection=qEnvironmentVariable("NMSDK_BRANCH_REGION_PAIR");
-    ASSERT_TRUE(selection.isEmpty() || selection=="D43");
-    const bool paired=selection=="D43";
+    const bool corrected=selection=="D50";
+    ASSERT_TRUE(selection.isEmpty() || selection=="D43" || corrected);
+    const bool paired=selection=="D43" || corrected;
+    const double resistance=corrected ? 62717816. : 62068322.;
+    if(corrected) {
+        auto& bounds=config.search.bounds.at(2);
+        ASSERT_EQ(bounds.minimumResistance,62068322.);
+        ASSERT_EQ(bounds.maximumResistance,62068322.);
+        config.model.inputs[2].resistance=resistance;
+        bounds.minimumResistance=bounds.maximumResistance=resistance;
+    }
+    const std::vector<InputParameters> expected={{105,1,86e6},{105,1,86e6},{63,2,resistance},{1,1,86e6}};
     constexpr double originalDistal=1.0062069788596226;
     const double scale=paired ? 1.020892332568987 : originalDistal;
     const double middle=paired ? .9889206889693831 : 1.;
-    const double threshold=paired ? .13357919030213278 : .13299789731909967;
+    const double threshold=corrected ? .13308410270317067 :
+                           (paired ? .13357919030213278 : .13299789731909967);
     const double limit=paired ? .021 : .02;
     ASSERT_LE(std::abs(middle-1.),.02);
     ASSERT_LE(std::abs(scale/originalDistal-1.),.02);
@@ -1146,52 +1156,61 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
                        {"controller_observations",0},{"baseline",baseline["sha256"]}});
     if(qEnvironmentVariable("NMSDK_BRANCH_REGION_PRESENT")!="1")return;
 
-    NativeProbeRequest req;
-    req.routing=ProbeRouting::BranchSoloBurst;req.activeInput=0;req.inputId="input0";
-    req.protocolRevision="branch-distal-capacitance-boundary-v1";
-    req.baseModelRevision=before["sha256"].toString().toStdString();
-    req.expectedInputIsi=config.model.initialIsi;
-    auto generator=f.sourceDataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);
-    ASSERT_TRUE(generator);
-    NmsdkTools::ModelRevisionObserver observer;
-    auto revision=[&](bool full) {
-        return observer.Read(f.sourceNeuron,{{&generator->Output,"burst"}},full).toStdString();
+    auto probe=[&](const QJsonObject& identity,bool middlePath,QJsonArray& samples) {
+        const int active=middlePath ? 2 : 0;
+        NativeProbeRequest req;
+        req.routing=ProbeRouting::BranchSoloBurst;req.activeInput=active;req.inputId=middlePath ? "input2" : "input0";
+        req.protocolRevision=middlePath ? "branch-middle-correction-v1" : "branch-distal-capacitance-boundary-v1";
+        req.baseModelRevision=identity["sha256"].toString().toStdString();
+        req.expectedInputIsi=config.model.initialIsi;
+        auto generator=f.sourceDataset->GetComponentL<NPulseGeneratorTransit>("Generator1",true);
+        ASSERT_TRUE(generator);
+        NmsdkTools::ModelRevisionObserver observer;
+        auto revision=[&](bool full) {
+            return observer.Read(f.sourceNeuron,{{&generator->Output,"burst"}},full).toStdString();
+        };
+        req.readModelRevision=[&]{return revision(false);};
+        req.readFullModelRevision=[&]{return revision(true);};
+        QJsonArray isi;
+        for(double interval:req.expectedInputIsi)isi.append(interval);
+        auto& spec=req.specification;
+        spec.runId=middlePath ? "middle-correction" : "distal-region-boundary";spec.trialId=spec.runId+"/first";spec.sampleId=config.sampleId;
+        spec.patternHash=NmsdkTools::CanonicalModelDataSha256(isi).toStdString();
+        spec.end=.1;spec.maximumSampleGap=.00005;spec.maximumSamples=2001;
+        spec.stimulusProfile=config.stimulusProfile;
+        spec.expectedStimulusIds={"pulse0","pulse1","pulse2","pulse3"};
+        if(middlePath)spec.windows={{"input2",0,0.,.061,"pulse2"}};
+        else spec.windows={{"input0",0,0.,.061,"pulse0"}};
+        req.onSample=[&](const NativeProbeSample& x) {
+            if(x.potentials.size()!=1)throw std::runtime_error("region_unexpected_soma_count");
+            samples.append(QJsonArray{x.time,x.stimulus,x.potentials.front()});
+        };
+        save(middlePath ? "middle-issued.json" : "issued.json",{{"base",identity["sha256"]},{"active_input",active},{"max_samples",2001}});
+        owner->QueueNativeProbe(std::move(req));
+        std::optional<NativeProbeResult> consumed;
+        for(int tick=0;tick<2001 && !consumed;++tick) {
+            model->Calculate();f.environment->IncreaseModelTimeByStep();
+            consumed=owner->TakeNativeProbeResult();
+        }
+        QJsonArray reasons;
+        if(consumed)for(const auto& reason:consumed->reasons)reasons.append(QString::fromStdString(reason));
+        save(middlePath ? "middle.json" : "boundary.json",{{"samples",samples},{"reasons",reasons},{"consumed",bool(consumed)}});
+        ASSERT_TRUE(consumed);
+        ASSERT_EQ(consumed->status,NativeProbeStatus::Completed)<<QJsonDocument(reasons).toJson().toStdString();
+        ASSERT_TRUE(consumed->observation && consumed->observation->complete);
+        ASSERT_EQ(samples.size(),2001);
+        ASSERT_EQ(f.CurrentIdentity(),identity);
     };
-    req.readModelRevision=[&]{return revision(false);};
-    req.readFullModelRevision=[&]{return revision(true);};
-    QJsonArray isi;
-    for(double interval:req.expectedInputIsi)isi.append(interval);
-    auto& spec=req.specification;
-    spec.runId="distal-region-boundary";spec.trialId=spec.runId+"/first";spec.sampleId=config.sampleId;
-    spec.patternHash=NmsdkTools::CanonicalModelDataSha256(isi).toStdString();
-    spec.end=.1;spec.maximumSampleGap=.00005;spec.maximumSamples=2001;
-    spec.stimulusProfile=config.stimulusProfile;
-    spec.expectedStimulusIds={"pulse0","pulse1","pulse2","pulse3"};
-    spec.windows={{"input0",0,0.,.061,"pulse0"}};
     QJsonArray samples;
-    req.onSample=[&](const NativeProbeSample& x) {
-        if(x.potentials.size()!=1)throw std::runtime_error("region_unexpected_soma_count");
-        samples.append(QJsonArray{x.time,x.stimulus,x.potentials.front()});
-    };
-    save("issued.json",{{"base",before["sha256"]},{"active_input",0},{"max_samples",2001}});
-    owner->QueueNativeProbe(std::move(req));
-    std::optional<NativeProbeResult> consumed;
-    for(int tick=0;tick<2001 && !consumed;++tick) {
-        model->Calculate();f.environment->IncreaseModelTimeByStep();
-        consumed=owner->TakeNativeProbeResult();
-    }
-    QJsonArray reasons;
-    if(consumed)for(const auto& reason:consumed->reasons)reasons.append(QString::fromStdString(reason));
-    save("boundary.json",{{"samples",samples},{"reasons",reasons},{"consumed",bool(consumed)}});
-    ASSERT_TRUE(consumed);
-    ASSERT_EQ(consumed->status,NativeProbeStatus::Completed)<<QJsonDocument(reasons).toJson().toStdString();
-    ASSERT_TRUE(consumed->observation && consumed->observation->complete);
-    ASSERT_EQ(samples.size(),2001);
-    ASSERT_EQ(f.CurrentIdentity(),before);
+    ASSERT_NO_FATAL_FAILURE(probe(before,false,samples));
     const auto edit=owner->ApplyNativeCapacitanceScale(baseline,scales,limit);
     ASSERT_EQ(edit.status,NativeEditStatus::Applied)<<edit.reason;
     const auto after=save("changed.json",f.CurrentIdentity());
     ASSERT_NE(after["sha256"],before["sha256"]);
+    if(corrected) {
+        QJsonArray response;
+        ASSERT_NO_FATAL_FAILURE(probe(after,true,response));
+    }
     std::string id;
     const auto correction=ParseNativeCapacitanceState(
         QJsonDocument(owner->OwnedNativeCapacitanceState()).toJson(QJsonDocument::Compact).toStdString(),id);
@@ -1214,7 +1233,7 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     ASSERT_FALSE(frozen->calibrationConfirmed);
     ASSERT_EQ(f.CurrentIdentity(),after);
     save("complete.json",{{"scale",scale},{"threshold",threshold},{"samples",samples.size()},
-        {"presentations_before_edit",1},{"presentations_after_edit",0},{"certificate",false},
+        {"presentations_before_edit",1},{"presentations_after_edit",int(corrected)},{"certificate",false},
         {"calibration_confirmed",false},{"solo_revision",solo["model_revision"]},{"candidate_revision",candidate["model_revision"]}});
 }
 }
