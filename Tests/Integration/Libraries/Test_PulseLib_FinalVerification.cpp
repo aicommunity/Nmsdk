@@ -7,6 +7,62 @@
 
 namespace {
 using namespace NMSDK::TimeLearner;
+TEST(SampleTiming, InclusiveRationalBoundaryWithoutRoundingUp)
+{
+    const auto compare=[](int hz,int steps,double sync,const std::string& ratio){
+        auto rule=ParseSampleTiming("train/sample-grid-v1/"+ratio,hz,1./hz);
+        const auto first=std::uint64_t(1500+steps);
+        return CompareTiming(rule,sync,.1,.1,SamplePlateau{1000,first,first,unsigned(hz)},
+            .1,.1,SamplePlateau{10,510,510,unsigned(hz)});
+    };
+    for(int steps=-3;steps<=3;++steps){
+        const auto x=compare(20000,steps,.0001,"1/10000");
+        EXPECT_EQ(x.within,std::abs(steps)<=2);
+        EXPECT_EQ(x.low,double(steps)/20000);EXPECT_EQ(x.high,x.low);
+        EXPECT_EQ(compare(2000,steps,.0001,"1/10000").within,steps==0);
+    }
+    for(int steps:{39,40,41})EXPECT_EQ(compare(2000,steps,.02,"1/50").within,steps<=40);
+    EXPECT_FALSE(compare(20000,2,.000075,"3/40000").within);
+    EXPECT_TRUE(compare(20000,1,.000075,"3/40000").within);
+    EXPECT_TRUE(compare(20000,0,0.,"0/1").within);
+    EXPECT_FALSE(compare(20000,1,0.,"0/1").within);
+}
+
+TEST(SampleTiming, OriginPlateauAndLegacyWitness)
+{
+    const auto rule=ParseSampleTiming("train/sample-grid-v1/1/10000",20000,.00005);
+    const auto old=ParseSampleTiming("native_protocol",20000,.00005);
+    constexpr double x=.026150000000001228,y=.026250000000004547;
+    EXPECT_FALSE(CompareTiming(old,.0001,x,x,{},y,y,{}).within);
+    SamplePlateau m{20,543,543,20000},a{20,545,545,20000};
+    auto result=CompareTiming(rule,.0001,x,x,m,y,y,a);
+    EXPECT_TRUE(result.within);EXPECT_EQ(result.low,-.0001);EXPECT_EQ(result.high,-.0001);
+    a={10000000000000000ULL,10000000000000525ULL,10000000000000526ULL,20000};
+    result=CompareTiming(rule,.0001,x,x,m,y,y,a);
+    EXPECT_FALSE(result.within);EXPECT_EQ(result.low,-.00015);EXPECT_EQ(result.high,-.0001);
+    a.last+=15;
+    result=CompareTiming(rule,.0001,y,y,a,y,y,a,true);
+    EXPECT_TRUE(result.within);EXPECT_EQ(result.low,0.);EXPECT_EQ(result.high,0.);
+}
+
+TEST(SampleTiming, RejectsInconsistentAndUnrepresentableEvidence)
+{
+    const auto rule=ParseSampleTiming("train/sample-grid-v1/1/10000",20000,.00005);
+    for(const auto* ratio:{"v1/1/0","v1/-1/50","v1/1/50/","v2/1/50","v1/01/50","v1/1/1000000001"})
+        EXPECT_THROW(ParseSampleTiming(std::string("train/sample-grid-")+ratio,20000,.00005),std::invalid_argument);
+    EXPECT_THROW(ParseSampleTiming("train/sample-grid-v1/1/10000",2000,.00005),std::invalid_argument);
+    EXPECT_THROW(rule->CheckTolerance(std::nextafter(.0001,1.)),std::invalid_argument);
+    const SamplePlateau a{20,545,545,20000};
+    auto trial=[&](std::optional<SamplePlateau> candidate) {
+        return CompareTiming(rule,.0001,0.,0.,candidate,0.,0.,a);
+    };
+    EXPECT_THROW(trial({}),std::invalid_argument);
+    EXPECT_THROW(trial(SamplePlateau{20,19,21,20000}),std::invalid_argument);
+    EXPECT_THROW(trial(SamplePlateau{20,22,21,20000}),std::invalid_argument);
+    EXPECT_THROW(trial(SamplePlateau{20,21,21,2000}),std::invalid_argument);
+    EXPECT_THROW(trial(SamplePlateau{0,1,9000000000000000000ULL,20000}),std::overflow_error);
+}
+
 VerificationProtocol Protocol(std::size_t n,ProbeRouting routing=ProbeRouting::ClassicBurst)
 {
     VerificationProtocol p;p.routing=routing;p.revision="native_protocol";p.sampleId="target";

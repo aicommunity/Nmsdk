@@ -62,7 +62,8 @@ public:
         rawHash.addData(bytes);rawBytes+=std::uint64_t(bytes.size());
         int offset=0;
         while(offset<bytes.size()){
-            const int count=std::min(bytes.size()-offset,int(FrameRawLimit-pendingSize));
+            // Append checked bytes.size() against FrameRawLimit before narrowing.
+            const int count=std::min(int(bytes.size())-offset,int(FrameRawLimit-pendingSize));
             std::memcpy(pending.data()+pendingSize,bytes.constData()+offset,std::size_t(count));
             pendingSize+=unsigned(count);offset+=count;
             peakPendingBytes=std::max(peakPendingBytes,pendingSize);
