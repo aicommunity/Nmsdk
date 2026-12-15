@@ -1,0 +1,57 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iris — динамика NNeuronLearner</title>
+<style>
+*{box-sizing:border-box}body{max-width:1260px;margin:32px auto;padding:0 2vw 56px;font:16px/1.5 "Segoe UI",sans-serif;color:#142d46;background:#f5f8fb}h1{font-size:30px;margin-bottom:4px}h2{font-size:20px;margin-top:8px}p{margin:8px 0 16px}.controls,section{background:white;border:1px solid #dce5eb;border-radius:10px;padding:18px 20px;margin:14px 0}.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center}select{font:inherit;font-weight:600;background:white;color:#163957;border:1px solid #9db6c6;padding:6px;border-radius:4px}label{display:flex;gap:9px;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:12px}.grid section{margin:0}svg{width:100%;display:block;overflow:visible;font-size:12px}strong{font-variant-numeric:tabular-nums}svg text{fill:#405365}small{display:block;color:#465d74}.warn{color:#a53617}.legend{display:flex;flex-wrap:wrap;gap:15px;margin-bottom:10px}span{font-weight:600}.track{height:12px;background:#edf1f6;margin:6px 0}.track div{height:100%}article{min-width:0}button{background:#e2eef7;border:0;border-radius:5px;padding:7px 10px;font:inherit;cursor:pointer}@media print{body{margin:0;padding:0}.grid{grid-template-columns:repeat(3,1fr)}section{break-inside:avoid}.controls{position:static}}
+</style>
+<h1>Как меняется отклик нейрона</h1>
+<p>Сравнение трёх способов настройки NNeuronLearner на одном паттерне Iris. Показан первый независимый запуск каждого режима. Полные численные ряды и повторы хранятся в архиве наблюдений.</p>
+<div class="controls"><label>Версия <select id="version"></select></label><label>Паттерн <select id="pattern"></select></label><button id="next">Следующий</button>
+<label>Порог <select id="level"><option>100 — измерение пиков</option><option>0,0115 — выход</option></select></label></div>
+<div class="grid" id="times"></div>
+<section><h2>Потенциалы сом на контрольном предъявлении</h2>
+<div class="legend" id="legend"></div>
+<div class="grid" id="waves"></div>
+<small>Ось X — миллисекунды от сброса. Ось Y — потенциал в тысячных долях единицы модели. Пунктир отмечает начало первого выходного импульса. У графиков общая шкала в пределах выбранного паттерна.</small></section>
+<div class="grid"><section><h2>Рассогласование с пятой сомой, мс</h2><div id="dt"></div></section><section><h2>Ошибка амплитуды, ×10⁻³</h2><div id="amp"></div></section></div>
+<p>Ось X — номер завершённой итерации. По четырём информационным входам взят максимум абсолютного отклонения. Для амплитуды здесь используется собственная цель алгоритма. В режиме B итераций нет. При достижении 100 с показана последняя структура без оценки её как готовой. На итерациях с нулевым максимумом внутренний алгоритм может хранить нулевое время. Поэтому большие выбросы на графике отражают внутреннее состояние, а для итоговой оценки синхронизации отдельно проверено наличие пяти положительных пиков.</p>
+<script>
+const data=/*RAW*/, $=x=>document.getElementById(x);
+const titles=['Классическое обучение','Только приближение','С дообучением'], colors=['#116391','#be581c','#008372'], hues=['#117593','#d27118','#6767bf','#b13d71','#0d9560','#25364b'];
+for(const k of Object.keys(data)) $('version').add(new Option(({I:'I. Исходная интеграция',II:'II. После слияний',III:'III. После исправлений'})[k],k));
+$('version').selectedIndex=$('version').length-1;
+for(const k of Object.keys(Object.values(data)[0])) $('pattern').add(new Option(k=='mean'?'Среднее 51 и 61':'№ '+k,k));
+$('legend').innerHTML=hues.map((c,i)=>'<span style="color:'+c+'">'+(i===5?'Сумма':i===4?'5. Калибровка':'Сома '+(i+1))+'</span>').join('');
+function plot(series, xmax, top, spike=-1, bottom=0){
+ const X=x=>47+x*302/xmax, Y=y=>195-(y-bottom)*172/(top-bottom);
+ let s='<svg viewBox="0 0 364 228">';
+ for(let i=0;i<=4;i++){
+ let value=bottom+i*(top-bottom)/4, y=Y(value),v=Math.round(i*xmax/4),x=X(v);
+ s+='<path stroke="#dbe4ec" d="M47 '+y+'H349"/><text x="40" y="'+(y+4)+'" text-anchor="end">'+ +value.toFixed(2)+'</text><text x="'+x+'" y="217" text-anchor="middle">'+v+'</text>';
+ }
+ for(let [points,c] of series) if(points.length){
+ let coords=points.map(a=>X(a[0]).toFixed(1)+','+Y(a[1]).toFixed(2)).join(' ');
+ s+='<polyline stroke="'+c+'" fill="none" stroke-width="1.75" points="'+coords+'"/>';
+ }
+ if(spike>=0)s+='<path stroke="#ae2e20" stroke-dasharray="4 4" d="M'+X(spike)+' 20V195"/>';
+ return s+'</svg>';
+}
+function show(){
+ const runs=data[$('version').value][$('pattern').value], phase=$('level').selectedIndex;
+ let top=1, bottom=0, n=1;
+ for(const r of runs) {
+   for(const a of r.data[phase]){top=Math.max(top,...a.slice(1,7));bottom=Math.min(bottom,...a.slice(1,7));}
+   n=Math.max(n,r.iters.length);
+ }
+ $('times').innerHTML=runs.map((r,i)=>'<section><h2 style="color:'+colors[i]+'">'+r.mode+'. '+titles[i]+'</h2><strong>'+r.time.toFixed(3)+' с</strong> обучения, '+r.iters.length+' итераций<div class="track"><div style="background:'+colors[i]+';width:'+r.time+'%"></div></div><small>Длины '+r.final.D.join(' / ')+'<br>Синапсы '+r.final.S.join(' / ')+'</small>'+(r.state=='limit'?'<b class="warn">Достигнут лимит</b>':'')+'</section>').join('');
+ $('waves').innerHTML=runs.map((r,i)=>{
+ const x=r.data[phase], hit=x.find(a=>a[7]);
+ return '<article><strong>'+r.mode+'</strong> '+(!x.length?'Нет контрольного предъявления':(hit?'Импульс на '+hit[0]+' мс':'Выходного импульса нет')+plot(hues.map((c,j)=>[x.map(a=>[a[0],a[j+1]]),c]),667,Math.ceil(top*1.03),hit?hit[0]:-1,Math.floor(bottom*1.03)))+'</article>';
+ }).join('');
+ for(const [id,k] of [['dt',1],['amp',2]]) {
+ let lines=[0,2].map(i=>[runs[i].iters.map(a=>[a[0],a[k]]),colors[i]]);
+ $(id).innerHTML=plot(lines,n,Math.max(1,...lines.flatMap(a=>a[0].map(b=>b[1])))*1.04)+'<span style="color:'+colors[0]+'">A. С нуля</span>　<span style="color:'+colors[2]+'">C. С дообучением</span>';
+ }
+}
+for(const id of ['level','version','pattern'])$(id).onchange=show;
+$('next').onclick=()=>{let p=$('pattern');p.selectedIndex=(p.selectedIndex+1)%p.length;show()};show()
+</script></html>
