@@ -3,6 +3,7 @@ from .composite_configuration import METHOD
 from .composite_source_evidence import keys
 from .model_identity import canonical_model_sha256 as digest
 from .native_evidence import count, number, require
+from .sample_timing import record_timing
 from .response_domain_evidence import _same
 
 FIELDS = set(('schema_version method_id exact model_revision model_epoch protocol_revision source_origin '
@@ -65,13 +66,12 @@ def audit_composite_certificate(package, archive_audit):
     require(set(by_input)=={value['id'] for value in protocol['inputs']},'composite_certificate_residual_input_inventory')
     absolute,relative,sync=(number(certificate['tolerances'][key]) for key in ('amplitude_absolute','amplitude_relative','sync'))
     require(min(absolute,relative,sync)>=0,'composite_certificate_negative_tolerance')
-    anchor=finals[-1]['measurement'];exact=True
+    exact=True
     for index,value in enumerate(protocol['inputs']):
         reference,current=references[index],finals[index];measured=current['measurement'];target=number(reference['measurement']['raw_potential'])
         raw=number(measured['raw_potential']);error=number(raw-target);tolerance=number(absolute+relative*abs(target))
-        low=number(measured['arrival']-anchor['plateau_end']) if index+1!=n else 0.
-        high=number(measured['plateau_end']-anchor['arrival']) if index+1!=n else 0.
-        within_amplitude=abs(error)<=tolerance;within_timing=max(abs(low),abs(high))<=sync
+        low, high, within_timing = record_timing(protocol, sync, current, finals[-1], self_reference=index+1==n)
+        within_amplitude=abs(error)<=tolerance
         expected=dict(input_id=value['id'],trial_id=current['logical_request']['trial_id'],
             effective_model_revision=current['native_group']['specification']['effective_model_revision'],
             target_raw_potential=target,measured_raw_potential=raw,amplitude_residual=error,amplitude_tolerance=tolerance,

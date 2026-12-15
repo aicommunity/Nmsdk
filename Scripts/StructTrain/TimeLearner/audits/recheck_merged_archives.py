@@ -60,10 +60,17 @@ def score_pair(candidate, records, references, tolerances):
         require(m["semantic_proof_id"] == candidate[prefix + "semantic_proof_id"]
                 and m["actual_peak"] == record["selection"]["geometry"]["measured_maximum"],
                 "measurement binding")
-        return grid_bounds(m, stimuli), m
+        spec = record["raw_trials"][0]["actual_specification"]
+        require(spec["stimulus_profile"]["frequency_hz"] == 20000 and
+                spec["maximum_sample_gap"] == 1 / 20000, "wrong study grid")
+        peak = m["actual_peak"]
+        witness = dict(origin=stimuli[0]["frame_index"], first=peak["first_sample"],
+                       last=peak["last_sample"], frequency_hz=20000,
+                       arrival=m["arrival"], plateau_end=m["plateau_end"])
+        return grid_bounds(m, stimuli), m, witness
 
-    (a, b), x = observation(False)
-    (c, d), y = observation(True)
+    (a, b), x, measured = observation(False)
+    (c, d), y, anchor = observation(True)
     seconds = (x["arrival"] - y["plateau_end"], x["plateau_end"] - y["arrival"])
     require(seconds == (candidate["timing_low"], candidate["timing_high"]), "time residuals")
     limit = Fraction(str(tolerances["sync"])) * 20000
@@ -80,6 +87,7 @@ def score_pair(candidate, records, references, tolerances):
             candidate["within_amplitude"] is passed, "amplitude mismatch")
     return dict(path=candidate["input_index"] + 1,
                 lengths=[x["length"] for x in candidate["full_parameters"]],
+                measured=measured, anchor=anchor, sync=tolerances["sync"],
                 ticks=ticks, prior=previous, grid=max(map(abs, ticks)) <= limit,
                 amplitude_pass=passed, amplitude_percent=100 * residual / ref)
 

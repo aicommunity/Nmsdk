@@ -125,6 +125,8 @@ def _complete(record, protocol, configuration, raw, packets, primary):
         _same(measurement['actual_peak'], peak)
         origin_index = protocol['stimulus_ids'].index(protocol['origin_stimulus_id'])
         origin = first['packet']['observation']['stimuli'][origin_index]['time']
+        from .sample_timing import check_record_clock
+        check_record_clock(protocol, record, first, peak, origin_index)
         _same(measurement['raw_potential'], peak['raw_potential'])
         _same(measurement['arrival'], number(peak['time']-origin)); _same(measurement['plateau_end'], number(peak['plateau_end']-origin))
         _same(measurement['actual_origin_time'], origin)

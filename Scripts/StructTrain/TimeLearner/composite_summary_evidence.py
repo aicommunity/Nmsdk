@@ -5,6 +5,7 @@ from .composite_measurement_contract import integral_number_view
 from .composite_source_evidence import keys
 from .domain_evidence import audit_resistance_domain
 from .native_evidence import count, number, require
+from .sample_timing import record_timing
 from .response_domain_evidence import _finite_json, _same
 from .candidate_measurement_purpose import FIELD as PURPOSE_FIELD, measurement_purpose_inventory
 
@@ -106,14 +107,14 @@ def _audit_summary(document, package, archive_audit, *, schema_version, recovery
         _same(candidate['parameters'], parameters[index])
         from .training_capacitance_witness import validate_graph_input_parameters
         validate_graph_input_parameters(package['configuration']['model'], current['candidate_binding']['model_identity'], parameters)
-        measured, fixed = current['measurement'], anchor['measurement']
-        low = number(measured['arrival'] - fixed['plateau_end']); high = number(measured['plateau_end'] - fixed['arrival'])
+        measured = current['measurement']
+        low, high, timing = record_timing(package['protocol'], tolerances['sync'], current, anchor)
         residual = number(measured['raw_potential'] - target[logical['input_id']])
         amplitude_tolerance = number(tolerances['amplitude_absolute'] + tolerances['amplitude_relative'] * abs(target[logical['input_id']]))
         _same(candidate['timing_low'], low); _same(candidate['timing_high'], high)
         _same(candidate['amplitude_residual'], residual)
         require(type(candidate['within_timing']) is bool and type(candidate['within_amplitude']) is bool
-                and candidate['within_timing'] is (max(abs(low), abs(high)) <= tolerances['sync'])
+                and candidate['within_timing'] is timing
                 and candidate['within_amplitude'] is (abs(residual) <= amplitude_tolerance)
                 and number(candidate['parameter_change_cost']) >= 0, 'composite_summary_candidate_residual')
         if 'capacitance' in candidate:
