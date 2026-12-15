@@ -1022,6 +1022,78 @@ void AxoneP8ScientificTrainCal::ReceiverFeedbackProbe(Probe mode){
     files->Finish(QJsonObject{{"kind",kind},{"complete",true},
                              {"training",false},{"independent_test",false},{"probes",rows}});
 }
+
+// Re-read a single, previously characterized A2 development foil on the
+// unchanged A17 arbor. No training, threshold selection or full-panel run.
+TEST_F(AxoneP8ScientificTrainCal, ReadsLimitingDevelopmentFoilAfterTerminalAlignment){
+    if(!std::getenv("TIMELEARNER_A19_FOIL"))GTEST_SKIP()<<"Explicit A19 development probe required";
+    auto logger=environment->GetLogger();ASSERT_TRUE(logger);
+    struct RestoreMask {
+        UEPtr<UExceptionLogger> logger;
+        unsigned mask;
+        ~RestoreMask(){logger->SetDebugSysEventsMask(mask);}
+    } restore{logger.Get(),logger->GetDebugSysEventsMask()};
+    logger->SetDebugSysEventsMask(restore.mask & ~unsigned(RDK_SYS_DEBUG_PROPERTIES));
+
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    const auto panel=Read(Input("historical-cal.json"));
+    Require(Sha(raw)=="70e19c7a2bc9a7cc8d49c68905552dac271d8f227c3ec87bc7dc2e808bb38132" &&
+            Sha(panel)=="facbdaf5ea7d97f5b835e2851bc92911675ea0e208e9e43ff2339879b9bf2452",
+            "a19_development_inputs");
+    const auto trials=ParseStrictNativeJsonBytes(panel,1024*1024)["trials"].toArray();
+    Require(trials.size()==17,"a19_panel_size");
+    const auto trial=trials.at(4).toObject();
+    Require(trial["sample_id"]==QJsonValue("mainv1_span25_calibration_foil_003") &&
+            trial["source_ticks"]==QJsonArray{11,276,436,511} &&
+            trial["end_tick"]==QJsonValue(30000),"a19_foil_identity");
+
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    const auto marker=model->OperationFailureSequence();
+    arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    Require(arbor.receivers.size()==1 && arbor.receivers.front().paths.size()==4,"a19_receiver");
+    const auto frozen=Fingerprints(arbor);
+    const auto receiver=frozen["recipients"].toArray().first().toObject();
+    Require(receiver["threshold"]==QJsonValue(1),"a19_high_threshold");
+
+    AxoneArborReadoutRequest q;
+    q.runId="A19_readout";
+    q.trialId=trial["sample_id"].toString().toStdString();
+    q.sourceIsi=Doubles(trial["isi_s"].toArray());
+    q.expectedSourceTicks=Ticks(trial["source_ticks"].toArray());
+    q.endTick=30000;
+    q.maximumSamples=30001;
+    q.expectedTreeSha256=frozen["tree_sha256"].toString().toStdString();
+    q.expectedReceiverSha256.push_back(receiver["model_sha256"].toString().toStdString());
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("A19Foil");
+    dense=std::make_unique<DenseWindow>(*files);
+    Packet(arbor,q.sourceIsi);
+    Reset(arbor,true);
+    dense->Open(arbor,"foil");
+    q.onSample=[this](const AxoneArborSample& s){dense->Sample(s.tick,s.time,s.source);};
+    AxoneArborReadout readout;
+    readout.Begin(arbor,q);
+    for(unsigned tick=0;tick<=q.endTick;++tick){
+        model->Calculate();
+        NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);
+        Require(readout.Observe(),"a19_observe");
+        environment->IncreaseModelTimeByStep();
+    }
+    const auto result=readout.Finish();
+    const auto traces=dense->Close();
+    files->Json("foil.json",JointJson(result));
+    Require(result.captureComplete && result.samples==30001,"a19_incomplete");
+    Reset(arbor,true);
+    const auto after=Fingerprints(arbor);
+    // Source intervals differ from the training packet by construction.
+    for(const auto key:{"tree_sha256","recipients","bindings_sha256"})
+        Require(after[key]==frozen[key],"a19_changed_physics");
+    NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);
+    files->Finish(QJsonObject{{"kind","a19_development_foil"},{"complete",true},
+                             {"training",false},{"independent_test",false},{"windows",1},
+                             {"trial",trial},{"before",frozen},{"after",after},{"traces",traces}});
+}
+
 TEST_F(AxoneP8ScientificTrainCal, ReadsOneUnlabelledCommonPacketAfterColdImport){
     if(!std::getenv("TIMELEARNER_COMMON_WINDOW"))GTEST_SKIP()<<"Explicit common packet required";
     auto logger=environment->GetLogger();ASSERT_TRUE(logger);
