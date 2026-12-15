@@ -47,7 +47,7 @@ def absent():
     return dict(equal=identical(graphs(p)[1],graphs(base/'22-A-1')[1]),
                 iterations=len(rows(p/'iterations.csv')),stop=a['events'][1])
 
-for t in ('reset','toggle','resize'):
+for t in ('reset','toggle','resize','pattern'):
     test(t,lambda:lifecycle(t))
 for name,changes in [('equal',{'InputPattern':'0.2\n'*4+'0.2'}),
                      ('short',{'InputPattern':'0.1995\n0.1\n0.1\n0.1\n0.2'}),

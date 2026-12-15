@@ -51,6 +51,15 @@
       snapshot(4);
      }
      if(test=="reset") {Reset();snapshot(3);ForceRebuildStructure();snapshot(4);}
+     if(test=="pattern") {
+      auto saved=InputPattern.GetData();
+      auto changed=saved;
+      for(int i=0;i<5;++i) changed[i]=0.2;
+      InputPattern=changed;
+      ForceRebuildStructure();snapshot(3);
+      InputPattern=saved;
+      ForceRebuildStructure();snapshot(4);
+     }
      if(test=="resize") {NumInputDendrite=4;ForceRebuildStructure();snapshot(3);}
      log<<"lifecycle,"<<apBuilds<<std::endl;
      std::_Exit(0);
