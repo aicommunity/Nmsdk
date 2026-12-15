@@ -1195,6 +1195,55 @@ TEST_F(AxoneP8ScientificTrainCal, ReadsInitialOrCorrectedSomaticTiming){
                              {"windows",1},{"corrected",corrected},{"proposal",plan},{"frozen",frozen}});
 }
 
+// Prepare the passive development graph once. A separate readout process
+// must import it for each packet, without changing its threshold.
+TEST_F(AxoneP8ScientificTrainCal, ExportsDevelopmentThresholdWithoutPresentation){
+    const auto pin=std::getenv("TIMELEARNER_DEVELOPMENT_THRESHOLD_SHA256");
+    if(!pin)GTEST_SKIP()<<"Explicit development threshold request required";
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    const auto spec=Read(Input("threshold.json"));
+    Require(Sha(spec)==QString::fromLatin1(pin) &&
+            Sha(raw)=="7f130453f402fe782ab06ab3a32e45366ec3dbcf92faf3911ef8e555355fb161",
+            "development_threshold_input");
+    const auto request=ParseStrictNativeJsonBytes(spec,1024*1024);
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    const double threshold=request["threshold"].toDouble();
+    Require(request.size()==3 && request["archive_sha256"]==Sha(raw) &&
+            threshold>0. && threshold<1.,"development_threshold_range");
+    const auto marker=model->OperationFailureSequence();
+    arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    const auto before=Fingerprints(arbor);
+    Require(arbor.receivers.size()==1 && arbor.receivers.front().paths.size()==4 &&
+            before==request["frozen"].toObject(),"development_threshold_graph");
+    {
+        auto zone=arbor.receivers.front().receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);
+        Require(bool(zone) && zone->Threshold.GetData()==1.,"development_threshold_source");
+        zone->Threshold=threshold;
+    }
+    model->Init();
+    Reset(arbor,true);
+    const auto frozen=Fingerprints(arbor);
+    for(const auto key:{"source_model_sha256","tree_sha256","bindings_sha256"})
+        Require(frozen[key]==before[key],"development_threshold_unexpected_edit");
+    Require(frozen["recipients"].toArray().first().toObject()["threshold"]==QJsonValue(threshold),
+            "development_threshold_write");
+    const auto saved=NmsdkTools::ExportAxoneArborArchive(arbor);
+    NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);
+    Fresh();
+    const auto imported=model->OperationFailureSequence();
+    arbor=NmsdkTools::ImportAxoneArborArchive(saved,*model);
+    NmsdkTools::VerifyModelIdentity(saved["graph"].toObject()["identity"].toObject(),model.Get());
+    Reset(arbor,true);
+    Require(Fingerprints(arbor)==frozen,"development_threshold_import");
+    NmsdkTools::RequireNativeOperationsUnchanged(*model,imported);
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("DevelopmentThreshold");
+    files->Json("arbor.json",saved);
+    files->Finish(QJsonObject{{"kind","development_threshold"},{"complete",true},
+                             {"training_calls",0},{"calibration_calls",0},{"windows",0},
+                             {"independent_test",false},{"before",before},{"frozen",frozen}});
+}
+
 TEST_F(AxoneP8ScientificTrainCal, ReadsOneUnlabelledCommonPacketAfterColdImport){
     if(!std::getenv("TIMELEARNER_COMMON_WINDOW"))GTEST_SKIP()<<"Explicit common packet required";
     auto logger=environment->GetLogger();ASSERT_TRUE(logger);
