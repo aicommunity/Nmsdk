@@ -125,6 +125,13 @@ def subset_presented_isi(job):
     return result
 
 
+def _diagnostic_revision(revision, mode):
+    # Keep the signed timing suffix terminal. A diagnostic tag must not
+    # become part of the denominator, nor replace its exact clock contract.
+    prefix, marker, ratio = revision.partition('/sample-grid-')
+    return prefix + '/' + mode + marker + ratio
+
+
 def prepare_subset_job(case, input_index, trial_id, source_ordinals, *, maximum_wall_seconds=900,
                        channel_diagnostics=False):
     job = prepare_stopped_job(case, input_index, trial_id, maximum_wall_seconds=maximum_wall_seconds,
@@ -132,7 +139,8 @@ def prepare_subset_job(case, input_index, trial_id, source_ordinals, *, maximum_
     job.pop('sha256');job.update(schema_version=6, presentation={
         'kind': 'stimulus_subset_characterization', 'source_ordinals': deepcopy(source_ordinals)})
     job['probe'].update(peak_selection='none', window=None)
-    job['probe']['protocol_revision'] += '/stimulus-subset-characterization-v1'
+    job['probe']['protocol_revision'] = _diagnostic_revision(
+        job['probe']['protocol_revision'], 'stimulus-subset-characterization-v1')
     job = _signed(job);validate_job(job);return job
 
 
@@ -216,7 +224,8 @@ def prepare_burst_readback_job(case, input_index, trial_id, *, resistance_interv
     job.pop('sha256');job.update(schema_version=7, presentation={
         'kind': 'native_burst_readback', 'source_ordinals': list(range(len(job['model']['inputs'])))})
     job['probe'].update(peak_selection='none', window=None)
-    job['probe']['protocol_revision'] += '/native-burst-readback-v1'
+    job['probe']['protocol_revision'] = _diagnostic_revision(
+        job['probe']['protocol_revision'], 'native-burst-readback-v1')
     job = _signed(job);validate_job(job);return job
 
 
@@ -252,9 +261,11 @@ def prepare_single_pulse_job(case, input_index, trial_id, *, maximum_wall_second
     require(peak_selection in ('isolated_window', 'single_impulse_maximum'), 'single_pulse_unknown_peak_selection')
     job['probe']['peak_selection'] = peak_selection
     job['probe']['window'] = {'begin': 0., 'end': job['probe']['duration']}
-    job['probe']['protocol_revision'] += '/single-pulse-characterization-v1'
+    job['probe']['protocol_revision'] = _diagnostic_revision(
+        job['probe']['protocol_revision'], 'single-pulse-characterization-v1')
     if peak_selection == 'single_impulse_maximum':
-        job['probe']['protocol_revision'] += '/single-impulse-maximum-v1'
+        job['probe']['protocol_revision'] = _diagnostic_revision(
+            job['probe']['protocol_revision'], 'single-impulse-maximum-v1')
     job.pop('sha256')
     job = _signed(job);validate_job(job);return job
 
