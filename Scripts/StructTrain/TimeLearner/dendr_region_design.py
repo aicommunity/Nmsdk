@@ -1,0 +1,355 @@
+"""Bounded development proposal for a four-input, 20 kHz shared branch.
+
+Start with an untrained one-section model. All comparator pulses are
+derived from the supplied packet, never from recorded receiver outputs.
+One inward projection precedes a distal-only or a two-region correction.
+A finite check is obligatory. This is not a training certificate.
+"""
+from dataclasses import dataclass, replace
+from math import floor, fsum, isfinite
+
+from . import dendr_cold_design as cold
+from . import dendr_input_prediction as inp
+from .dendr_amplitude_step import middle_step
+from .dendr_distal_balance import Response, balance
+from .dendr_position_projection import project
+
+_EPS = 8.e-10
+_AMP = 1.e-5
+
+
+@dataclass(frozen=True)
+class Layout:
+    length: int
+    site: int
+    resistance: int
+    middle: float = 0.
+    distal: float = 0.
+
+
+@dataclass(frozen=True)
+class Decision:
+    initial: Layout
+    selected: Layout
+    mode: str
+    isolated_tick: int
+    peak_tick: int
+    amplitude_error: float
+    gap: float
+    threshold: float
+    linear_gap: float
+    retained_peak_bound: float | None
+
+
+def _validate_layout(model, start):
+    if (type(model.site) is not int or type(model.length) is not int
+            or not 1 < model.site == start.site < model.length <= 512
+            or not 0 <= start.length - model.length <= 8
+            or type(model.resistance) is not int
+            or not 8600000 <= model.resistance <= 86000000
+            or abs(start.resistance / model.resistance - 1.) > .02
+            or not abs(model.middle) <= .02 or not abs(model.distal) <= .04):
+        raise ValueError("outside branch correction bounds")
+
+
+def _packets(center):
+    if (type(center) is not tuple or len(center) != 4
+            or any(type(t) is not int for t in center)
+            or center[0] != 20 or center[3] != 520
+            or any(b - a <= 21 for a, b in zip(center, center[1:]))):
+        raise ValueError("resolved four-pulse development input required")
+    _, b, c, _ = center
+    return (center, (20, b - 1, c, 520), (20, b, c + 1, 520),
+            (20, b + 1, c, 520), (20, b, c - 1, 520))
+
+
+def _signal(ticks):
+    y = [0.] * 30001
+    for t in ticks:
+        y[t:t + 20] = [1.] * 20
+    return y
+
+
+def _trace(task):
+    """Finite projection, optionally with derivatives at the unscaled cable.
+
+    The gradients are taken with respect to the two fractional capacitance
+    changes and the common fractional gain of the middle contacts.
+    """
+    model, ticks, isolated, gradients = task
+    m, length = model.site, model.length
+    if gradients and (model.middle or model.distal):
+        raise ValueError("derivatives require an unscaled cable")
+    source = inp.transmitter(_signal(ticks), 20., 20.)
+    y = [0.] * len(source)
+    slopes = [[0.] * len(source) for _ in range(3)] if gradients else ()
+    for j in range(m if isolated else length, -1, -1):
+        alpha = .2 / (1. + (model.distal if j > m else model.middle if j >= 2 else 0.))
+        multiplier = (2.e7 / model.resistance if j == m else
+                      1.e7 / 86.e6 if not isolated and j in (1, length) else 0.)
+        x = 0.
+        deriv = [0., 0., 0.]
+        region = 1 if j > m else 0 if j >= 2 else -1
+        for k, upstream in enumerate(y):
+            z = multiplier * source[k]
+            h = 1. + z
+            drive = upstream + z - h * x
+            change = alpha * h * drive
+            if gradients:
+                for index, col in enumerate(slopes):
+                    deriv[index] += alpha * h * (col[k] - h * deriv[index])
+                    if index == region:
+                        deriv[index] -= change
+                    if index == 2 and j == m:
+                        deriv[index] += alpha * z * (drive + h * (1. - x))
+                    col[k] = deriv[index]
+            x += change
+            y[k] = x
+    if not all(0. <= v < 1. for v in y) or any(not isfinite(v) for col in slopes for v in col):
+        raise ValueError("invalid branch trajectory")
+    return (y, *slopes)
+
+
+def _position(start, gaps, one_step, measure):
+    """Retain the single-region rule when all limiting shifts fit its budget.
+
+    The only split case is two early-pulse violations where a step improves
+    both, but the third would need more than eight sections. Use the second
+    to select the length and leave the third to the capacitance solver.
+    """
+    limiting = tuple(i for i, g in enumerate(gaps) if g <= _EPS)
+    if not limiting:
+        raise ValueError("no correction required")
+    first = one_step(start.length - 1, limiting)
+    if len(first) != len(limiting) or not all(-1. < v < 1. for v in first):
+        raise ValueError("invalid neighbouring responses")
+    if limiting == (0, 3):
+        a, b = (y - gaps[i] for i, y in zip(limiting, first))
+        if a > 0. and b > 0. and gaps[3] + 8 * b <= _EPS:
+            distance = (_EPS - gaps[0]) / a
+            if not distance < 8.:
+                raise ValueError("second pulse exceeds spatial budget")
+            position = start.length - (floor(distance) + 1)
+            if position <= start.site or measure(position, (0,))[0] <= _EPS:
+                raise ValueError("second pulse failed spatial check")
+            return position, True
+
+    def request(length, indices):
+        if length == start.length - 1 and indices == limiting:
+            return first
+        return measure(length, indices)
+
+    return project(start.length, start.site, gaps, request).length, False
+
+
+def _clip(planes, level, left, right):
+    polygon = [(left, -.04), (right, -.04), (right, .04), (left, .04)]
+    for base, u, v in planes:
+        cut = []
+        for p, q in zip(polygon, polygon[1:] + polygon[:1]):
+            x = base + u * p[0] + v * p[1] - level
+            y = base + u * q[0] + v * q[1] - level
+            if x >= 0.:
+                cut.append(p)
+            if (x >= 0.) != (y >= 0.):
+                t = x / (x - y)
+                cut.append((p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])))
+        polygon = cut
+        if not polygon:
+            break
+    return polygon
+
+def _two_regions(rows, anchor, tick, isolated_tick, reference):
+    """Maximise the least linearised gap under the local peak constraints.
+
+    Eliminate conductance using the required isolated amplitude. First try
+    to preserve its tick and amplitude. Only a certified nonpositive upper
+    bound permits moving this peak to the total peak within the time band.
+    """
+    y, dm, dd, dg = rows[0]
+    sy, sm, sd, sg = rows[5]
+    if abs(tick - anchor) > 2 or any(sd):
+        raise ValueError("isolated path cannot be aligned")
+    retained = None
+
+    def solve(k, offset):
+        if sg[k] <= 0.:
+            raise ValueError("nonpositive isolated gain derivative")
+        ratio = -sm[k] / sg[k]
+        if ratio <= 0.:
+            raise ValueError("unsupported middle derivative")
+        left = max(-.02, (-.02 - offset) / ratio)
+        right = min(.02, (.02 - offset) / ratio)
+        for i in range(anchor - 3, anchor + 4):
+            if i == k:
+                continue
+            h = sy[k] - sy[i] + offset * (sg[k] - sg[i]) - _EPS
+            slope = sm[k] - sm[i] + ratio * (sg[k] - sg[i])
+            if slope > 0.:
+                left = max(left, -h / slope)
+            elif slope < 0.:
+                right = min(right, -h / slope)
+            elif h < 0.:
+                raise ValueError("ambiguous isolated peak")
+        if not left < right:
+            raise ValueError("no admissible middle capacitance")
+
+        def planes():
+            top = y[tick] + offset * dg[tick]
+            slope = dm[tick] + ratio * dg[tick]
+            for j, (v, b, c, g) in enumerate(rows[:5]):
+                for i, current in enumerate(v):
+                    if j == 0 and i == tick:
+                        continue
+                    yield (top - (current + offset * g[i]),
+                           slope - (b[i] + ratio * g[i]), dd[tick] - c[i])
+
+        # Bound each plane on the whole rectangle. Exclude only those
+        # whose minimum exceeds an upper bound on the optimum.
+        upper = min(a + max(left * b, right * b) + .04 * abs(c)
+                    for a, b, c in planes())
+        if upper <= _EPS:
+            return upper, None
+        active = [(a, b, c) for a, b, c in planes()
+                  if a + min(left * b, right * b) - .04 * abs(c) <= upper + 2.e-12]
+        if not active or len(active) > 500:
+            raise ValueError("unsupported number of limiting constraints")
+        # Bisection of the feasible margin, without further model evaluations.
+        low = min(a for a, _, _ in active) - 1.e-12
+        high = upper + 1.e-12
+        polygon = _clip(active, low, left, right)
+        if not polygon:
+            raise ValueError("empty initial polygon")
+        for _ in range(53):
+            trial = (low + high) / 2.
+            candidate = _clip(active, trial, left, right)
+            if candidate:
+                polygon, low = candidate, trial
+            else:
+                high = trial
+        if high <= _EPS:
+            return high, None
+        u, v = (fsum(col) / len(polygon) for col in zip(*polygon))
+        gap = min(a + b * u + c * v for a, b, c in planes())
+        if gap <= _EPS or abs(gap - low) > 1.e-12:
+            raise ValueError("no resolved linear interval")
+        return gap, (u, v, offset + ratio * u)
+
+    gap, point = solve(isolated_tick, 0.)
+    if point is None and isolated_tick != tick:
+        retained = gap
+        if sg[tick] <= 0.:
+            raise ValueError("no local amplitude sensitivity")
+        gap, point = solve(tick, (reference - sy[tick]) / sg[tick])
+        isolated_tick = tick
+    if point is None:
+        raise ValueError("incompatible region constraints")
+    return point, gap, isolated_tick, retained
+
+
+def _check_path(y, tick, anchor, reference):
+    if (abs(tick - anchor) > 2 or not 3 <= anchor < len(y) - 3
+            or not y[tick] - max(y[i] for i in range(anchor - 3, anchor + 4)
+                                  if i != tick) > _EPS):
+        raise ValueError("isolated peak outside the declared timing window")
+    error = y[tick] - reference
+    if not abs(error) <= _AMP:
+        raise ValueError("isolated amplitude outside tolerance")
+    return error
+
+
+def _threshold(rows, tick, last_input):
+    if len(rows) != 5 or any(len(row) != len(rows[0]) for row in rows):
+        raise ValueError("target and four complete comparison responses required")
+    top = max(rows[0])
+    if not last_input <= tick < len(rows[0]) or rows[0].index(top) != tick:
+        raise ValueError("total peak moved")
+    bound = max(max(rows[0][:last_input]), max(max(y) for y in rows[1:]))
+    if not top - bound > _EPS or not 0. < top < 1.:
+        raise ValueError("no resolved finite threshold")
+    return top - bound, (top + bound) / 2.
+
+def propose(initial, ticks, *, map_tasks=map):
+    """Produce one verified design, or raise ValueError on an unsupported case.
+
+    map_tasks can be an executor's ordered map. Work items are independent
+    model predictions, never native training or calibration presentations.
+    """
+    packets = _packets(ticks)
+    signal = dict(frequency=20000, samples=[[i / 20000., u]
+                                           for i, u in enumerate(_signal(ticks))])
+    design, nominal = cold.propose(initial, signal, min_resistance=8600000,
+                                   max_length=512, max_contacts=128,
+                                   tolerance=_AMP, correct_timing=True)
+    if design['status'] != 'check' or design['count'] != 2:
+        raise ValueError("two middle contacts and an admitted initial design required")
+    _, kinetics = cold._initial_parameters(initial, 20000)
+    if kinetics != (20., 20., 1.):
+        raise ValueError("unsupported synaptic kinetics")
+    start = Layout(design['parameters'][0]['length'], design['middle'], design['resistance'])
+    _validate_layout(start, start)
+    anchor = design['anchor']
+    isolated_tick = design['third']['tick']
+    reference = design['references'][2]['value']
+
+    def run(layout, indices, gradients=False):
+        _validate_layout(layout, start)
+        tasks = [(layout, ticks if i == 5 else packets[i], i == 5, gradients)
+                 for i in indices]
+        return list(map_tasks(_trace, tasks))
+
+    initial_rows = run(start, range(5))
+    if max(abs(x - y) for x, y in zip(initial_rows[0][0], nominal)) > _EPS / 2:
+        raise ValueError("initial response mismatch")
+    initial_top = max(initial_rows[0][0])
+    gaps = tuple(initial_top - max(row[0]) for row in initial_rows[1:])
+    cache = {}
+
+    def neighbour(length, indices):
+        rows = run(replace(start, length=length), [0] + [i + 1 for i in indices])
+        return tuple(max(rows[0][0]) - max(row[0]) for row in rows[1:])
+
+    def measure(length, indices):
+        if length not in cache:
+            cache[length] = run(replace(start, length=length), range(6), True)
+        rows = cache[length]
+        return tuple(max(rows[0][0]) - max(rows[i + 1][0]) for i in indices)
+
+    length, coupled = _position(start, gaps, neighbour, measure)
+    if length not in cache:
+        measure(length, (0,))
+    rows = cache[length]
+    top = rows[0][0]
+    tick = top.index(max(top))
+    _check_path(rows[5][0], isolated_tick, anchor, reference)
+    retained = None
+    if coupled:
+        point, linear, isolated_tick, retained = _two_regions(
+            rows, anchor, tick, isolated_tick, reference)
+        middle, distal, gain = point
+        selected = replace(start, length=length, middle=middle, distal=distal,
+                           resistance=round(start.resistance / (1. + gain)))
+        _validate_layout(selected, start)
+        # One amplitude step after rounding. No other lengths or gains are tried.
+        g = [2. * u / selected.resistance
+             for u in inp.transmitter(_signal(ticks), 20., 20.)]
+        correction = middle_step(g, start.site, 1. + middle, selected.resistance,
+                                 anchor, reference)
+        if correction['tick'] != isolated_tick:
+            raise ValueError("middle peak moved before correction")
+        if abs(correction['value'] - reference) > _AMP:
+            selected = replace(selected, resistance=correction['resistance'])
+    else:
+        if tick != isolated_tick:
+            raise ValueError("distal-only fit requires coincident peaks")
+        response = [Response(tuple(y), tuple(c)) for y, _, c, _ in rows]
+        fit = balance(response[0], response[1], response[3], (response[2], response[4]),
+                      response[5], tick=tick)
+        selected = replace(start, length=length, distal=fit.relative_change)
+        linear = fit.predicted_gap
+
+    final = [v[0] for v in run(selected, range(6))]
+    error = _check_path(final[5], isolated_tick, anchor, reference)
+    gap, threshold = _threshold(final[:5], tick, ticks[-1])
+    return Decision(start, selected, "coupled" if coupled else "distal",
+                    isolated_tick, tick, error, gap, threshold, linear, retained)
