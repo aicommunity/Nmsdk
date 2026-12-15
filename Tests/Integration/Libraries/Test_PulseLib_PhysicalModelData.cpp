@@ -1079,8 +1079,9 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     const auto document=QJsonDocument::fromJson(input.readAll()).object();
     const auto selection=qEnvironmentVariable("NMSDK_BRANCH_REGION_PAIR");
     const bool distalOnly=selection=="D59";
-    ASSERT_TRUE(selection.isEmpty() || selection=="D43" || selection=="D50" || distalOnly);
-    ASSERT_EQ(document["sha256"],QJsonValue(distalOnly ?
+    const bool development=selection=="development";
+    ASSERT_TRUE(selection.isEmpty() || selection=="D43" || selection=="D50" || distalOnly || development);
+    ASSERT_EQ(document["sha256"],QJsonValue((distalOnly || development) ?
         "3d888a74374717f78bd49e9b0174ae266327fbc0ff8ff3f8b0cbc08e6f9c6a64" :
         "89740af5dd951b80190a2d9b1b9eed7739bd34601ebb408b8e909aaa9356c52e"));
     ASSERT_EQ(Signed(document),document);
@@ -1089,33 +1090,72 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     ASSERT_TRUE(config.model.branch);
     ASSERT_EQ(config.model.frequencyHz,20000u);
     ASSERT_EQ(config.model.inputs.size(),4u);
-    const int distal=distalOnly ? 109 : 105;
-    const int middleSite=distalOnly ? 71 : 63;
+    const bool corrected=selection=="D50";
+    const bool paired=selection=="D43" || corrected || development;
+    constexpr double originalDistal=1.0062069788596226;
+    int distal=distalOnly ? 109 : 105;
+    int middleSite=distalOnly ? 71 : 63;
+    double resistance=distalOnly ? 59404377. : (corrected ? 62717816. : 62068322.);
+    double scale=distalOnly ? 1.0233574593222557 :
+                 (paired ? 1.020892332568987 : originalDistal);
+    double middle=paired ? .9889206889693831 : 1.;
+    double threshold=distalOnly ? .1356904452181812 :
+                     corrected ? .13308410270317067 :
+                     (paired ? .13357919030213278 : .13299789731909967);
+    const double limit=(distalOnly || development) ? .04 : (paired ? .021 : .02);
+
+    // Start from the same unscaled 25 pF profile as D59. Accept exactly
+    // one externally committed development proposal, with no native search.
+    if(development) {
+        const auto bytes=qgetenv("NMSDK_BRANCH_REGION_PROPOSAL");
+        ASSERT_EQ(QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex(),
+                  qgetenv("NMSDK_BRANCH_REGION_SHA256"));
+        const auto proposal=ParseStrictNativeJsonBytes(bytes,4096);
+        ASSERT_EQ(proposal.size(),7);
+        const auto ticks=proposal["ticks"].toArray();
+        ASSERT_EQ(ticks.size(),4);
+        ASSERT_EQ(ticks[0].toInt(),20);
+        ASSERT_EQ(ticks[3].toInt(),520);
+        config.model.initialIsi.clear();
+        config.windows.clear();
+        config.runId="development/branch-region";
+        int previous=0;
+        for(int i=0;i<4;++i) {
+            const int tick=ticks[i].toInt(-1);
+            ASSERT_LE(tick,520);
+            ASSERT_GE(tick,previous+(i ? 40 : 20));
+            config.model.initialIsi.push_back((tick-previous)/20000.);
+            config.windows.emplace_back(tick/20000.-.001,tick/20000.+.06);
+            previous=tick;
+        }
+        distal=proposal["length"].toInt();
+        middleSite=proposal["site"].toInt();
+        resistance=proposal["resistance"].toInt();
+        scale=proposal["distal_scale"].toDouble();
+        middle=proposal["middle_scale"].toDouble();
+        threshold=proposal["threshold"].toDouble();
+        ASSERT_GE(middleSite,2);
+        ASSERT_GT(distal,middleSite);
+        ASSERT_LE(distal,512);
+        ASSERT_GE(resistance,8.6e6);
+        ASSERT_LE(resistance,86e6);
+        ASSERT_GT(threshold,0.);
+        ASSERT_LT(threshold,1.);
+        config.model.inputs[2].attachment=middleSite;
+    }
     for(const int i:{0,1})config.model.inputs[i].attachment=distal;
     config.model.allocatedCableLengths={distal};
-    const bool corrected=selection=="D50";
-    const bool paired=selection=="D43" || corrected;
-    const double resistance=distalOnly ? 59404377. : (corrected ? 62717816. : 62068322.);
-    if(corrected) {
+    if(corrected || development) {
         auto& bounds=config.search.bounds.at(2);
-        ASSERT_EQ(bounds.minimumResistance,62068322.);
-        ASSERT_EQ(bounds.maximumResistance,62068322.);
+        ASSERT_EQ(bounds.minimumResistance,development ? 59404377. : 62068322.);
+        ASSERT_EQ(bounds.maximumResistance,bounds.minimumResistance);
         config.model.inputs[2].resistance=resistance;
         bounds.minimumResistance=bounds.maximumResistance=resistance;
     }
     const std::vector<InputParameters> expected={{distal,1,86e6},{distal,1,86e6},{middleSite,2,resistance},{1,1,86e6}};
-    constexpr double originalDistal=1.0062069788596226;
-    // D59 is relative to the original 25 pF cable, leaving the middle
-    // path unchanged. D43 and D50 are bounded relative to D32.
-    const double scale=distalOnly ? 1.0233574593222557 :
-                       (paired ? 1.020892332568987 : originalDistal);
-    const double middle=paired ? .9889206889693831 : 1.;
-    const double threshold=distalOnly ? .1356904452181812 :
-                           corrected ? .13308410270317067 :
-                           (paired ? .13357919030213278 : .13299789731909967);
-    const double limit=distalOnly ? .04 : (paired ? .021 : .02);
     ASSERT_LE(std::abs(middle-1.),.02);
-    if(distalOnly) { ASSERT_LE(std::abs(scale-1.),limit); }
+    // D43 and D50 are bounded relative to D32.
+    if(distalOnly || development) { ASSERT_LE(std::abs(scale-1.),limit); }
     else { ASSERT_LE(std::abs(scale/originalDistal-1.),.02); }
     const auto region=SelectCapacitanceRegion(ProbeRouting::BranchSoloBurst,expected,1);
     ASSERT_EQ(region.first,middleSite+1);ASSERT_EQ(region.last,distal);
@@ -1123,7 +1163,7 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     for(int k=region.first;k<=region.last;++k)scales.emplace("Dendrite1_"+std::to_string(k),scale);
     if(paired){
         for(int k=2;k<region.first;++k)scales.emplace("Dendrite1_"+std::to_string(k),middle);
-        ASSERT_EQ(scales.size(),104u);
+        ASSERT_EQ(scales.size(),static_cast<std::size_t>(distal-1));
     }
 
     Fixture f;
