@@ -1093,8 +1093,16 @@ TEST(TimeLearnerModelArchive, RejectsLostGraphInformationEvenWithUpdatedFileHash
     ExpectImportFailure(EditXml(archive,{"Components","Dendrite2_2"},0),"archive_child_count_mismatch");
     ExpectImportFailure(EditXml(archive,{"Components","Dendrite2_3","Components","ExcSynapse2"},1),"archive_node_class_mismatch");
     EXPECT_EQ(core.storage->GetNumClasses(),classes);
+    // Switching an automatic layout to a manual graph invalidates cached
+    // soma and membrane indices. Publish only the rebuilt, initialized graph.
+    const auto marker = model->OperationFailureSequence();
     model->StructureBuildMode = 0;
+    ASSERT_FALSE(model->IsReady());
     ASSERT_TRUE(model->CreateLink("PosGenerator","Output","Dendrite1_1.ExcSynapse1","Input"));
+    model->Build();
+    model->Init();
+    ASSERT_TRUE(model->IsReady() && model->IsInit());
+    ASSERT_FALSE(model->HasOperationFailureSince(marker));
     archive = NmsdkTools::ExportModelArchive(model,Metadata());
     ExpectImportFailure(EditXml(archive,{"Links"},2),"archive_model_mismatch");
     core.storage->ReturnObject(model);
