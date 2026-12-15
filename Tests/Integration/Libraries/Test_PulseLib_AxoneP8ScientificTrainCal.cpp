@@ -76,6 +76,20 @@ protected:
         trainingJournal.append(files->Json(name+".json",record));Require(result.captureComplete,"p8_science_incomplete_training_window");
         Require(windows<=128*arbor.receivers.size(),"p8_science_training_budget");
     }
+    // The simulator only receives intervals and expected physical onsets.
+    // Identities, class membership and split assignment stay with the reader.
+    QJsonObject CommonPacket(const QJsonObject& row){
+        const auto ticks=Ticks(row["expected_source_ticks"].toArray());
+        const auto isi=Doubles(row["isi_s"].toArray());
+        Require(row.size()==2 && ticks.size()==4 && isi.size()==4 &&
+                ticks.front()==20 && ticks.back()==520,"common_packet_shape");
+        for(unsigned j=0;j<4;++j){
+            const auto prior=j?ticks[j-1]:0u;
+            Require(ticks[j]>=prior+(j?40u:20u) && ticks[j]<=520 &&
+                    isi[j]==double(ticks[j]-prior)/20000.,"common_packet_grid");
+        }
+        return QJsonObject{{"target_sample_id","common_input"},{"original_row",row}};
+    }
     void FreshJoint(){
         Reset(arbor,true);const auto frozen=Fingerprints(arbor);const auto recipients=frozen["recipients"].toArray();
         for(unsigned i=0;i<arbor.receivers.size();++i){const auto row=binding["receiver_targets"].toArray()[int(i)].toObject()["original_row"].toObject();
@@ -832,6 +846,41 @@ TEST_F(AxoneP8ScientificTrainCal, ProbesReceiverFeedbackBeforeDuringAndAfterThre
     }
     files->Finish(QJsonObject{{"kind","a5_receiver_probe"},{"complete",true},
                              {"training",false},{"independent_test",false},{"probes",rows}});
+}
+TEST_F(AxoneP8ScientificTrainCal, ReadsOneUnlabelledCommonPacketAfterColdImport){
+    if(!std::getenv("TIMELEARNER_COMMON_WINDOW"))GTEST_SKIP()<<"Explicit common packet required";
+    auto logger=environment->GetLogger();ASSERT_TRUE(logger);
+    struct RestoreMask {
+        UEPtr<UExceptionLogger> logger;
+        unsigned mask;
+        ~RestoreMask(){logger->SetDebugSysEventsMask(mask);}
+    } restore{logger.Get(),logger->GetDebugSysEventsMask()};
+    logger->SetDebugSysEventsMask(restore.mask & ~unsigned(RDK_SYS_DEBUG_PROPERTIES));
+    const auto request=JsonInput("case.json");
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    Require(request.size()==5 && request["kind"]==QJsonValue("common_axone_window_v1") &&
+            request["archive_sha256"]==Sha(raw),"common_window_declaration");
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    Require(arbor.receivers.size()==1 && arbor.receivers.front().paths.size()==4 &&
+            Fingerprints(arbor)==request["frozen"].toObject(),"common_graph_mismatch");
+    auto zone=arbor.receivers.front().receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);
+    Require(bool(zone) && request["threshold"].isDouble() && request["threshold"].toDouble()>0. &&
+            zone->Threshold.GetData()==request["threshold"].toDouble(),"common_threshold_mismatch");
+    const auto row=CommonPacket(request["input"].toObject());
+    binding["receiver_targets"]=QJsonArray{row};
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("CommonWindow");
+    dense=std::make_unique<DenseWindow>(*files);
+    files->Json("case.json",request,false);
+    FreshJoint();
+    Reset(arbor,true);
+    const auto after=Fingerprints(arbor);
+    Require(after["tree_sha256"]==request["frozen"].toObject()["tree_sha256"] &&
+            after["recipients"]==request["frozen"].toObject()["recipients"] &&
+            zone->Threshold.GetData()==request["threshold"].toDouble(),"common_physics_changed");
+    files->Finish(QJsonObject{{"kind","common_axone_window_v1"},{"complete",true},
+                             {"training_calls",0},{"calibration_calls",0},{"after",after}});
 }
 TEST_F(AxoneP8ScientificTrainCal, ContinuesCalibrationFromIndependentlyReadTrainingWithoutTrain){
     files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("P8ScientificCalContinuation");dense=std::make_unique<DenseWindow>(*files);
