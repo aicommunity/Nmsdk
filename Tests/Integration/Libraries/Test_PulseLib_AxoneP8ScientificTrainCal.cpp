@@ -1301,12 +1301,19 @@ TEST_F(AxoneP8ScientificTrainCal, ExportsDevelopmentThresholdWithoutPresentation
 TEST_F(AxoneP8ScientificTrainCal, MeasuresShortDevelopmentBranches){
     const auto pin=std::getenv("TIMELEARNER_SHORT_DEVELOPMENT_SHA256");
     if(!pin)GTEST_SKIP()<<"Explicit short-branch experiment required";
-    const auto raw=Read(Input("arbor.json"),32*1024*1024);
-    const auto spec=Read(Input("short.json"));
-    Require(Sha(spec)==QString::fromLatin1(pin) &&
-            Sha(raw)=="7f130453f402fe782ab06ab3a32e45366ec3dbcf92faf3911ef8e555355fb161",
+    // A replayable development recipe is separate from the Arbor archive.
+    // Capture and restoration stop before packet injection or calculation.
+    const auto action=qgetenv("TIMELEARNER_STEM_MODEL");
+    const bool restoring=action=="restore",snapshot=restoring || action=="capture";
+    Require(snapshot || action.isEmpty(),"stem_model_action");
+    const auto spec=restoring ? Read(Input("model.json"),64*1024*1024) : Read(Input("short.json"));
+    Require(Sha(spec)==QString::fromLatin1(pin),"short_development_input");
+    const auto document=ParseStrictNativeJsonBytes(spec,restoring ? 64*1024*1024 : 1024*1024);
+    const auto request=restoring ? document["request"].toObject() : document;
+    const auto raw=restoring ? QByteArray::fromBase64(document["archive_base64"].toString().toLatin1())
+                             : Read(Input("arbor.json"),32*1024*1024);
+    Require(Sha(raw)=="7f130453f402fe782ab06ab3a32e45366ec3dbcf92faf3911ef8e555355fb161",
             "short_development_input");
-    const auto request=ParseStrictNativeJsonBytes(spec,1024*1024);
     const auto row=request["input"].toObject();
     const auto ticks=row["expected_source_ticks"].toArray();
     CommonPacket(row);
@@ -1415,7 +1422,12 @@ TEST_F(AxoneP8ScientificTrainCal, MeasuresShortDevelopmentBranches){
         connect(line.contact,leaf,line.delay2);
         lines.push_back(line);
     }
-    Packet(arbor,Doubles(row["isi_s"].toArray()));
+    if(snapshot){
+        Require(direct && !initial && request["preflight"].toBool() &&
+                request["center"].toArray()==ticks,"stem_model_scope");
+    }else{
+        Packet(arbor,Doubles(row["isi_s"].toArray()));
+    }
     Reset(arbor,true);
     auto check=[&](){
         Require(zone->Threshold.GetData()==threshold && stem->Soma->FeedbackGain.GetData()==gain &&
@@ -1434,6 +1446,24 @@ TEST_F(AxoneP8ScientificTrainCal, MeasuresShortDevelopmentBranches){
     };
     check();
     files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("ShortBranch");
+    if(snapshot){
+        const auto identity=NmsdkTools::IdentifyModel(model.Get());
+        Require(identity["valid"].toBool(),"stem_model_identity");
+        const QJsonObject bundle{
+            {"kind","timelearner_stem_development"},{"schema_version",1},
+            {"dynamic_checkpoint",false},{"training_attested",false},{"calibration_confirmed",false},
+            {"classifier_attested",false},{"archive_base64",QString::fromLatin1(raw.toBase64())},
+            {"route",QJsonArray{"Stem.Segment1","Delay1","Delay2","ExcSynapse1"}},
+            {"request",request},{"identity",identity}};
+        if(restoring){
+            // Compare all parameters, child order, caches and links,
+            // including the 12 connections made after native import.
+            Require(document==bundle,"stem_model_mismatch");
+            NmsdkTools::VerifyModelIdentity(document["identity"].toObject(),model.Get());
+        }
+        check();
+        files->Json("model.json",bundle,false);
+    }
     files->Json("request.json",request,false);
     const bool preflight=request["preflight"].toBool();
     if(!preflight){
