@@ -1316,7 +1316,34 @@ TEST_F(AxoneP8ScientificTrainCal, MeasuresShortDevelopmentBranches){
     const auto threshold=request["threshold"].toDouble();
     const bool direct=request["source"].toString()=="stem";
     const bool initial=threshold==1. && delays==QJsonArray{40,40,40,40};
-    if(direct){
+    if(direct && request.contains("center")){
+        // Pin one development centre in the SHA-256-pinned request. The silent
+        // recording must use that centre. Only the two internal onsets
+        // may move, one at a time by a single tick, after the update.
+        const auto center=request["center"].toArray();
+        Require(request.size()==8 && center.size()==4 && ticks.size()==4 &&
+                center[0].toInt()==20 && center[3].toInt()==520 &&
+                ticks[0]==center[0] && ticks[3]==center[3] && delays.size()==4,
+                "stem_development_center");
+        int distance=0;
+        for(int i=1;i<4;++i){
+            const int a=center[i].toInt(-1),b=ticks[i].toInt(-1);
+            Require(a>=20 && a<=520 && b>=20 && b<=520 &&
+                    a-center[i-1].toInt()>=40 && b-ticks[i-1].toInt()>=40,
+                    "stem_development_packet");
+            distance+=std::abs(a-b);
+        }
+        Require(distance<=(initial ? 0 : 1),"stem_development_neighbour");
+        if(!initial){
+            Require(threshold>0. && threshold<1. && delays[3].toInt()==40,
+                    "stem_development_threshold");
+            for(int i=0;i<3;++i){
+                const int delay=delays[i].toInt(-1);
+                Require(delay>delays[i+1].toInt(-1) && delay<=12000,
+                        "stem_development_delay");
+            }
+        }
+    }else if(direct){
         Require(request.size()==7 &&
                 (ticks==QJsonArray{20,92,253,520} || (!initial && ticks==QJsonArray{20,93,253,520})) &&
                 (initial || (threshold>0. && threshold<1. && delays==QJsonArray{540,458,306,40})),
