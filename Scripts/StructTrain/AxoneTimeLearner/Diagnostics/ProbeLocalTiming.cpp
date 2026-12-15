@@ -1,20 +1,24 @@
 // Offline diagnostic of AxoneLocalTimingRule on measured terminal edges.
 // Standard input: frequency, tau, rate, lead, latency, four initial Delay1 ticks,
 // followed by the four measured onset ticks on each of the four paths.
-// Feedback is synthetic and aligned to the measured reference. No model is edited.
+// Feedback is synthetic, aligned to the adjustable paths unless an explicit
+// delivery tick is supplied. The fixed path can have a different somatic latency.
+// No model is edited.
 #include "AxoneLocalTimingRule.h"
 #include <algorithm>
 #include <array>
+#include <charconv>
 #include <cmath>
 #include <functional>
 #include <iomanip>
 #include <iostream>
 #include <stdexcept>
+#include <string_view>
 
 using NMSDK::TimeLearner::AxoneLocalTimingParameters;
 using NMSDK::TimeLearner::AxoneLocalTimingRule;
 
-int main() {
+int main(int argc, char** argv) {
     int hz = 0;
     AxoneLocalTimingParameters p;
     std::array<int,4> delay{};
@@ -24,16 +28,23 @@ int main() {
     for (auto& path : onsets) for (auto& tick : path) std::cin >> tick;
     if (!std::cin || hz != 20000 || !std::isfinite(p.learningRate) || p.learningRate <= 0.)
         throw std::invalid_argument("invalid diagnostic declaration");
-    const int reference = onsets.back().back();
+    const int reference = onsets.front().front();
     const double lead = (p.desiredLead + p.feedbackLatency) * hz;
     if (!std::isfinite(lead) || lead < 0. || lead > 10000. || std::abs(lead-std::round(lead)) > 1e-10)
         throw std::invalid_argument("non-integral timing reference");
     if (reference<2 || reference>=30000) throw std::invalid_argument("invalid reference");
-    const int feedback = reference + int(std::round(lead));
+    int feedback = reference + int(std::round(lead));
+    if (argc==2) {
+        const std::string_view value(argv[1]);
+        const auto end=value.data()+value.size();
+        const auto parsed=std::from_chars(value.data(),end,feedback);
+        if (parsed.ec!=std::errc{} || parsed.ptr!=end || feedback<=0)
+            throw std::invalid_argument("invalid feedback tick");
+    } else if (argc!=1) throw std::invalid_argument("expected at most one feedback tick");
     for (unsigned i=0; i<onsets.size(); ++i) {
         const auto& path = onsets[i];
         if (path[0]<2 || path.back()>=30000 || delay[i]<2 || delay[i]>=12000 ||
-            path[i]!=reference || feedback>=30000 ||
+            (i+1<onsets.size() && path[i]!=reference) || feedback>=30000 ||
             std::adjacent_find(path.begin(),path.end(),std::greater_equal<int>())!=path.end())
             throw std::invalid_argument("expected an aligned four-path recording");
     }
