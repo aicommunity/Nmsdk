@@ -22,7 +22,8 @@ protected:
     AxoneArborBindings arbor;QJsonObject condition,binding,calibrationDeclaration;ULongTime originalTime=0;
     std::unique_ptr<NmsdkTests::AxoneStudyArtifacts> files;std::unique_ptr<DenseWindow> dense;
     unsigned windows=0;QJsonArray trainingJournal;QJsonObject trainingReport;
-    void ReceiverFeedbackProbe(bool displaced);
+    enum class Probe { ThresholdSeries, Displaced, Initial };
+    void ReceiverFeedbackProbe(Probe mode);
     void SetUp()override{
         const auto& core=NmsdkTests::InitEngineForPulseLibTests();storage=core.storage;environment=core.environment;
         Require(storage&&environment,"p8_science_engine");originalTime=environment->GetTime().GetTime();
@@ -792,15 +793,23 @@ TEST_F(AxoneP8ScientificTrainCal, PerturbsOneAlignedDelayAndMeasuresThreeLocalUp
 }
 TEST_F(AxoneP8ScientificTrainCal, ProbesReceiverFeedbackBeforeDuringAndAfterThresholdCalibration){
     if(!std::getenv("TIMELEARNER_A5_RECEIVER"))GTEST_SKIP()<<"Explicit A5 receiver probe required";
-    ReceiverFeedbackProbe(false);
+    ReceiverFeedbackProbe(Probe::ThresholdSeries);
 }
 
 TEST_F(AxoneP8ScientificTrainCal, MeasuresReceiverFeedbackOnDisplacedArchive){
     if(!std::getenv("TIMELEARNER_A11_RECEIVER"))GTEST_SKIP()<<"Explicit A11 receiver probe required";
-    ReceiverFeedbackProbe(true);
+    ReceiverFeedbackProbe(Probe::Displaced);
 }
 
-void AxoneP8ScientificTrainCal::ReceiverFeedbackProbe(bool displaced){
+TEST_F(AxoneP8ScientificTrainCal, MeasuresReceiverFeedbackBeforeDelayTraining){
+    if(!std::getenv("TIMELEARNER_A13_RECEIVER"))GTEST_SKIP()<<"Explicit A13 receiver probe required";
+    ReceiverFeedbackProbe(Probe::Initial);
+}
+
+void AxoneP8ScientificTrainCal::ReceiverFeedbackProbe(Probe mode){
+    const bool initial=mode==Probe::Initial;
+    const bool displaced=mode==Probe::Displaced;
+    const bool single=mode!=Probe::ThresholdSeries;
     auto logger=environment->GetLogger();ASSERT_TRUE(logger);
     struct RestoreMask {
         UEPtr<UExceptionLogger> logger;
@@ -811,7 +820,7 @@ void AxoneP8ScientificTrainCal::ReceiverFeedbackProbe(bool displaced){
     const auto request=JsonInput("case.json");
     const auto raw=Read(Input("arbor.json"),32*1024*1024);
     const auto declared=Read(Input("teacher25.json"));
-    const QString kind=displaced ? "a11_receiver_probe" : "a5_receiver_probe";
+    const QString kind=initial ? "a13_initial_probe" : displaced ? "a11_receiver_probe" : "a5_receiver_probe";
     Require(request["kind"]==kind && request["archive_sha256"]==Sha(raw) &&
             Sha(declared)=="31bf9034ee6d40a34d3b27dcd7c7cbfc21f05fcaacda09f085b856d5037036a6",
             "a5_historical_case");
@@ -820,7 +829,20 @@ void AxoneP8ScientificTrainCal::ReceiverFeedbackProbe(bool displaced){
     arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
     NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
     const auto before=Fingerprints(arbor);
-    Require(arbor.receivers.size()==1 && before==request["trained"].toObject(),"a5_receiver");
+    Require(arbor.receivers.size()==1 && before==request[initial ? "initial" : "trained"].toObject(),"a5_receiver");
+    if(initial){
+        // The untrained A2-25 archive is fixed. No previously learned path delays.
+        Require(Sha(raw)=="5e369478296d7c49bd94664481975f895034f26cf46e98cbec6e393214e818de" &&
+                request["physical_windows"]==QJsonValue(1) && request["independent_test"]==QJsonValue(false) &&
+                request["plasticity"]==QJsonValue(false) && !request.contains("correction_ticks") &&
+                arbor.receivers.front().paths.size()==4,"a13_initial_state");
+        for(const auto& path:arbor.receivers.front().paths){
+            auto leaf=arbor.tree->GetPortComponent(path.port);
+            Require(bool(leaf),"a13_leaf");
+            auto delay=leaf->GetComponentL<NAxoneDelay>("Delay1",true);
+            Require(bool(delay) && std::floor(delay->DelayTime.GetData()*20000.)==40.,"a13_initial_delay");
+        }
+    }
     // A verified, previously perturbed A4 archive is imported in each process.
     // The correction, if any, is determined externally from the first recording.
     const auto step=request["correction_ticks"];
@@ -844,7 +866,8 @@ void AxoneP8ScientificTrainCal::ReceiverFeedbackProbe(bool displaced){
         NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);
     }
     const auto configured=Fingerprints(arbor);
-    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>(displaced ? "A11Receiver" : "A5Receiver");
+    const auto directory=initial ? "A13Receiver" : displaced ? "A11Receiver" : "A5Receiver";
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>(directory);
     files->Json("case.json",request,false);
     dense=std::make_unique<DenseWindow>(*files);
     auto zone=arbor.receivers.front().receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);
@@ -852,7 +875,7 @@ void AxoneP8ScientificTrainCal::ReceiverFeedbackProbe(bool displaced){
     Require(bool(zone) && zone->Threshold.GetData()==1. && threshold>0. && threshold<1.,
             "a5_threshold");
     QJsonArray rows;
-    for(unsigned i=displaced ? 1u : 0u;i<(displaced ? 2u : 3u);++i){
+    for(unsigned i=single ? 1u : 0u;i<(single ? 2u : 3u);++i){
         const auto name="receiver"+std::to_string(i);
         const auto marker=model->OperationFailureSequence();
         zone->Threshold=i==1 ? threshold : 1.;
