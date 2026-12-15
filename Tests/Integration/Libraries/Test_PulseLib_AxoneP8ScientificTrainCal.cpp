@@ -751,6 +751,88 @@ TEST_F(AxoneP8ScientificTrainCal, PerturbsOneAlignedDelayAndMeasuresThreeLocalUp
                              {"state",session["state"]},{"plasticity",item.training.plasticityEnabled},
                              {"restored",true},{"independent_test",false}});
 }
+TEST_F(AxoneP8ScientificTrainCal, ProbesReceiverFeedbackBeforeDuringAndAfterThresholdCalibration){
+    if(!std::getenv("TIMELEARNER_A5_RECEIVER"))GTEST_SKIP()<<"Explicit A5 receiver probe required";
+    auto logger=environment->GetLogger();ASSERT_TRUE(logger);
+    struct RestoreMask {
+        UEPtr<UExceptionLogger> logger;
+        unsigned mask;
+        ~RestoreMask(){logger->SetDebugSysEventsMask(mask);}
+    } restore{logger.Get(),logger->GetDebugSysEventsMask()};
+    logger->SetDebugSysEventsMask(restore.mask & ~unsigned(RDK_SYS_DEBUG_PROPERTIES));
+    const auto request=JsonInput("case.json");
+    const auto raw=Read(Input("arbor.json"),32*1024*1024);
+    const auto declared=Read(Input("teacher25.json"));
+    Require(request["kind"]==QJsonValue("a5_receiver_probe") && request["archive_sha256"]==Sha(raw) &&
+            Sha(declared)=="31bf9034ee6d40a34d3b27dcd7c7cbfc21f05fcaacda09f085b856d5037036a6",
+            "a5_historical_case");
+    binding=ParseStrictNativeJsonBytes(declared,1024*1024);
+    const auto archive=ParseStrictNativeJsonBytes(raw,32*1024*1024);
+    arbor=NmsdkTools::ImportAxoneArborArchive(archive,*model);
+    NmsdkTools::VerifyModelIdentity(archive["graph"].toObject()["identity"].toObject(),model.Get());
+    const auto before=Fingerprints(arbor);
+    Require(arbor.receivers.size()==1 && before==request["trained"].toObject(),"a5_receiver");
+    files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("A5Receiver");
+    files->Json("case.json",request,false);
+    dense=std::make_unique<DenseWindow>(*files);
+    auto zone=arbor.receivers.front().receiver->GetComponentL<NPulseLTZoneCommon>("LTZone",true);
+    const double threshold=request["calibrated_threshold"].toDouble();
+    Require(bool(zone) && zone->Threshold.GetData()==1. && threshold>0. && threshold<1.,
+            "a5_threshold");
+    QJsonArray rows;
+    for(unsigned i=0;i<3;++i){
+        const auto name="receiver"+std::to_string(i);
+        const auto marker=model->OperationFailureSequence();
+        zone->Threshold=i==1 ? threshold : 1.;
+        model->Init();
+        Reset(arbor,true);
+        const auto expected=Fingerprints(arbor);
+        Require(expected==(i==1 ? request["calibrated"].toObject() : before),"a5_model");
+        AxoneArborLocalSequenceItem item;
+        item.controller=Controller(0,true);
+        item.training=Local(0);
+        item.training.plasticityEnabled=false;
+        item.training.feedbackMode=AxoneLocalFeedbackMode::ReceiverActivity;
+        item.training.teacherFirstIsi=0.;
+        item.training.endTick=2000;
+        item.feedbackDelaySeconds.assign(4,.002);
+        item.auxiliaryPrefix="A5Feedback";
+        AxoneArborLocalSequence sequence("A5_"+name,arbor,{item});
+        Packet(arbor,item.training.sourceIsi);Reset(arbor,true);
+        sequence.StartNextReceiver();
+        const auto p=sequence.Next();
+        Require(p && p->presentation.purpose=="CapturingReferences" &&
+                p->presentation.inputIndex==0 && p->presentation.request.endTick==2000,
+                "a5_first_reference");
+        dense->Open(arbor,name,true);
+        Reset(arbor,true);sequence.Begin();Calculate(2000);
+        const auto observation=sequence.Finish();
+        const auto traces=dense->Close();
+        // A spike may reset the somatic signal before its reference maximum.
+        // Preserve the native verdict even when the feedback pulse is measurable.
+        files->Json(name+"-observation.json",TrainJson(observation));
+        Require(observation.captureComplete && observation.packetPreserved,
+                "a5_physical_capture");
+        // Close only the recorded window. No fitting or delay update is requested.
+        sequence.Stop("single_receiver_probe");
+        Require(!sequence.RecoveryRequired() && !sequence.Complete(),"a5_cleanup");
+        const auto report=sequence.Report();
+        files->Json(name+"-session.json",report);
+        const auto attempt=report["interrupted_session"].toObject()["training_before_stop"].toObject();
+        Require(attempt["complete_physical_windows"]==QJsonValue(1) &&
+                attempt["learning_presentations"]==QJsonValue(0) &&
+                attempt["edit_journal"].toArray().isEmpty() &&
+                (i==1 || observation.evidence.observation.valid),"a5_packet_or_control");
+        Reset(arbor,true);
+        NmsdkTools::RequireNativeOperationsUnchanged(*model,marker);
+        Require(Fingerprints(arbor)==expected,"a5_restoration");
+        rows.append(QJsonObject{{"threshold",zone->Threshold.GetData()},{"traces",traces},
+                                {"reference_valid",observation.evidence.observation.valid},
+                                {"fingerprints",expected}});
+    }
+    files->Finish(QJsonObject{{"kind","a5_receiver_probe"},{"complete",true},
+                             {"training",false},{"independent_test",false},{"probes",rows}});
+}
 TEST_F(AxoneP8ScientificTrainCal, ContinuesCalibrationFromIndependentlyReadTrainingWithoutTrain){
     files=std::make_unique<NmsdkTests::AxoneStudyArtifacts>("P8ScientificCalContinuation");dense=std::make_unique<DenseWindow>(*files);
     QJsonObject summary{{"kind","axone_p8_retained_training_Cal_continuation"},{"schema_version",1},{"complete",false},
