@@ -89,6 +89,13 @@ def metrics(p,unit):
     r.update(check_s=round(float(events[-1][1])-float(events[-2][2]),9),
              neutral=resp[1],working=resp[2],target=refs,dt=dt,max_ms=max(map(abs,dt)),rms_ms=rms(dt),
              span_ms=1000*(max(t)-min(t)),spike=int(bool(resp[2]['spikes'])))
+    # The latest zero of a nonpositive trace can precede the generator pulse.
+    # Preserve the formal maximum, but do not label it a response latency.
+    r['no_peak']=[j+1 for j in range(5) if a[j]<=0 or t[j]<resp[1]['inputs'][j]]
+    if r['no_peak']:
+        r['formal_peak']={k:r[k] for k in ('dt','max_ms','rms_ms','span_ms')}
+        for k in ('max_ms','rms_ms','span_ms'): r[k]=None
+        r['dt']=[None if j+1 in r['no_peak'] or 5 in r['no_peak'] else v for j,v in enumerate(dt)]
     r['total_s']=r['train_s']+r['check_s']
     tau=rows(p/'channels.csv')
     r['tau_s']=[]
