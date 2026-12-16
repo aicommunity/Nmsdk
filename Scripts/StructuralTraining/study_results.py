@@ -158,12 +158,20 @@ def networks():
         return result
 
     summary=[]
+    changed=[]
     for case in ('MC01Learner-layout','MC01Trainer-layout','MC03Learner-subset','MC03Trainer-subset',
                  'MC01Trainer-matrix','SpikeLearner-matrix','SpikeTrainer-matrix'):
         source=reports/'trials'/(case.replace('-subset','-matrix')+'.jsonl')
         run=events(build/args.extra/(case+'.jsonl'),'-subset' in case)
         old=events(source,'-subset' in case)
+        if case=='MC01Trainer-matrix':
+            # The archived driver only recorded the first training example.
+            extra=[dict(x) for x in run if x['event'].startswith('alternate')]
+            assert [x.pop('event') for x in extra]==['alternate','alternate-reload']
+            assert extra[0]==extra[1]
+            run=[x for x in run if not x['event'].startswith('alternate')]
         assert len(run)==len(old),(case,len(run),len(old))
+        count=len(changed)
         for index,(record,prior) in enumerate(zip(run,old)):
             # Some older MC traces predate explicit link counters. Verify
             # those against the known three-class graph, never against zero.
@@ -171,10 +179,21 @@ def networks():
             if extra:
                 assert prior.get('event')=='initial' and extra=={'links','inhibitory'},(case,index,extra)
                 assert case.startswith('MC') and record['links']==prior['prototypes'] and record['inhibitory']==6
+            # Compare native outputs and peaks verbatim. PulseLib 15a9f01
+            # changed the optional zero-peak tie rule before this branch.
+            if record.get('potential')!=prior.get('potential'):
+                assert case=='MC01Trainer-matrix' and record['event']=='panel'
+                assert record['peaks']==[0,0,0] and record['native']==[]
+                assert prior['potential']==[0,1,2] and record['potential']==[]
+                changed.append(dict(case=case,iris=record['id'],peaks=record['peaks'],native=record['native'],
+                                    control=prior['potential'],current=record['potential'],change='15a9f01'))
+                prior={k:v for k,v in prior.items() if k!='potential'}
             assert all(record.get(k)==value and k in record for k,value in prior.items()),(
                 case,index,record.get('event'),[k for k in prior if record.get(k)!=prior.get(k)])
-        summary.append(dict(case=case,reference=source.name,matched=len(run),
+        summary.append(dict(case=case,reference=source.name,compared=len(run),potential_changes=len(changed)-count,
                             panel=sum(v.get('event')=='panel' for v in run)))
+    assert len(changed)==15
+    write_table('potential.csv',changed)
     write_table('networks.csv',summary)
 
 
