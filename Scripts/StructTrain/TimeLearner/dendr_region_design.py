@@ -71,18 +71,24 @@ def _signal(ticks):
     return y
 
 
-def _trace(task, *, tip=None, tip_resistance=86000000, tip_derivatives=False):
+def _trace(task, *, tip=None, tip_resistance=86000000, tip_derivatives=False,
+           shared=False):
     """Finite projection, optionally with derivatives at the supplied layout.
 
     The gradients are taken with respect to the two fractional capacitance
     changes and the common fractional gain of the middle contacts.
     Instead, tip_derivatives returns the first and second derivatives
-    with respect to the fractional gain of the extended contact.
+    with respect to the fractional gain of the last contact. In shared mode
+    the two distal input labels refer to a single physical synapse.
     """
     model, ticks, isolated, gradients = task
     m, length = model.site, model.length
+    if type(shared) is not bool or (shared and (tip is not None or isolated)):
+        raise ValueError("shared distal contact requires the original full branch")
     if tip is not None and (type(tip) is not int or not length < tip <= 512):
         raise ValueError("invalid extended contact")
+    if shared:
+        tip = length
     if (type(tip_resistance) is not int or not 8600000 <= tip_resistance <= 86000000
             or type(tip_derivatives) is not bool
             or (tip is None and (tip_derivatives or tip_resistance != 86000000))
@@ -483,14 +489,16 @@ def _tip_position(length, first, last):
     return tip
 
 
-def _extension_step(rows, tick, distal):
-    """Maximise the smallest of four tangent gaps at their existing peaks.
+def _extension_step(rows, tick, distal, *, probe_row=None):
+    """Maximise the smallest tangent gap at the existing comparison peaks.
 
     The domain also keeps the target maximum at tick. A different peak
     on a displaced input can still invalidate this single proposal.
     """
     if len(rows) != 5 or not abs(distal) <= .04:
         raise ValueError("invalid extension domain")
+    if probe_row is not None:
+        rows = [*rows, probe_row]
     target, _, slope, _ = rows[0]
     if target.index(max(target)) != tick:
         raise ValueError("extension moved target peak")
@@ -649,3 +657,60 @@ def propose_guarded(initial, ticks, *, map_tasks=map):
     if gap <= _EPS:
         raise ValueError("unresolved corrected prefix")
     return TipDecision(nominal, probe, resistance, peak, gap, top - gap / 2.)
+
+
+@dataclass(frozen=True)
+class SharedDecision:
+    """One synapse at selected.length. Use its resistance for both labels."""
+    base: Decision
+    selected: Layout
+    shared_resistance: int
+    probe: tuple
+    probe_peak: float
+    linear_gap: float | None
+    gap: float
+    threshold: float
+
+
+def propose_shared(initial, ticks, *, map_tasks=map):
+    """Protect the early response without extending the original branch.
+
+    The isolated middle path lies outside both changes. Fit the shared
+    resistance once, then rebalance only the capacitances beyond the middle
+    site. A failed finite check ends this proposal.
+    """
+    probe = _prefix_probe(ticks)
+    packets = _packets(ticks)
+    base = propose(initial, ticks, map_tasks=map_tasks, refine=True, resolve_conflict=True)
+    model = base.selected
+    tick = base.peak_tick
+
+    def evaluate(layout, sequences, resistance, *, gain=False, gradients=False):
+        _validate_layout(layout, base.initial)
+        trace = partial(_trace, shared=True, tip_resistance=resistance,
+                        tip_derivatives=gain)
+        tasks = [(layout, seq, False, gradients) for seq in sequences]
+        return list(map_tasks(trace, tasks))
+
+    target, risk = evaluate(model, (ticks, probe), 86000000, gain=True)
+    resistance = _tip_resistance(target, risk, tick, base.threshold)
+    if resistance == 86000000:
+        peak = max(risk[0])
+        return SharedDecision(base, model, resistance, probe, peak, None,
+                              min(base.gap, target[0][tick] - peak), base.threshold)
+
+    rows = evaluate(model, packets + (probe,), resistance, gradients=True)
+    distal, predicted = _extension_step(rows[:5], tick, model.distal, probe_row=rows[5])
+    selected = replace(model, distal=distal)
+    curves = [row[0] for row in evaluate(selected, packets + (probe,), resistance)]
+    gap, _ = _threshold(curves[:5], tick, ticks[-1])
+    top = curves[0][tick]
+    peak = max(curves[5])
+    gap = min(gap, top - peak)
+    if gap <= _EPS:
+        raise ValueError("unresolved shared prefix")
+    threshold = top - gap / 2.
+    if (top - max(curves[0][:tick] + curves[0][tick+1:]) <= _EPS or
+            max(curves[0][:tick]) >= threshold - _EPS / 2.):
+        raise ValueError("ambiguous shared peak or early crossing")
+    return SharedDecision(base, selected, resistance, probe, peak, predicted, gap, threshold)
