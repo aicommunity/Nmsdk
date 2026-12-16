@@ -272,3 +272,63 @@ class DirectFit(TestCase):
             invalid[index] = dict(args[index], **{key: 0})
             with self.assertRaisesRegex(EvidenceError, 'shared_preflight_'):
                 fit.audit_shared_preflight(*invalid)
+
+    def single_fixture(self):
+        plan, job, _, identity, ready = self.shared_fixture()
+        layout = plan.layout.selected
+        decision = fit.single_contact.SingleContact(
+            layout, layout, 544, 544, 0., 4.e-6, .152, 4.e-6, False)
+        plan = replace(plan, decision=decision)
+        graph = identity['model']
+        unwanted = '$.Dendrite1_2.ExcSynapse2'
+        graph['nodes'] = [n for n in graph['nodes'] if n['path'] != unwanted]
+        graph['bindings'] = [b for b in graph['bindings'] if b['target'] != unwanted + ':Input']
+        tip = graph['nodes'][-1]
+        tip['parameters']['Resistance']['data']['value'] = pack('>d', 86000000).hex()
+        ready['revision'] = identity['sha256'] = fit.digest(graph)
+        return plan, job, plan.request(), identity, ready
+
+    def test_single_mode_uses_the_cold_trace_only(self):
+        plan, _, request, identity, ready = self.single_fixture()
+        with patch.object(fit, 'audit_execution'), patch.object(fit, 'load', return_value={}), \
+                patch.object(fit.single_contact, 'propose', return_value=plan.decision) as propose:
+            actual = fit.fit_region(self.spec, self.target, 'fresh', 'initial', single=True)
+        propose.assert_called_once_with({}, self.packet_ticks(), map_tasks=map)
+        self.assertEqual(actual, plan)
+        self.assertEqual(request['middle_contacts'], 1)
+        self.assertNotIn('shared_resistance', request)
+        args = plan, fit.initial_job(self.spec, self.target, 'fresh'), request, identity, ready
+        self.assertEqual(fit.audit_single_preflight(*args), ready['revision'])
+        with self.assertRaises(EvidenceError):
+            fit.audit_shared_preflight(*args)
+
+    def test_single_mode_is_exclusive(self):
+        with patch.object(fit, 'audit_execution'), patch.object(fit, 'load', return_value={}), \
+                patch.object(fit.single_contact, 'propose') as propose:
+            for opts in (dict(single=1), dict(single=True, shared=True),
+                         dict(single=True, extended=True)):
+                with self.assertRaisesRegex(EvidenceError, 'region_single_mode'):
+                    fit.fit_region(self.spec, self.target, 'fresh', 'initial', **opts)
+            propose.assert_not_called()
+
+    def test_single_mode_rejects_mismatched_bank_and_label(self):
+        single = self.single_fixture()
+        for value in (True, 1., 0, 2):
+            request = dict(single[2], middle_contacts=value)
+            with self.assertRaises(EvidenceError):
+                fit.audit_single_preflight(*single[:2], request, *single[3:])
+        pair = self.shared_fixture()
+        with self.assertRaises(EvidenceError):
+            fit.audit_single_preflight(*single[:3], *pair[3:])
+        identity, ready = single[3:]
+        graph = identity['model']
+        graph['nodes'].append(dict(graph['nodes'][-1], path='$.Dendrite1_2.ExcSynapse2'))
+        ready['revision'] = identity['sha256'] = fit.digest(graph)
+        with self.assertRaisesRegex(EvidenceError, 'shared_preflight_sites'):
+            fit.audit_single_preflight(*single)
+
+    def test_single_mode_rejects_a_moved_tip(self):
+        plan = self.single_fixture()[0]
+        changed = replace(plan.decision, selected=replace(plan.layout.selected, length=3))
+        with self.assertRaisesRegex(EvidenceError, 'region_single_length'):
+            replace(plan, decision=changed).request()

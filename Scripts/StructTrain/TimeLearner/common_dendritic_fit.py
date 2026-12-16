@@ -14,6 +14,7 @@ from . import common_dendritic_window as window
 from . import common_temporal_comparison as common
 from . import dendr_cold_design as design
 from . import dendr_region_design as region
+from . import dendr_single_contact as single_contact
 from .model_identity import canonical_model_sha256 as digest
 from .native_evidence import load, require
 from .native_pipeline_worker import audit_execution, validate_job
@@ -161,7 +162,8 @@ class RegionPlan:
     """One target, one preflight, one geometry. The proposed threshold is diagnostic."""
     job_sha256: str
     ticks: tuple
-    decision: region.Decision | region.ExtendedDecision | region.TipDecision | region.SharedDecision
+    decision: (region.Decision | region.ExtendedDecision | region.TipDecision |
+               region.SharedDecision | single_contact.SingleContact)
 
     @property
     def layout(self):
@@ -184,6 +186,10 @@ class RegionPlan:
         row = dict(ticks=list(self.ticks), site=m.site, length=m.length,
                    resistance=m.resistance, middle_scale=1. + m.middle,
                    distal_scale=1. + m.distal, threshold=self.decision.threshold)
+        if isinstance(self.decision, single_contact.SingleContact):
+            require(m.length == self.decision.initial.length, 'region_single_length')
+            region._validate_layout(m, self.decision.initial)
+            row['middle_contacts'] = 1
         if isinstance(self.layout, region.ExtendedDecision):
             row['tip'] = self.first_site
         if isinstance(self.decision, region.TipDecision):
@@ -211,7 +217,7 @@ class RegionPlan:
 
 
 def fit_region(spec, target, run, preflight, *, map_tasks=map, extended=False, guarded=False,
-               shared=False):
+               shared=False, single=False):
     """Use only the released target and the audited, untrained one-section model."""
     job = initial_job(spec, target, run)
     audit_execution('preflight', Path(preflight), job)
@@ -220,7 +226,12 @@ def fit_region(spec, target, run, preflight, *, map_tasks=map, extended=False, g
     require(type(extended) is bool, 'region_extension_mode')
     require(type(guarded) is bool and (not guarded or extended), 'region_guard_mode')
     require(type(shared) is bool and not (extended and shared), 'region_shared_mode')
-    if shared:
+    require(type(single) is bool and not (single and (shared or extended or guarded)),
+            'region_single_mode')
+    if single:
+        decision = single_contact.propose(initial, ticks, map_tasks=map_tasks)
+        error = decision.amplitude_error
+    elif shared:
         decision = region.propose_shared(initial, ticks, map_tasks=map_tasks)
         error = decision.base.amplitude_error
     elif guarded:
@@ -245,8 +256,20 @@ def audit_shared_preflight(plan, job, request, identity, ready):
     and the LTZone are still nominal. The proposed scales and diagnostic
     threshold live in ready. Verify the applied model separately afterwards.
     """
-    require(isinstance(plan.decision, region.SharedDecision)
-            and plan.job_sha256 == job['sha256']
+    require(isinstance(plan.decision, region.SharedDecision), 'shared_preflight_request')
+    return _audit_preflight(plan, job, request, identity, ready, single=False)
+
+
+def audit_single_preflight(plan, job, request, identity, ready):
+    """Match the one-contact proposal to the physical bank before the probe."""
+    require(isinstance(plan.decision, single_contact.SingleContact)
+            and type(request.get('middle_contacts')) is int
+            and request['middle_contacts'] == 1, 'single_preflight_request')
+    return _audit_preflight(plan, job, request, identity, ready, single=True)
+
+
+def _audit_preflight(plan, job, request, identity, ready, *, single):
+    require(plan.job_sha256 == job['sha256']
             and digest({k: v for k, v in job.items() if k != 'sha256'}) == plan.job_sha256
             and request == plan.request(), 'shared_preflight_request')
     graph = identity['model']
@@ -260,10 +283,11 @@ def audit_shared_preflight(plan, job, request, identity, ready):
             and ready['threshold'] == request['threshold'], 'shared_preflight_settings')
 
     length, site = request['length'], request['site']
-    contacts = {f'$.Dendrite1_{length}.ExcSynapse1': request['shared_resistance'],
+    contacts = {f'$.Dendrite1_{length}.ExcSynapse1': 86000000 if single else request['shared_resistance'],
                 f'$.Dendrite1_{site}.ExcSynapse1': request['resistance'],
-                f'$.Dendrite1_{site}.ExcSynapse2': request['resistance'],
                 '$.Dendrite1_1.ExcSynapse1': 86000000}
+    if not single:
+        contacts[f'$.Dendrite1_{site}.ExcSynapse2'] = request['resistance']
     ports = [b for b in graph['bindings'] if b['kind'] == 'stimulus_port']
     expected = [dict(kind='stimulus_port', slot='0', source='burst', target=p+':Input')
                 for p in contacts]
@@ -304,6 +328,10 @@ def audit_region_reference(spec, target, run, plan, assembled_request, model):
     job = initial_job(spec, target, run)
     require(plan.job_sha256 == job['sha256'] and plan.ticks == window.decode(target).ticks
             and assembled_request == plan.request(), 'region_request_changed')
+    single = isinstance(plan.decision, single_contact.SingleContact)
+    if single:
+        require(type(assembled_request.get('middle_contacts')) is int,
+                'region_single_count')
     audit = audit_physical_model_data(model, frozen=True)
     require(audit['effective_threshold'] == 1. and 'threshold' not in model
             and 'source_model_data' in model and model['data_only']
@@ -323,7 +351,7 @@ def audit_region_reference(spec, target, run, plan, assembled_request, model):
             inputs[i]['resistance'] = res
             cfg['search']['bounds'][i].update(minimum_resistance=res, maximum_resistance=res)
     inputs[1]['attachment'] = m.length
-    inputs[2].update(attachment=m.site, synapses=2, resistance=m.resistance)
+    inputs[2].update(attachment=m.site, synapses=1 if single else 2, resistance=m.resistance)
     cfg['search']['bounds'][2].update(minimum_resistance=m.resistance,
                                       maximum_resistance=m.resistance)
     parameters = [dict(length=x['attachment'], resistance=x['resistance'],
@@ -331,11 +359,12 @@ def audit_region_reference(spec, target, run, plan, assembled_request, model):
     require(model['configuration'] == cfg and model['parameters'] == parameters
             and model['implementation_id'] == job['implementation_id'],
             'region_reference_geometry')
-    if shared:
-        prefix = f'$.Dendrite1_{m.length}.ExcSynapse'
+    if shared or single:
         nodes = model['neuron']['graph']['identity']['model']['nodes']
-        contacts = [n['path'] for n in nodes if n['path'].startswith(prefix)]
-        require(contacts == [prefix + '1'], 'region_shared_contact')
+        for site in ((m.length, m.site) if single else (m.length,)):
+            prefix = f'$.Dendrite1_{site}.ExcSynapse'
+            contacts = [n['path'] for n in nodes if n['path'].startswith(prefix)]
+            require(contacts == [prefix + '1'], 'region_shared_contact')
     state = model['source_model_data']['capacitance_state']
     # The new extension is present in the physical model at nominal capacitance.
     scales = {'Dendrite1_' + str(j): (1. + m.distal if m.site < j <= m.length else
