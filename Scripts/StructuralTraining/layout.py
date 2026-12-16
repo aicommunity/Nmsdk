@@ -6,6 +6,9 @@ build=Path(sys.argv[1]).resolve()
 runtime=build/'runtime/Release'
 out=build/sys.argv[2]
 cases=sys.argv[3:] or ['1366-728-100','1280-680-150']
+if cases==['diagrams']:
+    cases=[f'1366-728-{scale}-native-diagram' for scale in (100,125,150,175,200)]
+    cases+=['1280-680-150-native-diagram-dark']
 if cases==['matrix']:
     cases=[size+'-native'+mode for size in ('1366-728-100','1280-680-150')
            for mode in ('','-normal-en','-compact-dark')]
@@ -22,8 +25,8 @@ failures=[]
 for spec in cases:
     w,h,scale,*options=spec.split('-')
     folder=out/spec
-    model=folder/'Learner'
-    if not model.exists():shutil.copytree(root/'Bin/Configs/StructuralTraining/Learner',model)
+    model=folder/('MC03Learner' if 'diagram' in options else 'Learner')
+    if not model.exists():shutil.copytree(root/'Bin/Configs/StructuralTraining'/model.name,model)
     if 'old' in options:
         (model/'settings.qt').write_text('[UGEngineControllWidget]\ntheme=Modern Light\ngeometry=invalid\n',encoding='utf8')
     ini=out/'shared.ini' if 'shared' in options else folder/'user.ini'
@@ -41,6 +44,11 @@ for spec in cases:
             stdout=log,stderr=log,env=env,check=True,timeout=240)
     result=json.loads((folder/'metrics.json').read_text())
     def verify():
+        if 'diagram' in options:
+            assert abs(result['dpr']-int(scale)/100)<0.02, result
+            assert result['nodes'] and result['links'] and len(result['diagram'])==3
+            assert all(x['equal'] for x in result['diagram']),result
+            return
         if 'old' in options or 'reset' in options:
             assert result['initialMode']==2 and result['initialPlot']==3,(spec,'did not restore compact / monitor')
         if 'default' in options or 'invalid' in options:
@@ -72,7 +80,7 @@ for spec in cases:
                     failures.append([spec,key,button])
     try:verify()
     except AssertionError as error:failures.append([spec,str(error)])
-    if 'short' in options:continue
+    if 'short' in options or 'diagram' in options:continue
     print(spec,result['width'],result['height'],[round(i['percent'],1) for i in result['plots']],flush=True)
 
 (out/'failures.json').write_text(json.dumps(failures,indent=2,ensure_ascii=False),encoding='utf8')

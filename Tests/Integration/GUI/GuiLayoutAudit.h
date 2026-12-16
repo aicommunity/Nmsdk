@@ -1,5 +1,9 @@
 #pragma once
 #include "UWatchTab.h"
+#include "UModernDiagramWidget.h"
+#include "UModernDiagramView.h"
+#include "UModernDiagramNodeItem.h"
+#include "UModernDiagramLinkItem.h"
 #include "UiDensity.h"
 #include "UQuickLinkDialog.h"
 #include "UComponentPropertySelectionWidget.h"
@@ -85,6 +89,57 @@ inline void schedule(UGEngineControlWidget& w,RDK::UApplication& app) {
         }
         w.showNormal();w.resize(size);settle();
         QJsonObject result;
+        if(options.contains("diagram")){
+            for(auto* diagram:w.findChildren<UModernDiagramWidget*>()){
+                if(!diagram->isVisible())continue;
+                diagram->componentDoubleClick("Subject");
+                settle();
+            }
+            w.grab().save(out+"scope.png");
+            for(auto* view:w.findChildren<QGraphicsView*>()){
+                if(!dynamic_cast<UModernDiagramView*>(view) || !view->isVisible())continue;
+                QList<QGraphicsItem*> items;
+                int nodes=0,links=0;
+                for(auto* item:view->scene()->items()){
+                    if(dynamic_cast<UModernDiagramNodeItem*>(item))++nodes;
+                    else if(dynamic_cast<UModernDiagramLinkItem*>(item))++links;
+                    else continue;
+                    items.append(item);
+                }
+                if(!nodes || !links)continue;
+                result["nodes"]=nodes;
+                result["links"]=links;
+                result["dpr"]=view->devicePixelRatioF();
+                QJsonArray checks;
+                auto center=view->scene()->itemsBoundingRect().center();
+                for(auto* item:items)
+                    if(auto* node=dynamic_cast<UModernDiagramNodeItem*>(item))
+                        if(node->nodeName.endsWith("NeuronTrainer1_2"))center=node->sceneBoundingRect().center();
+                for(int zoom:{100,75,150}){
+                    view->setTransform(QTransform::fromScale(zoom/100.,zoom/100.));
+                    view->centerOn(center);
+                    settle();
+                    auto grab=[&](QString tag){
+                        auto img=view->viewport()->grab().toImage();
+                        img.save(out+tag+QString::number(zoom)+".png");
+                        return img;
+                    };
+                    const auto actual=grab("actual");
+                    QList<QGraphicsItem::CacheMode> modes;
+                    for(auto* item:items){
+                        modes.append(item->cacheMode());
+                        item->setCacheMode(QGraphicsItem::NoCache);
+                    }
+                    const auto direct=grab("direct");
+                    checks.append(QJsonObject{{"zoom",zoom},{"equal",actual==direct}});
+                    for(int i=0;i<items.size();++i)items[i]->setCacheMode(modes[i]);
+                }
+                result["diagram"]=checks;
+                QFile file(out+"metrics.json");file.open(QFile::WriteOnly);
+                file.write(QJsonDocument(result).toJson());file.close();std::_Exit(0);
+            }
+            std::_Exit(34);
+        }
         result["buttons"]=buttons(w);
         result["requestedWindow"]=QJsonArray{w.width(),w.height()};
         w.grab().save(out+"design.png");
