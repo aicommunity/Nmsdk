@@ -165,7 +165,14 @@ def networks():
         old=events(source,'-subset' in case)
         assert len(run)==len(old),(case,len(run),len(old))
         for index,(record,prior) in enumerate(zip(run,old)):
-            assert record==prior,(case,index,record.get('event'),[k for k in set(record)|set(prior) if record.get(k)!=prior.get(k)])
+            # Some older MC traces predate explicit link counters. Verify
+            # those against the known three-class graph, never against zero.
+            extra=set(record)-set(prior)
+            if extra:
+                assert prior.get('event')=='initial' and extra=={'links','inhibitory'},(case,index,extra)
+                assert case.startswith('MC') and record['links']==prior['prototypes'] and record['inhibitory']==6
+            assert all(record.get(k)==value and k in record for k,value in prior.items()),(
+                case,index,record.get('event'),[k for k in prior if record.get(k)!=prior.get(k)])
         summary.append(dict(case=case,reference=source.name,matched=len(run),
                             panel=sum(v.get('event')=='panel' for v in run)))
     write_table('networks.csv',summary)
