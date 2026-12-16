@@ -82,7 +82,7 @@ inline void after(scenarios::ScenarioController& controller){
             if(qEnvironmentVariableIsSet("LAB_FONT")){auto f=qApp->font();f.setPointSize(13);qApp->setFont(f);}
             main->showNormal();main->resize(qEnvironmentVariableIntValue("LAB_WIDTH"),qEnvironmentVariableIntValue("LAB_HEIGHT"));
             ensure(w.catalog.list->count()==6,"6 publications");
-            if(mode=="diagram"||mode=="levels"||mode=="layoutEdit"){
+            if(mode=="diagram"||mode=="levels"||mode=="layoutEdit"||mode=="hierarchy"){
                 auto& d=*w.diagram;
                 auto& canvas=*d.canvas;
                 auto show=[&](QString key){
@@ -101,7 +101,7 @@ inline void after(scenarios::ScenarioController& controller){
                         for(auto name:levels){
                             d.visit(name);
                             auto group=node(doc,name).firstChildElement("Components");
-                            ensure(canvas.nodes.size()==group.childNodes().count(),"scope "+key+" "+name);
+                            ensure(d.level==name&&canvas.nodes.size()==group.childNodes().count(),"scope "+key+" "+name);
                             total+=canvas.nodes.size();++count;
                             int pairs=0;
                             auto keys=canvas.nodes.keys();
@@ -122,6 +122,106 @@ inline void after(scenarios::ScenarioController& controller){
                         ensure(button->geometry().right()<d.width() && button->width()>=button->fontMetrics().horizontalAdvance(button->text()),"tool "+button->objectName());
                 };
                 checkBar();
+                if(mode=="hierarchy"){
+                    auto* port=canvas.viewport();
+                    auto twice=[&](QWidget* target,Qt::MouseButton button,QPoint p){
+                        // Include the first click and the final button-up that
+                        // mouseDClick(QWidget*) alone need not deliver.
+                        QTest::mouseClick(target,button,Qt::NoModifier,p);
+                        QTest::mouseDClick(target,button,Qt::NoModifier,p);
+                        QTest::qWait(15);
+                        QTest::mouseRelease(target,button,Qt::NoModifier,p);
+                        QTest::qWait(35);
+                    };
+                    auto onNode=[&](QString key,Qt::MouseButton button=Qt::LeftButton){
+                        ensure(canvas.nodes.contains(key),"node "+key);
+                        auto p=canvas.mapFromScene(canvas.nodes[key]->pos());
+                        if(!port->rect().contains(p)){
+                            canvas.centerOn(canvas.nodes[key]->pos());
+                            p=canvas.mapFromScene(canvas.nodes[key]->pos());
+                        }
+                        twice(port,button,p);
+                    };
+                    auto at=[&](QString expected,QString step){
+                        ensure(d.level==expected&&d.path->currentData().toString()==expected&&
+                            d.up->isEnabled()==!expected.isEmpty()&&d.up->isVisible(),
+                            step+" · "+d.level);
+                        int length=d.reading->fontMetrics().horizontalAdvance(d.reading->text());
+                        int room=d.reading->contentsRect().width();
+                        if(length>room)log(QString("Readout %1/%2 ").arg(length).arg(room)+d.reading->text());
+                        ensure(length<=room,"readout fits "+step);
+                    };
+                    auto model=w.model.model.toByteArray(),parameters=w.model.params.toByteArray();
+                    auto trace=w.reference.data;
+                    w.cursor->setValue(12);
+                    canvas.fit(true);
+                    onNode("NSpaced");
+                    at("NSpaced","left enters");
+                    twice(port,Qt::RightButton,QPoint(7,7));
+                    at({},"right background returns");
+                    auto prior=w.selection;
+                    onNode("NSpaced",Qt::RightButton);
+                    at({},"right at root stays");
+                    ensure(prior==w.selection,"right leaves selection alone");
+                    onNode("NSpaced");
+                    canvas.fit(true);
+                    auto z=canvas.transform().m11();
+                    auto center=canvas.mapToScene(port->rect().center());
+                    onNode("NSpaced.Dendrite1_3");
+                    at("NSpaced.Dendrite1_3","nested branch");
+                    shot("inside");
+                    const auto status=w.status->text();
+                    bool panel=w.tabs->isVisible();
+                    onNode("NSpaced.Dendrite1_3.ExcSynapse1");
+                    at("NSpaced.Dendrite1_3","leaf stays");
+                    ensure(w.tabs->isVisible()==panel,"leaf keeps layout");
+                    ensure(w.selection=="NSpaced.Dendrite1_3.ExcSynapse1"&&w.status->text()==status,
+                        "leaf selected without overwriting status");
+                    onNode("NSpaced.Dendrite1_3.ExcSynapse2",Qt::RightButton);
+                    at("NSpaced","right over leaf returns");
+                    ensure(w.selection=="NSpaced.Dendrite1_3","parent highlights previous block");
+                    ensure(qAbs(canvas.transform().m11()-z)<.001 &&
+                        (canvas.mapToScene(port->rect().center())-center).manhattanLength()<6,"camera restored");
+                    onNode("NSpaced.Dendrite1_3",Qt::RightButton);
+                    at({},"right over container returns");
+                    onNode("NSpaced");QTest::mouseClick(d.up,Qt::LeftButton);
+                    QTest::qWait(30);at({},"toolbar up");
+                    onNode("NSpaced");QTest::keyClick(&canvas,Qt::Key_Up,Qt::AltModifier);
+                    QTest::qWait(30);at({},"keyboard up");
+                    onNode("NSpaced");onNode("NSpaced.Dendrite1_3");
+                    d.path->activated(0);at({},"path jumps to model");
+                    ensure(w.selection=="NSpaced","model highlights previous branch");
+                    d.visit("Pulse500");at({},"empty level refused");
+                    d.visit("Unknown");at({},"invalid level refused");
+                    d.restore(QJsonObject{{"level","NSpaced.NoSuchPart"}});
+                    at("NSpaced","stale archive recovers");
+                    d.popout(true);QTest::qWait(50);
+                    twice(port,Qt::RightButton,QPoint(7,7));
+                    at({},"floating returns");
+                    ensure(d.floating->grab().save(home()+"/floating.png"),"floating diagram");
+                    d.floating->close();
+                    // The offscreen platform has no window manager to
+                    // reactivate the main window after closing the dialog.
+                    main->activateWindow();QTest::qWait(50);
+                    ensure(main->isActiveWindow(),"docked window active");
+                    ensure(model==w.model.model.toByteArray()&&parameters==w.model.params.toByteArray()&&
+                        w.reference.data==trace&&w.cursor->value()==12&&!w.changed,"navigation leaves experiment intact");
+                    show("Fig5");
+                    onNode("IaF");at({},"IaF has no children");
+                    onNode("CSNM");at("CSNM","analytical sections");
+                    ensure(d.sections->isVisible(),"sections visible");
+                    shot("sections-back");
+                    auto signal=w.cmp.signal->currentText();
+                    twice(d.sections,Qt::RightButton,d.sections->rect().center());
+                    at({},"right in sections returns");
+                    ensure(canvas.isVisible()&&w.cmp.signal->currentText()==signal,"sections keep signal");
+                    onNode("CSNM");
+                    ensure(d.sections->hasFocus(),"sections focused");
+                    QTest::keyClick(d.sections,Qt::Key_Up,Qt::AltModifier);
+                    QTest::qWait(30);at({},"keyboard in sections");
+                    shot("returned");
+                    log("DONE");std::_Exit(0);
+                }
                 if(mode=="layoutEdit"){
                     auto key=QString("Pulse500");
                     auto beforeLayout=canvas.positions();

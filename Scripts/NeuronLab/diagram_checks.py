@@ -42,6 +42,17 @@ for name in ['layoutEdit','handoff']:
     checks[name]=[l[3:] for l in lines if l.startswith("OK ") and not l.startswith("OK wait ")]
 shots={}
 for i in range(8):
+    nav=log('hierarchy',i)
+    assert nav[-1]=='DONE' and 'OK navigation leaves experiment intact' in nav
+    steps=[line[3:].rstrip(' ·') for line in nav
+           if line.startswith("OK ") and not line.startswith(("OK node ","OK tool "))]
+    if i==0:
+        checks['hierarchy']=steps
+    assert steps==checks['hierarchy'],(i,steps)
+    assert sum(step.startswith("readout fits ") for step in steps)==18
+    for name in ['tree','inside','floating','sections-back','returned']:
+        with Image.open(build/('hierarchy'+label)/str(i)/(name+'.png')) as image:
+            image.verify()
     lines=log('diagram',i)
     assert lines[-1]=='DONE' and 'OK visible activity' in lines
     folder=build/('diagram'+label)/str(i)
