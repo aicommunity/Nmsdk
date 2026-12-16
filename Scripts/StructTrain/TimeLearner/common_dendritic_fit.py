@@ -160,7 +160,7 @@ class RegionPlan:
     """One target, one preflight, one geometry. The proposed threshold is diagnostic."""
     job_sha256: str
     ticks: tuple
-    decision: region.Decision | region.ExtendedDecision | region.TipDecision
+    decision: region.Decision | region.ExtendedDecision | region.TipDecision | region.SharedDecision
 
     @property
     def layout(self):
@@ -193,10 +193,24 @@ class RegionPlan:
                     and 0. <= self.decision.probe_peak < self.decision.threshold - 4.e-10,
                     'region_tip_probe')
             row['tip_resistance'] = res
+        elif isinstance(self.decision, region.SharedDecision):
+            res = self.decision.shared_resistance
+            require(type(res) is int and 8600000 <= res <= 86000000,
+                    'region_shared_resistance')
+            require(self.decision.probe == region._prefix_probe(self.ticks)
+                    and 0. <= self.decision.probe_peak < self.decision.threshold - 4.e-10,
+                    'region_shared_probe')
+            original = self.decision.base.selected
+            require((m.site, m.length, m.resistance, m.middle) ==
+                    (original.site, original.length, original.resistance, original.middle)
+                    and 1 < m.site < m.length <= 512 and abs(m.distal) <= .04,
+                    'region_shared_layout')
+            row['shared_resistance'] = res
         return row
 
 
-def fit_region(spec, target, run, preflight, *, map_tasks=map, extended=False, guarded=False):
+def fit_region(spec, target, run, preflight, *, map_tasks=map, extended=False, guarded=False,
+               shared=False):
     """Use only the released target and the audited, untrained one-section model."""
     job = initial_job(spec, target, run)
     audit_execution('preflight', Path(preflight), job)
@@ -204,7 +218,11 @@ def fit_region(spec, target, run, preflight, *, map_tasks=map, extended=False, g
     ticks = window.decode(target).ticks
     require(type(extended) is bool, 'region_extension_mode')
     require(type(guarded) is bool and (not guarded or extended), 'region_guard_mode')
-    if guarded:
+    require(type(shared) is bool and not (extended and shared), 'region_shared_mode')
+    if shared:
+        decision = region.propose_shared(initial, ticks, map_tasks=map_tasks)
+        error = decision.base.amplitude_error
+    elif guarded:
         decision = region.propose_guarded(initial, ticks, map_tasks=map_tasks)
         error = decision.nominal.base.amplitude_error
     elif extended:
@@ -240,10 +258,13 @@ def audit_region_reference(spec, target, run, plan, assembled_request, model):
     cfg['model']['allocated_cable_lengths'] = [plan.first_site]
     inputs = cfg['model']['inputs']
     inputs[0]['attachment'] = plan.first_site
-    if isinstance(plan.decision, region.TipDecision):
-        res = plan.decision.tip_resistance
-        inputs[0]['resistance'] = res
-        cfg['search']['bounds'][0].update(minimum_resistance=res, maximum_resistance=res)
+    shared = isinstance(plan.decision, region.SharedDecision)
+    if shared or isinstance(plan.decision, region.TipDecision):
+        res = plan.decision.shared_resistance if shared else plan.decision.tip_resistance
+        # Both labels refer to the same bank in shared mode.
+        for i in range(2 if shared else 1):
+            inputs[i]['resistance'] = res
+            cfg['search']['bounds'][i].update(minimum_resistance=res, maximum_resistance=res)
     inputs[1]['attachment'] = m.length
     inputs[2].update(attachment=m.site, synapses=2, resistance=m.resistance)
     cfg['search']['bounds'][2].update(minimum_resistance=m.resistance,
@@ -253,6 +274,11 @@ def audit_region_reference(spec, target, run, plan, assembled_request, model):
     require(model['configuration'] == cfg and model['parameters'] == parameters
             and model['implementation_id'] == job['implementation_id'],
             'region_reference_geometry')
+    if shared:
+        prefix = f'$.Dendrite1_{m.length}.ExcSynapse'
+        nodes = model['neuron']['graph']['identity']['model']['nodes']
+        contacts = [n['path'] for n in nodes if n['path'].startswith(prefix)]
+        require(contacts == [prefix + '1'], 'region_shared_contact')
     state = model['source_model_data']['capacitance_state']
     # The new extension is present in the physical model at nominal capacitance.
     scales = {'Dendrite1_' + str(j): (1. + m.distal if m.site < j <= m.length else

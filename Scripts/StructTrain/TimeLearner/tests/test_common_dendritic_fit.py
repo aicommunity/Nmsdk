@@ -162,3 +162,41 @@ class DirectFit(TestCase):
                 with self.assertRaisesRegex(EvidenceError, 'region_guard_mode'):
                     fit.fit_region(self.spec, self.target, 'run', 'initial',
                                    extended=extended, guarded=guarded)
+
+    def test_shared_fit_binds_both_labels_to_one_site(self):
+        m = fit.region.Layout(107, 68, 60257177, 0., .031)
+        base = fit.region.Decision(m, m, 'distal', 544, 544, 0., 4.e-6, .129, 4.e-6, None)
+        probe = fit.region._prefix_probe(self.packet_ticks())
+        d = fit.region.SharedDecision(base, replace(m, distal=.026), 46357963, probe,
+                                     .151, 4.8e-6, 4.7e-6, .152)
+        with patch.object(fit, 'audit_execution'), patch.object(fit, 'load', return_value={}), \
+                patch.object(fit.region, 'propose_shared', return_value=d) as propose:
+            plan = fit.fit_region(self.spec, self.target, 'run', 'initial', shared=True)
+            propose.assert_called_once_with({}, self.packet_ticks(), map_tasks=map)
+            propose.return_value = replace(d, base=replace(base, amplitude_error=.001))
+            with self.assertRaisesRegex(EvidenceError, 'region_design_bounds'):
+                fit.fit_region(self.spec, self.target, 'run', 'initial', shared=True)
+        self.assertEqual(plan.first_site, 107)
+        self.assertEqual(plan.request(), dict(ticks=list(self.packet_ticks()), site=68,
+                         length=107, resistance=60257177, shared_resistance=46357963,
+                         middle_scale=1., distal_scale=1.026, threshold=.152))
+        for value in (8599999, 86000001, 46357963., True):
+            with self.assertRaisesRegex(EvidenceError, 'region_shared_resistance'):
+                replace(plan, decision=replace(d, shared_resistance=value)).request()
+        for bad in (replace(d, probe_peak=.152), replace(d, probe=(20, 60, 207, 520))):
+            with self.assertRaisesRegex(EvidenceError, 'region_shared_probe'):
+                replace(plan, decision=bad).request()
+        for changed in (replace(m, site=67), replace(m, resistance=60257176),
+                        replace(m, distal=.041), replace(m, middle=.001), replace(m, length=108)):
+            with self.assertRaisesRegex(EvidenceError, 'region_shared_layout'):
+                replace(plan, decision=replace(d, selected=changed)).request()
+
+    def test_shared_is_explicit_and_never_extends(self):
+        with patch.object(fit, 'audit_execution'), patch.object(fit, 'load', return_value={}), \
+                patch.object(fit.region, 'propose_shared') as propose:
+            for opts in (dict(shared=1), dict(shared=True, extended=True),
+                         dict(shared=True, guarded=True),
+                         dict(shared=True, extended=True, guarded=True)):
+                with self.assertRaisesRegex(EvidenceError, 'region_(guard|shared)_mode'):
+                    fit.fit_region(self.spec, self.target, 'run', 'initial', **opts)
+            propose.assert_not_called()
