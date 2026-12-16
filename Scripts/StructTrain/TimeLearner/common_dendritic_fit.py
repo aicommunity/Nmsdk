@@ -160,25 +160,43 @@ class RegionPlan:
     """One target, one preflight, one geometry. The proposed threshold is diagnostic."""
     job_sha256: str
     ticks: tuple
-    decision: region.Decision
+    decision: region.Decision | region.ExtendedDecision
+
+    @property
+    def first_site(self):
+        if isinstance(self.decision, region.ExtendedDecision):
+            tip = self.decision.tip
+            require(type(tip) is int and self.decision.selected.length < tip <= 512,
+                    'region_extension_bounds')
+            return tip
+        return self.decision.selected.length
 
     def request(self):
         """Exact fields accepted by BranchDistalRegionAtTwentyKHz."""
         m = self.decision.selected
-        return dict(ticks=list(self.ticks), site=m.site, length=m.length,
-                    resistance=m.resistance, middle_scale=1. + m.middle,
-                    distal_scale=1. + m.distal, threshold=self.decision.threshold)
+        row = dict(ticks=list(self.ticks), site=m.site, length=m.length,
+                   resistance=m.resistance, middle_scale=1. + m.middle,
+                   distal_scale=1. + m.distal, threshold=self.decision.threshold)
+        if isinstance(self.decision, region.ExtendedDecision):
+            row['tip'] = self.first_site
+        return row
 
 
-def fit_region(spec, target, run, preflight, *, map_tasks=map):
+def fit_region(spec, target, run, preflight, *, map_tasks=map, extended=False):
     """Use only the released target and the audited, untrained one-section model."""
     job = initial_job(spec, target, run)
     audit_execution('preflight', Path(preflight), job)
     initial = load(Path(preflight)/'initial-state.json')
     ticks = window.decode(target).ticks
-    decision = region.propose(initial, ticks, refine=True, resolve_conflict=True,
-                              map_tasks=map_tasks)
-    require(abs(decision.amplitude_error) <= 1.e-5 and decision.gap > 8.e-10
+    require(type(extended) is bool, 'region_extension_mode')
+    if extended:
+        decision = region.propose_extended(initial, ticks, map_tasks=map_tasks)
+        error = decision.base.amplitude_error
+    else:
+        decision = region.propose(initial, ticks, refine=True, resolve_conflict=True,
+                                  map_tasks=map_tasks)
+        error = decision.amplitude_error
+    require(abs(error) <= 1.e-5 and decision.gap > 8.e-10
             and 0. < decision.threshold < 1., 'region_design_bounds')
     return RegionPlan(job['sha256'], ticks, decision)
 
@@ -201,10 +219,10 @@ def audit_region_reference(spec, target, run, plan, assembled_request, model):
     cfg = job['configuration']
     cfg['run_id'] = 'development/branch-region'
     cfg['composite_measurement']['maximum_total_primary_bytes'] = 1
-    cfg['model']['allocated_cable_lengths'] = [m.length]
+    cfg['model']['allocated_cable_lengths'] = [plan.first_site]
     inputs = cfg['model']['inputs']
-    for entry in inputs[:2]:
-        entry['attachment'] = m.length
+    inputs[0]['attachment'] = plan.first_site
+    inputs[1]['attachment'] = m.length
     inputs[2].update(attachment=m.site, synapses=2, resistance=m.resistance)
     cfg['search']['bounds'][2].update(minimum_resistance=m.resistance,
                                       maximum_resistance=m.resistance)
@@ -214,9 +232,10 @@ def audit_region_reference(spec, target, run, plan, assembled_request, model):
             and model['implementation_id'] == job['implementation_id'],
             'region_reference_geometry')
     state = model['source_model_data']['capacitance_state']
-    scales = {'Dendrite1_' + str(j): (1. + m.distal if j > m.site else
-                                       1. + m.middle if j > 1 else 1.)
-              for j in range(1, m.length + 1)}
+    # The new extension is present in the physical model at nominal capacitance.
+    scales = {'Dendrite1_' + str(j): (1. + m.distal if m.site < j <= m.length else
+                                       1. + m.middle if 1 < j <= m.site else 1.)
+              for j in range(1, plan.first_site + 1)}
     require(state['membrane_scales'] == scales and state['maximum_relative_change'] == .04
             and state['applied_model_revision'] == model['model_revision'],
             'region_reference_capacitances')
