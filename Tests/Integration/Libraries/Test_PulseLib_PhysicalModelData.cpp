@@ -1080,7 +1080,8 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     const bool distalOnly=selection=="D59";
     const bool guarded=selection=="guarded-reference";
     const bool extended=selection=="extended-reference" || guarded;
-    const bool reference=selection=="reference" || extended;
+    const bool shared=selection=="shared-reference";
+    const bool reference=selection=="reference" || extended || shared;
     const bool development=selection=="development" || reference;
     ASSERT_TRUE(selection.isEmpty() || selection=="D43" || selection=="D50" || distalOnly || development);
     const auto bytes=input.readAll();
@@ -1140,7 +1141,7 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
         ASSERT_EQ(QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex(),
                   qgetenv("NMSDK_BRANCH_REGION_SHA256"));
         const auto proposal=ParseStrictNativeJsonBytes(bytes,4096);
-        ASSERT_EQ(proposal.size(),guarded ? 9 : (extended ? 8 : 7));
+        ASSERT_EQ(proposal.size(),guarded ? 9 : ((extended || shared) ? 8 : 7));
         const auto ticks=proposal["ticks"].toArray();
         ASSERT_EQ(ticks.size(),4);
         ASSERT_EQ(ticks[0].toInt(),20);
@@ -1177,6 +1178,11 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
         ASSERT_GE(middleSite,2);
         ASSERT_GT(distal,middleSite);
         ASSERT_LE(distal,512);
+        if(shared) {
+            tipResistance=proposal["shared_resistance"].toInt();
+            ASSERT_GE(tipResistance,8.6e6);
+            ASSERT_LE(tipResistance,86e6);
+        }
         if(extended) {
             firstSite=proposal["tip"].toInt();
             ASSERT_GT(firstSite,distal);
@@ -1196,13 +1202,17 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     // Only the first input moves onto the nominal extension.
     // Input 1 still bounds the scaled region above input 2.
     if(!extended)firstSite=distal;
-    if(guarded) {
-        auto& bounds=config.search.bounds.at(0);
-        ASSERT_EQ(bounds.minimumResistance,86e6);
-        ASSERT_EQ(bounds.maximumResistance,86e6);
-        ASSERT_EQ(config.model.inputs[0].synapses,1);
-        config.model.inputs[0].resistance=tipResistance;
-        bounds.minimumResistance=bounds.maximumResistance=tipResistance;
+    if(guarded || shared) {
+        // Both logical inputs name the same physical bank in shared mode.
+        const int count=shared ? 2 : 1;
+        for(int i=0;i<count;++i) {
+            auto& bounds=config.search.bounds.at(i);
+            ASSERT_EQ(bounds.minimumResistance,86e6);
+            ASSERT_EQ(bounds.maximumResistance,86e6);
+            ASSERT_EQ(config.model.inputs.at(i).synapses,1);
+            config.model.inputs.at(i).resistance=tipResistance;
+            bounds.minimumResistance=bounds.maximumResistance=tipResistance;
+        }
     }
     config.model.inputs[0].attachment=firstSite;
     config.model.inputs[1].attachment=distal;
@@ -1220,7 +1230,7 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
         config.model.inputs[2].resistance=resistance;
         bounds.minimumResistance=bounds.maximumResistance=resistance;
     }
-    const std::vector<InputParameters> expected={{firstSite,1,tipResistance},{distal,1,86e6},{middleSite,2,resistance},{1,1,86e6}};
+    const std::vector<InputParameters> expected={{firstSite,1,tipResistance},{distal,1,shared ? tipResistance : 86e6},{middleSite,2,resistance},{1,1,86e6}};
     ASSERT_LE(std::abs(middle-1.),.02);
     // D43 and D50 are bounded relative to D32.
     if(distalOnly || development) { ASSERT_LE(std::abs(scale-1.),limit); }
