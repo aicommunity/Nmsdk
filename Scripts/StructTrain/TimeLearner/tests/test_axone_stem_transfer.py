@@ -80,3 +80,38 @@ class StemTransferTest(unittest.TestCase):
                            ("threshold", .015), ("gain", True), ("threshold", None)):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 stem.check_transfer(self.center, (1, 0), **dict(self.profile, **{key: value}))
+
+    def test_compensating_shift_requires_the_matching_pair(self):
+        pair = tuple(stem.check_transfer(self.center, (s, 0), **self.updated) for s in (-1, 1))
+        for bad in (pair[:1], pair[::-1], pair + pair):
+            with self.assertRaises(ValueError):
+                stem.compensate_third(self.center, bad, **self.updated)
+        with self.assertRaises(ValueError):
+            stem.compensate_third(self.center, pair, **self.profile)
+        with patch.object(stem, "_edges", wraps=stem._edges) as edges:
+            result = stem.compensate_third(self.center, pair, **self.updated)
+        self.assertEqual([x.args[0] for x in edges.call_args_list],
+                         [self.center, pair[0].shifted, pair[1].shifted, (20, 90, 246, 520)])
+        self.assertEqual(result.shifted_edges, (27, 51, 108, 138, 255, 280, 527, 551))
+
+    def test_decline_multiple_or_larger_couplings(self):
+        original = (27, 51, 107, 135, 255, 275, 527, 551)
+        late = (27, 51, 108, 138, 256, 280, 527, 551)
+        for t, reason in ((254, "ambiguous"), (253, "unsupported")):
+            early = (27, 51, 106, 134, t, 274, 527, 551)
+            pair = (stem._compare(self.center, (20, 88, 247, 520), original, early),
+                    stem._compare(self.center, (20, 90, 247, 520), original, late))
+            with patch.object(stem, "_edges", side_effect=[original, early, late]):
+                with self.assertRaisesRegex(ValueError, reason):
+                    stem.compensate_third(self.center, pair, **self.updated)
+
+    def test_invalid_spacing_refused_before_extra_response(self):
+        center = (20, 89, 130, 520)
+        original = (27, 51, 107, 135, 155, 175, 527, 551)
+        early = (27, 51, 106, 134, 155, 175, 527, 551)
+        late = (27, 51, 108, 138, 156, 180, 527, 551)
+        pair = (stem._compare(center, (20, 88, 130, 520), original, early),
+                stem._compare(center, (20, 90, 130, 520), original, late))
+        with patch.object(stem, "_edges", side_effect=[original, early, late]):
+            with self.assertRaisesRegex(ValueError, "ticks"):
+                stem.compensate_third(center, pair, **self.updated)

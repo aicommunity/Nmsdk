@@ -58,6 +58,20 @@ def _compare(center, shifted, original, changed):
     return Transfer(center, shifted, original, changed, status, observed)
 
 
+def _validate(center, gain, threshold, archive_sha256):
+    if archive_sha256 != ARCHIVE_SHA256:
+        raise ValueError("A29 development profile required")
+    if (type(gain) not in (int, float) or not 1.6 <= gain <= 2.4
+            or type(threshold) not in (int, float) or not .016 <= threshold <= .024):
+        raise ValueError("unsupported stem settings")
+    _packet(center)
+
+
+def _edges(ticks, gain, threshold):
+    source = tuple(edge for tick in ticks for edge in (tick, tick + _WIDTH))
+    return _active(source, gain=gain, threshold=threshold)
+
+
 def check_transfer(center: tuple[int, ...], shift: tuple[int, int], *,
                    gain: float, threshold: float, archive_sha256: str) -> Transfer:
     """Compare two responses from rest, before computing the receiving threshold.
@@ -68,21 +82,45 @@ def check_transfer(center: tuple[int, ...], shift: tuple[int, int], *,
     This checks timing only for the supplied displacement. A transferred
     shift alone does not establish a positive receiver threshold interval.
     """
-    if archive_sha256 != ARCHIVE_SHA256:
-        raise ValueError("A29 development profile required")
-    if (type(gain) not in (int, float) or not 1.6 <= gain <= 2.4
-            or type(threshold) not in (int, float) or not .016 <= threshold <= .024):
-        raise ValueError("unsupported stem settings")
-    _packet(center)
+    _validate(center, gain, threshold, archive_sha256)
     if (type(shift) is not tuple or len(shift) != 2
             or any(type(x) is not int or abs(x) > 1 for x in shift)
             or not any(shift) or shift[0] * shift[1] < 0):
         raise ValueError("one-tick internal shift required")
     shifted = (center[0], center[1] + shift[0], center[2] + shift[1], center[3])
     _packet(shifted)
+    return _compare(center, shifted, _edges(center, gain, threshold),
+                    _edges(shifted, gain, threshold))
 
-    def edges(ticks):
-        source = tuple(edge for tick in ticks for edge in (tick, tick + _WIDTH))
-        return _active(source, gain=gain, threshold=threshold)
 
-    return _compare(center, shifted, edges(center), edges(shifted))
+def compensate_third(center: tuple[int, ...], singles: tuple[Transfer, ...], *,
+                     gain: float, threshold: float, archive_sha256: str) -> Optional[Transfer]:
+    """Counter a one-tick onset change induced by moving only input two.
+
+    Use the two existing trials in order (-1, +1). Refuse ambiguous
+    coupling. Only the additional packet is new. Its transfer is measured
+    by the stem model, never inferred by adding individual changes.
+    """
+    _validate(center, gain, threshold, archive_sha256)
+    if len(singles) != 2:
+        raise ValueError("two second-input transfers required")
+    original = _edges(center, gain, threshold)
+    candidate = None
+    for step, single in zip((-1, 1), singles):
+        shifted = (20, center[1] + step, center[2], 520)
+        _packet(shifted)
+        expected = _compare(center, shifted, original, _edges(shifted, gain, threshold))
+        if single != expected or not single.onset_changes or not any(single.onset_changes):
+            raise ValueError("inconsistent second-input transfer")
+        third = single.onset_changes[2]
+        if not third:
+            continue
+        if abs(third) != 1 or single.onset_changes != (0, step, third, 0):
+            raise ValueError("unsupported coupling")
+        if candidate is not None:
+            raise ValueError("ambiguous coupling")
+        candidate = (20, shifted[1], center[2] - third, 520)
+    if candidate is None:
+        return None
+    _packet(candidate)
+    return _compare(center, candidate, original, _edges(candidate, gain, threshold))

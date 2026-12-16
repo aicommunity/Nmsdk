@@ -19,7 +19,7 @@ from .axone_development_response import _WIDTH
 from .axone_mean_threshold import ReceiverProposal, _TOL, _response, propose
 from .axone_mean_timing import Sample
 from .axone_stem_fit import fit_second_onset
-from .axone_stem_transfer import Transfer, check_transfer
+from .axone_stem_transfer import Transfer, check_transfer, compensate_third
 
 
 @dataclass(frozen=True)
@@ -79,6 +79,15 @@ class ShiftCheck:
         return self.margin > _TOL
 
 
+def _validate_shift(plan: PacketDesign, threshold: float) -> None:
+    if type(threshold) is not float or not 0. < threshold <= 1.:
+        raise ValueError("invalid receiver threshold")
+    receiver = plan.receiver
+    peaks = plan.shifted_peaks
+    if len(peaks) != 4 or not all(0. <= p < 1. for p in (receiver.early, *peaks)):
+        raise ValueError("invalid individual peaks")
+
+
 def check_joint_shift(plan: PacketDesign, *, threshold: float, archive_sha256: str) -> ShiftCheck:
     """Test one common displacement without changing the model or the level.
 
@@ -88,16 +97,35 @@ def check_joint_shift(plan: PacketDesign, *, threshold: float, archive_sha256: s
     signed margin covers the target, its early maximum and all five shifts.
     A first crossing predicts no subsequent firing or recovery dynamics.
     """
-    if type(threshold) is not float or not 0. < threshold <= 1.:
-        raise ValueError("invalid receiver threshold")
+    _validate_shift(plan, threshold)
     trial, receiver = plan.trial, plan.receiver
     peaks = plan.shifted_peaks
-    if len(peaks) != 4 or not all(0. <= p < 1. for p in (receiver.early, *peaks)):
-        raise ValueError("invalid individual peaks")
     loss = [fsum(receiver.peak - p for p in peaks[i::2]) for i in (0, 1)]
     step = -1 if loss[0] < loss[1] - 4. * _TOL else 1
     transfer = check_transfer(trial.center, (step, step), gain=trial.gain,
                               threshold=trial.turn_on, archive_sha256=archive_sha256)
+    return _evaluate_shift(plan, threshold, transfer)
+
+
+def check_compensation(plan: PacketDesign, *, threshold: float,
+                       archive_sha256: str) -> Optional[ShiftCheck]:
+    """Check at most one compensating input, leaving the design unchanged.
+
+    None means that neither second-input shift displaced onset three.
+    A result describes the actual response even if compensation is partial.
+    The margin includes the original four shifts and this packet only.
+    """
+    _validate_shift(plan, threshold)
+    trial = plan.trial
+    transfer = compensate_third(trial.center, trial.transfers[:2], gain=trial.gain,
+                                threshold=trial.turn_on, archive_sha256=archive_sha256)
+    if transfer is None:
+        return None
+    return _evaluate_shift(plan, threshold, transfer)
+
+
+def _evaluate_shift(plan: PacketDesign, threshold: float, transfer: Transfer) -> ShiftCheck:
+    receiver, peaks = plan.receiver, plan.shifted_peaks
     if not transfer.onset_changes or not any(transfer.onset_changes):
         raise ValueError(f"unresolved joint shift: {transfer.status}")
     a = receiver.arrivals
