@@ -175,3 +175,46 @@ class RegionDesignTest(unittest.TestCase):
                 self.assertEqual(result.mode, "coupled_refined")
             else:
                 self.assertIs(result, initial)
+
+    def test_extension_position_and_limit(self):
+        self.assertEqual(design._tip_position(83, 45, 545), 126)
+        for length, tick in ((126, 545), (83, 2093)):
+            with self.assertRaises(ValueError):
+                design._tip_position(length, 45, tick)
+
+    def test_extension_does_not_change_isolated_middle_path(self):
+        base = design.Layout(5, 3, 62000000)
+        packet = (20, 187, 353, 520)
+        isolated = (base, packet, True, False)
+        self.assertEqual(design._trace(isolated),
+                         design._trace((replace(base, distal=.02), packet, True, False), tip=7))
+        for tip in (5, 513, True):
+            with self.assertRaises(ValueError):
+                design._trace(isolated, tip=tip)
+
+    def test_one_extension_step_at_line_intersection(self):
+        def row(value, slope):
+            return ([0., value, 0.], [], [0., slope, 0.], [])
+        rows = [row(.2, 0.), row(.21, 1.), row(.17, -1.), row(.15, 0.), row(.16, 0.)]
+        scale, gap = design._extension_step(rows, 1, .01)
+        self.assertEqual(scale, -.01)
+        self.assertAlmostEqual(gap, .01)
+        for group in (rows[:-1], [row(.2, 0.)] * 5, [row(.1, 0.)] + rows[1:]):
+            with self.assertRaises(ValueError):
+                design._extension_step(group, 1, .01)
+        rows[1][0][2] = .19
+        rows[1][2][2] = -1.
+        with self.assertRaisesRegex(ValueError, "no resolved"):
+            design._extension_step(rows, 1, .01)
+
+    def test_extension_requires_finite_target_and_foil_check(self):
+        base = design.Decision(self.base, self.base, "distal", 545, 545, 0., .1, .2, .1, None)
+        def run(trace, tasks):
+            self.assertEqual(trace.keywords["tip"], 126)
+            self.assertEqual(len(tasks), 5)
+            if tasks[0][-1]:
+                return [([0.] * 545 + [x], [], [0.] * 546, []) for x in (.3, .2, .2, .2, .2)]
+            return [([0.] * 545 + [x],) for x in (.3, .2, .2, .31, .2)]
+        with patch.object(design, "propose", return_value=base), self.assertRaisesRegex(
+                ValueError, "no resolved finite threshold"):
+            design.propose_extended({}, (20, 187, 353, 520), map_tasks=run)
