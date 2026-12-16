@@ -102,6 +102,12 @@ def infer_step(samples: Iterable[Sample]) -> ReceiverStep:
     peak need not be the global one. Use design with require_local=True
     to check the proposal before assigning a threshold.
     """
+    a, peak, neighbours = _local_prediction(samples)
+    return ReceiverStep(a, _adjust(a.delays, peak, neighbours, True), peak, neighbours)
+
+
+def _local_prediction(samples):
+    """Measure separate onset effects before choosing a correction rule."""
     history = infer_history(samples, initial=(40,) * 4, frequency=20000, threshold=1.)
     a = history.proposal
     if min(y - x for x, y in zip(a.onsets, a.onsets[1:])) <= 28:
@@ -110,7 +116,7 @@ def infer_step(samples: Iterable[Sample]) -> ReceiverStep:
         raise ValueError("truncated local response")
     peak = _local_peak(history)
     neighbours = tuple(_local_peak(history, j, s) for j, s in SHIFTS)
-    return ReceiverStep(a, _adjust(a.delays, peak, neighbours, True), peak, neighbours)
+    return a, peak, neighbours
 
 
 def design(samples: Iterable[Sample], center: tuple[int, ...], *, request: dict,
