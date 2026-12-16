@@ -84,3 +84,54 @@ class FourSitesTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "additional control"):
                 four.propose({}, self.ticks, map_tasks=traces)
         fit.assert_called_once()
+
+    def test_only_a_resolved_change_of_peak_allows_refinement(self):
+        y = [0.] * 548
+        y[543], y[542] = .06, .06002
+        self.assertTrue(four._shifted_peak(y, 542, 543, 544, .06))
+        self.assertFalse(four._shifted_peak(y, 542, 543, 544, .06002))
+        for previous in (542, 544):
+            with self.assertRaisesRegex(ValueError, "projected amplitude"):
+                four._shifted_peak(y, 542, previous, 544, .06)
+        y[541] = y[542]
+        with self.assertRaisesRegex(ValueError, "unresolved shifted"):
+            four._shifted_peak(y, 542, 543, 544, .06)
+
+    def test_envelope_uses_the_most_restrictive_sample(self):
+        y, slopes = [0.] * 548, [1.] * 548
+        y[543], y[544] = .06002, .06003
+        slopes[543] = .25
+        with patch.object(four.region.cold.amplitude, 'sensitivity', return_value=(y, slopes)):
+            dest = four._match_envelope(self.start, self.start, self.ticks, 544, .06)
+        self.assertEqual(dest.resistance, round(self.start.resistance / (1. - .00008)))
+
+    def test_envelope_rejects_bad_slopes_or_steps(self):
+        y, slopes = [0.] * 548, [1.] * 548
+        y[543] = .06002
+        with patch.object(four.region.cold.amplitude, 'sensitivity', return_value=(y, slopes)):
+            for slope in (0., -1., float('nan'), .0001):
+                slopes[543] = slope
+                with self.assertRaises(ValueError):
+                    four._match_envelope(self.start, self.start, self.ticks, 544, .06)
+
+    def test_centered_envelope_does_not_change_gain(self):
+        y, slopes = [0.] * 548, [1.] * 548
+        y[543] = .060001
+        with patch.object(four.region.cold.amplitude, 'sensitivity', return_value=(y, slopes)):
+            self.assertIs(four._match_envelope(self.start, self.start, self.ticks, 544, .06),
+                          self.start)
+
+    def test_envelope_keeps_timing_and_final_amplitude_limits(self):
+        y, slopes = [0.] * 548, [1.] * 548
+        y[541] = .06002
+        with patch.object(four.region.cold.amplitude, 'sensitivity', return_value=(y, slopes)):
+            with self.assertRaisesRegex(ValueError, "timing window"):
+                four._match_envelope(self.start, self.start, self.ticks, 544, .06)
+        plan = four.Placement(self.ticks, self.start, self.start, self.start, 125, 544, .06)
+        def traces(fn, tasks):
+            for peak in (.1, .08, .08, .08, .08, .07, .07, .06002):
+                yield [0.] * 544 + [peak] + [0.] * 4
+
+        with patch.object(four, 'place', return_value=plan):
+            with self.assertRaisesRegex(ValueError, "amplitude outside tolerance"):
+                four.propose({}, self.ticks, map_tasks=traces)
