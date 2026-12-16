@@ -1,6 +1,8 @@
+from dataclasses import replace
 import unittest
 
-from ..common_shift_margin import assess
+from ..common_shift_margin import (DevelopmentPanel, DevelopmentResponse,
+                                   assess, assess_pair)
 
 
 class ShiftMarginTest(unittest.TestCase):
@@ -72,3 +74,110 @@ class ShiftMarginTest(unittest.TestCase):
             self.check(panel=self.panel[:-1])
         with self.assertRaises(ValueError):
             self.check(shifts=self.shifts[:-1])
+
+
+class DevelopmentPanelTest(unittest.TestCase):
+    def setUp(self):
+        self.target = (20, 187, 353, 520)
+        self.near = tuple((20, 190+i, 353, 520) for i in range(8))
+        self.far = tuple((20, 80+i, 250, 520) for i in range(8))
+        self.controls = ((20, 188, 352, 520), (20, 60, 207, 520))
+        self.panel = DevelopmentPanel(self.target, self.near + self.far, self.controls)
+        rows = tuple((t, .4) for t in self.panel.original)
+        rows += tuple((t, .7) for t in self.panel.shifts)
+        rows += ((self.controls[0], .72), (self.controls[1], .1))
+        self.d = DevelopmentResponse("dendrite", self.panel.fingerprint, self.target,
+                                     .3, .8, .77, rows)
+        self.a = replace(self.d, method="axone", peaks=rows[::-1])
+
+    def check(self, **kw):
+        return assess_pair(self.panel, **dict(dict(dendrite=self.d, axone=self.a), **kw))
+
+    def test_choice_precedes_response(self):
+        expected = tuple((20, a, b, 520) for a, b in
+                         ((186, 353), (187, 352), (187, 354), (188, 353)))
+        self.assertEqual(self.panel.modified, self.near[:4] + expected + self.far)
+        self.assertEqual(self.panel.removed, self.near[4:])
+        self.assertEqual(len(set(self.panel.original) & set(self.panel.modified)), 12)
+        for group in (self.near[::-1] + self.far, self.near + self.far[::-1]):
+            changed = replace(self.panel, original=group)
+            self.assertNotEqual(changed.fingerprint, self.panel.fingerprint)
+            with self.assertRaisesRegex(ValueError, "binding"):
+                assess_pair(changed, dendrite=self.d, axone=self.a)
+
+    def test_comparison_uses_one_peak_per_input(self):
+        pair = self.check()
+        self.assertEqual(pair["dendrite"], pair["axone"])
+        before, after = pair["axone"].original, pair["axone"].modified
+        self.assertEqual((before.shift_crossings, after.shift_crossings), (4, 0))
+        self.assertEqual((before.original_crossings, after.original_crossings), (0, 0))
+        self.assertAlmostEqual(before.level.midpoint, .6)
+        self.assertAlmostEqual(after.level.midpoint, .75)
+        self.assertAlmostEqual(after.minimum_margin, .03)
+        self.assertFalse(before.separates)
+        self.assertTrue(after.separates)
+        self.assertAlmostEqual(after.removed_margin, .35)
+
+    def test_controls_cannot_set_threshold_or_be_ignored(self):
+        changed = self.d.peaks[:-1] + ((self.controls[1], .78),)
+        after = self.check(dendrite=replace(self.d, peaks=changed))["dendrite"].modified
+        self.assertAlmostEqual(after.level.midpoint, .75)
+        self.assertAlmostEqual(after.control_margins[1], -.03)
+        self.assertTrue(after.level.midpoint_separates)
+        self.assertFalse(after.separates)
+
+    def test_omitted_rows_are_still_checked(self):
+        rows = list(self.d.peaks)
+        rows[6] = (self.near[6], .79)
+        result = self.check(dendrite=replace(self.d, peaks=tuple(rows)))["dendrite"]
+        self.assertAlmostEqual(result.original.level.midpoint, .795)
+        self.assertAlmostEqual(result.modified.level.midpoint, .75)
+        self.assertEqual(result.modified.original_crossings, 1)
+        self.assertAlmostEqual(result.modified.removed_margin, -.04)
+        self.assertFalse(result.modified.separates)
+
+    def test_invalid_spacing_refuses_the_whole_selection(self):
+        for center in ((20, 60, 258, 520), (20, 218, 258, 520), (20, 187, 480, 520)):
+            near = tuple((20, center[1] + i, center[2] + i, 520) for i in range(2, 10))
+            if center[2] == 480:
+                near = tuple((20, center[1] + i, 480, 520) for i in range(2, 10))
+            with self.subTest(center=center), self.assertRaisesRegex(ValueError, "input grid"):
+                far = tuple((20, 125+i, 340, 520) for i in range(8))
+                DevelopmentPanel(center, near + far)
+
+    def test_generation_order_and_role_collisions(self):
+        for group in (self.far + self.near, list(self.panel.original), self.near,
+                      (self.near[1],) + self.panel.original[1:],
+                      (self.panel.shifts[1],) + self.panel.original[1:]):
+            with self.assertRaises(ValueError):
+                replace(self.panel, original=group)
+        for row in (self.target, self.far[2], self.near[7], self.panel.shifts[0],
+                    self.controls[0], (21, 189, 353, 521), (20, 188., 353, 520)):
+            with self.assertRaises(ValueError):
+                replace(self.panel, controls=self.controls + (row,))
+
+    def test_mismatch_and_unresolved_measurement_refused(self):
+        rows = self.d.peaks
+        for changes in (dict(center=self.controls[0]), dict(method="axone"),
+                        dict(fingerprint="0"*64), dict(peaks=rows[:-1]),
+                        dict(peaks=rows[1:] + (rows[1],)),
+                        dict(peaks=(((20, 69, 248, 520), .4),) + rows[1:]),
+                        dict(peaks=rows[:-1] + ((self.controls[1], .75 - 1.e-10),)),
+                        dict(peaks=rows[:-1] + ((self.controls[1], float("nan")),))):
+            with self.assertRaises(ValueError):
+                self.check(dendrite=replace(self.d, **changes))
+        with self.assertRaises(ValueError):
+            self.check(axone=self.d)
+
+    def test_early_target_can_limit_both_panels(self):
+        plan = replace(self.panel, controls=())
+
+        def bind(row):
+            return replace(row, early=.77, fingerprint=plan.fingerprint,
+                           peaks=tuple(r for r in row.peaks if r[0] not in self.controls))
+
+        result = assess_pair(plan, dendrite=bind(self.d), axone=bind(self.a))
+        for change in result.values():
+            self.assertEqual(change.original, change.modified)
+            self.assertAlmostEqual(change.modified.level.midpoint, .785)
+            self.assertEqual(change.modified.control_margins, ())
