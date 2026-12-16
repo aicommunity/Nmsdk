@@ -227,7 +227,10 @@ def recorded_interval(plan: DevelopmentPanel, *, fingerprint, graph, traces):
     """
     require(plan.fingerprint == fingerprint, "development fingerprint")
     panel = tuple(packet(ticks) for ticks in (plan.center,) + plan.modified)
-    rows = tuple(traces)
+    return _recorded(panel, fingerprint, graph, tuple(traces))
+
+
+def _recorded(panel, fingerprint, graph, rows):
     reports = read_panel(panel, rows, graph, 1.)
     require(all(not r["spikes"] for r in reports), "active reference")
     ordered = sorted(rows, key=lambda row: row.slot)
@@ -247,3 +250,56 @@ def recorded_interval(plan: DevelopmentPanel, *, fingerprint, graph, traces):
                     if value >= midpoint)
     return RecordedInterval(fingerprint, graph, recordings, runs, early, lower,
                             upper, limiting, midpoint, crossing)
+
+
+@dataclass(frozen=True)
+class CrossingRange:
+    """Thresholds preserving the first crossing on a silent development trace.
+
+    Both ranges are open on the left and closed on the right (v >= threshold).
+    Radii are suprema, not guarantees at the endpoints. There is no estimate
+    of what happens after a spike or on inputs outside the released roster.
+    """
+    separation: RecordedInterval
+    lower: float
+    upper: float
+    preceding_peak_tick: int
+
+    @property
+    def relative_separation(self):
+        x = self.separation
+        return min(x.upper - x.midpoint, x.midpoint - x.lower) / x.midpoint
+
+    @property
+    def relative_timing(self):
+        level = self.separation.midpoint
+        return min(self.upper - level, level - self.lower) / level
+
+
+def recorded_crossing(roster, *, fingerprint, graph, traces):
+    """Use only the 17 released inputs, in their committed binary64 order.
+
+    Slot zero is the target, followed by four nearby foils, the four
+    one-tick shifts in lexicographic order, and eight distant foils.
+    The input fingerprint covers the supplied roster, not the construction
+    history or excluded packets of a DevelopmentPanel.
+    """
+    require(type(roster) is tuple and len(roster) == 17, "crossing roster")
+    panel = tuple(_packet(t) for t in roster)
+    require(len(set(panel)) == 17 and roster[5:9] == _shifts(roster[0]),
+            "crossing shifts or duplicate")
+    require(all(p.ticks[0] == roster[0][0] and near_target(p, panel[0]) == (i <= 8)
+                for i, p in enumerate(panel)), "crossing strata")
+    require(digest([p.identities()[0] for p in panel]) == fingerprint,
+            "crossing fingerprint")
+    rows = tuple(traces)
+    interval = _recorded(panel, fingerprint, graph, rows)
+    potential = next(r.potential for r in rows if r.slot == 0)
+    k = interval.crossing
+    previous = max(range(k), key=potential.__getitem__)
+    # A threshold below the response at k may allow an earlier crossing.
+    # Equality at k is allowed, so a valid midpoint can have zero timing radius.
+    lower = max(interval.lower, potential[previous])
+    upper = potential[k]
+    require(lower < interval.midpoint <= upper <= interval.upper, "crossing interval")
+    return CrossingRange(interval, lower, upper, previous)
