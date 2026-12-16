@@ -1,3 +1,4 @@
+from dataclasses import replace
 import unittest
 from unittest.mock import patch
 import zlib
@@ -118,3 +119,64 @@ class PacketDesignTest(unittest.TestCase):
                 plan.check_reference(bad, bad)
             with self.assertRaises(ValueError):
                 plan.check_reference(ref, bad)
+
+    def joint_plan(self):
+        target = (20, 187, 353, 520)
+        trial = packet.prepare(target, **self.settings)
+        return packet.design(self.samples(trial), target, request=trial.request(), **self.settings)
+
+    def test_single_joint_displacement_for_two_fixed_levels(self):
+        plan = self.joint_plan()
+        before = plan.development_request()
+        with patch.object(packet, "check_transfer", wraps=packet.check_transfer) as check:
+            high = packet.check_joint_shift(plan, threshold=plan.receiver.threshold,
+                                            archive_sha256=ARCHIVE_SHA256)
+            check.assert_called_once()
+        self.assertTrue(high.separates)
+        self.assertEqual(high.transfer.shifted, (20, 188, 354, 520))
+        self.assertEqual(high.arrivals, (607, 608, 608, 607))
+        self.assertIsNone(high.first_crossing)
+        self.assertEqual(high.margin, plan.margin)
+        low = packet.check_joint_shift(plan, threshold=.05046051121185796,
+                                       archive_sha256=ARCHIVE_SHA256)
+        self.assertFalse(low.separates)
+        self.assertEqual(low.first_crossing, 627)
+        self.assertEqual(low.peak, high.peak)
+        self.assertEqual(plan.development_request(), before)
+
+    def test_joint_displacement_uses_observed_timing(self):
+        plan = self.joint_plan()
+        actual = plan.trial.transfers[1]
+        with patch.object(packet, "check_transfer", return_value=actual):
+            result = packet.check_joint_shift(plan, threshold=plan.receiver.threshold,
+                                              archive_sha256=ARCHIVE_SHA256)
+        self.assertEqual(result.peak, plan.shifted_peaks[1])
+        self.assertEqual(result.arrivals, (607, 608, 607, 607))
+
+    def test_joint_rejects_bad_level_and_ambiguous_decision(self):
+        plan = self.joint_plan()
+        for level in (True, float("nan"), 0., 1.1, plan.receiver.peak,
+                      max(plan.shifted_peaks) + 1.e-10, .0514571010315823):
+            with self.subTest(level=level), self.assertRaises(ValueError):
+                packet.check_joint_shift(plan, threshold=level, archive_sha256=ARCHIVE_SHA256)
+        self.assertFalse(packet.check_joint_shift(plan, threshold=1.,
+                                                  archive_sha256=ARCHIVE_SHA256).separates)
+
+    def test_joint_refuses_collision_or_unmatched_stem(self):
+        plan = self.joint_plan()
+        actual = plan.trial.transfers[1]
+        for failure in (replace(actual, onset_changes=None, status="missing"),
+                        replace(actual, onset_changes=(0,) * 4, status="coincident"),
+                        replace(actual, original_edges=(26,) + actual.original_edges[1:])):
+            with patch.object(packet, "check_transfer", return_value=failure), self.assertRaises(ValueError):
+                packet.check_joint_shift(plan, threshold=plan.receiver.threshold,
+                                         archive_sha256=ARCHIVE_SHA256)
+
+    def test_joint_selection_earlier_and_tie(self):
+        plan = self.joint_plan()
+        with patch.object(packet, "check_transfer", wraps=packet.check_transfer) as check:
+            for peaks, expected in (((.05, .04, .05, .04), -1), ((.05,) * 4, 1)):
+                packet.check_joint_shift(replace(plan, shifted_peaks=peaks),
+                                         threshold=plan.receiver.threshold,
+                                         archive_sha256=ARCHIVE_SHA256)
+                self.assertEqual(check.call_args.args[1], (expected, expected))
