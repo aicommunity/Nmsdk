@@ -36,29 +36,40 @@ def _predict(arrivals):
 
 
 def design(samples: Iterable[Sample], center: tuple[int, ...], *, request: dict,
-           gain: float, stem_threshold: float, archive_sha256: str) -> PacketDesign:
-    """Preserve a resolved alignment or correct the third delay exactly once.
+           gain: float, stem_threshold: float, archive_sha256: str,
+           resolve_internal: bool = False) -> PacketDesign:
+    """Preserve the alignment or adjust one delay once.
+
+    By default only the third delay can change. Use resolve_internal
+    both here and in prepare to allow either internal delay and the
+    five-prefix stem correction before recording.
 
     A shift of a single terminal onset suggests the direction only. The new
     delay acts on every pulse of that branch. Check both separate shifts and
     those propagated by the common segment at the same fixed level.
     """
     trial = prepare(center, gain=gain, stem_threshold=stem_threshold,
-                    archive_sha256=archive_sha256)
+                    archive_sha256=archive_sha256, resolve_internal=resolve_internal)
     _check_request(trial.request(), request)
     a = infer_arrivals(samples, initial=(40,) * 4, frequency=20000, threshold=1.)
     if tuple(t + 80 for t in trial.transfers[0].original_edges[::2]) != a.onsets:
         raise ValueError("receiver and stem disagree")
 
     target, peak, early, neighbours = _predict(a)
-    if peak - max(early, *neighbours[:2]) <= 2 * _TOL:
+    second = peak - max(neighbours[:2]) <= 2 * _TOL
+    third = peak - max(neighbours[2:]) <= 2 * _TOL
+    if peak - early <= 2 * _TOL or (second and not resolve_internal):
         raise ValueError("early peak or second onset not separated")
-    if peak - max(neighbours[2:]) <= 2 * _TOL:
-        step = _step(peak - neighbours[2], peak - neighbours[3])
-        delay = a.delays[2] + step
-        if not 40 <= delay <= 12000:
-            raise ValueError("third delay out of bounds")
-        a = replace(a, delays=(*a.delays[:2], delay, a.delays[3]))
+    if second and third:
+        raise ValueError("two unresolved internal onsets")
+    if second or third:
+        branch = 1 if second else 2
+        minus, plus = neighbours[:2] if second else neighbours[2:]
+        updated = list(a.delays)
+        updated[branch] += _step(peak - minus, peak - plus)
+        if not 40 <= updated[branch] <= 12000:
+            raise ValueError("second delay out of bounds" if second else "third delay out of bounds")
+        a = replace(a, delays=tuple(updated))
         target, peak, early, neighbours = _predict(a)
 
     level = _midpoint(peak, early, neighbours)
