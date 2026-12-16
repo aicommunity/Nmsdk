@@ -72,7 +72,7 @@ def _signal(ticks):
 
 
 def _trace(task, *, tip=None, tip_resistance=86000000, tip_derivatives=False,
-           shared=False):
+           shared=False, middle_contacts=2):
     """Finite projection, optionally with derivatives at the supplied layout.
 
     The gradients are taken with respect to the two fractional capacitance
@@ -83,6 +83,8 @@ def _trace(task, *, tip=None, tip_resistance=86000000, tip_derivatives=False,
     """
     model, ticks, isolated, gradients = task
     m, length = model.site, model.length
+    if type(middle_contacts) is not int or middle_contacts not in (1, 2):
+        raise ValueError("one or two middle contacts required")
     if type(shared) is not bool or (shared and (tip is not None or isolated)):
         raise ValueError("shared distal contact requires the original full branch")
     if tip is not None and (type(tip) is not int or not length < tip <= 512):
@@ -102,7 +104,7 @@ def _trace(task, *, tip=None, tip_resistance=86000000, tip_derivatives=False,
     for j in range(m if isolated else end, -1, -1):
         scale = 1. + (model.distal if m < j <= length else model.middle if 2 <= j <= m else 0.)
         alpha = .2 / scale
-        multiplier = (2.e7 / model.resistance if j == m else
+        multiplier = (middle_contacts * 1.e7 / model.resistance if j == m else
                       1.e7 / tip_resistance if j == tip else
                       1.e7 / 86.e6 if not isolated and j in (1, length) else 0.)
         x = 0.
