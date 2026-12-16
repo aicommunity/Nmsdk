@@ -102,11 +102,17 @@ def add(key, directory, title, variant, topics, action, refs=(), **extra):
     t = next(x for x in model.iter() if x.get('Class') in
              ('NNeuronLearner', 'NNeuronTrainer', 'NSpikeClassifier', 'NClassifier', 'NPCAClassifier'))
     names = {p.name: digest(p) for p in sorted(directory.iterdir()) if p.is_file() and
-             p.suffix.lower() in ('.ini', '.xml', '.txt', '.json', '.md') and not p.name.lower().startswith('output_data')
+             p.suffix.lower() in ('.ini', '.xml', '.txt', '.json', '.md', '.rtf') and not p.name.lower().startswith('output_data')
              and p.name not in ('History.xml', 'training-settings.json')}
     row = dict(name=key, number=len(cards)+1, model=t.get('Class'), subject=t.tag,
                path=ini.relative_to(configs).as_posix(), title=title, variant=variant,
                topics=topics.split(), action=action, files=names, references=list(refs), **extra)
+    if any(v['key']=='max_ms' for group in refs for v in group['values']):
+        row['neutral'] = dict(unit=load(reports/'Validation/III/results.json')[0]['unit_amp'],
+                              window=0.6665, threshold=100, source='Validation III · unit_amp')
+    row['actionTitle'] = dict(unit='С нуля',check='Проверка',preset='Расчёт и обучение',
+       presetOnly='Только расчёт',existing='Загрузка',epochs='По этапам',pair='Два паттерна',
+       network='Сеть',pca='Запись PCA',**{'continue':'Дообучение'})[action]
     cards.append(row)
     for topic_id in row['topics']:
         index[topic_id]['models'].append(key)
@@ -116,19 +122,29 @@ def add(key, directory, title, variant, topics, action, refs=(), **extra):
 def history():
     values = [28, 20, 13, 12, 12, 8, 10, 18, 26, 37, 43, 49, 50, 43]
     control = [28, 21, 13, 13, 12, 11, 15, 22, 29, 39, 45, 46, 51, 48]
+    saved = {r['name']: r['answers'] for r in load(reports/'measurements.json')}
+    def records(key, counts):
+        entries = [r for r in saved[key+'-r1'] if r['n']==150]
+        assert [r['errors'] for r in entries]==counts
+        for record in entries:
+            assert len(record['structure'])==10 and len(record['answers'])==150
+            assert set(record['answers']) <= {0, 1}
+            assert sum(v!=int(50<=j<100) for j,v in enumerate(record['answers']))==record['errors']
+        return [dict(D=r['structure'][:5], S=r['structure'][5:],
+                     bits=''.join(map(str,r['answers']))) for r in entries]
     add('epoch-51-61', ap/'epoch-51-61', 'Последовательное обучение Iris № 51 → 61',
         'Пятый вход задаёт калибровку. Из 150 объектов к положительному классу относятся № 51–100. '
         'В архивной серии лучший результат получен на шестом этапе. После восьмого теряется реакция на № 51.',
         'epochs', 'epochs', [
             ref('paper', 'Ерёменко и др., 2022 · таблица 1', '14 этапов по 150 ответов.', series=values),
             ref('control', 'NeuroModeler 1dc2879785', 'Три повтора. Неполный этап 15 исключён.', series=control)],
-        protocol=2, limit=1456, stages=14, target='51', additional='61', image='../StructuralTraining/Catalog/epochs.svg')
+        recorded=records('epoch-51-61',control), protocol=2, limit=1456, stages=14, target='51', additional='61', image='../../StructuralTraining/Catalog/epochs.svg')
     add('iris-mean', ap/'iris-mean', 'Среднее задержек Iris № 51 и № 61',
         'Сохранённый нейрон проверяется на тех же 150 объектах. На прежней сборке он не распознал ни один из двух исходных примеров.',
         'mean recognition', 'epochs', [
             ref('paper', 'Ерёменко и др., 2022 · таблица 1', 'Правый столбец.', errors=20),
             ref('control', 'NeuroModeler 1dc2879785', 'Второй класс Iris.', errors=9, fp=2, fn=7)],
-        protocol=1, limit=101, stages=1, target='mean')
+        recorded=records('iris-mean',[9]), protocol=1, limit=101, stages=1, target='mean')
     def line(seq, color):
         pts = ' '.join(f'{30+i*22},{142-value*2}' for i, value in enumerate(seq))
         return f'<polyline points="{pts}" stroke="{color}" stroke-width="2.5" fill="none"/>'
@@ -143,9 +159,13 @@ def history():
 def demos():
     results = {r['case']+r['backend']:r for r in table(reports.parent/'StructuralTraining/summary.csv')}
     for backend in ('Learner', 'Trainer'):
+        log = reports.parent/'StructuralTraining/trials'/(backend+'-restore.jsonl')
+        restored = next(r for r in map(json.loads, log.read_text(encoding="utf-8").splitlines()) if r['event']=='trained')
         add(backend, configs/'StructuralTraining'/backend, 'Синхронизация и нормализация · Iris № 22 · '+backend,
             'Сопротивление всех синапсов одинаково. Для проверки доступны размеченные выборки.',
-            'principles recognition calibration', 'unit', target='22')
+            'principles recognition calibration', 'unit', [
+                ref('control', backend+'-restore.jsonl', 'Обучение до первой проверки сохранённой структуры.',
+                    **{k:restored[k] for k in ('D','S','steps','effective','seconds')})], target='22')
     for key, r in sorted(results.items()):
         group = 'spike' if key.startswith('Spike') else 'multiclass'
         vals = {k:int(r[k]) for k in ('n', 'correct', 'wrong', 'silent', 'multiple', 'steps', 'first_effective')}
@@ -248,9 +268,27 @@ def legacy():
                                 ('StructTrain/SpikeAnsTrainer','Спайковая сеть с ответами','spike'),
                                 ('StructTrain/XOR','Исключающее ИЛИ','multiclass'),
                                 ('Classifier/SpikeIrisClassifier','Архивный классификатор Iris','spike')]:
-        add('Legacy-'+key.split('/')[-1],configs/'SpikeSamples'/key,title,
+        if key.endswith('/XOR'):
+            title += ' · исправленная схема'
+        card = add('Legacy-'+key.split('/')[-1],configs/'SpikeSamples'/key,title,
             'Сохранена структура демонстрационной схемы. Состав входов и состояние определяются файлом модели.',
             section,'existing')
+        if key.endswith('/XOR'):
+            xml = (configs/'SpikeSamples'/key/'Model_00.xml').read_text(encoding='utf8')
+            links = ET.fromstring(xml).find('./Model/Links')
+            assert len(links)==int(links.attrib['Size'])==78
+            missing = 'Classifier.OrNeuron1.Soma1.InhSynapse1'
+            item = next(x for x in links if x.findtext('Item')==missing)
+            assert item.findtext('Connector')=='Classifier.OrNeuron1.Soma1.InhChannel'
+            assert len(item)==2 and xml.count(missing)==1
+            at=xml.index(missing)
+            start=xml.rindex('<elem ',0,at)
+            stop=xml.index('</elem>',at)+len('</elem>')
+            card['omitLink']=xml[start:stop]
+            card['variant']='У единственного класса нет латерального торможения от других классов. В рабочей копии исключена ссылка на отсутствующий тормозный синапс выходного нейрона. Сохраняются оба прототипа, два входа и их связи.'
+        if key.endswith('/SpikeTrainer'):
+            card['variant']='Здесь сохранена одна входная ветвь. Можно измерить отклик готовой структуры и проверить сохранение параметров. Для синхронизации нужны информационный и калибровочный входы.'
+
 
 
 def build():
