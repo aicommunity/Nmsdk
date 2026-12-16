@@ -46,6 +46,14 @@ inline int run(RDK::UApplication& app){
                 double prior=(edge>=2 && size_t(edge)<result.row.size())?result.row[edge]:0.;
                 session.step();
                 if(result.ticks==1){
+                    if(qEnvironmentVariableIsSet("NMSDK_LAB_GRAPH")){
+                        using namespace RDK;
+                        QByteArray xml=MModel_SaveComponent(0,"",ptPubParameter|ptPubSysParameter);
+                        QFile graph(dest+"/assembled.xml");
+                        if(xml.isEmpty()||!graph.open(QIODevice::WriteOnly|QIODevice::NewOnly)||graph.write(xml)!=xml.size())
+                            throw std::runtime_error("Cannot record assembled project");
+                        graph.close();
+                    }
                     QJsonArray cols;
                     for(auto& col:result.names)cols.append(QString::fromLocal8Bit(col.c_str()));
                     QJsonObject nodes;
