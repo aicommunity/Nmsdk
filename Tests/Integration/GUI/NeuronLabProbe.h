@@ -1,5 +1,6 @@
 #pragma once
 #include <QTest>
+#include "UModernDiagramNodeItem.h"
 #include "../../../Rdk/Deploy/Include/rdk_cpp_init.h"
 #include "UiDensity.h"
 #include "GUI/Qt/NeuronLab/NeuronLabWorkspace.h"
@@ -38,6 +39,8 @@ inline void after(scenarios::ScenarioController& controller){
                 before=buffer();ensure(before.contains("0.123"),"dirty generator");
                 menu->trigger();
                 ensure(controller.activeWindow()==main&&w.model.get("PGenerator.Delay").toDouble()==.123,"copied unsaved parameters");
+                auto pos=w.diagram->canvas->positions();pos["PGenerator"]+=QPointF(3,2);
+                w.diagram->edit(pos);ensure(buffer()==before,"layout leaves designer alone");
                 w.change([](Project& p){p.set("PGenerator.Delay","0.03");});
                 ensure(controller.start("designer",{},false,false),"return");
                 ensure(buffer()==before && load(path)==raw,"designer unchanged");
@@ -79,6 +82,121 @@ inline void after(scenarios::ScenarioController& controller){
             if(qEnvironmentVariableIsSet("LAB_FONT")){auto f=qApp->font();f.setPointSize(13);qApp->setFont(f);}
             main->showNormal();main->resize(qEnvironmentVariableIntValue("LAB_WIDTH"),qEnvironmentVariableIntValue("LAB_HEIGHT"));
             ensure(w.catalog.list->count()==6,"6 publications");
+            if(mode=="diagram"||mode=="levels"||mode=="layoutEdit"){
+                auto& d=*w.diagram;
+                auto& canvas=*d.canvas;
+                auto show=[&](QString key){
+                    pick(key);w.view->setCurrentIndex(5);QTest::qWait(65);
+                    ensure(canvas.isVisible() && !canvas.nodes.isEmpty() && canvas.height()>95,"canvas "+key);
+                };
+                if(mode=="levels"){
+                    int count=0,overlaps=0;
+                    for(auto v:w.catalog.data["projects"].toArray()){
+                        auto key=v.toObject()["name"].toString();
+                        show(key);
+                        auto doc=w.model.model;
+                        QSet<QString> levels{QString()};
+                        for(auto name:paths(doc))levels.insert(name.section('.',0,-2));
+                        int total=0;
+                        for(auto name:levels){
+                            d.visit(name);
+                            auto group=node(doc,name).firstChildElement("Components");
+                            ensure(canvas.nodes.size()==group.childNodes().count(),"scope "+key+" "+name);
+                            total+=canvas.nodes.size();++count;
+                            int pairs=0;
+                            auto keys=canvas.nodes.keys();
+                            for(int i=0;i<keys.size();++i)for(int j=0;j<i;++j)
+                                if(canvas.nodes[keys[i]]->sceneBoundingRect().intersects(canvas.nodes[keys[j]]->sceneBoundingRect()))++pairs;
+                            overlaps+=pairs;
+                            if(pairs)log("OVERLAP "+key+" "+name+" "+QString::number(pairs));
+                        }
+                        ensure(total==paths(doc).size(),"all nodes "+key);
+                        d.visit({});QTest::qWait(24);
+                        ensure(main->grab().save(home()+"/level-"+key+".png"),"capture "+key);
+                    }
+                    log("LEVELS "+QString::number(count));ensure(overlaps==0,"no overlap");std::_Exit(0);
+                }
+                show("N02Tree");shot("tree");
+                auto checkBar=[&]{
+                    for(auto button:d.findChildren<QToolButton*>())if(button->isVisible() && button->parentWidget()==&d)
+                        ensure(button->geometry().right()<d.width() && button->width()>=button->fontMetrics().horizontalAdvance(button->text()),"tool "+button->objectName());
+                };
+                checkBar();
+                if(mode=="layoutEdit"){
+                    auto key=QString("Pulse500");
+                    auto beforeLayout=canvas.positions();
+                    auto tmp=beforeLayout;
+                    tmp["Pulse550"]=tmp[key];
+                    d.edit(tmp);
+                    auto resolved=canvas.arrange(true);
+                    ensure(resolved["Pulse550"]!=resolved[key],"resolve overlaps");
+                    d.history(false);
+                    ensure(canvas.positions()==beforeLayout,"restore before test");
+                    auto before=w.model.get(key+".Coord"),orig=w.original.get(key+".Coord");
+                    auto samples=w.reference.data;
+                    auto old=canvas.positions();
+                    auto point=canvas.mapFromScene(canvas.nodes[key]->pos());
+                    auto target=point+QPoint(36,15);
+                    auto port=canvas.viewport();
+                    QTest::mousePress(port,Qt::LeftButton,Qt::NoModifier,point);
+                    QMouseEvent motion(QEvent::MouseMove,target,port->mapToGlobal(target),Qt::NoButton,Qt::LeftButton,Qt::NoModifier);
+                    QApplication::sendEvent(port,&motion);
+                    QTest::mouseRelease(port,Qt::LeftButton,Qt::NoModifier,target);
+                    ensure(before!=w.model.get(key+".Coord")&&orig==w.original.get(key+".Coord"),"drag working copy");
+                    ensure(w.model.get(key+".Coord").section(' ',2)==before.section(' ',2),"z unchanged");
+                    ensure(prop(node(w.model.model,key),"Coord")==w.model.get(key+".Coord"),"both documents");
+                    auto moved=canvas.positions();
+                    d.history(false);ensure(canvas.positions()==old,"undo move");
+                    d.history(true);ensure(canvas.positions()==moved,"redo move");
+                    w.cursor->setValue(15);ensure(canvas.positions()==moved&&samples==w.reference.data,"cursor and trace");
+                    d.select(key);d.togglePin();ensure(!canvas.nodes[key]->flags().testFlag(QGraphicsItem::ItemIsMovable),"pinned");
+                    ensure(canvas.arrange(false)[key]==moved[key],"fixed during layout");
+                    auto pos=canvas.mapFromScene(canvas.nodes["NSpaced"]->pos());
+                    QTest::mouseDClick(port,Qt::LeftButton,Qt::NoModifier,pos);QTest::qWait(55);
+                    ensure(d.level=="NSpaced","double click");
+                    d.open("NSpaced.Dendrite1_3");QTest::qWait(50);
+                    ensure(canvas.nodes.size()==7,"nested synapses");
+                    w.editor.action->setCurrentIndex(3);w.transform();
+                    ensure(canvas.nodes.size()==8,"new synapse");
+                    auto added=canvas.nodes.value("NSpaced.Dendrite1_3.ExcSynapse5");
+                    ensure(added,"fifth synapse");
+                    for(auto n:canvas.nodes)if(n!=added)ensure(!n->sceneBoundingRect().intersects(added->sceneBoundingRect()),"vacant");
+                    w.undo(false);ensure(canvas.nodes.size()==7,"undo topology");
+                    w.undo(true);ensure(canvas.nodes.size()==8,"redo topology");
+                    QTest::qWait(50);canvas.zoom(1.35);auto z=canvas.transform().m11();
+                    auto here=d.level;
+                    for(int i=0;i<3;i++){
+                        auto dir=home()+"/roundtrip"+QString::number(i);
+                        w.archive(dir);w.openFile(dir+"/experiment.json");QTest::qWait(90);
+                        ensure(d.level==here&&canvas.nodes.size()==8&&d.pinned.contains(key),"restore hierarchy, locks");
+                        ensure(qAbs(canvas.transform().m11()-z)<.001,"restore zoom");
+                        ensure(w.model.get(key+".Coord")==prop(node(w.model.model,key),"Coord"),"reload coords");
+                    }
+                    show("Fig5");w.duration->setValue(12);w.launch();wait([&]{return !w.process;});
+                    ensure(w.record.count()>0 && d.actual->isEnabled(),"actual assembled model");
+                    auto data=w.record.data;
+                    auto positions=canvas.positions();positions["PGenerator"]+=QPointF(1,1);d.edit(positions);
+                    d.actual->setChecked(true);QTest::qWait(30);
+                    ensure(canvas.nodes.size()==4&&data==w.record.data,"layout preserves complete trace");
+                    w.archive(home()+"/complete");w.openFile(home()+"/complete/experiment.json");
+                    ensure(w.record.data==data&&d.actual->isChecked(),"recorded structure restored");
+                    ensure(d.report().contains("image/png"),"diagram in report");
+                    d.open("CSNM");shot("recorded-sections");
+                    ensure(!d.sections->targets.empty()&&w.record.col("CSNM.Channels[0]")>=2,"analytical channels");
+                    log("DONE");std::_Exit(0);
+                }
+                d.open("NSpaced");shot("dendrite");d.open("NSpaced.Dendrite1_3");shot("synapses");
+                d.withPlot->click();shot("split");d.withPlot->click();
+                d.popout(true);QTest::qWait(60);ensure(d.floating->isVisible()&&w.plot->isVisible(),"detached");
+                ensure(d.floating->grab().save(home()+"/separate.png"),"separate");d.floating->close();QTest::qWait(50);
+                ensure(canvas.isVisible()&&w.view->currentIndex()==5,"docked");
+                show("N02Six");d.open("NSixA");shot("six");checkBar();
+                show("N05Return");shot("loop");show("CableNeuronMulti");shot("cable");
+                show("Fig5");d.open("CSNM");shot("sections");
+                w.view->setCurrentIndex(0);shot("activity");
+                ensure(w.scheme->isVisible()&&w.scheme->height()>=65,"visible activity");
+                log("DONE");std::_Exit(0);
+            }
             if(mode=="matrix"||mode=="inventory"){
                 int n=0;
                 for(auto v:w.catalog.data["projects"].toArray()){

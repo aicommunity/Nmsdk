@@ -1,0 +1,61 @@
+"""Collect isolated Qt diagram checks and compare complete recordings with the baseline."""
+import json
+import shutil
+import sys
+from pathlib import Path
+from PIL import Image
+
+root=Path(__file__).resolve().parents[2]
+docs=root/'Docs/GUI/NeuronLab'
+build=Path(sys.argv[1])
+label=sys.argv[2]
+science=Path(sys.argv[3])
+def log(mode,job=0):
+    path=build/(mode+label)/str(job)/'tests.log'
+    lines=path.read_text(encoding='utf-8').splitlines()
+    bad=[line for line in lines if line.startswith(('FAIL ','ERROR ','CLIP ','OVERLAP '))]
+    assert not bad,(path,bad[:5])
+    return lines
+
+expected={r['id']:r['sha'] for r in json.loads((docs/'checks.json').read_bytes()) if r['cycle']==0}
+records=json.loads((science/'checks.json').read_bytes())
+assert len(records)==len(expected)==68
+signals=0
+for r in records:
+    assert r['sha']==expected[r['id']] and r['finite'],r['id']
+    assert all(v==0 for v in r['signals'].values())
+    signals+=len(r['signals'])
+assert signals==155
+levels=log('levels')
+assert len([l for l in levels if l.startswith('OK all nodes ')])==68
+assert 'OK no overlap' in levels
+scope_count=sum(l.startswith('OK scope ') for l in levels)
+assert scope_count==1187
+for f in (build/('levels'+label)/'0').glob('level-*.png'):
+    with Image.open(f) as image:
+        image.verify()
+assert len(list((build/('levels'+label)/'0').glob('level-*.png')))==68
+checks={}
+for name in ['layoutEdit','handoff']:
+    lines=log(name)
+    assert lines[-1]=='DONE'
+    checks[name]=[l[3:] for l in lines if l.startswith("OK ") and not l.startswith("OK wait ")]
+shots={}
+for i in range(8):
+    lines=log('diagram',i)
+    assert lines[-1]=='DONE' and 'OK visible activity' in lines
+    folder=build/('diagram'+label)/str(i)
+    for name in ['tree','dendrite','synapses','split','separate','six','loop','cable','sections','activity']:
+        with Image.open(folder/(name+'.png')) as image:
+            if name=='tree':shots[i]=image.size
+            image.verify()
+
+for i,name in [(0,'tree'),(0,'synapses'),(1,'six'),(2,'loop'),(5,'split'),(6,'tree'),(0,'cable'),(0,'activity')]:
+    image=name+'.png'
+    shutil.copyfile(build/('diagram'+label)/str(i)/image,docs/'Screenshots'/('scheme-'+str(i)+'-'+image))
+shutil.copyfile(build/('layoutEdit'+label)/'0/recorded-sections.png',docs/'Screenshots/scheme-sections.png')
+report=dict(qt='Windows, Qt 5.15.2, Release, offscreen',levels=scope_count,overlaps=0,
+            recordings=len(records),signals=signals,windows=shots,checks=checks,
+            traces={r['id']:r['sha'] for r in sorted(records,key=lambda r:r['id'])})
+(docs/'DiagramChecks.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+print(scope_count,'levels',signals,'signals',shots)
