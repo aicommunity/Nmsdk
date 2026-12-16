@@ -33,8 +33,18 @@ def drive(stimulus):
 
 def single_job(model, target, stimulus, run_id, sample_id):
     """Build the existing one-window native job without requiring the legacy 280 rows."""
+    return _audited_job(model, target, stimulus, run_id, sample_id)[0]
+
+
+def _audited_job(model, target, stimulus, run_id, sample_id):
     goal, p = decode(target), decode(stimulus)
-    audit_physical_model_data(model, frozen=True)
+    # Both a converted recognition model and an explicit threshold candidate
+    # have a verified LTZone. Only the candidate has a top-level threshold.
+    audit = audit_physical_model_data(model, frozen=True)
+    threshold = float(audit['effective_threshold'])
+    if 'threshold' in model:
+        require(type(model['threshold']) in (int, float) and model['threshold'] == threshold,
+                'shared_threshold_mismatch')
     spec = model['configuration']['model']
     require(spec['branch'] is True and spec['frequency_hz'] == common.HZ
             and spec['neuron_class'] == 'AxoneReceiverKernel_branch_c25pf_Neuron'
@@ -52,7 +62,7 @@ def single_job(model, target, stimulus, run_id, sample_id):
                source_model_data=model, run_id=run_id, maximum_model_ticks=common.END+4+common.HZ,
                coverage_policy='per_trial_windows', criterion=dict(ev.CRITERION), trials=[trial])
     job['sha256'] = digest(job)
-    return job
+    return job, threshold
 
 
 def _trace(o, packet, slot, graph, threshold):
@@ -78,6 +88,6 @@ def _trace(o, packet, slot, graph, threshold):
 
 def audit_window(directory, model, target, stimulus, run_id, sample_id, slot):
     """Require the original physical model and a full verified native execution."""
-    job = single_job(model, target, stimulus, run_id, sample_id)
+    job, threshold = _audited_job(model, target, stimulus, run_id, sample_id)
     o = ev._audit_single(Path(directory), job, stimulus, common.HZ)
-    return _trace(o, decode(stimulus), slot, model['model_revision'], float(model['threshold']))
+    return _trace(o, decode(stimulus), slot, model['model_revision'], threshold)
