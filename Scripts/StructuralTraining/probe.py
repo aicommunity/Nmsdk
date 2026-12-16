@@ -7,6 +7,7 @@ import subprocess
 root=Path(__file__).resolve().parents[2]
 parser=argparse.ArgumentParser()
 parser.add_argument("build",type=Path)
+parser.add_argument("--historical",action="store_true")
 parser.add_argument("--diagnostic",action="store_true")
 parser.add_argument("--gui",action="store_true")
 parser.add_argument("--holdout",action="store_true")
@@ -28,6 +29,7 @@ if args.labbench:target="NeuronLabBench"
 source=root/"App"/exe/"main.cpp"
 text=source.read_text(encoding="utf-8-sig")
 header=root/"Tests/Integration/GUI"/(target+".h")
+if args.historical: target+="History"
 if args.diagnostic: target+="Diagnostic"
 if args.holdout: target+="Holdout"
 if args.lab:
