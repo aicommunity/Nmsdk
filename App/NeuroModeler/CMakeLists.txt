@@ -299,3 +299,16 @@ option(NMSDK_EDUCATION_TEST "Enable isolated GUI capture and save-cycle tests" O
 if(NMSDK_EDUCATION_TEST)
   set_property(SOURCE main.cpp APPEND PROPERTY COMPILE_DEFINITIONS NMSDK_EDUCATION_TEST)
 endif()
+
+# Preserve the isolated runtime used by probes and packaging.
+if(WIN32 AND NMSDK_QT_PROVIDER STREQUAL "local" AND CMAKE_BUILD_TYPE STREQUAL "Release"
+   AND NOT CMAKE_CONFIGURATION_TYPES AND NOT NMSDK_EDUCATION_TEST)
+  option(NMSDK_DEPLOY_GUI_TO_BIN "Deploy the Release GUI to Bin/Platform/Win" ON)
+  if(NMSDK_DEPLOY_GUI_TO_BIN)
+    set(_desktop "${CMAKE_SOURCE_DIR}/Bin/Platform/Win")
+    deploy_vcpkg_dlls(NeuroModeler "${_desktop}")
+    add_custom_command(TARGET NeuroModeler POST_BUILD
+      COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:NeuroModeler>" "${_desktop}/NeuroModeler.exe"
+      VERBATIM COMMENT "Publish NeuroModeler to Bin/Platform/Win")
+  endif()
+endif()
