@@ -160,36 +160,54 @@ class RegionPlan:
     """One target, one preflight, one geometry. The proposed threshold is diagnostic."""
     job_sha256: str
     ticks: tuple
-    decision: region.Decision | region.ExtendedDecision
+    decision: region.Decision | region.ExtendedDecision | region.TipDecision
+
+    @property
+    def layout(self):
+        if isinstance(self.decision, region.TipDecision):
+            return self.decision.nominal
+        return self.decision
 
     @property
     def first_site(self):
-        if isinstance(self.decision, region.ExtendedDecision):
-            tip = self.decision.tip
-            require(type(tip) is int and self.decision.selected.length < tip <= 512,
+        if isinstance(self.layout, region.ExtendedDecision):
+            tip = self.layout.tip
+            require(type(tip) is int and self.layout.selected.length < tip <= 512,
                     'region_extension_bounds')
             return tip
-        return self.decision.selected.length
+        return self.layout.selected.length
 
     def request(self):
         """Exact fields accepted by BranchDistalRegionAtTwentyKHz."""
-        m = self.decision.selected
+        m = self.layout.selected
         row = dict(ticks=list(self.ticks), site=m.site, length=m.length,
                    resistance=m.resistance, middle_scale=1. + m.middle,
                    distal_scale=1. + m.distal, threshold=self.decision.threshold)
-        if isinstance(self.decision, region.ExtendedDecision):
+        if isinstance(self.layout, region.ExtendedDecision):
             row['tip'] = self.first_site
+        if isinstance(self.decision, region.TipDecision):
+            res = self.decision.tip_resistance
+            require(type(res) is int and 8600000 <= res <= 86000000,
+                    'region_tip_resistance')
+            require(self.decision.probe == region._prefix_probe(self.ticks)
+                    and 0. <= self.decision.probe_peak < self.decision.threshold - 4.e-10,
+                    'region_tip_probe')
+            row['tip_resistance'] = res
         return row
 
 
-def fit_region(spec, target, run, preflight, *, map_tasks=map, extended=False):
+def fit_region(spec, target, run, preflight, *, map_tasks=map, extended=False, guarded=False):
     """Use only the released target and the audited, untrained one-section model."""
     job = initial_job(spec, target, run)
     audit_execution('preflight', Path(preflight), job)
     initial = load(Path(preflight)/'initial-state.json')
     ticks = window.decode(target).ticks
     require(type(extended) is bool, 'region_extension_mode')
-    if extended:
+    require(type(guarded) is bool and (not guarded or extended), 'region_guard_mode')
+    if guarded:
+        decision = region.propose_guarded(initial, ticks, map_tasks=map_tasks)
+        error = decision.nominal.base.amplitude_error
+    elif extended:
         decision = region.propose_extended(initial, ticks, map_tasks=map_tasks)
         error = decision.base.amplitude_error
     else:
@@ -215,13 +233,17 @@ def audit_region_reference(spec, target, run, plan, assembled_request, model):
     require(audit['effective_threshold'] == 1. and 'threshold' not in model
             and 'source_model_data' in model and model['data_only']
             and model['certificate'] is None, 'region_reference_only')
-    m = plan.decision.selected
+    m = plan.layout.selected
     cfg = job['configuration']
     cfg['run_id'] = 'development/branch-region'
     cfg['composite_measurement']['maximum_total_primary_bytes'] = 1
     cfg['model']['allocated_cable_lengths'] = [plan.first_site]
     inputs = cfg['model']['inputs']
     inputs[0]['attachment'] = plan.first_site
+    if isinstance(plan.decision, region.TipDecision):
+        res = plan.decision.tip_resistance
+        inputs[0]['resistance'] = res
+        cfg['search']['bounds'][0].update(minimum_resistance=res, maximum_resistance=res)
     inputs[1]['attachment'] = m.length
     inputs[2].update(attachment=m.site, synapses=2, resistance=m.resistance)
     cfg['search']['bounds'][2].update(minimum_resistance=m.resistance,

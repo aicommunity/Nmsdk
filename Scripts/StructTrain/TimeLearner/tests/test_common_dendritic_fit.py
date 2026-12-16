@@ -140,3 +140,25 @@ class DirectFit(TestCase):
                 patch.object(fit.region, 'propose_extended', return_value=d), \
                 self.assertRaisesRegex(EvidenceError, 'region_design_bounds'):
             fit.fit_region(self.spec, self.target, 'run', 'initial', extended=True)
+
+    def test_guard_request_validates_probe_and_resistance(self):
+        m = fit.region.Layout(83, 42, 73716503)
+        base = fit.region.Decision(m, m, 'fixed_length', 545, 545, 0., 4.e-6, .129, 4.e-6, None)
+        nominal = fit.region.ExtendedDecision(base, m, 126, 545, 3.e-6, 3.e-6, .144)
+        d = fit.region.TipDecision(nominal, (20, 60, 207, 520), 69280312, .146, 2.e-6, .147)
+        plan = fit.RegionPlan('0' * 64, (20, 187, 353, 520), d)
+        original = replace(plan, decision=nominal).request()
+        self.assertEqual(plan.request(), dict(original, tip_resistance=69280312, threshold=.147))
+        for value in (8599999, 86000001, 69280312., True):
+            with self.assertRaisesRegex(EvidenceError, 'region_tip_resistance'):
+                replace(plan, decision=replace(d, tip_resistance=value)).request()
+        for bad in (replace(d, probe_peak=.147), replace(d, probe=(20, 60, 208, 520))):
+            with self.assertRaisesRegex(EvidenceError, 'region_tip_probe'):
+                replace(plan, decision=bad).request()
+
+    def test_guard_requires_extended_geometry(self):
+        with patch.object(fit, 'audit_execution'), patch.object(fit, 'load', return_value={}):
+            for extended, guarded in ((False, True), (True, 1)):
+                with self.assertRaisesRegex(EvidenceError, 'region_guard_mode'):
+                    fit.fit_region(self.spec, self.target, 'run', 'initial',
+                                   extended=extended, guarded=guarded)
