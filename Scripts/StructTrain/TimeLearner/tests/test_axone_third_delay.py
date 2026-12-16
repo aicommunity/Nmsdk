@@ -74,6 +74,63 @@ class ThirdDelayTest(TestCase):
             delay.design((), self.forward, request=req, **self.settings)
 
 
+class ReceiverStepTest(TestCase):
+    settings = ThirdDelayTest.settings
+
+    @staticmethod
+    def samples(starts):
+        y = _soma(tuple(k for t in starts for k in (t, t + 20)))
+        return (Sample(i, v, 0) for i, v in enumerate(y))
+
+    def test_only_the_silent_mean_is_needed_for_the_step(self):
+        for starts, expected in (((107, 191, 346, 607), (540, 456, 301, 40)),
+                                 ((107, 369, 533, 616), (549, 287, 124, 40)),
+                                 ((107, 266, 346, 607), (540, 382, 301, 40))):
+            with self.subTest(starts=starts):
+                with patch.object(delay, "_response", side_effect=AssertionError), \
+                        patch.object(delay, "prepare", side_effect=AssertionError):
+                    local = delay.infer_step(self.samples(starts))
+                self.assertEqual(local.delays, expected)
+                self.assertFalse(hasattr(local, "threshold"))
+                _, peak, _, neighbours = delay._predict(local.initial)
+                self.assertAlmostEqual(local.peak, peak, places=14)
+                self.assertEqual(len(local.neighbours), 4)
+                for x, y in zip(neighbours, local.neighbours):
+                    self.assertAlmostEqual(x, y, places=14)
+
+    def test_overlapping_or_truncated_response(self):
+        for starts, message in (((107, 135, 346, 607), "overlapping"),
+                                ((29000, 29300, 29500, 29900), "truncated")):
+            with self.assertRaisesRegex(ValueError, message):
+                delay.infer_step(self.samples(starts))
+
+    def test_local_result_does_not_override_full_response(self):
+        center = ThirdDelayTest.forward
+        trial = packet.prepare(center, **self.settings)
+        starts = tuple(v + 80 for v in trial.transfers[0].original_edges[::2])
+        request = trial.request()
+        local = delay.infer_step(self.samples(starts))
+        bad = delay.ReceiverStep(local.initial, local.delays, local.peak + .001, local.neighbours)
+        with patch.object(delay, "infer_step", return_value=bad), \
+                self.assertRaisesRegex(ValueError, "disagrees with full response"):
+            delay.design((), center, request=request, require_local=True, **self.settings)
+        with self.assertRaisesRegex(ValueError, "boolean"):
+            delay.design((), center, request=request, require_local=1, **self.settings)
+
+    def test_full_check_after_step_and_unchanged_default(self):
+        center = ThirdDelayTest.reverse
+        trial = packet.prepare(center, **self.settings)
+        starts = tuple(v + 80 for v in trial.transfers[0].original_edges[::2])
+        request = trial.request()
+        with patch.object(delay, "infer_step", side_effect=AssertionError):
+            baseline = delay.design(self.samples(starts), center, request=request, **self.settings)
+        with patch.object(delay, "_predict", wraps=delay._predict) as predict:
+            result = delay.design(self.samples(starts), center, request=request, require_local=True,
+                                  **self.settings)
+        self.assertEqual(result, baseline)
+        self.assertEqual(predict.call_count, 2)
+
+
 class InternalDelayTest(TestCase):
     settings = dict(gain=2.1598832842500046, stem_threshold=.019279869369902336,
                     archive_sha256=ARCHIVE_SHA256)
