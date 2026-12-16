@@ -1302,10 +1302,14 @@ TEST_F(AxoneP8ScientificTrainCal, MeasuresShortDevelopmentBranches){
     const auto pin=std::getenv("TIMELEARNER_SHORT_DEVELOPMENT_SHA256");
     if(!pin)GTEST_SKIP()<<"Explicit short-branch experiment required";
     // A replayable development recipe is separate from the Arbor archive.
-    // Only explicit replay proceeds past restoration to the recorded centre.
+    // A separate, pinned packet never changes the stored centre or settings.
     const auto action=qgetenv("TIMELEARNER_STEM_MODEL");
     const bool replay=action=="replay";
-    const bool restoring=replay || action=="restore",snapshot=restoring || action=="capture";
+    const bool measurePacket=action=="measure_packet";
+    const bool external=measurePacket || action=="check_packet";
+    const bool reference=action=="reference";
+    const bool restoring=replay || action=="restore" || external;
+    const bool snapshot=restoring || action=="capture" || reference;
     Require(snapshot || action.isEmpty(),"stem_model_action");
     const auto spec=restoring ? Read(Input("model.json"),64*1024*1024) : Read(Input("short.json"));
     Require(Sha(spec)==QString::fromLatin1(pin),"short_development_input");
@@ -1318,12 +1322,26 @@ TEST_F(AxoneP8ScientificTrainCal, MeasuresShortDevelopmentBranches){
     const auto row=request["input"].toObject();
     const auto ticks=row["expected_source_ticks"].toArray();
     CommonPacket(row);
+    QJsonObject stimulus;
+    QString stimulusHash;
+    if(external){
+        const auto bytes=Read(Input("stimulus.json"),4096);
+        stimulusHash=Sha(bytes);
+        Require(stimulusHash==QString::fromLatin1(qgetenv("TIMELEARNER_STEM_PACKET_SHA256")),
+                "stem_packet_digest");
+        stimulus=ParseStrictNativeJsonBytes(bytes,4096);
+        CommonPacket(stimulus);
+    }
     const auto delays=request["delays"].toArray();
     const auto gain=request["gain"].toDouble();
     const auto turnOn=request["turn_on"].toDouble();
     const auto threshold=request["threshold"].toDouble();
     const bool direct=request["source"].toString()=="stem";
     const bool initial=threshold==1. && delays==QJsonArray{40,40,40,40};
+    if(reference || external){
+        Require(direct && request.contains("center") && !initial &&
+                (!reference || threshold==1.),"stem_packet_scope");
+    }
     if(direct && request.contains("center")){
         // Pin one development centre in the SHA-256-pinned request. The silent
         // recording and saved model must use that centre. After the update
@@ -1352,7 +1370,8 @@ TEST_F(AxoneP8ScientificTrainCal, MeasuresShortDevelopmentBranches){
         }
         Require(joint || distance<=(initial ? 0 : 1),"stem_development_neighbour");
         if(!initial){
-            Require(threshold>0. && threshold<1. && delays[3].toInt()==40,
+            const bool silent=(external || reference) && threshold==1.;
+            Require(threshold>0. && (threshold<1. || silent) && delays[3].toInt()==40,
                     "stem_development_threshold");
             for(int i=0;i<3;++i){
                 const int delay=delays[i].toInt(-1);
@@ -1475,10 +1494,11 @@ TEST_F(AxoneP8ScientificTrainCal, MeasuresShortDevelopmentBranches){
         files->Json("model.json",bundle,false);
     }
     auto executed=request;
-    if(replay){
+    if(external)executed["input"]=stimulus;
+    if(replay || measurePacket){
         // The entire graph has already matched its frozen identity. There
         // is no second configuration file and no delay or threshold update.
-        Packet(arbor,Doubles(row["isi_s"].toArray()));
+        Packet(arbor,Doubles(executed["input"].toObject()["isi_s"].toArray()));
         Reset(arbor,true);
         check();
         executed["preflight"]=false;
@@ -1507,9 +1527,15 @@ TEST_F(AxoneP8ScientificTrainCal, MeasuresShortDevelopmentBranches){
         files->FinishFramed(*trace);
         check();
     }
-    files->Finish(QJsonObject{{"kind","short_branch_development"},{"complete",true},
+    QJsonObject study{{"kind","short_branch_development"},{"complete",true},
                              {"archive",Sha(raw)},{"spec",Sha(spec)},{"windows",preflight?0:1},
-                             {"training_calls",0},{"calibration_calls",0},{"independent_test",false}});
+                             {"training_calls",0},{"calibration_calls",0},{"independent_test",false}};
+    if(external){
+        study["kind"]="stem_packet_development_v1";
+        study["stimulus_sha256"]=stimulusHash;
+        study["identity_sha256"]=document["identity"].toObject()["sha256"];
+    }
+    files->Finish(study);
 }
 
 TEST_F(AxoneP8ScientificTrainCal, ReadsOneUnlabelledCommonPacketAfterColdImport){
