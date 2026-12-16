@@ -109,12 +109,12 @@ def _trace(task):
     return (y, *slopes)
 
 
-def _position(start, gaps, one_step, measure):
+def _position(start, gaps, one_step, measure, *, resolve_conflict=False):
     """Retain the single-region rule when all limiting shifts fit its budget.
 
-    The only split case is two early-pulse violations where a step improves
-    both, but the third would need more than eight sections. Use the second
-    to select the length and leave the third to the capacitance solver.
+    If both early shifts improve but the third pulse would need more than
+    eight sections, use the second to select the length. Optionally keep
+    the initial length when two different pulses require opposing changes.
     """
     limiting = tuple(i for i, g in enumerate(gaps) if g <= _EPS)
     if not limiting:
@@ -122,6 +122,12 @@ def _position(start, gaps, one_step, measure):
     first = one_step(start.length - 1, limiting)
     if len(first) != len(limiting) or not all(-1. < v < 1. for v in first):
         raise ValueError("invalid neighbouring responses")
+    if resolve_conflict and len(limiting) == 2 and limiting[0] % 2 != limiting[1] % 2:
+        # _packets alternates inputs two and three. Each slope subtracts
+        # two gaps, each already subject to a two-peak uncertainty.
+        slopes = [value - gaps[i] for i, value in zip(limiting, first)]
+        if min(slopes) < -2. * _EPS and max(slopes) > 2. * _EPS:
+            return start.length, True
     if limiting == (0, 3):
         a, b = (y - gaps[i] for i, y in zip(limiting, first))
         if a > 0. and b > 0. and gaps[3] + 8 * b <= _EPS:
@@ -322,16 +328,33 @@ def _refine(current, rows, anchor, reference, last_input, run):
                    linear_gap=predicted, amplitude_error=error, threshold=threshold)
 
 
-def propose(initial, ticks, *, map_tasks=map, refine=False):
+def _checked_tick(predicted, correction, anchor, reference, fixed):
+    observed = correction['tick']
+    if observed == predicted:
+        return predicted
+    if (fixed and observed == anchor and abs(predicted - observed) == 1
+            and abs(correction['value'] - reference) <= _AMP):
+        # No additional resistance correction. _check_path still has to
+        # verify the peak against the full neighbourhood after rounding.
+        return observed
+    raise ValueError("middle peak moved before correction")
+
+
+def propose(initial, ticks, *, map_tasks=map, refine=False, resolve_conflict=False):
     """Produce one verified design, or raise ValueError on an unsupported case.
 
     map_tasks can be an executor's ordered map. Work items are independent
     model predictions, never native training or calibration presentations.
     Set refine=True for one additional correction of a coupled fit if its
     linear prediction exceeded the verified finite gap by at least 10%.
+    Set resolve_conflict=True for a single fixed-length fit when moving
+    inward improves one limiting gap and worsens the other. This case
+    does not use refinement and must pass all finite checks.
     """
     if type(refine) is not bool:
         raise ValueError("refine requires a boolean")
+    if type(resolve_conflict) is not bool:
+        raise ValueError("resolve_conflict requires a boolean")
     packets = _packets(ticks)
     signal = dict(frequency=20000, samples=[[i / 20000., u]
                                            for i, u in enumerate(_signal(ticks))])
@@ -372,7 +395,9 @@ def propose(initial, ticks, *, map_tasks=map, refine=False):
         rows = cache[length]
         return tuple(max(rows[0][0]) - max(rows[i + 1][0]) for i in indices)
 
-    length, coupled = _position(start, gaps, neighbour, measure)
+    length, coupled = _position(start, gaps, neighbour, measure,
+                                resolve_conflict=resolve_conflict)
+    fixed = coupled and length == start.length
     if length not in cache:
         measure(length, (0,))
     rows = cache[length]
@@ -392,8 +417,7 @@ def propose(initial, ticks, *, map_tasks=map, refine=False):
              for u in inp.transmitter(_signal(ticks), 20., 20.)]
         correction = middle_step(g, start.site, 1. + middle, selected.resistance,
                                  anchor, reference)
-        if correction['tick'] != isolated_tick:
-            raise ValueError("middle peak moved before correction")
+        isolated_tick = _checked_tick(isolated_tick, correction, anchor, reference, fixed)
         if abs(correction['value'] - reference) > _AMP:
             selected = replace(selected, resistance=correction['resistance'])
     else:
@@ -405,12 +429,14 @@ def propose(initial, ticks, *, map_tasks=map, refine=False):
         selected = replace(start, length=length, distal=fit.relative_change)
         linear = fit.predicted_gap
 
-    final_rows = run(selected, range(6), gradients=refine and coupled)
+    use_refinement = refine and coupled and not fixed
+    final_rows = run(selected, range(6), gradients=use_refinement)
     final = [v[0] for v in final_rows]
     error = _check_path(final[5], isolated_tick, anchor, reference)
     gap, threshold = _threshold(final[:5], tick, ticks[-1])
-    result = Decision(start, selected, "coupled" if coupled else "distal",
+    mode = "fixed_length" if fixed else "coupled" if coupled else "distal"
+    result = Decision(start, selected, mode,
                       isolated_tick, tick, error, gap, threshold, linear, retained)
-    if refine and coupled:
+    if use_refinement:
         return _refine(result, final_rows, anchor, reference, ticks[-1], run)
     return result

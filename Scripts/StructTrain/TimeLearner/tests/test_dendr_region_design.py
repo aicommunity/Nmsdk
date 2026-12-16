@@ -82,6 +82,44 @@ class RegionDesignTest(unittest.TestCase):
         for value in (1, "false", None):
             with self.assertRaisesRegex(ValueError, "boolean"):
                 design.propose({}, (), refine=value)
+            with self.assertRaisesRegex(ValueError, "boolean"):
+                design.propose({}, (), resolve_conflict=value)
+
+    def test_conflict_requires_opt_in_and_only_one_neighbour(self):
+        gaps = (.01, .01, -.00002, -.00001)
+        calls = []
+
+        def step(length, indices):
+            calls.append((length, indices))
+            return -.00004, .00001
+
+        with self.assertRaisesRegex(ValueError, "inward step"):
+            design._position(self.base, gaps, step, lambda *_: self.fail())
+        calls.clear()
+        answer = design._position(self.base, gaps, step, lambda *_: self.fail(),
+                                  resolve_conflict=True)
+        self.assertEqual(answer, (self.base.length, True))
+        self.assertEqual(calls, [(109, (2, 3))])
+
+    def test_no_conflict_for_one_pulse_or_unresolved_slope(self):
+        for gaps, first in [
+                ((-.002, .1, -.002, .1), (-.003, .001)),
+                ((-.002, -.002, .1, .1), (-.002 - 1.e-10, .001)),
+                ((-.002, -.002, .1, .1), (-.003, -.003))]:
+            with self.subTest(gaps=gaps, first=first), self.assertRaises(ValueError):
+                design._position(self.base, gaps, lambda *_: first, lambda *_: self.fail(),
+                                 resolve_conflict=True)
+
+    def test_peak_change_requires_exact_anchor_and_amplitude(self):
+        step = dict(tick=545, value=.2)
+        self.assertEqual(design._checked_tick(546, step, 545, .2, True), 545)
+        self.assertEqual(design._checked_tick(544, step, 545, .2, True), 545)
+        self.assertEqual(design._checked_tick(545, step, 546, .2, False), 545)
+        for predicted, anchor, ref, enabled in [
+                (546, 545, .2, False), (547, 545, .2, True),
+                (546, 546, .2, True), (546, 545, .20002, True)]:
+            with self.assertRaisesRegex(ValueError, "middle peak moved"):
+                design._checked_tick(predicted, step, anchor, ref, enabled)
 
     def test_local_derivatives_after_rescaling(self):
         # A short cable suffices to check both capacitance columns and the
