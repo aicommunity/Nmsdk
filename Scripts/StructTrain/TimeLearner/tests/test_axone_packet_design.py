@@ -180,3 +180,44 @@ class PacketDesignTest(unittest.TestCase):
                                          threshold=plan.receiver.threshold,
                                          archive_sha256=ARCHIVE_SHA256)
                 self.assertEqual(check.call_args.args[1], (expected, expected))
+
+    def test_compensation_uses_one_packet_and_fixed_level(self):
+        target = (20, 89, 247, 520)
+        trial = packet.prepare(target, **self.settings)
+        plan = packet.design(self.samples(trial), target, request=trial.request(), **self.settings)
+        before = plan.development_request()
+        with patch.object(packet, "_response", wraps=packet._response) as response:
+            result = packet.check_compensation(plan, threshold=plan.receiver.threshold,
+                                               archive_sha256=ARCHIVE_SHA256)
+            response.assert_called_once()
+        self.assertEqual(result.transfer.shifted, (20, 90, 246, 520))
+        self.assertEqual(result.transfer.onset_changes, (0, 1, 0, 0))
+        self.assertEqual(result.arrivals, (607, 608, 607, 607))
+        self.assertAlmostEqual(result.peak, .05798336106516228, places=14)
+        self.assertTrue(result.separates)
+        self.assertIsNone(result.first_crossing)
+        self.assertAlmostEqual(result.margin, result.threshold - result.peak, places=14)
+        self.assertEqual(plan.development_request(), before)
+
+    def test_no_additional_receiver_calculation_without_coupling(self):
+        plan = self.joint_plan()
+        with patch.object(packet, "_response") as response:
+            self.assertIsNone(packet.check_compensation(plan, threshold=plan.receiver.threshold,
+                                                       archive_sha256=ARCHIVE_SHA256))
+            response.assert_not_called()
+        for level, profile in ((True, ARCHIVE_SHA256), (.05, "0" * 64)):
+            with self.assertRaises(ValueError):
+                packet.check_compensation(plan, threshold=level, archive_sha256=profile)
+
+    def test_compensation_checks_the_measured_shift(self):
+        plan = self.joint_plan()
+        displaced = plan.trial.transfers[0]
+        with patch.object(packet, "compensate_third", return_value=displaced):
+            result = packet.check_compensation(plan, threshold=.05046051121185796,
+                                               archive_sha256=ARCHIVE_SHA256)
+        self.assertEqual(result.peak, plan.shifted_peaks[0])
+        self.assertFalse(result.separates)
+        self.assertIsNotNone(result.first_crossing)
+        bad = replace(displaced, onset_changes=None, status="missing")
+        with patch.object(packet, "compensate_third", return_value=bad), self.assertRaises(ValueError):
+            packet.check_compensation(plan, threshold=.05, archive_sha256=ARCHIVE_SHA256)
