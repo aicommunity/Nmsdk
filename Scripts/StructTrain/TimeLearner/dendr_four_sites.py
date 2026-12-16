@@ -169,6 +169,50 @@ def _peaks(rows, anchor, last):
     return tick, region.cold._third_peak(solo, anchor)
 
 
+def _shifted_peak(y, tick, old_tick, anchor, reference):
+    """Distinguish a changed maximizing sample from an amplitude miss."""
+    if abs(y[tick] - reference) <= region._AMP:
+        region._check_path(y, tick, anchor, reference)
+        return False
+    if (tick == old_tick or abs(old_tick - anchor) > 2
+            or not abs(y[old_tick] - reference) <= region._AMP):
+        raise ValueError("projected amplitude outside tolerance")
+    # Keep the original isolation and time bounds for the actual peak.
+    # This is an intermediate step, not the final amplitude check.
+    if (abs(tick - anchor) > 2 or not y[tick] - max(
+            y[i] for i in range(anchor - 3, anchor + 4) if i != tick) > region._EPS):
+        raise ValueError("unresolved shifted maximum")
+    return True
+
+
+def _match_envelope(start, model, ticks, anchor, reference):
+    """One gain adjustment at fixed capacities, based only on the target.
+
+    For positive slopes every sample supplies an upper bound on the gain
+    change. At the smallest such bound the largest linearized sample equals
+    the reference, even if a different sample becomes the maximum.
+    """
+    signal = region.inp.transmitter(region._signal(ticks)[:anchor + 4], 20., 20.)
+    g = [value / model.resistance for value in signal]
+    y, slopes = region.cold.amplitude.sensitivity(
+        g, model.site, 1., middle_scale=1. + model.middle)
+    band = range(anchor - 3, anchor + 4)
+    if not all(isfinite(y[i]) and isfinite(slopes[i]) and slopes[i] > 0. for i in band):
+        raise ValueError("unresolved amplitude sensitivity")
+    if abs(max(y[i] for i in band) - reference) <= region._AMP:
+        return model
+    change = min((reference - y[i]) / slopes[i] for i in band)
+    if not isfinite(change) or change <= -1.:
+        raise ValueError("invalid envelope correction")
+    dest = replace(model, resistance=round(model.resistance / (1. + change)))
+    region._validate_layout(dest, start)
+    actual = model.resistance / dest.resistance - 1.
+    predicted = [v + actual * d for v, d in zip(y, slopes)]
+    peak = max(band, key=predicted.__getitem__)
+    region._check_path(predicted, peak, anchor, reference)
+    return dest
+
+
 def place(initial, ticks, *, map_tasks=map) -> Placement:
     """Choose one discrete location and refine once at the predicted peak."""
     _, design, _ = region._prepare(initial, ticks)
@@ -191,11 +235,13 @@ def place(initial, ticks, *, map_tasks=map) -> Placement:
     projected = _layout(start, tip, params, move=True)
     rows = list(map_tasks(_run, [(projected, tip, ticks, solo) for solo in (False, True)]))
     tick, k = _peaks(rows, anchor, ticks[-1])
-    region._check_path(rows[1], k, anchor, reference)
+    shifted = _shifted_peak(rows[1], k, isolated, anchor, reference)
     origin = (projected.middle, projected.distal, start.resistance / projected.resistance - 1.)
     fixed = replace(start, length=projected.length)
     params = _step(fixed, tip, ticks, tick, k, reference, origin)
     selected = _layout(fixed, tip, params, move=False)
+    if shifted:
+        selected = _match_envelope(fixed, selected, ticks, anchor, reference)
     return Placement(ticks, start, projected, selected, tip, anchor, reference)
 
 
