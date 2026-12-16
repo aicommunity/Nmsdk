@@ -72,3 +72,71 @@ class ThirdDelayTest(TestCase):
         req = dict(trial.request(), delays=[40, 40, 41, 40])
         with self.assertRaisesRegex(ValueError, "recording"):
             delay.design((), self.forward, request=req, **self.settings)
+
+
+class InternalDelayTest(TestCase):
+    settings = dict(gain=2.1598832842500046, stem_threshold=.019279869369902336,
+                    archive_sha256=ARCHIVE_SHA256)
+    center = (20, 178, 247, 520)
+
+    @staticmethod
+    def samples(trial):
+        trace = _soma(tuple(t + 80 for t in trial.transfers[0].original_edges))
+        return (Sample(i, v, 0) for i, v in enumerate(trace))
+
+    def test_middle_interval_and_one_second_delay_update(self):
+        with self.assertRaisesRegex(ValueError, "third onset .*coincident"):
+            packet.prepare(self.center, **self.settings)
+        trial = packet.prepare(self.center, resolve_internal=True, **self.settings)
+        self.assertTrue(trial.changed)
+        self.assertAlmostEqual(trial.gain, 2.2795762341962313, places=14)
+        self.assertAlmostEqual(trial.turn_on, .019187129213888147, places=14)
+        self.assertEqual([x.onset_changes for x in trial.transfers],
+                         [(0, -1, -1, 0), (0, 1, 0, 0), (0, 0, -1, 0), (0, 0, 1, 0)])
+        with patch.object(delay, "_predict", wraps=delay._predict) as predict:
+            result = delay.design(self.samples(trial), self.center, request=trial.request(),
+                                  resolve_internal=True, **self.settings)
+        self.assertEqual(predict.call_count, 2)
+        self.assertEqual(result.receiver.arrivals.delays, (540, 382, 301, 40))
+        self.assertEqual(result.receiver.crossing, 632)
+        self.assertAlmostEqual(result.receiver.threshold, .05797602962748108, places=14)
+        self.assertGreater(result.margin, 4e-10)
+        self.assertEqual(result.trial, trial)
+
+    def test_one_infeasible_prefix_stops_before_recording(self):
+        with patch("Scripts.StructTrain.TimeLearner.axone_stem_fit.interior_trial",
+                   return_value=None) as fit:
+            with self.assertRaisesRegex(ValueError, "five stem prefixes"):
+                packet.prepare(self.center, resolve_internal=True, **self.settings)
+        fit.assert_called_once()
+
+    def test_recorded_parameters_must_match_proposal(self):
+        trial = packet.prepare(self.center, resolve_internal=True, **self.settings)
+        for key in ("gain", "turn_on"):
+            bad = dict(trial.request())
+            bad[key] = self.settings["gain" if key == "gain" else "stem_threshold"]
+            with self.assertRaisesRegex(ValueError, "recording"):
+                delay.design((), self.center, request=bad, resolve_internal=True, **self.settings)
+
+    def test_invalid_mode_early_excitation_and_two_obstacles(self):
+        with self.assertRaisesRegex(ValueError, "boolean"):
+            packet.prepare(self.center, resolve_internal=1, **self.settings)
+        center = (20, 282, 446, 520)
+        trial = packet.prepare(center, **self.settings)
+        for early, message in ((.1, "early peak"), (0., "two unresolved")):
+            with patch.object(delay, "_predict", return_value=(
+                    (), .1, early, (.08, .101, .08, .101))) as predict:
+                with self.assertRaisesRegex(ValueError, message):
+                    delay.design(self.samples(trial), center, request=trial.request(),
+                                 resolve_internal=True, **self.settings)
+                predict.assert_called_once()
+
+    def test_previous_solutions_unchanged(self):
+        for center in ((20, 94, 258, 520), (20, 282, 446, 520)):
+            trial = packet.prepare(center, **self.settings)
+            self.assertEqual(trial, packet.prepare(center, resolve_internal=True, **self.settings))
+            expected = delay.design(self.samples(trial), center, request=trial.request(),
+                                    **self.settings)
+            self.assertEqual(expected, delay.design(self.samples(trial), center,
+                                                    request=trial.request(), resolve_internal=True,
+                                                    **self.settings))

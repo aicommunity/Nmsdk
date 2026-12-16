@@ -1,7 +1,7 @@
-"""Fit one direct active segment for the second input of a development packet.
+"""Fit one direct active segment for the internal inputs of a development packet.
 
 A timing collision cannot be repaired by the downstream delay elements.
-Only when all four rises coincide for a one-tick displacement of input 2
+Only when all four rises coincide for a one-tick displacement of an input
 do we try a single interior point for this target. No negative measurement
 or choice among several fitted settings is involved.
 """
@@ -62,3 +62,35 @@ def fit_second_onset(center: tuple[int, ...], *, gain: float,
             or after.shifted_edges[:3] != histories[2].required):
         raise ArithmeticError("fitted stem violates the requested prefixes")
     return StemFit(*trial, True, before, after)
+
+
+def resolve_third_onset(fit: StemFit, *, archive_sha256: str) -> StemFit:
+    """One constrained stem correction for a lost shift of pulse three.
+
+    Only the shifted second rise is needed on the two inputs that move
+    pulse two. Fixing their subsequent falls or rises can exclude valid
+    points. On the other three inputs keep the common prefix and separate
+    the third rises by one tick. The full transfers still need checking.
+    """
+    center = fit.earlier.center
+    original = fit.earlier.original_edges
+    if (fit.later.center != center or fit.later.original_edges != original
+            or len(original) != 8 or original[3] >= center[2] - 1
+            or original[4] + 1 >= center[3]):
+        raise ValueError("unresolved prefix before third onset")
+    prefixes = [Prefix(_edges(center), original[:5])]
+    for row, direction in ((fit.earlier, -1), (fit.later, 1)):
+        prefixes.append(Prefix(_edges(row.shifted), original[:2] + (original[2] + direction,)))
+    for direction in (-1, 1):
+        changed = (*center[:2], center[2] + direction, center[3])
+        prefixes.append(Prefix(_edges(changed), original[:4] + (original[4] + direction,)))
+    trial = interior_trial(tuple(prefixes), archive_sha256=archive_sha256)
+    if trial is None:
+        raise ValueError("no resolved interior for the five stem prefixes")
+    gain, threshold = trial
+    rows = tuple(check_transfer(center, (step, 0), gain=gain, threshold=threshold,
+                                archive_sha256=archive_sha256) for step in (-1, 1))
+    if any(not row.onset_changes or row.onset_changes[1] != step
+           for step, row in zip((-1, 1), rows)):
+        raise ValueError("second onset lost after stem correction")
+    return StemFit(gain, threshold, True, *rows)

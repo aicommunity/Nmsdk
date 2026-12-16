@@ -18,7 +18,7 @@ import zlib
 from .axone_development_response import _WIDTH
 from .axone_mean_threshold import ReceiverProposal, _TOL, _response, propose
 from .axone_mean_timing import Sample
-from .axone_stem_fit import fit_second_onset
+from .axone_stem_fit import fit_second_onset, resolve_third_onset
 from .axone_stem_transfer import Transfer, check_transfer, compensate_third
 
 
@@ -147,21 +147,39 @@ def _evaluate_shift(plan: PacketDesign, threshold: float, transfer: Transfer) ->
 
 
 def prepare(center: tuple[int, ...], *, gain: float, stem_threshold: float,
-            archive_sha256: str) -> Trial:
+            archive_sha256: str, resolve_internal: bool = False) -> Trial:
     """Check all four input neighbours before spending a window.
 
     A coupled shift can still be resolved. An unchanged set of arrival
-    times cannot, even if pulse durations differ. Stop at the first loss.
+    times cannot, even if pulse durations differ. The opt-in mode can
+    correct a third-onset collision once if the stem is still nominal.
     """
+    if type(resolve_internal) is not bool:
+        raise ValueError("resolve_internal requires a boolean")
     fit = fit_second_onset(center, gain=gain, threshold=stem_threshold,
                            archive_sha256=archive_sha256)
+
+    def third_rows(stem):
+        for direction in (-1, 1):
+            row = check_transfer(center, (0, direction), gain=stem.gain,
+                                 threshold=stem.threshold, archive_sha256=archive_sha256)
+            if not row.onset_changes:
+                raise ValueError(f"third onset {direction:+d}: {row.status}")
+            yield direction, row
+
     transfers = [fit.earlier, fit.later]
-    for direction in (-1, 1):
-        transfer = check_transfer(center, (0, direction), gain=fit.gain,
-                                  threshold=fit.threshold, archive_sha256=archive_sha256)
-        if not transfer.onset_changes or not any(transfer.onset_changes):
-            raise ValueError(f"third onset {direction:+d}: {transfer.status}")
-        transfers.append(transfer)
+    for direction, row in third_rows(fit):
+        if not any(row.onset_changes):
+            if not resolve_internal or fit.changed:
+                raise ValueError(f"third onset {direction:+d}: {row.status}")
+            fit = resolve_third_onset(fit, archive_sha256=archive_sha256)
+            transfers = [fit.earlier, fit.later]
+            for step, corrected in third_rows(fit):
+                if corrected.onset_changes[2] != step:
+                    raise ValueError("third onset lost after stem correction")
+                transfers.append(corrected)
+            break
+        transfers.append(row)
     return Trial(center, fit.gain, fit.threshold, fit.changed, tuple(transfers))
 
 
