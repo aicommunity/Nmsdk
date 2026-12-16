@@ -35,6 +35,34 @@ def store(name,meta,arrays):
     f.parent.mkdir(parents=True,exist_ok=True)
     f.with_suffix('.dat').write_bytes(struct.pack('>I',len(raw))+zlib.compress(raw,9))
     f.with_suffix('.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2),encoding='utf8')
+def companions(name):
+    # Retain variable-step times and raw event levels.
+    sources={
+        'Fig5':('001-A-0',{'IaF.Output[0]':'b00529p001','CSNM.Output[0]':'b00009p002'}),
+        'N02Tree':('009-A-0',{'Spaced.Output[0]':'b00002p003'}),
+        'N02Six':('012-A-0',{'SixA.Signal':'b00009p001','SixB.Signal':'b00010p001'}),
+        'N02Long':('012-A-0',{'LongA.Signal':'b00001p001','LongB.Signal':'b00002p001'})}
+    for line in csvrows(audit/'Results/N05-Saved/Comparison.csv'):
+        if line['left']=='MATLAB':
+            sources[line['project']]=(line['series'],{'Motor.Signal':'b00004p001','Renshaw.Signal':'b00002p001'})
+    if name not in sources:return {}
+    series,mapping=sources[name]
+    folder=audit/'MATLAB/Direct'
+    ports={r['key']:r for r in csvrows(folder/'Ports'/series[:3]/'ports.csv')}
+    data={};props={}
+    for col,key in mapping.items():
+        path=folder/'Signals'/series/(key+'.csv.gz')
+        x=np.loadtxt(path,delimiter=',')
+        assert x.shape[1]==2 and np.all(np.diff(x[:,0])>0)
+        if not data:
+            data['t0']=np.r_[x[0,0],x[:-1,0]]
+            data['t1']=x[:,0]
+        np.testing.assert_array_equal(x[:,0],data['t1'])
+        data[col]=x[:,1]
+        props[col]=dict(ports[key],sha=hashlib.sha256(path.read_bytes()).hexdigest())
+    # hz is only used for playback speed. Recorded times are authoritative.
+    store(name+'-sim',dict(kind='Simulink · '+series,hz=(len(x)-1)/x[-1,0],irregular=True,ports=props,version=1),data)
+    return dict(series=series,ports=props)
 def make(base):
     records=[]
     for ini in files():
@@ -68,14 +96,29 @@ def make(base):
             record.update(fixed=int(rec['fixed_ticks']),ticks=len(t))
         elif (base/rel/'0/trace.json').exists():
             location=base/rel/'0'
-            if name=='CableModelTest' and len(sys.argv)>2:location=Path(sys.argv[2])/rel/'0'
+            for fix in sys.argv[2:]:
+                alt=Path(fix)/rel/'0'
+                if (alt/'trace.json').exists():location=alt
             source=json.loads((location/'trace.json').read_bytes())
             cols=source['columns']
             data=np.fromfile(location/'trace.bin','<f8').reshape(-1,len(cols))
             meta.update(build=source['build'],components=source['components'])
             store(name,meta,dict(zip(cols,data.T)))
+        record['companion']=companions(name)
+        record['pairs']=[r for r in csvrows(audit/'Verified-Map.csv') if r['project']==rel]
+        record['paper']=[r for r in csvrows(audit/'Results/Paper-Check.csv') if r['group']==name and int(r['Hz'])==hz]
+        record['reconstruction']=name.startswith('NM-PN-') or name in ('CableModelTest','CableNeuronMulti_Lengths','CableNeuronParametersTest')
+        header=json.loads((lab/'References'/(name+'.json')).read_bytes())
+        raw=zlib.decompress((lab/'References'/(name+'.dat')).read_bytes()[4:])
+        obs=np.frombuffer(raw,'<f8').reshape(-1,len(header['columns']))
+        record['columns']=header['columns'][2:]
+        record['interval']=[0,float(obs[-1,1])]
+        record['ticks']=len(obs)
+        record['criterion']='exact-float64-same-build'
+        record['control_sha256']=hashlib.sha256(raw).hexdigest()
+        record['settings']={e.tag:{v.tag:v.text for v in e.findall('Parameters/*') if v.tag in ('Ns','Nd','Nsyn','Delay','PulseLength','Frequency','Mode','ModelVariant','Amplitude','IntegrationMethod','Substeps')} for e in tree[0].find('Components')}
         records.append(record)
     assert len(records)==68 and len(list(lessons()))==18
-    (lab/'catalog.json').write_text(json.dumps(dict(version=1,sections=sections,articles=list(lessons()),projects=records),indent=2,ensure_ascii=False),encoding='utf8')
+    (lab/'catalog.json').write_text(json.dumps(dict(version=1,sections=sections,articles=list(lessons()),projects=records,papers=csvrows(audit/"Publications/Publications.csv")),indent=2,ensure_ascii=False),encoding='utf8')
     shutil.copyfile(audit/'Results/Stationary.csv',lab/'Stationary.csv')
 if __name__=='__main__':make(Path(sys.argv[1]))

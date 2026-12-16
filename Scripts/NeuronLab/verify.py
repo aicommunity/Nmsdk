@@ -3,8 +3,8 @@ from worker import *
 base=Path(sys.argv[1])
 docs=root/'Docs/GUI/NeuronLab'
 checks=json.loads((base/'checks.json').read_bytes())
-if len(sys.argv)>2:
-    patch=json.loads((Path(sys.argv[2])/'checks.json').read_bytes())
+for folder in sys.argv[2:]:
+    patch=json.loads((Path(folder)/'checks.json').read_bytes())
     checks=[row for row in checks if row['id'] not in {r['id'] for r in patch}]+patch
 assert len(checks)==272
 (docs/'checks.json').write_text(json.dumps(checks,indent=2))
