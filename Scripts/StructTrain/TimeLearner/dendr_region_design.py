@@ -385,12 +385,23 @@ def propose(initial, ticks, *, map_tasks=map, refine=False, resolve_conflict=Fal
         raise ValueError("refine requires a boolean")
     if type(resolve_conflict) is not bool:
         raise ValueError("resolve_conflict requires a boolean")
+    return _fit_pair(initial, ticks, _prepare(initial, ticks), map_tasks=map_tasks,
+                     refine=refine, resolve_conflict=resolve_conflict)
+
+
+def _prepare(initial, ticks):
+    """Make exactly one cold proposal before choosing the contact bank."""
     packets = _packets(ticks)
     signal = dict(frequency=20000, samples=[[i / 20000., u]
                                            for i, u in enumerate(_signal(ticks))])
     design, nominal = cold.propose(initial, signal, min_resistance=8600000,
                                    max_length=512, max_contacts=128,
                                    tolerance=_AMP, correct_timing=True)
+    return packets, design, nominal
+
+
+def _fit_pair(initial, ticks, prepared, *, map_tasks, refine, resolve_conflict):
+    packets, design, nominal = prepared
     if design['status'] != 'check' or design['count'] != 2:
         raise ValueError("two middle contacts and an admitted initial design required")
     _, kinetics = cold._initial_parameters(initial, 20000)
@@ -684,6 +695,10 @@ def propose_shared(initial, ticks, *, map_tasks=map):
     probe = _prefix_probe(ticks)
     packets = _packets(ticks)
     base = propose(initial, ticks, map_tasks=map_tasks, refine=True, resolve_conflict=True)
+    return _fit_shared(ticks, packets, probe, base, map_tasks=map_tasks)
+
+
+def _fit_shared(ticks, packets, probe, base, *, map_tasks):
     model = base.selected
     tick = base.peak_tick
 
