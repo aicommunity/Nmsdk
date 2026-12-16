@@ -34,7 +34,7 @@ if args.lab:
     text=text.replace("QProgressDialog* d(NULL);",f'#include "{header.as_posix()}"\nQProgressDialog* d(NULL);')
     text=text.replace("    const int result=a.exec();","    lab_test::after(controller);\n    const int result=a.exec();")
     text=text.replace("QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);","if(!qEnvironmentVariableIsSet(\"LAYOUT_FIXED_SCALE\"))QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);")
-    text=text.replace('QApplication a(argc, argv);','QApplication a(argc, argv); a.setApplicationName("NeuronLabProbe"); a.setProperty("uiTestIni",qEnvironmentVariable("NMSDK_LAB_HOME")+"/user.ini");')
+    text=text.replace('QApplication a(argc, argv);','QApplication a(argc, argv); a.setApplicationName("NeuronLabProbe-"+qEnvironmentVariable("LAB_JOB")); a.setProperty("uiTestIni",qEnvironmentVariable("NMSDK_LAB_HOME")+"/user.ini");')
 elif args.scenarios:
     text=text.replace("QProgressDialog* d(NULL);",f'#include "{header.as_posix()}"\nQProgressDialog* d(NULL);')
     text=text.replace("    scenarios::ScenarioController controller;",'    a.setApplicationName("ScenarioProbe"); scenarios::ScenarioController controller;')

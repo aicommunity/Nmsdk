@@ -25,21 +25,24 @@ for e in entries:
     if not inputs:inputs='Проверьте внутренние источники на схеме'
     origin='архивный расчёт NeuroModeler' if e['kind']=='archive' else 'контроль текущей версии NeuroModeler'
     if e['reconstruction']:origin+=' после исправления'
-    note=[start,'## Проверка в лаборатории','',
-        f"Откройте **{name}** и выполните сброс. Частота {e['hz']} Гц. За {e['seconds']*1000:g} мс счётчик тактов достигнет {e['ticks']}. Число компонентов с учётом вложенных — {graph['nodes']}, число связей — {graph['observed']}.",
+    note=[start,e['variant'],'','## Условия контрольного расчёта','',
+        f"Конфигурация **{name}**. Запись после сброса охватывает {e['interval'][1]*1000:g} мс при частоте {e['hz']} Гц ({e['ticks']} тактов). Число компонентов с учётом вложенных — {graph['nodes']}, число связей — {graph['observed']}.",
         '',f"Входы для проверки — {inputs}. Источник чисел ниже — {origin}. Экстремумы даны по записанным отсчётам без интерполяции.",'',
-        '| Выход | Минимум | Максимум | Первый максимум, мс |','|---|---:|---:|---:|']
+        '| Выход | Минимум | Максимум | Время пика, мс |','|---|---:|---:|---:|']
     candidates=[]
     for suffix in ['Output[0]','LTZone.OutputPotential','ExcChannel.Output','.SumPotential','.Signal','LTZone.Output','.Output']:
         candidates.extend(k for k in cols[2:] if k.endswith(suffix) and k not in candidates and k not in observed)
     for k in (candidates or cols[2:])[:3]:
         v=data[:,cols.index(k)];t=data[int(v.argmax()),1]*1000
         note.append(f'| {k} | {v.min():.9g} | {v.max():.9g} | {t:.7g} |')
-    note+=['','Проверьте эти же выходы в режиме сравнения. Время первого максимума постоянного ряда совпадает с первым отсчётом и не является задержкой разряда. Для выходов уровня импульса анализируйте фронты отдельно.']
+    note+=['','Время максимума относится к первому достижению наибольшего значения. У постоянного сигнала это первый отсчёт. Задержку разряда можно определить по фронтам входного и выходного импульсов.']
     if e.get('fixed')==32000:note+=['','При 32 кГц такт исторических часов равен 31 мкс. 32 000 тактов охватывают 992 мс.']
     if name=='CableNeuronMulti_CSNM':note+=['','В снимке после сборки отсутствуют старые поля CompartmentR и SynapticR. Нельзя считать их действующими параметрами текущих каналов.']
     if name=='CableNeuronMulti_Lengths_ver94':note+=['','Внутренний StatePredictor при запуске меняет задержки и длительность паттерна. Сверяйте фронты по фактической записи.']
     if name in ('N02Rate','N03Capacity'):note+=['','У транзитного генератора значение Frequency меняется во время работы. Частоту паттерна задаёт PatternFrequency.']
     note+=['',stop,'']
+    title='## '+e['title']
+    for original,replacement in [('этом проекте','этой конфигурации'),('данном проекте','данной конфигурации'),('исходном проекте','исходной конфигурации'),('проекте','конфигурации'),('проекта','конфигурации'),('опыт','эксперимент')]:
+        body=body.replace(original,replacement)
     result=title.strip()+'\n\n'+'\n'.join(note)+'\n'+body+'\n'
     path.write_bytes((b'\xef\xbb\xbf' if raw.startswith(b'\xef\xbb\xbf') else b'')+result.encode('utf8'))

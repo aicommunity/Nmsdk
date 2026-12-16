@@ -78,7 +78,7 @@ inline void after(scenarios::ScenarioController& controller){
             else NMSDK::Gui::UiDensityController::instance()->setMode(NMSDK::Gui::UiDensity::Normal);
             if(qEnvironmentVariableIsSet("LAB_FONT")){auto f=qApp->font();f.setPointSize(13);qApp->setFont(f);}
             main->showNormal();main->resize(qEnvironmentVariableIntValue("LAB_WIDTH"),qEnvironmentVariableIntValue("LAB_HEIGHT"));
-            ensure(w.catalog.list->count()==18,"18 articles");
+            ensure(w.catalog.list->count()==6,"6 publications");
             if(mode=="matrix"||mode=="inventory"){
                 int n=0;
                 for(auto v:w.catalog.data["projects"].toArray()){
@@ -155,13 +155,64 @@ inline void after(scenarios::ScenarioController& controller){
                 }
                 log("DONE");std::_Exit(0);
             }
+            auto& cat=w.catalog;
             shot("home");
+            for(int i=0;i<6;++i){
+                cat.list->setCurrentRow(i);
+                auto paper=cat.data["publications"].toArray()[i].toObject();
+                ensure(cat.abstractText->toPlainText().contains(paper["citation"].toString())&&cat.experiments->rowCount()==paper["experiments"].toObject().size(),"citation "+QString::number(i));
+                for(int j=0;j<cat.experiments->rowCount();++j){
+                    cat.experiments->setCurrentCell(j,1);
+                    ensure(cat.variant->count()>0&&cat.detail->toPlainText().size()>220,"variants "+QString::number(j));
+                }
+            }
+            cat.list->setCurrentRow(0);
+            cat.experiments->setCurrentCell(1,1);
+            cat.variant->setCurrentIndex(2);
+            ensure(cat.variant->currentData()=="Fig6_S3","specific variant");
+            QTest::mouseClick(cat.explore,Qt::LeftButton);
+            ensure(w.card["name"]=="Fig6_S3"&&w.article.lesson->currentData()=="106","specific paper link");
+            w.showHome();
+            cat.search->setText("N02Tree");ensure(cat.list->count()==1&&cat.variant->currentData()=="N02Tree","paper search");
+            cat.search->clear();cat.kind->setCurrentIndex(1);
+            ensure(cat.list->count()==18,"18 topics");
             for(int i=0;i<18;++i){
-                w.catalog.list->setCurrentRow(i);w.openEntry();
+                cat.list->setCurrentRow(i);w.openEntry();
                 ensure(w.article.lesson->currentIndex()>=0&&w.reference.count()&&w.article.text->toPlainText().size()>100,"lesson "+QString::number(i));
                 w.showHome();
             }
-            w.catalog.kind->setCurrentIndex(1);ensure(w.catalog.list->count()==68,"68 projects");
+            cat.kind->setCurrentIndex(2);ensure(cat.configs->rowCount()==68,"68 configurations");
+            if(mode=="catalog"){
+                for(int i=0;i<68;++i){
+                    cat.configs->setCurrentCell(i,1);
+                    cat.details->setCurrentIndex(1);
+                    auto text=cat.readme->toPlainText();
+                    auto key=cat.configs->item(i,2)->text();
+                    ensure(!text.contains("<!--")&&!text.contains("**")&&!text.contains("## ")&&text.size()>500&&
+                        !cat.readme->document()->rootFrame()->childFrames().isEmpty()&&cat.detail->toPlainText().contains(key),"render "+key);
+                }
+                cat.details->setCurrentIndex(0);
+                cat.configs->setCurrentCell(12,1);
+                shot("configs");
+                cat.details->setCurrentIndex(1);shot("markdown");cat.details->setCurrentIndex(0);
+                cat.search->setText("CableNeuronMulti");
+                ensure(cat.configs->item(0,0)->text()=="13","fixed number");
+                cat.search->setText("unknown888888");ensure(!cat.explore->isEnabled()&&!cat.favourite->isEnabled(),"empty");
+                cat.search->setText("N02Six");
+                ensure(cat.configs->rowCount()==1,"unique match");
+                QTest::mouseClick(cat.favourite,Qt::LeftButton);
+                cat.search->clear();cat.kind->setCurrentIndex(3);
+                ensure(cat.configs->rowCount()==1&&cat.configs->item(0,2)->text()=="N02Six","favourite");
+                QTest::mouseClick(cat.favourite,Qt::LeftButton);ensure(!cat.explore->isEnabled(),"removed");
+                cat.kind->setCurrentIndex(0);cat.list->setCurrentRow(1);shot("paper");
+                cat.kind->setCurrentIndex(1);shot("topics");
+                cat.kind->setCurrentIndex(2);cat.search->setText("Fig6_S4");
+                QTest::keyClick(cat.configs,Qt::Key_Return);
+                ensure(w.card["name"]=="Fig6_S4","keyboard");
+                ensure(main->width()<=qEnvironmentVariableIntValue("LAB_WIDTH")&&main->height()<=qEnvironmentVariableIntValue("LAB_HEIGHT"),"window bounds");
+                log("SIZE "+QString::number(main->width())+" "+QString::number(main->height())+" "+num(main->devicePixelRatioF()));
+                log("DONE");std::_Exit(0);
+            }
             for(auto key:{"Fig5","N02Tree","N02Six","N05Edges","CableNeuronMulti"}){
                 pick(key);shot(key);
             }
@@ -171,6 +222,7 @@ inline void after(scenarios::ScenarioController& controller){
             pick("Fig5");
             if(mode=="visual"){
                 w.view->setCurrentIndex(3);shot("series");
+                ensure(main->width()<=qEnvironmentVariableIntValue("LAB_WIDTH")&&main->height()<=qEnvironmentVariableIntValue("LAB_HEIGHT"),"window bounds");
                 log("SIZE "+QString::number(main->width())+" "+QString::number(main->height())+" "+num(main->devicePixelRatioF()));
                 std::_Exit(0);
             }

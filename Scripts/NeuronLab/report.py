@@ -30,11 +30,7 @@ def same(text,got):
         return x.shape==y.shape and np.allclose(x,y,rtol=1.e-12,atol=1.e-25)
     except ValueError:return False
 audited=[]
-summary=['# Каталог опытов','', '## Разборы','']
-for entry in catalog['articles']:
-    summary += [f"### [{entry['title']}]({entry['url']})",'',entry['text'],'',', '.join(entry['models'])+' · '+'–'.join(map(str,entry['window']))+' мс. '+entry['task'],'']
-summary+=['## Штатные проекты','', 'Архив означает ранее записанные результаты NeuroModeler. Звёздочка отмечает рабочую реконструкцию. В столбце Simulink указан идентификатор отдельной записи с переменным шагом.','',
-'| Проект | Гц | Такты | Каналы | Источник | Simulink |', '|---|---:|---:|---:|---|---|']
+from guide import publish
 checks=json.loads((d/'checks.json').read_bytes())
 for e in catalog['projects']:
     name=e['name'];folder=jobs[name];src=samples/e['path']
@@ -48,8 +44,6 @@ for e in catalog['projects']:
     cycles=[r for r in checks if r['id']==src.parent.relative_to(samples).as_posix()]
     with (folder/'trace.bin').open('rb') as f:sha=hashlib.file_digest(f,'sha256').hexdigest()
     series=e['companion'].get('series','')
-    title=name+(' *' if e['reconstruction'] else '')
-    summary.append(f"| [{title}](../../../Bin/Configs/SpikeSamples/NM-Neurons/{src.parent.relative_to(samples).as_posix()}/README.md) | {e['hz']} | {e['ticks']} | {len(e['columns'])} | "+('Архив' if e['kind']=='archive' else 'Новый контроль')+f' | {series} |')
     record=dict(name=name,ini=e['path'],Hz=e['hz'],ticks=e['ticks'],duration=e['interval'][1],nodes=len(trace['components']),
                 requested=sum(req.values()),observed=sum(actual.values()),missing=list((req-actual).elements()),added=list((actual-req).elements()),
                 parameters=len(expected),parameterDifferences=details,run_sha=sha,exact=len(cycles)==4 and all(r['sha']==sha and r['finite'] for r in cycles),
@@ -61,6 +55,6 @@ for e in catalog['projects']:
 with (d/'Comparison.csv').open('w',encoding='utf-8-sig',newline='') as f:
     writer=csv.DictWriter(f,'name Hz ticks duration nodes requested observed parameters references points simulink exact run_sha'.split(),extrasaction='ignore')
     writer.writeheader();writer.writerows(audited)
-(d/'Catalog.ru.md').write_text('\n'.join(summary)+'\n',encoding='utf8')
+publish()
 print({k:sum(r[k] for r in audited) for k in ('exact','requested','observed','parameters','references','points')})
 print(Counter(k.rsplit('.',1)[1] for r in audited for k in r['parameterDifferences']).most_common(14))
