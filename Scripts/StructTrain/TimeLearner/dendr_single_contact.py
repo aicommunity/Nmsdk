@@ -44,12 +44,85 @@ def _correct(start, layout, rows, gradients, tick, isolated, anchor, reference, 
     return selected
 
 
+def _required_middle(rows, tick, isolated, anchor):
+    """Lower bound on the fractional capacitance increase at the original site.
+
+    Compare the target and a late third input at the target peak. Even if
+    every other parameter takes its most favourable allowed value, this
+    particular pair must be separated before a threshold can exist.
+    """
+    if tick != anchor or isolated != anchor - 2:
+        return None
+    target, late = rows[0], rows[2]
+    if late[0][tick] != max(late[0]) or any(
+            max(other[0]) >= late[0][tick] for other in (rows[1], rows[3], rows[4])):
+        return None
+    gap, slope, distal, gain = (a[tick] - b[tick] for a, b in zip(target, late))
+    if slope <= 0. or gap >= 0.:
+        return None
+    required = (region._EPS - gap - .04 * abs(distal) - .02 * abs(gain)) / slope
+    return required if required > .02 else None
+
+
+def _next_site(start, required):
+    # A passive section changes its mean delay from 4 to 4 + 5m ticks.
+    # This is an initial estimate only. The synaptic site is also re-evaluated.
+    site = start.site + 1
+    middle = ((site - 2) * (4. + 5. * required) / (site - 1) - 4.) / 5.
+    if site >= start.length or not abs(middle) <= .02:
+        raise ValueError("one section cannot recover the delay within bounds")
+    return site, middle
+
+
+def _new_layout(start, required, ticks, anchor, reference):
+    site, middle = _next_site(start, required)
+    x = region.inp.transmitter(region._signal(ticks), 20., 20.)
+    g = [a / 86.e6 for a in x[:anchor + 4]]
+    scale = 1.
+    for _ in range(4):
+        y, dy = region.cold.amplitude.sensitivity(g, site, scale, middle_scale=1. + middle)
+        k = max(range(anchor - 2, anchor + 3), key=y.__getitem__)
+        if not y[k] > max(y[k-1], y[k+1]) or not dy[k] > 0.:
+            raise ValueError("unresolved amplitude at the next middle site")
+        if abs(y[k] - reference) <= region._AMP * .1:
+            return region.Layout(start.length, site, round(86.e6 / scale), middle=middle)
+        scale += (reference - y[k]) / dy[k]
+        if not 1. < scale <= 10.:
+            raise ValueError("initial conductance outside contact bounds")
+    raise ValueError("amplitude not resolved after moving the contact")
+
+
+def _directed_step(rows, start, anchor, reference):
+    """Move both peak times once, only for the residual late-third error."""
+    tick = rows[0][0].index(max(rows[0][0]))
+    k = region.cold._third_peak(rows[5][0], anchor)
+    region._check_path(rows[5][0], k, anchor, reference)
+    if tick != anchor or k != anchor + 1 or rows[5][3][k] <= 0.:
+        raise ValueError("unsupported peak times at the new site")
+    shifted_tick = rows[2][0].index(max(rows[2][0]))
+    margins = [rows[0][0][tick] - max(row[0]) for row in rows[1:5]]
+    if (margins[1] >= 0. or min(margins[0], *margins[2:]) <= region._EPS
+            or shifted_tick != tick + 1):
+        raise ValueError("late third input is not the sole limiting shift")
+    # Check that added delay reduces the deficit at the original peak.
+    # The new threshold must also withstand the later maximum of the foil.
+    ratio = -rows[5][1][k] / rows[5][3][k]
+    slope = (rows[0][1][tick] - rows[2][1][tick]
+             + ratio * (rows[0][3][tick] - rows[2][3][tick]))
+    if not slope > 0.:
+        raise ValueError("delay correction would not improve separation")
+    limits = (-.02 - start.middle, .02 - start.middle, .04, -.02, .02)
+    point, linear, isolated, _ = region._two_regions(
+        rows, anchor, shifted_tick, k + 1, reference, limits=limits)
+    return point, linear, isolated, shifted_tick
+
+
 def propose(initial, ticks, *, map_tasks=map) -> SingleContact:
     """One bounded regional fit with at most one amplitude correction."""
     return _fit_single(initial, ticks, region._prepare(initial, ticks), map_tasks=map_tasks)
 
 
-def _fit_single(initial, ticks, prepared, *, map_tasks):
+def _fit_single(initial, ticks, prepared, *, map_tasks, automatic=False):
     packets, design, nominal = prepared
     if design['status'] != 'check' or design['count'] != 1:
         raise ValueError("one middle contact and an admitted initial design required")
@@ -73,9 +146,15 @@ def _fit_single(initial, ticks, prepared, *, map_tasks):
     anchor, isolated = design['anchor'], design['third']['tick']
     reference = design['references'][2]['value']
     region._check_path(rows[5][0], isolated, anchor, reference)
-    point, linear, isolated, _ = region._two_regions(rows, anchor, tick, isolated, reference)
+    required = _required_middle(rows, tick, isolated, anchor) if automatic else None
+    if required is None:
+        point, linear, isolated, _ = region._two_regions(rows, anchor, tick, isolated, reference)
+    else:
+        start = _new_layout(start, required, ticks, anchor, reference)
+        rows = run(start, True)
+        point, linear, isolated, tick = _directed_step(rows, start, anchor, reference)
     middle, distal, gain = point
-    selected = replace(start, middle=middle, distal=distal,
+    selected = replace(start, middle=start.middle + middle, distal=distal,
                        resistance=round(start.resistance / (1. + gain)))
     finite = [r[0] for r in run(selected, False)]
     adjusted = abs(finite[5][isolated] - reference) > region._AMP

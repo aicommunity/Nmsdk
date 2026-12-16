@@ -7,6 +7,57 @@ from .. import dendr_region_design as region, dendr_single_contact as single
 class SingleContactTest(TestCase):
     ticks = (20, 282, 446, 520)
 
+    def test_move_requires_a_bound_for_the_late_third_input(self):
+        def row(value, slope=0., distal=0., gain=0.):
+            return tuple([0., 0., v] for v in (value, slope, distal, gain))
+        base = [row(.3, 1., .1, -.2), row(.2), row(.34), row(.2), row(.2)]
+        self.assertAlmostEqual(single._required_middle(base, 2, 0, 2),
+                               .04 + region._EPS - .004 - .004)
+        self.assertIsNone(single._required_middle(base, 2, 1, 2))
+        self.assertIsNone(single._required_middle(base, 1, 0, 2))
+        for index, replacement in [(0, row(.3, 0.)), (2, row(.32)), (3, row(.35))]:
+            rows = list(base)
+            rows[index] = replacement
+            self.assertIsNone(single._required_middle(rows, 2, 0, 2))
+
+    def test_one_outward_move_preserves_the_estimated_delay(self):
+        start = region.Layout(57, 17, 51091720)
+        site, middle = single._next_site(start, .035)
+        self.assertEqual(site, 18)
+        self.assertAlmostEqual(17 * (4 + 5 * middle), 16 * (4 + 5 * .035))
+        for model, correction in [(region.Layout(18, 17, 51091720), .035),
+                                  (start, .12), (start, float('nan'))]:
+            with self.assertRaisesRegex(ValueError, "one section"):
+                single._next_site(model, correction)
+
+    def test_new_contact_cannot_silently_exceed_its_amplitude_budget(self):
+        start = region.Layout(57, 17, 51091720)
+        with (patch.object(region, '_signal', return_value=[0.] * 10),
+              patch.object(region.cold.amplitude, "sensitivity",
+                           return_value=([0.] * 4 + [.05] + [0.] * 5, [1.] * 10)) as derivative):
+            with self.assertRaisesRegex(ValueError, "amplitude not resolved"):
+                single._new_layout(start, .035, self.ticks, 4, .06)
+            self.assertEqual(derivative.call_count, 4)
+
+    def test_directed_peak_uses_the_time_of_the_limiting_shift(self):
+        def row(tick, height, slope=0.):
+            values = [0.] * 10
+            values[tick] = height
+            return values, [slope] * 10, [0.] * 10, [1.] * 10
+        start = region.Layout(57, 18, 50638573, -.014)
+        rows = [row(4, .3, 1.), row(4, .2), row(5, .31),
+                row(4, .2), row(4, .2), row(5, .06)]
+        with patch.object(region, "_two_regions", return_value=((.01, 0., 0.), .001, 6, None)) as fit:
+            self.assertEqual(single._directed_step(rows, start, 4, .06)[2:], (6, 5))
+            self.assertEqual(fit.call_args.args[1:4], (4, 5, 6))
+            for i, bad in [(0, row(4, .3, -1.)), (1, row(4, .32)),
+                           (2, row(4, .31)), (5, row(6, .06))]:
+                other = list(rows)
+                other[i] = bad
+                with self.assertRaises(ValueError):
+                    single._directed_step(other, start, 4, .06)
+            fit.assert_called_once()
+
     def test_only_one_contact(self):
         for status, count in (("check", 2), ("check", 0), ("reject", 1)):
             with patch.object(region.cold, "propose", return_value=(
