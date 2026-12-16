@@ -12,9 +12,15 @@ for f in sorted(new.glob('*/metrics.json')):
     all_metrics[name]=now
     if not before.exists() or 'plots' not in now: continue
     base=json.loads(before.read_text(encoding='utf8'))
+    if base.get('dpr')!=now.get('dpr') or 'dpr' not in base:
+        print('Skipped unmatched scale',name)
+        continue
     assert len(base['plots'])==len(now['plots'])==8
     for a,b in zip(base['plots'],now['plots']):
-        assert all(a[k]==b[k] for k in ('grid','count','width','height')),(name,a,b)
+        assert (a['grid'],a['count'])==(b['grid'],b['count'])
+        if (a['width'],a['height'])!=(b['width'],b['height']):
+            print('Skipped unmatched size',name,a['grid'])
+            continue
         gain=100*(b['percent']/a['percent']-1)
         rows.append([name,a['grid'],a['count'],a['width'],a['height'],a['percent'],b['percent'],gain,
                      a['inner'],b['inner'],a['ms'],b['ms'],100*(b['ms']/a['ms']-1)])

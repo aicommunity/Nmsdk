@@ -12,7 +12,7 @@ if cases==['matrix']:
     cases+=['1366-728-100','1280-680-150','1920-1040-100-en','1536-824-125-dark',
             '2048-1112-125','1707-920-150-en','2560-1400-150','1920-1040-200-dark',
             '1093-574-125','911-472-150-big','1097-577-175-dark-en']
-    cases+=['1366-728-100-native-mixed-short','1280-680-100-native-short-shared-compact-monitor' ,'1366-728-100-native-short-shared-old',
+    cases+=['1366-728-100-native-mixed-short','1280-680-100-native-short-shared-compact-monitor','1366-728-100-native-short-shared-old',
             '1280-680-150-native-short-shared-reset','1280-680-100-native-short-shared-default',
             '1280-680-100-native-short-invalid']
 for name in ['default.qss','dark.qss']:
@@ -33,7 +33,7 @@ for spec in cases:
              QT_PLUGIN_PATH="C:/Qt/5.15.2/msvc2019_64/plugins",QT_QPA_FONTDIR="C:/Windows/Fonts",
              QT_SCALE_FACTOR=str(int(scale)/100),QT_QPA_PLATFORM="windows" if "native" in options else "offscreen",
              LAYOUT_OUT=str(folder),LAYOUT_W=w,LAYOUT_H=h,LAYOUT_OPTIONS=" ".join(options))
-    if "native" in options and "mixed" not in options:
+    if "mixed" not in options:
         env["LAYOUT_FIXED_SCALE"]="1"
         env["QT_AUTO_SCREEN_SCALE_FACTOR"]="0"
     with (folder/'driver.log').open('wb') as log:
@@ -57,6 +57,9 @@ for spec in cases:
         assert result["reopen"] and result["inspectorClosed"] and result["closeButton"],"inspector"
         assert result["narrowWidth"]==580 and result["narrowHeight"]==450,"oversized grid"
         assert result["samples"]==1200
+        if 'native' in options:assert result["loadedVector"],'InputPattern'
+        if 'dark' in options:assert result["theme"]=="Modern Dark"
+        if 'auto' in options:assert result['mode']==0
         assert abs(result["dpr"]-int(scale)/100)<0.02,"scale mismatch"
         for plot in result['plots']:
             x,y=map(int,plot['grid'].split('x'))
