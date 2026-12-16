@@ -64,6 +64,39 @@ def _required_middle(rows, tick, isolated, anchor):
     return required if required > .02 else None
 
 
+def _opposed_late_shifts(rows, tick, isolated, anchor):
+    """Certify that two late inputs block the original target peak.
+
+    At the later peak of the late third input and the original peak of
+    the late second input the distal derivatives have opposite signs.
+    A convex combination cancels the distal term. Even if conductance
+    and both capacitances vary independently, a negative upper bound
+    excludes positive separation at this tick in the linear model.
+    """
+    if tick != anchor or isolated != anchor + 1:
+        return False
+    target = rows[0]
+    peak = target[0][tick]
+    if any(peak - max(rows[j][0]) <= region._EPS for j in (1, 4)):
+        return False
+
+    def contrast(index, at):
+        other = rows[index]
+        if other[0][at] != max(other[0]) or other[0][at] <= peak:
+            return None
+        return tuple(a[tick] - b[at] for a, b in zip(target, other))
+
+    third = contrast(2, tick + 1)
+    second = contrast(3, tick)
+    if not third or not second or not third[2] < 0. < second[2]:
+        return False
+    weight = second[2] / (second[2] - third[2])
+    gap, middle, distal, gain = (weight * a + (1. - weight) * b
+                                 for a, b in zip(third, second))
+    upper = gap + .02 * abs(middle) + .04 * abs(distal) + .02 * abs(gain)
+    return upper < -region._EPS
+
+
 def _next_site(start, required):
     # A passive section changes its mean delay from 4 to 4 + 5m ticks.
     # This is an initial estimate only. The synaptic site is also re-evaluated.
@@ -147,7 +180,12 @@ def _fit_single(initial, ticks, prepared, *, map_tasks, automatic=False):
     reference = design['references'][2]['value']
     region._check_path(rows[5][0], isolated, anchor, reference)
     required = _required_middle(rows, tick, isolated, anchor) if automatic else None
-    if required is None:
+    if automatic and _opposed_late_shifts(rows, tick, isolated, anchor):
+        tick += 1
+        limits = (-.02, .02, .04, -.02, .02)
+        point, linear, isolated, _ = region._two_regions(
+            rows, anchor, tick, isolated + 1, reference, limits=limits)
+    elif required is None:
         point, linear, isolated, _ = region._two_regions(rows, anchor, tick, isolated, reference)
     else:
         start = _new_layout(start, required, ticks, anchor, reference)
