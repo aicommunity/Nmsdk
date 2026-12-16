@@ -8,6 +8,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 from math import isfinite
 from pathlib import Path
+from struct import pack
 
 from . import common_dendritic_window as window
 from . import common_temporal_comparison as common
@@ -235,6 +236,62 @@ def fit_region(spec, target, run, preflight, *, map_tasks=map, extended=False, g
     require(abs(error) <= 1.e-5 and decision.gap > 8.e-10
             and 0. < decision.threshold < 1., 'region_design_bounds')
     return RegionPlan(job['sha256'], ticks, decision)
+
+
+def audit_shared_preflight(plan, job, request, identity, ready):
+    """Check the shared branch before authorizing its isolated probe.
+
+    At this point the contacts are installed but the channel capacitances
+    and the LTZone are still nominal. The proposed scales and diagnostic
+    threshold live in ready. Verify the applied model separately afterwards.
+    """
+    require(isinstance(plan.decision, region.SharedDecision)
+            and plan.job_sha256 == job['sha256']
+            and digest({k: v for k, v in job.items() if k != 'sha256'}) == plan.job_sha256
+            and request == plan.request(), 'shared_preflight_request')
+    graph = identity['model']
+    require(identity['kind'] == 'semantic_model_identity' and identity['valid'] is True
+            and identity['diagnostics'] == []
+            and digest(graph) == identity['sha256'] == ready['revision'],
+            'shared_preflight_identity')
+    require(ready['controller_observations'] == 0 and ready['limit'] == .04
+            and ready['middle'] == request['middle_scale']
+            and ready['scale'] == request['distal_scale']
+            and ready['threshold'] == request['threshold'], 'shared_preflight_settings')
+
+    length, site = request['length'], request['site']
+    contacts = {f'$.Dendrite1_{length}.ExcSynapse1': request['shared_resistance'],
+                f'$.Dendrite1_{site}.ExcSynapse1': request['resistance'],
+                f'$.Dendrite1_{site}.ExcSynapse2': request['resistance'],
+                '$.Dendrite1_1.ExcSynapse1': 86000000}
+    ports = [b for b in graph['bindings'] if b['kind'] == 'stimulus_port']
+    expected = [dict(kind='stimulus_port', slot='0', source='burst', target=p+':Input')
+                for p in contacts]
+    require(graph['stimulus_ports'] == [dict(id='burst', type='matrix_binary64')]
+            and len(ports) == len(expected) and all(b in ports for b in expected),
+            'shared_preflight_connections')
+    nodes = {n['path']: n for n in graph['nodes']}
+    sections = {f'$.Dendrite1_{i}' for i in range(1, length+1)}
+    require(len(nodes) == len(graph['nodes'])
+            and {'.'.join(p.split('.')[:2]) for p in nodes if p.startswith('$.Dendrite1_')}
+            == sections
+            and {p for p in nodes if p.startswith('$.Dendrite1_') and '.ExcSynapse' in p}
+            == {p+'.ExcSynapse1' for p in sections} | set(contacts), 'shared_preflight_sites')
+
+    def check(path, field, value):
+        require(path in nodes and nodes[path]['frequency_hz'] == str(common.HZ),
+                'shared_preflight_node')
+        param = nodes[path]['parameters'].get(field, {})
+        require(param.get('binding') is False and param.get('data') ==
+                dict(type='binary64', value=pack('>d', value).hex()), 'shared_preflight_' + field)
+
+    for path, resistance in contacts.items():
+        check(path, 'Resistance', resistance)
+    for path in sections | {'$.Soma1'}:
+        for channel in ('.ExcChannel', '.InhChannel'):
+            check(path + channel, 'Capacity', 25.e-12)
+    check('$.LTZone', 'Threshold', 1.)
+    return ready['revision']
 
 
 def audit_region_reference(spec, target, run, plan, assembled_request, model):
