@@ -1,5 +1,6 @@
 """Direct fitting must be target-only and stop before any native search."""
 from copy import deepcopy
+from dataclasses import replace
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -109,3 +110,33 @@ class DirectFit(TestCase):
             with self.assertRaisesRegex(ValueError, 'preflight'):
                 fit.fit_region(self.spec, self.target, 'run', 'initial')
             propose.assert_not_called()
+
+    def test_explicit_extension_preserves_distal_boundary(self):
+        m = fit.region.Layout(83, 42, 73716503, -.001, .01)
+        base = fit.region.Decision(m, m, 'fixed_length', 545, 545, 0., 4.e-6, .129, 4.e-6, None)
+        d = fit.region.ExtendedDecision(base, m, 126, 545, 3.e-6, 3.e-6, .144)
+        with patch.object(fit, 'audit_execution'), patch.object(fit, 'load', return_value={}), \
+                patch.object(fit.region, 'propose_extended', return_value=d) as propose:
+            plan = fit.fit_region(self.spec, self.target, 'run', 'initial', extended=True)
+            with self.assertRaisesRegex(EvidenceError, 'region_extension_mode'):
+                fit.fit_region(self.spec, self.target, 'run', 'initial', extended=1)
+        propose.assert_called_once_with({}, self.packet_ticks(), map_tasks=map)
+        self.assertEqual(plan.request(), dict(ticks=list(self.packet_ticks()), tip=126,
+                                               site=42, length=83, resistance=73716503,
+                                               middle_scale=.999, distal_scale=1.01, threshold=.144))
+        for value in (83, 513, True, 126.):
+            with self.assertRaisesRegex(EvidenceError, 'region_extension_bounds'):
+                replace(plan, decision=replace(d, tip=value)).request()
+        for value in (125, 127):
+            with self.assertRaisesRegex(EvidenceError, 'region_request_changed'):
+                fit.audit_region_reference(self.spec, self.target, 'run', plan,
+                                           dict(plan.request(), tip=value), {})
+
+    def test_extended_rejects_bad_isolated_path(self):
+        m = fit.region.Layout(83, 42, 73716503)
+        base = fit.region.Decision(m, m, 'fixed_length', 545, 545, .1, 4.e-6, .129, 4.e-6, None)
+        d = fit.region.ExtendedDecision(base, m, 126, 545, 3.e-6, 3.e-6, .144)
+        with patch.object(fit, 'audit_execution'), patch.object(fit, 'load', return_value={}), \
+                patch.object(fit.region, 'propose_extended', return_value=d), \
+                self.assertRaisesRegex(EvidenceError, 'region_design_bounds'):
+            fit.fit_region(self.spec, self.target, 'run', 'initial', extended=True)
