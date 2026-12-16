@@ -37,7 +37,7 @@ def test(job,scale=1,width=1366,height=725,lang='ru',dark=False,font=False):
     text=log.read_text(encoding='utf8')
     print(job,r.returncode,text[-180:],flush=True)
     return r.returncode or any(line.startswith(('FAIL ','ERROR ','CLIP ')) for line in text.splitlines())
-if mode in ('visual','catalog','diagram','hierarchy'):
+if mode in ('visual','catalog','diagram','hierarchy','switches'):
     cases=[(0,1),(1,1.5,1920,1016),(2,1.25,1540,900,'en',True),(3,1.75,1920,1000,'ru',True),(4,2,1920,1080,'en'),(5,1,820,610,'ru',False,True),(6,1,1366,768,'ru',True),(7,1.5,1920,1080,'en',False)]
     with ThreadPoolExecutor(2) as pool:codes=list(pool.map(lambda a:test(*a),cases))
 elif mode=='matrix':

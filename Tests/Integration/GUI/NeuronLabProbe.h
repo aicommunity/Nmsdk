@@ -82,13 +82,117 @@ inline void after(scenarios::ScenarioController& controller){
             if(qEnvironmentVariableIsSet("LAB_FONT")){auto f=qApp->font();f.setPointSize(13);qApp->setFont(f);}
             main->showNormal();main->resize(qEnvironmentVariableIntValue("LAB_WIDTH"),qEnvironmentVariableIntValue("LAB_HEIGHT"));
             ensure(w.catalog.list->count()==6,"6 publications");
-            if(mode=="diagram"||mode=="levels"||mode=="layoutEdit"||mode=="hierarchy"){
+            if(mode=="diagram"||mode=="levels"||mode=="layoutEdit"||mode=="hierarchy"||mode=="switches"){
                 auto& d=*w.diagram;
                 auto& canvas=*d.canvas;
                 auto show=[&](QString key){
                     pick(key);w.view->setCurrentIndex(5);QTest::qWait(65);
                     ensure(canvas.isVisible() && !canvas.nodes.isEmpty() && canvas.height()>95,"canvas "+key);
                 };
+                if(mode=="switches"){
+                    int failures=0;
+                    auto check=[&](bool ok,QString info){
+                        log((ok?"OK ":"FAIL ")+info);
+                        if(!ok)++failures;
+                    };
+                    auto rect=[](QWidget* a){return QRect(a->mapToGlobal(QPoint()),a->size());};
+                    auto click=[&](QAbstractButton* a,QString what){
+                        auto start=rect(a);
+                        auto wasChecked=a->isChecked();
+                        auto p=a->rect().center();
+                        if(qobject_cast<QCheckBox*>(a))p.setX(7);
+                        QTest::mouseClick(a,Qt::LeftButton,Qt::NoModifier,p);
+                        QTest::qWait(35);
+                        auto end=rect(a);
+                        if(a->isCheckable())check(a->isChecked()!=wasChecked,what+" changed state");
+                        check(a->isVisible() && start==end,what+QString(" %1,%2 -> %3,%4")
+                            .arg(start.x()).arg(start.y()).arg(end.x()).arg(end.y()));
+                    };
+                    auto bar=[&]{
+                        QVector<QRect> row{rect(w.diagramButton),rect(w.view),rect(d.path),rect(d.canvas)};
+                        row.last().setHeight(0);
+                        for(auto a:d.findChildren<QToolButton*>(QString(),Qt::FindDirectChildrenOnly))
+                            if(a->isVisible())row<<rect(a);
+                        return row;
+                    };
+                    pick("Fig5");
+                    w.view->setCurrentIndex(4);
+                    w.showPanel(true);w.tabs->setCurrentIndex(2);
+                    if(d.withPlot->isChecked())d.withPlot->setChecked(false);
+                    QTest::qWait(60);
+                    auto panel=w.findChild<QPushButton*>("togglePanel");
+                    bool wide=w.width()>=850;
+                    if(!wide)w.showPanel(false);
+                    QTest::qWait(40);
+                    w.cmp.left->setValue(17.5);w.cmp.right->setValue(211);
+                    shot("article");
+                    if(wide&&w.tabs->width()>=390){
+                        auto tabs=w.tabs->tabBar();
+                        check(tabs->tabRect(0).left()>=0&&tabs->tabRect(tabs->count()-1).right()<w.tabs->width(),"five tabs fit");
+                    }
+                    click(w.diagramButton,"diagram on");
+                    check(w.tabs->currentIndex()==2 && w.tabs->isVisible()==wide,"article retained on entry");
+                    if(wide)w.showPanel(true);
+                    w.tabs->setCurrentIndex(2);
+                    QTest::qWait(40);
+                    auto before=bar();
+                    shot("plain");
+                    check(d.layout->width()>=d.layout->fontMetrics().horizontalAdvance(d.layout->text())+22,"diagram menu spacing");
+                    click(d.withPlot,"plot on");
+                    check(bar()==before,"same diagram toolbar and canvas origin");
+                    check(w.tabs->currentIndex()==2&&w.tabs->isVisible()==wide,"article retained with plot");
+                    check(w.plot->isVisible()&&w.signalsBar->isVisible()&&
+                        rect(w.signalsBar).top()>rect(w.plot).bottom(),"controls below plot");
+                    check(w.plot->height()>=95 && d.canvas->height()>=65,"usable split");
+                    shot("graph");
+                    click(w.cmp.overlay,"reference");click(w.cmp.difference,"delta");
+                    click(d.withPlot,"plot off");
+                    check(!w.plot->isVisible()&&!w.signalsBar->isVisible()&&bar()==before,"return to diagram");
+                    click(d.withPlot,"plot again");click(d.withPlot,"hide again");
+                    w.tabs->setCurrentIndex(1);
+                    click(w.diagramButton,"diagram off");
+                    check(w.tabs->currentIndex()==1 && w.tabs->isVisible()==wide,"manual tab retained on return");
+                    check(w.cmp.left->value()==17.5&&w.cmp.right->value()==211,"measurement interval retained");
+                    check(panel!=nullptr,"panel accessible");
+                    if(panel){
+                        bool shown=w.tabs->isVisible();
+                        click(panel,"panel switch");
+                        check(w.tabs->isVisible()!=shown && panel->isChecked()!=shown,"panel state");
+                        click(panel,"panel restore");
+                        check(w.tabs->isVisible()==shown && panel->isChecked()==shown,"panel restored");
+                    }
+                    w.view->setCurrentIndex(2);w.cmp.overlay->setChecked(false);
+                    QTest::qWait(40);
+                    click(w.cmp.zoom,"zoom");
+                    click(w.diagramButton,"from comparison");
+                    click(w.diagramButton,"back to comparison");
+                    check(!w.cmp.overlay->isChecked(),"comparison overlay retained");
+                    for(auto a:w.work->findChildren<QToolButton*>())if(a->menu()&&a->isVisible()&&!a->text().isEmpty())
+                        check(a->width()>=a->fontMetrics().horizontalAdvance(a->text())+22,"menu spacing "+a->text());
+                    stable();
+                    w.view->setCurrentIndex(0);
+                    w.showPanel(true);w.tabs->setCurrentIndex(0);QTest::qWait(50);
+                    click(w.editor.more,"all parameters");click(w.editor.more,"main parameters");
+                    if(w.editor.pair->isEnabled()){
+                        click(w.editor.pair,"pair");click(w.editor.pair,"unpair");
+                    }
+                    w.tabs->setCurrentIndex(3);QTest::qWait(40);
+                    click(w.series.family,"series family");click(w.series.family,"single response");
+                    w.tabs->setCurrentIndex(0);
+                    click(w.diagramButton,"diagram with manual panel");
+                    auto tab=w.tabs->currentIndex();
+                    click(d.withPlot,"split with manual panel");
+                    check(w.tabs->currentIndex()==tab&&w.tabs->isVisible(),"manual panel held");
+                    click(d.withPlot,"split off with manual panel");
+                    click(w.diagramButton,"leave manual diagram");
+                    stable();
+                    w.archive(home()+"/test-controls");w.showHome();QTest::qWait(55);
+                    ensure(w.catalog.history->count()>0,"test archive");
+                    click(w.catalog.recentButton,"history");click(w.catalog.recentButton,"hide history");
+                    click(w.catalog.favourite,"add favourite");click(w.catalog.favourite,"remove favourite");
+                    ensure(!failures,"all switches stable");
+                    log("DONE");std::_Exit(0);
+                }
                 if(mode=="levels"){
                     int count=0,overlaps=0;
                     for(auto v:w.catalog.data["projects"].toArray()){

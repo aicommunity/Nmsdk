@@ -1,5 +1,6 @@
 """Collect isolated Qt diagram checks and compare complete recordings with the baseline."""
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -42,6 +43,24 @@ for name in ['layoutEdit','handoff']:
     checks[name]=[l[3:] for l in lines if l.startswith("OK ") and not l.startswith("OK wait ")]
 shots={}
 for i in range(8):
+    controls=log('switches',i)
+    assert controls[-1]=='DONE' and 'OK all switches stable' in controls
+    assert 'OK same diagram toolbar and canvas origin' in controls
+    assert 'OK measurement interval retained' in controls
+    positions={}
+    for line in controls:
+        m=re.fullmatch(r'OK (.+) (-?\d+),(-?\d+) -> (-?\d+),(-?\d+)',line)
+        if m:
+            x,y,x2,y2=map(int,m.groups()[1:])
+            assert (x,y)==(x2,y2),(i,line)
+            positions[m[1]]=[x,y]
+    assert {'diagram on','diagram off','plot on','plot off','panel switch','panel restore',
+            'reference','delta','zoom','history','add favourite','single response'}<=positions.keys()
+    assert len(positions)==27,(i,positions)
+    checks.setdefault('switches',{})[i]=positions
+    for name in ['article','plain','graph']:
+        with Image.open(build/('switches'+label)/str(i)/(name+'.png')) as image:
+            image.verify()
     nav=log('hierarchy',i)
     assert nav[-1]=='DONE' and 'OK navigation leaves experiment intact' in nav
     steps=[line[3:].rstrip(' ·') for line in nav
@@ -65,6 +84,8 @@ for i,name in [(0,'tree'),(0,'synapses'),(1,'six'),(2,'loop'),(5,'split'),(6,'tr
     image=name+'.png'
     shutil.copyfile(build/('diagram'+label)/str(i)/image,docs/'Screenshots'/('scheme-'+str(i)+'-'+image))
 shutil.copyfile(build/('layoutEdit'+label)/'0/recorded-sections.png',docs/'Screenshots/scheme-sections.png')
+for name in ['plain','graph']:
+    shutil.copyfile(build/('switches'+label)/'0'/(name+'.png'),docs/'Screenshots'/('controls-'+name+'.png'))
 report=dict(qt='Windows, Qt 5.15.2, Release, offscreen',levels=scope_count,overlaps=0,
             recordings=len(records),signals=signals,windows=shots,checks=checks,
             traces={r['id']:r['sha'] for r in sorted(records,key=lambda r:r['id'])})
