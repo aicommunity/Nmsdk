@@ -2,7 +2,7 @@ from dataclasses import replace
 import unittest
 
 from ..common_shift_margin import (DevelopmentPanel, DevelopmentResponse,
-                                   assess, assess_pair, recorded_interval)
+                                   assess, assess_pair, recorded_crossing, recorded_interval)
 from ..common_temporal_comparison import END, HZ, WIDTH, Trace, digest, packet
 
 
@@ -252,3 +252,50 @@ class RecordedPanelTest(unittest.TestCase):
             y[520:522] = [upper, upper]
             with self.assertRaises(ValueError):
                 self.measure([replace(self.rows[0], potential=tuple(y))]+self.rows[1:])
+
+    def crossing(self, rows, roster=None, **changes):
+        roster = roster or (self.plan.center,) + self.plan.modified
+        fingerprint = digest([packet(t).identities()[0] for t in roster])
+        args = dict(fingerprint=fingerprint, graph=self.graph)
+        return recorded_crossing(roster, traces=rows, **dict(args, **changes))
+
+    def test_equal_at_crossing_allows_no_upward_error(self):
+        band = self.crossing(reversed(self.rows))
+        self.assertEqual((band.lower, band.upper), (.25, .5))
+        self.assertEqual(band.preceding_peak_tick, 519)
+        self.assertEqual(band.relative_separation, .5)
+        self.assertEqual(band.relative_timing, 0.)
+        self.assertEqual(band.separation.crossing, 520)
+
+    def test_timing_tightened_by_a_late_preceding_sample(self):
+        potential = list(self.rows[0].potential)
+        potential[520:523] = [.49, .6, .75]
+        rows = [replace(self.rows[0], potential=tuple(potential))] + self.rows[1:]
+        band = self.crossing(rows)
+        self.assertEqual((band.separation.crossing, band.preceding_peak_tick), (521, 520))
+        self.assertEqual((band.lower, band.upper), (.49, .6))
+        self.assertAlmostEqual(band.relative_timing, .02)
+        self.assertEqual(band.relative_separation, .5)
+
+    def test_early_target_can_bind_both_ranges(self):
+        potential = list(self.rows[0].potential)
+        potential[519:522] = [.4, .75, .1]
+        rows = [replace(self.rows[0], potential=tuple(potential))] + self.rows[1:]
+        band = self.crossing(rows)
+        self.assertEqual((band.lower, band.upper), (.4, .75))
+        self.assertEqual(band.relative_separation, band.relative_timing)
+        self.assertEqual(band.separation.limiting_slots, (0,))
+
+    def test_only_the_ordered_released_roster_is_accepted(self):
+        t = (self.plan.center,) + self.plan.modified
+        for seq in (t[:-1], t[:6] + (t[5],) + t[7:],
+                    t[:5] + tuple(reversed(t[5:9])) + t[9:],
+                    t[:2] + t[1:2] + t[3:],
+                    t[:1] + t[9:10] + t[2:9] + t[1:2] + t[10:]):
+            with self.assertRaises(ValueError):
+                self.crossing(self.rows, seq)
+        with self.assertRaisesRegex(ValueError, "crossing fingerprint"):
+            self.crossing(self.rows, fingerprint=self.plan.fingerprint)
+        with self.assertRaisesRegex(ValueError, "reused development"):
+            first = replace(self.rows[0], run=self.rows[1].run)
+            self.crossing([first] + self.rows[1:])
