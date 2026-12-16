@@ -226,7 +226,8 @@ def _automatic_region(initial, ticks, map_tasks):
     if type(count) is not int or count not in (1, 2):
         raise ValueError("unsupported middle contact count")
     if count == 1:
-        return single_contact._fit_single(initial, ticks, prepared, map_tasks=map_tasks)
+        return single_contact._fit_single(initial, ticks, prepared, map_tasks=map_tasks,
+                                          automatic=True)
     probe = region._prefix_probe(ticks)
     base = region._fit_pair(initial, ticks, prepared, map_tasks=map_tasks,
                             refine=True, resolve_conflict=True)
@@ -238,7 +239,8 @@ def fit_region(spec, target, run, preflight, *, map_tasks=map, extended=False, g
     """Use only the released target and the audited, untrained one-section model.
 
     With automatic=True the initial calculation selects one middle contact or
-    a pair with a shared distal contact. Other modes remain explicit.
+    a pair with a shared distal contact. An insufficient delay range may
+    move a single contact one section outwards. Other modes remain explicit.
     """
     job = initial_job(spec, target, run)
     audit_execution('preflight', Path(preflight), job)
