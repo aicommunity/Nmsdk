@@ -41,7 +41,8 @@ for name in args.cases or cases:
              QT_SCALE_FACTOR=str(dpi),QT_QPA_PLATFORM="windows" if args.windows or name=="menu" else "offscreen",
              NMSDK_GUI_OUT=str(case),NMSDK_TYPE=model,NMSDK_SCENARIO=scenario,NMSDK_TRAINING_LANGUAGE=lang,
              NMSDK_WIDTH=str(round(w/dpi)),NMSDK_HEIGHT=str(round(h/dpi)))
-    config=demo/folder/"project.ini"
+    config=case/"StructuralTraining"/folder/"project.ini"
+    shutil.copytree(demo/folder,config.parent)
     if scenario=="menu":
         shutil.copytree(demo/"MC03Learner",case/"StructuralTraining/MC03Learner")
     if folder=="PCAReplay":

@@ -1,4 +1,5 @@
 #include <QApplication>
+#include "UiDensity.h"
 #include <QCoreApplication>
 #include <QCommandLineParser>
 #include <QMessageBox>
@@ -183,6 +184,10 @@ int main(int argc, char *argv[])
     // GNOME "Large Text" / fractional scaling: let Qt follow desktop DPI before QApplication.
     QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
     QCoreApplication::setAttribute(Qt::AA_UseHighDpiPixmaps);
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+    if(!qEnvironmentVariableIsSet("QT_SCALE_FACTOR_ROUNDING_POLICY"))
+        QGuiApplication::setHighDpiScaleFactorRoundingPolicy(Qt::HighDpiScaleFactorRoundingPolicy::PassThrough);
+#endif
 #endif
 
     // Создаем QApplication
@@ -200,7 +205,8 @@ int main(int argc, char *argv[])
     diagnoseQtPlugins();
 
     UStyleManager* styleManager = UStyleManager::instance();
-    const auto defaultTheme=QSettings("NeuroModeler","NeuroModeler").value("Startup/Theme","Modern Light").toString();
+    NMSDK::Gui::UiDensityController::instance();
+    const auto defaultTheme=NMSDK::Gui::preferences().value("Startup/Theme","Modern Light").toString();
     if (!styleManager->switchTheme(defaultTheme, &a))
         styleManager->applySystemUiFonts(&a);
 
