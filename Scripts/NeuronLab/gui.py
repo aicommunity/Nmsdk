@@ -10,6 +10,7 @@ def test(job,scale=1,width=1366,height=725,lang='ru',dark=False,font=False):
         QT_PLUGIN_PATH=str(qt/'plugins'),QT_QPA_FONTDIR='C:/Windows/Fonts',QT_SCALE_FACTOR=str(scale),LAYOUT_FIXED_SCALE='1',
         LAB_MODE=mode,LAB_WIDTH=str(round(width/scale)),LAB_HEIGHT=str(round(height/scale)),LAB_JOB=str(job),LAB_JOBS='3',
         NMSDK_TRAINING_LANGUAGE=lang,NMSDK_LAB_HOME=str(path),NMSDK_LAB_TEST='1',NMSDK_LAB_ASSETS=str(lab))
+    if job in (0,3,4,7):env.update(LAB_COMPACT="1")
     if dark:env.update(LAB_DARK='1')
     if font:env.update(LAB_FONT='1')
     log=path/'tests.log';log.write_text('')
@@ -17,9 +18,9 @@ def test(job,scale=1,width=1366,height=725,lang='ru',dark=False,font=False):
         r=subprocess.run([str(build/'runtime/Release/NeuronLabProbe.exe'),'--scenario','neuron-lab'],env=env,cwd=build/'runtime/Release',stdout=out,stderr=out,timeout=1400 if mode=='matrix' else 170)
     text=log.read_text(encoding='utf8')
     print(job,r.returncode,text[-180:],flush=True)
-    return r.returncode or 'FAIL ' in text or 'ERROR ' in text
+    return r.returncode or any(line.startswith(('FAIL ','ERROR ','CLIP ')) for line in text.splitlines())
 if mode=='visual':
-    cases=[(0,1),(1,1.5,1920,1016),(2,1.25,1540,900,'en',True),(3,1.75,1920,1000,'ru',True),(4,2,1920,1080,'en'),(5,1,820,610,'ru',False,True)]
+    cases=[(0,1),(1,1.5,1920,1016),(2,1.25,1540,900,'en',True),(3,1.75,1920,1000,'ru',True),(4,2,1920,1080,'en'),(5,1,820,610,'ru',False,True),(6,1,1366,768,'ru',True),(7,1.5,1920,1080,'en',False)]
     with ThreadPoolExecutor(2) as pool:codes=list(pool.map(lambda a:test(*a),cases))
 elif mode=='matrix':
     with ThreadPoolExecutor(3) as pool:codes=list(pool.map(test,range(3)))

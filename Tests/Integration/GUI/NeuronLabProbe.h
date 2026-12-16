@@ -1,5 +1,7 @@
 #pragma once
 #include <QTest>
+#include "../../../Rdk/Deploy/Include/rdk_cpp_init.h"
+#include "UiDensity.h"
 #include "GUI/Qt/NeuronLab/NeuronLabWorkspace.h"
 namespace lab_test {
 using namespace NMSDK::lab;
@@ -15,13 +17,48 @@ inline void after(scenarios::ScenarioController& controller){
             ensure(main&&controller.registry.factories.count("neuron-lab"),"scenario");
             auto& w=*static_cast<NeuronLabWorkspace*>(main->centralWidget());
             auto mode=qEnvironmentVariable("LAB_MODE","smoke");
+            if(mode=="handoff"){
+                using namespace RDK;
+                auto card=w.findCard("Fig5");Project original;
+                original.open(assets()+"/../SpikeSamples/NM-Neurons/"+card["path"].toString());
+                auto source=original.publish(home()+"/original");
+                auto path=home()+"/original/Model_00.xml";
+                auto raw=load(path);
+                ensure(controller.start("designer",source,false,false),"designer");
+                auto menu=controller.activeWindow()->findChild<QAction*>("neuronLabCopy");
+                ensure(menu,"handoff action");
+                auto buffer=[](){return QByteArray(MModel_SaveComponent(0,"",ptPubParameter|ptPubSysParameter));};
+                auto before=buffer();ensure(!before.isEmpty(),"loaded");
+                {auto model=RDK::GetModelLock<RDK::UNet>(0);
+                if(model){
+                    auto generator=model->GetComponent("PGenerator");
+                    if(generator){auto v=generator->AccessPropertyData<double>("Delay");if(v)*v=.123;}
+                }
+                }
+                before=buffer();ensure(before.contains("0.123"),"dirty generator");
+                menu->trigger();
+                ensure(controller.activeWindow()==main&&w.model.get("PGenerator.Delay").toDouble()==.123,"copied unsaved parameters");
+                w.change([](Project& p){p.set("PGenerator.Delay","0.03");});
+                ensure(controller.start("designer",{},false,false),"return");
+                ensure(buffer()==before && load(path)==raw,"designer unchanged");
+                log("DONE");std::_Exit(0);
+            }
             auto pick=[&](QString key){
                 auto obj=w.findCard(key);Project p;p.open(assets()+"/../SpikeSamples/NM-Neurons/"+obj["path"].toString());w.attach(p,obj);
                 w.view->setCurrentIndex(0);w.layoutView();
             };
+            QVector<QRect> initialButtons;
+            auto stable=[&]{
+                QApplication::processEvents();QVector<QRect> boxes;
+                for(auto b:{w.play,w.pause,w.step,w.stop,w.back,w.reset,w.saveButton}){
+                    ensure(b->isVisible(),"visible "+b->text());boxes<<b->geometry();
+                }
+                if(initialButtons.isEmpty())initialButtons=boxes;
+                else ensure(initialButtons==boxes,"stable toolbar");
+            };
             auto shot=[&](QString id){
                 QTest::qWait(70);
-                for(auto b:w.findChildren<QPushButton*>())if(b->isVisible() && b->width()<b->sizeHint().width()-2)
+                for(auto b:w.findChildren<QPushButton*>())if(b->isVisible() && b->width()<b->fontMetrics().horizontalAdvance(b->text())+12)
                     log("CLIP "+id+" "+b->text());
                 ensure(main->grab().save(home()+"/"+id+".png"),id);
             };
@@ -32,10 +69,13 @@ inline void after(scenarios::ScenarioController& controller){
             };
             auto run=[&]{w.launch();wait([&]{return !w.process;});ensure(w.record.count()>0,"ticks "+QString::number(w.record.count())+" "+w.status->text().right(220));};
             if(qEnvironmentVariableIsSet("LAB_DARK")){
+                UStyleManager::instance()->switchTheme("Modern Dark",qApp);
                 QPalette pal;pal.setColor(QPalette::Base,QColor("#1c2936"));pal.setColor(QPalette::Window,QColor("#253240"));
                 pal.setColor(QPalette::Button,QColor("#364352"));pal.setColor(QPalette::AlternateBase,QColor("#2e3948"));
                 for(auto role:{QPalette::Text,QPalette::ButtonText,QPalette::WindowText})pal.setColor(role,QColor("#f5f7f9"));qApp->setPalette(pal);
             }
+            if(qEnvironmentVariableIsSet("LAB_COMPACT"))NMSDK::Gui::UiDensityController::instance()->setMode(NMSDK::Gui::UiDensity::Compact);
+            else NMSDK::Gui::UiDensityController::instance()->setMode(NMSDK::Gui::UiDensity::Normal);
             if(qEnvironmentVariableIsSet("LAB_FONT")){auto f=qApp->font();f.setPointSize(13);qApp->setFont(f);}
             main->showNormal();main->resize(qEnvironmentVariableIntValue("LAB_WIDTH"),qEnvironmentVariableIntValue("LAB_HEIGHT"));
             ensure(w.catalog.list->count()==18,"18 articles");
@@ -56,19 +96,55 @@ inline void after(scenarios::ScenarioController& controller){
                 }
                 std::_Exit(0);
             }
-            shot("home");w.catalog.kind->setCurrentIndex(1);ensure(w.catalog.list->count()==68,"68 projects");
+            if(mode=="presets"){
+                QStringList names={"Fig5","Fig5","Fig5","Fig5","N02Rate","N05Return","N02Pace","CableNeuronMulti","Fig5","N02Six"};
+                for(int i=1;i<=names.size();++i){
+                    pick(names[i-1]);w.view->setCurrentIndex(3);w.series.preset->setCurrentIndex(i);
+                    w.seriesPreset();
+                    w.series.xs->setText(w.series.xs->text().section(' ',0,0));
+                    w.series.ys->setText(w.series.ys->text().section(' ',0,0));
+                    w.duration->setValue(5);
+                    log("PRESET "+QString::number(i)+" "+w.series.x->currentText()+" "+w.series.y->currentText()+" "+(w.series.response->currentText().isEmpty()?w.cmp.signal->currentText():w.series.response->currentText()));
+                    w.startSeries();
+                    wait([&]{return !w.process;});
+                    ensure(w.series.plan["points"].toArray().first().toObject()["done"].toBool(),"preset "+QString::number(i));
+                }
+                log("DONE");std::_Exit(0);
+            }
+            shot("home");
+            for(int i=0;i<18;++i){
+                w.catalog.list->setCurrentRow(i);w.openEntry();
+                ensure(w.article.lesson->currentIndex()>=0&&w.reference.count()&&w.article.text->toPlainText().size()>100,"lesson "+QString::number(i));
+                w.showHome();
+            }
+            w.catalog.kind->setCurrentIndex(1);ensure(w.catalog.list->count()==68,"68 projects");
             for(auto key:{"Fig5","N02Tree","N02Six","N05Edges","CableNeuronMulti"}){
                 pick(key);shot(key);
             }
             pick("Fig5");w.view->setCurrentIndex(4);w.explain();shot("article");
-            if(mode=="visual"){w.view->setCurrentIndex(3);shot("series");std::_Exit(0);}
+            QTest::mouseClick(w.findChild<QPushButton*>("matlab"),Qt::LeftButton);
+            ensure(w.reference.origin.contains("Simulink")&&w.reference.count()==2402,"Simulink irregular");
+            pick("Fig5");
+            if(mode=="visual"){
+                w.view->setCurrentIndex(3);shot("series");
+                log("SIZE "+QString::number(main->width())+" "+QString::number(main->height())+" "+num(main->devicePixelRatioF()));
+                std::_Exit(0);
+            }
             w.view->setCurrentIndex(0);w.duration->setValue(120);
+            QTest::qWait(50);stable();
             QTest::mouseClick(w.step,Qt::LeftButton);
             wait([&]{return w.paused||!w.process;});ensure(w.record.count()==1,"step "+w.status->text().right(300));
-            QTest::mouseClick(w.play,Qt::LeftButton);wait([&]{return !w.process;});
-            ensure(w.record.count()==960,"960 ticks "+w.status->text());w.view->setCurrentIndex(2);shot("compare");
+            stable();QTest::mouseClick(w.play,Qt::LeftButton);wait([&]{return !w.process;});
+            stable();ensure(w.record.count()==960,"960 ticks "+w.status->text());w.view->setCurrentIndex(2);shot("compare");
+            auto id=w.record.col("CSNM.Output[0]");
+            auto matched=measure(w.record,id,0,.12,&w.reference,w.reference.col("CSNM.Output[0]"));
+            ensure(matched.rms==0 && matched.maxError==0,"identity signal error");
+            w.seek(.102);ensure(std::abs(w.timeAt()-.102)<.000126,"synchronized cursor");
             auto path=w.directory;w.openFile(path+"/experiment.json");ensure(w.record.count()==960,"reopened");
             w.exportData("HTML");w.exportData("CSV");w.exportData("SVG");w.exportData("PNG");w.exportData("Excel XML");w.exportData("PDF");
+            auto csv=QDir(home()).entryList({"Report-*.csv"},QDir::Files);
+            ensure(!csv.empty(),"CSV export");w.importData(home()+"/"+csv.last(),false);
+            ensure(w.record.count()==960&&w.record.col("CSNM.Output[0]")>=2,"CSV import");
             pick("SingleComparison");auto& e=w.editor;e.nodes->setCurrentText("NSingle.Soma1");e.action->setCurrentIndex(1);w.transform();
             ensure(paths(w.model.model).contains("NSingle.Dendrite1_1"),"elongate");w.undo(false);w.undo(true);
             e.nodes->setCurrentText("NSingle.Dendrite1_1");e.action->setCurrentIndex(3);w.transform();
@@ -76,13 +152,32 @@ inline void after(scenarios::ScenarioController& controller){
             row(w.stim.pulses,{"1","1","1"});w.applyStimulus();w.duration->setValue(8);run();
             int col=w.record.col("PGenerator.Output");ensure(col>=2 && w.record.events(col,0,.008).size()==1,"one pulse");
             shot("changed");
+            e.nodes->setCurrentText("NSingle.Dendrite1_1");e.action->setCurrentIndex(1);w.transform();
+            auto tip=e.nodes->currentText();ensure(tip=="NSingle.Dendrite1_2","branch");
+            e.action->setCurrentIndex(5);w.transform();ensure(node(w.model.model,tip).isNull(),"remove leaf");
+            w.duration->setValue(3);run();
             pick("SingleComparison");e.nodes->setCurrentText("NSingle");e.action->setCurrentIndex(0);w.transform();
             e.source->setCurrentText("NSingle");e.dest->setCurrentText("Cell1");e.action->setCurrentIndex(7);w.transform();w.duration->setValue(4);run();
             pick("Fig5");w.view->setCurrentIndex(3);w.duration->setValue(10);
             w.series.x->setCurrentText("PGenerator.Delay");w.series.xs->setText("0.001 0.003");
             w.series.y->setCurrentText("PGenerator.Amplitude");w.series.ys->setText("1 0.5");w.startSeries();
+            w.cancel();wait([&]{return !w.process;});w.runPoint();
             wait([&]{return !w.process&&w.series.plan["points"].toArray().last().toObject()["done"].toBool();});
-            shot("matrix");w.openPoint(0);ensure(w.record.count()==80,"point");
+            shot("matrix");w.series.family->setChecked(true);ensure(w.series.curves.size()==4,"family");shot("family");w.openPoint(0);ensure(w.record.count()==80,"point");
+            w.archive(home()+"/portable","portable");w.openFile(home()+"/portable/experiment.json");w.openPoint(1);
+            ensure(w.record.count()==80 && w.model.get("PGenerator.Amplitude").toDouble()==.5,"series reload");
+            pick("Fig5");w.view->setCurrentIndex(0);
+            w.duration->setValue(12);
+            w.change([](Project& p){p.set("PGenerator.Amplitude","2");p.set("PGenerator.Delay","0.001");});
+            w.launch();wait([&]{return !w.process;});
+            ensure(w.record.count()==0&&w.status->text().contains("ConfigurationValid")&&w.model.get("PGenerator.Amplitude").toDouble()==1.,"rejected invalid amplitude and restored copy");
+            w.duration->setValue(150);w.launch("input");wait([&]{return w.paused||!w.process;});
+            ensure(w.paused&&w.record.count()>790&&w.record.count()<825,"pause on edge");
+            w.cancel();wait([&]{return !w.process;});
+            w.view->setCurrentIndex(3);w.series.y->setCurrentIndex(0);w.series.x->setCurrentText("PGenerator.Delay");
+            w.series.xs->setText(".002 .003");w.duration->setValue(6);w.startSeries();
+            wait([&]{return !w.process&&w.series.plan["points"].toArray().last().toObject()["done"].toBool();});
+            ensure(w.series.rows->rowCount()==2,"1D");
             log("DONE");std::_Exit(0);
         }catch(std::exception& e){log("FAIL "+QString::fromUtf8(e.what()));std::_Exit(43);}
     });

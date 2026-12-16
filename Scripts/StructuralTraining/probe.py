@@ -13,6 +13,7 @@ parser.add_argument("--holdout",action="store_true")
 parser.add_argument("--scenarios",action="store_true")
 parser.add_argument("--layout", action="store_true")
 parser.add_argument("--lab",action="store_true")
+parser.add_argument("--labbench",action="store_true")
 args=parser.parse_args()
 if args.lab:args.gui=True
 if args.layout: args.gui=True
@@ -23,6 +24,7 @@ target="StructuralGuiProbe" if args.gui else "StructuralSessionProbe"
 if args.scenarios: target="ScenarioProbe"
 if args.layout: target="GuiLayoutAudit"
 if args.lab:target="NeuronLabProbe"
+if args.labbench:target="NeuronLabBench"
 source=root/"App"/exe/"main.cpp"
 text=source.read_text(encoding="utf-8-sig")
 header=root/"Tests/Integration/GUI"/(target+".h")
@@ -38,6 +40,11 @@ elif args.scenarios:
     text=text.replace("    scenarios::ScenarioController controller;",'    a.setApplicationName("ScenarioProbe"); scenarios::ScenarioController controller;')
     text=text.replace("    if(!controller.start(", "    scenario_test::before(controller,application);\n    if(!controller.start(")
     text=text.replace("    const int result=a.exec();","    scenario_test::after(controller,application);\n    const int result=a.exec();")
+elif args.labbench:
+    key=" if(parser.isSet(\"neuron-lab\"))return labworker::run(AppCore.application);"
+    assert key in text
+    text=text.replace('#include "NeuronLabWorker.h"',f'#include "NeuronLabWorker.h"\n#include "{header.as_posix()}"')
+    text=text.replace(key," return labbench::run();")
 elif args.gui:
     key="    const int result=a.exec();"
     assert text.count(key)==1
