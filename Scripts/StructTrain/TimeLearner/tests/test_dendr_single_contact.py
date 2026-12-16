@@ -58,6 +58,41 @@ class SingleContactTest(TestCase):
                     single._directed_step(other, start, 4, .06)
             fit.assert_called_once()
 
+    @staticmethod
+    def opposed_rows():
+        def row(at, value, distal=0.):
+            y = [0.] * 10
+            y[at] = value
+            return y, [0.] * 10, [distal] * 10, [0.] * 10
+        return [row(4, .3), row(4, .2), row(5, .31, .4),
+                row(4, .32, -.8), row(4, .2), row(5, .06)]
+
+    def test_two_late_inputs_can_exclude_the_original_peak(self):
+        rows = self.opposed_rows()
+        self.assertTrue(single._opposed_late_shifts(rows, 4, 5, 4))
+        for tick, isolated in [(3, 5), (4, 4), (4, 6)]:
+            self.assertFalse(single._opposed_late_shifts(rows, tick, isolated, 4))
+
+    def test_both_peak_locations_and_both_early_controls_are_required(self):
+        for index, tick in [(1, 4), (2, 4), (3, 5), (4, 4)]:
+            rows = self.opposed_rows()
+            rows[index][0][tick] = .4
+            self.assertFalse(single._opposed_late_shifts(rows, 4, 5, 4))
+        for index, tick in [(2, 5), (3, 4)]:
+            rows = self.opposed_rows()
+            rows[index][0][tick] = .29
+            self.assertFalse(single._opposed_late_shifts(rows, 4, 5, 4))
+
+    def test_opposite_slopes_alone_do_not_exclude_a_solution(self):
+        for column in (1, 3):
+            rows = self.opposed_rows()
+            rows[0][column][4] = 1.
+            self.assertFalse(single._opposed_late_shifts(rows, 4, 5, 4))
+        for slope in (0., -.1):
+            rows = self.opposed_rows()
+            rows[2][2][5] = slope
+            self.assertFalse(single._opposed_late_shifts(rows, 4, 5, 4))
+
     def test_only_one_contact(self):
         for status, count in (("check", 2), ("check", 0), ("reject", 1)):
             with patch.object(region.cold, "propose", return_value=(
