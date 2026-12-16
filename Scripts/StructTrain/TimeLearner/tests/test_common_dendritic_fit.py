@@ -1,6 +1,7 @@
 """Direct fitting must be target-only and stop before any native search."""
 from copy import deepcopy
 from dataclasses import replace
+from struct import pack
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -200,3 +201,74 @@ class DirectFit(TestCase):
                 with self.assertRaisesRegex(EvidenceError, 'region_(guard|shared)_mode'):
                     fit.fit_region(self.spec, self.target, 'run', 'initial', **opts)
             propose.assert_not_called()
+
+    def shared_fixture(self):
+        def node(path, field, value):
+            data = dict(type="binary64", value=pack(">d", value).hex())
+            return dict(path=path, frequency_hz="20000",
+                        parameters={field: dict(binding=False, data=data)})
+
+        layout = fit.region.Layout(4, 2, 62000000, -.01, .02)
+        base = fit.region.Decision(layout, layout, 'distal', 544, 544, 0.,
+                                   4.e-6, .129, 4.e-6, None)
+        probe = fit.region._prefix_probe(self.packet_ticks())
+        shared = fit.region.SharedDecision(base, layout, 46000000, probe,
+                                           .151, 4.8e-6, 4.7e-6, .152)
+        job = fit.initial_job(self.spec, self.target, 'fresh')
+        plan = fit.RegionPlan(job['sha256'], self.packet_ticks(), shared)
+        branches = ['$.Dendrite1_' + str(j) for j in range(1, 5)]
+        nodes = [node('$.LTZone', 'Threshold', 1.)]
+        for branch in branches + ['$.Soma1']:
+            for side in ['Exc', 'Inh']:
+                nodes.append(node(branch+'.'+side+'Channel', 'Capacity', 25.e-12))
+        nodes.append(node('$.Dendrite1_3.ExcSynapse1', 'Resistance', 86000000))
+        ports = []
+        for i, j, res in [(1, 1, 86000000), (2, 1, 62000000),
+                          (2, 2, 62000000), (4, 1, 46000000)]:
+            path = f'$.Dendrite1_{i}.ExcSynapse{j}'
+            nodes.append(node(path, 'Resistance', res))
+            ports.append(dict(kind='stimulus_port', slot='0', source='burst',
+                              target=path+':Input'))
+        graph = dict(nodes=nodes, bindings=ports,
+                     stimulus_ports=[dict(id='burst', type='matrix_binary64')])
+        identity = dict(model=graph, kind='semantic_model_identity', valid=True,
+                        diagnostics=[], sha256=fit.digest(graph))
+        ready = dict(revision=identity['sha256'], controller_observations=0, limit=.04,
+                     middle=.99, scale=1.02, threshold=.152)
+        return plan, job, plan.request(), identity, ready
+
+    def test_shared_preflight_uses_the_selected_contacts(self):
+        args = self.shared_fixture()
+        self.assertEqual(fit.audit_shared_preflight(*args), args[-1]['revision'])
+        for key in ['threshold', 'scale', 'middle', 'controller_observations', 'limit']:
+            ready = dict(args[-1])
+            ready[key] += 1
+            with self.assertRaisesRegex(EvidenceError, 'shared_preflight_settings'):
+                fit.audit_shared_preflight(*args[:-1], ready)
+
+    def test_shared_preflight_rejects_resigned_edits(self):
+        for kind in ['threshold', 'resistance', 'capacity', 'duplicate', 'moved', 'extra']:
+            with self.subTest(kind=kind):
+                plan, job, req, identity, ready = self.shared_fixture()
+                g = identity['model']
+                if kind in ('threshold', 'capacity', 'resistance'):
+                    pos = dict(threshold=0, capacity=1, resistance=-1)[kind]
+                    param = g['nodes'][pos]['parameters'][kind.title()]
+                    param['data']['value'] = pack('>d', .152).hex()
+                elif kind == 'moved':
+                    g['bindings'][-1]['target'] = '$.Dendrite1_3.ExcSynapse1:Input'
+                elif kind == 'extra':
+                    g['nodes'].append(dict(g['nodes'][-1], path='$.Dendrite1_4.ExcSynapse2'))
+                else:
+                    g['bindings'].append(g['bindings'][-1].copy())
+                ready['revision'] = identity['sha256'] = fit.digest(g)
+                with self.assertRaisesRegex(EvidenceError, 'shared_preflight_'):
+                    fit.audit_shared_preflight(plan, job, req, identity, ready)
+
+    def test_shared_preflight_requires_the_same_job_and_request(self):
+        args = self.shared_fixture()
+        for index, key in [(1, 'sha256'), (2, 'shared_resistance'), (3, 'sha256')]:
+            invalid = list(args)
+            invalid[index] = dict(args[index], **{key: 0})
+            with self.assertRaisesRegex(EvidenceError, 'shared_preflight_'):
+                fit.audit_shared_preflight(*invalid)
