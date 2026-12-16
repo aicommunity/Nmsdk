@@ -71,8 +71,38 @@ def _signal(ticks):
     return y
 
 
+def _inward_delta(last_passive, source, site, resistance):
+    """Exact response increment for removing one distal passive section.
+
+    For the nominal passive recurrence z[k] = .8*z[k-1] + .2*u[k],
+    bypassing it adds u[k]-z[k] = 4*(z[k]-z[k-1]) to the middle input.
+    All remaining conductances depend on the stimulus alone. Propagate
+    only the difference, including the time-dependent loads of the
+    middle and near contacts. This is a finite step, not a derivative
+    of the eventual maximum. Its tick must be selected again.
+    """
+    previous = 0.
+    delta = []
+    for value in last_passive:
+        delta.append(4. * (value - previous))
+        previous = value
+    for j in range(site, -1, -1):
+        x = 0.
+        if j == site or j == 1:
+            gain = 2.e7 / resistance if j == site else 1.e7 / 86.e6
+            for k, upstream in enumerate(delta):
+                h = 1. + gain * source[k]
+                x += .2 * h * (upstream - h * x)
+                delta[k] = x
+        else:
+            for k, upstream in enumerate(delta):
+                x += .2 * (upstream - x)
+                delta[k] = x
+    return delta
+
+
 def _trace(task, *, tip=None, tip_resistance=86000000, tip_derivatives=False,
-           shared=False, middle_contacts=2):
+           shared=False, middle_contacts=2, with_inward=False):
     """Finite projection, optionally with derivatives at the supplied layout.
 
     The gradients are taken with respect to the two fractional capacitance
@@ -80,9 +110,20 @@ def _trace(task, *, tip=None, tip_resistance=86000000, tip_derivatives=False,
     Instead, tip_derivatives returns the first and second derivatives
     with respect to the fractional gain of the last contact. In shared mode
     the two distal input labels refer to a single physical synapse.
+    With with_inward=True, return (original, inward_increment) for the
+    unmodified two-contact initial layout. No alternate layout is built.
     """
     model, ticks, isolated, gradients = task
     m, length = model.site, model.length
+    if type(with_inward) is not bool:
+        raise ValueError("with_inward must be boolean")
+    if with_inward:
+        if (isolated or gradients or shared or tip is not None or middle_contacts != 2
+                or model.middle != 0. or model.distal != 0.):
+            raise ValueError("nominal unextended middle pair required")
+        _validate_layout(model, model)
+        if length - m < 2:
+            raise ValueError("no removable passive section")
     if type(middle_contacts) is not int or middle_contacts not in (1, 2):
         raise ValueError("one or two middle contacts required")
     if type(shared) is not bool or (shared and (tip is not None or isolated)):
@@ -102,6 +143,8 @@ def _trace(task, *, tip=None, tip_resistance=86000000, tip_derivatives=False,
     count = 3 if gradients else 2 if tip_derivatives else 0
     slopes = [[0.] * len(source) for _ in range(count)]
     for j in range(m if isolated else end, -1, -1):
+        if with_inward and j == m:
+            increment = _inward_delta(y, source, m, model.resistance)
         scale = 1. + (model.distal if m < j <= length else model.middle if 2 <= j <= m else 0.)
         alpha = .2 / scale
         multiplier = (middle_contacts * 1.e7 / model.resistance if j == m else
@@ -136,6 +179,10 @@ def _trace(task, *, tip=None, tip_resistance=86000000, tip_derivatives=False,
             y[k] = x
     if not all(0. <= v < 1. for v in y) or any(not isfinite(v) for col in slopes for v in col):
         raise ValueError("invalid branch trajectory")
+    if with_inward:
+        if not all(isfinite(x) for x in increment):
+            raise ValueError("invalid inward increment")
+        return y, increment
     return (y, *slopes)
 
 
