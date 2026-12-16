@@ -1081,7 +1081,8 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     const bool guarded=selection=="guarded-reference";
     const bool extended=selection=="extended-reference" || guarded;
     const bool shared=selection=="shared-reference";
-    const bool reference=selection=="reference" || extended || shared;
+    const bool single=selection=="single-reference";
+    const bool reference=selection=="reference" || extended || shared || single;
     const bool development=selection=="development" || reference;
     ASSERT_TRUE(selection.isEmpty() || selection=="D43" || selection=="D50" || distalOnly || development);
     const auto bytes=input.readAll();
@@ -1141,7 +1142,10 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
         ASSERT_EQ(QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex(),
                   qgetenv("NMSDK_BRANCH_REGION_SHA256"));
         const auto proposal=ParseStrictNativeJsonBytes(bytes,4096);
-        ASSERT_EQ(proposal.size(),guarded ? 9 : ((extended || shared) ? 8 : 7));
+        ASSERT_EQ(proposal.size(),guarded ? 9 : ((extended || shared || single) ? 8 : 7));
+        if(single) {
+            ASSERT_EQ(proposal["middle_contacts"],QJsonValue(1));
+        }
         const auto ticks=proposal["ticks"].toArray();
         ASSERT_EQ(ticks.size(),4);
         ASSERT_EQ(ticks[0].toInt(),20);
@@ -1222,7 +1226,7 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
         if(reference) {
             ASSERT_EQ(bounds.minimumResistance,86e6);
             ASSERT_EQ(config.model.inputs[2].synapses,1);
-            config.model.inputs[2].synapses=2;
+            if(!single)config.model.inputs[2].synapses=2;
         } else {
             ASSERT_EQ(bounds.minimumResistance,development ? 59404377. : 62068322.);
         }
@@ -1230,7 +1234,7 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
         config.model.inputs[2].resistance=resistance;
         bounds.minimumResistance=bounds.maximumResistance=resistance;
     }
-    const std::vector<InputParameters> expected={{firstSite,1,tipResistance},{distal,1,shared ? tipResistance : 86e6},{middleSite,2,resistance},{1,1,86e6}};
+    const std::vector<InputParameters> expected={{firstSite,1,tipResistance},{distal,1,shared ? tipResistance : 86e6},{middleSite,single ? 1 : 2,resistance},{1,1,86e6}};
     ASSERT_LE(std::abs(middle-1.),.02);
     // D43 and D50 are bounded relative to D32.
     if(distalOnly || development) { ASSERT_LE(std::abs(scale-1.),limit); }
@@ -1360,6 +1364,18 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
         ASSERT_EQ(metadata["calibration"].toObject()["threshold"],QJsonValue(1.));
         ASSERT_FALSE(frozen->calibrationConfirmed);
         ASSERT_EQ(f.CurrentIdentity(),after);
+        if(single) {
+            ASSERT_EQ(samples.size(),2001);
+            ASSERT_TRUE(controller.ObservedPackets().empty());
+            const auto candidate=save("candidate.json",CreateNativePhysicalThresholdCandidate(
+                recognition,threshold,f.storage,f.environment,implementation));
+            const auto checked=PrepareNativeFrozenPhysicalModelData(candidate,f.storage,f.environment,implementation);
+            ASSERT_EQ(checked->parameters,expected);
+            ASSERT_EQ(checked->modelRevision,candidate["model_revision"].toString().toStdString());
+            ASSERT_EQ(candidate["threshold"].toDouble(),threshold);
+            ASSERT_FALSE(checked->calibrationConfirmed);
+            ASSERT_EQ(f.CurrentIdentity(),after);
+        }
         save("complete.json",{{"samples",samples.size()},{"presentations_before_edit",1},
             {"presentations_after_edit",0},{"threshold",1.},{"certificate",false},
             {"calibration_confirmed",false},{"solo_revision",solo["model_revision"]},
