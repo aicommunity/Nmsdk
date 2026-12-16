@@ -31,10 +31,33 @@ try {
         if (-not $app.CloseMainWindow() -or -not $app.WaitForExit(20000) -or $app.ExitCode -ne 0) { throw "Failed to close $scenario" }
         $result[$scenario] = [ordered]@{title=$title; exitCode=$app.ExitCode}
     }
-    $config = Join-Path $dir 'input/project.ini'
-    $check = Start-Process -FilePath $console -ArgumentList @('--check-config',('"' + $config + '"')) -WorkingDirectory $dir -PassThru -WindowStyle Hidden -RedirectStandardOutput (Join-Path $dir 'check.log') -RedirectStandardError (Join-Path $dir 'check.err')
-    if (-not $check.WaitForExit(60000) -or $check.ExitCode -ne 0) { throw 'Console validation failed' }
-    $result['check-config'] = $check.ExitCode
+    Copy-Item -LiteralPath (Join-Path $dir 'input') -Destination (Join-Path $dir 'empty') -Recurse
+    foreach ($name in @('Model_00.xml','Parameters_00.xml')) {
+        $path = Join-Path $dir ('empty/' + $name)
+        $xml = New-Object System.Xml.XmlDocument
+        $xml.Load($path)
+        $xml.SelectSingleNode('/*/Model/Components').RemoveAll()
+        $links = $xml.SelectSingleNode('/*/Model/Links')
+        if ($links) {
+            $links.RemoveAll()
+            $links.SetAttribute('Type','ULinksList')
+            $links.SetAttribute('Size','0')
+        }
+        [System.IO.File]::WriteAllText($path, $xml.OuterXml, [System.Text.UTF8Encoding]::new($false))
+    }
+    foreach ($variant in @('input','empty')) {
+        $config = Join-Path $dir ($variant + '/project.ini')
+        $log = Join-Path $dir ($variant + '.log')
+        $check = Start-Process -FilePath $console -ArgumentList @('--check-config',('"' + $config + '"')) -WorkingDirectory $dir -PassThru -WindowStyle Hidden -RedirectStandardOutput $log -RedirectStandardError (Join-Path $dir ($variant + '.err'))
+        if (-not $check.WaitForExit(60000)) { throw "Timeout for $variant" }
+        $expectedCode = if ($variant -eq 'empty') { 1 } else { 0 }
+        $flag = if ($variant -eq 'empty') { 'Yes' } else { 'No' }
+        $text = Get-Content -Raw -LiteralPath $log
+        if ($check.ExitCode -ne $expectedCode -or $text -notmatch "Model empty: $flag" -or $text -notmatch 'Errors: 0') {
+            throw "Unexpected console result for $variant. See $log"
+        }
+        $result[$variant] = [ordered]@{exitCode=$check.ExitCode; empty=$flag}
+    }
     $result | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $dir 'release.json') -Encoding utf8
     $result
 } finally {
