@@ -1079,9 +1079,12 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     const auto selection=qEnvironmentVariable("NMSDK_BRANCH_REGION_PAIR");
     const bool distalOnly=selection=="D59";
     const bool guarded=selection=="guarded-reference";
-    const bool extended=selection=="extended-reference" || guarded;
+    // A distinct distal site and a single middle synapse are independent
+    // choices. Only the explicit combined request may use both at once.
+    const bool fourSites=selection=="single-extended-reference";
+    const bool extended=selection=="extended-reference" || guarded || fourSites;
     const bool shared=selection=="shared-reference";
-    const bool single=selection=="single-reference";
+    const bool single=selection=="single-reference" || fourSites;
     const bool reference=selection=="reference" || extended || shared || single;
     const bool development=selection=="development" || reference;
     ASSERT_TRUE(selection.isEmpty() || selection=="D43" || selection=="D50" || distalOnly || development);
@@ -1142,7 +1145,8 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
         ASSERT_EQ(QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex(),
                   qgetenv("NMSDK_BRANCH_REGION_SHA256"));
         const auto proposal=ParseStrictNativeJsonBytes(bytes,4096);
-        ASSERT_EQ(proposal.size(),guarded ? 9 : ((extended || shared || single) ? 8 : 7));
+        const int fields=7+int(extended)+int(guarded)+int(shared)+int(single);
+        ASSERT_EQ(proposal.size(),fields);
         if(single) {
             ASSERT_EQ(proposal["middle_contacts"],QJsonValue(1));
         }
