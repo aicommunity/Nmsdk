@@ -11,12 +11,15 @@ parser.add_argument("--diagnostic",action="store_true")
 parser.add_argument("--gui",action="store_true")
 parser.add_argument("--holdout",action="store_true")
 parser.add_argument("--scenarios",action="store_true")
+parser.add_argument("--layout", action="store_true")
 args=parser.parse_args()
+if args.layout: args.gui=True
 if args.scenarios: args.gui=True
 build=args.build.resolve()
 exe="NeuroModeler" if args.gui else "NeuroModelerConsole"
 target="StructuralGuiProbe" if args.gui else "StructuralSessionProbe"
 if args.scenarios: target="ScenarioProbe"
+if args.layout: target="GuiLayoutAudit"
 source=root/"App"/exe/"main.cpp"
 text=source.read_text(encoding="utf-8-sig")
 header=root/"Tests/Integration/GUI"/(target+".h")
@@ -42,6 +45,14 @@ else:
     std::_Exit(status);
  }
 ''')
+if args.gui and not args.scenarios and not args.layout:
+    text=text.replace('QApplication a(argc, argv);','QApplication a(argc, argv); a.setApplicationName("StructuralGuiProbe"); a.setProperty("uiTestIni",qEnvironmentVariable("NMSDK_GUI_OUT")+"/user.ini");')
+if args.layout:
+    # Exercise exact logical scale factors without multiplying by the host monitor DPI.
+    # "mixed" samples retain native per-screen scaling in the unmodified startup path.
+    text=text.replace("QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);",
+        'if(!qEnvironmentVariableIsSet("LAYOUT_FIXED_SCALE")) QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);')
+    text=text.replace('QApplication a(argc, argv);','QApplication a(argc, argv); a.setApplicationName("GuiLayoutAudit"); a.setProperty("uiTestIni",qEnvironmentVariable("LAYOUT_INI",qEnvironmentVariable("LAYOUT_OUT")+"/user.ini"));')
 (build/(target+".cpp")).write_text(text,encoding="utf-8")
 ninja=(build/"build.ninja").read_text(encoding="utf-8")
 edges=[e for e in ninja.split("\n\n") if re.search(r"^build (?:.*\\"+exe+r".dir\\main.cpp.obj|.*\\"+exe+r".exe): ",e,re.M)]
@@ -55,5 +66,7 @@ e=e.replace(exe+".exe",target+".exe").replace("main.cpp.obj",target+".cpp.obj")
 e=e.replace(str(source).replace(":","$:"),target+".cpp")
 assert " "+target+".cpp" in e
 path=build/(target+".ninja")
-path.write_text("include CMakeFiles/rules.ninja\n"+e+"\n",encoding="utf-8")
+# Keep Ninja's dependency log for the full build out of the two-edge probe.
+(build/"probe-cache"/target).mkdir(parents=True,exist_ok=True)
+path.write_text("builddir = probe-cache/"+target+"\ninclude CMakeFiles/rules.ninja\n"+e+"\n",encoding="utf-8")
 subprocess.run(["ninja","-f",path.name],cwd=build,check=True)

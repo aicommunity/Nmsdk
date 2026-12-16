@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 
-add_executable(Test_WatchReliability Test_WatchReliability.cpp)
+add_executable(Test_WatchReliability Test_WatchReliability.cpp
+    "${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UiDensity.cpp")
 target_include_directories(Test_WatchReliability PRIVATE "${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt")
 target_link_libraries(Test_WatchReliability PRIVATE GTest::gtest Qt${QT_VERSION_MAJOR}::Widgets)
 add_test(NAME WatchReliabilityTest COMMAND Test_WatchReliability)
