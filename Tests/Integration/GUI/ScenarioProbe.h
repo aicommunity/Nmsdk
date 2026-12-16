@@ -19,6 +19,9 @@ inline void capture(QWidget* widget,QString file){
     auto shot=widget->grab();
     check(!shot.isNull() && shot.scaledToWidth(qMin(1000,shot.width()),Qt::SmoothTransformation).save(path()+"/"+file+".png"),file);
 }
+}
+#include "ExperimentCatalogChecks.h"
+namespace scenario_test {
 inline void before(scenarios::ScenarioController& controller,RDK::UApplication& app){
     app.SetConfigsMainPath(path().toStdString()+"/");
     if(mode()=="default"){
@@ -39,7 +42,7 @@ inline void before(scenarios::ScenarioController& controller,RDK::UApplication& 
         item.id=QString::number(i);item.title="Example "+item.id;
         controller.registry.add(item,controller.registry.factories.at("designer"));
     }
-    if(mode()=="cli" || mode()=="auto" || mode()=="config")return;
+    if(mode()=="studies" || mode()=="cli" || mode()=="auto" || mode()=="config")return;
     QTimer::singleShot(300,qApp,[&app]{
         auto dialog=QApplication::activeModalWidget();
         check(dialog && dialog->objectName()=="scenarioSelector","selector");
@@ -79,6 +82,7 @@ inline void after(scenarios::ScenarioController& controller,RDK::UApplication& a
             capture(window,"designer");record("PASS");qApp->quit();return;
         }
         check(window->objectName()=="structuralMain","training main");
+        if(mode()=="studies"){studies(window,app);return;}
         auto* home=window->findChild<QWidget*>("trainingHome");
         if(mode()!="cli"){
             check(home && home->isVisible() && !app.GetProjectOpenFlag(),"empty home");

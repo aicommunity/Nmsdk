@@ -39,7 +39,8 @@ if args.lab:
     text=text.replace('QApplication a(argc, argv);','QApplication a(argc, argv); a.setApplicationName("NeuronLabProbe-"+qEnvironmentVariable("LAB_JOB")); a.setProperty("uiTestIni",qEnvironmentVariable("NMSDK_LAB_HOME")+"/user.ini");')
 elif args.scenarios:
     text=text.replace("QProgressDialog* d(NULL);",f'#include "{header.as_posix()}"\nQProgressDialog* d(NULL);')
-    text=text.replace("    scenarios::ScenarioController controller;",'    a.setApplicationName("ScenarioProbe"); scenarios::ScenarioController controller;')
+    text=text.replace("    scenarios::ScenarioController controller;",'    a.setApplicationName("ScenarioProbe"+qEnvironmentVariable("STUDY_ID")); scenarios::ScenarioController controller;')
+    text=text.replace('QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);','if(!qEnvironmentVariableIsSet("STUDY_JOB"))QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);')
     text=text.replace("    if(!controller.start(", "    scenario_test::before(controller,application);\n    if(!controller.start(")
     text=text.replace("    const int result=a.exec();","    scenario_test::after(controller,application);\n    const int result=a.exec();")
 elif args.labbench:
