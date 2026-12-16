@@ -82,6 +82,85 @@ inline void after(scenarios::ScenarioController& controller){
             if(qEnvironmentVariableIsSet("LAB_FONT")){auto f=qApp->font();f.setPointSize(13);qApp->setFont(f);}
             main->showNormal();main->resize(qEnvironmentVariableIntValue("LAB_WIDTH"),qEnvironmentVariableIntValue("LAB_HEIGHT"));
             ensure(w.catalog.list->count()==6,"6 publications");
+            if(mode=="opening"||mode=="openAll"){
+                auto& cat=w.catalog;
+                auto& d=*w.diagram;
+                auto opened=[&](QString key){
+                    QTest::qWait(35);
+                    ensure(w.card["name"].toString()==key && w.tabs->currentIndex()==2 &&
+                           w.article.text->isVisible() && w.article.text->toPlainText().size()>90 &&
+                           w.panelButton->isChecked() && w.diagramButton->isChecked() &&
+                           w.view->currentIndex()==5 && w.previousView==4 &&
+                           d.canvas->isVisible() && !d.canvas->nodes.isEmpty() && d.level.isEmpty() &&
+                           d.withPlot->isChecked() && w.plot->isVisible() && w.signalsBar->isVisible() &&
+                           w.reference.count()>0 && w.channel()>=2 && !w.process && !w.changed,
+                           "start "+key);
+                    ensure(w.tabs->width()>=245 && d.canvas->height()>=80 && w.plot->height()>=95 &&
+                           w.tabs->mapToGlobal(QPoint()).x()<d.mapToGlobal(QPoint()).x() &&
+                           w.plot->mapToGlobal(QPoint()).y()>=d.mapToGlobal(QPoint()).y()+d.height(),
+                           "layout "+key);
+                    ensure(w.article.lesson->isVisible()==(w.article.lesson->count()>0),"topic selector "+key);
+                    const auto visible=d.canvas->mapToScene(d.canvas->viewport()->rect()).boundingRect();
+                    bool complete=true;
+                    for(auto n:d.canvas->nodes)complete &= visible.contains(n->sceneBoundingRect());
+                    ensure(complete,"all blocks visible "+key);
+                };
+                w.prefs.setValue("view",5);
+                w.prefs.setValue("diagramTab",0);w.prefs.setValue("diagramPanel",false);
+                w.prefs.remove("diagramSplit");
+                d.withPlot->setChecked(false);
+                if(mode=="openAll"){
+                    cat.kind->setCurrentIndex(2);
+                    ensure(cat.configs->rowCount()==68,"68 configurations");
+                    for(int i=0;i<cat.configs->rowCount();++i){
+                        cat.configs->setCurrentCell(i,1);
+                        auto key=cat.configs->item(i,2)->text();
+                        w.openEntry();opened(key);
+                        if(key=="CableNeuronMulti_Diameters")shot("description");
+                        w.showHome();
+                    }
+                }else{
+                    cat.kind->setCurrentIndex(1);cat.search->setText("N05Return");
+                    ensure(cat.variant->currentData()=="N05Return","selected topic");
+                    QTest::mouseClick(cat.explore,Qt::LeftButton);opened("N05Return");
+                    ensure(w.article.lesson->currentData()=="108"&&w.cmp.left->value()==150&&w.cmp.right->value()==1000,"article interval");
+                    log(QString("HEIGHTS %1 %2 %3").arg(d.canvas->height()).arg(w.plot->height()).arg(w.plot->fontMetrics().height()));
+                    shot("return");
+                    const int screen=qEnvironmentVariableIntValue("LAB_JOB");
+                    if(screen==0||screen==1||screen==8)
+                        ensure(w.plot->laneCapacity()>=3 && w.cmp.signal->currentText()=="Motor.Signal" &&
+                               w.reference.col("NMotor.LTZone.Output")>=2 && w.cmp.input->currentText()=="PGenerator.Output",
+                               "outputs and input fit");
+                    d.canvas->zoom(1.25);
+                    auto zoom=d.canvas->transform().m11();
+                    QTest::mouseClick(w.diagramButton,Qt::LeftButton);
+                    ensure(w.view->currentIndex()==4&&w.tabs->currentIndex()==2,"back to article");
+                    QTest::mouseClick(w.diagramButton,Qt::LeftButton);
+                    QTest::qWait(50);
+                    ensure(qAbs(d.canvas->transform().m11()-zoom)<.001,"manual zoom retained");
+                    w.article.text->anchorClicked(QUrl("lab:N05Edges"));opened("N05Edges");
+                    ensure(w.article.lesson->currentData()=="108","related article");
+                    w.showPanel(false);d.withPlot->click();w.showHome();
+                    cat.search->clear();cat.kind->setCurrentIndex(0);
+                    cat.list->setCurrentRow(0);cat.experiments->setCurrentCell(1,1);cat.variant->setCurrentIndex(2);
+                    QTest::mouseClick(cat.explore,Qt::LeftButton);opened("Fig6_S3");
+                    ensure(w.article.lesson->currentData()=="106","specific publication");
+                    d.withPlot->click();
+                    w.archive(home()+"/manual");w.showHome();
+                    cat.kind->setCurrentIndex(2);cat.search->setText("N02Six");
+                    QTest::mouseClick(cat.favourite,Qt::LeftButton);
+                    cat.kind->setCurrentIndex(3);QTest::mouseClick(cat.explore,Qt::LeftButton);
+                    opened("N02Six");w.showHome();
+                    QTest::mouseClick(cat.favourite,Qt::LeftButton);
+                    w.openFile(home()+"/manual/experiment.json");
+                    ensure(!d.withPlot->isChecked()&&!w.plot->isVisible(),"archive keeps plot off");
+                    w.showHome();
+                    w.openFile(assets()+"/../SpikeSamples/NM-Neurons/"+w.findCard("Fig5")["path"].toString());
+                    opened("Fig5");
+                    shot("fig5");
+                }
+                log("DONE");std::_Exit(0);
+            }
             if(mode=="diagram"||mode=="levels"||mode=="layoutEdit"||mode=="hierarchy"||mode=="switches"){
                 auto& d=*w.diagram;
                 auto& canvas=*d.canvas;
