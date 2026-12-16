@@ -2,6 +2,7 @@
 #include "../../../Libraries/Nmsdk-PulseLib/GUI/Qt/PulseLibNeuronLearnerComponentControllerWidget.h"
 #include "../../../Libraries/Nmsdk-PulseLib/GUI/Qt/PulseLibNeuronTrainerComponentControllerWidget.h"
 #include <QTest>
+#include "TrainingPanelChecks.h"
 #include <QSignalSpy>
 #include <QScreen>
 #include <QFontDatabase>
@@ -86,6 +87,7 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
                         if(form->isVisible()) {report("PASS"); std::_Exit(0);}
                 expect(false,"new workspace not opened");
             }
+            if(qEnvironmentVariableIsSet("PANEL_DARK"))UStyleManager::instance()->switchTheme("Modern Dark",qApp);
             window.openComponentGuiFromScheme(ctx);
             QTest::qWait(100);
             grab(&window,"host");
@@ -100,6 +102,10 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
                 report(QString("host actions %1 %2  selector %3 %4").arg(host->x()).arg(host->width())
                   .arg(protocol->x()).arg(protocol->width()));
                 expect(!host->geometry().intersects(protocol->geometry()),"overlapping host actions");
+            }
+            if(scenario=="panel"){
+                panel_test::run(pane,expect,grab,true);
+                report("PASS");std::_Exit(0);
             }
             if(scenario=="host")
             {
