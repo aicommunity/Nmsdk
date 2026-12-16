@@ -22,6 +22,7 @@
 
 #include "ScenarioLauncher.h"
 #include "../../Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/StructuralTrainingMainWindow.h"
+#include "../../Libraries/Nmsdk-PulseLib/GUI/Qt/NeuronLab/NeuronLabMainWindow.h"
 #include "UGEngineControlWidget.h"
 #include "UGuiShellController.h"
 #include "../../Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/StructuralTrainingWorkspace.h"
@@ -230,7 +231,7 @@ int main(int argc, char *argv[])
     parser.addOption(calcTimeOption);
     parser.addOption(exitAfterOption);
     parser.addOption(watchDebugOption);
-    parser.addOption(QCommandLineOption("scenario","Workspace to open (designer or structural-training).","id"));
+    parser.addOption(QCommandLineOption("scenario","Workspace to open (designer, structural-training or neuron-lab).","id"));
     parser.addOption(QCommandLineOption("select-scenario","Show the workspace chooser."));
     parser.process(a);
     a.setApplicationVersion(QString::fromLatin1(nmsdk::build_version()));
@@ -420,7 +421,7 @@ int main(int argc, char *argv[])
     }
     // The automatic start inside PostInit can finish a whole fast batch
     // before configureAutomation has installed the per-channel limit.
-    if(parser.isSet("select-scenario") || parser.value("scenario")=="structural-training"){
+    if(parser.isSet("select-scenario") || parser.value("scenario")=="structural-training" || parser.value("scenario")=="neuron-lab"){
         AppCore.autoStartProjectFlag=0;
         AppCore.exitAfterCalcFlag=0;
         AppCore.hideAdminForm=0;
@@ -466,6 +467,7 @@ int main(int argc, char *argv[])
         strip->bindHost(&w);
         shell->installWindowMenuActions();
         NMSDK::structural::ui::installStructuralTrainingMenu(w, AppCore.application);
+        NMSDK::lab::installLabMenu(w,application,[&controller](QString path){controller.start("neuron-lab",path,false,false);});
         shell->loadSettings(QString::fromStdString(AppCore.guiShellPreset));
 
 #ifdef RDK_USE_LLM
@@ -495,6 +497,7 @@ int main(int argc, char *argv[])
     controller.registry.add(NMSDK::structural::ui::trainingScenario(),[&]{
         return std::make_unique<NMSDK::structural::ui::StructuralTrainingMainWindow>(application);
     });
+    controller.registry.add(NMSDK::lab::labScenario(),[]{return std::make_unique<NMSDK::lab::NeuronLabMainWindow>();});
     auto scenario=parser.value("scenario");
     bool choose=parser.isSet("select-scenario");
     const bool automation=cliStartCalc || cliExitAfterCalc || parser.isSet(calcTimeOption) ||

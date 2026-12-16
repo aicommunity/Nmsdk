@@ -1,0 +1,37 @@
+"""Isolated Windows offscreen checks. Use probe.py BUILD --lab after building NeuroModeler."""
+from worker import *
+build=Path(sys.argv[1]).resolve()
+mode,label=sys.argv[2:4]
+qt=Path(os.environ.get('QT_ROOT','C:/Qt/5.15.2/msvc2019_64'))
+def test(job,scale=1,width=1366,height=725,lang='ru',dark=False,font=False):
+    path=build/label/str(job)
+    path.mkdir(parents=True,exist_ok=True)
+    env=dict(os.environ,PATH=str(qt/'bin')+os.pathsep+os.environ['PATH'],QT_QPA_PLATFORM='offscreen',
+        QT_PLUGIN_PATH=str(qt/'plugins'),QT_QPA_FONTDIR='C:/Windows/Fonts',QT_SCALE_FACTOR=str(scale),LAYOUT_FIXED_SCALE='1',
+        LAB_MODE=mode,LAB_WIDTH=str(round(width/scale)),LAB_HEIGHT=str(round(height/scale)),LAB_JOB=str(job),LAB_JOBS='3',
+        NMSDK_TRAINING_LANGUAGE=lang,NMSDK_LAB_HOME=str(path),NMSDK_LAB_TEST='1',NMSDK_LAB_ASSETS=str(lab))
+    if dark:env.update(LAB_DARK='1')
+    if font:env.update(LAB_FONT='1')
+    log=path/'tests.log';log.write_text('')
+    with (path/'process.log').open('wb') as out:
+        r=subprocess.run([str(build/'runtime/Release/NeuronLabProbe.exe'),'--scenario','neuron-lab'],env=env,cwd=build/'runtime/Release',stdout=out,stderr=out,timeout=1400 if mode=='matrix' else 170)
+    text=log.read_text(encoding='utf8')
+    print(job,r.returncode,text[-180:],flush=True)
+    return r.returncode or 'FAIL ' in text or 'ERROR ' in text
+if mode=='visual':
+    cases=[(0,1),(1,1.5,1920,1016),(2,1.25,1540,900,'en',True),(3,1.75,1920,1000,'ru',True),(4,2,1920,1080,'en'),(5,1,820,610,'ru',False,True)]
+    with ThreadPoolExecutor(2) as pool:codes=list(pool.map(lambda a:test(*a),cases))
+elif mode=='matrix':
+    with ThreadPoolExecutor(3) as pool:codes=list(pool.map(test,range(3)))
+    refs={row['id'].split('/')[-1]:row['sha'] for row in json.loads((root/'Docs/GUI/NeuronLab/checks.json').read_bytes()) if row['cycle']==0}
+    out={}
+    for f in (build/label).glob('*/tests.log'):
+        for line in f.read_text(encoding='utf8').splitlines():
+            if line.startswith("RESULT "):
+                _,key,n,digest,*info=line.split()
+                out[key]=dict(ticks=int(n),hash=digest,equal=digest==refs[key])
+    (root/'Docs/GUI/NeuronLab/gui-checks.json').write_text(json.dumps(out,indent=2))
+    print(len(out),[k for k in out if not out[k]['equal']])
+    codes.append(len(out)!=68 or not all(v['equal'] for v in out.values()))
+else:codes=[test(0)]
+sys.exit(int(any(codes)))
