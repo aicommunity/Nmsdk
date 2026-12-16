@@ -96,11 +96,52 @@ inline void after(scenarios::ScenarioController& controller){
                 }
                 std::_Exit(0);
             }
-            if(mode=="presets"){
+            if(mode=="presets" || mode=="sweeps"){
                 QStringList names={"Fig5","Fig5","Fig5","Fig5","N02Rate","N05Return","N02Pace","CableNeuronMulti","Fig5","N02Six"};
                 for(int i=1;i<=names.size();++i){
                     pick(names[i-1]);w.view->setCurrentIndex(3);w.series.preset->setCurrentIndex(i);
+                    if(i==1){w.cmp.left->setValue(105);w.cmp.right->setValue(200);}
                     w.seriesPreset();
+                    ensure(w.left()==0 && std::abs(w.right()*1000.-w.duration->value())<1.e-6,"preset window "+QString::number(i));
+                    if(mode=="sweeps"){
+                        QTimer timer;
+                        QEventLoop loop;
+                        QElapsedTimer clock;
+                        QVector<qint64> intervals;
+                        qint64 last=0;
+                        int idle=0;
+                        timer.setTimerType(Qt::PreciseTimer);
+                        QObject::connect(&timer,&QTimer::timeout,&loop,[&]{
+                            const auto now=clock.nsecsElapsed();
+                            intervals.append(now-last);
+                            last=now;
+                            idle=(w.process || w.series.index>=0) ? 0 : idle+1;
+                            if(idle>=3 || now>240000000000LL)loop.quit();
+                        });
+                        clock.start();
+                        timer.start(20);
+                        w.startSeries();
+                        loop.exec();
+                        timer.stop();
+                        auto points=w.series.plan["points"].toArray();
+                        int complete=0,finite=0;
+                        for(auto p:points){
+                            if(p.toObject()["done"].toBool())++complete;
+                            if(std::isfinite(p.toObject()["value"].toDouble(NAN)))++finite;
+                        }
+                        std::sort(intervals.begin(),intervals.end());
+                        log(QString("SWEEP %1 %2 %3 %4 %5 %6 %7 %8 %9")
+                            .arg(i).arg(names[i-1]).arg(complete).arg(finite).arg(points.size()).arg(clock.elapsed())
+                            .arg(intervals.size()).arg(intervals.at((intervals.size()*95-1)/100)).arg(intervals.last()));
+                        if(i==1){
+                            auto measured=[&](int k){return points.at(k).toObject()["value"].toDouble(NAN);};
+                            ensure(complete==4 && finite==2 && measured(0)>2 && measured(0)<2.3 &&
+                                   measured(1)>10 && measured(1)<11 && std::isnan(measured(2)) && std::isnan(measured(3)), "Fig5 latency and absent spikes");
+                        }
+                        if(complete!=points.size())log("FAIL "+w.status->text().right(200));
+                        if(w.process)std::_Exit(42);
+                        continue;
+                    }
                     w.series.xs->setText(w.series.xs->text().section(' ',0,0));
                     w.series.ys->setText(w.series.ys->text().section(' ',0,0));
                     w.duration->setValue(5);

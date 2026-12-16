@@ -15,7 +15,25 @@ def test(job,scale=1,width=1366,height=725,lang='ru',dark=False,font=False):
     if font:env.update(LAB_FONT='1')
     log=path/'tests.log';log.write_text('')
     with (path/'process.log').open('wb') as out:
-        r=subprocess.run([str(build/'runtime/Release/NeuronLabProbe.exe'),'--scenario','neuron-lab'],env=env,cwd=build/'runtime/Release',stdout=out,stderr=out,timeout=1400 if mode=='matrix' else 170)
+        command=[str(build/'runtime/Release/NeuronLabProbe.exe'),'--scenario','neuron-lab']
+        if mode=='sweeps':
+            import psutil
+            with subprocess.Popen(command,env=env,cwd=build/'runtime/Release',stdout=out,stderr=out) as r:
+                process=psutil.Process(r.pid)
+                peak=0
+                start=time.monotonic()
+                while r.poll() is None:
+                    if time.monotonic()-start>1400:
+                        r.kill()
+                        raise TimeoutError('NeuronLab sweeps')
+                    try:peak=max(peak,process.memory_info().rss)
+                    except psutil.NoSuchProcess:break
+                    time.sleep(.025)
+                r.wait()
+                print('GUI peak RSS',peak)
+                (path/'peak.txt').write_text(str(peak))
+        else:
+            r=subprocess.run(command,env=env,cwd=build/'runtime/Release',stdout=out,stderr=out,timeout=1400 if mode=='matrix' else 170)
     text=log.read_text(encoding='utf8')
     print(job,r.returncode,text[-180:],flush=True)
     return r.returncode or any(line.startswith(('FAIL ','ERROR ','CLIP ')) for line in text.splitlines())
