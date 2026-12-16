@@ -6,7 +6,7 @@ No inference about repeat discharges or test admission is made here.
 from dataclasses import dataclass
 from math import isfinite
 
-from .common_temporal_comparison import near_target, packet, require
+from .common_temporal_comparison import digest, near_target, packet, require
 
 _TOL = 4.e-10
 
@@ -54,6 +54,11 @@ def _peaks(rows, size, target):
     return peaks
 
 
+def _shifts(center):
+    return tuple(sorted(center[:i] + (center[i] + step,) + center[i+1:]
+                        for i in (1, 2) for step in (-1, 1)))
+
+
 def assess(center, *, early, late, fixed, panel, shifts):
     """Check a fixed threshold and the panel midpoint against single-tick shifts.
 
@@ -69,9 +74,7 @@ def assess(center, *, early, late, fixed, panel, shifts):
     negatives = _peaks(panel, 16, goal)
     require(sum(near_target(row, goal) for row in negatives) == 8, "negative strata")
     adjacent = _peaks(shifts, 4, goal)
-    expected = {center[:i] + (center[i] + step,) + center[i+1:]
-                for i in (1, 2) for step in (-1, 1)}
-    require({row.ticks for row in adjacent} == expected, "single-tick shifts")
+    require({row.ticks for row in adjacent} == set(_shifts(center)), "single-tick shifts")
     for row in adjacent.keys() & negatives.keys():
         require(abs(adjacent[row] - negatives[row]) <= _TOL, "inconsistent overlap")
 
@@ -86,3 +89,114 @@ def assess(center, *, early, late, fixed, panel, shifts):
         return min(late - level, level - max(lower, peak))
 
     return ShiftMargin(lower, late, peak, limiting, midpoint, margin(midpoint), margin(fixed))
+
+
+@dataclass(frozen=True)
+class DevelopmentPanel:
+    """Freeze tick identities before reading any response.
+
+    The original roster is in generation order: eight near, eight far.
+    The two panels share twelve rows. Extra controls never set a level.
+    This is a development comparison, independent of the test split.
+    """
+    center: tuple
+    original: tuple
+    controls: tuple = ()
+
+    def __post_init__(self):
+        goal = _packet(self.center)
+        require(type(self.original) is tuple and len(self.original) == 16
+                and type(self.controls) is tuple, "ordered development inputs")
+        used = {self.center}
+        for i, ticks in enumerate(self.original + self.shifts + self.controls):
+            row = _packet(ticks)
+            require(ticks[0] == self.center[0] and ticks not in used,
+                    "misaligned or overlapping roles")
+            used.add(ticks)
+            if i < 16:
+                require(near_target(row, goal) == (i < 8), "generation order")
+
+    @property
+    def shifts(self):
+        return _shifts(self.center)
+
+    @property
+    def removed(self):
+        return self.original[4:8]
+
+    @property
+    def modified(self):
+        return self.original[:4] + self.shifts + self.original[8:]
+
+    @property
+    def fingerprint(self):
+        return digest(["development-four-shifts-v1", self.center,
+                       self.original, self.modified, self.controls])
+
+
+@dataclass(frozen=True)
+class DevelopmentResponse:
+    """One peak per input in the union of both panels and all controls.
+
+    Adapters bind the target, model and prior roster to verified data.
+    Acquisition order is immaterial once the panel has been frozen.
+    """
+    method: str
+    fingerprint: str
+    center: tuple
+    early: float
+    late: float
+    fixed: float
+    peaks: tuple
+
+
+@dataclass(frozen=True)
+class PanelAssessment:
+    level: ShiftMargin
+    original_crossings: int
+    shift_crossings: int
+    removed_margin: float
+    control_margins: tuple
+    minimum_margin: float
+
+    @property
+    def separates(self):
+        return self.minimum_margin > _TOL
+
+
+@dataclass(frozen=True)
+class PanelChange:
+    original: PanelAssessment
+    modified: PanelAssessment
+
+
+def _change(plan, response):
+    roster = plan.original + plan.shifts + plan.controls
+    values = _peaks(response.peaks, len(roster), _packet(plan.center))
+    peaks = {row.ticks: x for row, x in values.items()}
+    require(peaks.keys() == set(roster), "development roster mismatch")
+
+    def evaluate(group):
+        level = assess(plan.center, early=response.early, late=response.late,
+                       fixed=response.fixed, panel=[(t, peaks[t]) for t in group],
+                       shifts=[(t, peaks[t]) for t in plan.shifts])
+        h = level.midpoint
+        require(all(abs(h-x) > _TOL for x in peaks.values()), "unresolved crossing")
+        return PanelAssessment(
+            level, sum(peaks[t] >= h for t in plan.original),
+            sum(peaks[t] >= h for t in plan.shifts),
+            h - max(peaks[t] for t in plan.removed),
+            tuple(h - peaks[t] for t in plan.controls),
+            min(response.late - h, h - max(response.early, *peaks.values())))
+
+    return PanelChange(evaluate(plan.original), evaluate(plan.modified))
+
+
+def assess_pair(plan: DevelopmentPanel, *, dendrite: DevelopmentResponse,
+                axone: DevelopmentResponse) -> dict[str, PanelChange]:
+    """Compare two models on identical inputs without refitting either."""
+    pair = {"dendrite": dendrite, "axone": axone}
+    for method, response in pair.items():
+        require(response.method == method and response.fingerprint == plan.fingerprint
+                and _packet(response.center).ticks == plan.center, "development binding")
+    return {method: _change(plan, response) for method, response in pair.items()}
