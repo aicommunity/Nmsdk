@@ -218,3 +218,61 @@ class RegionDesignTest(unittest.TestCase):
         with patch.object(design, "propose", return_value=base), self.assertRaisesRegex(
                 ValueError, "no resolved finite threshold"):
             design.propose_extended({}, (20, 187, 353, 520), map_tasks=run)
+
+    def test_prefix_is_derived_from_target(self):
+        self.assertEqual(design._prefix_probe((20, 187, 353, 520)), (20, 60, 207, 520))
+        self.assertEqual(design._prefix_probe((20, 89, 247, 520)), (20, 60, 313, 520))
+        for ticks in ((20, 60, 280, 520), (20, 61, 280, 520),
+                      (20, 80, 480, 520), (20, 50, 230, 520)):
+            with self.assertRaises(ValueError):
+                design._prefix_probe(ticks)
+
+    def test_tip_derivatives_against_finite_differences(self):
+        task = (design.Layout(5, 3, 62000000), (20, 187, 353, 520), False, False)
+        # Exact integer resistances for symmetric gain changes of +/-0.001.
+        y, first, second = design._trace(task, tip=7, tip_resistance=44999955,
+                                         tip_derivatives=True)
+        plus, = design._trace(task, tip=7, tip_resistance=44955000)
+        minus, = design._trace(task, tip=7, tip_resistance=45045000)
+        self.assertGreater(max(first), .001)
+        self.assertLess(min(second), -.0001)
+        self.assertLess(max(abs((a-b)/.002-d) for a,b,d in zip(plus,minus,first)), 1.e-6)
+        self.assertLess(max(abs((a+b-2.*c)/1.e-6-d)
+                            for a,b,c,d in zip(plus,minus,y,second)), 1.e-6)
+
+    def test_tip_parameter_contract(self):
+        task = (self.base, (20, 187, 353, 520), False, False)
+        for resistance in (True, 8600000., 8599999, 86000001):
+            with self.assertRaises(ValueError):
+                design._trace(task, tip=126, tip_resistance=resistance)
+        for isolated, grad, tip in ((True, False, 126), (False, True, 126), (False, False, None)):
+            with self.assertRaises(ValueError):
+                design._trace((*task[:2], isolated, grad), tip=tip, tip_derivatives=True)
+
+    def test_tip_estimate_rejects_unsuitable_derivatives(self):
+        def row(value, slope, curvature):
+            return ([value], [slope], [curvature])
+        risk = row(.25, 0., 0.)
+        for slope, second in ((0., 0.), (.001, 0.), (.01, -1.), (float('nan'), .01)):
+            with self.assertRaises(ValueError):
+                design._tip_resistance(row(.2, slope, second), risk, 0, .19)
+        self.assertEqual(design._tip_resistance(row(.3, 0., 0.), risk, 0, .27), 86000000)
+
+    def test_guard_rechecks_shifts_and_probe(self):
+        nominal = design.ExtendedDecision(None, self.base, 126, 545, .1, .1, .25)
+        def run(trace, tasks):
+            if trace.keywords['tip_derivatives']:
+                self.assertEqual(len(tasks), 2)
+                return [([0.] * 545 + [.3], [0.] * 545 + [.15], [0.] * 546),
+                        ([.32] + [0.] * 545, [0.] * 546, [0.] * 546)]
+            self.assertEqual(len(tasks), 6)
+            self.assertLess(trace.keywords['tip_resistance'], 86000000)
+            return [([0.] * 545 + [x],) for x in (.33, foil, .1, .2, .2, risk)]
+        with patch.object(design, 'propose_extended', return_value=nominal):
+            for foil, risk in ((.331, .32), (.31, .33)):
+                with self.assertRaises(ValueError):
+                    design.propose_guarded({}, (20, 187, 353, 520), map_tasks=run)
+            foil, risk = .31, .32
+            s = design.propose_guarded({}, (20, 187, 353, 520), map_tasks=run)
+            self.assertAlmostEqual(s.threshold, .325)
+            self.assertAlmostEqual(s.gap, .01)

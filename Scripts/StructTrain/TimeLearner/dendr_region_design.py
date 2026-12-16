@@ -71,25 +71,34 @@ def _signal(ticks):
     return y
 
 
-def _trace(task, *, tip=None):
+def _trace(task, *, tip=None, tip_resistance=86000000, tip_derivatives=False):
     """Finite projection, optionally with derivatives at the supplied layout.
 
     The gradients are taken with respect to the two fractional capacitance
     changes and the common fractional gain of the middle contacts.
+    Instead, tip_derivatives returns the first and second derivatives
+    with respect to the fractional gain of the extended contact.
     """
     model, ticks, isolated, gradients = task
     m, length = model.site, model.length
     if tip is not None and (type(tip) is not int or not length < tip <= 512):
         raise ValueError("invalid extended contact")
+    if (type(tip_resistance) is not int or not 8600000 <= tip_resistance <= 86000000
+            or type(tip_derivatives) is not bool
+            or (tip is None and (tip_derivatives or tip_resistance != 86000000))
+            or (tip_derivatives and (gradients or isolated))):
+        raise ValueError("invalid tip parameters")
     end = length if tip is None else tip
     source = inp.transmitter(_signal(ticks), 20., 20.)
     y = [0.] * len(source)
-    slopes = [[0.] * len(source) for _ in range(3)] if gradients else ()
+    count = 3 if gradients else 2 if tip_derivatives else 0
+    slopes = [[0.] * len(source) for _ in range(count)]
     for j in range(m if isolated else end, -1, -1):
         scale = 1. + (model.distal if m < j <= length else model.middle if 2 <= j <= m else 0.)
         alpha = .2 / scale
         multiplier = (2.e7 / model.resistance if j == m else
-                      1.e7 / 86.e6 if not isolated and j in (1, length, tip) else 0.)
+                      1.e7 / tip_resistance if j == tip else
+                      1.e7 / 86.e6 if not isolated and j in (1, length) else 0.)
         x = 0.
         deriv = [0., 0., 0.]
         region = 1 if m < j <= length else 0 if 2 <= j <= m else -1
@@ -106,6 +115,15 @@ def _trace(task, *, tip=None):
                     if index == 2 and j == m:
                         deriv[index] += alpha * z * (drive + h * (1. - x))
                     col[k] = deriv[index]
+            elif tip_derivatives:
+                # The second derivative uses the first from the previous tick.
+                deriv[1] += alpha * h * (slopes[1][k] - h * deriv[1])
+                if j == tip:
+                    deriv[1] += 2. * alpha * z * (z * (1. - x) - 2. * h * deriv[0])
+                deriv[0] += alpha * h * (slopes[0][k] - h * deriv[0])
+                if j == tip:
+                    deriv[0] += alpha * z * (drive + h * (1. - x))
+                slopes[0][k], slopes[1][k] = deriv[0], deriv[1]
             x += change
             y[k] = x
     if not all(0. <= v < 1. for v in y) or any(not isfinite(v) for col in slopes for v in col):
@@ -545,3 +563,89 @@ def propose_extended(initial, ticks, *, map_tasks=map):
     if final[0][tick] - max(final[0][:tick] + final[0][tick+1:]) <= _EPS:
         raise ValueError("ambiguous final peak")
     return ExtendedDecision(base, selected, tip, tick, predicted, gap, level)
+
+
+@dataclass(frozen=True)
+class TipDecision:
+    """A development proposal. The nominal extension remains available for audit."""
+    nominal: ExtendedDecision
+    probe: tuple
+    tip_resistance: int
+    probe_peak: float
+    gap: float
+    threshold: float
+
+
+def _prefix_probe(ticks):
+    """Align the third input with the midpoint of a close initial pair."""
+    packets = _packets(ticks)
+    first, _, third, last = ticks
+    packet = (first, first + 40, first + 20 + last - third, last)
+    if any(b - a < 40 for seq in (ticks, packet) for a, b in zip(seq, seq[1:])):
+        raise ValueError("unresolved prefix interval")
+    if packet in packets:
+        raise ValueError("prefix duplicates a comparison")
+    return packet
+
+
+def _tip_resistance(target, probe, tick, level):
+    """One rational estimate using two derivatives of the peak difference.
+
+    For fractional gain s, the gap increment is approximated by
+    first*s/(1-second*s/(2*first)). Use a reserve of 10% of the deficit.
+    This tangent calculation does not certify the displaced maxima.
+    """
+    k = probe[0].index(max(probe[0]))
+    if probe[0][k] < level - _EPS:
+        return 86000000
+    deficit = probe[0][k] - target[0][tick]
+    first = target[1][tick] - probe[1][k]
+    second = target[2][tick] - probe[2][k]
+    if (k >= 520 or not all(isfinite(x) for x in (deficit, first, second))
+            or deficit <= _EPS or first <= _EPS):
+        raise ValueError("unresolved early deficit")
+    need = 1.1 * deficit
+    slope = first + need * second / (2. * first)
+    if slope <= _EPS or not isfinite(slope):
+        raise ValueError("unresolved tip gain")
+    resistance = round(86.e6 / (1. + need / slope))
+    if not 8600000 <= resistance < 86000000:
+        raise ValueError("tip gain outside resistance bounds")
+    return resistance
+
+
+def propose_guarded(initial, ticks, *, map_tasks=map):
+    """Protect one extension against a constructed early response.
+
+    Only the target, its four single-tick shifts and one probe derived
+    from target intervals are used. No calibration or test rows are read.
+    """
+    probe = _prefix_probe(ticks)
+    nominal = propose_extended(initial, ticks, map_tasks=map_tasks)
+    tick = nominal.peak_tick
+
+    def evaluate(packets, resistance, derivatives):
+        response = partial(_trace, tip=nominal.tip, tip_resistance=resistance,
+                           tip_derivatives=derivatives)
+        tasks = [(nominal.selected, seq, False, False) for seq in packets]
+        return list(map_tasks(response, tasks))
+
+    target, risk = evaluate((ticks, probe), 86000000, True)
+    resistance = _tip_resistance(target, risk, tick, nominal.threshold)
+    if resistance == 86000000:
+        # Keep the threshold already checked against the four shifts.
+        bound = max(target[0][tick] - nominal.gap, max(risk[0]))
+        return TipDecision(nominal, probe, resistance, max(risk[0]),
+                           target[0][tick] - bound, nominal.threshold)
+
+    rows = evaluate(_packets(ticks) + (probe,), resistance, False)
+    curves = [row[0] for row in rows]
+    gap, _ = _threshold(curves[:5], tick, ticks[-1])
+    top = curves[0][tick]
+    if top - max(curves[0][:tick] + curves[0][tick+1:]) <= _EPS:
+        raise ValueError("ambiguous corrected peak")
+    peak = max(curves[-1])
+    gap = min(gap, top - peak)
+    if gap <= _EPS:
+        raise ValueError("unresolved corrected prefix")
+    return TipDecision(nominal, probe, resistance, peak, gap, top - gap / 2.)
