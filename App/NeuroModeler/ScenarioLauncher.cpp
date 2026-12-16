@@ -1,4 +1,6 @@
 #include "ScenarioLauncher.h"
+#include <QScreen>
+#include <QWindow>
 #include "UStyleManager.h"
 namespace scenarios {
 QString local(const char* ru,const char* en)
@@ -66,7 +68,9 @@ ScenarioSelectionDialog::ScenarioSelectionDialog(const ScenarioRegistry& registr
 {
     setObjectName("scenarioSelector");setWindowTitle("NeuroModeler");
     setWindowFlag(Qt::WindowContextHelpButtonHint,false);
-    const auto available=QGuiApplication::primaryScreen()->availableGeometry().size();
+    auto* screen=parent && parent->window()->windowHandle()?parent->window()->windowHandle()->screen():nullptr;
+    if(!screen)screen=QGuiApplication::primaryScreen();
+    const auto available=screen->availableGeometry().size();
     bool compactLayout=available.height()<550 || available.width()<650;
     auto* layout=new QVBoxLayout(this);
     if(compactLayout){layout->setContentsMargins(12,6,12,6);layout->setSpacing(5);}
