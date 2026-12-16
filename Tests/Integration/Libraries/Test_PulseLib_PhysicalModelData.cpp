@@ -1076,16 +1076,41 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     };
     QFile input(jobPath);
     ASSERT_TRUE(input.open(QIODevice::ReadOnly));
-    const auto document=QJsonDocument::fromJson(input.readAll()).object();
     const auto selection=qEnvironmentVariable("NMSDK_BRANCH_REGION_PAIR");
     const bool distalOnly=selection=="D59";
-    const bool development=selection=="development";
+    const bool reference=selection=="reference";
+    const bool development=selection=="development" || reference;
     ASSERT_TRUE(selection.isEmpty() || selection=="D43" || selection=="D50" || distalOnly || development);
-    ASSERT_EQ(document["sha256"],QJsonValue((distalOnly || development) ?
-        "3d888a74374717f78bd49e9b0174ae266327fbc0ff8ff3f8b0cbc08e6f9c6a64" :
-        "89740af5dd951b80190a2d9b1b9eed7739bd34601ebb408b8e909aaa9356c52e"));
+    const auto bytes=input.readAll();
+    const auto document=reference ? ParseStrictNativeJsonBytes(bytes,256u*1024u*1024u) :
+                                  QJsonDocument::fromJson(bytes).object();
     ASSERT_EQ(Signed(document),document);
-    auto config=DecodeConfiguredNativeTraining(document["configuration"].toObject());
+    auto configuration=document["configuration"].toObject();
+    if(reference) {
+        // Match common_dendritic_fit.recipe before changing any physics.
+        // Only the run name, source intervals and windows depend on the target.
+        ASSERT_EQ(document["sha256"].toString().toLatin1(),qgetenv("NMSDK_BRANCH_REGION_INITIAL_SHA256"));
+        auto recipe=document;
+        recipe.remove("sha256");
+        auto cfg=configuration;
+        ASSERT_FALSE(cfg.take("run_id").toString().trimmed().isEmpty());
+        cfg.remove("windows");
+        auto model=cfg["model"].toObject();
+        model.remove("initial_isi");
+        cfg["model"]=model;
+        recipe["configuration"]=cfg;
+        ASSERT_EQ(NmsdkTools::CanonicalModelDataSha256(recipe),
+                  QStringLiteral("e796144c2c9099def3066741f9086701857aeb78b95ef09d2a145e265cb126b7"));
+        // End the controller before its first search group, as for a cold snapshot.
+        auto measurement=configuration["composite_measurement"].toObject();
+        measurement["maximum_total_primary_bytes"]=1;
+        configuration["composite_measurement"]=measurement;
+    } else {
+        ASSERT_EQ(document["sha256"],QJsonValue((distalOnly || development) ?
+            "3d888a74374717f78bd49e9b0174ae266327fbc0ff8ff3f8b0cbc08e6f9c6a64" :
+            "89740af5dd951b80190a2d9b1b9eed7739bd34601ebb408b8e909aaa9356c52e"));
+    }
+    auto config=DecodeConfiguredNativeTraining(configuration);
     const auto implementation=document["implementation_id"].toString().toStdString();
     ASSERT_TRUE(config.model.branch);
     ASSERT_EQ(config.model.frequencyHz,20000u);
@@ -1116,6 +1141,12 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
         ASSERT_EQ(ticks.size(),4);
         ASSERT_EQ(ticks[0].toInt(),20);
         ASSERT_EQ(ticks[3].toInt(),520);
+        const auto initial=configuration["model"].toObject()["initial_isi"].toArray();
+        const auto windows=configuration["windows"].toArray();
+        if(reference) {
+            ASSERT_EQ(initial.size(),4);
+            ASSERT_EQ(windows.size(),4);
+        }
         config.model.initialIsi.clear();
         config.windows.clear();
         config.runId="development/branch-region";
@@ -1124,6 +1155,11 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
             const int tick=ticks[i].toInt(-1);
             ASSERT_LE(tick,520);
             ASSERT_GE(tick,previous+(i ? 40 : 20));
+            if(reference) {
+                ASSERT_EQ(initial.at(i),QJsonValue((tick-previous)/20000.));
+                const QJsonObject interval{{"begin",tick/20000.-.001},{"end",tick/20000.+.06}};
+                ASSERT_EQ(windows.at(i),QJsonValue(interval));
+            }
             config.model.initialIsi.push_back((tick-previous)/20000.);
             config.windows.emplace_back(tick/20000.-.001,tick/20000.+.06);
             previous=tick;
@@ -1147,7 +1183,13 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     config.model.allocatedCableLengths={distal};
     if(corrected || development) {
         auto& bounds=config.search.bounds.at(2);
-        ASSERT_EQ(bounds.minimumResistance,development ? 59404377. : 62068322.);
+        if(reference) {
+            ASSERT_EQ(bounds.minimumResistance,86e6);
+            ASSERT_EQ(config.model.inputs[2].synapses,1);
+            config.model.inputs[2].synapses=2;
+        } else {
+            ASSERT_EQ(bounds.minimumResistance,development ? 59404377. : 62068322.);
+        }
         ASSERT_EQ(bounds.maximumResistance,bounds.minimumResistance);
         config.model.inputs[2].resistance=resistance;
         bounds.minimumResistance=bounds.maximumResistance=resistance;
@@ -1272,6 +1314,22 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     ASSERT_EQ(restored->modelRevision,id);ASSERT_EQ(restored->parameters,expected);
     const auto recognition=save("recognition.json",ConvertNativeSoloPhysicalModelDataToRecognition(
         solo,{}, {},f.storage,f.environment,implementation));
+    if(reference) {
+        // The proposed development threshold must never enter calibration DATA.
+        const auto frozen=PrepareNativeFrozenPhysicalModelData(recognition,f.storage,f.environment,implementation);
+        ASSERT_EQ(frozen->parameters,expected);
+        ASSERT_EQ(frozen->modelRevision,recognition["model_revision"].toString().toStdString());
+        ASSERT_FALSE(recognition.contains("threshold"));
+        const auto metadata=recognition["neuron"].toObject()["metadata"].toObject();
+        ASSERT_EQ(metadata["calibration"].toObject()["threshold"],QJsonValue(1.));
+        ASSERT_FALSE(frozen->calibrationConfirmed);
+        ASSERT_EQ(f.CurrentIdentity(),after);
+        save("complete.json",{{"samples",samples.size()},{"presentations_before_edit",1},
+            {"presentations_after_edit",0},{"threshold",1.},{"certificate",false},
+            {"calibration_confirmed",false},{"solo_revision",solo["model_revision"]},
+            {"recognition_revision",recognition["model_revision"]}});
+        return;
+    }
     const auto candidate=save("candidate.json",CreateNativePhysicalThresholdCandidate(
         recognition,threshold,f.storage,f.environment,implementation));
     const auto frozen=PrepareNativeFrozenPhysicalModelData(candidate,f.storage,f.environment,implementation);
