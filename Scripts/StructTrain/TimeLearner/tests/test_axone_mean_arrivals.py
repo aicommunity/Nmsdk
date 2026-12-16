@@ -2,7 +2,7 @@ import unittest
 
 from ..axone_development_response import _soma
 from ..axone_mean_timing import Sample
-from ..axone_mean_arrivals import infer_arrivals
+from ..axone_mean_arrivals import ReceiverState, infer_arrivals, infer_history
 
 
 class ArrivalTest(unittest.TestCase):
@@ -22,6 +22,33 @@ class ArrivalTest(unittest.TestCase):
                       dict(frequency=2000), dict(threshold=True), dict(threshold=.1)):
             with self.assertRaises(ValueError):
                 infer_arrivals(self.trace, **{**self.profile, **other})
+
+    def test_state_precedes_each_excitation(self):
+        history = infer_history(iter(self.trace), **self.profile)
+        self.assertEqual(history.proposal, infer_arrivals(self.trace, **self.profile))
+        self.assertEqual(history.before[0], ReceiverState(106, 0., 0., 0.))
+        self.assertEqual(len(history.before), 4)
+        for state, start in zip(history.before, history.proposal.onsets):
+            self.assertEqual(state.tick, start - 1)
+            self.assertAlmostEqual(state.soma, self.trace[start - 1].potential, places=14)
+            dendrite = (state.soma - .8 * self.trace[start - 2].potential) / .2
+            self.assertAlmostEqual(state.dendrite, dendrite, places=14)
+            expected = sum((1. - .95**20) * .95**(start - t - 20)
+                           for t in history.proposal.onsets if t < start)
+            self.assertAlmostEqual(state.transmitter, expected, places=14)
+
+    def test_history_reconstructs_through_roundoff(self):
+        exact = infer_history(self.trace, **self.profile)
+        old = self.trace[340]
+        self.trace[340] = Sample(340, old.potential + 2.e-10, 0)
+        observed = infer_history(self.trace, **self.profile)
+        self.assertEqual(observed.before, exact.before)
+        self.assertGreater(observed.proposal.max_error, exact.proposal.max_error)
+
+    def test_history_requires_full_silent_window(self):
+        for tail in ([], [Sample(30000, 0., 1)], [Sample(30000, 5.e-10, 0)]):
+            with self.assertRaises(ValueError):
+                infer_history(iter(self.trace[:-1] + tail), **self.profile)
 
     def test_whole_window_is_checked(self):
         for tail in ([], [Sample(30000, 0., 1)], [Sample(30000, float("nan"), 0)],
