@@ -5,12 +5,14 @@ Previous target intervals, observation windows and run name are removed.
 No calibration or evaluation packets are arguments of the fitting step.
 """
 from copy import deepcopy
+from dataclasses import dataclass
 from math import isfinite
 from pathlib import Path
 
 from . import common_dendritic_window as window
 from . import common_temporal_comparison as common
 from . import dendr_cold_design as design
+from . import dendr_region_design as region
 from .model_identity import canonical_model_sha256 as digest
 from .native_evidence import load, require
 from .native_pipeline_worker import audit_execution, validate_job
@@ -151,3 +153,71 @@ def audit_snapshot(job, preflight, directory, conversion):
             and data['model_revision'] == stopped['model_revision'] == start['model_revision']
             and data['certificate'] is None, 'fit_unverified_snapshot')
     return data
+
+
+@dataclass(frozen=True)
+class RegionPlan:
+    """One target, one preflight, one geometry. The proposed threshold is diagnostic."""
+    job_sha256: str
+    ticks: tuple
+    decision: region.Decision
+
+    def request(self):
+        """Exact fields accepted by BranchDistalRegionAtTwentyKHz."""
+        m = self.decision.selected
+        return dict(ticks=list(self.ticks), site=m.site, length=m.length,
+                    resistance=m.resistance, middle_scale=1. + m.middle,
+                    distal_scale=1. + m.distal, threshold=self.decision.threshold)
+
+
+def fit_region(spec, target, run, preflight, *, map_tasks=map):
+    """Use only the released target and the audited, untrained one-section model."""
+    job = initial_job(spec, target, run)
+    audit_execution('preflight', Path(preflight), job)
+    initial = load(Path(preflight)/'initial-state.json')
+    ticks = window.decode(target).ticks
+    decision = region.propose(initial, ticks, refine=True, resolve_conflict=True,
+                              map_tasks=map_tasks)
+    require(abs(decision.amplitude_error) <= 1.e-5 and decision.gap > 8.e-10
+            and 0. < decision.threshold < 1., 'region_design_bounds')
+    return RegionPlan(job['sha256'], ticks, decision)
+
+
+def audit_region_reference(spec, target, run, plan, assembled_request, model):
+    """Bind the physical recognition DATA to the preflight and both channel groups.
+
+    The native fixture also exports a development threshold candidate. Never
+    substitute that candidate for the unit-threshold calibration reference.
+    """
+    from .physical_model_data_evidence import audit_physical_model_data
+    job = initial_job(spec, target, run)
+    require(plan.job_sha256 == job['sha256'] and plan.ticks == window.decode(target).ticks
+            and assembled_request == plan.request(), 'region_request_changed')
+    audit = audit_physical_model_data(model, frozen=True)
+    require(audit['effective_threshold'] == 1. and 'threshold' not in model
+            and 'source_model_data' in model and model['data_only']
+            and model['certificate'] is None, 'region_reference_only')
+    m = plan.decision.selected
+    cfg = job['configuration']
+    cfg['run_id'] = 'development/branch-region'
+    cfg['composite_measurement']['maximum_total_primary_bytes'] = 1
+    cfg['model']['allocated_cable_lengths'] = [m.length]
+    inputs = cfg['model']['inputs']
+    for entry in inputs[:2]:
+        entry['attachment'] = m.length
+    inputs[2].update(attachment=m.site, synapses=2, resistance=m.resistance)
+    cfg['search']['bounds'][2].update(minimum_resistance=m.resistance,
+                                      maximum_resistance=m.resistance)
+    parameters = [dict(length=x['attachment'], resistance=x['resistance'],
+                       synapses=x['synapses']) for x in inputs]
+    require(model['configuration'] == cfg and model['parameters'] == parameters
+            and model['implementation_id'] == job['implementation_id'],
+            'region_reference_geometry')
+    state = model['source_model_data']['capacitance_state']
+    scales = {'Dendrite1_' + str(j): (1. + m.distal if j > m.site else
+                                       1. + m.middle if j > 1 else 1.)
+              for j in range(1, m.length + 1)}
+    require(state['membrane_scales'] == scales and state['maximum_relative_change'] == .04
+            and state['applied_model_revision'] == model['model_revision'],
+            'region_reference_capacitances')
+    return model['model_revision']

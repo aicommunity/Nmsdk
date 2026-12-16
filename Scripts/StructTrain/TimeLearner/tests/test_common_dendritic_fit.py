@@ -77,3 +77,35 @@ class DirectFit(TestCase):
         proposal['parameters'][2]['length'] = 1
         with self.assertRaisesRegex(EvidenceError, 'fit_invalid_geometry'):
             fit._snapshot_job(job, proposal)
+
+    def test_region_uses_only_the_checked_input(self):
+        from pathlib import Path
+        m = fit.region.Layout(83, 42, 73716503, -.001, .01)
+        d = fit.region.Decision(m, m, 'fixed_length', 545, 545, 0., 4.e-6, .129, 4.e-6, None)
+        with patch.object(fit, 'audit_execution') as audit, patch.object(fit, 'load', return_value={}), \
+                patch.object(fit.region, 'propose', return_value=d) as propose:
+            plan = fit.fit_region(self.spec, self.target, 'run', 'initial')
+        audit.assert_called_once_with('preflight', Path('initial'),
+                                      fit.initial_job(self.spec, self.target, 'run'))
+        propose.assert_called_once_with({}, self.packet_ticks(), refine=True,
+                                        resolve_conflict=True, map_tasks=map)
+        request = plan.request()
+        self.assertEqual(request, dict(ticks=list(self.packet_ticks()), site=42, length=83,
+                                       resistance=73716503, middle_scale=.999,
+                                       distal_scale=1.01, threshold=.129))
+        request['ticks'][1] += 1
+        self.assertEqual(plan.ticks, self.packet_ticks())
+        for name, row in [('run', request), ('changed', plan.request()),
+                          ('run', dict(plan.request(), threshold=.13))]:
+            with self.assertRaisesRegex(EvidenceError, 'region_request_changed'):
+                fit.audit_region_reference(self.spec, self.target, name, plan, row, {})
+
+    def packet_ticks(self):
+        return tuple(self.target['expected_source_ticks'])
+
+    def test_failed_region_preflight_never_proposes_a_layout(self):
+        with patch.object(fit, 'audit_execution', side_effect=ValueError('preflight')), \
+                patch.object(fit.region, 'propose') as propose:
+            with self.assertRaisesRegex(ValueError, 'preflight'):
+                fit.fit_region(self.spec, self.target, 'run', 'initial')
+            propose.assert_not_called()
