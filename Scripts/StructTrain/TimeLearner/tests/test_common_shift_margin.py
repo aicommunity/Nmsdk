@@ -2,7 +2,8 @@ from dataclasses import replace
 import unittest
 
 from ..common_shift_margin import (DevelopmentPanel, DevelopmentResponse,
-                                   assess, assess_pair)
+                                   assess, assess_pair, recorded_interval)
+from ..common_temporal_comparison import END, HZ, WIDTH, Trace, digest, packet
 
 
 class ShiftMarginTest(unittest.TestCase):
@@ -181,3 +182,73 @@ class DevelopmentPanelTest(unittest.TestCase):
             self.assertEqual(change.original, change.modified)
             self.assertAlmostEqual(change.modified.level.midpoint, .785)
             self.assertEqual(change.modified.control_margins, ())
+
+
+class RecordedPanelTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        near = tuple((20, 190+i, 353, 520) for i in range(8))
+        far = tuple((20, 80+i, 250, 520) for i in range(8))
+        cls.plan = DevelopmentPanel((20, 187, 353, 520), near + far)
+        cls.graph = digest("receiver")
+        time = tuple(t/HZ for t in range(END+1))
+        quiet = (0.,)*(END+1)
+        cls.rows = []
+        for slot, times in enumerate((cls.plan.center,) + cls.plan.modified):
+            source = list(quiet)
+            for k in times:
+                source[k:k+WIDTH] = [1.]*WIDTH
+            potential = list(quiet)
+            if slot == 0:
+                potential[519:522] = [.2, .5, .75]
+            elif slot == 8:
+                potential[400] = .25
+            else:
+                potential[601] = .1
+            cls.rows.append(Trace(slot, digest(["run", slot]), digest(["file", slot]),
+                                  cls.graph, 1., packet(times).isi, time, tuple(source),
+                                  quiet, tuple(potential)))
+
+    def measure(self, rows, **overrides):
+        args = dict(fingerprint=self.plan.fingerprint, graph=self.graph)
+        return recorded_interval(self.plan, traces=rows, **dict(args, **overrides))
+
+    def test_midpoint_and_first_crossing(self):
+        r = self.measure(reversed(self.rows))
+        self.assertEqual(self.measure(self.rows), r)
+        self.assertEqual((r.early, r.lower, r.upper, r.midpoint), (.2, .25, .75, .5))
+        self.assertEqual((r.limiting_slots, r.crossing), ((8,), 520))
+        self.assertEqual(r.recordings, tuple(x.recording for x in self.rows))
+
+    def test_early_target_can_limit_the_gap(self):
+        y = list(self.rows[0].potential)
+        y[519] = .4
+        r = self.measure([replace(self.rows[0], potential=tuple(y))]+self.rows[1:])
+        self.assertEqual((r.limiting_slots, r.lower, r.crossing), ((0,), .4, 521))
+
+    def test_missing_repeated_or_misplaced(self):
+        for rows in (self.rows[:-1], self.rows + self.rows[:1],
+                     [replace(self.rows[0], slot=3)]+self.rows[1:]):
+            with self.assertRaises(ValueError):
+                self.measure(rows)
+        for key in ("run", "recording"):
+            row = replace(self.rows[0], **{key: getattr(self.rows[1], key)})
+            with self.assertRaisesRegex(ValueError, "reused development"):
+                self.measure([row]+self.rows[1:])
+
+    def test_binding_and_silent_reference(self):
+        for key in ("fingerprint", "graph"):
+            with self.assertRaises(ValueError):
+                self.measure(self.rows, **{key: digest("different")})
+        row = self.rows[0]
+        for changes in (dict(output=(1.,)+row.output[1:]), dict(threshold=.5),
+                        dict(source=self.rows[1].source), dict(time=row.time[:-1])):
+            with self.assertRaises(ValueError):
+                self.measure([replace(row, **changes)]+self.rows[1:])
+
+    def test_no_resolved_gap_or_saturated_trace(self):
+        for upper in (.23, .25 + 7.e-10, 1.):
+            y = list(self.rows[0].potential)
+            y[520:522] = [upper, upper]
+            with self.assertRaises(ValueError):
+                self.measure([replace(self.rows[0], potential=tuple(y))]+self.rows[1:])

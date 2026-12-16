@@ -6,7 +6,7 @@ No inference about repeat discharges or test admission is made here.
 from dataclasses import dataclass
 from math import isfinite
 
-from .common_temporal_comparison import digest, near_target, packet, require
+from .common_temporal_comparison import digest, near_target, packet, read_panel, require
 
 _TOL = 4.e-10
 
@@ -200,3 +200,50 @@ def assess_pair(plan: DevelopmentPanel, *, dendrite: DevelopmentResponse,
         require(response.method == method and response.fingerprint == plan.fingerprint
                 and _packet(response.center).ticks == plan.center, "development binding")
     return {method: _change(plan, response) for method, response in pair.items()}
+
+
+@dataclass(frozen=True)
+class RecordedInterval:
+    """One development estimate. Slot zero is the early target bound."""
+    fingerprint: str
+    graph: str
+    recordings: tuple
+    runs: tuple
+    early: float
+    lower: float
+    upper: float
+    limiting_slots: tuple
+    midpoint: float
+    crossing: int
+
+
+def recorded_interval(plan: DevelopmentPanel, *, fingerprint, graph, traces):
+    """Measure the modified panel in fresh, individually reset windows.
+
+    Supply the previously committed fingerprint and native graph identity
+    separately from the audited traces. Only this development protocol
+    fixes the target at slot zero and requires one process per input.
+    The crossing is a forecast on the silent trace, not an observed spike.
+    """
+    require(plan.fingerprint == fingerprint, "development fingerprint")
+    panel = tuple(packet(ticks) for ticks in (plan.center,) + plan.modified)
+    rows = tuple(traces)
+    reports = read_panel(panel, rows, graph, 1.)
+    require(all(not r["spikes"] for r in reports), "active reference")
+    ordered = sorted(rows, key=lambda row: row.slot)
+    recordings = tuple(row.recording for row in ordered)
+    runs = tuple(row.run for row in ordered)
+    require(len(set(recordings)) == len(set(runs)) == len(panel),
+            "reused development window")
+
+    early = _peak(reports[0]["before"])
+    upper = _peak(reports[0]["after"])
+    bounds = [early] + [_peak(max(r["before"], r["after"])) for r in reports[1:]]
+    lower = max(bounds)
+    require(upper - lower > 2. * _TOL, "unresolved recorded gap")
+    limiting = tuple(i for i, value in enumerate(bounds) if lower - value <= _TOL)
+    midpoint = (lower + upper) / 2.
+    crossing = next(t for t, value in enumerate(ordered[0].potential)
+                    if value >= midpoint)
+    return RecordedInterval(fingerprint, graph, recordings, runs, early, lower,
+                            upper, limiting, midpoint, crossing)
