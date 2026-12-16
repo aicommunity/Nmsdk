@@ -1081,7 +1081,10 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     const bool guarded=selection=="guarded-reference";
     // A distinct distal site and a single middle synapse are independent
     // choices. Only the explicit combined request may use both at once.
-    const bool fourSites=selection=="single-extended-reference";
+    // The second probe is opt-in. Existing reference requests keep their
+    // original budget of one isolated presentation before the edit.
+    const bool measureMiddle=selection=="single-extended-measure-middle";
+    const bool fourSites=selection=="single-extended-reference" || measureMiddle;
     const bool extended=selection=="extended-reference" || guarded || fourSites;
     const bool shared=selection=="shared-reference";
     const bool single=selection=="single-reference" || fourSites;
@@ -1341,7 +1344,7 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     ASSERT_EQ(edit.status,NativeEditStatus::Applied)<<edit.reason;
     const auto after=save("changed.json",f.CurrentIdentity());
     ASSERT_NE(after["sha256"],before["sha256"]);
-    if(corrected) {
+    if(corrected || measureMiddle) {
         QJsonArray response;
         ASSERT_NO_FATAL_FAILURE(probe(after,true,response));
     }
@@ -1381,7 +1384,7 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
             ASSERT_EQ(f.CurrentIdentity(),after);
         }
         save("complete.json",{{"samples",samples.size()},{"presentations_before_edit",1},
-            {"presentations_after_edit",0},{"threshold",1.},{"certificate",false},
+            {"presentations_after_edit",int(measureMiddle)},{"threshold",1.},{"certificate",false},
             {"calibration_confirmed",false},{"solo_revision",solo["model_revision"]},
             {"recognition_revision",recognition["model_revision"]}});
         return;
