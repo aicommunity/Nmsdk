@@ -218,7 +218,10 @@ class RegionPlan:
 
 def _automatic_region(initial, ticks, map_tasks):
     """Choose one bank from the initial trace, with no retry on a failed fit."""
-    prepared = region._prepare(initial, ticks)
+    return _automatic_prepared(initial, ticks, region._prepare(initial, ticks), map_tasks)
+
+
+def _automatic_prepared(initial, ticks, prepared, map_tasks):
     packets, design, _ = prepared
     if design['status'] != 'check':
         raise ValueError(design.get('reason') or 'initial design not admitted')

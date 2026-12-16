@@ -215,7 +215,10 @@ def _match_envelope(start, model, ticks, anchor, reference):
 
 def place(initial, ticks, *, map_tasks=map) -> Placement:
     """Choose one discrete location and refine once at the predicted peak."""
-    _, design, _ = region._prepare(initial, ticks)
+    return _place(initial, ticks, region._prepare(initial, ticks)[1], map_tasks)
+
+
+def _place(initial, ticks, design, map_tasks):
     if (design['status'] != 'check' or type(design.get('count')) is not int
             or design['count'] != 1):
         raise ValueError("single middle contact required")
@@ -247,7 +250,11 @@ def place(initial, ticks, *, map_tasks=map) -> Placement:
 
 def propose(initial, ticks, *, map_tasks=map) -> FourSiteDecision:
     """Validate a fixed proposal against four shifts and two separate controls."""
-    plan = place(initial, ticks, map_tasks=map_tasks)
+    return _evaluate(place(initial, ticks, map_tasks=map_tasks), map_tasks)
+
+
+def _evaluate(plan, map_tasks):
+    ticks = plan.ticks
     packets = region._packets(ticks)
     joint = (ticks[0], ticks[1] + 1, ticks[2] + 1, ticks[3])
     prefix = region._prefix_probe(ticks)
