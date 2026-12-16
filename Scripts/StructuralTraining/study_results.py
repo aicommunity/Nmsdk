@@ -139,7 +139,8 @@ def inputs():
                             other_steps=len(meta['history'])-meta['effective'],D=ref['D'],S=ref['S'],
                             peak_ms=peak[3],reference_ms=peak[2],diff_ms=peak[4],
                             error_pct=amp[3],reference_pct=amp[2],diff_pp=amp[4]))
-    assert len(results)==39
+    assert len(results)==39 and len(timings)==195
+    assert all(r['transit_diff_ms']==0 for r in timings),'Delay from actual onset changed'
     write_table('panel.csv',results)
     write_table('timings.csv',timings)
     print(len(results),'runs. Nonzero peak deltas',[(r['case'],r['diff_ms']) for r in results if abs(float(r['diff_ms']))>1e-7])

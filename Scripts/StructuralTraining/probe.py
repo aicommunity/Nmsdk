@@ -1,5 +1,6 @@
 """Build the acceptance driver from a configured Release Ninja tree (Windows)."""
 import argparse
+import sys
 from pathlib import Path
 import re
 import subprocess
@@ -73,6 +74,32 @@ if args.layout:
     text=text.replace('QApplication a(argc, argv);','QApplication a(argc, argv); a.setApplicationName("GuiLayoutAudit"); a.setProperty("uiTestIni",qEnvironmentVariable("LAYOUT_INI",qEnvironmentVariable("LAYOUT_OUT")+"/user.ini"));')
 (build/(target+".cpp")).write_text(text,encoding="utf-8")
 ninja=(build/"build.ninja").read_text(encoding="utf-8")
+if sys.platform.startswith("linux") and args.scenarios:
+    # Single-configuration Ninja. Use the same objects, flags, Qt and Rdk libraries.
+    # Do not execute the deployment rule from the production link.
+    edges=[]
+    for edge in ninja.split("\n\n"):
+        if not re.search(r"^build (?:\S*/NeuroModeler\.dir/main\.cpp\.o|(?:\S*/)?NeuroModeler): ",edge,re.M):
+            continue
+        edge="build "+edge.split("\nbuild ")[-1].removeprefix("build ")
+        edge=re.sub(r" \|\| [^\n]+","",edge)
+        edge=re.sub(r"  (POST_BUILD|PRE_LINK) = .*",r"  \1 = :",edge)
+        edge=edge.replace("  INCLUDES = ",f'  INCLUDES = -I"{source.parent}" -I"{root}/Libraries/Nmsdk-PulseLib" ')
+        edge=edge.replace("main.cpp.o",target+".cpp.o")
+        if "EXECUTABLE_LINKER" in edge:
+            output=edge[6:edge.index(": ")]
+            edge=edge.replace(output,"runtime/Release/"+target)
+        else:
+            edge=edge.replace(source.as_posix().replace(" ","$ "),target+".cpp")
+            assert " "+target+".cpp" in edge,edge[:400]
+        edges.append(edge)
+    assert len(edges)==2,len(edges)
+    (build/"runtime/Release").mkdir(exist_ok=True,parents=True)
+    (build/"probe-cache"/target).mkdir(parents=True,exist_ok=True)
+    path=build/(target+".ninja")
+    path.write_text("builddir = probe-cache/"+target+"\ninclude CMakeFiles/rules.ninja\n"+"\n\n".join(edges)+"\n",encoding="utf-8")
+    subprocess.run(["ninja","-f",path.name],cwd=build,check=True)
+    raise SystemExit
 edges=[e for e in ninja.split("\n\n") if re.search(r"^build (?:.*\\"+exe+r".dir\\main.cpp.obj|.*\\"+exe+r".exe): ",e,re.M)]
 assert len(edges)==2,len(edges)
 e="\n\n".join("build "+z.split("\nbuild ")[-1].removeprefix("build ") for z in edges)
