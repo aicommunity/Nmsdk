@@ -6,6 +6,7 @@ One inward projection precedes a distal-only or a two-region correction.
 A finite check is obligatory. This is not a training certificate.
 """
 from dataclasses import dataclass, replace
+from functools import partial
 from math import floor, fsum, isfinite
 
 from . import dendr_cold_design as cold
@@ -70,7 +71,7 @@ def _signal(ticks):
     return y
 
 
-def _trace(task):
+def _trace(task, *, tip=None):
     """Finite projection, optionally with derivatives at the supplied layout.
 
     The gradients are taken with respect to the two fractional capacitance
@@ -78,17 +79,20 @@ def _trace(task):
     """
     model, ticks, isolated, gradients = task
     m, length = model.site, model.length
+    if tip is not None and (type(tip) is not int or not length < tip <= 512):
+        raise ValueError("invalid extended contact")
+    end = length if tip is None else tip
     source = inp.transmitter(_signal(ticks), 20., 20.)
     y = [0.] * len(source)
     slopes = [[0.] * len(source) for _ in range(3)] if gradients else ()
-    for j in range(m if isolated else length, -1, -1):
-        scale = 1. + (model.distal if j > m else model.middle if j >= 2 else 0.)
+    for j in range(m if isolated else end, -1, -1):
+        scale = 1. + (model.distal if m < j <= length else model.middle if 2 <= j <= m else 0.)
         alpha = .2 / scale
         multiplier = (2.e7 / model.resistance if j == m else
-                      1.e7 / 86.e6 if not isolated and j in (1, length) else 0.)
+                      1.e7 / 86.e6 if not isolated and j in (1, length, tip) else 0.)
         x = 0.
         deriv = [0., 0., 0.]
-        region = 1 if j > m else 0 if j >= 2 else -1
+        region = 1 if m < j <= length else 0 if 2 <= j <= m else -1
         for k, upstream in enumerate(y):
             z = multiplier * source[k]
             h = 1. + z
@@ -440,3 +444,104 @@ def propose(initial, ticks, *, map_tasks=map, refine=False, resolve_conflict=Fal
     if use_refinement:
         return _refine(result, final_rows, anchor, reference, ticks[-1], run)
     return result
+
+
+@dataclass(frozen=True)
+class ExtendedDecision:
+    """One extra 86 MOhm contact beyond selected.length on the same branch."""
+    base: Decision
+    selected: Layout
+    tip: int
+    peak_tick: int
+    linear_gap: float
+    gap: float
+    threshold: float
+
+
+def _tip_position(length, first, last):
+    tip = 1 + cold.section_count(last - first, 4)
+    if not length < tip <= 512:
+        raise ValueError("extension must lie beyond the shared contact")
+    return tip
+
+
+def _extension_step(rows, tick, distal):
+    """Maximise the smallest of four tangent gaps at their existing peaks.
+
+    The domain also keeps the target maximum at tick. A different peak
+    on a displaced input can still invalidate this single proposal.
+    """
+    if len(rows) != 5 or not abs(distal) <= .04:
+        raise ValueError("invalid extension domain")
+    target, _, slope, _ = rows[0]
+    if target.index(max(target)) != tick:
+        raise ValueError("extension moved target peak")
+    left, right = -.04 - distal, .04 - distal
+    for i, v in enumerate(target):
+        if i == tick:
+            continue
+        slack = target[tick] - v - _EPS
+        if slack <= 0.:
+            raise ValueError("ambiguous target peak")
+        change = slope[tick] - slope[i]
+        if change > 0.:
+            left = max(left, -slack / change)
+        elif change < 0.:
+            right = min(right, -slack / change)
+
+    lines = []
+    corners = [left, right]
+    for y, _, derivative, _ in rows[1:]:
+        k = y.index(max(y))
+        gap = target[tick] - y[k]
+        rate = slope[tick] - derivative[k]
+        for previous, gradient in lines:
+            if gradient != rate:
+                point = (previous - gap) / (rate - gradient)
+                if left < point < right:
+                    corners.append(point)
+        lines.append((gap, rate))
+
+    def minimum(step):
+        return min(gap + rate * step for gap, rate in lines)
+
+    # Round the fractional capacitance, not the voltages under comparison.
+    updated = round(distal + max(corners, key=minimum), 10)
+    step = updated - distal
+    value = target[tick] + slope[tick] * step
+    predicted = value - max(max(v + s * step for v, s in zip(y, derivative))
+                            for y, _, derivative, _ in rows[1:])
+    if (not left <= step <= right or not abs(updated) <= .04
+            or min(minimum(step), predicted) <= _EPS):
+        raise ValueError("no resolved extension step")
+    return updated, predicted
+
+
+def propose_extended(initial, ticks, *, map_tasks=map):
+    """Design from the initial state and one packet, with no negative records.
+
+    Extend the passive branch at nominal capacitance. Only sections between
+    the middle and the former distal contact change capacitance. These lie
+    outside the isolated middle path already checked by propose().
+    """
+    packets = _packets(ticks)
+    base = propose(initial, ticks, map_tasks=map_tasks, refine=True, resolve_conflict=True)
+    source = inp.transmitter(_signal(ticks), 20., 20.)
+    proximal = inp.isolated([v / 86.e6 for v in source], 1)
+    refs = cold.references(proximal, ticks)
+    tick = refs[-1]['tick']
+    tip = _tip_position(base.selected.length, refs[0]['tick'], tick)
+    trace = partial(_trace, tip=tip)
+
+    def evaluate(model, gradients):
+        _validate_layout(model, base.initial)
+        return list(map_tasks(trace, [(model, packet, False, gradients) for packet in packets]))
+
+    rows = evaluate(base.selected, True)
+    distal, predicted = _extension_step(rows, tick, base.selected.distal)
+    selected = replace(base.selected, distal=distal)
+    final = [row[0] for row in evaluate(selected, False)]
+    gap, level = _threshold(final, tick, ticks[-1])
+    if final[0][tick] - max(final[0][:tick] + final[0][tick+1:]) <= _EPS:
+        raise ValueError("ambiguous final peak")
+    return ExtendedDecision(base, selected, tip, tick, predicted, gap, level)
