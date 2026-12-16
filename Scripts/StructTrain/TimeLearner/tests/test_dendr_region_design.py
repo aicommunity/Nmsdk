@@ -276,3 +276,59 @@ class RegionDesignTest(unittest.TestCase):
             s = design.propose_guarded({}, (20, 187, 353, 520), map_tasks=run)
             self.assertAlmostEqual(s.threshold, .325)
             self.assertAlmostEqual(s.gap, .01)
+
+    def test_shared_has_one_physical_contact(self):
+        task = (design.Layout(5, 3, 62000000), (20, 89, 247, 520), False, False)
+        self.assertEqual(design._trace(task), design._trace(task, shared=True))
+        y, first, second = design._trace(task, shared=True, tip_resistance=44999955,
+                                         tip_derivatives=True)
+        plus, = design._trace(task, shared=True, tip_resistance=44955000)
+        minus, = design._trace(task, shared=True, tip_resistance=45045000)
+        self.assertGreater(max(first), .001)
+        self.assertLess(max(abs((a-b)/.002-d) for a,b,d in zip(plus,minus,first)), 1.e-6)
+        self.assertLess(max(abs((a+b-2.*c)/1.e-6-d)
+                            for a,b,c,d in zip(plus,minus,y,second)), 1.e-6)
+
+    def test_shared_contract(self):
+        task = (self.base, (20, 89, 247, 520), False, False)
+        for kw in (dict(shared=1), dict(shared=True, tip=126),
+                   dict(shared=True, tip_resistance=86000001)):
+            with self.assertRaises(ValueError):
+                design._trace(task, **kw)
+        with self.assertRaises(ValueError):
+            design._trace((*task[:2], True, False), shared=True)
+
+    def test_shared_unchanged_when_probe_is_below_threshold(self):
+        base = design.Decision(self.base, self.base, "base", 544, 544, 0., .1, .25, .1, None)
+        def run(trace, tasks):
+            self.assertTrue(trace.keywords["shared"])
+            self.assertEqual(len(tasks), 2)
+            return [([0.] * 544 + [.3], [], []), ([.23], [], [])]
+        with patch.object(design, "propose", return_value=base):
+            result = design.propose_shared({}, (20, 89, 247, 520), map_tasks=run)
+        self.assertIsNone(result.linear_gap)
+        self.assertEqual(result.shared_resistance, 86000000)
+        self.assertAlmostEqual(result.gap, .07)
+        self.assertEqual(result.threshold, base.threshold)
+
+    def test_shared_rejects_bad_finite_response(self):
+        base = design.Decision(self.base, self.base, "base", 544, 544, 0., .1, .25, .1, None)
+        def run(trace, tasks):
+            if trace.keywords["tip_derivatives"]:
+                return [([0.] * 544 + [.3], [0.] * 544 + [.15], [0.] * 545),
+                        ([.32], [0.], [0.])]
+            self.assertEqual(len(tasks), 6)
+            if tasks[0][-1]:
+                return [(None,)] * 6
+            return [([0.] * 543 + [prior, .33],)] + [([0.] * 544 + [v],)
+                                                    for v in (.2, .22, .21, foil, risk)]
+        with patch.object(design, "propose", return_value=base), patch.object(
+                design, "_extension_step", return_value=(.01, .01)):
+            for prior, foil, risk in ((.1, .33, .3), (.1, .3, .33), (.326, .3, .32)):
+                with self.assertRaises(ValueError):
+                    design.propose_shared({}, (20, 89, 247, 520), map_tasks=run)
+            prior, foil, risk = .1, .3, .32
+            r = design.propose_shared({}, (20, 89, 247, 520), map_tasks=run)
+            self.assertAlmostEqual(r.gap, .01)
+            self.assertAlmostEqual(r.threshold, .325)
+            self.assertEqual(r.selected, replace(self.base, distal=.01))
