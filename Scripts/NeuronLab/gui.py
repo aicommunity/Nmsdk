@@ -16,7 +16,7 @@ def test(job,scale=1,width=1366,height=725,lang='ru',dark=False,font=False):
     log=path/'tests.log';log.write_text('')
     with (path/'process.log').open('wb') as out:
         command=[str(build/'runtime/Release/NeuronLabProbe.exe'),'--scenario','neuron-lab']
-        if mode=='sweeps':
+        if mode in ('sweeps','pairTiming'):
             import psutil
             with subprocess.Popen(command,env=env,cwd=build/'runtime/Release',stdout=out,stderr=out) as r:
                 process=psutil.Process(r.pid)

@@ -96,14 +96,17 @@ inline void after(scenarios::ScenarioController& controller){
                 }
                 std::_Exit(0);
             }
-            if(mode=="presets" || mode=="sweeps"){
+            if(mode=="presets" || mode=="sweeps" || mode=="pairTiming"){
                 QStringList names={"Fig5","Fig5","Fig5","Fig5","N02Rate","N05Return","N02Pace","CableNeuronMulti","Fig5","N02Six"};
-                for(int i=1;i<=names.size();++i){
+                for(int i=mode=="pairTiming"?10:1;i<=names.size();++i){
                     pick(names[i-1]);w.view->setCurrentIndex(3);w.series.preset->setCurrentIndex(i);
                     if(i==1){w.cmp.left->setValue(105);w.cmp.right->setValue(200);}
                     w.seriesPreset();
+                    for(int j=2;j<w.reference.names.size();++j){
+                        if(w.reference.time(0,j)!=w.reference.val(0,w.reference.input(j)?0:1))ensure(false,"channel time");
+                    }
                     ensure(w.left()==0 && std::abs(w.right()*1000.-w.duration->value())<1.e-6,"preset window "+QString::number(i));
-                    if(mode=="sweeps"){
+                    if(mode=="sweeps" || mode=="pairTiming"){
                         QTimer timer;
                         QEventLoop loop;
                         QElapsedTimer clock;
