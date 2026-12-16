@@ -10,8 +10,9 @@ from dataclasses import dataclass
 from hashlib import sha256
 from io import StringIO
 import json
+from math import fsum
 from pathlib import Path
-from typing import Iterable
+from typing import Iterable, Optional
 import zlib
 
 from .axone_development_response import _WIDTH
@@ -61,6 +62,60 @@ class PacketDesign:
         """
         _check_request(self.reference_request(), request)
         _check_request(request, captured)
+
+
+@dataclass(frozen=True)
+class ShiftCheck:
+    """A fixed-level development diagnostic. Carries no calibration status."""
+    transfer: Transfer
+    arrivals: tuple[int, ...]
+    peak: float
+    first_crossing: Optional[int]
+    threshold: float
+    margin: float
+
+    @property
+    def separates(self) -> bool:
+        return self.margin > _TOL
+
+
+def check_joint_shift(plan: PacketDesign, *, threshold: float, archive_sha256: str) -> ShiftCheck:
+    """Test one common displacement without changing the model or the level.
+
+    Select the direction with less summed peak loss for the four individual
+    shifts. Within four peak uncertainties prefer the later displacement.
+    Predict the actual combined transfer, which need not be additive. The
+    signed margin covers the target, its early maximum and all five shifts.
+    A first crossing predicts no subsequent firing or recovery dynamics.
+    """
+    if type(threshold) is not float or not 0. < threshold <= 1.:
+        raise ValueError("invalid receiver threshold")
+    trial, receiver = plan.trial, plan.receiver
+    peaks = plan.shifted_peaks
+    if len(peaks) != 4 or not all(0. <= p < 1. for p in (receiver.early, *peaks)):
+        raise ValueError("invalid individual peaks")
+    loss = [fsum(receiver.peak - p for p in peaks[i::2]) for i in (0, 1)]
+    step = -1 if loss[0] < loss[1] - 4. * _TOL else 1
+    transfer = check_transfer(trial.center, (step, step), gain=trial.gain,
+                              threshold=trial.turn_on, archive_sha256=archive_sha256)
+    if not transfer.onset_changes or not any(transfer.onset_changes):
+        raise ValueError(f"unresolved joint shift: {transfer.status}")
+    a = receiver.arrivals
+    if tuple(k + 80 for k in transfer.original_edges[::2]) != a.onsets:
+        raise ValueError("receiver and stem disagree")
+    starts = tuple(k + 80 for k in transfer.shifted_edges[::2])
+    signal = _response(starts, a.delays)
+    peak = max(signal)
+    first = next((k for k, v in enumerate(signal) if v >= threshold), None)
+    if first is not None and (signal[first] - threshold <= _TOL
+                              or max(signal[:first], default=0.) >= threshold - _TOL):
+        raise ValueError("unresolved joint crossing")
+    margin = min(receiver.peak - threshold,
+                 threshold - max(receiver.early, *peaks, peak))
+    if abs(margin) <= _TOL:
+        raise ValueError("unresolved threshold margin")
+    arrivals = tuple(k + delay - 40 for k, delay in zip(starts, a.delays))
+    return ShiftCheck(transfer, arrivals, peak, first, threshold, margin)
 
 
 def prepare(center: tuple[int, ...], *, gain: float, stem_threshold: float,
