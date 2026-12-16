@@ -34,7 +34,7 @@ inline void before(scenarios::ScenarioController& controller,RDK::UApplication& 
         qApp->setPalette(colors);
     }
     int count=qEnvironmentVariableIntValue("SC_COUNT");
-    for(int i=2;i<count;++i){
+    for(int i=controller.registry.items.size();i<count;++i){
         auto item=controller.registry.items.at(i%2);
         item.id=QString::number(i);item.title="Example "+item.id;
         controller.registry.add(item,controller.registry.factories.at("designer"));
@@ -55,7 +55,11 @@ inline void before(scenarios::ScenarioController& controller,RDK::UApplication& 
         QTest::keyClick(general,Qt::Key_Right);
         check(training->isChecked(),"arrow selection");
         capture(dialog,"selector");
-        if(mode()=="third"){QTest::mouseClick(dialog->findChild<QAbstractButton*>("card-2"),Qt::LeftButton);return;}
+        if(mode()=="third"){
+            auto lab=dialog->findChild<QAbstractButton*>("card-neuron-lab");
+            check(lab&&lab->isVisible()&&!lab->geometry().intersects(training->geometry()),"lab tile");
+            QTest::mouseClick(lab,Qt::LeftButton);return;
+        }
         if(mode()=="designer"){QTest::mouseClick(general,Qt::LeftButton);return;}
         if(mode()=="remember")dialog->findChild<QCheckBox*>("directStart")->click();
         QTest::keyClick(training,Qt::Key_Return);
@@ -65,7 +69,11 @@ inline void after(scenarios::ScenarioController& controller,RDK::UApplication& a
     QTimer::singleShot(300,qApp,[&controller,&app]{
         auto* window=controller.activeWindow();
         check(window && window->isVisible(),"active window");
-        if(mode()=="designer" || mode()=="third" || mode()=="config"){
+        if(mode()=="third"){
+            check(window->objectName()=="NeuronLab","neuron-lab window");
+            capture(window,"laboratory");record("PASS");qApp->quit();return;
+        }
+        if(mode()=="designer" || mode()=="config"){
             check(dynamic_cast<UGEngineControlWidget*>(window)!=nullptr,"designer");
             if(mode()=="config")check(app.GetProjectOpenFlag(),"legacy config");
             capture(window,"designer");record("PASS");qApp->quit();return;

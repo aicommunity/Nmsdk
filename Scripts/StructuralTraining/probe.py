@@ -12,7 +12,10 @@ parser.add_argument("--gui",action="store_true")
 parser.add_argument("--holdout",action="store_true")
 parser.add_argument("--scenarios",action="store_true")
 parser.add_argument("--layout", action="store_true")
+parser.add_argument("--lab",action="store_true")
+parser.add_argument("--labbench",action="store_true")
 args=parser.parse_args()
+if args.lab:args.gui=True
 if args.layout: args.gui=True
 if args.scenarios: args.gui=True
 build=args.build.resolve()
@@ -20,16 +23,28 @@ exe="NeuroModeler" if args.gui else "NeuroModelerConsole"
 target="StructuralGuiProbe" if args.gui else "StructuralSessionProbe"
 if args.scenarios: target="ScenarioProbe"
 if args.layout: target="GuiLayoutAudit"
+if args.lab:target="NeuronLabProbe"
+if args.labbench:target="NeuronLabBench"
 source=root/"App"/exe/"main.cpp"
 text=source.read_text(encoding="utf-8-sig")
 header=root/"Tests/Integration/GUI"/(target+".h")
 if args.diagnostic: target+="Diagnostic"
 if args.holdout: target+="Holdout"
-if args.scenarios:
+if args.lab:
+    text=text.replace("QProgressDialog* d(NULL);",f'#include "{header.as_posix()}"\nQProgressDialog* d(NULL);')
+    text=text.replace("    const int result=a.exec();","    lab_test::after(controller);\n    const int result=a.exec();")
+    text=text.replace("QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);","if(!qEnvironmentVariableIsSet(\"LAYOUT_FIXED_SCALE\"))QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);")
+    text=text.replace('QApplication a(argc, argv);','QApplication a(argc, argv); a.setApplicationName("NeuronLabProbe-"+qEnvironmentVariable("LAB_JOB")); a.setProperty("uiTestIni",qEnvironmentVariable("NMSDK_LAB_HOME")+"/user.ini");')
+elif args.scenarios:
     text=text.replace("QProgressDialog* d(NULL);",f'#include "{header.as_posix()}"\nQProgressDialog* d(NULL);')
     text=text.replace("    scenarios::ScenarioController controller;",'    a.setApplicationName("ScenarioProbe"); scenarios::ScenarioController controller;')
     text=text.replace("    if(!controller.start(", "    scenario_test::before(controller,application);\n    if(!controller.start(")
     text=text.replace("    const int result=a.exec();","    scenario_test::after(controller,application);\n    const int result=a.exec();")
+elif args.labbench:
+    key=" if(parser.isSet(\"neuron-lab\"))return labworker::run(AppCore.application);"
+    assert key in text
+    text=text.replace('#include "NeuronLabWorker.h"',f'#include "NeuronLabWorker.h"\n#include "{header.as_posix()}"')
+    text=text.replace(key," return labbench::run();")
 elif args.gui:
     key="    const int result=a.exec();"
     assert text.count(key)==1
@@ -45,7 +60,7 @@ else:
     std::_Exit(status);
  }
 ''')
-if args.gui and not args.scenarios and not args.layout:
+if args.gui and not args.scenarios and not args.layout and not args.lab:
     text=text.replace('QApplication a(argc, argv);','QApplication a(argc, argv); a.setApplicationName("StructuralGuiProbe"); a.setProperty("uiTestIni",qEnvironmentVariable("NMSDK_GUI_OUT")+"/user.ini");')
 if args.layout:
     # Exercise exact logical scale factors without multiplying by the host monitor DPI.
