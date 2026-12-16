@@ -288,6 +288,64 @@ class DirectFit(TestCase):
         ready['revision'] = identity['sha256'] = fit.digest(graph)
         return plan, job, plan.request(), identity, ready
 
+    def test_automatic_selects_exactly_one_bank_from_one_cold_call(self):
+        for count, fixture in [(1, self.single_fixture), (2, self.shared_fixture)]:
+            plan, _, request, _, _ = fixture()
+            seed = dict(status='check', count=count)
+            with (patch.object(fit, 'audit_execution') as audit,
+                  patch.object(fit, 'load', return_value={}),
+                  patch.object(fit.region.cold, 'propose', return_value=(seed, [])) as cold,
+                  patch.object(fit.single_contact, '_fit_single', return_value=plan.decision) as single,
+                  patch.object(fit.region, '_fit_pair', return_value=getattr(plan.decision, 'base', None)) as pair,
+                  patch.object(fit.region, '_fit_shared', return_value=plan.decision) as shared):
+                actual = fit.fit_region(self.spec, self.target, 'fresh', 'initial', automatic=True)
+            audit.assert_called_once()
+            cold.assert_called_once()
+            self.assertEqual((single.call_count, pair.call_count, shared.call_count),
+                             (1, 0, 0) if count == 1 else (0, 1, 1))
+            called = single if count == 1 else pair
+            self.assertIs(called.call_args.args[2][1], seed)
+            if count == 2:
+                self.assertIs(shared.call_args.args[3], plan.decision.base)
+                self.assertTrue(pair.call_args.kwargs['resolve_conflict'])
+                self.assertTrue(pair.call_args.kwargs['refine'])
+            self.assertEqual(actual, plan)
+            self.assertEqual(actual.request(), request)
+
+    def test_automatic_rejects_mixed_modes_before_prediction(self):
+        with (patch.object(fit, 'audit_execution'), patch.object(fit, 'load', return_value={}),
+              patch.object(fit.region, '_prepare') as prepare):
+            for opts in (dict(automatic=1), dict(automatic=True, single=True),
+                         dict(automatic=True, shared=True), dict(automatic=True, extended=True),
+                         dict(automatic=True, extended=True, guarded=True)):
+                with self.assertRaisesRegex(EvidenceError, 'region_automatic_mode'):
+                    fit.fit_region(self.spec, self.target, 'fresh', 'initial', **opts)
+            prepare.assert_not_called()
+
+    def test_automatic_stops_on_cold_refusal_or_unsupported_count(self):
+        for design in [dict(status='stop', reason='design_amplitude', count=1),
+                       *(dict(status='check', count=c) for c in (0, 3, 1., True, None))]:
+            with (patch.object(fit.region, '_prepare', return_value=((), design, None)),
+                  patch.object(fit.single_contact, '_fit_single') as single,
+                  patch.object(fit.region, '_fit_pair') as pair):
+                with self.assertRaisesRegex(ValueError, design.get('reason', 'unsupported middle')):
+                    fit._automatic_region({}, self.packet_ticks(), map)
+                single.assert_not_called()
+                pair.assert_not_called()
+
+    def test_automatic_has_no_second_attempt_when_the_selected_fit_fails(self):
+        for count in (1, 2):
+            seed = ((), dict(status='check', count=count), [])
+            with (patch.object(fit.region, '_prepare', return_value=seed) as prepare,
+                  patch.object(fit.single_contact, '_fit_single', side_effect=ValueError('single')) as single,
+                  patch.object(fit.region, '_fit_pair', side_effect=ValueError('pair')) as pair,
+                  patch.object(fit.region, '_fit_shared') as shared):
+                with self.assertRaisesRegex(ValueError, 'single' if count == 1 else 'pair'):
+                    fit._automatic_region({}, self.packet_ticks(), map)
+                prepare.assert_called_once()
+                self.assertEqual((single.call_count, pair.call_count), (1, 0) if count == 1 else (0, 1))
+                shared.assert_not_called()
+
     def test_single_mode_uses_the_cold_trace_only(self):
         plan, _, request, identity, ready = self.single_fixture()
         with patch.object(fit, 'audit_execution'), patch.object(fit, 'load', return_value={}), \

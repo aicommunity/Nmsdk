@@ -216,9 +216,30 @@ class RegionPlan:
         return row
 
 
+def _automatic_region(initial, ticks, map_tasks):
+    """Choose one bank from the initial trace, with no retry on a failed fit."""
+    prepared = region._prepare(initial, ticks)
+    packets, design, _ = prepared
+    if design['status'] != 'check':
+        raise ValueError(design.get('reason') or 'initial design not admitted')
+    count = design.get('count')
+    if type(count) is not int or count not in (1, 2):
+        raise ValueError("unsupported middle contact count")
+    if count == 1:
+        return single_contact._fit_single(initial, ticks, prepared, map_tasks=map_tasks)
+    probe = region._prefix_probe(ticks)
+    base = region._fit_pair(initial, ticks, prepared, map_tasks=map_tasks,
+                            refine=True, resolve_conflict=True)
+    return region._fit_shared(ticks, packets, probe, base, map_tasks=map_tasks)
+
+
 def fit_region(spec, target, run, preflight, *, map_tasks=map, extended=False, guarded=False,
-               shared=False, single=False):
-    """Use only the released target and the audited, untrained one-section model."""
+               shared=False, single=False, automatic=False):
+    """Use only the released target and the audited, untrained one-section model.
+
+    With automatic=True the initial calculation selects one middle contact or
+    a pair with a shared distal contact. Other modes remain explicit.
+    """
     job = initial_job(spec, target, run)
     audit_execution('preflight', Path(preflight), job)
     initial = load(Path(preflight)/'initial-state.json')
@@ -228,7 +249,13 @@ def fit_region(spec, target, run, preflight, *, map_tasks=map, extended=False, g
     require(type(shared) is bool and not (extended and shared), 'region_shared_mode')
     require(type(single) is bool and not (single and (shared or extended or guarded)),
             'region_single_mode')
-    if single:
+    require(type(automatic) is bool and not (automatic and (single or shared or extended)),
+            'region_automatic_mode')
+    if automatic:
+        decision = _automatic_region(initial, ticks, map_tasks)
+        error = (decision.amplitude_error if isinstance(decision, single_contact.SingleContact)
+                 else decision.base.amplitude_error)
+    elif single:
         decision = single_contact.propose(initial, ticks, map_tasks=map_tasks)
         error = decision.amplitude_error
     elif shared:

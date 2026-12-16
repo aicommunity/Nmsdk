@@ -46,12 +46,11 @@ def _correct(start, layout, rows, gradients, tick, isolated, anchor, reference, 
 
 def propose(initial, ticks, *, map_tasks=map) -> SingleContact:
     """One bounded regional fit with at most one amplitude correction."""
-    packets = region._packets(ticks)
-    signal = dict(frequency=20000, samples=[[i / 20000., u]
-                                           for i, u in enumerate(region._signal(ticks))])
-    design, nominal = region.cold.propose(
-        initial, signal, min_resistance=8600000, max_length=512, max_contacts=128,
-        tolerance=region._AMP, correct_timing=True)
+    return _fit_single(initial, ticks, region._prepare(initial, ticks), map_tasks=map_tasks)
+
+
+def _fit_single(initial, ticks, prepared, *, map_tasks):
+    packets, design, nominal = prepared
     if design['status'] != 'check' or design['count'] != 1:
         raise ValueError("one middle contact and an admitted initial design required")
     _, kinetics = region.cold._initial_parameters(initial, 20000)
