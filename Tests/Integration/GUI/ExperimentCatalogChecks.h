@@ -48,7 +48,11 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         home->modelFilter->setCurrentIndex(0);
         home->kind->setCurrentIndex(2);home->details->setCurrentIndex(1);shot("configuration");
         home->search->setText("epoch-51-61");check(home->configs->rowCount()==1,"unique search");
-        home->favourite->click();home->kind->setCurrentIndex(3);check(home->configs->rowCount()==1,"favourite");
+        QTest::qWait(70);
+        auto beforeFavourite=home->favourite->geometry(),beforeOpen=home->explore->geometry();
+        home->favourite->click();QTest::qWait(70);
+        check(home->favourite->geometry()==beforeFavourite && home->explore->geometry()==beforeOpen,"stable favourite");
+        home->kind->setCurrentIndex(3);check(home->configs->rowCount()==1,"favourite");
         home->favourite->click();check(home->configs->rowCount()==0,"remove favourite");
         home->search->clear();
     }
@@ -132,8 +136,15 @@ inline void studies(QWidget* window,RDK::UApplication& app){
     check(comparison && (comparison->rowCount()>0 || home->findCard(key)["references"].toArray().isEmpty()),"comparison");
     if(mode=="visual"){
         tabs->setCurrentWidget(work->findChild<QWidget*>("studyComparison"));
+        const bool docked=tabs->indexOf(side)<0;
+        check(side->isVisibleTo(work)==docked,"single visible comparison page");
         shot("compare");
+        if(!docked){
+            tabs->setCurrentWidget(side);QTest::qWait(70);
+            check(!comparison->isVisibleTo(work) && side->isVisibleTo(work),"compact article page");
+        }
         side->setCurrentIndex(1);
+        if(!docked)shot("compact-article");
         tabs->setCurrentIndex(0);tabs->setCurrentIndex(1);
         check(side->currentIndex()==1,"independent tabs");shot("article");
         side->setCurrentIndex(2);shot("reference");
@@ -159,12 +170,32 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         button("consoleStudy")->click();wait("complete",900000);
         const auto& run=work->results().back();check(run.console==run.stages,"mean matches console");
         shot("comparison");button("epochTrace")->click();shot("response");
+    }else if(mode=="stopConsole"){
+        button("consoleStudy")->click();wait("running",5000);QTest::qWait(700);
+        button("stop")->click();wait("stopped",5000);
+        check(button("consoleStudy")->isEnabled(),"can start again");
+    }else if(mode=="changed"){
+        work->findChild<QLineEdit*>("FixedLTZThreshold")->setText("0.012");
+        button("verify")->click();wait("complete",60000);
+        const auto& run=work->results().back();
+        check(run.study["baseline"].toObject()["threshold"]!=run.conditions["threshold"],"changed threshold");
+        for(int i=0;i<comparison->rowCount();++i){
+            auto item=comparison->item(i,comparison->columnCount()-1);
+            check(!item || item->text().isEmpty(),"no automatic delta");
+        }
+        shot("changed");
     }else if(mode=="check"){
         button("verify")->click();wait("complete",60000);
         check(work->results().back().result.history.empty(),"no training iterations");
     }else if(mode=="pca"){
         button("consoleStudy")->click();wait("complete",1000000);
         check(work->results().back().study["pcaSpikes"].toInt()==66,"pca spikes");
+    }else if(mode=="network"){
+        button("train")->click();wait("complete",450000);
+        button("referencePanel")->click();wait("complete",650000);
+        check(work->results().back().result.responses.size()==31,"30 control inputs and one training probe");
+        tabs->setCurrentWidget(work->findChild<QWidget*>("studyComparison"));
+        shot("network");
     }else if(mode=="panel"){
         bool verify=home->findCard(key)["action"]=="check";
         button(verify?"verify":"train")->click();wait("complete",450000);

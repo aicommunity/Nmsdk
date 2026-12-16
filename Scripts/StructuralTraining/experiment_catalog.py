@@ -170,11 +170,19 @@ def demos():
         group = 'spike' if key.startswith('Spike') else 'multiclass'
         vals = {k:int(r[k]) for k in ('n', 'correct', 'wrong', 'silent', 'multiple', 'steps', 'first_effective')}
         title = ('Спайковая сеть' if group == 'spike' else 'Прототипы '+r['counts'])+' · '+r['case']+' · '+r['backend']
+        trials = reports.parent/'StructuralTraining/trials'/(key+'-matrix.jsonl')
+        panel = [dict(id=str(v['id']),label=v['class'],native=v['native']) for v in
+                 map(json.loads,trials.read_bytes().splitlines()) if v['event']=='panel']
+        assert len(panel)==vals['n']==len({r['id'] for r in panel})
+        answers=[row['native'] for row in panel]
+        assert sum(len(a)>1 for a in answers)==vals['multiple']
+        assert answers.count([])==vals['silent']
+        assert sum(row['native']==[int(row['label'])-1] for row in panel)==vals['correct']
         add(key, configs/'StructuralTraining'/key, title,
             'В каждой группе классов используется свой набор прототипов. Для сравнения важны исходные решения выходов до выбора победителя.',
             group+' calibration', 'network', [
                 ref('control', 'Серия MC · summary.csv', 'Разбиение исходной контрольной панели. Шаги относятся к первому прототипу.',
-                    seconds=float(r['seconds']), **vals)])
+                    seconds=float(r['seconds']), **vals)], panel=panel)
     add('PCAReplay', configs/'StructuralTraining/PCAReplay', 'Воспроизведение классификатора с PCA',
         'Входные признаки и веса преобразования заданы исходной конфигурацией. Доступна проверка выходных окон и разрядов.',
         'spike', 'pca', [ref('control', 'PCAReplay · autoPreset.json', 'Фронты контрольной записи.',
@@ -300,6 +308,11 @@ def build():
     manifest = load(configs/'StructTrainClassic/Prepared/manifest.json')
     iris_rows = [{k:row[k] for k in ('id','class','pattern')} for row in manifest['dataset']]
     assert len(iris_rows)==150
+    for card in cards:
+        for record in card.get('panel',[]):
+            source=iris_rows[int(record['id'])-1]
+            assert str(source['class'])==record['label']
+            record['pattern']=source['pattern']
     assert len(cards)==len({row['name'] for row in cards})
     assert all(topic['models'] for topic in topics)
     for paper in publications:

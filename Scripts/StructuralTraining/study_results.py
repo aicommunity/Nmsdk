@@ -12,6 +12,7 @@ parser.add_argument('build',type=Path)
 parser.add_argument('--matrix',default='ec-fast')
 parser.add_argument('--pca',default='ec-pca')
 parser.add_argument('--panel',default='panel6')
+parser.add_argument('--extra',help='layout, subset and classifier panel runs')
 parser.add_argument('--out',type=Path)
 args=parser.parse_args()
 build=args.build.resolve()
@@ -144,6 +145,32 @@ def inputs():
     print(len(results),'runs. Nonzero peak deltas',[(r['case'],r['diff_ms']) for r in results if abs(float(r['diff_ms']))>1e-7])
 
 
+def networks():
+    def events(path,subset):
+        result=[]
+        for item in map(json.loads,path.read_bytes().splitlines()):
+            item.pop('wall_ms',None)
+            if subset and item.get('event') not in ('initial','trained','first','reload','replaced','class','passed'):
+                continue
+            result.append(item)
+        assert result[-1]['event']=='passed',path
+        return result
+
+    summary=[]
+    for case in ('MC01Learner-layout','MC01Trainer-layout','MC03Learner-subset','MC03Trainer-subset',
+                 'MC01Trainer-matrix','SpikeLearner-matrix','SpikeTrainer-matrix'):
+        source=reports/'trials'/(case.replace('-subset','-matrix')+'.jsonl')
+        run=events(build/args.extra/(case+'.jsonl'),'-subset' in case)
+        old=events(source,'-subset' in case)
+        assert len(run)==len(old),(case,len(run),len(old))
+        for index,(record,prior) in enumerate(zip(run,old)):
+            assert record==prior,(case,index,record.get('event'),[k for k in set(record)|set(prior) if record.get(k)!=prior.get(k)])
+        summary.append(dict(case=case,reference=source.name,matched=len(run),
+                            panel=sum(v.get('event')=='panel' for v in run)))
+    write_table('networks.csv',summary)
+
+
 if __name__=='__main__':
     demos()
     inputs()
+    if args.extra: networks()

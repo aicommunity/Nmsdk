@@ -101,11 +101,14 @@ def check(card):
         summary=dict(case=key,stage=stage,paper=expected('paper',stage),archive=expected('control',stage),
                      console=fp+fn,interactive=fp+fn,fp=fp,fn=fn,iris51=bits[50],iris61=bits[60],
                      changed_from_archive=changed,answers_matched=150,graphs_matched=150,
+                     archive_D=' '.join(map(str,old['D'])),archive_S=' '.join(map(str,old['S'])),
                      D=' '.join(map(str,graph[:5])),S=' '.join(map(str,graph[5:])),
                      end_seconds=answers[-1]['time'])
         records.append(summary)
         print(key,stage,summary['archive'],fp+fn,summary['iris51'],summary['iris61'])
         signals.append(dict(case=key,stage=stage,training=training,answers=''.join(map(str,bits)),
+                            archive=old['bits'],
+                            changed=[i for i,(a,z) in enumerate(zip(bits,old['bits']),1) if a!=int(z)],
                             sha256=hashlib.sha256(output.read_bytes()).hexdigest()))
     if not args.partial:
         assert sum(r['case']==key for r in records)==count

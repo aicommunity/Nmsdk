@@ -35,7 +35,7 @@ matrix=[
     (820,610,1.,'ru',False,True,True,'Learner'),
     (1366,725,1.,'ru',True,False,False,'RC-22-5'),
     (1920,1016,1.5,'en',False,False,False,'SpikeTrainer')]
-keys={'train':'Learner','mean':'iris-mean','steps':'epoch-51-61','check':'Equal-22-B','pca':'PCAReplay'}
+keys={'train':'Learner','mean':'iris-mean','steps':'epoch-51-61','check':'Equal-22-B','changed':'Equal-22-B','pca':'PCAReplay','network':'MC01Learner'}
 
 
 def copy_assets(folder, job, key):
@@ -85,7 +85,7 @@ def run(job):
                     issues.append('source modified '+str(f))
     result=dict(job=job,code=rc,elapsed=round(time.monotonic()-start,1),opened=sum(x.startswith('open ') for x in events),
                 screen=[width,height,scale,lang,dark,'auto' if 'STUDY_AUTO' in env else 'compact' if compact else 'normal',large],issues=issues[:24])
-    print(result,flush=True)
+    print(json.dumps(result,ensure_ascii=True),flush=True)
     (path/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     return not issues
 
