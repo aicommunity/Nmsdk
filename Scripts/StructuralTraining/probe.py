@@ -10,19 +10,27 @@ parser.add_argument("build",type=Path)
 parser.add_argument("--diagnostic",action="store_true")
 parser.add_argument("--gui",action="store_true")
 parser.add_argument("--holdout",action="store_true")
+parser.add_argument("--scenarios",action="store_true")
 args=parser.parse_args()
+if args.scenarios: args.gui=True
 build=args.build.resolve()
 exe="NeuroModeler" if args.gui else "NeuroModelerConsole"
 target="StructuralGuiProbe" if args.gui else "StructuralSessionProbe"
+if args.scenarios: target="ScenarioProbe"
 source=root/"App"/exe/"main.cpp"
 text=source.read_text(encoding="utf-8-sig")
 header=root/"Tests/Integration/GUI"/(target+".h")
 if args.diagnostic: target+="Diagnostic"
 if args.holdout: target+="Holdout"
-if args.gui:
-    key="    return a.exec();"
+if args.scenarios:
+    text=text.replace("QProgressDialog* d(NULL);",f'#include "{header.as_posix()}"\nQProgressDialog* d(NULL);')
+    text=text.replace("    scenarios::ScenarioController controller;",'    a.setApplicationName("ScenarioProbe"); scenarios::ScenarioController controller;')
+    text=text.replace("    if(!controller.start(", "    scenario_test::before(controller,application);\n    if(!controller.start(")
+    text=text.replace("    const int result=a.exec();","    scenario_test::after(controller,application);\n    const int result=a.exec();")
+elif args.gui:
+    key="    const int result=a.exec();"
     assert text.count(key)==1
-    text=text.replace(key,"    structural_test::schedule(w, AppCore.application);\n"+key)
+    text=text.replace(key,"    structural_test::schedule(*designerHost, AppCore.application);\n"+key)
     text=text.replace("QProgressDialog* d(NULL);",f'#include "{header.as_posix()}"\nQProgressDialog* d(NULL);')
 else:
     key=" AppCore.PostInit();"

@@ -86,7 +86,8 @@ ScenarioSelectionDialog::ScenarioSelectionDialog(const ScenarioRegistry& registr
     remember=new QCheckBox(local("Запускать выбранный сценарий сразу","Start this workspace directly"));
     remember->setObjectName("directStart");
     if(compactLayout)remember->setText(local("Запускать сразу","Start directly"));
-    auto* open=new QPushButton(local("Открыть","Open"));open->setDefault(true);open->setMinimumSize(146,36);open->setStyleSheet("padding:4px 12px;");
+    auto* open=new QPushButton(local("Открыть","Open"));open->setDefault(true);open->setMinimumHeight(36);
+    open->setStyleSheet("QPushButton { min-width:100px; padding:4px 8px; font-size:14px; }");
     row->addWidget(remember);row->addStretch();row->addWidget(open);layout->addLayout(row);
     connect(open,&QPushButton::clicked,this,&QDialog::accept);
     for(int i=0;i<items.size();++i){
