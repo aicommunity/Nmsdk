@@ -44,6 +44,24 @@ class PacketDesign:
     shifted_peaks: tuple[float, ...]
     margin: float
 
+    def reference_request(self) -> dict:
+        """Capture the selected delays at unit threshold before calibration."""
+        return dict(self.trial.request(), delays=list(self.receiver.arrivals.delays),
+                    preflight=True)
+
+    def development_request(self) -> dict:
+        """Capture the local four-shift threshold for development checks only."""
+        return dict(self.reference_request(), threshold=self.receiver.threshold)
+
+    def check_reference(self, request: dict, captured: dict) -> None:
+        """Bind the issued and restored requests to this silent trial.
+
+        Run the native restore check separately to validate the physical
+        delays and connections. No verification flag is supplied here.
+        """
+        _check_request(self.reference_request(), request)
+        _check_request(request, captured)
+
 
 def prepare(center: tuple[int, ...], *, gain: float, stem_threshold: float,
             archive_sha256: str) -> Trial:

@@ -91,3 +91,30 @@ class PacketDesignTest(unittest.TestCase):
         for bad in (buf[:-1], buf + b"\x00", buf[:12] + bytes(4) + buf[16:]):
             with self.assertRaises(ValueError):
                 list(packet._unpack(bad, meta))
+
+    def test_reference_uses_fitted_delays_without_applying_local_threshold(self):
+        plan = packet.design(self.samples(self.trial), self.target,
+                             request=self.trial.request(), **self.settings)
+        ref = plan.reference_request()
+        candidate = plan.development_request()
+        self.assertEqual(ref, dict(self.trial.request(), delays=[540, 456, 301, 40],
+                                   preflight=True))
+        self.assertEqual(candidate, dict(ref, threshold=plan.receiver.threshold))
+        plan.check_reference(ref, dict(ref, threshold=1))
+        ref["delays"][1] += 1
+        ref["input"]["expected_source_ticks"][2] -= 1
+        self.assertEqual(candidate["delays"], [540, 456, 301, 40])
+        self.assertEqual(plan.reference_request()["input"]["expected_source_ticks"],
+                         list(self.target))
+
+    def test_reference_rejects_mismatched_target_threshold_and_delay(self):
+        plan = packet.design(self.samples(self.trial), self.target,
+                             request=self.trial.request(), **self.settings)
+        ref = plan.reference_request()
+        for bad in (self.trial.request(), plan.development_request(),
+                    dict(ref, delays=[540, 456, 300, 40]), dict(ref, threshold=True),
+                    dict(ref, center=[20, 95, 258, 520]), dict(ref, preflight=False)):
+            with self.assertRaises(ValueError):
+                plan.check_reference(bad, bad)
+            with self.assertRaises(ValueError):
+                plan.check_reference(ref, bad)
