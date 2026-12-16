@@ -1,5 +1,6 @@
 #pragma once
 #include <QTest>
+#include "TrainingPanelChecks.h"
 namespace scenario_test {
 using namespace NMSDK::structural;
 using namespace NMSDK::structural::ui;
@@ -24,6 +25,7 @@ inline void before(scenarios::ScenarioController& controller,RDK::UApplication& 
         QSettings settings("NeuroModeler","ScenarioProbe");
         settings.remove("Startup");settings.remove("StructuralTraining");
     }
+    if(qEnvironmentVariableIsSet("PANEL_DARK")) UStyleManager::instance()->switchTheme("Modern Dark",qApp);
     if(mode()=="dark"){
         UStyleManager::instance()->switchTheme("Modern Dark",qApp);
         QPalette colors=qApp->palette();
@@ -120,6 +122,10 @@ inline void after(scenarios::ScenarioController& controller,RDK::UApplication& a
         if(mode()=="roundtrip" || mode()=="cli"){
             auto* work=window->findChild<StructuralTrainingWorkspace*>();
             check(work && work->ready() && work->isVisible(),"workspace");
+            if(qEnvironmentVariableIsSet("PANEL_WIDTH")){
+                panel_test::run(work,check,capture,false);
+                record("PASS");qApp->quit();return;
+            }
             capture(window,"work");
             if(mode()=="cli"){
                 auto key=qEnvironmentVariable("SC_PROJECT");
