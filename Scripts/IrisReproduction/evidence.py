@@ -22,7 +22,9 @@ def load(p):
 
 def save(name, v):
     (out / name).write_text(
-        json.dumps(v, ensure_ascii=False, indent=1) + "\n", encoding="utf8"
+        json.dumps(v, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf8",
+        newline="\n",
     )
 
 

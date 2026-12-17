@@ -71,5 +71,5 @@ assert [
     v["mismatches"] for v in result if v["clock"] == "us" and v["transition"] == 1
 ] == [1, 0]
 Path("Reports/StructTrainClassic/EremenkoReproduction/timing.json").write_text(
-    json.dumps(result, indent=1) + "\n", encoding="utf8"
+    json.dumps(result, indent=1) + "\n", encoding="utf8", newline="\n"
 )
