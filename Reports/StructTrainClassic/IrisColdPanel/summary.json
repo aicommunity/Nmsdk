@@ -1,0 +1,78 @@
+{
+  "secondary_table": {
+    "file": "Docs/ClassicStructTrainExperiments/Эксперименты/Инофрмация о длинах дендритов и числе синапсов.xlsx",
+    "sha256": "1dab8a25d7477bdfcc54df637325b238f462614dc2dface4125a4b2f39347b60",
+    "direct_lengths": 53,
+    "aligned_lengths": 99,
+    "conditional_lengths": 110
+  },
+  "processes": 95,
+  "configurations": 39,
+  "iterations": 1143,
+  "primary_sources": {
+    "Docs/ClassicStructTrainExperiments/Эксперименты/Тестирование/Протоколы экспериментов.xlsx": "45692541440137648d1363d9078d1c2c06af7788fb75ccd98565e1eb7ac24d41",
+    "Docs/ClassicStructTrainExperiments/Эксперименты/Исследование/Обучение нескольким примерам.xlsx": "bdb9b147c512a71d35b71e9b432e451bb2afa6eb752e1226f75ded79aa91cd9a"
+  },
+  "sources": {
+    "Reports/StructTrainClassic/EremenkoReproduction/cold.csv": "83cc49e43c6d6d2ad54405d11ad33053e12cc99b60985e8903b4e6819ba01b29",
+    "Reports/StructTrainClassic/EremenkoTraining/iterations.csv": "a606cae1706c20c1fc902cc96c3a91e9b6cd7e6d44ccc0b0361238e5132f0239",
+    "Docs/GUI/ExperimentCatalog/Results/IrisCompatibility/IrisMean2022.json": "6d445d429f6f15e1248704dbe27d96073924697898f39c633d21b4c1d7ac306a",
+    "Bin/Configs/StructTrainAutoPreset/reference.json": "c3c0c67066af487e0ec145dff35584174cfb8eb844b20024f374b79acc090fe3",
+    "Bin/Configs/StructTrainAutoPreset/epoch-51-61/input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37"
+  },
+  "max_passive_error": 8.777700788442644e-16,
+  "alternate_matches": 30,
+  "identical_full_trajectory": [
+    "22",
+    "37",
+    "45",
+    "60",
+    "64",
+    "84",
+    "90",
+    "111",
+    "129",
+    "134",
+    "51",
+    "61",
+    "mean"
+  ],
+  "modes": {
+    "current": {
+      "majority_graph_matches": 0,
+      "matching_repeats": 0,
+      "matching_counts": 0,
+      "matching_peaks_on_grid": 0,
+      "matches_all_discrete": 0,
+      "iterations": 393,
+      "model_seconds": 262.131,
+      "max_dt_ms": 5.0,
+      "max_amplitude_difference": 0.0002700541216134056,
+      "outside_tolerance": []
+    },
+    "order": {
+      "majority_graph_matches": 13,
+      "matching_repeats": 29,
+      "matching_counts": 30,
+      "matching_peaks_on_grid": 11,
+      "matches_all_discrete": 11,
+      "iterations": 375,
+      "model_seconds": 250.125,
+      "max_dt_ms": 5.0,
+      "max_amplitude_difference": 0.0002483096253798056,
+      "outside_tolerance": []
+    },
+    "historical": {
+      "majority_graph_matches": 13,
+      "matching_repeats": 29,
+      "matching_counts": 30,
+      "matching_peaks_on_grid": 11,
+      "matches_all_discrete": 11,
+      "iterations": 375,
+      "model_seconds": 249.9375,
+      "max_dt_ms": 5.0,
+      "max_amplitude_difference": 0.00024830962650046473,
+      "outside_tolerance": []
+    }
+  }
+}
