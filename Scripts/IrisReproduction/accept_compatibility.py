@@ -39,6 +39,20 @@ def collect(directory, job, native):
     ] == "PASS"
     history = load(directory / "training.json")
     records = load(directory / "observed.json")
+    full = job == "eremenko-full"
+    primary = 22 if full else 30
+    assert len(history) == (92 if full else 30)
+    for index in range(3):
+        archive = load(directory / f"roundtrip{index}" / "experiment.json")
+        assert archive["complete"] and archive["stages"] == records
+        assert archive["irisTraces"] == 150 * len(records)
+        assert archive["study"]["primaryIterations"] == primary
+        assert not archive["study"]["partial"]
+        assert abs(archive["seconds"] - len(history) * 0.6665) < 1e-8
+        assert (
+            abs(archive["study"]["modelSeconds"] - (1460.975 if full else 119.97))
+            < 1e-8
+        )
     for a, b in zip(records, native["stages"], strict=True):
         assert a["D"] + a["S"] == b["graph"]
         assert "".join(map(str, a["bits"])) == b["bits"]
@@ -69,6 +83,9 @@ def collect(directory, job, native):
         "profile": native["case"],
         "consoleSHA256": native["sha"],
         "inputSHA256": native["files"]["input_data.txt"],
+        "primaryIterations": primary,
+        "trainingSeconds": round(archive["seconds"], 6),
+        "modelSeconds": archive["study"]["modelSeconds"],
         "training": history,
         "stages": [
             {
