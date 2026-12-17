@@ -23,6 +23,7 @@
 #include <boost/program_options/parsers.hpp>
 #include "ClDescGenerator.h"
 #include "TimeLearnerCalibrationJob.h"
+#include "ShortPacketCommand.h"
 #include "TimeLearnerTrainingJob.h"
 #include "TimeLearnerProbeJob.h"
 #include "RuntimeCapture.h"
@@ -149,7 +150,15 @@ parser.addOption(timeLearnerPhysicalModelExportOption);
 parser.addOption(timeLearnerPhysicalModelEvaluateOption);
 parser.addOption(timeLearnerEvaluateOption);
 parser.addOption(timeLearnerDiagnosticEvaluateOption);
+ const QCommandLineOption shortPacketOption(QStringList() << "timelearner-short",
+     "Autonomous 20 kHz fit (branch or stem and four ticks), or calibration from silent peaks.",
+     "method,values");
+ parser.addOption(shortPacketOption);
  parser.process(a);
+ if(parser.isSet(shortPacketOption)) {
+     if(parser.optionNames().size()!=1 || !parser.positionalArguments().isEmpty()) return 2;
+     return ShortPacketCommand::execute(parser.value(shortPacketOption));
+ }
 
  auto buildForwardArgs = [&parser]() {
   QStringList original = QCoreApplication::arguments();
