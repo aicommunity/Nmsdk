@@ -258,6 +258,7 @@ void Branch(const QJsonObject& document,const QString& output,UEPtr<UStorage> st
         // End the controller before its first search group, as for a cold snapshot.
         auto measurement=configuration["composite_measurement"].toObject();
         measurement["maximum_total_primary_bytes"]=1;
+        configuration["composite_measurement"]=measurement;
     }
     auto config=DecodeConfiguredNativeTraining(configuration);
     const auto implementation=document["implementation_id"].toString().toStdString();
