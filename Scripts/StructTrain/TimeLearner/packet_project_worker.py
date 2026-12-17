@@ -1,0 +1,82 @@
+"""Run one ordinary Packet25 project in an exclusive directory. Linux workers only."""
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import resource
+import shutil
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write(path, value):
+    with path.open('x') as out:
+        json.dump(value, out, sort_keys=True, allow_nan=False, separators=(',', ':'))
+
+
+def properties(folder):
+    node = ET.parse(folder / 'Parameters_00.xml').find('./Model/Components/Learner')
+    return dict({e.tag: e.text or '' for e in node.find('Parameters')},
+                component=node.attrib['Class'])
+
+
+def prepare(folder, template, task):
+    folder.mkdir()
+    raw = folder / 'raw'
+    raw.mkdir()
+    edits = dict(PacketMode='1', IsNeedToTrain=str(int(task['train'])),
+                 PacketTraceDirectory=str(raw.resolve()), PacketModel=task['model'])
+    for key in ['Target', 'Calibration', 'Inputs']:
+        edits['Packet' + key] = json.dumps(task[key.lower()], separators=(',', ':'))
+    for filename in ['Model_00.xml', 'Parameters_00.xml']:
+        tree = ET.parse(template / filename)
+        props = tree.find('./Model/Components/Learner/Parameters')
+        for key, value in edits.items():
+            field = props.find(key)
+            if field is None:
+                field = ET.SubElement(props, key, Type='std::string', PType='257', IoType='17')
+            field.text = value
+        tree.write(folder / filename, encoding='utf-8')
+    shutil.copyfile(template / 'Interface.xml', folder / 'Interface.xml')
+    data = (template / 'Project.ini').read_text()
+    data = data.replace(template.name, folder.name)
+    data = data.replace('<ProjectAutoSaveFlag>0</ProjectAutoSaveFlag>',
+                        '<ProjectAutoSaveFlag>0</ProjectAutoSaveFlag>\n'
+                        '        <ProjectAutoSaveModelTimeInterval>12</ProjectAutoSaveModelTimeInterval>')
+    (folder / 'Project.ini').write_text(data)
+    write(folder / 'initial.json', properties(folder))
+
+
+def run(folder, template, task_file, exe, loader, node):
+    job = json.loads(task_file.read_bytes())
+    if sha(exe) != job['binary'] or node != job['node']:
+        raise ValueError('worker or executable mismatch')
+    prepare(folder, template, job)
+    seconds = 77 if job['train'] else len(job['inputs'])*1.5 + .05
+    args = [*loader, exe, '--config', folder / 'Project.ini', '--start-calc',
+            '--calc-time', str(seconds), '--save-project', '--exit-after-calc']
+    started = time.time()
+    with (folder / 'console.log').open('xb') as log:
+        proc = subprocess.Popen(args, cwd=exe.parent, stdout=log, stderr=subprocess.STDOUT)
+        try:
+            code = proc.wait(job['limit'])
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait()
+            code = 'timeout'
+    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    result = dict(task=sha(task_file), binary=sha(exe), node=node, pid=proc.pid, start=started,
+                  wall=time.time()-started, cpu=usage.ru_utime+usage.ru_stime, rss_kib=usage.ru_maxrss,
+                  code=code, seconds=seconds, parameters=sha(folder / 'Parameters_00.xml'),
+                  initial=sha(folder / 'initial.json'), raw=[])
+    for path in (folder / 'raw').glob('*.raw'):
+        result['raw'].append(dict(name=path.name, bytes=path.stat().st_size, sha=sha(path)))
+        with path.open('rb') as src, gzip.open(str(path)+'.gz', 'xb', compresslevel=1) as out:
+            shutil.copyfileobj(src, out)
+    write(folder / 'usage.json', result)
