@@ -93,13 +93,16 @@ def verify_archive(root):
         declaration = read(reader / 'declaration.json')
         if declaration.get('robust'):
             shutil.copyfile(original / 'stability_prediction.json', reader / 'stability_prediction.json')
-        cm.require(read(reader / 'sealed/allocation.json')['declaration'] == declaration,
-                   'protocol differs from commitment')
+        from .packet_recheck import verify_declaration
+        verify_declaration(reader)
         for method in 'DA':
             name = method+'-train'
             train = read(jobs / (name+'.json'))
             cm.require(train['train'] and train['method'] == method and
                        train['node'] == declaration['train_host'], 'training task')
+            if declaration.get('name') == 'C8R':
+                cm.require(read(jobs / name / 'usage.json')['start'] >= declaration['time']
+                           and train['binary'] == declaration['binary'], 'unfrozen training')
             admit(reader, jobs, method)
             filename = method + '-admission.json'
             old = read(original / filename)
