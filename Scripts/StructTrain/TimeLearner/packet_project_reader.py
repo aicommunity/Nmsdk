@@ -38,6 +38,11 @@ def observation(folder, task_file):
                or (not task['train'] and task['model'] and task['model'] == after['PacketModel']),
                'frozen parameters')
     model = json.loads(after['PacketModel'])
+    if task.get('robust'):
+        cm.require(before.get('PacketRobustness') == after.get('PacketRobustness') == '1'
+                   and 'stability' in model, 'stability disabled')
+    else:
+        cm.require('stability' not in model, 'unexpected stability mode')
     meta, = use['raw']
     with gzip.open(folder / 'raw' / (meta['name']+'.gz'), 'rb') as f:
         data = f.read()

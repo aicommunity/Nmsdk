@@ -91,6 +91,8 @@ def verify_archive(root):
         shutil.copytree(original / 'sealed', reader / 'sealed')
         shutil.copyfile(original / 'declaration.json', reader / 'declaration.json')
         declaration = read(reader / 'declaration.json')
+        if declaration.get('robust'):
+            shutil.copyfile(original / 'stability_prediction.json', reader / 'stability_prediction.json')
         cm.require(read(reader / 'sealed/allocation.json')['declaration'] == declaration,
                    'protocol differs from commitment')
         for method in 'DA':

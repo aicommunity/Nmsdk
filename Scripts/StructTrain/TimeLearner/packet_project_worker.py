@@ -32,6 +32,8 @@ def prepare(folder, template, task):
     raw.mkdir()
     edits = dict(PacketMode='1', IsNeedToTrain=str(int(task['train'])),
                  PacketTraceDirectory=str(raw.resolve()), PacketModel=task['model'])
+    if task.get('robust'):
+        edits['PacketRobustness'] = '1'
     for key in ['Target', 'Calibration', 'Inputs']:
         edits['Packet' + key] = json.dumps(task[key.lower()], separators=(',', ':'))
     for filename in ['Model_00.xml', 'Parameters_00.xml']:
@@ -40,7 +42,8 @@ def prepare(folder, template, task):
         for key, value in edits.items():
             field = props.find(key)
             if field is None:
-                field = ET.SubElement(props, key, Type='std::string', PType='257', IoType='17')
+                field = ET.SubElement(props, key, Type='b' if key == 'PacketRobustness' else 'std::string',
+                                      PType='257', IoType='17')
             field.text = value
         tree.write(folder / filename, encoding='utf-8')
     shutil.copyfile(template / 'Interface.xml', folder / 'Interface.xml')

@@ -159,7 +159,7 @@ def read_panel(panel, rows, graph, threshold, *, missing=()):
 
 
 def calibrate(design, fingerprint, excluded, trained, fitted, reference, candidate, confirmation,
-              *, reference_threshold=1.):
+              *, reference_threshold=1., training_floor=None):
     require(design.verify(excluded) == fingerprint, "declaration")
     panel = design.calibration
     target = panel.index(design.target)
@@ -172,6 +172,9 @@ def calibrate(design, fingerprint, excluded, trained, fitted, reference, candida
     hi = observations[target]["after"]
     lo = max([observations[target]["before"]] +
              [max(x["before"], x["after"]) for i, x in enumerate(observations) if i != target])
+    if training_floor is not None:
+        require(type(training_floor) is float and 0 <= training_floor < hi, "training floor")
+        lo = max(lo, training_floor)
     th = (lo+hi)/2
     require(0 < th and lo < th < hi and trained != fitted, "no verified gap")
     first = read_panel(panel, candidate, fitted, th)
