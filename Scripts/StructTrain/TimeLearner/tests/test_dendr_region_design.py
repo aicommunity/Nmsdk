@@ -222,8 +222,9 @@ class RegionDesignTest(unittest.TestCase):
     def test_prefix_is_derived_from_target(self):
         self.assertEqual(design._prefix_probe((20, 187, 353, 520)), (20, 60, 207, 520))
         self.assertEqual(design._prefix_probe((20, 89, 247, 520)), (20, 60, 313, 520))
+        self.assertEqual(design._prefix_probe((20, 80, 480, 520)), (20, 60, 100, 520))
         for ticks in ((20, 60, 280, 520), (20, 61, 280, 520),
-                      (20, 80, 480, 520), (20, 50, 230, 520)):
+                      (20, 80, 481, 520), (20, 50, 230, 520)):
             with self.assertRaises(ValueError):
                 design._prefix_probe(ticks)
 

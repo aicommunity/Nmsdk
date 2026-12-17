@@ -648,7 +648,8 @@ def _prefix_probe(ticks):
     """Align the third input with the midpoint of a close initial pair."""
     packets = _packets(ticks)
     first, _, third, last = ticks
-    packet = (first, first + 40, first + 20 + last - third, last)
+    # At the left boundary a shorter separation is physically invalid.
+    packet = (first, first + 40, max(first + 80, first + 20 + last - third), last)
     if any(b - a < 40 for seq in (ticks, packet) for a, b in zip(seq, seq[1:])):
         raise ValueError("unresolved prefix interval")
     if packet in packets:

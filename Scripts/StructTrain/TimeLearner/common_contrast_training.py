@@ -243,11 +243,13 @@ def fit_stem(center, controls, gain, turn_on, *, reserve=4e-10):
     goal = response(target, delays)
     negatives = [response(line, delays) for line in foils]
     if negatives and max(map(max, negatives)) >= max(goal) - 2 * reserve:
-        # Move the offending arrival further from coincidence. Only a
-        # single displaced internal rise permits this directed correction.
+        # Move the offending internal arrival further from coincidence.
         worst = foils[max(range(len(foils)), key=lambda i: max(negatives[i]))]
         shifts = [(i, b-a) for i, (a, b) in enumerate(zip(target[::2], worst[::2]))
                   if a != b]
+        # A coupled third/fourth displacement leaves the final delay fixed.
+        if len(shifts) == 2 and shifts[0][0] == 2 and shifts[1] == (3, shifts[0][1]):
+            shifts.pop()
         if len(shifts) == 1 and shifts[0][0] in (1, 2) and abs(shifts[0][1]) == 1:
             i, delta = shifts[0]
             delays[i] += delta

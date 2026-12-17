@@ -76,7 +76,11 @@ def moving_prefix(layout, target, controls, tick, tip, level, contacts):
         return max(response(packet(offset))[0])
 
     # The prefix construction places the third pulse near a local maximum.
-    left, middle, right = map(peak, (-1, 0, 1))
+    boundary = early[2] == early[1] + 40
+    middle, right = map(peak, (0, 1))
+    left = middle if boundary else peak(-1)
+    if boundary and right <= middle:
+        return tip, level
     direction = 1 if right >= left else -1
     if max(left, right) < level - 4e-10:
         return tip, level
@@ -89,7 +93,8 @@ def moving_prefix(layout, target, controls, tick, tip, level, contacts):
     if not 0 <= position <= 8:
         raise ValueError("prefix outside local fit")
     offset = direction * round(position)
-    candidates = {packet(j) for j in (-1, 1, 2*direction, offset-1, offset, offset+1)}
+    candidates = {packet(j) for j in (-1, 1, 2*direction, offset-1, offset, offset+1)
+                  if early[2]+j >= early[1]+40}
     worst = max(sorted(candidates), key=lambda p: max(response(p)[0]))
     y, dy, ddy = response(target, True)
     z, dz, ddz = response(worst, True)

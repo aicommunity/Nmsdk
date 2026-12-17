@@ -135,14 +135,34 @@ def export_job(model, level):
     return job
 
 
+def native_fit(args, native, method):
+    """Only four onset ticks and the method cross the training boundary."""
+    folder = args.output/"fit"
+    folder.mkdir()
+    option = ",".join([method, *map(str, args.ticks)])
+    native.execute(folder, args.console, ["--timelearner-short", option])
+    lines = (folder/"native.log").read_bytes().splitlines()
+    results = [json.loads(line) for line in lines if line.startswith(b"{")]
+    require(len(results) == 1, "native fit output")
+    result, = results
+    request = result["request"]
+    require(request["ticks" if method == "branch" else "center"] == list(args.ticks)
+            and 0 < request["threshold"] < 1, "native fit target or threshold")
+    put(folder/"fit.json", result)
+    return request
+
+
 def build_branch(args, native, target):
     fit = cycle.choice.fit
     recipe = read(args.recipe)
     initial = fit.initial_job(recipe, target, args.name)
     path = native.console(args.output/"initial", "preflight", initial)
     fit.audit_execution("preflight", path, initial)
-    with ProcessPoolExecutor(args.workers) as pool:
-        request = cycle.dendritic(args.ticks, recipe, args.name, path, pool.map)
+    if getattr(args, "native_fit", False):
+        request = native_fit(args, native, "branch")
+    else:
+        with ProcessPoolExecutor(args.workers) as pool:
+            request = cycle.dendritic(args.ticks, recipe, args.name, path, pool.map)
     check = native.branch(args.output/"preflight", initial, request, False)
     real = native.branch(args.output/"run", initial, request, True)
     source = read(real/"recognition.json")
@@ -192,7 +212,8 @@ def run(args):
     if branch:
         request, model = build_branch(args, native, target)
     else:
-        request = cycle.axonal(args.ticks, args.gain, args.turn_on)
+        request = (native_fit(args, native, "stem") if args.native_fit else
+                   cycle.axonal(args.ticks, args.gain, args.turn_on))
         model = native.stem(args.output/"capture", request)
     release = pin(model)
     put(args.output/"release.json", dict(request=request, packets=packets,
@@ -233,6 +254,7 @@ def main():
     parser.add_argument("--workers", type=int, choices=range(1, 8), default=1)
     parser.add_argument("--seconds", type=int, default=1200)
     parser.add_argument("--measure-linux", action="store_true", help="record per-child CPU and peak RSS")
+    parser.add_argument("--native-fit", action="store_true", help="train in NeuroModelerConsole")
     sub = parser.add_subparsers(dest="method", required=True)
     branch = sub.add_parser("branch")
     branch.add_argument("--console", type=Path, required=True)
@@ -240,12 +262,20 @@ def main():
     branch.add_argument("--name", default="development/shared-cycle")
     stem = sub.add_parser("stem")
     stem.add_argument("--arbor", type=Path, required=True)
-    stem.add_argument("--gain", type=float, required=True)
-    stem.add_argument("--turn-on", type=float, required=True)
+    stem.add_argument("--console", type=Path)
+    stem.add_argument("--gain", type=float)
+    stem.add_argument("--turn-on", type=float)
     args = parser.parse_args()
     args.runner = args.runner.resolve()
     args.output = args.output.resolve()
-    if args.method == "branch":
+    if args.method == "stem":
+        if args.native_fit:
+            require(args.console and args.gain is None and args.turn_on is None,
+                    "native stem requires console and no external parameters")
+            args.console = args.console.resolve()
+        else:
+            require(args.gain is not None and args.turn_on is not None, "stem parameters")
+    else:
         args.console = args.console.resolve()
         require(args.name.startswith("development/"), "development only")
     run(args)
