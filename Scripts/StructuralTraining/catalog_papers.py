@@ -2,10 +2,16 @@
 site = 'https://neuromodeler.ru/index.php?Itemid=677&id=44&lang=ru&option=com_content&view=article'
 
 
+# Keep author metadata in the research sources only. Shipped bibliographic
+# links can point to the paper by title, journal, year and DOI.
+source_surnames = set()
+
+
 def paper(key, authors, year, title, source, doi, abstract, experiments):
+    source_surnames.update(a.split()[-1].casefold() for a in authors.split(','))
     url = 'https://doi.org/' + doi if doi else site
-    return dict(id=key, authors=authors, year=year, title=title, issue=source,
-                citation=f'{authors}. {title}. {source}.' + (f' DOI {doi}' if doi else ''),
+    return dict(id=key, year=year, title=title, issue=source,
+                citation=f'{title}. {source}.' + (f' DOI {doi}' if doi else ''),
                 doi=doi, abstract=abstract, url=url, experiments=experiments, related='')
 
 

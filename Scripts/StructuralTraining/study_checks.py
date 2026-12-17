@@ -38,8 +38,12 @@ matrix=[
     (1366,725,1.,'ru',False,False,False,'replay-mean'),
     (1920,1016,1.5,'ru',False,True,False,'replay-stage-06'),
     (1366,725,1.,'ru',False,False,False,'replay-2022-mean'),
-    (1920,1016,1.5,'ru',False,True,False,'replay-lag-06')]
-keys={'train':'Learner','mean':'iris-mean','steps':'epoch-51-61','check':'Equal-22-B','changed':'Equal-22-B','pca':'PCAReplay','network':'MC01Learner'}
+    (1920,1016,1.5,'ru',False,True,False,'replay-lag-06'),
+    (1366,725,1.,'ru',False,False,False,'Iris2022'),
+    (1920,1016,1.5,'ru',False,True,False,'IrisMean2022'),
+    (1600,900,1.25,'en',True,False,False,'IrisOrder')]
+keys={'eremenko-mean':'IrisMean2022','eremenko-switch':'Iris2022',
+      'eremenko-step':'Iris2022','eremenko-full':'Iris2022','train':'Learner','mean':'iris-mean','steps':'epoch-51-61','check':'Equal-22-B','changed':'Equal-22-B','pca':'PCAReplay','network':'MC01Learner'}
 
 
 def copy_assets(folder, job, key):
@@ -76,7 +80,7 @@ def run(job):
         try:
             rc=subprocess.run([runtime/os.environ.get('STUDY_DRIVER','ScenarioProbe.exe' if windows else 'ScenarioProbe'),'--scenario','structural-training'],
                               cwd=runtime,env=env,stdout=log,stderr=subprocess.STDOUT,
-                              timeout=260 if visual else 3600).returncode
+                              timeout=260 if visual else 22000 if job=='eremenko-full' else 3600).returncode
         except subprocess.TimeoutExpired:rc=-1
     events=(path/'events.txt').read_text(encoding='utf-8').splitlines() if (path/'events.txt').exists() else []
     issues=[x for x in events if x.startswith(('FAIL','CLIP','message '))]

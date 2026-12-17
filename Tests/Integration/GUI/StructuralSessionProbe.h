@@ -53,7 +53,8 @@ inline int probe()
         }
         if(qEnvironmentVariableIsSet("NMSDK_NATIVE_PROTOCOL")){
             int protocol=qEnvironmentVariableIntValue("NMSDK_NATIVE_PROTOCOL");
-            session.beginHistorical(protocol,protocol==2?1456.:101.);
+            const bool pair=protocol==2 || protocol==4;
+            session.beginHistorical(protocol,protocol==4?1480.:protocol==5?129.:pair?1456.:101.);
             int answers=0,steps=0;
             while(session.phase()==Phase::Training || session.phase()==Phase::Checking){
                 auto event=session.tickHistorical();
@@ -63,10 +64,11 @@ inline int probe()
                 log({{"event",event.trained?"train":"answer"},{"epoch",event.epoch},
                      {"answer",event.answer},{"time",session.elapsed()},
                      {"D",ints(event.structure.lengths)},{"S",ints(event.structure.synapses)}});
-                if(answers==150*(protocol==2?14:1))break;
+                if(answers==150*(pair?14:1))break;
             }
-            expect(answers==150*(protocol==2?14:1),"Partial epoch");
-            expect(steps==(protocol==2?70:0),"Unexpected iteration count");
+            expect(answers==150*(pair?14:1),"Partial epoch");
+            if(protocol<=2)expect(steps==(protocol==2?70:0),"Unexpected iteration count");
+            else expect(steps>(pair?70:0),"Missing primary training");
             log({{"event","passed"},{"answers",answers},{"iterations",steps}});
             return 0;
         }
@@ -87,6 +89,36 @@ inline int probe()
             expect(v.inhibitoryLinks==(v.config.lateral?classes*(classes-1):0),"incorrect inhibition");
         };
         if(run=="inspect") {topology(view); return 0;}
+        if(run=="compatibility"){
+            expect(config.compatibility==0 && view.kind==ModelKind::Learner,"legacy XML default");
+            for(int mode:{0,2,1,0}){
+                TrainingRequest req;
+                req.examples=rows;
+                req.config=config;
+                req.config.compatibility=mode;
+                session.begin(req);
+                runToEnd(session);
+                auto& result=session.result();
+                auto g=result.finalStructure;
+                log({{"event","profile"},{"mode",mode},{"D",ints(g.lengths)},{"S",ints(g.synapses)},
+                    {"steps",int(result.history.size())},{"time",result.seconds}});
+                expect(g.lengths==(mode?std::vector<int>{6,11,9,10,1}:std::vector<int>{6,12,9,11,1}),"Iris 51 lengths");
+                expect(g.synapses==(mode?std::vector<int>{13,21,18,20,1}:std::vector<int>{13,22,18,21,1}),"Iris 51 synapses");
+                expect(result.history.size()==(mode?22:25),"Iris 51 iterations");
+                for(int pass=0;pass<3;++pass){
+                    session.restore(session.save());
+                    auto restored=session.inspect();
+                    expect(restored.config.compatibility==mode && !restored.training,"persisted learner profile");
+                    expect(restored.structures.front().sameGraph(g),"graph round trip");
+                    expect(restored.dataset.rows.front().seconds==rows.front().seconds,"original delays retained");
+                    session.present(rows.front(),config.threshold,.6,"verify");
+                    runToEnd(session);
+                    expect(!session.response().decision().empty(),"recognize primary pattern");
+                }
+            }
+            log({{"event","passed"}});
+            return 0;
+        }
         if(run=="layout")
         {
             for(int classes:{2,3,10,2})
