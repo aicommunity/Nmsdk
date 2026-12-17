@@ -40,6 +40,11 @@ def dendritic(center, recipe, name, native, map_tasks=map):
         if result.decision.joint_peak >= level - 4e-10:
             raise ValueError("joint delay reaches calibrated threshold")
         return dict(result.request(), threshold=level)
+    if isinstance(result.decision, choice.SingleContact):
+        initial = result.decision
+        tip, level = tr.train_dendritic(initial.selected, target, controls[-1],
+                                       controls[:-1], initial.peak_tick, middle_contacts=1)
+        return dict(result.request(), shared_resistance=tip, threshold=level)
     if not isinstance(result.decision, region.SharedDecision):
         raise ValueError("unsupported single-contact layout")
     initial = result.decision.base

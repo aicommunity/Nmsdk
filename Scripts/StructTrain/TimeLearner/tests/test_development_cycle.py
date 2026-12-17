@@ -24,6 +24,19 @@ class CycleTests(unittest.TestCase):
         self.assertEqual(request["delays"], [554, 202, 118, 40])
         self.assertAlmostEqual(request["threshold"], .05827717104324556, places=13)
 
+    def test_third_packet(self):
+        request = cycle.axonal([20, 282, 446, 520], 2.1598832842500046, .019279869369902336)
+        self.assertEqual(request["delays"], [549, 287, 124, 40])
+        self.assertAlmostEqual(request["threshold"], .05792405304996605, places=13)
+
+    def test_single_middle_contact(self):
+        layout = cycle.region.Layout(60, 19, 49081915, .005987178807140473, -.008874394027551817)
+        target, *controls = cycle.panel([20, 282, 446, 520])
+        tip, level = cycle.tr.train_dendritic(layout, target, controls[-1], controls[:-1],
+                                             545, middle_contacts=1)
+        self.assertEqual(tip, 64441232)
+        self.assertAlmostEqual(level, .14019396152986105, places=13)
+
     def test_reject_unsupported(self):
         with patch.object(cycle.choice, "fit_development",
                           return_value=SimpleNamespace(decision=None)):

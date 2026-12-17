@@ -107,7 +107,8 @@ def train_axonal(stem, controls, response, last, reserve, minimum):
     return delays, level
 
 
-def train_dendritic(layout, center, early, controls, peak_tick, reserve=4e-10):
+def train_dendritic(layout, center, early, controls, peak_tick, reserve=4e-10, *,
+                    middle_contacts=2):
     """Fit the shared end contact of an existing two-region layout.
 
     Use at most two tangent proposals, stop if the peak moves, and
@@ -128,7 +129,7 @@ def train_dendritic(layout, center, early, controls, peak_tick, reserve=4e-10):
 
     def trace(packet, ohms, gradients=False):
         return _trace((layout, packet, False, False), tip_resistance=ohms,
-                      shared=True, tip_derivatives=gradients)
+                      shared=True, middle_contacts=middle_contacts, tip_derivatives=gradients)
 
     def contrast(ohms):
         goal, dg, _ = trace(center, ohms, True)
@@ -236,5 +237,20 @@ def fit_stem(center, controls, gain, turn_on, *, reserve=4e-10):
         rows = [_soma(tuple(k + delay + 40 for k in line)) for delay in delays]
         return [fsum(v) / 4 for v in zip(*rows)]
 
-    return train_axonal(stem(center), map(stem, controls), response, center[-1],
-                        reserve, 40)
+    target = stem(center)
+    foils = [stem(p) for p in controls]
+    delays = aligned_delays(target[::2], 40)
+    goal = response(target, delays)
+    negatives = [response(line, delays) for line in foils]
+    if negatives and max(map(max, negatives)) >= max(goal) - 2 * reserve:
+        # Move the offending arrival further from coincidence. Only a
+        # single displaced internal rise permits this directed correction.
+        worst = foils[max(range(len(foils)), key=lambda i: max(negatives[i]))]
+        shifts = [(i, b-a) for i, (a, b) in enumerate(zip(target[::2], worst[::2]))
+                  if a != b]
+        if len(shifts) == 1 and shifts[0][0] in (1, 2) and abs(shifts[0][1]) == 1:
+            i, delta = shifts[0]
+            delays[i] += delta
+            goal = response(target, delays)
+            negatives = [response(line, delays) for line in foils]
+    return delays, calibrated_level(goal, negatives, center[-1], reserve)

@@ -1086,8 +1086,9 @@ TEST(NativePhysicalSnapshot,BranchDistalRegionAtTwentyKHz)
     const bool measureMiddle=selection=="single-extended-measure-middle";
     const bool fourSites=selection=="single-extended-reference" || measureMiddle;
     const bool extended=selection=="extended-reference" || guarded || fourSites;
-    const bool shared=selection=="shared-reference";
-    const bool single=selection=="single-reference" || fourSites;
+    const bool singleShared=selection=="single-shared-reference";
+    const bool shared=selection=="shared-reference" || singleShared;
+    const bool single=selection=="single-reference" || fourSites || singleShared;
     const bool reference=selection=="reference" || extended || shared || single;
     const bool development=selection=="development" || reference;
     ASSERT_TRUE(selection.isEmpty() || selection=="D43" || selection=="D50" || distalOnly || development);

@@ -75,6 +75,7 @@ class Native:
         self.execute(directory, self.args.runner,
                      ["--gtest_filter=NativePhysicalSnapshot.BranchDistalRegionAtTwentyKHz"],
                      NMSDK_BRANCH_REGION_PAIR=("single-extended-reference" if "tip" in request
+                                                else "single-shared-reference" if "middle_contacts" in request
                                                 else "shared-reference"),
                      NMSDK_BRANCH_REGION_JOB=str(directory/"job.json"),
                      NMSDK_BRANCH_REGION_PROPOSAL=proposal.read_text(),
