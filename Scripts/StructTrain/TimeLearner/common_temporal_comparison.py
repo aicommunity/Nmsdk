@@ -158,14 +158,16 @@ def read_panel(panel, rows, graph, threshold, *, missing=()):
     return [found[i] for i in range(len(panel))]
 
 
-def calibrate(design, fingerprint, excluded, trained, fitted, reference, candidate, confirmation):
+def calibrate(design, fingerprint, excluded, trained, fitted, reference, candidate, confirmation,
+              *, reference_threshold=1.):
     require(design.verify(excluded) == fingerprint, "declaration")
     panel = design.calibration
     target = panel.index(design.target)
     reference, candidate, confirmation = map(list, (reference, candidate, confirmation))
     sources = [x.recording for group in (reference, candidate, confirmation) for x in group]
     require(len(sources) == len(set(sources)), "calibration window reused")
-    observations = read_panel(panel, reference, trained, 1.)
+    require(type(reference_threshold) is float and 0 < reference_threshold <= 1., "reference threshold")
+    observations = read_panel(panel, reference, trained, reference_threshold)
     require(all(not x["spikes"] for x in observations), "active characterization")
     hi = observations[target]["after"]
     lo = max([observations[target]["before"]] +
