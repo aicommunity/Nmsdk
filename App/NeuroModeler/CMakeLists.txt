@@ -50,6 +50,8 @@ target_sources(NeuroModeler PRIVATE
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/USettingsReaderWidget.h
   ${CMAKE_SOURCE_DIR}/App/NeuroModeler/main.cpp
   ${CMAKE_SOURCE_DIR}/App/NeuroModeler/ScenarioLauncher.cpp
+  ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/ExperimentCatalog/ExperimentCatalog.cpp
+  ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/ExperimentCatalog/ExperimentComparison.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UAboutDialog.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UHelpWindow.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UComponentFormRegistry.cpp
@@ -148,6 +150,9 @@ target_sources(NeuroModeler PRIVATE
   ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/NeuronLab/Series.cpp
   ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/NeuronLab/Archives.cpp
   ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/TrainingPlot.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/TrainingCatalog.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/TrainingComparison.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/HistoricalReplay.cpp
   ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/PatternDatasetWidget.cpp
   ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/NeuronParametersWidget.cpp
   ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/TrainingMonitorWidget.cpp

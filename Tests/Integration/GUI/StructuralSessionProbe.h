@@ -51,6 +51,25 @@ inline int probe()
             expect(f.open(QIODevice::ReadOnly),"read snapshot");
             session.restore(f.readAll().toStdString());
         }
+        if(qEnvironmentVariableIsSet("NMSDK_NATIVE_PROTOCOL")){
+            int protocol=qEnvironmentVariableIntValue("NMSDK_NATIVE_PROTOCOL");
+            session.beginHistorical(protocol,protocol==2?1456.:101.);
+            int answers=0,steps=0;
+            while(session.phase()==Phase::Training || session.phase()==Phase::Checking){
+                auto event=session.tickHistorical();
+                if(event.answer<0 && !event.trained)continue;
+                if(event.answer>=0)++answers;
+                if(event.trained)++steps;
+                log({{"event",event.trained?"train":"answer"},{"epoch",event.epoch},
+                     {"answer",event.answer},{"time",session.elapsed()},
+                     {"D",ints(event.structure.lengths)},{"S",ints(event.structure.synapses)}});
+                if(answers==150*(protocol==2?14:1))break;
+            }
+            expect(answers==150*(protocol==2?14:1),"Partial epoch");
+            expect(steps==(protocol==2?70:0),"Unexpected iteration count");
+            log({{"event","passed"},{"answers",answers},{"iterations",steps}});
+            return 0;
+        }
         auto view=session.inspect();
         auto config=view.config;
         auto& rows=view.dataset.rows;
