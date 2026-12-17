@@ -16,7 +16,13 @@ def controls(ticks):
     return [cm.packet((20, a, b, 520)) for a, b in pairs]
 
 
-def allocate(reader, previous, binary, commits):
+# C1 through C6, in order. The C4 training failure is still a prior target.
+PRIOR_TARGETS = ((20, 257, 371, 520), (20, 79, 354, 520), (20, 97, 302, 520),
+                 (20, 418, 472, 520), (20, 191, 435, 520), (20, 195, 434, 520))
+
+
+def allocate(reader, previous, binary, commits, *, name='C6'):
+    cm.require(name in ('C6', 'C7'), 'unknown experiment')
     reader.mkdir(mode=0o700)
     prior, history = al.verify_seal(previous, read(previous / 'commitment.json'))
     banned = list(history)
@@ -29,8 +35,15 @@ def allocate(reader, previous, binary, commits):
         for p in [t, *controls(t.ticks)]:
             if p not in banned:
                 banned.append(p)
+    if name == 'C7':
+        cm.require(prior.target.ticks == PRIOR_TARGETS[-1], 'C6 seal required')
+        for ticks in PRIOR_TARGETS:
+            cm.require(cm.packet(ticks) in banned, 'incomplete prior history')
+        for p in controls(prior.target.ticks):
+            if p not in banned:
+                banned.append(p)
     declaration = dict(
-        name='C6', protocol=cm.VERSION, time=time.time(), commits=commits, binary=binary,
+        name=name, protocol=cm.VERSION, time=time.time(), commits=commits, binary=binary,
         history=cm.digest([p.identities(historical=True) for p in banned]),
         allocation='one os.urandom(32) draw, no reselection or parameter changes',
         start='PacketMode=1, IsNeedToTrain=1, 25pF initial profiles, no model, no test inputs',
@@ -44,6 +57,9 @@ def allocate(reader, previous, binary, commits):
         train_host=17, test_hosts=[17, 11, 4], cold_host=17,
         budget_seconds=dict(D=3600, A=2100, block=1800, cold=600),
         reader_versions={p.name: sha(p) for p in sorted(Path(__file__).parent.glob('*.py'))})
+    if name == 'C7':
+        declaration.update(distant_from=[list(t) for t in PRIOR_TARGETS],
+                           distance='max(abs(dx),abs(dy)) > 20 for each prior common target')
     write(reader / 'declaration.json', declaration)
     commitment = al.seal(reader / 'sealed', os.urandom(32), banned, declaration)
     d, _ = al.verify_seal(reader / 'sealed', commitment)
