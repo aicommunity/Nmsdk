@@ -1,0 +1,93 @@
+{
+  "build": "Windows Release Visual Studio 2022 Qt 5.15.2",
+  "sha256": {
+    "NeuroModeler.exe": "8d99c09852e6eef2f036b7722ed3df046d3a3781a41303367cb5c2dc5068963e",
+    "NeuroModelerConsole.exe": "8d66d6392858d1c765c9a821c20d9763eb3122dfc63ac26c14a32f6cb9434cd3"
+  },
+  "scripts": {
+    "verify": "31 cases, 2 x 2250 previous decisions and 2100 reconstructed author decisions verified.",
+    "catalog": "6 publications, 14 topics, 268 variants"
+  },
+  "ScenarioProbe": [
+    {
+      "job": "v8",
+      "code": 0,
+      "elapsed": 14.1,
+      "opened": 1,
+      "screen": [
+        1366,
+        725,
+        1.0,
+        "ru",
+        false,
+        "normal",
+        false
+      ],
+      "issues": []
+    },
+    {
+      "job": "v9",
+      "code": 0,
+      "elapsed": 20.3,
+      "opened": 1,
+      "screen": [
+        1920,
+        1016,
+        1.5,
+        "ru",
+        false,
+        "compact",
+        false
+      ],
+      "issues": []
+    },
+    {
+      "job": "v10",
+      "code": 0,
+      "elapsed": 17.9,
+      "opened": 1,
+      "screen": [
+        1366,
+        725,
+        1.0,
+        "ru",
+        false,
+        "normal",
+        false
+      ],
+      "issues": []
+    },
+    {
+      "job": "v11",
+      "code": 0,
+      "elapsed": 20.4,
+      "opened": 1,
+      "screen": [
+        1920,
+        1016,
+        1.5,
+        "ru",
+        false,
+        "compact",
+        false
+      ],
+      "issues": []
+    },
+    {
+      "job": "paper",
+      "code": 0,
+      "elapsed": 13.0,
+      "opened": 0,
+      "screen": [
+        1366,
+        725,
+        1.0,
+        "ru",
+        false,
+        "normal",
+        false
+      ],
+      "issues": []
+    }
+  ]
+}

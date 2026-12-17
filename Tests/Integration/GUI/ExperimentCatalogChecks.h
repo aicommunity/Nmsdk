@@ -39,12 +39,12 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         }
     };
     check(home->list->count()==6,"six papers");
-    check(home->data["projects"].toArray().size()==238,"238 entries");
+    check(home->data["projects"].toArray().size()==268,"268 entries");
     record(QString("window %1x%2 scale %3").arg(window->width()).arg(window->height()).arg(window->devicePixelRatioF()));
     if(mode=="visual"){
         shot("publication");
-        home->kind->setCurrentIndex(1);check(home->list->count()==13,"all topics");shot("topics");
-        home->modelFilter->setCurrentText("NClassifier");check(home->list->count()>0&&home->list->count()<13,"model filter");
+        home->kind->setCurrentIndex(1);check(home->list->count()==14,"all topics");shot("topics");
+        home->modelFilter->setCurrentText("NClassifier");check(home->list->count()>0&&home->list->count()<14,"model filter");
         home->modelFilter->setCurrentIndex(0);
         home->kind->setCurrentIndex(2);home->details->setCurrentIndex(1);shot("configuration");
         home->search->setText("epoch-51-61");check(home->configs->rowCount()==1,"unique search");
@@ -57,7 +57,7 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         home->search->clear();
     }
     home->kind->setCurrentIndex(2);
-    check(home->configs->rowCount()==238,"configuration count");
+    check(home->configs->rowCount()==268,"configuration count");
     auto openRow=[&](int row){
         auto name=home->configs->item(row,2)->text();record("open "+name);
         home->configs->setCurrentCell(row,1);home->explore->click();
@@ -164,11 +164,18 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         check(work->results().back().result.history.size()==5,"one plus four");
         button("pause")->click();QTest::qWait(70);button("pause")->click();wait("paused",8000);
         button("stop")->click();wait("stopped",15000);shot("stopped");
-    }else if(mode=="mean"){
+    }else if(mode=="mean" || mode=="replay-mean"){
         button("stepStage")->click();wait("complete",900000);
         check(work->results().back().stages.size()==1,"150 responses");
         button("consoleStudy")->click();wait("complete",900000);
         const auto& run=work->results().back();check(run.console==run.stages,"mean matches console");
+        const auto result=run.stages.first().toObject();
+        check(result["errors"].toInt()==(mode=="mean"?26:9),"expected errors");
+        if(mode=="replay-mean"){
+            auto bits=run.study["recorded"].toArray().first().toObject()["bits"].toString();
+            check(bits.size()==150 && result["bits"].toArray().size()==150,"complete responses");
+            for(int j=0;j<150;++j)check(bits[j].digitValue()==result["bits"].toArray()[j].toInt(),"legacy response");
+        }
         shot("comparison");button("epochTrace")->click();shot("response");
     }else if(mode=="stopConsole"){
         button("consoleStudy")->click();wait("running",5000);QTest::qWait(700);
