@@ -14,7 +14,7 @@ publications = [
           'The incremental learning algorithm for compartmental spiking neuron model',
           'Journal of Physics: Conference Series, 2022, 2388(1), 012036', '10.1088/1742-6596/2388/1/012036',
           'Обученный нейрон получает второй пример того же класса. На выборке Iris можно проследить, как сначала расширяется область распознавания, а затем теряется реакция на первый пример. В статье этот результат сопоставлен с обучением на среднем паттерне. Воспроизведение использует сохранённые конфигурации и современный вычислитель.',
-          {'epochs': 'Табл. 1 · этапы 1–14', 'mean': 'Табл. 1 · среднее', 'cold': 'Подготовка структуры', 'additional': 'Связанный протокол'}),
+          {'epochs': 'Табл. 1 · этапы 1–14', 'mean': 'Табл. 1 · среднее', 'snapshots': 'Архив · 14 структур', 'cold': 'Подготовка структуры', 'additional': 'Связанный протокол'}),
     paper('method23', 'А. М. Корсаков, Л. А. Астапова, А. В. Бахшиев', 2023,
           'The Method of Structural Adaptation of the Compartmental Spiking Neuron Model',
           'Cyber-Physical Systems and Control II. Lecture Notes in Networks and Systems, 2023, vol. 460. Springer',

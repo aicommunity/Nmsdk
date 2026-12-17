@@ -26,7 +26,7 @@ args=parser.parse_args()
 build=args.build.resolve()
 assets=bin_dir/'Configs'
 catalogue=json.loads((assets/'StructuralTraining/Catalog/catalog.json').read_bytes())
-cases=[card for card in catalogue['projects'] if card['action']=='epochs']
+cases=[card for card in catalogue['projects'] if card['action']=='epochs' and not card.get('reconstruction')]
 console=(args.console or build/'catalog-console').resolve()
 interactive=(args.interactive or build/'catalog-interactive').resolve()
 out=(args.out or build/'catalog-results').resolve()

@@ -1,5 +1,6 @@
 """Build the installed catalogue from tracked configuration data. Python is only used during preparation."""
 import argparse
+import sys
 import csv
 import hashlib
 import json
@@ -8,6 +9,9 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from catalog_inventory import root, bin_dir
 from catalog_papers import publications, site
+
+sys.path.insert(0,str(root/'Scripts/IrisReproduction'))
+from author_data import author
 
 configs = bin_dir/'Configs'
 destination = configs/'StructuralTraining/Catalog'
@@ -79,6 +83,9 @@ topic('calibration', 8, 'Калибровка порога и проверка �
       'Выбор порога по тем же строкам, на которых оценивается качество, приводит к смещению оценки. В демонстрациях разделены обучение, калибровка и тест. В MC10 для MC03 используются девять калибровочных входов.',
       'Можно сопоставить критерий сбалансированной точности с ограничением частоты ложных срабатываний. Для классификатора полезно отдельно учитывать неоднозначные ответы.')
 
+topic('snapshots', 2, 'Проверка 14 структур из архива Ерёменко',
+      'В конце каждого этапа записаны размеры нейрона и решения по всем 150 объектам. Здесь эти структуры собираются независимо друг от друга на современных компонентах.',
+      'Можно начать с шестого этапа и сравнить распознавание с последовательным дообучением. Числа синапсов и длины известны, параметры передачи и точное состояние системы 2022 года сохранились лишь частично. Для каждой структуры доступен второй вариант с приведённым временем передачи.')
 index = {x['id']: x for x in topics}
 fields = dict(D='Длины дендритов', S='Синапсы', seconds='Обучение, с', steps='Итерации',
               effective='Эффективные шаги', tail='Завершающая стадия', max_ms='Сдвиг пиков, мс',
@@ -122,6 +129,8 @@ def add(key, directory, title, variant, topics, action, refs=(), **extra):
 def history():
     values = [28, 20, 13, 12, 12, 8, 10, 18, 26, 37, 43, 49, 50, 43]
     control = [28, 21, 13, 13, 12, 11, 15, 22, 29, 39, 45, 46, 51, 48]
+    raw = list(author())
+    assert [sum(int(b)!=int(50<=j<100) for j,b in enumerate(row['bits'])) for row in raw]==values
     saved = {r['name']: r['answers'] for r in load(reports/'measurements.json')}
     def records(key, counts):
         entries = [r for r in saved[key+'-r1'] if r['n']==150]
@@ -138,12 +147,12 @@ def history():
         'epochs', 'epochs', [
             ref('paper', 'Ерёменко и др., 2022 · таблица 1', '14 этапов по 150 ответов.', series=values),
             ref('control', 'NeuroModeler 1dc2879785', 'Три повтора. Неполный этап 15 исключён.', series=control)],
-        recorded=records('epoch-51-61',control), protocol=2, limit=1456, stages=14, target='51', additional='61', image='../../StructuralTraining/Catalog/epochs.svg')
+        authorStages=raw, recorded=records('epoch-51-61',control), protocol=2, limit=1456, stages=14, target='51', additional='61', image='../../StructuralTraining/Catalog/epochs.svg')
     add('iris-mean', ap/'iris-mean', 'Среднее задержек Iris № 51 и № 61',
-        'Сохранённый нейрон проверяется на тех же 150 объектах. На прежней сборке он не распознал ни один из двух исходных примеров.',
+        'Сохранённый нейрон проверяется на тех же 150 объектах. Сейчас работают все 22 синапса первой ветви. Нейрон узнаёт оба примера и даёт 26 ошибок. В прежней сборке передавали сигнал только первые четыре синапса. Вариант Mean4 воспроизводит эту разницу.',
         'mean recognition', 'epochs', [
             ref('paper', 'Ерёменко и др., 2022 · таблица 1', 'Правый столбец.', errors=20),
-            ref('control', 'NeuroModeler 1dc2879785', 'Второй класс Iris.', errors=9, fp=2, fn=7)],
+            ref('control', 'NeuroModeler 1dc2879785', 'Неполная инициализация при загрузке, четыре работающих синапса на первой ветви.', errors=9, fp=2, fn=7)],
         recorded=records('iris-mean',[9]), protocol=1, limit=101, stages=1, target='mean')
     def line(seq, color):
         pts = ' '.join(f'{30+i*22},{142-value*2}' for i, value in enumerate(seq))
@@ -299,12 +308,61 @@ def legacy():
 
 
 
+def reproductions():
+    folder = destination/'Profiles'
+    mean = next(row for row in cards if row['name']=='iris-mean')
+    for f in ('Parameters_00.xml','Model_00.xml'):
+        original = ET.parse(ap/'iris-mean'/f)
+        for k in range(5,23):
+            node = original.find(f'.//Dendrite1_12/Components/ExcSynapse{k}/Parameters/Activity')
+            assert node.text=='1'
+            node.text='0'
+        assert ET.tostring(original.getroot())==ET.tostring(ET.parse(folder/'Mean4'/f).getroot())
+    add('replay-mean', folder/'Mean4', 'Средний паттерн · контроль старой загрузки (Mean4)',
+        'Синапсы 5–22 первого дендрита явно выключены. Нейрон пропускает оба исходных примера. '
+        'Этот вариант воспроизводит дефект старой загрузки для сравнения с исправленной моделью. Обучение и перестройка исключены.',
+        'mean recognition','epochs',mean['references'],recorded=mean['recorded'],protocol=1,limit=101,
+        stages=1,target='mean',reconstruction='activity')
+    add('replay-2022-mean',folder/'Mean2022','Средний паттерн · реконструкция 2022 года',
+        'Расчёт по времени пиков дал длины 12 16 11 12 1 и числа синапсов 22 27 21 22 1. Входы сдвинуты на время передачи. '
+        'Для среднего паттерна доступны только суммарные результаты авторов. Вектора ответов в архиве нет.',
+        'mean recognition','epochs',[
+            ref('paper','Ерёменко и др., 2022 · таблица 1','Средний паттерн.',errors=20),
+            ref('control','Средние нейроны · материалы Ерёменко','98 % срабатываний в классе и 19 % вне класса.',errors=20,fp=19,fn=1)],
+        protocol=1,limit=101,stages=1,target='mean',reconstruction='timing')
+    source=next(row for row in cards if row['name']=='epoch-51-61')
+    for i,record in enumerate(source['authorStages'],1):
+        path=folder/f'Stage{i:02}'
+        model=ET.parse(path/'Model_00.xml')
+        for tag,key in [('DendriteLength','D'),('NumSynapse','S')]:
+            assert list(map(int,model.find('.//'+tag).text.split()))==record[key]
+        bits=list(map(int,record['bits']))
+        fp=sum(bits[:50]+bits[100:])
+        fn=50-sum(bits[50:100])
+        add(f'replay-stage-{i:02}',path,f'Структура после этапа {i} · распознавание',
+            'Длины и числа синапсов взяты из авторского протокола. Современная модель начинает с нулевого времени. '
+            'Сопоставление с 150 ответами Ерёменко показывает, достаточно ли размеров структуры для повторения результата.',
+            'snapshots','epochs',[
+                ref('paper','Ерёменко и др., 2022 · таблица 1',f'Этап {i}.',errors=fp+fn),
+                ref('control',f'Архив Ерёменко · output_data{i}.txt','Индивидуальные решения авторов.',errors=fp+fn,fp=fp,fn=fn)],
+            recorded=[record],protocol=1,limit=101,stages=1,target='51',sourceStage=i,reconstruction='shape')
+        assert digest(path/'input_data.txt')==digest(ap/'iris-mean/input_data.txt')
+        timing=folder/f'Lag{i:02}'
+        assert digest(path/'Model_00.xml')==digest(timing/'Model_00.xml')
+        add(f'replay-lag-{i:02}', timing, f'Этап {i} · реконструкция времени передачи',
+            'Те же длины и числа синапсов. Стимулы учитывают дополнительный такт на сегмент, округление задержек до четырёх знаков и окно 1333 такта. '
+            'Сопоставление проверяет достаточность гипотезы для повторения решений. Это реконструкция входов, а не оригинальная программа.',
+            'snapshots','epochs',cards[-1]['references'],recorded=[record],protocol=1,limit=101,
+            stages=1,target='51',sourceStage=i,reconstruction='timing')
+
+
 def build():
     svg = history()
     demos()
     historical_inputs()
     presets()
     legacy()
+    reproductions()
     manifest = load(configs/'StructTrainClassic/Prepared/manifest.json')
     iris_rows = [{k:row[k] for k in ('id','class','pattern')} for row in manifest['dataset']]
     assert len(iris_rows)==150

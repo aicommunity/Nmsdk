@@ -34,7 +34,11 @@ matrix=[
     (1920,1080,2.,'en',False,True,False,'epoch-51-61'),
     (820,610,1.,'ru',False,True,True,'Learner'),
     (1366,725,1.,'ru',True,False,False,'RC-22-5'),
-    (1920,1016,1.5,'en',False,False,False,'SpikeTrainer')]
+    (1920,1016,1.5,'en',False,False,False,'SpikeTrainer'),
+    (1366,725,1.,'ru',False,False,False,'replay-mean'),
+    (1920,1016,1.5,'ru',False,True,False,'replay-stage-06'),
+    (1366,725,1.,'ru',False,False,False,'replay-2022-mean'),
+    (1920,1016,1.5,'ru',False,True,False,'replay-lag-06')]
 keys={'train':'Learner','mean':'iris-mean','steps':'epoch-51-61','check':'Equal-22-B','changed':'Equal-22-B','pca':'PCAReplay','network':'MC01Learner'}
 
 
@@ -53,7 +57,7 @@ def run(job):
     visual=job.startswith('v')
     width,height,scale,lang,dark,compact,large,key=matrix[int(job[1:]) if visual else 0]
     panel=job.startswith(("Equal-","Mixed-","RC-","trainer-"))
-    key=job if panel or job.startswith('Legacy-') else keys.get(job,key)
+    key=job if panel or job.startswith(('Legacy-','replay-')) else keys.get(job,key)
     path=out/job
     path.mkdir(parents=True)
     copy_assets(path,job,key)

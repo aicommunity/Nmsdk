@@ -63,7 +63,7 @@ def studies(folders):
                              'correct' if meta['labels'][native[0]]==sample['class'] else 'wrong')
                         counts[key]+=1
                     row['decisions']=counts
-    assert results['all']['opened']==238
+    assert results['all']['opened']==268
     return results
 
 
