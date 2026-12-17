@@ -1,0 +1,2524 @@
+{
+ "modern": {
+  "cold": {
+   "label": "training",
+   "case": "modern-cold",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 25,
+   "save": true,
+   "files": {
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "774a63889773d80e30a96b24d4ca1927e2aee75d330114c337410e93b6729b7d",
+    "Parameters_00.xml": "d365bc12a7753630db26b201dbbe64a778d4bef3484b1010ad6dc0e5b246a59b",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "a9b377df10e40f3b3b45d5fb359b3cdea36d0ce458477baa7db9e2214fdbb694"
+   },
+   "exit": 0,
+   "elapsed": 80.54710429999977,
+   "stages": []
+  },
+  "sequence": {
+   "label": "training",
+   "case": "modern",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 56.035,
+   "save": false,
+   "files": {
+    "input_data.txt": "972d5dfa17df8583a51a8b57e57fcf4b1bec1fe4cd5a24ede41ec53db802e847",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "b100bc2a091be8419f720cee5b4b9623a229d4b3fd5bdc3dfac18306073115ca",
+    "Parameters_00.xml": "328c6afc2eb1f22ccc1bf1af1997ce3fc7686d5f9f330860289255a96c3042af",
+    "project.ini": "50c5b7a82eedb2d9e51ff3eb7fe3534c17fefa60f4d61da4f4770f8f5bbb3dd9",
+    "README.md": "a9b377df10e40f3b3b45d5fb359b3cdea36d0ce458477baa7db9e2214fdbb694"
+   },
+   "exit": 0,
+   "elapsed": 366.7691748000216,
+   "stages": [
+    {
+     "bits": "0",
+     "graph": [
+      6,
+      12,
+      9,
+      11,
+      1,
+      13,
+      22,
+      18,
+      21,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      7,
+      13,
+      10,
+      12,
+      1,
+      15,
+      24,
+      20,
+      22,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      8,
+      14,
+      11,
+      13,
+      1,
+      17,
+      25,
+      21,
+      24,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      9,
+      15,
+      12,
+      14,
+      1,
+      18,
+      26,
+      22,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      10,
+      16,
+      13,
+      15,
+      1,
+      20,
+      27,
+      24,
+      26,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      11,
+      17,
+      14,
+      14,
+      1,
+      21,
+      28,
+      25,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      12,
+      18,
+      13,
+      14,
+      1,
+      22,
+      29,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      13,
+      19,
+      13,
+      14,
+      1,
+      24,
+      30,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      14,
+      20,
+      13,
+      14,
+      1,
+      25,
+      31,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      15,
+      21,
+      13,
+      14,
+      1,
+      26,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      16,
+      22,
+      13,
+      14,
+      1,
+      27,
+      33,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      17,
+      23,
+      13,
+      14,
+      1,
+      28,
+      34,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      18,
+      22,
+      13,
+      14,
+      1,
+      29,
+      33,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      19,
+      22,
+      13,
+      14,
+      1,
+      30,
+      33,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    }
+   ]
+  }
+ },
+ "early": {
+  "cold": {
+   "label": "training",
+   "case": "early-cold",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 25,
+   "save": true,
+   "files": {
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "774a63889773d80e30a96b24d4ca1927e2aee75d330114c337410e93b6729b7d",
+    "Parameters_00.xml": "d365bc12a7753630db26b201dbbe64a778d4bef3484b1010ad6dc0e5b246a59b",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "a9b377df10e40f3b3b45d5fb359b3cdea36d0ce458477baa7db9e2214fdbb694"
+   },
+   "exit": 0,
+   "elapsed": 84.81124780001119,
+   "stages": []
+  },
+  "sequence": {
+   "label": "training",
+   "case": "early",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 56.035,
+   "save": false,
+   "files": {
+    "input_data.txt": "972d5dfa17df8583a51a8b57e57fcf4b1bec1fe4cd5a24ede41ec53db802e847",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "d59fb14ad0b71b2fe343529077c44c8ca3db27ce1a9c869cf5ee1d56bdf4e237",
+    "Parameters_00.xml": "e5c1c12ffb823676ff6d49a3cf953f9dbc205c32339baff63bfb898d828b4742",
+    "project.ini": "50c5b7a82eedb2d9e51ff3eb7fe3534c17fefa60f4d61da4f4770f8f5bbb3dd9",
+    "README.md": "a9b377df10e40f3b3b45d5fb359b3cdea36d0ce458477baa7db9e2214fdbb694"
+   },
+   "exit": 0,
+   "elapsed": 319.4769685000065,
+   "stages": [
+    {
+     "bits": "0",
+     "graph": [
+      6,
+      11,
+      9,
+      10,
+      1,
+      13,
+      21,
+      18,
+      20,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      7,
+      12,
+      10,
+      11,
+      1,
+      15,
+      22,
+      20,
+      21,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      8,
+      13,
+      11,
+      12,
+      1,
+      17,
+      24,
+      21,
+      22,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      9,
+      14,
+      12,
+      13,
+      1,
+      18,
+      25,
+      22,
+      24,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      10,
+      15,
+      13,
+      14,
+      1,
+      20,
+      26,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      11,
+      16,
+      14,
+      15,
+      1,
+      21,
+      27,
+      25,
+      26,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      12,
+      17,
+      13,
+      14,
+      1,
+      22,
+      28,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      13,
+      18,
+      13,
+      14,
+      1,
+      24,
+      29,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      14,
+      19,
+      13,
+      14,
+      1,
+      25,
+      30,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      15,
+      20,
+      13,
+      14,
+      1,
+      26,
+      31,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      16,
+      21,
+      13,
+      14,
+      1,
+      27,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      17,
+      22,
+      13,
+      14,
+      1,
+      28,
+      33,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      18,
+      23,
+      13,
+      14,
+      1,
+      29,
+      34,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      19,
+      22,
+      13,
+      14,
+      1,
+      30,
+      33,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    }
+   ]
+  }
+ },
+ "late": {
+  "cold": {
+   "label": "training",
+   "case": "late-cold",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 25,
+   "save": true,
+   "files": {
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "774a63889773d80e30a96b24d4ca1927e2aee75d330114c337410e93b6729b7d",
+    "Parameters_00.xml": "d365bc12a7753630db26b201dbbe64a778d4bef3484b1010ad6dc0e5b246a59b",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "a9b377df10e40f3b3b45d5fb359b3cdea36d0ce458477baa7db9e2214fdbb694"
+   },
+   "exit": 0,
+   "elapsed": 96.5537213999778,
+   "stages": []
+  },
+  "sequence": {
+   "label": "training",
+   "case": "late",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 56.035,
+   "save": false,
+   "files": {
+    "input_data.txt": "972d5dfa17df8583a51a8b57e57fcf4b1bec1fe4cd5a24ede41ec53db802e847",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "b100bc2a091be8419f720cee5b4b9623a229d4b3fd5bdc3dfac18306073115ca",
+    "Parameters_00.xml": "328c6afc2eb1f22ccc1bf1af1997ce3fc7686d5f9f330860289255a96c3042af",
+    "project.ini": "50c5b7a82eedb2d9e51ff3eb7fe3534c17fefa60f4d61da4f4770f8f5bbb3dd9",
+    "README.md": "a9b377df10e40f3b3b45d5fb359b3cdea36d0ce458477baa7db9e2214fdbb694"
+   },
+   "exit": 0,
+   "elapsed": 442.0321630999679,
+   "stages": [
+    {
+     "bits": "0",
+     "graph": [
+      6,
+      12,
+      9,
+      11,
+      1,
+      13,
+      22,
+      18,
+      21,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      7,
+      13,
+      10,
+      12,
+      1,
+      15,
+      24,
+      20,
+      22,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      8,
+      14,
+      11,
+      13,
+      1,
+      17,
+      25,
+      21,
+      24,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      9,
+      15,
+      12,
+      14,
+      1,
+      18,
+      26,
+      22,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      10,
+      16,
+      13,
+      14,
+      1,
+      20,
+      27,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      11,
+      17,
+      13,
+      14,
+      1,
+      21,
+      28,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      12,
+      18,
+      13,
+      14,
+      1,
+      22,
+      29,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      13,
+      19,
+      13,
+      14,
+      1,
+      24,
+      30,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      14,
+      20,
+      13,
+      14,
+      1,
+      25,
+      31,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      15,
+      21,
+      13,
+      14,
+      1,
+      26,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      16,
+      22,
+      13,
+      14,
+      1,
+      27,
+      33,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      17,
+      21,
+      13,
+      14,
+      1,
+      28,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      18,
+      21,
+      13,
+      14,
+      1,
+      29,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      17,
+      21,
+      13,
+      14,
+      1,
+      28,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    }
+   ]
+  }
+ },
+ "order": {
+  "cold": {
+   "label": "training",
+   "case": "order-cold",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 25,
+   "save": true,
+   "files": {
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "774a63889773d80e30a96b24d4ca1927e2aee75d330114c337410e93b6729b7d",
+    "Parameters_00.xml": "d365bc12a7753630db26b201dbbe64a778d4bef3484b1010ad6dc0e5b246a59b",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "a9b377df10e40f3b3b45d5fb359b3cdea36d0ce458477baa7db9e2214fdbb694"
+   },
+   "exit": 0,
+   "elapsed": 77.71771309996257,
+   "stages": []
+  },
+  "sequence": {
+   "label": "training",
+   "case": "order",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 56.035,
+   "save": false,
+   "files": {
+    "input_data.txt": "972d5dfa17df8583a51a8b57e57fcf4b1bec1fe4cd5a24ede41ec53db802e847",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "d59fb14ad0b71b2fe343529077c44c8ca3db27ce1a9c869cf5ee1d56bdf4e237",
+    "Parameters_00.xml": "e5c1c12ffb823676ff6d49a3cf953f9dbc205c32339baff63bfb898d828b4742",
+    "project.ini": "50c5b7a82eedb2d9e51ff3eb7fe3534c17fefa60f4d61da4f4770f8f5bbb3dd9",
+    "README.md": "a9b377df10e40f3b3b45d5fb359b3cdea36d0ce458477baa7db9e2214fdbb694"
+   },
+   "exit": 0,
+   "elapsed": 442.0516390000121,
+   "stages": [
+    {
+     "bits": "0",
+     "graph": [
+      6,
+      11,
+      9,
+      10,
+      1,
+      13,
+      21,
+      18,
+      20,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      7,
+      12,
+      10,
+      11,
+      1,
+      15,
+      22,
+      20,
+      21,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      8,
+      13,
+      11,
+      12,
+      1,
+      17,
+      24,
+      21,
+      22,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      9,
+      14,
+      12,
+      13,
+      1,
+      18,
+      25,
+      22,
+      24,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      10,
+      15,
+      13,
+      14,
+      1,
+      20,
+      26,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      11,
+      16,
+      13,
+      14,
+      1,
+      21,
+      27,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      12,
+      17,
+      13,
+      14,
+      1,
+      22,
+      28,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      13,
+      18,
+      13,
+      14,
+      1,
+      24,
+      29,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      14,
+      19,
+      13,
+      14,
+      1,
+      25,
+      30,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      15,
+      20,
+      13,
+      14,
+      1,
+      26,
+      31,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      16,
+      21,
+      13,
+      14,
+      1,
+      27,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      17,
+      22,
+      13,
+      14,
+      1,
+      28,
+      33,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      18,
+      21,
+      13,
+      14,
+      1,
+      29,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      17,
+      21,
+      13,
+      14,
+      1,
+      28,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    }
+   ]
+  }
+ },
+ "round": {
+  "cold": {
+   "label": "training",
+   "case": "round-cold",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 25,
+   "save": true,
+   "files": {
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "8f3db702f1d3babfb70010c2e2d65d2235303f363552e6e212d5f40fe3e31b5f",
+    "Parameters_00.xml": "45824c417073285fc8a7559ac24b50a965d6edd96bdc036b778ef34352579799",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "a9b377df10e40f3b3b45d5fb359b3cdea36d0ce458477baa7db9e2214fdbb694"
+   },
+   "exit": 0,
+   "elapsed": 78.8151398000191,
+   "stages": []
+  },
+  "sequence": {
+   "label": "training",
+   "case": "round",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 56.035,
+   "save": false,
+   "files": {
+    "input_data.txt": "367db0ef4d13bb994aec47eccec9d1e34fb59b39ca970bf85f835dc020a766d7",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "cb34399eda78b7049896333b2b60e3639db5751f47eca94076a14cd049e23697",
+    "Parameters_00.xml": "7331688dde72020ce5a99b9931b4383eb1b42453b6ebc76e23ee28d1756090f4",
+    "project.ini": "50c5b7a82eedb2d9e51ff3eb7fe3534c17fefa60f4d61da4f4770f8f5bbb3dd9",
+    "README.md": "a9b377df10e40f3b3b45d5fb359b3cdea36d0ce458477baa7db9e2214fdbb694"
+   },
+   "exit": 0,
+   "elapsed": 370.02993989997776,
+   "stages": [
+    {
+     "bits": "0",
+     "graph": [
+      6,
+      11,
+      9,
+      10,
+      1,
+      13,
+      21,
+      18,
+      20,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      7,
+      12,
+      10,
+      11,
+      1,
+      15,
+      22,
+      20,
+      21,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      8,
+      13,
+      11,
+      12,
+      1,
+      17,
+      24,
+      21,
+      22,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      9,
+      14,
+      12,
+      13,
+      1,
+      18,
+      25,
+      22,
+      24,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      10,
+      15,
+      13,
+      14,
+      1,
+      20,
+      26,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      11,
+      16,
+      13,
+      14,
+      1,
+      21,
+      27,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      12,
+      17,
+      13,
+      14,
+      1,
+      22,
+      28,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      13,
+      18,
+      13,
+      14,
+      1,
+      24,
+      29,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      14,
+      19,
+      13,
+      14,
+      1,
+      25,
+      30,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      15,
+      20,
+      13,
+      14,
+      1,
+      26,
+      31,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      16,
+      21,
+      13,
+      14,
+      1,
+      27,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      17,
+      22,
+      13,
+      14,
+      1,
+      28,
+      33,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      18,
+      21,
+      13,
+      14,
+      1,
+      29,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      17,
+      21,
+      13,
+      14,
+      1,
+      28,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    }
+   ]
+  }
+ },
+ "clock": {
+  "cold": {
+   "label": "training",
+   "case": "clock-cold",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 25,
+   "save": true,
+   "files": {
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "774a63889773d80e30a96b24d4ca1927e2aee75d330114c337410e93b6729b7d",
+    "Parameters_00.xml": "d365bc12a7753630db26b201dbbe64a778d4bef3484b1010ad6dc0e5b246a59b",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "a9b377df10e40f3b3b45d5fb359b3cdea36d0ce458477baa7db9e2214fdbb694"
+   },
+   "exit": 0,
+   "elapsed": 75.41781880002236,
+   "stages": []
+  },
+  "sequence": {
+   "label": "training",
+   "case": "clock",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 55.993,
+   "save": false,
+   "files": {
+    "input_data.txt": "972d5dfa17df8583a51a8b57e57fcf4b1bec1fe4cd5a24ede41ec53db802e847",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "d9ac99edac3cff752365c33ebce2968b01eafed0058fe10e36a15cbf5bc4dd62",
+    "Parameters_00.xml": "bb24b9cc7f3ca59128638452a176fb5a23680d46339bf5e30664a77040df307a",
+    "project.ini": "50c5b7a82eedb2d9e51ff3eb7fe3534c17fefa60f4d61da4f4770f8f5bbb3dd9",
+    "README.md": "a9b377df10e40f3b3b45d5fb359b3cdea36d0ce458477baa7db9e2214fdbb694"
+   },
+   "exit": 0,
+   "elapsed": 369.34560810000403,
+   "stages": [
+    {
+     "bits": "0",
+     "graph": [
+      6,
+      11,
+      9,
+      10,
+      1,
+      13,
+      21,
+      18,
+      20,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      7,
+      12,
+      10,
+      11,
+      1,
+      15,
+      22,
+      20,
+      21,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      8,
+      13,
+      11,
+      12,
+      1,
+      17,
+      24,
+      21,
+      22,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      9,
+      14,
+      12,
+      13,
+      1,
+      18,
+      25,
+      22,
+      24,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      10,
+      15,
+      13,
+      14,
+      1,
+      20,
+      26,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      11,
+      16,
+      13,
+      14,
+      1,
+      21,
+      27,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      12,
+      17,
+      13,
+      14,
+      1,
+      22,
+      28,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      13,
+      18,
+      13,
+      14,
+      1,
+      24,
+      29,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      14,
+      19,
+      13,
+      14,
+      1,
+      25,
+      30,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      15,
+      20,
+      13,
+      14,
+      1,
+      26,
+      31,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      16,
+      21,
+      13,
+      14,
+      1,
+      27,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      17,
+      22,
+      13,
+      14,
+      1,
+      28,
+      33,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      18,
+      21,
+      13,
+      14,
+      1,
+      29,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      17,
+      21,
+      13,
+      14,
+      1,
+      28,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    }
+   ]
+  }
+ },
+ "hist": {
+  "cold": {
+   "label": "training",
+   "case": "hist-cold",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 25,
+   "save": true,
+   "files": {
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "8f3db702f1d3babfb70010c2e2d65d2235303f363552e6e212d5f40fe3e31b5f",
+    "Parameters_00.xml": "45824c417073285fc8a7559ac24b50a965d6edd96bdc036b778ef34352579799",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "a9b377df10e40f3b3b45d5fb359b3cdea36d0ce458477baa7db9e2214fdbb694"
+   },
+   "exit": 0,
+   "elapsed": 72.7335753000225,
+   "stages": []
+  },
+  "sequence": {
+   "label": "training",
+   "case": "hist",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 55.993,
+   "save": false,
+   "files": {
+    "input_data.txt": "367db0ef4d13bb994aec47eccec9d1e34fb59b39ca970bf85f835dc020a766d7",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "3edbec155ee0251df26137b2b15b6c19c75c85c508474ffaf72c66a1086790b9",
+    "Parameters_00.xml": "fe5ed5cbf50c53c67334ea0bf5c4c7dda4265325d413ce5669d915a13287f610",
+    "project.ini": "50c5b7a82eedb2d9e51ff3eb7fe3534c17fefa60f4d61da4f4770f8f5bbb3dd9",
+    "README.md": "a9b377df10e40f3b3b45d5fb359b3cdea36d0ce458477baa7db9e2214fdbb694"
+   },
+   "exit": 0,
+   "elapsed": 455.9221826000139,
+   "stages": [
+    {
+     "bits": "0",
+     "graph": [
+      6,
+      11,
+      9,
+      10,
+      1,
+      13,
+      21,
+      18,
+      20,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      7,
+      12,
+      10,
+      11,
+      1,
+      15,
+      22,
+      20,
+      21,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      8,
+      13,
+      11,
+      12,
+      1,
+      17,
+      24,
+      21,
+      22,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      9,
+      14,
+      12,
+      13,
+      1,
+      18,
+      25,
+      22,
+      24,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      10,
+      15,
+      13,
+      14,
+      1,
+      20,
+      26,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      11,
+      16,
+      13,
+      14,
+      1,
+      21,
+      27,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      12,
+      17,
+      13,
+      14,
+      1,
+      22,
+      28,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      13,
+      18,
+      13,
+      14,
+      1,
+      24,
+      29,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "0",
+     "graph": [
+      14,
+      19,
+      13,
+      14,
+      1,
+      25,
+      30,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      15,
+      20,
+      13,
+      14,
+      1,
+      26,
+      31,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      16,
+      21,
+      13,
+      14,
+      1,
+      27,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      17,
+      22,
+      13,
+      14,
+      1,
+      28,
+      33,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      18,
+      21,
+      13,
+      14,
+      1,
+      29,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    },
+    {
+     "bits": "1",
+     "graph": [
+      17,
+      21,
+      13,
+      14,
+      1,
+      28,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": null,
+     "fn": null
+    }
+   ]
+  }
+ },
+ "order150": {
+  "cold": {
+   "label": "training",
+   "case": "order150-cold",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 25,
+   "save": true,
+   "files": {
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "774a63889773d80e30a96b24d4ca1927e2aee75d330114c337410e93b6729b7d",
+    "Parameters_00.xml": "d365bc12a7753630db26b201dbbe64a778d4bef3484b1010ad6dc0e5b246a59b",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "a9b377df10e40f3b3b45d5fb359b3cdea36d0ce458477baa7db9e2214fdbb694"
+   },
+   "exit": 0,
+   "elapsed": 81.57265769998776,
+   "stages": []
+  },
+  "sequence": {
+   "label": "training",
+   "case": "order150",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 1447.397,
+   "save": false,
+   "files": {
+    "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "d59fb14ad0b71b2fe343529077c44c8ca3db27ce1a9c869cf5ee1d56bdf4e237",
+    "Parameters_00.xml": "e5c1c12ffb823676ff6d49a3cf953f9dbc205c32339baff63bfb898d828b4742",
+    "project.ini": "50c5b7a82eedb2d9e51ff3eb7fe3534c17fefa60f4d61da4f4770f8f5bbb3dd9",
+    "README.md": "a9b377df10e40f3b3b45d5fb359b3cdea36d0ce458477baa7db9e2214fdbb694"
+   },
+   "exit": 0,
+   "elapsed": 6993.634949599975,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000001110111010010101100011011111100000111010010001110000000000000000000000000001000101010000000100000000",
+     "graph": [
+      6,
+      11,
+      9,
+      10,
+      1,
+      13,
+      21,
+      18,
+      20,
+      1
+     ],
+     "fp": 5,
+     "fn": 23
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000001110111010010111110001111111100010111110011011110100000000000000000100000000000101010000000100000000",
+     "graph": [
+      7,
+      12,
+      10,
+      11,
+      1,
+      15,
+      22,
+      20,
+      21,
+      1
+     ],
+     "fp": 5,
+     "fn": 16
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000001110111011011111110101111111111010101111111011110100000000000000000100000000000001010000000000000000",
+     "graph": [
+      8,
+      13,
+      11,
+      12,
+      1,
+      17,
+      24,
+      21,
+      22,
+      1
+     ],
+     "fp": 3,
+     "fn": 10
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000001110111111011111010101111111111110001111111011111100000000000000000100000000000001010000000000000000",
+     "graph": [
+      9,
+      14,
+      12,
+      13,
+      1,
+      18,
+      25,
+      22,
+      24,
+      1
+     ],
+     "fp": 3,
+     "fn": 9
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111110111011111010101011110111110001111111111111100000000000000000100000000000001000000000000000000",
+     "graph": [
+      10,
+      15,
+      13,
+      14,
+      1,
+      20,
+      26,
+      24,
+      25,
+      1
+     ],
+     "fp": 2,
+     "fn": 10
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111110001111111111111100000000000000000100000001000001010000000000000000",
+     "graph": [
+      11,
+      16,
+      13,
+      14,
+      1,
+      21,
+      27,
+      24,
+      25,
+      1
+     ],
+     "fp": 4,
+     "fn": 5
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111110001111111111111100000000000000000100000001000101010000000000000000",
+     "graph": [
+      12,
+      17,
+      13,
+      14,
+      1,
+      22,
+      28,
+      24,
+      25,
+      1
+     ],
+     "fp": 5,
+     "fn": 5
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111111001111111111111100100000001010001100000111100101010001010000000000",
+     "graph": [
+      13,
+      18,
+      13,
+      14,
+      1,
+      24,
+      29,
+      24,
+      25,
+      1
+     ],
+     "fp": 14,
+     "fn": 4
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000000111111111111111011101111111111111001111111111111100110000011110001100100111110100010001110001000100",
+     "graph": [
+      14,
+      19,
+      13,
+      14,
+      1,
+      25,
+      30,
+      24,
+      25,
+      1
+     ],
+     "fp": 21,
+     "fn": 5
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000000011110111111110011101111111111111001111111111111100111100111110001101100111111100011001110001001101",
+     "graph": [
+      15,
+      20,
+      13,
+      14,
+      1,
+      26,
+      31,
+      24,
+      25,
+      1
+     ],
+     "fp": 29,
+     "fn": 8
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000000001110101101110011101110001111111000111111111111101111000111110001001100111111000111001110011001101",
+     "graph": [
+      16,
+      21,
+      13,
+      14,
+      1,
+      27,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": 29,
+     "fn": 15
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000000001010101101110011100100001111111000101101110101101111000101110001001100110111000111001110011001101",
+     "graph": [
+      17,
+      22,
+      13,
+      14,
+      1,
+      28,
+      33,
+      24,
+      25,
+      1
+     ],
+     "fp": 27,
+     "fn": 22
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000000001010101101110110100100000111111100001101110101101111000011110001001100110111000111001110011001101",
+     "graph": [
+      18,
+      21,
+      13,
+      14,
+      1,
+      29,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": 27,
+     "fn": 23
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000000001110101101110111101110001111111000111111111101101111000111110001001100110111000111001110011001101",
+     "graph": [
+      17,
+      21,
+      13,
+      14,
+      1,
+      28,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": 28,
+     "fn": 15
+    }
+   ]
+  }
+ },
+ "all150": {
+  "cold": {
+   "label": "training",
+   "case": "all150-cold",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 25,
+   "save": true,
+   "files": {
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "8f3db702f1d3babfb70010c2e2d65d2235303f363552e6e212d5f40fe3e31b5f",
+    "Parameters_00.xml": "45824c417073285fc8a7559ac24b50a965d6edd96bdc036b778ef34352579799",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "a9b377df10e40f3b3b45d5fb359b3cdea36d0ce458477baa7db9e2214fdbb694"
+   },
+   "exit": 0,
+   "elapsed": 86.98777519998839,
+   "stages": []
+  },
+  "sequence": {
+   "label": "training",
+   "case": "all150",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 1446.312,
+   "save": false,
+   "files": {
+    "input_data.txt": "7911edaa7b9ea88bdcfad2404113031e8dfb6f43dc8cc254217e86b10a043284",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "3edbec155ee0251df26137b2b15b6c19c75c85c508474ffaf72c66a1086790b9",
+    "Parameters_00.xml": "fe5ed5cbf50c53c67334ea0bf5c4c7dda4265325d413ce5669d915a13287f610",
+    "project.ini": "50c5b7a82eedb2d9e51ff3eb7fe3534c17fefa60f4d61da4f4770f8f5bbb3dd9",
+    "README.md": "a9b377df10e40f3b3b45d5fb359b3cdea36d0ce458477baa7db9e2214fdbb694"
+   },
+   "exit": 0,
+   "elapsed": 7321.444682700036,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000001110111010010101100011011111100000111010010001110000000000000000000000000001000101010000000100000000",
+     "graph": [
+      6,
+      11,
+      9,
+      10,
+      1,
+      13,
+      21,
+      18,
+      20,
+      1
+     ],
+     "fp": 5,
+     "fn": 23
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000001110111011010111110001111111100010111110011011110100000000000000000100000000000101010000000100000000",
+     "graph": [
+      7,
+      12,
+      10,
+      11,
+      1,
+      15,
+      22,
+      20,
+      21,
+      1
+     ],
+     "fp": 5,
+     "fn": 15
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000001110111011011111110101111111111010101111111011110100000000000000000100000000000001010000000000000000",
+     "graph": [
+      8,
+      13,
+      11,
+      12,
+      1,
+      17,
+      24,
+      21,
+      22,
+      1
+     ],
+     "fp": 3,
+     "fn": 10
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000001110111111011111010101111111111110001111111011111100000000000000000100000000000001010000000000000000",
+     "graph": [
+      9,
+      14,
+      12,
+      13,
+      1,
+      18,
+      25,
+      22,
+      24,
+      1
+     ],
+     "fp": 3,
+     "fn": 9
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111110111011111010101011110111110001111111111111100000000000000000100000000000001000000000000000000",
+     "graph": [
+      10,
+      15,
+      13,
+      14,
+      1,
+      20,
+      26,
+      24,
+      25,
+      1
+     ],
+     "fp": 2,
+     "fn": 10
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111110001111111111111100000000000000000100000001000001000000000000000000",
+     "graph": [
+      11,
+      16,
+      13,
+      14,
+      1,
+      21,
+      27,
+      24,
+      25,
+      1
+     ],
+     "fp": 3,
+     "fn": 5
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111110001111111111111100000000000000000100000001000101010000000000000000",
+     "graph": [
+      12,
+      17,
+      13,
+      14,
+      1,
+      22,
+      28,
+      24,
+      25,
+      1
+     ],
+     "fp": 5,
+     "fn": 5
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111111001111111111111100100000001010001100000111100101010001010000000000",
+     "graph": [
+      13,
+      18,
+      13,
+      14,
+      1,
+      24,
+      29,
+      24,
+      25,
+      1
+     ],
+     "fp": 14,
+     "fn": 4
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000000111111111111111011101111111111111001111111111111100110000011110001100100111110100010001110001000100",
+     "graph": [
+      14,
+      19,
+      13,
+      14,
+      1,
+      25,
+      30,
+      24,
+      25,
+      1
+     ],
+     "fp": 21,
+     "fn": 5
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000000011110111111110011101111111111111001111111111111100111100111110001101100111111100011001110001001101",
+     "graph": [
+      15,
+      20,
+      13,
+      14,
+      1,
+      26,
+      31,
+      24,
+      25,
+      1
+     ],
+     "fp": 29,
+     "fn": 8
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000000001110101111110011101110001111111000111111111111101111000111110001001100111111000111001110011001101",
+     "graph": [
+      16,
+      21,
+      13,
+      14,
+      1,
+      27,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": 29,
+     "fn": 14
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000000001010101101110011100100001111111000101101110101101111000101110001001100110111000111001110011001101",
+     "graph": [
+      17,
+      22,
+      13,
+      14,
+      1,
+      28,
+      33,
+      24,
+      25,
+      1
+     ],
+     "fp": 27,
+     "fn": 22
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000000001010101101110110100100000111111100001101110101101111000011110001001100110111000111001110011001101",
+     "graph": [
+      18,
+      21,
+      13,
+      14,
+      1,
+      29,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": 27,
+     "fn": 23
+    },
+    {
+     "bits": "000000000000000000000000000000000000000000000000000001110101111110111101110001111111000111111110101101111000111110001001100110111000111001110011001101",
+     "graph": [
+      17,
+      21,
+      13,
+      14,
+      1,
+      28,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": 28,
+     "fn": 15
+    }
+   ]
+  }
+ },
+ "target": {
+  "cold": {
+   "label": "training",
+   "case": "target-cold",
+   "tag": "1",
+   "sha": "85c538a55d614ac833f01acb47ae16916857ada8d8604e1c172ebf3c6a44dbc4",
+   "seconds": 25,
+   "save": true,
+   "files": {
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "753ce49fbd4124d88a1eed16b6cef1458d22b5e4b8035620d54cbd31c807a4fa",
+    "Parameters_00.xml": "a6007a7b98e4bf23db7c26e7a57242a8a49d69c23e50031d684185c6935ca710",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "a8bfe67e2620900b63f3d4275a3227d3bd062590eaf53086bcd0b4717769da6c"
+   },
+   "exit": 0,
+   "elapsed": 133.09680960001424,
+   "stages": []
+  }
+ }
+}

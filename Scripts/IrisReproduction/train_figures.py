@@ -179,3 +179,68 @@ fig.text(
 )
 fig.savefig(source / "decisions.png", dpi=180)
 plt.close(fig)
+
+
+# Within a five-presentation stage a branch can change even when its endpoints agree.
+tag = old[0]["run"]
+history = [r for r in steps if r["run"] == tag]
+assert len(history) == 70
+fig, axes = plt.subplots(4, 2, figsize=(13.2, 8.6), sharex=True)
+fig.subplots_adjust(
+    left=0.086, right=0.974, top=0.817, bottom=0.118, hspace=0.16, wspace=0.12
+)
+fig.text(
+    0.028, 0.941, "Дообучение № 61   /   Все 70 итераций", weight="bold", fontsize=18
+)
+fig.text(
+    0.029,
+    0.901,
+    "Линии показывают измеренные значения после каждого предъявления. Кружки — структуры в архиве Ерёменко.",
+    fontsize=11,
+)
+ticks = np.arange(1, 71)
+for row, pair in enumerate(axes):
+    for col, ax in enumerate(pair):
+        key = ["D", "S"][col]
+        values = seq(history, key, row + 1)
+        archived = seq(old, "archive_" + key, row + 1)
+        assert values[4::5] == archived
+        color = [teal, "#3458A0"][col]
+        ax.set_xlim(0.5, 70.5)
+        for start in range(0, 70, 10):
+            ax.axvspan(start + 0.5, start + 5.5, color="#F1F5F8", linewidth=0)
+        ax.set_ylim(min(values) - 0.65, max(values) + 0.65)
+        ax.yaxis.set_major_locator(MaxNLocator(nbins=4, integer=True))
+        ax.step(ticks, values, where="mid", linewidth=1.6, color=color)
+        ax.scatter(
+            ticks[4::5],
+            archived,
+            s=23,
+            facecolors="white",
+            edgecolors=ochre,
+            linewidths=1.4,
+            zorder=3,
+        )
+        ax.set_xticks(ticks[2::5], np.arange(1, 15))
+        ax.tick_params(length=0, pad=6)
+        ax.grid(axis="y", color=grid, linewidth=0.65)
+        ax.set_axisbelow(True)
+        if not col:
+            ax.set_ylabel("Ветвь " + str(row + 1), weight="bold", labelpad=9)
+        if not row:
+            ax.set_title(
+                ["Длина дендрита, сегменты", "Число возбуждающих синапсов"][col],
+                loc="left",
+                weight="bold",
+                pad=10,
+            )
+        if row == 3:
+            ax.set_xlabel("Этап")
+fig.text(
+    0.03,
+    0.023,
+    "Одна полоса соответствует пяти предъявлениям. На ветвях 3 и 4 после этапа 5 длины постоянны, но число синапсов меняется внутри этапов.",
+    fontsize=10,
+)
+fig.savefig(source / "iterations.png", dpi=180)
+plt.close(fig)

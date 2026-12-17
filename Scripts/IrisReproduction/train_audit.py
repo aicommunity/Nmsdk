@@ -5,7 +5,7 @@ import csv
 import json
 from pathlib import Path
 
-from train_evidence import cases, changes, dest, join, refs, table
+from train_evidence import cases, changes, dest, errors, join, refs, table
 from train_prediction import predict, recognize
 from transfer import delays, fronts, response
 
@@ -87,18 +87,48 @@ def verify(folder):
             assert saved_row["archive_D"] + " " + saved_row["archive_S"] == join(
                 ref["D"] + ref["S"]
             )
-            matched += int(graph == ref["D"] + ref["S"])
+            same = graph == ref["D"] + ref["S"]
+            assert saved_row["stage"] == str(e + 1)
+            assert saved_row["match"] == str(int(same))
+            assert saved_row["archive_errors"] == str(errors(ref["bits"]))
+            assert saved_row["analytical_errors"] == str(errors(output))
+            matched += int(same)
             diff = changes(output, ref["bits"])
             assert join(diff) == saved_row["different_objects"]
             flips += len(diff)
             if tests == 150:
                 assert log["bits"] == output, (name, e + 1)
+                assert saved_row["native_errors"] == str(errors(log["bits"]))
+                for i in [51, 61]:
+                    assert saved_row[f"native_{i}"] == log["bits"][i - 1]
         assert matched == int(summary[name]["matched_stages"])
         assert flips == int(summary[name]["model_differences"])
         print(
             f"{name}: {matched}/14; changed decisions (model) {flips}; native tests per stage {tests}"
         )
     assert totals == len(iterations)
+    # A shorter recognition phase, input precision and window length must
+    # preserve the measured sizes at every iteration for the historical order.
+    chain = []
+    for name in ("order", "round", "clock", "hist", "order150", "all150"):
+        if name not in logs:
+            continue
+        path = [
+            (r["stage"], r["iteration"], r["D"], r["S"])
+            for r in iterations
+            if r["run"] in (name + "-cold", name)
+        ]
+        assert len(path) == 22 + 70
+        assert not chain or path == chain, name
+        chain = path
+        assert int(summary[name]["matched_values"]) == 140
+    if "all150" in logs:
+        assert all(
+            m["bits"] == a["bits"]
+            for m, a in zip(logs["all150"]["sequence"]["stages"], refs, strict=True)
+        )
+    if "order150" in logs:
+        assert int(summary["order150"]["native_differences"]) == 5
     print(
         f"{totals} native training iterations, {totals * 5} recorded peak times verified."
     )
