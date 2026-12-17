@@ -9,9 +9,13 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 
-# Sealed reader results D300, A245, D310, A249, in source clock ticks.
+# Response ticks from D300, A245, D310 and A249. D300 used the earlier
+# 105-section solution. Packet62/65 choose 106. Packet65 independently
+# measured the two limiting voltages on the latter physical graph.
+C3_BRANCH_LOW = .1490545033519345   # [20,106,304,520]
+C3_BRANCH_HIGH = .14963142148825248  # [20,97,302,520]
 REFERENCE = {
-    "C3-D": ([20, 97, 302, 520], .14934264305339867, 543),
+    "C3-D": ([20, 97, 302, 520], (C3_BRANCH_LOW + C3_BRANCH_HIGH) / 2, 543),
     "C3-A": ([20, 97, 302, 520], .05702423799705196, 630),
     "C5-D": ([20, 191, 435, 520], .14125173899597104, 544),
     "C5-A": ([20, 191, 435, 520], .05713436915229732, 637),
@@ -61,6 +65,9 @@ def verify(sample, trained, replay=None):
         require(model["confirmed_tick"] == tick, "confirmation mismatch")
         lower = max(model["early_max"], model["foil_max"])
         upper = model["late_max"]
+        if sample.name == "C3-D":
+            require(abs(lower - C3_BRANCH_LOW) < 1e-12 and abs(upper - C3_BRANCH_HIGH) < 1e-12,
+                    "C3-D independent voltage check")
         require(lower < threshold < upper, "no gap")
         require(model["threshold"] == (lower + upper) / 2, "wrong midpoint")
         require(abs(model["threshold"] - threshold) < 1e-12, "threshold regression")
