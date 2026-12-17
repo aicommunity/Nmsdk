@@ -28,7 +28,16 @@ class Draw:
         raise ValueError("finite allocation budget")
 
 
-def allocate(seed, excluded):
+def allocate(seed, excluded, *, distant_from=()):
+    """Exclude the closed WIDTH-neighbourhood of each listed historical target.
+
+    Only the target is subject to this additional constraint. Keep the original
+    draw sequence for declarations made before the distance rule.
+    """
+    centers = [packet(tuple(ticks)) for ticks in distant_from]
+    for center in centers:
+        center.identities()
+        require(center.ticks[0] == 20, "target reference origin")
     excluded = tuple(excluded)
     require(excluded, "history required")
     draw = Draw(seed)
@@ -46,6 +55,9 @@ def allocate(seed, excluded):
             if a < 60 or b-a < 40 or b > 480:
                 continue
             if close is False and max(abs(a-target.ticks[1]), abs(b-target.ticks[2])) <= WIDTH:
+                continue
+            if target is None and any(max(abs(a-p.ticks[1]), abs(b-p.ticks[2])) <= WIDTH
+                                      for p in centers):
                 continue
             row = packet((20, a, b, 520))
             keys = row.identities()
@@ -78,7 +90,8 @@ def seal(directory, seed, excluded, declaration):
     """Exclusive reader-side writing. Partial output never has a release marker."""
     root = Path(directory)
     excluded = tuple(excluded)
-    design, fingerprint, draws = allocate(seed, excluded)
+    design, fingerprint, draws = allocate(seed, excluded,
+                                          distant_from=declaration.get("distant_from", ()))
     root.mkdir(mode=0o700)
     def write(name, raw):
         p = root/name
@@ -118,7 +131,8 @@ def verify_seal(directory, commitment):
         p = Packet(tuple(ticks), struct.unpack(">4d", bytes.fromhex(raw)))
         require(p.identities(historical=True) == (raw, tuple(ticks), tuple(rel)), "history encoding")
         previous.append(p)
-    d, uid, count = allocate(bytes.fromhex(allocation["seed"]), previous)
+    d, uid, count = allocate(bytes.fromhex(allocation["seed"]), previous,
+                             distant_from=allocation["declaration"].get("distant_from", ()))
     require(count == allocation["draws"] and uid == commitment["design"], "allocation mismatch")
     for name, key, expected in [
             ("train.json", "train", stimulus(d.target)),

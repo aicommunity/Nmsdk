@@ -30,6 +30,22 @@ class AllocationTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "sealed packet"):
                 verify_seal(root, commitment)
 
+    def test_sealed_target_neighbourhood(self):
+        history = (packet((20, 100, 270, 520)),)
+        seed = bytes(range(32))
+        a = allocate(seed, history)[0].target
+        _, x, y, _ = a.ticks
+        # A position exactly 20 ticks away still belongs to the old neighbourhood.
+        edge = [20, x + (20 if y-x >= 60 else -20), y, 520]
+        declaration = {"distant_from": [list(history[0].ticks), edge]}
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)/"filtered"
+            commitment = seal(root, seed, history, declaration)
+            d, _ = verify_seal(root, commitment)
+            self.assertNotEqual(d.target, a)
+            for ref in declaration["distant_from"]:
+                self.assertGreater(max(abs(i-j) for i, j in zip(d.target.ticks, ref)), 20)
+
     def test_history_blocks_shifted_duplicates(self):
         prior = (packet((20, 100, 270, 520)),)
         seed = bytes(range(32))

@@ -21,6 +21,8 @@ REFERENCE = {
     "C5-A": ([20, 191, 435, 520], .05713436915229732, 637),
     "C6-D": ([20, 195, 434, 520], .1407545713711973, 544),
     "C6-A": ([20, 195, 434, 520], .05686419875045384, 637),
+    "C7-D": ([20, 139, 287, 520], .14964078605459086, 544),
+    "C7-A": ([20, 139, 287, 520], .05705139109172534, 630),
 }
 
 
@@ -45,6 +47,12 @@ def verify(sample, trained, replay=None):
     require(json.loads(src["PacketTarget"]) == target, "wrong target")
     require(src["class"] == ("NNeuronTimeLearnerBranch" if sample.name.endswith("D")
                               else "NNeuronAxoneTimeLearner"), "wrong class")
+    if sample.name.startswith("C7-"):
+        for key, digest in (
+            ("PacketCalibration", "92d329a400643d40e72c7c274ab774fb470fa0a0fdbd72394315b605e510e700"),
+            ("PacketInputs", "4d34dd30aab6d031f4dedbd85e3147c90f96df12bc58332533a9b7376ae0b372"),
+        ):
+            require(hashlib.sha256(src[key].encode()).hexdigest() == digest, "changed C7 " + key)
     if sample.name.startswith("C6-"):
         # The distributed replay joins the three original blocks in sealed order.
         for key, digest in (
