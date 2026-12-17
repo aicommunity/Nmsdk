@@ -1,0 +1,81 @@
+"""Audit an ordinary saved Packet25 project, including a cold replay if provided.
+
+Run on the experiment host. Does not launch the solver or change the project.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+
+# Sealed reader results D300, A245, D310, A249, in source clock ticks.
+REFERENCE = {
+    "C3-D": ([20, 97, 302, 520], .14934264305339867, 543),
+    "C3-A": ([20, 97, 302, 520], .05702423799705196, 630),
+    "C5-D": ([20, 191, 435, 520], .14125173899597104, 544),
+    "C5-A": ([20, 191, 435, 520], .05713436915229732, 637),
+}
+
+
+def require(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def properties(path):
+    learner = ET.parse(path / "Parameters_00.xml").find("./Model/Components/Learner")
+    require(learner is not None, "missing Learner")
+    row = {e.tag: e.text or "" for e in learner.find("Parameters")}
+    row["class"] = learner.attrib["Class"]
+    return row
+
+
+def verify(sample, trained, replay=None):
+    target, threshold, tick = REFERENCE[sample.name]
+    src = properties(sample)
+    require(src["IsNeedToTrain"] == src["PacketMode"] == "1", "sample must train")
+    require(not src.get("PacketModel"), "sample contains prior model")
+    require(json.loads(src["PacketTarget"]) == target, "wrong target")
+    require(src["class"] == ("NNeuronTimeLearnerBranch" if sample.name.endswith("D")
+                              else "NNeuronAxoneTimeLearner"), "wrong class")
+    calibration = {tuple(x) for x in json.loads(src["PacketCalibration"])}
+    panel = [tuple(x) for x in json.loads(src["PacketInputs"])]
+    require(len(calibration) == 16 and len(set(panel)) == len(panel) == 33,
+            "incomplete panels")
+    require(tuple(target) in panel and calibration.isdisjoint(panel), "panels overlap")
+    expected = [[tick] if list(x) == target else [] for x in panel]
+    frozen = None
+    for path, count in [(trained, 84), (replay, 33)]:
+        if path is None:
+            continue
+        row = properties(path)
+        for key in ["class", "PacketMode", "PacketTarget", "PacketInputs", "PacketCalibration"]:
+            require(row[key] == src[key], "changed " + key)
+        require(row["PacketPhase"] == "Done" and not row["PacketError"], str(path))
+        require(row["IsNeedToTrain"] == "0", "training flag still set")
+        require(int(row["PacketWindows"]) == count, "incorrect window count")
+        require(json.loads(row["PacketResponses"]) == expected, "response mismatch")
+        require(int(row["PacketSpikes"]) == 1, "wrong spike count")
+        model = json.loads(row["PacketModel"])
+        require(model["confirmed_tick"] == tick, "confirmation mismatch")
+        lower = max(model["early_max"], model["foil_max"])
+        upper = model["late_max"]
+        require(lower < threshold < upper, "no gap")
+        require(model["threshold"] == (lower + upper) / 2, "wrong midpoint")
+        require(abs(model["threshold"] - threshold) < 1e-12, "threshold regression")
+        require(frozen is None or frozen == model, "cold model changed")
+        frozen = model
+    return dict(case=sample.name, threshold=frozen["threshold"], lower=lower, upper=upper,
+                delta=frozen["threshold"] - threshold, target_tick=tick, negatives=32,
+                false_positives=0, calibration_windows=51, recognition_windows=33,
+                responses=expected, model=frozen, replay=replay is not None,
+                inputs_sha256=hashlib.sha256(src["PacketInputs"].encode()).hexdigest())
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("sample", type=Path)
+    parser.add_argument("trained", type=Path)
+    parser.add_argument("replay", type=Path, nargs="?")
+    print(json.dumps(verify(**vars(parser.parse_args())), indent=2, allow_nan=False))
