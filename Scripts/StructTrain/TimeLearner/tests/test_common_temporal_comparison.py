@@ -53,6 +53,16 @@ class CommonComparison(unittest.TestCase):
         return evaluate(self.d, self.checksum, EXCLUDED, self.gate,
                         digest(self.gate), samples, cold, **kwargs)
 
+    def test_explicit_reference_threshold(self):
+        ref = [replace(row, threshold=.99) for row in self.panels[0]]
+        args = (self.d, self.checksum, EXCLUDED, TRAINED, FITTED, ref, *self.panels[1:])
+        self.assertEqual(calibrate(*args, reference_threshold=.99), self.gate)
+        with self.assertRaisesRegex(ValueError, "threshold"):
+            calibrate(*args)
+        ref[-1] = replace(ref[-1], threshold=1.)
+        with self.assertRaisesRegex(ValueError, "threshold"):
+            calibrate(*args, reference_threshold=.99)
+
     def test_cold_is_separate(self):
         result = self.read(reversed(self.samples), self.cold)
         self.assertTrue(result["complete"])

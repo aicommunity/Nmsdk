@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import time
 
+from . import worker_usage
 from . import development_cycle as cycle
 from . import common_dendritic_window as window
 from . import common_temporal_comparison as common
@@ -53,9 +54,13 @@ class Native:
         clean = {k: v for k, v in os.environ.items()
                  if not k.startswith(("TIMELEARNER_", "NMSDK_BRANCH_REGION_"))}
         with (directory/"native.log").open("xb") as log:
-            subprocess.run(cmd, check=True, cwd=binary.parent, timeout=remaining,
+            options = dict(cwd=binary.parent, timeout=remaining,
                            env={**clean, "QT_QPA_PLATFORM": "offscreen", **env},
                            stdout=log, stderr=subprocess.STDOUT)
+            if getattr(self.args, "measure_linux", False):
+                put(directory/"usage.json", worker_usage.measured(cmd, **options))
+            else:
+                subprocess.run(cmd, check=True, **options)
 
     def console(self, directory, action, job):
         binary = self.args.console
@@ -201,9 +206,10 @@ def run(args):
         require(pin(model) == release, "model changed")
         if branch:
             frozen = read(model)
-            job, level = window._audited_job(frozen, target, given, args.name, key)
+            run_id = worker_usage.run_id(args.name)
+            job, level = window._audited_job(frozen, target, given, run_id, key)
             out = native.console(where, "physical-model-evaluate", job)
-            trace = window.audit_window(out, frozen, target, given, args.name, key, 0)
+            trace = window.audit_window(out, frozen, target, given, run_id, key, 0)
             spikes = common.measure(trace, common.packet(packet),
                                     frozen["model_revision"], level)["spikes"]
         else:
@@ -226,6 +232,7 @@ def main():
     parser.add_argument("--library-path", type=Path, help="SDK libraries, with loader beside binary")
     parser.add_argument("--workers", type=int, choices=range(1, 8), default=1)
     parser.add_argument("--seconds", type=int, default=1200)
+    parser.add_argument("--measure-linux", action="store_true", help="record per-child CPU and peak RSS")
     sub = parser.add_subparsers(dest="method", required=True)
     branch = sub.add_parser("branch")
     branch.add_argument("--console", type=Path, required=True)
