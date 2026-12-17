@@ -9,7 +9,7 @@
 namespace ShortPacketCommand {
 using namespace NMSDK::TimeLearner::ShortPacket;
 
-inline QJsonObject train(const QString& method, Packet t) {
+inline QJsonObject train(const QString& method, Packet t, std::vector<Projection>* history=nullptr) {
     QJsonArray ticks,isi;
     int previous=0;
     for(int tick:t) {
@@ -28,7 +28,7 @@ inline QJsonObject train(const QString& method, Packet t) {
         return {{"request",request}};
     }
     check(method=="branch","expected branch or stem");
-    auto fit=NMSDK::NNeuronTimeLearnerBranch::TrainShortPacket(t);
+    auto fit=NMSDK::NNeuronTimeLearnerBranch::TrainShortPacket(t,history);
     QJsonObject request{{"ticks",ticks},{"site",fit.site},{"length",fit.length},
                         {"resistance",fit.resistance},{"middle_scale",fit.middle},
                         {"distal_scale",fit.distal},{"threshold",fit.threshold}};
