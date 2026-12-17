@@ -56,6 +56,13 @@ class OrdinaryRecording(unittest.TestCase):
         rows, _, _, _ = self.observe()
         self.assertEqual(rows[0].output[544], 1.)
 
+    def test_stability_mode_must_be_present(self):
+        job = rd.read(self.file)
+        job['robust'] = True
+        self.file.write_text(json.dumps(job))
+        with self.assertRaisesRegex(ValueError, 'stability disabled'):
+            self.observe()
+
     def test_censored(self):
         del self.samples[-rd.ROW.size:]
         with self.assertRaisesRegex(ValueError, 'windows'):

@@ -63,6 +63,16 @@ class CommonComparison(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "threshold"):
             calibrate(*args, reference_threshold=.99)
 
+    def test_training_floor(self):
+        elevated_rows = [[replace(t, threshold=.6875) for t in group] for group in self.panels[1:]]
+        args = (self.d, self.checksum, EXCLUDED, TRAINED, FITTED, self.panels[0], *elevated_rows)
+        elevated = calibrate(*args, training_floor=.625)
+        self.assertEqual(elevated['lower'], .625)
+        self.assertEqual(elevated['threshold'], .6875)
+        for floor in (.75, float('nan'), -.5):
+            with self.assertRaisesRegex(ValueError, 'training floor'):
+                calibrate(*args, training_floor=floor)
+
     def test_cold_is_separate(self):
         result = self.read(reversed(self.samples), self.cold)
         self.assertTrue(result["complete"])

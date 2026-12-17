@@ -22,7 +22,10 @@ PRIOR_TARGETS = ((20, 257, 371, 520), (20, 79, 354, 520), (20, 97, 302, 520),
 
 
 def allocate(reader, previous, binary, commits, *, name='C6'):
-    cm.require(name in ('C6', 'C7'), 'unknown experiment')
+    cm.require(name in ('C6', 'C7', 'C8'), 'unknown experiment')
+    centers = PRIOR_TARGETS
+    if name == 'C8':
+        centers += ((20, 139, 287, 520),)
     reader.mkdir(mode=0o700)
     prior, history = al.verify_seal(previous, read(previous / 'commitment.json'))
     banned = list(history)
@@ -35,11 +38,16 @@ def allocate(reader, previous, binary, commits, *, name='C6'):
         for p in [t, *controls(t.ticks)]:
             if p not in banned:
                 banned.append(p)
-    if name == 'C7':
-        cm.require(prior.target.ticks == PRIOR_TARGETS[-1], 'C6 seal required')
-        for ticks in PRIOR_TARGETS:
+    if name in ('C7', 'C8'):
+        cm.require(prior.target.ticks == centers[-1], 'previous seal required')
+        for ticks in centers:
             cm.require(cm.packet(ticks) in banned, 'incomplete prior history')
         for p in controls(prior.target.ticks):
+            if p not in banned:
+                banned.append(p)
+    if name == 'C8':
+        for x, y in ((211,462), (179,433), (183,440)):
+            p = cm.packet((20, x, y, 520))
             if p not in banned:
                 banned.append(p)
     declaration = dict(
@@ -57,16 +65,23 @@ def allocate(reader, previous, binary, commits, *, name='C6'):
         train_host=17, test_hosts=[17, 11, 4], cold_host=17,
         budget_seconds=dict(D=3600, A=2100, block=1800, cold=600),
         reader_versions={p.name: sha(p) for p in sorted(Path(__file__).parent.glob('*.py'))})
-    if name == 'C7':
-        declaration.update(distant_from=[list(t) for t in PRIOR_TARGETS],
+    if name == 'C8':
+        declaration.update(robust=True, start=declaration['start'] + ', PacketRobustness=1',
+                           gate=declaration['gate'] + ' Lower bound includes the predicted training floor.'
+                           ' Confirm the measured late peak within 1e-10. No parameter tuning on C8.')
+    if name in ('C7', 'C8'):
+        declaration.update(distant_from=[list(t) for t in centers],
                            distance='max(abs(dx),abs(dy)) > 20 for each prior common target')
     write(reader / 'declaration.json', declaration)
     commitment = al.seal(reader / 'sealed', os.urandom(32), banned, declaration)
     d, _ = al.verify_seal(reader / 'sealed', commitment)
     neighbours = controls(d.target.ticks)
+    if name == 'C8':
+        _, x, y, _ = d.target.ticks
+        neighbours.append(cm.packet((20, x+1, y+1, 520)))
     for p in neighbours:
         p.identities()
-    cm.require(len(set(neighbours)) == 6 and
+    cm.require(len(set(neighbours)) == (7 if name == 'C8' else 6) and
                not set(neighbours).intersection((*d.calibration, *d.test)), 'control overlap')
     write(reader / 'controls.json', [al.stimulus(p) for p in neighbours])
     return commitment
@@ -77,6 +92,8 @@ def task(reader, folder, method, phase):
     design, _ = al.verify_seal(reader / 'sealed', read(reader / 'sealed' / 'commitment.json'))
     base = dict(method=method, binary=desc['binary'], target=design.target.ticks,
                 calibration=[p.ticks for p in design.calibration[1:]], phase=phase)
+    if desc.get('robust'):
+        base['robust'] = True
     limit = desc['budget_seconds']
     if phase == 'train':
         base.update(train=True, model='', inputs=[], node=desc['train_host'], limit=limit[method])
@@ -103,10 +120,23 @@ def admit(reader, folder, method):
     design, banned = al.verify_seal(r, commitment)
     prefix = method + '-train'
     rows, model, source, graph = observation(folder / prefix, folder / (prefix+'.json'))
+    floor = None
+    if read(reader / 'declaration.json').get('robust'):
+        cm.require(read(folder / (prefix+'.json')).get('robust') is True, 'training mode')
+        q = model['stability']
+        # Independent binary on the reader replays the isolated training forecast.
+        prediction = read(reader / 'stability_prediction.json')[method]
+        cm.require(all(abs(q[key] - prediction[key]) < 1e-12
+                       for key in ('low', 'high', 'initial_low', 'initial_high')) and
+                   q['limiter'] == prediction['limiter'], 'training forecast mismatch')
+        floor = q['low']
+        cm.require(0 < floor < q['high'] and abs(q['high'] - model['late_max']) < 1e-10 and
+                   q['margin'] == (q['high']-floor)/(q['high']+floor) and
+                   q['margin'] >= q['initial_margin'], 'invalid training margin')
     proof = cm.calibrate(design, commitment['design'], banned, source, graph,
-                         rows[:17], rows[17:34], rows[34:], reference_threshold=.99)
+                         rows[:17], rows[17:34], rows[34:], reference_threshold=.99, training_floor=floor)
     cm.require(proof['threshold'] == model['threshold'] and
-               proof['lower'] == max(model['early_max'], model['foil_max']) and
+               proof['lower'] == max(model['early_max'], model['foil_max'], floor or 0.) and
                proof['upper'] == model['late_max'], 'calibration mismatch')
     details = []
     for i, t in enumerate(rows):
