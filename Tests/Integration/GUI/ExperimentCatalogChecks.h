@@ -39,7 +39,7 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         }
     };
     check(home->list->count()==6,"six papers");
-    check(home->data["projects"].toArray().size()==268,"268 entries");
+    check(home->data["projects"].toArray().size()==272,"272 entries");
     record(QString("window %1x%2 scale %3").arg(window->width()).arg(window->height()).arg(window->devicePixelRatioF()));
     if(mode=="visual"){
         shot("publication");
@@ -57,7 +57,7 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         home->search->clear();
     }
     home->kind->setCurrentIndex(2);
-    check(home->configs->rowCount()==268,"configuration count");
+    check(home->configs->rowCount()==272,"configuration count");
     auto openRow=[&](int row){
         auto name=home->configs->item(row,2)->text();record("open "+name);
         home->configs->setCurrentCell(row,1);home->explore->click();
@@ -77,7 +77,15 @@ inline void studies(QWidget* window,RDK::UApplication& app){
             check(patterns->data().rows.front().id==card["target"].toString().toStdString(),"target");
             auto subject=work->subject();
             auto view=StructuralTrainingSession(subject.channelIndex,subject.componentLongName.toStdString()).inspect();
-            if(card["action"]!="epochs"){
+            if(card["fromUnit"].toBool()){
+                check(view.config.compatibility==card["compatibility"].toInt(),"persisted calculation mode");
+                check(view.structures.front().lengths==std::vector<int>(5,1) &&
+                      view.structures.front().synapses==std::vector<int>(5,1),"unit structure");
+                check(work->findChild<QComboBox*>("HistoricalCompatibility")->currentIndex()==view.config.compatibility,
+                      "selected Learner mode");
+                check(work->findChild<QComboBox*>("irisStudy")->currentData().toString()==name,"selected replay");
+            }
+            if(card["action"]!="epochs" || card["fromUnit"].toBool()){
                 auto actual=view.dataset.rows.front().seconds,expected=patterns->data().rows.front().seconds;
                 check(actual.size()==expected.size(),"shape");
                 for(size_t j=0;j<actual.size();++j)check(std::abs(actual[j]-expected[j])<1e-12,"delay");
@@ -94,7 +102,7 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         home->list->setCurrentRow(0);
         home->experiments->setCurrentCell(0,1);
         home->copy->click();
-        check(QApplication::clipboard()->text().contains("012036"),"paper citation");
+        check(QApplication::clipboard()->text()=="https://doi.org/10.1088/1742-6596/2388/1/012036","publication link only");
         home->explore->click();
         QApplication::processEvents();
         auto work=host->findChild<StructuralTrainingWorkspace*>();
@@ -155,6 +163,67 @@ inline void studies(QWidget* window,RDK::UApplication& app){
     }else if(mode=="Legacy-SpikeTrainer" || mode=="Legacy-XOR"){
         button("verify")->click();wait("complete",90000);
         check(!work->results().back().result.responses.empty(),"recognition in legacy model");
+    }else if(mode=="eremenko-switch"){
+        auto select=work->findChild<QComboBox*>("irisStudy");
+        select->setCurrentIndex(select->findData("IrisOrder"));
+        button("openIrisProfile")->click();QTest::qWait(400);
+        work=host->findChild<StructuralTrainingWorkspace*>();
+        check(work && work->findChild<QComboBox*>("HistoricalCompatibility")->currentIndex()==1,"open order-only variant");
+        shot("order");
+    }else if(mode=="eremenko-step" || mode=="eremenko-mean" || mode=="eremenko-full"){
+        auto step=button("step");
+        auto geometry=step->geometry();
+        step->click();wait("paused",180000);
+        check(geometry==step->geometry() && work->results().back().result.history.size()==1,"first iteration");
+        check(!work->findChild<QPushButton*>("openIrisProfile")->isEnabled(),"no profile changes during run");
+        shot("primary");
+        if(mode=="eremenko-step"){
+            button("stepAnswer")->click();wait("paused",900000);
+            auto& run=work->results().back();
+            check(run.result.history.size()==27 && run.checks.size()==1,"22 + 5 iterations and one answer");
+            check(run.result.history[21].structure.lengths==std::vector<int>({6,11,9,10,1}),"learned seed");
+            shot("first-answer");
+            button("stop")->click();wait("stopped",5000);
+        }else{
+            button("pause")->click();wait("complete",21600000);
+            auto& run=work->results().back();
+            const auto refs=run.study["recorded"].toArray();
+            if(mode=="eremenko-full"){
+                check(run.stages.size()==14 && run.result.history.size()==92,"14 epochs, 22 + 70 iterations");
+                for(int i=0;i<14;++i){
+                    auto r=run.stages.at(i).toObject(),a=refs.at(i).toObject();
+                    check(r["D"]==a["D"] && r["S"]==a["S"],"trained graph");
+                    for(int j=0;j<150;++j)check(r["bits"].toArray().at(j).toInt()==a["bits"].toString().at(j).digitValue(),"author response");
+                }
+            }else{
+                auto result=run.stages.at(0).toObject();
+                check(result["fp"].toInt()==19 && result["fn"].toInt()==1,"mean classification");
+            }
+            QJsonArray history;
+            auto list=[](const auto& data){
+                QJsonArray values;
+                for(auto n:data)values.append(n);
+                return values;
+            };
+            for(const auto& frame:run.result.history)
+                history.append(QJsonObject{{"D",list(frame.structure.lengths)},{"S",list(frame.structure.synapses)},{"time",frame.time}});
+            QFile trainFile(path()+"/training.json");
+            check(trainFile.open(QFile::WriteOnly),"write training history");
+            trainFile.write(QJsonDocument(history).toJson());
+            trainFile.close();
+            QFile recordFile(path()+"/observed.json");
+            check(recordFile.open(QFile::WriteOnly),"write measured results");
+            recordFile.write(QJsonDocument(run.stages).toJson());
+            recordFile.close();
+            shot("measured");
+            if(mode=="eremenko-mean"){
+                auto archive=path()+"/roundtrip";
+                work->saveReport(archive);
+                work->openReport(archive);
+                const auto& loaded=work->results().back();
+                check(loaded.result.config.compatibility==2 && loaded.stages.size()==1,"archived mode and responses");
+            }
+        }
     }else if(mode=="steps"){
         auto step=button("step");auto geometry=step->geometry();
         step->click();wait("paused",50000);check(geometry==step->geometry(),"stable step");
