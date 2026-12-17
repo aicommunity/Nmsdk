@@ -64,6 +64,7 @@ def check_init():
         ("init", 0, 1, 22),
         ("II", 1, 1, 22),
         ("head", 1, 1, 22),
+        *([("merge91core", 1, 1, 22)] if "--boundary" in sys.argv else []),
     ]:
         row = {"label": label, "pulse": pulse, "rdk": rdk, "conducting": n}
         for i in range(1, 23):
@@ -245,6 +246,20 @@ def recognition(partial):
         include(
             "filefix", "trailing-mean", expected["bits"], expected["D"] + expected["S"]
         )
+    if "--release" in sys.argv:
+        installed = sha(Path("Bin/Platform/Win/NeuroModelerConsole.exe"))
+        for case, folder, pattern in [
+            ("Mean4", root / "Mean4", arch),
+            ("iris-mean", base / "iris-mean", current),
+        ]:
+            include("release", case, pattern, graph)
+            assert native[-1]["sha"] == installed
+            for f in ("Model_00.xml", "Parameters_00.xml", "input_data.txt"):
+                assert sha(folder / f) == native[-1]["files"][f]
+    if "--boundary" in sys.argv:
+        include("merge91core", "iris-mean", current, graph)
+        for f in ("Model_00.xml", "Parameters_00.xml", "input_data.txt", "project.ini"):
+            assert native[0]["files"][f] == native[-1]["files"][f]
     save("runs.json", {"runs": native, "interactive": log, "mean2022": expected})
     # Ablate the two factors without retuning the threshold or using the class labels to construct the graph.
     ablation = []
@@ -352,9 +367,43 @@ if __name__ == "__main__":
         cold_tests()
         import file_protocol
 
+        epoch = load(work / "epoch1.json")
+        assert {r["label"] for r in epoch} == {
+            "old",
+            "head",
+            "init_uninit",
+            "keepInit",
+            "init",
+        }
+        for row in epoch:
+            before = row["label"] in ("old", "init_uninit")
+            assert row["active"] == list(range(1, 5 if before else 14))
+            assert row["structure"] == [
+                6,
+                12,
+                9,
+                11,
+                1,
+                14 if before else 13,
+                22,
+                18,
+                21,
+                1,
+            ]
+        save("epoch1.json", epoch)
         file_protocol.test("head")
         file_protocol.test("filefix")
+        keys = ["head", "filefix"]
+        if (work / "release-protocol.json").is_file():
+            release = load(work / "release-protocol.json")
+            for r, f in zip(release, load(work / "filefix-protocol.json"), strict=True):
+                assert (
+                    r["kind"] == f["kind"]
+                    and r["mode"] == f["mode"]
+                    and r["stages"] == f["stages"]
+                )
+            keys.append("release")
         save(
             "file_protocol.json",
-            {key: load(work / f"{key}-protocol.json") for key in ("head", "filefix")},
+            {key: load(work / f"{key}-protocol.json") for key in keys},
         )

@@ -55,6 +55,8 @@ python "$s/file_protocol.py" head
 
 ~~~powershell
 python "$s/causal.py"
+python "$s/epoch1.py"
+python "$s/boundary.py"
 python -c "import sys; sys.path.insert(0,'Scripts/IrisReproduction'); import variant as v; v.compile_units('filefix',{'NNeuronLearner':v.source('NNeuronLearner')})"
 python "$s/file_protocol.py" filefix --full
 python "$s/timing.py"
@@ -62,8 +64,11 @@ python "$s/evidence.py"
 # Полная серия вместо двух выборочных этапов
 $profiles = 1..14 | ForEach-Object { "Lag{0:D2}" -f $_ }
 python "$s/install.py" @profiles
-python "$s/evidence.py" --all-stages
+python -c "import sys; sys.path.insert(0,'Scripts/IrisReproduction'); import check; from install import root; check.runtimes['release']=check.Path('Bin/Platform/Win').resolve(); import file_protocol; file_protocol.test('release'); check.run('release','Mean4',src=root/'Mean4'); check.run('release')"
+python "$s/evidence.py" --all-stages --boundary --release
 ~~~
+
+Для проверки границы слияния boundary.py извлекает из Git исходные файлы 91fbfcb705, включая Core и Deploy PulseLib f467334c и изменившийся файл Core/Application/UApplication.cpp из Rdk 92beed009. Вариант merge91core включает также архивные заголовки MotionControlLib для относительных путей, проверяет зависимости компилятора на отсутствие подмены заголовков ядра PulseLib текущей версией и заново компилирует все 80 единиц трансляции ядра PulseLib, UApplication, точку входа консоли и регистрацию библиотек. Параметры Release, двоичные файлы остальных зависимостей, служебная информация о версии и Qt берутся из текущей сборки. Проверка рассчитана на приведённую версию дерева и локальное окружение Visual Studio, а не на произвольное состояние исходников в будущем. При изменении исходников нужно проверить, не расширился ли состав затронутых файлов. Параметр --boundary добавляет этот контроль в runs.json и synapses.csv.
 
 Варианты компилируются в подкаталогах сборки, изменённые объектные файлы передаются перед статическими библиотеками. Исходные тексты модулей не перезаписываются. Скрипт causal.py удаляет только два вызова инициализации мембраны или только вызов UnInit для назначения, затем проверяет их совместное отсутствие. wave.inc снимает Init, Ready, Activity и физические связи, без изменения алгоритмов обучения. В record.py используется штатный регистратор из Fig5. Для регистрации активности всех 22 синапсов первой ветви применяется укороченная последовательность с ранним импульсом. При измерении потенциала № 51 сохранены штатные задержки.
 

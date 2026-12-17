@@ -34,6 +34,13 @@ def recording(label, case="measure", seconds=0.68, src=None):
             ]
             if i < 5:
                 names.append(leaf + "ExcSynapse2.Output")
+        if case == "epoch-start":
+            names = [
+                "Subject.Source1.Output",
+                "Subject.Neuron.Dendrite1_6.ExcChannel.Output",
+            ] + [
+                f"Subject.Neuron.Dendrite1_6.ExcSynapse{i}.Output" for i in range(1, 14)
+            ]
         if case.startswith("fan-clean"):
             names = [
                 "Subject.Source1.Output",
