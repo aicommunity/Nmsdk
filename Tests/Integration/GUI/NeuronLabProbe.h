@@ -4,6 +4,7 @@
 #include "../../../Rdk/Deploy/Include/rdk_cpp_init.h"
 #include "UiDensity.h"
 #include "GUI/Qt/NeuronLab/NeuronLabWorkspace.h"
+#include "ComponentNames.h"
 namespace lab_test {
 using namespace NMSDK::lab;
 inline void log(QString s){
@@ -81,6 +82,12 @@ inline void after(scenarios::ScenarioController& controller){
             else NMSDK::Gui::UiDensityController::instance()->setMode(NMSDK::Gui::UiDensity::Normal);
             if(qEnvironmentVariableIsSet("LAB_FONT")){auto f=qApp->font();f.setPointSize(13);qApp->setFont(f);}
             main->showNormal();main->resize(qEnvironmentVariableIntValue("LAB_WIDTH"),qEnvironmentVariableIntValue("LAB_HEIGHT"));
+            if(mode=="names"){
+                checkPalette();
+                checkOdeProfiles(w);
+                log("PASS names");
+                std::_Exit(0);
+            }
             ensure(w.catalog.list->count()==6,"6 publications");
             if(mode=="opening"||mode=="openAll"){
                 auto& cat=w.catalog;
