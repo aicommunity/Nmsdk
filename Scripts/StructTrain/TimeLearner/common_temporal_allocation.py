@@ -28,7 +28,14 @@ class Draw:
         raise ValueError("finite allocation budget")
 
 
-def allocate(seed, excluded, *, distant_from=()):
+def training_controls(ticks):
+    """The seven non-target rows of PacketStability.h, in training order."""
+    _, x, y, _ = ticks
+    pairs = [(x-1, y), (x, y+1), (x+1, y), (x, y-1), (x-1, y-1), (60, max(100, 560-y)), (x+1, y+1)]
+    return [packet((20, a, b, 520)) for a, b in pairs]
+
+
+def allocate(seed, excluded, *, distant_from=(), reserve_controls=False):
     """Exclude the closed WIDTH-neighbourhood of each listed historical target.
 
     Only the target is subject to this additional constraint. Keep the original
@@ -59,6 +66,12 @@ def allocate(seed, excluded, *, distant_from=()):
             if target is None and any(max(abs(a-p.ticks[1]), abs(b-p.ticks[2])) <= WIDTH
                                       for p in centers):
                 continue
+            if target is None and reserve_controls:
+                # Geometric support only. No model evaluation during the draw.
+                if a == 60 or b == 480 or b-a == 40:
+                    continue
+                if len(set(training_controls((20, a, b, 520)))) != 7:
+                    continue
             row = packet((20, a, b, 520))
             keys = row.identities()
             if any(k in s for s, k in zip(used, keys)):
@@ -68,6 +81,10 @@ def allocate(seed, excluded, *, distant_from=()):
             return row
 
     target = fresh()
+    if reserve_controls:
+        for p in training_controls(target.ticks):
+            for s, k in zip(used, p.identities()):
+                s.add(k)
 
     def panel(n, calibration):
         rows = [fresh(target, i < n//2) for i in range(n)]
@@ -91,7 +108,8 @@ def seal(directory, seed, excluded, declaration):
     root = Path(directory)
     excluded = tuple(excluded)
     design, fingerprint, draws = allocate(seed, excluded,
-                                          distant_from=declaration.get("distant_from", ()))
+                                          distant_from=declaration.get("distant_from", ()),
+                                          reserve_controls=declaration.get("reserve_controls", False))
     root.mkdir(mode=0o700)
     def write(name, raw):
         p = root/name
@@ -132,7 +150,8 @@ def verify_seal(directory, commitment):
         require(p.identities(historical=True) == (raw, tuple(ticks), tuple(rel)), "history encoding")
         previous.append(p)
     d, uid, count = allocate(bytes.fromhex(allocation["seed"]), previous,
-                             distant_from=allocation["declaration"].get("distant_from", ()))
+                             distant_from=allocation["declaration"].get("distant_from", ()),
+                             reserve_controls=allocation["declaration"].get("reserve_controls", False))
     require(count == allocation["draws"] and uid == commitment["design"], "allocation mismatch")
     for name, key, expected in [
             ("train.json", "train", stimulus(d.target)),

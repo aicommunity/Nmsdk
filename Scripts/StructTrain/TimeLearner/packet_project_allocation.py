@@ -10,10 +10,7 @@ from .packet_project_worker import sha, write
 
 
 def controls(ticks):
-    # Same six neighbours as AutonomousShortPacket.h::panel.
-    _, x, y, _ = ticks
-    pairs = [(x-1, y), (x, y+1), (x+1, y), (x, y-1), (x-1, y-1), (60, max(100, 560-y))]
-    return [cm.packet((20, a, b, 520)) for a, b in pairs]
+    return al.training_controls(ticks)[:6]
 
 
 # C1 through C6, in order. The C4 training failure is still a prior target.
@@ -22,10 +19,12 @@ PRIOR_TARGETS = ((20, 257, 371, 520), (20, 79, 354, 520), (20, 97, 302, 520),
 
 
 def allocate(reader, previous, binary, commits, *, name='C6'):
-    cm.require(name in ('C6', 'C7', 'C8'), 'unknown experiment')
+    cm.require(name in ('C6', 'C7', 'C8', 'C9'), 'unknown experiment')
     centers = PRIOR_TARGETS
-    if name == 'C8':
+    if name in ('C8', 'C9'):
         centers += ((20, 139, 287, 520),)
+    if name == 'C9':
+        centers += ((20, 332, 375, 520),)
     reader.mkdir(mode=0o700)
     prior, history = al.verify_seal(previous, read(previous / 'commitment.json'))
     banned = list(history)
@@ -38,16 +37,29 @@ def allocate(reader, previous, binary, commits, *, name='C6'):
         for p in [t, *controls(t.ticks)]:
             if p not in banned:
                 banned.append(p)
-    if name in ('C7', 'C8'):
+    if name in ('C7', 'C8', 'C9'):
         cm.require(prior.target.ticks == centers[-1], 'previous seal required')
         for ticks in centers:
             cm.require(cm.packet(ticks) in banned, 'incomplete prior history')
         for p in controls(prior.target.ticks):
             if p not in banned:
                 banned.append(p)
-    if name == 'C8':
+    if name in ('C8', 'C9'):
         for x, y in ((211,462), (179,433), (183,440)):
             p = cm.packet((20, x, y, 520))
+            if p not in banned:
+                banned.append(p)
+    if name == 'C9':
+        # Include the joint training foil for C8 and the development runs.
+        additional = [cm.packet((20, 333, 376, 520))]
+        for x, y in ((300, 343), (316, 359), (354, 398)):
+            t = cm.packet((20, x, y, 520))
+            additional.extend([t, *controls(t.ticks), cm.packet((20, x+1, y+1, 520))])
+        for x, y in ((205,400), (317,442), (213,415), (187,430), (212,435), (184,444),
+                     (215,431), (68,302), (201,420), (191,400), (222,478), (162,274),
+                     (188,419), (213,441), (236,351), (262,307)):
+            additional.append(cm.packet((20, x, y, 520)))
+        for p in additional:
             if p not in banned:
                 banned.append(p)
     declaration = dict(
@@ -65,23 +77,29 @@ def allocate(reader, previous, binary, commits, *, name='C6'):
         train_host=17, test_hosts=[17, 11, 4], cold_host=17,
         budget_seconds=dict(D=3600, A=2100, block=1800, cold=600),
         reader_versions={p.name: sha(p) for p in sorted(Path(__file__).parent.glob('*.py'))})
-    if name == 'C8':
+    if name in ('C8', 'C9'):
         declaration.update(robust=True, start=declaration['start'] + ', PacketRobustness=1',
                            gate=declaration['gate'] + ' Lower bound includes the predicted training floor.'
-                           ' Confirm the measured late peak within 1e-10. No parameter tuning on C8.')
-    if name in ('C7', 'C8'):
+                           f' Confirm the measured late peak within 1e-10. No parameter tuning on {name}.')
+    if name in ('C7', 'C8', 'C9'):
         declaration.update(distant_from=[list(t) for t in centers],
                            distance='max(abs(dx),abs(dy)) > 20 for each prior common target')
+    if name == 'C9':
+        declaration.update(reserve_controls=True, known_target=False,
+                           support='seven distinct valid training controls reserved before panel draws',
+                           distant_from=declaration['distant_from'] +
+                           [[20, x, y, 520] for x, y in ((300,343),(316,359),(354,398),
+                                                         (210,461),(178,432),(182,439))])
     write(reader / 'declaration.json', declaration)
     commitment = al.seal(reader / 'sealed', os.urandom(32), banned, declaration)
     d, _ = al.verify_seal(reader / 'sealed', commitment)
     neighbours = controls(d.target.ticks)
-    if name == 'C8':
+    if name in ('C8', 'C9'):
         _, x, y, _ = d.target.ticks
         neighbours.append(cm.packet((20, x+1, y+1, 520)))
     for p in neighbours:
         p.identities()
-    cm.require(len(set(neighbours)) == (7 if name == 'C8' else 6) and
+    cm.require(len(set(neighbours)) == (7 if name in ('C8', 'C9') else 6) and
                not set(neighbours).intersection((*d.calibration, *d.test)), 'control overlap')
     write(reader / 'controls.json', [al.stimulus(p) for p in neighbours])
     return commitment
@@ -110,6 +128,15 @@ def task(reader, folder, method, phase):
             first = index*11
             base.update(inputs=[p.ticks for p in design.test[first:first+11]],
                         start=first, node=desc['test_hosts'][index], limit=limit['block'])
+    if desc.get('name') == 'C9':
+        # Bind release to the specific sealed split, executable and component.
+        cm.require(method in ('D','A') and phase in ('train','part0','part1','part2','cold'),
+                   'unsupported task')
+        cm.require(desc == read(reader / 'sealed/allocation.json')['declaration'], 'changed declaration')
+        if phase != 'train':
+            proof = admission['proof']
+            cm.require(proof['protocol'] == read(reader / 'sealed/commitment.json')['design'] and
+                       admission['released'] >= desc['time'] and admission['model'], 'wrong admission')
     write(folder / (method+'-'+phase+'.json'), base)
 
 def admit(reader, folder, method):
@@ -119,6 +146,15 @@ def admit(reader, folder, method):
     commitment = read(r / 'commitment.json')
     design, banned = al.verify_seal(r, commitment)
     prefix = method + '-train'
+    desc = read(reader / 'declaration.json')
+    if desc.get('name') == 'C9':
+        job = read(folder / (prefix+'.json'))
+        cm.require(desc == read(r / 'allocation.json')['declaration'] and
+                   job['method'] == method and job['train'] and job['phase'] == 'train' and
+                   job['binary'] == desc['binary'] and job['node'] == desc['train_host'] and
+                   job['target'] == list(design.target.ticks) and
+                   job['calibration'] == [list(p.ticks) for p in design.calibration[1:]] and
+                   read(folder / prefix / 'usage.json')['start'] >= desc['time'], 'unfrozen training')
     rows, model, source, graph = observation(folder / prefix, folder / (prefix+'.json'))
     floor = None
     if read(reader / 'declaration.json').get('robust'):

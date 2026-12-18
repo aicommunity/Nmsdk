@@ -56,3 +56,33 @@ class AllocationTest(unittest.TestCase):
         self.assertFalse(set(a.calibration+a.test) & set(b.calibration+b.test))
         with self.assertRaisesRegex(ValueError, "allocation seed"):
             allocate(b"bad", prior)
+
+    def test_reserved_training_controls(self):
+        from ..common_temporal_allocation import training_controls
+        history = (packet((20, 100, 270, 520)),)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)/"filtered"
+            commitment = seal(root, bytes(range(32)), history, {"reserve_controls": True})
+            d, _ = verify_seal(root, commitment)
+            controls = set(training_controls(d.target.ticks))
+            self.assertEqual(len(controls), 7)
+            for p in controls:
+                p.identities()
+            self.assertTrue(controls.isdisjoint(d.calibration+d.test))
+
+    def test_release_requires_matching_protocol(self):
+        from ..packet_project_allocation import task
+        from ..common_temporal_comparison import digest
+        history = (packet((20, 100, 270, 520)),)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            decl = dict(name='C9', time=1, reserve_controls=True, robust=True,
+                        budget_seconds={'block': 1}, binary='a'*64, test_hosts=[17,11,4])
+            (root/'declaration.json').write_text(json.dumps(decl))
+            seal(root/'sealed', bytes(range(32)), history, decl)
+            proof = dict(protocol='b'*64)
+            admission = dict(method='D', proof=proof, sha=digest(proof), model='x', released=2)
+            (root/'D-admission.json').write_text(json.dumps(admission))
+            with self.assertRaisesRegex(ValueError, 'wrong admission'):
+                task(root, root, 'D', 'part0')
+            self.assertFalse((root/'D-part0.json').exists())
