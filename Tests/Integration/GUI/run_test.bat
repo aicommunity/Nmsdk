@@ -3,7 +3,9 @@ REM Скрипт для запуска Test_QMessageBox с правильным�
 
 setlocal enabledelayedexpansion
 
-set "VCPKG_ROOT=E:\vcpkg"
+if not exist "%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake" (
+    for /f "usebackq delims=" %%i in (`powershell.exe -NoProfile -NonInteractive -Command "$p=[Environment]::GetEnvironmentVariable('VCPKG_ROOT','User'); if(-not $p){$p=[Environment]::GetEnvironmentVariable('VCPKG_ROOT','Machine')}; $p"`) do set "VCPKG_ROOT=%%i"
+)
 set "TEST_EXE=build_test\Release\Test_QMessageBox.exe"
 set "TEST_DIR=%~dp0build_test\Release"
 
@@ -29,7 +31,7 @@ if not exist "%TEST_DIR%\platforms\qwindows.dll" (
         set "WINDEPLOYQT=%VCPKG_ROOT%\installed\x64-windows\tools\qt5-tools\bin\windeployqt.exe"
     )
     
-    if "%WINDEPLOYQT%"=="" (
+    if "!WINDEPLOYQT!"=="" (
         echo ERROR: windeployqt not found!
         echo Please install qt5-tools via vcpkg or run windeployqt manually.
         pause
@@ -37,7 +39,7 @@ if not exist "%TEST_DIR%\platforms\qwindows.dll" (
     )
     
     REM Запускаем windeployqt
-    "%WINDEPLOYQT%" --release "%TEST_EXE%"
+    "!WINDEPLOYQT!" --release "%TEST_EXE%"
     if errorlevel 1 (
         echo ERROR: windeployqt failed!
         pause
