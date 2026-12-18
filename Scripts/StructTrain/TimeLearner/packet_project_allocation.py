@@ -6,6 +6,7 @@ import time
 from . import common_temporal_allocation as al
 from . import common_temporal_comparison as cm
 from .packet_project_reader import read
+from .packet_recheck import verify_declaration
 from .packet_project_worker import sha, write
 
 
@@ -128,11 +129,11 @@ def task(reader, folder, method, phase):
             first = index*11
             base.update(inputs=[p.ticks for p in design.test[first:first+11]],
                         start=first, node=desc['test_hosts'][index], limit=limit['block'])
-    if desc.get('name') == 'C9':
+    if desc.get('name') in ('C9', 'C9R'):
         # Bind release to the specific sealed split, executable and component.
         cm.require(method in ('D','A') and phase in ('train','part0','part1','part2','cold'),
                    'unsupported task')
-        cm.require(desc == read(reader / 'sealed/allocation.json')['declaration'], 'changed declaration')
+        verify_declaration(reader)
         if phase != 'train':
             proof = admission['proof']
             cm.require(proof['protocol'] == read(reader / 'sealed/commitment.json')['design'] and
@@ -147,10 +148,10 @@ def admit(reader, folder, method):
     design, banned = al.verify_seal(r, commitment)
     prefix = method + '-train'
     desc = read(reader / 'declaration.json')
-    if desc.get('name') == 'C9':
+    if desc.get('name') in ('C9', 'C9R'):
         job = read(folder / (prefix+'.json'))
-        cm.require(desc == read(r / 'allocation.json')['declaration'] and
-                   job['method'] == method and job['train'] and job['phase'] == 'train' and
+        verify_declaration(reader)
+        cm.require(job['method'] == method and job['train'] and job['phase'] == 'train' and
                    job['binary'] == desc['binary'] and job['node'] == desc['train_host'] and
                    job['target'] == list(design.target.ticks) and
                    job['calibration'] == [list(p.ticks) for p in design.calibration[1:]] and

@@ -107,11 +107,11 @@ def verify_archive(root):
             train = read(jobs / (name+'.json'))
             cm.require(train['train'] and train['method'] == method and
                        train['node'] == declaration['train_host'], 'training task')
-            if declaration.get('name') in ('C8R', 'C8S', 'C9'):
+            if declaration.get('name') in ('C8R', 'C8S', 'C9', 'C9R'):
                 version = version_for(declaration, method)
                 cm.require(read(jobs / name / 'usage.json')['start'] >= version['time']
                            and train['binary'] == version['binary'], 'unfrozen training')
-            if declaration.get('name') == 'C9':
+            if declaration.get('name') in ('C9','C9R'):
                 task(reader, reader, method, 'train')
                 cm.require(read(reader / (name+'.json')) == train, 'training mismatch')
             admit(reader, jobs, method)
@@ -122,7 +122,7 @@ def verify_archive(root):
             cm.require(current == old, 'admission')
             (reader / filename).write_text(json.dumps(current))
             for phase in ('part0','part1','part2','cold'):
-                if declaration.get('name') == 'C9':
+                if declaration.get('name') in ('C9','C9R'):
                     # Reconstruct the job from the original split and frozen model.
                     task(reader, reader, method, phase)
                     filename = method+'-'+phase+'.json'
