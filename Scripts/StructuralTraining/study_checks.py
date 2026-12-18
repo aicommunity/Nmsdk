@@ -43,7 +43,8 @@ matrix=[
     (1920,1016,1.5,'ru',False,True,False,'IrisMean2022'),
     (1600,900,1.25,'en',True,False,False,'IrisOrder')]
 keys={'eremenko-mean':'IrisMean2022','eremenko-switch':'Iris2022',
-      'eremenko-step':'Iris2022','eremenko-full':'Iris2022','train':'Learner','mean':'iris-mean','steps':'epoch-51-61','check':'Equal-22-B','changed':'Equal-22-B','pca':'PCAReplay','network':'MC01Learner'}
+      'eremenko-step':'Iris2022','eremenko-full':'Iris2022','train':'Learner','mean':'iris-mean','steps':'epoch-51-61','check':'Equal-22-B','changed':'Equal-22-B','pca':'PCAReplay','network':'MC01Learner',
+      'network-spike':'SpikeLearner','network-spike-trainer':'SpikeTrainer'}
 
 
 def copy_assets(folder, job, key):
