@@ -86,3 +86,16 @@ class AllocationTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'wrong admission'):
                 task(root, root, 'D', 'part0')
             self.assertFalse((root/'D-part0.json').exists())
+
+    def test_recheck_cannot_substitute_a_different_c9(self):
+        from ..packet_recheck import prepare
+        history = (packet((20, 100, 270, 520)),)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)/"prior"
+            root.mkdir()
+            decl = dict(name='C9', time=1, reserve_controls=True, robust=True,
+                        binary='a'*64, commits={'root': 'original'})
+            (root/'declaration.json').write_text(json.dumps(decl))
+            seal(root/'sealed', bytes(range(32)), history, decl)
+            with self.assertRaisesRegex(ValueError, 'wrong C9 predecessor'):
+                prepare(Path(tmp)/'repeat', root, 'b'*64, {'root':'different'})

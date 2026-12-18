@@ -1,4 +1,4 @@
-"""A new version on the known C8 target. Never draw or change any stimulus."""
+"""A new version on the known C8 or C9 target. Never draw or change any stimulus."""
 from pathlib import Path
 import time
 from . import common_temporal_comparison as cm
@@ -16,11 +16,16 @@ def verify_declaration(reader):
                    and decl['frozen'] == FROZEN_D and decl['binary'] != parent['binary']
                    and decl['time'] > parent['time'] and decl['commits'] != parent['commits'],
                    'wrong frozen comparator')
-    elif decl.get('name') != 'C8R':
+    elif decl.get('name') not in ('C8R', 'C9R'):
         cm.require(original == decl, 'protocol differs from commitment')
         return
     commitment = read(reader / 'sealed/commitment.json')
-    cm.require(original['name'] == 'C8' and cm.digest(original) == commitment['declaration']
+    if decl['name'] == 'C9R':
+        cm.require(original['name'] == 'C9' and original['reserve_controls'] and
+                   decl['reserve_controls'] and commitment['design'] ==
+                   '397c424f2534e1255150bfdfbd21bb4ded3b49a7f342f59f75fb35053fe1f0d2',
+                   'wrong C9 predecessor')
+    cm.require(original['name'] == ('C9' if decl['name'] == 'C9R' else 'C8') and cm.digest(original) == commitment['declaration']
                and decl['prior_commitment'] == commitment and decl['robust'] is True
                and decl['time'] > original['time'] and decl['binary'] != original['binary']
                and decl['known_target'] is True and decl['commits'] != original['commits'],
@@ -39,14 +44,14 @@ def prepare(reader, previous, binary, commits):
         for suffix in ('admission', 'result'):
             cm.require(not (previous / (m+'-'+suffix+'.json')).exists(), 'prior release')
     parent = read(previous / 'declaration.json')
-    cm.require(parent['name'] == 'C8' and cm.valid_id(binary), 'wrong predecessor')
+    cm.require(parent['name'] in ('C8','C9') and cm.valid_id(binary), 'wrong predecessor')
     reader.mkdir(mode=0o700)
     # Only the reader can follow this link. Archive writers must explicitly
     # omit it until both models have finished the independent panel.
     (reader / 'sealed').symlink_to(sealed.resolve(), target_is_directory=True)
-    declaration = dict(parent, name='C8R', prior_commitment=commitment, known_target=True,
+    declaration = dict(parent, name=parent['name']+'R', prior_commitment=commitment, known_target=True,
                        time=time.time(), binary=binary, commits=commits,
-                       allocation='reuse original C8. No redraw or parameter changes.',
+                       allocation=f"reuse original {parent['name']}. No redraw or parameter changes.",
                        reader_versions={p.name: sha(p) for p in Path(__file__).parent.glob('*.py')})
     write(reader / 'declaration.json', declaration)
     verify_declaration(reader)
