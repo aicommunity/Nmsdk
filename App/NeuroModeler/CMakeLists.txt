@@ -47,6 +47,7 @@ get_filename_component(UI_FILE_NORMALIZED "${UI_FILE_NORMALIZED}" ABSOLUTE)
 target_sources(NeuroModeler PRIVATE
   ${CMAKE_SOURCE_DIR}/Libraries/Libraries.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/static/res.qrc
+  ${CMAKE_CURRENT_SOURCE_DIR}/ComponentNames.qrc
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/USettingsReaderWidget.h
   ${CMAKE_SOURCE_DIR}/App/NeuroModeler/main.cpp
   ${CMAKE_SOURCE_DIR}/App/NeuroModeler/ScenarioLauncher.cpp
