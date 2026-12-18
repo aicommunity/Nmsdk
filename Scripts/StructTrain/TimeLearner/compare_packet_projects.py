@@ -2,6 +2,7 @@
 from . import common_temporal_comparison as cm
 from .common_temporal_allocation import verify_seal
 from .packet_project_reader import read
+from .packet_recheck import FROZEN_D, version_for, verify_declaration
 from .packet_project_worker import write, sha
 import csv
 import json
@@ -19,11 +20,14 @@ def compare(reader, projects):
     sealed = reader / 'sealed'
     commitment = read(sealed / 'commitment.json')
     design, banned = verify_seal(sealed, commitment)
+    declaration = read(reader/'declaration.json')
     results = {m: read(reader / (m+'-result.json')) for m in 'DA'}
     pairs = cm.compare(design, banned, results['D'], results['A'])
     table = []
     summary = dict(target=list(design.target.ticks), design=commitment['design'],
                    protocol=commitment['protocol'], negative_responses=pairs['negative_responses'])
+    if declaration.get('name') == 'C8S':
+        summary['versions'] = {m: version_for(declaration, m)['binary'] for m in 'DA'}
     for row in pairs['pairs']:
         slot = row['slot']
         p = design.test[slot]
@@ -52,7 +56,7 @@ def compare(reader, projects):
             use = read(p/'usage.json')
             task = read(projects / (name+'.json'))
             cm.require(sha(projects / (name+'.json')) == use['task'] and use['code'] == 0
-                       and use['binary'] == task['binary'] == read(reader/'declaration.json')['binary'],
+                       and use['binary'] == task['binary'] == version_for(declaration, m)['binary'],
                        'execution')
             if phase != 'train':
                 cm.require(use['start'] >= admission['released']-10, 'premature test access')
@@ -93,16 +97,20 @@ def verify_archive(root):
         declaration = read(reader / 'declaration.json')
         if declaration.get('robust'):
             shutil.copyfile(original / 'stability_prediction.json', reader / 'stability_prediction.json')
-        from .packet_recheck import verify_declaration
+        if declaration.get('name') == 'C8S':
+            for key, value in FROZEN_D.items():
+                if key != 'declaration.json':
+                    cm.require(sha(original/key) == value, 'changed '+key)
         verify_declaration(reader)
         for method in 'DA':
             name = method+'-train'
             train = read(jobs / (name+'.json'))
             cm.require(train['train'] and train['method'] == method and
                        train['node'] == declaration['train_host'], 'training task')
-            if declaration.get('name') == 'C8R':
-                cm.require(read(jobs / name / 'usage.json')['start'] >= declaration['time']
-                           and train['binary'] == declaration['binary'], 'unfrozen training')
+            if declaration.get('name') in ('C8R', 'C8S'):
+                version = version_for(declaration, method)
+                cm.require(read(jobs / name / 'usage.json')['start'] >= version['time']
+                           and train['binary'] == version['binary'], 'unfrozen training')
             admit(reader, jobs, method)
             filename = method + '-admission.json'
             old = read(original / filename)

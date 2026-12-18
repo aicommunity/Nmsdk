@@ -4,10 +4,11 @@
 #include <iomanip>
 using namespace NMSDK::TimeLearner::ShortPacket;
 int main(int argc,char** argv){
-    if(argc!=3 && (argc!=4 || std::string(argv[3])!="--recover"))return 1;
-    const bool recover=argc==4;
+    if(argc<3 || argc>5 || (argc>=4 && std::string(argv[3])!="--recover") ||
+       (argc==5 && std::string(argv[4])!="--axon-only"))return 1;
+    const bool recover=argc>=4;
     Packet t{20,std::stoi(argv[1]),std::stoi(argv[2]),520};
-    for(int method:{0,1}) {
+    for(int method=(argc==5 ? 1 : 0);method<=1;++method) {
         try {
             Stability s;
             if(method) {
