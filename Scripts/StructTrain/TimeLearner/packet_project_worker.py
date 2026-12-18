@@ -57,6 +57,9 @@ def prepare(folder, template, task):
 
 
 def run(folder, template, task_file, exe, loader, node):
+    # NeuroModeler uses save.tmp in its working directory. Concurrent
+    # projects must never share that file, even when the binary is shared.
+    folder, exe = folder.resolve(), exe.resolve()
     job = json.loads(task_file.read_bytes())
     if sha(exe) != job['binary'] or node != job['node']:
         raise ValueError('worker or executable mismatch')
@@ -66,7 +69,7 @@ def run(folder, template, task_file, exe, loader, node):
             '--calc-time', str(seconds), '--save-project', '--exit-after-calc']
     started = time.time()
     with (folder / 'console.log').open('xb') as log:
-        proc = subprocess.Popen(args, cwd=exe.parent, stdout=log, stderr=subprocess.STDOUT)
+        proc = subprocess.Popen(args, cwd=folder, stdout=log, stderr=subprocess.STDOUT)
         try:
             code = proc.wait(job['limit'])
         except subprocess.TimeoutExpired:

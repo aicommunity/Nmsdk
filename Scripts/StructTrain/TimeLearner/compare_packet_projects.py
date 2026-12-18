@@ -87,7 +87,7 @@ def verify_archive(root):
     import tempfile
     import shutil
     from pathlib import Path
-    from .packet_project_allocation import admit, score
+    from .packet_project_allocation import admit, score, task
     original = root / 'reader'
     jobs = root / 'projects'
     with tempfile.TemporaryDirectory() as temp:
@@ -107,10 +107,13 @@ def verify_archive(root):
             train = read(jobs / (name+'.json'))
             cm.require(train['train'] and train['method'] == method and
                        train['node'] == declaration['train_host'], 'training task')
-            if declaration.get('name') in ('C8R', 'C8S'):
+            if declaration.get('name') in ('C8R', 'C8S', 'C9'):
                 version = version_for(declaration, method)
                 cm.require(read(jobs / name / 'usage.json')['start'] >= version['time']
                            and train['binary'] == version['binary'], 'unfrozen training')
+            if declaration.get('name') == 'C9':
+                task(reader, reader, method, 'train')
+                cm.require(read(reader / (name+'.json')) == train, 'training mismatch')
             admit(reader, jobs, method)
             filename = method + '-admission.json'
             old = read(original / filename)
@@ -119,6 +122,11 @@ def verify_archive(root):
             cm.require(current == old, 'admission')
             (reader / filename).write_text(json.dumps(current))
             for phase in ('part0','part1','part2','cold'):
+                if declaration.get('name') == 'C9':
+                    # Reconstruct the job from the original split and frozen model.
+                    task(reader, reader, method, phase)
+                    filename = method+'-'+phase+'.json'
+                    cm.require(read(reader / filename) == read(jobs / filename), 'task mismatch')
                 job = read(jobs / (method+'-'+phase+'.json'))
                 cm.require(not job['train'] and job['method'] == method and job['phase'] == phase
                            and job['target'] == train['target'] and job['calibration'] == train['calibration'],
