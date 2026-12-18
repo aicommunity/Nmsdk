@@ -87,6 +87,43 @@ class AllocationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'prefix format'):
             prefix_observation(row, dict(cue, ticks=[490,520]))
 
+    def test_c12_requires_original_c11(self):
+        from ..packet_project_allocation import allocate as project
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            seal(root/'prior', bytes(range(32)), [packet((20,100,270,520))], dict(name='C11'))
+            with self.assertRaisesRegex(ValueError, "original C11"):
+                project(root/'new', root/'prior', 'a'*64, {}, name='C12')
+            self.assertFalse((root/'new').exists())
+
+    def test_live_prefix_uses_observed_front(self):
+        from types import SimpleNamespace
+        from ..packet_project_allocation import check_live_prefix
+        cue = dict(ticks=[490,510], v1=.25, v2=.5, radius=.125)
+        row = SimpleNamespace(source=[0.]*21+[1.], potential=[0.]*512)
+        row.potential[491], row.potential[511] = .25, .5
+        self.assertEqual(check_live_prefix([row], cue, [511]), [511])
+        for invalid in ([510], [True], [], [-1], [511.]):
+            with self.assertRaises(ValueError):
+                check_live_prefix([row], cue, invalid)
+        row.potential[491] += .125
+        self.assertEqual(check_live_prefix([row], cue, [-1]), [-1])
+        self.assertEqual(check_live_prefix([row], dict(cue, radius=0), []), [])
+        with self.assertRaisesRegex(ValueError, 'prefix origin'):
+            check_live_prefix([SimpleNamespace(source=[],potential=[])], cue, [-1])
+
+    def test_c12_no_admission_no_test(self):
+        from ..packet_project_allocation import task
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            decl = dict(name='C12', robust=True, budget_seconds={'block':1},
+                        binary='a'*64, test_hosts=[17,11,4])
+            (root/'declaration.json').write_text(json.dumps(decl))
+            seal(root/'sealed', bytes(range(32)), [packet((20,100,270,520))], decl)
+            with self.assertRaises(FileNotFoundError):
+                task(root, root, 'D', 'part0')
+            self.assertFalse((root/'D-part0.json').exists())
+
     def test_c11_disallows_a_different_previous_design(self):
         from ..packet_project_allocation import allocate as project
         with TemporaryDirectory() as tmp:

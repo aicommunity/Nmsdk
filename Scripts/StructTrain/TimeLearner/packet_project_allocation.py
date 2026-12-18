@@ -20,20 +20,26 @@ PRIOR_TARGETS = ((20, 257, 371, 520), (20, 79, 354, 520), (20, 97, 302, 520),
 
 
 def allocate(reader, previous, binary, commits, *, name='C6'):
-    cm.require(name in ('C6', 'C7', 'C8', 'C9', 'C10', 'C11'), 'unknown experiment')
+    cm.require(name in ('C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12'), 'unknown experiment')
     centers = PRIOR_TARGETS
-    if name in ('C8', 'C9', 'C10', 'C11'):
+    if name in ('C8', 'C9', 'C10', 'C11', 'C12'):
         centers += ((20, 139, 287, 520),)
-    if name in ('C9', 'C10', 'C11'):
+    if name in ('C9', 'C10', 'C11', 'C12'):
         centers += ((20, 332, 375, 520),)
-    if name in ('C10', 'C11'):
+    if name in ('C10', 'C11', 'C12'):
         centers += ((20, 108, 204, 520),)
     if name == 'C10':
         cm.require(read(previous / 'commitment.json')['design'] ==
                    '397c424f2534e1255150bfdfbd21bb4ded3b49a7f342f59f75fb35053fe1f0d2',
                    'original C9 allocation required')
-    if name == 'C11':
+    if name in ('C11', 'C12'):
         centers += ((20, 180, 226, 520),)
+    if name == 'C12':
+        centers += ((20, 152, 236, 520),)
+        cm.require(read(previous / 'commitment.json')['design'] ==
+                   '8d240b2b2da631d2a8f192e02a1e6b6aab2eb3bdfcf1535dfa28e1ed455fb0d1',
+                   'original C11 allocation required')
+    if name == 'C11':
         cm.require(read(previous / 'commitment.json')['design'] ==
                    '9e6882277dadda326f30b50625cd12ba737b6c15fa099bc6c27c283ff682b0b9',
                    'original C10 allocation required')
@@ -49,19 +55,19 @@ def allocate(reader, previous, binary, commits, *, name='C6'):
         for p in [t, *controls(t.ticks)]:
             if p not in banned:
                 banned.append(p)
-    if name in ('C7', 'C8', 'C9', 'C10', 'C11'):
+    if name in ('C7', 'C8', 'C9', 'C10', 'C11', 'C12'):
         cm.require(prior.target.ticks == centers[-1], 'previous seal required')
         for ticks in centers:
             cm.require(cm.packet(ticks) in banned, 'incomplete prior history')
         for p in controls(prior.target.ticks):
             if p not in banned:
                 banned.append(p)
-    if name in ('C8', 'C9', 'C10', 'C11'):
+    if name in ('C8', 'C9', 'C10', 'C11', 'C12'):
         for x, y in ((211,462), (179,433), (183,440)):
             p = cm.packet((20, x, y, 520))
             if p not in banned:
                 banned.append(p)
-    if name in ('C9', 'C10', 'C11'):
+    if name in ('C9', 'C10', 'C11', 'C12'):
         # Include the joint training foil for C8 and the development runs.
         additional = [cm.packet((20, 333, 376, 520))]
         for x, y in ((300, 343), (316, 359), (354, 398)):
@@ -74,7 +80,7 @@ def allocate(reader, previous, binary, commits, *, name='C6'):
         for p in additional:
             if p not in banned:
                 banned.append(p)
-    if name in ('C10','C11'):
+    if name in ('C10','C11', 'C12'):
         # The C9R recheck reused C9. Add its joint foil, both development
         # panels and the support of the adaptive early maximum probes.
         development = ((20,104,200,520), (20,112,208,520))
@@ -98,42 +104,51 @@ def allocate(reader, previous, binary, commits, *, name='C6'):
         train_host=17, test_hosts=[17, 11, 4], cold_host=17,
         budget_seconds=dict(D=3600, A=2100, block=1800, cold=600),
         reader_versions={p.name: sha(p) for p in sorted(Path(__file__).parent.glob('*.py'))})
-    if name in ('C8', 'C9', 'C10', 'C11'):
+    if name in ('C8', 'C9', 'C10', 'C11', 'C12'):
         declaration.update(robust=True, start=declaration['start'] + ', PacketRobustness=1',
                            gate=declaration['gate'] + ' Lower bound includes the predicted training floor.'
                            f' Confirm the measured late peak within 1e-10. No parameter tuning on {name}.')
-    if name in ('C7', 'C8', 'C9', 'C10', 'C11'):
+    if name in ('C7', 'C8', 'C9', 'C10', 'C11', 'C12'):
         declaration.update(distant_from=[list(t) for t in centers],
                            distance='max(abs(dx),abs(dy)) > 20 for each prior common target')
-    if name in ('C9', 'C10', 'C11'):
+    if name in ('C9', 'C10', 'C11', 'C12'):
         declaration.update(reserve_controls=True, known_target=False,
                            support='seven distinct valid training controls reserved before panel draws',
                            distant_from=declaration['distant_from'] +
                            [[20, x, y, 520] for x, y in ((300,343),(316,359),(354,398),
                                                          (210,461),(178,432),(182,439))])
-    if name in ('C10','C11'):
+    if name in ('C10','C11', 'C12'):
         declaration.update(reserve_early=True, previous_design=read(previous / 'commitment.json')['design'])
         declaration['distant_from'].extend(list(t) for t in development)
         declaration['support'] += ', including all possible early-peak probes'
-    if name == 'C11':
+    if name in ('C11', 'C12'):
         declaration.update(prefix=dict(ticks=[490,510], metric='euclidean', role='diagnostic only',
             radius='half nearest training distance, zero disables, strict comparison',
             omitted='model-only removal of pulse four, identical history through tick 519',
             baseline='target rank by potential at tick 510, no adjusted decision',
             criterion='one target cue, no cue on 32 held-out negatives, no early output, repeat equal'))
+    if name == 'C12':
+        # D319 used C11 and a C11 foil. Shifted copies have the same relative
+        # identity. Three-pulse and delayed completions are off the 25 ms grid.
+        cm.require(cm.packet((20,138,235,520)) in banned, 'D319 foil not excluded')
+        declaration['prefix'].update(
+            origin='first observed source onset', offsets=[470,490],
+            verification='match PacketPrefixTicks in all blocks and cold replay; [] if disabled',
+            sensitivity='secondary: shift voltage taps only by -1 or +1, unchanged reference',
+            unavailable='radius zero: report unavailable; do not score as negative')
     write(reader / 'declaration.json', declaration)
     commitment = al.seal(reader / 'sealed', os.urandom(32), banned, declaration)
     d, _ = al.verify_seal(reader / 'sealed', commitment)
     neighbours = controls(d.target.ticks)
-    if name in ('C8', 'C9', 'C10', 'C11'):
+    if name in ('C8', 'C9', 'C10', 'C11', 'C12'):
         _, x, y, _ = d.target.ticks
         neighbours.append(cm.packet((20, x+1, y+1, 520)))
-    if name in ('C10','C11'):
+    if name in ('C10','C11', 'C12'):
         cm.require(set(al.early_probes(d.target.ticks)).isdisjoint(d.calibration+d.test),
                    'adaptive control overlap')
     for p in neighbours:
         p.identities()
-    cm.require(len(set(neighbours)) == (7 if name in ('C8', 'C9', 'C10', 'C11') else 6) and
+    cm.require(len(set(neighbours)) == (7 if name in ('C8', 'C9', 'C10', 'C11', 'C12') else 6) and
                not set(neighbours).intersection((*d.calibration, *d.test)), 'control overlap')
     write(reader / 'controls.json', [al.stimulus(p) for p in neighbours])
     return commitment
@@ -162,7 +177,7 @@ def task(reader, folder, method, phase):
             first = index*11
             base.update(inputs=[p.ticks for p in design.test[first:first+11]],
                         start=first, node=desc['test_hosts'][index], limit=limit['block'])
-    if desc.get('name') in ('C9', 'C9R', 'C10', 'C11'):
+    if desc.get('name') in ('C9', 'C9R', 'C10', 'C11', 'C12'):
         # Bind release to the specific sealed split, executable and component.
         cm.require(method in ('D','A') and phase in ('train','part0','part1','part2','cold'),
                    'unsupported task')
@@ -181,7 +196,7 @@ def admit(reader, folder, method):
     design, banned = al.verify_seal(r, commitment)
     prefix = method + '-train'
     desc = read(reader / 'declaration.json')
-    if desc.get('name') in ('C9', 'C9R', 'C10', 'C11'):
+    if desc.get('name') in ('C9', 'C9R', 'C10', 'C11', 'C12'):
         job = read(folder / (prefix+'.json'))
         verify_declaration(reader)
         cm.require(job['method'] == method and job['train'] and job['phase'] == 'train' and
@@ -255,25 +270,83 @@ def prefix_summary(rows, cold, design, admission, result):
                 identical_prefix_if_omitted=True, predicted_omission_peak=cue['omitted_peak'])
 
 
+def check_live_prefix(rows, cue, recorded):
+    """Reconstruct a causal readout from the source and voltage tracks alone."""
+    import math
+    expected = []
+    cm.require(type(recorded) is list and all(type(k) is int for k in recorded),
+               'prefix tick format')
+    cm.require(cue['ticks'] == [490,510] and 0 <= cue['radius'] < 1, 'prefix format')
+    if cue['radius']:
+        for row in rows:
+            origin = next((i for i, v in enumerate(row.source) if v > 0), None)
+            cm.require(origin is not None and origin+490 < len(row.potential), 'prefix origin')
+            distance = math.hypot(row.potential[origin+470]-cue['v1'],
+                                  row.potential[origin+490]-cue['v2'])
+            cm.require(math.isfinite(distance), 'prefix distance')
+            expected.append(origin+490 if distance < cue['radius'] else -1)
+    cm.require(expected == recorded, 'live prefix mismatch')
+    return expected
+
+
+def live_summary(rows, cold, design, admission, result, recorded):
+    import json
+    import math
+    cue = json.loads(admission['model'])['prefix']
+    if not cue['radius']:
+        return dict(available=False, criterion_met=None, live_ticks=recorded)
+    summary = prefix_summary(rows, cold, design, admission, result)
+    slot = summary['target_slot']
+    cm.require(all(r.source.index(1.) == 20 for r in [*rows, cold]), 'C12 source origin')
+    ticks = sum(recorded[:3], [])
+    cm.require(ticks == [510 if v['match'] else -1 for v in summary['observed']]
+               and recorded[3] == [510 if prefix_observation(cold, cue)['match'] else -1],
+               'C12 prefix summary mismatch')
+    shifts = {}
+    for delta in (-1, 1):
+        hits = [i for i,r in enumerate(rows)
+                if math.hypot(r.potential[490+delta]-cue['v1'],
+                              r.potential[510+delta]-cue['v2']) < cue['radius']]
+        shifts[str(delta)] = dict(target=slot in hits, negative_slots=[i for i in hits if i != slot])
+    summary.update(available=True, live_ticks=recorded, radius=cue['radius'],
+                   lead_ms=(520-ticks[slot])/20 if ticks[slot] >= 0 else None,
+                   negative_slots=[i for i,k in enumerate(ticks) if k >= 0 and i != slot],
+                   voltage_only_shift=shifts)
+    return summary
+
+
 def score(reader, folder, method):
+    import json
     from .packet_project_reader import observation
+    from .packet_project_worker import properties
     r = reader / 'sealed'
     design, banned = al.verify_seal(r, read(r / 'commitment.json'))
     admission = read(reader / (method+'-admission.json'))
     rows = []
+    experiment = read(reader/'declaration.json').get('name')
+    recorded = []
     for part in ('part0', 'part1', 'part2', 'cold'):
         name = method+'-'+part
         task_file = folder / (name+'.json')
         cm.require(read(task_file)['model'] == admission['model'], 'model changed')
         block, _, _, graph = observation(folder / name, task_file)
         cm.require(graph == admission['proof']['graph'], 'graph changed')
+        if experiment == 'C12':
+            ticks = json.loads(properties(folder / name)['PacketPrefixTicks'])
+            if method == 'D':
+                cue = json.loads(admission['model'])['prefix']
+                recorded.append(check_live_prefix(block, cue, ticks))
+            else:
+                cm.require(ticks == [], 'axon prefix')
         if part == 'cold':
             cold, = block
         else:
             rows.extend(block)
     result = cm.evaluate(design, design.verify(banned), banned, admission['proof'],
                          admission['sha'], rows, cold)
-    if method == 'D' and read(reader/'declaration.json').get('name') == 'C11':
+    if method == 'D' and experiment == 'C11':
         result['prefix'] = prefix_summary(rows, cold, design, admission, result)
+    if method == 'D' and experiment == 'C12':
+        result['prefix'] = live_summary(rows, cold, design, admission, result, recorded)
     write(reader / (method+'-result.json'), result)
     return result
