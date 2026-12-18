@@ -266,12 +266,28 @@ inline void studies(QWidget* window,RDK::UApplication& app){
     }else if(mode=="pca"){
         button("consoleStudy")->click();wait("complete",1000000);
         check(work->results().back().study["pcaSpikes"].toInt()==66,"pca spikes");
-    }else if(mode=="network"){
+    }else if(mode=="network" || mode=="network-spike" || mode=="network-spike-trainer"){
         button("train")->click();wait("complete",450000);
-        button("referencePanel")->click();wait("complete",650000);
-        check(work->results().back().result.responses.size()==31,"30 control inputs and one training probe");
         tabs->setCurrentWidget(work->findChild<QWidget*>("studyComparison"));
+        check(!work->results().back().study.contains("target"),"network has no single target");
+        button("referencePanel")->click();wait("complete",650000);
+        const auto& run=work->results().back();
+        check(run.result.responses.size()==31,"30 control inputs and one training probe");
+        const auto signature=run.conditions.value("dataset").toString();
+        check(signature.size()==64 && signature==run.study.value("baseline").toObject().value("dataset").toString(),
+              "network training retains dataset signature");
         shot("network");
+        if(mode=="network-spike"){
+            auto patterns=work->findChild<PatternDatasetWidget*>();
+            auto original=patterns->data();
+            auto changed=original;
+            changed.rows.front().seconds.front()+=.001;
+            patterns->replace(changed);
+            button("referencePanel")->click();wait("error",5000);
+            check(status->text().contains("набор паттернов"),"changed training input rejected");
+            check(work->results().back().result.responses.size()==31,"no responses added on rejection");
+            patterns->replace(original);
+        }
     }else if(mode=="panel"){
         bool verify=home->findCard(key)["action"]=="check";
         button(verify?"verify":"train")->click();wait("complete",450000);
