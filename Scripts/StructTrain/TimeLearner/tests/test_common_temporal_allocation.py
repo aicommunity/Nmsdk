@@ -70,6 +70,42 @@ class AllocationTest(unittest.TestCase):
                 p.identities()
             self.assertTrue(controls.isdisjoint(d.calibration+d.test))
 
+    def test_c10_reserves_early_probe_support(self):
+        from ..common_temporal_allocation import early_probes, training_controls
+        history = (packet((20, 100, 270, 520)),)
+        self.assertEqual([p.ticks[2] for p in early_probes((20,112,208,520))],
+                         list(range(343,362)))
+        self.assertEqual(early_probes((20,112,479,520))[0].ticks[2],100)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)/"filtered"
+            declaration = dict(name='C10', reserve_controls=True, reserve_early=True)
+            commitment = seal(root, bytes(range(32)), history, declaration)
+            d, _ = verify_seal(root, commitment)
+            all_probes = early_probes(d.target.ticks)+training_controls(d.target.ticks)
+            self.assertTrue(set(all_probes).isdisjoint(d.calibration+d.test))
+
+    def test_c10_rejects_an_unrelated_predecessor(self):
+        from ..packet_project_allocation import allocate as project
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            seal(root/'prior', bytes(range(32)), [packet((20,100,270,520))], {})
+            with self.assertRaisesRegex(ValueError, "original C9"):
+                project(root/'new', root/'prior', 'a'*64, {}, name='C10')
+            self.assertFalse((root/'new').exists())
+
+    def test_c10_requires_individual_admission(self):
+        from ..packet_project_allocation import task
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            decl = dict(name='C10', robust=True, reserve_controls=True, reserve_early=True,
+                        budget_seconds={'block': 1}, binary='a'*64, test_hosts=[17,11,4])
+            (root/'declaration.json').write_text(json.dumps(decl))
+            seal(root/'sealed', bytes(range(32)), [packet((20,100,270,520))], decl)
+            (root/'A-admission.json').write_text('{"method":"A"}')
+            with self.assertRaises(FileNotFoundError):
+                task(root, root, 'D', 'part0')
+            self.assertFalse((root/'D-part0.json').exists())
+
     def test_release_requires_matching_protocol(self):
         from ..packet_project_allocation import task
         from ..common_temporal_comparison import digest
