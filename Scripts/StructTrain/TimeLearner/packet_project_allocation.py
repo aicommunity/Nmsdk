@@ -20,17 +20,23 @@ PRIOR_TARGETS = ((20, 257, 371, 520), (20, 79, 354, 520), (20, 97, 302, 520),
 
 
 def allocate(reader, previous, binary, commits, *, name='C6'):
-    cm.require(name in ('C6', 'C7', 'C8', 'C9', 'C10'), 'unknown experiment')
+    cm.require(name in ('C6', 'C7', 'C8', 'C9', 'C10', 'C11'), 'unknown experiment')
     centers = PRIOR_TARGETS
-    if name in ('C8', 'C9', 'C10'):
+    if name in ('C8', 'C9', 'C10', 'C11'):
         centers += ((20, 139, 287, 520),)
-    if name in ('C9', 'C10'):
+    if name in ('C9', 'C10', 'C11'):
         centers += ((20, 332, 375, 520),)
-    if name == 'C10':
+    if name in ('C10', 'C11'):
         centers += ((20, 108, 204, 520),)
+    if name == 'C10':
         cm.require(read(previous / 'commitment.json')['design'] ==
                    '397c424f2534e1255150bfdfbd21bb4ded3b49a7f342f59f75fb35053fe1f0d2',
                    'original C9 allocation required')
+    if name == 'C11':
+        centers += ((20, 180, 226, 520),)
+        cm.require(read(previous / 'commitment.json')['design'] ==
+                   '9e6882277dadda326f30b50625cd12ba737b6c15fa099bc6c27c283ff682b0b9',
+                   'original C10 allocation required')
     reader.mkdir(mode=0o700)
     prior, history = al.verify_seal(previous, read(previous / 'commitment.json'))
     banned = list(history)
@@ -43,19 +49,19 @@ def allocate(reader, previous, binary, commits, *, name='C6'):
         for p in [t, *controls(t.ticks)]:
             if p not in banned:
                 banned.append(p)
-    if name in ('C7', 'C8', 'C9', 'C10'):
+    if name in ('C7', 'C8', 'C9', 'C10', 'C11'):
         cm.require(prior.target.ticks == centers[-1], 'previous seal required')
         for ticks in centers:
             cm.require(cm.packet(ticks) in banned, 'incomplete prior history')
         for p in controls(prior.target.ticks):
             if p not in banned:
                 banned.append(p)
-    if name in ('C8', 'C9', 'C10'):
+    if name in ('C8', 'C9', 'C10', 'C11'):
         for x, y in ((211,462), (179,433), (183,440)):
             p = cm.packet((20, x, y, 520))
             if p not in banned:
                 banned.append(p)
-    if name in ('C9', 'C10'):
+    if name in ('C9', 'C10', 'C11'):
         # Include the joint training foil for C8 and the development runs.
         additional = [cm.packet((20, 333, 376, 520))]
         for x, y in ((300, 343), (316, 359), (354, 398)):
@@ -68,7 +74,7 @@ def allocate(reader, previous, binary, commits, *, name='C6'):
         for p in additional:
             if p not in banned:
                 banned.append(p)
-    if name == 'C10':
+    if name in ('C10','C11'):
         # The C9R recheck reused C9. Add its joint foil, both development
         # panels and the support of the adaptive early maximum probes.
         development = ((20,104,200,520), (20,112,208,520))
@@ -92,36 +98,42 @@ def allocate(reader, previous, binary, commits, *, name='C6'):
         train_host=17, test_hosts=[17, 11, 4], cold_host=17,
         budget_seconds=dict(D=3600, A=2100, block=1800, cold=600),
         reader_versions={p.name: sha(p) for p in sorted(Path(__file__).parent.glob('*.py'))})
-    if name in ('C8', 'C9', 'C10'):
+    if name in ('C8', 'C9', 'C10', 'C11'):
         declaration.update(robust=True, start=declaration['start'] + ', PacketRobustness=1',
                            gate=declaration['gate'] + ' Lower bound includes the predicted training floor.'
                            f' Confirm the measured late peak within 1e-10. No parameter tuning on {name}.')
-    if name in ('C7', 'C8', 'C9', 'C10'):
+    if name in ('C7', 'C8', 'C9', 'C10', 'C11'):
         declaration.update(distant_from=[list(t) for t in centers],
                            distance='max(abs(dx),abs(dy)) > 20 for each prior common target')
-    if name in ('C9', 'C10'):
+    if name in ('C9', 'C10', 'C11'):
         declaration.update(reserve_controls=True, known_target=False,
                            support='seven distinct valid training controls reserved before panel draws',
                            distant_from=declaration['distant_from'] +
                            [[20, x, y, 520] for x, y in ((300,343),(316,359),(354,398),
                                                          (210,461),(178,432),(182,439))])
-    if name == 'C10':
+    if name in ('C10','C11'):
         declaration.update(reserve_early=True, previous_design=read(previous / 'commitment.json')['design'])
         declaration['distant_from'].extend(list(t) for t in development)
         declaration['support'] += ', including all possible early-peak probes'
+    if name == 'C11':
+        declaration.update(prefix=dict(ticks=[490,510], metric='euclidean', role='diagnostic only',
+            radius='half nearest training distance, zero disables, strict comparison',
+            omitted='model-only removal of pulse four, identical history through tick 519',
+            baseline='target rank by potential at tick 510, no adjusted decision',
+            criterion='one target cue, no cue on 32 held-out negatives, no early output, repeat equal'))
     write(reader / 'declaration.json', declaration)
     commitment = al.seal(reader / 'sealed', os.urandom(32), banned, declaration)
     d, _ = al.verify_seal(reader / 'sealed', commitment)
     neighbours = controls(d.target.ticks)
-    if name in ('C8', 'C9', 'C10'):
+    if name in ('C8', 'C9', 'C10', 'C11'):
         _, x, y, _ = d.target.ticks
         neighbours.append(cm.packet((20, x+1, y+1, 520)))
-    if name == 'C10':
+    if name in ('C10','C11'):
         cm.require(set(al.early_probes(d.target.ticks)).isdisjoint(d.calibration+d.test),
                    'adaptive control overlap')
     for p in neighbours:
         p.identities()
-    cm.require(len(set(neighbours)) == (7 if name in ('C8', 'C9', 'C10') else 6) and
+    cm.require(len(set(neighbours)) == (7 if name in ('C8', 'C9', 'C10', 'C11') else 6) and
                not set(neighbours).intersection((*d.calibration, *d.test)), 'control overlap')
     write(reader / 'controls.json', [al.stimulus(p) for p in neighbours])
     return commitment
@@ -150,7 +162,7 @@ def task(reader, folder, method, phase):
             first = index*11
             base.update(inputs=[p.ticks for p in design.test[first:first+11]],
                         start=first, node=desc['test_hosts'][index], limit=limit['block'])
-    if desc.get('name') in ('C9', 'C9R', 'C10'):
+    if desc.get('name') in ('C9', 'C9R', 'C10', 'C11'):
         # Bind release to the specific sealed split, executable and component.
         cm.require(method in ('D','A') and phase in ('train','part0','part1','part2','cold'),
                    'unsupported task')
@@ -169,7 +181,7 @@ def admit(reader, folder, method):
     design, banned = al.verify_seal(r, commitment)
     prefix = method + '-train'
     desc = read(reader / 'declaration.json')
-    if desc.get('name') in ('C9', 'C9R', 'C10'):
+    if desc.get('name') in ('C9', 'C9R', 'C10', 'C11'):
         job = read(folder / (prefix+'.json'))
         verify_declaration(reader)
         cm.require(job['method'] == method and job['train'] and job['phase'] == 'train' and
@@ -208,6 +220,41 @@ def admit(reader, folder, method):
     return proof['lower'], proof['upper'], proof['threshold']
 
 
+def prefix_observation(row, cue):
+    """Use only the two predeclared somatic samples, no future input or label."""
+    import math
+    cm.require(cue['ticks'] == [490,510] and 0 <= cue['radius'] < 1, 'prefix format')
+    v1, v2 = row.potential[490], row.potential[510]
+    dist = math.hypot(v1-cue['v1'], v2-cue['v2'])
+    cm.require(math.isfinite(dist), 'prefix distance')
+    return dict(v1=v1, v2=v2, distance=dist, match=dist < cue['radius'])
+
+
+def prefix_summary(rows, cold, design, admission, result):
+    """Separate an early, provisional cue from spikes of the native receiver."""
+    import json
+    fit = json.loads(admission['model'])
+    cue = fit['prefix']
+    cm.require(cue['omitted_peak'] < fit['threshold'] and
+               0 <= cue['omitted_tick'] <= cm.END, 'omission guard')
+    values = [prefix_observation(row, cue) for row in rows]
+    target = design.test.index(design.target)
+    cm.require([row.slot for row in rows] == list(range(33)) and cold.slot == target,
+               'prefix slot order')
+    other = [v for i,v in enumerate(values) if i != target]
+    repeat = prefix_observation(cold, cue)
+    early = sum(item['early'] for item in result['observed'])
+    stronger = sum(v['v2'] >= values[target]['v2'] for v in other)
+    fp = sum(v['match'] for v in other)
+    return dict(observed=values, target_slot=target, target=values[target],
+                cold_equal=repeat == values[target], cue_false_positives=fp,
+                higher_or_equal_at_510=stronger, native_early_spikes=early,
+                nearest_negative=min(v['distance'] for v in other),
+                criterion_met=values[target]['match'] and not fp and not early and
+                              repeat == values[target],
+                identical_prefix_if_omitted=True, predicted_omission_peak=cue['omitted_peak'])
+
+
 def score(reader, folder, method):
     from .packet_project_reader import observation
     r = reader / 'sealed'
@@ -226,5 +273,7 @@ def score(reader, folder, method):
             rows.extend(block)
     result = cm.evaluate(design, design.verify(banned), banned, admission['proof'],
                          admission['sha'], rows, cold)
+    if method == 'D' and read(reader/'declaration.json').get('name') == 'C11':
+        result['prefix'] = prefix_summary(rows, cold, design, admission, result)
     write(reader / (method+'-result.json'), result)
     return result

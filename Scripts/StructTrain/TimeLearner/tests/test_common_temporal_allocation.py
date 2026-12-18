@@ -70,6 +70,32 @@ class AllocationTest(unittest.TestCase):
                 p.identities()
             self.assertTrue(controls.isdisjoint(d.calibration+d.test))
 
+    def test_prefix_is_provisional_and_causal(self):
+        from types import SimpleNamespace
+        from ..packet_project_allocation import prefix_observation
+        cue = dict(ticks=[490,510], v1=.25, v2=.5, radius=.125)
+        row = SimpleNamespace(potential=[0.]*511)
+        row.potential[490], row.potential[510] = .25, .5
+        a = prefix_observation(row, cue)
+        self.assertTrue(a['match'])
+        row.potential.extend([999.]*500)
+        self.assertEqual(prefix_observation(row, cue), a)
+        row.potential[490] += .125
+        self.assertFalse(prefix_observation(row, cue)['match'])
+        row.potential[490] -= .125
+        self.assertFalse(prefix_observation(row, dict(cue, radius=0))['match'])
+        with self.assertRaisesRegex(ValueError, 'prefix format'):
+            prefix_observation(row, dict(cue, ticks=[490,520]))
+
+    def test_c11_disallows_a_different_previous_design(self):
+        from ..packet_project_allocation import allocate as project
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            seal(root/'prior', bytes(range(32)), [packet((20,100,270,520))], dict(name='C10'))
+            with self.assertRaisesRegex(ValueError, "original C10"):
+                project(root/'new', root/'prior', 'a'*64, {}, name='C11')
+            self.assertFalse((root/'new').exists())
+
     def test_c10_reserves_early_probe_support(self):
         from ..common_temporal_allocation import early_probes, training_controls
         history = (packet((20, 100, 270, 520)),)
