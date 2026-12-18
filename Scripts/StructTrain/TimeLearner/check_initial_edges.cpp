@@ -1,4 +1,4 @@
-// Directed D316/A257 controls. No access to calibration or recognition rows.
+// Directed D316/D317 and A257/A258 controls. No access to calibration or recognition rows.
 #include "PacketStability.h"
 #include <iostream>
 #include <iomanip>
@@ -25,7 +25,17 @@ int main(){
           std::abs(matched-design.anchor)<=2 && std::abs(solo[matched]-design.reference)<1e-8,
           "initial amplitude or timing");
     auto b=trainBranch(d,nullptr,true);
+    const auto original=b;
     auto s=refineBranch(d,b);
+    auto isolated=response(b,src,true);
+    int top=localMaximum(isolated,design.anchor);
+    check(original.isolatedOffset==-23 && b.isolatedOffset==-22 &&
+          top-design.anchor==b.isolatedOffset &&
+          std::abs(isolated[top]-design.reference-b.amplitudeError)<1e-12 &&
+          std::abs(b.amplitudeError)<std::abs(original.amplitudeError) &&
+          Stability::margin(s.final)>9.484461876660212e-7 &&
+          std::abs(b.middle-1)<=.02 && std::abs(b.distal-1)<=.04,
+          "paired delay correction");
     check(b.paired && std::abs(b.isolatedOffset)>2 && b.threshold==s.final.threshold(),
           "long pair record");
     for(auto q:stabilityPanel(d)) {
@@ -40,12 +50,27 @@ int main(){
     auto ref=stem(a,Axon{});
     auto late=stem(p[2],Axon{});
     check(ref.rise==late.rise && late.thirdGain>ref.gainMax,"missing interval conflict");
-    bool rejected=false;
-    try{trainAxon(a,true);}
-    catch(const std::invalid_argument& e){
-        rejected=std::string(e.what())=="incompatible stem edge constraints";
+    std::array<Spikes,7> fixed;
+    for(int i=0;i<7;++i)fixed[i]=stem(p[i],Axon{});
+    check(stemRegion(p,fixed).empty(),"expected infeasible prefix");
+    auto shifted=trainAxon(a,true);
+    auto verified=refineAxon(a,shifted);
+    check(verified.final.high>verified.final.low+2*Reserve,"no gap");
+    for(int i:{0,2,4}) {
+        auto after=stem(p[i],shifted);
+        check(after.rise[0]==ref.rise[0] && after.fall[0]==ref.fall[0] &&
+              after.rise[1]==ref.rise[1] && after.fall[1]==ref.fall[1]+1 &&
+              after.rise[2]==ref.rise[2]+p[i][2]-a[2],"shifted prefix");
     }
-    check(rejected,"expected infeasible prefix");
+    for(auto q:stabilityPanel(a)) {
+        auto y=soma(stem(q,shifted).rise,shifted.delays);
+        check((y[peak(y)]>shifted.threshold)==(q==a),"axon classification");
+    }
+    auto prior=trainAxon({20,108,204,520},true);
+    check(std::abs(prior.gain-2.1207523463626567)<1e-12 &&
+          std::abs(prior.turnOn-.020104852039517437)<1e-12,"changed C9R fit");
+    std::cout<<"A258 "<<shifted.gain<<" "<<shifted.turnOn<<" "
+             <<verified.final.low<<" "<<verified.final.high<<"\n";
     std::cout<<"A "<<ref.gainMin<<" "<<ref.gainMax<<" "<<late.thirdGain<<"\n";
     // A255 admits both settings. Check the joint region independently
     // of the normal one-coordinate update.

@@ -35,7 +35,13 @@ def training_controls(ticks):
     return [packet((20, a, b, 520)) for a, b in pairs]
 
 
-def allocate(seed, excluded, *, distant_from=(), reserve_controls=False):
+def early_probes(ticks):
+    """Cover every possible probe of earlyMaximum, including step+1."""
+    y = max(100, 560-ticks[2])
+    return [packet((20, 60, k, 520)) for k in range(max(100, y-9), min(480, y+9)+1)]
+
+
+def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve_early=False):
     """Exclude the closed WIDTH-neighbourhood of each listed historical target.
 
     Only the target is subject to this additional constraint. Keep the original
@@ -86,6 +92,11 @@ def allocate(seed, excluded, *, distant_from=(), reserve_controls=False):
             for s, k in zip(used, p.identities()):
                 s.add(k)
 
+    if reserve_early:
+        for p in early_probes(target.ticks):
+            for s, k in zip(used, p.identities()):
+                s.add(k)
+
     def panel(n, calibration):
         rows = [fresh(target, i < n//2) for i in range(n)]
         if not calibration:
@@ -109,7 +120,8 @@ def seal(directory, seed, excluded, declaration):
     excluded = tuple(excluded)
     design, fingerprint, draws = allocate(seed, excluded,
                                           distant_from=declaration.get("distant_from", ()),
-                                          reserve_controls=declaration.get("reserve_controls", False))
+                                          reserve_controls=declaration.get("reserve_controls", False),
+                                          reserve_early=declaration.get("reserve_early", False))
     root.mkdir(mode=0o700)
     def write(name, raw):
         p = root/name
@@ -151,7 +163,8 @@ def verify_seal(directory, commitment):
         previous.append(p)
     d, uid, count = allocate(bytes.fromhex(allocation["seed"]), previous,
                              distant_from=allocation["declaration"].get("distant_from", ()),
-                             reserve_controls=allocation["declaration"].get("reserve_controls", False))
+                             reserve_controls=allocation["declaration"].get("reserve_controls", False),
+                             reserve_early=allocation["declaration"].get("reserve_early", False))
     require(count == allocation["draws"] and uid == commitment["design"], "allocation mismatch")
     for name, key, expected in [
             ("train.json", "train", stimulus(d.target)),
