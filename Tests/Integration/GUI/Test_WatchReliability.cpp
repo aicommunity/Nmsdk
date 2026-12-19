@@ -1,15 +1,35 @@
 #include "Plot/TimeSeriesEnvelope.h"
 #include "UParameterFormEdits.h"
 #include "WindowWorkArea.h"
+#include "UiDensity.h"
 
 #include <QApplication>
 #include <QCheckBox>
 #include <QDoubleSpinBox>
+#include <QDialog>
+#include <QMenu>
+#include <QTemporaryDir>
+#include <QVBoxLayout>
+#include <QPushButton>
+#include <QSplitter>
 #include <gtest/gtest.h>
 #include <stdexcept>
 
 namespace
 {
+TEST(UiDensity, LogicalThresholdAndHysteresis)
+{
+    using namespace NMSDK::Gui;
+    EXPECT_TRUE(UiMetrics::compact(UiDensity::Auto,{1366,728},16));
+    EXPECT_TRUE(UiMetrics::compact(UiDensity::Auto,{1280,680},16));
+    EXPECT_TRUE(UiMetrics::compact(UiDensity::Auto,{1379,900},16));
+    EXPECT_FALSE(UiMetrics::compact(UiDensity::Auto,{1380,900},16));
+    EXPECT_TRUE(UiMetrics::compact(UiDensity::Auto,{1411,900},16,true));
+    EXPECT_FALSE(UiMetrics::compact(UiDensity::Auto,{1412,900},16,true));
+    EXPECT_TRUE(UiMetrics::compact(UiDensity::Auto,{1440,900},24));
+    EXPECT_FALSE(UiMetrics::compact(UiDensity::Normal,{800,600},24));
+    EXPECT_TRUE(UiMetrics::compact(UiDensity::Compact,{2400,1600},14));
+}
 TEST(WatchWindowGeometry, FitsAnOversizedRestoredWindowOnASmallerScreen)
 {
     const QRect workArea(-1280, 180, 1280, 680);
@@ -120,9 +140,75 @@ TEST(ParameterFormEdits, StopsAfterARejectedChange)
 }
 }
 
+TEST(UiDensity, UserLayoutWinsOverLegacyAndResetDoesNotReimport)
+{
+    using namespace NMSDK::Gui;
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+    const auto file=dir.filePath("settings.qt");
+    QSettings old(file,QSettings::IniFormat);
+    old.setValue("Widget/width",237);
+    old.sync();
+    {
+        auto user=preferences();
+        beginWidgetPreferences(user,file,"Widget");
+        EXPECT_EQ(user.value("width").toInt(),237);
+        user.setValue("width",310);
+    }
+    {
+        auto user=preferences();
+        beginWidgetPreferences(user,file,"Widget");
+        EXPECT_EQ(user.value("width").toInt(),310);
+        EXPECT_EQ(old.value("Widget/width").toInt(),237);
+        user.endGroup();
+        user.remove("Ui/v1/Components");
+        user.setValue("Ui/v1/IgnoreLegacy",true);
+        beginWidgetPreferences(user,file,"Widget");
+        EXPECT_FALSE(user.contains("width"));
+    }
+    EXPECT_NE(projectUiKey(dir.filePath("A")),projectUiKey(dir.filePath("B")));
+}
+TEST(UiDensity, MenuChangesLiveAndPreservesDesktopFont)
+{
+    using namespace NMSDK::Gui;
+    auto* controller=UiDensityController::instance();
+    QDialog window;
+    auto* box=new QVBoxLayout(&window);
+    box->setSpacing(9);
+    auto* button=new QPushButton("Confirm settings");
+    box->addWidget(button);
+    box->addWidget(new QPushButton("Cancel"));
+    QMenu menu(&window);
+    controller->addMenu(&menu,true);
+    auto* normal=menu.findChild<QAction*>("uiDensity1");
+    auto* compact=menu.findChild<QAction*>("uiDensity2");
+    auto* monitor=menu.findChild<QAction*>("plotDensity3");
+    ASSERT_TRUE(normal && compact && monitor);
+    window.show();
+    normal->trigger();
+    QApplication::processEvents();
+    EXPECT_EQ(box->spacing(),9);
+    const auto font=button->font();
+    compact->trigger();
+    QApplication::processEvents();
+    EXPECT_EQ(box->spacing(),4);
+    EXPECT_EQ(button->font(),font);
+    EXPECT_GE(button->height(),button->fontMetrics().height());
+    EXPECT_EQ(preferences().value("Ui/v1/Density").toInt(),2);
+    monitor->trigger();
+    EXPECT_EQ(preferences().value("Ui/v1/Plots").toInt(),3);
+    normal->trigger();
+    EXPECT_EQ(box->spacing(),9);
+    controller->setMode(UiDensity::Auto);
+    controller->setPlotMode(PlotDensity::Auto);
+}
+
 int main(int argc, char** argv)
 {
     QApplication app(argc, argv);
+    QTemporaryDir profile;
+    if(!profile.isValid())return 2;
+    app.setProperty("uiTestIni",profile.filePath("profile.ini"));
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
 }
