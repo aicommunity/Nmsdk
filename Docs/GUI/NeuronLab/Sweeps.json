@@ -1,0 +1,986 @@
+{
+  "peak_gui_rss": 239636480,
+  "timer_period_ms": 20,
+  "plans": [
+    {
+      "index": 1,
+      "model": "Fig5",
+      "series": {
+        "channel": "CSNM.Output[1]",
+        "duration": 400,
+        "end": 0.4,
+        "kind": 0,
+        "label": "Latency, ms",
+        "metric": 6,
+        "points": [
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 2.1805937127210018,
+            "x": 0,
+            "y": 0,
+            "independentCheck": 2.1805937127210018,
+            "bytes": 768000,
+            "ticks": 3200,
+            "sha256": "02f28868d8fc85784f37b9143d7ce8ceea247abcfab7451d7e699a7c4f786dbf"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 10.749816769122845,
+            "x": 1,
+            "y": 0,
+            "independentCheck": 10.749816769122845,
+            "bytes": 870400,
+            "ticks": 3200,
+            "sha256": "fa3248d6b134b0d9f0aabecff46184d9ee007ad6498b8a3c9da12cddf8fce462"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": null,
+            "x": 2,
+            "y": 0,
+            "independentCheck": null,
+            "bytes": 972800,
+            "ticks": 3200,
+            "sha256": "c74f4176b03cb077b3ff8cde9565b70e638bd40e93fc988e1d45c3f819472795"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": null,
+            "x": 4,
+            "y": 0,
+            "independentCheck": null,
+            "bytes": 1177600,
+            "ticks": 3200,
+            "sha256": "894356cbc5cdf15fcf0e7f921678ccce24b8d778fcdf753da6e54b2c2791d9ea"
+          }
+        ],
+        "reference": "CSNM.Output[1]",
+        "repeats": 1,
+        "start": 0,
+        "stimulus": "PGenerator.Output",
+        "x": "CSNM.Nd",
+        "xs": "0 1 2 4",
+        "y": "",
+        "ys": ""
+      },
+      "wall_ms": 27980,
+      "samples": 1378,
+      "timer_p95_ms": 21.6063,
+      "timer_max_ms": 116.3432
+    },
+    {
+      "index": 2,
+      "model": "Fig5",
+      "series": {
+        "channel": "CSNM.Output[0]",
+        "duration": 400,
+        "end": 0.4,
+        "kind": 0,
+        "label": "max",
+        "metric": 0,
+        "points": [
+          {
+            "done": true,
+            "repeat": 1,
+            "value": -0.055353755059682486,
+            "x": 1,
+            "y": 0,
+            "independentCheck": -0.055353755059682486,
+            "bytes": 768000,
+            "ticks": 3200,
+            "sha256": "02f28868d8fc85784f37b9143d7ce8ceea247abcfab7451d7e699a7c4f786dbf"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": -0.05512543464803293,
+            "x": 2,
+            "y": 0,
+            "independentCheck": -0.05512543464803293,
+            "bytes": 768000,
+            "ticks": 3200,
+            "sha256": "94eaaf109d9df9eff1c861b84d2220682539a621ec67337df78785e5e7c8ea87"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": -0.05504902814909478,
+            "x": 4,
+            "y": 0,
+            "independentCheck": -0.05504902814909478,
+            "bytes": 768000,
+            "ticks": 3200,
+            "sha256": "72447564754a85a832905dea15017d1801598a38db85a0e9abc82c384f471d70"
+          }
+        ],
+        "reference": "CSNM.Output[0]",
+        "repeats": 1,
+        "start": 0,
+        "stimulus": "PGenerator.Output",
+        "x": "CSNM.Nsyn",
+        "xs": "1 2 4",
+        "y": "",
+        "ys": ""
+      },
+      "wall_ms": 23319,
+      "samples": 1137,
+      "timer_p95_ms": 34.4729,
+      "timer_max_ms": 90.7207
+    },
+    {
+      "index": 3,
+      "model": "Fig5",
+      "series": {
+        "channel": "CSNM.Output[0]",
+        "duration": 400,
+        "end": 0.4,
+        "kind": 0,
+        "label": "max",
+        "metric": 0,
+        "points": [
+          {
+            "done": true,
+            "repeat": 1,
+            "value": -0.055353755059682486,
+            "x": 5,
+            "y": 1e-09,
+            "independentCheck": -0.055353755059682486,
+            "bytes": 768000,
+            "ticks": 3200,
+            "sha256": "02f28868d8fc85784f37b9143d7ce8ceea247abcfab7451d7e699a7c4f786dbf"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": -0.05504272240544467,
+            "x": 5,
+            "y": 2e-09,
+            "independentCheck": -0.05504272240544467,
+            "bytes": 768000,
+            "ticks": 3200,
+            "sha256": "3efa110026e7bb095f827b907cb574ef72081433a2e4354087e12f29fc27949e"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": -0.05535182918912995,
+            "x": 10,
+            "y": 1e-09,
+            "independentCheck": -0.05535182918912995,
+            "bytes": 768000,
+            "ticks": 3200,
+            "sha256": "23c8da117d566cd3b4089eaf4f438c4d50b7bf2ecad5337c55f90903d3c1dd53"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": -0.055011744770605324,
+            "x": 10,
+            "y": 2e-09,
+            "independentCheck": -0.055011744770605324,
+            "bytes": 768000,
+            "ticks": 3200,
+            "sha256": "d9b6191288365f1c04aef4c4d3ccf7d68b28b3169b333300ba7f69572feda12c"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": -0.05506851776795606,
+            "x": 20,
+            "y": 1e-09,
+            "independentCheck": -0.05506851776795606,
+            "bytes": 768000,
+            "ticks": 3200,
+            "sha256": "f204e095f64c4a1f2363ee792039b7b9254ea89b8f26b35205ec14c1c4ab63b6"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": -0.0550191252034979,
+            "x": 20,
+            "y": 2e-09,
+            "independentCheck": -0.0550191252034979,
+            "bytes": 768000,
+            "ticks": 3200,
+            "sha256": "b3fee308e4ed49cfe44d201ff56a319f40507c5e274a428c36f81df460cb9b5d"
+          }
+        ],
+        "reference": "CSNM.Output[0]",
+        "repeats": 1,
+        "start": 0,
+        "stimulus": "PGenerator.Output",
+        "x": "PGenerator.Frequency",
+        "xs": "5 10 20",
+        "y": "CSNM.MembraneCapacity",
+        "ys": "1e-9 2e-9"
+      },
+      "wall_ms": 42800,
+      "samples": 2102,
+      "timer_p95_ms": 34.3692,
+      "timer_max_ms": 133.3029
+    },
+    {
+      "index": 4,
+      "model": "Fig5",
+      "series": {
+        "channel": "CSNM.Output[0]",
+        "duration": 400,
+        "end": 0.4,
+        "kind": 0,
+        "label": "max",
+        "metric": 0,
+        "points": [
+          {
+            "done": true,
+            "repeat": 1,
+            "value": -0.055353755059682486,
+            "x": 1,
+            "y": 0,
+            "independentCheck": -0.055353755059682486,
+            "bytes": 768000,
+            "ticks": 3200,
+            "sha256": "02f28868d8fc85784f37b9143d7ce8ceea247abcfab7451d7e699a7c4f786dbf"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": -0.05507311769861694,
+            "x": 1,
+            "y": 1,
+            "independentCheck": -0.05507311769861694,
+            "bytes": 870400,
+            "ticks": 3200,
+            "sha256": "fa3248d6b134b0d9f0aabecff46184d9ee007ad6498b8a3c9da12cddf8fce462"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": -0.05640613711634368,
+            "x": 1,
+            "y": 2,
+            "independentCheck": -0.05640613711634368,
+            "bytes": 972800,
+            "ticks": 3200,
+            "sha256": "c74f4176b03cb077b3ff8cde9565b70e638bd40e93fc988e1d45c3f819472795"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": -0.05649771720526905,
+            "x": 2,
+            "y": 0,
+            "independentCheck": -0.05649771720526905,
+            "bytes": 870400,
+            "ticks": 3200,
+            "sha256": "4b7a74d36079b68d4c4f2b97b1c3336cb1c51e4f7fa17e82f094fea83474cce5"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": -0.06130954453935066,
+            "x": 2,
+            "y": 1,
+            "independentCheck": -0.06130954453935066,
+            "bytes": 972800,
+            "ticks": 3200,
+            "sha256": "593a3ea1d71b8a50588013206d7b46f2a5130c85db04cfe8a56d45fac84f9ce7"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": -0.06320306855817195,
+            "x": 2,
+            "y": 2,
+            "independentCheck": -0.06320306855817195,
+            "bytes": 1075200,
+            "ticks": 3200,
+            "sha256": "efe9d3e9605968ed825fb2206af60e1496f62e2d5c8b9d8eadd498f5214aadc8"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": -0.06324885860263521,
+            "x": 4,
+            "y": 0,
+            "independentCheck": -0.06324885860263521,
+            "bytes": 1075200,
+            "ticks": 3200,
+            "sha256": "68b21f3633b826d58f006fb961b70d49d987206d499364fa552549451e6ae168"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": -0.06565477226967562,
+            "x": 4,
+            "y": 1,
+            "independentCheck": -0.06565477226967562,
+            "bytes": 1177600,
+            "ticks": 3200,
+            "sha256": "e5fd93bbfbe02a44c4bf73ac3e917bdfcb5092c66ac5729c5b0d4943f217344b"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": -0.06660153427908608,
+            "x": 4,
+            "y": 2,
+            "independentCheck": -0.06660153427908608,
+            "bytes": 1280000,
+            "ticks": 3200,
+            "sha256": "6f9e69c30393dd5a1e88001d9db35131d128736a6d8447abf2d5eb87697d3c07"
+          }
+        ],
+        "reference": "CSNM.Output[0]",
+        "repeats": 1,
+        "start": 0,
+        "stimulus": "PGenerator.Output",
+        "x": "CSNM.Ns",
+        "xs": "1 2 4",
+        "y": "CSNM.Nd",
+        "ys": "0 1 2"
+      },
+      "wall_ms": 52259,
+      "samples": 2571,
+      "timer_p95_ms": 31.8846,
+      "timer_max_ms": 125.3313
+    },
+    {
+      "index": 5,
+      "model": "N02Rate",
+      "series": {
+        "channel": "L1P1.Signal",
+        "duration": 1000,
+        "end": 1,
+        "kind": 0,
+        "label": "Hz",
+        "metric": 4,
+        "points": [
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 5.9999999999994005,
+            "x": 2,
+            "y": 0,
+            "independentCheck": 5.9999999999994005,
+            "bytes": 11072000,
+            "ticks": 8000,
+            "sha256": "f1647d0f642499f25516781476b9d72f8915824958c0bb47471201f4cb762937"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 21.9999999999978,
+            "x": 5,
+            "y": 0,
+            "independentCheck": 21.9999999999978,
+            "bytes": 11072000,
+            "ticks": 8000,
+            "sha256": "4f1105f6b0d0b071d901d24bc186a631837ada93090e28bc978d1b9eb92b7e43"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 35.999999999996405,
+            "x": 10,
+            "y": 0,
+            "independentCheck": 35.999999999996405,
+            "bytes": 11072000,
+            "ticks": 8000,
+            "sha256": "2a5e9c508af47d436ab85c7980ecbbf6cdd2d6e8015a76196234751011fd1aba"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 57.9999999999942,
+            "x": 20,
+            "y": 0,
+            "independentCheck": 57.9999999999942,
+            "bytes": 11072000,
+            "ticks": 8000,
+            "sha256": "effd521309638158138026b2bec194210ff7f97435dfd10b15defae2715e4125"
+          }
+        ],
+        "reference": "L1P1.Signal",
+        "repeats": 1,
+        "start": 0,
+        "stimulus": "PGenerator.Output",
+        "x": "PGenerator.PatternFrequency",
+        "xs": "2 5 10 20",
+        "y": "",
+        "ys": ""
+      },
+      "wall_ms": 12180,
+      "samples": 549,
+      "timer_p95_ms": 42.2921,
+      "timer_max_ms": 134.5042
+    },
+    {
+      "index": 6,
+      "model": "N05Return",
+      "series": {
+        "channel": "NMotor.LTZone.Output",
+        "duration": 1000,
+        "end": 1,
+        "kind": 0,
+        "label": "N",
+        "metric": 3,
+        "points": [
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 35,
+            "x": 0.1,
+            "y": 0.15,
+            "independentCheck": 35.0,
+            "bytes": 7808000,
+            "ticks": 8000,
+            "sha256": "07e102afae814a5582406086b6354623eea88939a3b64fc2bb91532a1db1a6ac"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 35,
+            "x": 0.1,
+            "y": 0.155,
+            "independentCheck": 35.0,
+            "bytes": 7808000,
+            "ticks": 8000,
+            "sha256": "0855dacba9dc90aa2c700416581be4e207228eefc3deb0caa2315545254276e4"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 35,
+            "x": 0.1,
+            "y": 0.16,
+            "independentCheck": 35.0,
+            "bytes": 7808000,
+            "ticks": 8000,
+            "sha256": "4c1eec68012eb42898aec62f111d0a2493fb771bf0c0f01e8cfb047256c17975"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 0,
+            "x": 0.5,
+            "y": 0.15,
+            "independentCheck": 0.0,
+            "bytes": 7808000,
+            "ticks": 8000,
+            "sha256": "951335428ef30ee9202b8a2101f69f5c9693f2ffb45075a46c3643acdd35740b"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 0,
+            "x": 0.5,
+            "y": 0.155,
+            "independentCheck": 0.0,
+            "bytes": 7808000,
+            "ticks": 8000,
+            "sha256": "8757d88c363544f34a17cc8d10b0af4c0e0a8a46ba522a240e244438df06fd84"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 1,
+            "x": 0.5,
+            "y": 0.16,
+            "independentCheck": 1.0,
+            "bytes": 7808000,
+            "ticks": 8000,
+            "sha256": "915e8cde55d812700c118fb93a4a2ff95a14951c959fc2c0f2812be1ff9bc9b1"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 0,
+            "x": 1,
+            "y": 0.15,
+            "independentCheck": 0.0,
+            "bytes": 7808000,
+            "ticks": 8000,
+            "sha256": "788b8cc05b7870e195810fa46f0e9f6e5732b982b83ed3195234854693c3bf5f"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 0,
+            "x": 1,
+            "y": 0.155,
+            "independentCheck": 0.0,
+            "bytes": 7808000,
+            "ticks": 8000,
+            "sha256": "a945320c327dad4c2a6d9082a7dad64b73fbe161da5fb3f60bbf26b0ce1acdd8"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 0,
+            "x": 1,
+            "y": 0.16,
+            "independentCheck": 0.0,
+            "bytes": 7808000,
+            "ticks": 8000,
+            "sha256": "9ad9fa6d3f7ecc2d4934ec38e7b601a7e49de1c76826ed31cf5253c9ae349011"
+          }
+        ],
+        "reference": "NMotor.LTZone.Output",
+        "repeats": 1,
+        "start": 0,
+        "stimulus": "PGenerator.Output",
+        "x": "NMotor.Dendrite1_3.InhSynapse1.Weight",
+        "xs": "0.1 0.5 1",
+        "y": "Inhibitor1.Delay",
+        "ys": "0.15 0.155 0.16"
+      },
+      "wall_ms": 37100,
+      "samples": 1769,
+      "timer_p95_ms": 23.9878,
+      "timer_max_ms": 126.9012
+    },
+    {
+      "index": 7,
+      "model": "N02Pace",
+      "series": {
+        "channel": "P14.Signal",
+        "duration": 1000,
+        "end": 1,
+        "kind": 0,
+        "label": "Hz",
+        "metric": 4,
+        "points": [
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 56.9999999999943,
+            "x": 0,
+            "y": 0,
+            "independentCheck": 56.9999999999943,
+            "bytes": 11264000,
+            "ticks": 8000,
+            "sha256": "f3e1b34a98921694c1a0c5ded3398418c63be83d5f372cd0103b23547ece899c"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 35.999999999996405,
+            "x": 1,
+            "y": 0,
+            "independentCheck": 35.999999999996405,
+            "bytes": 11264000,
+            "ticks": 8000,
+            "sha256": "3153f9d851a9d5444c9a2aa44ad1bb6148f4b58eac431ffc62efa24f5084f017"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 25.999999999997403,
+            "x": 2,
+            "y": 0,
+            "independentCheck": 25.999999999997403,
+            "bytes": 11264000,
+            "ticks": 8000,
+            "sha256": "81d0ff81409d474915635daebf32435603457fc446cfa8c346f57c1e422655bc"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 20.9999999999979,
+            "x": 3,
+            "y": 0,
+            "independentCheck": 20.9999999999979,
+            "bytes": 11264000,
+            "ticks": 8000,
+            "sha256": "2bec73c4056fcec017411dc4f557bcf0dd3ea433655230e242bcdc0c0cb3b079"
+          }
+        ],
+        "reference": "NP14.LTZone.OutputPotential",
+        "repeats": 1,
+        "start": 0,
+        "stimulus": "PGenerator.Output",
+        "x": "P14.DendriteFeedbackDepth",
+        "xs": "0 1 2 3",
+        "y": "",
+        "ys": ""
+      },
+      "wall_ms": 16100,
+      "samples": 751,
+      "timer_p95_ms": 26.8356,
+      "timer_max_ms": 317.7133
+    },
+    {
+      "index": 8,
+      "model": "CableNeuronMulti",
+      "series": {
+        "channel": "CableNeuron3.Soma1.ExcChannel.Output",
+        "duration": 200,
+        "end": 0.2,
+        "kind": 0,
+        "label": "t max, ms",
+        "metric": 2,
+        "points": [
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 1.5,
+            "x": 0.0002,
+            "y": 0.0001,
+            "minimum": -0.36108181028434694,
+            "maximum": 12.2708488372093,
+            "firstSample": false,
+            "independentCheck": 1.5,
+            "bytes": 243200,
+            "ticks": 400,
+            "sha256": "e177773dc5ea70901cdbee614de5d0d005b44363c3b7e37da66c6558feb4ccfa"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 1.5,
+            "x": 0.0002,
+            "y": 5e-05,
+            "minimum": -0.20203623977932328,
+            "maximum": 5.086525594632208,
+            "firstSample": false,
+            "independentCheck": 1.5,
+            "bytes": 243200,
+            "ticks": 400,
+            "sha256": "3bd1ae96f35ea4cbc47978ed833dff5e28416c06e3da153754da436992de8faa"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 0.5,
+            "x": 0.0005,
+            "y": 0.0001,
+            "minimum": -0.1295,
+            "maximum": -0.07,
+            "firstSample": true,
+            "independentCheck": 0.5,
+            "bytes": 243200,
+            "ticks": 400,
+            "sha256": "30cf2f400519b09b8de9eefcc2e5f278c3df1ed40c7f2ec2cfa24e7585361cf7"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 2,
+            "x": 0.0005,
+            "y": 5e-05,
+            "minimum": -0.11455003698640806,
+            "maximum": -0.06935477278953377,
+            "firstSample": false,
+            "independentCheck": 2.0,
+            "bytes": 243200,
+            "ticks": 400,
+            "sha256": "ce90383406fc3682b30468ef3aee6b86694ba0ef5c1ccf0edf306909aa14bcd8"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 0.5,
+            "x": 0.001,
+            "y": 0.0001,
+            "minimum": -0.1295,
+            "maximum": -0.07,
+            "firstSample": true,
+            "independentCheck": 0.5,
+            "bytes": 243200,
+            "ticks": 400,
+            "sha256": "30cf2f400519b09b8de9eefcc2e5f278c3df1ed40c7f2ec2cfa24e7585361cf7"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 0.5,
+            "x": 0.001,
+            "y": 5e-05,
+            "minimum": -0.11501363026977299,
+            "maximum": -0.07,
+            "firstSample": true,
+            "independentCheck": 0.5,
+            "bytes": 243200,
+            "ticks": 400,
+            "sha256": "7df3f4068a9c296d0a8974c5d92d3b551951ec45063efc6efc8455529700fa28"
+          }
+        ],
+        "reference": "CableNeuron3.Soma1.ExcChannel.Output",
+        "repeats": 1,
+        "start": 0,
+        "stimulus": "PGenerator.Output",
+        "x": "CableNeuron3.Soma1.ExcChannel.ModelMaxLength",
+        "xs": "0.0002 0.0005 0.001",
+        "y": "CableNeuron3.Soma1.ExcChannel.dx",
+        "ys": "0.0001 0.00005"
+      },
+      "wall_ms": 15800,
+      "samples": 756,
+      "timer_p95_ms": 20.8265,
+      "timer_max_ms": 149.9015
+    },
+    {
+      "index": 9,
+      "model": "Fig5",
+      "series": {
+        "channel": "CSNM.Output[0]",
+        "duration": 400,
+        "end": 0.4,
+        "kind": 0,
+        "label": "RMSE",
+        "metric": 7,
+        "points": [
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 1.944025796772017e-06,
+            "x": 2000,
+            "y": 0,
+            "independentCheck": 1.9440257967716867e-06,
+            "bytes": 192000,
+            "ticks": 800,
+            "sha256": "bfadc559be4ec8c4eb2cdd10ef4b5260a00422d0d78f3fa050f2ab8bb275441b"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 0.0013853932352132139,
+            "x": 2000,
+            "y": 1,
+            "independentCheck": 0.0013853932352132139,
+            "bytes": 192000,
+            "ticks": 800,
+            "sha256": "cb114d4ef3b4386fbf68e7b508d7ecb5d5627edaf382032882b84a255953790e"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 2.3582383283549105e-07,
+            "x": 4000,
+            "y": 0,
+            "independentCheck": 2.3582383272184336e-07,
+            "bytes": 384000,
+            "ticks": 1600,
+            "sha256": "bc1c53f08aad4777a1cc99d551ab578334272422a6935555568e2b4c10c1239f"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 0.0008407303890485846,
+            "x": 4000,
+            "y": 1,
+            "independentCheck": 0.000840730389048496,
+            "bytes": 384000,
+            "ticks": 1600,
+            "sha256": "614deb58eb75d533cd4686461602c0f1bd7c5796a33df64886bd84fb50bd43b9"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 0,
+            "x": 8000,
+            "y": 0,
+            "independentCheck": 1.2617177030988176e-16,
+            "bytes": 768000,
+            "ticks": 3200,
+            "sha256": "02f28868d8fc85784f37b9143d7ce8ceea247abcfab7451d7e699a7c4f786dbf"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 0.0005110022028482335,
+            "x": 8000,
+            "y": 1,
+            "independentCheck": 0.0005110022028481605,
+            "bytes": 768000,
+            "ticks": 3200,
+            "sha256": "2105d344286bdf53c59664dbb62d7d1176c19de61729c0e866492cde242cda36"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 0.0022811629844066337,
+            "x": 16000,
+            "y": 0,
+            "independentCheck": 0.0022811629844066315,
+            "bytes": 1548480,
+            "ticks": 6452,
+            "sha256": "4725bada4fc96c614a37b8205be1146870a2a659c1d71188e9be989f3be822f1"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 0.0023058776364521926,
+            "x": 16000,
+            "y": 1,
+            "independentCheck": 0.002305877636452191,
+            "bytes": 1548480,
+            "ticks": 6452,
+            "sha256": "d072cf04eab7efd5e5d3bc7162b6544571a9d773d35a0dae17836f4c51b53c67"
+          }
+        ],
+        "reference": "CSNM.Output[0]",
+        "repeats": 1,
+        "start": 0,
+        "stimulus": "PGenerator.Output",
+        "x": "@hz",
+        "xs": "2000 4000 8000 16000",
+        "y": "CSNM.IntegrationMethod",
+        "ys": "0 1"
+      },
+      "wall_ms": 44700,
+      "samples": 2199,
+      "timer_p95_ms": 32.663,
+      "timer_max_ms": 73.695
+    },
+    {
+      "index": 10,
+      "model": "N02Six",
+      "series": {
+        "channel": "NSixB.LTZone.Output",
+        "duration": 1000,
+        "end": 1,
+        "kind": 0,
+        "label": "φ, °",
+        "metric": 8,
+        "points": [
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 178.47408335180694,
+            "x": 10000000,
+            "y": 0,
+            "independentCheck": 178.47408335180694,
+            "bytes": 68905224,
+            "ticks": 32259,
+            "sha256": "45def9cd5973dc5e22ac0cadfb9415d1e620f4e8ac6fcbc30740cf916c857ea9"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 226.75845504537298,
+            "x": 20000000,
+            "y": 0,
+            "independentCheck": 226.75845504537298,
+            "bytes": 68905224,
+            "ticks": 32259,
+            "sha256": "0ea8f680484c63f996bd30f03b0af7e2a051753eac317233aff4ef9406b73d6c"
+          },
+          {
+            "done": true,
+            "repeat": 1,
+            "value": 277.72636145461723,
+            "x": 40000000,
+            "y": 0,
+            "independentCheck": 277.72636145461723,
+            "bytes": 68905224,
+            "ticks": 32259,
+            "sha256": "b4f69685b5227a1c7f919248cc62beb69e5d3c678adf5cbd11a0d9394a312bb0"
+          }
+        ],
+        "reference": "NSixB.LTZone.Output",
+        "repeats": 1,
+        "start": 0,
+        "stimulus": "NSixA.LTZone.Output",
+        "x": "NSixB.Dendrite1_2.ExcSynapse1.Resistance",
+        "xs": "1e7 2e7 4e7",
+        "y": "",
+        "ys": ""
+      },
+      "wall_ms": 23920,
+      "samples": 974,
+      "timer_p95_ms": 65.0742,
+      "timer_max_ms": 204.6149
+    }
+  ],
+  "before_time_column_cache": {
+    "peak_gui_rss": 238768128,
+    "series_match_including_hashes": true,
+    "timings": [
+      {
+        "index": 1,
+        "model": "Fig5",
+        "wall_ms": 24060,
+        "samples": 1105,
+        "timer_p95_ms": 45.5472,
+        "timer_max_ms": 76.9032
+      },
+      {
+        "index": 2,
+        "model": "Fig5",
+        "wall_ms": 24760,
+        "samples": 1028,
+        "timer_p95_ms": 62.4729,
+        "timer_max_ms": 102.5697
+      },
+      {
+        "index": 3,
+        "model": "Fig5",
+        "wall_ms": 53700,
+        "samples": 2206,
+        "timer_p95_ms": 63.584,
+        "timer_max_ms": 114.4694
+      },
+      {
+        "index": 4,
+        "model": "Fig5",
+        "wall_ms": 67042,
+        "samples": 2794,
+        "timer_p95_ms": 60.2111,
+        "timer_max_ms": 170.5472
+      },
+      {
+        "index": 5,
+        "model": "N02Rate",
+        "wall_ms": 21641,
+        "samples": 808,
+        "timer_p95_ms": 75.5028,
+        "timer_max_ms": 259.9966
+      },
+      {
+        "index": 6,
+        "model": "N05Return",
+        "wall_ms": 26300,
+        "samples": 1098,
+        "timer_p95_ms": 65.9212,
+        "timer_max_ms": 139.1673
+      },
+      {
+        "index": 7,
+        "model": "N02Pace",
+        "wall_ms": 13780,
+        "samples": 547,
+        "timer_p95_ms": 77.079,
+        "timer_max_ms": 172.5205
+      },
+      {
+        "index": 8,
+        "model": "CableNeuronMulti",
+        "wall_ms": 14560,
+        "samples": 698,
+        "timer_p95_ms": 20.7545,
+        "timer_max_ms": 98.3398
+      },
+      {
+        "index": 9,
+        "model": "Fig5",
+        "wall_ms": 73000,
+        "samples": 2828,
+        "timer_p95_ms": 74.7495,
+        "timer_max_ms": 178.8922
+      },
+      {
+        "index": 10,
+        "model": "N02Six",
+        "wall_ms": 83659,
+        "samples": 1169,
+        "timer_p95_ms": 425.1897,
+        "timer_max_ms": 838.2061
+      }
+    ]
+  }
+}

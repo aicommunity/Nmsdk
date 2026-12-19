@@ -47,8 +47,12 @@ get_filename_component(UI_FILE_NORMALIZED "${UI_FILE_NORMALIZED}" ABSOLUTE)
 target_sources(NeuroModeler PRIVATE
   ${CMAKE_SOURCE_DIR}/Libraries/Libraries.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/static/res.qrc
+  ${CMAKE_CURRENT_SOURCE_DIR}/ComponentNames.qrc
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/USettingsReaderWidget.h
   ${CMAKE_SOURCE_DIR}/App/NeuroModeler/main.cpp
+  ${CMAKE_SOURCE_DIR}/App/NeuroModeler/ScenarioLauncher.cpp
+  ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/ExperimentCatalog/ExperimentCatalog.cpp
+  ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/ExperimentCatalog/ExperimentComparison.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UAboutDialog.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UHelpWindow.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UComponentFormRegistry.cpp
@@ -124,12 +128,14 @@ target_sources(NeuroModeler PRIVATE
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UModernDiagramView.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UModernDiagramLinkItem.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UModernDiagramNodeItem.cpp
+  ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UModernDiagramDocumentView.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UModernDiagramViewportManager.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UModernDiagramCoordinateManager.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UModernDiagramCacheManager.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UModernDiagramPortManager.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UModernDiagramTooltipGenerator.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UModernDiagramContextMenu.cpp
+  ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UiDensity.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UStyleManager.cpp
   ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-MotionControlLib/GUI/Qt/MotionControlComponentGuiRegistration.cpp
   ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-MotionControlLib/GUI/Qt/MotionControlComponentControllerWidget.cpp
@@ -137,6 +143,23 @@ target_sources(NeuroModeler PRIVATE
   ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-MotionControlLib/GUI/Qt/MotionControlAstaticGyroComponentControllerWidget.cpp
   ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-MotionControlLib/GUI/Qt/MotionControlNewPositionControlElementControllerWidget.cpp
   ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/PulseLibComponentGuiRegistration.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/NeuronLab/NeuronLabMainWindow.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/NeuronLab/NeuronLabWorkspace.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/NeuronLab/NeuronMonitorWidget.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/NeuronLab/NeuronLabDiagram.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/NeuronLab/Editors.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/NeuronLab/Series.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/NeuronLab/Archives.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/TrainingPlot.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/TrainingCatalog.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/TrainingComparison.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/HistoricalReplay.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/PatternDatasetWidget.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/NeuronParametersWidget.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/TrainingMonitorWidget.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/ExperimentArchive.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/StructuralTrainingWorkspace.cpp
+  ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/StructuralTrainingMainWindow.cpp
   ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/PulseLibComponentControllerWidget.cpp
   ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/PulseLibNeuronTrainerComponentControllerWidget.cpp
   ${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/GUI/Qt/PulseLibNeuronLearnerComponentControllerWidget.cpp
@@ -290,4 +313,17 @@ endif()
 option(NMSDK_EDUCATION_TEST "Enable isolated GUI capture and save-cycle tests" OFF)
 if(NMSDK_EDUCATION_TEST)
   set_property(SOURCE main.cpp APPEND PROPERTY COMPILE_DEFINITIONS NMSDK_EDUCATION_TEST)
+endif()
+
+# Preserve the isolated runtime used by probes and packaging.
+if(WIN32 AND NMSDK_QT_PROVIDER STREQUAL "local" AND CMAKE_BUILD_TYPE STREQUAL "Release"
+   AND NOT CMAKE_CONFIGURATION_TYPES AND NOT NMSDK_EDUCATION_TEST)
+  option(NMSDK_DEPLOY_GUI_TO_BIN "Deploy the Release GUI to Bin/Platform/Win" ON)
+  if(NMSDK_DEPLOY_GUI_TO_BIN)
+    set(_desktop "${CMAKE_SOURCE_DIR}/Bin/Platform/Win")
+    deploy_vcpkg_dlls(NeuroModeler "${_desktop}")
+    add_custom_command(TARGET NeuroModeler POST_BUILD
+      COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:NeuroModeler>" "${_desktop}/NeuroModeler.exe"
+      VERBATIM COMMENT "Publish NeuroModeler to Bin/Platform/Win")
+  endif()
 endif()

@@ -1,12 +1,18 @@
 include_guard(GLOBAL)
 function(deploy_vcpkg_dlls target_name)
+  set(_output_dir "$<TARGET_FILE_DIR:${target_name}>")
+  if(ARGC GREATER 1)
+    set(_output_dir "${ARGV1}")
+    add_custom_command(TARGET ${target_name} POST_BUILD
+      COMMAND "${CMAKE_COMMAND}" -E make_directory "${_output_dir}" VERBATIM)
+  endif()
   # Configure resource locations for both apps; these are generated machine-local
   # paths, never checked-in absolute paths. Do not overwrite a user's edited ini.
   configure_file("${CMAKE_SOURCE_DIR}/cmake/NmsdkApp.ini.in"
                  "${CMAKE_CURRENT_BINARY_DIR}/${target_name}.ini" @ONLY)
   add_custom_command(TARGET ${target_name} POST_BUILD
     COMMAND "${CMAKE_COMMAND}" "-DSOURCE=${CMAKE_CURRENT_BINARY_DIR}/${target_name}.ini"
-      "-DDEST=$<TARGET_FILE_DIR:${target_name}>/${target_name}.ini"
+      "-DDEST=${_output_dir}/${target_name}.ini"
       -P "${CMAKE_SOURCE_DIR}/cmake/InitializeAppIni.cmake" VERBATIM)
   if(NOT WIN32)
     return()
@@ -20,7 +26,7 @@ function(deploy_vcpkg_dlls target_name)
       COMMAND "${CMAKE_COMMAND}"
         "-DRELEASE_BIN=${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/bin"
         "-DDEBUG_BIN=${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/debug/bin"
-        "-DCONFIG=$<CONFIG>" "-DOUTPUT_DIR=$<TARGET_FILE_DIR:${target_name}>"
+        "-DCONFIG=$<CONFIG>" "-DOUTPUT_DIR=${_output_dir}"
         -P "${CMAKE_SOURCE_DIR}/cmake/DeployVcpkgRuntimeDlls.cmake"
       VERBATIM)
   endif()
@@ -42,7 +48,7 @@ function(deploy_vcpkg_dlls target_name)
   add_custom_command(TARGET ${target_name} POST_BUILD
     COMMAND "${CMAKE_COMMAND}" -E env --unset=QT_PLUGIN_PATH --unset=QML2_IMPORT_PATH
       "${CMAKE_COMMAND}" "-DDEPLOY_TOOL=${_windeployqt}" "-DQT_BIN=${_qt_bin}"
-      "-DCONFIG=$<CONFIG>" "-DOUTPUT_DIR=$<TARGET_FILE_DIR:${target_name}>"
+      "-DCONFIG=$<CONFIG>" "-DOUTPUT_DIR=${_output_dir}"
       "-DEXECUTABLE=$<TARGET_FILE:${target_name}>" -P "${CMAKE_SOURCE_DIR}/cmake/DeployQtRuntime.cmake"
     VERBATIM COMMENT "Deploy selected Qt${QT_VERSION_MAJOR} runtime for ${target_name}")
 endfunction()

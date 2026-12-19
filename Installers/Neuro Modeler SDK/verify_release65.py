@@ -5,13 +5,13 @@ from pathlib import Path
 
 if not __debug__:
     raise RuntimeError("Run without -O")
-data = Path("NeuroModelerQt-1.2.3.0.exe").read_bytes()
+data = Path("NeuroModelerQt-1.2.3.1.exe").read_bytes()
 assert data.startswith(b"MZ") and data[-13:-10] == b"ZYX"
 split = len(data) - 13 - int(data[-10:])
 with zipfile.ZipFile(io.BytesIO(data[split:-13])) as meta:
     assert meta.testzip() is None
     ini = meta.read("aisetup.ini").decode("mbcs").splitlines()
-    for setting in ("AIVer=6.5", "AppVersion=1.2.3.0", "64-bit=1",
+    for setting in ("AIVer=6.5", "AppVersion=1.2.3.1", "64-bit=1",
                     r"MainExecutable=<InstallDir>\Bin\Platform\Win\NeuroModeler.exe"):
         assert setting in ini
 entries = [s for s in ini[ini.index("[Files]")+1:] if s]
