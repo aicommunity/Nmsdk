@@ -53,7 +53,7 @@ for name in args.cases or cases:
             return subprocess.run([runtime/exe,"--config",cfg],cwd=runtime,env=env,stdout=file,stderr=subprocess.STDOUT,timeout=1800).returncode
     t=time.monotonic()
     print("start",name,flush=True)
-    rc=run("StructuralGuiProbe.exe",config,"gui.log")
+    rc=run(os.environ.get("GUI_DRIVER","StructuralGuiProbe.exe"),config,"gui.log")
     log=case/"qa.txt"
     report=log.read_text(encoding="utf-8").splitlines() if log.exists() else ["no event log"]
     ok=not rc and report[-1]=="PASS"

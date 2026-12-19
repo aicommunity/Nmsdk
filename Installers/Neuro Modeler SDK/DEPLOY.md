@@ -1,3 +1,9 @@
+## NeuroModeler 1.2.4.0 · Windows x64
+
+Для выпуска задайте NMSDK_RELEASE_VERSION=1.2.4.0 при конфигурировании и сборке обоих приложений. Из каталога установщика выполните `python stage_release.py RUNTIME CRT STAGE`, где RUNTIME содержит Release и развёрнутый Qt, CRT указывает на Microsoft.VC145.CRT x64, а STAGE — новый каталог. Соберите проект STAGE/NeuroModelerQt.aip в Actual Installer 6.5. В STAGE выполните `python PATH_TO_INSTALLER_SOURCES/verify_release65.py` и проверьте приложения из verified. Идентификатор приложения сохраняется. Обе версии справки берутся из Bin/Help. Перед публикацией проверьте доступность справки F1 из каждого режима.
+
+## Предыдущие выпуски
+
 # Развёртывание Neuro Modeler на Windows
 
 ## RU

@@ -126,6 +126,10 @@ bool ScenarioSelectionDialog::eventFilter(QObject* obj,QEvent* e){
     if(e->type()==QEvent::KeyPress){
         int key=static_cast<QKeyEvent*>(e)->key();
         if(key==Qt::Key_Enter||key==Qt::Key_Return||key==Qt::Key_Space){accept();return true;}
+        // Reset a previous hover or remembered selection without relying on FocusIn.
+        if(key==Qt::Key_Home || key==Qt::Key_End){
+            select(key==Qt::Key_Home?0:cards.size()-1,true);return true;
+        }
         if(key>=Qt::Key_Left && key<=Qt::Key_Down){
             select(index+(key==Qt::Key_Left?-1:key==Qt::Key_Right?1:key==Qt::Key_Up?-columns:columns),true);return true;
         }
@@ -137,32 +141,63 @@ bool ScenarioController::canExit(){
     for(auto& pair:instances)if(pair.second && !pair.second->canExit())return false;
     return true;
 }
-void ScenarioController::installMenu(IScenario* scenario){
-    auto* menu=scenario->mainWindow()->menuBar()->addMenu(local("Сценарии","Workspaces"));
+void ScenarioController::installMenu(IScenario* scenario,QString id){
+    auto* window=scenario->mainWindow();
+    auto* bar=window->menuBar();
+    const bool design=id=="designer";
+    auto label=[design](const char* ru,const char* en){
+        return design?QString::fromUtf8(en):local(ru,en);
+    };
+    auto* menu=new QMenu(label("Режим","Mode"),bar);
     menu->setObjectName("scenarioMenu");
-    auto* action=menu->addAction(local("Сменить сценарий…","Switch workspace…"),this,[this]{change();});
-    action->setShortcut(QKeySequence("Ctrl+Shift+F12"));
-    for(auto d:registry.items){
-        auto* a=menu->addAction(d.title,this,[this,d]{change(d.id);});
-        a->setObjectName("switch-"+d.id);
+    if(auto* help=window->findChild<QMenu*>("menuAbout"))bar->insertMenu(help->menuAction(),menu);
+    else bar->addMenu(menu);
+    for(const auto& d:registry.items){
+        auto* action=menu->addAction(design && !d.englishTitle.isEmpty()?d.englishTitle:d.title);
+        action->setObjectName("switch-"+d.id);
+        action->setCheckable(true);
+        action->setChecked(d.id==id);
+        action->setEnabled(d.id!=id);
+        connect(action,&QAction::triggered,this,[this,action,d]{
+            action->setChecked(false);
+            change(d.id);
+        });
     }
     menu->addSeparator();
-    auto* dark=menu->addAction(local("Тёмная тема при запуске","Start with dark theme"));
-    dark->setCheckable(true);
-    connect(menu,&QMenu::aboutToShow,this,[this,dark]{dark->setChecked(settings.value("Startup/Theme")=="Modern Dark");});
-    connect(dark,&QAction::triggered,this,[this](bool on){
-        QString theme=on?"Modern Dark":"Modern Light";
-        if(UStyleManager::instance()->switchTheme(theme,qApp))settings.setValue("Startup/Theme",theme);
-    });
-    auto* ask=menu->addAction(local("Показывать выбор при запуске","Show chooser on startup"));
-    ask->setCheckable(true);
-    connect(menu,&QMenu::aboutToShow,this,[this,ask]{ask->setChecked(settings.value("Startup/ShowScenarioSelector",true).toBool());});
-    connect(ask,&QAction::triggered,this,[this](bool on){
-        settings.setValue("Startup/ShowScenarioSelector",on);
-        if(!on)settings.setValue("Startup/DefaultScenario",current);
-    });
+    auto* chooser=menu->addAction(label("Выбрать режим…","Choose Mode…"),this,[this]{change();});
+    chooser->setShortcut(QKeySequence("Ctrl+Shift+F12"));
+
+    auto* view=window->findChild<QMenu*>("workspaceView");
+    if(!view)view=bar->addMenu(label("Вид","View"));
+    view->addSeparator();
+    if(!design){
+        auto* dark=view->addAction(label("Тёмная тема","Dark Theme"));
+        dark->setCheckable(true);
+        connect(view,&QMenu::aboutToShow,this,[dark]{dark->setChecked(UStyleManager::instance()->getThemeName()=="Modern Dark");});
+        connect(dark,&QAction::triggered,this,[this](bool on){
+            QString theme=on?"Modern Dark":"Modern Light";
+            if(UStyleManager::instance()->switchTheme(theme,qApp))settings.setValue("Startup/Theme",theme);
+        });
+    }
+    auto* startup=view->addMenu(label("При запуске","On Startup"));
+    startup->setObjectName("startupMenu");
+    auto* group=new QActionGroup(startup);
+    auto option=[this,startup,group](QString key,QString title){
+        auto* action=startup->addAction(title);
+        group->addAction(action);action->setCheckable(true);
+        connect(startup,&QMenu::aboutToShow,this,[this,action,key]{
+            bool ask=settings.value("Startup/ShowScenarioSelector",true).toBool();
+            action->setChecked(ask?key.isEmpty():settings.value("Startup/DefaultScenario")==key);
+        });
+        connect(action,&QAction::triggered,this,[this,key]{
+            settings.setValue("Startup/ShowScenarioSelector",key.isEmpty());
+            if(!key.isEmpty())settings.setValue("Startup/DefaultScenario",key);
+        });
+    };
+    option({},label("Показывать выбор режима","Show Mode Chooser"));
+    for(const auto& d:registry.items)option(d.id,design && !d.englishTitle.isEmpty()?d.englishTitle:d.title);
 }
-bool ScenarioController::start(QString id,QString config,bool force,bool persist){
+bool ScenarioController::start(QString id,QString config,bool force,bool persist,UComponentGuiContext component){
     if(switching || registry.items.isEmpty())return false;
     QScopedValueRollback<bool> lock(switching,true);
     bool prompted=false,direct=false;
@@ -175,14 +210,14 @@ bool ScenarioController::start(QString id,QString config,bool force,bool persist
     }
     if(id!=current){
         auto& next=instances[id];
-        if(!next){next=registry.factories.at(id)();installMenu(next.get());}
+        if(!next){next=registry.factories.at(id)();installMenu(next.get(),id);}
         auto* prev=current.isEmpty()?nullptr:instances.at(current).get();
         try {if(prev)prev->suspend();}
         catch(const std::exception& e){
             QMessageBox::warning(activeWindow(),local("Переход отменён","Switch cancelled"),QString::fromUtf8(e.what()));
             return false;
         }
-        ScenarioContext ctx{config,[this](QString target){change(target);},[this]{if(canExit())qApp->quit();}};
+        ScenarioContext ctx{config,[this](QString target){change(target);},[this]{if(canExit())qApp->quit();},component};
         if(!next->activate(ctx)){
             if(prev)prev->activate({{},ctx.switchTo,ctx.exit});
             return false;

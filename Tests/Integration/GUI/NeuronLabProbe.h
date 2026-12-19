@@ -89,6 +89,12 @@ inline void after(scenarios::ScenarioController& controller){
                 std::_Exit(0);
             }
             ensure(w.catalog.list->count()==6,"6 publications");
+            int lastYear=9999;
+            for(int i=0;i<w.catalog.list->count();++i){
+                auto year=w.catalog.list->item(i)->data(Qt::UserRole).toMap()["year"].toInt();
+                ensure(year>0 && year<=lastYear,"descending publication years");
+                lastYear=year;
+            }
             if(mode=="opening"||mode=="openAll"){
                 auto& cat=w.catalog;
                 auto& d=*w.diagram;

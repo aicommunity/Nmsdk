@@ -53,7 +53,10 @@ inline void before(scenarios::ScenarioController& controller,RDK::UApplication& 
         auto* training=dialog->findChild<QAbstractButton*>("card-structural-training");
         check(general && training && !general->geometry().intersects(training->geometry()),"tiles");
         general->setFocus();
+        QTest::keyClick(general,Qt::Key_End);
+        check(!general->isChecked(),"last tile");
         QTest::keyClick(general,Qt::Key_Home);
+        check(general->isChecked(),"first tile");
         QTest::keyClick(general,Qt::Key_Left);
         QTest::keyClick(general,Qt::Key_Right);
         check(training->isChecked(),"arrow selection");
