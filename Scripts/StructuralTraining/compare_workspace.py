@@ -69,9 +69,13 @@ if args.embedded:
             'files_verified':b['sha256'],'cycles':1,'match':True}
 if args.long:
     base,trial=[p/'eremenko-full' for p in args.long]
-    for folder in (base,trial):
-        assert read(folder/'result.json')['issues']==[]
-    result={}
+    a,b=validate(base),validate(trial)
+    for record in (a,b):
+        del record['id']
+        record['sha256'].pop('report.html',None)
+    assert a==b, [k for k in a if a[k]!=b.get(k)]
+    result={'cycles':3,'match':True,'files_verified':b['sha256'],
+            'model_training_s':b['seconds'],'model_total_s':b['study']['modelSeconds']}
     for name in ('training.json','observed.json'):
         assert read(base/name)==read(trial/name)
         result[name]=digest(trial/name)
