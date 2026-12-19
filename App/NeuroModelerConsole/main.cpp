@@ -33,6 +33,7 @@ using ConsoleControl = live::Control;
 #else
 using ConsoleControl = RDK::UEngineControl;
 #endif
+#include "NeuronLabWorker.h"
 using namespace std;
 
 //namespace po = boost::program_options;
@@ -98,6 +99,7 @@ parser.addOption(clDescLibraryOption);
 parser.addOption(clDescClassOption);
 parser.addOption(clDescForceOption);
 parser.addOption(checkConfigOption);
+ parser.addOption(QCommandLineOption("neuron-lab","Read isolated lab commands from stdin."));
  parser.process(a);
 
  auto buildForwardArgs = [&parser]() {
@@ -127,6 +129,7 @@ parser.addOption(checkConfigOption);
   {
    const QString token = original[i];
    // Qt has already consumed the value in these single-token forms.
+  if(token=="--neuron-lab") continue;
   if(token.startsWith("--calc-time=") || (token.startsWith("-t") && token.size() > 2))
    continue;
   if(token == "--config" || token == "-c" ||
@@ -292,6 +295,7 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
  if(cliExitAfterCalc)
   AppCore.exitAfterCalcFlag = 1;
 
+ if(parser.isSet("neuron-lab") && cliConfigPath.isEmpty())return 62;
  AppCore.PostInit();
 
  if(!cliConfigPath.isEmpty() && !AppCore.application.GetProjectOpenFlag())
@@ -300,6 +304,7 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
   return 1;
  }
 
+ if(parser.isSet("neuron-lab"))return labworker::run(AppCore.application);
 #ifdef NMSDK_CONTROL_TEST
  if(!AppCore.application.GetProjectOpenFlag() || AppCore.application.GetProjectConfig().NumChannels != 2) return 30;
  return live::verifySteps(AppCore.engineControl);

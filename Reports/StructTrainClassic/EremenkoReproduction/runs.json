@@ -1,0 +1,4072 @@
+{
+ "runs": [
+  {
+   "label": "old",
+   "case": "iris-mean",
+   "tag": "1",
+   "sha": "326cd10bb41bd5cfa6fef1f71707107d9205c4e6c0f3a613b1f14b5826f9545a",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "91b2981912aceba4a8197b386622f9eff41a49ee0507272a2d58aceac22cf924",
+    "Parameters_00.xml": "8b37faeba337b804b83f7df071d1c658d4b8c51eb321291d2eeb1835d3771599",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "5aa8547e58c0dac8de04124a2826b32cb397bc16a22dcc95e1d12b72888bb4c7"
+   },
+   "exit": 0,
+   "elapsed": 1925.0060041000252,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000000101110111011111111101111110111111101111111111111100000000000000000001000000000000010000000000000000",
+     "graph": [
+      12,
+      17,
+      11,
+      12,
+      1,
+      22,
+      28,
+      21,
+      22,
+      1
+     ],
+     "fp": 2,
+     "fn": 7
+    }
+   ],
+   "output_sha256": "ef4a6a0e3246f1a8281bf0f05d4e9ebcfc79a500ef3712f191a7031af5b1bc3d"
+  },
+  {
+   "label": "I",
+   "case": "iris-mean",
+   "tag": "1",
+   "sha": "e992048cfef5cceec81a3e6deea6afcd44f13b046cf8c0a166fb26c656864ca6",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "91b2981912aceba4a8197b386622f9eff41a49ee0507272a2d58aceac22cf924",
+    "Parameters_00.xml": "8b37faeba337b804b83f7df071d1c658d4b8c51eb321291d2eeb1835d3771599",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "5aa8547e58c0dac8de04124a2826b32cb397bc16a22dcc95e1d12b72888bb4c7"
+   },
+   "exit": 0,
+   "elapsed": 1923.664527099987,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000000101110111011111111101111110111111101111111111111100000000000000000001000000000000010000000000000000",
+     "graph": [
+      12,
+      17,
+      11,
+      12,
+      1,
+      22,
+      28,
+      21,
+      22,
+      1
+     ],
+     "fp": 2,
+     "fn": 7
+    }
+   ],
+   "output_sha256": "ef4a6a0e3246f1a8281bf0f05d4e9ebcfc79a500ef3712f191a7031af5b1bc3d"
+  },
+  {
+   "label": "II",
+   "case": "iris-mean",
+   "tag": "1",
+   "sha": "d440582b36a86fd6cf22a830035d46dccf56fc5e666a1e394c6346bfb8c342b3",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "91b2981912aceba4a8197b386622f9eff41a49ee0507272a2d58aceac22cf924",
+    "Parameters_00.xml": "8b37faeba337b804b83f7df071d1c658d4b8c51eb321291d2eeb1835d3771599",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "5aa8547e58c0dac8de04124a2826b32cb397bc16a22dcc95e1d12b72888bb4c7"
+   },
+   "exit": 0,
+   "elapsed": 1264.4787304000056,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111111101111111111111111111111111111101110010001110001101000111110100011001110010001101",
+     "graph": [
+      12,
+      17,
+      11,
+      12,
+      1,
+      22,
+      28,
+      21,
+      22,
+      1
+     ],
+     "fp": 25,
+     "fn": 1
+    }
+   ],
+   "output_sha256": "606ffb9850411d57ee4352918c121b504665a942c64dcbf0532286af49b183d4"
+  },
+  {
+   "label": "III",
+   "case": "iris-mean",
+   "tag": "1",
+   "sha": "86c66d2dba3cad246e090f2a07c9f3e5b44f1319e5d58fd069382414b0c9f84d",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "91b2981912aceba4a8197b386622f9eff41a49ee0507272a2d58aceac22cf924",
+    "Parameters_00.xml": "8b37faeba337b804b83f7df071d1c658d4b8c51eb321291d2eeb1835d3771599",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "5aa8547e58c0dac8de04124a2826b32cb397bc16a22dcc95e1d12b72888bb4c7"
+   },
+   "exit": 0,
+   "elapsed": 2029.4472233999986,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111111101111111111111111111111111111101110010001110001101000111110100011001110010001101",
+     "graph": [
+      12,
+      17,
+      11,
+      12,
+      1,
+      22,
+      28,
+      21,
+      22,
+      1
+     ],
+     "fp": 25,
+     "fn": 1
+    }
+   ],
+   "output_sha256": "606ffb9850411d57ee4352918c121b504665a942c64dcbf0532286af49b183d4"
+  },
+  {
+   "label": "head",
+   "case": "iris-mean",
+   "tag": "1",
+   "sha": "2efc5dc7b667445f01d170f33d221229fabc9482e96fb7b51f8d2bfd526764e7",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "91b2981912aceba4a8197b386622f9eff41a49ee0507272a2d58aceac22cf924",
+    "Parameters_00.xml": "8b37faeba337b804b83f7df071d1c658d4b8c51eb321291d2eeb1835d3771599",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "5aa8547e58c0dac8de04124a2826b32cb397bc16a22dcc95e1d12b72888bb4c7"
+   },
+   "exit": 0,
+   "elapsed": 1242.7768390000274,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111111101111111111111111111111111111101110010001110001101000111110100011001110010001101",
+     "graph": [
+      12,
+      17,
+      11,
+      12,
+      1,
+      22,
+      28,
+      21,
+      22,
+      1
+     ],
+     "fp": 25,
+     "fn": 1
+    }
+   ],
+   "output_sha256": "606ffb9850411d57ee4352918c121b504665a942c64dcbf0532286af49b183d4"
+  },
+  {
+   "label": "head",
+   "case": "inactive-full",
+   "tag": "1",
+   "sha": "2efc5dc7b667445f01d170f33d221229fabc9482e96fb7b51f8d2bfd526764e7",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "353da31aa12f44e6fae040899155aa7716eb7139ae614b031f2b8949ef832b19",
+    "Parameters_00.xml": "0b98c4340431ab052b2007148836c1f4c6147836d99762380801b0a991b71d66",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "5aa8547e58c0dac8de04124a2826b32cb397bc16a22dcc95e1d12b72888bb4c7"
+   },
+   "exit": 0,
+   "elapsed": 1187.673595900007,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000000101110111011111111101111110111111101111111111111100000000000000000001000000000000010000000000000000",
+     "graph": [
+      12,
+      17,
+      11,
+      12,
+      1,
+      22,
+      28,
+      21,
+      22,
+      1
+     ],
+     "fp": 2,
+     "fn": 7
+    }
+   ],
+   "output_sha256": "ef4a6a0e3246f1a8281bf0f05d4e9ebcfc79a500ef3712f191a7031af5b1bc3d"
+  },
+  {
+   "label": "old",
+   "case": "from-head",
+   "tag": "1",
+   "sha": "326cd10bb41bd5cfa6fef1f71707107d9205c4e6c0f3a613b1f14b5826f9545a",
+   "seconds": 101,
+   "save": false,
+   "files": {
+    "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "805f49423ad34bd5efbd07678da4b7419819a0ad820ceb33df82c5db6d13504c",
+    "Parameters_00.xml": "0828a5094c50361bd60bb649f1ab2cfd69159370df49fce2710284b9267b38ae",
+    "project.ini": "50c5b7a82eedb2d9e51ff3eb7fe3534c17fefa60f4d61da4f4770f8f5bbb3dd9",
+    "README.md": "781a78d1b5ed4b86553ca0e7bd757a9a9cdaedfc493b8a6eb021dcbe35c60002"
+   },
+   "exit": 0,
+   "elapsed": 1010.3221936000045,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000000101110111011111111101111110111111101111111111111100000000000000000001000000000000010000000000000000",
+     "graph": [
+      12,
+      17,
+      11,
+      12,
+      1,
+      22,
+      28,
+      21,
+      22,
+      1
+     ],
+     "fp": 2,
+     "fn": 7
+    }
+   ],
+   "output_sha256": "ef4a6a0e3246f1a8281bf0f05d4e9ebcfc79a500ef3712f191a7031af5b1bc3d"
+  },
+  {
+   "label": "head",
+   "case": "from-head",
+   "tag": "1",
+   "sha": "2efc5dc7b667445f01d170f33d221229fabc9482e96fb7b51f8d2bfd526764e7",
+   "seconds": 101,
+   "save": false,
+   "files": {
+    "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "805f49423ad34bd5efbd07678da4b7419819a0ad820ceb33df82c5db6d13504c",
+    "Parameters_00.xml": "0828a5094c50361bd60bb649f1ab2cfd69159370df49fce2710284b9267b38ae",
+    "project.ini": "50c5b7a82eedb2d9e51ff3eb7fe3534c17fefa60f4d61da4f4770f8f5bbb3dd9",
+    "README.md": "781a78d1b5ed4b86553ca0e7bd757a9a9cdaedfc493b8a6eb021dcbe35c60002"
+   },
+   "exit": 0,
+   "elapsed": 761.8971010000096,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111111101111111111111111111111111111101110010001110001101000111110100011001110010001101",
+     "graph": [
+      12,
+      17,
+      11,
+      12,
+      1,
+      22,
+      28,
+      21,
+      22,
+      1
+     ],
+     "fp": 25,
+     "fn": 1
+    }
+   ],
+   "output_sha256": "606ffb9850411d57ee4352918c121b504665a942c64dcbf0532286af49b183d4"
+  },
+  {
+   "label": "head",
+   "case": "final-Mean2022",
+   "tag": "1",
+   "sha": "2efc5dc7b667445f01d170f33d221229fabc9482e96fb7b51f8d2bfd526764e7",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "69d9eebf496a42281c87ff474257063f7708ac9337764a48db39b06f872f9242",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "4a40e00cc495d204c65cad22a136a49e9beb1c770481e547bede285d2ec08f90",
+    "Parameters_00.xml": "7a9d98ad2f1ff3ec26b531bd6cdef83955e09e8155b8dfc9a4f518eeed892b17",
+    "patterns.json": "3831d9ce054c209eadba83f79205d88e3a77ff4f870e9b5a0cfd8fd87752f6d7",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "df459696fc90e106288e9f9ecf6ce50134bcf4636853bdd914dd0c10d01462ce"
+   },
+   "exit": 0,
+   "elapsed": 563.8381932000048,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111111101111111111111111111111111111100110000001010001101000111110000011001110000000101",
+     "graph": [
+      12,
+      16,
+      11,
+      12,
+      1,
+      22,
+      27,
+      21,
+      22,
+      1
+     ],
+     "fp": 19,
+     "fn": 1
+    }
+   ],
+   "output_sha256": "bdfd755655e5e9308c4405824c3abc5f211dcbf296a63356df652f7085178125"
+  },
+  {
+   "label": "head",
+   "case": "final-Lag01",
+   "tag": "1",
+   "sha": "2efc5dc7b667445f01d170f33d221229fabc9482e96fb7b51f8d2bfd526764e7",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "2079ccb7079900841dfc3cfbfe7f120fbecbb8f2082e7ca90a38289d013c0b92",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "685d8f144cb3eff7d43ad833831a38a93aea4da440fe204f3f6c5f3c64894463",
+    "Parameters_00.xml": "3bc363a7627304e5df1bf6049af982d5cfab9116c7618218bbfebb1e3eb670f9",
+    "patterns.json": "435b53162e3963569d30c5039eea9a63988bf406dc10b18516b3b37c9257afcb",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "06802eb154391cdff8c07aef984d82ee1b5662f2db9f0f19f37957ed969218b8"
+   },
+   "exit": 0,
+   "elapsed": 415.8900469999644,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000001110111010010101100011011111100000111010010001110000000000000000000000000001000101010000000100000000",
+     "graph": [
+      6,
+      11,
+      9,
+      10,
+      1,
+      13,
+      21,
+      18,
+      20,
+      1
+     ],
+     "fp": 5,
+     "fn": 23
+    }
+   ],
+   "output_sha256": "7836c6982a5b8c248c73b1ed171aae46b1a3b7502050cf05fad53a46c361f321"
+  },
+  {
+   "label": "head",
+   "case": "final-Lag02",
+   "tag": "1",
+   "sha": "2efc5dc7b667445f01d170f33d221229fabc9482e96fb7b51f8d2bfd526764e7",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "ae493c8d0b098ee3d8b8361bed1511069199b663e436912dd800069ae6fd564a",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "53f076642588536c653b1136e48cdda9dcfe41f50a1b34fa793e428b2b468d4e",
+    "Parameters_00.xml": "c4c4e414f1ed554736f8a9d3b966c41775dae277a12438823ca266f7a85a4e67",
+    "patterns.json": "593fdc705a23503ea79df19e836ce1a79aa94ad6ca77b5cb559a9b63583d753f",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "2cecccfbc82c71360ee8b7b47123b15258d2294774cdaef6ac147b7da1124b78"
+   },
+   "exit": 0,
+   "elapsed": 543.4922579000122,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000001110111011010111110001111111100010111110011011110100000000000000000100000000000101010000000100000000",
+     "graph": [
+      7,
+      12,
+      10,
+      11,
+      1,
+      15,
+      22,
+      20,
+      21,
+      1
+     ],
+     "fp": 5,
+     "fn": 15
+    }
+   ],
+   "output_sha256": "8c0086afef97d5fe0579c1a8c6b0cc5f5cd7d58f300cbe5807cbe70c1f5cd5e7"
+  },
+  {
+   "label": "head",
+   "case": "final-Lag03",
+   "tag": "1",
+   "sha": "2efc5dc7b667445f01d170f33d221229fabc9482e96fb7b51f8d2bfd526764e7",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "c1d3f3039dce9c82ed0ada8337f83a138cbc8ba300f51779cb28480b5648ca91",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "bcaccc93f81fd6c6ce6d6e0ef31b5bac2ac2bccf39a522dbbf358a63d6bf9361",
+    "Parameters_00.xml": "69c657943b72b666904310517ccbd18d76d891f55456e26f8d4c2c31242695fa",
+    "patterns.json": "264ea91d4c88b75b1824ec366c18406f98cc958cd302767e143c4fab24decb53",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "b428eefaa93f24033bbd1b555a4944000ad4617c760ed67737e6c49d212bfa17"
+   },
+   "exit": 0,
+   "elapsed": 554.6086455999757,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000001110111011011111110101111111111010101111111011110100000000000000000100000000000001010000000000000000",
+     "graph": [
+      8,
+      13,
+      11,
+      12,
+      1,
+      17,
+      24,
+      21,
+      22,
+      1
+     ],
+     "fp": 3,
+     "fn": 10
+    }
+   ],
+   "output_sha256": "6c063857766ec3b2a28022a5c2e749f9a157a160370609297422979ecf5b6e26"
+  },
+  {
+   "label": "head",
+   "case": "final-Lag04",
+   "tag": "1",
+   "sha": "2efc5dc7b667445f01d170f33d221229fabc9482e96fb7b51f8d2bfd526764e7",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "555f4cce3a3737c49005df2cdaf042781719c7b9df97e13b5c942c18e13ef494",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "69b6559d46148a48710aac10a29b96d07b7dffd55e9dcefd18200b41f8e38c4c",
+    "Parameters_00.xml": "12693adc1e4ef81132eae8338ff6de02790c2c89619937f6e78fe5538f2a579d",
+    "patterns.json": "b2a70fc50de48194e30c1b63dc5c15d23f1aa20cf7197a7e99e2b659c8baf64a",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "7e9ec3c12a916d92e4193cc247392ea10207b11dbe0477acdbfd4af8f97141fa"
+   },
+   "exit": 0,
+   "elapsed": 541.3735574000166,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000001110111111011111010101111111111110001111111011111100000000000000000100000000000001010000000000000000",
+     "graph": [
+      9,
+      14,
+      12,
+      13,
+      1,
+      18,
+      25,
+      22,
+      24,
+      1
+     ],
+     "fp": 3,
+     "fn": 9
+    }
+   ],
+   "output_sha256": "0105d85a2e14cfc4817f5fe7ba02c40c1b6a276622a0c578fedf20b4f718229e"
+  },
+  {
+   "label": "head",
+   "case": "final-Lag05",
+   "tag": "1",
+   "sha": "2efc5dc7b667445f01d170f33d221229fabc9482e96fb7b51f8d2bfd526764e7",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "4a6c92515a388f510e8188a3f261c2db538f62522886dbaf8d5481e3b8e927bd",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "880d82f9efd175d10328ccf7cfdf7cbc41bdc148f597d6efbd47c521c260617c",
+    "Parameters_00.xml": "c4d859e13dd5604cba264117b99426bcb3f93ef9e4e380c9fb54f85c0e1b4adb",
+    "patterns.json": "bdccc8b2029f0af2a83a4126097087a7bc92a03445c2ca981f4871d7faa0f948",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "b7bcc6506401001ba303ed073e759d452034733ab8d1073e04398bdb8997a5ff"
+   },
+   "exit": 0,
+   "elapsed": 683.099275799992,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111110111011111010101011110111110001111111111111100000000000000000100000000000001000000000000000000",
+     "graph": [
+      10,
+      15,
+      13,
+      14,
+      1,
+      20,
+      26,
+      24,
+      25,
+      1
+     ],
+     "fp": 2,
+     "fn": 10
+    }
+   ],
+   "output_sha256": "607a7485f8a261a28b530851b53b82bd13efc4283b698788a64b6107d78baa36"
+  },
+  {
+   "label": "head",
+   "case": "final-Lag06",
+   "tag": "1",
+   "sha": "2efc5dc7b667445f01d170f33d221229fabc9482e96fb7b51f8d2bfd526764e7",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "aff53ae1e3c9576da83d540c20311e8fdb34a676cc91a9e67f177375b024ca5b",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "86d967631f426fc6e33669f1b04ccc510d3f7059c79a8ccab5e4d8721db18d15",
+    "Parameters_00.xml": "3d79939fe5dd444b7b22d1fded0bf7ff23e66e997a578bc375cd3331c9094eb8",
+    "patterns.json": "8a7cbdb5f53bcc1bffe0768214a305cc9e81ea2fc5b22215bb485504f239ca9f",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "0569606667f9664d8209b22c0ab23436eec703969355d2efc0df9926e03efc6c"
+   },
+   "exit": 0,
+   "elapsed": 611.0408237999654,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111110001111111111111100000000000000000100000001000001000000000000000000",
+     "graph": [
+      11,
+      16,
+      13,
+      14,
+      1,
+      21,
+      27,
+      24,
+      25,
+      1
+     ],
+     "fp": 3,
+     "fn": 5
+    }
+   ],
+   "output_sha256": "9ae3e22ef3956fa699be3b8880bbce70542f94aeb527ca667a9322da84077026"
+  },
+  {
+   "label": "head",
+   "case": "final-Lag07",
+   "tag": "1",
+   "sha": "2efc5dc7b667445f01d170f33d221229fabc9482e96fb7b51f8d2bfd526764e7",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "29b4e874e398d245304fc60f1a30af8a3fab14371248d33490935b5c9b0a25a1",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "e947281deca021d67003fc6f47b74113d98ab77d5ea0049503130f37aabfb456",
+    "Parameters_00.xml": "3ce0ef7313790e74e225155d7d1657e0eda109253806034ea354bf61115110b7",
+    "patterns.json": "92b715cd691236c8f112040e6f1a77f1699e59fff3b2f2cad686f6a04abdf518",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "aa0b8d75ae94186aa59c2bab3c3d820e45cf1999576aff09d583f308ea498c7a"
+   },
+   "exit": 0,
+   "elapsed": 724.2141636000015,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111110001111111111111100000000000000000100000001000101010000000000000000",
+     "graph": [
+      12,
+      17,
+      13,
+      14,
+      1,
+      22,
+      28,
+      24,
+      25,
+      1
+     ],
+     "fp": 5,
+     "fn": 5
+    }
+   ],
+   "output_sha256": "5de288480dca6b5bcd924afb3510bb1a6db39b0f0ee48b2c95d4d6e35ad481b1"
+  },
+  {
+   "label": "head",
+   "case": "final-Lag08",
+   "tag": "1",
+   "sha": "2efc5dc7b667445f01d170f33d221229fabc9482e96fb7b51f8d2bfd526764e7",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "ea73a6247a4ac4ade56059de453571f57047d9b1b38c7acefd42659dffcf941f",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "5ff399572f490401fb0c4695124fbd9818862a3784e68a67697cac1fe0539aad",
+    "Parameters_00.xml": "48473791fa81714c9f9cc74a96b5777c5bbfd4751fb9c1b1defbfd8b307d8cfc",
+    "patterns.json": "1fe420d6732e87e0930091fe679bead96a0dd4c613c63ba6e58f9a3f9bbe6b02",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "65b00937725ee20708f360805e1a9f19bd4e5c6c69731efe29795e7aaa057177"
+   },
+   "exit": 0,
+   "elapsed": 814.0192584000179,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111111001111111111111100100000001010001100000111100101010001010000000000",
+     "graph": [
+      13,
+      18,
+      13,
+      14,
+      1,
+      24,
+      29,
+      24,
+      25,
+      1
+     ],
+     "fp": 14,
+     "fn": 4
+    }
+   ],
+   "output_sha256": "49e3f0ed5901c3bcb26aa5527e2296516602a1d89c3f40e2e239bf1c36989d6a"
+  },
+  {
+   "label": "head",
+   "case": "final-Lag09",
+   "tag": "1",
+   "sha": "2efc5dc7b667445f01d170f33d221229fabc9482e96fb7b51f8d2bfd526764e7",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "b7d004af71b9f6c5dc3138a5bdd01e5f3ec5890df81827b1f790ec765b663aa3",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "622963bf5dc7501dfdd4c1c73f1bbd940bdf190669e3ded06abe632d9bf5d36e",
+    "Parameters_00.xml": "b9caced80e4cb5f0f2d9b0b90f4465e87cfcc9090a0c70fb5f3096343f00fada",
+    "patterns.json": "2fcca2b89e08ea5e72b330d4a1ba188948e5c7019a0bf732519dc975f661d3fc",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "973612b11c80a77d8990c8951708018ee568e9276773844f76c8a5c5d5e2c869"
+   },
+   "exit": 0,
+   "elapsed": 837.4749031999963,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000000111111111111111011101111111111111001111111111111100110000011110001100100111110100010001110001000100",
+     "graph": [
+      14,
+      19,
+      13,
+      14,
+      1,
+      25,
+      30,
+      24,
+      25,
+      1
+     ],
+     "fp": 21,
+     "fn": 5
+    }
+   ],
+   "output_sha256": "9f17908ccd1901ac088a3923e0736085eda9c4f260c583ffbea8ca0cd2a285f4"
+  },
+  {
+   "label": "head",
+   "case": "final-Lag10",
+   "tag": "1",
+   "sha": "2efc5dc7b667445f01d170f33d221229fabc9482e96fb7b51f8d2bfd526764e7",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "c5bd384cef0eded64a32f9cc0be8c5a4cadc6c2f2c7c6b75134b126befa083b5",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "d8e672f78d2cef8c30082a3007e4fe9f9f64ca97072f0be84b7177c6aebd3790",
+    "Parameters_00.xml": "088a48c597355adcec3985eded9da96ad50b0fee33b3781f66a00f57ce1c9b3a",
+    "patterns.json": "880986c1b7c7a6b13749b8a1bd04a118a194602f6b403e418da7790811bbed69",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "5d8d1191758207cef7581685d90e86b4eff1cf843976506a3ce1dfcd1969f303"
+   },
+   "exit": 0,
+   "elapsed": 870.6617642000201,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000000011110111111110011101111111111111001111111111111100111100111110001101100111111100011001110001001101",
+     "graph": [
+      15,
+      20,
+      13,
+      14,
+      1,
+      26,
+      31,
+      24,
+      25,
+      1
+     ],
+     "fp": 29,
+     "fn": 8
+    }
+   ],
+   "output_sha256": "c036073531979e360542eeec5e7c88ad531e7e201d8458e236bac3b4e4cc8cbe"
+  },
+  {
+   "label": "head",
+   "case": "final-Lag11",
+   "tag": "1",
+   "sha": "2efc5dc7b667445f01d170f33d221229fabc9482e96fb7b51f8d2bfd526764e7",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "2c0f1f8017a03e088a877127b6a2ca37a3335a1aef99bbed3aac5274188034b0",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "a7fe1b5aae78f7fedda8194318cc96db24a8c76815bc331480a29985a5532d97",
+    "Parameters_00.xml": "e544570b2962b45c716ebf7d7d59ba4f9e4b1f21f9d4e6101d6f53cb295e181f",
+    "patterns.json": "cdcf7d3e0092c93acb642b3fcad943a0d89b7aadeb16997c88dca627a90c25e0",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "ad54b7471a7f88e41905e1ae677cd0d2f3abd56186ef2e1c5dcabb5583fd2f03"
+   },
+   "exit": 0,
+   "elapsed": 885.1989841999603,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000000001110101111110011101110001111111000111111111111101111000111110001001100111111000111001110011001101",
+     "graph": [
+      16,
+      21,
+      13,
+      14,
+      1,
+      27,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": 29,
+     "fn": 14
+    }
+   ],
+   "output_sha256": "c6acc80f0bc2bd4dc8f7f55f3dd35ccc0758e3989684a7fa49631aab844ec06b"
+  },
+  {
+   "label": "head",
+   "case": "final-Lag12",
+   "tag": "1",
+   "sha": "2efc5dc7b667445f01d170f33d221229fabc9482e96fb7b51f8d2bfd526764e7",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "13be9d2eb0c2359154cc5bca1751d60a395829bcb4ea5cd8097180bf981d3edb",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "97bf8b519e1359498e0062703261f31844fb2d250f7ea8e4cff4057841322bf0",
+    "Parameters_00.xml": "7a304389203baba4d2ffc250c0ab096836e5377a80f4c79cc5e97fc94c168287",
+    "patterns.json": "cc1482816f1a06a38ce8d87606742aa2b1b2ad561ed303a24e8a5a6e8ac5169d",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "3dcbf8abfdc58785cf7ea3f5973f66045fe254b1e87d744cbd418830f721ef45"
+   },
+   "exit": 0,
+   "elapsed": 989.1524494999903,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000000001010101101110011100100001111111000101101110101101111000101110001001100110111000111001110011001101",
+     "graph": [
+      17,
+      22,
+      13,
+      14,
+      1,
+      28,
+      33,
+      24,
+      25,
+      1
+     ],
+     "fp": 27,
+     "fn": 22
+    }
+   ],
+   "output_sha256": "c5c1afa2d59923b9f1f4747bcf74315fca519a406ff975c6f5de47e2a8e3ca15"
+  },
+  {
+   "label": "head",
+   "case": "final-Lag13",
+   "tag": "1",
+   "sha": "2efc5dc7b667445f01d170f33d221229fabc9482e96fb7b51f8d2bfd526764e7",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "6b2b1780cc6e623535b4d871d6a03692597a73432527409c2bcec77f09d4753a",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "a4aed8bdf60543720e460dd9b2e4e520ff8b12bf3c4d3d2a96c4bfa188acdfaa",
+    "Parameters_00.xml": "15ce933c328280f3fe6366a31885beece74029cb500d67e955fcfd301d525eef",
+    "patterns.json": "a3072d88209d84b4dcd6c25d5d6fb353b9a0338d4bee211f97bf773f330e540d",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "0274f16cd18a648c4879f975de2c5be3da8ed2e61939b0fb4949b14701984792"
+   },
+   "exit": 0,
+   "elapsed": 923.1503932999913,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000000001010101101110110100100000111111100001101110101101111000011110001001100110111000111001110011001101",
+     "graph": [
+      18,
+      21,
+      13,
+      14,
+      1,
+      29,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": 27,
+     "fn": 23
+    }
+   ],
+   "output_sha256": "303336acb1f34309f0379358e209598fda0a53651299bd48dd276d8c2a6f87ef"
+  },
+  {
+   "label": "head",
+   "case": "final-Lag14",
+   "tag": "1",
+   "sha": "2efc5dc7b667445f01d170f33d221229fabc9482e96fb7b51f8d2bfd526764e7",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "c7e75fd13990f035c589290c208cf98410d4b99e1779b08704bd504fbd10655e",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "cce512d511b575a4dc5b5dadd41585a3ef4b92ab17b1c074818b44fafc306f2a",
+    "Parameters_00.xml": "d4e8a9c3d2347bf5388d33dcf4ffc6e6891df08acaed18639689cc60fd5214dc",
+    "patterns.json": "a6a4cda65403e057641d0ec72b1a37c0d0fc6b8e0a79431662bc484eb91ac2da",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "86a9cea0148e4b9c192aaba7e127cfa0641dfcb87479efcb8d381f5091d9ef68"
+   },
+   "exit": 0,
+   "elapsed": 977.6372083000024,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000000001110101111110111101110001111111000111111110101101111000111110001001100110111000111001110011001101",
+     "graph": [
+      17,
+      21,
+      13,
+      14,
+      1,
+      28,
+      32,
+      24,
+      25,
+      1
+     ],
+     "fp": 28,
+     "fn": 15
+    }
+   ],
+   "output_sha256": "047272a5c8240a4286ef5189ab82f4acc536b263a1eedbd53462bddcdebab505"
+  },
+  {
+   "label": "filefix",
+   "case": "trailing-mean",
+   "tag": "1",
+   "sha": "053e6f8690c6644851d33aa622ef79da4ed6eafbe0a8472e04cbf03d31b1f8f8",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "06f0e12ebc2f4920eaa48cb3afba0e57718610346553b440293955e575e8c146",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "4a40e00cc495d204c65cad22a136a49e9beb1c770481e547bede285d2ec08f90",
+    "Parameters_00.xml": "7a9d98ad2f1ff3ec26b531bd6cdef83955e09e8155b8dfc9a4f518eeed892b17",
+    "patterns.json": "3831d9ce054c209eadba83f79205d88e3a77ff4f870e9b5a0cfd8fd87752f6d7",
+    "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+    "README.md": "df459696fc90e106288e9f9ecf6ce50134bcf4636853bdd914dd0c10d01462ce"
+   },
+   "exit": 0,
+   "elapsed": 587.5074193999753,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111111101111111111111111111111111111100110000001010001101000111110000011001110000000101",
+     "graph": [
+      12,
+      16,
+      11,
+      12,
+      1,
+      22,
+      27,
+      21,
+      22,
+      1
+     ],
+     "fp": 19,
+     "fn": 1
+    }
+   ],
+   "output_sha256": "bdfd755655e5e9308c4405824c3abc5f211dcbf296a63356df652f7085178125"
+  },
+  {
+   "label": "release",
+   "case": "Mean4",
+   "tag": "1",
+   "sha": "8d66d6392858d1c765c9a821c20d9763eb3122dfc63ac26c14a32f6cb9434cd3",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "353da31aa12f44e6fae040899155aa7716eb7139ae614b031f2b8949ef832b19",
+    "Parameters_00.xml": "0b98c4340431ab052b2007148836c1f4c6147836d99762380801b0a991b71d66",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "bf1074bba4b83841c12695969c9016321354a3572887eda0c7fe9f4dffb14b82"
+   },
+   "exit": 0,
+   "elapsed": 649.9729918000521,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000000101110111011111111101111110111111101111111111111100000000000000000001000000000000010000000000000000",
+     "graph": [
+      12,
+      17,
+      11,
+      12,
+      1,
+      22,
+      28,
+      21,
+      22,
+      1
+     ],
+     "fp": 2,
+     "fn": 7
+    }
+   ],
+   "output_sha256": "ef4a6a0e3246f1a8281bf0f05d4e9ebcfc79a500ef3712f191a7031af5b1bc3d"
+  },
+  {
+   "label": "release",
+   "case": "iris-mean",
+   "tag": "1",
+   "sha": "8d66d6392858d1c765c9a821c20d9763eb3122dfc63ac26c14a32f6cb9434cd3",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "91b2981912aceba4a8197b386622f9eff41a49ee0507272a2d58aceac22cf924",
+    "Parameters_00.xml": "8b37faeba337b804b83f7df071d1c658d4b8c51eb321291d2eeb1835d3771599",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "5c81cb2921ab5b9c4ee042867306eaca747a9a4c7b5621b81e846a0ddea2bed3"
+   },
+   "exit": 0,
+   "elapsed": 496.4548522999976,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111111101111111111111111111111111111101110010001110001101000111110100011001110010001101",
+     "graph": [
+      12,
+      17,
+      11,
+      12,
+      1,
+      22,
+      28,
+      21,
+      22,
+      1
+     ],
+     "fp": 25,
+     "fn": 1
+    }
+   ],
+   "output_sha256": "606ffb9850411d57ee4352918c121b504665a942c64dcbf0532286af49b183d4"
+  },
+  {
+   "label": "merge91core",
+   "case": "iris-mean",
+   "tag": "1",
+   "sha": "af3e8fae58d17049a98e47d5026a74c4a85e71432e16c55c52f5e3ac14e3e54a",
+   "seconds": 101,
+   "save": true,
+   "files": {
+    "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+    "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+    "Model_00.xml": "91b2981912aceba4a8197b386622f9eff41a49ee0507272a2d58aceac22cf924",
+    "Parameters_00.xml": "8b37faeba337b804b83f7df071d1c658d4b8c51eb321291d2eeb1835d3771599",
+    "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1",
+    "README.md": "5c81cb2921ab5b9c4ee042867306eaca747a9a4c7b5621b81e846a0ddea2bed3"
+   },
+   "exit": 0,
+   "elapsed": 470.1840642999741,
+   "stages": [
+    {
+     "bits": "000000000000000000000000000000000000000000000000001111111111111111111101111111111111111111111111111101110010001110001101000111110100011001110010001101",
+     "graph": [
+      12,
+      17,
+      11,
+      12,
+      1,
+      22,
+      28,
+      21,
+      22,
+      1
+     ],
+     "fp": 25,
+     "fn": 1
+    }
+   ],
+   "output_sha256": "606ffb9850411d57ee4352918c121b504665a942c64dcbf0532286af49b183d4"
+  }
+ ],
+ "interactive": [
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 0.667
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 1.334
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 2.001
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 2.668
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 3.335
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 4.002
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 4.669
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 5.336
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 6.003
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 6.67
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 7.337
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 8.004
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 8.671
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 9.338
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 10.005
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 10.672
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 11.339
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 12.006
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 12.673
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 13.34
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 14.007
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 14.674
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 15.341
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 16.008
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 16.675
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 17.342
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 18.009
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 18.676
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 19.343
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 20.01
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 20.677
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 21.344
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 22.011
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 22.678
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 23.345
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 24.012
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 24.679
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 25.346
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 26.013
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 26.68
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 27.347
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 28.014
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 28.681
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 29.348
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 30.015
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 30.682
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 31.349
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 32.016
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 32.683
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 33.35
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 34.017
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 34.684
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 35.351
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 36.018
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 36.685
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 37.352
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 38.019
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 38.686
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 39.353
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 40.02
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 40.687
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 41.354
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 42.021
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 42.688
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 43.355
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 44.022
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 44.689
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 45.356
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 46.023
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 46.69
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 47.357
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 48.024
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 48.691
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 49.358
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 50.025
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 50.692
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 51.359
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 52.026
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 52.693
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 53.36
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 54.027
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 54.694
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 55.361
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 56.028
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 56.695
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 57.362
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 58.029
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 58.696
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 59.363
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 60.03
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 60.697
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 61.364
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 62.031
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 62.698
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 63.365
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 64.032
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 64.699
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 65.366
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 66.033
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 66.7
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 67.367
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 68.034
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 68.701
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 69.368
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 70.035
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 70.702
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 71.369
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 72.036
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 72.703
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 73.37
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 74.037
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 74.704
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 75.371
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 76.038
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 76.705
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 77.372
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 78.039
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 78.706
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 79.373
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 80.04
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 80.707
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 81.374
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 82.041
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 82.708
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 83.375
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 84.042
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 84.709
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 85.376
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 86.043
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 86.71
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 87.377
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 88.044
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 88.711
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 1,
+   "epoch": 1,
+   "event": "answer",
+   "time": 89.378
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 90.045
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 90.712
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 91.379
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 92.046
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 92.713
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 93.38
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 94.047
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 94.714
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 95.381
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 96.048
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 96.715
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 97.382
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 98.049
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 98.716
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 99.383
+  },
+  {
+   "D": [
+    12,
+    17,
+    11,
+    12,
+    1
+   ],
+   "S": [
+    22,
+    28,
+    21,
+    22,
+    1
+   ],
+   "answer": 0,
+   "epoch": 1,
+   "event": "answer",
+   "time": 100.05
+  },
+  {
+   "answers": 150,
+   "event": "passed",
+   "iterations": 0
+  }
+ ],
+ "mean2022": {
+  "D": [
+   12,
+   16,
+   11,
+   12,
+   1
+  ],
+  "S": [
+   22,
+   27,
+   21,
+   22,
+   1
+  ],
+  "bits": "000000000000000000000000000000000000000000000000001111111111111111111101111111111111111111111111111100110000001010001101000111110000011001110000000101",
+  "fp": 19,
+  "fn": 1
+ }
+}
