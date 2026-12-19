@@ -1,6 +1,8 @@
 #pragma once
 #include "UiDensity.h"
 #include <QTest>
+#include "UHelpWindow.h"
+#include <QCompleter>
 namespace scenario_test {
 inline void studies(QWidget* window,RDK::UApplication& app){
     auto* home=dynamic_cast<NMSDK::experiments::ExperimentHomeWidget*>(window->findChild<QWidget*>("trainingHome"));
@@ -140,6 +142,227 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         check(status->property("state")==expected,status->text());
     };
     shot("work");
+    if(mode.startsWith("workspace")){
+        qApp->setProperty("localManualRoot",qEnvironmentVariable("STUDY_MANUAL"));
+        auto* protocol=work->findChild<QComboBox*>("protocol");
+        auto* editor=work->findChild<PatternDatasetWidget*>();
+        auto* delay=work->findChild<QLineEdit*>("spikeDelay");
+        auto* unit=work->findChild<QComboBox*>("delayUnit");
+        auto* raster=dynamic_cast<TrainingPlot*>(work->findChild<QWidget*>("spikeEditor"));
+        auto* wave=dynamic_cast<TrainingPlot*>(work->findChild<QWidget*>("waveform"));
+        check(protocol && editor && delay && unit && raster && wave,"workspace controls");
+        for(int i=0;i<protocol->count();++i){
+            protocol->setCurrentIndex(i);
+            check(protocol->toolTip()==protocol->itemData(i,Qt::ToolTipRole).toString() &&
+                protocol->toolTip().size()>protocol->currentText().size()+20,"protocol help");
+        }
+        protocol->setCurrentIndex(0);
+        tabs->setCurrentIndex(0);side->setCurrentIndex(0);
+        editor->selectRows({0,1});QTest::qWait(100);
+        auto data=editor->data();
+        int input=-1;
+        for(int j=0;j<int(data.rows[0].seconds.size());++j)
+            if(std::abs(raster->spikePoint(1,j).x()-raster->spikePoint(0,j).x())>10){input=j;break;}
+        check(input>=0,"separate markers");
+        QTest::mouseClick(raster,Qt::LeftButton,Qt::NoModifier,raster->spikePoint(1,input));
+        check(editor->data().rows[0].seconds==data.rows[0].seconds &&
+            editor->data().rows[1].seconds==data.rows[1].seconds,"click selects only");
+        check(work->findChild<QComboBox*>("spikeRow")->currentData().toInt()==1,"second pattern selected");
+        delay->selectAll();QTest::keyClicks(delay,"12,375");QTest::keyClick(delay,Qt::Key_Return);
+        check(editor->data().rows[0].seconds==data.rows[0].seconds &&
+            std::abs(editor->data().rows[1].seconds.at(input)-.012375)<1e-14,"exact second input");
+        unit->setCurrentIndex(2);unit->setCurrentIndex(0);
+        check(editor->selection()==std::vector<int>({0,1}),"selection survives units");
+        delay->selectAll();QTest::keyClicks(delay,"111");QTest::keyClick(delay,Qt::Key_Escape);
+        check(std::abs(delay->text().toDouble()-12.375)<1e-10,"cancel edit");shot("input");
+        for(auto* a:editor->actions())if(a->shortcut()==QKeySequence::Undo)a->trigger();
+        check(editor->data().rows[1].seconds==data.rows[1].seconds,"undo exact");
+        // The two calibration pulses coincide. Select the second marker
+        // through its popup, and exercise both keyboard and mouse paths.
+        auto cal=int(data.rows[0].seconds.size())-1;
+        if(raster->spikePoint(1,cal)==raster->spikePoint(0,cal)){
+            QTimer::singleShot(40,[]{
+                if(auto* menu=qobject_cast<QMenu*>(QApplication::activePopupWidget())){
+                    menu->setActiveAction(menu->actions().last());
+                    QTest::keyClick(menu,Qt::Key_Return);
+                }
+            });
+            QTest::mouseClick(raster,Qt::LeftButton,Qt::NoModifier,raster->spikePoint(0,cal));
+            check(work->findChild<QComboBox*>("spikeRow")->currentData().toInt()==1 &&
+                  work->findChild<QComboBox*>("spikeInput")->currentIndex()==cal,"choose calibration");
+            check(editor->data().rows[1].seconds==data.rows[1].seconds,"calibration unchanged");
+        }
+        editor->selectRows({0});
+        protocol->setFocus();
+        QTest::keyClick(protocol,Qt::Key_F1);QTest::qWait(160);
+        auto* help=host->findChild<UHelpWindow*>();
+        check(help && help->isVisible(),"F1 opened");
+        auto* browser=help->findChild<QTextBrowser*>();
+        check(browser->source().fragment()=="single","protocol section "+browser->source().toString());
+        help->setLanguage("en");
+        check(browser->source().fragment()=="single" && browser->source().path().contains("/en/"),"language holds anchor");
+        auto* search=help->findChild<QLineEdit*>("manualSearch");
+        search->setFocus();QTest::keyClicks(search,"synapse");QTest::qWait(80);
+        auto* finder=search->completer();
+        check(finder->completionCount()>0,"manual search "+QString::number(finder->model()->rowCount())+" "+search->text());
+        finder->activated(finder->currentCompletion());
+        check(browser->toPlainText().contains("synapse",Qt::CaseInsensitive),"follow full text match");
+        QTest::keyClick(search,Qt::Key_Escape);search->clear();
+        help->showHelp("training-protocols.html#single");
+        help->setLanguage(mode=="workspace"?"ru":"en");
+        help->showHelp("training-plots.html#errors");
+        browser->backward();check(browser->source().fragment()=="single","back");
+        browser->forward();check(browser->source().fragment()=="errors","forward");
+        help->hide();host->activateWindow();
+        window->findChild<QAction*>("trainingHelp")->trigger();QTest::qWait(80);
+        for(auto* guide:host->findChildren<UHelpWindow*>())if(guide->isVisible()){
+            check(guide->findChild<QTextBrowser*>()->source().fileName()=="training.html","guide home");
+            guide->grab().save(path()+"/help.png");
+            guide->showHelp("training-data.html#spikes");
+            auto* doc=guide->findChild<QTextBrowser*>();
+            auto image=doc->source().resolved(QUrl("training/spikes.png"));
+            check(doc->document()->resource(QTextDocument::ImageResource,image).isValid(),"local illustration");
+            QTest::qWait(50);guide->grab().save(path()+"/illustration.png");
+            doc->anchorClicked(image);
+            auto* detailed=guide->findChild<QDialog*>("manualPicture");
+            check(detailed && detailed->isVisible(),"full size local image");
+            detailed->close();
+            guide->showHelp("index.html");
+            check(doc->source().fileName()=="index.html","designer manual");
+            guide->hide();
+        }
+        button("train")->click();wait("complete",150000);
+        check(status->text().contains("2/2"),"queue progress retained");
+        shot("signals");
+        auto* kind=work->findChild<QComboBox*>("signalKind");
+        for(int i=0;i<kind->count();++i){
+            kind->setCurrentIndex(i);QApplication::processEvents();wave->grab();
+            if(i==1)check(wave->readings().join(" ").contains(mode=="workspace"?"по профилю":"profile") &&
+                wave->readings().join(" ").contains(mode=="workspace"?"активный отсчёт":"active sample"),"requested profile and sampled front");
+            if(i==7)check(!wave->seriesCount() || !wave->readings().empty(),"missing output is explicit");
+        }
+        using namespace RDK::Plot;
+        StableRange smooth;
+        Range previous,raw;
+        int smoothMoves=0,rawMoves=0,windows=0;
+        for(auto& iteration:work->results().back().result.history){
+            if(iteration.trace.empty())continue;
+            std::vector<Extent> extents(iteration.trace.front().somas.size());
+            Extent sum{Extent::Aggregate};
+            for(auto& frame:iteration.trace){
+                sum.add(1000*frame.sum);
+                for(size_t j=0;j<extents.size();++j)extents.at(j).add(1000*frame.somas.at(j));
+            }
+            extents.push_back(sum);
+            auto scaled=smooth.update(extents,true,1e-6);
+            Range full{0,0};
+            for(auto& e:extents){full.lo=std::min(full.lo,e.lo);full.hi=std::max(full.hi,e.hi);}
+            if(windows && (full.lo!=raw.lo || full.hi!=raw.hi))++rawMoves;
+            if(windows && (scaled.lo!=previous.lo || scaled.hi!=previous.hi))++smoothMoves;
+            ++windows;raw=full;previous=scaled;
+        }
+        check(windows>1 && smoothMoves<rawMoves,QString("trace windows %1 raw %2 stable %3").arg(windows).arg(rawMoves).arg(smoothMoves));
+        kind->setCurrentIndex(0);
+        auto* range=work->findChild<QComboBox*>("axisRange");
+        auto* metric=work->findChild<QComboBox*>("progressMetric");
+        for(int i=0;i<metric->count();++i){metric->setCurrentIndex(i);QApplication::processEvents();}
+        metric->setCurrentIndex(0);
+        auto lo=wave->yLow(),hi=wave->yHigh();
+        for(int i=0;i<12;++i){QTest::mouseMove(wave,QPoint(40+i,40));wave->grab();}
+        check(wave->yLow()==lo && wave->yHigh()==hi,"painting preserves Y");
+        range->setCurrentIndex(1);
+        check(wave->yLow()<=lo,"full negative peak");
+        range->setCurrentIndex(0);
+        range->setCurrentIndex(2);
+        check(wave->yLow()==lo && wave->yHigh()==hi,"lock preserves Y");
+        range->setCurrentIndex(0);
+        TrainingPlot synthetic("waveform");
+        synthetic.resize(900,300);
+        TrainingPlot::Line big{"sum"};
+        big.role=Extent::Aggregate;
+        big.points<<QPointF(0,900)<<QPointF(1,-200)<<QPointF(2,1);
+        TrainingPlot::Line base{"input"};
+        for(int j=0;j<10000;++j)base.points<<QPointF(j,j==234?5.:0.);
+        synthetic.showLines({base,big},"ms","mV","group",1);
+        check(synthetic.yHigh()>=5 && synthetic.yHigh()<900 && synthetic.readings().size()==4,"both limit markers");
+        QElapsedTimer perf;perf.start();
+        for(int i=0;i<20;++i){QTest::mouseMove(&synthetic,QPoint(60+i,150));synthetic.grab();}
+        check(true,"20 redraws 10k samples ms "+QString::number(perf.elapsed()));
+        synthetic.scaleMode(1);
+        check(synthetic.yHigh()>=900 && synthetic.yLow()<=-200 && synthetic.readings().size()==2,"show all extrema");
+        for(int i=1;i<8;++i)if(tabs->isTabVisible(i)){
+            tabs->setCurrentIndex(i);shot("section"+QString::number(i));
+        }
+        // Restore the data after exercising the confirmation on an encoded
+        // row. These edits are confined to the probe's disposable workspace.
+        side->setCurrentIndex(0);tabs->setCurrentIndex(0);
+        watch->stop();
+        auto encoded=data;
+        encoded.rows[1].features={1.,2.,3.,4.};
+        editor->replace(encoded,false);
+        editor->selectRows({0,1});
+        work->findChild<QComboBox*>("spikeRow")->setCurrentIndex(1);
+        work->findChild<QComboBox*>("spikeInput")->setCurrentIndex(input);
+        check(work->findChild<QComboBox*>("spikeRow")->currentData().toInt()==1 &&
+              !editor->data().rows[1].features.empty(),"active encoded row");
+        auto answer=[&](QString text,bool apply){
+            delay->selectAll();QTest::keyClicks(delay,text);
+            bool seen=false;
+            QTimer::singleShot(40,editor,[&]{
+                if(auto* box=editor->findChild<QDialog*>("detachPattern")){
+                    auto* buttons=box->findChild<QDialogButtonBox*>();
+                    seen=buttons && buttons->button(QDialogButtonBox::Cancel)->isDefault();
+                    record(seen?"default cancel":"unexpected dialog default");
+                    box->grab().save(path()+"/detach.png");
+                    if(buttons)buttons->button(apply?QDialogButtonBox::Ok:QDialogButtonBox::Cancel)->click();
+                    else box->reject();
+                }
+            });
+            QTest::keyClick(delay,Qt::Key_Return);
+            QTest::qWait(70);
+            check(seen,"confirmation for "+text);
+        };
+        for(auto text:{"nan","-1"}){
+            delay->selectAll();QTest::keyClicks(delay,text);QTest::keyClick(delay,Qt::Key_Return);
+            check(delay->property("invalidDelay").toBool(),"reject "+QString(text));
+        }
+        answer("0.003",false);
+        check(editor->data().rows[1].features==encoded.rows[1].features &&
+            editor->data().rows[1].seconds==encoded.rows[1].seconds,"declined and invalid edits preserved input");
+        answer("12.75",true);
+        check(editor->data().rows[1].features.empty() &&
+            std::abs(editor->data().rows[1].seconds.at(input)-.01275)<1e-14,"detach one pattern");
+        auto decoded=decodeDataset(QJsonDocument(encodeDataset(editor->data())).toJson());
+        check(decoded.rows[1].seconds==editor->data().rows[1].seconds &&
+            decoded.rows[0].seconds==encoded.rows[0].seconds,"edited input roundtrip");
+        for(auto* a:editor->actions())if(a->shortcut()==QKeySequence::Undo)a->trigger();
+        check(editor->data().rows[1].features==encoded.rows[1].features &&
+            editor->data().rows[1].seconds==encoded.rows[1].seconds,"undo restores features");
+        editor->replace(data,false);
+        bool modalHelp=false;
+        QTimer::singleShot(100,editor,[&]{
+            auto* dialog=editor->findChild<QDialog*>("spikePatternEditor");
+            if(!dialog)return;
+            auto* target=dialog->findChild<QTableWidget*>("inputDelays");
+            if(target){
+                QTest::keyClick(target,Qt::Key_F1);
+                auto* guide=dialog->findChild<UHelpWindow*>("contextManual");
+                modalHelp=guide && guide->isVisible() && guide->findChild<QTextBrowser*>()->source().fragment()=="spikes";
+            }
+            dialog->reject();
+        });
+        editor->editRow(0);
+        check(modalHelp,"modal F1");
+        auto* open=host->findChild<QAction*>("openProjectAction");
+        check(open && open->shortcut()==QKeySequence::Open,"Ctrl+O project only");
+        bool patternsKey=false;
+        for(auto* a:editor->actions()){
+            check(a->shortcut()!=QKeySequence::Open,"no duplicate project shortcut");
+            if(a->shortcut()==QKeySequence("Ctrl+Shift+O"))patternsKey=true;
+        }
+        check(patternsKey,"separate pattern shortcut");
+        record("PASS");qApp->quit();return;
+    }
     auto comparison=work->findChild<QTableWidget*>("comparisonRows");
     check(comparison && (comparison->rowCount()>0 || home->findCard(key)["references"].toArray().isEmpty()),"comparison");
     if(mode=="visual"){
@@ -224,12 +447,32 @@ inline void studies(QWidget* window,RDK::UApplication& app){
                 check(loaded.result.config.compatibility==2 && loaded.stages.size()==1,"archived mode and responses");
             }
         }
+    }else if(mode=="boundary"){
+        for(int count=1;count<=151;++count){
+            button("stepAnswer")->click();
+            wait("paused",120000);
+            auto& current=work->results().back();
+            check(current.checks.size()==count && current.stages.size()==count/150,"one response "+QString::number(count));
+            const auto part=QString::number((count-1)%150+1)+"/150";
+            check(status->text().contains(count<=150?"1/14":"2/14") && status->text().contains(part),"stage number "+part);
+            if(count>=149){
+                auto text=status->text();
+                tabs->setCurrentIndex(0);tabs->setCurrentIndex(tabs->count()-1);
+                check(text==status->text(),"keep progress on tab switch");
+                shot("response"+QString::number(count));
+            }
+        }
+        button("stop")->click();wait("stopped",15000);
+        check(status->text().contains("151/2100") && status->text().contains("1/150"),"partial progress");
+        shot("stopped");
     }else if(mode=="steps"){
         auto step=button("step");auto geometry=step->geometry();
         step->click();wait("paused",50000);check(geometry==step->geometry(),"stable step");
         check(work->results().back().result.history.size()==1,"one iteration");
         button("stepAnswer")->click();wait("paused",90000);
         check(work->results().back().checks.size()==1,"one response");
+        check(status->text().contains("1/14") && status->text().contains("1/150"),"stage and partial");
+        shot("stage");
         check(work->results().back().result.history.size()==5,"one plus four");
         button("pause")->click();QTest::qWait(70);button("pause")->click();wait("paused",8000);
         button("stop")->click();wait("stopped",15000);shot("stopped");

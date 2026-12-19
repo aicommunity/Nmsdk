@@ -42,7 +42,7 @@ matrix=[
     (1366,725,1.,'ru',False,False,False,'Iris2022'),
     (1920,1016,1.5,'ru',False,True,False,'IrisMean2022'),
     (1600,900,1.25,'en',True,False,False,'IrisOrder')]
-keys={'eremenko-mean':'IrisMean2022','eremenko-switch':'Iris2022',
+keys={'boundary':'epoch-51-61','workspace':'Learner','workspace-en':'Learner','eremenko-mean':'IrisMean2022','eremenko-switch':'Iris2022',
       'eremenko-step':'Iris2022','eremenko-full':'Iris2022','train':'Learner','mean':'iris-mean','steps':'epoch-51-61','check':'Equal-22-B','changed':'Equal-22-B','pca':'PCAReplay','network':'MC01Learner',
       'network-spike':'SpikeLearner','network-spike-trainer':'SpikeTrainer'}
 
@@ -61,6 +61,8 @@ def copy_assets(folder, job, key):
 def run(job):
     visual=job.startswith('v')
     width,height,scale,lang,dark,compact,large,key=matrix[int(job[1:]) if visual else 0]
+    if job=='workspace-en':
+        width,height,scale,lang,dark,compact=1920,1080,1.5,'en',True,True
     panel=job.startswith(("Equal-","Mixed-","RC-","trainer-"))
     key=job if panel or job.startswith(('Legacy-','replay-')) else keys.get(job,key)
     path=out/job
@@ -72,6 +74,7 @@ def run(job):
     if windows:
         env.update(PATH=os.pathsep.join([str(qt/'bin'),str(bin_dir/'Platform/Win'),env['PATH']]),
                    QT_PLUGIN_PATH=str(qt/'plugins'),QT_QPA_FONTDIR='C:/Windows/Fonts')
+    env['STUDY_MANUAL']=str(bin_dir/'Help')
     if job in ('v6','v7'):env['STUDY_AUTO']='1'
     if large:env['STUDY_FONT']='1'
     if dark:env['PANEL_DARK']='1'
