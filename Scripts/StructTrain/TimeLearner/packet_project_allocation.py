@@ -20,20 +20,25 @@ PRIOR_TARGETS = ((20, 257, 371, 520), (20, 79, 354, 520), (20, 97, 302, 520),
 
 
 def allocate(reader, previous, binary, commits, *, name='C6'):
-    cm.require(name in ('C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12'), 'unknown experiment')
+    cm.require(name in ('C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13'), 'unknown experiment')
     centers = PRIOR_TARGETS
-    if name in ('C8', 'C9', 'C10', 'C11', 'C12'):
+    if name in ('C8', 'C9', 'C10', 'C11', 'C12', 'C13'):
         centers += ((20, 139, 287, 520),)
-    if name in ('C9', 'C10', 'C11', 'C12'):
+    if name in ('C9', 'C10', 'C11', 'C12', 'C13'):
         centers += ((20, 332, 375, 520),)
-    if name in ('C10', 'C11', 'C12'):
+    if name in ('C10', 'C11', 'C12', 'C13'):
         centers += ((20, 108, 204, 520),)
     if name == 'C10':
         cm.require(read(previous / 'commitment.json')['design'] ==
                    '397c424f2534e1255150bfdfbd21bb4ded3b49a7f342f59f75fb35053fe1f0d2',
                    'original C9 allocation required')
-    if name in ('C11', 'C12'):
+    if name in ('C11', 'C12', 'C13'):
         centers += ((20, 180, 226, 520),)
+    if name == 'C13':
+        centers += ((20, 152, 236, 520), (20, 138, 425, 520))
+        cm.require(read(previous / 'commitment.json')['design'] ==
+                   '6cef6e6ad638e835c01aa11b75878ea39d716d9d81818d776bc3f20ba54ebbb7',
+                   'original C12 allocation required')
     if name == 'C12':
         centers += ((20, 152, 236, 520),)
         cm.require(read(previous / 'commitment.json')['design'] ==
@@ -55,19 +60,19 @@ def allocate(reader, previous, binary, commits, *, name='C6'):
         for p in [t, *controls(t.ticks)]:
             if p not in banned:
                 banned.append(p)
-    if name in ('C7', 'C8', 'C9', 'C10', 'C11', 'C12'):
+    if name in ('C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13'):
         cm.require(prior.target.ticks == centers[-1], 'previous seal required')
         for ticks in centers:
             cm.require(cm.packet(ticks) in banned, 'incomplete prior history')
         for p in controls(prior.target.ticks):
             if p not in banned:
                 banned.append(p)
-    if name in ('C8', 'C9', 'C10', 'C11', 'C12'):
+    if name in ('C8', 'C9', 'C10', 'C11', 'C12', 'C13'):
         for x, y in ((211,462), (179,433), (183,440)):
             p = cm.packet((20, x, y, 520))
             if p not in banned:
                 banned.append(p)
-    if name in ('C9', 'C10', 'C11', 'C12'):
+    if name in ('C9', 'C10', 'C11', 'C12', 'C13'):
         # Include the joint training foil for C8 and the development runs.
         additional = [cm.packet((20, 333, 376, 520))]
         for x, y in ((300, 343), (316, 359), (354, 398)):
@@ -80,7 +85,7 @@ def allocate(reader, previous, binary, commits, *, name='C6'):
         for p in additional:
             if p not in banned:
                 banned.append(p)
-    if name in ('C10','C11', 'C12'):
+    if name in ('C10','C11', 'C12', 'C13'):
         # The C9R recheck reused C9. Add its joint foil, both development
         # panels and the support of the adaptive early maximum probes.
         development = ((20,104,200,520), (20,112,208,520))
@@ -104,30 +109,30 @@ def allocate(reader, previous, binary, commits, *, name='C6'):
         train_host=17, test_hosts=[17, 11, 4], cold_host=17,
         budget_seconds=dict(D=3600, A=2100, block=1800, cold=600),
         reader_versions={p.name: sha(p) for p in sorted(Path(__file__).parent.glob('*.py'))})
-    if name in ('C8', 'C9', 'C10', 'C11', 'C12'):
+    if name in ('C8', 'C9', 'C10', 'C11', 'C12', 'C13'):
         declaration.update(robust=True, start=declaration['start'] + ', PacketRobustness=1',
                            gate=declaration['gate'] + ' Lower bound includes the predicted training floor.'
                            f' Confirm the measured late peak within 1e-10. No parameter tuning on {name}.')
-    if name in ('C7', 'C8', 'C9', 'C10', 'C11', 'C12'):
+    if name in ('C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13'):
         declaration.update(distant_from=[list(t) for t in centers],
                            distance='max(abs(dx),abs(dy)) > 20 for each prior common target')
-    if name in ('C9', 'C10', 'C11', 'C12'):
+    if name in ('C9', 'C10', 'C11', 'C12', 'C13'):
         declaration.update(reserve_controls=True, known_target=False,
                            support='seven distinct valid training controls reserved before panel draws',
                            distant_from=declaration['distant_from'] +
                            [[20, x, y, 520] for x, y in ((300,343),(316,359),(354,398),
                                                          (210,461),(178,432),(182,439))])
-    if name in ('C10','C11', 'C12'):
+    if name in ('C10','C11', 'C12', 'C13'):
         declaration.update(reserve_early=True, previous_design=read(previous / 'commitment.json')['design'])
         declaration['distant_from'].extend(list(t) for t in development)
         declaration['support'] += ', including all possible early-peak probes'
-    if name in ('C11', 'C12'):
+    if name in ('C11', 'C12', 'C13'):
         declaration.update(prefix=dict(ticks=[490,510], metric='euclidean', role='diagnostic only',
             radius='half nearest training distance, zero disables, strict comparison',
             omitted='model-only removal of pulse four, identical history through tick 519',
             baseline='target rank by potential at tick 510, no adjusted decision',
             criterion='one target cue, no cue on 32 held-out negatives, no early output, repeat equal'))
-    if name == 'C12':
+    if name in ('C12','C13'):
         # D319 used C11 and a C11 foil. Shifted copies have the same relative
         # identity. Three-pulse and delayed completions are off the 25 ms grid.
         cm.require(cm.packet((20,138,235,520)) in banned, 'D319 foil not excluded')
@@ -136,19 +141,23 @@ def allocate(reader, previous, binary, commits, *, name='C6'):
             verification='match PacketPrefixTicks in all blocks and cold replay; [] if disabled',
             sensitivity='secondary: shift voltage taps only by -1 or +1, unchanged reference',
             unavailable='radius zero: report unavailable; do not score as negative')
+    if name == 'C13':
+        declaration['contrasts'] = dict(second=4, third=4, both=8, other=16,
+            required_offsets=[[-2,0],[2,0],[0,-2],[0,2],[1,-1],[-1,1]],
+            rule='reserve contrasts before calibration; first admissible target by geometry and history')
     write(reader / 'declaration.json', declaration)
     commitment = al.seal(reader / 'sealed', os.urandom(32), banned, declaration)
     d, _ = al.verify_seal(reader / 'sealed', commitment)
     neighbours = controls(d.target.ticks)
-    if name in ('C8', 'C9', 'C10', 'C11', 'C12'):
+    if name in ('C8', 'C9', 'C10', 'C11', 'C12', 'C13'):
         _, x, y, _ = d.target.ticks
         neighbours.append(cm.packet((20, x+1, y+1, 520)))
-    if name in ('C10','C11', 'C12'):
+    if name in ('C10','C11', 'C12', 'C13'):
         cm.require(set(al.early_probes(d.target.ticks)).isdisjoint(d.calibration+d.test),
                    'adaptive control overlap')
     for p in neighbours:
         p.identities()
-    cm.require(len(set(neighbours)) == (7 if name in ('C8', 'C9', 'C10', 'C11', 'C12') else 6) and
+    cm.require(len(set(neighbours)) == (7 if name in ('C8', 'C9', 'C10', 'C11', 'C12', 'C13') else 6) and
                not set(neighbours).intersection((*d.calibration, *d.test)), 'control overlap')
     write(reader / 'controls.json', [al.stimulus(p) for p in neighbours])
     return commitment
@@ -177,7 +186,7 @@ def task(reader, folder, method, phase):
             first = index*11
             base.update(inputs=[p.ticks for p in design.test[first:first+11]],
                         start=first, node=desc['test_hosts'][index], limit=limit['block'])
-    if desc.get('name') in ('C9', 'C9R', 'C10', 'C11', 'C12'):
+    if desc.get('name') in ('C9', 'C9R', 'C10', 'C11', 'C12', 'C13'):
         # Bind release to the specific sealed split, executable and component.
         cm.require(method in ('D','A') and phase in ('train','part0','part1','part2','cold'),
                    'unsupported task')
@@ -196,7 +205,7 @@ def admit(reader, folder, method):
     design, banned = al.verify_seal(r, commitment)
     prefix = method + '-train'
     desc = read(reader / 'declaration.json')
-    if desc.get('name') in ('C9', 'C9R', 'C10', 'C11', 'C12'):
+    if desc.get('name') in ('C9', 'C9R', 'C10', 'C11', 'C12', 'C13'):
         job = read(folder / (prefix+'.json'))
         verify_declaration(reader)
         cm.require(job['method'] == method and job['train'] and job['phase'] == 'train' and
@@ -331,7 +340,7 @@ def score(reader, folder, method):
         cm.require(read(task_file)['model'] == admission['model'], 'model changed')
         block, _, _, graph = observation(folder / name, task_file)
         cm.require(graph == admission['proof']['graph'], 'graph changed')
-        if experiment == 'C12':
+        if experiment in ('C12','C13'):
             ticks = json.loads(properties(folder / name)['PacketPrefixTicks'])
             if method == 'D':
                 cue = json.loads(admission['model'])['prefix']
@@ -346,7 +355,17 @@ def score(reader, folder, method):
                          admission['sha'], rows, cold)
     if method == 'D' and experiment == 'C11':
         result['prefix'] = prefix_summary(rows, cold, design, admission, result)
-    if method == 'D' and experiment == 'C12':
+    if method == 'D' and experiment in ('C12','C13'):
         result['prefix'] = live_summary(rows, cold, design, admission, result, recorded)
+    if experiment == 'C13':
+        al.check_contrasts(design)
+        groups = {}
+        for group in ('second','third','both','other'):
+            slots = [i for i,p in enumerate(design.test) if al.contrast_group(design.target,p)==group]
+            groups[group] = dict(slots=slots, false_positives=sum(
+                bool(result['observed'][i]['spikes']) for i in slots))
+        cm.require(sum(g['false_positives'] for g in groups.values()) ==
+                   result['false_positives'], 'inconsistent contrast totals')
+        result['contrasts'] = groups
     write(reader / (method+'-result.json'), result)
     return result

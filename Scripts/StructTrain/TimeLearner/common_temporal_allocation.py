@@ -41,7 +41,31 @@ def early_probes(ticks):
     return [packet((20, 60, k, 520)) for k in range(max(100, y-9), min(480, y+9)+1)]
 
 
-def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve_early=False):
+def contrast_group(target, row):
+    dx, dy = [v-u for u, v in zip(target.ticks[1:3], row.ticks[1:3])]
+    if not dx and not dy:
+        return "target"
+    if max(abs(dx), abs(dy)) > WIDTH:
+        return "other"
+    return "both" if dx and dy else "second" if dx else "third"
+
+
+def check_contrasts(design):
+    """C13. Count one-coordinate controls separately, before inspecting outputs."""
+    from collections import Counter
+    groups = Counter(contrast_group(design.target, row) for row in design.test)
+    require(groups == dict(target=1, second=4, third=4, both=8, other=16),
+            "contrast distribution")
+    _, x, y, _ = design.target.ticks
+    shifts = {(p.ticks[1]-x, p.ticks[2]-y) for p in design.test}
+    require({(-2,0), (2,0), (0,-2), (0,2), (1,-1), (-1,1)} <= shifts,
+            "missing close contrasts")
+    avoid = training_controls(design.target.ticks) + early_probes(design.target.ticks)
+    require(set(avoid).isdisjoint(design.test + design.calibration), "training overlap")
+
+
+def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve_early=False,
+             contrasts=False):
     """Exclude the closed WIDTH-neighbourhood of each listed historical target.
 
     Only the target is subject to this additional constraint. Keep the original
@@ -58,6 +82,51 @@ def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve
     for row in excluded:
         for index, key in zip(used, row.identities(historical=True)):
             index.add(key)
+
+    require(not contrasts or (reserve_controls and reserve_early), "contrast controls")
+    reserved = []
+
+    def unused(row):
+        return all(k not in s for s, k in zip(used, row.identities()))
+
+    def select_contrasts(t):
+        # Reserve the most informative six inputs before calibration. Choose
+        # two further axial offsets from each axis and six joint shifts using
+        # the same reader-side seed. Only grid support and history enter here.
+        _, x, y, _ = t
+        if x < 62 or y > 478 or y-x < 42:
+            return []
+        avoid = set(training_controls(t) + early_probes(t))
+
+        def candidate(dx, dy):
+            if x+dx < 60 or y+dy > 480 or y+dy-x-dx < 40:
+                return None
+            p = packet((20, x+dx, y+dy, 520))
+            return p if p not in avoid and unused(p) else None
+
+        out = [candidate(i, j) for i, j in
+               ((-2,0), (2,0), (0,-2), (0,2), (1,-1), (-1,1))]
+        if None in out:
+            return []
+        for axis in (0, 1):
+            options = []
+            for h in range(-WIDTH, WIDTH+1):
+                if abs(h) <= 2:
+                    continue
+                q = candidate(h,0) if axis == 0 else candidate(0,h)
+                if q is not None:
+                    options.append(q)
+            if len(options) < 2:
+                return []
+            for _ in range(2):
+                out.append(options.pop(draw.choose(len(options))))
+        while len(out) < 16:
+            dx, dy = (draw.choose(2*WIDTH+1)-WIDTH for _ in range(2))
+            if dx and dy:
+                q = candidate(dx, dy)
+                if q is not None and q not in out:
+                    out.append(q)
+        return out
 
     def fresh(target=None, close=None):
         while True:
@@ -82,6 +151,10 @@ def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve
             keys = row.identities()
             if any(k in s for s, k in zip(used, keys)):
                 continue
+            if target is None and contrasts:
+                reserved[:] = select_contrasts(row.ticks)
+                if not reserved:
+                    continue
             for index, key in zip(used, keys):
                 index.add(key)
             return row
@@ -97,8 +170,15 @@ def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve
             for s, k in zip(used, p.identities()):
                 s.add(k)
 
+    for row in reserved:
+        for s, k in zip(used, row.identities()):
+            s.add(k)
+
     def panel(n, calibration):
-        rows = [fresh(target, i < n//2) for i in range(n)]
+        if contrasts and not calibration:
+            rows = reserved + [fresh(target, False) for _ in range(n//2)]
+        else:
+            rows = [fresh(target, i < n//2) for i in range(n)]
         if not calibration:
             rows.append(target)
         for i in range(len(rows)-1, 0, -1):
@@ -107,6 +187,8 @@ def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve
         return tuple(([target] if calibration else [])+rows)
 
     design = Design(target, panel(16, True), panel(32, False))
+    if contrasts:
+        check_contrasts(design)
     return design, design.verify(excluded), draw.count
 
 
@@ -121,7 +203,8 @@ def seal(directory, seed, excluded, declaration):
     design, fingerprint, draws = allocate(seed, excluded,
                                           distant_from=declaration.get("distant_from", ()),
                                           reserve_controls=declaration.get("reserve_controls", False),
-                                          reserve_early=declaration.get("reserve_early", False))
+                                          reserve_early=declaration.get("reserve_early", False),
+                                          contrasts=declaration.get("name") == "C13")
     root.mkdir(mode=0o700)
     def write(name, raw):
         p = root/name
@@ -164,7 +247,8 @@ def verify_seal(directory, commitment):
     d, uid, count = allocate(bytes.fromhex(allocation["seed"]), previous,
                              distant_from=allocation["declaration"].get("distant_from", ()),
                              reserve_controls=allocation["declaration"].get("reserve_controls", False),
-                             reserve_early=allocation["declaration"].get("reserve_early", False))
+                             reserve_early=allocation["declaration"].get("reserve_early", False),
+                             contrasts=allocation["declaration"].get("name") == "C13")
     require(count == allocation["draws"] and uid == commitment["design"], "allocation mismatch")
     for name, key, expected in [
             ("train.json", "train", stimulus(d.target)),
