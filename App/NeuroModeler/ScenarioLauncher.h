@@ -32,10 +32,10 @@ class ScenarioController : public QObject {
     std::map<QString,std::unique_ptr<IScenario>> instances;
     QString current;
     bool switching=false;
-    void installMenu(IScenario*);
+    void installMenu(IScenario*,QString id);
 public:
     ScenarioRegistry registry;
-    bool start(QString id,QString config={},bool force=false,bool persist=true);
+    bool start(QString id,QString config={},bool force=false,bool persist=true,UComponentGuiContext component={});
     void change(QString id={});
     bool canExit();
     QMainWindow* activeWindow();

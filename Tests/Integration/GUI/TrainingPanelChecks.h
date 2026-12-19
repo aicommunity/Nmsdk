@@ -1,5 +1,6 @@
 #pragma once
 #include <QTest>
+#include "UHelpWindow.h"
 #include <QTabBar>
 #include <QStyleOptionButton>
 #include <QSignalSpy>
@@ -74,6 +75,17 @@ void run(StructuralTrainingWorkspace* work,Check check,Save save,bool embedded){
     tabs->setCurrentIndex(0);
     work->findChild<PatternDatasetWidget*>()->selectRows({0});
     QTest::qWait(120);
+    if(qEnvironmentVariableIsSet("PANEL_FINISH")){
+        qApp->setProperty("localManualRoot",qEnvironmentVariable("STUDY_MANUAL"));
+        auto* wave=work->findChild<QWidget*>("waveform");
+        QTest::keyClick(wave,Qt::Key_F1);
+        QTest::qWait(100);
+        auto manuals=host->findChildren<UHelpWindow*>("contextManual");
+        check(manuals.size()==1 && manuals.front()->isVisible() &&
+            manuals.front()->findChild<QTextBrowser*>()->source().fragment()=="signal0","one contextual guide");
+        manuals.front()->hide();
+        host->activateWindow();QTest::qWait(70);
+    }
     save(work,"ready");
     save(bar,"before");
     const auto original=geometry();
@@ -137,7 +149,9 @@ void run(StructuralTrainingWorkspace* work,Check check,Save save,bool embedded){
         save(work,"complete");
     }else{
         pause->click();stable();
+        QElapsedTimer latency;latency.start();
         pause->click();stable();
+        check(state->property("state")=="paused","pause response ms "+QString::number(latency.elapsed()));
         stop->click();wait("stopped");
         button("undoRebuild")->click();wait("ready");
         if(!embedded && qEnvironmentVariableIsSet("PANEL_KEYS")){

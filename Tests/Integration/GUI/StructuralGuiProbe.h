@@ -49,8 +49,26 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
             if(height<=0) height=640;
             expect(app.GetProjectOpenFlag(),"project");
             UComponentGuiContext ctx{type=="NPCAClassifier"?"NPCAClassifier":"Subject",type,0};
-            auto* menu=window.findChild<QAction*>("newMC03Learner");
-            expect(menu,"multiclass menu");
+            auto* modeMenu=window.findChild<QMenu*>("scenarioMenu");
+            expect(modeMenu && modeMenu->title()=="Mode","single Mode menu");
+            QStringList titles;
+            std::function<void(QAction*)> inspect=[&](QAction* action){
+                if(action->isSeparator())return;
+                report("action "+action->text());
+                expect(!action->text().contains(QRegularExpression("[А-Яа-яЁё]")),"non-English command: "+action->text());
+                if(auto* sub=action->menu()){
+                    if(sub->objectName()=="menuRecentConfigs")return;
+                    for(auto* child:sub->actions())inspect(child);
+                }
+            };
+            for(auto* action:window.menuBar()->actions()){
+                titles<<action->text();inspect(action);
+            }
+            expect(titles.indexOf("View")>=0 && titles.indexOf("View")+1==titles.indexOf("Window"),"View before Window");
+            expect(titles.count("Mode")==1 && !titles.contains("Laboratory") && !titles.contains("Experiments"),"one switcher");
+            expect(modeMenu->findChild<QAction*>("switch-designer")->isChecked(),"current mode");
+            expect(window.findChild<QMenu*>("menuFile")->findChild<QAction*>("neuronLabCopy"),"copy action in File");
+            expect(!modeMenu->findChild<QMenu*>("startupMenu"),"startup belongs in View");
             if(type=="NNeuronLearner")
             {
                 PulseLibNeuronLearnerComponentControllerWidget old(nullptr,&app);
@@ -66,7 +84,9 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
                 if(auto* box=qobject_cast<QMessageBox*>(QApplication::activeModalWidget()))
                 {
                     report("modal "+box->text());
-                    if(scenario=="menu" && box->standardButtons().testFlag(QMessageBox::Yes))
+                    if(scenario=="menu" && box->standardButtons().testFlag(QMessageBox::Discard))
+                        box->button(QMessageBox::Discard)->click();
+                    else if(scenario=="menu" && box->standardButtons().testFlag(QMessageBox::Yes))
                         box->button(QMessageBox::Yes)->click();
                     else box->reject();
                 }
@@ -75,45 +95,50 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
             if(scenario=="menu")
             {
                 app.SetConfigsMainPath(dir.absolutePath().toStdString()+"/");
+                grab(&window,"design");
+                modeMenu->ensurePolished();modeMenu->adjustSize();grab(modeMenu,"modes");
+                modeMenu->findChild<QAction*>("switch-structural-training")->trigger();
+                QTest::qWait(150);
+                expect(!window.isVisible(),"designer hidden");
+                QAction* menu=nullptr;
+                for(auto* top:QApplication::topLevelWidgets())
+                    if(top->objectName()=="structuralMain" && top->isVisible())menu=top->findChild<QAction*>("newMC03Learner");
+                expect(menu,"multiclass template belongs to training");
                 menu->trigger();
                 QTest::qWait(500);
                 auto path=QDir::fromNativeSeparators(QString::fromLocal8Bit(app.GetProjectPath().c_str()));
                 report(path);
                 expect(path.contains("/Users/StructuralTraining/MC03Learner-"),"demo not loaded");
                 expect(QFileInfo::exists(QDir(path).filePath("patterns.json")),"missing patterns");
-                grab(&window,"created");
+
                 for(auto* w:QApplication::allWidgets())
                     if(auto* form=qobject_cast<StructuralTrainingWorkspace*>(w))
-                        if(form->isVisible()) {report("PASS"); std::_Exit(0);}
+                        if(form->isVisible()) {grab(form->window(),"created");report("PASS"); std::_Exit(0);}
                 expect(false,"new workspace not opened");
             }
             if(qEnvironmentVariableIsSet("PANEL_DARK"))UStyleManager::instance()->switchTheme("Modern Dark",qApp);
             window.openComponentGuiFromScheme(ctx);
             QTest::qWait(100);
-            grab(&window,"host");
+            expect(!window.isVisible(),"no embedded workspace");
             StructuralTrainingWorkspace* pane=nullptr;
             for(auto* w:QApplication::allWidgets())
                 if(auto* training=qobject_cast<StructuralTrainingWorkspace*>(w)) pane=training;
             expect(pane,"registered form");
-            auto* host=pane->findChild<QWidget*>("ComponentGuiQuickActionsPanel");
-            auto* protocol=pane->findChild<QWidget*>("protocol");
-            if(host && host->isVisible())
-            {
-                report(QString("host actions %1 %2  selector %3 %4").arg(host->x()).arg(host->width())
-                  .arg(protocol->x()).arg(protocol->width()));
-                expect(!host->geometry().intersects(protocol->geometry()),"overlapping host actions");
-            }
+            expect(pane->window()->objectName()=="structuralMain" && pane->isVisible(),"separate mode");
+            grab(pane->window(),"host");
             if(scenario=="panel"){
                 panel_test::run(pane,expect,grab,true);
                 report("PASS");std::_Exit(0);
             }
             if(scenario=="host")
             {
-                for(auto* tool:host->findChildren<QToolButton*>())
-                    if(tool->text()=="To Secondary") {tool->click();break;}
-                QTest::qWait(100);
-                expect(pane->window()!=window.window(),"floating host");
-                grab(pane->window(),"secondary");
+                auto original=app.GetProjectPath();
+                pane->window()->findChild<QAction*>("switch-designer")->trigger();
+                QTest::qWait(150);
+                expect(window.isVisible() && !pane->isVisible() && app.GetProjectPath()==original,"return to design");
+                window.openComponentGuiFromScheme(ctx);QTest::qWait(150);
+                expect(pane->isVisible() && !window.isVisible() && app.GetProjectPath()==original,"resume same training");
+                grab(pane->window(),"resumed");
                 report("PASS");
                 std::_Exit(0);
             }

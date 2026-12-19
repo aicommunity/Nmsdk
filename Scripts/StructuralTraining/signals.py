@@ -22,4 +22,4 @@ with (archive/'traces.bin').open('rb') as binary:
         if i>=len(meta['history']) and data and max(p[2] for p in data)>0:break
     else:raise ValueError("No output spikes")
     print(i,len(data),[max(p[c] for p in data) for c in range(3)])
-    Path(sys.argv[2]).write_text('time_s,sum_V,output\n'+''.join(','.join(map(str,p))+'\n' for p in data))
+    Path(sys.argv[2]).write_text('time_s,sum_U,output\n'+''.join(','.join(map(str,p))+'\n' for p in data))

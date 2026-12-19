@@ -455,7 +455,7 @@ int main(int argc, char *argv[])
     controller.registry.add({"designer",local("Общий (Проектирование)","General (Design)"),
        local("Собирайте модели из компонентов, настраивайте связи и параметры. Запускайте расчёты и наблюдайте сигналы на графиках.",
              "Build models from components, edit connections and parameters, run simulations and inspect signals."),
-       scenarios::designerArt},[&]{
+       scenarios::designerArt,"Design"},[&]{
         auto designer=std::make_unique<DesignerScenario>();
         designer->host=std::make_unique<UGEngineControlWidget>(nullptr,&application);
         auto& w=*designer->host;
@@ -466,8 +466,11 @@ int main(int argc, char *argv[])
         shell->setStrip(strip);
         strip->bindHost(&w);
         shell->installWindowMenuActions();
-        NMSDK::structural::ui::installStructuralTrainingMenu(w, AppCore.application);
-        NMSDK::lab::installLabMenu(w,application,[&controller](QString path){controller.start("neuron-lab",path,false,false);});
+        w.setProperty("workspaceCaption"," · Design");
+        NMSDK::structural::ui::routeTrainingComponents(w,[&controller](const UComponentGuiContext& component){
+            controller.start("structural-training",{},false,true,component);
+        });
+        NMSDK::lab::installLabCopyAction(w,application,[&controller](QString path){controller.start("neuron-lab",path,false,false);});
         shell->loadSettings(QString::fromStdString(AppCore.guiShellPreset));
 
 #ifdef RDK_USE_LLM

@@ -17,6 +17,7 @@ parser.add_argument('label')
 parser.add_argument('jobs', nargs='*')
 parser.add_argument('--workers', type=int, default=2)
 parser.add_argument('--platform', default='offscreen')
+parser.add_argument('--guide',action='store_true',help='Capture high resolution guide images at double density')
 args=parser.parse_args()
 build=args.build.resolve()
 runtime=build/'runtime/Release'
@@ -42,7 +43,7 @@ matrix=[
     (1366,725,1.,'ru',False,False,False,'Iris2022'),
     (1920,1016,1.5,'ru',False,True,False,'IrisMean2022'),
     (1600,900,1.25,'en',True,False,False,'IrisOrder')]
-keys={'eremenko-mean':'IrisMean2022','eremenko-switch':'Iris2022',
+keys={'boundary':'epoch-51-61','workspace':'Learner','workspace-en':'Learner','eremenko-mean':'IrisMean2022','eremenko-switch':'Iris2022',
       'eremenko-step':'Iris2022','eremenko-full':'Iris2022','train':'Learner','mean':'iris-mean','steps':'epoch-51-61','check':'Equal-22-B','changed':'Equal-22-B','pca':'PCAReplay','network':'MC01Learner',
       'network-spike':'SpikeLearner','network-spike-trainer':'SpikeTrainer'}
 
@@ -60,18 +61,35 @@ def copy_assets(folder, job, key):
 
 def run(job):
     visual=job.startswith('v')
+    mode='steps' if job=='steps-en' else job
     width,height,scale,lang,dark,compact,large,key=matrix[int(job[1:]) if visual else 0]
+    if job=='workspace-en':
+        width,height,scale,lang,dark,compact=1920,1080,1.5,'en',True,True
+    if args.guide:
+        width,height,scale=2732,1450,2.
+        if job in ('workspace-en','v2','v4','steps-en'):
+            width,height,lang,dark,compact=2560,1440,'en',True,True
     panel=job.startswith(("Equal-","Mixed-","RC-","trainer-"))
-    key=job if panel or job.startswith(('Legacy-','replay-')) else keys.get(job,key)
+    key=job if panel or job.startswith(('Legacy-','replay-')) else keys.get(mode,key)
     path=out/job
     path.mkdir(parents=True)
     copy_assets(path,job,key)
-    env=dict(os.environ,SC_MODE='studies',SC_DIR=str(path),SC_COUNT='3',STUDY_JOB='visual' if visual else 'panel' if panel else job,
+    env=dict(os.environ,SC_MODE='studies',SC_DIR=str(path),SC_COUNT='3',STUDY_JOB='visual' if visual else 'panel' if panel else mode,
              STUDY_WIDTH=str(width),STUDY_HEIGHT=str(height),STUDY_KEY=key,STUDY_ID='-'+args.label+'-'+job,
              QT_QPA_PLATFORM=args.platform,QT_SCALE_FACTOR=str(scale),NMSDK_TRAINING_LANGUAGE=lang)
     if windows:
         env.update(PATH=os.pathsep.join([str(qt/'bin'),str(bin_dir/'Platform/Win'),env['PATH']]),
                    QT_PLUGIN_PATH=str(qt/'plugins'),QT_QPA_FONTDIR='C:/Windows/Fonts')
+    if args.guide and windows and args.platform=='offscreen':
+        # The offscreen plugin otherwise picks the first installed Latin display
+        # typeface and a different fallback for Cyrillic. Use the Windows UI family.
+        fonts=path/'test-fonts'
+        fonts.mkdir()
+        for font in ['segoeui','segoeuib','segoeuii','segoeuiz','seguisym','consola']:
+            src=Path(os.environ['WINDIR'])/'Fonts'/(font+'.ttf')
+            if src.is_file():shutil.copyfile(src,fonts/src.name)
+        if (fonts/'segoeui.ttf').is_file():env['QT_QPA_FONTDIR']=str(fonts)
+    env['STUDY_MANUAL']=str(bin_dir/'Help')
     if job in ('v6','v7'):env['STUDY_AUTO']='1'
     if large:env['STUDY_FONT']='1'
     if dark:env['PANEL_DARK']='1'

@@ -30,7 +30,7 @@ for name in args.cases or cases:
     source=case/"StructuralTraining/Learner"
     shutil.copytree(demo/"Learner",source)
     embedded=host=="embedded"
-    env=dict(os.environ,PATH=os.pathsep.join(map(str,[runtime,root/"Bin/Platform/Win","C:/Qt/5.15.2/msvc2019_64/bin",os.environ["PATH"]])),
+    env=dict(os.environ,STUDY_MANUAL=str(root/"Bin/Help"),PATH=os.pathsep.join(map(str,[runtime,root/"Bin/Platform/Win","C:/Qt/5.15.2/msvc2019_64/bin",os.environ["PATH"]])),
              QT_PLUGIN_PATH="C:/Qt/5.15.2/msvc2019_64/plugins",QT_QPA_FONTDIR="C:/Windows/Fonts",
              QT_SCALE_FACTOR=str(scale/100),QT_QPA_PLATFORM="windows" if args.windows else "offscreen",
              NMSDK_TRAINING_LANGUAGE=lang,SC_MODE="cli",SC_COUNT="2",SC_DIR=str(case),
@@ -41,7 +41,7 @@ for name in args.cases or cases:
     if theme=="dark":env["PANEL_DARK"]="1"
     if scale==100 and lang=="ru" and theme=="light":env["PANEL_FINISH"]="1"
     if scale in (100,200):env["PANEL_PAGES"]="1"
-    exe="StructuralGuiProbe.exe" if embedded else "ScenarioProbe.exe"
+    exe=os.environ.get("GUI_DRIVER","StructuralGuiProbe.exe") if embedded else os.environ.get("STUDY_DRIVER","ScenarioProbe.exe")
     flags=["--config",str(source/"project.ini")]
     if not embedded:flags+=["--scenario","structural-training"]
     with (case/"driver.log").open("wb") as stream:

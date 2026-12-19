@@ -10,6 +10,7 @@ parser=argparse.ArgumentParser()
 parser.add_argument("build",type=Path)
 parser.add_argument("--historical",action="store_true")
 parser.add_argument("--diagnostic",action="store_true")
+parser.add_argument("--tag",default="",help="Append a label to build alongside a running baseline")
 parser.add_argument("--gui",action="store_true")
 parser.add_argument("--holdout",action="store_true")
 parser.add_argument("--scenarios",action="store_true")
@@ -33,6 +34,9 @@ header=root/"Tests/Integration/GUI"/(target+".h")
 if args.historical: target+="History"
 if args.diagnostic: target+="Diagnostic"
 if args.holdout: target+="Holdout"
+if args.tag:
+    assert args.tag.isalnum()
+    target+=args.tag
 if args.lab:
     text=text.replace("QProgressDialog* d(NULL);",f'#include "{header.as_posix()}"\nQProgressDialog* d(NULL);')
     text=text.replace("    const int result=a.exec();","    lab_test::after(controller);\n    const int result=a.exec();")
