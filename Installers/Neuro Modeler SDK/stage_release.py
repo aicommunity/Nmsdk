@@ -70,10 +70,13 @@ for p in neurons["projects"]:
                     cfg / "NeuronLab/References" / (p["name"] + ".dat")):
         if not fixture.is_file():
             raise FileNotFoundError(fixture)
-help_ru = base / "Help/ru"
-shutil.copy2(here / "Help1231/laboratories.html", help_ru / "laboratories.html")
-start = help_ru / "index.html"
-start.write_text(start.read_text(encoding="utf-8-sig").replace("</h1>", '</h1><p><a href="laboratories.html">Нейронные эксперименты и структурное обучение в NeuroModeler 1.2.3.1</a></p>',1),encoding="utf-8")
+# Use the versioned bilingual manual shipped by Bin, including the mode switcher.
+for locale in ("ru", "en"):
+    for page in ("index", "designer", "neuron-lab", "training", "training-controls",
+                 "training-data", "training-history", "training-plots", "keyboard-shortcuts"):
+        doc = base / "Help" / locale / (page + ".html")
+        if not doc.is_file() or not doc.stat().st_size:
+            raise FileNotFoundError(doc)
 sizes = (len(neurons["projects"]),len(training["projects"]),len({p["path"] for p in training["projects"]}),len(inventory))
 if sizes != (68,272,270,1427):
     raise ValueError(sizes)
