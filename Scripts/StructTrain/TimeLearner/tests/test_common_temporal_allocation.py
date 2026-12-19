@@ -247,3 +247,25 @@ class AllocationTest(unittest.TestCase):
                 with self.assertRaises(FileNotFoundError):
                     task(root, root, m, 'part0')
                 self.assertFalse((root/(m+'-part0.json')).exists())
+
+    def test_c14_same_contrasts_and_no_test_before_admission(self):
+        from ..packet_project_allocation import allocate as project, task
+        from ..common_temporal_allocation import check_contrasts
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            decl = dict(name='C14', reserve_controls=True, reserve_early=True,
+                        robust=True, budget_seconds={'block':1}, binary='a'*64, test_hosts=[17,11,4])
+            (root/'declaration.json').write_text(json.dumps(decl))
+            history = [packet((20,100,270,520))]
+            commit = seal(root/'sealed', bytes(range(32)), history, decl)
+            design, _ = verify_seal(root/'sealed', commit)
+            check_contrasts(design)
+            baseline = allocate(bytes(range(32)), history, reserve_controls=True,
+                                reserve_early=True, contrasts=True)[0]
+            self.assertEqual(design, baseline)
+            with self.assertRaisesRegex(ValueError, 'original C13'):
+                project(root/'new', root/'sealed', 'a'*64, {}, name='C14')
+            for m in 'DA':
+                with self.assertRaises(FileNotFoundError):
+                    task(root, root, m, 'part0')
+                self.assertFalse((root/(m+'-part0.json')).exists())
