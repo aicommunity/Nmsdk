@@ -1,6 +1,6 @@
 """Post-release comparison of two independently admitted Packet25 classifiers."""
 from . import common_temporal_comparison as cm
-from .common_temporal_allocation import verify_seal
+from .common_temporal_allocation import verify_seal, contrast_group
 from .packet_project_reader import read
 from .packet_recheck import FROZEN_D, version_for, verify_declaration
 from .packet_project_worker import write, sha
@@ -37,12 +37,14 @@ def compare(reader, projects):
             v = results[m]['observed'][slot]
             line[m+'_spikes'] = json.dumps(v['spikes'])
             line[m+'_peak'] = max(v['before'], v['after'])
-        if declaration.get('name') == 'C12':
+        if declaration.get('name') in ('C12','C13'):
             cue = results['D']['prefix']
             line['D_prefix_tick'] = (cue['live_ticks'][slot//11][slot%11]
                                      if cue['available'] else None)
             line['D_prefix_distance'] = (cue['observed'][slot]['distance']
                                          if cue['available'] else None)
+        if declaration.get('name') == 'C13':
+            line['contrast'] = contrast_group(design.target,p)
         table.append(line)
     with (reader/'pairs.csv').open('x', newline='', encoding='utf-8-sig') as f:
         out = csv.DictWriter(f, fieldnames=table[0], delimiter=';')
@@ -84,9 +86,12 @@ def compare(reader, projects):
                           cpu=accumulated(v['cpu'] for v in costs.values()),
                           occupied_seconds=accumulated(v['wall'] for v in costs.values()),
                           test_block_wall_max=max(v['wall'] for k,v in costs.items() if k.startswith('part')))
-    if declaration.get('name') == 'C12':
+    if declaration.get('name') in ('C12','C13'):
         summary['D']['prefix'] = {k:v for k,v in results['D']['prefix'].items()
                                   if k not in ('observed', 'live_ticks')}
+    if declaration.get('name') == 'C13':
+        for method in 'DA':
+            summary[method]['contrasts'] = results[method]['contrasts']
     write(reader/'comparison.json', summary)
     return summary
 
@@ -116,11 +121,11 @@ def verify_archive(root):
             train = read(jobs / (name+'.json'))
             cm.require(train['train'] and train['method'] == method and
                        train['node'] == declaration['train_host'], 'training task')
-            if declaration.get('name') in ('C8R', 'C8S', 'C9', 'C9R', 'C10', 'C11', 'C12'):
+            if declaration.get('name') in ('C8R', 'C8S', 'C9', 'C9R', 'C10', 'C11', 'C12', 'C13'):
                 version = version_for(declaration, method)
                 cm.require(read(jobs / name / 'usage.json')['start'] >= version['time']
                            and train['binary'] == version['binary'], 'unfrozen training')
-            if declaration.get('name') in ('C9','C9R','C10','C11', 'C12'):
+            if declaration.get('name') in ('C9','C9R','C10','C11', 'C12', 'C13'):
                 task(reader, reader, method, 'train')
                 cm.require(read(reader / (name+'.json')) == train, 'training mismatch')
             admit(reader, jobs, method)
@@ -131,7 +136,7 @@ def verify_archive(root):
             cm.require(current == old, 'admission')
             (reader / filename).write_text(json.dumps(current))
             for phase in ('part0','part1','part2','cold'):
-                if declaration.get('name') in ('C9','C9R','C10','C11', 'C12'):
+                if declaration.get('name') in ('C9','C9R','C10','C11', 'C12', 'C13'):
                     # Reconstruct the job from the original split and frozen model.
                     task(reader, reader, method, phase)
                     filename = method+'-'+phase+'.json'

@@ -198,3 +198,52 @@ class AllocationTest(unittest.TestCase):
             seal(root/'sealed', bytes(range(32)), history, decl)
             with self.assertRaisesRegex(ValueError, 'wrong C9 predecessor'):
                 prepare(Path(tmp)/'repeat', root, 'b'*64, {'root':'different'})
+
+    def test_c13_precommitted_contrasts(self):
+        from ..common_temporal_allocation import check_contrasts, contrast_group
+        history = [packet((20,100,270,520))]
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)/"panel"
+            decl = dict(name='C13', reserve_controls=True, reserve_early=True)
+            commit = seal(root, bytes(range(32)), history, decl)
+            d, _ = verify_seal(root, commit)
+            check_contrasts(d)
+            _, x, y, _ = d.target.ticks
+            for i, j in [(-2,0), (2,0), (0,-2), (0,2), (1,-1), (-1,1)]:
+                self.assertIn(packet((20,x+i,y+j,520)), d.test)
+            self.assertEqual(len(set(d.test+d.calibration)), 49)
+            self.assertEqual(sum(r.ticks[1] == x for r in d.test), 5)
+            self.assertEqual(sum(r.ticks[2] == y for r in d.test), 5)
+            self.assertEqual(sum(contrast_group(d.target,r)=='both' for r in d.test), 8)
+            # If a required contrast was seen with a different time origin,
+            # the target must not be used, even with no previous centre.
+            h = history+[packet((21,x+3,y+1,521))]
+            after = allocate(bytes(range(32)), h, reserve_controls=True,
+                             reserve_early=True, contrasts=True)[0]
+            self.assertNotEqual(d.target, after.target)
+
+    def test_c13_rejects_missing_contrast(self):
+        from dataclasses import replace
+        from ..common_temporal_allocation import check_contrasts
+        d = allocate(bytes(32), [packet((20,100,270,520))], contrasts=True,
+                     reserve_controls=True, reserve_early=True)[0]
+        _, x, y, _ = d.target.ticks
+        test = tuple(packet((20,x+1,y+1,520)) if p.ticks[1:3]==(x+1,y-1) else p
+                     for p in d.test)
+        with self.assertRaisesRegex(ValueError, 'missing close contrasts'):
+            check_contrasts(replace(d, test=test))
+
+    def test_c13_requires_previous_and_individual_admission(self):
+        from ..packet_project_allocation import allocate as project, task
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            decl = dict(name='C13', reserve_controls=True, reserve_early=True,
+                        robust=True, budget_seconds={'block':1}, binary='a'*64, test_hosts=[17,11,4])
+            (root/'declaration.json').write_text(json.dumps(decl))
+            seal(root/'sealed', bytes(range(32)), [packet((20,100,270,520))], decl)
+            with self.assertRaisesRegex(ValueError, 'original C12'):
+                project(root/'new', root/'sealed', 'a'*64, {}, name='C13')
+            for m in 'DA':
+                with self.assertRaises(FileNotFoundError):
+                    task(root, root, m, 'part0')
+                self.assertFalse((root/(m+'-part0.json')).exists())
