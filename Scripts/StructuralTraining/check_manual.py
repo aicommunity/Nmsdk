@@ -11,9 +11,9 @@ help_dir = root / 'Bin/Help'
 groups = {
     'training#catalog': 'trainingHome trainingRecent trainingHomeAction',
     'training#create': 'newExperiment new wizard*',
-    'training#files': 'structuralMain trainingTools openProjectAction saveTraining exitTraining openArchiveAction toDesigner trainingPanes trainingBody',
+    'training#files': 'menuAbout workspaceView structuralMain trainingTools openProjectAction saveTraining exitTraining openArchiveAction toDesigner trainingPanes trainingBody',
     'training-controls#keys': 'train repeat pause step stop verify undoRebuild report trainingCommands trainingKeys',
-    'training-controls#navigation': 'structuralTraining trainingHelp trainingContext datasetTab trainingTabs trainingSection',
+    'training-controls#navigation': 'structuralTraining trainingHelp allGuides trainingContext datasetTab trainingTabs trainingSection',
     'training-controls#more': 'more resetModel readModel openExperiment',
     'training-controls#status': 'experimentTitle trainingStatus',
     'training-data#spikes': 'detachPattern applyDelay delayUnit inputDelays individualRaster spikeEditor spikeInput spikePatternEditor spikeRow spikeDelay editPattern',
@@ -92,12 +92,15 @@ class Page(HTMLParser):
 
 def verify(lang):
     folder = help_dir / lang
-    pages = {f.name: Page(f) for f in folder.glob('training*.html')}
+    pages = {f.name: Page(f) for f in folder.glob('*.html')}
     assert 'training.html' in Page(folder/'index.html').links
     for name, page in pages.items():
         for link in page.links:
             target, _, anchor = link.partition('#')
-            if target == 'index.html' or target in page.images:
+            if target.startswith(('https:', 'http:', 'mailto:')) or target in page.images:
+                continue
+            if target == '../styles/help.css':
+                assert (folder/target).is_file()
                 continue
             other = pages[target or name]
             assert not anchor or anchor in other.anchors, (lang, name, link)

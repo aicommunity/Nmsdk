@@ -41,6 +41,12 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         }
     };
     check(home->list->count()==6,"six papers");
+    int previousYear=9999;
+    for(int i=0;i<home->list->count();++i){
+        auto year=home->list->item(i)->data(Qt::UserRole).toMap()["year"].toInt();
+        check(year>0 && year<=previousYear,"descending years");
+        previousYear=year;
+    }
     check(home->data["projects"].toArray().size()==272,"272 entries");
     record(QString("window %1x%2 scale %3").arg(window->width()).arg(window->height()).arg(window->devicePixelRatioF()));
     if(mode=="visual"){
@@ -101,7 +107,8 @@ inline void studies(QWidget* window,RDK::UApplication& app){
     };
     if(mode=="paper"){
         home->kind->setCurrentIndex(0);
-        home->list->setCurrentRow(0);
+        for(int i=0;i<home->list->count();++i)
+            if(home->list->item(i)->data(Qt::UserRole).toMap()["id"]=="incremental22")home->list->setCurrentRow(i);
         home->experiments->setCurrentCell(0,1);
         home->copy->click();
         check(QApplication::clipboard()->text()=="https://doi.org/10.1088/1742-6596/2388/1/012036","publication link only");
@@ -217,18 +224,40 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         window->findChild<QAction*>("trainingHelp")->trigger();QTest::qWait(80);
         for(auto* guide:host->findChildren<UHelpWindow*>())if(guide->isVisible()){
             check(guide->findChild<QTextBrowser*>()->source().fileName()=="training.html","guide home");
+            guide->resize(1160,680);
+            QTest::qWait(160);
             guide->grab().save(path()+"/help.png");
             guide->showHelp("training-data.html#spikes");
             auto* doc=guide->findChild<QTextBrowser*>();
             auto image=doc->source().resolved(QUrl("training/spikes.png"));
             check(doc->document()->resource(QTextDocument::ImageResource,image).isValid(),"local illustration");
-            QTest::qWait(50);guide->grab().save(path()+"/illustration.png");
+            QTest::qWait(125);guide->grab().save(path()+"/illustration.png");
+            auto checkWidth=[&]{
+                QTest::qWait(120);
+                const auto size=doc->document()->size();
+                record(QString("guide %1 viewport %2 horizontal %3").arg(size.width()).arg(doc->viewport()->width()).arg(doc->horizontalScrollBar()->maximum()));
+                check(doc->horizontalScrollBar()->maximum()<=1,"guide fits viewport");
+                auto resource=doc->document()->resource(QTextDocument::ImageResource,image).value<QImage>();
+                check(resource.width()>=qMin(1000,doc->viewport()->width()-75),"readable illustration");
+            };
+            checkWidth();
+            guide->resize(570,550);checkWidth();
+            guide->resize(1160,680);checkWidth();
             doc->anchorClicked(image);
             auto* detailed=guide->findChild<QDialog*>("manualPicture");
             check(detailed && detailed->isVisible(),"full size local image");
+            QTest::qWait(60);
+            for(auto* b:detailed->findChildren<QPushButton*>())if(b->text()=="100%")b->click();
+            check(detailed->findChild<QScrollArea*>()->horizontalScrollBar()->maximum()>0,"original scale");
             detailed->close();
             guide->showHelp("index.html");
             check(doc->source().fileName()=="index.html","designer manual");
+            check(doc->toPlainText().contains("Mode"),"mode navigation");
+            guide->grab().save(path()+"/home-help.png");
+            guide->showHelp("designer.html");
+            guide->grab().save(path()+"/designer-help.png");
+            guide->showHelp("neuron-lab.html");
+            check(doc->toPlainText().contains("Open Model Copy"),"copy scope");
             guide->hide();
         }
         button("train")->click();wait("complete",150000);
