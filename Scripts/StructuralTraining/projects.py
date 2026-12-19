@@ -85,7 +85,7 @@ def xmlproject(folder, kind, backend, ids, lateral=True, rectangular=False):
         'После обучения сравни срабатывание на основном и отвлекающем паттернах. Порог подбирай только по калибровке.')
     (target/'README.md').write_text(f"""# Структурное обучение • {folder}
 
-Модель {kind}, обучение {backend}. Входы 1–4 задают задержки Iris, пятый вход задаёт калибровочный импульс 200 мс. Прототипы {', '.join(str(x['id']) for x in examples)}. Источник задержек — {'архив Test_3classes_4ex' if rectangular else 'StructTrainClassic/Prepared/manifest.json'}. Время модели идёт с шагом 0,5 мс. Частота 1,5 Гц, задержка начала 100 мс, пороги 100 и 0,0115 В.
+Модель {kind}, обучение {backend}. Входы 1–4 задают задержки Iris, пятый вход задаёт калибровочный импульс 200 мс. Прототипы {', '.join(str(x['id']) for x in examples)}. Источник задержек — {'архив Test_3classes_4ex' if rectangular else 'StructTrainClassic/Prepared/manifest.json'}. Время модели идёт с шагом 0,5 мс. Частота 1,5 Гц, задержка начала 100 мс, пороги 100 и 0,0115.
 
 ## Проведение опыта
 

@@ -279,11 +279,11 @@ inline void studies(QWidget* window,RDK::UApplication& app){
             std::vector<Extent> extents(iteration.trace.front().somas.size());
             Extent sum{Extent::Aggregate};
             for(auto& frame:iteration.trace){
-                sum.add(1000*frame.sum);
-                for(size_t j=0;j<extents.size();++j)extents.at(j).add(1000*frame.somas.at(j));
+                sum.add(frame.sum);
+                for(size_t j=0;j<extents.size();++j)extents.at(j).add(frame.somas.at(j));
             }
             extents.push_back(sum);
-            auto scaled=smooth.update(extents,true,1e-6);
+            auto scaled=smooth.update(extents,true,1e-9);
             Range full{0,0};
             for(auto& e:extents){full.lo=std::min(full.lo,e.lo);full.hi=std::max(full.hi,e.hi);}
             if(windows && (full.lo!=raw.lo || full.hi!=raw.hi))++rawMoves;
@@ -305,6 +305,43 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         range->setCurrentIndex(2);
         check(wave->yLow()==lo && wave->yHigh()==hi,"lock preserves Y");
         range->setCurrentIndex(0);
+        // Exercise the real monitor. The third channel changes its state
+        // while the first two channels and the number of lanes stay fixed.
+        TrainingMonitorWidget monitor;
+        Sample quiet;
+        quiet.classes=quiet.prototypes={0.,0.,0.};
+        quiet.sources={0.,0.};quiet.somas={1.e-14,0.};
+        quiet.potentials={1.e-14};
+        auto active=quiet;
+        active.time=.001;active.classes.back()=active.prototypes.back()=1.;
+        active.sources.back()=active.output=1.;
+        active.somas={.045,.052};active.potentials={.052};active.sum=.097;
+        for(int index:{6,7,5,1}){
+            monitor.signalsBox->setCurrentIndex(index);
+            monitor.showTrace({quiet},100.);
+            auto top=monitor.wave->yHigh();
+            for(int j=0;j<8;++j){
+                monitor.setAcquisition(j+1);
+                monitor.showTrace({quiet,active},100.);
+                check(monitor.wave->yHigh()==top && top>=(index>=6?2.8:1.),"last pulse always fits");
+                monitor.showTrace({quiet},100.);
+                check(monitor.wave->yHigh()==top,"quiet pulse scale");
+            }
+        }
+        monitor.signalsBox->setCurrentIndex(4);
+        monitor.showTrace({quiet,active},100.);
+        const auto limit=monitor.wave->yHigh();
+        check(limit>=.052 && limit<.1 && monitor.wave->readings().join(" ").contains("100"),"native U and off-scale training threshold");
+        for(int j=0;j<10;++j){
+            monitor.setPresentation(j%2);
+            monitor.setAcquisition(j+1);
+            monitor.showTrace({quiet},100.);
+            check(monitor.wave->yHigh()==limit,"quiet LTZ does not zoom to threshold");
+        }
+        monitor.wave->scaleMode(1);
+        check(monitor.wave->yHigh()>=100. && monitor.wave->yHigh()<200.,"show all includes raw threshold");
+        monitor.wave->scaleMode(0);
+        check(monitor.wave->yHigh()==limit,"return to stable range");
         TrainingPlot synthetic("waveform");
         synthetic.resize(900,300);
         TrainingPlot::Line big{"sum"};
@@ -312,7 +349,7 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         big.points<<QPointF(0,900)<<QPointF(1,-200)<<QPointF(2,1);
         TrainingPlot::Line base{"input"};
         for(int j=0;j<10000;++j)base.points<<QPointF(j,j==234?5.:0.);
-        synthetic.showLines({base,big},"ms","mV","group",1);
+        synthetic.showLines({base,big},"ms","U","group",1);
         check(synthetic.yHigh()>=5 && synthetic.yHigh()<900 && synthetic.readings().size()==4,"both limit markers");
         QElapsedTimer perf;perf.start();
         for(int i=0;i<20;++i){QTest::mouseMove(&synthetic,QPoint(60+i,150));synthetic.grab();}

@@ -14,7 +14,7 @@ int main(int argc,char** argv){
         for(int j=0;j<10000;++j)
             data[i].points<<QPointF(j*.5,std::sin(.003*j+i)*10.+2.*i);
     }
-    plot.showLines(data,"ms","mV");
+    plot.showLines(data,"ms","U");
     plot.show();
     app.processEvents();
     for(int k=0;k<5;++k){
@@ -28,7 +28,7 @@ int main(int argc,char** argv){
         auto elapsed=timer.nsecsElapsed();
         timer.restart();
         for(int i=0;i<8;++i){
-            plot.showLines(data,"ms","mV");
+            plot.showLines(data,"ms","U");
             plot.grab();
         }
         if(k)std::cout<<elapsed/8.e6<<","<<timer.nsecsElapsed()/8.e6<<std::endl;

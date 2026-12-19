@@ -3,6 +3,21 @@
 using namespace RDK::Plot;
 #define CHECK(x) do { if(!(x)){std::cerr<<"line "<<__LINE__<<": " #x "\n";return 1;} } while(false)
 int main(){
+    // A very small non-zero start used to admit the high training
+    // threshold. The guide must not affect either end of the stable range.
+    StableRange potentials;
+    const Extent threshold{Extent::Guide,100.,100.};
+    std::vector<Extent> quiet{{Extent::Primary,0.,1e-14},threshold};
+    CHECK(StableRange::fit(quiet,true,1e-9).hi<1e-9);
+    CHECK(StableRange::fit(quiet,false).hi>=100.);
+    CHECK(potentials.update(quiet,false,1e-9).hi<=1.);
+    const auto normal=potentials.update({{Extent::Primary,0.,.052},threshold},true,1e-9);
+    CHECK(normal.hi>=.052 && normal.hi<.1);
+    for(int i=0;i<20;++i){
+        CHECK(potentials.update(quiet,true,1e-9).hi==normal.hi);
+        CHECK(potentials.update({threshold},false,1e-9).hi==normal.hi);
+        CHECK(potentials.update({{Extent::Primary,0.,.05},{Extent::Guide, .12,.12}},true,1e-9).hi==normal.hi);
+    }
     StableRange y;
     Extent pulse;
     for(int i=0;i<10000;++i)pulse.add(0);
