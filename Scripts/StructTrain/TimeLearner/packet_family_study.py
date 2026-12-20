@@ -7,7 +7,7 @@ from .common_temporal_allocation import verify_seal, training_controls, contrast
 from .packet_project_worker import write, sha, properties
 from .packet_project_reader import read, observation
 
-FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4}
+FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5}
 PHASES = ('part0','part1','part2','cold')
 NODES = (17,11,4,17)
 
@@ -40,6 +40,7 @@ def job(folder, m, phase, admission=None):
     method, family=m.split('-')
     require(family not in ('R','if') or m in ('D-R','A-if'),'wrong restricted method')
     require(family not in ('gap','sync') or m in ('D-gap','A-sync'),'wrong selective method')
+    require(family not in ('tip','joint') or m in ('D-tip','A-joint'),'wrong C17R method')
     params=dict(binary=conf['binary'],target=list(d.target.ticks),method=method,phase=phase,
                 robust=True,baseline=FAMILIES[family],calibration=[list(x.ticks) for x in d.calibration[1:]])
     if phase=='train':
@@ -118,7 +119,13 @@ def settings(m, proposal, ref):
                         'unnecessary correction')
         return
     require(proposal['baseline']==FAMILIES[m.split('-')[1]],'wrong family')
-    if m=='D-gap':
+    if m in ('D-tip','A-joint'):
+        x,y,n,k=map(float,ref['search'].split())
+        require(abs(q['initial_low']-x)<1e-12 and abs(q['initial_high']-y)<1e-12 and
+                q['proposals']==n and proposal['edits']==k and 0<=k<=n<=1,'one correction')
+        if m=='A-joint':
+            require(r['synapse_ohms']==[86000000]*4,'unexpected synapse tuning')
+    if m in ('D-gap','D-tip'):
         require(proposal['fallback_step']==int(ref['step']) and
                 proposal['isolated_offset_ticks']==int(ref['offset']) and
                 proposal['isolated_timing_ok']==(abs(int(ref['offset']))<=2) and
@@ -209,6 +216,10 @@ def training(folder,m):
     if m.startswith('A') and ev:
         edges=ev['first_edges']
         require(len(edges)==7 and edges[1]==edges[0] and len(edges[0])==4,'stem output')
+        if m=='A-joint':
+            delta=[a-(40+edges[0][3]-b) for a,b in zip(ev['request']['unit_links'],edges[0])]
+            require(len(delta)==4 and delta[0]==delta[3]==0 and max(map(abs,delta))<=1 and
+                    delta[1]*delta[2]>=0 and bool(ev['edits'])==any(delta),'joint edit')
         if m=='A-sync':
             require(ev['request']['unit_links']==[40+edges[0][3]-x for x in edges[0]],
                     'not synchronous')
