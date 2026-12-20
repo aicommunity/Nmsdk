@@ -28,11 +28,13 @@ def check(folder, previous):
             use['binary'] == job['binary'] and valid_id(job['binary']) and
             use['initial'] == sha(folder/'initial.json') and
             use['parameters'] == sha(folder/'Parameters_00.xml'), 'run')
+    window=bool(job.get('prefix_window'))
     cases = [[20,152,236,520], [20,152,236], [20,152,236,540],
              [19,151,235,519], [21,153,237,521], [20,138,235,520]]
     rows = [t if i in (0,5) else {'branch_probe': t} for i,t in enumerate(cases)]
     require(job['inputs'] == rows, 'diagnostic design')
     for s in (initial,final):
+        if window:require(s['PacketPrefixWindow']=='1','window disabled')
         require(s['component'] == 'NNeuronTimeLearnerBranch' and
                 s['PacketMode'] == s['PacketRobustness'] == '1' and
                 s['IsNeedToTrain'] == '0' and
@@ -74,7 +76,10 @@ def check(folder, previous):
         origin = source.index(1.)
         v1,v2 = v[origin+470],v[origin+490]
         distance = math.hypot(v1-cue['v1'],v2-cue['v2'])
-        flag = origin+490 if distance < cue['radius'] else -1
+        if window:
+            distance=min(math.hypot(v[origin+470+i]-cue['v1'],v[origin+490+i]-cue['v2'])
+                         for i in (-1,0,1))
+        flag = origin+490+int(window) if distance < cue['radius'] else -1
         absolute = math.hypot(v[490]-cue['v1'],v[510]-cue['v2']) < cue['radius']
         histories.append(v[origin:origin+500])
         results.append(dict(ticks=ticks, onset=origin, flag=flag, fixed=absolute,
@@ -86,7 +91,7 @@ def check(folder, previous):
     require([v['flag'] for v in results] == json.loads(final['PacketPrefixTicks']),
             'live prefix mismatch')
     require([v['spikes'] for v in results] == [[544],[],[],[543],[545],[]]
-            and [v['flag'] for v in results] == [510,510,510,509,511,-1]
+            and [v['flag'] for v in results] == ([511,511,511,510,512,-1] if window else [510,510,510,509,511,-1])
             and [v['fixed'] for v in results] == [True,True,True,False,False,False],
             'D319 controls')
     require(all(h == histories[0] for h in histories[1:5]),
