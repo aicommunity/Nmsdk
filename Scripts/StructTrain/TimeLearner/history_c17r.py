@@ -55,15 +55,15 @@ def check_trace(data,starts,threshold):
     return spikes
 
 
-def history(root,m,exe):
-    path=root/'prior'/m/(m+'-history')
+def history(root,m,exe,*,folder=None,pause=100,binary=HISTORY_BINARY,node=11):
+    path=(folder if folder is not None else root/'prior')/m/(m+'-history')
     a=read(root/m/'training.json')
     q=read(root/m/(m+'-cold.json'))
     model=json.loads(a['model'])
     require(model['stability']['limiter']==3 and q['model']==a['model'],'changed limiter')
     t=q['target']
     foil=[t[0],t[1]+1,t[2],t[3]]
-    params=dict(q,binary=HISTORY_BINARY,phase='history',node=11,start=0,inputs=[t,foil]*2)
+    params=dict(q,binary=binary,phase='history',node=node,start=0,inputs=[t,foil]*2)
     cost=check_usage(path,params)
     after=properties(path)
     require(cost['start']>=a['released']-10 and after['PacketModel']==q['model'] and
@@ -74,7 +74,7 @@ def history(root,m,exe):
     require(len(raw)==meta['bytes'] and sha256(raw).hexdigest()==meta['sha'],'history data')
     head,raw=raw.split(b'\n',1)
     info=json.loads(head)
-    require(info['version']==2 and info['history_ticks']==100 and
+    require(info['version']==2 and info['history_ticks']==pause and
             info['request']==model['request'] and info['frequency']==20000 and
             info['samples']==COUNT,'history header')
     ref=expected(model,exe)
@@ -83,7 +83,7 @@ def history(root,m,exe):
     result=[]
     for index,ticks in enumerate(params['inputs']):
         prior=index>=2
-        offset=100*int(prior)
+        offset=pause*int(prior)
         starts=([20] if prior else [])+[x+offset for x in ticks]
         stage,slot,level,*isi=HEADER.unpack_from(raw)
         raw=raw[HEADER.size:]
