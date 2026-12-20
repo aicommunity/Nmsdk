@@ -41,6 +41,14 @@ def early_probes(ticks):
     return [packet((20, 60, k, 520)) for k in range(max(100, y-9), min(480, y+9)+1)]
 
 
+def middle_controls(ticks):
+    """Geometric superset of protectMiddlePair, independent of the learned topology."""
+    _, x, y, _ = ticks
+    if x-20 >= y-x or y-20-x <= 20 or y+20 > 480:
+        return []
+    return [packet((20, y-20, y+20, 520))]
+
+
 def contrast_group(target, row):
     dx, dy = [v-u for u, v in zip(target.ticks[1:3], row.ticks[1:3])]
     if not dx and not dy:
@@ -65,7 +73,7 @@ def check_contrasts(design):
 
 
 def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve_early=False,
-             contrasts=False):
+             contrasts=False, reserve_middle=False):
     """Exclude the closed WIDTH-neighbourhood of each listed historical target.
 
     Only the target is subject to this additional constraint. Keep the original
@@ -97,6 +105,11 @@ def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve
         if x < 62 or y > 478 or y-x < 42:
             return []
         avoid = set(training_controls(t) + early_probes(t))
+        if reserve_middle:
+            extra = middle_controls(t)
+            if any(not unused(p) for p in extra):
+                return []
+            avoid.update(extra)
 
         def candidate(dx, dy):
             if x+dx < 60 or y+dy > 480 or y+dy-x-dx < 40:
@@ -170,6 +183,12 @@ def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve
             for s, k in zip(used, p.identities()):
                 s.add(k)
 
+    if reserve_middle:
+        require(contrasts, "middle control requires contrasts")
+        for p in middle_controls(target.ticks):
+            for s, k in zip(used, p.identities()):
+                s.add(k)
+
     for row in reserved:
         for s, k in zip(used, row.identities()):
             s.add(k)
@@ -189,6 +208,9 @@ def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve
     design = Design(target, panel(16, True), panel(32, False))
     if contrasts:
         check_contrasts(design)
+    if reserve_middle:
+        require(set(middle_controls(target.ticks)).isdisjoint(design.test + design.calibration),
+                "middle control overlap")
     return design, design.verify(excluded), draw.count
 
 
@@ -204,7 +226,8 @@ def seal(directory, seed, excluded, declaration):
                                           distant_from=declaration.get("distant_from", ()),
                                           reserve_controls=declaration.get("reserve_controls", False),
                                           reserve_early=declaration.get("reserve_early", False),
-                                          contrasts=declaration.get("name") in ("C13", "C14"))
+                                          contrasts=declaration.get("name") in ("C13", "C14", "C15"),
+                                          reserve_middle=declaration.get("name") == "C15")
     root.mkdir(mode=0o700)
     def write(name, raw):
         p = root/name
@@ -248,7 +271,8 @@ def verify_seal(directory, commitment):
                              distant_from=allocation["declaration"].get("distant_from", ()),
                              reserve_controls=allocation["declaration"].get("reserve_controls", False),
                              reserve_early=allocation["declaration"].get("reserve_early", False),
-                             contrasts=allocation["declaration"].get("name") in ("C13", "C14"))
+                             contrasts=allocation["declaration"].get("name") in ("C13", "C14", "C15"),
+                             reserve_middle=allocation["declaration"].get("name") == "C15")
     require(count == allocation["draws"] and uid == commitment["design"], "allocation mismatch")
     for name, key, expected in [
             ("train.json", "train", stimulus(d.target)),
