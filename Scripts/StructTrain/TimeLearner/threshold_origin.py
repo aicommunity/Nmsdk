@@ -32,10 +32,10 @@ def replay(tmp,q,ref,level,rows):
     return values
 
 
-def compare(root,tmp,stop):
+def compare(root,tmp,stop,single=False):
     entries=[]
     results={}
-    for task in NAMES[:NAMES.index(stop)+1]:
+    for task in ([stop] if single else NAMES[:NAMES.index(stop)+1]):
         folder=root/'S25'/task if task=='S25-N' else root/task
         registered=read(folder/'experiment.json')
         variants=['D-RC','D-full','D-split','D-restore','D-first','A-S','A-full','A-route']
@@ -88,4 +88,4 @@ def compare(root,tmp,stop):
 
 
 if __name__=='__main__':
-    print(json.dumps(compare(Path(sys.argv[1]),Path(sys.argv[2]),sys.argv[3]),sort_keys=True,allow_nan=False,indent=2))
+    print(json.dumps(compare(Path(sys.argv[1]),Path(sys.argv[2]),sys.argv[3],sys.argv[4:]==['--single']),sort_keys=True,allow_nan=False,indent=2))

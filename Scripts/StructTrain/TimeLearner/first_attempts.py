@@ -7,8 +7,8 @@ from .packet_family_study import require, read, sha, digest
 from .compare_packet_restricted import table
 
 BASE=('D-S','D-RC','D-full','A-S','A-RC','A-full')
-NAMES=('S25-N','C16','C17','C18','C19','C20','C21','C22','C23')
-MORE=('D-split','D-restore','A-route','A-joint')
+NAMES=('S25-N','C16','C17','C18','C19','C20','C21','C22','C23','C24')
+MORE=('D-split','D-restore','A-route','A-joint','D-first')
 COLUMNS='task method training_windows error target fp joint latency_ms train_cpu cycle_cpu model graph'.split()
 
 
@@ -73,7 +73,8 @@ def report(root,where,stop):
             median_cycle_cpu=median(v['cycle_cpu'] for v in judged) if judged else None)
     pairs={}
     for a,b in [('D-S','D-RC'),('D-RC','D-full'),('D-full','A-full'),('A-S','A-RC'),
-                ('A-S','A-full'),('A-S','A-route'),('D-split','D-RC'),('D-split','D-restore')]:
+                ('A-S','A-full'),('A-S','A-route'),('D-split','D-RC'),('D-split','D-restore'),
+                ('D-first','D-RC'),('D-first','D-full'),('D-first','A-route')]:
         both=[k for k in registration if (k,a) in rows and (k,b) in rows]
         if not both:continue
         sc=[k for k in both if (k,a) in decision and (k,b) in decision]
