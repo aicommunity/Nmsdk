@@ -34,18 +34,42 @@ def setup_pairs(root):
         write(dest/(name+'-pair.json'),pair_job(root,name))
 
 
+def check_profile(root):
+    import zlib,struct,hashlib
+    raw=zlib.decompress((root/'profile/TimeLearner/stem-25pf.qz').read_bytes()[4:])
+    require(hashlib.sha256(raw).hexdigest()=='7f130453f402fe782ab06ab3a32e45366ec3dbcf92faf3911ef8e555355fb161',
+            'wrong receiver')
+    t=json.loads(raw)
+    nodes={x['path']:x for x in t['graph']['identity']['model']['nodes']}
+    rec,=t['bindings']['receivers']
+    require(len(rec['paths'])==4,'paths')
+    for path in rec['paths']:
+        key='$.%s.%s.ExcSynapse1'%(rec['receiver'],path['membrane'])
+        node=nodes[key]
+        p=node['parameters']
+        duration,=struct.unpack('>d',bytes.fromhex(p['TypicalPulseDuration']['data']['value']))
+        require(p['UsePulseSignal']['data']['value'] is True and
+                duration==.001 and int(node['frequency_hz'])==20000,'edge-triggered synapses')
+
+
 def decode(train):
+    # The measured level is the stem output, BEFORE the synaptic timer.
+    # Require complete binary pulses and compare the actual trailing edges
+    # with the separate stem calculation. Only rises drive NPulseSynapse.
     require(len(train)==8,'four pulses')
     starts=[]
+    previous=-1
     for i in range(0,8,2):
         t,value=train[i]
-        require(value==1 and train[i+1]==[t+20,0] and
-                (not starts or t>starts[-1]+20),'fixed width required')
+        end,off=train[i+1]
+        require(value==1 and off==0 and previous<t<end<30001,'invalid transitions')
+        previous=end
         starts.append(t)
     return starts
 
 
 def evaluate_pairs(root):
+    check_profile(root)
     data={}
     for name,(source,case,n) in PAIRS.items():
         p=root/'probes'/name/(name+'-pair')
@@ -62,10 +86,13 @@ def evaluate_pairs(root):
         i=12 if name=='A-adjusted' else 4
         expected=[list(map(int,pred[k].split()))[i:i+4] for k in ('row0','row3')]
         require([decode(x),decode(y)]==expected,'unexpected common train')
-        equal=(x==y)
+        if name!='A-adjusted':
+            require([[v[0] for v in train[1::2]] for train in (x,y)]==
+                    [list(map(int,pred[k].split()))[8:12] for k in ('row0','row3')],'trailing edges')
+        equal=(decode(x)==decode(y))
         same=traces[0].potential==traces[1].potential
         require(equal==(name=='A-nominal') and (not equal or
                 (same and traces[0].output==traces[1].output)),'indistinguishable output')
-        data[name]=dict(case=case,source=source,stem_trains=[x,y],equal_potential=same,
+        data[name]=dict(case=case,source=source,stem_trains=[x,y],equal_starts=equal,equal_potential=same,
                         output=json.loads(properties(p)['PacketResponses']))
     return data

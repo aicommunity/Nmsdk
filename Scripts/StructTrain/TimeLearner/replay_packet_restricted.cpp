@@ -28,7 +28,10 @@ int main() {
         if(mode=="A"){
             Packet starts{};
             for(auto& j:starts)check(bool(std::cin>>j),"common output");
-            check(stem(q,a).rise==starts,"measured onset mismatch");
+            Packet ends{};
+            for(auto& j:ends)check(bool(std::cin>>j),"common falls");
+            auto series=stem(q,a);
+            check(series.rise==starts && series.fall==ends,"measured transitions mismatch");
             y=soma(starts,a.delays);
         }else y=response(b,transmitter(q,Samples));
         const auto first=std::find_if(y.begin(),y.end(),[&](double v){return v>=threshold;});

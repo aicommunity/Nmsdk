@@ -26,7 +26,7 @@ def forecast(folder,m,exe):
 
 def freeze_lines(folder,m,r,records):
     x=r['request']
-    lines=[[m[0],r['threshold']]]
+    lines=[[m[0],r['model']['threshold']]]
     if m=='D-R':
         lines[0].extend([x['site'],x['length'],x.get('middle_contacts',2),
                          x['resistance'],x['shared_resistance']])
@@ -41,7 +41,7 @@ def freeze_lines(folder,m,r,records):
                 require(len(trains)==1 and decode(trains[0])==r['stem'],'cold train')
             else:
                 require(len(trains)==11,'missing stem recording')
-                starts.extend(map(decode,trains))
+                starts.extend(decode(t)+[z[0] for z in t[1::2]] for t in trains)
         lines.extend([*z['ticks'],*t] for z,t in zip(records,starts))
     require(len(lines)==34,'record count')
     return ''.join(' '.join(map(str,row))+'\n' for row in lines)

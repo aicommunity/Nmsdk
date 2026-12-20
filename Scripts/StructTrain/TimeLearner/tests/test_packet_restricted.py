@@ -56,7 +56,8 @@ class RestrictedTest(unittest.TestCase):
         signal=[(t+i,v) for t in (26,94,336,528) for i,v in ((0,1),(20,0))]
         signal=list(map(list,signal))
         self.assertEqual(decode(signal),[26,94,336,528])
-        for bad in ([47,0],[46,1],[42,0]):
+        self.assertEqual(decode([signal[0],[55,0],*signal[2:]]),[26,94,336,528])
+        for bad in ([25,0],[46,1],[94,0]):
             with self.assertRaises(ValueError):decode([signal[0],bad,*signal[2:]])
         with self.assertRaises(ValueError):decode(signal[:6])
 
