@@ -79,3 +79,160 @@ def allocate_new(folder, parent, binary, methods, commits):
     check_contrasts(new)
     setup(folder,binary,methods)
     return c
+
+
+def settings(m, proposal, ref):
+    q = proposal['stability']
+    low, high, worst = map(float,ref['training'].split())
+    require(abs(q['high']-high)<1e-12 and abs(q['low']-low)<1e-12
+            and q['limiter']==worst, 'independent prediction')
+    if m.endswith('full'):
+        return
+    r = proposal['request']
+    require(proposal['baseline']==FAMILIES[m.split('-')[1]],'wrong family')
+    if m.startswith('D-'):
+        actual = [1,r['site'],r['length'],r.get('tip',0),r.get('middle_contacts',2),
+                  r['resistance'],r.get('shared_resistance',86000000),r['middle_scale'],r['distal_scale']]
+        if m=='D-S':
+            require(actual[-4:]==[86000000,86000000,1,1],'unexpected synapse or cable tuning')
+    else:
+        require('delays' not in r and r['gain']==2.1598832842500046
+                and r['turn_on']==.019279869369902336, 'stem parameter changed')
+        actual=[0,*r['unit_links'],*r['synapse_ohms']]
+        if m=='A-S':
+            require(actual[-4:]==[86000000]*4,'unexpected synapse tuning')
+    require(actual==list(map(float,ref['settings'].split())),'unexpected fit')
+
+
+def check_run(folder, m, phase, admission=None):
+    run=folder/m/(m+'-'+phase)
+    job_file=run.with_suffix('.json')
+    params=read(job_file)
+    require(params==job(folder,m,phase,admission),'wrong task or model')
+    before, after=read(run/'initial.json'),properties(run)
+    usage=read(run/'usage.json')
+    require(usage['task']==sha(job_file) and usage['initial']==sha(run/'initial.json')
+            and usage['parameters']==sha(run/'Parameters_00.xml') and usage['code']==0
+            and usage['node']==params['node'] and usage['binary']==params['binary']
+            and usage['wall']<=params['limit']+2,'unverified project')
+    minimum=read(folder/'experiment.json')['start'] if phase=='train' else admission['released']
+    require(usage['start']>=minimum-10,'premature access')
+    component = 'NNeuronAxoneTimeLearner' if m.startswith('A') else 'NNeuronTimeLearnerBranch'
+    for b in (before,after):
+        require(b['PacketBaseline']==str(params['baseline']) and b['PacketMode']=='1'
+                and b['PacketRobustness']=='1' and b['component']==component,'wrong settings')
+        for key in ('Target','Calibration','Inputs'):
+            require(json.loads(b['Packet'+key])==params[key.lower()],'wrong inputs')
+    require(before['PacketModel']==params['model'] and before['IsNeedToTrain']==str(int(params['train']))
+            and after['IsNeedToTrain']=='0','bad activation')
+    return run,job_file,usage,after
+
+
+def check_pair(run, usage, evidence, target):
+    import gzip, struct
+    from hashlib import sha256
+    from .packet_project_reader import WINDOW, ROW, COUNT
+    from .common_temporal_comparison import Trace
+    meta,=usage['raw']
+    raw=gzip.open(run/'raw'/(meta['name']+'.gz'),'rb').read()
+    require(len(raw)==meta['bytes'] and sha256(raw).hexdigest()==meta['sha'],'two-window hash')
+    header,raw=raw.split(b'\n',1)
+    info=json.loads(header)
+    require(info['frequency']==20000 and info['samples']==COUNT
+            and info['request']==evidence['request'],'failed training header')
+    size=WINDOW.size+ROW.size*COUNT
+    require(len(raw)==2*size,'missing pair')
+    limiter=evidence['stability']['limiter']
+    control=([target]+training_controls(target.ticks))[limiter]
+    xy=[]
+    for i, t in enumerate([target,control]):
+        pos=i*size
+        stage,index,level,*isi=WINDOW.unpack_from(raw,pos)
+        require((stage,index,level)==(0,i,.99),'wrong pair')
+        clock,source,output,v,levels=zip(*ROW.iter_unpack(raw[pos+WINDOW.size:pos+size]))
+        require(all(x==level for x in levels),'modified threshold')
+        graph=info['revision']
+        tr=Trace(i,digest(usage),digest([usage,i]),graph,level,tuple(isi),clock,source,output,v)
+        obs=measure(tr,t,graph,level)
+        require(not obs['spikes'],'unexpected pulse')
+        xy.append(obs)
+    hi=xy[0]['after']
+    lo=max(xy[1]['before'],xy[1]['after']) if limiter else xy[0]['before']
+    require(abs(hi-evidence['stability']['high'])<1e-10
+            and abs(lo-evidence['stability']['low'])<1e-10 and hi-lo<=8e-10,'native failure not reproduced')
+    return dict(control=control.ticks,high=hi,low=lo,gap=hi-lo)
+
+
+def training(folder,m):
+    c,d,h=sealed(folder)
+    run,path,use,after=check_run(folder,m,'train')
+    ref=read(folder/'prediction.json')[m]
+    ev=json.loads(after.get('PacketEvidence') or '{}')
+    report=dict(variant=m,windows=int(after['PacketWindows']),error=after['PacketError'],
+                wall=use['wall'],cpu=use['cpu'],evidence=ev)
+    if m.startswith('A') and ev:
+        edges=ev['first_edges']
+        require(len(edges)==7 and edges[1]==edges[0] and len(edges[0])==4,'stem output')
+        for k,size in enumerate(ev['request']['unit_links']):
+            require(edges[3+k]==[x+size+40 for x in edges[0]],'link transfer')
+    if report['error']:
+        require(after['PacketPhase']=='Failed' and not after['PacketModel'] and 'refused' in ref,
+                'unexpected failure')
+        if ref['refused']=='training gap':
+            require(report['windows']==2 and report['error']=='packet_training_gap','wrong failure stage')
+            settings(m,ev,ref)
+            report['pair']=check_pair(run,use,ev,d.target)
+        else:
+            require(report['error']==ref['refused'] and report['windows']==0 and not use['raw'],
+                    'unexpected construction error')
+        return report
+    require('refused' not in ref,'undetected refusal')
+    rows,model,source,graph=observation(run,path)
+    settings(m,model,ref)
+    if m.split('-')[1]!='full':
+        require(ev['request']==model['request'] and ev['separated'],'missing fit')
+    low=model['stability']['low']
+    require(abs(model['late_max']-model['stability']['high'])<1e-10,'native peak')
+    proof=calibrate(d,c['design'],h,source,graph,rows[:17],rows[17:34],rows[34:],
+                    reference_threshold=.99,training_floor=low)
+    require(proof['threshold']==model['threshold'] and
+            proof['lower']==max(model['early_max'],model['foil_max'],low)
+            and proof['upper']==model['late_max'],'threshold check')
+    if 'accepted' in ref:
+        require(abs(float(ref['accepted'])-model['threshold'])<1e-10,'control calibration')
+    report.update(model=after['PacketModel'],proof=proof,sha=digest(proof))
+    return report
+
+
+def release(folder,m):
+    report=training(folder,m)
+    if not report['error']:
+        report['released']=time.time()
+    write(folder/m/'training.json', report)
+    if not report['error']:
+        for phase in PHASES:
+            write(folder/m/(m+'-'+phase+'.json'),job(folder,m,phase,report))
+    return report['error'] or 'admitted'
+
+
+def score(folder,m):
+    c,d,h=sealed(folder)
+    a=read(folder/m/'training.json')
+    require(not a['error'],'not admitted')
+    traces=[]
+    costs=[]
+    for phase in PHASES:
+        run,path,usage,_=check_run(folder,m,phase,a)
+        rows,_,_,graph=observation(run,path)
+        require(graph==a['proof']['graph'],'graph changed')
+        costs.append({k:usage[k] for k in ('cpu','wall','node','start')})
+        if phase=='cold':
+            cold,=rows
+        else:
+            traces.extend(rows)
+    q=evaluate(d,c['design'],h,a['proof'],a['sha'],traces,cold)
+    require(q['cold_equal'],'cold repeat')
+    q['costs']=costs
+    q['classified']=[dict(ticks=p.ticks,kind=contrast_group(d.target,p),spikes=z['spikes'],
+                          peak=max(z['before'],z['after'])) for p,z in zip(d.test,q['observed'])]
+    return q
