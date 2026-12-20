@@ -19,14 +19,14 @@ def forecast(parent,exe):
 
 def prepare(root,parent,binary,commits,exe):
     c,d,_=sealed(parent)
-    require(parent.name in ('C21','C22') and read(parent/'D-S/training.json')['error']=='packet_training_gap',
+    require(parent.name in ('C21','C22','C15','S25-N') and read(parent/'D-S/training.json')['error']=='packet_training_gap',
             'not an open D-S control')
     pred=forecast(parent,exe)
     root.mkdir(mode=0o700)
     shutil.copytree(parent/'sealed',root/'sealed')
     write(root/'prediction.json',pred)
     write(root/'protocol.json',dict(known_target=True,binary=binary,commits=commits,
-          design=c['design'],sealed=c['sealed'],parent=sha(parent/'manifest.json'),
+          design=c['design'],sealed=c['sealed'],parent=sha((parent if (parent/'manifest.json').exists() else parent.parent)/'manifest.json'),
           forecast=sha(root/'prediction.json'),nominal_ohms=344000000,total_contacts=12,
-          gate='one native D fit, same 16 and 32. Recorded C21 and C22 goals. No retuning'))
+          gate='one native D fit, same 16 and 32. Recorded goals. No retuning'))
     setup(root,binary,[METHOD])

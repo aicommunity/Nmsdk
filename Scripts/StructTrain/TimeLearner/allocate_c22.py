@@ -91,11 +91,12 @@ def verify(folder,parent):
     return distance
 
 
-def forecast(folder,bin_dir):
+def forecast(folder,bin_dir,requested=None):
     d=sealed(folder)[1]
     text=''.join(' '.join(map(str,row.ticks))+'\n' for row in d.calibration)
     result={}
     for m in ['D-S','D-RC','A-S','A-RC','A-joint','D-gap','D-restore','D-early','A-route']:
+        if requested is not None and m not in requested:continue
         tool='packet_baselines'
         if m=='A-joint':tool='check_c17r_fit'
         if m=='D-gap':tool='check_c17_selective'
