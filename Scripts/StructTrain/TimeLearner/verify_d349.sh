@@ -21,9 +21,13 @@ cmp "$where/summary.json" D349/summary.json
 for d in C14R S25-N;do
     for f in comparison.csv pairs.csv;do cmp "$where/$d/$f" "D349/$d/$f";done
 done
+python3 -B -m D349.reader_source.compare_first_errors . > "$where/errors.json"
+cmp "$where/errors.json" D349/errors.json
 python3 -B -m D349.reader_source.threshold_origin . "$where" C23 > "$where/thresholds.json"
 for f in thresholds.json thresholds.csv;do cmp "$where/$f" "D349/$f";done
 python3 -B -m D349.reader_source.threshold_recordings . "$where/thresholds.json" > "$where/recordings.json"
 cmp "$where/recordings.json" D349/recordings.json
+python3 -B -m D349.reader_source.whole_cost . "$where" C23 > "$where/whole_cost.json"
+for f in whole_cost.json whole_cost.csv;do cmp "$where/$f" "D349/$f";done
 python3 -B -m unittest $(ls D349/reader_source/tests/test*.py | sed 's@/@.@g;s/\.py$//')
 echo 'D349/A287 and D350/A288 verified'
