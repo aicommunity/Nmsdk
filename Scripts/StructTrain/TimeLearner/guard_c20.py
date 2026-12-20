@@ -31,7 +31,7 @@ def job(root,m,nodes=NODES):
             and probe not in d.test+d.calibration,'guard protocol')
     original=read(root/m/(m+'-cold.json'))
     require(not original['train'] and original['model']==admission['model'],'changed model')
-    return dict(original,node=NODES[m],phase='guard',start=0,inputs=[plan['ticks']])
+    return dict(original,node=nodes[m],phase='guard',start=0,inputs=[plan['ticks']])
 
 
 def issue(root,m,nodes=NODES):
