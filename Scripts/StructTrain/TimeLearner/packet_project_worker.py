@@ -34,6 +34,8 @@ def prepare(folder, template, task):
                  PacketTraceDirectory=str(raw.resolve()), PacketModel=task['model'])
     if task.get('robust'):
         edits['PacketRobustness'] = '1'
+    if 'baseline' in task:
+        edits['PacketBaseline'] = str(task['baseline'])
     for key in ['Target', 'Calibration', 'Inputs']:
         edits['Packet' + key] = json.dumps(task[key.lower()], separators=(',', ':'))
     for filename in ['Model_00.xml', 'Parameters_00.xml']:
@@ -42,7 +44,8 @@ def prepare(folder, template, task):
         for key, value in edits.items():
             field = props.find(key)
             if field is None:
-                field = ET.SubElement(props, key, Type='b' if key == 'PacketRobustness' else 'std::string',
+                kind = {'PacketRobustness': 'b', 'PacketBaseline': 'i'}.get(key, 'std::string')
+                field = ET.SubElement(props, key, Type=kind,
                                       PType='257', IoType='17')
             field.text = value
         tree.write(folder / filename, encoding='utf-8')

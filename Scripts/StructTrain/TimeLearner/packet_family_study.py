@@ -1,0 +1,238 @@
+"""S25 matched comparison. Allocation and evidence stay on the separate reader."""
+from pathlib import Path
+import json
+import time
+from .common_temporal_comparison import require, calibrate, digest, measure, evaluate, packet
+from .common_temporal_allocation import verify_seal, training_controls, contrast_group
+from .packet_project_worker import write, sha, properties
+from .packet_project_reader import read, observation
+
+FAMILIES = {'S':1,'RC':2,'full':0}
+PHASES = ('part0','part1','part2','cold')
+NODES = (17,11,4,17)
+
+
+def sealed(folder):
+    seal = folder/'sealed'
+    c = read(seal/'commitment.json')
+    design, prior = verify_seal(seal,c)
+    return c,design,prior
+
+
+def setup(folder, binary, methods, source=None):
+    if source:
+        import shutil
+        folder.mkdir(parents=True)
+        shutil.copytree(source/'reader/sealed',folder/'sealed')
+    c,d,_ = sealed(folder)
+    write(folder/'experiment.json',dict(binary=binary,design=c['design'],methods=methods,
+                                      sealed=c['sealed'],start=time.time()))
+    for m in methods:
+        root=folder/m
+        root.mkdir()
+        write(root/(m+'-train.json'),job(folder,m,'train'))
+
+
+def job(folder, m, phase, admission=None):
+    c,d,_=sealed(folder)
+    conf=read(folder/'experiment.json')
+    require(m in conf['methods'] and c['design']==conf['design'] and c['sealed']==conf['sealed'],'family')
+    method, family=m.split('-')
+    params=dict(binary=conf['binary'],target=list(d.target.ticks),method=method,phase=phase,
+                robust=True,baseline=FAMILIES[family],calibration=[list(x.ticks) for x in d.calibration[1:]])
+    if phase=='train':
+        return dict(params,inputs=[],model='',train=True,node=17,limit=3600 if method=='D' else 2100)
+    require(phase in PHASES and admission and admission['variant']==m and
+            admission['proof']['protocol']==c['design'] and
+            digest(admission['proof'])==admission['sha'] and
+            digest([admission['proof']['trained'],json.loads(admission['model'])])==admission['proof']['graph'],
+            'no valid admission for this model')
+    i=PHASES.index(phase)
+    start=d.test.index(d.target) if i==3 else 11*i
+    return dict(params,inputs=[list(x.ticks) for x in d.test[start:start+(1 if i==3 else 11)]],
+                start=start,model=admission['model'],train=False,node=NODES[i],limit=600 if i==3 else 1800)
+
+
+def allocate_new(folder, parent, binary, methods, commits):
+    """One draw only, with C15 and all possible C15 training probes excluded."""
+    import os
+    from .common_temporal_allocation import seal, early_probes, middle_controls, check_contrasts
+    prev, d, prior = sealed(parent)
+    require(prev['design']=='0351111996e6102d4e1978bfbf3fd16bf814436a22706092fc42fd7b5274c837'
+            and prev['sealed']=='3f91c6325b47af41e511b18bc13ae3f3a6b879726f7fdae49672c2025715a0b4',
+            'S25 requires C15')
+    decl=read(parent/'sealed/allocation.json')['declaration']
+    ticks=d.target.ticks
+    banned=list(dict.fromkeys([*prior,*d.calibration,*d.test,*training_controls(ticks),
+                              *early_probes(ticks),*middle_controls(ticks)]))
+    decl.update(name='S25-N',known_target=False, time=time.time(),commits=commits,binary=binary,
+                previous_design=prev['design'],distant_from=decl['distant_from']+[list(ticks)],
+                comparisons=methods,history=digest([q.identities(historical=True) for q in banned]),
+                reader_versions={p.name:sha(p) for p in sorted(Path(__file__).parent.glob('*.py'))},
+                gate='one native fit per family, per-model admission after 51 windows, '
+                     'reject without test on nonseparation, no retuning or new draw',
+                prefix=dict(decl['prefix'],scope='D-full only'))
+    folder.mkdir()
+    write(folder/'declaration.json',decl)
+    c=seal(folder/'sealed',os.urandom(32),banned,decl)
+    new, _=sealed(folder)[1:]
+    check_contrasts(new)
+    setup(folder,binary,methods)
+    return c
+
+
+def settings(m, proposal, ref):
+    q = proposal['stability']
+    low, high, worst = map(float,ref['training'].split())
+    require(abs(q['high']-high)<1e-12 and abs(q['low']-low)<1e-12
+            and q['limiter']==worst, 'independent prediction')
+    if m.endswith('full'):
+        return
+    r = proposal['request']
+    require(proposal['baseline']==FAMILIES[m.split('-')[1]],'wrong family')
+    if m.startswith('D-'):
+        actual = [1,r['site'],r['length'],r.get('tip',0),r.get('middle_contacts',2),
+                  r['resistance'],r.get('shared_resistance',86000000),r['middle_scale'],r['distal_scale']]
+        if m=='D-S':
+            require(actual[-4:]==[86000000,86000000,1,1],'unexpected synapse or cable tuning')
+    else:
+        require('delays' not in r and r['gain']==2.1598832842500046
+                and r['turn_on']==.019279869369902336, 'stem parameter changed')
+        actual=[0,*r['unit_links'],*r['synapse_ohms']]
+        if m=='A-S':
+            require(actual[-4:]==[86000000]*4,'unexpected synapse tuning')
+    require(actual==list(map(float,ref['settings'].split())),'unexpected fit')
+
+
+def check_run(folder, m, phase, admission=None):
+    run=folder/m/(m+'-'+phase)
+    job_file=run.with_suffix('.json')
+    params=read(job_file)
+    require(params==job(folder,m,phase,admission),'wrong task or model')
+    before, after=read(run/'initial.json'),properties(run)
+    usage=read(run/'usage.json')
+    require(usage['task']==sha(job_file) and usage['initial']==sha(run/'initial.json')
+            and usage['parameters']==sha(run/'Parameters_00.xml') and usage['code']==0
+            and usage['node']==params['node'] and usage['binary']==params['binary']
+            and usage['wall']<=params['limit']+2,'unverified project')
+    minimum=read(folder/'experiment.json')['start'] if phase=='train' else admission['released']
+    require(usage['start']>=minimum-10,'premature access')
+    component = 'NNeuronAxoneTimeLearner' if m.startswith('A') else 'NNeuronTimeLearnerBranch'
+    for b in (before,after):
+        require(b['PacketBaseline']==str(params['baseline']) and b['PacketMode']=='1'
+                and b['PacketRobustness']=='1' and b['component']==component,'wrong settings')
+        for key in ('Target','Calibration','Inputs'):
+            require(json.loads(b['Packet'+key])==params[key.lower()],'wrong inputs')
+    require(before['PacketModel']==params['model'] and before['IsNeedToTrain']==str(int(params['train']))
+            and after['IsNeedToTrain']=='0','bad activation')
+    return run,job_file,usage,after
+
+
+def check_pair(run, usage, evidence, target):
+    import gzip, struct
+    from hashlib import sha256
+    from .packet_project_reader import WINDOW, ROW, COUNT
+    from .common_temporal_comparison import Trace
+    meta,=usage['raw']
+    raw=gzip.open(run/'raw'/(meta['name']+'.gz'),'rb').read()
+    require(len(raw)==meta['bytes'] and sha256(raw).hexdigest()==meta['sha'],'two-window hash')
+    header,raw=raw.split(b'\n',1)
+    info=json.loads(header)
+    require(info['frequency']==20000 and info['samples']==COUNT
+            and info['request']==evidence['request'],'failed training header')
+    size=WINDOW.size+ROW.size*COUNT
+    require(len(raw)==2*size,'missing pair')
+    limiter=evidence['stability']['limiter']
+    control=([target]+training_controls(target.ticks))[limiter]
+    xy=[]
+    for i, t in enumerate([target,control]):
+        pos=i*size
+        stage,index,level,*isi=WINDOW.unpack_from(raw,pos)
+        require((stage,index,level)==(0,i,.99),'wrong pair')
+        clock,source,output,v,levels=zip(*ROW.iter_unpack(raw[pos+WINDOW.size:pos+size]))
+        require(all(x==level for x in levels),'modified threshold')
+        graph=info['revision']
+        tr=Trace(i,digest(usage),digest([usage,i]),graph,level,tuple(isi),clock,source,output,v)
+        obs=measure(tr,t,graph,level)
+        require(not obs['spikes'],'unexpected pulse')
+        xy.append(obs)
+    hi=xy[0]['after']
+    lo=max(xy[1]['before'],xy[1]['after']) if limiter else xy[0]['before']
+    require(abs(hi-evidence['stability']['high'])<1e-10
+            and abs(lo-evidence['stability']['low'])<1e-10 and hi-lo<=8e-10,'native failure not reproduced')
+    return dict(control=control.ticks,high=hi,low=lo,gap=hi-lo)
+
+
+def training(folder,m):
+    c,d,h=sealed(folder)
+    run,path,use,after=check_run(folder,m,'train')
+    ref=read(folder/'prediction.json')[m]
+    ev=json.loads(after.get('PacketEvidence') or '{}')
+    report=dict(variant=m,windows=int(after['PacketWindows']),error=after['PacketError'],
+                wall=use['wall'],cpu=use['cpu'],evidence=ev)
+    if m.startswith('A') and ev:
+        edges=ev['first_edges']
+        require(len(edges)==7 and edges[1]==edges[0] and len(edges[0])==4,'stem output')
+        for k,size in enumerate(ev['request']['unit_links']):
+            require(edges[3+k]==[x+size+40 for x in edges[0]],'link transfer')
+    if report['error']:
+        require(after['PacketPhase']=='Failed' and not after['PacketModel'] and 'refused' in ref,
+                'unexpected failure')
+        if ref['refused']=='training gap':
+            require(report['windows']==2 and report['error']=='packet_training_gap','wrong failure stage')
+            settings(m,ev,ref)
+            report['pair']=check_pair(run,use,ev,d.target)
+        else:
+            require(report['error']==ref['refused'] and report['windows']==0 and not use['raw'],
+                    'unexpected construction error')
+        return report
+    require('refused' not in ref,'undetected refusal')
+    rows,model,source,graph=observation(run,path)
+    settings(m,model,ref)
+    if m.split('-')[1]!='full':
+        require(ev['request']==model['request'] and ev['separated'],'missing fit')
+    low=model['stability']['low']
+    require(abs(model['late_max']-model['stability']['high'])<1e-10,'native peak')
+    proof=calibrate(d,c['design'],h,source,graph,rows[:17],rows[17:34],rows[34:],
+                    reference_threshold=.99,training_floor=low)
+    require(proof['threshold']==model['threshold'] and
+            proof['lower']==max(model['early_max'],model['foil_max'],low)
+            and proof['upper']==model['late_max'],'threshold check')
+    if 'accepted' in ref:
+        require(abs(float(ref['accepted'])-model['threshold'])<1e-10,'control calibration')
+    report.update(model=after['PacketModel'],proof=proof,sha=digest(proof))
+    return report
+
+
+def release(folder,m):
+    report=training(folder,m)
+    if not report['error']:
+        report['released']=time.time()
+    write(folder/m/'training.json', report)
+    if not report['error']:
+        for phase in PHASES:
+            write(folder/m/(m+'-'+phase+'.json'),job(folder,m,phase,report))
+    return report['error'] or 'admitted'
+
+
+def score(folder,m):
+    c,d,h=sealed(folder)
+    a=read(folder/m/'training.json')
+    require(not a['error'],'not admitted')
+    traces=[]
+    costs=[]
+    for phase in PHASES:
+        run,path,usage,_=check_run(folder,m,phase,a)
+        rows,_,_,graph=observation(run,path)
+        require(graph==a['proof']['graph'],'graph changed')
+        costs.append({k:usage[k] for k in ('cpu','wall','node','start')})
+        if phase=='cold':
+            cold,=rows
+        else:
+            traces.extend(rows)
+    q=evaluate(d,c['design'],h,a['proof'],a['sha'],traces,cold)
+    require(q['cold_equal'],'cold repeat')
+    q['costs']=costs
+    q['classified']=[dict(ticks=p.ticks,kind=contrast_group(d.target,p),spikes=z['spikes'],
+                          peak=max(z['before'],z['after'])) for p,z in zip(d.test,q['observed'])]
+    return q
