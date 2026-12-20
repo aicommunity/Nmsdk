@@ -13,12 +13,12 @@ Packet input() {
 int main(int argc,char** argv) {
     std::cout<<std::setprecision(17);
     try {
-    check(argc==2,"D-pair, A-edges or A-route");
+    check(argc==2,"D-pair, D-early, A-edges or A-route");
     auto t=input();
     Baseline::Proposal fit;
     std::string mode(argv[1]);
-    if(mode=="D-pair") {
-        auto f=Selective::coupledBranch(t);
+    if(mode=="D-pair" || mode=="D-early") {
+        auto f=Selective::coupledBranch(t,mode=="D-early" ? Coupling::Early : Coupling::Saturated);
         fit=f.proposal;
         auto& b=fit.model.b;
         std::cout<<"settings 1 "<<b.site<<" "<<b.length<<" "<<b.extension<<" "<<b.contacts<<" "
