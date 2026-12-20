@@ -7,7 +7,7 @@ from .common_temporal_allocation import verify_seal, training_controls, contrast
 from .packet_project_worker import write, sha, properties
 from .packet_project_reader import read, observation
 
-FAMILIES = {'S':1,'RC':2,'full':0}
+FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3}
 PHASES = ('part0','part1','part2','cold')
 NODES = (17,11,4,17)
 
@@ -38,6 +38,7 @@ def job(folder, m, phase, admission=None):
     conf=read(folder/'experiment.json')
     require(m in conf['methods'] and c['design']==conf['design'] and c['sealed']==conf['sealed'],'family')
     method, family=m.split('-')
+    require(family not in ('R','if') or m in ('D-R','A-if'),'wrong restricted method')
     params=dict(binary=conf['binary'],target=list(d.target.ticks),method=method,phase=phase,
                 robust=True,baseline=FAMILIES[family],calibration=[list(x.ticks) for x in d.calibration[1:]])
     if phase=='train':
@@ -89,6 +90,32 @@ def settings(m, proposal, ref):
     if m.endswith('full'):
         return
     r = proposal['request']
+    if m in ('D-R','A-if'):
+        require(proposal['baseline']==3,'restricted family')
+        expect=list(map(float,ref['settings'].split()))
+        x,y,n,k=map(float,ref['search'].split())
+        require(abs(q['initial_low']-x)<1e-12 and abs(q['initial_high']-y)<1e-12 and
+                q['proposals']==n and proposal['edits']==k,'search history')
+        if m=='D-R':
+            require(r['middle_scale']==r['distal_scale']==1 and 'tip' not in r and
+                    8600000<=r['resistance']<=86000000 and
+                    28666667<=r['shared_resistance']<=86000000,'fixed cable')
+            require([1,r['site'],r['length'],0,r.get('middle_contacts',2),r['resistance'],
+                     r['shared_resistance'],1,1]==expect,'resistive fit')
+        else:
+            goal=list(map(int,ref['row0'].split()))[4:8]
+            rows=[list(map(int,ref['row'+str(i)].split())) for i in range(8)]
+            hit=next((i for i in range(1,8) if rows[i][4:8]==goal),0)
+            require(hit==proposal['collision']==int(ref['collision']) and proposal['nominal_starts']==goal
+                    and proposal['collision_input']==(rows[hit][:4] if hit else []),'onset test')
+            require(all(row[12:16]!=rows[0][12:16] for row in rows[1:]),'unresolved pair')
+            require('delays' not in r and [0,*r['unit_links'],*r['synapse_ohms']]==expect and
+                    r['synapse_ohms']==[86000000]*4,'unit links')
+            require([r['gain'],r['turn_on']]==list(map(float,ref['stem'].split())),'stem correction')
+            if not hit:
+                require(r['gain']==2.1598832842500046 and r['turn_on']==.019279869369902336,
+                        'unnecessary correction')
+        return
     require(proposal['baseline']==FAMILIES[m.split('-')[1]],'wrong family')
     if m.startswith('D-'):
         actual = [1,r['site'],r['length'],r.get('tip',0),r.get('middle_contacts',2),
