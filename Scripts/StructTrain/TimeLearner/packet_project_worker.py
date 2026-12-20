@@ -36,6 +36,10 @@ def prepare(folder, template, task):
         edits['PacketRobustness'] = '1'
     if 'baseline' in task:
         edits['PacketBaseline'] = str(task['baseline'])
+    if task.get('prefix_window'):
+        if task['method']!='D' or task.get('baseline',0)!=0 or task['train']:
+            raise ValueError('prefix diagnostic requires a fixed D-full model')
+        edits['PacketPrefixWindow']='1'
     for key in ['Target', 'Calibration', 'Inputs']:
         edits['Packet' + key] = json.dumps(task[key.lower()], separators=(',', ':'))
     for filename in ['Model_00.xml', 'Parameters_00.xml']:
@@ -44,7 +48,7 @@ def prepare(folder, template, task):
         for key, value in edits.items():
             field = props.find(key)
             if field is None:
-                kind = {'PacketRobustness': 'b', 'PacketBaseline': 'i'}.get(key, 'std::string')
+                kind = {'PacketRobustness': 'b', 'PacketBaseline': 'i', 'PacketPrefixWindow': 'b'}.get(key, 'std::string')
                 field = ET.SubElement(props, key, Type=kind,
                                       PType='257', IoType='17')
             field.text = value

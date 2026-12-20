@@ -116,6 +116,7 @@ struct Check {
 void print(const char* tag,Failure f) {
     std::cout<<tag<<" "<<f.input<<" "<<f.onset+1<<" "<<f.tick<<" "<<f.rho<<" "<<f.direction.g<<" "<<f.direction.h<<"\n";
 }
+#ifndef NMSDK_STEM_REGIONS_ONLY
 int main() {
     std::cout<<std::setprecision(17);
     Packet target{20,112,208,520};
@@ -158,3 +159,4 @@ int main() {
         check((dr<0)==(changed==0),"boundary not reproduced");
     }
 }
+#endif
