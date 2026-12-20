@@ -269,3 +269,26 @@ class AllocationTest(unittest.TestCase):
                 with self.assertRaises(FileNotFoundError):
                     task(root, root, m, 'part0')
                 self.assertFalse((root/(m+'-part0.json')).exists())
+
+    def test_c14r_guard_excludes_history_and_panel(self):
+        from types import SimpleNamespace
+        from ..packet_recheck import verify_middle_control
+        target = packet((20,62,394,520))
+        plan = SimpleNamespace(target=target, calibration=(target,), test=(target,))
+        self.assertEqual(verify_middle_control(plan, ()), [20,374,414,520])
+        with self.assertRaisesRegex(ValueError, 'overlap'):
+            verify_middle_control(plan, (packet((21,375,415,521)),))
+        plan.test += (packet((20,374,414,520)),)
+        with self.assertRaisesRegex(ValueError, 'overlap'):
+            verify_middle_control(plan, ())
+
+    def test_c14r_only_original_problem(self):
+        from ..packet_recheck import prepare_c14_repeat
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            decl = dict(name='C14', reserve_controls=True, reserve_early=True)
+            (root/'declaration.json').write_text(json.dumps(decl))
+            seal(root/'sealed', bytes(range(32)), [packet((20,100,270,520))], decl)
+            with self.assertRaisesRegex(ValueError, 'wrong C14'):
+                prepare_c14_repeat(root/'repeat', root, 'b'*64, {})
+            self.assertFalse((root/'repeat').exists())

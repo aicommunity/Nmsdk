@@ -1,4 +1,4 @@
-"""A new version on the known C8 or C9 target. Never draw or change any stimulus."""
+"""A new version on the known C8, C9 or C14 target. Never draw or change any stimulus."""
 from pathlib import Path
 import time
 from . import common_temporal_comparison as cm
@@ -7,9 +7,65 @@ from .packet_project_reader import read
 from .packet_project_worker import sha, write
 
 
+C14_DESIGN = '72606785865182d57a7fb8c5e09cfa34622077ac74d1debfd3a6dd3c4aa819db'
+C14_SEALED = '99db8fdc094a14cbac54b432f6ebefad7efae425201f30dc8201e76d17ddc972'
+
+
+def verify_middle_control(design, history):
+    # Same geometric control as the C++ learner, never a held-out input.
+    _, x, y, _ = design.target.ticks
+    middle = cm.packet((20, y-20, y+20, 520))
+    middle.identities()
+    cm.require(y-20-x > 20 and middle not in design.calibration+design.test and
+               all(not any(a == b for a,b in zip(middle.identities(), v.identities(historical=True)))
+                   for v in history), 'middle pair overlap')
+    return list(middle.ticks)
+
+
+def verify_c14_repeat(decl, original, commitment, sealed):
+    cm.require(original['name'] == 'C14' and commitment['design'] == C14_DESIGN and
+               commitment['sealed'] == C14_SEALED and commitment['declaration'] == cm.digest(original)
+               and decl['prior_commitment'] == commitment, 'wrong C14 predecessor')
+    design, history = verify_seal(sealed, commitment)
+    cm.require(decl['known_target'] is True and decl['time'] > original['time'] and
+               cm.valid_id(decl['binary']) and decl['binary'] != original['binary'] and
+               decl['commits']['pulse'] != original['commits']['pulse'] and
+               decl['commits']['samples'] == original['commits']['samples'] and
+               decl['middle_control'] == verify_middle_control(design, history), 'C14R training')
+    for key in original:
+        if key not in ('name','time','commits','binary','allocation','known_target','reader_versions'):
+            cm.require(decl[key] == original[key], 'changed '+key)
+
+
+def prepare_c14_repeat(reader, previous, binary, commits):
+    sealed = previous/'sealed'
+    original = read(previous/'declaration.json')
+    commitment = read(sealed/'commitment.json')
+    cm.require(original['name'] == 'C14' and commitment['design'] == C14_DESIGN and
+               commitment['sealed'] == C14_SEALED, 'wrong C14 predecessor')
+    verify_declaration(previous)
+    design, history = verify_seal(sealed, commitment)
+    cm.require(sha(previous/'D-result.json') ==
+               '6bd1e6d45511fdf5f76b4214451f6fff1ed3d4f8516024abed1a270f35204e5e'
+               and not any(previous.glob('A-*.json')), 'C14 release state')
+    decl = dict(original, name='C14R', time=time.time(), prior_commitment=commitment,
+                binary=binary, commits=commits, known_target=True,
+                allocation='Refit both from scratch on C14. D previously evaluated; A not released.',
+                middle_control=verify_middle_control(design, history),
+                reader_versions={p.name: sha(p) for p in Path(__file__).parent.glob('*.py')})
+    verify_c14_repeat(decl, original, commitment, sealed)
+    reader.mkdir(mode=0o700)
+    (reader/'sealed').symlink_to(sealed.resolve(), target_is_directory=True)
+    write(reader/'declaration.json', decl)
+    verify_declaration(reader)
+    return cm.digest(decl)
+
+
 def verify_declaration(reader):
     decl = read(reader / 'declaration.json')
     original = read(reader / 'sealed/allocation.json')['declaration']
+    if decl.get('name') == 'C14R':
+        return verify_c14_repeat(decl, original, read(reader/'sealed/commitment.json'), reader/'sealed')
     if decl.get('name') == 'C8S':
         parent = decl['dendrite']
         cm.require(parent['name'] == 'C8R' and cm.digest(parent) == FROZEN_D['declaration.json']
