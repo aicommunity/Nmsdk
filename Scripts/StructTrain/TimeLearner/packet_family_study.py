@@ -7,7 +7,7 @@ from .common_temporal_allocation import verify_seal, training_controls, contrast
 from .packet_project_worker import write, sha, properties
 from .packet_project_reader import read, observation
 
-FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8}
+FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8,'split':9}
 PHASES = ('part0','part1','part2','cold')
 NODES = (17,11,4,17)
 
@@ -43,6 +43,7 @@ def job(folder, m, phase, admission=None):
     require(family not in ('tip','joint') or m in ('D-tip','A-joint'),'wrong C17R method')
     require(family not in ('pair','edges') or m in ('D-pair','A-edges'),'wrong C20R method')
     require(family!="route" or m=="A-route","wrong A273 method")
+    require(family!="split" or m=="D-split","wrong D341 method")
     require(family!="restore" or m=="D-restore","wrong D336 method")
     require(family!="early" or m=="D-early","wrong D333 method")
     params=dict(binary=conf['binary'],target=list(d.target.ticks),method=method,phase=phase,
@@ -123,6 +124,22 @@ def settings(m, proposal, ref):
                         'unnecessary correction')
         return
     require(proposal['baseline']==FAMILIES[m.split('-')[1]],'wrong family')
+    if m=='D-split':
+        site,length,dm,dl=map(int,ref['position'].split())
+        require(abs(dm)+abs(dl)==1,'one contact transfer')
+        x,y,_=map(float,ref['original'].split())
+        if dl:
+            sizes=[1,3,4,4] if dl>0 else [3,1,4,4]
+            positions=[max(length,length+dl),min(length,length+dl),site]
+        else:
+            sizes=[4,1,3,4] if dm>0 else [4,3,1,4]
+            positions=[length,max(site,site+dm),min(site,site+dm)]
+        require(r['branch_counts']==sizes and [r['tip'],r['length'],r['site']]==positions and
+                r['middle_scale']==r['distal_scale']==1 and r['resistance']==344000000 and
+                'shared_resistance' not in r and 'middle_contacts' not in r and
+                abs(q['initial_low']-x)<1e-12 and abs(q['initial_high']-y)<1e-12 and
+                q['proposals']==1,'D341 contact allocation')
+        return
     if m in ('D-pair','D-early','D-restore','A-edges','A-route'):
         x,y,n,k=map(float,ref['search'].split())
         require(abs(q['initial_low']-x)<1e-12 and abs(q['initial_high']-y)<1e-12 and
