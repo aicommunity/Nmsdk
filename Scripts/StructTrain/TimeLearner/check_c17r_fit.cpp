@@ -14,11 +14,11 @@ Packet input() {
 int main(int argc,char** argv) {
     std::cout<<std::setprecision(17);
     try {
-        check(argc==2,"D-tip or A-joint");
+        check(argc==2,"D-tip, A-joint or A-coupled");
         const std::string mode(argv[1]);
-        check(mode=="D-tip" || mode=="A-joint","mode");
+        check(mode=="D-tip" || mode=="A-joint" || mode=="A-coupled","mode");
         auto t=input();
-        const auto f=mode=="D-tip" ? Selective::protectedBranch(t) : Selective::joint(t);
+        const auto f=mode=="D-tip" ? Selective::protectedBranch(t) : Selective::joint(t,mode=="A-coupled");
         const auto& m=f.proposal.model;
         const auto& b=m.b;
         Separation s=f.proposal.quality.final;

@@ -40,7 +40,7 @@ def axon(root,tmp,m,r,rows,d):
     neg=[k for k in range(len(rows)) if k!=pos]
     require(starts[0]==starts[24+pos],'target onset')
     if 'stem' in r:require(starts[0]==r['stem'],'training onset')
-    measured=m in ('A-sync','A-joint')
+    measured=m in ('A-sync','A-joint','A-coupled')
     if measured:
         raw=freeze_lines(root,m,r,rows).splitlines()[1:]
         require(len(raw)==33 and all(line.split()[4:]==ref[2:]
