@@ -49,8 +49,10 @@ def native(folder,m):
     q=score(folder,m)
     require(digest(q)==digest(read(folder/m/'result.json')),'test replay')
     model=json.loads(r['model'])
-    item.update(model=model,request=model['request'],graph=q['graph'],
-                cpu=r['cpu']+sum(x['cpu'] for x in q['costs']))
+    # getrusage is measured in microseconds. Python 3.12 changed float sum().
+    # Accumulate integral readings so that even the JSON agrees across nodes.
+    cpu_us=sum(round(x['cpu']*1_000_000) for x in [r,*q['costs']])
+    item.update(model=model,request=model['request'],graph=q['graph'],cpu=cpu_us/1_000_000)
     return item,q['classified']
 
 
