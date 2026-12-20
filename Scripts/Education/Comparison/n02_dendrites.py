@@ -66,6 +66,7 @@ def prepare(d,b,hz):
         item.text=' '.join(map(str,c['sites']))
         mux=xml.Element('Mux'+uid,Class='UMDMatrixDoubleMux')
         xml.SubElement(mux,'Parameters')
+        xml.SubElement(mux,'Components')
         setp(mux,Mode=1)
         tags=['Dendrite1_'+str(j) for j in range(c['Nd'],0,-1)]+['Soma1']
         upstream=[[],[],[0,1],[2],[3]] if c['Nd']==4 else [[],[0],[1],[2]]
