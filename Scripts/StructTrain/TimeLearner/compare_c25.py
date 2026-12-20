@@ -3,7 +3,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
-from .allocate_c25 import BINARY, verify, forecast, selection, NODES
+from . import allocate_c25
 from .compare_c16 import pair_ticks, check_replay
 from .compare_c16r import changed, reconstruct
 from .compare_c17 import replay, check_prediction, prefix
@@ -18,21 +18,26 @@ from . import guard_c20
 
 
 def compare(root,tmp):
+    return compare_trial(root,tmp,allocate_c25,'C25','C24')
+
+
+def compare_trial(root,tmp,protocol,name,previous):
     c,d,h=sealed(root)
-    distance=verify(root,root.parent/'C24')
-    pred=forecast(root,tmp)
+    nodes=protocol.NODES
+    distance=protocol.verify(root,root.parent/previous)
+    pred=protocol.forecast(root,tmp)
     require(pred==read(root/'prediction.json'),'forecast')
-    methods,ref=selection(pred)
+    methods,ref=protocol.selection(pred)
     exp=read(root/'experiment.json')
     require(read(root/'selection.json')==dict(native=methods,reference=ref) and
-            exp['methods']==methods and exp['binary']==BINARY and
+            exp['methods']==methods and exp['binary']==protocol.BINARY and
             all(c[k]==exp[k] for k in ('design','sealed')),'experiment')
     extra=middle_controls(d.target.ticks)
     require(bool(extra)==(root/'guard/plan.json').exists(),'middle controls')
     if extra:
         plan=read(root/'guard/plan.json')
         require(plan['diagnostic']==sha(root/'prediction.json') and
-                plan['ticks']==list(extra[0].ticks) and plan['nodes']==NODES,'wrong supplement')
+                plan['ticks']==list(extra[0].ticks) and plan['nodes']==nodes,'wrong supplement')
     results,records,free,changes={},{},{},{}
     for m in methods:
         r,rows=native(root,m)
@@ -64,11 +69,16 @@ def compare(root,tmp):
                 check_replay(rows,subprocess.check_output([tmp/'replay_packet_restricted'],
                              input=text,text=True,timeout=240))
                 r['timing']['measured_test']=True
-        if extra and m in NODES:r['guard']=guard_c20.verify(root,m,NODES)
-    for m,n in [('A-S','A-RC'),('A-S','A-full'),('A-S','A-route'),('D-RC','D-restore'),
+        if extra and m in nodes:r['guard']=guard_c20.verify(root,m,nodes)
+    comparisons=[('A-S','A-RC'),('A-S','A-full'),('A-S','A-route'),('D-RC','D-restore'),
                 ('D-full','D-restore'),('D-first','D-RC'),('D-first','D-restore'),('D-first','D-full'),
                 ('D-first','A-S'),('D-first','A-route'),('D-scale','D-RC'),('D-scale','D-first'),
-                ('D-scale','D-full'),('D-scale','A-S'),('D-scale','A-route')]:
+                ('D-scale','D-full'),('D-scale','A-S'),('D-scale','A-route')]
+    if name=='C26':
+        comparisons.extend([('D-S','D-scale'),
+                ('D-S','A-coupled'),('D-scale','A-coupled'),('D-full','A-full'),
+                ('A-S','A-coupled'),('A-RC','A-coupled'),('A-full','A-coupled'),('A-route','A-coupled')])
+    for m,n in comparisons:
         if not records.get(m) or not records.get(n):continue
         if m[0]==n[0]:
             q=pairwise(root,records,m,n)
@@ -76,9 +86,9 @@ def compare(root,tmp):
         else:q=changed(records[m],records[n])
         changes[m+' to '+n]=q
     if any(records.values()):
-        output(tmp,dict.fromkeys(methods,'C25'),results,records,free,next(v for v in records.values() if v))
+        output(tmp,dict.fromkeys(methods,name),results,records,free,next(v for v in records.values() if v))
     else:
-        output(tmp,dict.fromkeys(methods,'C25'),results,records,free,[])
+        output(tmp,dict.fromkeys(methods,name),results,records,free,[])
     return dict(known_target=False,design=c['design'],sealed=c['sealed'],target=d.target.ticks,
                 previous_inputs=len(h),distance=distance,results=results,changes=changes,controls=ref)
 
