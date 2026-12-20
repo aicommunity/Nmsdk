@@ -195,7 +195,7 @@ def task(reader, folder, method, phase):
             first = index*11
             base.update(inputs=[p.ticks for p in design.test[first:first+11]],
                         start=first, node=desc['test_hosts'][index], limit=limit['block'])
-    if desc.get('name') in ('C9', 'C9R', 'C10', 'C11', 'C12', 'C13', 'C14'):
+    if desc.get('name') in ('C9', 'C9R', 'C10', 'C11', 'C12', 'C13', 'C14', 'C14R'):
         # Bind release to the specific sealed split, executable and component.
         cm.require(method in ('D','A') and phase in ('train','part0','part1','part2','cold'),
                    'unsupported task')
@@ -214,7 +214,7 @@ def admit(reader, folder, method):
     design, banned = al.verify_seal(r, commitment)
     prefix = method + '-train'
     desc = read(reader / 'declaration.json')
-    if desc.get('name') in ('C9', 'C9R', 'C10', 'C11', 'C12', 'C13', 'C14'):
+    if desc.get('name') in ('C9', 'C9R', 'C10', 'C11', 'C12', 'C13', 'C14', 'C14R'):
         job = read(folder / (prefix+'.json'))
         verify_declaration(reader)
         cm.require(job['method'] == method and job['train'] and job['phase'] == 'train' and
@@ -349,7 +349,7 @@ def score(reader, folder, method):
         cm.require(read(task_file)['model'] == admission['model'], 'model changed')
         block, _, _, graph = observation(folder / name, task_file)
         cm.require(graph == admission['proof']['graph'], 'graph changed')
-        if experiment in ('C12','C13', 'C14'):
+        if experiment in ('C12','C13', 'C14', 'C14R'):
             ticks = json.loads(properties(folder / name)['PacketPrefixTicks'])
             if method == 'D':
                 cue = json.loads(admission['model'])['prefix']
@@ -364,9 +364,9 @@ def score(reader, folder, method):
                          admission['sha'], rows, cold)
     if method == 'D' and experiment == 'C11':
         result['prefix'] = prefix_summary(rows, cold, design, admission, result)
-    if method == 'D' and experiment in ('C12','C13', 'C14'):
+    if method == 'D' and experiment in ('C12','C13', 'C14', 'C14R'):
         result['prefix'] = live_summary(rows, cold, design, admission, result, recorded)
-    if experiment in ('C13', 'C14'):
+    if experiment in ('C13', 'C14', 'C14R'):
         al.check_contrasts(design)
         groups = {}
         for group in ('second','third','both','other'):
