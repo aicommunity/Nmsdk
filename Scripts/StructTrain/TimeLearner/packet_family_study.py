@@ -7,7 +7,7 @@ from .common_temporal_allocation import verify_seal, training_controls, contrast
 from .packet_project_worker import write, sha, properties
 from .packet_project_reader import read, observation
 
-FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8,'split':9,'first':10,'scale':11}
+FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8,'coupled':8,'split':9,'first':10,'scale':11}
 PHASES = ('part0','part1','part2','cold')
 NODES = (17,11,4,17)
 
@@ -46,6 +46,7 @@ def job(folder, m, phase, admission=None):
     require(family!="scale" or m=="D-scale","wrong D355 method")
     require(family!="first" or m=="D-first","wrong D349 method")
     require(family!="split" or m=="D-split","wrong D341 method")
+    require(family!="coupled" or m=="A-coupled","wrong A295 method")
     require(family!="restore" or m=="D-restore","wrong D336 method")
     require(family!="early" or m=="D-early","wrong D333 method")
     params=dict(binary=conf['binary'],target=list(d.target.ticks),method=method,phase=phase,
@@ -185,11 +186,11 @@ def settings(m, proposal, ref):
                     [0,*r['unit_links'],*r['synapse_ohms']]==list(map(float,ref['settings'].split())),
                     'joint stem and unit paths')
             return
-    if m in ('D-tip','A-joint'):
+    if m in ('D-tip','A-joint','A-coupled'):
         x,y,n,k=map(float,ref['search'].split())
         require(abs(q['initial_low']-x)<1e-12 and abs(q['initial_high']-y)<1e-12 and
                 q['proposals']==n and proposal['edits']==k and 0<=k<=n<=1,'one correction')
-        if m=='A-joint':
+        if m in ('A-joint','A-coupled'):
             require(r['synapse_ohms']==[86000000]*4,'unexpected synapse tuning')
     if m in ('D-gap','D-tip'):
         require(proposal['fallback_step']==int(ref['step']) and
@@ -282,7 +283,7 @@ def training(folder,m):
     if m.startswith('A') and ev:
         edges=ev['first_edges']
         require(len(edges)==7 and edges[1]==edges[0] and len(edges[0])==4,'stem output')
-        if m=='A-joint' or (m in ('A-edges','A-route') and not ev['collision']):
+        if m in ('A-joint','A-coupled') or (m in ('A-edges','A-route') and not ev['collision']):
             delta=[a-(40+edges[0][3]-b) for a,b in zip(ev['request']['unit_links'],edges[0])]
             require(len(delta)==4 and delta[0]==delta[3]==0 and max(map(abs,delta))<=1 and
                     delta[1]*delta[2]>=0 and bool(ev['edits'])==any(delta),'joint edit')

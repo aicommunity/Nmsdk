@@ -43,5 +43,7 @@ PY
 cmp "$where/targets.in" C25/development/targets.in
 "$where/diagnose_c25" < "$where/targets.in" > "$where/diagnosis.txt"
 cmp "$where/diagnosis.txt" C25/development/diagnosis.txt
+python3 -B -m C25.review.sequence_c25 C25 "$where" > "$where/checks.json"
+cmp "$where/checks.json" C25/development/checks.json
 python3 -B -m unittest $(ls C25/reader_source/tests/test*.py | sed 's@/@.@g;s/\.py$//')
 echo 'C25, D359 and A293 verified'
