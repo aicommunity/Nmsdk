@@ -7,7 +7,7 @@ from .packet_family_study import require, read, sha, digest
 from .compare_packet_restricted import table
 
 BASE=('D-S','D-RC','D-full','A-S','A-RC','A-full')
-NAMES=('S25-N','C16','C17','C18','C19','C20','C21','C22','C23','C24','C25','C26')
+NAMES=('S25-N','C16','C17','C18','C19','C20','C21','C22','C23','C24','C25','C26','C27')
 MORE=('D-split','D-restore','A-route','A-joint','D-first','D-scale','A-coupled')
 COLUMNS='task method training_windows error target fp joint latency_ms train_cpu cycle_cpu model graph'.split()
 

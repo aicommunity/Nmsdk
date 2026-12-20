@@ -74,10 +74,12 @@ def compare_trial(root,tmp,protocol,name,previous):
                 ('D-full','D-restore'),('D-first','D-RC'),('D-first','D-restore'),('D-first','D-full'),
                 ('D-first','A-S'),('D-first','A-route'),('D-scale','D-RC'),('D-scale','D-first'),
                 ('D-scale','D-full'),('D-scale','A-S'),('D-scale','A-route')]
-    if name=='C26':
+    if name in ('C26','C27'):
         comparisons.extend([('D-S','D-scale'),
                 ('D-S','A-coupled'),('D-scale','A-coupled'),('D-full','A-full'),
                 ('A-S','A-coupled'),('A-RC','A-coupled'),('A-full','A-coupled'),('A-route','A-coupled')])
+    if name=='C27':
+        comparisons.extend([('D-S','A-S'),('D-first','A-coupled'),('D-RC','A-RC')])
     for m,n in comparisons:
         if not records.get(m) or not records.get(n):continue
         if m[0]==n[0]:
