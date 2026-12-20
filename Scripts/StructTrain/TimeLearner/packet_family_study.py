@@ -7,7 +7,7 @@ from .common_temporal_allocation import verify_seal, training_controls, contrast
 from .packet_project_worker import write, sha, properties
 from .packet_project_reader import read, observation
 
-FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3}
+FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4}
 PHASES = ('part0','part1','part2','cold')
 NODES = (17,11,4,17)
 
@@ -39,6 +39,7 @@ def job(folder, m, phase, admission=None):
     require(m in conf['methods'] and c['design']==conf['design'] and c['sealed']==conf['sealed'],'family')
     method, family=m.split('-')
     require(family not in ('R','if') or m in ('D-R','A-if'),'wrong restricted method')
+    require(family not in ('gap','sync') or m in ('D-gap','A-sync'),'wrong selective method')
     params=dict(binary=conf['binary'],target=list(d.target.ticks),method=method,phase=phase,
                 robust=True,baseline=FAMILIES[family],calibration=[list(x.ticks) for x in d.calibration[1:]])
     if phase=='train':
@@ -117,6 +118,14 @@ def settings(m, proposal, ref):
                         'unnecessary correction')
         return
     require(proposal['baseline']==FAMILIES[m.split('-')[1]],'wrong family')
+    if m=='D-gap':
+        require(proposal['fallback_step']==int(ref['step']) and
+                proposal['isolated_offset_ticks']==int(ref['offset']) and
+                proposal['isolated_timing_ok']==(abs(int(ref['offset']))<=2) and
+                abs(proposal['isolated_amplitude_error'])<=1e-5,'projection fallback')
+    if m=='A-sync':
+        require(proposal['edits']==0 and q['proposals']==0 and
+                r['synapse_ohms']==[86000000]*4,'unexpected synchronisation edit')
     if m.startswith('D-'):
         actual = [1,r['site'],r['length'],r.get('tip',0),r.get('middle_contacts',2),
                   r['resistance'],r.get('shared_resistance',86000000),r['middle_scale'],r['distal_scale']]
@@ -200,6 +209,9 @@ def training(folder,m):
     if m.startswith('A') and ev:
         edges=ev['first_edges']
         require(len(edges)==7 and edges[1]==edges[0] and len(edges[0])==4,'stem output')
+        if m=='A-sync':
+            require(ev['request']['unit_links']==[40+edges[0][3]-x for x in edges[0]],
+                    'not synchronous')
         for k,size in enumerate(ev['request']['unit_links']):
             require(edges[3+k]==[x+size+40 for x in edges[0]],'link transfer')
     if report['error']:
