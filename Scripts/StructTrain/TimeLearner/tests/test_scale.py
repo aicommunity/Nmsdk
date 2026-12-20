@@ -32,3 +32,13 @@ class ScaleTests(unittest.TestCase):
     def test_not_single(self):
         self.p['stability']['proposals']=2
         with self.assertRaises(ValueError):settings('D-scale',self.p,self.ref)
+
+    def test_shared(self):
+        del self.p['request']['tip']
+        del self.p['request']['middle_contacts']
+        self.p['request']['shared_resistance']=86000000
+        self.ref['settings']='1 20 60 0 2 86000000 86000000 1.01 0.98'
+        settings('D-scale',self.p,self.ref)
+        self.p['request']['shared_resistance']=85000000
+        self.ref['settings']='1 20 60 0 2 86000000 85000000 1.01 0.98'
+        with self.assertRaises(ValueError):settings('D-scale',self.p,self.ref)

@@ -128,11 +128,12 @@ def settings(m, proposal, ref):
     require(proposal['baseline']==FAMILIES[m.split('-')[1]],'wrong family')
     if m=='D-scale':
         x,y,_=map(float,ref['structural'].split())
-        require('tip' in r and 'branch_counts' not in r and 'shared_resistance' not in r
-                and r['resistance']==86000000 and r['middle_contacts']==1
+        require(('tip' in r)!=('shared_resistance' in r) and 'branch_counts' not in r
+                and r['resistance']==r.get('shared_resistance',86000000)==86000000
+                and r.get('middle_contacts',2) in (1,2)
                 and abs(r['middle_scale']-1)<=.020000001 and abs(r['distal_scale']-1)<=.040000001
                 and abs(q['initial_low']-x)<1e-12 and abs(q['initial_high']-y)<1e-12
-                and q['proposals']==1,'D355 scales')
+                and q['proposals']==ref.get('trials',1),'D355 scales')
     if m=='D-first':
         chosen=proposal['selected_baseline']
         trial=proposal['structural_trial']
