@@ -292,3 +292,28 @@ class AllocationTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'wrong C14'):
                 prepare_c14_repeat(root/'repeat', root, 'b'*64, {})
             self.assertFalse((root/'repeat').exists())
+
+    def test_c15_middle_control_and_original_split(self):
+        from ..common_temporal_allocation import middle_controls, check_contrasts
+        from ..packet_project_allocation import allocate as project, task
+        self.assertEqual(middle_controls((20,62,394,520)), [packet((20,374,414,520))])
+        self.assertEqual(middle_controls((20,138,425,520)), [packet((20,405,445,520))])
+        self.assertEqual(middle_controls((20,162,258,520)), [])
+        self.assertEqual(middle_controls((20,93,461,520)), [])
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            decl = dict(name='C15', reserve_controls=True, reserve_early=True,
+                        robust=True, budget_seconds={'block':1}, binary='a'*64, test_hosts=[17,11,4])
+            (root/'declaration.json').write_text(json.dumps(decl))
+            history = [packet((20,100,270,520))]
+            commit = seal(root/'sealed', bytes(range(32)), history, decl)
+            design, _ = verify_seal(root/'sealed', commit)
+            check_contrasts(design)
+            self.assertTrue(set(middle_controls(design.target.ticks)).isdisjoint(
+                design.calibration + design.test))
+            with self.assertRaisesRegex(ValueError, 'original C14'):
+                project(root/'new', root/'sealed', 'a'*64, {}, name='C15')
+            for m in 'DA':
+                with self.assertRaises(FileNotFoundError):
+                    task(root, root, m, 'part0')
+                self.assertFalse((root/(m+'-part0.json')).exists())
