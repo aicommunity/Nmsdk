@@ -25,5 +25,23 @@ python3 -B -m C25.reader_source.threshold_recordings . "$where/thresholds.json" 
 for f in thresholds.json thresholds.csv recordings.json; do cmp "$where/$f" "C25/$f";done
 python3 -B -m C25.review.whole_cost . "$where" C25 > "$where/whole_cost.json"
 for f in whole_cost.json whole_cost.csv;do cmp "$where/$f" "C25/$f";done
+# D360/A294. Build the unedited and edited structural proposals from
+# the identical archived header. Read only the original training files.
+mkdir "$where/sandbox"
+cp "$fit"/*.h "$where/sandbox/"
+python3 -B C25/development/instrument_c25.py "$where/sandbox"
+g++ -std=c++17 -O3 -fopenmp -I "$where/sandbox" C25/development/diagnose_c25.cpp -o "$where/diagnose_c25"
+python3 -B - <<'PY' > "$where/targets.in"
+from C25.reader_source.first_attempts import NAMES
+import json
+for k in NAMES:
+    p="S25/S25-N" if k=='S25-N' else k
+    t=json.load(open(p+"/D-S/D-S-train.json"))
+    assert t["train"] and not t["inputs"] and not t["model"]
+    print(k,*t["target"])
+PY
+cmp "$where/targets.in" C25/development/targets.in
+"$where/diagnose_c25" < "$where/targets.in" > "$where/diagnosis.txt"
+cmp "$where/diagnosis.txt" C25/development/diagnosis.txt
 python3 -B -m unittest $(ls C25/reader_source/tests/test*.py | sed 's@/@.@g;s/\.py$//')
 echo 'C25, D359 and A293 verified'

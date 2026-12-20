@@ -20,5 +20,9 @@ python3 -B -m D358.reader_source.compare_d358 D358 "$where" > "$where/summary.js
 for f in comparison.csv summary.json pairs.csv;do cmp "$where/$f" "D358/$f";done
 python3 -B -m D358.reader_source.route_coverage . > "$where/coverage.json"
 cmp "$where/coverage.json" D358/coverage.json
+python3 -B D358/fit/inputs_d361.py > "$where/limiting.in"
+cmp "$where/limiting.in" D358/limiting.in
+"$where/explain_d361" < "$where/limiting.in" > "$where/limiting.txt"
+cmp "$where/limiting.txt" D358/limiting.txt
 python3 -B -m unittest $(ls D358/reader_source/tests/test*.py | sed 's@/@.@g;s/\.py$//')
 echo 'D358 verified'
