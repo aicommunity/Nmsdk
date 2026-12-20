@@ -312,24 +312,16 @@ def legacy():
                                 ('StructTrain/SpikeAnsTrainer','Спайковая сеть с ответами','spike'),
                                 ('StructTrain/XOR','Исключающее ИЛИ','multiclass'),
                                 ('Classifier/SpikeIrisClassifier','Архивный классификатор Iris','spike')]:
-        if key.endswith('/XOR'):
-            title += ' · исправленная схема'
         card = add('Legacy-'+key.split('/')[-1],configs/'SpikeSamples'/key,title,
             'Сохранена структура демонстрационной схемы. Состав входов и состояние определяются файлом модели.',
             section,'existing')
         if key.endswith('/XOR'):
-            xml = (configs/'SpikeSamples'/key/'Model_00.xml').read_text(encoding='utf8')
-            links = ET.fromstring(xml).find('./Model/Links')
-            assert len(links)==int(links.attrib['Size'])==78
-            missing = 'Classifier.OrNeuron1.Soma1.InhSynapse1'
-            item = next(x for x in links if x.findtext('Item')==missing)
-            assert item.findtext('Connector')=='Classifier.OrNeuron1.Soma1.InhChannel'
-            assert len(item)==2 and xml.count(missing)==1
-            at=xml.index(missing)
-            start=xml.rindex('<elem ',0,at)
-            stop=xml.index('</elem>',at)+len('</elem>')
-            card['omitLink']=xml[start:stop]
-            card['variant']='У единственного класса нет латерального торможения от других классов. В рабочей копии исключена ссылка на отсутствующий тормозный синапс выходного нейрона. Сохраняются оба прототипа, два входа и их связи.'
+            model = ET.parse(configs/'SpikeSamples'/key/'Model_00.xml').find('Model')
+            links = model.find('Links')
+            assert len(links)==int(links.attrib['Size'])==77
+            assert model.findtext('Components/Classifier/Parameters/NumClasses')=='1'
+            assert not any(e.text=='Classifier.OrNeuron1.Soma1.InhSynapse1' for e in links.iter('Item'))
+            card['variant']='В схеме с одним классом два прототипа получают сигналы от двух входов. Латеральное торможение между классами в этом опыте отсутствует.'
         if key.endswith('/SpikeTrainer'):
             card['variant']='Здесь сохранена одна входная ветвь. Можно измерить отклик готовой структуры и проверить сохранение параметров. Для синхронизации нужны информационный и калибровочный входы.'
 
