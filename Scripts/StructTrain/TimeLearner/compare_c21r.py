@@ -8,6 +8,7 @@ from .compare_c17 import replay, check_prediction
 from .compare_packet_families import native
 from .compare_packet_restricted import table
 from .compare_c21 import output
+from .compare_c18 import axon
 from .predict_c21r import METHOD, DESIGN, PANEL, forecast
 from .packet_family_study import require, read, sealed, sha, digest
 
@@ -79,6 +80,9 @@ def compare(root,tmp):
             require(proto['failed'][m]==sha(parent/m/'training.json') and
                     'released' not in read(parent/m/'training.json'),'previous admission')
         r,rows=native(parent,m)
+        if rows:
+            axon(parent,tmp,m,r,rows,d)
+            if m=='A-route':r['timing']['measured_test']=True
         require(all(digest(v)==digest(prev['results'][m][k]) for k,v in r.items()),'C21 '+m)
         if rows:require([v['ticks'] for v in rows]==[x.ticks for x in d.test],'comparison inputs')
         results[m]=prev['results'][m]

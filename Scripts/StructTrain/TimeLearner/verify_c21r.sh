@@ -17,5 +17,6 @@ fit=C21R/fit
 export where fit
 printf '%s\n' "$fit"/[a-z]*.cpp | xargs -P 4 -n1 bash -c 'f=$1; g++ -std=c++17 -O3 -fopenmp -I "$fit" "$f" -o "$where/$(basename "$f" .cpp)"' _
 python3 -B -m C21R.reader_source.compare_c21r C21R "$where" > "$where/summary.json"
-for f in steps.csv ablation.csv comparison.csv summary.json pairs.csv;do cmp "$where/$f" "C21R/$f";done
+python3 -B -m C21R.reader_source.mixed_shifts . "$where" > "$where/mixed.json"
+for f in mixed.json steps.csv ablation.csv comparison.csv summary.json pairs.csv;do cmp "$where/$f" "C21R/$f";done
 echo 'C21R controls, projects and comparisons verified'
