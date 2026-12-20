@@ -24,3 +24,17 @@ class C22(unittest.TestCase):
         self.assertEqual(a.selection(pred)[0],list(a.PRIMARY)+['D-early','D-gap'])
         del pred['D-S']
         with self.assertRaisesRegex(ValueError,'missing predictions'):a.selection(pred)
+
+    def test_following_series(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from ..common_temporal_allocation import (allocation_options, seal, verify_seal,
+                                                  check_contrasts, packet)
+        for name in ('C22','C23','C105'):
+            with self.assertRaises(ValueError):allocation_options(dict(name=name))
+            decl=dict(name=name,contrasts=True,reserve_middle=True,reserve_controls=True,reserve_early=True)
+            with TemporaryDirectory() as tmp:
+                p=Path(tmp)/'split'
+                c=seal(p,bytes(range(32)),[packet((20,100,200,520))],decl)
+                d,_=verify_seal(p,c)
+                check_contrasts(d)

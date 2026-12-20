@@ -1,5 +1,4 @@
 """C22, one draw on the existing 25 ms protocol. A reference is never scored as a native run."""
-import os
 from pathlib import Path
 import subprocess
 import time
@@ -27,10 +26,33 @@ def history(parent):
     return decl,banned,decl['distant_from']+[list(t)]
 
 
-def allocate(folder,parent,commits):
+REJECTED='8587d91742ae1c13db12617fbf064d846b4f32d517a01b772aae65ea9ce0efe3'
+EXPECTED='52043085efd727a0fa624a5ec86a34a13d58053d8d9b78c6b06c67b71258f1e6'
+
+
+def original(rejected,prior):
+    # The first reader stopped at contrast validation. No job files existed.
+    require(sha(rejected/'sealed/commitment.json')==REJECTED and
+            {f.name for f in rejected.iterdir()}=={'sealed','declaration.json'},'invalid predecessor')
+    require(sha(rejected/'sealed/allocation.json')==
+            'f212f78b437acbb23b80f7cf33b5aa783154045d507234cfe64266a5ffb0bafe','seed file')
+    old=read(rejected/'sealed/allocation.json')
+    decl=read(rejected/'declaration.json')
+    info=read(rejected/'sealed/commitment.json')
+    require(digest(decl)==info['declaration'] and old['declaration']==decl and
+            decl['history']==digest([q.identities(historical=True) for q in prior])
+            and decl['binary']==BINARY and decl['name']=='C22','wrong seed source')
+    require(sha(rejected/'sealed/train.json')==info['train'],'original target')
+    target=read(rejected/'sealed/train.json')['expected_source_ticks']
+    require(set(middle_controls(target)).intersection(prior),'no historical conflict')
+    return bytes.fromhex(old['seed'])
+
+
+def allocate(folder,parent,commits,rejected):
     d,banned,centers=history(parent)
+    seed=original(rejected,banned)
     d.update(name='C22',known_target=False,time=time.time(),commits=commits,binary=BINARY,
-             previous_design=PARENT,distant_from=centers,comparisons=list(PRIMARY)+list(SECONDARY),
+             rejected=REJECTED,previous_design=PARENT,distant_from=centers,comparisons=list(PRIMARY)+list(SECONDARY),
              auxiliary='reserved middle pair if present: admitted D-restore and A-route only',
              conditional=RULES,primary=list(PRIMARY),secondary=SECONDARY,
              history=digest([q.identities(historical=True) for q in banned]),
@@ -38,7 +60,9 @@ def allocate(folder,parent,commits):
              gate='per-model admission, no substitution, no second draw or retuning')
     folder.mkdir(mode=0o700)
     write(folder/'declaration.json',d)
-    commitment=seal(folder/'sealed',os.urandom(32),banned,d)
+    commitment=seal(folder/'sealed',seed,banned,d)
+    import shutil
+    shutil.copytree(rejected,folder/'rejected')
     verify(folder,parent)
     return commitment
 
@@ -47,6 +71,9 @@ def verify(folder,parent):
     _,prior,centers=history(parent)
     reg=read(folder/'declaration.json')
     c,d,h=sealed(folder)
+    seed=original(folder/'rejected',prior)
+    require(reg['rejected']==REJECTED and c['design']==EXPECTED and
+            read(folder/'sealed/allocation.json')['seed']==seed.hex(),'different draw')
     require(c['declaration']==digest(reg) and reg['name']=='C22' and reg['binary']==BINARY
             and reg['previous_design']==PARENT and h==tuple(prior)
             and reg['history']==digest([q.identities(historical=True) for q in prior])

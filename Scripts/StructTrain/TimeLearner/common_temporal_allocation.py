@@ -218,16 +218,25 @@ def stimulus(row):
     return dict(isi_s=list(row.isi), expected_source_ticks=list(row.ticks))
 
 
+def allocation_options(declaration):
+    """Use one rule for allocation and replay. Preserve legacy declarations."""
+    name = declaration.get("name", "")
+    legacy = name in ("S25-N", "C15", "C16", "C17", "C18", "C19", "C20", "C21")
+    contrasts = legacy or name in ("C13", "C14") or bool(declaration.get("contrasts"))
+    reserve = legacy or declaration.get("reserve_middle", False)
+    if name.startswith("C") and name[1:].isdigit() and int(name[1:])>=22:
+        require(contrasts and reserve, "missing contrast or middle control declaration")
+    return dict(distant_from=declaration.get("distant_from", ()),
+                reserve_controls=declaration.get("reserve_controls", False),
+                reserve_early=declaration.get("reserve_early", False),
+                contrasts=contrasts, reserve_middle=reserve)
+
+
 def seal(directory, seed, excluded, declaration):
     """Exclusive reader-side writing. Partial output never has a release marker."""
     root = Path(directory)
     excluded = tuple(excluded)
-    design, fingerprint, draws = allocate(seed, excluded,
-                                          distant_from=declaration.get("distant_from", ()),
-                                          reserve_controls=declaration.get("reserve_controls", False),
-                                          reserve_early=declaration.get("reserve_early", False),
-                                          contrasts=declaration.get("name") in ("C13", "C14", "C15", "S25-N", "C16", "C17", "C18", "C19", "C20", "C21"),
-                                          reserve_middle=declaration.get("name") in ("C15", "S25-N", "C16", "C17", "C18", "C19", "C20", "C21"))
+    design, fingerprint, draws = allocate(seed, excluded, **allocation_options(declaration))
     root.mkdir(mode=0o700)
     def write(name, raw):
         p = root/name
@@ -268,11 +277,7 @@ def verify_seal(directory, commitment):
         require(p.identities(historical=True) == (raw, tuple(ticks), tuple(rel)), "history encoding")
         previous.append(p)
     d, uid, count = allocate(bytes.fromhex(allocation["seed"]), previous,
-                             distant_from=allocation["declaration"].get("distant_from", ()),
-                             reserve_controls=allocation["declaration"].get("reserve_controls", False),
-                             reserve_early=allocation["declaration"].get("reserve_early", False),
-                             contrasts=allocation["declaration"].get("name") in ("C13", "C14", "C15", "S25-N", "C16", "C17", "C18", "C19", "C20", "C21"),
-                             reserve_middle=allocation["declaration"].get("name") in ("C15", "S25-N", "C16", "C17", "C18", "C19", "C20", "C21"))
+                             **allocation_options(allocation["declaration"]))
     require(count == allocation["draws"] and uid == commitment["design"], "allocation mismatch")
     for name, key, expected in [
             ("train.json", "train", stimulus(d.target)),
