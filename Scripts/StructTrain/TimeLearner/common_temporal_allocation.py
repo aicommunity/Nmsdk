@@ -226,8 +226,8 @@ def seal(directory, seed, excluded, declaration):
                                           distant_from=declaration.get("distant_from", ()),
                                           reserve_controls=declaration.get("reserve_controls", False),
                                           reserve_early=declaration.get("reserve_early", False),
-                                          contrasts=declaration.get("name") in ("C13", "C14", "C15", "S25-N"),
-                                          reserve_middle=declaration.get("name") in ("C15", "S25-N"))
+                                          contrasts=declaration.get("name") in ("C13", "C14", "C15", "S25-N", "C16"),
+                                          reserve_middle=declaration.get("name") in ("C15", "S25-N", "C16"))
     root.mkdir(mode=0o700)
     def write(name, raw):
         p = root/name
@@ -271,8 +271,8 @@ def verify_seal(directory, commitment):
                              distant_from=allocation["declaration"].get("distant_from", ()),
                              reserve_controls=allocation["declaration"].get("reserve_controls", False),
                              reserve_early=allocation["declaration"].get("reserve_early", False),
-                             contrasts=allocation["declaration"].get("name") in ("C13", "C14", "C15", "S25-N"),
-                             reserve_middle=allocation["declaration"].get("name") in ("C15", "S25-N"))
+                             contrasts=allocation["declaration"].get("name") in ("C13", "C14", "C15", "S25-N", "C16"),
+                             reserve_middle=allocation["declaration"].get("name") in ("C15", "S25-N", "C16"))
     require(count == allocation["draws"] and uid == commitment["design"], "allocation mismatch")
     for name, key, expected in [
             ("train.json", "train", stimulus(d.target)),
