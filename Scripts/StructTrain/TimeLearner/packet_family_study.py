@@ -7,7 +7,7 @@ from .common_temporal_allocation import verify_seal, training_controls, contrast
 from .packet_project_worker import write, sha, properties
 from .packet_project_reader import read, observation
 
-FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7}
+FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8}
 PHASES = ('part0','part1','part2','cold')
 NODES = (17,11,4,17)
 
@@ -43,6 +43,7 @@ def job(folder, m, phase, admission=None):
     require(family not in ('tip','joint') or m in ('D-tip','A-joint'),'wrong C17R method')
     require(family not in ('pair','edges') or m in ('D-pair','A-edges'),'wrong C20R method')
     require(family!="route" or m=="A-route","wrong A273 method")
+    require(family!="restore" or m=="D-restore","wrong D336 method")
     require(family!="early" or m=="D-early","wrong D333 method")
     params=dict(binary=conf['binary'],target=list(d.target.ticks),method=method,phase=phase,
                 robust=True,baseline=FAMILIES[family],calibration=[list(x.ticks) for x in d.calibration[1:]])
@@ -122,11 +123,11 @@ def settings(m, proposal, ref):
                         'unnecessary correction')
         return
     require(proposal['baseline']==FAMILIES[m.split('-')[1]],'wrong family')
-    if m in ('D-pair','D-early','A-edges','A-route'):
+    if m in ('D-pair','D-early','D-restore','A-edges','A-route'):
         x,y,n,k=map(float,ref['search'].split())
         require(abs(q['initial_low']-x)<1e-12 and abs(q['initial_high']-y)<1e-12 and
                 q['proposals']==n and proposal['edits']==k,'C20R training history')
-        if m in ('D-pair','D-early'):
+        if m in ('D-pair','D-early','D-restore'):
             step,paired,offset,error=map(float,ref['branch'].split())
             require(proposal['fallback_step']==step and proposal['paired_contacts']==bool(paired)
                     and proposal['isolated_offset_ticks']==offset

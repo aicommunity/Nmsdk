@@ -22,7 +22,8 @@ Curve part(const Branch& b,Packet t,int site) {
 int main(int argc,char** argv){
     Packet t;
     for(int& i:t)check(bool(std::cin>>i),"ticks");
-    auto f=Selective::coupledBranch(t);
+    const bool ablate=argc==2 && std::string(argv[1])=="ablate";
+    auto f=Selective::coupledBranch(t,ablate?Coupling::Early:Coupling::Saturated);
     const auto b=f.proposal.model.b;
     auto s=f.proposal.quality.final;
     const auto p=stabilityPanel(t);
@@ -50,7 +51,7 @@ int main(int argc,char** argv){
         q.resistance=int(std::round(b.resistance/(1+.001*x[2])));
         return q;
     };
-    if(argc==2){
+    if(argc==2 && !ablate){
         Point x{};
         for(auto& z:x)check(bool(std::cin>>z),"point");
         describe(make(x),"candidate");
@@ -58,6 +59,16 @@ int main(int argc,char** argv){
     }
     check(!b.extension && b.paired && s.worst>0 && s.worst<8,"requires paired layout");
     describe(b,"state");
+    if(ablate) {
+        // D334: fixed final geometry. No refit or access to held-out inputs.
+        Branch q=b;
+        q.middle=q.distal=1.;
+        describe(q,"resistance_only");
+        q.resistance=q.sharedResistance=86000000;
+        describe(q,"geometry_only");
+        q.middle=b.middle; q.distal=b.distal;
+        describe(q,"scales_only");
+    }
     for(int i:{0,s.worst}) {
         auto y=response(b,transmitter(p[i],1400));
         auto tick=peak(y,i?0:520);
