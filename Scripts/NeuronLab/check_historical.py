@@ -30,7 +30,7 @@ def run(src, work, name, project, ticks, keys, validate):
     shutil.copytree(src / "Configs" / project.parent, folder)
     exe = work / "Win/NeuroModelerConsole.exe"
     ini = folder / project.name
-    env = dict(os.environ, NMSDK_LAB_HOME=str(folder / "home"),
+    env = dict(os.environ, TMP=str(folder), TEMP=str(folder), NMSDK_LAB_HOME=str(folder / "home"),
                APPDATA=str(folder / "settings"), LOCALAPPDATA=str(folder / "local"),
                USERPROFILE=str(folder / "profile"))
     options = dict(cwd=exe.parent, env=env, capture_output=True, timeout=420,

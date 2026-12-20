@@ -21,7 +21,7 @@ def test(bin_dir):
         def validate(project, expected, message=b""):
             proc = subprocess.run(
                 [console, "--check-config", project], cwd=root,
-                env=dict(os.environ, NMSDK_LAB_HOME=str(root / "home")),
+                env=dict(os.environ, TMP=str(root), TEMP=str(root), NMSDK_LAB_HOME=str(root / "home")),
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60,
             )
             if proc.returncode != expected or message not in proc.stdout:
