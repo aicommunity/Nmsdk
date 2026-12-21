@@ -74,16 +74,19 @@ def compare_trial(root,tmp,protocol,name,previous):
                 ('D-full','D-restore'),('D-first','D-RC'),('D-first','D-restore'),('D-first','D-full'),
                 ('D-first','A-S'),('D-first','A-route'),('D-scale','D-RC'),('D-scale','D-first'),
                 ('D-scale','D-full'),('D-scale','A-S'),('D-scale','A-route')]
-    if name in ('C26','C27','C28','C29','C30'):
+    if name in ('C26','C27','C28','C29','C30','C31'):
         comparisons.extend([('D-S','D-scale'),
                 ('D-S','A-coupled'),('D-scale','A-coupled'),('D-full','A-full'),
                 ('A-S','A-coupled'),('A-RC','A-coupled'),('A-full','A-coupled'),('A-route','A-coupled')])
     if name=='C27':
         comparisons.extend([('D-S','A-S'),('D-first','A-coupled'),('D-RC','A-RC')])
+    if name=='C31':
+        comparisons.extend([(m,'D-displaced') for m in ['D-S','D-RC','D-full','D-staged']])
+        comparisons.extend([('D-displaced','A-S'),('D-displaced','A-coupled')])
     if name=='C30':
         comparisons.extend([(m,'D-fixed') for m in ['D-S','D-RC','D-full','D-staged']])
         comparisons.extend([('D-fixed','A-S'),('D-fixed','A-coupled')])
-    if name in ('C28','C29','C30'):
+    if name in ('C28','C29','C30','C31'):
         comparisons.extend([('D-S','A-S'),('D-RC','A-RC'),('D-S','D-staged'),
                             ('D-RC','D-staged'),('D-full','D-staged'),
                             ('D-staged','A-coupled'),('D-staged','A-route')])

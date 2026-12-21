@@ -12,7 +12,7 @@ def fixed(file,pred):
         stage,n,cpu,obs=line.split(' ',3)
         rows.append(dict(mode=int(stage),steps=int(n),cpu_s=float(cpu),result=obs))
     modes=[r['mode'] for r in rows]
-    require(modes in ([9],[9,17],[9,14],[9,14,16]) and
+    require(modes in ([9],[9,18],[9,17],[9,14],[9,14,16]) and
             all(r['steps']==0 and 0<=r['cpu_s']<240 for r in rows),'path and time')
     if 'selected' in pred:require(modes[-1]==pred['selected'],'selected mode')
     if modes==[9,17]:require(pred['refused']=='packet_fixed_geometry','configuration')
@@ -31,7 +31,7 @@ def fixed(file,pred):
 def verify(folder):
     pred=read(folder/'prediction.json')
     return dict(staged=account(folder/'profile/staged.cost',pred['D-staged']),
-                fixed=fixed(folder/'profile/fixed.cost',pred['D-fixed']))
+                fixed=fixed(folder/'profile/fixed.cost',pred['D-displaced' if 'D-displaced' in pred else 'D-fixed']))
 
 
 if __name__=='__main__':

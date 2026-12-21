@@ -1,4 +1,4 @@
-"""Audit of the two signed group displacements. Only C30 is retested."""
+"""Audit of the two signed group displacements. Paired repeated presentations on declared tasks."""
 import json
 from pathlib import Path
 import subprocess
@@ -33,7 +33,9 @@ def arrangement(q):
     return max(a),[1]*4+b+a
 
 
-def repeated(folder,tmp):
+def repeated(folder,tmp,task='C30'):
+    require(task in ('C27','C30') and task==folder.name and
+            sealed(folder)==sealed(folder.parent.parent/task),'repeat task')
     q,rows=native(folder,M)
     require(len(rows)==33 and q['training_windows']==51 and not q['error'],'admission')
     length,contacts=arrangement(q['request'])
@@ -57,7 +59,7 @@ def repeated(folder,tmp):
              false_by_group=groups(rows),free_negative_input=rows[i]['ticks'],
              free_target=free[pos],free_negative=free[i],threshold_gap=free[pos]-free[i],
              minimum_percent=100*(1-free[i]/level),target_percent=100*(free[pos]/level-1))
-    first=folder.parent.parent/'C30'
+    first=folder.parent.parent/task
     comparison={}
     for m in read(first/'experiment.json')['methods']:
         f=read(first/m/'training.json')
