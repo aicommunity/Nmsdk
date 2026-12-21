@@ -21,7 +21,7 @@ def replay(root,tmp,m,r,rows):
     # native spikes. Only the first crossing is checked by the no-reset solver.
     q=r['request']
     level=r['model']['threshold']
-    if m=='D-fixed':
+    if m in ('D-fixed','D-displaced'):
         from .fixed_layout import arguments
         b=arguments(q,level)
         cmd=[tmp/'replay_fixed']

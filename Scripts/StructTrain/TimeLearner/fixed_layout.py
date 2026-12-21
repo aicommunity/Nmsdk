@@ -4,6 +4,9 @@ from .packet_family_study import require
 
 def layout(q):
     require(q['resistance']==344000000,'fixed resistance')
+    if 'tip_quarters' in q:
+        from .compare_displaced import arrangement
+        return arrangement(q)
     site=q['site']
     length=q['length']
     if 'branch_counts' in q:

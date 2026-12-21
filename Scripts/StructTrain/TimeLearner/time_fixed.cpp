@@ -4,7 +4,8 @@
 #include <iomanip>
 #include <ctime>
 using namespace NMSDK::TimeLearner::ShortPacket;
-int main() {
+int main(int argc,char** argv) {
+    check(argc==1 || (argc==2 && std::string(argv[1])=="18"),"mode");
     Packet q{};
     for(int& i:q)check(bool(std::cin>>i),"ticks");
     check(valid(q),"target");
@@ -26,6 +27,15 @@ int main() {
     log(9,&first);
     if(!banks[0] && (b.extension || b.contacts!=1)) {
         log(17,nullptr,"packet_fixed_geometry");
+        return 0;
+    }
+    if(argc==2 && Transfer::singleShift(initial)) {
+        try {
+            auto f=Transfer::displace(q,initial);
+            log(18,&f.quality.final);
+        } catch(const std::invalid_argument& e) {
+            log(18,nullptr,e.what());
+        }
         return 0;
     }
     if(first.high-first.low>2*Reserve || !Transfer::jointShift(q,initial))return 0;

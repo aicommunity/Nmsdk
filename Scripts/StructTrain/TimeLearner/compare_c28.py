@@ -32,6 +32,8 @@ def compare_stage(root,tmp,protocol,name,previous):
     pairs=[('D-S','A-S'),('D-RC','A-RC'),('D-full','A-full'),('D-staged','A-coupled')]
     if 'D-fixed' in variants:
         pairs.append(('D-fixed','A-coupled'))
+    if 'D-displaced' in variants:
+        pairs.append(('D-displaced','A-coupled'))
     q['distances']={d+' vs '+a:contrast(root,[m if variants[m]['admitted'] else None for m in (d,a)])
                     for d,a in pairs}
     return q
