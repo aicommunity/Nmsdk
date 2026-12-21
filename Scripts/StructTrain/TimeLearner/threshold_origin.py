@@ -12,8 +12,12 @@ from .compare_c16 import groups
 from .compare_packet_restricted import table
 
 
-def replay(tmp,q,ref,level,rows):
-    if 'branch_counts' in q:
+def replay(tmp,q,ref,level,rows,method=None):
+    if method=='D-fixed':
+        from .fixed_layout import arguments
+        cmd=[tmp/'replay_fixed']
+        params=arguments(q,level)
+    elif 'branch_counts' in q:
         cmd=[tmp/'split_contacts','test']
         params=[ref['position'],level]
     elif q.get('synapse_ohms',[86000000]*4)!=[86000000]*4:
@@ -42,7 +46,7 @@ def compare(root,tmp,stop,single=False):
         folder=root/'S25'/task if task=='S25-N' else root/task
         registered=read(folder/'experiment.json')
         variants=['D-RC','D-full','D-split','D-restore','D-first','D-scale','A-S','A-full','A-route','A-coupled']
-        if task in ('C28','C29'):
+        if task in ('C28','C29','C30'):
             variants=registered['methods']
         for m in variants:
             if m not in registered['methods']:continue
@@ -64,8 +68,8 @@ def compare(root,tmp,stop,single=False):
             secondary=(a+top)/2
             q=model['request']
             ref=read(folder/'prediction.json')[m]
-            x=replay(tmp,q,ref,level,rows)
-            y=replay(tmp,q,ref,secondary,rows)
+            x=replay(tmp,q,ref,level,rows,m)
+            y=replay(tmp,q,ref,secondary,rows,m)
             actual=groups(rows)
             added={k:0 for k in actual}
             missed=[]
