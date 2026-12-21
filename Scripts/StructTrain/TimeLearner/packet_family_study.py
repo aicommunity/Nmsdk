@@ -7,7 +7,7 @@ from .common_temporal_allocation import verify_seal, training_controls, contrast
 from .packet_project_worker import write, sha, properties
 from .packet_project_reader import read, observation
 
-FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8,'coupled':8,'split':9,'first':10,'scale':11,'direct':12,'staged':13,'transfer':14,'half':15,'translate':16,'fixed':17}
+FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8,'coupled':8,'split':9,'first':10,'scale':11,'direct':12,'staged':13,'transfer':14,'half':15,'translate':16,'fixed':17,'displaced':18}
 PHASES = ('part0','part1','part2','cold')
 NODES = (17,11,4,17)
 
@@ -43,6 +43,7 @@ def job(folder, m, phase, admission=None):
     require(family not in ('tip','joint') or m in ('D-tip','A-joint'),'wrong C17R method')
     require(family not in ('pair','edges') or m in ('D-pair','A-edges'),'wrong C20R method')
     require(family!="route" or m=="A-route","wrong A273 method")
+    require(family!="displaced" or m=="D-displaced","wrong D424 method")
     require(family!="fixed" or m=="D-fixed","wrong D421 method")
     require(family!="translate" or m=="D-translate","wrong D415 method")
     require(family!="half" or m=="D-half","wrong D403 method")
@@ -133,15 +134,26 @@ def settings(m, proposal, ref):
                         'unnecessary correction')
         return
     require(proposal['baseline']==FAMILIES[m.split('-')[1]],'wrong family')
-    if m=='D-fixed':
+    if m in ('D-fixed','D-displaced'):
         stage=proposal['selected_baseline']
         trial=proposal['structural_trial']
         lo,hi,j=map(float,ref['first']['training'].split())
-        require(stage==ref['selected'] and stage in (9,14,16) and r['resistance']==344000000
+        require(stage==ref['selected'] and stage in ((9,14,16) if m=='D-fixed' else (9,14,16,18)) and r['resistance']==344000000
                 and abs(trial['low']-lo)<1e-12 and abs(trial['high']-hi)<1e-12
                 and trial['limiter']==j and proposal['structural_edits']==ref['first']['edits'],
                 'fixed stage')
-        if stage==9:
+        if stage==18:
+            length,site,tip,mid=ref['placement']
+            x,y=ref['estimates']
+            require(hi-lo<=8.e-10 and trial['limiter'] in (1,2,3,4) and trial['proposals']==1 and
+                    q['proposals']==2 and proposal['original_edits']==proposal['structural_edits']
+                    and proposal['edits']==min(4,abs(tip))+min(4,abs(mid))
+                    and abs(proposal['tip_estimate']-x)<1.e-10
+                    and abs(proposal['middle_estimate']-y)<1.e-10,'signed estimate')
+            require(set(r)==set('length site ticks tip_quarters middle_quarters resistance threshold'.split())
+                    and [r[k] for k in ('length','site','tip_quarters','middle_quarters')]==ref['placement'],
+                    'signed layout')
+        elif stage==9:
             require(trial==q and proposal['edits']==proposal['structural_edits'],'fixed trial')
             if 'position' in ref:
                 settings('D-split',dict(proposal,baseline=9),ref)
