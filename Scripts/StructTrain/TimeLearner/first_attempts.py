@@ -7,7 +7,7 @@ from .packet_family_study import require, read, sha, digest
 from .compare_packet_restricted import table
 
 BASE=('D-S','D-RC','D-full','A-S','A-RC','A-full')
-NAMES=('S25-N','C16','C17','C18','C19','C20','C21','C22','C23','C24','C25','C26','C27','C29','C30','C31','C32')
+NAMES=('S25-N','C16','C17','C18','C19','C20','C21','C22','C23','C24','C25','C26','C27','C29','C30','C31','C32','C35')
 MORE=('D-split','D-restore','A-route','A-joint','D-first','D-scale','A-coupled','D-staged','D-fixed','D-displaced','D-policy','A-policy')
 COLUMNS='task method training_windows error target fp joint latency_ms train_cpu cycle_cpu model graph'.split()
 
@@ -21,7 +21,8 @@ def report(root,where,stop):
         path=root/'S25'/task if task=='S25-N' else root/task
         config=read(path/'experiment.json')
         decl=read(path/'declaration.json') if (path/'declaration.json').exists() else read(path/'sealed/allocation.json')['declaration']
-        require(decl['name']==task and not decl['known_target'] and not decl.get('require_middle',False) and config['binary']==decl['binary']
+        require(decl['name']==task and not decl['known_target'] and not decl.get('require_middle',False)
+                and not decl.get('close_pair',False) and config['binary']==decl['binary']
                 and set(BASE).issubset(config['methods']),'not a full first attempt')
         builds[task]=config['binary']
         registration[task]=config['design']

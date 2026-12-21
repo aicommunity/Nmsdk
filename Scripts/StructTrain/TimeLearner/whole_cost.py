@@ -55,6 +55,7 @@ def series(root,tmp,stop):
         decl=(read(folder/'declaration.json') if (folder/'declaration.json').exists()
               else read(folder/'sealed/allocation.json')['declaration'])
         require(decl['name']==task and not decl['known_target']
+                and not decl.get('require_middle',False) and not decl.get('close_pair',False)
                 and set(BASE).issubset(exp['methods']),'original first attempts only')
         common=None
         for m in BASE+MORE:

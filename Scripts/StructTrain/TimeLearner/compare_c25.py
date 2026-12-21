@@ -86,7 +86,7 @@ def compare_trial(root,tmp,protocol,name,previous):
     if name in ('C33','C34'):
         comparisons.extend([(m,'D-capacity') for m in ['D-S','D-RC','D-full','D-policy']])
         comparisons.append(('D-capacity','A-policy'))
-    if name in ('C32','C33','C34'):
+    if name in ('C32','C33','C34','C35'):
         comparisons.extend([('D-S','A-S'),('D-RC','A-RC'),('D-full','A-full'),
                             ('D-policy','A-policy'),('D-S','D-policy'),('D-RC','D-policy'),('D-full','D-policy'),
                             ('A-S','A-policy'),('A-RC','A-policy'),('A-full','A-policy')])
