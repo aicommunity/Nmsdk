@@ -10,7 +10,7 @@ from .first_attempts import BASE, NAMES
 from .whole_cost import fields
 from .compare_c16 import groups
 
-METHODS=BASE+('D-staged','A-coupled','D-fixed','D-displaced','D-policy','A-policy','D-capacity')
+METHODS=BASE+('D-staged','A-coupled','D-fixed','D-displaced','D-policy','A-policy','D-capacity','D-eighths')
 PAIRS=[('D-S','D-RC'),('D-RC','D-full'),('D-RC','D-staged'),('D-full','D-staged'),
        ('A-S','A-RC'),('A-S','A-full'),('A-RC','A-full'),('A-S','A-coupled'),
        ('D-S','A-S'),('D-RC','A-RC'),('D-full','A-full'),('D-staged','A-coupled'),
@@ -83,7 +83,7 @@ def evaluate(base,tmp,names):
         folder=base/('S25/S25-N' if task=='S25-N' else task)
         exp=read(folder/'experiment.json')
         decl=read(folder/'sealed/allocation.json')['declaration']
-        require(decl.get('close_pair',False)==(task=='C33'),'conditional scope')
+        require(decl.get('close_pair',False)==(task in ('C33','C34')),'conditional scope')
         require(decl['name']==task and not decl['known_target'] and not decl.get('require_middle',False)
                 and exp['binary']==decl['binary'] and set(BASE).issubset(exp['methods']),'first attempt')
         rows[task]={}
@@ -104,11 +104,14 @@ def evaluate(base,tmp,names):
 
 
 if __name__=='__main__':
-    if sys.argv[3]=='C33':
+    if sys.argv[3] in ('C33','C34'):
         # Conditional close-pair assignment. Never pool with the unrestricted series.
         PAIRS.extend([(m,'D-capacity') for m in ('D-S','D-RC','D-full','D-policy')])
         PAIRS.append(('D-capacity','A-policy'))
-        tasks=['C33']
+        tasks=[sys.argv[3]]
+        if tasks==['C34']:
+            PAIRS.extend([(m,'D-eighths') for m in ('D-S','D-RC','D-full','D-policy','D-capacity')])
+            PAIRS.append(('D-eighths','A-policy'))
     else:
         tasks=NAMES[:NAMES.index(sys.argv[3])+1]
     data=evaluate(Path(sys.argv[1]),Path(sys.argv[2]),tasks)

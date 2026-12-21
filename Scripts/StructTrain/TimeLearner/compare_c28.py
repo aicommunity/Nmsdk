@@ -39,6 +39,8 @@ def compare_stage(root,tmp,protocol,name,previous):
             r['guard']['training_pair']=bool(stage==12 or plain)
     pairs=[('D-S','A-S'),('D-RC','A-RC'),('D-full','A-full')]
     pairs.append(('D-policy','A-policy') if 'D-policy' in variants else ('D-staged','A-coupled'))
+    if 'D-eighths' in variants:
+        pairs.append(('D-eighths','A-policy'))
     if 'D-capacity' in variants:
         pairs.append(('D-capacity','A-policy'))
     if 'D-fixed' in variants:

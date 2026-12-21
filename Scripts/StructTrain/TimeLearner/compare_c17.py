@@ -21,7 +21,10 @@ def replay(root,tmp,m,r,rows):
     # native spikes. Only the first crossing is checked by the no-reset solver.
     q=r['request']
     level=r['model']['threshold']
-    if m in ('D-fixed','D-displaced') or (m=='D-policy' and r['model']['policy_source']==18):
+    if m=='D-eighths':
+        cmd=[tmp/'replay_eighths']
+        b=[q['site'],q['length'],q['tip_eighths'],q['middle_eighths'],level]
+    elif m in ('D-fixed','D-displaced') or (m=='D-policy' and r['model']['policy_source']==18):
         from .fixed_layout import arguments
         b=arguments(q,level)
         cmd=[tmp/'replay_fixed']

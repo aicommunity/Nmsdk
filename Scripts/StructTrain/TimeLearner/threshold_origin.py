@@ -13,7 +13,10 @@ from .compare_packet_restricted import table
 
 
 def replay(tmp,q,ref,level,rows,method=None):
-    if method in ('D-fixed','D-displaced') or (method=='D-policy' and q['resistance']==344000000):
+    if method=='D-eighths':
+        cmd=[tmp/'replay_eighths']
+        params=[q['site'],q['length'],q['tip_eighths'],q['middle_eighths'],level]
+    elif method in ('D-fixed','D-displaced') or (method=='D-policy' and q['resistance']==344000000):
         from .fixed_layout import arguments
         cmd=[tmp/'replay_fixed']
         params=arguments(q,level)
