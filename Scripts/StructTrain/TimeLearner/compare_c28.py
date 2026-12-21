@@ -10,7 +10,11 @@ from .packet_family_study import require, read
 
 
 def compare(root,tmp):
-    q=compare_trial(root,tmp,allocate_c28,'C28','C27')
+    return compare_stage(root,tmp,allocate_c28,'C28','C27')
+
+
+def compare_stage(root,tmp,protocol,name,previous):
+    q=compare_trial(root,tmp,protocol,name,previous)
     variants=q['results']
     for m,r in variants.items():
         fit=read(root/m/'training.json')

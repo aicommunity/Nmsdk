@@ -45,3 +45,18 @@ class TransferTests(unittest.TestCase):
                          dict(request=dict(r,resistance=344000000)),dict(edits=7)]:
             with self.assertRaises(ValueError):
                 family.settings('D-half',dict(p,**override),ref)
+
+    def test_translate(self):
+        r=dict(self.p['request'],site=60,length=108,direction=-1,resistance=344000000,
+               moved=1,middle_moved=2,ticks=[20,88,281,520])
+        p=dict(self.p,baseline=16,edits=6,request=r,transfer_min=.408,transfer_max=1.393,
+               initial_length=111,tip_steps=15,corrected=True,tip_estimate=15.46,middle_estimate=1.853,
+               stability=dict(self.p['stability'],proposals=3))
+        ref=dict(self.expected,layout=[60,108,-1,1,2],translation=[111,15,True])
+        family.settings('D-translate',p,ref)
+        for override in [dict(transfer_max=2.1),dict(transfer_min=1.),dict(baseline=15),
+                         dict(request=dict(r,resistance=688000000)),dict(edits=5),
+                         dict(initial_length=110),dict(tip_steps=14),dict(tip_estimate=15.51),
+                         dict(corrected=False),dict(request=dict(r,middle_moved=1))]:
+            with self.assertRaises(ValueError):
+                family.settings('D-translate',dict(p,**override),ref)
