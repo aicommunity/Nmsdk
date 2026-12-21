@@ -33,3 +33,15 @@ class TransferTests(unittest.TestCase):
         with patch.object(family,'sealed',return_value=(cfg,None,None)), patch.object(family,'read',return_value=cfg):
             with self.assertRaisesRegex(ValueError,'wrong D400 method'):
                 family.job(Path('.'),'A-transfer','train')
+
+    def test_half_step(self):
+        r=dict(self.p['request'],site=25,length=113,direction=-1,resistance=688000000,
+               moved=7,ticks=[20,71,422,520])
+        p=dict(self.p,baseline=15,edits=9,request=r,transfer_min=2.26,transfer_max=3.51,
+               stability=dict(self.p['stability'],proposals=3))
+        ref=dict(self.expected,layout=[25,113,-1,7])
+        family.settings('D-half',p,ref)
+        for override in [dict(transfer_max=2.9),dict(transfer_min=1.99),dict(baseline=14),
+                         dict(request=dict(r,resistance=344000000)),dict(edits=7)]:
+            with self.assertRaises(ValueError):
+                family.settings('D-half',dict(p,**override),ref)

@@ -7,7 +7,7 @@ from .common_temporal_allocation import verify_seal, training_controls, contrast
 from .packet_project_worker import write, sha, properties
 from .packet_project_reader import read, observation
 
-FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8,'coupled':8,'split':9,'first':10,'scale':11,'direct':12,'staged':13,'transfer':14}
+FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8,'coupled':8,'split':9,'first':10,'scale':11,'direct':12,'staged':13,'transfer':14,'half':15}
 PHASES = ('part0','part1','part2','cold')
 NODES = (17,11,4,17)
 
@@ -43,6 +43,7 @@ def job(folder, m, phase, admission=None):
     require(family not in ('tip','joint') or m in ('D-tip','A-joint'),'wrong C17R method')
     require(family not in ('pair','edges') or m in ('D-pair','A-edges'),'wrong C20R method')
     require(family!="route" or m=="A-route","wrong A273 method")
+    require(family!="half" or m=="D-half","wrong D403 method")
     require(family!="transfer" or m=="D-transfer","wrong D400 method")
     require(family!="staged" or m=="D-staged","wrong staged method")
     require(family!="direct" or m=="D-direct","wrong direct method")
@@ -130,14 +131,16 @@ def settings(m, proposal, ref):
                         'unnecessary correction')
         return
     require(proposal['baseline']==FAMILIES[m.split('-')[1]],'wrong family')
-    if m=='D-transfer':
+    if m in ('D-transfer','D-half'):
+        split=2 if m=='D-half' else 1
         limits=(proposal['transfer_min'],proposal['transfer_max'])
         candidates=[n for n in range(4) if limits[0]<n<limits[1]]
         require(set(r)==set('ticks site length direction moved resistance threshold'.split())
-                and r['resistance']==344000000 and r['direction'] in (-1,1)
+                and r['resistance']==344000000*split and r['direction'] in (-1,1)
                 and 2<r['site']<r['length']-2 and r['length']+(r['direction']>0)<=512
-                and candidates==[r['moved']-1] and proposal['edits']==r['moved']+1
-                and q['proposals']==1+int(r['moved']>1)
+                and (split==1 or (r['moved']>=3 and r['moved']%2==1))
+                and candidates==[(r['moved']+split-1)//split-1] and proposal['edits']==r['moved']+split
+                and q['proposals']==split+int(r['moved']>1)
                 and [r[k] for k in ('site','length','direction','moved')]==ref['layout'],
                 'joint transfer')
         return
