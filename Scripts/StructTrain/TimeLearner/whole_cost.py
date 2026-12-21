@@ -16,6 +16,11 @@ def fields(m,fit):
     if m=='A-policy':stage=fit['policy_source']
     changes=dict(edits=fit.get('edits'),first_edits=fit.get('structural_edits'),
                  refinement_proposals=fit['stability']['proposals'],mode=stage)
+    if m=='D-eighths':
+        tip,mid=c['tip_eighths'],c['middle_eighths']
+        require(c['resistance']==688000000 and abs(tip)<=8 and abs(mid)<=8,'group sizes')
+        return dict(form='close groups',synapses=24,sites=3+int(0<abs(tip)<8)+int(0<abs(mid)<8),
+                    non_nominal=0,cable_end=c['length']+int(tip>0)-int(tip==-8),**changes)
     if m.startswith('D-'):
         if m in ('D-fixed','D-displaced') or (m=='D-policy' and fit['policy_source']==18):
             from .fixed_layout import layout
