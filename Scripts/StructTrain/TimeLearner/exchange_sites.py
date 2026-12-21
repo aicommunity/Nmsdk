@@ -18,7 +18,8 @@ def run(cmd,rows):
 def branch(tmp,t,values):
     site,length,ext,n,*rc=values
     require(ext==0 and n==1 and len(rc)==4,'three contacts')
-    v=run(tmp/'exchange_sites',[t,[int(site),int(length),*rc]])
+    require(all(int(i)==i for i in [site,length,*rc[:2]]),'integer fields')
+    v=run(tmp/'exchange_sites',[t,[int(site),int(length),int(rc[0]),int(rc[1]),*rc[2:]]])
     a=[dict(early=int(i),pre=float(x),late=int(j),post=float(y)) for i,x,j,y in v]
     peaks=[a[0]['pre'],*[max(r['pre'],r['post']) for r in a[1:]]]
     high=a[0]['post']
