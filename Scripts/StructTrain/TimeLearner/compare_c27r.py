@@ -51,6 +51,7 @@ def compare(root,tmp):
     d=audit(root)
     folder=root/'C27'
     first=root.parent/'C27'
+    d=dict(d,design=sealed(first)[0]['design'])
     q=repeated(folder,tmp,'C27')
     model=q['model']
     require(model['threshold']==d['threshold'] and q['graph']==d['graph'],'model')
