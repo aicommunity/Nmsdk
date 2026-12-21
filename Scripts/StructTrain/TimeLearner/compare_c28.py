@@ -1,0 +1,35 @@
+"""Reconstruct C28 using the frozen C28 protocol and the shared native reader."""
+from pathlib import Path
+import json
+import sys
+from . import allocate_c28
+from .compare_c25 import compare_trial
+from .whole_cost import fields
+from .prospective_reserve import contrast
+from .packet_family_study import require, read
+
+
+def compare(root,tmp):
+    q=compare_trial(root,tmp,allocate_c28,'C28','C27')
+    variants=q['results']
+    for m,r in variants.items():
+        fit=read(root/m/'training.json')
+        saved=r.get('model') or fit['evidence']
+        r['complexity']=fields(m,saved)
+        if m=='D-staged' and saved:
+            r['complexity']['projection_steps']=saved['projection_steps']
+            require(r['complexity']['mode']==read(root/'prediction.json')[m]['selected'],'wrong stage')
+        if 'guard' in r:
+            # refineBranch also evaluates the pair on a plain unextended
+            # branch, even if it leaves the resistance unchanged.
+            stage=saved.get('selected_baseline') if m=='D-staged' else None
+            plain=(m=='D-full' or stage==0) and not saved.get('paired_contacts') and not saved['request'].get('tip')
+            r['guard']['training_pair']=bool(stage==12 or plain)
+    pairs=[('D-S','A-S'),('D-RC','A-RC'),('D-full','A-full'),('D-staged','A-coupled')]
+    q['distances']={d+' vs '+a:contrast(root,[m if variants[m]['admitted'] else None for m in (d,a)])
+                    for d,a in pairs}
+    return q
+
+
+if __name__=='__main__':
+    print(json.dumps(compare(*map(Path,sys.argv[1:])),allow_nan=False,sort_keys=True,indent=2))

@@ -73,7 +73,7 @@ def check_contrasts(design):
 
 
 def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve_early=False,
-             contrasts=False, reserve_middle=False):
+             contrasts=False, reserve_middle=False, require_middle=False):
     """Exclude the closed WIDTH-neighbourhood of each listed historical target.
 
     Only the target is subject to this additional constraint. Keep the original
@@ -92,6 +92,7 @@ def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve
             index.add(key)
 
     require(not contrasts or (reserve_controls and reserve_early), "contrast controls")
+    require(not require_middle or (contrasts and reserve_middle), "middle pair must be reserved")
     reserved = []
 
     def unused(row):
@@ -161,6 +162,8 @@ def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve
                 if len(set(training_controls((20, a, b, 520)))) != 7:
                     continue
             row = packet((20, a, b, 520))
+            if target is None and require_middle and not middle_controls(row.ticks):
+                continue
             keys = row.identities()
             if any(k in s for s, k in zip(used, keys)):
                 continue
@@ -229,7 +232,8 @@ def allocation_options(declaration):
     return dict(distant_from=declaration.get("distant_from", ()),
                 reserve_controls=declaration.get("reserve_controls", False),
                 reserve_early=declaration.get("reserve_early", False),
-                contrasts=contrasts, reserve_middle=reserve)
+                contrasts=contrasts, reserve_middle=reserve,
+                require_middle=declaration.get("require_middle", False))
 
 
 def seal(directory, seed, excluded, declaration):

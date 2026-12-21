@@ -16,6 +16,9 @@ def replay(tmp,q,ref,level,rows):
     if 'branch_counts' in q:
         cmd=[tmp/'split_contacts','test']
         params=[ref['position'],level]
+    elif q.get('synapse_ohms',[86000000]*4)!=[86000000]*4:
+        cmd=[tmp/'packet_baselines','test']
+        params=[0,level,*q['unit_links'],*q['synapse_ohms']]
     elif 'site' in q:
         cmd=[tmp/'packet_baselines','test']
         params=[1,level,q['site'],q['length'],q.get('tip',0),q.get('middle_contacts',2),
@@ -39,6 +42,8 @@ def compare(root,tmp,stop,single=False):
         folder=root/'S25'/task if task=='S25-N' else root/task
         registered=read(folder/'experiment.json')
         variants=['D-RC','D-full','D-split','D-restore','D-first','D-scale','A-S','A-full','A-route','A-coupled']
+        if task=='C28':
+            variants=registered['methods']
         for m in variants:
             if m not in registered['methods']:continue
             base=folder/m
