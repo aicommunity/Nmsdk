@@ -1,4 +1,5 @@
 #include <QApplication>
+#include "UiDensity.h"
 #include <QCoreApplication>
 #include <QCommandLineParser>
 #include <QMessageBox>
@@ -19,8 +20,12 @@
 #include <locale>
 #include "../../../Rdk/Deploy/Include/rdk_cpp_initdll.h"
 
+#include "ScenarioLauncher.h"
+#include "../../Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/StructuralTrainingMainWindow.h"
+#include "../../Libraries/Nmsdk-PulseLib/GUI/Qt/NeuronLab/NeuronLabMainWindow.h"
 #include "UGEngineControlWidget.h"
 #include "UGuiShellController.h"
+#include "../../Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/StructuralTrainingWorkspace.h"
 #include "UEngineControlStripWidget.h"
 #ifdef RDK_USE_LLM
 #include "NmsdkRegisterLlm.h"
@@ -35,6 +40,36 @@
 #include "../../Scripts/Education/Capture.h"
 #include "../../Scripts/Develop2/WatchSmoke.h"
 #endif
+namespace nmsdk { const char* build_version() noexcept; }
+namespace {
+class DesignerScenario final : public scenarios::IScenario {
+public:
+    std::unique_ptr<UGEngineControlWidget> host;
+    UGuiShellController* shell=nullptr;
+    std::function<void(const QString&)> open;
+    bool initial=true;
+    QVector<QPointer<QWidget>> auxiliaries;
+    QMainWindow* mainWindow() override {return host.get();}
+    bool activate(const scenarios::ScenarioContext& ctx) override {
+        if(initial){initial=false;open(ctx.config);}
+        else {
+            shell->applyStartupVisibility(false,false);
+            for(auto& widget:auxiliaries)if(widget)widget->show();
+            auxiliaries.clear();
+        }
+        RDK::UIVisualControllerStorage::UpdateInterface(true);
+        return true;
+    }
+    void suspend() override {
+        for(auto* top:QApplication::topLevelWidgets())
+            if(top->isVisible() && top!=host.get() && !(top->windowType()==Qt::Popup || top->windowType()==Qt::ToolTip)){
+                auxiliaries.append(top);top->hide();
+            }
+        host->hide();
+    }
+    bool canExit() override {return true;}
+};
+}
 QProgressDialog* d(NULL);
 std::atomic<bool> g_cancelRequested(false);
 
@@ -150,6 +185,10 @@ int main(int argc, char *argv[])
     // GNOME "Large Text" / fractional scaling: let Qt follow desktop DPI before QApplication.
     QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
     QCoreApplication::setAttribute(Qt::AA_UseHighDpiPixmaps);
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+    if(!qEnvironmentVariableIsSet("QT_SCALE_FACTOR_ROUNDING_POLICY"))
+        QGuiApplication::setHighDpiScaleFactorRoundingPolicy(Qt::HighDpiScaleFactorRoundingPolicy::PassThrough);
+#endif
 #endif
 
     // Создаем QApplication
@@ -167,7 +206,9 @@ int main(int argc, char *argv[])
     diagnoseQtPlugins();
 
     UStyleManager* styleManager = UStyleManager::instance();
-    if (!styleManager->switchTheme(QStringLiteral("Modern Light"), &a))
+    NMSDK::Gui::UiDensityController::instance();
+    const auto defaultTheme=NMSDK::Gui::preferences().value("Startup/Theme","Modern Light").toString();
+    if (!styleManager->switchTheme(defaultTheme, &a))
         styleManager->applySystemUiFonts(&a);
 
     QCommandLineParser parser;
@@ -190,7 +231,10 @@ int main(int argc, char *argv[])
     parser.addOption(calcTimeOption);
     parser.addOption(exitAfterOption);
     parser.addOption(watchDebugOption);
+    parser.addOption(QCommandLineOption("scenario","Workspace to open (designer, structural-training or neuron-lab).","id"));
+    parser.addOption(QCommandLineOption("select-scenario","Show the workspace chooser."));
     parser.process(a);
+    a.setApplicationVersion(QString::fromLatin1(nmsdk::build_version()));
 
     auto buildForwardArgs = []() {
         QStringList original = QCoreApplication::arguments();
@@ -214,6 +258,9 @@ int main(int argc, char *argv[])
         for(int i=1; i<original.size(); ++i)
         {
             const QString token = original[i];
+            if(token=="--scenario"){++i;continue;}
+            if(token=="--select-scenario" || token.startsWith("--scenario=") ||
+               token.startsWith("--config=") || token.startsWith("--calc-time="))continue;
             if(token == "--config" || token == "-c" ||
                token == "--start-calc" || token == "-s" ||
                token == "--calc-time" || token == "-t" ||
@@ -374,6 +421,12 @@ int main(int argc, char *argv[])
     }
     // The automatic start inside PostInit can finish a whole fast batch
     // before configureAutomation has installed the per-channel limit.
+    if(parser.isSet("select-scenario") || parser.value("scenario")=="structural-training" || parser.value("scenario")=="neuron-lab"){
+        AppCore.autoStartProjectFlag=0;
+        AppCore.exitAfterCalcFlag=0;
+        AppCore.hideAdminForm=0;
+        AppCore.startMinimized=0;
+    }
     const bool startAfterOpen = cliStartCalc || AppCore.autoStartProjectFlag;
     AppCore.autoStartProjectFlag = 0;
     if(cliCalcTimeSec > 0.0)
@@ -387,36 +440,81 @@ int main(int argc, char *argv[])
         std::fflush(stderr);
     }
 
-    UGEngineControlWidget w(NULL, &AppCore.application);
-
-    auto* shell = new UGuiShellController(&w, &a);
-    w.setShellController(shell);
-    auto* strip = new UEngineControlStripWidget(shell, &AppCore.application);
-    shell->setStrip(strip);
-    strip->bindHost(&w);
-    shell->installWindowMenuActions();
-    shell->loadSettings(QString::fromStdString(AppCore.guiShellPreset));
+    auto& application=AppCore.application;
+    QString initialProject=QString::fromLocal8Bit(AppCore.startProjectName.c_str());
+    if(initialProject.isEmpty() && AppCore.autoexecLastProjectFlag && !application.GetLastProjectsList().empty())
+        initialProject=QString::fromLocal8Bit(application.GetLastProjectsList().front().c_str());
+    AppCore.startProjectName.clear();
+    AppCore.autoexecLastProjectFlag=0;
+    if(int code=AppCore.PostInit())return code;
+    d->hide();delete d;d=nullptr;
+    scenarios::ScenarioController controller;
+    using scenarios::local;
+    UGEngineControlWidget* designerHost=nullptr;
+    bool startup=true;
+    controller.registry.add({"designer",local("Общий (Проектирование)","General (Design)"),
+       local("Собирайте модели из компонентов, настраивайте связи и параметры. Запускайте расчёты и наблюдайте сигналы на графиках.",
+             "Build models from components, edit connections and parameters, run simulations and inspect signals."),
+       scenarios::designerArt,"Design"},[&]{
+        auto designer=std::make_unique<DesignerScenario>();
+        designer->host=std::make_unique<UGEngineControlWidget>(nullptr,&application);
+        auto& w=*designer->host;
+        designerHost=&w;
+        auto* shell = new UGuiShellController(&w, &w);
+        w.setShellController(shell);
+        auto* strip = new UEngineControlStripWidget(shell, &AppCore.application);
+        shell->setStrip(strip);
+        strip->bindHost(&w);
+        shell->installWindowMenuActions();
+        w.setProperty("workspaceCaption"," · Design");
+        NMSDK::structural::ui::routeTrainingComponents(w,[&controller](const UComponentGuiContext& component){
+            controller.start("structural-training",{},false,true,component);
+        });
+        NMSDK::lab::installLabCopyAction(w,application,[&controller](QString path){controller.start("neuron-lab",path,false,false);});
+        shell->loadSettings(QString::fromStdString(AppCore.guiShellPreset));
 
 #ifdef RDK_USE_LLM
-    // Default: ShowLlmAssistantMenu=0 → skip LLM entirely (no index/provider cost on startup).
-    // Enable via NeuroModeler.ini General/ShowLlmAssistantMenu=1 or NMSDK_LLM_ENABLE=1.
-    if(NmsdkLlmRuntimeEnabled(AppCore.showLlmAssistantMenu))
-    {
-        if(d)
+        // Default: ShowLlmAssistantMenu=0 → skip LLM entirely (no index/provider cost on startup).
+        // Enable via NeuroModeler.ini General/ShowLlmAssistantMenu=1 or NMSDK_LLM_ENABLE=1.
+        if(NmsdkLlmRuntimeEnabled(AppCore.showLlmAssistantMenu))
         {
-            d->setLabelText("Launching application: starting AI assistant…");
-            d->setValue(22);
-            QApplication::processEvents(QEventLoop::AllEvents, 0);
+            // Non-blocking: core init runs on a worker thread; UI registers when ready.
+            NmsdkRegisterLlm(&w, &AppCore.application, AppCore.showLlmAssistantMenu);
         }
-        // Non-blocking: core init runs on a worker thread; UI registers when ready.
-        NmsdkRegisterLlm(&w, &AppCore.application, AppCore.showLlmAssistantMenu);
-    }
 #endif
 
-    shell->applyStartupVisibility(AppCore.hideAdminForm != 0, AppCore.startMinimized != 0);
 
-    AppCore.PostInit();
-
+        shell->confirmExit=[&controller]{return controller.canExit();};
+        designer->shell=shell;
+        designer->open=[&,shell](const QString& file){
+            shell->applyStartupVisibility(startup && AppCore.hideAdminForm!=0,startup && AppCore.startMinimized!=0);
+            if(application.GetProjectOpenFlag()){
+                RDK::UIVisualControllerStorage::AfterLoadProject();
+            }else{
+                const QString path=file.isEmpty()?initialProject:file;
+                if(!path.isEmpty())application.OpenProject(path.toLocal8Bit().constData());
+            }
+        };
+        return designer;
+    });
+    controller.registry.add(NMSDK::structural::ui::trainingScenario(),[&]{
+        return std::make_unique<NMSDK::structural::ui::StructuralTrainingMainWindow>(application);
+    });
+    controller.registry.add(NMSDK::lab::labScenario(),[]{return std::make_unique<NMSDK::lab::NeuronLabMainWindow>();});
+    auto scenario=parser.value("scenario");
+    bool choose=parser.isSet("select-scenario");
+    const bool automation=cliStartCalc || cliExitAfterCalc || parser.isSet(calcTimeOption) ||
+        application.IsTestMode() || startAfterOpen || AppCore.exitAfterCalcFlag || AppCore.hideAdminForm || AppCore.startMinimized;
+    if((!scenario.isEmpty() && (!controller.registry.factories.count(scenario) || choose)) ||
+       (automation && (choose || (!scenario.isEmpty() && scenario!="designer")))){
+        qCritical()<<"Invalid scenario or conflicting automation options";return 2;
+    }
+    if(!choose && scenario.isEmpty() && (automation || !cliConfigPath.isEmpty()))scenario="designer";
+#ifdef NMSDK_EDUCATION_TEST
+    scenario="designer";choose=false;
+#endif
+    if(!controller.start(scenario,cliConfigPath,choose,!automation && cliConfigPath.isEmpty()))return 0;
+    startup=false;
     auto configureAutomation = [&AppCore]()
     {
         if(AppCore.calcTimeIntervalSec > 0.0 && AppCore.application.GetProjectOpenFlag())
@@ -457,15 +555,14 @@ int main(int argc, char *argv[])
 
     RDK::UIVisualControllerStorage::UpdateInterface(true);
 
-    d->setValue(100);
-    d->hide();
-    delete d;
-    d=NULL;
 #ifdef NMSDK_EDUCATION_TEST
+    auto& w=*designerHost;
     if (qEnvironmentVariableIsSet("NMSDK_TEST_WATCH"))
         Develop2Test::watchSmoke(w);
     else
         EducationTest::capture(AppCore.application, w);
 #endif
-    return a.exec();
+    const int result=a.exec();
+    if(application.GetProjectOpenFlag())application.CloseProject();
+    return result;
 }

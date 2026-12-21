@@ -68,7 +68,7 @@ inline bool scaleDocument(const QByteArray& input, double scale, QByteArray& out
         }
         if (!owner || path.size()!=6 || path[4]!="Parameters" || path[5]!="InputPattern") continue;
         const auto attrs = xml.attributes();
-        if ((seen & owner) || attrs.value("Type") != "MDMatrix<double>") return false;
+        if ((seen & owner) || attrs.value("Type").toString() != QStringLiteral("MDMatrix<double>")) return false;
         const int start = int(xml.characterOffset())+bom;
         if (start <= kept || start >= input.size() || input[start-1] != '>') return false;
         const int end = input.indexOf('<', start);

@@ -5,6 +5,8 @@
 // Test clients use the result below. Application/dispatcher implementation
 // dependencies belong to ConsoleLikeInit.cpp, not every physics test unit.
 
+namespace RDK { class UApplication; }
+
 namespace NmsdkTests {
 
 // Actual executable identity; independent of CWD and filename suffixes.
@@ -13,6 +15,7 @@ const std::string& PulseLibTestExecutable();
 
 struct ConsoleInitResult
 {
+    RDK::UApplication*          application{};
     RDK::UEPtr<RDK::UStorage>     storage;
     RDK::UEPtr<RDK::UEnvironment> environment;
     RDK::UEPtr<RDK::UEngine>      engine;
