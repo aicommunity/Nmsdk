@@ -48,10 +48,22 @@ keys={'boundary':'epoch-51-61','workspace':'Learner','workspace-en':'Learner','e
       'network-spike':'SpikeLearner','network-spike-trainer':'SpikeTrainer'}
 
 
-def copy_assets(folder, job, key):
+def copy_assets(folder, job, key, shard=None):
     shutil.copytree(configs/catalogue,folder/catalogue)
-    for card in cards:
-        if job!='all' and card['name'] not in {key,'epoch-51-61','Learner','MC03Learner'}:
+    for idx, card in enumerate(cards):
+        if job=='all':
+            pass
+        elif job=='state-audit':
+            if card['name'] not in {'Legacy-XOR','MC01Learner','Equal-22-B','Equal-22-C',
+                'iris-mean','epoch-51-61','Iris2022','IrisMean2022','pair-2','Audit-22-C',
+                'Audit-22-B','Learner','Legacy-SpikeTrainer','Trainer','PCAReplay',
+                'Legacy-SpikeAnsTrainer','SpikeLearner'}:
+                continue
+        elif shard is not None:
+            w, n = shard
+            if idx % n != w:
+                continue
+        elif card['name'] not in {key,'epoch-51-61','Learner','MC03Learner'}:
             continue
         rel=Path(card['path']).parent
         (folder/rel).mkdir(parents=True,exist_ok=True)
@@ -69,14 +81,22 @@ def run(job):
         width,height,scale=2732,1450,2.
         if job in ('workspace-en','v2','v4','steps-en'):
             width,height,lang,dark,compact=2560,1440,'en',True,True
+    shard=None
+    if job.startswith('sweep-'):
+        _, w_str, n_str = job.split('-')
+        shard = (int(w_str), int(n_str))
+        mode = 'sweep'
     panel=job.startswith(("Equal-","Mixed-","RC-","trainer-"))
     key=job if panel or job.startswith(('Legacy-','replay-')) else keys.get(mode,key)
     path=out/job
     path.mkdir(parents=True)
-    copy_assets(path,job,key)
+    copy_assets(path,job,key,shard=shard)
     env=dict(os.environ,SC_MODE='studies',SC_DIR=str(path),SC_COUNT='3',STUDY_JOB='visual' if visual else 'panel' if panel else mode,
              STUDY_WIDTH=str(width),STUDY_HEIGHT=str(height),STUDY_KEY=key,STUDY_ID='-'+args.label+'-'+job,
              QT_QPA_PLATFORM=args.platform,QT_SCALE_FACTOR=str(scale),NMSDK_TRAINING_LANGUAGE=lang)
+    if shard is not None:
+        env['SWEEP_WORKER']=str(shard[0])
+        env['SWEEP_WORKERS']=str(shard[1])
     if windows:
         env.update(PATH=os.pathsep.join([str(qt/'bin'),str(bin_dir/'Platform/Win'),env['PATH']]),
                    QT_PLUGIN_PATH=str(qt/'plugins'),QT_QPA_FONTDIR='C:/Windows/Fonts')
@@ -104,8 +124,10 @@ def run(job):
     events=(path/'events.txt').read_text(encoding='utf-8').splitlines() if (path/'events.txt').exists() else []
     issues=[x for x in events if x.startswith(('FAIL','CLIP','message '))]
     if not events or events[-1]!='PASS' or rc:issues.append(str(events[-5:]))
-    if job=='all':
-        for card in cards:
+    if job=='all' or shard is not None:
+        for idx, card in enumerate(cards):
+            if shard is not None and idx % shard[1] != shard[0]:
+                continue
             for name,expected in card['files'].items():
                 f=path/Path(card['path']).parent/name
                 if hashlib.sha256(f.read_bytes().replace(b'\r\n',b'\n')).hexdigest()!=expected:

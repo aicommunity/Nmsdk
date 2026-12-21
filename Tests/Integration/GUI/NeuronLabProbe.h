@@ -495,6 +495,168 @@ inline void after(scenarios::ScenarioController& controller){
                 ensure(w.scheme->isVisible()&&w.scheme->height()>=65,"visible activity");
                 log("DONE");std::_Exit(0);
             }
+            if(mode=="state-audit"){
+                int failures=0;
+                auto soft=[&](bool ok,QString msg){
+                    log((ok?"OK ":"FAIL ")+msg);
+                    if(!ok)++failures;
+                };
+                // 1. Run -> Pause -> Step -> Stop -> Run + L1/L2 checks on Fig5
+                pick("Fig5");
+                w.view->setCurrentIndex(5);QTest::qWait(50);
+                auto* untilBtn=w.findChild<QToolButton*>("untilMenu");
+                auto* exportBtn=w.findChild<QToolButton*>("exportMenu");
+                auto* repeatArt=w.findChild<QPushButton*>("repeatArticle");
+                auto* replayBtn=w.findChild<QPushButton*>("replayToggle");
+                auto* startSer=w.findChild<QPushButton*>("startSeries");
+                auto* contSer=w.findChild<QPushButton*>("continueSeries");
+                auto* repPt=w.findChild<QPushButton*>("repeatPoint");
+                soft(untilBtn && untilBtn->isEnabled(),"L1 untilMenu enabled on model");
+                soft(exportBtn && exportBtn->isEnabled(),"L1 exportMenu enabled on model");
+                soft(repeatArt && repeatArt->isEnabled(),"L1 repeatArticle enabled on model");
+                soft(startSer && startSer->isEnabled(),"L1 startSeries enabled on model");
+                soft(contSer && !contSer->isEnabled(),"L5 continueSeries disabled before start");
+                soft(repPt && !repPt->isEnabled(),"L5 repeatPoint disabled before start");
+
+                w.duration->setValue(50);
+                QTest::mouseClick(w.step,Qt::LeftButton);
+                wait([&]{return w.paused||!w.process;});
+                soft(w.paused && w.record.count()==1,"paused after 1 step");
+                soft(w.play->isEnabled() && w.step->isEnabled() && w.stop->isEnabled(),"paused toolbar active");
+                soft(!w.reset->isEnabled() && !repeatArt->isEnabled() && !startSer->isEnabled(),"disabled destructive actions while paused");
+                soft(!exportBtn->isEnabled(),"exportMenu disabled while running/paused");
+                // L2: diagram edit blocked during active run
+                auto beforePos=w.diagram->canvas->positions();
+                auto movedPos=beforePos;
+                if(!movedPos.isEmpty())movedPos.first()+=QPointF(25,25);
+                w.diagram->edit(movedPos);
+                soft(w.diagram->canvas->positions()==beforePos,"L2 diagram edit blocked while process active");
+
+                QTest::mouseClick(w.stop,Qt::LeftButton);
+                wait([&]{return !w.process;});
+                soft(w.play->isEnabled() && w.step->isEnabled() && untilBtn->isEnabled() && exportBtn->isEnabled() && repeatArt->isEnabled() && startSer->isEnabled(),
+                     "post-stop all launch/export buttons restored");
+
+                // Restart after stop
+                w.duration->setValue(5);
+                QTest::mouseClick(w.play,Qt::LeftButton);
+                wait([&]{return !w.process;});
+                soft(w.record.count()>0,"run after stop produced trace");
+                soft(replayBtn && replayBtn->isEnabled(),"L4 replayToggle enabled with trace");
+
+                // 2. L4: Replay auto-stops on setReference & openFile
+                w.replay.start(40);
+                soft(w.replay.isActive(),"L4 replay started");
+                w.archive(home()+"/audit-valid");
+                w.openFile(home()+"/audit-valid/experiment.json");
+                soft(!w.replay.isActive(),"L4 replay stopped on openFile");
+
+                // 3. L3: Corrupted archive preserves current active experiment atomically
+                auto prevCard=w.card["name"].toString();
+                auto prevFile=w.model.file;
+                auto prevCount=w.record.count();
+                auto corruptDir=home()+"/audit-corrupt";
+                w.archive(corruptDir);
+                QFile::remove(corruptDir+"/base/Model_00.xml");
+                bool threw=false;
+                try{w.openFile(corruptDir+"/experiment.json");}
+                catch(const std::exception&){threw=true;}
+                soft(threw,"L3 corrupted archive threw error");
+                soft(w.card["name"].toString()==prevCard && w.model.file==prevFile && w.record.count()==prevCount,
+                     "L3 corrupted archive preserved active experiment");
+
+                // 4. L5: Mid-series stop restores model & enables continueSeries
+                w.view->setCurrentIndex(3);w.duration->setValue(8);
+                auto origDelay=w.model.get("PGenerator.Delay");
+                w.series.x->setCurrentText("PGenerator.Delay");w.series.xs->setText("0.001 0.002 0.003");
+                w.series.y->setCurrentIndex(0);
+                w.startSeries();
+                QTest::qWait(30);
+                w.cancel();wait([&]{return !w.process;});
+                soft(w.model.get("PGenerator.Delay")==origDelay,"L5 mid-series stop restored base parameter");
+                soft(contSer->isEnabled(),"L5 continueSeries enabled after mid-series stop");
+
+                // 5. L1: CSV without model disables model-dependent buttons
+                w.view->setCurrentIndex(0);
+                w.exportData("CSV");
+                auto csvs=QDir(home()).entryList({"Report-*.csv"},QDir::Files);
+                soft(!csvs.isEmpty(),"CSV exported for no-model check");
+                if(!csvs.isEmpty()){
+                    w.importData(home()+"/"+csvs.last(),false);
+                    soft(w.model.file.isEmpty(),"L1 CSV import has no model");
+                    soft(!w.play->isEnabled() && !w.step->isEnabled() && !untilBtn->isEnabled() && !repeatArt->isEnabled() && !startSer->isEnabled(),
+                         "L1 model actions disabled without model");
+                    soft(exportBtn->isEnabled(),"L1 exportMenu still enabled for CSV trace");
+                    emit exportBtn->menu()->aboutToShow();
+                    bool projectIniDisabled=false;
+                    for(auto* a:exportBtn->menu()->actions())
+                        if(a->text()=="project.ini")projectIniDisabled=!a->isEnabled();
+                    soft(projectIniDisabled,"L1 project.ini disabled without model");
+                }
+
+                // 6. C1: ExperimentCatalog History tab search Enter safety
+                w.showHome();QTest::qWait(30);
+                w.catalog.kind->setCurrentIndex(4);QTest::qWait(30);
+                w.catalog.search->setText("definitely-no-history-9999");
+                QTest::keyClick(w.catalog.search,Qt::Key_Return);QTest::qWait(30);
+                soft(w.stack->currentWidget()==w.landing,"C1 catalog empty history search stays home");
+                w.catalog.search->clear();
+
+                ensure(failures==0,QString("NeuronLab state-audit failures=%1").arg(failures));
+                log("DONE");std::_Exit(0);
+            }
+            if(mode=="sweep"){
+                auto& cat=w.catalog;
+                cat.kind->setCurrentIndex(2);
+                if(cat.showAllVariants)cat.showAllVariants->setChecked(true);
+                ensure(cat.configs->rowCount()==68,"68 NeuronLab configs for sweep");
+                const int jobIdx=qEnvironmentVariableIntValue("LAB_JOB");
+                const int jobsTotal=qMax(1,qEnvironmentVariableIntValue("LAB_JOBS"));
+                int passed=0,failed=0;
+                for(int i=0;i<cat.configs->rowCount();++i){
+                    if(i%jobsTotal!=jobIdx)continue;
+                    auto key=cat.configs->item(i,2)->text();
+                    QString err;
+                    try{
+                        cat.configs->setCurrentCell(i,1);
+                        w.openEntry();
+                        QTest::qWait(25);
+                        if(w.model.file.isEmpty())err="model not loaded";
+                        else if(w.diagram->canvas->nodes.isEmpty())err="diagram empty";
+                        else if(w.reference.count()<=0)err="reference missing";
+                        else if(!w.play->isEnabled() || !w.step->isEnabled())err="play/step disabled on open";
+                        else{
+                            QTest::mouseClick(w.step,Qt::LeftButton);
+                            QElapsedTimer clock;clock.start();
+                            while(!w.paused && w.process && clock.elapsed()<30000)QTest::qWait(15);
+                            if(w.process && !w.paused)err="step timeout ("+w.status->text().right(120)+")";
+                            else if(w.record.count()<1)err="step produced 0 ticks ("+w.status->text().right(120)+")";
+                            else{
+                                if(w.process){
+                                    QTest::mouseClick(w.stop,Qt::LeftButton);
+                                    clock.restart();
+                                    while(w.process && clock.elapsed()<15000)QTest::qWait(15);
+                                }
+                                if(w.process)err="stop timeout";
+                                else if(!w.play->isEnabled() || !w.step->isEnabled())err="post-stop dead state";
+                                else{
+                                    for(int vi:{0,2,4,5}){w.view->setCurrentIndex(vi);QApplication::processEvents();}
+                                    if(!w.play->isEnabled() || !w.step->isEnabled())err="view switch disabled play/step";
+                                }
+                            }
+                        }
+                    }catch(const std::exception& e){
+                        err=QString::fromUtf8(e.what());
+                    }
+                    if(err.isEmpty()){++passed;log("SWEEP_OK "+key);}
+                    else{++failed;log("FAIL SWEEP "+key+" : "+err);}
+                    if(w.process){w.cancel();wait([&]{return !w.process;});}
+                    w.showHome();QApplication::processEvents();
+                }
+                log(QString("SWEEP_SUMMARY passed=%1 failed=%2").arg(passed).arg(failed));
+                ensure(failed==0,QString("NeuronLab sweep worker %1 failed=%2").arg(jobIdx).arg(failed));
+                log("DONE");std::_Exit(0);
+            }
             if(mode=="matrix"||mode=="inventory"){
                 int n=0;
                 for(auto v:w.catalog.data["projects"].toArray()){
