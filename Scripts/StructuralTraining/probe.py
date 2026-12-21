@@ -41,7 +41,7 @@ if args.lab:
     text=text.replace("QProgressDialog* d(NULL);",f'#include "{header.as_posix()}"\nQProgressDialog* d(NULL);')
     text=text.replace("    const int result=a.exec();","    lab_test::after(controller);\n    const int result=a.exec();")
     text=text.replace("QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);","if(!qEnvironmentVariableIsSet(\"LAYOUT_FIXED_SCALE\"))QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);")
-    text=text.replace('QApplication a(argc, argv);','QApplication a(argc, argv); a.setApplicationName("NeuronLabProbe-"+qEnvironmentVariable("LAB_JOB")); a.setProperty("uiTestIni",qEnvironmentVariable("NMSDK_LAB_HOME")+"/user.ini");')
+    text=text.replace('QApplication a(argc, argv);','QApplication a(argc, argv); a.setApplicationName("NeuronLabProbe-"+qEnvironmentVariable("LAB_JOB")); QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,qEnvironmentVariable("NMSDK_LAB_HOME")); a.setProperty("uiTestIni",qEnvironmentVariable("NMSDK_LAB_HOME")+"/user.ini");')
 elif args.scenarios:
     text=text.replace("QProgressDialog* d(NULL);",f'#include "{header.as_posix()}"\nQProgressDialog* d(NULL);')
     text=text.replace("    scenarios::ScenarioController controller;",'    a.setApplicationName("ScenarioProbe"+qEnvironmentVariable("STUDY_ID")); scenarios::ScenarioController controller;')
@@ -110,7 +110,10 @@ e="\n\n".join("build "+z.split("\nbuild ")[-1].removeprefix("build ") for z in e
 e=re.sub(r" \|\| [^\n]+","",e)
 e=re.sub(r"  POST_BUILD = .*","  POST_BUILD = cd .",e)
 e=e.replace("  INCLUDES = ",f'  INCLUDES = -I"{source.parent}" -I"{root}/Libraries/Nmsdk-PulseLib" ')
-e=e.replace(r"..\..\Bin\Platform\Win"+"\\"+exe+".exe","runtime\\Release\\"+target+".exe")
+# Custom deployment roots must not mix test executables into the release kit.
+output = re.search(r"^build (\S*\\" + exe + r"\.exe): ", e, re.M).group(1)
+(build/"runtime/Release").mkdir(exist_ok=True,parents=True)
+e=e.replace(output, "runtime\\Release\\"+target+".exe")
 e=e.replace(exe+".exe",target+".exe").replace("main.cpp.obj",target+".cpp.obj")
 e=e.replace(str(source).replace(":","$:"),target+".cpp")
 assert " "+target+".cpp" in e
