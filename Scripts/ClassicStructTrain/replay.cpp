@@ -1,5 +1,7 @@
 // External replay controller. No PulseLib training code is changed or replaced.
 #include "../../Rdk/Deploy/Include/rdk.h"
+#include "../../Rdk/Core/Application/UApplication.h"
+#include "../../Rdk/Deploy/Include/rdk_cpp_init.h"
 #include "../../Libraries/Nmsdk-PulseLib/Core/NNeuronLearner.h"
 #include "../../Libraries/Nmsdk-PulseLib/Core/NNeuronTrainer.h"
 #include "../../Libraries/Nmsdk-PulseLib/Core/NSpikeClassifier.h"
@@ -76,7 +78,7 @@ struct ClassifierAccess : NSpikeClassifier {
   for(int i=1;i<=c.NumInputDendrite.GetData();++i)
    generators.push_back(c.GetComponentL<NPulseGeneratorTransit>("Source"+std::to_string(i),true));
   for(int i=1;i<=c.NumNeurons.GetData();++i)
-   trainers.push_back(c.GetComponentL<NNeuronTrainer>("NeuronTrainer"+std::to_string(i),true));
+   trainers.push_back(c.GetComponentL<UNet>("NeuronTrainer"+std::to_string(i),true));
  }
 };
 

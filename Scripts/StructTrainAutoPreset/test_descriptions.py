@@ -1,4 +1,4 @@
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import runpy,hashlib,json,re
 ctx=runpy.run_path('Scripts/StructTrainAutoPreset/descriptions.py')
 ps=ctx['projects']
@@ -9,7 +9,7 @@ for p in ps:
  assert name==('Description.rtf' if p.parent.parent==ctx['classic'] else 'README.md'),p
  assert p.with_name(name).exists(),p
 for item in ctx['manifest']['verbatim_configs']:
- f=ctx['classic']/item['path']
+ f=ctx['classic']/PureWindowsPath(item['path'])
  assert hashlib.sha256(f.read_bytes()).hexdigest()==item['sha256'],f
 for name in ['epoch-51-61','iris-mean']:
  for k,h in ctx['runs'][name+'-r1']['files'].items():

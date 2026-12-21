@@ -49,6 +49,8 @@ using ConsoleControl = live::Control;
 using ConsoleControl = RDK::UEngineControl;
 #endif
 #include "NeuronLabWorker.h"
+#include "../../Libraries/Nmsdk-PulseLib/Core/ConstantSourceReset.h"
+#include <optional>
 using namespace std;
 
 //namespace po = boost::program_options;
@@ -160,6 +162,9 @@ parser.addOption(timeLearnerDiagnosticEvaluateOption);
  parser.addOption(packetJob);
  parser.addOption(QCommandLineOption("neuron-lab","Read isolated lab commands from stdin."));
  parser.process(a);
+ // NeuronLab is an isolated worker. Scope its historical initial conditions
+ // across loading, native reset and calculation (which can also rebuild).
+ std::optional<NMSDK::ConstantSourceResetScope> labReset;
  if(parser.isSet("neuron-lab"))
  {
   // Lab commands use stdin and stdout exclusively. Only the project and
@@ -168,6 +173,7 @@ parser.addOption(timeLearnerDiagnosticEvaluateOption);
    if(name != "neuron-lab" && name != "config" && name != "c" && name != "app-ini")
     return 2;
   if(!parser.positionalArguments().isEmpty()) return 2;
+  labReset.emplace(NMSDK::ConstantSourceStart::ZeroUntilCalculation);
  }
  if(parser.isSet(shortPacketOption)) {
      if(parser.optionNames().size()!=1 || !parser.positionalArguments().isEmpty()) return 2;

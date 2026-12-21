@@ -1,3 +1,4 @@
+#include "../../../Libraries/Nmsdk-PulseLib/Core/ConstantSourceReset.h"
 #include <gtest/gtest.h>
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseSynapse.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NPulseNeuron.h"
@@ -97,6 +98,32 @@ TEST(TimeLearnerNativeLifecycle, ConstantSourceResetPublishesRestValueBeforeFirs
     source->Output.Assign(1, 1, 0.);
     source->Reset();
     EXPECT_DOUBLE_EQ(source->Output(0, 0), source->Amplitude.GetData());
+    core.storage->ReturnObject(source);
+}
+
+TEST(TimeLearnerNativeLifecycle, LabConstantSourceResetIsScopedAndRestoresNativeStart)
+{
+    const auto& core = NmsdkTests::InitEngineForPulseLibTests();
+    auto source = dynamic_pointer_cast<NMSDK::NConstGenerator>(core.storage->TakeObject("NPNeuronPosCGenerator"));
+    ASSERT_TRUE(source);
+    source->SetEnvironment(core.environment);
+    source->Init();
+    const double amplitude = source->Amplitude.GetData();
+    ASSERT_NE(amplitude, 0.);
+    {
+        NMSDK::ConstantSourceResetScope lab(NMSDK::ConstantSourceStart::ZeroUntilCalculation);
+        source->Reset();
+        EXPECT_DOUBLE_EQ(source->Output(0, 0), 0.);
+        {
+            NMSDK::ConstantSourceResetScope native(NMSDK::ConstantSourceStart::Amplitude);
+            source->Reset();
+            EXPECT_DOUBLE_EQ(source->Output(0, 0), amplitude);
+        }
+        source->Reset();
+        EXPECT_DOUBLE_EQ(source->Output(0, 0), 0.);
+    }
+    source->Reset();
+    EXPECT_DOUBLE_EQ(source->Output(0, 0), amplitude);
     core.storage->ReturnObject(source);
 }
 

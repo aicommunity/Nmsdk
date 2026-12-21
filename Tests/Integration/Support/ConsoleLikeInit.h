@@ -5,6 +5,8 @@
 // Test clients use the result below. Application/dispatcher implementation
 // dependencies belong to ConsoleLikeInit.cpp, not every physics test unit.
 
+namespace RDK { class UApplication; }
+
 namespace NmsdkTests {
 
 // Actual executable identity; independent of CWD and filename suffixes.
