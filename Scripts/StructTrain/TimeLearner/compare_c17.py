@@ -21,10 +21,16 @@ def replay(root,tmp,m,r,rows):
     # native spikes. Only the first crossing is checked by the no-reset solver.
     q=r['request']
     level=r['model']['threshold']
-    b=[1,level,q['site'],q['length'],q.get('tip',0),q.get('middle_contacts',2),
-       q['resistance'],q.get('shared_resistance',86000000),q['middle_scale'],q['distal_scale']]
+    if m=='D-fixed':
+        from .fixed_layout import arguments
+        b=arguments(q,level)
+        cmd=[tmp/'replay_fixed']
+    else:
+        cmd=[tmp/'packet_baselines','test']
+        b=[1,level,q['site'],q['length'],q.get('tip',0),q.get('middle_contacts',2),
+           q['resistance'],q.get('shared_resistance',86000000),q['middle_scale'],q['distal_scale']]
     text=''.join(' '.join(map(str,row))+'\n' for row in [b,*[z['ticks'] for z in rows]])
-    out=subprocess.check_output([tmp/'packet_baselines','test'],input=text,text=True,timeout=240)
+    out=subprocess.check_output(cmd,input=text,text=True,timeout=240)
     require(len(out.splitlines())==len(rows)==33,'test length')
     free=[]
     for z,line in zip(rows,out.splitlines()):

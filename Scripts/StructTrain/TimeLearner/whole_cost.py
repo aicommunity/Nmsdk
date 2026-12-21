@@ -16,6 +16,11 @@ def fields(m,fit):
     changes=dict(edits=fit.get('edits'),first_edits=fit.get('structural_edits'),
                  refinement_proposals=fit['stability']['proposals'],mode=stage)
     if m.startswith('D-'):
+        if m=='D-fixed':
+            from .fixed_layout import layout
+            end,contacts=layout(c)
+            return dict(form='fixed groups',synapses=len(contacts),sites=len(set(contacts)),
+                        non_nominal=0,cable_end=end,**changes)
         parts=c.get('branch_counts')
         if parts:
             require(sum(parts)==12 and c['resistance']==344000000,'structural mode')

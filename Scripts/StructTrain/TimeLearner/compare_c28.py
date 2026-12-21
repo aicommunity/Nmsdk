@@ -30,6 +30,8 @@ def compare_stage(root,tmp,protocol,name,previous):
             plain=(m=='D-full' or stage==0) and not saved.get('paired_contacts') and not saved['request'].get('tip')
             r['guard']['training_pair']=bool(stage==12 or plain)
     pairs=[('D-S','A-S'),('D-RC','A-RC'),('D-full','A-full'),('D-staged','A-coupled')]
+    if 'D-fixed' in variants:
+        pairs.append(('D-fixed','A-coupled'))
     q['distances']={d+' vs '+a:contrast(root,[m if variants[m]['admitted'] else None for m in (d,a)])
                     for d,a in pairs}
     return q
