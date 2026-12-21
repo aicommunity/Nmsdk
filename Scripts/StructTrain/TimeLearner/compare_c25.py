@@ -80,6 +80,10 @@ def compare_trial(root,tmp,protocol,name,previous):
                 ('A-S','A-coupled'),('A-RC','A-coupled'),('A-full','A-coupled'),('A-route','A-coupled')])
     if name=='C27':
         comparisons.extend([('D-S','A-S'),('D-first','A-coupled'),('D-RC','A-RC')])
+    if name=='C32':
+        comparisons.extend([('D-S','A-S'),('D-RC','A-RC'),('D-full','A-full'),
+                            ('D-policy','A-policy'),('D-S','D-policy'),('D-RC','D-policy'),('D-full','D-policy'),
+                            ('A-S','A-policy'),('A-RC','A-policy'),('A-full','A-policy')])
     if name=='C31':
         comparisons.extend([(m,'D-displaced') for m in ['D-S','D-RC','D-full','D-staged']])
         comparisons.extend([('D-displaced','A-S'),('D-displaced','A-coupled')])

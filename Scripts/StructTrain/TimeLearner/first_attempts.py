@@ -7,8 +7,8 @@ from .packet_family_study import require, read, sha, digest
 from .compare_packet_restricted import table
 
 BASE=('D-S','D-RC','D-full','A-S','A-RC','A-full')
-NAMES=('S25-N','C16','C17','C18','C19','C20','C21','C22','C23','C24','C25','C26','C27','C29','C30','C31')
-MORE=('D-split','D-restore','A-route','A-joint','D-first','D-scale','A-coupled','D-staged','D-fixed','D-displaced')
+NAMES=('S25-N','C16','C17','C18','C19','C20','C21','C22','C23','C24','C25','C26','C27','C29','C30','C31','C32')
+MORE=('D-split','D-restore','A-route','A-joint','D-first','D-scale','A-coupled','D-staged','D-fixed','D-displaced','D-policy','A-policy')
 COLUMNS='task method training_windows error target fp joint latency_ms train_cpu cycle_cpu model graph'.split()
 
 
@@ -80,7 +80,9 @@ def report(root,where,stop):
                 ('D-fixed','A-coupled'),('D-fixed','D-RC'),('D-fixed','D-staged'),
                 ('D-S','D-fixed'),('D-fixed','D-full'),
                 ('D-displaced','A-coupled'),('D-displaced','D-RC'),('D-displaced','D-staged'),
-                ('D-S','D-displaced'),('D-displaced','D-full')]:
+                ('D-S','D-displaced'),('D-displaced','D-full'),
+                ('D-policy','A-policy'),('D-S','D-policy'),('D-RC','D-policy'),('D-full','D-policy'),
+                ('A-S','A-policy'),('A-RC','A-policy'),('A-full','A-policy')]:
         both=[k for k in registration if (k,a) in rows and (k,b) in rows]
         if not both:continue
         sc=[k for k in both if (k,a) in decision and (k,b) in decision]

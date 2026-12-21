@@ -13,10 +13,11 @@ def fields(m,fit):
     if not fit:return dict(form='no proposal')
     c=fit['request']
     stage=fit.get('selected_baseline',fit.get('baseline',0))
+    if m=='A-policy':stage=fit['policy_source']
     changes=dict(edits=fit.get('edits'),first_edits=fit.get('structural_edits'),
                  refinement_proposals=fit['stability']['proposals'],mode=stage)
     if m.startswith('D-'):
-        if m in ('D-fixed','D-displaced'):
+        if m in ('D-fixed','D-displaced') or (m=='D-policy' and fit['policy_source']==18):
             from .fixed_layout import layout
             end,contacts=layout(c)
             return dict(form='fixed groups',synapses=len(contacts),sites=len(set(contacts)),
