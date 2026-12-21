@@ -23,13 +23,22 @@ def compare_stage(root,tmp,protocol,name,previous):
         if m=='D-staged' and saved:
             r['complexity']['projection_steps']=saved['projection_steps']
             require(r['complexity']['mode']==read(root/'prediction.json')[m]['selected'],'wrong stage')
+        if m in ('D-policy','A-policy') and saved:
+            source=saved['policy_source']
+            pred=read(root/'prediction.json')[m]
+            require(source==pred['policy_source'],'wrong policy source')
+            r['complexity']['policy_source']=source
+            if m=='D-policy':
+                require(saved['selected_baseline']==pred['selected'],'wrong decision')
+                if source==13:r['complexity']['projection_steps']=saved['projection_steps']
         if 'guard' in r:
             # refineBranch also evaluates the pair on a plain unextended
             # branch, even if it leaves the resistance unchanged.
-            stage=saved.get('selected_baseline') if m=='D-staged' else None
+            stage=saved.get('selected_baseline') if m in ('D-staged','D-policy') else None
             plain=(m=='D-full' or stage==0) and not saved.get('paired_contacts') and not saved['request'].get('tip')
             r['guard']['training_pair']=bool(stage==12 or plain)
-    pairs=[('D-S','A-S'),('D-RC','A-RC'),('D-full','A-full'),('D-staged','A-coupled')]
+    pairs=[('D-S','A-S'),('D-RC','A-RC'),('D-full','A-full')]
+    pairs.append(('D-policy','A-policy') if name=='C32' else ('D-staged','A-coupled'))
     if 'D-fixed' in variants:
         pairs.append(('D-fixed','A-coupled'))
     if 'D-displaced' in variants:

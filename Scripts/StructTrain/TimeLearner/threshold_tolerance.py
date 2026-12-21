@@ -10,12 +10,14 @@ from .first_attempts import BASE, NAMES
 from .whole_cost import fields
 from .compare_c16 import groups
 
-METHODS=BASE+('D-staged','A-coupled','D-fixed','D-displaced')
+METHODS=BASE+('D-staged','A-coupled','D-fixed','D-displaced','D-policy','A-policy')
 PAIRS=[('D-S','D-RC'),('D-RC','D-full'),('D-RC','D-staged'),('D-full','D-staged'),
        ('A-S','A-RC'),('A-S','A-full'),('A-RC','A-full'),('A-S','A-coupled'),
        ('D-S','A-S'),('D-RC','A-RC'),('D-full','A-full'),('D-staged','A-coupled'),
        ('D-fixed','A-coupled'),('D-displaced','A-coupled'),('D-displaced','D-RC'),
-       ('D-displaced','D-staged')]
+       ('D-displaced','D-staged'),
+       ('D-policy','A-policy'),('D-S','D-policy'),('D-RC','D-policy'),('D-full','D-policy'),
+       ('A-S','A-policy'),('A-RC','A-policy'),('A-full','A-policy')]
 
 
 def limits(upper,early,negative,level):
