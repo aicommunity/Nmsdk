@@ -12,7 +12,7 @@ guide=Path(__file__).resolve().parents[2]/"Bin/Help"
 copies=[]
 for lang,workspace,catalog,steps in [("ru","workspace","v0","steps"),("en","workspace-en","v2","steps-en")]:
     names={"spikes":"input","scale":"signals","structure":"section1","iterations":"section2",
-           "recognition":"section3","initialStructure":"section4","threshold":"section5","archive":"section6"}
+           "recognition":"section3","initialStructure":"section4","threshold":"threshold","archive":"section5"}
     screens={name:(workspace,file) for name,file in names.items()}
     screens.update(catalog=(catalog,"publication"),steps=(steps,"stage"))
     for name,(job,file) in screens.items():

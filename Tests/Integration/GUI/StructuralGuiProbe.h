@@ -95,6 +95,7 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
             if(scenario=="menu")
             {
                 app.SetConfigsMainPath(dir.absolutePath().toStdString()+"/");
+                qputenv("NMSDK_TRAINING_USER_DIR",(dir.absolutePath()+"/Users/StructuralTraining").toUtf8());
                 grab(&window,"design");
                 modeMenu->ensurePolished();modeMenu->adjustSize();grab(modeMenu,"modes");
                 modeMenu->findChild<QAction*>("switch-structural-training")->trigger();
@@ -194,14 +195,17 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
                 auto at=item->mapTo(current,QPoint());
                 report(QString("%1 %2 %3 %4 %5 %6").arg(id).arg(at.x()).arg(at.y()).arg(item->width()).arg(item->height()).arg(item->isVisible()));
             }
-            if(tabs->isTabVisible(7))
+            auto* structureViews=w.findChild<QTabWidget*>("structureViews");
+            auto* recognitionViews=w.findChild<QTabWidget*>("recognitionViews");
+            auto* archiveViews=w.findChild<QTabWidget*>("archiveViews");
+            if(structureViews && structureViews->isTabVisible(1))
             {
-                tabs->setCurrentIndex(7);grab(current,"network");
+                tabs->setCurrentIndex(1);structureViews->setCurrentIndex(1);grab(current,"network");
                 auto* graph=get("classifierMap");
                 QTest::mouseClick(graph,Qt::LeftButton,Qt::NoModifier,QPoint(130,65));
-                expect(tabs->currentIndex()==1,"prototype navigation");
+                expect(tabs->currentIndex()==1 && structureViews->currentIndex()==0,"prototype navigation");
             }
-            tabs->setCurrentIndex(1);grab(current,"structure");
+            tabs->setCurrentIndex(1);if(structureViews)structureViews->setCurrentIndex(0);grab(current,"structure");
             tabs->setCurrentIndex(4);grab(current,"settings");
             tabs->setCurrentIndex(0);
             if(scenario=="geometry")
@@ -268,8 +272,8 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
                         }
                         report(QString("series %1").arg(modeIndex));
                     }
-                    tabs->setCurrentIndex(3);grab(current,"forgetting");
-                    tabs->setCurrentIndex(6);grab(current,"series");
+                    tabs->setCurrentIndex(3);if(recognitionViews)recognitionViews->setCurrentIndex(0);grab(current,"forgetting");
+                    tabs->setCurrentIndex(5);if(archiveViews)archiveViews->setCurrentIndex(0);grab(current,"series");
                     report("PASS");
                     std::_Exit(0);
                 }
@@ -282,7 +286,7 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
                     const auto& results=current->results();
                     expect(results.size()==2 && results[0].result.finalStructure.sameGraph(results[1].result.finalStructure) &&
                            results[0].result.seconds==results[1].result.seconds,"repeat drift");
-                    tabs->setCurrentIndex(6);
+                    tabs->setCurrentIndex(5);if(archiveViews)archiveViews->setCurrentIndex(0);
                     auto* list=static_cast<QTableWidget*>(get("experiments"));
                     list->selectAll();
                     grab(current,"comparison");
@@ -347,7 +351,7 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
                 grab(current,"recognition");
                 if(scenario=="smoke" && type=="NNeuronLearner")
                 {
-                    tabs->setCurrentIndex(5);click("calibrate");wait("complete");
+                    tabs->setCurrentIndex(3);if(recognitionViews)recognitionViews->setCurrentIndex(1);click("calibrate");wait("complete");
                     grab(current,"threshold");
                     int correct=0,n=0;
                     for(auto& row:current->results().back().result.responses) if(row.stage=="confirm")
@@ -369,7 +373,7 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
                     expect(retained==3,"test split examples");
                     editor->replace(heldOut);
                     click("testSplit");wait("complete");
-                    tabs->setCurrentIndex(3);
+                    tabs->setCurrentIndex(3);if(recognitionViews)recognitionViews->setCurrentIndex(0);
                     auto* matrix=static_cast<QTableWidget*>(get("confusion"));
                     int cells=0;
                     for(int i=0;i<2;++i) for(int j=0;j<2;++j) cells+=matrix->item(i,j)->text().toInt();
@@ -383,22 +387,22 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
                     reused.id="renamed";
                     reused.split=Split::Test;
                     editor->replace(edited);
-                    tabs->setCurrentIndex(5);
+                    tabs->setCurrentIndex(3);if(recognitionViews)recognitionViews->setCurrentIndex(1);
                     QTest::mouseClick(get("testSplit"),Qt::LeftButton);
                     expect(state()=="error" && status().contains("renamed"),"reassigned calibration row leaked");
                     report("renamed calibration row rejected");
                     editor->replace(heldOut);
-                    tabs->setCurrentIndex(3);
+                    tabs->setCurrentIndex(3);if(recognitionViews)recognitionViews->setCurrentIndex(0);
                 }
                 if(type=="NClassifier")
                 {
-                    tabs->setCurrentIndex(7);grab(current,"active-network");
+                    tabs->setCurrentIndex(1);if(structureViews)structureViews->setCurrentIndex(1);grab(current,"active-network");
                     auto shortSet=editor->data();
                     shortSet.rows.erase(std::remove_if(shortSet.rows.begin(),shortSet.rows.end(),[](auto& row){
                         return row.split!=Split::Train && row.id!="1" && row.id!="51" && row.id!="101";
                     }),shortSet.rows.end());
                     editor->replace(shortSet);
-                    tabs->setCurrentIndex(5);
+                    tabs->setCurrentIndex(3);if(recognitionViews)recognitionViews->setCurrentIndex(1);
                     static_cast<QLineEdit*>(get("sweepFactors"))->setText("0.95 1");
                     click("calibrate");wait("complete");
                     expect(static_cast<QTableWidget*>(get("thresholdSweep"))->rowCount()==2,"network calibration");
@@ -407,7 +411,7 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
                     click("calibrate");wait("complete");
                     grab(current,"or-calibration");
                 }
-                tabs->setCurrentIndex(6);grab(current,"experiments");
+                tabs->setCurrentIndex(5);if(archiveViews)archiveViews->setCurrentIndex(0);grab(current,"experiments");
                 auto path=dir.filePath("archive");
                 current->saveReport(path);
                 current->openReport(path);

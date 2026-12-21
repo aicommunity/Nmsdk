@@ -65,6 +65,8 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         home->search->clear();
     }
     home->kind->setCurrentIndex(2);
+    check(home->configs->rowCount()>=40 && home->configs->rowCount()<272,"filtered key configurations");
+    if(home->showAllVariants)home->showAllVariants->setChecked(true);
     check(home->configs->rowCount()==272,"configuration count");
     auto openRow=[&](int row){
         auto name=home->configs->item(row,2)->text();record("open "+name);
@@ -132,6 +134,269 @@ inline void studies(QWidget* window,RDK::UApplication& app){
             openRow(i);
             window->findChild<QAction*>("trainingHomeAction")->trigger();
         }
+        record("PASS");qApp->quit();return;
+    }
+    if(mode=="state-audit"){
+        // C1: ExperimentCatalog History search & empty placeholder safety.
+        home->kind->setCurrentIndex(4);
+        QTest::qWait(30);
+        home->search->setText("definitely-no-history-entry-9999");
+        QTest::keyClick(home->search,Qt::Key_Return);
+        QTest::qWait(30);
+        check(home->isVisible(),"catalog history empty search stays home");
+        home->search->clear();
+        home->kind->setCurrentIndex(2);
+        if(home->showAllVariants)home->showAllVariants->setChecked(true);
+        check(home->configs->rowCount()==272,"all 272 visible for audit");
+
+        const QStringList archetypes{
+            "Legacy-XOR","MC01Learner","Equal-22-B","Equal-22-C",
+            "iris-mean","epoch-51-61","Iris2022","IrisMean2022",
+            "pair-2","Audit-22-C","Audit-22-B","Learner",
+            "Legacy-SpikeTrainer","Trainer","PCAReplay",
+            "Legacy-SpikeAnsTrainer","SpikeLearner"
+        };
+        int failures=0;
+        auto softCheck=[&](bool ok,QString msg){
+            record((ok?"ok ":"FAIL ")+msg);
+            if(!ok)++failures;
+        };
+        for(const auto& name:archetypes){
+            int r=0;
+            while(r<home->configs->rowCount() && home->configs->item(r,2)->text()!=name)++r;
+            softCheck(r<home->configs->rowCount(),"find archetype "+name);
+            if(r>=home->configs->rowCount())continue;
+            auto work=openRow(r);
+            auto* status=work->findChild<QLabel*>("trainingStatus");
+            auto* tabs=work->findChild<QTabWidget*>("trainingTabs");
+            auto* side=work->findChild<QTabWidget*>("studyTabs");
+            auto* editor=work->findChild<PatternDatasetWidget*>();
+            auto* trainBtn=work->findChild<QPushButton*>("train");
+            auto* pauseBtn=work->findChild<QPushButton*>("pause");
+            auto* stepBtn=work->findChild<QPushButton*>("step");
+            auto* stopBtn=work->findChild<QPushButton*>("stop");
+            auto* verifyBtn=work->findChild<QPushButton*>("verify");
+            auto* restoreBtn=work->findChild<QPushButton*>("undoRebuild");
+            auto* protoBtn=work->findChild<QPushButton*>("trainPrototype");
+            auto* consoleBtn=work->findChild<QPushButton*>("consoleStudy");
+            auto* freshBtn=work->findChild<QPushButton*>("freshStudy");
+            auto* moreMenu=work->findChild<QPushButton*>("more")->menu();
+            auto waitAny=[&](QStringList targets,int ms){
+                QElapsedTimer t;t.start();
+                while(t.elapsed()<ms){
+                    auto st=status->property("state").toString();
+                    if(targets.contains(st)||st=="error")return st;
+                    QTest::qWait(20);
+                }
+                return status->property("state").toString();
+            };
+
+            const auto card=home->findCard(name);
+            const auto action=card["action"].toString();
+            const int rowsBefore=int(editor->data().rows.size());
+            const auto subject=work->subject();
+            const auto view=StructuralTrainingSession(subject.channelIndex,subject.componentLongName.toStdString()).inspect();
+
+            // S2: trainPrototype must only be enabled on trained NClassifier (Multiclass).
+            if(protoBtn && view.kind!=ModelKind::Multiclass){
+                softCheck(!protoBtn->isEnabled(),name+" S2 trainPrototype disabled for non-Multiclass");
+            }
+
+            if(action=="pca"){
+                softCheck(consoleBtn && consoleBtn->isEnabled() && freshBtn && freshBtn->isEnabled(),name+" pca actions ready");
+                softCheck(!trainBtn->isEnabled() && !stepBtn->isEnabled(),name+" pca train/step disabled");
+            }else if(action=="check" || action=="presetOnly" || (!trainBtn->isEnabled() && verifyBtn && verifyBtn->isEnabled())){
+                verifyBtn->click();
+                auto st=waitAny({"complete"},90000);
+                softCheck(st=="complete",name+" verify complete ("+st+": "+status->text()+")");
+                softCheck(verifyBtn->isEnabled(),name+" verify stays enabled");
+            }else if(trainBtn->isEnabled() && stepBtn->isEnabled()){
+                // Step -> pause -> switch all tabs -> stop -> immediate restart -> restore -> restart
+                stepBtn->click();
+                auto st=waitAny({"paused","complete"},90000);
+                softCheck(st=="paused"||st=="complete",name+" first step ("+st+": "+status->text()+")");
+                if(st=="paused"){
+                    for(int ti=0;ti<tabs->count();++ti)if(tabs->isTabVisible(ti)){tabs->setCurrentIndex(ti);QApplication::processEvents();}
+                    tabs->setCurrentIndex(0);
+                    for(int si=0;si<side->count();++si)if(side->isTabVisible(si)){side->setCurrentIndex(si);QApplication::processEvents();}
+                    side->setCurrentIndex(0);
+                    softCheck(pauseBtn->isEnabled() && stepBtn->isEnabled() && stopBtn->isEnabled(),name+" paused buttons survive tab switch");
+                    softCheck(editor->isEnabled(),name+" dataset stays enabled while paused");
+                    stopBtn->click();
+                    st=waitAny({"stopped"},15000);
+                    softCheck(st=="stopped",name+" stop from paused ("+st+")");
+                }
+                softCheck(trainBtn->isEnabled() && stepBtn->isEnabled(),name+" post-stop train/step enabled");
+                // Immediate restart right after Stop (without Restore)
+                stepBtn->click();
+                st=waitAny({"paused","complete"},90000);
+                softCheck(st=="paused"||st=="complete",name+" immediate restart after stop ("+st+": "+status->text()+")");
+                if(st=="paused"){
+                    stopBtn->click();
+                    st=waitAny({"stopped"},15000);
+                    softCheck(st=="stopped",name+" stop after restart ("+st+")");
+                }
+                // Restore & restart
+                if(restoreBtn && restoreBtn->isEnabled()){
+                    restoreBtn->click();
+                    st=waitAny({"ready"},10000);
+                    softCheck(st=="ready",name+" restore ready ("+st+")");
+                    softCheck(trainBtn->isEnabled() && stepBtn->isEnabled(),name+" post-restore train/step enabled");
+                    stepBtn->click();
+                    st=waitAny({"paused","complete"},90000);
+                    softCheck(st=="paused"||st=="complete",name+" restart after restore ("+st+": "+status->text()+")");
+                    if(st=="paused"){stopBtn->click();waitAny({"stopped"},15000);}
+                }
+                // S1: NNeuronTrainer after complete training + reload must NOT fail on re-train
+                if(name=="Trainer"){
+                    trainBtn->click();
+                    st=waitAny({"complete"},120000);
+                    softCheck(st=="complete","Trainer S1 full train ("+st+": "+status->text()+")");
+                    moreMenu->actions().at(1)->trigger();QTest::qWait(50);
+                    auto* initBox=work->findChild<QComboBox*>("initialStructure");
+                    softCheck(initBox && initBox->currentIndex()!=3,"Trainer S1 reload does not select Existing");
+                    stepBtn->click();
+                    st=waitAny({"paused","complete"},90000);
+                    softCheck(st=="paused"||st=="complete","Trainer S1 retrain after reload ("+st+": "+status->text()+")");
+                    if(st=="paused"){stopBtn->click();waitAny({"stopped"},15000);}
+                }
+                // S3 + S5 + C2 on Learner
+                if(name=="Learner"){
+                    auto saved=editor->data();
+                    editor->replace(PatternDataset{},false);QApplication::processEvents();
+                    auto* editBtn=work->findChild<QPushButton*>("editPattern");
+                    softCheck(editBtn && !editBtn->isEnabled(),"Learner S3 editPattern disabled on empty table");
+                    auto* dataBtn=work->findChild<QPushButton*>("dataMenu");
+                    if(dataBtn && dataBtn->menu()){
+                        emit dataBtn->menu()->aboutToShow();
+                        QApplication::processEvents();
+                    }
+                    QApplication::clipboard()->clear();
+                    editor->replace(saved,false);QApplication::processEvents();
+                    softCheck(int(editor->data().rows.size())==rowsBefore,"Learner S3 dataset restored");
+
+                    // S5: Invalid Manual cell produces clean error, not crash
+                    auto* initBox=work->findChild<QComboBox*>("initialStructure");
+                    auto* manualTbl=work->findChild<QTableWidget*>("manualStructure");
+                    if(initBox && manualTbl && manualTbl->rowCount()>0){
+                        initBox->setCurrentIndex(1);QApplication::processEvents();
+                        manualTbl->setItem(0,0,new QTableWidgetItem("abc"));
+                        stepBtn->click();
+                        st=waitAny({"error"},5000);
+                        softCheck(st=="error" && !status->text().isEmpty(),"Learner S5 invalid manual rejected cleanly");
+                        initBox->setCurrentIndex(0);QApplication::processEvents();
+                    }
+                    // C2: TrainingPlot Leave / FocusOut clears drag without crash
+                    if(auto* wave=dynamic_cast<TrainingPlot*>(work->findChild<QWidget*>("waveform"))){
+                        QMouseEvent press(QEvent::MouseButtonPress,QPointF(50,50),Qt::LeftButton,Qt::LeftButton,Qt::NoModifier);
+                        QApplication::sendEvent(wave,&press);
+                        QEvent leave(QEvent::Leave);QApplication::sendEvent(wave,&leave);
+                        QFocusEvent fout(QEvent::FocusOut);QApplication::sendEvent(wave,&fout);
+                        softCheck(true,"Learner C2 plot leave/focusout clean");
+                    }
+                }
+            }else{
+                softCheck(false,name+" dead state on open");
+            }
+
+            if(stopBtn && stopBtn->isEnabled()){stopBtn->click();waitAny({"stopped"},15000);}
+            // Reset model & Read from model must never lose dataset or leave error state
+            if(action!="pca"){
+                moreMenu->actions().at(1)->trigger();QTest::qWait(40);
+                softCheck(int(editor->data().rows.size())==rowsBefore && status->property("state")!="error",name+" read from model safe");
+                moreMenu->actions().at(0)->trigger();QTest::qWait(40);
+                softCheck(int(editor->data().rows.size())==rowsBefore && status->property("state")!="error",name+" reset model safe");
+            }
+            if(auto* sa=window->findChild<QAction*>("saveTraining"); sa && sa->isEnabled())sa->trigger();
+            window->findChild<QAction*>("trainingHomeAction")->trigger();
+            QApplication::processEvents();
+        }
+        check(failures==0,QString("state-audit failures=%1").arg(failures));
+        record("PASS");qApp->quit();return;
+    }
+    if(mode=="sweep"){
+        const int worker=qEnvironmentVariableIntValue("SWEEP_WORKER");
+        const int workers=qMax(1,qEnvironmentVariableIntValue("SWEEP_WORKERS"));
+        int passed=0,failed=0;
+        for(int i=0;i<home->configs->rowCount();++i){
+            if(i%workers!=worker)continue;
+            const auto name=home->configs->item(i,2)->text();
+            const auto card=home->findCard(name);
+            const auto action=card["action"].toString();
+            QString err;
+            try{
+                auto work=openRow(i);
+                auto* status=work->findChild<QLabel*>("trainingStatus");
+                auto* tabs=work->findChild<QTabWidget*>("trainingTabs");
+                auto* trainBtn=work->findChild<QPushButton*>("train");
+                auto* stepBtn=work->findChild<QPushButton*>("step");
+                auto* stopBtn=work->findChild<QPushButton*>("stop");
+                auto* verifyBtn=work->findChild<QPushButton*>("verify");
+                auto* restoreBtn=work->findChild<QPushButton*>("undoRebuild");
+                auto* consoleBtn=work->findChild<QPushButton*>("consoleStudy");
+                auto* freshBtn=work->findChild<QPushButton*>("freshStudy");
+                auto waitAny=[&](QStringList targets,int ms){
+                    QElapsedTimer t;t.start();
+                    while(t.elapsed()<ms){
+                        auto st=status->property("state").toString();
+                        if(targets.contains(st)||st=="error")return st;
+                        QTest::qWait(15);
+                    }
+                    return status->property("state").toString();
+                };
+                if(action=="pca"){
+                    if(!consoleBtn||!consoleBtn->isEnabled()||!freshBtn||!freshBtn->isEnabled())
+                        err="pca buttons disabled";
+                }else if(trainBtn && trainBtn->isEnabled() && stepBtn && stepBtn->isEnabled()){
+                    stepBtn->click();
+                    auto st=waitAny({"paused","complete"},60000);
+                    if(st!="paused" && st!="complete")err="step failed ("+st+": "+status->text()+")";
+                    else{
+                        if(st=="paused"){
+                            tabs->setCurrentIndex(1);tabs->setCurrentIndex(0);
+                            if(!stopBtn->isEnabled())err="stop disabled while paused";
+                            else{
+                                stopBtn->click();
+                                st=waitAny({"stopped"},15000);
+                                if(st!="stopped")err="stop failed ("+st+")";
+                            }
+                        }
+                        if(err.isEmpty() && (!trainBtn->isEnabled() || !stepBtn->isEnabled()))
+                            err="post-stop dead state (train/step disabled)";
+                        if(err.isEmpty() && restoreBtn && restoreBtn->isEnabled()){
+                            restoreBtn->click();
+                            st=waitAny({"ready"},10000);
+                            if(st!="ready")err="restore failed ("+st+": "+status->text()+")";
+                            else if(!trainBtn->isEnabled() || !stepBtn->isEnabled())
+                                err="post-restore dead state";
+                        }
+                    }
+                }else if(verifyBtn && verifyBtn->isEnabled()){
+                    verifyBtn->click();
+                    auto st=waitAny({"complete"},60000);
+                    if(st!="complete")err="verify failed ("+st+": "+status->text()+")";
+                    else if(!verifyBtn->isEnabled())err="post-verify dead state";
+                }else{
+                    err="dead state on open (no enabled action)";
+                }
+            }catch(const std::exception& e){
+                err=QString::fromUtf8(e.what());
+            }
+            if(err.isEmpty()){++passed;record("SWEEP_OK "+name);}
+            else{++failed;record("FAIL SWEEP "+name+" : "+err);}
+            if(auto* work=host->findChild<StructuralTrainingWorkspace*>()){
+                if(auto* sb=work->findChild<QPushButton*>("stop"); sb && sb->isEnabled()){
+                    sb->click();
+                    QElapsedTimer t;t.start();
+                    while(work->busy() && t.elapsed()<10000)QTest::qWait(15);
+                }
+            }
+            if(auto* sa=window->findChild<QAction*>("saveTraining"); sa && sa->isEnabled())sa->trigger();
+            window->findChild<QAction*>("trainingHomeAction")->trigger();
+            QApplication::processEvents();
+        }
+        record(QString("SWEEP_SUMMARY passed=%1 failed=%2").arg(passed).arg(failed));
+        check(failed==0,QString("sweep worker %1 failed=%2").arg(worker).arg(failed));
         record("PASS");qApp->quit();return;
     }
     int row=0;
@@ -356,9 +621,21 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         check(true,"20 redraws 10k samples ms "+QString::number(perf.elapsed()));
         synthetic.scaleMode(1);
         check(synthetic.yHigh()>=900 && synthetic.yLow()<=-200 && synthetic.readings().size()==2,"show all extrema");
-        for(int i=1;i<8;++i)if(tabs->isTabVisible(i)){
+        for(int i=1;i<tabs->count();++i)if(tabs->isTabVisible(i)){
             tabs->setCurrentIndex(i);shot("section"+QString::number(i));
+            if(i==3){
+                if(auto* rv=work->findChild<QTabWidget*>("recognitionViews");rv && rv->count()>1){
+                    rv->setCurrentIndex(1);shot("threshold");rv->setCurrentIndex(0);
+                }
+            }
         }
+        // Reset model and Read from model must never wipe the loaded dataset.
+        const int beforeRows=int(editor->data().rows.size());
+        auto* moreMenu=work->findChild<QPushButton*>("more")->menu();
+        moreMenu->actions().at(1)->trigger();QTest::qWait(50);
+        check(int(editor->data().rows.size())==beforeRows,"read from model preserves dataset");
+        moreMenu->actions().at(0)->trigger();QTest::qWait(50);
+        check(int(editor->data().rows.size())==beforeRows,"reset model preserves dataset");
         // Restore the data after exercising the confirmation on an encoded
         // row. These edits are confined to the probe's disposable workspace.
         side->setCurrentIndex(0);tabs->setCurrentIndex(0);
@@ -432,7 +709,8 @@ inline void studies(QWidget* window,RDK::UApplication& app){
     auto comparison=work->findChild<QTableWidget*>("comparisonRows");
     check(comparison && (comparison->rowCount()>0 || home->findCard(key)["references"].toArray().isEmpty()),"comparison");
     if(mode=="visual"){
-        tabs->setCurrentWidget(work->findChild<QWidget*>("studyComparison"));
+        tabs->setCurrentIndex(5);
+        if(auto* av=work->findChild<QTabWidget*>("archiveViews"))av->setCurrentWidget(work->findChild<QWidget*>("studyComparison"));
         const bool docked=tabs->indexOf(side)<0;
         check(side->isVisibleTo(work)==docked,"single visible comparison page");
         shot("compare");
@@ -541,7 +819,30 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         shot("stage");
         check(work->results().back().result.history.size()==5,"one plus four");
         button("pause")->click();QTest::qWait(70);button("pause")->click();wait("paused",8000);
+        // Switching tabs while paused must keep pause/step/stop operational and left panel scrollable.
+        tabs->setCurrentIndex(1);tabs->setCurrentIndex(4);tabs->setCurrentIndex(0);
+        check(button("pause")->isEnabled() && button("step")->isEnabled() && button("stop")->isEnabled(),"paused controls survive tab switches");
+        check(work->findChild<PatternDatasetWidget*>()->isEnabled(),"left panel stays scrollable while paused");
         button("stop")->click();wait("stopped",15000);shot("stopped");
+        // Consistent with standard protocols: Stop stays on current tab and keeps Train/Step/Stage/Answer/Repeat enabled.
+        check(tabs->currentIndex()==0,"stop stays on active tab");
+        check(button("train")->isEnabled() && button("step")->isEnabled() &&
+              button("stepStage")->isEnabled() && button("stepAnswer")->isEnabled() &&
+              button("repeat")->isEnabled(),"stop keeps all native launch buttons active");
+        // Immediate restart right after Stop (without clicking Restore) must work cleanly.
+        button("step")->click();wait("paused",50000);
+        check(status->property("state")!="error","immediate restart after Stop succeeds");
+        button("stop")->click();wait("stopped",15000);
+        // Single and double Restore after stopping a historical protocol must still restart cleanly.
+        button("undoRebuild")->click();wait("ready",10000);
+        button("undoRebuild")->click();wait("ready",10000);
+        check(button("train")->isEnabled() && button("step")->isEnabled(),"double restore keeps native replay enabled");
+        button("step")->click();wait("paused",50000);
+        check(status->property("state")!="error","native replay restarts cleanly after double Restore");
+        button("stop")->click();wait("stopped",15000);
+        // Unlocking free exploration must unlock editors and keep Reopen visible for 1-click return.
+        button("unlockExploration")->click();QTest::qWait(40);
+        check(button("addPattern")->isEnabled() && button("freshStudy")->isVisible() && button("freshStudy")->isEnabled(),"unlock exploration is reversible");
     }else if(mode=="mean" || mode=="replay-mean"){
         button("stepStage")->click();wait("complete",900000);
         check(work->results().back().stages.size()==1,"150 responses");
@@ -577,7 +878,8 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         check(work->results().back().study["pcaSpikes"].toInt()==66,"pca spikes");
     }else if(mode=="network" || mode=="network-spike" || mode=="network-spike-trainer"){
         button("train")->click();wait("complete",450000);
-        tabs->setCurrentWidget(work->findChild<QWidget*>("studyComparison"));
+        tabs->setCurrentIndex(5);
+        if(auto* av=work->findChild<QTabWidget*>("archiveViews"))av->setCurrentWidget(work->findChild<QWidget*>("studyComparison"));
         check(!work->results().back().study.contains("target"),"network has no single target");
         button("referencePanel")->click();wait("complete",650000);
         const auto& run=work->results().back();

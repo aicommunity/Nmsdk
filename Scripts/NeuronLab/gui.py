@@ -33,7 +33,7 @@ def test(job,scale=1,width=1366,height=725,lang='ru',dark=False,font=False):
                 print('GUI peak RSS',peak)
                 (path/'peak.txt').write_text(str(peak))
         else:
-            r=subprocess.run(command,env=env,cwd=build/'runtime/Release',stdout=out,stderr=out,timeout=1400 if mode=='matrix' else 170)
+            r=subprocess.run(command,env=env,cwd=build/'runtime/Release',stdout=out,stderr=out,timeout=1400 if mode in ('matrix','sweep') else 240 if mode=='state-audit' else 170)
     text=log.read_text(encoding='utf8')
     print(job,r.returncode,text[-180:],flush=True)
     return r.returncode or any(line.startswith(('FAIL ','ERROR ','CLIP ')) for line in text.splitlines())
@@ -45,6 +45,10 @@ elif mode in ('visual','catalog','diagram','hierarchy','switches','opening'):
     cases=[(0,1),(1,1.5,1920,1016),(2,1.25,1540,900,'en',True),(3,1.75,1920,1000,'ru',True),(4,2,1920,1080,'en'),(5,1,820,610,'ru',False,True),(6,1,1366,768,'ru',True),(7,1.5,1920,1080,'en',False)]
     if mode=='opening':cases.append((8,1,1858,1072,'ru'))
     with ThreadPoolExecutor(2) as pool:codes=list(pool.map(lambda a:test(*a),cases))
+elif mode=='sweep':
+    with ThreadPoolExecutor(3) as pool:codes=list(pool.map(test,range(3)))
+elif mode=='state-audit':
+    codes=[test(0)]
 elif mode=='matrix':
     with ThreadPoolExecutor(3) as pool:codes=list(pool.map(test,range(3)))
     refs={row['id'].split('/')[-1]:row['sha'] for row in json.loads((root/'Docs/GUI/NeuronLab/checks.json').read_bytes()) if row['cycle']==0}
