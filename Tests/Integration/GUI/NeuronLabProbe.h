@@ -58,12 +58,23 @@ inline void after(scenarios::ScenarioController& controller){
                     ensure(b->isVisible(),"visible "+b->text());boxes<<b->geometry();
                 }
                 if(initialButtons.isEmpty())initialButtons=boxes;
-                else ensure(initialButtons==boxes,"stable toolbar");
+                else {
+                    for(int i=0;i<boxes.size();++i)if(initialButtons[i]!=boxes[i]){
+                        auto rect=[](QRect r){return QString("%1,%2 %3x%4").arg(r.x()).arg(r.y()).arg(r.width()).arg(r.height());};
+                        log(QString("COMMAND %1 %2 -> %3").arg(i).arg(rect(initialButtons[i]),rect(boxes[i])));
+                    }
+                    ensure(initialButtons==boxes,"stable toolbar");
+                }
             };
             auto shot=[&](QString id){
                 QTest::qWait(70);
                 for(auto b:w.findChildren<QPushButton*>())if(b->isVisible() && b->width()<b->fontMetrics().horizontalAdvance(b->text())+12)
                     log("CLIP "+id+" "+b->text());
+                if(auto report=w.findChild<QToolButton*>("exportMenu");report && report->isVisible()){
+                    auto visible=report->visibleRegion().boundingRect();
+                    ensure(visible.width()>=report->width()-2 && visible.height()>=report->height()-2,
+                           "report menu inside toolbar: "+id);
+                }
                 ensure(main->grab().save(home()+"/"+id+".png"),id);
             };
             auto wait=[&](std::function<bool()> done){
@@ -181,6 +192,8 @@ inline void after(scenarios::ScenarioController& controller){
                 auto& canvas=*d.canvas;
                 auto show=[&](QString key){
                     pick(key);w.view->setCurrentIndex(5);QTest::qWait(65);
+                    log(QString("VIEW %1 area %2x%3 canvas %4x%5 nodes %6").arg(key).arg(w.width()).arg(w.height()).arg(canvas.width()).arg(canvas.height()).arg(canvas.nodes.size()));
+                    if(canvas.height()<=95)shot("short-canvas");
                     ensure(canvas.isVisible() && !canvas.nodes.isEmpty() && canvas.height()>95,"canvas "+key);
                 };
                 if(mode=="switches"){
@@ -378,6 +391,8 @@ inline void after(scenarios::ScenarioController& controller){
                     onNode("NSpaced.Dendrite1_3.ExcSynapse2",Qt::RightButton);
                     at("NSpaced","right over leaf returns");
                     ensure(w.selection=="NSpaced.Dendrite1_3","parent highlights previous block");
+                    auto restored=canvas.mapToScene(port->rect().center());
+                    log(QString("CAMERA %1 %2 %3 -> %4 %5 %6").arg(z).arg(center.x()).arg(center.y()).arg(canvas.transform().m11()).arg(restored.x()).arg(restored.y()));
                     ensure(qAbs(canvas.transform().m11()-z)<.001 &&
                         (canvas.mapToScene(port->rect().center())-center).manhattanLength()<6,"camera restored");
                     onNode("NSpaced.Dendrite1_3",Qt::RightButton);
@@ -532,8 +547,12 @@ inline void after(scenarios::ScenarioController& controller){
                 w.diagram->edit(movedPos);
                 soft(w.diagram->canvas->positions()==beforePos,"L2 diagram edit blocked while process active");
 
+                soft(w.play->text()==trLab("Продолжить","Resume"),"pause clearly offers resume");
                 QTest::mouseClick(w.stop,Qt::LeftButton);
+                soft(!w.process || (!w.play->isEnabled()&&!w.stop->isEnabled()&&!w.step->isEnabled()&&!untilBtn->isEnabled()),
+                     "no commands sent to closing worker");
                 wait([&]{return !w.process;});
+                soft(w.play->text()==trLab("Пуск","Run"),"start restored after shutdown");
                 soft(w.play->isEnabled() && w.step->isEnabled() && untilBtn->isEnabled() && exportBtn->isEnabled() && repeatArt->isEnabled() && startSer->isEnabled(),
                      "post-stop all launch/export buttons restored");
 
@@ -846,8 +865,14 @@ inline void after(scenarios::ScenarioController& controller){
             pick("Fig5");w.view->setCurrentIndex(0);
             w.duration->setValue(12);
             w.change([](Project& p){p.set("PGenerator.Amplitude","2");p.set("PGenerator.Delay","0.001");});
-            w.launch();wait([&]{return !w.process;});
+            w.launch();const auto failedRun=w.directory;wait([&]{return !w.process;});
+            ensure(!failedRun.isEmpty() && load(failedRun+"/error.log").contains("ConfigurationValid"),"diagnostic kept in failed run");
             ensure(w.record.count()==0&&w.status->text().contains("ConfigurationValid")&&w.model.get("PGenerator.Amplitude").toDouble()==1.,"rejected invalid amplitude and restored copy");
+            w.change([](Project& p){p.set("PGenerator.Delay","0.103");});
+            w.launch();w.cancel();wait([&]{return !w.process;});
+            ensure(w.model.get("PGenerator.Delay").toDouble()==.103 && w.record.count()==0,
+                   "stop before first sample preserves edits");
+            w.undo(false);
             w.duration->setValue(150);w.launch("input");wait([&]{return w.paused||!w.process;});
             ensure(w.paused&&w.record.count()>790&&w.record.count()<825,"pause on edge");
             w.cancel();wait([&]{return !w.process;});
