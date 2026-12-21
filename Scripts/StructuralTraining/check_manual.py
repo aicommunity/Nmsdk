@@ -31,7 +31,7 @@ groups = {
     'training-history#steps': 'historicalBanner unlockExploration allComparisonColumns stepStage stepAnswer studyTabs epochTrace irisProfiles irisStudy openIrisProfile studyComparison freshStudy',
     'training-history#control': 'referencePanel consoleStudy',
     'training-results#iterations': 'trainingHistory',
-    'training-results#archive': 'exportRuns restoreRun experiments experimentsMenu fullTraces runMetrics',
+    'training-results#archive': 'exportRuns restoreRun experiments experimentsMenu fullTraces runMetrics runsComparison runsComparisonRows enlargeRunsComparison',
     'training-results#structure': 'inputStructure neuronStructure prototypeTree trainPrototype',
     'training-results#recognition': 'confusion decisionRule recognitionRows',
     'training-results#threshold': 'applyThreshold calibrate criterion maxFpr networkSweep sweepAxis sweepFactors testSplit thresholdSweep',
