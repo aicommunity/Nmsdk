@@ -48,6 +48,7 @@ using ConsoleControl = live::Control;
 #else
 using ConsoleControl = RDK::UEngineControl;
 #endif
+#include "NeuronLabWorker.h"
 using namespace std;
 
 //namespace po = boost::program_options;
@@ -157,7 +158,17 @@ parser.addOption(timeLearnerDiagnosticEvaluateOption);
  parser.addOption(shortPacketOption);
  const QCommandLineOption packetJob("timelearner-packet-job","Build or evaluate a short-packet model.","json-path");
  parser.addOption(packetJob);
+ parser.addOption(QCommandLineOption("neuron-lab","Read isolated lab commands from stdin."));
  parser.process(a);
+ if(parser.isSet("neuron-lab"))
+ {
+  // Lab commands use stdin and stdout exclusively. Only the project and
+  // application settings may be shared with the ordinary launch mode.
+  for(const QString& name : parser.optionNames())
+   if(name != "neuron-lab" && name != "config" && name != "c" && name != "app-ini")
+    return 2;
+  if(!parser.positionalArguments().isEmpty()) return 2;
+ }
  if(parser.isSet(shortPacketOption)) {
      if(parser.optionNames().size()!=1 || !parser.positionalArguments().isEmpty()) return 2;
      return ShortPacketCommand::execute(parser.value(shortPacketOption));
@@ -189,6 +200,8 @@ parser.addOption(timeLearnerDiagnosticEvaluateOption);
   for(int i=1; i<original.size(); ++i)
   {
    const QString token = original[i];
+   if(token == "--neuron-lab" || (token.startsWith("-t") && token.size() > 2))
+    continue;
    const QString option = token.section('=', 0, 0);
    if(option == "--config" || option == "-c" ||
       option == "--start-calc" || option == "-s" ||
@@ -456,6 +469,7 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
  if(cliExitAfterCalc)
   AppCore.exitAfterCalcFlag = 1;
 
+ if(parser.isSet("neuron-lab") && cliConfigPath.isEmpty())return 62;
  AppCore.PostInit();
 
  if(!cliConfigPath.isEmpty() && !AppCore.application.GetProjectOpenFlag())
@@ -508,6 +522,7 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
   }
  }
 
+ if(parser.isSet("neuron-lab"))return labworker::run(AppCore.application);
 #ifdef NMSDK_CONTROL_TEST
  if(!AppCore.application.GetProjectOpenFlag() || AppCore.application.GetProjectConfig().NumChannels != 2) return 30;
  return live::verifySteps(AppCore.engineControl);

@@ -43,6 +43,7 @@ def prepare(d,b,hz):
     def mux(name,before):
         obj=xml.Element(name,Class='UMDMatrixDoubleMux')
         xml.SubElement(obj,'Parameters')
+        xml.SubElement(obj,'Components')
         setp(obj,Mode=1)
         comp.insert(comp.index(before),obj)
         return obj

@@ -13,6 +13,7 @@ const std::string& PulseLibTestExecutable();
 
 struct ConsoleInitResult
 {
+    RDK::UApplication*          application{};
     RDK::UEPtr<RDK::UStorage>     storage;
     RDK::UEPtr<RDK::UEnvironment> environment;
     RDK::UEPtr<RDK::UEngine>      engine;

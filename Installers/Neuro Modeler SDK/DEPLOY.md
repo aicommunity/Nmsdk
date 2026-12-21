@@ -1,6 +1,50 @@
+## NeuroModeler 1.2.4.0 · Windows x64
+
+Для выпуска задайте NMSDK_RELEASE_VERSION=1.2.4.0 при конфигурировании и сборке обоих приложений. Из каталога установщика выполните `python stage_release.py RUNTIME CRT STAGE`, где RUNTIME содержит Release и развёрнутый Qt, CRT указывает на Microsoft.VC145.CRT x64, а STAGE — новый каталог. Соберите проект STAGE/NeuroModelerQt.aip в Actual Installer 6.5. В STAGE выполните `python PATH_TO_INSTALLER_SOURCES/verify_release65.py` и проверьте приложения из verified. Идентификатор приложения сохраняется. Обе версии справки берутся из Bin/Help. Перед публикацией проверьте доступность справки F1 из каждого режима.
+
+## Предыдущие выпуски
+
 # Развёртывание Neuro Modeler на Windows
 
 ## RU
+
+### Предварительная версия 1.2.3.1 с лабораториями
+
+Оба приложения x64 собираются с одной переменной окружения
+`NMSDK_RELEASE_VERSION=1.2.3.1` и `NMSDK_EDUCATION_TEST=OFF`.
+В контрольной сборке применены Ninja, MSVC 14.52 и локальный комплект
+Qt 5.15.2 с заголовками, совместимыми с данной стандартной библиотекой.
+В этой редакции библиотеки времени выполнения VC включаются в каталог
+приложения. Для повторной упаковки нужны каталог Release со всеми
+библиотеками, плагинами и qt.conf, каталог Microsoft.VC145.CRT для x64,
+Python и Actual Installer 6.5. Каталог выпуска должен быть новым.
+
+```powershell
+$tools = (Get-Location).Path
+python -B ./stage_release.py $runtime $crt $stage
+if ($LASTEXITCODE) { throw 'stage_release' }
+Push-Location $stage
+try {
+    $job = Start-Process -FilePath 'C:\Program Files (x86)\Actual Installer\actinst.exe' -ArgumentList @('/S', ('"' + $stage + '\NeuroModelerQt.aip"')) -WindowStyle Hidden -Wait -PassThru
+    if ($job.ExitCode) { throw 'Actual Installer' }
+    python -B "$tools/verify_release65.py"
+    if ($LASTEXITCODE) { throw 'verify_release65' }
+    python -B "$tools/check_composites.py" ./verified/Bin
+    if ($LASTEXITCODE) { throw 'check_composites' }
+    Get-FileHash ./NeuroModelerQt-1.2.3.1.exe
+} finally { Pop-Location }
+```
+
+Команды запускаются из каталога проекта установщика. При комплектовании
+проверяются проекты и опорные записи NeuronLab, а для StructuralTraining
+используется перечень файлов из каталога опытов с проверкой SHA-256.
+У нескольких вариантов опыта может быть общий проект. Повреждение ссылки
+в исходном XOR проверяется отдельно от её исключения при открытии
+рабочей копии. Для испытания установки, обновления и удаления требуется
+изолированная Windows x64 с возможностью возврата к чистому состоянию.
+
+### Справочные сведения о прежних сборках
+
 
 ## Требование: Visual C++ Redistributable
 
@@ -76,3 +120,7 @@ try {
 Проверены оба раздела ZIP, 1139 файлов приложения и Uninstall3.exe. Из каталога verified выполнен запуск NeuroModelerConsole и NeuroModeler на Article2022/Fig5 с параметрами `-s -t 0.4 -x`. Для GUI использован внешний модуль Qt offscreen. Интерактивная установка и удаление в Windows не проверялись.
 
 SHA-256 файла NeuroModelerQt-1.2.3.0.exe для публикации равен `18801b8749a39ae6ed5a754280dd7d1c615b8b855f80ffded726bdc43b79899e`.
+
+## 1.2.3.1 r2
+
+Base e7550d7d99. The release guard validates 68 neuronal configurations and 272 training options (270 unique projects, 1427 files). Iris2022, IrisOrder, IrisCurrent and IrisMean2022 start from single segments. The earlier profiles LagNN and Mean2022 already encode delays in the input. Preserve the installer name, product identity and program folder when updating.

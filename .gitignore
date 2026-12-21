@@ -184,6 +184,23 @@ Bin/**/settings.qt
 # Compact axonal attempt pointers; raw build data remains external.
 !/Docs/StructTrain/AxoneTimeLearner/Attempts/*.archive.json
 
+!/Reports/StructuralTraining/
+!/Reports/StructTrainClassic/
+/Reports/StructTrainClassic/*
+!/Reports/StructTrainClassic/.gitattributes
+!/Reports/StructTrainClassic/*.docx
+!/Reports/StructTrainClassic/*.xlsx
+!/Reports/StructTrainClassic/*.md
+/Reports/StructTrainClassic/~$*
+
+# Local research sources, dependencies and scratch files
+/Docs/ClassicStructTrainExperiments/
+/Scripts/ClassicStructTrain/node_modules
+
+# Machine-specific wrappers for older MSVC presets
+/build-win-msvc.bat
+/build-with-vs-env.bat
+
 # Persistent dependencies and local build validation logs
 /.deps/
 /.build-audit/
