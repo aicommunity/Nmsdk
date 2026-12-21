@@ -24,6 +24,7 @@ inline void capture(QWidget* widget,QString file){
 namespace scenario_test {
 inline void before(scenarios::ScenarioController& controller,RDK::UApplication& app){
     app.SetConfigsMainPath(path().toStdString()+"/");
+    qputenv("NMSDK_TRAINING_USER_DIR",(path()+"/Users/StructuralTraining").toUtf8());
     if(mode()=="default"){
         QSettings settings("NeuroModeler","ScenarioProbe");
         settings.remove("Startup");settings.remove("StructuralTraining");
