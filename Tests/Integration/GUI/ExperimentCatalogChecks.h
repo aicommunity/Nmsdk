@@ -65,6 +65,8 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         home->search->clear();
     }
     home->kind->setCurrentIndex(2);
+    check(home->configs->rowCount()>=40 && home->configs->rowCount()<272,"filtered key configurations");
+    if(home->showAllVariants)home->showAllVariants->setChecked(true);
     check(home->configs->rowCount()==272,"configuration count");
     auto openRow=[&](int row){
         auto name=home->configs->item(row,2)->text();record("open "+name);
@@ -356,7 +358,7 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         check(true,"20 redraws 10k samples ms "+QString::number(perf.elapsed()));
         synthetic.scaleMode(1);
         check(synthetic.yHigh()>=900 && synthetic.yLow()<=-200 && synthetic.readings().size()==2,"show all extrema");
-        for(int i=1;i<8;++i)if(tabs->isTabVisible(i)){
+        for(int i=1;i<tabs->count();++i)if(tabs->isTabVisible(i)){
             tabs->setCurrentIndex(i);shot("section"+QString::number(i));
         }
         // Restore the data after exercising the confirmation on an encoded
@@ -432,7 +434,8 @@ inline void studies(QWidget* window,RDK::UApplication& app){
     auto comparison=work->findChild<QTableWidget*>("comparisonRows");
     check(comparison && (comparison->rowCount()>0 || home->findCard(key)["references"].toArray().isEmpty()),"comparison");
     if(mode=="visual"){
-        tabs->setCurrentWidget(work->findChild<QWidget*>("studyComparison"));
+        tabs->setCurrentIndex(5);
+        if(auto* av=work->findChild<QTabWidget*>("archiveViews"))av->setCurrentWidget(work->findChild<QWidget*>("studyComparison"));
         const bool docked=tabs->indexOf(side)<0;
         check(side->isVisibleTo(work)==docked,"single visible comparison page");
         shot("compare");
@@ -577,7 +580,8 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         check(work->results().back().study["pcaSpikes"].toInt()==66,"pca spikes");
     }else if(mode=="network" || mode=="network-spike" || mode=="network-spike-trainer"){
         button("train")->click();wait("complete",450000);
-        tabs->setCurrentWidget(work->findChild<QWidget*>("studyComparison"));
+        tabs->setCurrentIndex(5);
+        if(auto* av=work->findChild<QTabWidget*>("archiveViews"))av->setCurrentWidget(work->findChild<QWidget*>("studyComparison"));
         check(!work->results().back().study.contains("target"),"network has no single target");
         button("referencePanel")->click();wait("complete",650000);
         const auto& run=work->results().back();

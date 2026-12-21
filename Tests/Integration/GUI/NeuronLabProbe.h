@@ -124,6 +124,8 @@ inline void after(scenarios::ScenarioController& controller){
                 d.withPlot->setChecked(false);
                 if(mode=="openAll"){
                     cat.kind->setCurrentIndex(2);
+                    ensure(cat.configs->rowCount()>=45 && cat.configs->rowCount()<68,"filtered key lab configurations");
+                    if(cat.showAllVariants)cat.showAllVariants->setChecked(true);
                     ensure(cat.configs->rowCount()==68,"68 configurations");
                     for(int i=0;i<cat.configs->rowCount();++i){
                         cat.configs->setCurrentCell(i,1);
@@ -595,7 +597,10 @@ inline void after(scenarios::ScenarioController& controller){
                 ensure(w.article.lesson->currentIndex()>=0&&w.reference.count()&&w.article.text->toPlainText().size()>100,"lesson "+QString::number(i));
                 w.showHome();
             }
-            cat.kind->setCurrentIndex(2);ensure(cat.configs->rowCount()==68,"68 configurations");
+            cat.kind->setCurrentIndex(2);
+            ensure(cat.configs->rowCount()>=45 && cat.configs->rowCount()<68,"filtered key lab configurations");
+            if(cat.showAllVariants)cat.showAllVariants->setChecked(true);
+            ensure(cat.configs->rowCount()==68,"68 configurations");
             if(mode=="catalog"){
                 for(int i=0;i<68;++i){
                     cat.configs->setCurrentCell(i,1);
