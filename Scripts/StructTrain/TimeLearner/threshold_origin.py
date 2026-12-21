@@ -42,7 +42,7 @@ def compare(root,tmp,stop,single=False):
         folder=root/'S25'/task if task=='S25-N' else root/task
         registered=read(folder/'experiment.json')
         variants=['D-RC','D-full','D-split','D-restore','D-first','D-scale','A-S','A-full','A-route','A-coupled']
-        if task=='C28':
+        if task in ('C28','C29'):
             variants=registered['methods']
         for m in variants:
             if m not in registered['methods']:continue

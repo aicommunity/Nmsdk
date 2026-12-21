@@ -7,8 +7,8 @@ from .packet_family_study import require, read, sha, digest
 from .compare_packet_restricted import table
 
 BASE=('D-S','D-RC','D-full','A-S','A-RC','A-full')
-NAMES=('S25-N','C16','C17','C18','C19','C20','C21','C22','C23','C24','C25','C26','C27')
-MORE=('D-split','D-restore','A-route','A-joint','D-first','D-scale','A-coupled')
+NAMES=('S25-N','C16','C17','C18','C19','C20','C21','C22','C23','C24','C25','C26','C27','C29')
+MORE=('D-split','D-restore','A-route','A-joint','D-first','D-scale','A-coupled','D-staged')
 COLUMNS='task method training_windows error target fp joint latency_ms train_cpu cycle_cpu model graph'.split()
 
 
@@ -21,7 +21,7 @@ def report(root,where,stop):
         path=root/'S25'/task if task=='S25-N' else root/task
         config=read(path/'experiment.json')
         decl=read(path/'declaration.json') if (path/'declaration.json').exists() else read(path/'sealed/allocation.json')['declaration']
-        require(decl['name']==task and not decl['known_target'] and config['binary']==decl['binary']
+        require(decl['name']==task and not decl['known_target'] and not decl.get('require_middle',False) and config['binary']==decl['binary']
                 and set(BASE).issubset(config['methods']),'not a full first attempt')
         builds[task]=config['binary']
         registration[task]=config['design']
@@ -75,7 +75,8 @@ def report(root,where,stop):
     for a,b in [('D-S','D-RC'),('D-RC','D-full'),('D-full','A-full'),('A-S','A-RC'),
                 ('A-S','A-full'),('A-S','A-route'),('D-split','D-RC'),('D-split','D-restore'),
                 ('D-first','D-RC'),('D-first','D-full'),('D-first','A-route'),('D-scale','D-first'),('D-scale','D-RC'),('D-scale','A-route'),
-                ('A-S','A-coupled'),('A-full','A-coupled'),('D-scale','A-coupled')]:
+                ('A-S','A-coupled'),('A-full','A-coupled'),('D-scale','A-coupled'),
+                ('D-RC','D-staged'),('D-full','D-staged'),('D-staged','A-coupled'),('A-RC','A-full')]:
         both=[k for k in registration if (k,a) in rows and (k,b) in rows]
         if not both:continue
         sc=[k for k in both if (k,a) in decision and (k,b) in decision]
