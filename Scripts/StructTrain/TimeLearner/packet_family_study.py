@@ -7,7 +7,7 @@ from .common_temporal_allocation import verify_seal, training_controls, contrast
 from .packet_project_worker import write, sha, properties
 from .packet_project_reader import read, observation
 
-FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8,'coupled':8,'split':9,'first':10,'scale':11}
+FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8,'coupled':8,'split':9,'first':10,'scale':11,'direct':12}
 PHASES = ('part0','part1','part2','cold')
 NODES = (17,11,4,17)
 
@@ -43,6 +43,7 @@ def job(folder, m, phase, admission=None):
     require(family not in ('tip','joint') or m in ('D-tip','A-joint'),'wrong C17R method')
     require(family not in ('pair','edges') or m in ('D-pair','A-edges'),'wrong C20R method')
     require(family!="route" or m=="A-route","wrong A273 method")
+    require(family!="direct" or m=="D-direct","wrong direct method")
     require(family!="scale" or m=="D-scale","wrong D355 method")
     require(family!="first" or m=="D-first","wrong D349 method")
     require(family!="split" or m=="D-split","wrong D341 method")
@@ -127,6 +128,11 @@ def settings(m, proposal, ref):
                         'unnecessary correction')
         return
     require(proposal['baseline']==FAMILIES[m.split('-')[1]],'wrong family')
+    if m=='D-direct':
+        require(proposal['paired_contacts'] and not proposal['fallback_step'] and 'tip' not in r and
+                r.get('middle_contacts')==1 and r['site']<r['length'] and
+                abs(r['middle_scale']-1)<=.020000001 and abs(r['distal_scale']-1)<=.040000001,
+                'direct geometry')
     if m=='D-scale':
         x,y,_=map(float,ref['structural'].split())
         require(('tip' in r)!=('shared_resistance' in r) and 'branch_counts' not in r
@@ -167,11 +173,11 @@ def settings(m, proposal, ref):
                 abs(q['initial_low']-x)<1e-12 and abs(q['initial_high']-y)<1e-12 and
                 q['proposals']==1,'D341 contact allocation')
         return
-    if m in ('D-pair','D-early','D-restore','A-edges','A-route'):
+    if m in ('D-pair','D-early','D-restore','D-direct','A-edges','A-route'):
         x,y,n,k=map(float,ref['search'].split())
         require(abs(q['initial_low']-x)<1e-12 and abs(q['initial_high']-y)<1e-12 and
                 q['proposals']==n and proposal['edits']==k,'C20R training history')
-        if m in ('D-pair','D-early','D-restore'):
+        if m in ('D-pair','D-early','D-restore','D-direct'):
             step,paired,offset,error=map(float,ref['branch'].split())
             require(proposal['fallback_step']==step and proposal['paired_contacts']==bool(paired)
                     and proposal['isolated_offset_ticks']==offset
