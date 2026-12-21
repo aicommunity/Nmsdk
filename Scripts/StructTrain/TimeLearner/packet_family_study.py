@@ -7,7 +7,7 @@ from .common_temporal_allocation import verify_seal, training_controls, contrast
 from .packet_project_worker import write, sha, properties
 from .packet_project_reader import read, observation
 
-FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8,'coupled':8,'split':9,'first':10,'scale':11,'direct':12,'staged':13,'transfer':14,'half':15,'translate':16,'fixed':17,'displaced':18,'policy':19,'capacity':20}
+FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8,'coupled':8,'split':9,'first':10,'scale':11,'direct':12,'staged':13,'transfer':14,'half':15,'translate':16,'fixed':17,'displaced':18,'policy':19,'capacity':20,'eighths':21}
 PHASES = ('part0','part1','part2','cold')
 NODES = (17,11,4,17)
 
@@ -50,6 +50,7 @@ def job(folder, m, phase, admission=None):
     require(family!="transfer" or m=="D-transfer","wrong D400 method")
     require(family!="staged" or m=="D-staged","wrong staged method")
     require(family!="direct" or m=="D-direct","wrong direct method")
+    require(family!="eighths" or m=="D-eighths","wrong D444 method")
     require(family!="capacity" or m=="D-capacity","wrong close-pair method")
     require(family!="scale" or m=="D-scale","wrong D355 method")
     require(family!="first" or m=="D-first","wrong D349 method")
@@ -135,6 +136,18 @@ def settings(m, proposal, ref):
                         'unnecessary correction')
         return
     require(proposal['baseline']==FAMILIES[m.split('-')[1]],'wrong family')
+    if m=='D-eighths':
+        require(set(r)==set('length site ticks tip_eighths middle_eighths resistance threshold'.split())
+                and r['resistance']==688000000 and 40<=r['ticks'][2]-r['ticks'][1]<=60
+                and 2<r['site']<r['length']-2 and r['length']<512,'eighths layout')
+        shape=[r[k] for k in ('length','site','tip_eighths','middle_eighths')]
+        require(shape==ref['placement'] and proposal['edits']==sum(map(abs,shape[2:]))
+                and all(abs(x)<=8 for x in shape[2:]),'eighths displacement')
+        actual=[proposal['tip_estimate'],proposal['middle_estimate']]
+        require(all(abs(a-b)<1.e-9 and abs(a-c)<=.5 for a,b,c in zip(actual,ref['estimates'],shape[2:]))
+                and q['proposals']==ref['steps'] and abs(q['initial_high']-q['initial_low']-ref['initial'])<1.e-10,
+                'eighths estimate')
+        return
     if m in ('D-policy','A-policy'):
         from .policy430 import check_policy
         return check_policy(m,proposal,ref,settings)
