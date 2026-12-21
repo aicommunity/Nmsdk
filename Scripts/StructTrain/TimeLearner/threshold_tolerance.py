@@ -112,6 +112,8 @@ if __name__=='__main__':
         if tasks==['C34']:
             PAIRS.extend([(m,'D-eighths') for m in ('D-S','D-RC','D-full','D-policy','D-capacity')])
             PAIRS.append(('D-eighths','A-policy'))
+    elif sys.argv[3]=='C35':
+        tasks=['C35']
     else:
         tasks=NAMES[:NAMES.index(sys.argv[3])+1]
     data=evaluate(Path(sys.argv[1]),Path(sys.argv[2]),tasks)
