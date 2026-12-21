@@ -6,6 +6,7 @@ namespace scenarios {
 QString local(const char* ru,const char* en)
 {
     auto lang=qEnvironmentVariable("NMSDK_TRAINING_LANGUAGE");
+    if(lang.isEmpty())lang=QSettings("NeuroModeler","NeuroModeler").value("Startup/Language").toString();
     return QString::fromUtf8(lang=="ru" || (lang.isEmpty() && QLocale().language()==QLocale::Russian)?ru:en);
 }
 void ScenarioRegistry::add(ScenarioDescriptor d,Factory f)
@@ -196,6 +197,26 @@ void ScenarioController::installMenu(IScenario* scenario,QString id){
     };
     option({},label("Показывать выбор режима","Show Mode Chooser"));
     for(const auto& d:registry.items)option(d.id,design && !d.englishTitle.isEmpty()?d.englishTitle:d.title);
+
+    auto* langMenu=view->addMenu(label("Язык","Language"));
+    langMenu->setObjectName("languageMenu");
+    auto* langGroup=new QActionGroup(langMenu);
+    auto addLang=[window,langMenu,langGroup,label](QString code,QString title){
+        auto* action=langMenu->addAction(title);
+        langGroup->addAction(action);action->setCheckable(true);
+        connect(langMenu,&QMenu::aboutToShow,langMenu,[action,code]{
+            action->setChecked(QSettings("NeuroModeler","NeuroModeler").value("Startup/Language").toString()==code);
+        });
+        connect(action,&QAction::triggered,langMenu,[window,code,label]{
+            QSettings("NeuroModeler","NeuroModeler").setValue("Startup/Language",code);
+            if(auto* sb=window->statusBar())
+                sb->showMessage(label("Язык интерфейса сохранён — перезапустите NeuroModeler для применения ко всем окнам.",
+                                      "Interface language saved — restart NeuroModeler to apply to all windows."),6000);
+        });
+    };
+    addLang({},label("Авто (система)","Auto (system)"));
+    addLang("ru",QString::fromUtf8("Русский"));
+    addLang("en",QStringLiteral("English"));
 }
 bool ScenarioController::start(QString id,QString config,bool force,bool persist,UComponentGuiContext component){
     if(switching || registry.items.isEmpty())return false;
