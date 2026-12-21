@@ -366,6 +366,13 @@ inline void studies(QWidget* window,RDK::UApplication& app){
                 }
             }
         }
+        // Reset model and Read from model must never wipe the loaded dataset.
+        const int beforeRows=int(editor->data().rows.size());
+        auto* moreMenu=work->findChild<QPushButton*>("more")->menu();
+        moreMenu->actions().at(1)->trigger();QTest::qWait(50);
+        check(int(editor->data().rows.size())==beforeRows,"read from model preserves dataset");
+        moreMenu->actions().at(0)->trigger();QTest::qWait(50);
+        check(int(editor->data().rows.size())==beforeRows,"reset model preserves dataset");
         // Restore the data after exercising the confirmation on an encoded
         // row. These edits are confined to the probe's disposable workspace.
         side->setCurrentIndex(0);tabs->setCurrentIndex(0);
@@ -549,7 +556,20 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         shot("stage");
         check(work->results().back().result.history.size()==5,"one plus four");
         button("pause")->click();QTest::qWait(70);button("pause")->click();wait("paused",8000);
+        // Switching tabs while paused must keep pause/step/stop operational and left panel scrollable.
+        tabs->setCurrentIndex(1);tabs->setCurrentIndex(4);tabs->setCurrentIndex(0);
+        check(button("pause")->isEnabled() && button("step")->isEnabled() && button("stop")->isEnabled(),"paused controls survive tab switches");
+        check(work->findChild<PatternDatasetWidget*>()->isEnabled(),"left panel stays scrollable while paused");
         button("stop")->click();wait("stopped",15000);shot("stopped");
+        // Restore after stopping a historical protocol must cleanly allow re-running without protocol mismatch error.
+        button("undoRebuild")->click();wait("ready",10000);
+        check(button("train")->isEnabled() && button("step")->isEnabled(),"restore re-enables native replay");
+        button("step")->click();wait("paused",50000);
+        check(status->property("state")!="error","native replay restarts cleanly after Restore");
+        button("stop")->click();wait("stopped",15000);
+        // Unlocking free exploration must unlock editors and keep Reopen visible for 1-click return.
+        button("unlockExploration")->click();QTest::qWait(40);
+        check(button("addPattern")->isEnabled() && button("freshStudy")->isVisible() && button("freshStudy")->isEnabled(),"unlock exploration is reversible");
     }else if(mode=="mean" || mode=="replay-mean"){
         button("stepStage")->click();wait("complete",900000);
         check(work->results().back().stages.size()==1,"150 responses");
