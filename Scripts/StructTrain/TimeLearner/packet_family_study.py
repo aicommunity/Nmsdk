@@ -7,7 +7,7 @@ from .common_temporal_allocation import verify_seal, training_controls, contrast
 from .packet_project_worker import write, sha, properties
 from .packet_project_reader import read, observation
 
-FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8,'coupled':8,'split':9,'first':10,'scale':11,'direct':12}
+FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8,'coupled':8,'split':9,'first':10,'scale':11,'direct':12,'staged':13}
 PHASES = ('part0','part1','part2','cold')
 NODES = (17,11,4,17)
 
@@ -43,6 +43,7 @@ def job(folder, m, phase, admission=None):
     require(family not in ('tip','joint') or m in ('D-tip','A-joint'),'wrong C17R method')
     require(family not in ('pair','edges') or m in ('D-pair','A-edges'),'wrong C20R method')
     require(family!="route" or m=="A-route","wrong A273 method")
+    require(family!="staged" or m=="D-staged","wrong staged method")
     require(family!="direct" or m=="D-direct","wrong direct method")
     require(family!="scale" or m=="D-scale","wrong D355 method")
     require(family!="first" or m=="D-first","wrong D349 method")
@@ -128,6 +129,31 @@ def settings(m, proposal, ref):
                         'unnecessary correction')
         return
     require(proposal['baseline']==FAMILIES[m.split('-')[1]],'wrong family')
+    if m=='D-staged':
+        picked=proposal['selected_baseline']
+        trial=proposal['structural_trial']
+        lo,hi,j=map(float,ref['first']['training'].split())
+        steps=proposal['projection_steps']
+        require(abs(trial['low']-lo)<1e-12 and abs(trial['high']-hi)<1e-12
+                and trial['limiter']==j and proposal['structural_edits']==ref['first']['edits']
+                and picked==ref['selected'] and picked in (0,9,12)
+                and (picked==9)==(hi-lo>8.e-10) and steps==ref['steps'],'D395 selection')
+        if picked==9:
+            require(steps==0 and q==trial and proposal['edits']==proposal['structural_edits'],'D395 structural')
+            split='position' in ref
+            settings('D-split' if split else 'D-S',dict(proposal,baseline=9 if split else 1),ref)
+        elif picked==12:
+            _,x,y,_=r['ticks']
+            require(steps==14 and x-20<y-x and y-x>40 and y+20<=480 and 'branch_counts' not in r,
+                    'D395 fallback')
+            settings('D-direct',dict(proposal,baseline=12),ref)
+        else:
+            require('prefix' in proposal and 0<=steps<=14 and 'branch_counts' not in r
+                    and proposal['edits']==0,'D395 original fit')
+            actual=[1,r['site'],r['length'],r.get('tip',0),r.get('middle_contacts',2),
+                    r['resistance'],r.get('shared_resistance',86000000),r['middle_scale'],r['distal_scale']]
+            require(actual==list(map(float,ref['settings'].split())),'D395 settings')
+        return
     if m=='D-direct':
         require(proposal['paired_contacts'] and not proposal['fallback_step'] and 'tip' not in r and
                 r.get('middle_contacts')==1 and r['site']<r['length'] and
