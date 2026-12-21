@@ -7,7 +7,7 @@ from .common_temporal_allocation import verify_seal, training_controls, contrast
 from .packet_project_worker import write, sha, properties
 from .packet_project_reader import read, observation
 
-FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8,'coupled':8,'split':9,'first':10,'scale':11,'direct':12,'staged':13,'transfer':14,'half':15,'translate':16,'fixed':17,'displaced':18}
+FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8,'coupled':8,'split':9,'first':10,'scale':11,'direct':12,'staged':13,'transfer':14,'half':15,'translate':16,'fixed':17,'displaced':18,'policy':19}
 PHASES = ('part0','part1','part2','cold')
 NODES = (17,11,4,17)
 
@@ -134,6 +134,9 @@ def settings(m, proposal, ref):
                         'unnecessary correction')
         return
     require(proposal['baseline']==FAMILIES[m.split('-')[1]],'wrong family')
+    if m in ('D-policy','A-policy'):
+        from .policy430 import check_policy
+        return check_policy(m,proposal,ref,settings)
     if m in ('D-fixed','D-displaced'):
         stage=proposal['selected_baseline']
         trial=proposal['structural_trial']
@@ -389,7 +392,7 @@ def training(folder,m):
     if m.startswith('A') and ev:
         edges=ev['first_edges']
         require(len(edges)==7 and edges[1]==edges[0] and len(edges[0])==4,'stem output')
-        if m in ('A-joint','A-coupled') or (m in ('A-edges','A-route') and not ev['collision']):
+        if m in ('A-joint','A-coupled') or (m=='A-policy' and ev['policy_source']==8) or (m in ('A-edges','A-route') and not ev['collision']):
             delta=[a-(40+edges[0][3]-b) for a,b in zip(ev['request']['unit_links'],edges[0])]
             require(len(delta)==4 and delta[0]==delta[3]==0 and max(map(abs,delta))<=1 and
                     delta[1]*delta[2]>=0 and bool(ev['edits'])==any(delta),'joint edit')
