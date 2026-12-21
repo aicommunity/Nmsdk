@@ -360,6 +360,11 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         check(synthetic.yHigh()>=900 && synthetic.yLow()<=-200 && synthetic.readings().size()==2,"show all extrema");
         for(int i=1;i<tabs->count();++i)if(tabs->isTabVisible(i)){
             tabs->setCurrentIndex(i);shot("section"+QString::number(i));
+            if(i==3){
+                if(auto* rv=work->findChild<QTabWidget*>("recognitionViews");rv && rv->count()>1){
+                    rv->setCurrentIndex(1);shot("threshold");rv->setCurrentIndex(0);
+                }
+            }
         }
         // Restore the data after exercising the confirmation on an encoded
         // row. These edits are confined to the probe's disposable workspace.
