@@ -73,7 +73,7 @@ def check_contrasts(design):
 
 
 def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve_early=False,
-             contrasts=False, reserve_middle=False, require_middle=False):
+             contrasts=False, reserve_middle=False, require_middle=False, close_pair=False):
     """Exclude the closed WIDTH-neighbourhood of each listed historical target.
 
     Only the target is subject to this additional constraint. Keep the original
@@ -155,6 +155,8 @@ def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve
             if target is None and any(max(abs(a-p.ticks[1]), abs(b-p.ticks[2])) <= WIDTH
                                       for p in centers):
                 continue
+            if target is None and close_pair and b-a>60:
+                continue
             if target is None and reserve_controls:
                 # Geometric support only. No model evaluation during the draw.
                 if a == 60 or b == 480 or b-a == 40:
@@ -233,7 +235,8 @@ def allocation_options(declaration):
                 reserve_controls=declaration.get("reserve_controls", False),
                 reserve_early=declaration.get("reserve_early", False),
                 contrasts=contrasts, reserve_middle=reserve,
-                require_middle=declaration.get("require_middle", False))
+                require_middle=declaration.get("require_middle", False),
+                close_pair=declaration.get("close_pair", False))
 
 
 def seal(directory, seed, excluded, declaration):

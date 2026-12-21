@@ -38,7 +38,9 @@ def compare_stage(root,tmp,protocol,name,previous):
             plain=(m=='D-full' or stage==0) and not saved.get('paired_contacts') and not saved['request'].get('tip')
             r['guard']['training_pair']=bool(stage==12 or plain)
     pairs=[('D-S','A-S'),('D-RC','A-RC'),('D-full','A-full')]
-    pairs.append(('D-policy','A-policy') if name=='C32' else ('D-staged','A-coupled'))
+    pairs.append(('D-policy','A-policy') if 'D-policy' in variants else ('D-staged','A-coupled'))
+    if 'D-capacity' in variants:
+        pairs.append(('D-capacity','A-policy'))
     if 'D-fixed' in variants:
         pairs.append(('D-fixed','A-coupled'))
     if 'D-displaced' in variants:

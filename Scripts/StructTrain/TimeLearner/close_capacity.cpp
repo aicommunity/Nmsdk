@@ -2,6 +2,7 @@
 // The only external training input is the target packet.
 #include "PacketStability.h"
 #include <iostream>
+#include <string>
 #include <iomanip>
 using namespace NMSDK::TimeLearner::ShortPacket;
 Packet readPacket() {
@@ -10,7 +11,10 @@ Packet readPacket() {
     check(valid(q),"invalid packet");
     return q;
 }
-int main() {
+int main(int argc,char** argv) {
+    const bool prediction=argc==2 && std::string(argv[1])=="forecast";
+    check(argc==1 || prediction,"arguments");
+    try {
     std::cout<<std::setprecision(17);
     auto t=readPacket();
     const int gap=t[2]-t[1];
@@ -21,12 +25,12 @@ int main() {
     auto single=response(b,transmitter(t,1400),true);
     int anchor=peak(single,t[3]),third=peak(single,t[2],t[3]);
     check(third>t[2] && third+1<t[3] && single[third]>std::max(single[third-1],single[third+1]),
-          "third reference");
+          prediction?"unresolved third reference":"third reference");
     const double center=1+(anchor-third)/4.;
     const double span=std::sqrt(4*(20*center+413)+gap*gap/3.);
     b.site=int(std::round(center-(span-gap)/8));
     b.length=int(std::round(center+(span+gap)/8));
-    check(b.site>1 && b.site<b.length && b.length<=512,"initial geometry");
+    check(b.site>1 && b.site<b.length && b.length<=512,prediction?"invalid paired geometry":"initial geometry");
     std::cout<<"geometry "<<anchor<<" "<<third<<" "<<b.site<<" "<<b.length<<"\n";
     using Pair=std::array<double,2>;
     const auto make=[&](Pair x) {
@@ -35,6 +39,11 @@ int main() {
         m.distal+=x[1]*.02;
         return m;
     };
+    if(prediction) {
+        Separation initial;
+        for(int i=0;i<8;++i)initial.observe(response(b,transmitter(p[i],Samples)),i);
+        std::cout<<"nominal "<<initial.high-initial.low<<"\n";
+    }
     Pair x{};
     for(int pass=0;pass<12;++pass) {
         const auto m=make(x);
@@ -53,6 +62,11 @@ int main() {
         const auto min=std::min_element(d.begin(),d.end());
         std::cout<<"iteration "<<pass<<" "<<m.middle<<" "<<m.distal<<" "<<(min-d.begin())<<" "<<*min<<"\n";
         if(*min>2*Reserve) {
+            if(prediction) {
+                auto solo=response(m,transmitter(t,1400),true);
+                int k=peak(solo,anchor-60,anchor+61);
+                check(k>anchor-60 && k<anchor+60,"paired peak not localized");
+            }
             Separation s;
             for(int i=0;i<9;++i)s.observe(response(m,transmitter(i<8?p[i]:guard,Samples)),i);
             auto omitted=prefixFit(t,m).omitted;
@@ -84,5 +98,9 @@ int main() {
         }
         for(int j=0;j<2;++j)x[j]+=delta[j];
     }
-    std::cout<<"refused projection budget\n";
+    std::cout<<(prediction?"refused unresolved paired peaks\n":"refused projection budget\n");
+    } catch (const std::invalid_argument& error) {
+        if(!prediction)throw;
+        std::cout<<"refused "<<error.what()<<"\n";
+    }
 }
