@@ -7,10 +7,10 @@ import sys
 import xml.etree.ElementTree as ET
 
 
-def study(base, dest):
+def study(base, dest, cases=('C32', 'C33', 'C34')):
     rows = []
     audit = {}
-    for case in ('C32', 'C33', 'C34'):
+    for case in cases:
         root = base / case
         manifest = json.loads((root / 'manifest.json').read_bytes())
 
@@ -29,7 +29,7 @@ def study(base, dest):
         pred = read('prediction.json')
         design = run['design']
         condition = bool(alloc.get('close_pair'))
-        assert condition == (case != 'C32') and not alloc['require_middle']
+        assert condition == (case in ('C33','C34')) and not alloc['require_middle']
         assert study['design'] == design and study['sealed'] == run['sealed']
         assert not study.get('known_target') and len(set(run['methods'])) == len(run['methods'])
         audit[case] = dict(design=design, binary=run['binary'], close_pair=condition, models={})
