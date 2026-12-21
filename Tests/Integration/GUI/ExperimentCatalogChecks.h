@@ -561,11 +561,21 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         check(button("pause")->isEnabled() && button("step")->isEnabled() && button("stop")->isEnabled(),"paused controls survive tab switches");
         check(work->findChild<PatternDatasetWidget*>()->isEnabled(),"left panel stays scrollable while paused");
         button("stop")->click();wait("stopped",15000);shot("stopped");
-        // Restore after stopping a historical protocol must cleanly allow re-running without protocol mismatch error.
-        button("undoRebuild")->click();wait("ready",10000);
-        check(button("train")->isEnabled() && button("step")->isEnabled(),"restore re-enables native replay");
+        // Consistent with standard protocols: Stop stays on current tab and keeps Train/Step/Stage/Answer/Repeat enabled.
+        check(tabs->currentIndex()==0,"stop stays on active tab");
+        check(button("train")->isEnabled() && button("step")->isEnabled() &&
+              button("stepStage")->isEnabled() && button("stepAnswer")->isEnabled() &&
+              button("repeat")->isEnabled(),"stop keeps all native launch buttons active");
+        // Immediate restart right after Stop (without clicking Restore) must work cleanly.
         button("step")->click();wait("paused",50000);
-        check(status->property("state")!="error","native replay restarts cleanly after Restore");
+        check(status->property("state")!="error","immediate restart after Stop succeeds");
+        button("stop")->click();wait("stopped",15000);
+        // Single and double Restore after stopping a historical protocol must still restart cleanly.
+        button("undoRebuild")->click();wait("ready",10000);
+        button("undoRebuild")->click();wait("ready",10000);
+        check(button("train")->isEnabled() && button("step")->isEnabled(),"double restore keeps native replay enabled");
+        button("step")->click();wait("paused",50000);
+        check(status->property("state")!="error","native replay restarts cleanly after double Restore");
         button("stop")->click();wait("stopped",15000);
         // Unlocking free exploration must unlock editors and keep Reopen visible for 1-click return.
         button("unlockExploration")->click();QTest::qWait(40);
