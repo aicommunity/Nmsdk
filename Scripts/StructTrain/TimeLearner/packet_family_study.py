@@ -7,7 +7,7 @@ from .common_temporal_allocation import verify_seal, training_controls, contrast
 from .packet_project_worker import write, sha, properties
 from .packet_project_reader import read, observation
 
-FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8,'coupled':8,'split':9,'first':10,'scale':11,'direct':12,'staged':13,'transfer':14,'half':15,'translate':16,'fixed':17,'displaced':18,'policy':19}
+FAMILIES = {'S':1,'RC':2,'full':0,'if':3,'R':3,'gap':4,'sync':4,'tip':5,'joint':5,'pair':6,'edges':6,'route':7,'early':7,'restore':8,'coupled':8,'split':9,'first':10,'scale':11,'direct':12,'staged':13,'transfer':14,'half':15,'translate':16,'fixed':17,'displaced':18,'policy':19,'capacity':20}
 PHASES = ('part0','part1','part2','cold')
 NODES = (17,11,4,17)
 
@@ -50,6 +50,7 @@ def job(folder, m, phase, admission=None):
     require(family!="transfer" or m=="D-transfer","wrong D400 method")
     require(family!="staged" or m=="D-staged","wrong staged method")
     require(family!="direct" or m=="D-direct","wrong direct method")
+    require(family!="capacity" or m=="D-capacity","wrong close-pair method")
     require(family!="scale" or m=="D-scale","wrong D355 method")
     require(family!="first" or m=="D-first","wrong D349 method")
     require(family!="split" or m=="D-split","wrong D341 method")
@@ -236,6 +237,13 @@ def settings(m, proposal, ref):
                 r.get('middle_contacts')==1 and r['site']<r['length'] and
                 abs(r['middle_scale']-1)<=.020000001 and abs(r['distal_scale']-1)<=.040000001,
                 'direct geometry')
+    if m=='D-capacity':
+        require(40<=r['ticks'][2]-r['ticks'][1]<=60 and r['middle_contacts']==1 and
+                'tip' not in r and 'branch_counts' not in r and
+                r['resistance']==r['shared_resistance']==86000000 and
+                abs(r['middle_scale']-1)<=.02 and abs(r['distal_scale']-1)<=.04 and
+                q['proposals']==ref['steps'] and abs(q['initial_high']-q['initial_low']-ref['initial'])<1e-10,
+                'D437 capacitances')
     if m=='D-scale':
         x,y,_=map(float,ref['structural'].split())
         require(('tip' in r)!=('shared_resistance' in r) and 'branch_counts' not in r
