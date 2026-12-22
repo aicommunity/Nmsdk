@@ -135,9 +135,14 @@ def verify(folder):
             (not spec['plastic'] if presented else 'fixed_geometry' in spec),'frozen geometry binding')
     if 'fixed_geometry' in spec and job['baseline']==1:
         require(evidence['edits']==evidence['stability']['proposals']==0,'fixed geometry was changed')
+    inherited = evidence['stability'].get('inherited_tip')
+    if 'inherited_tip' in evidence['stability']:
+        require('first_contact' in spec and type(inherited) is int and 1 < inherited <= 512,
+                'unexpected inherited contact')
     if 'first_contact' in spec:
         r = evidence['request']
-        require(r['tip']>r['length'] and abs(r['tip']-126)<=3 and
+        origin = inherited if inherited is not None else 1 + (job['target'][3]-job['target'][0]+2)//4
+        require(r['length'] < r['tip'] <= 512 and abs(r['tip']-origin)<=3 and
                 'shared_resistance' not in r,'distal contact placement')
     require(evidence['label_version']==spec['version'] and evidence['baseline']==job['baseline']
             and valid_id(evidence['binding']) and
