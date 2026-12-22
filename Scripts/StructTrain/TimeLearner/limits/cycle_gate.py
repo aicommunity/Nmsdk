@@ -16,6 +16,9 @@ from TimeLearner.limits.protocol import classify,YES,NO
 
 
 def contract(s,a,mode,bin_id,base=None):
+    if mode.startswith('h_'):
+        from TimeLearner.limits.search_fit import contract as search_contract
+        return search_contract(s,a,mode,bin_id,base)
     task=expected(s,a)
     task['binary']=bin_id
     if mode not in ('base','previous'):
@@ -36,7 +39,7 @@ def freeze(path,s,a,mode,bin_id,base=None):
     proof=dict(task=sha(path/'job.json'),usage=sha(d/'usage.json'),node=job['node'],
                arm=mode,target=s['name'],procedure=a,binary=bin_id)
     if base is not None:
-        parent=freeze(base,s,a,'base',bin_id)
+        parent=freeze(base,s,a,'h_base' if mode=='h_fixed' else 'base',bin_id)
         require(parent['state']=='model','parent was not admitted')
         proof['origin']=parent['model']
     require(u['task']==proof['task'] and u['node']==job['node'] and u['binary']==bin_id,'usage binding')
@@ -55,7 +58,7 @@ def freeze(path,s,a,mode,bin_id,base=None):
         return dict(**proof,state=after['PacketError'],parameters=u['parameters'],windows=0)
     if after['PacketPhase']=='Failed' and after['PacketError'] in (
             'packet_first_contact_unavailable','packet_first_contact_geometry'):
-        require(a in ('DE2','DT2') and mode in ('base','previous') and u['code']==0
+        require(a in ('DE2','DT2') and mode in ('base','previous','h_base') and u['code']==0
                 and u['parameters']==sha(d/'Parameters_00.xml') and not u['raw']
                 and u['initial']==sha(d/'initial.json') and read(d/'initial.json')['IsNeedToTrain']=='1'
                 and after['IsNeedToTrain']=='0' and after['PacketWindows']=='0'
