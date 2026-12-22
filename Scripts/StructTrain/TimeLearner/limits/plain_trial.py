@@ -105,6 +105,15 @@ def check_graph(folder,model,method):
         expected = [(i,1) for i in positions]
         if 'middle_contacts' not in request:
             expected.append((request['site'],2))
+        if 'extra_contact' in request:
+            x = request['extra_contact']
+            require(abs(x-request['site'])<=1 and 1<x<request['length'] and
+                    request['middle_contacts']==1 and request['resistance']==86e6,'extra contact')
+            expected.append((x,2 if x==request['site'] else 1))
+            for i,j in expected:
+                part = f'Neuron.Dendrite1_{i}'
+                require((f'{part}.ExcSynapse{j}','Output',f'{part}.ExcChannel','SynapticInputs','-1','-1')
+                        in links,'contact not delivered')
         require(contacts==sorted(('DatasetMatrix.Generator1',f'Neuron.Dendrite1_{i}.ExcSynapse{j}')
                                   for i,j in expected),'contact locations')
         for i,j in expected:

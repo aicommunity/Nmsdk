@@ -31,6 +31,15 @@ def encode(fit,model):
                  (n,1e7/(86e6 if end!=n else r['shared_resistance']))]
         if end!=n:
             pairs.append((end,1e7/86e6))
+        if 'extra_contact' in r:
+            x = r['extra_contact']
+            require(abs(x-s)<=1 and 1<x<n and r['resistance']==86e6 and r['middle_contacts']==1 and
+                    'topology' not in r and 'contact_ohms' not in r, 'unsupported extra contact')
+            if x==s:
+                pairs[1]=(s,2e7/86e6)
+            else:
+                pairs.append((x,1e7/86e6))
+                pairs.sort()
         scales=[(2,s,r['middle_scale']),(s+1,n,r['distal_scale'])]
         if 'contact_ohms' in r:
             require(len(pairs)==len(r['contact_ohms']),'contact resistance count')
