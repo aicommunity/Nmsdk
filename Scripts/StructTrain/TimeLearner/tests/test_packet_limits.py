@@ -1,0 +1,71 @@
+import unittest
+
+from ..common_temporal_allocation import labelled_controls
+from ..packet_project_allocation import physical_request
+from ..limits.protocol import (EXACT, NO, TOLERANT, UNGRADED, YES, allocation, assign,
+                               classify, completions, fixed, score)
+
+
+class TestLimits(unittest.TestCase):
+    target = (20, 140, 340, 520)
+
+    def test_inclusive_boundaries(self):
+        for d, wanted in ((0,YES),(1,YES),(10,YES),(11,UNGRADED),(29,UNGRADED),(30,NO)):
+            ticks = (20,140+d,340-d,520)
+            self.assertEqual(classify(self.target, ticks, TOLERANT), (d,wanted))
+            self.assertEqual(classify(self.target, ticks, EXACT), (d,NO if d else YES))
+        for t in ((20,60,100,520),(20,61,102,520),(20,61,480,520)):
+            self.assertEqual(fixed(t),t)
+        for t in ((20,59,101,520),(20,61,100,520),(20,60,481,520),(20,60,100,521)):
+            with self.assertRaises(ValueError):
+                fixed(t)
+
+    def test_unavailable_neighbours(self):
+        p,skip = labelled_controls((20,60,100,520), TOLERANT)
+        self.assertEqual(len(skip),12)
+        self.assertEqual([x[1] for x in p],[YES,YES,YES,NO,NO])
+        self.assertEqual([x[0] for x in p[1:]],[(20,60,110,520),(20,70,110,520),
+                                                 (20,60,130,520),(20,90,130,520)])
+
+    def test_no_leakage(self):
+        t = self.target
+        x = (20,149,333,520)
+        y = (20,170,340,520)
+        rows = [('train','target',t),('calibration','interior',x),('test','border',y)]
+        self.assertEqual([r.label for r in allocation('x',t,TOLERANT,rows)],[YES,YES,NO])
+        for bad in (rows+[('test','reused',x)], [('test','target',t)],
+                    [('train','ambiguous',(20,152,340,520))]):
+            with self.assertRaises(ValueError):
+                allocation('x',t,TOLERANT,bad)
+        with self.assertRaises(ValueError):
+            allocation('x',t,TOLERANT,rows,[(120,249,433,620)])
+
+    def test_single_response_and_tails(self):
+        for spikes in ([520],[1020]):
+            self.assertTrue(score(YES,520,spikes)['correct'])
+        for spikes in ([],[519],[1021],[520,544],[410,544],[520,1021]):
+            self.assertFalse(score(YES,520,spikes)['correct'])
+        self.assertIsNone(score(UNGRADED,520,[522])['correct'])
+        self.assertTrue(score(NO,520,[2000])['false_response'])
+
+    def test_insertion_and_shift(self):
+        x = [120,240,350,440,620]
+        self.assertEqual(completions(self.target,x,EXACT,embedded=True)[0]['label'],YES)
+        self.assertFalse(completions(self.target,x,EXACT,embedded=False))
+        self.assertFalse(completions(self.target,x[:3],EXACT,embedded=True))
+
+    def test_matching(self):
+        a = assign([4500,12500,20500],[4522,4800,4951,12516,20522])
+        self.assertEqual(a['extra'],[4800,4951])
+        self.assertEqual(a['missed'],[])
+        self.assertEqual(assign([100,110],[120])['missed'],[100])
+        self.assertEqual(assign([100,110],[99,120,128])['pairs'],((100,120),(110,128)))
+        self.assertEqual(assign([100,110],[99])['extra'],[99])
+        self.assertEqual(assign([100],[600,601])['extra'],[601])
+
+    def test_untagged_inputs(self):
+        self.assertEqual(physical_request([[20,41],[20,120,171,522,620]]),
+                         {'version':2,'windows':[[20,41],[20,120,171,522,620]]})
+        for bad in ([],[[]],[[20,40]],[[20,20]],[[10,9]],[[1.5,50]],[[29981]],[[True]]):
+            with self.assertRaises(ValueError):
+                physical_request(bad)

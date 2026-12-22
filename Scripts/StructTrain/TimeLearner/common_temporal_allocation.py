@@ -7,7 +7,28 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from .common_temporal_comparison import Design, VERSION, WIDTH, digest, packet, require
+from .common_temporal_comparison import Design, VERSION, LEGACY_NEAR_RADIUS, digest, packet, require
+
+
+def labelled_controls(target, rule):
+    """Independent enumeration for PacketLimits.h. Report inaccessible controls."""
+    from .limits.protocol import EXACT, TOLERANT, classify, fixed
+    target = fixed(target)
+    if rule not in (EXACT, TOLERANT):
+        raise ValueError('unknown rule')
+    planned, skipped = [(target, classify(target, target, rule)[1])], []
+    for radius in ((1,) if rule == EXACT else (10,30)):
+        for i in range(9):
+            if i == 4:
+                continue
+            x = target[1]+(i//3-1)*radius
+            y = target[2]+(i%3-1)*radius
+            t = (20,x,y,520)
+            if x < 60 or y > 480 or y-x < 40:
+                skipped.append((t,'interval'))
+            else:
+                planned.append((t,classify(target,t,rule)[1]))
+    return planned, skipped
 
 
 class Draw:
@@ -53,7 +74,7 @@ def contrast_group(target, row):
     dx, dy = [v-u for u, v in zip(target.ticks[1:3], row.ticks[1:3])]
     if not dx and not dy:
         return "target"
-    if max(abs(dx), abs(dy)) > WIDTH:
+    if max(abs(dx), abs(dy)) > LEGACY_NEAR_RADIUS:
         return "other"
     return "both" if dx and dy else "second" if dx else "third"
 
@@ -74,7 +95,7 @@ def check_contrasts(design):
 
 def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve_early=False,
              contrasts=False, reserve_middle=False, require_middle=False, close_pair=False):
-    """Exclude the closed WIDTH-neighbourhood of each listed historical target.
+    """Exclude the legacy near neighbourhood of each listed historical target.
 
     Only the target is subject to this additional constraint. Keep the original
     draw sequence for declarations made before the distance rule.
@@ -124,7 +145,7 @@ def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve
             return []
         for axis in (0, 1):
             options = []
-            for h in range(-WIDTH, WIDTH+1):
+            for h in range(-LEGACY_NEAR_RADIUS, LEGACY_NEAR_RADIUS+1):
                 if abs(h) <= 2:
                     continue
                 q = candidate(h,0) if axis == 0 else candidate(0,h)
@@ -135,7 +156,7 @@ def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve
             for _ in range(2):
                 out.append(options.pop(draw.choose(len(options))))
         while len(out) < 16:
-            dx, dy = (draw.choose(2*WIDTH+1)-WIDTH for _ in range(2))
+            dx, dy = (draw.choose(2*LEGACY_NEAR_RADIUS+1)-LEGACY_NEAR_RADIUS for _ in range(2))
             if dx and dy:
                 q = candidate(dx, dy)
                 if q is not None and q not in out:
@@ -145,14 +166,14 @@ def allocate(seed, excluded, *, distant_from=(), reserve_controls=False, reserve
     def fresh(target=None, close=None):
         while True:
             if close:
-                a, b = [k+draw.choose(2*WIDTH+1)-WIDTH for k in target.ticks[1:3]]
+                a, b = [k+draw.choose(2*LEGACY_NEAR_RADIUS+1)-LEGACY_NEAR_RADIUS for k in target.ticks[1:3]]
             else:
                 a, b = 60+draw.choose(421), 60+draw.choose(421)
             if a < 60 or b-a < 40 or b > 480:
                 continue
-            if close is False and max(abs(a-target.ticks[1]), abs(b-target.ticks[2])) <= WIDTH:
+            if close is False and max(abs(a-target.ticks[1]), abs(b-target.ticks[2])) <= LEGACY_NEAR_RADIUS:
                 continue
-            if target is None and any(max(abs(a-p.ticks[1]), abs(b-p.ticks[2])) <= WIDTH
+            if target is None and any(max(abs(a-p.ticks[1]), abs(b-p.ticks[2])) <= LEGACY_NEAR_RADIUS
                                       for p in centers):
                 continue
             if target is None and close_pair and b-a>60:

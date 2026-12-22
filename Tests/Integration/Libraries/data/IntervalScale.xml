@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SaveProperties>
+  <Model>
+    <Components>
+      <NeuronLearner Class="NNeuronLearner">
+        <Parameters>
+          <InputPattern Type="MDMatrix&lt;double&gt;" Rows="4" Cols="2">
+            0.001 1
+            0.00485 2
+            0.0028 3
+            0.01735 4
+          </InputPattern>
+        </Parameters>
+      </NeuronLearner>
+      <NeuronTrainer Class="NNeuronTrainer">
+        <Parameters>
+          <InputPattern Type="MDMatrix&lt;double&gt;" Rows="3" Cols="3">
+            0.0005 1 4
+            0.005 2 3
+            0.0125 3 2
+          </InputPattern>
+        </Parameters>
+      </NeuronTrainer>
+    </Components>
+  </Model>
+</SaveProperties>

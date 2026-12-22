@@ -42,9 +42,9 @@ def main():
     if sha(args.executable) != args.expected_sha:
         raise ValueError('binary differs from declaration')
     if args.inputs:
-        if inputs is None:
-            raise ValueError('fixed history protocol')
         inputs = json.loads(args.inputs.read_bytes())
+        if args.case.startswith('C17R-') and not isinstance(inputs,dict):
+            raise ValueError('use explicit physical inputs for a modified history')
         if not inputs:
             raise ValueError('empty')
     job = dict(original, node=args.node, binary=args.expected_sha, limit=900)

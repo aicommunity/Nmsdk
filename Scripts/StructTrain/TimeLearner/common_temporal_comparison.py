@@ -11,6 +11,9 @@ import math
 import struct
 
 HZ, WIDTH, END = 20000, 20, 30000
+# The 20-tick exclusion in the original comparison is an archival convention.
+# The current 10/30-tick decision rule lives in limits.protocol.
+LEGACY_NEAR_RADIUS = 20
 VERSION = "common-25ms-four-pulses-v1"
 ROLES = ("calibration", "test")
 
@@ -53,7 +56,28 @@ def packet(ticks):
 
 
 def near_target(p, target):
-    return max(abs(x-y) for x, y in zip(p.ticks, target.ticks)) <= WIDTH
+    return max(abs(x-y) for x, y in zip(p.ticks, target.ticks)) <= LEGACY_NEAR_RADIUS
+
+
+def physical_events(row, expected, threshold):
+    """Verify every sample, including the tail. No labels or expected decisions here."""
+    from .limits.protocol import validate_times
+    ticks = validate_times(expected, WIDTH+1)
+    require(len(ticks) <= 256 and ticks[-1] <= END-WIDTH, 'event range')
+    require(row.isi == tuple((b-a)/HZ for a,b in zip((0,)+ticks,ticks)), 'physical intervals')
+    require(type(threshold) is float and 0 < threshold < 1 and row.threshold == threshold,
+            'physical threshold')
+    require(all(len(s) == END+1 for s in (row.time, row.source, row.output, row.potential)),
+            'incomplete physical window')
+    high = {t+i for t in ticks for i in range(WIDTH)}
+    spikes = []
+    for k in range(END+1):
+        require(abs(row.time[k]-k/HZ) <= 2e-12, 'physical clock')
+        require(row.source[k] == int(k in high), 'physical waveform')
+        require(row.output[k] in (0., 1.) and math.isfinite(row.potential[k]), 'physical receiver')
+        if row.output[k] and (not k or not row.output[k-1]):
+            spikes.append(k)
+    return spikes
 
 
 def negative_counts(items):
