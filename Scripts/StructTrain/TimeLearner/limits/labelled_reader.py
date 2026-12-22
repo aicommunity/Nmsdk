@@ -20,6 +20,15 @@ N = 1600
 
 def design(job):
     spec = job['calibration']
+    if 'continuation' in spec:
+        panel=dict(spec)
+        ext=panel.pop('continuation')
+        require(set(ext)=={'version','mode','model','source'} and ext['version']==1 and
+                ext['mode'] in ('zero','R','C','RC') and json.loads(ext['source'])==panel and
+                ext['model']['baseline']==1 and ext['model']['label_version']==panel['version'] and
+                job['baseline']==2 and ext['model']['separated'] is True and
+                valid_id(ext['model']['sha256']),'invalid origin')
+        return design(dict(job,baseline=1,calibration=panel))
     if 'topology' in spec:
         require(job['method']=='D' and job['baseline']==1 and spec['version']==3 and
                 spec['topology'] in ('soma','fork'),'topology setting')
@@ -186,11 +195,27 @@ def verify(folder):
                 require(o==traces[count+k],'non-deterministic repeat')
         traces.append(o)
     n = sum(r['role']=='train' for r in rows)
-    if presented:
+    if presented or 'continuation' in spec:
         epochs = evidence['passes']
         budget = (6 if job['method']=='D' else 4) + (2 if job['baseline']==2 else 0)
+        if 'continuation' in spec:
+            ext=spec['continuation']
+            q=ext['model']['request']
+            require(evidence['origin']==ext['model']['sha256'] and evidence['adjust']==ext['mode']
+                    and epochs[0]['purpose']=='restored' and epochs[0]['request']==q,'parent model')
+            expected=[q]
+            for dc in {'zero':[],'R':[0],'C':[-1,1],'RC':[-1,1]}[ext['mode']]:
+                r=dict(q)
+                num=4 if job['method']=='A' or 'tip' in q else 3
+                if 'R' in ext['mode']:
+                    r['synapse_ohms' if job['method']=='A' else 'contact_ohms']=[86e6*.99]*num
+                if dc:
+                    r['receiver_scales']=[1+.01*dc]*num
+                expected.append(r)
+            require([e['request'] for e in epochs]==expected,'continuation geometry or parameters')
+            budget=len(expected)
         require(1<=len(epochs)<=budget and evidence['presentations']==n*len(epochs) and
-                (spec['plastic'] or len(epochs)==1),'presentation budget')
+                ('continuation' in spec or spec['plastic'] or len(epochs)==1),'presentation budget')
         for epoch in epochs:
             require(epoch['request'].get('topology')==spec.get('topology'),'topology changed during search')
             observations = epoch['observations']

@@ -37,6 +37,8 @@ def main():
     parser.add_argument('--presentations',choices=['active','disabled','omit-center'],
                         help='Independent labelled physical source. No assigned target in the learner.')
     parser.add_argument('--family',type=int,choices=[1,2],default=1)
+    parser.add_argument('--resume-structure',type=Path)
+    parser.add_argument('--adjust',choices=['zero','R','C','RC'])
     parser.add_argument('--topology',choices=['fork','soma'],
                         help='Two paths with a common section or two independent paths to the soma.')
     parser.add_argument('--limit',type=int,default=900)
@@ -71,7 +73,18 @@ def main():
         design(job)
     if a.topology:
         job['calibration']['topology'] = a.topology
-        design(job)
+    if bool(a.resume_structure)!=bool(a.adjust):
+        raise ValueError('missing continuation setting')
+    if a.resume_structure:
+        from TimeLearner.limits.labelled_reader import verify
+        initial=verify(a.resume_structure)
+        if (not initial['success'] or initial['family']!=1 or a.family!=2 or
+                initial['method']!=a.method or initial['target']!=[20,*a.target,520]):
+            raise ValueError('different task or missing model')
+        previous=properties(a.resume_structure/'project')
+        job['calibration']['continuation']=dict(version=1,mode=a.adjust,
+            source=previous['PacketCalibration'],model=json.loads(previous['PacketModel']))
+    design(job)
     job.update(binary=a.expected_sha,node=a.node,limit=a.limit)
     if a.export:
         job.update(export=True)
