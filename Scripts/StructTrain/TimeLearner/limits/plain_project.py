@@ -58,9 +58,13 @@ def part(node,path):
     return node.find('/Components/'.join(path.split('.')))
 
 
-def assemble(network,ticks,destination,template):
+def assemble(network,ticks,destination,template,*,stream_samples=None):
     ticks = validate_times(ticks,21)
-    require(len(ticks)<=256 and ticks[-1]<=29980,'input bounds')
+    if stream_samples is None:
+        require(len(ticks)<=256 and ticks[-1]<=29980,'input bounds')
+    else:
+        require(type(stream_samples) is int and 0<stream_samples<=2000000
+                and ticks[-1]+20<stream_samples,'stream bounds')
     state = json.loads((network/'connections.json').read_bytes())
     require(state['frequency']==20000 and state['receiver']=='Neuron' and
             state['source']=='DatasetMatrix.Generator1','graph roots')
@@ -78,7 +82,7 @@ def assemble(network,ticks,destination,template):
     matrix = params.find('MatrixData')
     matrix.set('Rows',str(len(ticks)))
     matrix.text = ' '.join(format((b-a)/20000,'.17g') for a,b in zip((0,)+ticks,ticks))
-    params.find('Delay').text = '2'
+    params.find('Delay').text = '2' if stream_samples is None else str(1+stream_samples//20000)
     edges = [e for e in raw_links if e[0].startswith('Neuron.') and e[2].startswith('Neuron.')]
     def wire(source,target,output='Output',input_='Input'):
         edges.append((source,output,target,input_,'-1','-1'))
