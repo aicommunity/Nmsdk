@@ -23,8 +23,16 @@ def design(job):
     if 'continuation' in spec:
         panel=dict(spec)
         ext=panel.pop('continuation')
-        require(set(ext)=={'version','mode','model','source'} and ext['version']==1 and
-                ext['mode'] in ('zero','R','C','RC') and json.loads(ext['source'])==panel and
+        study=ext['version']==2
+        if study:
+            width,rank=ext['scope'],ext['rank']
+            require(type(width) is int and type(rank) is int and width in (1,2,4)
+                    and 0<=rank<=4-width and rank%width==0 and
+                    (ext['mode'] in ('fixed','joint') or (ext['mode']=='structure' and width==4)),
+                    'comparison design')
+        require(set(ext)=={'version','mode','model','source'}|({'scope','rank'} if study else set())
+                and (study or ext['version']==1 and ext['mode'] in ('zero','R','C','RC'))
+                and json.loads(ext['source'])==panel and
                 ext['model']['baseline']==1 and ext['model']['label_version']==panel['version'] and
                 job['baseline']==2 and ext['model']['separated'] is True and
                 valid_id(ext['model']['sha256']),'invalid origin')
@@ -74,6 +82,67 @@ def design(job):
         rows.append(dict(ticks=list(t),label=expected,role='calibration'))
         seen.add(t)
     return rows, [dict(ticks=list(x),reason=y) for x,y in skipped]
+
+
+def study_requests(q,method,ext,epochs):
+    # Reconstruct the same proposal order from observations, outside PulseLib.
+    axon=method=='A'
+    mode=ext['mode']
+    rank,width=ext['rank'],ext['scope']
+    def options(dr,dc):
+        trial=dict(q)
+        tied=[rank<=(i if axon else 3-i)<rank+width for i in range(4)]
+        if dr:
+            trial['synapse_ohms' if axon else 'contact_ohms']=[86e6*(1+.01*dr*x) for x in tied]
+        if dc:
+            trial['receiver_scales']=[1+.01*dc*x for x in tied]
+        return trial
+    def winner(n):
+        return max(epochs[:n],key=lambda r:r['score'])
+    def displace(origin,path,delta):
+        trial=dict(origin)
+        if axon:
+            v=list(origin['unit_links'])
+            v[path]+=delta
+            if not v[path-1]>v[path]>v[path+1]:
+                return None
+            trial['unit_links']=v
+        else:
+            key='length' if path==1 else 'site'
+            trial[key]+=delta
+            if not 1<trial['site']<trial['length']<trial['tip']:
+                return None
+        return trial
+    def coordinate(epoch):
+        t=epoch['observations']
+        pos=min((r['late'],i) for i,r in enumerate(t) if r['label']==YES)[1]
+        neg=max(range(len(t)),key=lambda i:t[i]['early'] if t[i]['label']==YES else
+                max(t[i]['early'],t[i]['late'],t[i]['tail']))
+        d=[t[neg]['source'][k]-t[pos]['source'][k] for k in (1,2)]
+        path=1 if abs(d[0])>abs(d[1]) else 2
+        return path,1 if d[path-1]>0 else -1
+    expected=[q]
+    if mode=='structure':
+        priority=coordinate(epochs[0])[0]
+        for path in [priority,3-priority]:
+            base=winner(len(expected))['request']
+            for step in [-1,1]:
+                proposal=displace(base,path,step)
+                if proposal:
+                    expected.append(proposal)
+    else:
+        require(len(epochs)>=4,'missing electrical probes')
+        sign=-1 if epochs[1]['score']>=epochs[2]['score'] else 1
+        expected.extend([options(0,-1),options(0,1),options(-1,sign)])
+        if mode=='joint':
+            best=winner(4)
+            path,step=coordinate(best)
+            proposal=displace(best['request'],path,step) or displace(best['request'],path,-step)
+            if proposal:
+                expected.append(proposal)
+        else:
+            expected.append(options(-1,0))
+    return expected
 
 
 def analyse(data, expected, level):
@@ -204,7 +273,9 @@ def verify(folder):
             require(evidence['origin']==ext['model']['sha256'] and evidence['adjust']==ext['mode']
                     and epochs[0]['purpose']=='restored' and epochs[0]['request']==q,'parent model')
             expected=[q]
-            for dc in {'zero':[],'R':[0],'C':[-1,1],'RC':[-1,1]}[ext['mode']]:
+            if ext['version']==2:
+                expected=study_requests(q,job['method'],ext,epochs)
+            for dc in {'zero':[],'R':[0],'C':[-1,1],'RC':[-1,1]}.get(ext['mode'],[]):
                 r=dict(q)
                 num=4 if job['method']=='A' or 'tip' in q else 3
                 if 'R' in ext['mode']:
