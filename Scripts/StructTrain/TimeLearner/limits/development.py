@@ -37,6 +37,8 @@ def main():
     parser.add_argument('--presentations',choices=['active','disabled','omit-center'],
                         help='Independent labelled physical source. No assigned target in the learner.')
     parser.add_argument('--family',type=int,choices=[1,2],default=1)
+    parser.add_argument('--topology',choices=['fork','soma'],
+                        help='Two paths with a common section or two independent paths to the soma.')
     parser.add_argument('--limit',type=int,default=900)
     parser.add_argument('--cold',type=Path,help='Successful training folder')
     parser.add_argument('--present',type=int,nargs='+',action='append')
@@ -66,6 +68,9 @@ def main():
             rows = [r for r in rows if r['ticks']!=job['target']]
         job.update(target=[],calibration=dict(version=3,rule=a.rule,rows=rows,
                    plastic=a.presentations!='disabled'))
+        design(job)
+    if a.topology:
+        job['calibration']['topology'] = a.topology
         design(job)
     job.update(binary=a.expected_sha,node=a.node,limit=a.limit)
     if a.export:

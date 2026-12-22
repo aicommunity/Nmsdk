@@ -22,7 +22,7 @@ ELECTRICAL = {'Threshold','ThresholdOff','Resistance','Capacity','FeedbackGain',
               'NumDendriteMembranePartsVec','RelayCount','PulseLength','PulseAmplitude'}
 
 
-def signature(path):
+def signature(path,fields=ELECTRICAL):
     data = path.read_bytes()
     require(not any(s in data for s in (b'PacketMode',b'PacketTarget',b'IsNeedToTrain',b'TimeLearner')),
             'active training dependency')
@@ -30,7 +30,7 @@ def signature(path):
     params = {}
     def visit(part,prefix):
         for e in part.findall('Parameters/*'):
-            if e.tag in ELECTRICAL:
+            if e.tag in fields:
                 params[prefix+'.'+e.tag] = e.text
         for child in part.findall('Components/*'):
             visit(child,prefix+'.'+child.tag)
@@ -40,6 +40,35 @@ def signature(path):
     connections = sorted(links_from(root.find('Links')))
     require(len(connections)==len(set(connections)),'duplicate connection')
     return params,connections
+
+
+def check_topology(folder,request,values,links):
+    from TimeLearner.limits.fork_probe import signature as wiring, node, wire
+    fields=ELECTRICAL | {'UseElementDefaults','UseAverageDendritesPotential','StructureBuildMode',
+                         'RestingResistance','FBResistance','Type','UseAverageSynapsis'}
+    values,_=signature(folder/'Model_00.xml',fields)
+    other,_=signature(folder/'Parameters_00.xml',fields)
+    require(values==other and values['Model.Neuron.UseElementDefaults']=='0','topology defaults')
+    split,tip = request['site'],request['tip']
+    join = int(request['topology']=='fork')
+    graph = wiring(folder)
+    require(graph['mode']=='0' and graph['soma']=='1' and graph['average']=='1'
+            and len(graph['order'])==tip+split-join+2,'explicit cable order')
+    expected = []
+    for channel,generator in [('ExcChannel','NegGenerator'),('InhChannel','PosGenerator')]:
+        def part(depth,side=False):
+            return node(depth,side)+'.'+channel
+        expected.extend([wire('Neuron.'+generator,part(i)) for i in [tip,split]])
+        for i in range(1,tip+1):
+            expected.append(wire(part(i),part(i-1,i==split+1)))
+        for i in range(split,join,-1):
+            expected.append(wire(part(i,True),part(i-1,i-1>join)))
+            for key in ['Capacity','Resistance','UseAveragePotential','RestingResistance',
+                        'FBResistance','Type','UseAverageSynapsis']:
+                require(values['Model.'+part(i,True)+'.'+key]==values['Model.'+part(i)+'.'+key],
+                        'side cable parameters')
+    actual=[e for e in links if e[2].startswith('Neuron.') and e[3]=='ChannelInputs']
+    require(sorted(actual)==sorted(expected),'unexpected channel wiring')
 
 
 def check_graph(folder,model,method):
@@ -61,6 +90,8 @@ def check_graph(folder,model,method):
                     and float(values['Model.'+target+'.Resistance'])==r,'relay or resistance')
     else:
         length = request.get('tip',request['length'])
+        if 'topology' in request:
+            check_topology(folder,request,values,links)
         require(int(values['Model.Neuron.NumDendriteMembranePartsVec'])==length,'cable length')
         positions = [1,request['site'],request['length']]
         if 'tip' in request:
@@ -125,6 +156,7 @@ def run_trial(a):
         signatures.add(pre)
         require(len(signatures)==1,'graph changed with stimulus')
         for attempt in range(2):
+            require(not (folder/'Signals/trace.csv').exists(),'stale recording')
             snapshot = folder/('before'+str(attempt))
             snapshot.mkdir()
             for filename in ('Project.ini','Model_00.xml','Parameters_00.xml','Interface.xml'):
@@ -143,7 +175,7 @@ def run_trial(a):
             require(code==0 and b'Project saved' in (snapshot/'console.log').read_bytes(),'project execution')
             require(pre==check_graph(folder,model,method),'graph changed on disk')
             csv_file = snapshot/'trace.csv'
-            shutil.copyfile(folder/'Signals/trace.csv',csv_file)
+            (folder/'Signals/trace.csv').rename(csv_file)
             events = trace(csv_file,rows[i],a.samples)
             if attempt:
                 require(sha(csv_file)==sha(folder/'before0/trace.csv'),'changed raw signals after reopening')
