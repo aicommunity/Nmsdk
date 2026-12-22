@@ -38,7 +38,9 @@ def main():
                         help='Independent labelled physical source. No assigned target in the learner.')
     parser.add_argument('--family',type=int,choices=[1,2],default=1)
     parser.add_argument('--resume-structure',type=Path)
-    parser.add_argument('--adjust',choices=['zero','R','C','RC','fixed','joint','structure'])
+    parser.add_argument('--adjust',choices=['zero','R','C','RC','fixed','joint','structure',
+                                            'single','threshold','history','historyRC'])
+    parser.add_argument('--penalty',type=int,choices=range(1,9),default=1)
     parser.add_argument('--scope',type=int,choices=[1,2,4],default=4)
     parser.add_argument('--rank',type=int,choices=range(4),default=0)
     parser.add_argument('--topology',choices=['fork','soma'],
@@ -77,6 +79,8 @@ def main():
         job['calibration']['topology'] = a.topology
     if bool(a.resume_structure)!=bool(a.adjust):
         raise ValueError('missing continuation setting')
+    if a.penalty!=1 and a.adjust not in ('threshold','history','historyRC'):
+        raise ValueError('cost requires history')
     if a.resume_structure:
         from TimeLearner.limits.labelled_reader import verify
         initial=verify(a.resume_structure)
@@ -86,10 +90,14 @@ def main():
         previous=properties(a.resume_structure/'project')
         job['calibration']['continuation']=dict(version=1,mode=a.adjust,
             source=previous['PacketCalibration'],model=json.loads(previous['PacketModel']))
-        if a.adjust in ('fixed','joint','structure'):
+        if a.adjust in ('fixed','joint','structure','single'):
             job['calibration']['continuation'].update(version=2,scope=a.scope,rank=a.rank)
         elif a.scope!=4 or a.rank:
             raise ValueError('scope requires a paired continuation')
+        elif a.adjust in ('threshold','history','historyRC'):
+            from TimeLearner.limits.history_panel import history_panel
+            job['calibration']['continuation'].update(version=3,penalty=a.penalty,
+                                                      fragments=history_panel(rows))
     design(job)
     job.update(binary=a.expected_sha,node=a.node,limit=a.limit)
     if a.export:

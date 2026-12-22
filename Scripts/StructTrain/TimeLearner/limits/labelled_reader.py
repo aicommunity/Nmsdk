@@ -12,6 +12,7 @@ from TimeLearner.common_temporal_allocation import labelled_controls
 from TimeLearner.common_temporal_comparison import require, valid_id, packet
 from TimeLearner.packet_project_worker import sha, properties
 from TimeLearner.limits.protocol import classify, fixed, score, YES, NO, WIDTH
+from TimeLearner.limits.history_panel import history_panel,history_requests,point
 
 HEADER = struct.Struct('>ii5d')
 SAMPLE = struct.Struct('>5d')
@@ -24,19 +25,26 @@ def design(job):
         panel=dict(spec)
         ext=panel.pop('continuation')
         study=ext['version']==2
+        past=ext['version']==3
+        prior=design(dict(job,baseline=1,calibration=panel))
+        if past:
+            require(ext['mode'] in ('threshold','history','historyRC') and
+                    type(ext['penalty']) is int and 1<=ext['penalty']<=8 and
+                    ext['fragments']==history_panel(prior[0]),'history design')
         if study:
             width,rank=ext['scope'],ext['rank']
             require(type(width) is int and type(rank) is int and width in (1,2,4)
                     and 0<=rank<=4-width and rank%width==0 and
-                    (ext['mode'] in ('fixed','joint') or (ext['mode']=='structure' and width==4)),
+                    (ext['mode'] in ('fixed','joint') or (ext['mode'] in ('structure','single') and width==4)),
                     'comparison design')
-        require(set(ext)=={'version','mode','model','source'}|({'scope','rank'} if study else set())
-                and (study or ext['version']==1 and ext['mode'] in ('zero','R','C','RC'))
+        require(set(ext)=={'version','mode','model','source'}|({'scope','rank'} if study else
+                {'fragments','penalty'} if past else set())
+                and (study or past or ext['version']==1 and ext['mode'] in ('zero','R','C','RC'))
                 and json.loads(ext['source'])==panel and
                 ext['model']['baseline']==1 and ext['model']['label_version']==panel['version'] and
                 job['baseline']==2 and ext['model']['separated'] is True and
                 valid_id(ext['model']['sha256']),'invalid origin')
-        return design(dict(job,baseline=1,calibration=panel))
+        return prior
     if 'topology' in spec:
         require(job['method']=='D' and job['baseline']==1 and spec['version']==3 and
                 spec['topology'] in ('soma','fork'),'topology setting')
@@ -122,7 +130,12 @@ def study_requests(q,method,ext,epochs):
         path=1 if abs(d[0])>abs(d[1]) else 2
         return path,1 if d[path-1]>0 else -1
     expected=[q]
-    if mode=='structure':
+    if mode=='single':
+        path,step=coordinate(epochs[0])
+        proposal=displace(q,path,step) or displace(q,path,-step)
+        if proposal:
+            expected.append(proposal)
+    elif mode=='structure':
         priority=coordinate(epochs[0])[0]
         for path in [priority,3-priority]:
             base=winner(len(expected))['request']
@@ -264,6 +277,7 @@ def verify(folder):
                 require(o==traces[count+k],'non-deterministic repeat')
         traces.append(o)
     n = sum(r['role']=='train' for r in rows)
+    past=spec.get('continuation',{}).get('version')==3
     if presented or 'continuation' in spec:
         epochs = evidence['passes']
         budget = (6 if job['method']=='D' else 4) + (2 if job['baseline']==2 else 0)
@@ -275,6 +289,8 @@ def verify(folder):
             expected=[q]
             if ext['version']==2:
                 expected=study_requests(q,job['method'],ext,epochs)
+            if past:
+                expected,chosen=history_requests(q,job['method'],ext,epochs,rows[:n],bounds)
             for dc in {'zero':[],'R':[0],'C':[-1,1],'RC':[-1,1]}.get(ext['mode'],[]):
                 r=dict(q)
                 num=4 if job['method']=='A' or 'tip' in q else 3
@@ -295,7 +311,7 @@ def verify(folder):
             b0 = bounds(rows[:n],observations)
             require(abs(epoch['score']-(b0['high']-b0['low'])/(b0['high']+b0['low']))<1e-12,
                     'presentation score')
-        selected = max(range(len(epochs)),key=lambda i:epochs[i]['score'])
+        selected = chosen if past else max(range(len(epochs)),key=lambda i:epochs[i]['score'])
         require(evidence['selected']==selected and evidence['request']==epochs[selected]['request']
                 and all(abs(x[key]-y[key])<1e-11 for x,y in zip(epochs[selected]['observations'],traces[:n])
                         for key in ('early','late','tail')),'presentation selection or measurement')
@@ -306,7 +322,8 @@ def verify(folder):
     require(b==evidence['bounds'] and success==(b['low']<b['high'])==evidence['separated'],
             'incorrect bounds')
     if success:
-        require(0<model['threshold']<1 and model['threshold']==(b['low']+b['high'])*.5,
+        theta=point(b['low'],b['high'],epochs[selected]['fragments'],ext['penalty'],True)[2] if past else (b['low']+b['high'])*.5
+        require(0<model['threshold']<1 and model['threshold']==theta,
                 'wrong threshold')
     # Only the verifier has this post-training assignment. The project and
     # the worker never receive a target in version 3.

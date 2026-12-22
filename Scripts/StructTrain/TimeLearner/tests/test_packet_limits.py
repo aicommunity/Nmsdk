@@ -9,6 +9,30 @@ from ..limits.protocol import (EXACT, NO, TOLERANT, UNGRADED, YES, allocation, a
 class TestLimits(unittest.TestCase):
     target = (20, 140, 340, 520)
 
+    def test_fragment_teacher_uses_only_training_rows(self):
+        from ..limits.history_panel import history_panel
+        rows=[dict(ticks=list(self.target),label=YES,role='train'),
+              dict(ticks=[20,110,340,520],label=NO,role='train')]
+        panel=history_panel(rows)
+        self.assertEqual(panel,history_panel(rows+[dict(ticks=[20,150,340,520],role='calibration',label=YES)]))
+        self.assertEqual(len(panel),12)
+        self.assertEqual(len({tuple(r['ticks']) for r in panel}),12)
+        for r in panel:
+            self.assertEqual(r['ticks'][-1],920)
+            self.assertEqual(set(r),{'ticks','role','label'})
+            self.assertTrue(all(b-a>=40 for a,b in zip(r['ticks'],r['ticks'][1:])))
+
+    def test_history_selection_and_calibration_are_separate(self):
+        from ..limits.history_panel import point
+        p=dict(early=.1,late=.55,tail=.23,accept=True,calibration=False)
+        q=dict(early=.2,late=.58,tail=.12,accept=False,calibration=True)
+        self.assertEqual(point(.4,.6,[p,q],1,False),point(.4,.6,[p],1,False))
+        self.assertAlmostEqual(point(.4,.6,[p,q],1,True)[2],.59)
+        self.assertEqual(point(.56,.6,[p,q],1,False)[0],-1)
+        self.assertEqual(point(.6,.4,[p,q],1,False)[2],0)
+        p['early']=.8
+        self.assertEqual(point(.4,.6,[p,q],4,False)[0],-5)
+
     def test_electrical_scopes_follow_path_length(self):
         from ..limits.labelled_reader import study_requests
         epochs=[dict(score=x) for x in (0.,.1,.2,.3)]
