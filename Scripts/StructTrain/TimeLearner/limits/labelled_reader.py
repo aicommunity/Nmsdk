@@ -50,7 +50,9 @@ def design(job):
                 spec['topology'] in ('soma','fork'),'topology setting')
     if spec.get('version')==3:
         rows = spec['rows']
-        require(job['target']==[] and set(spec)-{'topology'}=={'version','plastic','rule','rows'}
+        if 'threshold_rule' in spec:
+            require(spec['threshold_rule']=='groups' and spec['rule']=='tolerant','threshold rule')
+        require(job['target']==[] and set(spec)-{'topology','threshold_rule'}=={'version','plastic','rule','rows'}
                 and type(spec['plastic']) is bool and spec['rule'] in ('exact','tolerant')
                 and 3<=len(rows)<=32,'presentation schema')
         n = sum(r['role']=='train' for r in rows)
@@ -323,6 +325,11 @@ def verify(folder):
             'incorrect bounds')
     if success:
         theta=point(b['low'],b['high'],epochs[selected]['fragments'],ext['penalty'],True)[2] if past else (b['low']+b['high'])*.5
+        if 'threshold_rule' in spec:
+            from TimeLearner.limits.threshold_groups import rule
+            require(presented and not past, 'unexpected grouped threshold')
+            training = [dict(**r, **o) for r,o in zip(rows[:n],traces[:n])]
+            theta = rule(training, b['low'], b['high'])['theta']
         require(0<model['threshold']<1 and model['threshold']==theta,
                 'wrong threshold')
     # Only the verifier has this post-training assignment. The project and

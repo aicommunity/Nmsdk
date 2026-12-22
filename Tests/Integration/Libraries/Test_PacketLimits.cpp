@@ -9,6 +9,29 @@ namespace L=NMSDK::TimeLearner::ShortPacket::Limits;
 
 int main() {
     {
+        using P=L::TrainingPeak;
+        using B=L::Label;
+        std::vector<P> rows{
+            {{20,100,300,520},B::Positive,.05,.80},
+            {{20,103,299,520},B::Positive,.05,.81},
+            {{20,110,310,520},B::Positive,.05,.85},
+            {{20,160,320,520},B::Negative,.10,.20},
+            {{20,170,330,520},B::Negative,.08,.10}
+        };
+        auto g=L::estimateShift(rows);
+        CHECK(g.supported && std::abs(g.positive-.05)<1e-14 && std::abs(g.negative-.10)<1e-14);
+        CHECK(std::abs(g.choose(.2,.8)-.525)<1e-14);
+        CHECK(g.choose(.4,.5)==(.4+.5)*.5);
+        std::reverse(rows.begin(),rows.end());
+        const auto swapped=L::estimateShift(rows);
+        CHECK(swapped.negative==g.negative && swapped.positive==g.positive);
+        rows.back().before=.26;
+        CHECK(std::abs(L::estimateShift(rows).negative-.06)<1e-14);
+        rows.erase(rows.begin());
+        CHECK(!L::estimateShift(rows).supported);
+        CHECK(L::estimateShift(rows).choose(.2,.8)==.5);
+    }
+    {
         struct Pass {
             double value;
             double margin() const { return value; }
