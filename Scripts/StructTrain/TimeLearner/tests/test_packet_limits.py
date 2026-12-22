@@ -9,6 +9,35 @@ from ..limits.protocol import (EXACT, NO, TOLERANT, UNGRADED, YES, allocation, a
 class TestLimits(unittest.TestCase):
     target = (20, 140, 340, 520)
 
+    def test_electrical_scopes_follow_path_length(self):
+        from ..limits.labelled_reader import study_requests
+        epochs=[dict(score=x) for x in (0.,.1,.2,.3)]
+        for method in ('A','D'):
+            key='synapse_ohms' if method=='A' else 'contact_ohms'
+            for scope,rank in [(4,0),(2,0),(2,2),(1,1)]:
+                ext=dict(mode='fixed',scope=scope,rank=rank)
+                base,minus,plus,both,res=study_requests({},method,ext,epochs)
+                for i in range(4):
+                    loc=i if method=='A' else 3-i
+                    active=rank<=loc<rank+scope
+                    self.assertAlmostEqual(minus['receiver_scales'][i],.99 if active else 1.)
+                    self.assertAlmostEqual(plus['receiver_scales'][i],1.01 if active else 1.)
+                    self.assertAlmostEqual(res[key][i],85140000. if active else 86000000.)
+                self.assertEqual(both,{**plus,**res})
+                self.assertEqual(base,{})
+
+    def test_joint_uses_winning_measured_geometry(self):
+        from ..limits.labelled_reader import study_requests
+        q=dict(unit_links=[12,10,7,2])
+        ext=dict(mode='joint',scope=2,rank=0)
+        epochs=[dict(score=x) for x in (0.,.2,.1,.15)]
+        epochs[1].update(request=dict(q,receiver_scales=[.99,.99,1.,1.]),
+                         observations=[dict(source=self.target,label=YES,early=.1,late=.5),
+                                       dict(source=[20,170,340,520],label=NO,early=.2,late=.3,tail=.1)])
+        proposals=study_requests(q,'A',ext,epochs)
+        self.assertEqual(proposals[-1],dict(proposals[1],unit_links=[12,11,7,2]))
+        self.assertEqual(q['unit_links'],[12,10,7,2])
+
     def test_explicit_cables_do_not_change_the_teaching_panel(self):
         from ..limits.labelled_reader import design
         rows=[dict(ticks=list(self.target),label=YES,role='train'),
