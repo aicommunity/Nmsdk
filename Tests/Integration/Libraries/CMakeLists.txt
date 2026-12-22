@@ -410,6 +410,11 @@ if(NMSDK_ENABLE_PACKET_PROJECT_TESTS AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
                     "${CMAKE_SOURCE_DIR}" "$<TARGET_FILE:NeuroModelerConsole>" "${method}")
         set_tests_properties(PulseLib_PacketProject_${method} PROPERTIES
             LABELS "PacketMode;long" TIMEOUT 2800)
+        add_test(NAME PulseLib_PacketPlain_${method}
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/Test_PacketPlain.py"
+                    "${CMAKE_SOURCE_DIR}" "$<TARGET_FILE:NeuroModelerConsole>" "${method}")
+        set_tests_properties(PulseLib_PacketPlain_${method} PROPERTIES
+            LABELS "PacketMode;long" TIMEOUT 2400)
     endforeach()
 endif()
 

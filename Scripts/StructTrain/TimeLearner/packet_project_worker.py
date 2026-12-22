@@ -32,6 +32,12 @@ def prepare(folder, template, task):
     raw.mkdir()
     edits = dict(PacketMode='1', IsNeedToTrain=str(int(task['train'])),
                  PacketTraceDirectory=str(raw.resolve()), PacketModel=task['model'])
+    if task.get('export'):
+        edits['PacketExportDirectory']=str(folder.resolve())
+    if task.get('hold_request'):
+        if not task['train'] or task['method'] != 'D':
+            raise ValueError('external training mode requires a branch training job')
+        edits['CalculateMode'] = '1'
     if task.get('robust'):
         edits['PacketRobustness'] = '1'
     if 'baseline' in task:
@@ -48,7 +54,8 @@ def prepare(folder, template, task):
         for key, value in edits.items():
             field = props.find(key)
             if field is None:
-                kind = {'PacketRobustness': 'b', 'PacketBaseline': 'i', 'PacketPrefixWindow': 'b'}.get(key, 'std::string')
+                kind = {'PacketRobustness': 'b', 'PacketBaseline': 'i', 'PacketPrefixWindow': 'b',
+                        'CalculateMode': 'i'}.get(key, 'std::string')
                 field = ET.SubElement(props, key, Type=kind,
                                       PType='257', IoType='17')
             field.text = value

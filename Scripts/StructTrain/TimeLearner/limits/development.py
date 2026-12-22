@@ -30,6 +30,7 @@ def main():
     parser.add_argument('--limit',type=int,default=900)
     parser.add_argument('--cold',type=Path,help='Successful training folder')
     parser.add_argument('--present',type=int,nargs='+',action='append')
+    parser.add_argument('--export',action='store_true',help='Export the confirmed graph to project/network')
     a = parser.parse_args()
     base = Path('/media/user/Data' if a.node==17 else '/home/user')/'Nmsdk-TimeLearner-Research'
     template = Path(__file__).resolve().parents[4]/'Bin/Configs/SpikeSamples/StructTrain/Packet25'/('C3-'+a.method)
@@ -37,13 +38,15 @@ def main():
         raise ValueError('binary mismatch')
     job = task(a.method,a.family,[20,*a.target,520],a.rule,[[20,*p,520] for p in a.calibration])
     job.update(binary=a.expected_sha,node=a.node,limit=a.limit)
+    if a.export:
+        job.update(export=True)
     if a.cold:
         original = json.loads((a.cold/'job.json').read_bytes())
         state = properties(a.cold/'project')
-        if (not a.present or state['PacketPhase']!='Done' or not state['PacketModel']
-                or any(job[k]!=original[k] for k in job if k not in ('limit','node'))):
+        if (not (a.present or a.export) or state['PacketPhase']!='Done' or not state['PacketModel']
+                or any(job[k]!=original[k] for k in job if k not in ('limit','node','export'))):
             raise ValueError('invalid training source')
-        job.update(train=False,model=state['PacketModel'],inputs=dict(version=2,windows=a.present))
+        job.update(train=False,model=state['PacketModel'],inputs=dict(version=2,windows=a.present) if a.present else [])
     elif a.present:
         raise ValueError('no test inputs while training')
     root = a.folder.resolve()
@@ -69,6 +72,10 @@ def main():
           state.get('PacketWindows'),state.get('PacketResponses'),flush=True)
     if usage['code']!=0 or state.get('PacketPhase') not in ('Done','Failed'):
         raise RuntimeError('incomplete worker')
+    if a.export and state.get('PacketPhase')=='Done':
+        if (state.get('PacketExportError')!='' or state.get('PacketExportDirectory')!=''
+                or not (root/'project/network/connections.json').is_file()):
+            raise RuntimeError('export failed: '+str(state.get('PacketExportError')))
 
 
 if __name__=='__main__':
