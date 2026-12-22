@@ -91,7 +91,7 @@ def run(folder, template, task_file, exe, loader, node):
                 or not isinstance(spec.get('rows'),list) or not 1 <= len(spec['rows']) <= 64):
             raise ValueError('invalid labelled training request')
         # Bound simulation time independently of the realised legal neighbour count.
-        n = (9 if spec['rule']=='exact' else 17)+len(spec['rows'])
+        n = (9 if spec['rule']=='exact' else 17)+len(spec['rows'])+len(spec.get('training',[]))
         seconds = (3*n*1600+1000)/20000
     args = [*loader, exe, '--config', folder / 'Project.ini', '--start-calc',
             '--calc-time', str(seconds), '--save-project', '--exit-after-calc']

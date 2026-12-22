@@ -42,7 +42,16 @@ inline std::vector<Model> read(std::istream& in) {
     }
     return v;
 }
-struct Peaks { double all = 0, early = 0, late = 0; int at = 0; }; // early — до начала последнего импульса
+struct Peaks {
+    double all = 0, early = 0, late = 0; int at = 0;
+    // Keep the historical unbounded late peak for archive replays.
+    double response = 0, tail = 0;
+    void window(int k, int last, int N, double value) {
+        if (k < last) return;
+        double& peak = k <= last+500*N ? response : tail;
+        peak = std::max(peak,value);
+    }
+};
 
 // Отклонения параметров для проверки устойчивости (доли; пустые — номинал).
 struct Spread { std::vector<double> cap, g; double gain = 1, turn = 1; };
@@ -81,6 +90,7 @@ inline void branch(const Model& m, const Train* x, int count, Peaks* out, int N 
             const double y = v[size_t(k)*W+w];
             if (y > p.all) { p.all = y; p.at = k; }
             if (k < last) p.early = std::max(p.early, y); else p.late = std::max(p.late, y);
+            p.window(k,last,N,y);
         }
         out[w] = p;
     }
@@ -124,6 +134,7 @@ inline Peaks axon(const Model& m, const Train& x, int N = 1, int S = 2400, int l
     for (int k = 0; k < S*N; k++) {
         if (v[k] > p.all) { p.all = v[k]; p.at = k; }
         if (k < last) p.early = std::max(p.early, v[k]); else p.late = std::max(p.late, v[k]);
+        p.window(k,last,N,v[k]);
     }
     return p;
 }
