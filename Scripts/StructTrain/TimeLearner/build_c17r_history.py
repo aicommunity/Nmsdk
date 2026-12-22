@@ -38,7 +38,11 @@ def instrument(s):
             Require(onsets<4+offset && (offset && !onsets ? pattern[0] :
                     pattern[onsets-offset]+100*offset)==tick,"packet_stimulus_tick");''')
     edit('onsets==(pattern[3]<0 ? 3 : 4)','onsets==4+int(index>=2)')
-    edit('if(start){\n                s.panel={ticks};','''Require(!start && baseline==5,"history_inference_only");
+    if 's.readCalibration(ticks,spec.object())' in s:
+        edit('if(start && s.labelled) {','''Require(!start && baseline==5,"history_inference_only");
+            if(start && s.labelled) {''')
+    else:
+        edit('if(start){\n                s.panel={ticks};','''Require(!start && baseline==5,"history_inference_only");
             if(start){
                 s.panel={ticks};''')
     return s

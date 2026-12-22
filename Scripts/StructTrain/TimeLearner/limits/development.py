@@ -1,0 +1,75 @@
+"""One registered development job, separate directories for fitting and cold recognition."""
+import argparse
+import json
+from pathlib import Path
+import shutil
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from TimeLearner.packet_project_worker import properties, run, sha, write
+from TimeLearner.limits.protocol import EXACT, TOLERANT, classify, fixed
+
+
+def task(method, family, target, rule, calibration):
+    center = fixed(target)
+    return dict(train=True, model='', method=method, robust=True, baseline=family, target=list(center),
+                inputs=[], calibration=dict(version=2,rule=rule,rows=[
+                    dict(ticks=list(fixed(x)),label=classify(center,x,rule)[1]) for x in calibration]))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('node', type=int, choices=[4,11,17])
+    parser.add_argument('executable',type=Path)
+    parser.add_argument('expected_sha')
+    parser.add_argument('folder',type=Path)
+    parser.add_argument('method',choices=['A','D'])
+    parser.add_argument('rule',choices=[EXACT,TOLERANT])
+    parser.add_argument('target',type=int,nargs=2)
+    parser.add_argument('--calibration',type=int,nargs=2,action='append',required=True)
+    parser.add_argument('--family',type=int,choices=[1,2],default=1)
+    parser.add_argument('--limit',type=int,default=900)
+    parser.add_argument('--cold',type=Path,help='Successful training folder')
+    parser.add_argument('--present',type=int,nargs='+',action='append')
+    a = parser.parse_args()
+    base = Path('/media/user/Data' if a.node==17 else '/home/user')/'Nmsdk-TimeLearner-Research'
+    template = Path(__file__).resolve().parents[4]/'Bin/Configs/SpikeSamples/StructTrain/Packet25'/('C3-'+a.method)
+    if a.expected_sha!=sha(a.executable):
+        raise ValueError('binary mismatch')
+    job = task(a.method,a.family,[20,*a.target,520],a.rule,[[20,*p,520] for p in a.calibration])
+    job.update(binary=a.expected_sha,node=a.node,limit=a.limit)
+    if a.cold:
+        original = json.loads((a.cold/'job.json').read_bytes())
+        state = properties(a.cold/'project')
+        if (not a.present or state['PacketPhase']!='Done' or not state['PacketModel']
+                or any(job[k]!=original[k] for k in job if k not in ('limit','node'))):
+            raise ValueError('invalid training source')
+        job.update(train=False,model=state['PacketModel'],inputs=dict(version=2,windows=a.present))
+    elif a.present:
+        raise ValueError('no test inputs while training')
+    root = a.folder.resolve()
+    root.mkdir()
+    runtime = root/'runtime'
+    runtime.mkdir()
+    exe = runtime/'NeuroModelerConsole'
+    shutil.copy2(a.executable,exe)
+    shutil.copy2(a.executable.with_suffix('.ini'),exe.with_suffix('.ini'))
+    loader = []
+    if a.node!=17:
+        ld = runtime/'ld-linux-x86-64.so.2'
+        shutil.copy2(base/'autonomous-59/runtime/Release'/ld.name,ld)
+        loader = [ld,'--library-path',base/'d7-rx-01/lib']
+    write(root/'job.json',job)
+    write(root/'source.json',dict(binary=sha(exe),ini=sha(exe.with_suffix('.ini')),
+          template={p:sha(template/p) for p in ('Project.ini','Model_00.xml','Parameters_00.xml','Interface.xml')},
+          loader=sha(loader[0]) if loader else None,trained_on=sha(a.cold/'job.json') if a.cold else None))
+    run(root/'project',template,root/'job.json',exe,loader,a.node)
+    state = properties(root/'project')
+    usage = json.loads((root/'project/usage.json').read_bytes())
+    print(root.name,usage['code'],usage['wall'],state.get('PacketPhase'),state.get('PacketError'),
+          state.get('PacketWindows'),state.get('PacketResponses'),flush=True)
+    if usage['code']!=0 or state.get('PacketPhase') not in ('Done','Failed'):
+        raise RuntimeError('incomplete worker')
+
+
+if __name__=='__main__':
+    main()

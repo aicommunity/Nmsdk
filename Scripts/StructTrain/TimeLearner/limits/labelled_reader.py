@@ -1,0 +1,151 @@
+"""Independent v4 measurement, confirmation and repeat checks for a development fit."""
+from hashlib import sha256
+import gzip
+import json
+import math
+from pathlib import Path
+import struct
+import sys
+if __name__ == '__main__':
+    sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from TimeLearner.common_temporal_allocation import labelled_controls
+from TimeLearner.common_temporal_comparison import require, valid_id, packet
+from TimeLearner.packet_project_worker import sha, properties
+from TimeLearner.limits.protocol import classify, score, YES, NO, WIDTH
+
+HEADER = struct.Struct('>ii5d')
+SAMPLE = struct.Struct('>5d')
+N = 1600
+
+
+def design(job):
+    spec = job['calibration']
+    require(set(spec)=={'version','rule','rows'} and spec['version']==2 and
+            1<=len(spec['rows'])<=64, 'calibration schema')
+    planned, skipped = labelled_controls(job['target'],spec['rule'])
+    rows = [dict(ticks=list(x),label=y,role='train') for x,y in planned]
+    seen = {x for x,_ in planned}
+    for r in spec['rows']:
+        t = tuple(r['ticks'])
+        expected = classify(job['target'],t,spec['rule'])[1]
+        require(t not in seen and expected in (YES,NO) and r['label']==expected and
+                set(r)=={'label','ticks'}, 'calibration leak or class')
+        rows.append(dict(ticks=list(t),label=expected,role='calibration'))
+        seen.add(t)
+    return rows, [dict(ticks=list(x),reason=y) for x,y in skipped]
+
+
+def analyse(data, expected, level):
+    t = expected['ticks']
+    source = {x+k for x in t for k in range(WIDTH)}
+    values, events = [], []
+    previous = 0
+    for i,(clock,x,y,v,h) in enumerate(SAMPLE.iter_unpack(data)):
+        require(abs(clock-i/20000)<=2e-12 and x==int(i in source) and y in (0.,1.)
+                and math.isfinite(v) and h==level,'corrupt measurement')
+        if y and not previous:
+            events.append(i)
+        previous = y
+        values.append(v)
+    require(len(values)==N,'incomplete signal')
+    return dict(early=max(values[:520]),late=max(values[520:1021]),tail=max(values[1021:]),
+                spikes=events,sha=sha256(data).hexdigest())
+
+
+def bounds(rows, observations):
+    forbidden = []
+    late = []
+    for i,(r,o) in enumerate(zip(rows,observations)):
+        if r['label']==YES:
+            forbidden.append(o['early'])
+            late.append((o['late'],i))
+        else:
+            forbidden.append(max(o['early'],o['late'],o['tail']))
+    high, j = min(late)
+    low = max(forbidden)
+    return dict(low=low,high=high,upper_row=j,lower_row=forbidden.index(low),
+                positive=len(late),negative=len(rows)-len(late))
+
+
+def verify(folder):
+    task = folder/'job.json'
+    job = json.loads(task.read_bytes())
+    require(job['train'] and not job['model'] and not job['inputs'] and job['robust']
+            and job['baseline'] in (1,2), 'training job')
+    root = folder/'project'
+    use = json.loads((root/'usage.json').read_bytes())
+    before = json.loads((root/'initial.json').read_bytes())
+    after = properties(root)
+    require(use['task']==sha(task) and use['code']==0 and job['node']==use['node'] and
+            job['binary']==use['binary'] and use['parameters']==sha(root/'Parameters_00.xml')
+            and use['initial']==sha(root/'initial.json'), 'project integrity')
+    component = {'A':'NNeuronAxoneTimeLearner','D':'NNeuronTimeLearnerBranch'}[job['method']]
+    for p,flag in ((before,'1'),(after,'0')):
+        require(p['IsNeedToTrain']==flag and p['component']==component and p['PacketMode']=='1'
+                and p['PacketRobustness']=='1' and p['PacketBaseline']==str(job['baseline']),
+                'component or request')
+        for field in ('Target','Calibration','Inputs'):
+            require(json.loads(p['Packet'+field])==job[field.lower()],'project panel')
+    success = after['PacketPhase']=='Done'
+    require(not before['PacketModel'] and (not after['PacketError'] and after['PacketModel']
+            if success else after['PacketPhase']=='Failed' and after['PacketError']=='packet_training_gap'
+            and not after['PacketModel']), 'unexpected training status')
+    evidence = json.loads(after['PacketEvidence'])
+    require(evidence['label_version']==2 and evidence['baseline']==job['baseline']
+            and valid_id(evidence['binding']) and
+            evidence['request']['ticks' if job['method']=='D' else 'center']==job['target'],
+            'wrong proposal')
+    if success:
+        model = json.loads(after['PacketModel'])
+        require(valid_id(model['sha256']) and all(model[k]==v for k,v in evidence.items()),
+                'measurement and model differ')
+    raw, = use['raw']
+    with gzip.open(root/'raw'/(raw['name']+'.gz')) as f:
+        content = f.read()
+    require(len(content)==raw['bytes'] and sha256(content).hexdigest()==raw['sha'],'raw digest')
+    header, data = content.split(b'\n',1)
+    info = json.loads(header)
+    rows, skipped = design(job)
+    require(info['version']==4 and info['samples']==N and info['frequency']==20000 and
+            info['request']==evidence['request'] and valid_id(info['revision']) and
+            info['examples']==rows and info['skipped']==skipped,'v4 header')
+    count = len(rows)
+    windows = (3 if success else 1)*count
+    size = HEADER.size+SAMPLE.size*N
+    require(len(data)==size*windows and int(after['PacketWindows'])==windows,'window count')
+    traces = []
+    for i in range(windows):
+        mode, k, level, *isi = HEADER.unpack_from(data,i*size)
+        require((mode,k)==divmod(i,count) and level==(.99 if mode==0 else model['threshold'])
+                and tuple(isi)==packet(tuple(rows[k]['ticks'])).isi,'stage or intervals')
+        o = analyse(data[i*size+HEADER.size:(i+1)*size],rows[k],level)
+        if mode==0:
+            require(not o['spikes'],'unexpected reset during measurement')
+        else:
+            require(score(rows[k]['label'],520,o['spikes'])['correct'] and
+                    model['confirmed_events'][k]==o['spikes'],'working threshold')
+            if mode==2:
+                require(o==traces[count+k],'non-deterministic repeat')
+        traces.append(o)
+    n = sum(r['role']=='train' for r in rows)
+    b = bounds(rows,traces[:count])
+    train = bounds(rows[:n],traces[:n])
+    require(all(abs(train[k]-evidence['stability'][k])<1e-10 for k in ('low','high')),
+            'prediction mismatch')
+    require(b==evidence['bounds'] and success==(b['low']<b['high'])==evidence['separated'],
+            'incorrect bounds')
+    if success:
+        require(0<model['threshold']<1 and model['threshold']==(b['low']+b['high'])*.5,
+                'wrong threshold')
+    return dict(name=folder.name,method=job['method'],target=job['target'],rule=job['calibration']['rule'],
+                family=job['baseline'],success=success,measurement=b,train=train,
+                weak=rows[b['upper_row']]['ticks'],limiter=rows[b['lower_row']]['ticks'],
+                threshold=model['threshold'] if success else None,windows=windows,skipped=len(skipped),
+                binary=job['binary'],signal=raw['sha'],model=model['sha256'] if success else None,
+                node=job['node'],wall=use['wall'],observations=[dict(**r,**o)
+                    for r,o in zip(rows,traces[:count])])
+
+
+if __name__=='__main__':
+    for argument in sys.argv[1:]:
+        print(json.dumps(verify(Path(argument)),allow_nan=False,sort_keys=True))

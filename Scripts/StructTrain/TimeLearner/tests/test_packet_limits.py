@@ -9,6 +9,26 @@ from ..limits.protocol import (EXACT, NO, TOLERANT, UNGRADED, YES, allocation, a
 class TestLimits(unittest.TestCase):
     target = (20, 140, 340, 520)
 
+    def test_training_and_calibration_are_disjoint(self):
+        from ..limits.labelled_reader import design
+        job = dict(target=[20,60,100,520], calibration=dict(version=2,rule=TOLERANT,
+                   rows=[dict(ticks=[20,63,108,520],label=YES)]))
+        rows,skip = design(job)
+        self.assertEqual((len(rows),len(skip)),(6,12))
+        for t,label in [([20,60,110,520],YES),([20,60,121,520],NO),([20,63,108,520],NO)]:
+            job['calibration']['rows'] = [dict(ticks=t,label=label)]
+            with self.assertRaises(ValueError):
+                design(job)
+
+    def test_weakest_positive_and_negative_tail(self):
+        from ..limits.labelled_reader import bounds
+        rows = [dict(label=v) for v in (YES,NO,YES)]
+        measured = [dict(early=.1,late=.55,tail=.1),dict(early=.1,late=.25,tail=.4),
+                    dict(early=.1,late=.35,tail=.2)]
+        result = bounds(rows,measured)
+        self.assertEqual((result['lower_row'],result['upper_row']),(1,2))
+        self.assertEqual((result['low'],result['high']),(.4,.35))
+
     def test_inclusive_boundaries(self):
         for d, wanted in ((0,YES),(1,YES),(10,YES),(11,UNGRADED),(29,UNGRADED),(30,NO)):
             ticks = (20,140+d,340-d,520)
