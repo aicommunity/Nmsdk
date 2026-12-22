@@ -69,5 +69,15 @@ int main() {
     auto attached=L::fit({20,273,430,520},L::Rule::Tolerant,false,1,options);
     CHECK(attached.model.b.extension>attached.model.b.length && attached.final.high>attached.final.low);
     try {L::fit(edge,L::Rule::Exact,true,1,options);return 1;}catch(const std::invalid_argument&) {}
+    options={};
+    options.fixedGeometry=true;
+    const auto frozenA=L::fit(edge,L::Rule::Exact,true,1,options);
+    const auto frozenD=L::fit(edge,L::Rule::Exact,false,1,options);
+    CHECK(frozenA.proposals==0 && frozenD.proposals==0);
+    const Packet another{20,93,389,520};
+    CHECK(frozenA.model.a.delays==L::fit(another,L::Rule::Tolerant,true,2,options).model.a.delays);
+    const auto electrical=L::fit(another,L::Rule::Tolerant,false,2,options);
+    CHECK(frozenD.model.b.site==electrical.model.b.site && frozenD.model.b.length==electrical.model.b.length &&
+          frozenD.model.b.extension==electrical.model.b.extension && frozenD.model.b.contacts==electrical.model.b.contacts);
     std::cout << "PacketLimits passed\n";
 }

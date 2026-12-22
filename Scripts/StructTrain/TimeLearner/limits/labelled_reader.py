@@ -20,8 +20,11 @@ N = 1600
 
 def design(job):
     spec = job['calibration']
-    require(set(spec)-{'training','stem','first_contact'}=={'version','rule','rows'} and spec['version']==2 and
+    require(set(spec)-{'training','stem','first_contact','fixed_geometry'}=={'version','rule','rows'} and spec['version']==2 and
             1<=len(spec['rows'])<=64, 'calibration schema')
+    if 'fixed_geometry' in spec:
+        require(spec['fixed_geometry'] is True and not {'first_contact','stem'}.intersection(spec),
+                'fixed control settings')
     if 'first_contact' in spec:
         require(job['method']=='D' and spec['first_contact'] is True,'distal contact option')
     if 'stem' in spec:
@@ -115,6 +118,9 @@ def verify(folder):
     if 'stem' in spec:
         require(all(evidence['request'][k]==v for k,v in spec['stem'].items()),'stem changed')
     require(evidence['stability'].get('first_contact',False)==('first_contact' in spec),'distal contact binding')
+    require(evidence['stability'].get('fixed_geometry',False)==('fixed_geometry' in spec),'frozen geometry binding')
+    if 'fixed_geometry' in spec and job['baseline']==1:
+        require(evidence['edits']==evidence['stability']['proposals']==0,'fixed geometry was changed')
     if 'first_contact' in spec:
         r = evidence['request']
         require(r['tip']>r['length'] and abs(r['tip']-126)<=3 and

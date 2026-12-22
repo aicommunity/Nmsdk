@@ -32,6 +32,8 @@ def main():
                         help='Controlled departure from the nominal common stem (A only).')
     parser.add_argument('--first-contact',action='store_true',
                         help='Add a separate distal site for the first pulse (D only).')
+    parser.add_argument('--fixed-geometry',action='store_true',
+                        help='Use the common geometry for 167/166/167 ticks without structural updates.')
     parser.add_argument('--family',type=int,choices=[1,2],default=1)
     parser.add_argument('--limit',type=int,default=900)
     parser.add_argument('--cold',type=Path,help='Successful training folder')
@@ -49,6 +51,8 @@ def main():
         job['calibration']['stem'] = dict(gain=a.stem[0],turn_on=a.stem[1])
     if a.first_contact:
         job['calibration']['first_contact'] = True
+    if a.fixed_geometry:
+        job['calibration']['fixed_geometry'] = True
     from TimeLearner.limits.labelled_reader import design
     design(job)
     job.update(binary=a.expected_sha,node=a.node,limit=a.limit)
