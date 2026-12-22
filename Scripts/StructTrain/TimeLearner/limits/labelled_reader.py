@@ -20,8 +20,10 @@ N = 1600
 
 def design(job):
     spec = job['calibration']
-    require(set(spec)-{'training','stem'}=={'version','rule','rows'} and spec['version']==2 and
+    require(set(spec)-{'training','stem','first_contact'}=={'version','rule','rows'} and spec['version']==2 and
             1<=len(spec['rows'])<=64, 'calibration schema')
+    if 'first_contact' in spec:
+        require(job['method']=='D' and spec['first_contact'] is True,'distal contact option')
     if 'stem' in spec:
         stem = spec['stem']
         require(job['method']=='A' and set(stem)=={'gain','turn_on'} and
@@ -112,6 +114,11 @@ def verify(folder):
             and evidence['stability'].get('custom_stem',False)==('stem' in spec),'options mismatch')
     if 'stem' in spec:
         require(all(evidence['request'][k]==v for k,v in spec['stem'].items()),'stem changed')
+    require(evidence['stability'].get('first_contact',False)==('first_contact' in spec),'distal contact binding')
+    if 'first_contact' in spec:
+        r = evidence['request']
+        require(r['tip']>r['length'] and abs(r['tip']-126)<=3 and
+                'shared_resistance' not in r,'distal contact placement')
     require(evidence['label_version']==2 and evidence['baseline']==job['baseline']
             and valid_id(evidence['binding']) and
             evidence['request']['ticks' if job['method']=='D' else 'center']==job['target'],
