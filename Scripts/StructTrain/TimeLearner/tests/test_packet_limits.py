@@ -9,6 +9,62 @@ from ..limits.protocol import (EXACT, NO, TOLERANT, UNGRADED, YES, allocation, a
 class TestLimits(unittest.TestCase):
     target = (20, 140, 340, 520)
 
+    def test_primary_family_is_paired_and_adjusted(self):
+        from ..limits.series_compare import adjust,exact,interval
+        self.assertEqual(exact(0,0),1.)
+        self.assertEqual(exact(7,1),exact(1,7))
+        self.assertEqual(exact(7,1),18/256)
+        p=[{'p':x} for x in [.02,.01,1.,.026]]
+        adjust(p)
+        self.assertEqual([x['holm'] for x in p],[.06,.04,1.,.06])
+        self.assertFalse(interval([],1,'x'))
+        self.assertGreater(interval([0]*20,1,'x')['upper'],0)
+
+    def test_stream_units_are_recordings(self):
+        from ..limits.series_compare import stream_limits
+        fixed=dict(seconds=20,extra=1,extra_outside_grey=0)
+        rows=[dict(fixed,actual=k,miss=int(k==1)) for k in (0,1,9)]
+        miss,rate,outside=stream_limits(rows,'AT2','whole')
+        self.assertEqual((miss['n'],miss['target_mean']),(2,.5))
+        self.assertEqual((rate['n'],rate['target_mean']),(3,.05))
+        self.assertEqual(outside['ci'],'cases only')
+
+    def test_independent_inputs_and_leak_detection(self):
+        from ..limits.independent import ARMS,expected,guard,identity
+        t=list(self.target)
+        far=[20,200,360,520]
+        close=[20,143,342,520]
+        spec=dict(target=t,cal=dict(E=[far],T=[far,close]),nodes=dict.fromkeys(ARMS,11))
+        for arm in ARMS:
+            job=expected(spec,arm)
+            self.assertEqual(job['target'],[] if arm[2]=='3' else t)
+            self.assertFalse(job['inputs'])
+        # A shifted copy must be rejected before role and distance checks.
+        bad=[[x+17 for x in close]]*16
+        self.assertEqual(identity(bad[0]),tuple(close))
+        with self.assertRaisesRegex(ValueError,'control leak'):
+            guard(spec,{'near':bad},set(),set())
+
+    def test_grid_verifier_preserves_a_measured_miss(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from ..limits.grid_probe import confirm
+        with TemporaryDirectory() as td:
+            folder=Path(td)
+            (folder/'Signals').mkdir()
+            with (folder/'Signals/trace.csv').open('w') as f:
+                f.write('model_time,Model.DatasetMatrix.Generator1.Output,Model.Neuron.Output,'
+                        'Model.Neuron.LTZone.OutputPotential,Model.Follower.Dendrite1_1.ExcSynapse1.OutInCopy\n')
+                for i in range(1600):
+                    pulse=int(any(t<=i<t+20 for t in self.target))
+                    f.write(f'{i/20000},{pulse},0,0.01,0\n')
+            row=dict(ticks=self.target,early=.01,late=.01,tail=.01,first='silent',label=YES)
+            self.assertEqual(confirm(folder,row,False),([],0.))
+            with self.assertRaisesRegex(ValueError,'threshold decision'):
+                confirm(folder,dict(row,first='hit'),False)
+            with self.assertRaisesRegex(ValueError,'predicted extrema'):
+                confirm(folder,dict(row,late=.02),False)
+
     def test_moving_end_distance(self):
         from ..limits.edges import distance
         self.assertEqual(distance(self.target,[80,200,400,580]),0)

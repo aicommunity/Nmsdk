@@ -1,5 +1,6 @@
 #include "TimeLearner/PacketLabelledFit.h"
 #include "TimeLearner/PacketPresentation.h"
+#include "TimeLearner/BoundedTraining.h"
 #include <iostream>
 
 using namespace NMSDK::TimeLearner::ShortPacket;
@@ -7,6 +8,21 @@ namespace L=NMSDK::TimeLearner::ShortPacket::Limits;
 #define CHECK(test) do { if(!(test)){ std::cerr << __LINE__ << " " #test << '\n';return 1;} } while(false)
 
 int main() {
+    {
+        struct Pass {
+            double value;
+            double margin() const { return value; }
+        };
+        NMSDK::TimeLearner::BoundedPanelTraining<int,Pass> training(42,Pass{-.1},4);
+        int calls=0;
+        auto measure=[&](int site) { ++calls; return Pass{site==41 ? .2 : -.1}; };
+        CHECK(!training.propose(43,measure) && training.state()==42);
+        CHECK(training.propose(41,measure) && training.selectedPass()==2);
+        CHECK(!training.propose(42,measure) && training.state()==41);
+        CHECK(training.edits()==1 && training.measurement().margin()==.2);
+        try {training.propose(44,measure);return 1;}catch(const std::invalid_argument&) {}
+        CHECK(calls==3 && training.passes()==4 && training.state()==41);
+    }
     {
         namespace P=NMSDK::TimeLearner::ShortPacket::Presentation;
         const auto initial=P::initial(true);

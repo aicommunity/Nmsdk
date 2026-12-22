@@ -101,6 +101,7 @@ def main():
     parser.add_argument('source',type=Path)
     parser.add_argument('destination',type=Path)
     parser.add_argument('--exe',type=Path)
+    parser.add_argument('--loader',nargs=2,help='ELF loader and library directory on the worker')
     a = parser.parse_args()
     fit = verify(a.source)
     require(fit['success'],'no frozen classifier')
@@ -111,7 +112,8 @@ def main():
     if a.exe:
         root.mkdir()
         (root/'model.txt').write_text(line)
-        result = subprocess.run([a.exe.resolve()],input=line.encode(),stdout=subprocess.PIPE,timeout=900,check=True)
+        launch = [a.loader[0],'--library-path',a.loader[1]] if a.loader else []
+        result = subprocess.run([*launch,a.exe.resolve()],input=line.encode(),stdout=subprocess.PIPE,timeout=900,check=True)
         with gzip.open(path,'xb') as f:
             f.write(result.stdout)
         write(root/'source.json',dict(exe=sha(a.exe),data=sha(path),model=fit['model']))

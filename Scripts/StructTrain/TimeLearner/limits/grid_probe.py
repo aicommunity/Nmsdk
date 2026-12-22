@@ -38,8 +38,10 @@ def confirm(folder,row,silent):
     if not silent:
         first = 'silent' if not spikes else 'early' if spikes[0]<520 else 'hit' if spikes[0]<=1020 else 'late'
         require(first==row['first'],'threshold decision')
-        if row['label']=='accept':
-            require(len(spikes)==1 and first=='hit','positive reply')
+        # A miss on a mandatory positive is a scientific outcome. The
+        # extrema map predicts the first crossing only, not subsequent spikes.
+        if row['label']=='accept' and first=='hit':
+            require(len(spikes)==1,'repeated positive reply')
     return spikes,error
 
 
@@ -50,7 +52,10 @@ def main():
     parser.add_argument('output',type=Path)
     parser.add_argument('--exe',type=Path)
     parser.add_argument('--loader',nargs=2)
+    parser.add_argument('--finish-missing',action='store_true',
+                        help='Recover absent result files from existing, complete primary traces only')
     a = parser.parse_args()
+    require(not (a.finish_missing and a.exe),'cannot combine recovery and simulation')
     fit = verify(a.source)
     s = json.loads((a.grid/'summary.json').read_bytes())
     require(fit['model']==s['model'] and fit['success'],'different fit')
@@ -92,7 +97,10 @@ def main():
             spikes,error = confirm(folder,row,silent)
             result = dict(name=name,model=fit['model'],graph=graph,events=spikes,error=error,
                           binary=fit['binary'],input=row,recording=sha(folder/'Signals/trace.csv'))
-            if a.exe:
+            if a.finish_missing and not (folder/'result.json').exists():
+                require(b'Project saved' in (folder/'console.log').read_bytes(),'incomplete recording')
+                write(folder/'result.json',result)
+            elif a.exe:
                 write(folder/'result.json',result)
             else:
                 require(result==json.loads((folder/'result.json').read_bytes()),'changed result')

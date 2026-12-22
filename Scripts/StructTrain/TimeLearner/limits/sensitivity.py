@@ -128,7 +128,13 @@ def measure(args):
     if command:
         write(schedule,settings)
     require(json.loads(schedule.read_bytes())==settings,'changed plan')
-    weak,strong = (PRESENTED if fit['name'] in PRESENTED else LIMITS)[fit['name']]
+    if getattr(args,'frozen_grid',None):
+        summary=json.loads((args.frozen_grid/'summary.json').read_bytes())
+        require(summary['model']==fit['model'] and summary['source']==fit['name'] and
+                summary['threshold']==fit['threshold'],'different source for sensitivity trials')
+        weak,strong=[summary['chosen'][k]['ticks'][1:3] for k in ('weakest_positive','strongest_negative')]
+    else:
+        weak,strong = (PRESENTED if fit['name'] in PRESENTED else LIMITS)[fit['name']]
     samples = [('P',[20,*weak,520],YES),('N',[20,*strong,520],NO)]
     if args.series in ('step','fine') and fit['target']!=samples[0][1]:
         samples.append(('center',fit['target'],YES))
