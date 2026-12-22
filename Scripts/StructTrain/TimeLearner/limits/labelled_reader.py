@@ -80,7 +80,10 @@ def verify(folder):
             job['binary']==use['binary'] and use['parameters']==sha(root/'Parameters_00.xml')
             and use['initial']==sha(root/'initial.json'), 'project integrity')
     component = {'A':'NNeuronAxoneTimeLearner','D':'NNeuronTimeLearnerBranch'}[job['method']]
-    for p,flag in ((before,'1'),(after,'0')):
+    held = job.get('hold_request',False)
+    if held:
+        require(job['method']=='D' and before['CalculateMode']==after['CalculateMode']=='1','held request')
+    for p,flag in ((before,'1'),(after,'1' if held else '0')):
         require(p['IsNeedToTrain']==flag and p['component']==component and p['PacketMode']=='1'
                 and p['PacketRobustness']=='1' and p['PacketBaseline']==str(job['baseline']),
                 'component or request')
