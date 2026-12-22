@@ -21,6 +21,9 @@ def encode(fit,model):
     head = ['M',fit['name'],'family'+str(fit['family']),fit['method'],fit['threshold'],*fit['target'][1:3]]
     if fit['method']=='A':
         tail = [*r['unit_links'],r['gain'],r['turn_on'],*r['synapse_ohms']]
+        if 'receiver_scales' in r:
+            head[0]='C'
+            tail.extend(r['receiver_scales'])
     else:
         s,n = r['site'],r['length']
         end = r.get('tip',n)
@@ -28,7 +31,17 @@ def encode(fit,model):
                  (n,1e7/(86e6 if end!=n else r['shared_resistance']))]
         if end!=n:
             pairs.append((end,1e7/86e6))
-        tail = [end,len(pairs),*(v for pair in pairs for v in pair),2,2,s,r['middle_scale'],s+1,n,r['distal_scale']]
+        scales=[(2,s,r['middle_scale']),(s+1,n,r['distal_scale'])]
+        if 'contact_ohms' in r:
+            require(len(pairs)==len(r['contact_ohms']),'contact resistance count')
+            pairs=[(i,1e7*(r.get('middle_contacts',2) if i==s else 1)/ohm)
+                   for (i,_),ohm in zip(pairs,r['contact_ohms'])]
+        if 'receiver_scales' in r:
+            require(len(pairs)==len(r['receiver_scales']) and r['middle_scale']==r['distal_scale']==1,
+                    'unexpected electrical controls')
+            scales=[(i,i,value) for (i,_),value in zip(pairs,r['receiver_scales'])]
+        tail = [end,len(pairs),*(v for pair in pairs for v in pair),len(scales),
+                *(v for region in scales for v in region)]
         if 'topology' in r:
             require(r['topology'] in ('soma','fork') and r['middle_contacts']==1 and end>n,
                     'invalid two-path reference')

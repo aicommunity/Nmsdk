@@ -65,6 +65,9 @@ def check_topology(folder,request,values,links):
             expected.append(wire(part(i,True),part(i-1,i-1>join)))
             for key in ['Capacity','Resistance','UseAveragePotential','RestingResistance',
                         'FBResistance','Type','UseAverageSynapsis']:
+                if key=='Capacity' and i==split and 'receiver_scales' in request:
+                    require(float(values['Model.'+part(i,True)+'.Capacity'])==25e-12,'side capacity')
+                    continue
                 require(values['Model.'+part(i,True)+'.'+key]==values['Model.'+part(i)+'.'+key],
                         'side cable parameters')
     actual=[e for e in links if e[2].startswith('Neuron.') and e[3]=='ChannelInputs']
@@ -88,6 +91,9 @@ def check_graph(folder,model,method):
                     and int(values[f'Model.Path{k}Delay1.RelayCount'])==count
                     and int(values[f'Model.Path{k}Delay2.RelayCount'])==40
                     and float(values['Model.'+target+'.Resistance'])==r,'relay or resistance')
+            if 'receiver_scales' in request:
+                c=float(values[f'Model.Neuron.Dendrite{k}_1.ExcChannel.Capacity'])
+                require(c==25e-12*request['receiver_scales'][k-1],'receiver capacity')
     else:
         length = request.get('tip',request['length'])
         if 'topology' in request:
@@ -104,6 +110,11 @@ def check_graph(folder,model,method):
         for i,j in expected:
             r = request['resistance'] if i==request['site'] else (
                 request.get('shared_resistance',86e6) if i==length else 86e6)
+            if 'contact_ohms' in request:
+                r=request['contact_ohms'][positions.index(i)]
+            if 'receiver_scales' in request:
+                c=float(values[f'Model.Neuron.Dendrite1_{i}.ExcChannel.Capacity'])
+                require(c==25e-12*request['receiver_scales'][positions.index(i)],'contact capacity')
             require(float(values[f'Model.Neuron.Dendrite1_{i}.ExcSynapse{j}.Resistance'])==r,'contact')
     return digest([values,links])
 

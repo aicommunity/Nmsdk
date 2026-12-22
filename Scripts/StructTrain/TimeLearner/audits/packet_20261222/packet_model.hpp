@@ -26,6 +26,7 @@ struct Model {
     std::array<double,4> ohm{Nominal,Nominal,Nominal,Nominal};
     std::vector<std::array<double,3>> rec;            // записанные максимумы: t2, t3, значение
     int split = 0, join = 0; // 0,0 — одна цепь. Для двух путей join=0 соответствует соме.
+    std::array<double,4> receiving{1.,1.,1.,1.};
 };
 
 inline std::vector<Model> read(std::istream& in) {
@@ -40,6 +41,9 @@ inline std::vector<Model> read(std::istream& in) {
             if (w=="F" && (!(s>>m.split>>m.join) || m.join<0 || m.split<=m.join ||
                            m.split>=m.end)) { fprintf(stderr, "bad fork bounds\n"); exit(2); }
         } else { for (int& q : m.d) s >> q; s >> m.gain >> m.turn; for (double& q : m.ohm) s >> q; }
+        if (w=="C" && m.kind=='A') for(double& scale:m.receiving) {
+            if(!(s>>scale) || !(scale>=.98 && scale<=1.02)) { fprintf(stderr,"bad receiver scale\n"); exit(2); }
+        }
         if (!s) { fprintf(stderr, "bad model line: %s\n", line.c_str()); exit(2); }
         v.push_back(m);
     }
@@ -90,7 +94,7 @@ inline void branch(const Model& m, const Train* x, int count, Peaks* out, int N 
                 side.clear();
             } else {
                 double q[W] = {};
-                const double a = .2/(N*sectionScale(m,j));
+                const double a = .2/N; // additional cable is passive and remains nominal
                 for (int k=0;k<T;++k) {
                     double* y = &side[size_t(k)*W];
                     #pragma omp simd
@@ -140,19 +144,21 @@ inline std::vector<int> stem(const Model& m, const Train& x, int N = 1, int S = 
     return r;
 }
 // Потенциал сомы приёмника от одного пути с нулевой задержкой (сдвиг 40 тактов учтён в d).
-inline void body(const std::vector<int>& rise, double ohm, int N, std::vector<double>& b) {
+inline void body(const std::vector<int>& rise, double ohm, int N, std::vector<double>& b,
+                 double receiving=1.) {
     double tr = 0, de = 0, bo = 0;
     for (int k = 0; k < int(b.size()); k++) {
         bool on = false; for (int j : rise) on |= j <= k && k < j+20*N;
         tr += (on-tr)/(20.*N); const double l = (1./ohm)*tr*1e7;
-        de += (.2/N)*(1+l)*(l-(1+l)*de); bo += (.2/N)*(de-bo); b[k] = bo;
+        de += (.2/N/receiving)*(1+l)*(l-(1+l)*de); bo += (.2/N)*(de-bo); b[k] = bo;
     }
 }
 inline Peaks axon(const Model& m, const Train& x, int N = 1, int S = 2400, int lag = 1, const Spread* e = nullptr) {
     static thread_local std::vector<double> b, v; b.assign(size_t(S)*N, 0.); v.assign(size_t(S)*N, 0.);
     const auto r = stem(m, x, N, std::max(1600, S), lag, e);
     for (int i = 0; i < 4; i++) {
-        if (!i || m.ohm[i] != m.ohm[i-1] || (e && !e->g.empty())) body(r, m.ohm[i]/(e && !e->g.empty() ? e->g[i] : 1.), N, b);
+        if (!i || m.ohm[i] != m.ohm[i-1] || m.receiving[i]!=m.receiving[i-1] || (e && !e->g.empty()))
+            body(r, m.ohm[i]/(e && !e->g.empty() ? e->g[i] : 1.), N, b, m.receiving[i]);
         for (int k = (m.d[i]+40)*N; k < S*N; k++) v[k] += b[k-(m.d[i]+40)*N]/4;
     }
     Peaks p; const int last = x.empty() ? 0 : x.back()*N;
