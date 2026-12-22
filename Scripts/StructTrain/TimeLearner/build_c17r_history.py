@@ -41,14 +41,14 @@ def instrument(s):
     return s
 
 
-def build(base,work,exe):
+def build(base,work,exe,transform=instrument):
     work.mkdir()
     target=base/'build'
     unit,=[x for x in json.loads((target/'compile_commands.json').read_bytes())
            if x['file'].endswith('/PacketController.cpp')]
     src=Path(unit['file'])
     diagnostic=work/src.name
-    diagnostic.write_text(instrument(src.read_text()))
+    diagnostic.write_text(transform(src.read_text()))
     obj=work/(src.name+'.o')
     cmd=shlex.split(unit['command'])
     cmd[cmd.index(str(src))]=str(diagnostic)
