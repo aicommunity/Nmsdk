@@ -141,6 +141,16 @@ int main() {
         add(150,400,.22,L::Label::Negative);
         const auto plan=P::directions(mixed);
         CHECK(plan.sign[0]==-1 && plan.sign[1]==1 && plan.conflict);
+        P::Epoch terminal;
+        auto required=present(0),other=present(-1);
+        other.arrivals[2][2]--;
+        terminal.add(required,L::Label::Positive,true);
+        terminal.add(other,L::Label::Negative,true);
+        const auto probes=P::arrivalProbes(initial,terminal);
+        CHECK(probes.size()==2 && probes[0].a.delays[2]==initial.a.delays[2]-1 &&
+              probes[1].a.delays[1]==initial.a.delays[1]-1);
+        terminal.otherArrival=terminal.requiredArrival;
+        CHECK(P::arrivalProbes(initial,terminal).empty());
     }
     Packet goal{20,140,340,520};
     for(int k: {0,1,10,11,29,30}) {

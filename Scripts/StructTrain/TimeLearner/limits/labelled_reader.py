@@ -58,7 +58,11 @@ def design(job):
         if 'contact_search' in spec:
             require(spec['contact_search']=='paired' and job['method']=='D' and
                     job['baseline']==1 and spec['plastic'], 'contact search')
-        require(job['target']==[] and set(spec)-{'topology','threshold_rule','approximation','contact_search'}
+        if 'path_search' in spec:
+            require(spec['path_search'] in ('lengths','stem') and job['method']=='A' and
+                    job['baseline']==1 and spec['plastic'], 'path search')
+        require(job['target']==[] and set(spec)-{'topology','threshold_rule','approximation',
+                                                 'contact_search','path_search'}
                 =={'version','plastic','rule','rows'}
                 and type(spec['plastic']) is bool and spec['rule'] in ('exact','tolerant')
                 and 3<=len(rows)<=32,'presentation schema')
@@ -220,6 +224,41 @@ def operating_point(rows, traces, priority):
     return peaks,min(candidates)[3:]
 
 
+def verify_path_search(epochs, rows, mode):
+    first = 2 if len(epochs)>1 and epochs[1]['purpose']=='arrival' else 1
+    require(epochs[0]['purpose']=='initial', 'path start')
+    best = max(epochs[:first],key=lambda e:e['score'])
+    def trial(q, purpose):
+        nonlocal first,best
+        require(first<len(epochs) and epochs[first]['request']==q and epochs[first]['purpose']==purpose,
+                'wrong terminal or stem probe')
+        if epochs[first]['score']>best['score']:
+            best = epochs[first]
+        first += 1
+    if best['score']<=0.:
+        obs = best['observations']
+        b = bounds(rows,obs)
+        p = obs[b['upper_row']]['arrivals']
+        n = obs[b['lower_row']]['arrivals']
+        parent = best['request']
+        links = parent['unit_links'].copy()
+        if rows[b['lower_row']]['label']==NO:
+            for i in [2,1]:
+                d = n[i][i]-n[3][-1]-p[i][i]+p[3][-1]
+                updated = links[i]+((d>0)-(d<0))
+                if d and links[i-1]>updated>links[i+1]:
+                    links[i]=updated
+                    trial(dict(parent,unit_links=links.copy()),'terminal-contrast')
+                    if best['score']>0.:
+                        break
+        if mode=='stem' and best['score']<=0.:
+            base = best['request']
+            trial(dict(base,turn_on=.02),'stem-threshold')
+            if best['score']<=0.:
+                trial(dict(base,gain=2.),'stem-gain')
+    require(first==len(epochs),'unplanned path probe')
+
+
 def verify_contact_search(epochs, rows):
     from TimeLearner.limits.threshold_groups import rule
     start = next((i for i,e in enumerate(epochs) if e['purpose'].startswith('contact-')), len(epochs))
@@ -229,7 +268,7 @@ def verify_contact_search(epochs, rows):
     parent = base['request']
     obs = base['observations']
     b = bounds(rows,obs)
-    robust = b['low']<b['high'] and rule([dict(**x,**y) for x,y in zip(rows,obs)],
+    robust = b['low']<b['high'] and rule([{**x,**y} for x,y in zip(rows,obs)],
                                            b['low'],b['high'])['state']=='adjusted'
     if robust or rows[b['lower_row']]['label']!=NO:
         require(start==len(epochs),'unnecessary contact change')
@@ -359,6 +398,11 @@ def verify(folder, *, allow_approximate=False):
     if presented or 'continuation' in spec:
         epochs = evidence['passes']
         budget = (6 if job['method']=='D' else 4) + (2 if job['baseline']==2 else 0)
+        if 'path_search' in spec:
+            require('continuation' not in spec and evidence['stability']['path_search']==spec['path_search'],
+                    'path policy')
+            budget += 2 if spec['path_search']=='stem' else 0
+            verify_path_search(epochs, rows[:n], spec['path_search'])
         if 'contact_search' in spec and 'continuation' not in spec:
             budget += 3
             verify_contact_search(epochs, rows[:n])
