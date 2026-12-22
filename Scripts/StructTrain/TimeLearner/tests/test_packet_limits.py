@@ -9,6 +9,23 @@ from ..limits.protocol import (EXACT, NO, TOLERANT, UNGRADED, YES, allocation, a
 class TestLimits(unittest.TestCase):
     target = (20, 140, 340, 520)
 
+    def test_explicit_development_cases(self):
+        from ..limits.labelled_reader import design
+        job = dict(method='A',target=self.target,calibration=dict(version=2,rule=TOLERANT,
+                   training=[[20,75,231,520]],rows=[dict(ticks=[20,142,344,520],label=YES)],
+                   stem=dict(gain=2.21,turn_on=.019)))
+        rows,_ = design(job)
+        self.assertEqual([x['role'] for x in rows[-2:]],['train','calibration'])
+        self.assertEqual(rows[-2]['label'],NO)
+        for bad in ([20,142,344,520],[20,140,324,520],[20,130,330,520]):
+            job['calibration']['training']=[bad]
+            with self.assertRaises(ValueError):
+                design(job)
+        job['calibration']['training']=[[20,75,231,520]]
+        job['method']='D'
+        with self.assertRaises(ValueError):
+            design(job)
+
     def test_training_and_calibration_are_disjoint(self):
         from ..limits.labelled_reader import design
         job = dict(target=[20,60,100,520], calibration=dict(version=2,rule=TOLERANT,

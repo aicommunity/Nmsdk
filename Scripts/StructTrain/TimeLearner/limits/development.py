@@ -26,6 +26,10 @@ def main():
     parser.add_argument('rule',choices=[EXACT,TOLERANT])
     parser.add_argument('target',type=int,nargs=2)
     parser.add_argument('--calibration',type=int,nargs=2,action='append',required=True)
+    parser.add_argument('--training',type=int,nargs=2,action='append',
+                        help='Additional development examples. Never use a calibration or held-out input.')
+    parser.add_argument('--stem',type=float,nargs=2,metavar=('GAIN','TURN_ON'),
+                        help='Controlled departure from the nominal common stem (A only).')
     parser.add_argument('--family',type=int,choices=[1,2],default=1)
     parser.add_argument('--limit',type=int,default=900)
     parser.add_argument('--cold',type=Path,help='Successful training folder')
@@ -37,6 +41,12 @@ def main():
     if a.expected_sha!=sha(a.executable):
         raise ValueError('binary mismatch')
     job = task(a.method,a.family,[20,*a.target,520],a.rule,[[20,*p,520] for p in a.calibration])
+    if a.training:
+        job['calibration']['training'] = [list(fixed([20,*p,520])) for p in a.training]
+    if a.stem:
+        job['calibration']['stem'] = dict(gain=a.stem[0],turn_on=a.stem[1])
+    from TimeLearner.limits.labelled_reader import design
+    design(job)
     job.update(binary=a.expected_sha,node=a.node,limit=a.limit)
     if a.export:
         job.update(export=True)

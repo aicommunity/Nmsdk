@@ -50,5 +50,18 @@ int main() {
     CHECK(Restricted::opposingFronts(same,Axon{}).first==-1);
     same.rows[1].expected=L::Label::Negative;
     CHECK(Restricted::opposingFronts(same,Axon{}).first==0);
+    L::Options options;
+    options.additional.push_back({20,60,146,520});
+    const auto extended=L::fit(edge,L::Rule::Exact,true,1,options);
+    CHECK(extended.final.negatives==3);
+    options.additional.push_back({20,60,146,520});
+    try {L::trainingPanel(edge,L::Rule::Exact,options);return 1;}catch(const std::invalid_argument&) {}
+    options.additional={{20,60,115,520}};
+    try {L::trainingPanel(edge,L::Rule::Tolerant,options);return 1;}catch(const std::invalid_argument&) {}
+    options.additional.clear();
+    options.customStem=true;
+    options.stemSettings.gain=2.21;
+    CHECK(L::fit(edge,L::Rule::Exact,true,1,options).model.a.gain==2.21);
+    try {L::fit(edge,L::Rule::Exact,false,1,options);return 1;}catch(const std::invalid_argument&) {}
     std::cout << "PacketLimits passed\n";
 }

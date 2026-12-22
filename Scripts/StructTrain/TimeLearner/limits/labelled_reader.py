@@ -20,11 +20,24 @@ N = 1600
 
 def design(job):
     spec = job['calibration']
-    require(set(spec)=={'version','rule','rows'} and spec['version']==2 and
+    require(set(spec)-{'training','stem'}=={'version','rule','rows'} and spec['version']==2 and
             1<=len(spec['rows'])<=64, 'calibration schema')
+    if 'stem' in spec:
+        stem = spec['stem']
+        require(job['method']=='A' and set(stem)=={'gain','turn_on'} and
+                1.6<=stem['gain']<=2.4 and .016<=stem['turn_on']<=.024,'stem override')
     planned, skipped = labelled_controls(job['target'],spec['rule'])
     rows = [dict(ticks=list(x),label=y,role='train') for x,y in planned]
     seen = {x for x,_ in planned}
+    if 'training' in spec:
+        extra = spec['training']
+        require(isinstance(extra,list) and 1<=len(extra)<=32,'additional training size')
+        for x in extra:
+            t = tuple(x)
+            label = classify(job['target'],t,spec['rule'])[1]
+            require(t not in seen and label in (YES,NO),'duplicate or ungraded training case')
+            rows.append(dict(ticks=list(t),label=label,role='train'))
+            seen.add(t)
     for r in spec['rows']:
         t = tuple(r['ticks'])
         expected = classify(job['target'],t,spec['rule'])[1]
@@ -94,6 +107,11 @@ def verify(folder):
             if success else after['PacketPhase']=='Failed' and after['PacketError']=='packet_training_gap'
             and not after['PacketModel']), 'unexpected training status')
     evidence = json.loads(after['PacketEvidence'])
+    spec = job['calibration']
+    require(evidence['stability'].get('additional_training',0)==len(spec.get('training',[]))
+            and evidence['stability'].get('custom_stem',False)==('stem' in spec),'options mismatch')
+    if 'stem' in spec:
+        require(all(evidence['request'][k]==v for k,v in spec['stem'].items()),'stem changed')
     require(evidence['label_version']==2 and evidence['baseline']==job['baseline']
             and valid_id(evidence['binding']) and
             evidence['request']['ticks' if job['method']=='D' else 'center']==job['target'],
