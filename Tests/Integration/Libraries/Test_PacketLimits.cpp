@@ -1,4 +1,5 @@
 #include "TimeLearner/PacketLabelledFit.h"
+#include "TimeLearner/PacketPresentation.h"
 #include <iostream>
 
 using namespace NMSDK::TimeLearner::ShortPacket;
@@ -6,6 +7,44 @@ namespace L=NMSDK::TimeLearner::ShortPacket::Limits;
 #define CHECK(test) do { if(!(test)){ std::cerr << __LINE__ << " " #test << '\n';return 1;} } while(false)
 
 int main() {
+    {
+        namespace P=NMSDK::TimeLearner::ShortPacket::Presentation;
+        const auto initial=P::initial(true);
+        auto present=[&](int shift) {
+            P::Observation observation;
+            Packet stimulus{20,240+shift,400,520};
+            for(int k=0;k<DevelopmentSamples;k++) {
+                std::array<bool,4> levels{};
+                bool on=false;
+                for(int event:stimulus) {
+                    if(event==k)on=true;
+                    for(int i=0;i<4;i++)
+                        if(event+initial.a.delays[i]+40==k)levels[i]=true;
+                }
+                observation.sample(on,false,levels,k==545?.3:.1);
+            }
+            return observation;
+        };
+        auto measured=[&](int delta) {
+            P::Epoch epoch;
+            epoch.add(present(delta),L::Label::Positive,true);
+            return epoch;
+        };
+        auto first=measured(0),later=measured(4);
+        auto a=P::align(initial,first),b=P::align(initial,later);
+        CHECK((a.a.delays==Packet{540,320,160,40}));
+        CHECK((b.a.delays==Packet{540,316,160,40}));
+        P::Epoch dendrite;
+        dendrite.add(present(0),L::Label::Positive,false);
+        const auto d=P::align(P::initial(false),dendrite);
+        CHECK(d.b.site==31 && d.b.length==71 && d.b.extension==126);
+        CHECK(P::adjacent(d,2,-1).b.site==30 && d.b.site==31);
+        CHECK(P::electrical(d,-1).b.distal==.999 && d.b.distal==1.);
+        auto invalid=present(0);
+        invalid.input.pop_back();
+        try {dendrite.add(invalid,L::Label::Negative,false);return 1;}catch(const std::invalid_argument&) {}
+        CHECK(dendrite.count==1 && first.localEvents[0]>0 && first.bounds.high==.3);
+    }
     Packet goal{20,140,340,520};
     for(int k: {0,1,10,11,29,30}) {
         Packet row{20,140+k,340-k,520};

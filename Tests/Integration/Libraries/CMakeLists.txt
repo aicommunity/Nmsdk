@@ -395,7 +395,8 @@ target_link_libraries(Test_IntervalScale PRIVATE rdk.static.qt)
 add_test(NAME PulseLib_IntervalScale COMMAND Test_IntervalScale
     "${CMAKE_CURRENT_SOURCE_DIR}/data/IntervalScale.xml")
 
-add_executable(Test_PacketLimits Test_PacketLimits.cpp)
+add_executable(Test_PacketLimits Test_PacketLimits.cpp
+    "${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/Core/TimeLearner/AxoneLocalTimingRule.cpp")
 target_include_directories(Test_PacketLimits PRIVATE "${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/Core")
 target_compile_features(Test_PacketLimits PRIVATE cxx_std_17)
 add_test(NAME PulseLib_PacketLimits COMMAND Test_PacketLimits)

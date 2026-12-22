@@ -15,6 +15,21 @@ class TestLimits(unittest.TestCase):
         self.assertEqual(distance(self.target,[50,200,400,580]),30)
         self.assertEqual(distance(self.target,[80,200,400,570]),10)
 
+    def test_presentation_source_has_no_goal_or_private_fields(self):
+        from ..limits.labelled_reader import design
+        rows = [dict(role='train',label=YES,ticks=[20,140,340,520]),
+                dict(role='train',label=NO,ticks=[20,141,340,520]),
+                dict(role='calibration',label=NO,ticks=[20,200,360,520])]
+        spec = dict(version=3,rule=EXACT,plastic=True,rows=rows)
+        task = dict(target=[],calibration=spec)
+        self.assertEqual(design(task),(rows,[]))
+        for invalid in [dict(task,target=list(self.target)),dict(task,calibration=dict(spec,sourceIsi=[1])),
+                        dict(task,calibration=dict(spec,rows=rows+[rows[-1]])),
+                        dict(task,calibration=dict(spec,rows=[rows[0],rows[2],rows[1]])),
+                        dict(task,calibration=dict(spec,rows=[dict(rows[0],target_id='known'),*rows[1:]]))]:
+            with self.assertRaises(ValueError):
+                design(invalid)
+
     def test_parameter_draws(self):
         from ..limits.sensitivity import factors
         x = factors('draw3',8)
