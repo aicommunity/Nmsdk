@@ -26,7 +26,9 @@ def study(a):
         return completions(fit['target'], t, fit['rule'], embedded=allow)
     record, = (r for r in truth(seq, True) if r['end'] == end and r['label'] == YES)
     quartet = tuple(record['quartet'])
-    extra, = [t for t in seq if end-500 < t < end and t not in quartet]
+    inserted = [t for t in seq if end-500 < t < end and t not in quartet]
+    require(len(inserted)<=1 and (inserted or not a.both),'unexpected insertion count')
+    extra = inserted[0] if inserted else None
     previous = max(t for t in seq if t < end-500)
     require(fit['binary'] == a.binary_sha and quartet[0] == end-500 and
             dict(record, quartet=list(quartet)) in read(ref/'embedded.json')['truth'], 'wrong assignment')
@@ -57,7 +59,10 @@ def study(a):
             row[label] = 'absent' if end not in valid else 'miss' if end in result['missed'] else 'hit'
             row[label+'_extra'] = [s for s in result['extra'] if end <= s < n]
         return row
-    cases = [('reference', []), ('insertion', [extra]), ('predecessor', [previous])]
+    cases = [('reference', [])]
+    if inserted:
+        cases.append(('insertion', [extra]))
+    cases.append(('predecessor', [previous]))
     if a.both:
         cases.append(('both', [previous, extra]))
     with ThreadPoolExecutor(a.jobs) as pool:
