@@ -123,6 +123,24 @@ int main() {
     options.additional={{20,178,268,520}};
     auto attached=L::fit({20,273,430,520},L::Rule::Tolerant,false,1,options);
     CHECK(attached.model.b.extension>attached.model.b.length && attached.final.high>attached.final.low);
+    CHECK(attached.inheritedTip==0);
+    options.additional.clear();
+    for(Packet target:{Packet{20,285,398,520}, Packet{20,332,408,520}}) {
+        const auto seed=Baseline::structuralDSeed(target);
+        CHECK(seed.b.extension>seed.b.length && seed.b.extension<=512);
+        for(auto rule:{L::Rule::Exact,L::Rule::Tolerant}) {
+            const auto reused=L::fit(target,rule,false,1,options);
+            const auto control=L::fit(target,rule,false,1);
+            CHECK(reused.inheritedTip==seed.b.extension && control.inheritedTip==0);
+            CHECK(reused.initial.low==control.initial.low && reused.initial.high==control.initial.high);
+            CHECK(reused.proposals==control.proposals && reused.final.low==control.final.low &&
+                  reused.final.high==control.final.high);
+            const auto& a=reused.model.b;
+            const auto& b=control.model.b;
+            CHECK(a.site==b.site && a.length==b.length && a.contacts==b.contacts &&
+                  a.extension==b.extension && a.extension>a.length);
+        }
+    }
     try {L::fit(edge,L::Rule::Exact,true,1,options);return 1;}catch(const std::invalid_argument&) {}
     options={};
     options.fixedGeometry=true;
