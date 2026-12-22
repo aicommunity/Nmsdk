@@ -119,13 +119,28 @@ int main() {
             contrast.add(other,L::Label::Negative,false);
             const auto move=P::separatingMove(contrast);
             CHECK(move.path==1 && move.step==-3*sign);
+            CHECK(P::directions(contrast).sign[0]==-sign);
             const auto trial=P::moveContact(d,move.path,move.step);
             CHECK(trial.b.length==d.b.length-3*sign && trial.b.site==d.b.site);
             CHECK(!P::canMove(d,0,1) && !P::canMove(d,2,4));
             weak.early=.31;
             contrast.add(weak,L::Label::Positive,false);
             CHECK(P::separatingMove(contrast).path==-1);
+            CHECK(P::directions(contrast).sign[0]==0);
         }
+        P::Epoch mixed;
+        const auto add=[&](int x,int y,double v,L::Label c) {
+            auto o=present(0);
+            o.input[1]=x;o.input[2]=y;o.late=v;o.tail=o.early=.001;
+            mixed.add(o,c,false);
+        };
+        add(130,400,.23,L::Label::Positive);
+        add(110,400,.24,L::Label::Positive);
+        add(120,390,.25,L::Label::Positive);
+        add(90,400,.26,L::Label::Negative);
+        add(150,400,.22,L::Label::Negative);
+        const auto plan=P::directions(mixed);
+        CHECK(plan.sign[0]==-1 && plan.sign[1]==1 && plan.conflict);
     }
     Packet goal{20,140,340,520};
     for(int k: {0,1,10,11,29,30}) {

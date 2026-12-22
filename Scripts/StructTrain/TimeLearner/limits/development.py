@@ -49,6 +49,8 @@ def main():
     parser.add_argument('--cold',type=Path,help='Successful training folder')
     parser.add_argument('--present',type=int,nargs='+',action='append')
     parser.add_argument('--export',action='store_true',help='Export the confirmed graph to project/network')
+    parser.add_argument('--contact-search',action='store_true',
+                        help='Probe the two limiting contact shifts from a common dendrite.')
     parser.add_argument('--group-threshold',action='store_true',
                         help='Estimate threshold shifts on observed training groups only.')
     parser.add_argument('--approximation',choices=['few_false','few_missed','balanced'],
@@ -79,6 +81,10 @@ def main():
         job.update(target=[],calibration=dict(version=3,rule=a.rule,rows=rows,
                    plastic=a.presentations!='disabled'))
         design(job)
+    if a.contact_search:
+        if a.method!='D' or not a.presentations or a.presentations=='disabled' or (a.family!=1 and not a.adjust):
+            raise ValueError('paired search requires a plastic dendrite')
+        job['calibration']['contact_search']='paired'
     if a.group_threshold:
         if not a.presentations or a.rule!=TOLERANT or a.adjust in ('threshold','history','historyRC'):
             raise ValueError('group correction requires isolated tolerant presentations')

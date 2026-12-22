@@ -55,7 +55,11 @@ def design(job):
         if 'approximation' in spec:
             require(spec['approximation'] in ('few_false','few_missed','balanced') and
                     'threshold_rule' not in spec and job['baseline']==1, 'approximate mode')
-        require(job['target']==[] and set(spec)-{'topology','threshold_rule','approximation'}=={'version','plastic','rule','rows'}
+        if 'contact_search' in spec:
+            require(spec['contact_search']=='paired' and job['method']=='D' and
+                    job['baseline']==1 and spec['plastic'], 'contact search')
+        require(job['target']==[] and set(spec)-{'topology','threshold_rule','approximation','contact_search'}
+                =={'version','plastic','rule','rows'}
                 and type(spec['plastic']) is bool and spec['rule'] in ('exact','tolerant')
                 and 3<=len(rows)<=32,'presentation schema')
         n = sum(r['role']=='train' for r in rows)
@@ -216,6 +220,52 @@ def operating_point(rows, traces, priority):
     return peaks,min(candidates)[3:]
 
 
+def verify_contact_search(epochs, rows):
+    from TimeLearner.limits.threshold_groups import rule
+    start = next((i for i,e in enumerate(epochs) if e['purpose'].startswith('contact-')), len(epochs))
+    require(1<=start<=6, 'unbounded initial search')
+    prior = epochs[:start]
+    base = max(prior, key=lambda x:x['score'])
+    parent = base['request']
+    obs = base['observations']
+    b = bounds(rows,obs)
+    robust = b['low']<b['high'] and rule([dict(**x,**y) for x,y in zip(rows,obs)],
+                                           b['low'],b['high'])['state']=='adjusted'
+    if robust or rows[b['lower_row']]['label']!=NO:
+        require(start==len(epochs),'unnecessary contact change')
+        return
+    accept = sorted((o for o in obs if o['label']==YES),key=lambda o:o['late'])
+    reject = sorted((o for o in obs if o['label']==NO),
+                    key=lambda o:-max(o['late'],o['early'],o['tail']))
+    def lag(row,k):
+        return row['source'][-1]-row['source'][k]
+    signs = []
+    conflict = False
+    for k in (1,2):
+        contrasts = [lag(accept[min(i,len(accept)-1)],k)-lag(reject[min(i,len(reject)-1)],k)
+                     for i in range(2)]
+        conflict |= contrasts[0]*contrasts[1]<0
+        contrasts += [lag(p,k)-lag(reject[0],k) for p in accept]
+        d = next((x for x in contrasts if x),0)
+        signs.append((d>0)-(d<0))
+    def valid(q):
+        return 512>=q['tip']>q['length']>q['site']>1
+    proposals = []
+    seen = [x['request'] for x in prior]
+    def propose(q,kind):
+        if valid(q) and q not in seen:
+            proposals.append(('contact-'+kind,q))
+            seen.append(q)
+    one = dict(parent,length=parent['length']+signs[0])
+    two = dict(parent,site=parent['site']+signs[1])
+    propose(one,'length')
+    propose(two,'site')
+    if all(signs) and valid(one) and valid(two) and (conflict or any(
+            x['score']>base['score'] for x in epochs[start:start+len(proposals)])):
+        propose(dict(one,site=two['site']),'conflict' if conflict else 'pair')
+    require(proposals==[(e['purpose'],e['request']) for e in epochs[start:]],'contact order or geometry')
+
+
 def verify(folder, *, allow_approximate=False):
     task = folder/'job.json'
     job = json.loads(task.read_bytes())
@@ -309,6 +359,9 @@ def verify(folder, *, allow_approximate=False):
     if presented or 'continuation' in spec:
         epochs = evidence['passes']
         budget = (6 if job['method']=='D' else 4) + (2 if job['baseline']==2 else 0)
+        if 'contact_search' in spec and 'continuation' not in spec:
+            budget += 3
+            verify_contact_search(epochs, rows[:n])
         if 'continuation' in spec:
             ext=spec['continuation']
             q=ext['model']['request']
