@@ -62,10 +62,30 @@ def use_waveform(folder):
             {k for k in original if original[k] != after[k]} == changed, 'non-mode edit')
 
 
-def pair(folder, reference, output, exe, loader, waveform, full):
+def intervention(evidence, mode):
+    q = dict(evidence['request'])
+    if mode=='gain':
+        q['gain'] = 2.
+    elif mode=='threshold':
+        q['turn_on'] = .02
+    elif mode in ('third','both'):
+        e = evidence['passes'][evidence['selected']]['observations']
+        p = e[evidence['stability']['weakest']]['arrivals']
+        n = e[evidence['stability']['limiter']]['arrivals']
+        lengths = q['unit_links'].copy()
+        for i in ([2] if mode=='third' else [1,2]):
+            diff = (n[i][i]-n[3][-1])-(p[i][i]-p[3][-1])
+            require(diff, 'no differential arrival')
+            lengths[i] += 1 if diff>0 else -1
+        require(all(a>b>0 for a,b in zip(lengths,lengths[1:])), 'invalid length')
+        q['unit_links'] = lengths
+    return q
+
+
+def pair(folder, reference, output, exe, loader, waveform, full, mode=None):
     ref, binding, model = source(reference, True)
     fit, lock, evidence = source(folder, False)
-    q = evidence['request']
+    q = intervention(evidence, mode)
     require(ref['binary'] == fit['binary'] and q['synapse_ohms'] == [86e6]*4 and
             not q.get('receiver_scales'), 'incompatible reference or electrical settings')
     network = reference/'project/network'
@@ -112,11 +132,11 @@ def pair(folder, reference, output, exe, loader, waveform, full):
         time, x, y, v, h = zip(*SAMPLE.iter_unpack(samples))
         require(len(time) == N and set(h) == {.99}, 'wrong reference')
         expected = SimpleNamespace(time=time, source=x, output=y, potential=v)
-        if not waveform:
+        if not waveform and not mode:
             require(not trace(recorded/'Signals/trace.csv', expected, N), 'unexpected discharge')
         result, contacts, voltage = read_signals(recorded, ticks, q)
         require(not result['events'], 'not a suppressed measurement')
-        if row['role'] == 'train':
+        if row['role'] == 'train' and not mode:
             measured = [[start for start, width in path] for path in result['paths']]
             require(measured == evidence['passes'][evidence['selected']]['observations'][k]['arrivals'],
                     'arrival mismatch')
@@ -126,6 +146,9 @@ def pair(folder, reference, output, exe, loader, waveform, full):
                             max_error=max(abs(a-b) for a,b in zip(voltage,v)),
                             recording=sha(recorded/'Signals/trace.csv'), graph=graph,
                             original=fit['signal'], binary=fit['binary']))
+        if mode:
+            summary[-1].update(action=mode, gain=q['gain'], turn_on=q['turn_on'],
+                               lengths=q['unit_links'],fronts=len(result['stem']))
     if full:
         for record, (_, _, values) in zip(summary, signals):
             record.update(early=max(values[:520]), late=max(values[520:1021]), tail=max(values[1021:]),
@@ -145,6 +168,7 @@ if __name__ == '__main__':
     parser.add_argument('csv', type=Path)
     parser.add_argument('sources', type=Path, nargs='+')
     parser.add_argument('--waveform', action='store_true', help='use actual pulse widths, diagnostic only')
+    parser.add_argument('--change', choices=['third','both','threshold','gain'])
     parser.add_argument('--full', action='store_true', help='record all labelled rows')
     parser.add_argument('--exe', type=Path)
     parser.add_argument('--loader', nargs=2)
@@ -154,5 +178,5 @@ if __name__ == '__main__':
         args.out.mkdir()
     with ThreadPoolExecutor(args.jobs) as pool:
         groups = pool.map(lambda f: pair(f, args.reference, (args.out/f.name).resolve(),
-                                         args.exe, args.loader, args.waveform, args.full), args.sources)
+                                         args.exe, args.loader, args.waveform, args.full, args.change), args.sources)
         table(args.csv, [row for rows in groups for row in rows])
