@@ -14,6 +14,20 @@ from TimeLearner.limits.transfer_trial import inputs,setup,run,read_trace,report
 
 def cases(fit,stage):
     t = fit['target']
+    if stage=='independent':
+        for i,dx in [(1,-30),(1,30),(2,-30),(2,30)]:
+            shifted=t.copy()
+            shifted[i]+=dx
+            if min(y-x for x,y in zip(shifted,shifted[1:]))>=40:
+                break
+        else:
+            raise ValueError('no legal history contrast')
+        for gap in (0,100,400):
+            for label,packet_times in [('center',t),(f't{i+1}_{dx}',shifted)]:
+                seq=([420-gap] if gap else [])+[400+v for v in packet_times]
+                for silent in (False,True):
+                    yield f'lag{gap}_{label}'+('_silent' if silent else ''),seq,1600,silent
+        return
     def packet(offset,dx):
         x = [v+offset for v in t]
         x[1] += dx
