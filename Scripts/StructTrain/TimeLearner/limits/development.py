@@ -49,6 +49,10 @@ def main():
     parser.add_argument('--cold',type=Path,help='Successful training folder')
     parser.add_argument('--present',type=int,nargs='+',action='append')
     parser.add_argument('--export',action='store_true',help='Export the confirmed graph to project/network')
+    parser.add_argument('--group-threshold',action='store_true',
+                        help='Estimate threshold shifts on observed training groups only.')
+    parser.add_argument('--approximation',choices=['few_false','few_missed','balanced'],
+                        help='Separate experimental operating point. Does not confer strict admission.')
     a = parser.parse_args()
     base = Path('/media/user/Data' if a.node==17 else '/home/user')/'Nmsdk-TimeLearner-Research'
     template = Path(__file__).resolve().parents[4]/'Bin/Configs/SpikeSamples/StructTrain/Packet25'/('C3-'+a.method)
@@ -75,6 +79,14 @@ def main():
         job.update(target=[],calibration=dict(version=3,rule=a.rule,rows=rows,
                    plastic=a.presentations!='disabled'))
         design(job)
+    if a.group_threshold:
+        if not a.presentations or a.rule!=TOLERANT or a.adjust in ('threshold','history','historyRC'):
+            raise ValueError('group correction requires isolated tolerant presentations')
+        job['calibration']['threshold_rule']='groups'
+    if a.approximation:
+        if not a.presentations or a.group_threshold or a.family!=1 or a.adjust:
+            raise ValueError('approximation requires isolated presentations')
+        job['calibration']['approximation']=a.approximation
     if a.topology:
         job['calibration']['topology'] = a.topology
     if bool(a.resume_structure)!=bool(a.adjust):

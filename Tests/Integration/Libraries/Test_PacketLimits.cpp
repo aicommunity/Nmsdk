@@ -9,6 +9,55 @@ namespace L=NMSDK::TimeLearner::ShortPacket::Limits;
 
 int main() {
     {
+        using P=L::TrainingPeak;
+        using B=L::Label;
+        using R=L::Priority;
+        std::vector<P> rows{
+            {{20,100,300,520},B::Positive,.04,.45},
+            {{20,110,310,520},B::Positive,.05,.80},
+            {{20,160,320,520},B::Negative,.10,.55},
+            {{20,170,330,520},B::Negative,.08,.20}
+        };
+        auto strictNegative=L::operatingPoint(rows,R::FewFalse);
+        auto strictPositive=L::operatingPoint(rows,R::FewMissed);
+        CHECK(strictNegative.positives==1 && strictNegative.negatives==0);
+        CHECK(strictPositive.positives==0 && strictPositive.negatives==1);
+        CHECK(strictNegative.theta>.55 && strictNegative.theta<.8);
+        CHECK(strictPositive.theta>.20 && strictPositive.theta<.45);
+        const auto t=L::operatingPoint(rows,R::Balanced).theta;
+        std::reverse(rows.begin(),rows.end());
+        CHECK(L::operatingPoint(rows,R::Balanced).theta==t);
+        rows[1].after=.45;
+        CHECK(L::operatingPoint(rows,R::FewFalse).positives==1);
+        rows[1].after=.25;
+        CHECK(L::operatingPoint(rows,R::Balanced).positives==0);
+        rows.back().before=.50;
+        CHECK(L::operatingPoint(rows,R::FewMissed).positives==1);
+    }
+    {
+        using P=L::TrainingPeak;
+        using B=L::Label;
+        std::vector<P> rows{
+            {{20,100,300,520},B::Positive,.05,.80},
+            {{20,103,299,520},B::Positive,.05,.81},
+            {{20,110,310,520},B::Positive,.05,.85},
+            {{20,160,320,520},B::Negative,.10,.20},
+            {{20,170,330,520},B::Negative,.08,.10}
+        };
+        auto g=L::estimateShift(rows);
+        CHECK(g.supported && std::abs(g.positive-.05)<1e-14 && std::abs(g.negative-.10)<1e-14);
+        CHECK(std::abs(g.choose(.2,.8)-.525)<1e-14);
+        CHECK(g.choose(.4,.5)==(.4+.5)*.5);
+        std::reverse(rows.begin(),rows.end());
+        const auto swapped=L::estimateShift(rows);
+        CHECK(swapped.negative==g.negative && swapped.positive==g.positive);
+        rows.back().before=.26;
+        CHECK(std::abs(L::estimateShift(rows).negative-.06)<1e-14);
+        rows.erase(rows.begin());
+        CHECK(!L::estimateShift(rows).supported);
+        CHECK(L::estimateShift(rows).choose(.2,.8)==.5);
+    }
+    {
         struct Pass {
             double value;
             double margin() const { return value; }
