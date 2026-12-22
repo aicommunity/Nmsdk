@@ -30,6 +30,8 @@ def main():
                         help='Additional development examples. Never use a calibration or held-out input.')
     parser.add_argument('--stem',type=float,nargs=2,metavar=('GAIN','TURN_ON'),
                         help='Controlled departure from the nominal common stem (A only).')
+    parser.add_argument('--first-contact',action='store_true',
+                        help='Add a separate distal site for the first pulse (D only).')
     parser.add_argument('--family',type=int,choices=[1,2],default=1)
     parser.add_argument('--limit',type=int,default=900)
     parser.add_argument('--cold',type=Path,help='Successful training folder')
@@ -45,6 +47,8 @@ def main():
         job['calibration']['training'] = [list(fixed([20,*p,520])) for p in a.training]
     if a.stem:
         job['calibration']['stem'] = dict(gain=a.stem[0],turn_on=a.stem[1])
+    if a.first_contact:
+        job['calibration']['first_contact'] = True
     from TimeLearner.limits.labelled_reader import design
     design(job)
     job.update(binary=a.expected_sha,node=a.node,limit=a.limit)

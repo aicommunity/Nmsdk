@@ -63,5 +63,11 @@ int main() {
     options.stemSettings.gain=2.21;
     CHECK(L::fit(edge,L::Rule::Exact,true,1,options).model.a.gain==2.21);
     try {L::fit(edge,L::Rule::Exact,false,1,options);return 1;}catch(const std::invalid_argument&) {}
+    options={};
+    options.firstContact=true;
+    options.additional={{20,178,268,520}};
+    auto attached=L::fit({20,273,430,520},L::Rule::Tolerant,false,1,options);
+    CHECK(attached.model.b.extension>attached.model.b.length && attached.final.high>attached.final.low);
+    try {L::fit(edge,L::Rule::Exact,true,1,options);return 1;}catch(const std::invalid_argument&) {}
     std::cout << "PacketLimits passed\n";
 }
