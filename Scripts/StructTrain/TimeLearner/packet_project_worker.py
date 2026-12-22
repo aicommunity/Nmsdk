@@ -71,7 +71,13 @@ def run(folder, template, task_file, exe, loader, node):
     if sha(exe) != job['binary'] or node != job['node']:
         raise ValueError('worker or executable mismatch')
     prepare(folder, template, job)
-    seconds = 77 if job['train'] else len(job['inputs'])*1.5 + .05
+    inputs = job['inputs']
+    if isinstance(inputs, dict):
+        if (job['train'] or inputs.get('version') != 2 or set(inputs) != {'version','windows'}
+                or not isinstance(inputs['windows'], list) or not 1 <= len(inputs['windows']) <= 1024):
+            raise ValueError('invalid physical inference request')
+        inputs = inputs['windows']
+    seconds = 77 if job['train'] else len(inputs)*1.5 + .05
     args = [*loader, exe, '--config', folder / 'Project.ini', '--start-calc',
             '--calc-time', str(seconds), '--save-project', '--exit-after-calc']
     started = time.time()

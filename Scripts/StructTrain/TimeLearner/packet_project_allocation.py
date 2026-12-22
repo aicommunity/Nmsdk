@@ -14,6 +14,15 @@ def controls(ticks):
     return al.training_controls(ticks)[:6]
 
 
+def physical_request(windows):
+    """Input-only contract. A window may contain a labelled episode on the reader."""
+    from .limits.protocol import validate_times
+    rows = [list(validate_times(row, cm.WIDTH+1)) for row in windows]
+    cm.require(1 <= len(rows) <= 1024 and all(len(r) <= 256 and r[-1] <= cm.END-cm.WIDTH
+                                              for r in rows), 'physical input bounds')
+    return dict(version=2, windows=rows)
+
+
 # C1 through C6, in order. The C4 training failure is still a prior target.
 PRIOR_TARGETS = ((20, 257, 371, 520), (20, 79, 354, 520), (20, 97, 302, 520),
                  (20, 418, 472, 520), (20, 191, 435, 520), (20, 195, 434, 520))

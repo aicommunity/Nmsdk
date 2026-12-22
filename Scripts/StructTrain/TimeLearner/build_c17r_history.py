@@ -27,9 +27,12 @@ def instrument(s):
         if(offset)matrix(0,0)=ticks[0]/20000.;''')
     edit('matrix(i,0)=ticks[i]<0 ? -1. : (ticks[i]-(i?ticks[i-1]:0))/20000.;',
          'matrix(i+offset,0)=(!i && offset ? 100 : ticks[i]-(i?ticks[i-1]:0))/20000.;')
-    edit('data.GetRows()==4 && data.GetCols()==1','data.GetRows()==4+offset && data.GetCols()==1')
+    modern='bool physicalFormat=' in s
+    expected='4+int(index>=2)' if modern else '4+offset'
+    edit('data.GetRows()==4 && data.GetCols()==1',f'data.GetRows()=={expected} && data.GetCols()==1')
+    columns='data.GetRows()' if modern else '4+offset'
     edit('for(int i=0;i<4;++i)*samples << data(i,0);',
-         'for(int i=0;i<5;++i)*samples << (i<4+offset ? data(i,0) : -1.);')
+         f'for(int i=0;i<5;++i)*samples << (i<{columns} ? data(i,0) : -1.);')
     edit('Require(onsets<4 && pattern[onsets]==tick,"packet_stimulus_tick");',
          '''const int offset=index>=2;
             Require(onsets<4+offset && (offset && !onsets ? pattern[0] :

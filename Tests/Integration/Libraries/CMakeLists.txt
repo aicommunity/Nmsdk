@@ -393,7 +393,25 @@ endif()
 add_executable(Test_IntervalScale Test_IntervalScale.cpp)
 target_link_libraries(Test_IntervalScale PRIVATE rdk.static.qt)
 add_test(NAME PulseLib_IntervalScale COMMAND Test_IntervalScale
-    "${CMAKE_SOURCE_DIR}/Bin/Configs/Bakhshiev/TestTrain/Parameters_00.xml")
+    "${CMAKE_CURRENT_SOURCE_DIR}/data/IntervalScale.xml")
+
+add_executable(Test_PacketLimits Test_PacketLimits.cpp)
+target_include_directories(Test_PacketLimits PRIVATE "${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/Core")
+target_compile_features(Test_PacketLimits PRIVATE cxx_std_17)
+add_test(NAME PulseLib_PacketLimits COMMAND Test_PacketLimits)
+set_tests_properties(PulseLib_PacketLimits PROPERTIES LABELS "PacketMode")
+
+option(NMSDK_ENABLE_PACKET_PROJECT_TESTS "Run slow Packet25 projects with NeuroModelerConsole" OFF)
+if(NMSDK_ENABLE_PACKET_PROJECT_TESTS AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    foreach(method IN ITEMS A D)
+        add_test(NAME PulseLib_PacketProject_${method}
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/Test_PacketProject.py"
+                    "${CMAKE_SOURCE_DIR}" "$<TARGET_FILE:NeuroModelerConsole>" "${method}")
+        set_tests_properties(PulseLib_PacketProject_${method} PROPERTIES
+            LABELS "PacketMode;long" TIMEOUT 2800)
+    endforeach()
+endif()
 
 add_executable(PulseLibIntervalTuner
     PulseLibIntervalTuner.cpp

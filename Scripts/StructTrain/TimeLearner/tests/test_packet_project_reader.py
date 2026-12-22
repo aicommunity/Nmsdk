@@ -2,6 +2,7 @@
 import gzip
 from hashlib import sha256
 import json
+import struct
 from pathlib import Path
 import tempfile
 import unittest
@@ -55,6 +56,38 @@ class OrdinaryRecording(unittest.TestCase):
     def test_trace(self):
         rows, _, _, _ = self.observe()
         self.assertEqual(rows[0].output[544], 1.)
+
+    def test_physical_recording_with_fifth_pulse(self):
+        times = [20, 120, 171, 522, 620]
+        inputs = dict(version=2, windows=[times])
+        job = rd.read(self.file)
+        job['inputs'] = inputs
+        self.file.write_text(json.dumps(job))
+        initial = rd.read(self.root/'initial.json')
+        initial['PacketInputs'] = json.dumps(inputs)
+        (self.root/'initial.json').write_text(json.dumps(initial))
+        path = self.root/'Parameters_00.xml'
+        xml = ET.parse(path)
+        xml.find('.//PacketInputs').text = json.dumps(inputs)
+        xml.write(path)
+        self.header['version'] = 3
+        isi = [(t-p)/20000 for p,t in zip([0]+times,times)]
+        self.prefix = struct.pack('>iidi5d',3,0,.5,5,*isi)
+        self.samples = bytearray().join(rd.ROW.pack(i/20000, any(x<=i<x+20 for x in times),
+                                                    i==544,.12,.5) for i in range(rd.COUNT))
+        rows, _, _, _ = self.observe()
+        self.assertEqual(rows[0].isi, tuple(isi))
+        self.assertEqual(rows[0].output[544], 1.)  # An early event is valid data.
+        self.samples.extend(b'bad')
+        with self.assertRaisesRegex(ValueError, 'unexpected trailing'):
+            self.observe()
+        del self.samples[-3:]
+        rd.ROW.pack_into(self.samples, 639*rd.ROW.size, 639/20000, 0, 0, .12, .5)
+        with self.assertRaisesRegex(ValueError, 'physical waveform'):
+            self.observe()
+        self.prefix = struct.pack('>iidi5d',3,0,.5,4,*isi)
+        with self.assertRaisesRegex(ValueError, 'physical interval count'):
+            self.observe()
 
     def test_stability_mode_must_be_present(self):
         job = rd.read(self.file)

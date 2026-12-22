@@ -84,6 +84,8 @@ def instrument(s):
          '(!i && index>=2 ? (offset ? 100 : ticks[0]+100) : ticks[i]-(i?ticks[i-1]:0))/20000.')
     edit('const int offset=index>=2;\n            Require', 'const int offset=index>=2 && mode!="shift";\n            Require')
     edit('pattern[onsets-offset]+100*offset', 'pattern[onsets-offset]+100*int(index>=2)')
+    if 'bool physicalFormat=' in s:
+        edit('data.GetRows()==4+int(index>=2)', 'data.GetRows()==4+int(index>=2 && mode!="shift")')
     edit('onsets==4+int(index>=2)', 'onsets==4+int(index>=2 && mode!="shift")')
     edit('{"history_ticks",100}', '{"history_ticks",mode=="shift" ? 0 : 100},{"timing_probe",QString::fromUtf8(mode)}')
     return s
