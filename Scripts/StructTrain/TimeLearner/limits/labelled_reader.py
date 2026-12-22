@@ -71,7 +71,7 @@ def design(job):
                 and type(spec['plastic']) is bool and spec['rule'] in ('exact','tolerant')
                 and 3<=len(rows)<=32,'presentation schema')
         n = sum(r['role']=='train' for r in rows)
-        require(2<=n<=20 and n<len(rows) and len({fixed(r['ticks']) for r in rows})==len(rows)
+        require(2<=n<=24 and n<len(rows) and len({fixed(r['ticks']) for r in rows})==len(rows)
                 and {r['label'] for r in rows[:n]}=={YES,NO},'presentation training')
         require(all(set(r)=={'ticks','role','label'} and r['label'] in (YES,NO) and
                 r['role']==('train' if i<n else 'calibration') for i,r in enumerate(rows)),'roles')
