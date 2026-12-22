@@ -61,8 +61,12 @@ def design(job):
         if 'path_search' in spec:
             require(spec['path_search'] in ('lengths','stem') and job['method']=='A' and
                     job['baseline']==1 and spec['plastic'], 'path search')
+        if 'shape_level' in spec:
+            require(type(spec['shape_level']) is int and spec['shape_level'] in (2,3,4,5)
+                    and job['method']=='D' and job['baseline']==1 and spec['plastic'] and 'topology' not in spec,
+                    'shape family')
         require(job['target']==[] and set(spec)-{'topology','threshold_rule','approximation',
-                                                 'contact_search','path_search'}
+                                                 'contact_search','path_search','shape_level'}
                 =={'version','plastic','rule','rows'}
                 and type(spec['plastic']) is bool and spec['rule'] in ('exact','tolerant')
                 and 3<=len(rows)<=32,'presentation schema')
@@ -224,6 +228,35 @@ def operating_point(rows, traces, priority):
     return peaks,min(candidates)[3:]
 
 
+def verify_shape_search(epochs, rows, spec, stats):
+    level = spec['shape_level']
+    start = next((i for i,e in enumerate(epochs) if e['purpose'].startswith('shape-')), len(epochs))
+    prior = epochs[:start]
+    require(0<start<=6+3*int('contact_search' in spec) and stats['shape_level']==level,
+            'shape budget or family')
+    if 'contact_search' in spec:
+        verify_contact_search(prior, rows)
+    parent = max(range(start),key=lambda j:prior[j]['score'])
+    q = prior[parent]['request']
+    require(parent==stats['parent'] and all('topology' not in e['request'] and
+            'extra_contact' not in e['request'] for e in prior), 'shape parent')
+    tip,site,length = q['tip'],q['site'],q['length']
+    expected = []
+    for step,kind in [(-1,'shorten'),(1,'extend')]:
+        if length<tip+step<=512:
+            expected.append(('shape-'+kind,dict(q,tip=tip+step)))
+    if level>=3:
+        expected.append(('shape-fork',dict(q,topology='fork')))
+    if level>=4:
+        expected.append(('shape-soma',dict(q,topology='soma')))
+    if level>=5:
+        expected.append(('shape-same',dict(q,extra_contact=site)))
+        other = site+1 if site+1<length else site-1
+        if 1<other<length:
+            expected.append(('shape-apart',dict(q,extra_contact=other)))
+    require(expected==[(e['purpose'],e['request']) for e in epochs[start:]],'unexpected shape probe')
+
+
 def verify_path_search(epochs, rows, mode):
     first = 2 if len(epochs)>1 and epochs[1]['purpose']=='arrival' else 1
     require(epochs[0]['purpose']=='initial', 'path start')
@@ -338,7 +371,9 @@ def verify(folder, *, allow_approximate=False):
     if 'stem' in spec:
         require(all(evidence['request'][k]==v for k,v in spec['stem'].items()),'stem changed')
     presented = spec['version']==3
-    require(evidence['request'].get('topology')==spec.get('topology'),'topology binding')
+    if 'shape_level' not in spec:
+        require(evidence['request'].get('topology')==spec.get('topology') and
+                'extra_contact' not in evidence['request'],'topology binding')
     require(evidence['stability'].get('first_contact',False)==
             (job['method']=='D' if presented else 'first_contact' in spec),'distal contact binding')
     require(evidence['stability'].get('fixed_geometry',False)==
@@ -403,7 +438,11 @@ def verify(folder, *, allow_approximate=False):
                     'path policy')
             budget += 2 if spec['path_search']=='stem' else 0
             verify_path_search(epochs, rows[:n], spec['path_search'])
-        if 'contact_search' in spec and 'continuation' not in spec:
+        if 'shape_level' in spec:
+            require('continuation' not in spec,'shape continuation')
+            budget += 6+3*int('contact_search' in spec)
+            verify_shape_search(epochs,rows[:n],spec,evidence['stability'])
+        elif 'contact_search' in spec and 'continuation' not in spec:
             budget += 3
             verify_contact_search(epochs, rows[:n])
         if 'continuation' in spec:
@@ -429,7 +468,9 @@ def verify(folder, *, allow_approximate=False):
         require(1<=len(epochs)<=budget and evidence['presentations']==n*len(epochs) and
                 ('continuation' in spec or spec['plastic'] or len(epochs)==1),'presentation budget')
         for epoch in epochs:
-            require(epoch['request'].get('topology')==spec.get('topology'),'topology changed during search')
+            if 'shape_level' not in spec:
+                require(epoch['request'].get('topology')==spec.get('topology') and
+                        'extra_contact' not in epoch['request'],'topology changed during search')
             observations = epoch['observations']
             require(len(observations)==n and all(o['source']==r['ticks'] and o['label']==r['label']
                     for o,r in zip(observations,rows[:n])),'measurements include foreign examples')

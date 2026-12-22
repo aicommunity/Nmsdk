@@ -49,6 +49,8 @@ def main():
     parser.add_argument('--cold',type=Path,help='Successful training folder')
     parser.add_argument('--present',type=int,nargs='+',action='append')
     parser.add_argument('--export',action='store_true',help='Export the confirmed graph to project/network')
+    parser.add_argument('--shape-level',type=int,choices=[2,3,4,5],
+                        help='Dendrite length, fork, separate dendrites, extra contact.')
     parser.add_argument('--path-search',choices=['lengths','stem'],
                         help='Use measured relative terminal arrivals. Optionally probe the common stem.')
     parser.add_argument('--contact-search',action='store_true',
@@ -83,6 +85,10 @@ def main():
         job.update(target=[],calibration=dict(version=3,rule=a.rule,rows=rows,
                    plastic=a.presentations!='disabled'))
         design(job)
+    if a.shape_level:
+        if a.method!='D' or not a.presentations or a.presentations=='disabled' or a.family!=1 or a.adjust or a.topology:
+            raise ValueError('geometry search requires a plastic branch')
+        job['calibration']['shape_level']=a.shape_level
     if a.path_search:
         if a.method!='A' or not a.presentations or a.presentations=='disabled' or a.family!=1 or a.adjust:
             raise ValueError('path search requires a plastic axon')
