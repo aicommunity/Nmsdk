@@ -11,7 +11,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from TimeLearner.common_temporal_comparison import require
 from TimeLearner.packet_project_worker import properties
 from TimeLearner.limits import edges,sensitivity,bank_trial,history_probe,stream_trial
-from TimeLearner.limits.labelled_reader import verify
+from TimeLearner.limits.labelled_reader import verify,design
 from TimeLearner.limits.fixed_grid import encode
 from TimeLearner.limits.transfer_trial import report
 from TimeLearner.limits.areas import table
@@ -103,6 +103,20 @@ def transfer(out,ref):
 
 def history(out,flows):
     records,summary,streams = [],[],[]
+    controls = []
+    for arm,old in [('A31','g4-A31'),('A32T','g4-A32T'),('D31T','g4-D31T')]:
+        panels=[]
+        for name in ['rep5-'+arm,old]:
+            folder=Path(name)
+            fit=verify(folder)
+            task=json.loads((folder/'job.json').read_bytes())
+            panels.append(design(task))
+            controls.append(dict(source=name,fixed=int(task['calibration'].get('fixed_geometry',False)),
+                                 target=' '.join(map(str,fit['target'])),rule=fit['rule'],
+                                 admitted=int(fit['success']),windows=fit['windows'],wall_s=fit['wall'],
+                                 gap=fit['measurement']['high']-fit['measurement']['low']))
+        require(panels[0]==panels[1],'unmatched replication')
+    table(out/'replication.csv',controls)
     for name in sensitivity.LIMITS:
         rows = replay(name,'hist1',history_probe.measure,stage='start')
         if name in ('g4-A23','g7-D23T','g8-D27Trc'):
@@ -112,8 +126,13 @@ def history(out,flows):
         high = min((r for r in rows if r['P']!=''),key=lambda r:r['P'])
         low = max((r for r in rows if r['N']!=''),key=lambda r:r['N'])
         p,n,t = high['P'],low['N'],high['theta']
+        with Path('sensitivity.csv').open(encoding='utf-8-sig') as f:
+            isolated, = [r for r in csv.DictReader(f,delimiter=';') if r['source']==name]
+        all_p = min(p,float(isolated['P']))
+        all_n = max(n,float(isolated['N']))
         summary.append(dict(source=name,P=p,N=n,p_case=high['case'],n_case=low['case'],
-                        theta=t,margin_ppm=1e6*min(p-t,t-n)/t,errors=' '.join(
+                        theta=t,margin_ppm=1e6*min(p-t,t-n)/t,combined_P=all_p,combined_N=all_n,
+                        combined_best_ppm=1e6*(all_p-all_n)/(all_p+all_n),errors=' '.join(
                         r['case'] for r in rows if r['extra'] or r['missed'])))
     table(out/'history.csv',records)
     table(out/'history_bounds.csv',summary)
@@ -122,9 +141,22 @@ def history(out,flows):
             streams.extend(replay(name,'flow1',stream_trial.measure,seconds=20,seed=22122026,
                                   modes=['clean','mixed','noise','pauses']))
             streams.extend(replay(name,'flow2',stream_trial.measure,seconds=20,seed=22122026,modes=['weak']))
-        for i,j in [('g7-D23T','g4-A23T'),('g4-A27T','g8-D27Trc')]:
+        for name in ('g6-D23rc','g4-A23'):
+            streams.extend(replay(name,'flow3',stream_trial.measure,seconds=20,seed=22122026,
+                                  modes=['clean','mixed']))
+        for i,j in [('g7-D23T','g4-A23T'),('g4-A27T','g8-D27Trc'),('g6-D23rc','g4-A23')]:
             require([r['design'] for r in streams if r['source']==i]==
                     [r['design'] for r in streams if r['source']==j],'different input files')
+        # Report unmatched spikes after an ungraded completion separately,
+        # without retrospectively assigning them to a required positive.
+        for r in streams:
+            prefix='flow3' if r['source'] in ('g6-D23rc','g4-A23') else (
+                'flow2' if r['mode']=='weak' else 'flow1')
+            file=Path(prefix+'-'+r['source'])/r['mode']/(r['policy']+'.json')
+            d=json.loads(file.read_bytes())
+            ungraded=[x['end'] for x in d['truth'] if x['label']=='ungraded']
+            pending=sum(any(0<=spike-e<=500 for e in ungraded) for spike in d['actual']['extra'])
+            r.update(extra_on_grey=pending,extra_outside_grey=r['extra']-pending)
         table(out/'streams.csv',streams)
     print('history',len(records),'streams',len(streams))
 

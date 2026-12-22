@@ -11,7 +11,7 @@ if __name__ == '__main__':
 from TimeLearner.common_temporal_allocation import labelled_controls
 from TimeLearner.common_temporal_comparison import require, valid_id, packet
 from TimeLearner.packet_project_worker import sha, properties
-from TimeLearner.limits.protocol import classify, score, YES, NO, WIDTH
+from TimeLearner.limits.protocol import classify, fixed, score, YES, NO, WIDTH
 
 HEADER = struct.Struct('>ii5d')
 SAMPLE = struct.Struct('>5d')
@@ -20,6 +20,17 @@ N = 1600
 
 def design(job):
     spec = job['calibration']
+    if spec.get('version')==3:
+        rows = spec['rows']
+        require(job['target']==[] and set(spec)=={'version','plastic','rule','rows'}
+                and type(spec['plastic']) is bool and spec['rule'] in ('exact','tolerant')
+                and 3<=len(rows)<=32,'presentation schema')
+        n = sum(r['role']=='train' for r in rows)
+        require(2<=n<=20 and n<len(rows) and len({fixed(r['ticks']) for r in rows})==len(rows)
+                and {r['label'] for r in rows[:n]}=={YES,NO},'presentation training')
+        require(all(set(r)=={'ticks','role','label'} and r['label'] in (YES,NO) and
+                r['role']==('train' if i<n else 'calibration') for i,r in enumerate(rows)),'roles')
+        return rows,[]
     require(set(spec)-{'training','stem','first_contact','fixed_geometry'}=={'version','rule','rows'} and spec['version']==2 and
             1<=len(spec['rows'])<=64, 'calibration schema')
     if 'fixed_geometry' in spec:
@@ -117,17 +128,21 @@ def verify(folder):
             and evidence['stability'].get('custom_stem',False)==('stem' in spec),'options mismatch')
     if 'stem' in spec:
         require(all(evidence['request'][k]==v for k,v in spec['stem'].items()),'stem changed')
-    require(evidence['stability'].get('first_contact',False)==('first_contact' in spec),'distal contact binding')
-    require(evidence['stability'].get('fixed_geometry',False)==('fixed_geometry' in spec),'frozen geometry binding')
+    presented = spec['version']==3
+    require(evidence['stability'].get('first_contact',False)==
+            (job['method']=='D' if presented else 'first_contact' in spec),'distal contact binding')
+    require(evidence['stability'].get('fixed_geometry',False)==
+            (not spec['plastic'] if presented else 'fixed_geometry' in spec),'frozen geometry binding')
     if 'fixed_geometry' in spec and job['baseline']==1:
         require(evidence['edits']==evidence['stability']['proposals']==0,'fixed geometry was changed')
     if 'first_contact' in spec:
         r = evidence['request']
         require(r['tip']>r['length'] and abs(r['tip']-126)<=3 and
                 'shared_resistance' not in r,'distal contact placement')
-    require(evidence['label_version']==2 and evidence['baseline']==job['baseline']
+    require(evidence['label_version']==spec['version'] and evidence['baseline']==job['baseline']
             and valid_id(evidence['binding']) and
-            evidence['request']['ticks' if job['method']=='D' else 'center']==job['target'],
+            evidence['request']['ticks' if job['method']=='D' else 'center']==
+            ([20,187,353,520] if presented else job['target']),
             'wrong proposal')
     if success:
         model = json.loads(after['PacketModel'])
@@ -162,6 +177,21 @@ def verify(folder):
                 require(o==traces[count+k],'non-deterministic repeat')
         traces.append(o)
     n = sum(r['role']=='train' for r in rows)
+    if presented:
+        epochs = evidence['passes']
+        require(1<=len(epochs)<=6 and evidence['presentations']==n*len(epochs) and
+                (spec['plastic'] or len(epochs)==1),'presentation budget')
+        for epoch in epochs:
+            observations = epoch['observations']
+            require(len(observations)==n and all(o['source']==r['ticks'] and o['label']==r['label']
+                    for o,r in zip(observations,rows[:n])),'measurements include foreign examples')
+            b0 = bounds(rows[:n],observations)
+            require(abs(epoch['score']-(b0['high']-b0['low'])/(b0['high']+b0['low']))<1e-12,
+                    'presentation score')
+        selected = max(range(len(epochs)),key=lambda i:epochs[i]['score'])
+        require(evidence['selected']==selected and evidence['request']==epochs[selected]['request']
+                and all(abs(x[key]-y[key])<1e-11 for x,y in zip(epochs[selected]['observations'],traces[:n])
+                        for key in ('early','late','tail')),'presentation selection or measurement')
     b = bounds(rows,traces[:count])
     train = bounds(rows[:n],traces[:n])
     require(all(abs(train[k]-evidence['stability'][k])<1e-10 for k in ('low','high')),
@@ -171,7 +201,16 @@ def verify(folder):
     if success:
         require(0<model['threshold']<1 and model['threshold']==(b['low']+b['high'])*.5,
                 'wrong threshold')
-    return dict(name=folder.name,method=job['method'],target=job['target'],rule=job['calibration']['rule'],
+    # Only the verifier has this post-training assignment. The project and
+    # the worker never receive a target in version 3.
+    target = job['target']
+    if presented and (folder/'assessment.json').is_file():
+        assigned = json.loads((folder/'assessment.json').read_bytes())
+        target = list(fixed(assigned['target']))
+        require(assigned['training']==sha(task) and assigned['parameters']==use['parameters'] and
+                all(classify(target,r['ticks'],spec['rule'])[1]==r['label'] for r in rows),
+                'external assignment or class mismatch')
+    return dict(name=folder.name,method=job['method'],target=target,rule=job['calibration']['rule'],
                 family=job['baseline'],success=success,measurement=b,train=train,
                 weak=rows[b['upper_row']]['ticks'],limiter=rows[b['lower_row']]['ticks'],
                 threshold=model['threshold'] if success else None,windows=windows,skipped=len(skipped),

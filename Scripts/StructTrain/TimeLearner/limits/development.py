@@ -18,7 +18,7 @@ def task(method, family, target, rule, calibration):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('node', type=int, choices=[4,11,17])
+    parser.add_argument('node', type=int, choices=[4,11,12,17])
     parser.add_argument('executable',type=Path)
     parser.add_argument('expected_sha')
     parser.add_argument('folder',type=Path)
@@ -34,6 +34,8 @@ def main():
                         help='Add a separate distal site for the first pulse (D only).')
     parser.add_argument('--fixed-geometry',action='store_true',
                         help='Use the common geometry for 167/166/167 ticks without structural updates.')
+    parser.add_argument('--presentations',choices=['active','disabled','omit-center'],
+                        help='Independent labelled physical source. No assigned target in the learner.')
     parser.add_argument('--family',type=int,choices=[1,2],default=1)
     parser.add_argument('--limit',type=int,default=900)
     parser.add_argument('--cold',type=Path,help='Successful training folder')
@@ -54,7 +56,17 @@ def main():
     if a.fixed_geometry:
         job['calibration']['fixed_geometry'] = True
     from TimeLearner.limits.labelled_reader import design
-    design(job)
+    rows,_ = design(job)
+    if a.presentations:
+        if a.stem or a.fixed_geometry or a.first_contact or a.training:
+            raise ValueError('no external model settings in presentation mode')
+        if a.presentations=='omit-center':
+            if a.rule!='tolerant':
+                raise ValueError('no positive class without the center')
+            rows = [r for r in rows if r['ticks']!=job['target']]
+        job.update(target=[],calibration=dict(version=3,rule=a.rule,rows=rows,
+                   plastic=a.presentations!='disabled'))
+        design(job)
     job.update(binary=a.expected_sha,node=a.node,limit=a.limit)
     if a.export:
         job.update(export=True)
@@ -76,14 +88,20 @@ def main():
     shutil.copy2(a.executable.with_suffix('.ini'),exe.with_suffix('.ini'))
     loader = []
     if a.node!=17:
-        ld = runtime/'ld-linux-x86-64.so.2'
-        shutil.copy2(base/'autonomous-59/runtime/Release'/ld.name,ld)
+        if a.node==12:
+            ld = base/'d7-rx-01/lib/ld-linux-x86-64.so.2'
+        else:
+            ld = runtime/'ld-linux-x86-64.so.2'
+            shutil.copy2(base/'autonomous-59/runtime/Release'/ld.name,ld)
         loader = [ld,'--library-path',base/'d7-rx-01/lib']
     write(root/'job.json',job)
     write(root/'source.json',dict(binary=sha(exe),ini=sha(exe.with_suffix('.ini')),
           template={p:sha(template/p) for p in ('Project.ini','Model_00.xml','Parameters_00.xml','Interface.xml')},
           loader=sha(loader[0]) if loader else None,trained_on=sha(a.cold/'job.json') if a.cold else None))
     run(root/'project',template,root/'job.json',exe,loader,a.node)
+    if a.presentations and not a.cold:
+        write(root/'assessment.json',dict(target=[20,*a.target,520],training=sha(root/'job.json'),
+              parameters=sha(root/'project/Parameters_00.xml')))
     state = properties(root/'project')
     usage = json.loads((root/'project/usage.json').read_bytes())
     print(root.name,usage['code'],usage['wall'],state.get('PacketPhase'),state.get('PacketError'),

@@ -22,6 +22,9 @@ LIMITS = {'g6-D23rc':((273,430),(177,267)), 'g4-A23':((273,430),(273,431)),
           'g7-D23T':((283,420),(406,446)), 'g4-A23T':((263,440),(271,400)),
           'g8-D27Trc':((282,468),(440,480)), 'g4-A27T':((282,468),(242,477))}
 
+PRESENTED = {'p8a-A23Ta1':((283,420),(270,400)),
+             'p8a-D23Ta1':((283,420),(243,430))}
+
 
 def factors(trial,n):
     if trial.startswith('draw'):
@@ -125,7 +128,7 @@ def measure(args):
     if command:
         write(schedule,settings)
     require(json.loads(schedule.read_bytes())==settings,'changed plan')
-    weak,strong = LIMITS[fit['name']]
+    weak,strong = (PRESENTED if fit['name'] in PRESENTED else LIMITS)[fit['name']]
     samples = [('P',[20,*weak,520],YES),('N',[20,*strong,520],NO)]
     if args.series in ('step','fine') and fit['target']!=samples[0][1]:
         samples.append(('center',fit['target'],YES))

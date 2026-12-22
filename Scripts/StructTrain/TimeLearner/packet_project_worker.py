@@ -87,11 +87,15 @@ def run(folder, template, task_file, exe, loader, node):
     seconds = 77 if job['train'] else (len(inputs)*30001+1000)/20000
     if job['train'] and isinstance(job['calibration'],dict):
         spec = job['calibration']
-        if (job['inputs'] or spec.get('version') != 2 or spec.get('rule') not in ('exact','tolerant')
+        if (job['inputs'] or spec.get('version') not in (2,3) or spec.get('rule') not in ('exact','tolerant')
                 or not isinstance(spec.get('rows'),list) or not 1 <= len(spec['rows']) <= 64):
             raise ValueError('invalid labelled training request')
         # Bound simulation time independently of the realised legal neighbour count.
         n = (9 if spec['rule']=='exact' else 17)+len(spec['rows'])+len(spec.get('training',[]))
+        if spec['version']==3:
+            if job['target']!=[] or job['model'] or len(spec['rows'])>32:
+                raise ValueError('presentations must hide the assigned target')
+            n = len(spec['rows'])
         seconds = (3*n*1600+1000)/20000
     args = [*loader, exe, '--config', folder / 'Project.ini', '--start-calc',
             '--calc-time', str(seconds), '--save-project', '--exit-after-calc']
