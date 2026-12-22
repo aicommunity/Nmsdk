@@ -141,6 +141,10 @@ def main():
         job.update(train=False,model=state['PacketModel'],inputs=dict(version=2,windows=a.present) if a.present else [])
     elif a.present:
         raise ValueError('no test inputs while training')
+    execute(a,job,base,template)
+
+
+def execute(a,job,base,template):
     root = a.folder.resolve()
     root.mkdir()
     runtime = root/'runtime'
@@ -168,7 +172,8 @@ def main():
     usage = json.loads((root/'project/usage.json').read_bytes())
     print(root.name,usage['code'],usage['wall'],state.get('PacketPhase'),state.get('PacketError'),
           state.get('PacketWindows'),state.get('PacketResponses'),flush=True)
-    if usage['code']!=0 or state.get('PacketPhase') not in ('Done','Failed'):
+    phases = ('AwaitTeacher','Failed') if 'queries' in job['calibration'] else ('Done','Failed')
+    if usage['code']!=0 or state.get('PacketPhase') not in phases:
         raise RuntimeError('incomplete worker')
     if a.export and state.get('PacketPhase')=='Done':
         if (state.get('PacketExportError')!='' or state.get('PacketExportDirectory')!=''

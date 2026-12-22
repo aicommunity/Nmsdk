@@ -153,6 +153,19 @@ int main() {
         CHECK(P::arrivalProbes(initial,terminal).empty());
     }
     Packet goal{20,140,340,520};
+    {
+        std::vector<L::QueryVote> votes(3);
+        for(double t:{.3,.4}) {
+            votes[0].observe(.1,.2999,0.,t);
+            votes[1].observe(.1,.35,0.,t);
+            votes[2].observe(.1,.2,.401,t);
+        }
+        const auto order=L::selectQueries(votes,2);
+        CHECK(order.size()==2 && order[0]==1 && order[1]==0);
+        try {L::selectQueries(votes,3);return 1;}catch(const std::invalid_argument&) {}
+        votes[2]={};
+        try {L::selectQueries(votes,2);return 1;}catch(const std::invalid_argument&) {}
+    }
     for(int k: {0,1,10,11,29,30}) {
         Packet row{20,140+k,340-k,520};
         CHECK(L::label(goal,row,L::Rule::Exact)==(k?L::Label::Negative:L::Label::Positive));
