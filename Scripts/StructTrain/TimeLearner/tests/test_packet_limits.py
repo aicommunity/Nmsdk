@@ -9,6 +9,41 @@ from ..limits.protocol import (EXACT, NO, TOLERANT, UNGRADED, YES, allocation, a
 class TestLimits(unittest.TestCase):
     target = (20, 140, 340, 520)
 
+    def test_moving_end_distance(self):
+        from ..limits.edges import distance
+        self.assertEqual(distance(self.target,[80,200,400,580]),0)
+        self.assertEqual(distance(self.target,[50,200,400,580]),30)
+        self.assertEqual(distance(self.target,[80,200,400,570]),10)
+
+    def test_parameter_draws(self):
+        from ..limits.sensitivity import factors
+        x = factors('draw3',8)
+        self.assertEqual(x,factors('draw3',9)[:8])
+        self.assertTrue(all(.96<=v<=1.04 for v in x))
+        self.assertNotEqual(x,factors('draw4',8))
+        self.assertEqual(factors('common',8),[1.01]*8)
+
+    def test_retained_quartet_and_replacement(self):
+        from ..limits.stream_trial import evaluate
+        fit = dict(target=self.target,rule=TOLERANT)
+        plan = dict(kept=[20,140,200,340,520],planned=[list(self.target)],n=20000)
+        _,a = evaluate(fit,plan,True,[512,539,580])
+        self.assertEqual((a['retained'],a['hit'],a['extra'],a['repeat']),(1,1,2,1))
+        _,b = evaluate(fit,plan,False,[539])
+        self.assertEqual((b['retained'],b['actual'],b['extra']),(0,0,1))
+        plan['kept']=[20,144,340,520]
+        _,c = evaluate(fit,plan,True,[539])
+        self.assertEqual((c['retained'],c['actual'],c['accidental'],c['planned_hit']),(0,1,1,1))
+
+    def test_stream_is_independent_of_method(self):
+        from ..limits.stream_trial import stream
+        a = stream(self.target,'mixed',20,22122026)
+        b = stream(self.target,'noise',20,22122026)
+        self.assertEqual(a['noise'],b['noise'])
+        self.assertEqual(len(a['planned']),80)
+        self.assertTrue(all(v-u>=40 for u,v in zip(a['kept'],a['kept'][1:])))
+        self.assertEqual(len(a['kept'])+len(a['dropped']),320+len(a['noise']))
+
     def test_explicit_development_cases(self):
         from ..limits.labelled_reader import design
         job = dict(method='A',target=self.target,calibration=dict(version=2,rule=TOLERANT,
