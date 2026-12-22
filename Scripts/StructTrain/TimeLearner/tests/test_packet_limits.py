@@ -9,6 +9,26 @@ from ..limits.protocol import (EXACT, NO, TOLERANT, UNGRADED, YES, allocation, a
 class TestLimits(unittest.TestCase):
     target = (20, 140, 340, 520)
 
+    def test_clipped_calibration_keeps_training_separate(self):
+        from ..limits.edge_calibration import boundary_example, augment
+        from ..limits.independent import expected
+        from ..limits.labelled_reader import design
+        self.assertEqual(boundary_example((20,251,316,520)), (20,246,286,520))
+        self.assertIsNone(boundary_example(self.target))
+        for arm in ('DT2','DT3'):
+            name='L13'+arm
+            spec=dict(name='L13', nodes={arm:11}, target=[20,70,476,520],
+                      cal={'T':[[20,228,281,520],[20,65,472,520]]})
+            before,_=design(expected(spec,arm))
+            result=dict(augment({name:[spec,arm,dict(name=name)]},include_corner=True))
+            job=expected(result[name][0],arm)
+            rows,_=design(job)
+            self.assertEqual(rows[:-2],before)
+            self.assertEqual([(r['ticks'],r['label'],r['role']) for r in rows[-2:]],
+                             [([20,440,480,520], NO,'calibration'),([20,80,480,520],YES,'calibration')])
+            if arm=='DT3':
+                self.assertEqual(job['target'],[])
+
     def test_primary_family_is_paired_and_adjusted(self):
         from ..limits.series_compare import adjust,exact,interval
         self.assertEqual(exact(0,0),1.)

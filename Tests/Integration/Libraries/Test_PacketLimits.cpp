@@ -60,6 +60,23 @@ int main() {
         invalid.input.pop_back();
         try {dendrite.add(invalid,L::Label::Negative,false);return 1;}catch(const std::invalid_argument&) {}
         CHECK(dendrite.count==1 && first.localEvents[0]>0 && first.bounds.high==.3);
+        CHECK(P::separatingMove(dendrite).path==-1);
+        for(int sign:{-1,1}) {
+            P::Epoch contrast;
+            auto strong=present(-10*sign),weak=present(10*sign),other=present(-30*sign);
+            weak.late=.26;
+            contrast.add(strong,L::Label::Positive,false);
+            contrast.add(weak,L::Label::Positive,false);
+            contrast.add(other,L::Label::Negative,false);
+            const auto move=P::separatingMove(contrast);
+            CHECK(move.path==1 && move.step==-3*sign);
+            const auto trial=P::moveContact(d,move.path,move.step);
+            CHECK(trial.b.length==d.b.length-3*sign && trial.b.site==d.b.site);
+            CHECK(!P::canMove(d,0,1) && !P::canMove(d,2,4));
+            weak.early=.31;
+            contrast.add(weak,L::Label::Positive,false);
+            CHECK(P::separatingMove(contrast).path==-1);
+        }
     }
     Packet goal{20,140,340,520};
     for(int k: {0,1,10,11,29,30}) {

@@ -184,7 +184,8 @@ def verify(folder):
     n = sum(r['role']=='train' for r in rows)
     if presented:
         epochs = evidence['passes']
-        require(1<=len(epochs)<=6 and evidence['presentations']==n*len(epochs) and
+        budget = (6 if job['method']=='D' else 4) + (2 if job['baseline']==2 else 0)
+        require(1<=len(epochs)<=budget and evidence['presentations']==n*len(epochs) and
                 (spec['plastic'] or len(epochs)==1),'presentation budget')
         for epoch in epochs:
             observations = epoch['observations']
