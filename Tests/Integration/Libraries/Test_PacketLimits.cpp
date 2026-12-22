@@ -1,4 +1,4 @@
-#include "TimeLearner/PacketLimits.h"
+#include "TimeLearner/PacketLabelledFit.h"
 #include <iostream>
 
 using namespace NMSDK::TimeLearner::ShortPacket;
@@ -31,5 +31,24 @@ int main() {
     try {c.threshold();return 1;}catch(const std::invalid_argument&) {}
     try {c.observe(4,L::Label::Unscored,.1,.2);return 1;}catch(const std::invalid_argument&) {}
     try {c.observe(5,L::Label::Positive,NAN,.2);return 1;}catch(const std::invalid_argument&) {}
+    // At the interval boundary, inaccessible neighbours cannot be generated
+    // as negative controls. Check the two tasks on the same legal rows.
+    const Packet edge{20,60,100,520};
+    const auto exact=L::neighbours(edge,L::Rule::Exact);
+    CHECK(exact.rows.size()==3 && exact.skipped.size()==6);
+    for(bool axon:{false,true}) {
+        const auto fit=L::fit(edge,L::Rule::Exact,axon,1);
+        CHECK(fit.final.low<fit.final.high && fit.final.positives==1 && fit.final.negatives==2);
+        CHECK(fit.model.b.middle==1 && fit.model.b.distal==1 && fit.model.b.resistance==86000000);
+        for(double r:fit.model.resistance)CHECK(r==86e6);
+        const auto family=L::fit(edge,L::Rule::Tolerant,axon,1);
+        CHECK(family.final.positives==3 && family.final.negatives==2);
+        CHECK((family.final.low>=family.final.high)==axon);
+    }
+    L::Panel same;
+    same.rows={{{20,117,173,520},L::Label::Positive},{{20,117,174,520},L::Label::Positive}};
+    CHECK(Restricted::opposingFronts(same,Axon{}).first==-1);
+    same.rows[1].expected=L::Label::Negative;
+    CHECK(Restricted::opposingFronts(same,Axon{}).first==0);
     std::cout << "PacketLimits passed\n";
 }

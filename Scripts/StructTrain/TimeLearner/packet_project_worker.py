@@ -77,9 +77,18 @@ def run(folder, template, task_file, exe, loader, node):
                 or not isinstance(inputs['windows'], list) or not 1 <= len(inputs['windows']) <= 1024):
             raise ValueError('invalid physical inference request')
         inputs = inputs['windows']
-    seconds = 77 if job['train'] else len(inputs)*1.5 + .05
+    seconds = 77 if job['train'] else (len(inputs)*30001+1000)/20000
+    if job['train'] and isinstance(job['calibration'],dict):
+        spec = job['calibration']
+        if (job['inputs'] or spec.get('version') != 2 or spec.get('rule') not in ('exact','tolerant')
+                or not isinstance(spec.get('rows'),list) or not 1 <= len(spec['rows']) <= 64):
+            raise ValueError('invalid labelled training request')
+        # Bound simulation time independently of the realised legal neighbour count.
+        n = (9 if spec['rule']=='exact' else 17)+len(spec['rows'])
+        seconds = (3*n*1600+1000)/20000
     args = [*loader, exe, '--config', folder / 'Project.ini', '--start-calc',
             '--calc-time', str(seconds), '--save-project', '--exit-after-calc']
+    before = resource.getrusage(resource.RUSAGE_CHILDREN)
     started = time.time()
     with (folder / 'console.log').open('xb') as log:
         proc = subprocess.Popen(args, cwd=folder, stdout=log, stderr=subprocess.STDOUT)
@@ -91,7 +100,8 @@ def run(folder, template, task_file, exe, loader, node):
             code = 'timeout'
     usage = resource.getrusage(resource.RUSAGE_CHILDREN)
     result = dict(task=sha(task_file), binary=sha(exe), node=node, pid=proc.pid, start=started,
-                  wall=time.time()-started, cpu=usage.ru_utime+usage.ru_stime, rss_kib=usage.ru_maxrss,
+                  wall=time.time()-started, cpu=usage.ru_utime+usage.ru_stime-before.ru_utime-before.ru_stime,
+                  rss_kib=usage.ru_maxrss,
                   code=code, seconds=seconds, parameters=sha(folder / 'Parameters_00.xml'),
                   initial=sha(folder / 'initial.json'), raw=[])
     for path in (folder / 'raw').glob('*.raw'):
