@@ -20,9 +20,12 @@ N = 1600
 
 def design(job):
     spec = job['calibration']
+    if 'topology' in spec:
+        require(job['method']=='D' and job['baseline']==1 and spec['version']==3 and
+                spec['topology'] in ('soma','fork'),'topology setting')
     if spec.get('version')==3:
         rows = spec['rows']
-        require(job['target']==[] and set(spec)=={'version','plastic','rule','rows'}
+        require(job['target']==[] and set(spec)-{'topology'}=={'version','plastic','rule','rows'}
                 and type(spec['plastic']) is bool and spec['rule'] in ('exact','tolerant')
                 and 3<=len(rows)<=32,'presentation schema')
         n = sum(r['role']=='train' for r in rows)
@@ -129,6 +132,7 @@ def verify(folder):
     if 'stem' in spec:
         require(all(evidence['request'][k]==v for k,v in spec['stem'].items()),'stem changed')
     presented = spec['version']==3
+    require(evidence['request'].get('topology')==spec.get('topology'),'topology binding')
     require(evidence['stability'].get('first_contact',False)==
             (job['method']=='D' if presented else 'first_contact' in spec),'distal contact binding')
     require(evidence['stability'].get('fixed_geometry',False)==
@@ -188,6 +192,7 @@ def verify(folder):
         require(1<=len(epochs)<=budget and evidence['presentations']==n*len(epochs) and
                 (spec['plastic'] or len(epochs)==1),'presentation budget')
         for epoch in epochs:
+            require(epoch['request'].get('topology')==spec.get('topology'),'topology changed during search')
             observations = epoch['observations']
             require(len(observations)==n and all(o['source']==r['ticks'] and o['label']==r['label']
                     for o,r in zip(observations,rows[:n])),'measurements include foreign examples')

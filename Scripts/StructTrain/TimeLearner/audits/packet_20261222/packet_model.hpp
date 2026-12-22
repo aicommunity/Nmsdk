@@ -25,6 +25,7 @@ struct Model {
     std::array<int,4> d{}; double gain = 0, turn = 0; // A: задержки, обратная связь, порог участка
     std::array<double,4> ohm{Nominal,Nominal,Nominal,Nominal};
     std::vector<std::array<double,3>> rec;            // записанные максимумы: t2, t3, значение
+    int split = 0, join = 0; // 0,0 — одна цепь. Для двух путей join=0 соответствует соме.
 };
 
 inline std::vector<Model> read(std::istream& in) {
@@ -36,6 +37,8 @@ inline std::vector<Model> read(std::istream& in) {
         if (m.kind == 'D') {
             s >> m.end >> n; m.contacts.resize(n); for (auto& c : m.contacts) s >> c.first >> c.second;
             s >> n; m.scales.resize(n); for (auto& c : m.scales) s >> c[0] >> c[1] >> c[2];
+            if (w=="F" && (!(s>>m.split>>m.join) || m.join<0 || m.split<=m.join ||
+                           m.split>=m.end)) { fprintf(stderr, "bad fork bounds\n"); exit(2); }
         } else { for (int& q : m.d) s >> q; s >> m.gain >> m.turn; for (double& q : m.ohm) s >> q; }
         if (!s) { fprintf(stderr, "bad model line: %s\n", line.c_str()); exit(2); }
         v.push_back(m);
@@ -72,7 +75,29 @@ inline void branch(const Model& m, const Train* x, int count, Peaks* out, int N 
         #pragma omp simd
         for (int w = 0; w < W; w++) { tr[w] += (on[w]-tr[w])/(20.*N); z[size_t(k)*W+w] = tr[w]; }
     }
+    // At a fork, continue the upstream signal on an undriven cable. The
+    // driven intermediate section starts with no input from the distal path.
+    // Combine the two section outputs before filtering the join itself.
+    std::vector<double> side;
     for (int j = m.end; j >= 0; j--) {
+        if (m.split && j==m.split) {
+            side.swap(v);
+            v.assign(size_t(T)*W,0.);
+        }
+        if (!side.empty()) {
+            if (j==m.join) {
+                for (size_t i=0;i<v.size();++i) v[i]=.5*(v[i]+side[i]);
+                side.clear();
+            } else {
+                double q[W] = {};
+                const double a = .2/(N*sectionScale(m,j));
+                for (int k=0;k<T;++k) {
+                    double* y = &side[size_t(k)*W];
+                    #pragma omp simd
+                    for (int w=0;w<W;++w) { q[w]+=a*(y[w]-q[w]); y[w]=q[w]; }
+                }
+            }
+        }
         double g = 0;
         for (size_t i = 0; i < m.contacts.size(); i++) if (m.contacts[i].first == j)
             g += m.contacts[i].second*(e && !e->g.empty() ? e->g[i] : 1.);

@@ -9,6 +9,33 @@ from ..limits.protocol import (EXACT, NO, TOLERANT, UNGRADED, YES, allocation, a
 class TestLimits(unittest.TestCase):
     target = (20, 140, 340, 520)
 
+    def test_explicit_cables_do_not_change_the_teaching_panel(self):
+        from ..limits.labelled_reader import design
+        rows=[dict(ticks=list(self.target),label=YES,role='train'),
+              dict(ticks=[20,110,340,520],label=NO,role='train'),
+              dict(ticks=[20,150,340,520],label=YES,role='calibration')]
+        spec=dict(version=3,rule=TOLERANT,plastic=True,rows=rows)
+        job=dict(baseline=1,method='D',target=[],calibration=spec)
+        for mode in ('fork','soma'):
+            request=dict(job,calibration=dict(spec,topology=mode))
+            self.assertEqual(design(request),design(job))
+            for change in (dict(method='A'),dict(baseline=2),dict(target=list(self.target))):
+                with self.assertRaises(ValueError):
+                    design(dict(request,**change))
+        with self.assertRaises(ValueError):
+            design(dict(job,calibration=dict(spec,topology='unknown')))
+
+    def test_soma_join_halves_an_isolated_proximal_response(self):
+        from ..limits.fork_probe import curve
+        req=dict(site=13,length=85,tip=126,middle_contacts=1,middle_scale=1,
+                 distal_scale=1,resistance=86e6)
+        def signal(join,fork):
+            return curve([20],req,13,join,fork,[1])
+        chain=signal(1,False)
+        self.assertGreater(max(chain),0.)
+        self.assertEqual(signal(1,True),chain)
+        self.assertEqual(signal(0,True),[x/2 for x in chain])
+
     def test_clipped_calibration_keeps_training_separate(self):
         from ..limits.edge_calibration import boundary_example, augment
         from ..limits.independent import expected

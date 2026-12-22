@@ -29,6 +29,11 @@ def encode(fit,model):
         if end!=n:
             pairs.append((end,1e7/86e6))
         tail = [end,len(pairs),*(v for pair in pairs for v in pair),2,2,s,r['middle_scale'],s+1,n,r['distal_scale']]
+        if 'topology' in r:
+            require(r['topology'] in ('soma','fork') and r['middle_contacts']==1 and end>n,
+                    'invalid two-path reference')
+            head[0] = 'F'
+            tail.extend([s,int(r['topology']=='fork')])
     return ' '.join(map(str,head+tail))+'\n'
 
 
