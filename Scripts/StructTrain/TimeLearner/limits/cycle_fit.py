@@ -21,6 +21,13 @@ def decision(s,a,mode):
         if original['state']!='model':
             require(not path.exists(),'child of failed scheme')
             return dict(state='blocked',arm=mode,target=s['name'],procedure=a,base=code(original))
+        # A registered rule requiring one contact per address cannot
+        # start from a collocated pair. Retain the first physical refusal.
+        failed=Path(name+'-fixed.frozen')
+        if (mode in ('joint','structure') and not path.exists() and failed.exists() and
+                read(failed)['state']=='packet_scope_requires_four'):
+            return dict(state='blocked_scope',arm=mode,target=s['name'],procedure=a,
+                        base=code(original),reason=sha(failed))
         return freeze(path,s,a,mode,CURRENT,parent)
     return freeze(path,s,a,mode,CURRENT if mode=='base' else PRIOR)
 
@@ -33,10 +40,14 @@ def trained(s,a,mode,current,prior):
     if end.exists():
         require(read(end)==decision(s,a,mode),'changed past result '+name)
         return
-    require(not path.exists(),'partial folder '+name)
+    require(not path.exists() or (mode=='fixed' and (path/'project/usage.json').exists()),'partial folder '+name)
     child=mode not in ('base','previous')
     rc=0
-    if not child or read(Path(key+'-base.frozen'))['state']=='model':
+    if mode=='fixed' and (path/'project/usage.json').exists():
+        require(decision(s,a,mode)['state']=='packet_scope_requires_four','incomplete rerun')
+    elif mode in ('joint','structure') and read(Path(key+'-fixed.frozen'))['state']=='packet_scope_requires_four':
+        pass
+    elif not child or read(Path(key+'-base.frozen'))['state']=='model':
         args=command(s,a,prior if mode=='previous' else current,path)
         args[4]=PRIOR if mode=='previous' else CURRENT
         if child:

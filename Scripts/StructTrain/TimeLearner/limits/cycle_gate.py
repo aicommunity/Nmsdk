@@ -44,6 +44,15 @@ def freeze(path,s,a,mode,bin_id,base=None):
         require(u['wall']>=job['limit'],'unexpected timeout')
         return dict(**proof,state='timeout')
     after=properties(d)
+    if after['PacketPhase']=='Failed' and after['PacketError']=='packet_scope_requires_four':
+        require(base is not None and a.startswith('D') and u['code']==0 and
+                u['initial']==sha(d/'initial.json') and read(d/'initial.json')['IsNeedToTrain']=='1'
+                and u['parameters']==sha(d/'Parameters_00.xml') and not u['raw']
+                and after['IsNeedToTrain']=='0' and after['PacketWindows']=='0'
+                and after['PacketModel']==after['PacketEvidence']=='','inconsistent address failure')
+        q=job['calibration']['continuation']['model']['request']
+        require('tip' not in q or q.get('middle_contacts')!=1,'unconfirmed address constraint')
+        return dict(**proof,state=after['PacketError'],parameters=u['parameters'],windows=0)
     if after['PacketPhase']=='Failed' and after['PacketError'] in (
             'packet_first_contact_unavailable','packet_first_contact_geometry'):
         require(a in ('DE2','DT2') and mode in ('base','previous') and u['code']==0
