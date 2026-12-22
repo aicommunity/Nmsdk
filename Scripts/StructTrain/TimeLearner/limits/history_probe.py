@@ -36,7 +36,8 @@ def cases(fit,stage):
         for first,last in [(0,-30),(-30,0),(0,0)]:
             yield f'pair{first}_{last}',packet(0,first)+packet(1100,last),2400,False
     else:
-        for gap in ([200] if stage=='middle' else [0,100,400]):
+        gaps={'start':[0,100,400],'middle':[200],'half':[150],'left':[125],'right':[175]}
+        for gap in gaps[stage]:
             for dx in (0,-30):
                 seq = ([420-gap] if gap else [])+packet(400,dx)
                 for silent in (False,True):
@@ -60,7 +61,7 @@ def measure(args):
             check_graph(folder,model,fit['method'])
             if silent:
                 quiet(folder)
-            run(command,folder,n/20000,480)
+            run(command,folder,n/20000,240)
         if silent:
             values,links = signature(folder/'Model_00.xml')
             require(float(values['Model.Neuron.LTZone.Threshold'])==.99,'silent threshold')
@@ -96,6 +97,6 @@ def measure(args):
 if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     inputs(p)
-    p.add_argument('--stage',choices=['start','middle','pairs'],default='start')
+    p.add_argument('--stage',choices=['start','middle','pairs','half','left','right'],default='start')
     args = p.parse_args()
     report(args,measure(args))
