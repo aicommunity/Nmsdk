@@ -263,6 +263,7 @@ add_executable(Test_PulseLib_StorageComponents
     Test_PulseLib_FinalizationBoundary.cpp
     Test_PulseLib_SoloThresholdTrace.cpp
     Test_PulseLib_ConfigDialect.cpp
+    Test_PulseLib_LearnerModes.cpp
     Test_PulseLib_ParameterLifecycle.cpp
     Test_PulseLib_Main.cpp
 )

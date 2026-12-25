@@ -34,6 +34,11 @@ void run(StructuralTrainingWorkspace* work,Check check,Save save,bool embedded){
         if(bar->geometry().intersects(body->geometry()) || bar->geometry().intersects(state->geometry()))
             check(false,"panel content overlap");
         for(auto* b:list){
+            if(b->objectName()=="datasetTab"){
+                const bool expectVisible=work->width()<810;
+                if(b->isVisible()!=expectVisible)check(false,"datasetTab visibility "+QString::number(work->width()));
+                if(!expectVisible)continue;
+            }
             QRect rect(b->mapTo(work,QPoint()),b->size());
             if(!b->isVisible() || !work->rect().contains(rect) || !bar->rect().contains(b->geometry()))
                 check(false,"hidden or clipped "+b->objectName()+" "+QString::number(work->width()));
@@ -66,7 +71,7 @@ void run(StructuralTrainingWorkspace* work,Check check,Save save,bool embedded){
         for(int w:{1280,920,811,810,809,750,650,560,480,400,320,920}){
             host->resize(w,720);QTest::qWait(35);idleGeometry[w]=geometry();
             check(tabs->currentIndex()==2,"preserved tab "+QString::number(w));
-            if(nav->isVisible())check(nav->currentData().toInt()==2 && nav->count()>=7,"compact navigation");
+            if(nav->isVisible())check(nav->currentData().toInt()==2 && nav->count()>=6,"compact navigation");
             if(w==320 || w==480 || w==810)save(work,"width"+QString::number(w));
         }
         int width=qEnvironmentVariableIntValue("PANEL_WIDTH");
