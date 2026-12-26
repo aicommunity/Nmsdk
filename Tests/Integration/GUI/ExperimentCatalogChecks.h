@@ -1,6 +1,7 @@
 #pragma once
 #include "UiDensity.h"
 #include <QTest>
+#include <QSignalSpy>
 #include "UHelpWindow.h"
 #include <QCompleter>
 namespace scenario_test {
@@ -868,9 +869,13 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         }
         shot("comparison");button("epochTrace")->click();shot("response");
     }else if(mode=="stopConsole"){
+        QSignalSpy completed(work,&StructuralTrainingWorkspace::experimentFinished);
+        QSignalSpy transitions(work,&StructuralTrainingWorkspace::stateChanged);
         button("consoleStudy")->click();wait("running",5000);QTest::qWait(700);
         button("stop")->click();wait("stopped",5000);
-        check(button("consoleStudy")->isEnabled(),"can start again");
+        check(transitions.size()>=3 && transitions.at(transitions.size()-2).first()=="stopping" &&
+              transitions.last().first()=="stopped" && completed.isEmpty(),"console stop marked as completion");
+        check(button("consoleStudy")->isEnabled() && !work->busy(),"can start again");
     }else if(mode=="changed"){
         work->findChild<QLineEdit*>("FixedLTZThreshold")->setText("0.012");
         button("verify")->click();wait("complete",60000);

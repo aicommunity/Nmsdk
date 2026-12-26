@@ -4,6 +4,7 @@
 #include <QClipboard>
 #include <QJsonDocument>
 #include <QTest>
+#include <QSignalSpy>
 
 namespace training_research
 {
@@ -190,6 +191,36 @@ inline void run(StructuralTrainingWorkspace* work,const QDir& out)
     check(!legacy.result.config.refinedSynapseLock && !legacy.result.config.discreteStart &&
           !comparableModes(legacy.result,repeated.result),"legacy values silently inferred");
     patterns->replace(sample);threshold->setText("0.0115");duration->setText("600");
+    // Pause at the first finished row. Cancelling must publish this response
+    // without counting the pending row or marking the series complete.
+    patterns->selectRows({1,3});
+    auto* progress=work->findChild<QProgressBar*>();
+    auto* pause=work->findChild<QPushButton*>("pause");
+    auto* stop=work->findChild<QPushButton*>("stop");
+    auto* responses=work->findChild<QTableWidget*>("recognitionRows");
+    check(progress && pause && stop && responses,"missing cancellation controls");
+    const auto previous=work->results().back().result.responses.size();
+    bool pausedAfterRow=false;
+    const auto pauseConnection=QObject::connect(progress,&QProgressBar::valueChanged,work,[&]{
+        if(!pausedAfterRow && work->results().back().result.responses.size()==previous+1){
+            pausedAfterRow=true;pause->click();
+        }
+    });
+    QSignalSpy finished(work,&StructuralTrainingWorkspace::experimentFinished);
+    work->findChild<QPushButton*>("verify")->click();
+    clock.restart();
+    while(work->busy() && !pausedAfterRow && clock.elapsed()<30000)QTest::qWait(10);
+    QObject::disconnect(pauseConnection);
+    check(pausedAfterRow && work->busy(),"cannot pause after a selected row");
+    stop->click();
+    const auto& acceptedRows=work->results().back().result.responses;
+    check(!work->busy() && status->property("state")=="stopped" && finished.isEmpty() &&
+          acceptedRows.size()==previous+1 && acceptedRows.back().pattern.id=="A01" &&
+          responses->rowCount()==int(acceptedRows.size()) &&
+          responses->item(responses->rowCount()-1,0)->text()=="A01","lost accepted response at stop");
+    work->saveReport(out.filePath("stopped"));
+    check(loadExperiment(out.filePath("stopped")).result.responses.size()==previous+1,
+          "last accepted response missing from saved report");
     tabs->setCurrentIndex(3);views->setCurrentIndex(1);
     click("calibrate");
     auto* apply=work->findChild<QPushButton*>("applyThreshold");

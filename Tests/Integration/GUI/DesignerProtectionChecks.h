@@ -1,5 +1,7 @@
 #pragma once
 #include <QTest>
+#include <QTemporaryDir>
+#include "ProjectFileChecks.h"
 #include <QInputDialog>
 #include <QMenu>
 #include <QFileDialog>
@@ -131,6 +133,12 @@ inline void checkProject(UGEngineControlWidget& w,RDK::UApplication& app,const Q
                 }
                 check(d->getSelectedOutput()==port && d->getSelectedInput()==target+".Input",
                       source+" to "+target);
+                if(source==first){
+                    bool explained=false;
+                    for(auto* label:d->findChildren<QLabel*>())
+                        explained|=label->text().contains("Output size 1 × 1");
+                    check(explained,"visible single-channel width");
+                }
                 d->accept();check(!d->isVisible(),"compatible");
             });
             a->trigger();QTest::qWait(130);
@@ -150,7 +158,12 @@ inline void checkProject(UGEngineControlWidget& w,RDK::UApplication& app,const Q
           QFileInfo::exists(out+"fixture.flag"),"isolated Fig5");
     w.showNormal();w.resize(1366,728);QTest::qWait(150);
     check(contains("CSNM") && contains("IaF"),"original cells");
-    if(mode=="reopen")check(contains("ArticleNeuron"),"saved cell in fresh process");
+    if(mode=="reopen"){
+        check(contains("ArticleNeuron"),"saved cell in fresh process");
+        check(w.openProjectFromGui(project+"/project.ini"),"saved project passes preflight");
+        QTest::qWait(100);
+        check(contains("ArticleNeuron"),"unchanged model after reopening");
+    }
     else if(mode=="rename"){
         auto* v=view();
         UModernDiagramNodeItem* target=nullptr;
@@ -266,6 +279,19 @@ inline void checkProject(UGEngineControlWidget& w,RDK::UApplication& app,const Q
         };
         if(mode=="cancel"){
             QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
+            QTemporaryDir other(out+"other-XXXXXX");
+            check(other.isValid(),"private destination");
+            const auto ini=other.filePath("project.ini");
+            check(NMSDK::Gui::newProjectError(ini).isEmpty(),"empty directory available");
+            QFile orphan(other.filePath("Model_00.xml"));
+            check(orphan.open(QIODevice::WriteOnly) && orphan.write("sample")==6,"unrelated model present");
+            orphan.close();
+            check(!NMSDK::Gui::newProjectError(ini).isEmpty(),"cannot overwrite model in new project");
+            QFile broken(ini);
+            check(broken.open(QIODevice::WriteOnly) && broken.write("<Other/>")==8,"wrong configuration");
+            broken.close();
+            check(!w.openProjectFromGui(ini) && app.GetProjectOpenFlag() && prompts==0 &&
+                  contains("ArticleNeuron") && read()==original,"invalid configuration keeps draft");
             invoke("actionCreateSimple");
             check(choosers==1 && !prompts && app.GetProjectOpenFlag() && contains("ArticleNeuron") &&
                   read()==original,"folder cancellation keeps cell and original file");

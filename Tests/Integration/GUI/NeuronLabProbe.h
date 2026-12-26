@@ -690,6 +690,28 @@ inline void after(scenarios::ScenarioController& controller){
                 soft(w.play->isEnabled() && w.step->isEnabled() && untilBtn->isEnabled() && exportBtn->isEnabled() && repeatArt->isEnabled() && startSer->isEnabled(),
                      "post-stop all launch/export buttons restored");
 
+                // Resume with a full packet in flight, then stop before Qt
+                // dispatches the worker reply. The earlier paused case stays separate.
+                w.speed->setCurrentIndex(0);
+                w.launch("step");wait([&]{return w.paused||!w.process;});
+                const int queued=w.record.count()+w.packet;
+                w.launch();
+                soft(w.busy&&!w.paused,"packet requested");
+                w.cancel();
+                w.setStatus("transient message");
+                bool stableStop=true;
+                wait([&]{
+                    if(w.process)stableStop&=w.status->text().startsWith(trLab("Остановка","Stopping"))&&
+                        !w.play->isEnabled()&&!w.stop->isEnabled();
+                    return !w.process;
+                });
+                Trace stopped;stopped.open(w.directory+"/trace");
+                soft(stableStop&&w.status->text().startsWith(trLab("Остановлено","Stopped")),
+                     "pending status until the final packet");
+                soft(stopped.count()==queued&&stopped.data==w.record.data&&
+                     json(w.directory+"/experiment.json")["state"]==trLab("Прервано","Stopped"),
+                     "last packet saved without truncation");
+
                 // Restart after stop
                 w.duration->setValue(5);
                 QTest::mouseClick(w.play,Qt::LeftButton);
