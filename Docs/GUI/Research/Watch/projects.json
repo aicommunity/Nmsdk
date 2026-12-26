@@ -1,0 +1,136 @@
+[
+  {
+    "project": "Configs/SpikeSamples/STDP/STDP-Simple-01",
+    "listed": 4,
+    "candidateY": 2,
+    "cancelledUnchanged": true,
+    "newTabOnly": true,
+    "explicitReassignment": {
+      "from": [
+        "1 / 0",
+        "PresynActivity:OutputPulseTimes\nX PresynActivity.OutputPulseTimes [0,0]"
+      ],
+      "to": "Канал 0 · SynapseStdp.StdpInfluence [0,0]"
+    },
+    "originalFileUnchangedBeforeSave": true,
+    "legacyFormSHA256": {
+      "original.xml": "c727a4b1f479b46c06daae513389dd9244ffe6c0569af60aa4882f220b7a894c",
+      "after-copy.xml": "c727a4b1f479b46c06daae513389dd9244ffe6c0569af60aa4882f220b7a894c",
+      "save1.xml": "c727a4b1f479b46c06daae513389dd9244ffe6c0569af60aa4882f220b7a894c",
+      "save2.xml": "c727a4b1f479b46c06daae513389dd9244ffe6c0569af60aa4882f220b7a894c"
+    },
+    "savedTwice": true,
+    "newSeriesAfterRestart": [
+      [
+        0,
+        "",
+        "",
+        -1,
+        -1,
+        "SynapseStdp",
+        "StdpInfluence",
+        0,
+        0,
+        true
+      ],
+      [
+        0,
+        "",
+        "",
+        -1,
+        -1,
+        "SynapseStdp",
+        "StdpInfluence",
+        0,
+        0,
+        true
+      ],
+      [
+        0,
+        "",
+        "",
+        -1,
+        -1,
+        "SynapseStdp",
+        "StdpInfluence",
+        0,
+        0,
+        true
+      ]
+    ],
+    "bothTabsUnchangedAfterRestart": true
+  },
+  {
+    "project": "Configs/SpikeSamples/NM-AfferentNeurons/NM-AN-00-AfferentModelComparation",
+    "listed": 8,
+    "candidateY": 3,
+    "cancelledUnchanged": true,
+    "newTabOnly": true,
+    "explicitReassignment": {
+      "from": [
+        "2 / 0",
+        "CGenerator[0:0]\nY CGenerator #0 [0,0]"
+      ],
+      "to": "Канал 0 · CGenerator.Output [0,0]"
+    },
+    "originalFileUnchangedBeforeSave": true,
+    "legacyFormSHA256": {
+      "original.xml": "a2adfa7b9c478f48f1311c0a433d413bf8ee708d01f54a256e167ec93a86f207",
+      "after-copy.xml": "a2adfa7b9c478f48f1311c0a433d413bf8ee708d01f54a256e167ec93a86f207",
+      "save1.xml": "a2adfa7b9c478f48f1311c0a433d413bf8ee708d01f54a256e167ec93a86f207",
+      "save2.xml": "a2adfa7b9c478f48f1311c0a433d413bf8ee708d01f54a256e167ec93a86f207"
+    },
+    "savedTwice": true,
+    "newSeriesAfterRestart": [
+      [
+        0,
+        "",
+        "",
+        -1,
+        -1,
+        "CGenerator",
+        "Output",
+        0,
+        0,
+        true
+      ],
+      [
+        0,
+        "",
+        "",
+        -1,
+        -1,
+        "AfferentNeuron.LTZone",
+        "OutputFrequency",
+        0,
+        0,
+        true
+      ],
+      [
+        0,
+        "",
+        "",
+        -1,
+        -1,
+        "AfferentNeuron2.LTZone",
+        "OutputFrequency",
+        0,
+        0,
+        true
+      ],
+      [
+        0,
+        "",
+        "",
+        -1,
+        -1,
+        "CGenerator",
+        "Output",
+        0,
+        0,
+        true
+      ]
+    ],
+    "bothTabsUnchangedAfterRestart": true
+  }
+]
