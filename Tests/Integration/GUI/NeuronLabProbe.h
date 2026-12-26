@@ -665,6 +665,43 @@ inline void after(scenarios::ScenarioController& controller){
                 soft(w.record.id==runId&&w.channel()==3&&w.record.val(1,w.channel())==32&&
                      w.notes->toPlainText()=="CSV draft","draft reopens at original column with notes");
 
+                // Check numerical boundaries separately from widget formatting.
+                auto trace=[](QString unit,QVector<double> values){
+                    Trace t;t.init({{"hz",1000},{"columns",QJsonArray{"t0","t1","U"}},{"units",QJsonObject{{"U",unit}}}});
+                    t.data=values;return t;
+                };
+                auto continuous=trace("V",{0,.001,0,.001,.002,1,.002,.003,2,.003,.004,10});
+                auto shortRef=trace("V",{0,.001,0,.001,.002,1});
+                for(auto end:{.002,.004}){
+                    auto result=measure(continuous,2,0,end+1e-13,&shortRef,2);
+                    soft(result.matched==2&&result.rms==0&&result.attenuation==1&&result.peakDelay==0&&
+                         result.commonFirst==.001&&result.commonLast==.002&&result.maximum==(end==.004?10:1),
+                         "common interval controls all comparisons, local extrema retained");
+                }
+                auto spikes=trace("pulse",{0,.001,0,.001,.002,1,.002,.003,0});
+                auto later=trace("pulse",{.1,.101,0,.101,.102,1,.102,.103,0});
+                auto disjoint=measure(spikes,2,0,1.,&later,2);
+                soft(disjoint.count==1&&std::isnan(disjoint.missed)&&std::isnan(disjoint.extra),
+                     "disjoint measurements do not count misses");
+                auto same=measure(spikes,2,0,1.,&spikes,2);
+                soft(same.missed==0&&same.extra==0,"identical events");
+                w.record=spikes;w.reference=later;w.bindTrace();
+                w.moveEvent(1);
+                soft(w.cursor->value()==1&&w.timeAt()==.002&&w.record.val(w.cursor->value(),w.channel())==1,
+                     "event navigation points to the exact rising sample");
+                w.cursor->setValue(2);w.moveEvent(-1);
+                soft(w.cursor->value()==1,"previous event stays at the recorded row");
+                w.record=continuous;w.reference=trace("mV",{0,.001,0,.001,.002,1000});w.bindTrace();
+                soft(!w.cmp.difference->isEnabled()&&!w.cmp.difference->isChecked()&&w.cmp.coverage->text().contains("mV"),
+                     "unit mismatch explains disabled comparison");
+                pick("Fig5");w.view->setCurrentIndex(3);
+                w.series.response->setCurrentText("CSNM.Output[0]");
+                w.series.x->setCurrentText("PGenerator.Delay");w.series.xs->setText(".015 .060");
+                w.series.metric->setCurrentIndex(3);
+                bool incompatible=false;
+                try{w.startSeries();}catch(const std::exception&){incompatible=true;}
+                soft(incompatible&&!w.process&&w.series.plan.isEmpty(),"no spike count for a continuous potential");
+                w.series.metric->setCurrentIndex(0);
                 // 6. C1: ExperimentCatalog History tab search Enter safety
                 w.showHome();QTest::qWait(30);
                 w.catalog.kind->setCurrentIndex(4);QTest::qWait(30);

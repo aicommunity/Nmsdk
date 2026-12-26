@@ -35,6 +35,7 @@ cases={
 results=[]
 selected=args.cases or list(cases)
 cases["research"]=("Learner","research",1366,768,1,"ru")
+cases["research-native"]=cases["research"]
 cases["repeat-host"]=("Learner","repeat-host",1366,768,1,"ru")
 for name in selected:
     folder,scenario,w,h,dpi,lang=cases[name]
@@ -43,7 +44,7 @@ for name in selected:
     model="NClassifier" if folder.startswith("MC") else "NSpikeClassifier" if folder.startswith("Spike") else "NPCAClassifier" if folder=="PCAReplay" else "NNeuron"+folder
     env=dict(os.environ,PATH=os.pathsep.join(map(str,[runtime,root/"Bin/Platform/Win",qt/"bin",os.environ["PATH"]])),
              QT_PLUGIN_PATH=str(qt/"plugins"),QT_QPA_FONTDIR="C:/Windows/Fonts",
-             QT_SCALE_FACTOR=str(dpi),QT_QPA_PLATFORM="windows" if args.windows or name=="menu" else "offscreen",
+             QT_SCALE_FACTOR=str(dpi),QT_QPA_PLATFORM="windows" if args.windows or name in ("menu","research-native") else "offscreen",
              NMSDK_GUI_OUT=str(case),NMSDK_TYPE=model,NMSDK_SCENARIO=scenario,NMSDK_TRAINING_LANGUAGE=lang,
              NMSDK_WIDTH=str(round(w/dpi)),NMSDK_HEIGHT=str(round(h/dpi)))
     config=case/"StructuralTraining"/folder/"project.ini"

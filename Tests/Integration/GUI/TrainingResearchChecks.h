@@ -32,6 +32,30 @@ inline void run(StructuralTrainingWorkspace* work,const QDir& out)
         check(status->property("state").toString()=="complete",id+" "+status->text());
     };
 
+    auto* compatibility=work->findChild<QComboBox*>("HistoricalCompatibility");
+    auto* initial=work->findChild<QComboBox*>("initialStructure");
+    auto* protocol=work->findChild<QComboBox*>("protocol");
+    auto* manual=work->findChild<QTableWidget*>("manualStructure");
+    auto* lock=work->findChild<QCheckBox*>("RefinedSynapseLock");
+    auto* discrete=work->findChild<QCheckBox*>("UseDiscreteStart");
+    auto* hint=work->findChild<QLabel*>("discreteStartHint");
+    check(compatibility && initial && protocol && manual && lock && discrete && hint,"missing Learner settings");
+    const auto original=work->projectSettings();
+    for(int flags:{1,2,3}){
+        initial->setCurrentIndex(1);compatibility->setCurrentIndex(2);protocol->setCurrentIndex(1);
+        lock->setChecked(flags & 1);discrete->setChecked(flags & 2);
+        manual->item(0,0)->setText("7");manual->item(0,1)->setText("4");
+        const auto snapshot=work->projectSettings();
+        work->restoreProjectSettings(original);
+        work->restoreProjectSettings(snapshot);
+        check(initial->currentIndex()==1 && compatibility->currentIndex()==2 && protocol->currentIndex()==1 &&
+              manual->item(0,0)->text()=="7" && manual->item(0,1)->text()=="4" &&
+              lock->isChecked()==bool(flags & 1) && discrete->isChecked()==bool(flags & 2),"settings round trip");
+    }
+    initial->setCurrentIndex(2);
+    check(!hint->isHidden() && !hint->text().isEmpty(),"analytical preset priority");
+    work->restoreProjectSettings(original);
+
     // Explicit membership takes precedence even when all rows belong to one split.
     const QByteArray features="id,class,role,split,x,y\n"
         "A,X,target,train,1,1\nB,X,target,train,2,7\n"
@@ -94,7 +118,16 @@ inline void run(StructuralTrainingWorkspace* work,const QDir& out)
     // Repeat retains the request, while the editor retains the user's next input.
     threshold->setText("0.0115");
     duration->setText("600");
-    click("train");
+    auto* step=work->findChild<QPushButton*>("step");
+    check(step && step->isEnabled(),"step unavailable");
+    QTest::mouseClick(step,Qt::LeftButton);
+    QElapsedTimer clock;
+    clock.start();
+    while(work->busy() && status->property("state").toString()!="paused" && clock.elapsed()<120000)
+        QTest::qWait(15);
+    check(status->property("state").toString()=="paused" && !compatibility->isEnabled() &&
+          !lock->isEnabled() && !discrete->isEnabled(),"editable mode on pause");
+    click("pause");
     const auto first=work->results().back().result.responses.at(0).seconds;
     auto edited=sample;
     edited.rows[0].id="EDITED";edited.rows[0].seconds[0]=.0645;
@@ -109,6 +142,17 @@ inline void run(StructuralTrainingWorkspace* work,const QDir& out)
     auto archived=loadExperiment(out.filePath("repeat"));
     check(archived.result.prototypeIds.at(0)==archived.dataset.rows[0].id,"archive prototype mismatch");
 
+    check(archived.result.config.refinedSynapseLock.has_value() && archived.result.config.discreteStart.has_value() &&
+          comparableModes(archived.result,repeated.result),"new archive missing Learner flags");
+    archived.result.config.refinedSynapseLock=!archived.result.config.refinedSynapseLock.value();
+    check(!comparableModes(archived.result,repeated.result),"changed lock treated as equivalent");
+    archived.result.config.refinedSynapseLock.reset();
+    archived.result.config.discreteStart.reset();
+    archived.conditions.remove("RefinedSynapseLock");archived.conditions.remove("UseDiscreteStart");
+    saveExperiment(archived,out.filePath("legacy-flags"),false);
+    auto legacy=loadExperiment(out.filePath("legacy-flags"));
+    check(!legacy.result.config.refinedSynapseLock && !legacy.result.config.discreteStart &&
+          !comparableModes(legacy.result,repeated.result),"legacy values silently inferred");
     patterns->replace(sample);threshold->setText("0.0115");duration->setText("600");
     tabs->setCurrentIndex(3);views->setCurrentIndex(1);
     click("calibrate");
@@ -140,6 +184,27 @@ inline void run(StructuralTrainingWorkspace* work,const QDir& out)
     auto* comparison=work->findChild<QTableWidget*>("runsComparisonRows");
     check(comparison && comparison->rowCount()==2 && comparison->item(0,8)->text().contains("1/2") &&
         comparison->item(1,8)->text().contains("1/2"),"wrong comparison result");
+
+    list->clearSelection();list->selectRow(list->rowCount()-1);
+    auto* restore=work->findChild<QPushButton*>("restoreRun");
+    check(restore && restore->isEnabled(),"compatible archive cannot be restored");
+    // The Windows Qt 5 offscreen plugin crashes in QMessageBox::showEvent.
+    // Exercise this confirmation on the isolated native desktop instead.
+    if(QApplication::platformName()!="offscreen"){
+        auto shorter=sample;
+        for(auto& row:shorter.rows)row.seconds.erase(row.seconds.begin());
+        patterns->replace(shorter);
+        bool prompted=false;
+        QTimer::singleShot(0,work,[&]{
+            if(auto* box=qobject_cast<QMessageBox*>(QApplication::activeModalWidget())){
+                prompted=box->objectName()=="inputCountChanged";
+                box->reject();
+            }
+        });
+        restore->click();
+        check(prompted && patterns->data().rows.front().seconds.size()==4,"archive replaced mismatched input width");
+        patterns->replace(sample);
+    }
 
     ExperimentResult network;
     network.labels={"north","south"};

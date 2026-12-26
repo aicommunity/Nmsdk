@@ -9,6 +9,9 @@
 #include "Plot/WatchTemplateStore.h"
 #include <rdk_init.h>
 #include <QCheckBox>
+#include <QApplication>
+#include <QDialog>
+#include <QDoubleSpinBox>
 #include <QDir>
 #include <QFile>
 #include <QImage>
@@ -18,9 +21,118 @@
 #include <QSpinBox>
 #include <QTest>
 #include <QTimer>
+#include <QUndoStack>
 #include <cstdlib>
 
 namespace structural_test {
+template<typename Check>
+inline void templateAndWindowChecks(UWatchTab* tab, const QString& root, Check& check)
+{
+    using namespace NMSDK::Plot;
+    auto* a = tab->getChart(0);
+    auto* b = tab->getChart(1);
+    auto* xy = tab->getChart(2);
+    tab->setActiveChart(0);
+    a->setInteractionTrackLatest(false);
+    b->setInteractionTrackLatest(false);
+    a->updateTimeIntervals(1.75);
+    b->updateTimeIntervals(.55);
+    a->setAxisXRange(.125, 1.875);
+    b->setAxisXRange(10., 10.55);
+    const auto xyLeft = xy->getAxisXmin(), xyRight = xy->getAxisXmax();
+    auto same = [](double x, double y) { return qAbs(x - y) < 1e-8; };
+    auto aligned = [&](UWatchChart* graph) {
+        return same(graph->getAxisXmin(), .125) && same(graph->getAxisXmax(), 1.875)
+               && same(graph->getAxisXrange(), 1.75) && !graph->getIsAxisXtrackable();
+    };
+    tab->syncTimeSeriesXRangeFromActive();
+    check("duration keeps target start", aligned(a) && same(b->getAxisXmin(), 10.)
+                                          && same(b->getAxisXmax(), 11.75));
+    b->setInteractionTrackLatest(true);
+    tab->syncTimeSeriesXRangeFromActive();
+    check("duration preserves tracking", b->getIsAxisXtrackable());
+    tab->syncTimeSeriesXBoundsFromActive();
+    check("absolute bounds freeze time only", aligned(a) && aligned(b)
+          && same(xy->getAxisXmin(), xyLeft) && same(xy->getAxisXmax(), xyRight));
+
+    const auto file = root + QStringLiteral("/Наблюдения/Сигнал.watch.xml");
+    check("Unicode template exact filename", tab->saveWatchTemplateAs(file) && QFile::exists(file));
+    check("Unicode template restore", tab->loadWatchTemplateFrom(file) && tab->countGraphs() == 3);
+    tab->showInspector(PlotInspectorPage::Chart, 1);
+    auto* duration = tab->findChild<QDoubleSpinBox*>("watchTimeWindow");
+    check("frozen bounds and inspector after restore", aligned(tab->getChart(0))
+          && aligned(tab->getChart(1)) && duration && same(duration->value(), 1.75));
+    tab->hideInspector();
+    const auto image = root + QStringLiteral("/Наблюдения/Окно.png");
+    check("export keeps frozen bounds", tab->exportChartToPath(1, image)
+          && aligned(tab->getChart(1)) && !QImage(image).isNull());
+
+    const auto restored = tab->capturePlotDocument();
+    PlotDocument mixed;
+    mixed.panels.append(restored.panels.at(0));
+    mixed.panels[0].series.append(restored.panels.at(2).series.at(0));
+    const auto input = root + "/mixed.watch.xml";
+    check("mixed input", saveWatchTemplateFile(input, mixed));
+    tab->pushSerieDeleteUndo(0, 0);
+    const auto oldId = tab->getChart(1)->panelId();
+    const auto malformed = root + "/partial.watch.xml";
+    QFile fragment(malformed);
+    check("partial input", fragment.open(QFile::WriteOnly) && fragment.write("<WatchTemplate>") > 0);
+    fragment.close();
+    check("bad input preserves original", !tab->loadWatchTemplateFrom(malformed)
+          && tab->getChart(1)->panelId() == oldId && tab->undoStack()->canUndo());
+    auto invalid = mixed;
+    invalid.gridCols = 0;
+    const auto zero = root + "/zero-columns.watch.xml";
+    check("zero columns rejected before splitting", saveWatchTemplateFile(zero, invalid)
+          && !tab->loadWatchTemplateFrom(zero) && tab->undoStack()->canUndo()
+          && tab->getChart(1)->panelId() == oldId);
+    auto review = [&](const QString& path, bool accept) {
+        bool seen = false;
+        QTimer answer;
+        QObject::connect(&answer, &QTimer::timeout, &answer, [&] {
+            auto* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+            if (!dialog)
+                return;
+            seen = dialog->objectName() == QStringLiteral("watchTemplateReview");
+            if (seen && accept)
+                dialog->accept();
+            else
+                dialog->reject();
+        });
+        answer.start(20);
+        const bool ok = tab->loadWatchTemplateFrom(path, true, true);
+        answer.stop();
+        return seen && ok == accept;
+    };
+    check("cancel keeps tab and undo", review(input, false) && tab->countGraphs() == 3
+          && tab->getChart(1)->panelId() == oldId && tab->undoStack()->canUndo());
+    check("review splits and accounts for both series", review(input, true) && tab->countGraphs() == 2
+          && !tab->templateLoadNotes().isEmpty() && tab->getChart(0)->countSeries() == 1
+          && tab->getChart(1)->countSeries() == 1 && isXYFamily(tab->getChart(1)->getVizKind()));
+    tab->undoStack()->undo();
+    check("old undo history removed", !tab->undoStack()->canUndo() && tab->getChart(0)->countSeries() == 1);
+    PlotDocument old;
+    old.panels.append(restored.panels.at(0));
+    auto& property = old.panels[0].series[0].binding.y.prop;
+    const auto legacy = root + "/legacy-cell.watch.xml";
+    property.jx = -2;
+    check("invalid negative index rejected", saveWatchTemplateFile(legacy, old) &&
+          !tab->loadWatchTemplateFrom(legacy) && tab->countGraphs() == 2);
+    property.jx = -1;
+    check("absent legacy index cannot silently bind", saveWatchTemplateFile(legacy, old) &&
+          !tab->loadWatchTemplateFrom(legacy) && !tab->templateLoadNotes().isEmpty()
+          && tab->countGraphs() == 2);
+    check("reject default cell", review(legacy, false) && tab->countGraphs() == 2);
+    tab->setActiveChart(1);
+    check("select second panel before loading one", tab->activeChartIndex() == 1);
+    check("approve default cell", review(legacy, true) && tab->countGraphs() == 1
+          && tab->getChart(0)->getSerie(0)->Jx == 0);
+    check("replacement selects surviving panel", tab->activeChartIndex() == 0
+          && tab->getChart(0) && !tab->getChart(1));
+    check("return to three panels", tab->loadWatchTemplateFrom(file) && tab->countGraphs() == 3);
+}
+
 inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
 {
     QTimer::singleShot(400, &window, [&app] {
@@ -179,6 +291,7 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
                   && pair->xyRing.size() == 1 && qAbs(pair->xyRing.first().x() - marker[i]) < 1e-8
                   && qAbs(pair->xyRing.first().y() - marker[i]) < 1e-8);
         }
+        templateAndWindowChecks(tab, root, check);
         // Deleting an explicit or following series must release its own address only.
         for (int i = 0; i < 3; ++i)
             tab->getChart(i)->deleteSerie(0);
