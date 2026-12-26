@@ -55,7 +55,11 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
             std::function<void(QAction*)> inspect=[&](QAction* action){
                 if(action->isSeparator())return;
                 report("action "+action->text());
-                expect(!action->text().contains(QRegularExpression("[А-Яа-яЁё]")),"non-English command: "+action->text());
+                const auto* menu=qobject_cast<QMenu*>(action->parent());
+                const bool languageName=menu && menu->objectName()=="languageMenu" &&
+                    action->text()==QString::fromUtf8("Русский");
+                expect(languageName || !action->text().contains(QRegularExpression("[А-Яа-яЁё]")),
+                       "non-English command: "+action->text());
                 if(auto* sub=action->menu()){
                     if(sub->objectName()=="menuRecentConfigs")return;
                     for(auto* child:sub->actions())inspect(child);
@@ -288,7 +292,12 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
                            results[0].result.seconds==results[1].result.seconds,"repeat drift");
                     tabs->setCurrentIndex(5);if(archiveViews)archiveViews->setCurrentIndex(0);
                     auto* list=static_cast<QTableWidget*>(get("experiments"));
-                    list->selectAll();
+                    expect(list->rowCount()==2,"two runs available for comparison");
+                    list->selectRow(0);
+                    report("Ctrl+click second run");
+                    QTest::mouseClick(list->viewport(),Qt::LeftButton,Qt::ControlModifier,
+                                      list->visualRect(list->model()->index(1,0)).center());
+                    expect(list->selectionModel()->selectedRows().size()==2,"two selected runs");
                     grab(current,"comparison");
                     auto folder=dir.filePath("summary");
                     auto* options=get("fullTraces");

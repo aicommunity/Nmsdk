@@ -115,6 +115,11 @@ output = re.search(r"^build (\S*\\" + exe + r"\.exe): ", e, re.M).group(1)
 (build/"runtime/Release").mkdir(exist_ok=True,parents=True)
 e=e.replace(output, "runtime\\Release\\"+target+".exe")
 e=e.replace(exe+".exe",target+".exe").replace("main.cpp.obj",target+".cpp.obj")
+# MSVC produces an import library (.lib/.exp), a PDB and a response file
+# per target. Sharing any of these with the application or another probe
+# can link the wrong driver, even when the executable names differ.
+for suffix in (".lib", ".pdb", ".rsp"):
+    e=e.replace(exe+suffix,target+suffix)
 e=e.replace(str(source).replace(":","$:"),target+".cpp")
 assert " "+target+".cpp" in e
 path=build/(target+".ninja")

@@ -3,6 +3,8 @@ import shutil, argparse, datetime, json, os, subprocess, time
 from pathlib import Path
 from projects import root,demo
 
+qt=Path(os.environ.get("QT_ROOT","C:/Qt/5.15.2/msvc2019_64"))
+
 parser=argparse.ArgumentParser()
 parser.add_argument("build",type=Path)
 parser.add_argument("cases",nargs="*")
@@ -36,8 +38,8 @@ for name in args.cases or cases:
     case=out/name
     case.mkdir()
     model="NClassifier" if folder.startswith("MC") else "NSpikeClassifier" if folder.startswith("Spike") else "NPCAClassifier" if folder=="PCAReplay" else "NNeuron"+folder
-    env=dict(os.environ,PATH=os.pathsep.join(map(str,[runtime,root/"Bin/Platform/Win","C:/Qt/5.15.2/msvc2019_64/bin",os.environ["PATH"]])),
-             QT_PLUGIN_PATH="C:/Qt/5.15.2/msvc2019_64/plugins",QT_QPA_FONTDIR="C:/Windows/Fonts",
+    env=dict(os.environ,PATH=os.pathsep.join(map(str,[runtime,root/"Bin/Platform/Win",qt/"bin",os.environ["PATH"]])),
+             QT_PLUGIN_PATH=str(qt/"plugins"),QT_QPA_FONTDIR="C:/Windows/Fonts",
              QT_SCALE_FACTOR=str(dpi),QT_QPA_PLATFORM="windows" if args.windows or name=="menu" else "offscreen",
              NMSDK_GUI_OUT=str(case),NMSDK_TYPE=model,NMSDK_SCENARIO=scenario,NMSDK_TRAINING_LANGUAGE=lang,
              NMSDK_WIDTH=str(round(w/dpi)),NMSDK_HEIGHT=str(round(h/dpi)))

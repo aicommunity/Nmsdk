@@ -818,6 +818,13 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         check(status->text().contains("1/14") && status->text().contains("1/150"),"stage and partial");
         shot("stage");
         check(work->results().back().result.history.size()==5,"one plus four");
+        // Finish the first run before saving. Only finishHistorical freezes partial answers.
+        button("stop")->click();wait("stopped",15000);
+        work->saveReport(path()+"/beforeRestore");
+        const auto first=loadExperiment(path()+"/beforeRestore");
+        check(first.result.history.size()==5 && first.study["partial"].toArray().size()==1 &&
+              !first.result.complete,"first stopped run preserves one answer");
+        button("step")->click();wait("paused",50000);
         button("pause")->click();QTest::qWait(70);button("pause")->click();wait("paused",8000);
         // Switching tabs while paused must keep pause/step/stop operational and left panel scrollable.
         tabs->setCurrentIndex(1);tabs->setCurrentIndex(4);tabs->setCurrentIndex(0);
@@ -840,6 +847,10 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         button("step")->click();wait("paused",50000);
         check(status->property("state")!="error","native replay restarts cleanly after double Restore");
         button("stop")->click();wait("stopped",15000);
+        const auto& restarted=work->results().back();
+        check(restarted.result.history.size()==1 && restarted.checks.empty() &&
+              restarted.study["partial"].toArray().isEmpty() && !restarted.result.complete,
+              "restarted run has no earlier answers");
         // Unlocking free exploration must unlock editors and keep Reopen visible for 1-click return.
         button("unlockExploration")->click();QTest::qWait(40);
         check(button("addPattern")->isEnabled() && button("freshStudy")->isVisible() && button("freshStudy")->isEnabled(),"unlock exploration is reversible");

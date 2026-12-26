@@ -8,6 +8,8 @@ import shutil
 import subprocess
 from projects import root, demo
 
+qt=Path(os.environ.get("QT_ROOT","C:/Qt/5.15.2/msvc2019_64"))
+
 parser = argparse.ArgumentParser()
 parser.add_argument("build", type=Path)
 parser.add_argument("cases", nargs="*")
@@ -30,8 +32,8 @@ for name in args.cases or cases:
     source=case/"StructuralTraining/Learner"
     shutil.copytree(demo/"Learner",source)
     embedded=host=="embedded"
-    env=dict(os.environ,STUDY_MANUAL=str(root/"Bin/Help"),PATH=os.pathsep.join(map(str,[runtime,root/"Bin/Platform/Win","C:/Qt/5.15.2/msvc2019_64/bin",os.environ["PATH"]])),
-             QT_PLUGIN_PATH="C:/Qt/5.15.2/msvc2019_64/plugins",QT_QPA_FONTDIR="C:/Windows/Fonts",
+    env=dict(os.environ,STUDY_MANUAL=str(root/"Bin/Help"),PATH=os.pathsep.join(map(str,[runtime,root/"Bin/Platform/Win",qt/"bin",os.environ["PATH"]])),
+             QT_PLUGIN_PATH=str(qt/"plugins"),QT_QPA_FONTDIR="C:/Windows/Fonts",
              QT_SCALE_FACTOR=str(scale/100),QT_QPA_PLATFORM="windows" if args.windows else "offscreen",
              NMSDK_TRAINING_LANGUAGE=lang,SC_MODE="cli",SC_COUNT="2",SC_DIR=str(case),
              PANEL_WIDTH=str(width),PANEL_SIDE=str(side),NMSDK_GUI_OUT=str(case),
