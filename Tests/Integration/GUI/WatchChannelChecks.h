@@ -14,6 +14,7 @@
 #include <QDragEnterEvent>
 #include <QDropEvent>
 #include <QMimeData>
+#include <memory>
 #include <QAction>
 #include <rdk_init.h>
 #include <QCheckBox>
@@ -478,6 +479,42 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
             env->UnRegisterDataReader("PGenerator", "Output", 0, 0);
         }
         legacyAndInteractionChecks(tab, check);
+        // A temporary numeric property on the disposable model exercises a
+        // real vector reader. No simulation steps or project save are needed.
+        using VectorProperty = RDK::UProperty<RDK::MDVector<double>, RDK::UContainer, ptPubParameter>;
+        std::unique_ptr<VectorProperty> sampleVector;
+        {
+            auto model = RDK::GetModelLock<RDK::UContainer>(0);
+            auto generator = model->GetComponentL("PGenerator", true);
+            sampleVector.reset(new VectorProperty("WatchVectorFixture", generator));
+            *sampleVector = RDK::MDVector<double>(3, 0.25);
+        }
+        auto* restored = makeTab();
+        PlotDocument indexDoc;
+        PlotPanel indexPanel;
+        auto addCell = [&](QString name, int row, int col) {
+            PlotSeries s;
+            s.binding.y = {DataRoleKind::Property, {"PGenerator", name, row, col}};
+            indexPanel.series.append(s);
+        };
+        addCell("Frequency", 0, 0);
+        addCell("WatchVectorFixture", 1, 0);
+        addCell("Frequency", 1, 0);
+        addCell("Frequency", 0, 1);
+        addCell("WatchVectorFixture", 1, 1);
+        indexDoc.panels.append(indexPanel);
+        const auto cellsFile = root + "/cells.watch.xml";
+        check("restore exact cell addresses", saveWatchTemplateFile(cellsFile, indexDoc)
+            && restored->loadWatchTemplateFrom(cellsFile) && restored->getChart(0)->countSeries() == 5);
+        refresh(restored);
+        for (int i = 0; i < 5; ++i)
+        {
+            auto* s = restored->getChart(0)->getSerie(i);
+            check("restored scalar or vector cell", s->isOnline == (i < 2) && (s->data_reader != nullptr) == (i < 2),
+                  {{"row", s->Jx}, {"col", s->Jy}, {"property", s->nameProperty},
+                   {"online", s->isOnline}, {"reader", s->data_reader != nullptr}});
+        }
+        delete restored;
         check("done", true);
         std::_Exit(0);
     });

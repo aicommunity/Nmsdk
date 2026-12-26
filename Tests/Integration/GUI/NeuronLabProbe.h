@@ -530,6 +530,55 @@ inline void after(scenarios::ScenarioController& controller){
                 main->grab().save(home()+"/analysis.png");
                 log("DONE");std::_Exit(0);
             }
+            if(mode=="series-reference"){
+                pick("Fig5");auto& s=w.series;
+                w.view->setCurrentIndex(3);w.duration->setValue(160);
+                const auto signal=QString("CSNM.Output[0]");
+                s.x->setCurrentText("PGenerator.Delay");s.xs->setText(".060 .015 .090");s.y->setCurrentIndex(0);
+                s.response->setCurrentText(signal);w.cmp.signal->setCurrentText(signal);s.metric->setCurrentIndex(7);
+                const auto original=w.reference.id,keys=w.editor.watch->text();
+                w.startSeries();
+                auto* choose=w.findChild<QPushButton*>("chooseReference");
+                ensure(!original.isEmpty()&&choose&&!choose->isEnabled()&&!w.duration->isEnabled(),"series reference protected");
+                wait([&]{return w.process&&s.index==1;});w.cancel();wait([&]{return !w.process;});
+                const auto first=s.plan["points"].toArray().first().toObject();
+                const auto expected=first.value("value").toDouble();
+                auto rms=[&]{return w.snapshot()["metrics"].toObject()["RMSE"].toString().toDouble();};
+                auto same=[&]{return w.reference.id==original&&w.cmp.other->currentText()==signal&&
+                    expected>0&&std::abs(rms()-expected)<expected*1e-4;};
+                w.openPoint(0);ensure(same(),"point shows archived RMSE");
+                w.cmp.pinRef->click();
+                ensure(w.reference.id!=original&&w.cmp.other->currentText()==signal&&rms()==0&&
+                       s.planSummary->text().contains(trLab("План изменён","Edited plan")),"same label, different recording");
+                auto blocked=[&]{
+                    const auto manifest=s.folder+"/experiment.json";
+                    const auto before=load(manifest);
+                    bool rejected=false;try{w.runPoint();}catch(const std::exception&){rejected=true;}
+                    return rejected&&!w.process&&before==load(manifest);
+                };
+                ensure(blocked(),"changed reference cannot overwrite the original series");
+                w.archive(home()+"/two-references");w.openFile(home()+"/two-references/experiment.json");
+                ensure(w.reference.id!=original&&s.originalReference.id==original,"portable comparison and series references");
+                w.openPoint(0);w.editor.watch->setText("edited");ensure(blocked(),"changed recording keys blocked");
+                w.duration->setValue(80);w.cmp.left->setValue(50);w.cmp.pinRef->click();
+                auto* repeat=w.findChild<QPushButton*>("repeatPoint");ensure(repeat&&repeat->isEnabled(),"repeat enabled");
+                repeat->click();wait([&]{return !w.process;});
+                ensure(w.record.id!=first.value("runId").toString()&&same()&&w.editor.watch->text()==keys&&
+                    w.duration->value()==160&&w.left()==0&&w.right()==.16,"repeat restores original reference and settings");
+                w.runPoint();wait([&]{return !w.process&&s.plan["points"].toArray().last().toObject()["done"].toBool();});
+                for(auto row:s.plan["points"].toArray()){
+                    const auto pt=row.toObject();
+                    auto info=json(s.folder+"/"+pt.value("folder").toString()+"/experiment.json");
+                    ensure(info.value("referenceId").toString()==original&&pt.value("value").isDouble(),"resume under original reference");
+                }
+                w.openFile(s.folder+"/experiment.json");
+                ensure(w.reference.id==original&&s.originalReference.id==original,"resumed portable manifest names the original recording");
+                w.openPoint(0);w.archive(home()+"/legacy");
+                auto path=home()+"/legacy/experiment.json";auto legacy=json(path);
+                legacy.remove("seriesConditions");save(path,QJsonDocument(legacy).toJson());
+                w.openFile(path);w.openPoint(0);ensure(same(),"legacy series restores reference");
+                log("DONE");std::_Exit(0);
+            }
             if(mode=="transfer"){
                 auto& panel=w.series;
                 auto& cmp=w.cmp;
