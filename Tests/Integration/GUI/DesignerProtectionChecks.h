@@ -2,6 +2,7 @@
 #include <QTest>
 #include <QTemporaryDir>
 #include "ProjectFileChecks.h"
+#include "../../../Rdk/Core/Application/ProjectFileSet.h"
 #include "UModernDiagramWidget.h"
 #include <QInputDialog>
 #include <QMenu>
@@ -166,7 +167,41 @@ inline void checkProject(UGEngineControlWidget& w,RDK::UApplication& app,const Q
           QFileInfo::exists(out+"fixture.flag"),"isolated Fig5");
     w.showNormal();w.resize(1366,728);QTest::qWait(150);
     check(contains("CSNM") && contains("IaF"),"original cells");
-    if(mode=="reopen"){
+    if(mode=="interrupt"){
+        // Use the real journal, but deliberately invalid replacement channels.
+        // On startup only recovery before XML loading can open the original Fig5.
+        RDK::project_files::FileSet change((project+"/project.ini").toLocal8Bit().constData());
+        for(const auto* name:{"project.ini","README.md","Model_00.xml","Parameters_00.xml",
+                              "States_00.xml","Interface.xml","settings.qt","History.xml"}){
+            QFile f(QString::fromLocal8Bit(change.stage((project+"/"+name).toLocal8Bit().constData()).c_str()));
+            check(f.open(QIODevice::WriteOnly) && f.write("interrupted")==11 && f.flush(),"prepare "+QString(name));
+        }
+        change.commit([](size_t n){if(n==8)std::_Exit(44);});
+        check(false,"interruption did not fire");
+    }
+    else if(mode=="recovered"){
+        check(!QFileInfo::exists(project+"/.rdk-save.pending"),"rollback complete before reading Fig5");
+        check(!contains("ArticleNeuron"),"reopened original model");
+#ifdef Q_OS_WIN
+        // Disallow replacement of the *last* file. Serialization and backups
+        // can still complete, exercising the real SaveProject rollback path.
+        const auto ini=QDir::toNativeSeparators(project+"/project.ini").toStdWString();
+        HANDLE held=CreateFileW(ini.c_str(),GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE,
+                                nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr);
+        check(held!=INVALID_HANDLE_VALUE,"lock last file");
+        add("NArticleNeuron",.42,.82);
+        const bool saved=app.SaveProject();
+        const int previousMode=app.GetStorageBuildMode();
+        auto config=app.GetProjectConfig();
+        config.ProjectAutoSaveFlag=true;
+        app.SetProjectConfig(config);
+        app.SetStorageBuildMode(previousMode==1?2:1);
+        CloseHandle(held);
+        check(previousMode==app.GetStorageBuildMode(),"failed autosave cancels storage replacement");
+        check(!saved && contains("ArticleNeuron") && app.GetProjectOpenFlag(),"late failure keeps model open");
+#endif
+    }
+    else if(mode=="reopen"){
         check(contains("ArticleNeuron"),"saved cell in fresh process");
         check(w.openProjectFromGui(project+"/project.ini"),"saved project passes preflight");
         QTest::qWait(100);
@@ -305,15 +340,47 @@ inline void checkProject(UGEngineControlWidget& w,RDK::UApplication& app,const Q
                   read()==original,"folder cancellation keeps cell and original file");
         }
         const QString path=project+"/Parameters_00.xml";
+        auto snapshot=[&]{
+            QMap<QString,QByteArray> files;
+            QDir dir(project);
+            for(const auto& name:dir.entryList(QDir::Files|QDir::Hidden)){
+                if(name=="Parameters_00.xml")continue; // replaced by the failure fixture
+                QFile f(dir.filePath(name));
+                check(f.open(QIODevice::ReadOnly),"read "+name);
+                files.insert(name,f.readAll());
+            }
+            return files;
+        };
+        const auto before=snapshot();
         if(mode=="failed")
             check(QFile::rename(path,path+".orig") && QDir().mkdir(path),"simulate an unwritable parameter file");
         invoke("actionCloseConfig");
         check(prompts==1,"one explicit decision");
         if(mode=="failed"){
             check(app.GetProjectOpenFlag() && contains("ArticleNeuron") && errors==1,"save failure keeps edits");
+            auto after=snapshot();
+            after.remove("Parameters_00.xml.orig");
+            check(after==before && read()==original,"failed save changed no project file");
+            check(QDir(project).entryList({".rdk-save*"},QDir::AllEntries|QDir::Hidden).isEmpty(),
+                  "failed save removed staging data");
             check(QDir().rmdir(path) && QFile::rename(path+".orig",path),"release fixture");
+            const auto settings=project+"/settings.qt";
+            check(QDir().mkdir(settings),"simulate unwritable settings");
             invoke("actionCloseConfig");
-            check(prompts==2 && !app.GetProjectOpenFlag(),"retry save succeeds");
+            check(prompts==2 && errors==2 && app.GetProjectOpenFlag() && contains("ArticleNeuron"),
+                  "controller failure keeps model open");
+            check(snapshot()==before && read()==original,"settings failure did not change project");
+            check(QDir().rmdir(settings),"release settings fixture");
+            QFile originalSettings(settings);
+            check(originalSettings.open(QIODevice::WriteOnly) &&
+                  originalSettings.write("[OtherController]\nPreserved=true\n")>0,"legacy settings fixture");
+            originalSettings.close();
+            invoke("actionCloseConfig");
+            check(prompts==3 && !app.GetProjectOpenFlag(),"retry save succeeds");
+            QSettings restored(settings,QSettings::IniFormat);
+            check(restored.value("OtherController/Preserved").toBool() &&
+                  restored.contains("UGEngineControllWidget/EnableComponentSpecialFormsQt"),
+                  "settings and unrelated keys retained");
         }else if(mode=="cancel")check(app.GetProjectOpenFlag() && contains("ArticleNeuron") &&
                                       read()==original && !errors,"close cancelled");
         else check(!app.GetProjectOpenFlag() && !errors && (read()==original)==(mode=="discard"),"explicit save or discard");
