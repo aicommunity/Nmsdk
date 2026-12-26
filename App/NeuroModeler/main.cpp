@@ -67,7 +67,7 @@ public:
             }
         host->hide();
     }
-    bool canExit() override {return true;}
+    bool canExit() override {return !host || host->confirmProjectChange();}
 };
 }
 QProgressDialog* d(NULL);

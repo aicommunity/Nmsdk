@@ -613,6 +613,58 @@ inline void after(scenarios::ScenarioController& controller){
                     soft(projectIniDisabled,"L1 project.ini disabled without model");
                 }
 
+                // A manual pair and the cursor must survive a filter change.
+                pick("Fig5");
+                w.cmp.signal->setCurrentText("IaF.Output[0]");
+                w.cmp.other->setCurrentText("CSNM.Output[0]");
+                w.seek(.112);
+                const int tick=w.cursor->value();
+                w.cmp.group->setCurrentIndex(2);
+                soft(tick>0&&w.cursor->value()==tick&&w.cmp.signal->currentText()=="IaF.Output[0]"&&
+                     w.cmp.other->currentText()=="CSNM.Output[0]","comparison keeps reference and tick");
+
+                auto sampleFile=[](QString name,QByteArray bytes){
+                    auto file=home()+"/"+name+".csv";save(file,bytes);return file;
+                };
+                auto measurements=sampleFile("lane-input","t0,t1,RunV,RunW\n0,0.001,0,9\n0.001,0.002,1,6\n");
+                auto comparator=sampleFile("lane-reference","t0,t1,RefV,RefW\n0,0.001,0,9\n0.001,0.002,1,6\n");
+                w.openFile(measurements);w.setReference(comparator);
+                soft(w.cmp.other->currentIndex()==-1&&!w.snapshot()["metrics"].toObject().contains("RMSE"),
+                     "unrelated names do not compare implicitly");
+                w.cmp.other->setCurrentText("RefV");
+                w.plot->pinnedLanes.append("RunV");
+                w.cmp.signal->setCurrentText("RunW");
+                soft(w.cmp.other->currentIndex()==-1,"unmapped signal does not inherit reference");
+                w.cmp.other->setCurrentText("RefW");w.cmp.difference->setChecked(true);
+                auto visible=w.plot->channels();
+                soft(visible==QVector<int>({3,2})&&w.referenceChannel(3)==3&&w.referenceChannel(2)==2&&
+                     w.snapshot()["metrics"].toObject()["RMSE"].toString()=="0",
+                     "RunW-RefW and pinned RunV-RefV are independent");
+                w.exportData("HTML");
+                auto html=QDir(home()).entryList({"Report-*.html"},QDir::Files,QDir::Time);
+                soft(!html.isEmpty()&&load(home()+"/"+html.first()).contains("RunW / RefW"),"report uses active pair");
+                w.cmp.difference->setChecked(false);
+
+                auto duplicate=sampleFile("duplicate","t0,t1,U,U\n0,0.001,9,31\n0.001,0.002,10,32\n");
+                w.openFile(duplicate);w.cmp.signal->setCurrentIndex(1);
+                const auto runId=w.record.id;
+                soft(w.channel()==3&&w.record.val(0,w.channel())==31&&w.record.val(1,w.channel())==32&&
+                     w.cmp.signal->itemText(0)!=w.cmp.signal->itemText(1),"duplicate headings have distinct columns");
+                soft(w.saveButton->isEnabled()&&w.saveCopyAction->isEnabled()&&!w.reset->isEnabled(),"CSV save and shortcut enabled");
+                w.notes->setPlainText("CSV draft");
+                if(qEnvironmentVariableIsSet("NMSDK_LAB_TEST")){
+                    const auto previous=qgetenv("NMSDK_LAB_HOME");
+                    qputenv("NMSDK_LAB_HOME",duplicate.toUtf8());
+                    const bool denied=!main->canExit();
+                    qputenv("NMSDK_LAB_HOME",previous);
+                    soft(denied&&w.changed&&w.notes->toPlainText()=="CSV draft","failed draft blocks exit");
+                }
+                ensure(main->canExit()&&!w.changed,"CSV exit saved draft");
+                const auto draft=w.status->toolTip()+"/experiment.json";
+                w.openFile(draft);
+                soft(w.record.id==runId&&w.channel()==3&&w.record.val(1,w.channel())==32&&
+                     w.notes->toPlainText()=="CSV draft","draft reopens at original column with notes");
+
                 // 6. C1: ExperimentCatalog History tab search Enter safety
                 w.showHome();QTest::qWait(30);
                 w.catalog.kind->setCurrentIndex(4);QTest::qWait(30);

@@ -33,7 +33,10 @@ cases={
  "pca":("PCAReplay","open",1366,768,1,"ru"),
 }
 results=[]
-for name in args.cases or cases:
+selected=args.cases or list(cases)
+cases["research"]=("Learner","research",1366,768,1,"ru")
+cases["repeat-host"]=("Learner","repeat-host",1366,768,1,"ru")
+for name in selected:
     folder,scenario,w,h,dpi,lang=cases[name]
     case=out/name
     case.mkdir()

@@ -34,6 +34,7 @@
 #include <QScrollArea>
 #include <QScrollBar>
 #include <cmath>
+#include "DesignerProtectionChecks.h"
 
 namespace structural_test {
 inline void settle() {
@@ -75,6 +76,8 @@ inline QJsonArray buttons(QWidget& w) {
 inline void schedule(UGEngineControlWidget& w,RDK::UApplication& app) {
     QTimer::singleShot(300,&w,[&w,&app]{
         const auto out=qEnvironmentVariable("LAYOUT_OUT")+"/";
+        if(qEnvironmentVariableIsSet("NMSDK_DESIGN_CHECK"))
+            designer_test::checkProject(w,app,out);
         QSize size(qEnvironmentVariableIntValue("LAYOUT_W"),qEnvironmentVariableIntValue("LAYOUT_H"));
         using namespace NMSDK::Gui;
         const QString options=qEnvironmentVariable("LAYOUT_OPTIONS");
