@@ -5,12 +5,81 @@
 #include "UiDensity.h"
 #include "GUI/Qt/NeuronLab/NeuronLabWorkspace.h"
 #include "ComponentNames.h"
+#ifdef Q_OS_WIN
+#include <qt_windows.h>
+#include <QWinEventNotifier>
+#endif
 namespace lab_test {
 using namespace NMSDK::lab;
 inline void log(QString s){
     QFile f(home()+"/tests.log");f.open(QIODevice::WriteOnly|QIODevice::Append);f.write(s.toUtf8()+"\n");
 }
 inline void ensure(bool ok,QString info){log((ok?"OK ":"FAIL ")+info);if(!ok)std::_Exit(42);}
+// Time the OS exit, the Qt state transition and the end of archiving separately.
+// A signalled handle may be observed later than the kernel exit timestamp.
+// This observer never pumps QProcess itself.
+inline QString checkStepStop(NeuronLabWorkspace& w,const QString& key,bool deferExit){
+    QElapsedTimer clock;
+    qint64 exitMs=-1,notifiedMs=-1,savedMs=-1,pendingMs=-1,maxGapMs=0;
+    int result=-1;
+    QObject observer;
+    auto* worker=w.process;
+    QObject::connect(worker,&QProcess::stateChanged,&observer,[&](QProcess::ProcessState state){
+        if(state==QProcess::NotRunning)notifiedMs=clock.elapsed();
+    });
+    QObject::connect(worker,qOverload<int,QProcess::ExitStatus>(&QProcess::finished),&observer,
+        [&](int code,QProcess::ExitStatus state){
+            result=state==QProcess::NormalExit?code:-1;
+            savedMs=clock.elapsed(); // registered after the workspace's direct connection
+        });
+#ifdef Q_OS_WIN
+    QPointer<QWinEventNotifier> notifier;
+    if(deferExit){
+        // Qt 5 on Windows uses this notifier for child termination. Keep the
+        // pipes, timers, event loop and real worker untouched during the test.
+        auto events=worker->findChildren<QWinEventNotifier*>(QString(),Qt::FindDirectChildrenOnly);
+        if(events.size()!=1||!events.first()->isEnabled())return "no unique active process notifier";
+        notifier=events.first();
+        notifier->setEnabled(false);
+    }
+    HANDLE child=OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION|SYNCHRONIZE,FALSE,DWORD(worker->processId()));
+    FILETIME started;
+    GetSystemTimeAsFileTime(&started);
+#else
+    if(deferExit)return "requires Windows";
+#endif
+    clock.start();
+    QTest::mouseClick(w.stop,Qt::LeftButton);
+    while(w.process&&clock.elapsed()<15000){
+        const auto begin=clock.elapsed();
+#ifdef Q_OS_WIN
+        if(child&&pendingMs<0&&WaitForSingleObject(child,0)==WAIT_OBJECT_0)pendingMs=begin;
+#endif
+        QTest::qWait(15);
+        maxGapMs=qMax(maxGapMs,clock.elapsed()-begin);
+    }
+#ifdef Q_OS_WIN
+    if(child){
+        FILETIME created,ended,kernel,user;
+        if(GetProcessTimes(child,&created,&ended,&kernel,&user)&&ended.dwHighDateTime){
+            auto ticks=[](FILETIME f){return (qint64(f.dwHighDateTime)<<32)+f.dwLowDateTime;};
+            exitMs=(ticks(ended)-ticks(started))/10000;
+        }
+        CloseHandle(child);
+    }
+    if(w.process&&notifier)notifier->setEnabled(true); // allow normal cleanup on failure
+#endif
+    log(QString("STOP_MS %1 exit=%2 notified=%3 saved=%4 code=%5 deferred=%6 pending=%7 maxGap=%8")
+        .arg(key).arg(exitMs).arg(notifiedMs).arg(savedMs).arg(result).arg(int(deferExit))
+        .arg(pendingMs).arg(maxGapMs));
+    if(w.process||savedMs>15000)return "stop timeout";
+    if(result!=0||notifiedMs<0||savedMs<notifiedMs)return "abnormal stop";
+    if(w.record.count()!=1||!QFile::exists(w.directory+"/experiment.json")||
+       load(w.directory+"/trace.bin")!=QByteArray::fromRawData(
+           reinterpret_cast<const char*>(w.record.data.constData()),int(w.record.data.size()*8)))
+        return "missing or changed single-step archive";
+    return {};
+}
 inline void after(scenarios::ScenarioController& controller){
     QTimer::singleShot(0,qApp,[&controller]{
         try{
@@ -589,7 +658,7 @@ inline void after(scenarios::ScenarioController& controller){
                 w.openFile(path);verifyManifest();w.openPoint(0);ensure(same(),"legacy series restores reference");
                 log("DONE");std::_Exit(0);
             }
-            if(mode=="transfer"){
+            if(mode=="transfer"||mode=="table-headings"){
                 auto& panel=w.series;
                 auto& cmp=w.cmp;
                 auto create=[&](int i){
@@ -686,13 +755,59 @@ inline void after(scenarios::ScenarioController& controller){
                 header->resizeSection(0,width);w.seriesRows();
                 ensure(header->sectionSize(0)==width,"manual column width retained");
                 shot("transferred");
+                const auto details=panel.resultSummary->toPlainText();
+                ensure(details.contains("Cell1.LTZone.Output [pulse]")&&details.contains("0 … 160 ms")&&
+                    details.contains("CSNM.Output[1]")&&panel.rows->horizontalHeaderItem(3)->toolTip()==details,
+                    "series caption uses the recorded measurement and reference");
+                if(mode=="table-headings"){
+                    auto* caption=panel.resultSummary;
+                    const auto sizes=w.panels->sizes();
+                    auto checkCaption=[&](const QString& name){
+                        QTest::qWait(70);
+                        const auto size=caption->document()->size();
+                        const auto area=caption->viewport()->size();
+                        log(QString("HEADER %1 viewport %2x%3 text %4x%5 section %6 hint %7")
+                            .arg(name).arg(area.width()).arg(area.height()).arg(size.width()).arg(size.height())
+                            .arg(header->sectionSize(3)).arg(header->sectionSizeHint(3)));
+                        ensure(caption->isVisible()&&area.width()>0&&area.height()>0&&
+                            qCeil(size.width())<=area.width()&&qCeil(size.height())<=area.height()&&
+                            !caption->horizontalScrollBar()->maximum()&&!caption->verticalScrollBar()->maximum(),
+                            "measurement fits "+name);
+                        ensure(header->sectionSize(3)>=header->sectionSizeHint(3)&&
+                            header->sectionViewportPosition(3)+header->sectionSize(3)<=header->viewport()->width()&&
+                            panel.rows->horizontalHeaderItem(3)->text()==trLab("Итог","Value")&&
+                            header->sectionSize(0)==width,"complete heading and retained width "+name);
+                    };
+                    checkCaption("initial");
+                    w.panels->setSizes({362,w.panels->width()-362});
+                    checkCaption("narrow");
+                    ensure(caption->viewport()->width()<420,"narrow pane");
+                    shot("narrow");
+                    w.exportData("HTML");
+                    ensure(load(w.status->toolTip()).contains(details.toHtmlEscaped().toUtf8()),"report retains the caption");
+                    panel.plan["channel"]=QString(110,'W')+".Output[25]";
+                    panel.plan["reference"]=QString();w.seriesRows();
+                    checkCaption("long");
+                    ensure(caption->toPlainText().contains(panel.plan["channel"].toString())&&
+                        !caption->toPlainText().contains("CSNM.Output[1]"),"long unbroken address without stale reference");
+                    panel.plan=result;w.seriesRows();
+                    w.panels->setSizes(sizes);checkCaption("restored");
+                    ensure(caption->toPlainText()==details,"original caption restored");
+                }
                 w.archive(home()+"/transferred");
                 w.openFile(home()+"/transferred/experiment.json");
+                ensure(panel.resultSummary->toPlainText()==details,"caption restored from the saved plan");
                 ensure(panel.plan==result&&w.reference.count()>0&&panel.preset->currentIndex()==10&&
                     w.plot->pinnedLanes.contains("Cell1.Soma1.SumPotential")&&w.plot->stableY,"transfer saved");
                 w.openPoint(0);
                 ensure(w.record.assigned("response")=="Cell1.LTZone.Output"&&w.record.assigned("stimulus")=="NSingle.LTZone.Output"&&
                     w.record.settings(w.channel()).value("threshold").toDouble()==.5,"reopened channel settings");
+                if(mode=="table-headings"){
+                    pick("Fig5");
+                    ensure(panel.resultSummary->isHidden()&&panel.resultSummary->toPlainText().isEmpty()&&
+                        panel.rows->horizontalHeaderItem(3)->toolTip().isEmpty(),"no caption inherited by the next project");
+                    log("PASS table-headings");std::_Exit(0);
+                }
                 const auto csv=home()+"/events.csv";
                 save(csv,"t0,t1,PulseA\n0,.001,0\n.001,.002,2\n.002,.003,.5\n.003,.004,3\n.004,.005,0\n");
                 w.openFile(csv);
@@ -936,7 +1051,7 @@ inline void after(scenarios::ScenarioController& controller){
                 ensure(failures==0,QString("NeuronLab state-audit failures=%1").arg(failures));
                 log("DONE");std::_Exit(0);
             }
-            if(mode=="sweep"){
+            if(mode=="sweep"||mode=="stop-notify"||mode=="stop-load"){
                 auto& cat=w.catalog;
                 cat.kind->setCurrentIndex(2);
                 if(cat.showAllVariants)cat.showAllVariants->setChecked(true);
@@ -945,8 +1060,8 @@ inline void after(scenarios::ScenarioController& controller){
                 const int jobsTotal=qMax(1,qEnvironmentVariableIntValue("LAB_JOBS"));
                 int passed=0,failed=0;
                 for(int i=0;i<cat.configs->rowCount();++i){
-                    if(i%jobsTotal!=jobIdx)continue;
                     auto key=cat.configs->item(i,2)->text();
+                    if(mode=="sweep" ? i%jobsTotal!=jobIdx : key!="CableNeuronMulti_II_Lengths")continue;
                     QString err;
                     try{
                         cat.configs->setCurrentCell(i,1);
@@ -963,14 +1078,10 @@ inline void after(scenarios::ScenarioController& controller){
                             if(w.process && !w.paused)err="step timeout ("+w.status->text().right(120)+")";
                             else if(w.record.count()<1)err="step produced 0 ticks ("+w.status->text().right(120)+")";
                             else{
-                                if(w.process){
-                                    QTest::mouseClick(w.stop,Qt::LeftButton);
-                                    clock.restart();
-                                    while(w.process && clock.elapsed()<15000)QTest::qWait(15);
-                                }
-                                if(w.process)err="stop timeout";
-                                else if(!w.play->isEnabled() || !w.step->isEnabled())err="post-stop dead state";
-                                else{
+                                if(w.process)err=checkStepStop(w,key,mode=="stop-notify");
+                                else if(mode!="sweep")err="expected paused worker";
+                                if(err.isEmpty()&&(!w.play->isEnabled() || !w.step->isEnabled()))err="post-stop dead state";
+                                if(err.isEmpty()){
                                     for(int vi:{0,2,4,5}){w.view->setCurrentIndex(vi);QApplication::processEvents();}
                                     if(!w.play->isEnabled() || !w.step->isEnabled())err="view switch disabled play/step";
                                 }
@@ -985,7 +1096,7 @@ inline void after(scenarios::ScenarioController& controller){
                     w.showHome();QApplication::processEvents();
                 }
                 log(QString("SWEEP_SUMMARY passed=%1 failed=%2").arg(passed).arg(failed));
-                ensure(failed==0,QString("NeuronLab sweep worker %1 failed=%2").arg(jobIdx).arg(failed));
+                ensure(failed==0&&(mode=="sweep"||passed==1),QString("NeuronLab sweep worker %1 failed=%2").arg(jobIdx).arg(failed));
                 log("DONE");std::_Exit(0);
             }
             if(mode=="matrix"||mode=="inventory"){

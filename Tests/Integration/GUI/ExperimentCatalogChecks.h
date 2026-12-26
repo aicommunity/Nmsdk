@@ -792,6 +792,22 @@ inline void studies(QWidget* window,RDK::UApplication& app){
                 check(loaded.result.config.compatibility==2 && loaded.stages.size()==1,"archived mode and responses");
             }
         }
+    }else if(mode=="epoch-full"){
+        button("train")->click();
+        wait("complete",21600000);
+        const auto& run=work->results().back();
+        check(run.result.complete && run.stages.size()==14 && run.checks.size()==2100 &&
+              run.result.history.size()==70 && run.study["partial"].toArray().isEmpty(),
+              "14 stages, 70 iterations and 2100 responses");
+        check(status->text().contains("14/14") && status->text().contains("2100/2100"),
+              "final progress");
+        const int errors[]={29,21,13,13,12,11,15,22,29,39,45,46,51,48};
+        for(int i=0;i<14;++i){
+            const auto stage=run.stages.at(i).toObject();
+            check(stage["epoch"].toInt()==i+1 && stage["bits"].toArray().size()==150 &&
+                  stage["errors"].toInt(-1)==errors[i],"epoch "+QString::number(i+1));
+        }
+        shot("complete");
     }else if(mode=="boundary"){
         for(int count=1;count<=151;++count){
             button("stepAnswer")->click();

@@ -15,11 +15,22 @@ failed = []
 watch = "--watch" in sys.argv
 driver = "WatchChannelChecks.exe" if watch else "GuiLayoutAudit.exe"
 cases = ("watch",) if watch else ("cancel", "keys", "failed", "save", "reopen", "discard", "rename")
+recovery = "--recovery" in sys.argv
+if recovery:
+    if watch:
+        raise SystemExit('Run --recovery separately from --watch')
+    cases = ("interrupt", "recovered")
+
+
+def snapshot(folder):
+    return {f.name: f.read_bytes() for f in folder.iterdir() if f.is_file()}
+
+
 for case in cases:
-    folder = out / ("save" if case == "reopen" else case)
+    folder = out / ("interrupt" if recovery else "save" if case == "reopen" else case)
     work = folder / 'Bin/Platform/Win'
     project = folder / 'Bin/Configs' / ('Опыт переноса' if watch else 'Test')
-    if case != "reopen":
+    if case not in ("reopen", "recovered"):
         work.mkdir(parents=True)
         for file in runtime.iterdir():
             if file.name == driver or file.suffix.lower() in (".ini", ".conf"):
@@ -28,6 +39,8 @@ for case in cases:
                 shutil.copytree(file, work / file.name)
         shutil.copytree(root / 'Bin/Configs/SpikeSamples/NM-Neurons/Article2022/Fig5', project)
         (folder / 'fixture.flag').touch()
+        if recovery:
+            original = snapshot(project)
     env = dict(os.environ, NMSDK_DESIGN_CHECK=case, LAYOUT_OUT=folder.as_posix(),
                PATH=os.pathsep.join((str(runtime), str(qt / "bin"), os.environ["PATH"])),
                LAYOUT_FIXED_SCALE="1", QT_SCALE_FACTOR="1", QT_QPA_PLATFORM="offscreen" if watch else "windows",
@@ -52,6 +65,14 @@ for case in cases:
     lines = events.read_text(encoding="utf-8").splitlines() if events.exists() else []
     if lines:
         events.rename(folder / (case + '.txt'))
+    if case == "interrupt":
+        if (rc != 44 or not (project / '.rdk-save.pending').is_file()
+                or (project / 'project.ini').read_bytes() != b'interrupted'):
+            raise RuntimeError('No exit at the intended publication boundary')
+        print(case, rc, 'pending journal and incomplete project', flush=True)
+        continue
+    if recovery and (snapshot(project) != original or list(project.glob('.rdk-save*'))):
+        raise RuntimeError('Did not restore all the original project files')
     if rc or not lines or lines[-1] != 'OK PASS':
         failed.append(case)
     print(case, rc, lines[-2:], flush=True)
