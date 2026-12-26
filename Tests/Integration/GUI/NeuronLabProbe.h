@@ -566,6 +566,16 @@ inline void after(scenarios::ScenarioController& controller){
                 ensure(w.record.id!=first.value("runId").toString()&&same()&&w.editor.watch->text()==keys&&
                     w.duration->value()==160&&w.left()==0&&w.right()==.16,"repeat restores original reference and settings");
                 w.runPoint();wait([&]{return !w.process&&s.plan["points"].toArray().last().toObject()["done"].toBool();});
+                auto verifyManifest=[&]{
+                    const auto rows=json(s.folder+"/experiment.json").value("series").toObject().value("points").toArray();
+                    ensure(rows.size()==3&&rows==s.plan.value("points").toArray(),"all three point rows persisted immediately");
+                    for(auto row:rows){
+                        const auto pt=row.toObject();
+                        ensure(pt.value("done").toBool()&&QFile::exists(s.folder+"/"+pt.value("folder").toString()+"/trace.bin"),
+                               "completed point file present");
+                    }
+                };
+                verifyManifest();
                 for(auto row:s.plan["points"].toArray()){
                     const auto pt=row.toObject();
                     auto info=json(s.folder+"/"+pt.value("folder").toString()+"/experiment.json");
@@ -576,7 +586,7 @@ inline void after(scenarios::ScenarioController& controller){
                 w.openPoint(0);w.archive(home()+"/legacy");
                 auto path=home()+"/legacy/experiment.json";auto legacy=json(path);
                 legacy.remove("seriesConditions");save(path,QJsonDocument(legacy).toJson());
-                w.openFile(path);w.openPoint(0);ensure(same(),"legacy series restores reference");
+                w.openFile(path);verifyManifest();w.openPoint(0);ensure(same(),"legacy series restores reference");
                 log("DONE");std::_Exit(0);
             }
             if(mode=="transfer"){
