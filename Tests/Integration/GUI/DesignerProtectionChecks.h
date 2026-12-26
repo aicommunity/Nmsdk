@@ -2,6 +2,7 @@
 #include <QTest>
 #include <QTemporaryDir>
 #include "ProjectFileChecks.h"
+#include "UModernDiagramWidget.h"
 #include <QInputDialog>
 #include <QMenu>
 #include <QFileDialog>
@@ -97,6 +98,13 @@ inline void checkProject(UGEngineControlWidget& w,RDK::UApplication& app,const Q
             QAction* found=nullptr;
             if(menu)for(auto* a:menu->actions())if(a->text().startsWith(text))found=a;
             check(found && found->isEnabled(),text);
+            auto* diagram=w.findChild<UModernDiagramWidget*>();
+            check(diagram && diagram->isAncestorOf(v),"diagram owner");
+            // A timer can rebuild the scene while the context menu is open.
+            diagram->clearDiagram();
+            check(!contains(name),"scene items removed during popup");
+            diagram->updateScheme(true);
+            check(contains(name),"target still exists after redraw");
             menu->hide();
             return found;
         };

@@ -64,6 +64,10 @@ def run_probe(executable, runtime, output, switch=None):
                QT_QPA_PLATFORM="offscreen", LAYOUT_OUT=output.as_posix(), LAYOUT_FIXED_SCALE="1",
                NMSDK_LAB_HOME=str(output / "Lab"), NMSDK_TRAINING_USER_DIR=str(output / "Training"))
     env["PATH"] = str(runtime) + os.pathsep + env["PATH"]
+    if env.get("QT_ROOT"):
+        qt = Path(env["QT_ROOT"])
+        env["PATH"] = str(qt / "bin") + os.pathsep + env["PATH"]
+        env["QT_PLUGIN_PATH"] = str(qt / "plugins")
     env.pop("NMSDK_WATCH_SWITCH", None)
     env.pop("NMSDK_WATCH_ARCHIVE", None)
     if switch:
