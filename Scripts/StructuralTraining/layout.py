@@ -38,7 +38,14 @@ for spec in cases:
              QT_PLUGIN_PATH=str(qt/"plugins"),QT_QPA_FONTDIR="C:/Windows/Fonts",
              QT_SCALE_FACTOR=str(int(scale)/100),QT_QPA_PLATFORM="windows" if "native" in options else "offscreen",
              LAYOUT_OUT=str(folder),LAYOUT_W=w,LAYOUT_H=h,LAYOUT_OPTIONS=" ".join(options))
-    if "mixed" not in options:
+    if "host" in options:
+        # Keep the application startup policy. Here the number in the case
+        # name is an expected value, not a scale factor to force on Qt.
+        assert "native" in options, spec
+        for key in ("LAYOUT_FIXED_SCALE", "QT_SCALE_FACTOR", "QT_AUTO_SCREEN_SCALE_FACTOR",
+                    "QT_SCREEN_SCALE_FACTORS", "QT_ENABLE_HIGHDPI_SCALING"):
+            env.pop(key, None)
+    elif "mixed" not in options:
         env["LAYOUT_FIXED_SCALE"]="1"
         env["QT_AUTO_SCREEN_SCALE_FACTOR"]="0"
     with (folder/'driver.log').open('wb') as log:

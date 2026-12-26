@@ -153,6 +153,9 @@ inline void schedule(UGEngineControlWidget& w,RDK::UApplication& app) {
         result["theme"]=UStyleManager::instance()->getThemeName();
         result["font"]=w.fontMetrics().height();
         result["dpi"]=w.logicalDpiX();result["dpr"]=w.devicePixelRatioF();
+        result["screenCount"]=QGuiApplication::screens().size();
+        const auto bounds=w.windowHandle()->screen()->geometry();
+        result["logicalScreen"]=QJsonArray{bounds.width(),bounds.height()};
         UiDensityController::fit(&w);settle();
         const auto previous=w.geometry();
         result["screen"]=QJsonArray{w.windowHandle()->screen()->availableGeometry().width(),w.windowHandle()->screen()->availableGeometry().height()};
