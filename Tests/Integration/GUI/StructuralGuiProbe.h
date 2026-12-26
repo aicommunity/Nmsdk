@@ -3,6 +3,7 @@
 #include "../../../Libraries/Nmsdk-PulseLib/GUI/Qt/PulseLibNeuronTrainerComponentControllerWidget.h"
 #include <QTest>
 #include "TrainingPanelChecks.h"
+#include "TrainingResearchChecks.h"
 #include <QSignalSpy>
 #include <QScreen>
 #include <QFontDatabase>
@@ -55,7 +56,11 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
             std::function<void(QAction*)> inspect=[&](QAction* action){
                 if(action->isSeparator())return;
                 report("action "+action->text());
-                expect(!action->text().contains(QRegularExpression("[А-Яа-яЁё]")),"non-English command: "+action->text());
+                const auto* menu=qobject_cast<QMenu*>(action->parent());
+                const bool languageName=menu && menu->objectName()=="languageMenu" &&
+                    action->text()==QString::fromUtf8("Русский");
+                expect(languageName || !action->text().contains(QRegularExpression("[А-Яа-яЁё]")),
+                       "non-English command: "+action->text());
                 if(auto* sub=action->menu()){
                     if(sub->objectName()=="menuRecentConfigs")return;
                     for(auto* child:sub->actions())inspect(child);
@@ -143,9 +148,12 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
                 report("PASS");
                 std::_Exit(0);
             }
-            auto* current=new StructuralTrainingWorkspace(nullptr,&app);
-            current->setComponentContext(ctx);
-            current->resize(width,height);current->show();
+            const bool hosted=scenario=="repeat-host";
+            auto* current=hosted?pane:new StructuralTrainingWorkspace(nullptr,&app);
+            if(!hosted){
+                current->setComponentContext(ctx);
+                current->resize(width,height);current->show();
+            }
             auto& w=*current;
             auto get=[&](QString id){
                 auto* item=w.findChild<QWidget*>(id);
@@ -177,6 +185,11 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
             QSignalSpy states(current,&StructuralTrainingWorkspace::stateChanged);
             report("open "+state()+" "+status());
             expect(state()=="ready","startup");
+            if(scenario=="research"){
+                training_research::run(current,dir);
+                report("PASS");
+                std::_Exit(0);
+            }
             QTest::qWait(80);
             grab(current,"ready");
             auto bounds=[&](QString id){
@@ -278,18 +291,50 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
                     std::_Exit(0);
                 }
                 if(scenario=="compare") mode->setCurrentIndex(3);
-                if(scenario=="repeat")
+                if(scenario=="repeat" || hosted)
                 {
+                    auto* list=static_cast<QTableWidget*>(get("experiments"));
+                    auto* comparison=get("runsComparison");
+                    auto* rows=static_cast<QTableWidget*>(get("runsComparisonRows"));
+                    expect(!list->rowCount() && comparison->isHidden(),"initial empty comparison");
                     editor->selectRows({0});
                     click("train");wait("complete");
+                    expect(list->rowCount()==1 && comparison->isHidden(),"single run");
                     click("repeat");wait("complete");
                     const auto& results=current->results();
                     expect(results.size()==2 && results[0].result.finalStructure.sameGraph(results[1].result.finalStructure) &&
                            results[0].result.seconds==results[1].result.seconds,"repeat drift");
                     tabs->setCurrentIndex(5);if(archiveViews)archiveViews->setCurrentIndex(0);
-                    auto* list=static_cast<QTableWidget*>(get("experiments"));
-                    list->selectAll();
+                    expect(list->rowCount()==2,"two runs available for comparison");
+                    list->selectRow(0);
+                    report("Ctrl+click second run");
+                    QTest::mouseClick(list->viewport(),Qt::LeftButton,Qt::ControlModifier,
+                                      list->visualRect(list->model()->index(1,0)).center());
+                    expect(list->selectionModel()->selectedRows().size()==2,"two selected runs");
+                    expect(comparison->isVisible() && rows->rowCount()==2,"comparison of two runs");
                     grab(current,"comparison");
+                    bool enlarged=false;
+                    QTimer::singleShot(100,current,[&]{
+                        if(auto* dialog=qobject_cast<QDialog*>(QApplication::activeModalWidget())){
+                            enlarged=true;
+                            dialog->reject();
+                        }
+                    });
+                    click("enlargeRunsComparison");
+                    expect(enlarged,"comparison zoom");
+                    list->clearSelection();
+                    expect(comparison->isHidden(),"clear comparison");
+                    list->selectRow(0);
+                    click("repeat");wait("complete");
+                    tabs->setCurrentIndex(5);if(archiveViews)archiveViews->setCurrentIndex(0);
+                    expect(list->rowCount()==3,"third repeat");
+                    list->setCurrentCell(0,0);
+                    list->selectRow(0);
+                    report("Shift+click third run");
+                    QTest::mouseClick(list->viewport(),Qt::LeftButton,Qt::ShiftModifier,
+                                      list->visualRect(list->model()->index(2,0)).center());
+                    expect(list->selectionModel()->selectedRows().size()==3 && comparison->isVisible()
+                           && rows->rowCount()==3,"comparison of three runs");
                     auto folder=dir.filePath("summary");
                     auto* options=get("fullTraces");
                     if(static_cast<QCheckBox*>(options)->isChecked()) static_cast<QCheckBox*>(options)->click();

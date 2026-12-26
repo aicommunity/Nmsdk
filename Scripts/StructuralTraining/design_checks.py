@@ -1,0 +1,58 @@
+"""Run after probe.py BUILD --layout. Each project is a disposable Fig5 copy."""
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parents[2]
+build = Path(sys.argv[1]).resolve()
+out = build / sys.argv[2]
+out.mkdir(parents=True, exist_ok=False)
+runtime = build / 'runtime/Release'
+qt = Path(os.environ.get("QT_ROOT", "C:/Qt/5.15.2/msvc2019_64"))
+failed = []
+watch = "--watch" in sys.argv
+driver = "WatchChannelChecks.exe" if watch else "GuiLayoutAudit.exe"
+cases = ("watch",) if watch else ("cancel", "keys", "failed", "save", "reopen", "discard", "rename")
+for case in cases:
+    folder = out / ("save" if case == "reopen" else case)
+    work = folder / 'Bin/Platform/Win'
+    project = folder / 'Bin/Configs' / ('Опыт переноса' if watch else 'Test')
+    if case != "reopen":
+        work.mkdir(parents=True)
+        for file in runtime.iterdir():
+            if file.name == driver or file.suffix.lower() in (".ini", ".conf"):
+                shutil.copy2(file, work / file.name)
+            elif file.name in ("Styles", "WatchPresets", "WatchTemplates"):
+                shutil.copytree(file, work / file.name)
+        shutil.copytree(root / 'Bin/Configs/SpikeSamples/NM-Neurons/Article2022/Fig5', project)
+        (folder / 'fixture.flag').touch()
+    env = dict(os.environ, NMSDK_DESIGN_CHECK=case, LAYOUT_OUT=folder.as_posix(),
+               PATH=os.pathsep.join((str(runtime), str(qt / "bin"), os.environ["PATH"])),
+               LAYOUT_FIXED_SCALE="1", QT_SCALE_FACTOR="1", QT_QPA_PLATFORM="offscreen" if watch else "windows",
+               QT_PLUGIN_PATH=str(qt / "plugins"), NMSDK_LAB_HOME=str(folder / 'Lab'),
+               NMSDK_TRAINING_USER_DIR=str(folder / 'Training'))
+    with (folder / (case + '.log')).open("wb") as stream:
+        try:
+            rc = subprocess.run([work / driver, '--scenario', 'designer',
+                                 '--config', project / 'project.ini'], cwd=work, env=env,
+                                stdout=stream, stderr=stream, timeout=100).returncode
+        except subprocess.TimeoutExpired:
+            rc = -1
+    if watch:
+        import json
+        report = folder / "channels.json"
+        checks = json.loads(report.read_bytes()) if report.exists() else []
+        if rc or not checks or not all(item['ok'] for item in checks):
+            failed.append(case)
+        print(case, rc, len(checks), checks[-1:], flush=True)
+        continue
+    events = folder / "events.txt"
+    lines = events.read_text(encoding="utf-8").splitlines() if events.exists() else []
+    if lines:
+        events.rename(folder / (case + '.txt'))
+    if rc or not lines or lines[-1] != 'OK PASS':
+        failed.append(case)
+    print(case, rc, lines[-2:], flush=True)
+sys.exit(bool(failed))

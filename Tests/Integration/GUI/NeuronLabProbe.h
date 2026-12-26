@@ -510,6 +510,206 @@ inline void after(scenarios::ScenarioController& controller){
                 ensure(w.scheme->isVisible()&&w.scheme->height()>=65,"visible activity");
                 log("DONE");std::_Exit(0);
             }
+            if(mode=="designed"){
+                w.openFile(qEnvironmentVariable("LAB_CHAIN_CONFIG"));
+                ensure(!w.reference.count(),"new design has no unrelated reference");
+                w.duration->setValue(160);run();
+                log("signals "+w.record.names.join(","));
+                const auto key=qEnvironmentVariable("LAB_CHAIN_OUTPUT");
+                int selected=-1;
+                for(int c=2;c<w.record.names.size();++c)
+                    if(w.record.names[c]==key || w.record.names[c].startsWith(key+"[")){selected=c;break;}
+                ensure(selected>=2,"recorded "+key);
+                const auto title=w.record.names.at(selected);
+                w.cmp.signal->setCurrentIndex(w.cmp.signal->findText(title));
+                ensure(w.channel()==selected,"exact response");
+                const int ticks=w.record.count();
+                w.archive(home()+"/verified");
+                w.openFile(home()+"/verified/experiment.json");
+                ensure(w.record.count()==ticks && w.record.names.at(w.channel())==title,"reopened output");
+                main->grab().save(home()+"/analysis.png");
+                log("DONE");std::_Exit(0);
+            }
+            if(mode=="series-reference"){
+                pick("Fig5");auto& s=w.series;
+                w.view->setCurrentIndex(3);w.duration->setValue(160);
+                const auto signal=QString("CSNM.Output[0]");
+                s.x->setCurrentText("PGenerator.Delay");s.xs->setText(".060 .015 .090");s.y->setCurrentIndex(0);
+                s.response->setCurrentText(signal);w.cmp.signal->setCurrentText(signal);s.metric->setCurrentIndex(7);
+                const auto original=w.reference.id,keys=w.editor.watch->text();
+                w.startSeries();
+                auto* choose=w.findChild<QPushButton*>("chooseReference");
+                ensure(!original.isEmpty()&&choose&&!choose->isEnabled()&&!w.duration->isEnabled(),"series reference protected");
+                wait([&]{return w.process&&s.index==1;});w.cancel();wait([&]{return !w.process;});
+                const auto first=s.plan["points"].toArray().first().toObject();
+                const auto expected=first.value("value").toDouble();
+                auto rms=[&]{return w.snapshot()["metrics"].toObject()["RMSE"].toString().toDouble();};
+                auto same=[&]{return w.reference.id==original&&w.cmp.other->currentText()==signal&&
+                    expected>0&&std::abs(rms()-expected)<expected*1e-4;};
+                w.openPoint(0);ensure(same(),"point shows archived RMSE");
+                w.cmp.pinRef->click();
+                ensure(w.reference.id!=original&&w.cmp.other->currentText()==signal&&rms()==0&&
+                       s.planSummary->text().contains(trLab("План изменён","Edited plan")),"same label, different recording");
+                auto blocked=[&]{
+                    const auto manifest=s.folder+"/experiment.json";
+                    const auto before=load(manifest);
+                    bool rejected=false;try{w.runPoint();}catch(const std::exception&){rejected=true;}
+                    return rejected&&!w.process&&before==load(manifest);
+                };
+                ensure(blocked(),"changed reference cannot overwrite the original series");
+                w.archive(home()+"/two-references");w.openFile(home()+"/two-references/experiment.json");
+                ensure(w.reference.id!=original&&s.originalReference.id==original,"portable comparison and series references");
+                w.openPoint(0);w.editor.watch->setText("edited");ensure(blocked(),"changed recording keys blocked");
+                w.duration->setValue(80);w.cmp.left->setValue(50);w.cmp.pinRef->click();
+                auto* repeat=w.findChild<QPushButton*>("repeatPoint");ensure(repeat&&repeat->isEnabled(),"repeat enabled");
+                repeat->click();wait([&]{return !w.process;});
+                ensure(w.record.id!=first.value("runId").toString()&&same()&&w.editor.watch->text()==keys&&
+                    w.duration->value()==160&&w.left()==0&&w.right()==.16,"repeat restores original reference and settings");
+                w.runPoint();wait([&]{return !w.process&&s.plan["points"].toArray().last().toObject()["done"].toBool();});
+                auto verifyManifest=[&]{
+                    const auto rows=json(s.folder+"/experiment.json").value("series").toObject().value("points").toArray();
+                    ensure(rows.size()==3&&rows==s.plan.value("points").toArray(),"all three point rows persisted immediately");
+                    for(auto row:rows){
+                        const auto pt=row.toObject();
+                        ensure(pt.value("done").toBool()&&QFile::exists(s.folder+"/"+pt.value("folder").toString()+"/trace.bin"),
+                               "completed point file present");
+                    }
+                };
+                verifyManifest();
+                for(auto row:s.plan["points"].toArray()){
+                    const auto pt=row.toObject();
+                    auto info=json(s.folder+"/"+pt.value("folder").toString()+"/experiment.json");
+                    ensure(info.value("referenceId").toString()==original&&pt.value("value").isDouble(),"resume under original reference");
+                }
+                w.openFile(s.folder+"/experiment.json");
+                ensure(w.reference.id==original&&s.originalReference.id==original,"resumed portable manifest names the original recording");
+                w.openPoint(0);w.archive(home()+"/legacy");
+                auto path=home()+"/legacy/experiment.json";auto legacy=json(path);
+                legacy.remove("seriesConditions");save(path,QJsonDocument(legacy).toJson());
+                w.openFile(path);verifyManifest();w.openPoint(0);ensure(same(),"legacy series restores reference");
+                log("DONE");std::_Exit(0);
+            }
+            if(mode=="transfer"){
+                auto& panel=w.series;
+                auto& cmp=w.cmp;
+                auto create=[&](int i){
+                    QTimer::singleShot(40,&w,[i]{
+                        auto* d=qobject_cast<QInputDialog*>(QApplication::activeModalWidget());
+                        ensure(d&&d->comboBoxItems().size()>i,"new project dialog");
+                        d->setTextValue(d->comboBoxItems()[i]);d->accept();
+                    });
+                    w.newProject();
+                    ensure(!w.reference.count()&&w.card["kind"]=="user"&&!w.article.lesson->count(),"independent project");
+                    w.duration->setValue(160);w.view->setCurrentIndex(3);
+                    ensure(!w.seriesPlanIssue().isEmpty()&&!w.process,"first run guidance");
+                };
+                auto configure=[&](QString key,int role,int kind,QString unit,double threshold=0,bool falling=false,bool ref=false){
+                    QTimer::singleShot(45,&w,[&]{
+                        auto* d=qobject_cast<QDialog*>(QApplication::activeModalWidget());
+                        ensure(d&&d->objectName()=="channelSettings","channel dialog");
+                        auto field=[&](QString id){
+                            auto* box=d->findChild<QComboBox*>(id);ensure(box!=nullptr,"field "+id);return box;
+                        };
+                        if(ref)field("source")->setCurrentIndex(1);
+                        const auto component=key.contains('.')?key.section('.',0,-2):QString();
+                        const auto property=key.section('.',-1).section('[',0,0);
+                        const auto channel=ref?w.reference.col(key):w.record.col(key);
+                        auto* node=field("component");
+                        node->setCurrentIndex(node->findData(component));
+                        field("property")->setCurrentText(property);
+                        auto* index=field("index");index->setCurrentIndex(index->findData(channel));
+                        ensure(channel>=2&&index->currentData().toInt()==channel,"chosen "+key);
+                        field("role")->setCurrentIndex(role);
+                        field("kind")->setCurrentIndex(kind);
+                        field("unit")->setCurrentText(unit);
+                        field("direction")->setCurrentIndex(falling?1:0);
+                        d->findChild<QDoubleSpinBox*>("threshold")->setValue(threshold);
+                        if(key=="Cell1.Output")d->grab().save(home()+"/assign.png");
+                        QTest::mouseClick(d->findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Ok),Qt::LeftButton);
+                        ensure(!d->isVisible(),"channel accepted");
+                    });
+                    w.configureChannel();
+                    ensure(ref?cmp.other->currentText()==key:cmp.signal->currentText()==key,"active "+key);
+                };
+                pick("Fig5");
+                ensure(w.reference.count()>0&&w.reference.col("CSNM.Output[0]")>=2,"historical Fig5");
+                w.duration->setValue(160);run();
+                configure("CSNM.Output[1]",3,0,"pulse");
+                ensure(w.record.spikes(w.channel())&&panel.response->currentText()=="CSNM.Output[1]","indexed response");
+                configure("CSNM.Output[0]",2,1,"a.u.");
+                ensure(!w.record.spikes(w.channel()),"different property index");
+                pick("N02Six");panel.preset->setCurrentIndex(10);w.seriesPreset();
+                ensure(panel.x->currentText()=="NSixB.Dendrite1_2.ExcSynapse1.Resistance"&&
+                    panel.response->currentText()=="NSixB.LTZone.Output"&&w.seriesPlanIssue().isEmpty(),"historical pair");
+                const auto collision=w.model.publish(home()+"/Fig5");
+                w.openFile(collision);
+                ensure(!w.reference.count()&&w.article.lesson->count()==0,"no folder alias");
+                create(10);run();panel.preset->setCurrentIndex(10);w.seriesPreset();
+                bool blocked=false;
+                try{w.startSeries();}catch(const std::exception&){blocked=true;}
+                ensure(blocked&&!w.process&&!panel.rows->rowCount()&&!panel.x->currentText().contains("NSixB"),"incompatible single neuron");
+                shot("missing");
+                create(9);run();
+                ensure(!w.reference.count()&&!QFile::exists(w.directory+"/reference.bin"),"no inherited recording");
+                const int generator=w.record.col("PGenerator.Output");
+                ensure(generator>=2&&w.record.time(0,generator)==w.record.val(0,0),"generator t0");
+                configure("Cell1.Output",3,2,"pulse",.5);
+                ensure(w.record.events(w.channel(),0,.16).isEmpty()&&w.snapshot()["metrics"].toObject()[trLab("События","Events")]=="0",
+                    "zero signal has no spikes");
+                configure("Cell1.Soma1.SumPotential",2,1,"a.u.");
+                w.plot->pinnedLanes=QStringList{"Cell1.Soma1.SumPotential"};w.plot->stableY=true;
+                configure("PGenerator.Output",1,2,"pulse",.5);
+                configure("Cell1.LTZone.Output",3,2,"pulse",.5);
+                // Load an explicitly chosen recording with different component names.
+                w.setReference(assets()+"/References/Fig5.json");
+                configure("CSNM.Output[1]",0,0,"pulse",0,false,true);
+                ensure(w.referenceChannel(w.channel())==w.reference.col("CSNM.Output[1]"),"assigned Fig5 recording");
+                panel.preset->setCurrentIndex(10);w.seriesPreset();
+                ensure(panel.x->currentText().isEmpty()&&!w.seriesPlanIssue().isEmpty(),"ambiguous synapses");
+                configure("NSingle.LTZone.Output",1,2,"pulse",.5);
+                panel.x->setCurrentText("Cell1.Soma1.ExcSynapse1.Resistance");panel.xs->setText("1e7 2e7");
+                panel.y->setCurrentText("PGenerator.Delay");panel.ys->setText("0.1 0.11");
+                panel.metric->setCurrentIndex(3);
+                cmp.signal->setCurrentText("Cell1.LTZone.Output");
+                ensure(w.seriesPlanIssue().isEmpty(),"assigned axes "+w.seriesPlanIssue());
+                w.archive(home()+"/mapping");
+                w.startSeries();
+                wait([&]{return !w.process&&panel.plan.value("points").toArray().last().toObject()["done"].toBool();});
+                const auto result=panel.plan;
+                ensure(result["points"].toArray().size()==4&&result["channel"]=="Cell1.LTZone.Output"&&
+                    result["reference"]=="CSNM.Output[1]"&&result["stimulus"]=="NSingle.LTZone.Output","four transferred points");
+                auto* header=panel.rows->horizontalHeader();
+                ensure(header->sectionSize(0)>=qMin(180,header->sectionSizeHint(0)) &&
+                       header->textElideMode()==Qt::ElideRight &&
+                       panel.rows->horizontalHeaderItem(0)->toolTip()==result["x"].toString(),"readable X column");
+                const int width=header->sectionSize(0)+7;
+                header->resizeSection(0,width);w.seriesRows();
+                ensure(header->sectionSize(0)==width,"manual column width retained");
+                shot("transferred");
+                w.archive(home()+"/transferred");
+                w.openFile(home()+"/transferred/experiment.json");
+                ensure(panel.plan==result&&w.reference.count()>0&&panel.preset->currentIndex()==10&&
+                    w.plot->pinnedLanes.contains("Cell1.Soma1.SumPotential")&&w.plot->stableY,"transfer saved");
+                w.openPoint(0);
+                ensure(w.record.assigned("response")=="Cell1.LTZone.Output"&&w.record.assigned("stimulus")=="NSingle.LTZone.Output"&&
+                    w.record.settings(w.channel()).value("threshold").toDouble()==.5,"reopened channel settings");
+                const auto csv=home()+"/events.csv";
+                save(csv,"t0,t1,PulseA\n0,.001,0\n.001,.002,2\n.002,.003,.5\n.003,.004,3\n.004,.005,0\n");
+                w.openFile(csv);
+                configure("PulseA",3,2,"mV",1,true);
+                const auto edges=w.record.events(w.channel(),0,.006);
+                ensure(edges.size()==2&&std::abs(edges.first()-.003)<1e-12,"falling edge above zero");
+                w.exportData("CSV");
+                const auto saved=QDir(home()).entryList({"Report-*.csv"},QDir::Files,QDir::Time);
+                ensure(!saved.empty(),"CSV export");
+                const auto path=home()+"/"+saved.first();
+                w.openFile(path);
+                ensure(w.record.unit(w.channel())=="mV"&&w.record.events(w.channel(),0,.006)==edges,"CSV round trip");
+                save(path,load(path)+"\n");
+                w.openFile(path);
+                ensure(w.record.unit(w.channel())=="a.u."&&!w.record.spikes(w.channel()),"stale CSV metadata ignored");
+                log("DONE");std::_Exit(0);
+            }
             if(mode=="state-audit"){
                 int failures=0;
                 auto soft=[&](bool ok,QString msg){
@@ -555,6 +755,28 @@ inline void after(scenarios::ScenarioController& controller){
                 soft(w.play->text()==trLab("Пуск","Run"),"start restored after shutdown");
                 soft(w.play->isEnabled() && w.step->isEnabled() && untilBtn->isEnabled() && exportBtn->isEnabled() && repeatArt->isEnabled() && startSer->isEnabled(),
                      "post-stop all launch/export buttons restored");
+
+                // Resume with a full packet in flight, then stop before Qt
+                // dispatches the worker reply. The earlier paused case stays separate.
+                w.speed->setCurrentIndex(0);
+                w.launch("step");wait([&]{return w.paused||!w.process;});
+                const int queued=w.record.count()+w.packet;
+                w.launch();
+                soft(w.busy&&!w.paused,"packet requested");
+                w.cancel();
+                w.setStatus("transient message");
+                bool stableStop=true;
+                wait([&]{
+                    if(w.process)stableStop&=w.status->text().startsWith(trLab("Остановка","Stopping"))&&
+                        !w.play->isEnabled()&&!w.stop->isEnabled();
+                    return !w.process;
+                });
+                Trace stopped;stopped.open(w.directory+"/trace");
+                soft(stableStop&&w.status->text().startsWith(trLab("Остановлено","Stopped")),
+                     "pending status until the final packet");
+                soft(stopped.count()==queued&&stopped.data==w.record.data&&
+                     json(w.directory+"/experiment.json")["state"]==trLab("Прервано","Stopped"),
+                     "last packet saved without truncation");
 
                 // Restart after stop
                 w.duration->setValue(5);
@@ -613,6 +835,96 @@ inline void after(scenarios::ScenarioController& controller){
                     soft(projectIniDisabled,"L1 project.ini disabled without model");
                 }
 
+                // A manual pair and the cursor must survive a filter change.
+                pick("Fig5");
+                w.cmp.signal->setCurrentText("IaF.Output[0]");
+                w.cmp.other->setCurrentText("CSNM.Output[0]");
+                w.seek(.112);
+                const int tick=w.cursor->value();
+                w.cmp.group->setCurrentIndex(2);
+                soft(tick>0&&w.cursor->value()==tick&&w.cmp.signal->currentText()=="IaF.Output[0]"&&
+                     w.cmp.other->currentText()=="CSNM.Output[0]","comparison keeps reference and tick");
+
+                auto sampleFile=[](QString name,QByteArray bytes){
+                    auto file=home()+"/"+name+".csv";save(file,bytes);return file;
+                };
+                auto measurements=sampleFile("lane-input","t0,t1,RunV,RunW\n0,0.001,0,9\n0.001,0.002,1,6\n");
+                auto comparator=sampleFile("lane-reference","t0,t1,RefV,RefW\n0,0.001,0,9\n0.001,0.002,1,6\n");
+                w.openFile(measurements);w.setReference(comparator);
+                soft(w.cmp.other->currentIndex()==-1&&!w.snapshot()["metrics"].toObject().contains("RMSE"),
+                     "unrelated names do not compare implicitly");
+                w.cmp.other->setCurrentText("RefV");
+                w.plot->pinnedLanes.append("RunV");
+                w.cmp.signal->setCurrentText("RunW");
+                soft(w.cmp.other->currentIndex()==-1,"unmapped signal does not inherit reference");
+                w.cmp.other->setCurrentText("RefW");w.cmp.difference->setChecked(true);
+                auto visible=w.plot->channels();
+                soft(visible==QVector<int>({3,2})&&w.referenceChannel(3)==3&&w.referenceChannel(2)==2&&
+                     w.snapshot()["metrics"].toObject()["RMSE"].toString()=="0",
+                     "RunW-RefW and pinned RunV-RefV are independent");
+                w.exportData("HTML");
+                auto html=QDir(home()).entryList({"Report-*.html"},QDir::Files,QDir::Time);
+                soft(!html.isEmpty()&&load(home()+"/"+html.first()).contains("RunW / RefW"),"report uses active pair");
+                w.cmp.difference->setChecked(false);
+
+                auto duplicate=sampleFile("duplicate","t0,t1,U,U\n0,0.001,9,31\n0.001,0.002,10,32\n");
+                w.openFile(duplicate);w.cmp.signal->setCurrentIndex(1);
+                const auto runId=w.record.id;
+                soft(w.channel()==3&&w.record.val(0,w.channel())==31&&w.record.val(1,w.channel())==32&&
+                     w.cmp.signal->itemText(0)!=w.cmp.signal->itemText(1),"duplicate headings have distinct columns");
+                soft(w.saveButton->isEnabled()&&w.saveCopyAction->isEnabled()&&!w.reset->isEnabled(),"CSV save and shortcut enabled");
+                w.notes->setPlainText("CSV draft");
+                if(qEnvironmentVariableIsSet("NMSDK_LAB_TEST")){
+                    const auto previous=qgetenv("NMSDK_LAB_HOME");
+                    qputenv("NMSDK_LAB_HOME",duplicate.toUtf8());
+                    const bool denied=!main->canExit();
+                    qputenv("NMSDK_LAB_HOME",previous);
+                    soft(denied&&w.changed&&w.notes->toPlainText()=="CSV draft","failed draft blocks exit");
+                }
+                ensure(main->canExit()&&!w.changed,"CSV exit saved draft");
+                const auto draft=w.status->toolTip()+"/experiment.json";
+                w.openFile(draft);
+                soft(w.record.id==runId&&w.channel()==3&&w.record.val(1,w.channel())==32&&
+                     w.notes->toPlainText()=="CSV draft","draft reopens at original column with notes");
+
+                // Check numerical boundaries separately from widget formatting.
+                auto trace=[](QString unit,QVector<double> values){
+                    Trace t;t.init({{"hz",1000},{"columns",QJsonArray{"t0","t1","U"}},{"units",QJsonObject{{"U",unit}}}});
+                    t.data=values;return t;
+                };
+                auto continuous=trace("V",{0,.001,0,.001,.002,1,.002,.003,2,.003,.004,10});
+                auto shortRef=trace("V",{0,.001,0,.001,.002,1});
+                for(auto end:{.002,.004}){
+                    auto result=measure(continuous,2,0,end+1e-13,&shortRef,2);
+                    soft(result.matched==2&&result.rms==0&&result.attenuation==1&&result.peakDelay==0&&
+                         result.commonFirst==.001&&result.commonLast==.002&&result.maximum==(end==.004?10:1),
+                         "common interval controls all comparisons, local extrema retained");
+                }
+                auto spikes=trace("pulse",{0,.001,0,.001,.002,1,.002,.003,0});
+                auto later=trace("pulse",{.1,.101,0,.101,.102,1,.102,.103,0});
+                auto disjoint=measure(spikes,2,0,1.,&later,2);
+                soft(disjoint.count==1&&std::isnan(disjoint.missed)&&std::isnan(disjoint.extra),
+                     "disjoint measurements do not count misses");
+                auto same=measure(spikes,2,0,1.,&spikes,2);
+                soft(same.missed==0&&same.extra==0,"identical events");
+                w.record=spikes;w.reference=later;w.bindTrace();
+                w.moveEvent(1);
+                soft(w.cursor->value()==1&&w.timeAt()==.002&&w.record.val(w.cursor->value(),w.channel())==1,
+                     "event navigation points to the exact rising sample");
+                w.cursor->setValue(2);w.moveEvent(-1);
+                soft(w.cursor->value()==1,"previous event stays at the recorded row");
+                w.record=continuous;w.reference=trace("mV",{0,.001,0,.001,.002,1000});w.bindTrace();
+                soft(!w.cmp.difference->isEnabled()&&!w.cmp.difference->isChecked()&&w.cmp.coverage->text().contains("mV"),
+                     "unit mismatch explains disabled comparison");
+                pick("Fig5");w.view->setCurrentIndex(3);
+                w.series.response->setCurrentText("CSNM.Output[0]");
+                w.series.x->setCurrentText("PGenerator.Delay");w.series.xs->setText(".015 .060");
+                w.series.metric->setCurrentIndex(3);
+                w.series.chart->repaint();
+                bool incompatible=false;
+                try{w.startSeries();}catch(const std::exception&){incompatible=true;}
+                soft(incompatible&&!w.process&&w.series.plan.isEmpty(),"no spike count for a continuous potential");
+                w.series.metric->setCurrentIndex(0);
                 // 6. C1: ExperimentCatalog History tab search Enter safety
                 w.showHome();QTest::qWait(30);
                 w.catalog.kind->setCurrentIndex(4);QTest::qWait(30);

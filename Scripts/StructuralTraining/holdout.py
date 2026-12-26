@@ -4,6 +4,8 @@ from collections import defaultdict
 from pathlib import Path
 from projects import root,demo
 
+qt=Path(os.environ.get("QT_ROOT","C:/Qt/5.15.2/msvc2019_64"))
+
 def scores(rows):
     groups=defaultdict(list)
     for row in rows:
@@ -44,7 +46,7 @@ def main():
     frozen=path.with_suffix(".panel.json")
     frozen.write_text(json.dumps({"dataset":panel}))
     runtime=build/"runtime/Release"
-    env=dict(os.environ,PATH=os.pathsep.join(map(str,[runtime,root/"Bin/Platform/Win","C:/Qt/5.15.2/msvc2019_64/bin",os.environ["PATH"]])),
+    env=dict(os.environ,PATH=os.pathsep.join(map(str,[runtime,root/"Bin/Platform/Win",qt/"bin",os.environ["PATH"]])),
              NMSDK_STRUCTURAL_PROBE=str(path),NMSDK_PROTOCOL="holdout",NMSDK_PANEL=str(frozen),
              NMSDK_SELECTED_THRESHOLD=str(selected))
     with path.with_suffix(".log").open("wb") as stream:

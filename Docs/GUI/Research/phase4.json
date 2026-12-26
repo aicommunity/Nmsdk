@@ -1,0 +1,347 @@
+{
+  "against": "phase0.json",
+  "archivedDifference": {
+    "case": "epoch-51-61",
+    "initialErrors": 29,
+    "recordedErrors": 28,
+    "rerunErrors": 29,
+    "row": 73,
+    "stage": 1
+  },
+  "binaries": {
+    "GuiLayoutAudit.exe": "9528cbee6650e057153a38e19432e134955cffc8d63cabc74d47e01d65c8bc0b",
+    "NeuroModeler.exe": "d2c0ad5a10fec2fd48255dfd55a09a9cd66bba240942236d90cb3336db42aa03",
+    "NeuroModelerConsole.exe": "51da7acf471c9c2d153eb580999ee40b3f47e5852213e52be7b4f047197ae162",
+    "NeuronLabProbe.exe": "e441438cfb322cfa46aa56d559047524d5f7a7a2bd1908c218af948140c535f9",
+    "ScenarioProbe.exe": "eaff83e270ed6627f92d09d7cc6e778e4ddb849802878378fafded981eec68a4",
+    "StructuralGuiProbe.exe": "1c7c9c463a616609fde3578a4a5b3b3381872e80ea446aa3b2e0882b7519ca49",
+    "StructuralSessionProbeDiagnostic.exe": "bb6397e35c1bb6bd245afdce5ffbc6735a21db51c6bd1a50beee6cafb0e45238",
+    "WatchChannelChecks.exe": "71c580021d0c899d3d09241ee25b246fbcc58ab9f04ddbbf8963abd09e6676bc"
+  },
+  "catalog": {
+    "sweep-0-3": 91,
+    "sweep-1-3": 91,
+    "sweep-2-3": 90
+  },
+  "chains": [
+    {
+      "mode": "chain",
+      "rebuilt": 2,
+      "reopened": true,
+      "trial": 1
+    },
+    {
+      "mode": "renamed",
+      "rebuilt": 4,
+      "reopened": true,
+      "trial": 1
+    },
+    {
+      "mode": "chain",
+      "rebuilt": 2,
+      "reopened": true,
+      "trial": 2
+    },
+    {
+      "mode": "renamed",
+      "rebuilt": 4,
+      "reopened": true,
+      "trial": 2
+    },
+    {
+      "mode": "chain",
+      "rebuilt": 2,
+      "reopened": true,
+      "trial": 3
+    },
+    {
+      "mode": "renamed",
+      "rebuilt": 4,
+      "reopened": true,
+      "trial": 3
+    },
+    {
+      "mode": "chain",
+      "rebuilt": 2,
+      "reopened": true,
+      "trial": 4
+    },
+    {
+      "mode": "renamed",
+      "rebuilt": 4,
+      "reopened": true,
+      "trial": 4
+    },
+    {
+      "mode": "chain",
+      "rebuilt": 2,
+      "reopened": true,
+      "trial": 5
+    },
+    {
+      "mode": "renamed",
+      "rebuilt": 4,
+      "reopened": true,
+      "trial": 5
+    }
+  ],
+  "cycles": 3,
+  "designer": [
+    "cancel",
+    "discard",
+    "failed",
+    "keys",
+    "rename",
+    "reopen",
+    "save"
+  ],
+  "extraStudies": [
+    "eremenko-mean",
+    "eremenko-step",
+    "network-spike",
+    "network-spike-trainer",
+    "stopConsole",
+    "workspace",
+    "workspace-en"
+  ],
+  "extravisual": [
+    "research",
+    "research-native",
+    "repeat-host"
+  ],
+  "finalBuild": {
+    "at": "027192a35b",
+    "binaries": {
+      "GuiLayoutAudit.exe": "00c2b9197f4b380114277471ca9ea53c010680d83589531a5c31b3be638c5235",
+      "NeuroModeler.exe": "35a3b9e30f2e93b4ecde25785697c6a601af848d86ce07c21223768ed127ba77",
+      "NeuroModelerConsole.exe": "51da7acf471c9c2d153eb580999ee40b3f47e5852213e52be7b4f047197ae162",
+      "NeuronLabProbe.exe": "3a1b7c138ee3c33ff040345c930766e9ece6648f8222172123f012acaf716776",
+      "ScenarioProbe.exe": "4e42e62656939c3c3b9d31804f82f9a55b4c1b94b5905f727e7da9d44045c64a",
+      "WatchChannelChecks.exe": "8852258d07ee0536add8420091ed5aa01899bea5fff60dcc096da9b8757871aa"
+    },
+    "legacy": {
+      "legacy_rows": 990,
+      "legacy_sections": 97,
+      "named_candidates": 173,
+      "qt_bindings": 3187,
+      "qt_sections": 489
+    },
+    "matched": [
+      "boundary",
+      "check",
+      "network",
+      "steps",
+      "train"
+    ],
+    "signals": {
+      "digest": "937100beccf7ea3c9a3b9d9a8f8bbcfb2168de8a6577137d022f2b71571f95b5",
+      "n": 68
+    },
+    "startup": 18,
+    "watch": 125
+  },
+  "firstBuildBinaries": {
+    "GuiLayoutAudit.exe": "bf44088955ee09943b9eefef7001b55962cd1d154da7482ad7f4cb0c12873036",
+    "NeuroModeler.exe": "4aee106fa54083851b75869c5cd53109eea50988398af5dfa7563cca6e24f297",
+    "NeuroModelerConsole.exe": "51da7acf471c9c2d153eb580999ee40b3f47e5852213e52be7b4f047197ae162",
+    "NeuronLabProbe.exe": "dce6580abc632fa3d62c2c04b46292c6114aa387ff5ef7d59b2bf94463b83247",
+    "ScenarioProbe.exe": "72be8a7792fa98d36d5d90397c18b85267405c36b2652275b66d0d1553747b9b",
+    "StructuralGuiProbe.exe": "b0934855ea6fa18e47d6f665d48ecc505e7730e6c0710b27941f5f30a154d23b",
+    "StructuralSessionProbeDiagnostic.exe": "b184bf943653d3d91e8df32ec0660d234494075f436b343e4727a7ef60fc7677",
+    "WatchChannelChecks.exe": "87c318ce1ee9c7c54f851df3c0267693d3c1ce976f0ac9233551024764ef864c"
+  },
+  "iris": {
+    "answers": 150,
+    "errors": 26
+  },
+  "layout": {
+    "diagrams": 6,
+    "geometryCases": 136,
+    "profiles": 23,
+    "svg": 17,
+    "zoom": [
+      75,
+      100,
+      150
+    ]
+  },
+  "legacyMean4": {
+    "errors": 9,
+    "identicalRecordedBits": 150
+  },
+  "mc01": {
+    "correct": 22,
+    "multiple": 3,
+    "silent": 5,
+    "wrong": 0
+  },
+  "neuronLab": {
+    "digests": "937100beccf7ea3c9a3b9d9a8f8bbcfb2168de8a6577137d022f2b71571f95b5",
+    "signalCount": 68,
+    "sweep": 68
+  },
+  "numericalEqual": [
+    "Legacy-SpikeTrainer",
+    "Legacy-XOR",
+    "boundary",
+    "changed",
+    "check",
+    "mean",
+    "network",
+    "pca",
+    "steps",
+    "train"
+  ],
+  "opened": 272,
+  "phase": 4,
+  "primaryBuild": "ee0f89c608",
+  "seriesUpdate": {
+    "allPlans": {
+      "afterSha256": "e59f225d3e7fcc72fd3ce871e08ddc725f1f00136b30494a39c1a35a9ef5d097",
+      "checked": 56,
+      "originalSha256": "e59f225d3e7fcc72fd3ce871e08ddc725f1f00136b30494a39c1a35a9ef5d097",
+      "references": [
+        {
+          "change": {
+            "after": "",
+            "before": "NP14.LTZone.OutputPotential",
+            "reason": "Unrelated potential removed from P14 spike frequency"
+          },
+          "index": 7
+        }
+      ],
+      "same": true
+    },
+    "at": "22b09d8659",
+    "binaries": {
+      "GuiLayoutAudit.exe": "adfe9b0b60ee4b5013ed633e6e6f23a810c1cfd151fbf9ff9c202cc825e4be89",
+      "NeuroModeler.exe": "ef4a3c73d9cae2c373151e3ebbcc0da7746caade4f0e3a2a67642af8ee9c91b2",
+      "NeuroModelerConsole.exe": "51da7acf471c9c2d153eb580999ee40b3f47e5852213e52be7b4f047197ae162",
+      "NeuronLabProbe.exe": "bad0ef677e42c72dc2d695ed1175b969f95ae1ae686addcf4c941814b285499a",
+      "ScenarioProbe.exe": "81bf5026279ee58cb1ed34bcd5845395667cbf4cfb6f51da1a75c5224743e8a8"
+    },
+    "matched": [
+      "boundary",
+      "check",
+      "network",
+      "steps",
+      "train"
+    ],
+    "results": [
+      {
+        "count": 4,
+        "index": 1,
+        "model": "Fig5",
+        "referenceChange": null
+      },
+      {
+        "count": 3,
+        "index": 2,
+        "model": "Fig5",
+        "referenceChange": null
+      },
+      {
+        "count": 6,
+        "index": 3,
+        "model": "Fig5",
+        "referenceChange": null
+      },
+      {
+        "count": 9,
+        "index": 4,
+        "model": "Fig5",
+        "referenceChange": null
+      },
+      {
+        "count": 4,
+        "index": 5,
+        "model": "N02Rate",
+        "referenceChange": null
+      },
+      {
+        "count": 9,
+        "index": 6,
+        "model": "N05Return",
+        "referenceChange": null
+      },
+      {
+        "count": 4,
+        "index": 7,
+        "model": "N02Pace",
+        "referenceChange": {
+          "after": "",
+          "before": "NP14.LTZone.OutputPotential",
+          "reason": "Unrelated potential removed from P14 spike frequency"
+        }
+      },
+      {
+        "count": 6,
+        "index": 8,
+        "model": "CableNeuronMulti",
+        "referenceChange": null
+      },
+      {
+        "count": 8,
+        "index": 9,
+        "model": "Fig5",
+        "referenceChange": null
+      },
+      {
+        "count": 3,
+        "index": 10,
+        "model": "N02Six",
+        "referenceChange": null
+      }
+    ],
+    "signals": {
+      "digest": "937100beccf7ea3c9a3b9d9a8f8bbcfb2168de8a6577137d022f2b71571f95b5",
+      "n": 68
+    }
+  },
+  "startup": [
+    "default",
+    "roundtrip",
+    "legacy",
+    "wizard",
+    "designer",
+    "dark",
+    "large",
+    "compact",
+    "cli",
+    "config",
+    "remember",
+    "auto",
+    "mcTrainer",
+    "spikeLearner",
+    "spikeTrainer",
+    "pca",
+    "third",
+    "missing"
+  ],
+  "stops": [
+    "stage4final\\histfull PASS 150 bits in source and archive",
+    "stage4final\\histiris PASS one native response",
+    "stage4final\\histstop PASS 8 bits in source and archive",
+    "stage4final\\histstopmany PASS 157 bits in source and archive",
+    "stage4final\\histstopzero PASS 0 bits in source and archive",
+    "stage4final\\research PASS stopped selection verified"
+  ],
+  "visual": [
+    "smoke",
+    "series",
+    "repeat",
+    "docked",
+    "narrow",
+    "medium",
+    "large",
+    "compare",
+    "cancel",
+    "trainer",
+    "mc",
+    "spike",
+    "legacy",
+    "menu",
+    "pca"
+  ],
+  "watch": 125
+}

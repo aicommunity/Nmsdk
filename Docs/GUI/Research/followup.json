@@ -1,0 +1,479 @@
+{
+  "against": "phase0.json",
+  "article": {
+    "changedFromHistorical": [
+      73
+    ],
+    "current": 0,
+    "errors": 29,
+    "fn": 23,
+    "fp": 6,
+    "old": 1
+  },
+  "binaries": {
+    "GuiLayoutAudit.exe": "f0b004b3f825dd3873c93cde6632bb6a0167a0d3f3093143fed859140faa7b31",
+    "NeuroModeler.exe": "e53c8ecc5740ebfdc2e6093e9bfce5502d6b3d5b651efe47d7334ca975b096b1",
+    "NeuroModelerConsole.exe": "51da7acf471c9c2d153eb580999ee40b3f47e5852213e52be7b4f047197ae162",
+    "NeuronLabProbe.exe": "5744f55fc90b4362a322700957725a148cb2b6c4e560317d140e15dcae45a3d7",
+    "ScenarioProbe.exe": "014fc74e993f400cab824d417f4c35a6f62aad1391e1555c9c14996d45b569a6",
+    "StructuralGuiProbe.exe": "18b94dcbf0cb319e1dde53cbf7abeb0fb2744a069c1876b57d63d16f9e085cb8",
+    "StructuralSessionProbeDiagnostic.exe": "b612a2827172b5af50630ae03ccdf18138ceb6a80a063a5167257d47f7fb915b",
+    "WatchChannelChecks.exe": "041684e76ba8f3f233c0af959ae281717498375637ab945ecc51b2b0b3f3967a"
+  },
+  "catalog": {
+    "sweep-0-3": 91,
+    "sweep-1-3": 91,
+    "sweep-2-3": 90
+  },
+  "cycles": 3,
+  "designer": [
+    "cancel",
+    "discard",
+    "failed",
+    "keys",
+    "rename",
+    "reopen",
+    "save"
+  ],
+  "extravisual": [
+    "research",
+    "research-native",
+    "repeat-host"
+  ],
+  "immediateReopen": {
+    "after": 3,
+    "archivesPerCheck": 2,
+    "before": 2,
+    "checks": 6,
+    "referenceSHA256": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+    "rmse": [
+      0.00472477572743901,
+      0.00458009395469251,
+      0.004651488627498684
+    ],
+    "samplesPerPoint": 1280
+  },
+  "iris": {
+    "answers": 150,
+    "errors": 26
+  },
+  "labSeries": {
+    "conditions": 56,
+    "plans": [
+      {
+        "channel": "CSNM.Output[1]",
+        "count": 4,
+        "index": 1,
+        "metric": "Latency, ms",
+        "model": "Fig5",
+        "unavailable": 2
+      },
+      {
+        "channel": "CSNM.Output[0]",
+        "count": 3,
+        "index": 2,
+        "metric": "max",
+        "model": "Fig5",
+        "unavailable": 0
+      },
+      {
+        "channel": "CSNM.Output[0]",
+        "count": 6,
+        "index": 3,
+        "metric": "max",
+        "model": "Fig5",
+        "unavailable": 0
+      },
+      {
+        "channel": "CSNM.Output[0]",
+        "count": 9,
+        "index": 4,
+        "metric": "max",
+        "model": "Fig5",
+        "unavailable": 0
+      },
+      {
+        "channel": "L1P1.Signal",
+        "count": 4,
+        "index": 5,
+        "metric": "Hz",
+        "model": "N02Rate",
+        "unavailable": 0
+      },
+      {
+        "channel": "NMotor.LTZone.Output",
+        "count": 9,
+        "index": 6,
+        "metric": "N",
+        "model": "N05Return",
+        "unavailable": 0
+      },
+      {
+        "channel": "P14.Signal",
+        "count": 4,
+        "index": 7,
+        "metric": "Hz",
+        "model": "N02Pace",
+        "unavailable": 0
+      },
+      {
+        "channel": "CableNeuron3.Soma1.ExcChannel.Output",
+        "count": 6,
+        "index": 8,
+        "metric": "t max, ms",
+        "model": "CableNeuronMulti",
+        "unavailable": 0
+      },
+      {
+        "channel": "CSNM.Output[0]",
+        "count": 8,
+        "index": 9,
+        "metric": "RMSE",
+        "model": "Fig5",
+        "unavailable": 0
+      },
+      {
+        "channel": "NSixB.LTZone.Output",
+        "count": 3,
+        "index": 10,
+        "metric": "φ, °",
+        "model": "N02Six",
+        "unavailable": 0
+      }
+    ],
+    "points": 56,
+    "reference": "e59f225d3e7fcc72fd3ce871e08ddc725f1f00136b30494a39c1a35a9ef5d097"
+  },
+  "layouts": {
+    "diagrams": 6,
+    "grids": 136,
+    "margins": [
+      {
+        "control": "Синхронизировать длительность",
+        "new": 3,
+        "old": -1,
+        "profile": "1093-574-125"
+      },
+      {
+        "control": "Зафиксировать границы времени",
+        "new": 3,
+        "old": -1,
+        "profile": "1093-574-125"
+      },
+      {
+        "control": "Синхронизировать длительность",
+        "new": 3,
+        "old": -1,
+        "profile": "1280-680-150"
+      },
+      {
+        "control": "Зафиксировать границы времени",
+        "new": 3,
+        "old": -1,
+        "profile": "1280-680-150"
+      },
+      {
+        "control": "Синхронизировать длительность",
+        "new": 3,
+        "old": -1,
+        "profile": "1366-728-100"
+      },
+      {
+        "control": "Зафиксировать границы времени",
+        "new": 3,
+        "old": -1,
+        "profile": "1366-728-100"
+      },
+      {
+        "control": "Синхронизировать длительность",
+        "new": 3,
+        "old": -1,
+        "profile": "1536-824-125-dark"
+      },
+      {
+        "control": "Зафиксировать границы времени",
+        "new": 3,
+        "old": -1,
+        "profile": "1536-824-125-dark"
+      },
+      {
+        "control": "Синхронизировать длительность",
+        "new": 3,
+        "old": -1,
+        "profile": "1920-1040-200-dark"
+      },
+      {
+        "control": "Зафиксировать границы времени",
+        "new": 3,
+        "old": -1,
+        "profile": "1920-1040-200-dark"
+      },
+      {
+        "control": "Синхронизировать длительность",
+        "new": 3,
+        "old": -1,
+        "profile": "2048-1112-125"
+      },
+      {
+        "control": "Зафиксировать границы времени",
+        "new": 3,
+        "old": -1,
+        "profile": "2048-1112-125"
+      },
+      {
+        "control": "Синхронизировать длительность",
+        "new": 3,
+        "old": -1,
+        "profile": "2560-1400-150"
+      },
+      {
+        "control": "Зафиксировать границы времени",
+        "new": 3,
+        "old": -1,
+        "profile": "2560-1400-150"
+      },
+      {
+        "control": "Синхронизировать длительность",
+        "new": 3,
+        "old": -1,
+        "profile": "911-472-150-big"
+      },
+      {
+        "control": "Зафиксировать границы времени",
+        "new": 3,
+        "old": -1,
+        "profile": "911-472-150-big"
+      }
+    ],
+    "profiles": 23
+  },
+  "mc01": {
+    "correct": 22,
+    "multiple": 3,
+    "silent": 5,
+    "wrong": 0
+  },
+  "mean4": {
+    "consoleMatching": 150,
+    "errors": 9,
+    "recorded": 150
+  },
+  "nativeHost": {
+    "1280-680-125-native-host-compact-dark": {
+      "area4x4": 55.134349149816174,
+      "dpr": 1.25,
+      "export": true,
+      "height": 680,
+      "links": [
+        {
+          "dx": 8,
+          "dy": 4,
+          "focus": 11,
+          "overlap": false,
+          "reachable": true,
+          "text": "Break Link",
+          "visible": true
+        },
+        {
+          "dx": 4,
+          "dy": 4,
+          "focus": 11,
+          "overlap": false,
+          "reachable": true,
+          "text": "Create Link",
+          "visible": true
+        },
+        {
+          "dx": 31,
+          "dy": 4,
+          "focus": 11,
+          "overlap": false,
+          "reachable": true,
+          "text": "Close",
+          "visible": true
+        }
+      ],
+      "logicalScreen": [
+        1536,
+        864
+      ],
+      "screen": [
+        1433,
+        864
+      ],
+      "screenCount": 1,
+      "stable": true,
+      "theme": "Modern Dark",
+      "width": 1280
+    },
+    "1366-728-125-native-host": {
+      "area4x4": 59.36280416371696,
+      "dpr": 1.25,
+      "export": true,
+      "height": 728,
+      "links": [
+        {
+          "dx": 8,
+          "dy": 4,
+          "focus": 11,
+          "overlap": false,
+          "reachable": true,
+          "text": "Break Link",
+          "visible": true
+        },
+        {
+          "dx": 4,
+          "dy": 4,
+          "focus": 11,
+          "overlap": false,
+          "reachable": true,
+          "text": "Create Link",
+          "visible": true
+        },
+        {
+          "dx": 31,
+          "dy": 4,
+          "focus": 11,
+          "overlap": false,
+          "reachable": true,
+          "text": "Close",
+          "visible": true
+        }
+      ],
+      "logicalScreen": [
+        1536,
+        864
+      ],
+      "screen": [
+        1433,
+        864
+      ],
+      "screenCount": 1,
+      "stable": true,
+      "theme": "Modern Light",
+      "width": 1366
+    },
+    "1366-728-125-native-host-diagram": {
+      "diagram": [
+        {
+          "equal": true,
+          "zoom": 100
+        },
+        {
+          "equal": true,
+          "zoom": 75
+        },
+        {
+          "equal": true,
+          "zoom": 150
+        }
+      ],
+      "dpr": 1.25,
+      "links": 84,
+      "nodes": 21
+    }
+  },
+  "neuronLab": {
+    "digests": "937100beccf7ea3c9a3b9d9a8f8bbcfb2168de8a6577137d022f2b71571f95b5",
+    "signalCount": 68,
+    "sweep": 68
+  },
+  "numericalEqual": [
+    "Legacy-SpikeTrainer",
+    "Legacy-XOR",
+    "boundary",
+    "changed",
+    "check",
+    "mean",
+    "network",
+    "pca",
+    "steps",
+    "train"
+  ],
+  "opened": 272,
+  "parallelism": "Functional verification only. Not a performance benchmark.",
+  "phase": 4,
+  "renamed": {
+    "events": [
+      18,
+      13,
+      4,
+      3
+    ],
+    "revision": "3078c23f4e",
+    "runs": [
+      "p4c",
+      "p5",
+      "p6"
+    ],
+    "traceSHA256": [
+      "7e9b13dc8e2592840a2c62850e826770a48f71cdfec253bf93486b91ed8648b6",
+      "a0ad08560cea27bc642074e0036706c042ab683b5fd50e746c020045e98b1a40",
+      "ba82ed78806d9727dbf7d5f784ee4311dc826485ad9f87533cc228b2cda30587",
+      "d224e3bd3bcd488a1e9adc7312cc30684582628911d1f36a6e03a08d1babc10e"
+    ]
+  },
+  "review": "follow-up",
+  "sessionKits": {
+    "copies": 3,
+    "monitorTransfers": 0,
+    "participants": 0,
+    "smoke": [
+      "selector",
+      "neuron-lab",
+      "structural-training",
+      "designer Fig5"
+    ]
+  },
+  "source": {
+    "Bin": "f80a2aea269fd48a3015409cace67437fba5e36a",
+    "Nmsdk": "7f4ce32223fb4f2feb08f139681189c34eb16426",
+    "PulseLib": "911dfb5d2e92bdb3fe54fbfff71dc4780d239169",
+    "Rdk": "97087eac766fe347fd44bedb7f2b51194b7df70d"
+  },
+  "startup": [
+    "default",
+    "roundtrip",
+    "legacy",
+    "wizard",
+    "designer",
+    "dark",
+    "large",
+    "compact",
+    "cli",
+    "config",
+    "remember",
+    "auto",
+    "mcTrainer",
+    "spikeLearner",
+    "spikeTrainer",
+    "pca",
+    "third",
+    "missing"
+  ],
+  "visual": [
+    "smoke",
+    "series",
+    "repeat",
+    "docked",
+    "narrow",
+    "medium",
+    "large",
+    "compare",
+    "cancel",
+    "trainer",
+    "mc",
+    "spike",
+    "legacy",
+    "menu",
+    "pca"
+  ],
+  "watch": 131,
+  "watchArchives": {
+    "legacy_rows": 990,
+    "legacy_sections": 97,
+    "named_candidates": 173,
+    "qt_bindings": 3187,
+    "qt_sections": 489
+  }
+}

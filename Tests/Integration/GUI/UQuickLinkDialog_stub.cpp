@@ -64,14 +64,9 @@ void UQuickLinkDialog::onFilterChanged(const QString& text)
     // Stub
 }
 
-void UQuickLinkDialog::onOutputSelected(QTreeWidgetItem* item, int column)
+void UQuickLinkDialog::accept()
 {
-    // Stub
-}
-
-void UQuickLinkDialog::onInputSelected(QTreeWidgetItem* item, int column)
-{
-    // Stub
+    QDialog::accept();
 }
 
 void UQuickLinkDialog::validateSelection()

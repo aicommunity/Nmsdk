@@ -2,6 +2,8 @@
 import argparse, datetime, json, os, shutil, subprocess
 from pathlib import Path
 from projects import root,demo
+
+qt=Path(os.environ.get("QT_ROOT","C:/Qt/5.15.2/msvc2019_64"))
 parser=argparse.ArgumentParser()
 parser.add_argument("build",type=Path)
 parser.add_argument("cases",nargs="*")
@@ -28,8 +30,8 @@ for case in selected:
     (folder/"StructuralTraining").mkdir()
     n,scale=cases[case]
     n=max(n,3)
-    env=dict(os.environ,PATH=os.pathsep.join(map(str,[runtime,root/"Bin/Platform/Win","C:/Qt/5.15.2/msvc2019_64/bin",os.environ["PATH"]])),
-             QT_PLUGIN_PATH="C:/Qt/5.15.2/msvc2019_64/plugins",QT_QPA_FONTDIR="C:/Windows/Fonts",
+    env=dict(os.environ,PATH=os.pathsep.join(map(str,[runtime,root/"Bin/Platform/Win",qt/"bin",os.environ["PATH"]])),
+             QT_PLUGIN_PATH=str(qt/"plugins"),QT_QPA_FONTDIR="C:/Windows/Fonts",
              QT_SCALE_FACTOR=str(scale),QT_QPA_PLATFORM="windows" if args.windows or case in ("roundtrip","wizard","missing","pca","legacy") else "offscreen",
              NMSDK_TRAINING_LANGUAGE="en" if case=="large" else "ru",SC_MODE="cli" if case in projects else case,SC_PROJECT=projects.get(case,""),SC_COUNT=str(n),SC_DIR=str(folder),NMSDK_LAB_HOME=str(folder/"Lab"),NMSDK_LAB_ASSETS=str(root/"Bin/Configs/NeuronLab"))
     for name in {"Learner","Trainer",projects.get(case,"MC03Learner")}:

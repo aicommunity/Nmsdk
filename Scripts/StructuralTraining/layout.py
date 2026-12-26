@@ -1,6 +1,8 @@
 """Run after probe.py --layout. Each case uses a private project and preferences."""
 from pathlib import Path
 import os,sys,shutil,subprocess,json
+
+qt=Path(os.environ.get("QT_ROOT","C:/Qt/5.15.2/msvc2019_64"))
 root=Path(__file__).resolve().parents[2]
 build=Path(sys.argv[1]).resolve()
 runtime=build/'runtime/Release'
@@ -32,11 +34,18 @@ for spec in cases:
     ini=out/'shared.ini' if 'shared' in options else folder/'user.ini'
     if 'invalid' in options:
         ini.write_text('[Ui]\nv1\\Density=888\nv1\\Plots=-11\nv1\\Windows\\Designer\\geometry=bad\n')
-    env=dict(os.environ,LAYOUT_INI=str(ini),LAYOUT_TRACE=str(root/"Docs/GUI/Usability/Learner.csv"),NMSDK_TRAINING_LANGUAGE="en" if "en" in options else "ru",PATH=os.pathsep.join(map(str,[runtime,root/"Bin/Platform/Win","C:/Qt/5.15.2/msvc2019_64/bin",os.environ["PATH"]])),
-             QT_PLUGIN_PATH="C:/Qt/5.15.2/msvc2019_64/plugins",QT_QPA_FONTDIR="C:/Windows/Fonts",
+    env=dict(os.environ,LAYOUT_INI=str(ini),LAYOUT_TRACE=str(root/"Docs/GUI/Usability/Learner.csv"),NMSDK_TRAINING_LANGUAGE="en" if "en" in options else "ru",PATH=os.pathsep.join(map(str,[runtime,root/"Bin/Platform/Win",qt/"bin",os.environ["PATH"]])),
+             QT_PLUGIN_PATH=str(qt/"plugins"),QT_QPA_FONTDIR="C:/Windows/Fonts",
              QT_SCALE_FACTOR=str(int(scale)/100),QT_QPA_PLATFORM="windows" if "native" in options else "offscreen",
              LAYOUT_OUT=str(folder),LAYOUT_W=w,LAYOUT_H=h,LAYOUT_OPTIONS=" ".join(options))
-    if "mixed" not in options:
+    if "host" in options:
+        # Keep the application startup policy. Here the number in the case
+        # name is an expected value, not a scale factor to force on Qt.
+        assert "native" in options, spec
+        for key in ("LAYOUT_FIXED_SCALE", "QT_SCALE_FACTOR", "QT_AUTO_SCREEN_SCALE_FACTOR",
+                    "QT_SCREEN_SCALE_FACTORS", "QT_ENABLE_HIGHDPI_SCALING"):
+            env.pop(key, None)
+    elif "mixed" not in options:
         env["LAYOUT_FIXED_SCALE"]="1"
         env["QT_AUTO_SCREEN_SCALE_FACTOR"]="0"
     with (folder/'driver.log').open('wb') as log:

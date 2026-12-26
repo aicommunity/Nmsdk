@@ -1,0 +1,324 @@
+#pragma once
+#include <QTest>
+#include <QTemporaryDir>
+#include "ProjectFileChecks.h"
+#include "UModernDiagramWidget.h"
+#include <QInputDialog>
+#include <QMenu>
+#include <QFileDialog>
+#include <QMimeData>
+#include <QMessageBox>
+#include <QDropEvent>
+#include <QSignalBlocker>
+#include <QTreeWidgetItemIterator>
+
+// Run only on a fresh Fig5 fixture. Do not exercise the failure path on a user project.
+namespace designer_test {
+inline void checkProject(UGEngineControlWidget& w,RDK::UApplication& app,const QString& out)
+{
+    const auto mode=qEnvironmentVariable("NMSDK_DESIGN_CHECK");
+    const auto project=QDir(out).filePath("Bin/Configs/Test");
+    const auto current=QString::fromLocal8Bit(app.GetProjectPath().c_str());
+    QFile log(out+"events.txt");
+    if(!log.open(QIODevice::WriteOnly))std::_Exit(2);
+    auto check=[&](bool ok,const QString& text){
+        log.write((QString(ok?"OK ":"FAIL ")+text+"\n").toUtf8());
+        log.flush();
+        if(!ok)std::_Exit(3);
+    };
+    auto view=[&]()->UModernDiagramView*{
+        for(auto* v:w.findChildren<QGraphicsView*>())
+            if(auto* diagram=dynamic_cast<UModernDiagramView*>(v))
+                if(diagram->isVisible())return diagram;
+        return nullptr;
+    };
+    auto contains=[&](QString name){
+        auto* v=view();
+        if(v && v->scene())for(auto* item:v->scene()->items())
+            if(auto* node=dynamic_cast<UModernDiagramNodeItem*>(item))
+                if(node->nodeName==name)return true;
+        return false;
+    };
+    auto add=[&](QString type,double x,double y){
+        check(view()!=nullptr,"visible diagram");
+        auto* canvas=view()->viewport();
+        const QPoint point(int(canvas->width()*x),int(canvas->height()*y));
+        QMimeData mime;
+        QByteArray payload;
+        QDataStream stream(&payload,QIODevice::WriteOnly);
+        stream<<type;
+        mime.setData("Component",payload);
+        QDragEnterEvent enter(point,Qt::MoveAction,&mime,Qt::LeftButton,Qt::NoModifier);
+        QApplication::sendEvent(canvas,&enter);
+        QDragMoveEvent move(point,Qt::MoveAction,&mime,Qt::LeftButton,Qt::NoModifier);
+        QApplication::sendEvent(canvas,&move);
+        QDropEvent drop(point,Qt::MoveAction,&mime,Qt::LeftButton,Qt::NoModifier);
+        QApplication::sendEvent(canvas,&drop);QTest::qWait(150);
+        check(drop.isAccepted(),"drop "+type);
+    };
+    if(mode=="chain" || mode=="renamed"){
+        const auto base=QDir(out).canonicalPath()+"/";
+        const auto destination=QDir::fromNativeSeparators(QString::fromLocal8Bit(app.GetDefaultConfigsDirectory().c_str()));
+        check(!app.GetProjectOpenFlag() && QFileInfo::exists(out+"fixture.flag") &&
+              QDir::cleanPath(destination).startsWith(base),"private workspace");
+        w.showNormal();w.resize(1366,728);QTest::qWait(150);
+        QTimer timer;
+        QObject::connect(&timer,&QTimer::timeout,&w,[&]{
+            if(auto* box=qobject_cast<QMessageBox*>(QApplication::activeModalWidget())){
+                if(box->button(QMessageBox::Yes) && box->text().contains("Autocreate"))
+                    box->button(QMessageBox::Yes)->click();
+                else{log.write(box->text().toUtf8());log.flush();box->reject();}
+            }
+        });
+        timer.start(125);
+        auto action=[&](QString name){
+            auto* command=w.findChild<QAction*>("action"+name);
+            check(command && command->isEnabled(),name);
+            command->trigger();
+            QTest::qWait(150);
+        };
+        action("CreateSimple");
+        check(app.GetProjectOpenFlag(),"empty project created");
+        add("NPGenerator",.13,.37);
+        add("NArticleNeuron",.49,.18);
+        add("NArticleNeuron",.75,.71);
+        auto command=[&](QString name,QString text){
+            auto* v=view();
+            UModernDiagramNodeItem* target=nullptr;
+            for(auto* item:v->scene()->items())
+                if(auto* node=dynamic_cast<UModernDiagramNodeItem*>(item))
+                    if(node->nodeName==name)target=node;
+            check(target!=nullptr,"target "+name);
+            const QPointF center=target->sceneBoundingRect().center();
+            v->centerOn(center);
+            QTest::mouseClick(v->viewport(),Qt::RightButton,Qt::NoModifier,
+                              v->mapFromScene(center));
+            QTest::qWait(120);
+            auto* menu=qobject_cast<QMenu*>(QApplication::activePopupWidget());
+            QAction* found=nullptr;
+            if(menu)for(auto* a:menu->actions())if(a->text().startsWith(text))found=a;
+            check(found && found->isEnabled(),text);
+            auto* diagram=w.findChild<UModernDiagramWidget*>();
+            check(diagram && diagram->isAncestorOf(v),"diagram owner");
+            // A timer can rebuild the scene while the context menu is open.
+            diagram->clearDiagram();
+            check(!contains(name),"scene items removed during popup");
+            diagram->updateScheme(true);
+            check(contains(name),"target still exists after redraw");
+            menu->hide();
+            return found;
+        };
+        QString first="ArticleNeuron",second="ArticleNeuron2";
+        if(mode=="renamed"){
+            auto rename=[&](QString from,QString to){
+                auto* a=command(from,"Rename");
+                QTimer::singleShot(100,&w,[&]{
+                    auto* d=qobject_cast<QInputDialog*>(QApplication::activeModalWidget());
+                    check(d!=nullptr,"rename field");
+                    d->setTextValue(to);d->accept();
+                });
+                a->trigger();QTest::qWait(100);
+                check(contains(to),"renamed "+to);
+            };
+            rename(first,"DendriteA");rename(second,"DendriteB");
+            first="DendriteA";second="DendriteB";
+        }
+        auto link=[&](QString source,QString target){
+            const auto port=source+(source=="PGenerator"?".Output":".Signal");
+            auto* a=command(source,"Quick Link");
+            QTimer::singleShot(120,&w,[&]{
+                auto* d=qobject_cast<UQuickLinkDialog*>(QApplication::activeModalWidget());
+                check(d!=nullptr,"link dialog");
+                for(auto* tree:d->findChildren<QTreeWidget*>()){
+                    tree->expandAll();
+                    for(QTreeWidgetItemIterator it(tree);*it;++it){
+                        auto* row=*it;
+                        const auto path=row->text(0)+"."+row->text(1);
+                        if(path!=port && path!=target+".Input")continue;
+                        tree->scrollToItem(row);
+                        QTest::mouseClick(tree->viewport(),Qt::LeftButton,Qt::NoModifier,tree->visualItemRect(row).center());
+                    }
+                }
+                check(d->getSelectedOutput()==port && d->getSelectedInput()==target+".Input",
+                      source+" to "+target);
+                if(source==first){
+                    bool explained=false;
+                    for(auto* label:d->findChildren<QLabel*>())
+                        explained|=label->text().contains("Output size 1 × 1");
+                    check(explained,"visible single-channel width");
+                }
+                d->accept();check(!d->isVisible(),"compatible");
+            });
+            a->trigger();QTest::qWait(130);
+        };
+        link("PGenerator",first);
+        link(first,second);
+        int edges=0;
+        for(auto* i:view()->scene()->items())if(dynamic_cast<UModernDiagramLinkItem*>(i))++edges;
+        check(edges==2,"two links");
+        action("SaveConfig");action("Step");
+        w.grab().save(out+"chain.png");
+        check(true,"PASS");
+        std::_Exit(0);
+    }
+    check(app.GetProjectOpenFlag() && !QDir(project).canonicalPath().isEmpty() &&
+          QDir(project).canonicalPath()==QDir(current).canonicalPath() &&
+          QFileInfo::exists(out+"fixture.flag"),"isolated Fig5");
+    w.showNormal();w.resize(1366,728);QTest::qWait(150);
+    check(contains("CSNM") && contains("IaF"),"original cells");
+    if(mode=="reopen"){
+        check(contains("ArticleNeuron"),"saved cell in fresh process");
+        check(w.openProjectFromGui(project+"/project.ini"),"saved project passes preflight");
+        QTest::qWait(100);
+        check(contains("ArticleNeuron"),"unchanged model after reopening");
+    }
+    else if(mode=="rename"){
+        auto* v=view();
+        UModernDiagramNodeItem* target=nullptr;
+        for(auto* item:v->scene()->items())
+            if(auto* node=dynamic_cast<UModernDiagramNodeItem*>(item))
+                if(node->nodeName=="CSNM")target=node;
+        check(target!=nullptr,"rename target");
+        const QPointF center=target->sceneBoundingRect().center();
+        v->centerOn(center);
+        QTest::mouseClick(v->viewport(),Qt::RightButton,Qt::NoModifier,
+                          v->mapFromScene(center));
+        QTest::qWait(120);
+        auto* menu=qobject_cast<QMenu*>(QApplication::activePopupWidget());
+        QAction* rename=nullptr;
+        if(menu)for(auto* a:menu->actions())if(a->text()=="Rename")rename=a;
+        check(rename && rename->isEnabled(),"rename command");
+        QTimer::singleShot(100,&w,[&]{
+            auto* dialog=qobject_cast<QInputDialog*>(QApplication::activeModalWidget());
+            check(dialog!=nullptr,"rename dialog");
+            const auto prompt=dialog->labelText();
+            dialog->setTextValue("IaF");
+            dialog->accept();
+            check(dialog->isVisible() && dialog->labelText()!=prompt && contains("CSNM"),
+                  "duplicate leaves the same field open");
+            dialog->setTextValue("NewCell");
+            dialog->accept();
+        });
+        menu->hide();rename->trigger();
+        QTest::qWait(100);
+        check(!contains("CSNM") && contains("NewCell") && contains("IaF"),"rename corrected without reopening");
+        int edges=0;
+        for(auto* item:view()->scene()->items())if(dynamic_cast<UModernDiagramLinkItem*>(item))++edges;
+        check(edges==5,"rename preserved five links");
+    }
+    else if(mode=="keys"){
+        UQuickLinkDialog dialog(&w,"",&app);
+        dialog.show();QTest::qWait(100);
+        auto trees=dialog.findChildren<QTreeWidget*>();
+        auto fields=dialog.findChildren<QLineEdit*>();
+        check(trees.size()==2 && fields.size()==2,"link controls");
+        auto select=[&](QString name){
+            for(auto* tree:trees){
+                tree->expandAll();
+                for(QTreeWidgetItemIterator iter(tree);*iter;++iter){
+                    auto* item=*iter;
+                    if(item->parent() && item->text(0)+"."+item->text(1)==name){
+                        tree->scrollToItem(item);
+                        QTest::mouseClick(tree->viewport(),Qt::LeftButton,Qt::NoModifier,tree->visualItemRect(item).center());
+                        return tree;
+                    }
+                }
+            }
+            return static_cast<QTreeWidget*>(nullptr);
+        };
+        check(select("PGenerator.Output")!=nullptr,"generator output");
+        auto* inputs=select("IaF.Input");
+        check(inputs && dialog.getSelectedInput()=="IaF.Input","mouse input");
+        check(inputs->currentItem()->text(3).contains("PGenerator.Output"),"visible connected source "+inputs->currentItem()->text(3));
+        bool free=false,multiple=false;
+        for(QTreeWidgetItemIterator it(inputs);*it;++it){
+            if((*it)->text(0)=="IaF" && (*it)->text(1)=="ReturnInput")free=(*it)->text(3)=="Free";
+            if((*it)->text(0)=="Recorder" && (*it)->text(1)=="InputMatrixData"){
+                const auto names=(*it)->text(3);
+                multiple=names.contains("IaF.Output") && names.contains("CSNM.Output") &&
+                         names.contains("PGenerator.Output");
+            }
+        }
+        check(free && multiple,"free input and all sources of multiple input");
+        inputs->setFocus();
+        for(int i=0;i<32 && inputs->currentItem() && inputs->currentItem()->text(0)!="CSNM";++i)
+            QTest::keyClick(inputs,Qt::Key_Down);
+        if(inputs->currentItem() && !inputs->currentItem()->parent())QTest::keyClick(inputs,Qt::Key_Down);
+        check(dialog.getSelectedInput()=="CSNM.Input","keyboard input");
+        inputs->currentItem()->parent()->setExpanded(false);
+        check(dialog.getSelectedInput().isEmpty(),"collapsed input rejected");
+        inputs->expandAll();
+        check(select("CSNM.Input") && dialog.getSelectedInput()=="CSNM.Input","mouse and keyboard agree");
+        for(auto* field:fields)field->setText("NO_SUCH_PROPERTY");
+        static_cast<QDialog&>(dialog).accept();
+        check(dialog.getSelectedInput().isEmpty() && dialog.getSelectedOutput().isEmpty() &&
+              dialog.result()!=QDialog::Accepted && dialog.isVisible(),"filtered connection rejected");
+    }else{
+        add("NArticleNeuron",.42,.82);
+        check(contains("ArticleNeuron"),"unsaved cell");
+        auto read=[&]{
+            QFile model(project+"/Model_00.xml");
+            check(model.open(QFile::ReadOnly),"read model");
+            return model.readAll();
+        };
+        const auto original=read();
+        int prompts=0,errors=0,choosers=0;
+        QTimer timer;
+        QObject::connect(&timer,&QTimer::timeout,&w,[&]{
+            QSignalBlocker block(&timer);
+            auto* active=QApplication::activeModalWidget();
+            if(auto* box=qobject_cast<QMessageBox*>(active)){
+                if(box->button(QMessageBox::Save)){
+                    ++prompts;
+                    auto choice=mode=="discard"?QMessageBox::Discard:mode=="cancel"?QMessageBox::Cancel:QMessageBox::Save;
+                    box->button(choice)->click();
+                }else if(box->button(QMessageBox::No))box->button(QMessageBox::No)->click();
+                else{++errors;box->reject();}
+            }else if(auto* chooser=qobject_cast<QFileDialog*>(active)){
+                ++choosers;
+                chooser->reject();
+            }
+        });
+        timer.start(80);
+        auto invoke=[&](const char* id){
+            auto* action=w.findChild<QAction*>(id);
+            check(action && action->isEnabled(),id);
+            action->trigger();QTest::qWait(80);
+        };
+        if(mode=="cancel"){
+            QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
+            QTemporaryDir other(out+"other-XXXXXX");
+            check(other.isValid(),"private destination");
+            const auto ini=other.filePath("project.ini");
+            check(NMSDK::Gui::newProjectError(ini).isEmpty(),"empty directory available");
+            QFile orphan(other.filePath("Model_00.xml"));
+            check(orphan.open(QIODevice::WriteOnly) && orphan.write("sample")==6,"unrelated model present");
+            orphan.close();
+            check(!NMSDK::Gui::newProjectError(ini).isEmpty(),"cannot overwrite model in new project");
+            QFile broken(ini);
+            check(broken.open(QIODevice::WriteOnly) && broken.write("<Other/>")==8,"wrong configuration");
+            broken.close();
+            check(!w.openProjectFromGui(ini) && app.GetProjectOpenFlag() && prompts==0 &&
+                  contains("ArticleNeuron") && read()==original,"invalid configuration keeps draft");
+            invoke("actionCreateSimple");
+            check(choosers==1 && !prompts && app.GetProjectOpenFlag() && contains("ArticleNeuron") &&
+                  read()==original,"folder cancellation keeps cell and original file");
+        }
+        const QString path=project+"/Parameters_00.xml";
+        if(mode=="failed")
+            check(QFile::rename(path,path+".orig") && QDir().mkdir(path),"simulate an unwritable parameter file");
+        invoke("actionCloseConfig");
+        check(prompts==1,"one explicit decision");
+        if(mode=="failed"){
+            check(app.GetProjectOpenFlag() && contains("ArticleNeuron") && errors==1,"save failure keeps edits");
+            check(QDir().rmdir(path) && QFile::rename(path+".orig",path),"release fixture");
+            invoke("actionCloseConfig");
+            check(prompts==2 && !app.GetProjectOpenFlag(),"retry save succeeds");
+        }else if(mode=="cancel")check(app.GetProjectOpenFlag() && contains("ArticleNeuron") &&
+                                      read()==original && !errors,"close cancelled");
+        else check(!app.GetProjectOpenFlag() && !errors && (read()==original)==(mode=="discard"),"explicit save or discard");
+    }
+    check(true,"PASS");
+    std::_Exit(0);
+}
+}
