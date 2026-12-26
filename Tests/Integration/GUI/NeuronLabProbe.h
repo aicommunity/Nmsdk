@@ -619,6 +619,13 @@ inline void after(scenarios::ScenarioController& controller){
                 const auto result=panel.plan;
                 ensure(result["points"].toArray().size()==4&&result["channel"]=="Cell1.LTZone.Output"&&
                     result["reference"]=="CSNM.Output[1]"&&result["stimulus"]=="NSingle.LTZone.Output","four transferred points");
+                auto* header=panel.rows->horizontalHeader();
+                ensure(header->sectionSize(0)>=qMin(180,header->sectionSizeHint(0)) &&
+                       header->textElideMode()==Qt::ElideRight &&
+                       panel.rows->horizontalHeaderItem(0)->toolTip()==result["x"].toString(),"readable X column");
+                const int width=header->sectionSize(0)+7;
+                header->resizeSection(0,width);w.seriesRows();
+                ensure(header->sectionSize(0)==width,"manual column width retained");
                 shot("transferred");
                 w.archive(home()+"/transferred");
                 w.openFile(home()+"/transferred/experiment.json");
