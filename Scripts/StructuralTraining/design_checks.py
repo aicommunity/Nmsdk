@@ -14,7 +14,7 @@ qt = Path(os.environ.get("QT_ROOT", "C:/Qt/5.15.2/msvc2019_64"))
 failed = []
 watch = "--watch" in sys.argv
 driver = "WatchChannelChecks.exe" if watch else "GuiLayoutAudit.exe"
-cases = ("watch",) if watch else ("cancel", "keys", "failed", "save", "reopen", "discard")
+cases = ("watch",) if watch else ("cancel", "keys", "failed", "save", "reopen", "discard", "rename")
 for case in cases:
     folder = out / ("save" if case == "reopen" else case)
     work = folder / 'Bin/Platform/Win'

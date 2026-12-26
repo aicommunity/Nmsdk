@@ -56,6 +56,35 @@ inline void run(StructuralTrainingWorkspace* work,const QDir& out)
     check(!hint->isHidden() && !hint->text().isEmpty(),"analytical preset priority");
     work->restoreProjectSettings(original);
 
+    // Check the actual wizard and cancel before creating a new project.
+    for(const QString key:{"SpikeLearner","MC03Learner","Learner"}){
+        QPushButton* create=nullptr;
+        for(auto* window:QApplication::topLevelWidgets())
+            if(window->objectName()=="structuralMain")create=window->findChild<QPushButton*>("create"+key);
+        check(create && create->isEnabled(),"missing wizard "+key);
+        bool valid=false;
+        QTimer::singleShot(0,work,[&]{
+            auto* dialog=qobject_cast<QDialog*>(QApplication::activeModalWidget());
+            if(!dialog)return;
+            auto* source=dialog->findChild<QComboBox*>("trainingDataSource");
+            auto* count=dialog->findChild<QSpinBox*>("trainingClassCount");
+            auto* samples=dialog->findChild<QSpinBox*>("trainingSamplesPerClass");
+            auto* hint=dialog->findChild<QLabel*>("spikePrototypeHint");
+            if(source && count && samples){
+                source->setCurrentIndex(1);
+                const bool spike=key=="SpikeLearner";
+                valid=count->value()==(key=="Learner"?1:3) && count->isEnabled() &&
+                      samples->value()==(key=="MC03Learner"?2:1) && samples->isEnabled()!=spike &&
+                      (!spike || (hint && hint->text().contains("NClassifier")));
+                samples->setValue(2);
+                valid=valid && samples->value()==(spike?1:2);
+            }
+            dialog->reject();
+        });
+        create->click();
+        check(valid,"incorrect initial training samples "+key);
+    }
+
     // Explicit membership takes precedence even when all rows belong to one split.
     const QByteArray features="id,class,role,split,x,y\n"
         "A,X,target,train,1,1\nB,X,target,train,2,7\n"
@@ -90,6 +119,13 @@ inline void run(StructuralTrainingWorkspace* work,const QDir& out)
         "A02,2,distractor,calibration,143.5,59,162.5,107,200\n"
         "V01,1,target,test,45,141.5,17,25,200\n"
         "V02,2,distractor,test,142.5,59,162.5,107,200\n");
+    requireSpikePrototypes(sample); // Calibration and test targets may share a class.
+    bool duplicateRejected=false;
+    try{requireSpikePrototypes(encoded);}
+    catch(const std::invalid_argument& e){
+        duplicateRejected=QString::fromUtf8(e.what()).contains("NClassifier");
+    }
+    check(duplicateRejected,"duplicate training prototypes accepted");
     const auto ticks=tabular(sample,.0005);
     for(const double step:{.001,.00025,1.}){
         const auto transferred=decodeDataset(ticks,step);

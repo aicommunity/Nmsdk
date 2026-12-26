@@ -74,6 +74,8 @@ else:
 if args.gui and not args.scenarios and not args.layout and not args.lab:
     text=text.replace('QApplication a(argc, argv);','QApplication a(argc, argv); a.setApplicationName("StructuralGuiProbe"); a.setProperty("uiTestIni",qEnvironmentVariable("NMSDK_GUI_OUT")+"/user.ini");')
 if args.layout:
+    text=text.replace("    scenarios::ScenarioController controller;",
+        '    if(qEnvironmentVariableIsSet("NMSDK_DESIGN_CHECK")) application.SetConfigsMainPath(qEnvironmentVariable("LAYOUT_OUT").toStdString()+"/");\n    scenarios::ScenarioController controller;')
     # Exercise exact logical scale factors without multiplying by the host monitor DPI.
     # "mixed" samples retain native per-screen scaling in the unmodified startup path.
     text=text.replace("QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);",

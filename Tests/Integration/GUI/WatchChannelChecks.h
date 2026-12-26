@@ -7,6 +7,14 @@
 #include "../../../Rdk/Core/Engine/UController.h"
 #include "Plot/PlotSettingsSidePanel.h"
 #include "Plot/WatchTemplateStore.h"
+#include "Plot/PlotDataAdapter.h"
+#include "Plot/WatchPropertyDndPayload.h"
+#include "../../../Rdk/Core/Serialize/USerStorageXML.h"
+#include <QChartView>
+#include <QDragEnterEvent>
+#include <QDropEvent>
+#include <QMimeData>
+#include <QAction>
 #include <rdk_init.h>
 #include <QCheckBox>
 #include <QApplication>
@@ -25,6 +33,170 @@
 #include <cstdlib>
 
 namespace structural_test {
+inline int watchProjectSwitch(const QString& root, RDK::UApplication& app)
+{
+    using namespace NMSDK::Plot;
+    // Only operate on the runner's disposable copy. The fresh directory
+    // must not exist, even if a previous run happened to stop midway.
+    const auto mode = qEnvironmentVariable("NMSDK_WATCH_SWITCH");
+    const auto source = QDir(root + "/Bin/Configs/Test").canonicalPath();
+    const auto next = root + "/Bin/Configs/Independent";
+    if ((mode != "close" && mode != "create") || source.isEmpty()
+        || !app.GetProjectOpenFlag() || app.GetNumChannels() != 1 || app.IsChannelStarted(0)
+        || QDir(QString::fromLocal8Bit(app.GetProjectPath().c_str())).canonicalPath() != source
+        || !QDir().mkdir(next))
+        return 20;
+    const auto visible = [] {
+        for (auto* widget : QApplication::allWidgets())
+            if (auto* action = widget->findChild<QAction*>("watchLegacyImport"))
+                return int(action->isVisible());
+        return -1;
+    };
+    const int count = readLegacyWatchRows(app.GetInterfaceXml()).size();
+    if (count != (mode == "close" ? 4 : 8) || visible() != 1)
+        return 21;
+    if (mode == "close" && (!app.CloseProject() || visible() != 0
+                            || !readLegacyWatchRows(app.GetInterfaceXml()).isEmpty()))
+        return 22;
+    const auto path = QDir::toNativeSeparators(next + "/project.ini").toLocal8Bit();
+    if (!app.CreateProject(path.constData(), "Model"))
+        return 23;
+    QApplication::processEvents();
+    if (visible() != 0 || !readLegacyWatchRows(app.GetInterfaceXml()).isEmpty())
+        return 24;
+    QFile fresh(next + "/Interface.xml");
+    if (!fresh.open(QFile::ReadOnly) || fresh.readAll().contains("<UWatchForm"))
+        return 25;
+    return 0;
+}
+
+// Optional fixed-corpus check. The runner copies each historical interface
+// to an isolated directory and compares the output to the archived addresses.
+inline int watchArchiveChecks(const QString& root, RDK::UApplication& app)
+{
+    using namespace NMSDK::Plot;
+    QFile input(root + "/sections.json");
+    if (!input.open(QFile::ReadOnly))
+        return 10;
+    const auto sections = QJsonDocument::fromJson(input.readAll()).array();
+    if (sections.isEmpty())
+        return 11;
+    const auto bindings = [](const PlotDocument& doc) {
+        QJsonArray rows;
+        for (const auto& panel : doc.panels)
+            for (const auto& series : panel.series)
+            {
+                const auto& x = series.binding.x.prop;
+                const auto& y = series.binding.y.prop;
+                rows.append(QJsonArray{series.binding.channel, x.component, x.property, x.jx, x.jy,
+                                       y.component, y.property, y.jx, y.jy, series.enabled});
+            }
+        return rows;
+    };
+    QFile output(root + "/observed.jsonl");
+    if (!output.open(QFile::WriteOnly | QFile::NewOnly))
+        return 12;
+    for (const auto& section : sections)
+    {
+        const auto key = section.toArray().at(0).toInt(-1);
+        const auto area = section.toArray().at(1).toString();
+        QFile file(root + "/" + QString::number(key) + ".xml");
+        RDK::USerStorageXML xml;
+        if (key < 0 || !file.open(QFile::ReadOnly) || !xml.Load(file.readAll().toStdString(), "Interfaces"))
+            return 13;
+        QJsonObject result{{"key", key}};
+        if (area == "UWatchForm")
+        {
+            QJsonArray legacy;
+            const auto rows = readLegacyWatchRows(xml);
+            for (const auto& r : rows)
+                legacy.append(QJsonArray{r.frame, r.index, r.label, r.xSource, r.xProperty, r.xNumber,
+                    r.ySource, r.yProperty, r.yNumber, r.matrixRow, r.matrixCol, r.type, r.hasNamedTimeSeries()});
+            result.insert("legacy", legacy);
+        }
+        else
+        {
+            if (!xml.SelectNode(area.toStdString()))
+                return 14;
+            PlotDocument document;
+            if (!loadPlotDocument(xml, document))
+                return 15;
+            UWatchTab tab(nullptr, &app);
+            tab.applyPlotDocument(document);
+            QApplication::processEvents();
+            result.insert("read", bindings(document));
+            result.insert("restored", bindings(tab.capturePlotDocument()));
+        }
+        const auto bytes = QJsonDocument(result).toJson(QJsonDocument::Compact) + '\n';
+        if (output.write(bytes) != bytes.size() || !output.flush())
+            return 16;
+    }
+    return 0;
+}
+
+template<typename Check>
+inline void legacyAndInteractionChecks(UWatchTab* tab, Check& check)
+{
+    using namespace NMSDK::Plot;
+    RDK::USerStorageXML xml;
+    const std::string source =
+        "<Interfaces><UWatchForm><UWatchFrame_2>"
+        "<0><Type>512</Type><YDataSourceName>PGenerator</YDataSourceName>"
+        "<YOutputIndexNew>Output</YOutputIndexNew><MRow>3</MRow><MCol>2</MCol></0>"
+        "<1><YDataSourceName>PGenerator</YDataSourceName><YOutputIndex>3</YOutputIndex></1>"
+        "<2><Type>256</Type><YDataSourceName>PGenerator</YDataSourceName>"
+        "<YOutputIndexNew>OutputPulseTimes</YOutputIndexNew></2><3><Legend>Unknown</Legend></3>"
+        "</UWatchFrame_2></UWatchForm><Current/></Interfaces>";
+    check("legacy fixture", xml.Load(source, "Interfaces") && xml.SelectNode("Current"));
+    std::string before, after;
+    xml.Save(before);
+    const auto legacy = readLegacyWatchRows(xml);
+    xml.Save(after);
+    check("read legacy without touching XML cursor", before == after && xml.GetNodeName() == "Current"
+          && legacy.size() == 4);
+    check("legacy matrix row and column", legacy[0].hasNamedTimeSeries()
+          && legacy[0].matrixRow == 3 && legacy[0].matrixCol == 2 && legacy[0].frame == "UWatchFrame_2");
+    check("do not infer output by number or event label", !legacy[1].hasNamedTimeSeries()
+          && legacy[1].yNumber == "3" && !legacy[2].hasNamedTimeSeries()
+          && !legacy[3].hasNamedTimeSeries() && legacy[3].label == "Unknown");
+    check("existing source", watchCellIssue(0, {"PGenerator", "Output", 0, 0}).isEmpty());
+    check("missing channel", !watchCellIssue(77, {"PGenerator", "Output", 0, 0}).isEmpty());
+    check("obsolete component", !watchCellIssue(0, {"Gone", "Output", 0, 0}).isEmpty());
+    check("obsolete property", !watchCellIssue(0, {"PGenerator", "Gone", 0, 0}).isEmpty());
+    check("obsolete cell", !watchCellIssue(0, {"PGenerator", "Output", 99999, 0}).isEmpty());
+    check("no negative index", !watchCellIssue(0, {"PGenerator", "Output", -1, 0}).isEmpty());
+
+    check("one by three", tab->countGraphs() == 3 && tab->visibleSlotCount() == 3);
+    auto* time = tab->getChart(0);
+    auto* xy = tab->getChart(2);
+    xy->createSerieXY(0, "PGenerator", "Output", 0, 0,
+                       "PGenerator", "Output", 0, 0, 0, VizKind::XYScatter);
+    const auto drop = [](UWatchChart* target, const QByteArray& payload, bool accepted) {
+        auto* view = target->findChild<QChartView*>();
+        if (!view)
+            return false;
+        auto* dst = view->viewport();
+        const auto count = target->countSeries();
+        QMimeData mime;
+        mime.setData(WatchPropertyDndPayload::mimeType(), payload);
+        const auto pos = dst->rect().center();
+        QDragEnterEvent enter(pos, Qt::CopyAction, &mime, Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(dst, &enter);
+        QDropEvent event(pos, Qt::CopyAction, &mime, Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(dst, &event);
+        return enter.isAccepted() == accepted && event.isAccepted() == accepted
+            && target->countSeries() == count + int(accepted);
+    };
+    const auto valid = WatchPropertyDndPayload::encode({"PGenerator", "Output", 0, 0, 0});
+    check("incomplete XY rejected", drop(xy, valid, false));
+    check("malformed channel rejected", drop(time, "PGenerator\nOutput\n0\n0\nbad", false));
+    check("stale property rejected", drop(time, "PGenerator\nGone\n0\n0\n0", false));
+    check("valid time drop accepted", drop(time, valid, true));
+    check("select copy before trailing blanks", tab->duplicatePanel(0) && tab->activeChartIndex() == 3
+          && tab->getChart(3)->countSeries() == 1
+          && tab->getChart(3)->getSerie(0)->nameProperty == "Output");
+}
+
 template<typename Check>
 inline void templateAndWindowChecks(UWatchTab* tab, const QString& root, Check& check)
 {
@@ -140,6 +312,10 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
         const QString root = qEnvironmentVariable("LAYOUT_OUT");
         if (root.isEmpty() || !QDir().mkpath(root))
             std::_Exit(2);
+        if (qEnvironmentVariableIsSet("NMSDK_WATCH_ARCHIVE"))
+            std::_Exit(watchArchiveChecks(root, app));
+        if (qEnvironmentVariableIsSet("NMSDK_WATCH_SWITCH"))
+            std::_Exit(watchProjectSwitch(root, app));
         QJsonArray checks;
         auto check = [&](const QString& name, bool condition, QJsonObject detail = {}) {
             detail.insert("test", name);
@@ -301,6 +477,7 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
             check("control still registered", env && env->GetDataReader("PGenerator", "Output", 0, 0) == refs[i]);
             env->UnRegisterDataReader("PGenerator", "Output", 0, 0);
         }
+        legacyAndInteractionChecks(tab, check);
         check("done", true);
         std::_Exit(0);
     });
