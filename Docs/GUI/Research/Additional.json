@@ -1,0 +1,491 @@
+{
+  "f9": {
+    "binaries": {
+      "GuiLayoutAudit.exe": "40877b1f0b809d8ba037fadd3083506096346d83c1ba6f8735b2cd4a2838fb06",
+      "NeuroModeler.exe": "780ef57754c68c6e53503a442ad85747bad7917f10368ae637e8d0b3fddade44",
+      "NeuroModelerConsole.exe": "025f8e266952b1de4f58e5ffeecb921dbe1321a25fe2f417f370260d9ffacf0f",
+      "NeuronLabProbe.exe": "91dbb10a480c527ea839bf8b16b57abb17d32904ba9b3a5ee22c3b0e1fa74fdb",
+      "ScenarioProbe.exe": "ea5516d399dd88a90298432599561b0fcb9a426d4d8def564e5254956659fcdd",
+      "StructuralGuiProbe.exe": "cdc4199d0532b2451ce20bf58deb8b9bceceef3e0374791db3075dca2647dce8",
+      "StructuralSessionProbeDiagnostic.exe": "d2d772b3060284b6c3eb321d089e82fdb6e5a76fac38085107cd88d82bf2574a",
+      "WatchChannelChecks.exe": "4c046f135fa8d3fb65cba5e43c7a1ff8c5cb37bd33379abdd1b0233f05f6e590"
+    },
+    "design": {
+      "design": 7,
+      "watch": 131,
+      "archive": {
+        "legacy_sections": 97,
+        "legacy_rows": 990,
+        "named_candidates": 173,
+        "qt_sections": 489,
+        "qt_bindings": 3187
+      },
+      "chains": 2,
+      "interruption": false
+    },
+    "lab": {
+      "headers": [
+        [
+          "HEADER initial viewport 661x21 text 661x21 section 428 hint 55",
+          "HEADER narrow viewport 349x41 text 349x41 section 116 hint 55",
+          "HEADER long viewport 349x101 text 349x101 section 116 hint 55",
+          "HEADER restored viewport 661x21 text 661x21 section 428 hint 55"
+        ],
+        [
+          "HEADER initial viewport 594x21 text 594x21 section 361 hint 49",
+          "HEADER narrow viewport 340x41 text 340x41 section 107 hint 49",
+          "HEADER long viewport 340x101 text 340x101 section 107 hint 49",
+          "HEADER restored viewport 594x21 text 594x21 section 361 hint 49"
+        ],
+        [
+          "HEADER initial viewport 618x21 text 618x21 section 385 hint 55",
+          "HEADER narrow viewport 353x41 text 353x41 section 120 hint 55",
+          "HEADER long viewport 353x101 text 353x101 section 120 hint 55",
+          "HEADER restored viewport 618x21 text 618x21 section 385 hint 55"
+        ],
+        [
+          "HEADER initial viewport 458x21 text 458x21 section 225 hint 49",
+          "HEADER narrow viewport 340x41 text 340x41 section 107 hint 49",
+          "HEADER long viewport 340x101 text 340x101 section 107 hint 49",
+          "HEADER restored viewport 458x21 text 458x21 section 225 hint 49"
+        ]
+      ],
+      "matrix": 68,
+      "reference": {
+        "referenceSHA256": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+        "rmse": [
+          0.00472477572743901,
+          0.00458009395469251,
+          0.004651488627498684
+        ]
+      },
+      "stopMaxMS": 4397,
+      "target": {
+        "exit": 287,
+        "notified": 314,
+        "saved": 405,
+        "code": 0,
+        "deferred": 0,
+        "pending": 314,
+        "maxGap": 91
+      },
+      "stopRange": {
+        "Fig8_S1": {
+          "exit": 159,
+          "notified": 171,
+          "saved": 220,
+          "code": 0,
+          "deferred": 0,
+          "pending": -1,
+          "maxGap": 64
+        },
+        "N02Tree": {
+          "exit": 4266,
+          "notified": 4292,
+          "saved": 4397,
+          "code": 0,
+          "deferred": 0,
+          "pending": 4277,
+          "maxGap": 120
+        }
+      }
+    },
+    "history": {
+      "archives": 10,
+      "cycles": 30,
+      "projects": 272,
+      "iris": 26,
+      "mc01": {
+        "correct": 22,
+        "wrong": 0,
+        "silent": 5,
+        "multiple": 3
+      }
+    },
+    "series": {
+      "points": 56,
+      "withoutChange": true
+    }
+  },
+  "g9": {
+    "binaries": {
+      "GuiLayoutAudit.exe": "395fa74fbc1fb1ba570555d25be5bebbc14d091c807b6f5439207c2f3945f973",
+      "NeuroModeler.exe": "0b264fdff3f588be222041cdb4c96d4472dd160cc977b9ab6c41f5347fdbdc10",
+      "NeuroModelerConsole.exe": "8bb7b62e8017343dbbb1631d86150413491af800e2552d6ce7502c8daac7a93b",
+      "NeuronLabProbe.exe": "cc620e0cefe16014447dad5ee37dd41e5db73dc2ef4d5d042cb75b691941084b",
+      "ScenarioProbe.exe": "af198cf307fa418e5aa11c72084eddc658bf336fa719e773ad93b5208d0305a7",
+      "StructuralGuiProbe.exe": "af5a070d00bd9f220662778b7dd9a27cfb1f446f9d934c01f968e9171249bc79",
+      "StructuralSessionProbeDiagnostic.exe": "63892981c8b3bb9bb67d5a1064d8166283ab8cedfa64fb3bc0140b37b4453be6",
+      "WatchChannelChecks.exe": "59347d390788ceca49749cc48225757fe63d98e33def9a5593f0cb83dce03595"
+    },
+    "design": {
+      "design": 7,
+      "watch": 131,
+      "archive": {
+        "legacy_sections": 97,
+        "legacy_rows": 990,
+        "named_candidates": 173,
+        "qt_sections": 489,
+        "qt_bindings": 3187
+      },
+      "chains": 2,
+      "interruption": true
+    },
+    "lab": {
+      "headers": [
+        [
+          "HEADER initial viewport 661x21 text 661x21 section 428 hint 55",
+          "HEADER narrow viewport 349x41 text 349x41 section 116 hint 55",
+          "HEADER long viewport 349x101 text 349x101 section 116 hint 55",
+          "HEADER restored viewport 661x21 text 661x21 section 428 hint 55"
+        ],
+        [
+          "HEADER initial viewport 594x21 text 594x21 section 361 hint 49",
+          "HEADER narrow viewport 340x41 text 340x41 section 107 hint 49",
+          "HEADER long viewport 340x101 text 340x101 section 107 hint 49",
+          "HEADER restored viewport 594x21 text 594x21 section 361 hint 49"
+        ],
+        [
+          "HEADER initial viewport 618x21 text 618x21 section 385 hint 55",
+          "HEADER narrow viewport 353x41 text 353x41 section 120 hint 55",
+          "HEADER long viewport 353x101 text 353x101 section 120 hint 55",
+          "HEADER restored viewport 618x21 text 618x21 section 385 hint 55"
+        ],
+        [
+          "HEADER initial viewport 458x21 text 458x21 section 225 hint 49",
+          "HEADER narrow viewport 340x41 text 340x41 section 107 hint 49",
+          "HEADER long viewport 340x101 text 340x101 section 107 hint 49",
+          "HEADER restored viewport 458x21 text 458x21 section 225 hint 49"
+        ]
+      ],
+      "matrix": 68,
+      "reference": {
+        "referenceSHA256": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+        "rmse": [
+          0.00472477572743901,
+          0.00458009395469251,
+          0.004651488627498684
+        ]
+      },
+      "stopMaxMS": 13488,
+      "target": {
+        "exit": 197,
+        "notified": 224,
+        "saved": 298,
+        "code": 0,
+        "deferred": 0,
+        "pending": 223,
+        "maxGap": 75
+      },
+      "stopRange": {
+        "CableNeuronMulti_Diameters_ver94": {
+          "exit": 136,
+          "notified": 163,
+          "saved": 209,
+          "code": 0,
+          "deferred": 0,
+          "pending": 148,
+          "maxGap": 61
+        },
+        "IaFMidpoint": {
+          "exit": 13404,
+          "notified": 13432,
+          "saved": 13488,
+          "code": 0,
+          "deferred": 0,
+          "pending": 13418,
+          "maxGap": 70
+        }
+      }
+    },
+    "history": {
+      "archives": 10,
+      "cycles": 30,
+      "projects": 272,
+      "iris": 26,
+      "mc01": {
+        "correct": 22,
+        "wrong": 0,
+        "silent": 5,
+        "multiple": 3
+      }
+    },
+    "series": {
+      "points": 56,
+      "withoutChange": true
+    },
+    "stop": {
+      "passed": true,
+      "cpu": 14,
+      "competitors": 3,
+      "results": [
+        {
+          "exit": 235,
+          "notified": 246,
+          "saved": 342,
+          "code": 0,
+          "deferred": 1,
+          "pending": -1,
+          "maxGap": 111,
+          "label": "deferred",
+          "rc": 0,
+          "trace": "cf333509d00eff99b5395960ad20a75528542b823246a8c3fcf7c5d1083f18a4",
+          "passed": true
+        },
+        {
+          "exit": 680,
+          "notified": 799,
+          "saved": 888,
+          "code": 0,
+          "deferred": 0,
+          "pending": 692,
+          "maxGap": 150,
+          "label": "run-1",
+          "rc": 0,
+          "trace": "cf333509d00eff99b5395960ad20a75528542b823246a8c3fcf7c5d1083f18a4",
+          "passed": true
+        },
+        {
+          "exit": 699,
+          "notified": 815,
+          "saved": 992,
+          "code": 0,
+          "deferred": 0,
+          "pending": 710,
+          "maxGap": 252,
+          "label": "run-2",
+          "rc": 0,
+          "trace": "cf333509d00eff99b5395960ad20a75528542b823246a8c3fcf7c5d1083f18a4",
+          "passed": true
+        },
+        {
+          "exit": 310,
+          "notified": 434,
+          "saved": 522,
+          "code": 0,
+          "deferred": 0,
+          "pending": 329,
+          "maxGap": 88,
+          "label": "run-3",
+          "rc": 0,
+          "trace": "cf333509d00eff99b5395960ad20a75528542b823246a8c3fcf7c5d1083f18a4",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "k9": {
+    "binaries": {
+      "GuiLayoutAudit.exe": "f772523f2d2ad2991023f5348e70b27fe5839da69e2a9db6e20f54567a212850",
+      "NeuroModeler.exe": "e1f66f4da2f7f21773d341ea634c9fe9a1e0d64d650498187282ce96ed178c89",
+      "NeuroModelerConsole.exe": "54b8c64634bf3d8fa540acb6f7c66156b75b0683ca3d0161507dda09a543d992",
+      "NeuronLabProbe.exe": "7685fe6f0503ed0d119be75b6cdd4c38d9d25496d9dabeab93c7686d459b617c",
+      "ScenarioProbe.exe": "97972476c113917e63eebc23525fc63158787688200be2a1be6a662a6a4ec46a",
+      "StructuralGuiProbe.exe": "b9813536375875c96841cf2592e39166155148d43383a5087412f7c98e5d6f8b",
+      "StructuralSessionProbeDiagnostic.exe": "18b1981fefa280471dad9146fda4f5db3c18db6aa697ecbe3c0f287287bf8592",
+      "WatchChannelChecks.exe": "1c2af07abaa02ca62743fa1862397b68f7bd6e41c9083f850e630bcc5733e461"
+    },
+    "design": {
+      "design": 7,
+      "watch": 131,
+      "archive": {
+        "legacy_sections": 97,
+        "legacy_rows": 990,
+        "named_candidates": 173,
+        "qt_sections": 489,
+        "qt_bindings": 3187
+      },
+      "chains": 2,
+      "interruption": true
+    },
+    "lab": {
+      "headers": [
+        [
+          "HEADER initial viewport 661x21 text 661x21 section 428 hint 55",
+          "HEADER narrow viewport 349x41 text 349x41 section 116 hint 55",
+          "HEADER long viewport 349x101 text 349x101 section 116 hint 55",
+          "HEADER restored viewport 661x21 text 661x21 section 428 hint 55"
+        ],
+        [
+          "HEADER initial viewport 594x21 text 594x21 section 361 hint 49",
+          "HEADER narrow viewport 340x41 text 340x41 section 107 hint 49",
+          "HEADER long viewport 340x101 text 340x101 section 107 hint 49",
+          "HEADER restored viewport 594x21 text 594x21 section 361 hint 49"
+        ],
+        [
+          "HEADER initial viewport 618x21 text 618x21 section 385 hint 55",
+          "HEADER narrow viewport 353x41 text 353x41 section 120 hint 55",
+          "HEADER long viewport 353x101 text 353x101 section 120 hint 55",
+          "HEADER restored viewport 618x21 text 618x21 section 385 hint 55"
+        ],
+        [
+          "HEADER initial viewport 458x21 text 458x21 section 225 hint 49",
+          "HEADER narrow viewport 340x41 text 340x41 section 107 hint 49",
+          "HEADER long viewport 340x101 text 340x101 section 107 hint 49",
+          "HEADER restored viewport 458x21 text 458x21 section 225 hint 49"
+        ]
+      ],
+      "matrix": 68,
+      "reference": {
+        "referenceSHA256": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+        "rmse": [
+          0.00472477572743901,
+          0.00458009395469251,
+          0.004651488627498684
+        ]
+      },
+      "stopMaxMS": 1952,
+      "target": {
+        "exit": 353,
+        "notified": 366,
+        "saved": 457,
+        "code": 0,
+        "deferred": 0,
+        "pending": 366,
+        "maxGap": 91
+      },
+      "stopRange": {
+        "Fig6_S2": {
+          "exit": 134,
+          "notified": 147,
+          "saved": 185,
+          "code": 0,
+          "deferred": 0,
+          "pending": 147,
+          "maxGap": 38
+        },
+        "CableNeuronMulti_Lengths_ver94": {
+          "exit": 262,
+          "notified": 290,
+          "saved": 1952,
+          "code": 0,
+          "deferred": 0,
+          "pending": 274,
+          "maxGap": 1663
+        }
+      }
+    },
+    "history": {
+      "archives": 10,
+      "cycles": 30,
+      "projects": 272,
+      "iris": 26,
+      "mc01": {
+        "correct": 22,
+        "wrong": 0,
+        "silent": 5,
+        "multiple": 3
+      }
+    },
+    "stop": {
+      "passed": true,
+      "cpu": 14,
+      "competitors": 3,
+      "results": [
+        {
+          "exit": 195,
+          "notified": 253,
+          "saved": 324,
+          "code": 0,
+          "deferred": 1,
+          "pending": 222,
+          "maxGap": 86,
+          "label": "deferred",
+          "rc": 0,
+          "trace": "cf333509d00eff99b5395960ad20a75528542b823246a8c3fcf7c5d1083f18a4",
+          "passed": true
+        },
+        {
+          "exit": 815,
+          "notified": 922,
+          "saved": 1018,
+          "code": 0,
+          "deferred": 0,
+          "pending": 839,
+          "maxGap": 164,
+          "label": "run-1",
+          "rc": 0,
+          "trace": "cf333509d00eff99b5395960ad20a75528542b823246a8c3fcf7c5d1083f18a4",
+          "passed": true
+        },
+        {
+          "exit": 725,
+          "notified": 828,
+          "saved": 910,
+          "code": 0,
+          "deferred": 0,
+          "pending": 749,
+          "maxGap": 161,
+          "label": "run-2",
+          "rc": 0,
+          "trace": "cf333509d00eff99b5395960ad20a75528542b823246a8c3fcf7c5d1083f18a4",
+          "passed": true
+        },
+        {
+          "exit": 724,
+          "notified": 830,
+          "saved": 929,
+          "code": 0,
+          "deferred": 0,
+          "pending": 736,
+          "maxGap": 163,
+          "label": "run-3",
+          "rc": 0,
+          "trace": "cf333509d00eff99b5395960ad20a75528542b823246a8c3fcf7c5d1083f18a4",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "g9ctestProjectFileSet": {
+    "gtests": 8,
+    "passed": true
+  },
+  "g9ctestWatchReliabilityTest": {
+    "gtests": 11,
+    "passed": true
+  },
+  "f9ctestPulseLib_IntervalScale": {
+    "gtests": 0,
+    "passed": true
+  },
+  "f9ctestPulseLib_StorageComponents": {
+    "gtests": 74,
+    "passed": true
+  },
+  "f9visual": 15,
+  "f9extravisual": 3,
+  "f9startup": 18,
+  "g9startup": 18,
+  "k9startup": 18,
+  "f9geometry": {
+    "profiles": 23,
+    "cells": 136,
+    "delta": 0.0
+  },
+  "f9diagrams": {
+    "profiles": 6,
+    "cells": 0,
+    "delta": 0
+  },
+  "f9native": {
+    "profiles": 3,
+    "cells": 16,
+    "delta": 0.0
+  },
+  "extra": [
+    "eremenko-mean",
+    "eremenko-step",
+    "network-spike",
+    "network-spike-trainer",
+    "replay-mean",
+    "stopConsole",
+    "workspace",
+    "workspace-en"
+  ],
+  "origin": "e923e531b7b889f0085f5503994b1763fc0095be",
+  "submodules": {
+    "Rdk": "157741651e8780a9e51837041c714a0934d08d0d",
+    "Libraries/Nmsdk-PulseLib": "06abfdaef15117d2be41f70be0a2d0d9d2b335d6"
+  }
+}
