@@ -55,9 +55,9 @@
 - Ветка `research/timelearner-generalization` от develop и одноимённые ветки
   изменяемых сабмодулей. Интеграция проверенных частей через `--no-ff`
   сначала в сабмодулях, затем в корне. Поддерживать origin/develop.
-- Единый каталог `C:/OneDrive/Science/AI/AIMI/Doktorat-TimeLearner-Research`.
-  Обновлять состояние исследования, реестр гипотез и материалы в
-  `06_Экспериментальные данные/Limits`. Сохранять авторские правки и
+- Единый каталог `C:/OneDrive/Science/AI/AIMI/StructuralLearning`, правила в его
+  `AGENTS.md`. Обновлять `STATUS.md`, реестры `Researches/Registry` и материалы в
+  `Researches/Data/Limits`. Сохранять авторские правки и
   комментарии в постоянных документах Word. Потенциал и порог выражены
   в условных единицах.
 
@@ -165,7 +165,7 @@ ShortResearchPlan-20261212.ru.md. Последний является предл
 Эта машина .14 служит для разработки, управления, передачи и отчётов;
 научные Train/Test и Native-сборки выполняются на .11/.17/.12/.4.
 
-Новые отчёты: C:/OneDrive/Science/AI/AIMI/Doktorat-DendrTimeLearner-2.
+Новые отчёты: C:/OneDrive/Science/AI/AIMI/StructuralLearning/Researches/Reports.
 Новые тяжёлые данные: E:/Nmsdk-DendrTimeLearner-2-Data; дополнительная
 копия при достаточном месте: M40 /media/user/Data/Nmsdk-DendrTimeLearner-2-Data.
 E: иY: текущего сеанса — один SMB-том .15/E, не две независимые копии.
@@ -186,9 +186,9 @@ OneDrive: `<primary>/runs/<viewer-job>/review-PNG`. В OneDrive оставлят
 является основанием повторять Train. Буферизированный новый C++ trace writer
 из плана сокращения записей не считать реализованным.
 
-С06.12.2026 рабочие документы TimeLearner размещать непосредственно в
-`E:/OneDrive/Science/AI/AIMI/Doktorat-TimeLearner`. Это новый корень прежнего
-`E:/Science-Repo/TimeLearner-Documents`, а не вложенная копия. Сохранять
+С 24.12.2026 рабочие документы TimeLearner размещать в
+`E:/OneDrive/Science/AI/AIMI/StructuralLearning`. Документы прежнего корня
+перенесены в `Researches/Archive/TL` этой папки, архив только для чтения. Сохранять
 редактируемые выпуски и пользовательские комментарии; исторические
 вспомогательные данные восстанавливать по проверенным архивным ссылкам.
 Исходные provenance-записи с прежними абсолютными путями не переписывать.
@@ -788,7 +788,8 @@ prefixes. При финальной сверке материализованн�
 # Научные отчёты аксонного направления
 
 Уточнение пользователя6.12.2026: готовые научные отчёты, рисунки и таблицы
-размещать только в подпапках E:\OneDrive\Science\AI\AIMI\Doktorat-AxoneTimeLearner.
+размещать только в общей базе документов (с 24.12.2026 это
+E:\OneDrive\Science\AI\AIMI\StructuralLearning, правила в её AGENTS.md).
 Их формирование и обработка остаются на .15; закрытые пакеты публиковать
 из серверного staging с проверкой SHA/размеров. Не использовать локальный
 nmsdk-axone-review как каталог новых научных выпусков. Технические протоколы,
