@@ -616,6 +616,7 @@ inline void after(scenarios::ScenarioController& controller){
                 auto same=[&]{return w.reference.id==original&&w.cmp.other->currentText()==signal&&
                     expected>0&&std::abs(rms()-expected)<expected*1e-4;};
                 w.openPoint(0);ensure(same(),"point shows archived RMSE");
+                const auto pointRun=w.record;
                 w.cmp.pinRef->click();
                 ensure(w.reference.id!=original&&w.cmp.other->currentText()==signal&&rms()==0&&
                        s.planSummary->text().contains(trLab("План изменён","Edited plan")),"same label, different recording");
@@ -628,6 +629,8 @@ inline void after(scenarios::ScenarioController& controller){
                 ensure(blocked(),"changed reference cannot overwrite the original series");
                 w.archive(home()+"/two-references");w.openFile(home()+"/two-references/experiment.json");
                 ensure(w.reference.id!=original&&s.originalReference.id==original,"portable comparison and series references");
+                ensure(w.model.get("PGenerator.Delay").toDouble()==.060&&w.record.id==pointRun.id&&
+                       w.record.data==pointRun.data&&!s.originalRun.count(),"portable point restores its own project and data");
                 w.openPoint(0);w.editor.watch->setText("edited");ensure(blocked(),"changed recording keys blocked");
                 w.duration->setValue(80);w.cmp.left->setValue(50);w.cmp.pinRef->click();
                 auto* repeat=w.findChild<QPushButton*>("repeatPoint");ensure(repeat&&repeat->isEnabled(),"repeat enabled");
@@ -635,6 +638,7 @@ inline void after(scenarios::ScenarioController& controller){
                 ensure(w.record.id!=first.value("runId").toString()&&same()&&w.editor.watch->text()==keys&&
                     w.duration->value()==160&&w.left()==0&&w.right()==.16,"repeat restores original reference and settings");
                 w.runPoint();wait([&]{return !w.process&&s.plan["points"].toArray().last().toObject()["done"].toBool();});
+                ensure(!w.record.count()&&!s.originalRun.count(),"series completion drops the inspected point, not the base");
                 auto verifyManifest=[&]{
                     const auto rows=json(s.folder+"/experiment.json").value("series").toObject().value("points").toArray();
                     ensure(rows.size()==3&&rows==s.plan.value("points").toArray(),"all three point rows persisted immediately");
@@ -652,10 +656,21 @@ inline void after(scenarios::ScenarioController& controller){
                 }
                 w.openFile(s.folder+"/experiment.json");
                 ensure(w.reference.id==original&&s.originalReference.id==original,"resumed portable manifest names the original recording");
+                w.openPoint(0);repeat->click();wait([&]{return !w.process;});
+                const auto repeatRun=w.record;
+                w.archive(home()+"/repeated-point");w.openFile(home()+"/repeated-point/experiment.json");
+                ensure(w.model.get("PGenerator.Delay").toDouble()==.060&&w.record.id==repeatRun.id&&
+                       repeatRun.id!=pointRun.id&&w.record.data==repeatRun.data&&same(),"repeat reopens with its own trace and parameters");
                 w.openPoint(0);w.archive(home()+"/legacy");
                 auto path=home()+"/legacy/experiment.json";auto legacy=json(path);
-                legacy.remove("seriesConditions");save(path,QJsonDocument(legacy).toJson());
-                w.openFile(path);verifyManifest();w.openPoint(0);ensure(same(),"legacy series restores reference");
+                legacy.remove("seriesConditions");legacy.remove("activeRecording");
+                for(const auto name:{"/trace.json","/trace.bin"})
+                    save(home()+"/legacy"+name,load(home()+"/legacy/active"+name));
+                save(path,QJsonDocument(legacy).toJson());
+                w.openFile(path);verifyManifest();
+                ensure(w.model.get("PGenerator.Delay").toDouble()==.060&&w.record.id==pointRun.id&&
+                       !s.originalRun.count(),"legacy portable point recovered by trace identity");
+                w.openPoint(0);ensure(same(),"legacy series restores reference");
                 log("DONE");std::_Exit(0);
             }
             if(mode=="transfer"||mode=="table-headings"){
@@ -927,9 +942,29 @@ inline void after(scenarios::ScenarioController& controller){
                 w.series.x->setCurrentText("PGenerator.Delay");w.series.xs->setText("0.001 0.002 0.003");
                 w.series.y->setCurrentIndex(0);
                 w.startSeries();
-                QTest::qWait(30);
-                w.cancel();wait([&]{return !w.process;});
+                // Cancel on the first acknowledged packet, not on a timer that
+                // might fire before the worker has sent any data.
+                auto* firstWorker=w.process;
+                const auto stoppedDir=w.directory;
+                const auto baseRun=w.series.originalRun;
+                QString stoppedId;
+                QObject observer;
+                QObject::connect(firstWorker,&QProcess::readyReadStandardOutput,&observer,[&]{
+                    if(w.process==firstWorker&&w.record.count()&&stoppedId.isEmpty()){
+                        stoppedId=w.record.id;w.cancel();
+                    }
+                });
+                wait([&]{return !w.process;});
                 soft(w.model.get("PGenerator.Delay")==origDelay,"L5 mid-series stop restored base parameter");
+                soft(!stoppedId.isEmpty()&&baseRun.count()&&w.record.id==baseRun.id&&
+                     w.record.data==baseRun.data&&w.directory.isEmpty(),"L5 stop restored base trace and cleared point directory");
+                Project stoppedModel;stoppedModel.open(stoppedDir+"/model/project.ini");
+                Trace stoppedPoint;stoppedPoint.open(stoppedDir+"/trace");
+                soft(stoppedPoint.count()&&json(stoppedDir+"/experiment.json")["runId"].toString()==stoppedId&&
+                     stoppedModel.get("PGenerator.Delay").toDouble()==.001,"L5 interrupted trace retained with its point model");
+                w.archive(home()+"/paused-series");w.openFile(home()+"/paused-series/experiment.json");
+                soft(w.record.id==baseRun.id&&w.record.data==baseRun.data&&w.model.get("PGenerator.Delay")==origDelay,
+                     "L5 portable paused series reopens with the base trace");
                 soft(contSer->isEnabled(),"L5 continueSeries enabled after mid-series stop");
 
                 // 5. L1: CSV without model disables model-dependent buttons

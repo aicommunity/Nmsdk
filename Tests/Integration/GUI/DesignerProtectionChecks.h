@@ -2,6 +2,8 @@
 #include <QTest>
 #include <QTemporaryDir>
 #include "ProjectFileChecks.h"
+#include "UGuiShellController.h"
+#include "UWatch.h"
 #include "../../../Rdk/Core/Application/ProjectFileSet.h"
 #include "UModernDiagramWidget.h"
 #include <QInputDialog>
@@ -203,9 +205,66 @@ inline void checkProject(UGEngineControlWidget& w,RDK::UApplication& app,const Q
     }
     else if(mode=="reopen"){
         check(contains("ArticleNeuron"),"saved cell in fresh process");
+        int questions=0,errors=0;
+        QTimer timer;
+        QObject::connect(&timer,&QTimer::timeout,&w,[&]{
+            auto* box=qobject_cast<QMessageBox*>(QApplication::activeModalWidget());
+            if(!box)return;
+            if(auto* cancel=box->button(QMessageBox::Cancel)){++questions;cancel->click();}
+            else{++errors;box->reject();}
+        });
+        timer.start(80);
         check(w.openProjectFromGui(project+"/project.ini"),"saved project passes preflight");
         QTest::qWait(100);
         check(contains("ArticleNeuron"),"unchanged model after reopening");
+        check(w.confirmProjectChange() && !questions && !errors,"opening alone is not an edit");
+        auto* watch=w.findChild<UWatch*>();
+        auto* tab=watch?watch->watchTabAt(0):nullptr;
+        check(tab && tab->renamePanel(0,"Fig5 edited plot"),"edit only a Watch panel");
+        check(!w.confirmProjectChange() && questions==1 && !errors && app.GetProjectOpenFlag(),
+              "cancel protects a Watch-only edit");
+        auto* save=w.findChild<QAction*>("actionSaveConfig");
+        check(save && save->isEnabled(),"save available");
+        save->trigger();
+        check(w.confirmProjectChange() && questions==1 && !errors,"saved Watch no longer prompts");
+        auto readFile=[&](const QString& name){
+            QFile file(name);
+            check(file.open(QIODevice::ReadOnly),"read "+name);
+            return file.readAll();
+        };
+        check(readFile(project+"/Interface.xml").contains("Fig5 edited plot"),"Watch edit persisted");
+        QTemporaryDir target(out+"copy-XXXXXX");
+        check(target.isValid(),"private copy directory");
+        auto copyTo=[&](QString dir){return app.CopyProject((dir+"/").toLocal8Bit().constData());};
+#ifdef Q_OS_WIN
+        // Keep a regular sidecar unreadable while the model itself remains writable.
+        const auto sidecar=QDir::toNativeSeparators(project+"/locked.dat").toStdWString();
+        const HANDLE busy=CreateFileW(sidecar.c_str(),GENERIC_WRITE,0,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr);
+        check(busy!=INVALID_HANDLE_VALUE,"locked copy input");
+        const bool copied=copyTo(target.path());
+        CloseHandle(busy);
+        check(!copied && QDir(target.path()).isEmpty(QDir::AllEntries|QDir::Hidden|QDir::NoDotAndDotDot)
+              && app.GetProjectOpenFlag(),"copy error leaves no partial project");
+#endif
+        check(copyTo(target.path()),"copy succeeds after unlocking");
+        for(const auto& name:QDir(project).entryList(QDir::Files|QDir::Hidden))
+            check(readFile(project+"/"+name)==readFile(target.filePath(name)),"copy matches "+name);
+#ifdef Q_OS_WIN
+        auto config=app.GetProjectConfig();
+        config.ProjectAutoSaveFlag=true;
+        app.SetProjectConfig(config);
+        const auto ini=QDir::toNativeSeparators(project+"/project.ini").toStdWString();
+        const HANDLE held=CreateFileW(ini.c_str(),GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE,
+                                      nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr);
+        check(held!=INVALID_HANDLE_VALUE && w.shellController(),"late autosave failure fixture");
+        const auto original=readFile(project+"/settings.qt");
+        w.shellController()->requestApplicationExit();
+        CloseHandle(held);
+        check(errors==1 && !w.shellController()->isExiting() && w.isVisible()
+              && app.GetProjectOpenFlag() && contains("ArticleNeuron"),"failed autosave cancels application exit");
+        check(readFile(project+"/settings.qt")==original,"failed exit preserves settings");
+        check(w.performSessionTeardown() && !app.GetProjectOpenFlag(),"exit can be retried");
+#endif
     }
     else if(mode=="rename"){
         auto* v=view();
@@ -330,6 +389,13 @@ inline void checkProject(UGEngineControlWidget& w,RDK::UApplication& app,const Q
             check(orphan.open(QIODevice::WriteOnly) && orphan.write("sample")==6,"unrelated model present");
             orphan.close();
             check(!NMSDK::Gui::newProjectError(ini).isEmpty(),"cannot overwrite model in new project");
+            check(!app.CopyProject(app.GetProjectPath()) &&
+                  !app.CopyProject((project+"/./").toLocal8Bit().constData()) &&
+                  !app.CopyProject((other.path()+"/").toLocal8Bit().constData()),
+                  "reject current directory, alias and occupied destination");
+            check(orphan.open(QIODevice::ReadOnly) && orphan.readAll()=="sample" &&
+                  read()==original && contains("ArticleNeuron"),"rejected copy preserves both locations");
+            orphan.close();
             QFile broken(ini);
             check(broken.open(QIODevice::WriteOnly) && broken.write("<Other/>")==8,"wrong configuration");
             broken.close();
