@@ -41,6 +41,10 @@ if mode=='names':
     cases=[(0,1),(1,1.5,1920,1080),(2,1.25,1540,900,'en',True),(3,2,1920,1080,'en')]
     codes=[test(*case) for case in cases]
     codes.append(any('PASS names' not in (build/label/str(case[0])/'tests.log').read_text(encoding='utf8') for case in cases))
+elif mode=='table-headings':
+    cases=[(0,1),(1,1.25,1540,900,'en',True),(2,1.5,1920,1080,'ru'),(3,2,1920,1080,'en')]
+    with ThreadPoolExecutor(2) as pool:codes=list(pool.map(lambda a:test(*a),cases))
+    codes.append(any('PASS table-headings' not in (build/label/str(case[0])/'tests.log').read_text(encoding='utf8') for case in cases))
 elif mode in ('visual','catalog','diagram','hierarchy','switches','opening'):
     cases=[(0,1),(1,1.5,1920,1016),(2,1.25,1540,900,'en',True),(3,1.75,1920,1000,'ru',True),(4,2,1920,1080,'en'),(5,1,820,610,'ru',False,True),(6,1,1366,768,'ru',True),(7,1.5,1920,1080,'en',False)]
     if mode=='opening':cases.append((8,1,1858,1072,'ru'))

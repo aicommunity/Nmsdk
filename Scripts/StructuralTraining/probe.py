@@ -15,10 +15,12 @@ parser.add_argument("--gui",action="store_true")
 parser.add_argument("--holdout",action="store_true")
 parser.add_argument("--scenarios",action="store_true")
 parser.add_argument("--layout", action="store_true")
+parser.add_argument("--watch",action="store_true")
 parser.add_argument("--lab",action="store_true")
 parser.add_argument("--labbench",action="store_true")
 args=parser.parse_args()
 if args.lab:args.gui=True
+if args.watch: args.layout=True
 if args.layout: args.gui=True
 if args.scenarios: args.gui=True
 build=args.build.resolve()
@@ -26,6 +28,7 @@ exe="NeuroModeler" if args.gui else "NeuroModelerConsole"
 target="StructuralGuiProbe" if args.gui else "StructuralSessionProbe"
 if args.scenarios: target="ScenarioProbe"
 if args.layout: target="GuiLayoutAudit"
+if args.watch: target="WatchChannelChecks"
 if args.lab:target="NeuronLabProbe"
 if args.labbench:target="NeuronLabBench"
 source=root/"App"/exe/"main.cpp"
@@ -71,6 +74,8 @@ else:
 if args.gui and not args.scenarios and not args.layout and not args.lab:
     text=text.replace('QApplication a(argc, argv);','QApplication a(argc, argv); a.setApplicationName("StructuralGuiProbe"); a.setProperty("uiTestIni",qEnvironmentVariable("NMSDK_GUI_OUT")+"/user.ini");')
 if args.layout:
+    text=text.replace("    scenarios::ScenarioController controller;",
+        '    if(qEnvironmentVariableIsSet("NMSDK_DESIGN_CHECK")) application.SetConfigsMainPath(qEnvironmentVariable("LAYOUT_OUT").toStdString()+"/");\n    scenarios::ScenarioController controller;')
     # Exercise exact logical scale factors without multiplying by the host monitor DPI.
     # "mixed" samples retain native per-screen scaling in the unmodified startup path.
     text=text.replace("QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);",
@@ -115,6 +120,11 @@ output = re.search(r"^build (\S*\\" + exe + r"\.exe): ", e, re.M).group(1)
 (build/"runtime/Release").mkdir(exist_ok=True,parents=True)
 e=e.replace(output, "runtime\\Release\\"+target+".exe")
 e=e.replace(exe+".exe",target+".exe").replace("main.cpp.obj",target+".cpp.obj")
+# MSVC produces an import library (.lib/.exp), a PDB and a response file
+# per target. Sharing any of these with the application or another probe
+# can link the wrong driver, even when the executable names differ.
+for suffix in (".lib", ".pdb", ".rsp"):
+    e=e.replace(exe+suffix,target+suffix)
 e=e.replace(str(source).replace(":","$:"),target+".cpp")
 assert " "+target+".cpp" in e
 path=build/(target+".ninja")

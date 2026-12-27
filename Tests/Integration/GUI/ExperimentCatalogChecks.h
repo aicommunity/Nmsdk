@@ -1,6 +1,7 @@
 #pragma once
 #include "UiDensity.h"
 #include <QTest>
+#include <QSignalSpy>
 #include "UHelpWindow.h"
 #include <QCompleter>
 namespace scenario_test {
@@ -791,6 +792,22 @@ inline void studies(QWidget* window,RDK::UApplication& app){
                 check(loaded.result.config.compatibility==2 && loaded.stages.size()==1,"archived mode and responses");
             }
         }
+    }else if(mode=="epoch-full"){
+        button("train")->click();
+        wait("complete",21600000);
+        const auto& run=work->results().back();
+        check(run.result.complete && run.stages.size()==14 && run.checks.size()==2100 &&
+              run.result.history.size()==70 && run.study["partial"].toArray().isEmpty(),
+              "14 stages, 70 iterations and 2100 responses");
+        check(status->text().contains("14/14") && status->text().contains("2100/2100"),
+              "final progress");
+        const int errors[]={29,21,13,13,12,11,15,22,29,39,45,46,51,48};
+        for(int i=0;i<14;++i){
+            const auto stage=run.stages.at(i).toObject();
+            check(stage["epoch"].toInt()==i+1 && stage["bits"].toArray().size()==150 &&
+                  stage["errors"].toInt(-1)==errors[i],"epoch "+QString::number(i+1));
+        }
+        shot("complete");
     }else if(mode=="boundary"){
         for(int count=1;count<=151;++count){
             button("stepAnswer")->click();
@@ -818,6 +835,13 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         check(status->text().contains("1/14") && status->text().contains("1/150"),"stage and partial");
         shot("stage");
         check(work->results().back().result.history.size()==5,"one plus four");
+        // Finish the first run before saving. Only finishHistorical freezes partial answers.
+        button("stop")->click();wait("stopped",15000);
+        work->saveReport(path()+"/beforeRestore");
+        const auto first=loadExperiment(path()+"/beforeRestore");
+        check(first.result.history.size()==5 && first.study["partial"].toArray().size()==1 &&
+              !first.result.complete,"first stopped run preserves one answer");
+        button("step")->click();wait("paused",50000);
         button("pause")->click();QTest::qWait(70);button("pause")->click();wait("paused",8000);
         // Switching tabs while paused must keep pause/step/stop operational and left panel scrollable.
         tabs->setCurrentIndex(1);tabs->setCurrentIndex(4);tabs->setCurrentIndex(0);
@@ -840,6 +864,10 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         button("step")->click();wait("paused",50000);
         check(status->property("state")!="error","native replay restarts cleanly after double Restore");
         button("stop")->click();wait("stopped",15000);
+        const auto& restarted=work->results().back();
+        check(restarted.result.history.size()==1 && restarted.checks.empty() &&
+              restarted.study["partial"].toArray().isEmpty() && !restarted.result.complete,
+              "restarted run has no earlier answers");
         // Unlocking free exploration must unlock editors and keep Reopen visible for 1-click return.
         button("unlockExploration")->click();QTest::qWait(40);
         check(button("addPattern")->isEnabled() && button("freshStudy")->isVisible() && button("freshStudy")->isEnabled(),"unlock exploration is reversible");
@@ -857,9 +885,13 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         }
         shot("comparison");button("epochTrace")->click();shot("response");
     }else if(mode=="stopConsole"){
+        QSignalSpy completed(work,&StructuralTrainingWorkspace::experimentFinished);
+        QSignalSpy transitions(work,&StructuralTrainingWorkspace::stateChanged);
         button("consoleStudy")->click();wait("running",5000);QTest::qWait(700);
         button("stop")->click();wait("stopped",5000);
-        check(button("consoleStudy")->isEnabled(),"can start again");
+        check(transitions.size()>=3 && transitions.at(transitions.size()-2).first()=="stopping" &&
+              transitions.last().first()=="stopped" && completed.isEmpty(),"console stop marked as completion");
+        check(button("consoleStudy")->isEnabled() && !work->busy(),"can start again");
     }else if(mode=="changed"){
         work->findChild<QLineEdit*>("FixedLTZThreshold")->setText("0.012");
         button("verify")->click();wait("complete",60000);
