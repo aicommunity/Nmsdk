@@ -1,5 +1,7 @@
 #pragma once
 #include <QTest>
+#include <QCryptographicHash>
+#include <QDirIterator>
 #include "UModernDiagramNodeItem.h"
 #include "../../../Rdk/Deploy/Include/rdk_cpp_init.h"
 #include "UiDensity.h"
@@ -597,6 +599,182 @@ inline void after(scenarios::ScenarioController& controller){
                 w.openFile(home()+"/verified/experiment.json");
                 ensure(w.record.count()==ticks && w.record.names.at(w.channel())==title,"reopened output");
                 main->grab().save(home()+"/analysis.png");
+                log("DONE");std::_Exit(0);
+            }
+            if(mode=="series-legacy"){
+                const auto input=qEnvironmentVariable("LAB_LEGACY_ROOT");
+                ensure(!input.isEmpty()&&QFileInfo(input).isDir(),"set LAB_LEGACY_ROOT to the original failure test home");
+                const QDir fixtures(input);
+                QStringList good=fixtures.entryList({"Series-*"},QDir::Dirs|QDir::NoSymLinks);
+                ensure(good.size()==1,"one original pre-samples series");
+                good<<"repaired";
+                // Keep all writes, including the simulated older format, in this probe's home.
+                const auto out=home()+"/legacy-"+stamp();
+                auto copyFixture=[&](const QString& name){
+                    const QDir source(fixtures.filePath(name));
+                    const auto dest=out+"/"+name;
+                    ensure(source.exists()&&!QFileInfo(dest).absoluteFilePath().startsWith(source.absolutePath()+"/",Qt::CaseInsensitive),
+                           "isolated legacy fixture "+name);
+                    QDirIterator files(source.path(),QDir::Files|QDir::NoSymLinks,QDirIterator::Subdirectories);
+                    while(files.hasNext()){
+                        const auto file=files.next();
+                        const auto path=dest+"/"+source.relativeFilePath(file);
+                        require(QDir().mkpath(QFileInfo(path).absolutePath())&&QFile::copy(file,path),path);
+                    }
+                    // Also allow a current series-failures output as the fixture.
+                    // Strip only the new count field, in the private copy.
+                    auto meta=json(dest+"/experiment.json");
+                    auto plan=meta["series"].toObject();auto rows=plan["points"].toArray();
+                    for(int i=0;i<rows.size();++i){
+                        auto row=rows[i].toObject();row.remove("samples");rows[i]=row;
+                    }
+                    plan["points"]=rows;meta["series"]=plan;
+                    save(dest+"/experiment.json",QJsonDocument(meta).toJson());
+                    return dest;
+                };
+                auto digest=[](const QByteArray& bytes){return QCryptographicHash::hash(bytes,QCryptographicHash::Sha256);};
+                QMap<QString,QByteArray> expected;
+                auto inspect=[&](QString dir,bool original){
+                    const auto path=dir+"/experiment.json";
+                    const auto rows=json(path)["series"].toObject()["points"].toArray();
+                    ensure(rows.size()==2,"two recorded points");
+                    w.openFile(path);
+                    for(int i=0;i<rows.size();++i){
+                        const auto row=rows[i].toObject();
+                        const auto id=row["runId"].toString();
+                        const auto raw=load(childFile(dir,row["folder"].toString())+"/trace.bin");
+                        if(original){
+                            ensure(!row.contains("samples")&&!id.isEmpty(),"legacy row without a sample count");
+                            if(!expected.contains(id))expected.insert(id,digest(raw));
+                        }
+                        w.openPoint(i);
+                        const auto data=QByteArray::fromRawData(reinterpret_cast<const char*>(w.record.data.constData()),
+                                                              int(w.record.data.size()*sizeof(double)));
+                        ensure(w.record.count()==1280&&w.record.id==id&&w.model.get("PGenerator.Delay").toDouble()==row["x"].toDouble()&&
+                               digest(data)==expected.value(id)&&digest(raw)==expected.value(id),
+                               "legacy point identity, delay and SHA-256 "+QString::fromLatin1(expected.value(id).toHex()));
+                    }
+                };
+                int n=0;
+                for(const auto& name:good){
+                    const auto dir=copyFixture(name);
+                    inspect(dir,true);
+                    const auto copy=out+"/saved-"+QString::number(++n);
+                    w.view->setCurrentIndex(3);w.archive(copy);
+                    inspect(copy,false);
+                }
+                ensure(expected.size()==2,"original and portable archives agree");
+                const auto point=w.record.id,project=w.model.file,folder=w.series.folder;
+                const auto sourceDir=out+"/"+good.first();
+                const auto path=sourceDir+"/experiment.json";
+                const auto first=json(path)["series"].toObject()["points"].toArray().first().toObject();
+                const auto trace=childFile(sourceDir,first["folder"].toString())+"/trace";
+                for(const QString& ext:{QStringLiteral(".bin"),QStringLiteral(".json")}){
+                    const auto file=trace+ext;
+                    const auto bytes=load(file);
+                    for(bool missing:{true,false}){
+                        if(missing)ensure(QFile::remove(file),"remove test file");
+                        else save(file,ext==".bin"?QByteArray("short"):QByteArray("{}"));
+                        bool rejected=false;
+                        try{w.openFile(path);}catch(const std::exception&){rejected=true;}
+                        ensure(rejected&&w.record.id==point&&w.model.file==project&&w.series.folder==folder,
+                               "damaged legacy archive leaves current point intact "+ext);
+                        save(file,bytes);
+                    }
+                }
+                // The earlier catalog format also omitted run IDs and recording conditions.
+                auto old=json(path);old.remove("seriesConditions");
+                auto plan=old["series"].toObject();auto rows=plan["points"].toArray();
+                for(int i=0;i<rows.size();++i){
+                    auto row=rows[i].toObject();row.remove("runId");rows[i]=row;
+                }
+                plan["points"]=rows;old["series"]=plan;save(path,QJsonDocument(old).toJson());
+                w.openFile(path);w.openPoint(0);
+                ensure(w.record.count()==1280&&w.model.get("PGenerator.Delay").toDouble()==.060,
+                       "earlier row without runId or conditions");
+                log("DONE");std::_Exit(0);
+            }
+            if(mode=="series-failures"){
+                int failures=0;
+                auto check=[&](bool ok,QString what){
+                    log((ok?"OK ":"FAIL ")+what);
+                    if(!ok)++failures;
+                };
+                pick("Fig5");auto& s=w.series;
+                w.duration->setValue(160);run();
+                const auto initial=w.record;
+                const auto delay=w.model.get("PGenerator.Delay");
+                w.view->setCurrentIndex(3);
+                s.x->setCurrentText("PGenerator.Delay");s.xs->setText(".060 .015");s.y->setCurrentIndex(0);
+                s.response->setCurrentText("CSNM.Output[0]");s.metric->setCurrentIndex(0);
+                w.startSeries();
+                const auto failed=w.directory;
+                // Block the point manifest after launch, without touching any
+                // real project or preventing the worker from finishing its trace.
+                ensure(w.process&&s.index==0&&QDir().mkpath(failed+"/experiment.json"),"block point manifest");
+                wait([&]{return !w.process;});
+                check(s.index==-1&&!s.plan["points"].toArray().first().toObject()["done"].toBool(),
+                      "failed save releases the point and leaves it pending");
+                check(w.record.id==initial.id&&w.record.data==initial.data&&w.model.get("PGenerator.Delay")==delay,
+                      "failed save restores base model and recording");
+                check(w.status->text().contains("experiment.json")&&!w.status->text().contains("Unknown error"),
+                      "failed save identifies the affected file and the cause");
+                const auto raw=load(failed+"/trace.bin");
+                ensure(!raw.isEmpty(),"finished raw samples remain available");
+                w.runPoint();wait([&]{return !w.process;});
+                const auto rows=s.plan["points"].toArray();
+                ensure(rows.size()==2&&rows[0].toObject()["done"].toBool()&&rows[1].toObject()["done"].toBool()&&
+                       rows[0].toObject()["folder"].toString()!=QFileInfo(failed).fileName()&&load(failed+"/trace.bin")==raw,
+                       "retry uses fresh folders and retains first attempt");
+                const auto root=s.folder;
+                const auto manifest=root+"/experiment.json";
+                const auto saved=load(manifest);
+                const auto dir=childFile(root,rows[1].toObject()["folder"].toString());
+                int attempt=0;
+                auto damaged=[&](QString leaf,const QByteArray& replacement=QByteArray()){
+                    w.openPoint(0);
+                    const auto id=w.record.id,project=w.model.file;
+                    const auto target=dir+"/"+leaf;
+                    const auto held=target+".held";
+                    ensure(QFile::rename(target,held),"hold "+leaf);
+                    if(!replacement.isNull())save(target,replacement);
+                    const auto copy=home()+"/broken-copy-"+QString::number(++attempt);
+                    bool rejected=false;
+                    try{w.archive(copy);}catch(const std::exception&){rejected=true;}
+                    check(rejected&&!QFile::exists(copy+"/experiment.json"),"incomplete point prevents export "+leaf);
+                    rejected=false;
+                    try{w.openFile(manifest);}catch(const std::exception&){rejected=true;}
+                    check(rejected&&s.folder==root&&w.record.id==id&&w.model.file==project&&load(manifest)==saved,
+                          "incomplete point rejected before replacing current work "+leaf);
+                    rejected=false;
+                    try{w.openPoint(1);}catch(const std::exception&){rejected=true;}
+                    check(rejected&&s.folder==root&&w.record.id==id&&w.model.file==project,
+                          "point damaged after opening is rejected "+leaf);
+                    if(!replacement.isNull())ensure(QFile::remove(target),"remove damaged fixture "+leaf);
+                    ensure(QFile::rename(held,target),"restore "+leaf);
+                };
+                damaged("trace.bin");
+                damaged("trace.json");
+                damaged("trace.bin",QByteArray("short"));
+                const auto pointData=load(dir+"/trace.bin");
+                const int width=json(dir+"/trace.json")["columns"].toArray().size();
+                damaged("trace.bin",pointData.left(pointData.size()-8*width));
+                damaged("trace.json",QByteArray("{}"));
+                damaged("reference.bin");
+                damaged("experiment.json");
+                damaged("experiment.json",QByteArray("{}"));
+                auto other=json(dir+"/experiment.json");
+                other["runId"]=rows[0].toObject()["runId"];
+                damaged("experiment.json",QJsonDocument(other).toJson());
+                damaged("model/project.ini");
+                w.openFile(manifest);w.openPoint(1);
+                ensure(w.record.id==rows[1].toObject()["runId"].toString()&&w.record.count()==1280,
+                       "restored point reopens");
+                w.archive(home()+"/repaired");w.openFile(home()+"/repaired/experiment.json");w.openPoint(0);
+                ensure(w.record.id==rows[0].toObject()["runId"].toString(),"repaired series remains portable");
+                pick("Fig5");w.duration->setValue(5);run();
+                ensure(s.index==-1&&s.plan.isEmpty(),"ordinary run independent of old series");
+                ensure(failures==0,QString("series-failures failures=%1").arg(failures));
                 log("DONE");std::_Exit(0);
             }
             if(mode=="series-reference"){

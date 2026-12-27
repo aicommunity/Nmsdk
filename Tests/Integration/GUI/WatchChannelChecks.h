@@ -468,6 +468,86 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
                   && pair->xyRing.size() == 1 && qAbs(pair->xyRing.first().x() - marker[i]) < 1e-8
                   && qAbs(pair->xyRing.first().y() - marker[i]) < 1e-8);
         }
+        // Reset channel 0 without recreating either reader. Export before the
+        // next timer tick, including the case where the new run already has data.
+        {
+            auto* time = tab->getChart(0);
+            auto* pair = panel->getSerie(0);
+            auto* other = tab->getChart(1)->getSerie(0);
+            const auto otherPoints = other->pointsVector();
+            const auto ink = [&](int chart, QString phase) {
+                const auto path = root + "/reset-" + phase + QString::number(chart) + ".png";
+                if (!tab->exportChartToPath(chart, path)) return -1;
+                const QImage png(path);
+                if (png.isNull()) return -1;
+                int pixels = 0;
+                for (int y = 0; y < png.height(); ++y)
+                    for (int x = 0; x < png.width(); ++x) {
+                        const auto c = png.pixelColor(x, y);
+                        if (c.red() > 165 && c.green() < 65 && c.blue() > 85 && c.blue() < 165)
+                            ++pixels;
+                    }
+                return pixels;
+            };
+            const auto sample = [&](double t, double v) {
+                auto env = RDK::GetEnvironmentLock(0);
+                check("reset preserves reader", env && env->GetDataReader("PGenerator", "Output", 0, 0) == refs[0]);
+                refs[0]->XData = {0., t};
+                refs[0]->YData = {0., v};
+            };
+            time->setLegendVisible(false);
+            panel->setLegendVisible(false);
+            panel->setSerieStyle(0, QColor(211, 15, 126), 3, Qt::SolidLine);
+            pair->xyMinIntervalMs = 200;
+            pair->xyMinDistance = .05;
+            sample(.85, .36);
+            const int timeBefore = ink(0, "before"), xyBefore = ink(2, "before");
+            check("both traces visible before reset", timeBefore > 8 && xyBefore > 8
+                  && pair->xyRing.size() == 2 && !otherPoints.isEmpty(),
+                  {{"timeInk", timeBefore}, {"xyInk", xyBefore}, {"xyCount", pair->xyRing.size()}});
+            app.ResetChannel(0);
+            {
+                auto env = RDK::GetEnvironmentLock(0);
+                check("reset empties only channel zero", env && env->GetDataReader("PGenerator", "Output", 0, 0) == refs[0]
+                      && refs[0]->XData.empty() && refs[0]->YData.empty());
+            }
+            const int timeAfter = ink(0, "after"), xyAfter = ink(2, "after");
+            const int timeCount = time->getSerie(0)->count(), xyCount = pair->count();
+            const bool cleared = pair->xyRing.isEmpty() && pair->xyLastXSimTime < 0
+                                 && pair->xyLastYSimTime < 0 && pair->xyLastAcceptSimTime < 0;
+            // This point would fail both gates if the previous run survived.
+            sample(.01, .37);
+            refresh(tab);
+            const bool first = pair->xyRing.size() == 1 && pair->xyRing.first() == QPointF(.37, .37);
+            sample(.02, -.4);
+            refresh(tab);
+            const bool gated = pair->xyRing.size() == 1 && pair->xyRing.first() == QPointF(.37, .37);
+            sample(.33, -.4);
+            refresh(tab);
+            const int beforeRewind = pair->xyRing.size();
+            // A timer can miss the empty interval and observe time going backwards.
+            sample(.005, .12);
+            const int rewindInk = ink(0, "rewind");
+            const bool rewind = pair->count() == 1 && pair->xyRing.size() == 1
+                                && pair->xyRing.first() == QPointF(.12, .12);
+            check("reset isolates Watch samples and exported traces", timeAfter == 0 && xyAfter == 0
+                  && timeCount == 0 && xyCount == 0 && cleared && first && gated && beforeRewind == 2
+                  && rewindInk >= 0 && rewind && time->getSerie(0)->isOnline && pair->isOnline
+                  && other->pointsVector() == otherPoints,
+                  {{"timeInk", timeAfter}, {"xyInk", xyAfter}, {"timeCount", timeCount},
+                   {"xyCount", xyCount}, {"cleared", cleared}, {"first", first}, {"gated", gated},
+                   {"beforeRewind", beforeRewind}, {"rewind", rewind}, {"otherKept", other->pointsVector() == otherPoints}});
+            // A hidden tab may reopen at the same timestamp as the previous run.
+            tab->hide();
+            app.ResetChannel(0);
+            sample(.005, -.31);
+            tab->show();
+            refresh(tab);
+            check("hidden Watch reset at identical timestamp", pair->xyRing.size() == 1
+                  && pair->xyRing.first() == QPointF(-.31, -.31) && other->pointsVector() == otherPoints);
+            pair->xyMinIntervalMs = 0;
+            pair->xyMinDistance = 0;
+        }
         templateAndWindowChecks(tab, root, check);
         // Deleting an explicit or following series must release its own address only.
         for (int i = 0; i < 3; ++i)
