@@ -1,0 +1,196 @@
+{
+  "against": "phase0.json",
+  "binaries": {
+    "GuiLayoutAudit.exe": "e2b40b6a0d2bc1b42614d99b9439ec70f0ba0dc2d65c5a024c1c624d3a6737d6",
+    "NeuroModeler.exe": "2fed8813013744df5c595d3affcf95d1c9fe437882cde3611d7dd22ef38276a7",
+    "NeuroModelerConsole.exe": "092cd17894079be8a61b0ac99738143361523598f94c71649be60f5773471e0b",
+    "NeuronLabProbe.exe": "9aab33ccb564df02f5c0c530fb66783e4f18031fcfd36818dd68c721e0ae96a4",
+    "ScenarioProbe.exe": "aaf20d012aee43531d3112913a03db5dccf5cd2336df26446e08fff242946b28",
+    "StructuralGuiProbe.exe": "de531b16eaa915b4bde944cdc429bdbd3951781fb6acf217cf2886814f1aab67",
+    "StructuralSessionProbeDiagnostic.exe": "f425018569e5f62b41c3845a1503f80608189b6324a1aa5944a9e1542a3a341d",
+    "WatchChannelChecks.exe": "81afe82e3bd42a1a112e0bd29f52c4f64509749843f327e7f90d6c7ab40ccf23"
+  },
+  "catalog": {
+    "sweep-0-3": 91,
+    "sweep-1-3": 91,
+    "sweep-2-3": 90
+  },
+  "cycles": 3,
+  "designer": [
+    "cancel",
+    "discard",
+    "failed",
+    "keys",
+    "reopen",
+    "save"
+  ],
+  "extravisual": [
+    "research",
+    "repeat-host"
+  ],
+  "finalFocusedChecks": {
+    "binaries": {
+      "NeuroModeler.exe": "f5891c37f24215de6314f2cd10a152ce1ecf45ff9cc174fe1aebd3ab6a3557ad",
+      "NeuroModelerConsole.exe": "092cd17894079be8a61b0ac99738143361523598f94c71649be60f5773471e0b",
+      "ScenarioProbe.exe": "2504beabbe8b196daea1920b8de247ddc4492770aab94a3e0cb224083e901f16",
+      "StructuralGuiProbe.exe": "334a0619db1a6d7e6a44fe729b005baddba00fb21e52a7b1afac76af4487ec4e",
+      "WatchChannelChecks.exe": "ff3eec567c279facd3b7bc8622b60639ee7b49d7f10d757c5252e4b5794d3ebc"
+    },
+    "hotArchives": [
+      "steps",
+      "network",
+      "check",
+      "train"
+    ],
+    "seriesMap": {
+      "Completed data": true,
+      "Completed series": true,
+      "Empty cell": true,
+      "N disabled before launch": true,
+      "Outside": true,
+      "Previous plan labels": true,
+      "Real map selection": true,
+      "Repeat 1": true,
+      "Repeat 2": true
+    },
+    "sweepPoints": [
+      {
+        "count": 4,
+        "index": 1,
+        "model": "Fig5",
+        "referenceChange": null
+      },
+      {
+        "count": 3,
+        "index": 2,
+        "model": "Fig5",
+        "referenceChange": null
+      },
+      {
+        "count": 6,
+        "index": 3,
+        "model": "Fig5",
+        "referenceChange": null
+      },
+      {
+        "count": 9,
+        "index": 4,
+        "model": "Fig5",
+        "referenceChange": null
+      },
+      {
+        "count": 4,
+        "index": 5,
+        "model": "N02Rate",
+        "referenceChange": null
+      },
+      {
+        "count": 9,
+        "index": 6,
+        "model": "N05Return",
+        "referenceChange": null
+      },
+      {
+        "count": 4,
+        "index": 7,
+        "model": "N02Pace",
+        "referenceChange": {
+          "after": "",
+          "before": "NP14.LTZone.OutputPotential",
+          "reason": "Unrelated potential removed from P14 spike frequency"
+        }
+      },
+      {
+        "count": 6,
+        "index": 8,
+        "model": "CableNeuronMulti",
+        "referenceChange": null
+      },
+      {
+        "count": 8,
+        "index": 9,
+        "model": "Fig5",
+        "referenceChange": null
+      },
+      {
+        "count": 3,
+        "index": 10,
+        "model": "N02Six",
+        "referenceChange": null
+      }
+    ],
+    "training": [
+      "research",
+      "research-native",
+      "repeat-host"
+    ],
+    "watch": 109
+  },
+  "iris": {
+    "answers": 150,
+    "errors": 26
+  },
+  "mc01": {
+    "correct": 22,
+    "multiple": 3,
+    "silent": 5,
+    "wrong": 0
+  },
+  "neuronLab": {
+    "digests": "937100beccf7ea3c9a3b9d9a8f8bbcfb2168de8a6577137d022f2b71571f95b5",
+    "signalCount": 68,
+    "sweep": 68
+  },
+  "numericalEqual": [
+    "Legacy-SpikeTrainer",
+    "Legacy-XOR",
+    "boundary",
+    "changed",
+    "check",
+    "mean",
+    "network",
+    "pca",
+    "steps",
+    "train"
+  ],
+  "opened": 272,
+  "phase": 2,
+  "startup": [
+    "default",
+    "roundtrip",
+    "legacy",
+    "wizard",
+    "designer",
+    "dark",
+    "large",
+    "compact",
+    "cli",
+    "config",
+    "remember",
+    "auto",
+    "mcTrainer",
+    "spikeLearner",
+    "spikeTrainer",
+    "pca",
+    "third",
+    "missing"
+  ],
+  "visual": [
+    "smoke",
+    "series",
+    "repeat",
+    "docked",
+    "narrow",
+    "medium",
+    "large",
+    "compare",
+    "cancel",
+    "trainer",
+    "mc",
+    "spike",
+    "legacy",
+    "menu",
+    "pca"
+  ],
+  "watch": 102
+}

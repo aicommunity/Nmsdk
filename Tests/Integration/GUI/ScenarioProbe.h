@@ -173,12 +173,16 @@ inline void after(scenarios::ScenarioController& controller,RDK::UApplication& a
                 capture(window,"paused");
                 StructuralTrainingSession session(0,"Subject");
                 auto ticks=session.modelTick();auto graph=session.inspect().structures.at(0);
+                auto* last=work->findChild<QPushButton*>("step");
+                check(last && last->isVisible() && last->isEnabled(),"step available for keyboard focus");
                 for(int n=0;n<10;++n){
+                    last->setFocus();
                     controller.change("designer");QTest::qWait(60);
                     check(controller.activeWindow()!=window && !window->isVisible(),"designer active");
                     if(!n)capture(controller.activeWindow(),"scheme");
                     controller.change("structural-training");QTest::qWait(60);
                     check(window==controller.activeWindow() && work->isVisible() && work->busy(),"same training session");
+                    check(window->focusWidget()==last,"focus restored to step");
                     int designers=0,trainers=0;
                     for(auto* top:QApplication::topLevelWidgets()){
                         if(dynamic_cast<UGEngineControlWidget*>(top))++designers;

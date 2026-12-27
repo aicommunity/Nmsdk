@@ -2,6 +2,8 @@
 import argparse, csv, json, os, shutil, subprocess
 from pathlib import Path
 
+qt=Path(os.environ.get("QT_ROOT","C:/Qt/5.15.2/msvc2019_64"))
+
 root=Path(__file__).resolve().parents[2]
 src=root/"Bin/Configs/StructuralTraining/PCAReplay"
 parser=argparse.ArgumentParser()
@@ -15,7 +17,7 @@ for path in src.iterdir():
         shutil.copyfile(path,out/path.name)
 for name in ["signals.csv","output_data.txt"]:
     (out/name).unlink(missing_ok=True)
-env=dict(os.environ,PATH=os.pathsep.join(map(str,[build/'runtime/Release',root/'Bin/Platform/Win','C:/Qt/5.15.2/msvc2019_64/bin',os.environ['PATH']])))
+env=dict(os.environ,PATH=os.pathsep.join(map(str,[build/'runtime/Release',root/'Bin/Platform/Win',qt/"bin",os.environ['PATH']])))
 with (out/"console.log").open("wb") as stream:
     subprocess.run([root/"Bin/Platform/Win/NeuroModelerConsole.exe","-c","Project.ini","-s","-t","60","-x","-S"],
                    cwd=out,env=env,stdout=stream,stderr=subprocess.STDOUT,check=True,timeout=600)

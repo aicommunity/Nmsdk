@@ -30,6 +30,7 @@ private:
 class ScenarioController : public QObject {
     QSettings settings{"NeuroModeler",QCoreApplication::applicationName()};
     std::map<QString,std::unique_ptr<IScenario>> instances;
+    std::map<QString,QPointer<QWidget>> lastFocus;
     QString current;
     bool switching=false;
     void installMenu(IScenario*,QString id);

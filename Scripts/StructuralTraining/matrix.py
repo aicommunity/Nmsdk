@@ -3,6 +3,8 @@ import argparse, concurrent.futures, json, os, subprocess, time
 from pathlib import Path
 from projects import root, iris, ragged, demo
 
+qt=Path(os.environ.get("QT_ROOT","C:/Qt/5.15.2/msvc2019_64"))
+
 parser=argparse.ArgumentParser()
 parser.add_argument("build",type=Path)
 parser.add_argument("cases",nargs="*")
@@ -15,7 +17,7 @@ build=args.build.resolve()
 out=build/args.out
 out.mkdir(exist_ok=True)
 runtime=build/'runtime/Release'
-env=dict(os.environ,PATH=os.pathsep.join(map(str,[runtime,root/'Bin/Platform/Win','C:/Qt/5.15.2/msvc2019_64/bin',os.environ['PATH']])))
+env=dict(os.environ,PATH=os.pathsep.join(map(str,[runtime,root/'Bin/Platform/Win',qt/"bin",os.environ['PATH']])))
 panel=json.loads((root/'Reports/StructTrainAutoPreset/SynapseComparison/panel-inputs.json').read_text(encoding="utf-8"))
 ids=[int(x) for x in panel if x!='mean' and int(x) not in ragged]
 assert len(ids)==30
