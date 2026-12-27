@@ -563,6 +563,10 @@ int main(int argc, char *argv[])
         EducationTest::capture(AppCore.application, w);
 #endif
     const int result=a.exec();
-    if(application.GetProjectOpenFlag())application.CloseProject();
+    if(application.GetProjectOpenFlag() && !application.CloseProject())
+    {
+        qCritical() << "Failed to close the project on exit. Check the project log for autosave errors.";
+        return result != 0 ? result : 1;
+    }
     return result;
 }
