@@ -12,7 +12,7 @@ gui = Path('GUI/Qt/StructuralTraining')
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('out',type=Path)
 parser.add_argument('--ref', default='acee66fc60')
-parser.add_argument('--qt', type=Path, default=Path('C:/Qt/5.15.2/msvc2019_64'))
+parser.add_argument('--qt', type=Path, default=Path(os.environ.get('QT_ROOT','C:/Qt/5.15.2/msvc2019_64')))
 args = parser.parse_args()
 out = args.out.resolve()
 orig = out/'original'

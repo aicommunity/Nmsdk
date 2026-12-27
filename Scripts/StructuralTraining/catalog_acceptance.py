@@ -44,7 +44,9 @@ def studies(folders):
                     assert len(meta['stages'][0]['bits'])==150
                     row['errors']=meta['stages'][0]['errors']
                 if job=='steps':
-                    assert len(meta['history'])==5 and len(meta['study']['partial'])>=1 and not meta['complete']
+                    first=load(folder/'beforeRestore/experiment.json')
+                    assert len(first['history'])==5 and len(first['study']['partial'])==1 and not first['complete']
+                    assert len(meta['history'])==1 and not meta['study']['partial'] and not meta['complete']
                 if job=='changed':
                     assert meta['conditions']['threshold']!=meta['study']['baseline']['threshold']
                     with (folder/'roundtrip0/comparison.csv').open(encoding='utf-8-sig',newline='') as stream:

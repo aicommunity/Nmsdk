@@ -1,0 +1,363 @@
+{
+  "model": "CableNeuronMulti_II_Lengths",
+  "limit_ms": 15000,
+  "sha256_trace_one_step": "cf333509d00eff99b5395960ad20a75528542b823246a8c3fcf7c5d1083f18a4",
+  "sha256_programs": {
+    "t9": {
+      "NeuroModelerConsole": "7c91893571adbc140fa9a02b69ab0f84df2f4bdd9e43fdd0ecc59939bfb65167",
+      "NeuronLabProbe": "2cb966508b926e01cc9d6cbadc12865f259000259c380fe7cd7fb7ea30d752bf"
+    },
+    "i9": {
+      "NeuroModelerConsole": "44186f567476273fb6a18a13eab174263f449d43f78ec7b0f252623afb2747aa",
+      "NeuronLabProbe": "2d509214a7cf73540d4ae06b18d1ccbff896a37cf37ee894ffa67fe54d3ac8a2"
+    },
+    "f9": {
+      "NeuroModelerConsole": "025f8e266952b1de4f58e5ffeecb921dbe1321a25fe2f417f370260d9ffacf0f",
+      "NeuronLabProbe": "91dbb10a480c527ea839bf8b16b57abb17d32904ba9b3a5ee22c3b0e1fa74fdb"
+    }
+  },
+  "measurements_ms": {
+    "t9-notify": [
+      {
+        "exit": 285,
+        "notified": -1,
+        "saved": -1,
+        "code": -1
+      }
+    ],
+    "t9-load": [
+      {
+        "exit": 6555,
+        "notified": 11393,
+        "saved": 11474,
+        "code": 0
+      },
+      {
+        "exit": 1280,
+        "notified": 1377,
+        "saved": 1417,
+        "code": 0
+      },
+      {
+        "exit": 924,
+        "notified": 1020,
+        "saved": 1068,
+        "code": 0
+      },
+      {
+        "exit": 780,
+        "notified": 892,
+        "saved": 1061,
+        "code": 0
+      },
+      {
+        "exit": 1410,
+        "notified": 1490,
+        "saved": 1542,
+        "code": 0
+      },
+      {
+        "exit": 799,
+        "notified": 885,
+        "saved": 934,
+        "code": 0
+      }
+    ],
+    "i9-notify": [
+      {
+        "exit": 150,
+        "notified": 252,
+        "saved": 320,
+        "code": 0
+      },
+      {
+        "exit": 163,
+        "notified": 252,
+        "saved": 310,
+        "code": 0
+      },
+      {
+        "exit": 154,
+        "notified": 257,
+        "saved": 306,
+        "code": 0
+      }
+    ],
+    "i9-load": [
+      {
+        "exit": 1512,
+        "notified": 1607,
+        "saved": 1657,
+        "code": 0
+      },
+      {
+        "exit": 1386,
+        "notified": 1472,
+        "saved": 1868,
+        "code": 0
+      },
+      {
+        "exit": 480,
+        "notified": 564,
+        "saved": 607,
+        "code": 0
+      },
+      {
+        "exit": 1673,
+        "notified": 7714,
+        "saved": 7772,
+        "code": 0
+      },
+      {
+        "exit": 715,
+        "notified": 795,
+        "saved": 847,
+        "code": 0
+      },
+      {
+        "exit": 396,
+        "notified": 499,
+        "saved": 568,
+        "code": 0
+      }
+    ],
+    "i9-os": [
+      {
+        "exit": 627,
+        "notified": 737,
+        "saved": 845,
+        "code": 0
+      },
+      {
+        "exit": 644,
+        "notified": 813,
+        "saved": 897,
+        "code": 0
+      },
+      {
+        "exit": 471,
+        "notified": 581,
+        "saved": 650,
+        "code": 0
+      },
+      {
+        "exit": 935,
+        "notified": 1056,
+        "saved": 1164,
+        "code": 0
+      },
+      {
+        "exit": 656,
+        "notified": 785,
+        "saved": 1007,
+        "code": 0
+      },
+      {
+        "exit": 648,
+        "notified": 756,
+        "saved": 944,
+        "code": 0
+      }
+    ],
+    "i9-t9-console-notify": [
+      {
+        "exit": 238,
+        "notified": 265,
+        "saved": 325,
+        "code": 0
+      },
+      {
+        "exit": 319,
+        "notified": 499,
+        "saved": 604,
+        "code": 0
+      },
+      {
+        "exit": 186,
+        "notified": 257,
+        "saved": 326,
+        "code": 0
+      }
+    ]
+  },
+  "i9_sweep_saved_ms": {
+    "Fig5": 196,
+    "Fig6_S3": 213,
+    "Fig7_K6": 215,
+    "CableModelTest": 217,
+    "CableNeuronMulti": 221,
+    "CableNeuronMulti_CSNM_Nsyn": 281,
+    "CableNeuronMulti_Diameters_ver101": 316,
+    "CableNeuronMulti_Diameters_ver95": 247,
+    "CableNeuronMulti_Lenghts_ver101": 278,
+    "CableNeuronMulti_Lengths_ver93": 222,
+    "CableNeuronMulti_NSPNeuronBio2_syns": 333,
+    "CableNeuronMulti_ver101_Nd_matching": 827,
+    "LIF-Neuron": 270,
+    "IaFMidpoint": 214,
+    "N02Electric": 406,
+    "N02Multi": 230,
+    "N02Six": 405,
+    "N03Capacity": 277,
+    "N05Return": 233,
+    "NeuronComparation": 222,
+    "NM-PN-02-Neuron-1M1St3In3": 237,
+    "NM-PN-05-Neuron-4M1D3St3In": 201,
+    "NM-PN-08-LtmNeuron-3M1St3In3": 227,
+    "Fig6_S1": 174,
+    "Fig6_S4": 285,
+    "Fig8_S1": 261,
+    "CableNeuron": 174,
+    "CableNeuronMulti_CSNM": 254,
+    "CableNeuronMulti_CSNM_ver95": 249,
+    "CableNeuronMulti_Diameters_ver93": 266,
+    "CableNeuronMulti_II_Diameters": 278,
+    "CableNeuronMulti_Lenghts_ver95": 220,
+    "CableNeuronMulti_Lengths_ver94": 1437,
+    "CableNeuronMulti_short_dx": 240,
+    "CableNeuronMulti_ver101_Nsyn": 352,
+    "CSNMMethods": 199,
+    "N01Branch": 764,
+    "N02Inputs": 262,
+    "N02Pace": 389,
+    "N02Size": 2245,
+    "N05Edges": 210,
+    "SingleComparison": 265,
+    "NM-PN-01-HebbNeuron-1M1St1In1": 256,
+    "NM-PN-03-Neuron-4M4D3St3In": 277,
+    "NM-PN-06-Neuron-1M4D3St3In": 202,
+    "NM-PN-NeuronSizeActivity": 304,
+    "Fig6_S2": 232,
+    "Fig7_K1": 214,
+    "Fig8_S2": 275,
+    "CableNeuronClassic": 189,
+    "CableNeuronMulti_CSNM_Nd": 523,
+    "CableNeuronMulti_Diameters": 260,
+    "CableNeuronMulti_Diameters_ver94": 197,
+    "CableNeuronMulti_II_Lengths": 203,
+    "CableNeuronMulti_Lengths": 200,
+    "CableNeuronMulti_NSPNeuronBio2": 241,
+    "CableNeuronMulti_ver101_Nd": 364,
+    "CableNeuronParametersTest": 226,
+    "IaFComparison": 243,
+    "N01Nonlinear": 219,
+    "N02Long": 269,
+    "N02Rate": 1910,
+    "N02Tree": 796,
+    "N05Profile": 299,
+    "SlowComparison": 361,
+    "NM-PN-01-Neuron-1M1St1In1": 206,
+    "NM-PN-04-Neuron-3M1St3In3": 261,
+    "NM-PN-07-LtmNeuron-1M1St3In3": 309
+  },
+  "script_i9": {
+    "passed": true,
+    "cpu": 14,
+    "competitors": 3,
+    "results": [
+      {
+        "exit": 166,
+        "notified": 256,
+        "saved": 495,
+        "code": 0,
+        "deferred": 1,
+        "label": "deferred",
+        "rc": 0,
+        "trace": "cf333509d00eff99b5395960ad20a75528542b823246a8c3fcf7c5d1083f18a4",
+        "passed": true
+      },
+      {
+        "exit": 735,
+        "notified": 864,
+        "saved": 956,
+        "code": 0,
+        "deferred": 0,
+        "label": "run-1",
+        "rc": 0,
+        "trace": "cf333509d00eff99b5395960ad20a75528542b823246a8c3fcf7c5d1083f18a4",
+        "passed": true
+      },
+      {
+        "exit": 800,
+        "notified": 940,
+        "saved": 1054,
+        "code": 0,
+        "deferred": 0,
+        "label": "run-2",
+        "rc": 0,
+        "trace": "cf333509d00eff99b5395960ad20a75528542b823246a8c3fcf7c5d1083f18a4",
+        "passed": true
+      },
+      {
+        "exit": 839,
+        "notified": 960,
+        "saved": 1059,
+        "code": 0,
+        "deferred": 0,
+        "label": "run-3",
+        "rc": 0,
+        "trace": "cf333509d00eff99b5395960ad20a75528542b823246a8c3fcf7c5d1083f18a4",
+        "passed": true
+      }
+    ]
+  },
+  "script_f9": {
+    "passed": true,
+    "cpu": 14,
+    "competitors": 3,
+    "results": [
+      {
+        "exit": 155,
+        "notified": 258,
+        "saved": 329,
+        "code": 0,
+        "deferred": 1,
+        "pending": 182,
+        "maxGap": 87,
+        "label": "deferred",
+        "rc": 0,
+        "trace": "cf333509d00eff99b5395960ad20a75528542b823246a8c3fcf7c5d1083f18a4",
+        "passed": true
+      },
+      {
+        "exit": 585,
+        "notified": 691,
+        "saved": 766,
+        "code": 0,
+        "deferred": 0,
+        "pending": 600,
+        "maxGap": 150,
+        "label": "run-1",
+        "rc": 0,
+        "trace": "cf333509d00eff99b5395960ad20a75528542b823246a8c3fcf7c5d1083f18a4",
+        "passed": true
+      },
+      {
+        "exit": 983,
+        "notified": 1124,
+        "saved": 1205,
+        "code": 0,
+        "deferred": 0,
+        "pending": 1006,
+        "maxGap": 199,
+        "label": "run-2",
+        "rc": 0,
+        "trace": "cf333509d00eff99b5395960ad20a75528542b823246a8c3fcf7c5d1083f18a4",
+        "passed": true
+      },
+      {
+        "exit": 471,
+        "notified": 608,
+        "saved": 1155,
+        "code": 0,
+        "deferred": 0,
+        "pending": 479,
+        "maxGap": 676,
+        "label": "run-3",
+        "rc": 0,
+        "trace": "cf333509d00eff99b5395960ad20a75528542b823246a8c3fcf7c5d1083f18a4",
+        "passed": true
+      }
+    ]
+  }
+}

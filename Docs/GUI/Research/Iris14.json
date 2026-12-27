@@ -1,0 +1,208 @@
+{
+  "stages": [
+    {
+      "stage": 1,
+      "errors": 29,
+      "fp": 6,
+      "fn": 23,
+      "response51": 1,
+      "response61": 0,
+      "priorErrors": 28,
+      "changed": [
+        73
+      ],
+      "changedStructure": [
+        [
+          6,
+          14,
+          13
+        ]
+      ],
+      "paperErrors": 28,
+      "paperDifferences": 3
+    },
+    {
+      "stage": 2,
+      "errors": 21,
+      "fp": 6,
+      "fn": 15,
+      "response51": 1,
+      "response61": 0,
+      "priorErrors": 21,
+      "changed": [],
+      "changedStructure": [],
+      "paperErrors": 20,
+      "paperDifferences": 3
+    },
+    {
+      "stage": 3,
+      "errors": 13,
+      "fp": 4,
+      "fn": 9,
+      "response51": 1,
+      "response61": 0,
+      "priorErrors": 13,
+      "changed": [],
+      "changedStructure": [],
+      "paperErrors": 13,
+      "paperDifferences": 2
+    },
+    {
+      "stage": 4,
+      "errors": 13,
+      "fp": 3,
+      "fn": 10,
+      "response51": 1,
+      "response61": 0,
+      "priorErrors": 13,
+      "changed": [],
+      "changedStructure": [],
+      "paperErrors": 12,
+      "paperDifferences": 1
+    },
+    {
+      "stage": 5,
+      "errors": 12,
+      "fp": 3,
+      "fn": 9,
+      "response51": 1,
+      "response61": 0,
+      "priorErrors": 12,
+      "changed": [],
+      "changedStructure": [],
+      "paperErrors": 12,
+      "paperDifferences": 2
+    },
+    {
+      "stage": 6,
+      "errors": 11,
+      "fp": 5,
+      "fn": 6,
+      "response51": 1,
+      "response61": 1,
+      "priorErrors": 11,
+      "changed": [],
+      "changedStructure": [],
+      "paperErrors": 8,
+      "paperDifferences": 3
+    },
+    {
+      "stage": 7,
+      "errors": 15,
+      "fp": 9,
+      "fn": 6,
+      "response51": 1,
+      "response61": 1,
+      "priorErrors": 15,
+      "changed": [],
+      "changedStructure": [],
+      "paperErrors": 10,
+      "paperDifferences": 5
+    },
+    {
+      "stage": 8,
+      "errors": 22,
+      "fp": 19,
+      "fn": 3,
+      "response51": 1,
+      "response61": 1,
+      "priorErrors": 22,
+      "changed": [],
+      "changedStructure": [],
+      "paperErrors": 18,
+      "paperDifferences": 8
+    },
+    {
+      "stage": 9,
+      "errors": 29,
+      "fp": 24,
+      "fn": 5,
+      "response51": 0,
+      "response61": 1,
+      "priorErrors": 29,
+      "changed": [],
+      "changedStructure": [],
+      "paperErrors": 26,
+      "paperDifferences": 9
+    },
+    {
+      "stage": 10,
+      "errors": 39,
+      "fp": 30,
+      "fn": 9,
+      "response51": 0,
+      "response61": 1,
+      "priorErrors": 39,
+      "changed": [],
+      "changedStructure": [],
+      "paperErrors": 37,
+      "paperDifferences": 4
+    },
+    {
+      "stage": 11,
+      "errors": 45,
+      "fp": 30,
+      "fn": 15,
+      "response51": 0,
+      "response61": 1,
+      "priorErrors": 45,
+      "changed": [],
+      "changedStructure": [],
+      "paperErrors": 43,
+      "paperDifferences": 4
+    },
+    {
+      "stage": 12,
+      "errors": 46,
+      "fp": 25,
+      "fn": 21,
+      "response51": 0,
+      "response61": 1,
+      "priorErrors": 46,
+      "changed": [],
+      "changedStructure": [],
+      "paperErrors": 49,
+      "paperDifferences": 5
+    },
+    {
+      "stage": 13,
+      "errors": 51,
+      "fp": 31,
+      "fn": 20,
+      "response51": 0,
+      "response61": 1,
+      "priorErrors": 51,
+      "changed": [],
+      "changedStructure": [],
+      "paperErrors": 50,
+      "paperDifferences": 9
+    },
+    {
+      "stage": 14,
+      "errors": 48,
+      "fp": 26,
+      "fn": 22,
+      "response51": 0,
+      "response61": 1,
+      "priorErrors": 48,
+      "changed": [],
+      "changedStructure": [],
+      "paperErrors": 43,
+      "paperDifferences": 17
+    }
+  ],
+  "traces": 2100,
+  "iterations": 70,
+  "modelSeconds": 1447.397,
+  "excludedConsoleAnswers": 7,
+  "numerical": "f26e1f505e026dee5c449a917af527300c54b2015af34f0236927d8b387c1d95",
+  "signals": {
+    "traces.bin": "1c33077c6eee9f8ecb5c2a93e988531281b04509b222885d3b18997b9689ee06",
+    "iris-traces.bin": "1bc2071ae2f0a1cf096f747b19d3e3050f3d8898d132f1ebc49a32849592b2e4",
+    "initial/Model_00.xml": "d6c74bc77ae54465570ca2ce3919d0db68e53efb57cace95d383689283bea525",
+    "final/Model_00.xml": "2b32594633a3f38671f567139e5e1069538a6781fec41f5e12801b68223f276d",
+    "after.xml": "b5c74fbe5dd4bbd35f798a63fc4aeca4c14833ec8515bb1990d2975bf324b173",
+    "before.xml": "cd8a5d96e49bbad9816ef24f8117dc03c47b2eb6b7075ea9621df9c3163067bd",
+    "dataset.json": "b9aefd40185b630643ef7ad05a63de807fdf40d7f0d92dca8e64b039d6a29d19"
+  }
+}

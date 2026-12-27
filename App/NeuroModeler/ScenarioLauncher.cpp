@@ -233,6 +233,10 @@ bool ScenarioController::start(QString id,QString config,bool force,bool persist
         auto& next=instances[id];
         if(!next){next=registry.factories.at(id)();installMenu(next.get(),id);}
         auto* prev=current.isEmpty()?nullptr:instances.at(current).get();
+        if(prev && prev->mainWindow()){
+            auto* field=prev->mainWindow()->focusWidget();
+            if(field && !qobject_cast<QMenuBar*>(field))lastFocus[current]=field;
+        }
         try {if(prev)prev->suspend();}
         catch(const std::exception& e){
             QMessageBox::warning(activeWindow(),local("Переход отменён","Switch cancelled"),QString::fromUtf8(e.what()));
@@ -244,6 +248,10 @@ bool ScenarioController::start(QString id,QString config,bool force,bool persist
             return false;
         }
         current=id;
+        auto field=lastFocus[id];
+        if(config.isEmpty() && component.componentLongName.isEmpty() && field &&
+           field->window()==next->mainWindow() && field->isEnabled() && field->isVisible())
+            field->setFocus(Qt::OtherFocusReason);
     }
     if(persist)settings.setValue("Startup/LastScenario",id);
     if(prompted){
