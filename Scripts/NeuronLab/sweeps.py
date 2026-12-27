@@ -1,9 +1,10 @@
 # Check and publish a complete GUI preset run, optionally against a previous run.
 from pathlib import Path
+import argparse
 import hashlib
 import json
 import math
-import sys
+from uuid import UUID
 
 import numpy as np
 
@@ -57,7 +58,42 @@ def check_metric(run,plan,point):
     point['independentCheck']=None if value is None else float(value)
 
 
-folder=Path(sys.argv[1])/'0'
+def identifier(obj,field):
+    value=obj.pop(field)
+    parsed=UUID(value)
+    assert parsed.version==4 and str(parsed)==value,(field,value)
+    return value
+
+
+def check_previous(old,new,protocol):
+    assert (old['index'],old['model'])==(new['index'],new['model'])
+    expected=old['series']
+    actual=new['series']
+    # The old pacemaker sweep selected a potential as reference for a spike
+    # frequency. It was never used to compute the frequency. No other change
+    # to a reference, setting, number, independent check or hash is allowed.
+    if (new['index']==7 and new['model']=='N02Pace' and
+            actual['channel']=='P14.Signal' and actual['metric']==4 and
+            expected['reference']=='NP14.LTZone.OutputPotential' and actual['reference']==''):
+        protocol['reference_change']={'before':expected['reference'],'after':'',
+                                      'reason':'Unrelated potential removed from P14 spike frequency'}
+        expected=dict(expected,reference='')
+    assert expected==actual,('series mismatch',new['index'],[k for k in expected.keys()|actual.keys() if expected.get(k)!=actual.get(k)])
+    protocol['checked_points_including_hashes']=len(actual['points'])
+
+
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('folder',type=Path)
+parser.add_argument('previous',nargs='?',type=Path)
+parser.add_argument('--output',type=Path,default=Path(__file__).resolve().parents[2]/'Docs/GUI/NeuronLab/Sweeps.json')
+args=parser.parse_args()
+out=args.output
+metadata=out.with_suffix('.metadata.json')
+if args.previous and args.previous.resolve() in (out.resolve(),metadata.resolve()):
+    parser.error('Choose a separate --output file to preserve the comparison baseline.')
+folder=args.folder/'0'
+identities=[]
+seen=set()
 log=(folder/'tests.log').read_text(encoding="utf-8").splitlines()
 assert log[-1]=='DONE' and not any(l.startswith(('FAIL','ERROR')) for l in log)
 stats=[l.split() for l in log if l.startswith('SWEEP ')]
@@ -68,12 +104,35 @@ assert len(files)==10, 'Use a new folder for each session'
 for file,stat in zip(files,stats):
     _,index,model,complete,finite,count,elapsed,samples,p95,longest=stat
     plan=json.loads(file.read_bytes())['series']
+    # Keep per-execution metadata out of the reproducible numerical snapshot.
+    # Check it independently and retain every value in the companion protocol.
+    ident=identifier(plan,'id')
+    assert ident not in seen
+    seen.add(ident)
+    unit=plan.pop('unit')
+    # The ten preset outputs are spike trains, cable voltages or model units.
+    expected_unit='pulse' if plan['metric'] in (3,4,6,8) else 'V' if model=='CableNeuronMulti' else 'a.u.'
+    assert unit==expected_unit,(model,unit,expected_unit)
+    protocol=dict(index=int(index),model=model,id=ident,unit=unit,points=[])
+    identities.append(protocol)
     points=plan['points']
     assert len(points)==int(count)==int(complete) and all(t['done'] for t in points)
     assert sum(t['value'] is not None for t in points)==int(finite)
     assert plan['start']==0 and math.isclose(plan['end']*1000,plan['duration'])
-    for point in points:
+    for n,point in enumerate(points):
         run=file.parent/point.pop('folder')
+        point_id=point.pop('id')
+        run_id=identifier(point,'runId')
+        assert point_id==f'{ident}-{n}' and run_id not in seen
+        assert run_id==json.loads((run/'experiment.json').read_bytes())['runId']
+        assert point['repeat']==1+n%plan['repeats']
+        seen.add(run_id)
+        reason=point.pop('unavailable',None)
+        if point['value'] is None:
+            assert isinstance(reason,str) and reason.strip(),point_id
+        else:
+            assert reason is None,point_id
+        protocol['points'].append(dict(id=point_id,runId=run_id,repeat=point['repeat'],folder=run.name,unavailable=reason))
         check_metric(run,plan,point)
         trace=run/'trace.bin'
         columns=json.loads((run/'trace.json').read_bytes())['columns']
@@ -88,14 +147,14 @@ for file,stat in zip(files,stats):
 assert [p['index'] for p in plans]==list(range(1,11))
 peak=int((folder/'peak.txt').read_text())
 result=dict(peak_gui_rss=peak,timer_period_ms=20,plans=plans)
-if len(sys.argv)>2:
-    previous=json.loads(Path(sys.argv[2]).read_bytes())
-    for old,new in zip(previous['plans'],plans,strict=True):
-        assert old['series']==new['series'],(old['index'],new['index'])
+if args.previous:
+    previous=json.loads(args.previous.read_bytes())
+    for old,new,protocol in zip(previous['plans'],plans,identities,strict=True):
+        check_previous(old,new,protocol)
     result['before_time_column_cache']={
         'peak_gui_rss':previous['peak_gui_rss'],
         'series_match_including_hashes':True,
         'timings':[{k:v for k,v in row.items() if k!='series'} for row in previous['plans']]}
-out=Path(__file__).resolve().parents[2]/'Docs/GUI/NeuronLab/Sweeps.json'
+metadata.write_text(json.dumps(dict(plans=identities),ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
 out.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
 print(sum(len(p['series']['points']) for p in plans),'points',round(peak/2**20,2),'MiB')

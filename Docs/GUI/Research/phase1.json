@@ -1,0 +1,98 @@
+{
+  "against": "phase0.json",
+  "binaries": {
+    "GuiLayoutAudit.exe": "669b65b4b7e01652e8c30c72aae4db12374a122d695c38315c5d4ff051cd1749",
+    "NeuroModeler.exe": "f7a9b1ae4286023857150e34653d38b17b09858b1b12e3aec2172fa1441ee2a8",
+    "NeuroModelerConsole.exe": "a400e7cf708909eb25df6b209b1f95457d79bc5e0baf9e2b5ad037b3d5c2d0f5",
+    "NeuronLabProbe.exe": "34dd27ef5e580501b75c25600d42bba6029f01059ca7377983314092525cc6a6",
+    "ScenarioProbe.exe": "94d173f1a463be8747ed373a52682a00ad2d6fe43046c36bd5a4418cb8b22341",
+    "StructuralGuiProbe.exe": "3ad827a4dda33806721b84db8071d5eda52b8fd4073cdb13047d1022274d2627",
+    "StructuralSessionProbeDiagnostic.exe": "6de974dfad890f653541e367b407e5031d2c999988b30b242b5d724a73fb264b",
+    "WatchChannelChecks.exe": "c0669a2642e459d5c3b21c998eba9647102b1f35afd8cce42d1b48f126460cc4"
+  },
+  "catalog": {
+    "sweep-0-3": 91,
+    "sweep-1-3": 91,
+    "sweep-2-3": 90
+  },
+  "cycles": 3,
+  "designer": [
+    "cancel",
+    "discard",
+    "failed",
+    "keys",
+    "reopen",
+    "save"
+  ],
+  "extravisual": [
+    "research",
+    "repeat-host"
+  ],
+  "iris": {
+    "answers": 150,
+    "errors": 26
+  },
+  "mc01": {
+    "correct": 22,
+    "multiple": 3,
+    "silent": 5,
+    "wrong": 0
+  },
+  "neuronLab": {
+    "digests": "937100beccf7ea3c9a3b9d9a8f8bbcfb2168de8a6577137d022f2b71571f95b5",
+    "signalCount": 68,
+    "sweep": 68
+  },
+  "numericalEqual": [
+    "Legacy-SpikeTrainer",
+    "Legacy-XOR",
+    "boundary",
+    "changed",
+    "check",
+    "mean",
+    "network",
+    "pca",
+    "steps",
+    "train"
+  ],
+  "opened": 272,
+  "phase": 1,
+  "startup": [
+    "default",
+    "roundtrip",
+    "legacy",
+    "wizard",
+    "designer",
+    "dark",
+    "large",
+    "compact",
+    "cli",
+    "config",
+    "remember",
+    "auto",
+    "mcTrainer",
+    "spikeLearner",
+    "spikeTrainer",
+    "pca",
+    "third",
+    "missing"
+  ],
+  "visual": [
+    "smoke",
+    "series",
+    "repeat",
+    "docked",
+    "narrow",
+    "medium",
+    "large",
+    "compare",
+    "cancel",
+    "trainer",
+    "mc",
+    "spike",
+    "legacy",
+    "menu",
+    "pca"
+  ],
+  "watch": 88
+}

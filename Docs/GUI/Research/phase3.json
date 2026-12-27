@@ -1,0 +1,207 @@
+{
+  "against": "phase0.json",
+  "binaries": {
+    "GuiLayoutAudit.exe": "5c2372b04468bddc230d611eda693ec14a4e3a0c6fd80175fe9c475b9c6b3a7f",
+    "NeuroModeler.exe": "70a58c6de108c7339c42a57d9d812c142549ea9fb3783d504f7ed5df5372f2b5",
+    "NeuroModelerConsole.exe": "323f9d869a4ec91d31f6a8ef9fac3f9578ff018d7725fc0f6e7aa2118d86dc85",
+    "NeuronLabProbe.exe": "2c75bee56986ca9d4acc14bfd519ab38be54e855e0799fcf16392de9c99282c7",
+    "ScenarioProbe.exe": "1107dc20c0d3cdfd4c78b09b8f4e20d73fb4a36a8f0136418a4ead78079a9ddd",
+    "StructuralGuiProbe.exe": "c2388a2a613e83d5ad62e22217837a8ea4cd6c6ac7c89637c365089b9d824b93",
+    "StructuralSessionProbeDiagnostic.exe": "5dc26ae90f9eca362d358636243637c4767d82e75bb82d9298a317ef3a98e2fe",
+    "WatchChannelChecks.exe": "c4d164dbfa3ae421b446e6dba7e7ebf2b256bedd818e49653303e90c979317ac"
+  },
+  "catalog": {
+    "sweep-0-3": 91,
+    "sweep-1-3": 91,
+    "sweep-2-3": 90
+  },
+  "cycles": 3,
+  "designer": [
+    "cancel",
+    "discard",
+    "failed",
+    "keys",
+    "rename",
+    "reopen",
+    "save"
+  ],
+  "extravisual": [
+    "research",
+    "research-native",
+    "repeat-host"
+  ],
+  "focusedRepeats": {
+    "binaries": {
+      "GuiLayoutAudit.exe": "c2754847e86e200b13f9d45ebbc3ae857e242bae7eadf2be05ab551293e966bf",
+      "NeuroModeler.exe": "e80c35711d1b301097abb8ff11ef44931bac12cfaac96d2b85a883b41a6523c9",
+      "NeuroModelerConsole.exe": "323f9d869a4ec91d31f6a8ef9fac3f9578ff018d7725fc0f6e7aa2118d86dc85",
+      "NeuronLabProbe.exe": "b672fb46afa3d9a71fa0e927e2b416893596d4241ad3b971fee5cf5fe60200aa",
+      "WatchChannelChecks.exe": "d1146c21135511a32e0d4f9e04a0585bfc597d1379b7e1cbdff88e9ab1e316ca"
+    },
+    "chains": [
+      "chain ArticleNeuron2.Output PASS",
+      "renamed DendriteB.Output PASS"
+    ],
+    "sweepPoints": [
+      {
+        "count": 4,
+        "index": 1,
+        "model": "Fig5",
+        "referenceChange": null
+      },
+      {
+        "count": 3,
+        "index": 2,
+        "model": "Fig5",
+        "referenceChange": null
+      },
+      {
+        "count": 6,
+        "index": 3,
+        "model": "Fig5",
+        "referenceChange": null
+      },
+      {
+        "count": 9,
+        "index": 4,
+        "model": "Fig5",
+        "referenceChange": null
+      },
+      {
+        "count": 4,
+        "index": 5,
+        "model": "N02Rate",
+        "referenceChange": null
+      },
+      {
+        "count": 9,
+        "index": 6,
+        "model": "N05Return",
+        "referenceChange": null
+      },
+      {
+        "count": 4,
+        "index": 7,
+        "model": "N02Pace",
+        "referenceChange": {
+          "after": "",
+          "before": "NP14.LTZone.OutputPotential",
+          "reason": "Unrelated potential removed from P14 spike frequency"
+        }
+      },
+      {
+        "count": 6,
+        "index": 8,
+        "model": "CableNeuronMulti",
+        "referenceChange": null
+      },
+      {
+        "count": 8,
+        "index": 9,
+        "model": "Fig5",
+        "referenceChange": null
+      },
+      {
+        "count": 3,
+        "index": 10,
+        "model": "N02Six",
+        "referenceChange": null
+      }
+    ],
+    "training": [
+      "stage3\\mcdefault PASS",
+      "stage3\\spikebad PASS",
+      "stage3\\spike PASS",
+      "stage3\\spiketrainer PASS",
+      "stage3\\research PASS",
+      "stage3\\spikeiris PASS",
+      "stage3b\\spikeimport PASS",
+      "stage3b\\spikeimportcancel PASS",
+      "stage3b\\spikeimportdelay PASS",
+      "stage3b\\spikeimportvalid PASS",
+      "stage3b\\spikeimportvaliddelay PASS"
+    ],
+    "transfer": {
+      "Actual axes 0": true,
+      "Actual axes 1": true,
+      "Actual axes 2": true,
+      "Actual axes 3": true,
+      "Actual threshold count 0": true,
+      "Actual threshold count 1": true,
+      "Actual threshold count 2": true,
+      "Actual threshold count 3": true,
+      "Completed transfer": true,
+      "Completed transferReopen": true,
+      "Four runs": true,
+      "Mapping restart": true,
+      "Series restart": true
+    }
+  },
+  "iris": {
+    "answers": 150,
+    "errors": 26
+  },
+  "mc01": {
+    "correct": 22,
+    "multiple": 3,
+    "silent": 5,
+    "wrong": 0
+  },
+  "neuronLab": {
+    "digests": "937100beccf7ea3c9a3b9d9a8f8bbcfb2168de8a6577137d022f2b71571f95b5",
+    "signalCount": 68,
+    "sweep": 68
+  },
+  "numericalEqual": [
+    "Legacy-SpikeTrainer",
+    "Legacy-XOR",
+    "boundary",
+    "changed",
+    "check",
+    "mean",
+    "network",
+    "pca",
+    "steps",
+    "train"
+  ],
+  "opened": 272,
+  "phase": 3,
+  "startup": [
+    "default",
+    "roundtrip",
+    "legacy",
+    "wizard",
+    "designer",
+    "dark",
+    "large",
+    "compact",
+    "cli",
+    "config",
+    "remember",
+    "auto",
+    "mcTrainer",
+    "spikeLearner",
+    "spikeTrainer",
+    "pca",
+    "third",
+    "missing"
+  ],
+  "visual": [
+    "smoke",
+    "series",
+    "repeat",
+    "docked",
+    "narrow",
+    "medium",
+    "large",
+    "compare",
+    "cancel",
+    "trainer",
+    "mc",
+    "spike",
+    "legacy",
+    "menu",
+    "pca"
+  ],
+  "watch": 125
+}
