@@ -1,0 +1,318 @@
+{
+  "baseline": {
+    "version": "1.2.4.2",
+    "commit": "20a1705c20b78427a829e353f5fb85230d93af73",
+    "console": "5a2fec2254d02abfbed71ddc11899ec01f54b4652b1bac9391607299059606e6"
+  },
+  "tested": {
+    "revision": "8ef6b17ba793",
+    "gui": "7bcb50950a24b3012e06df0647f744739f9eecdc199208df87d02961b9f3ff5e",
+    "console": "a8e3caff319560e884e5f9455350296b0decda5de3aab854e5a01c4b8e14b856",
+    "pulseLib": "a371e835b02a",
+    "rdk": "19b0fca0e62e"
+  },
+  "cases": {
+    "CableNeuronMulti_Lengths_ver94": {
+      "ticks": 400,
+      "signals": 2704,
+      "sha256": "4f958793f8d0d5c24a01a19096df7eaf97faf544059c0416c29f03261c6d405c"
+    },
+    "CableNeuronMulti_ver101_Nsyn": {
+      "ticks": 400,
+      "signals": 87,
+      "sha256": "358da043f78d52d82798c39d579d23ede54a9b997b31cc1373a8a731934a4dc6"
+    },
+    "N02Tree": {
+      "ticks": 8000,
+      "signals": 94,
+      "sha256": "73a5743746f56ebc0a5b86f20cf7b07e842a04504e058e863074fbbedc1051d2"
+    },
+    "N02Long": {
+      "ticks": 32259,
+      "signals": 137,
+      "sha256": "8cd5c3d62485dd6c639cc007b72c95dc3c054b7ac1148a54f3b84741395e0277"
+    },
+    "N02Six": {
+      "ticks": 32259,
+      "signals": 265,
+      "sha256": "55b6cc3442bcbd19b1649ca4f0c0c0180d5dfe880a8751a3649b853420c8a575"
+    },
+    "Legacy-XOR": {
+      "ticks": 1200,
+      "signals": 162,
+      "sha256": "a530ecddf4c95646a5c97269609af1b2b534be918827a3ffc765a18289fe6029"
+    }
+  },
+  "neuronLab": {
+    "signalCount": 68,
+    "digests": "937100beccf7ea3c9a3b9d9a8f8bbcfb2168de8a6577137d022f2b71571f95b5",
+    "sweep": 68
+  },
+  "training": {
+    "started": 272,
+    "archives": 10,
+    "cycles": 3,
+    "iris": {
+      "Iris2022": {
+        "identical": 2100,
+        "stages": 14,
+        "errors": [
+          28,
+          20,
+          13,
+          12,
+          12,
+          8,
+          10,
+          18,
+          26,
+          37,
+          43,
+          49,
+          50,
+          43
+        ],
+        "trailing": 0,
+        "author_structures": 14,
+        "author_differences": 0
+      },
+      "IrisMean2022": {
+        "identical": 150,
+        "stages": 1,
+        "errors": [
+          20
+        ],
+        "trailing": 0,
+        "fp": 19,
+        "fn": 1,
+        "structure": [
+          12,
+          16,
+          11,
+          12,
+          1,
+          22,
+          27,
+          21,
+          22,
+          1
+        ]
+      },
+      "epoch-51-61": {
+        "identical": 2100,
+        "stages": 14,
+        "errors": [
+          29,
+          21,
+          13,
+          13,
+          12,
+          11,
+          15,
+          22,
+          29,
+          39,
+          45,
+          46,
+          51,
+          48
+        ],
+        "trailing": 7,
+        "author_structures": 0,
+        "author_differences": 75
+      },
+      "iris-mean": {
+        "identical": 150,
+        "stages": 1,
+        "errors": [
+          26
+        ],
+        "trailing": 0,
+        "fp": 25,
+        "fn": 1,
+        "structure": [
+          12,
+          17,
+          11,
+          12,
+          1,
+          22,
+          28,
+          21,
+          22,
+          1
+        ]
+      },
+      "IrisOrder": {
+        "identical": 2100,
+        "stages": 14,
+        "errors": [
+          28,
+          21,
+          13,
+          12,
+          12,
+          9,
+          10,
+          18,
+          26,
+          37,
+          44,
+          49,
+          50,
+          43
+        ],
+        "trailing": 0,
+        "author_structures": 14,
+        "author_differences": 5
+      },
+      "IrisCurrent": {
+        "identical": 2100,
+        "stages": 14,
+        "errors": [
+          29,
+          21,
+          13,
+          13,
+          12,
+          11,
+          15,
+          22,
+          29,
+          39,
+          45,
+          46,
+          51,
+          48
+        ],
+        "trailing": 18,
+        "author_structures": 0,
+        "author_differences": 75
+      },
+      "replay-mean": {
+        "identical": 150,
+        "stages": 1,
+        "errors": [
+          9
+        ],
+        "trailing": 0,
+        "fp": 2,
+        "fn": 7,
+        "structure": [
+          12,
+          17,
+          11,
+          12,
+          1,
+          22,
+          28,
+          21,
+          22,
+          1
+        ]
+      },
+      "replay-2022-mean": {
+        "identical": 150,
+        "stages": 1,
+        "errors": [
+          20
+        ],
+        "trailing": 0,
+        "fp": 19,
+        "fn": 1,
+        "structure": [
+          12,
+          16,
+          11,
+          12,
+          1,
+          22,
+          27,
+          21,
+          22,
+          1
+        ]
+      }
+    },
+    "mc01": {
+      "correct": 22,
+      "wrong": 0,
+      "silent": 5,
+      "multiple": 3
+    }
+  },
+  "share": {
+    "pca": {
+      "tested": [
+        "check-ref",
+        "network-control",
+        "local-control"
+      ],
+      "signals.csv": "31ccb89deb462c667589e2c17a210433b5bf29403c76a794f2830ca966301a08",
+      "output_data.txt": "24d99aaad948953e63fc359d0653fa6b07308034d577a57e6f60133469250fd5"
+    },
+    "mean": {
+      "tested": [
+        "check-ref",
+        "network-control",
+        "local-control"
+      ],
+      "output_data1.txt": "606ffb9850411d57ee4352918c121b504665a942c64dcbf0532286af49b183d4"
+    }
+  },
+  "watch": [
+    {
+      "ok": true,
+      "test": "both traces visible before reset",
+      "timeInk": 467,
+      "xyCount": 2,
+      "xyInk": 2377
+    },
+    {
+      "beforeRewind": 2,
+      "cleared": true,
+      "first": true,
+      "gated": true,
+      "ok": true,
+      "otherKept": true,
+      "rewind": true,
+      "test": "reset isolates Watch samples and exported traces",
+      "timeCount": 0,
+      "timeInk": 0,
+      "xyCount": 0,
+      "xyInk": 0
+    },
+    {
+      "ok": true,
+      "test": "hidden Watch reset at identical timestamp"
+    }
+  ],
+  "autoexit": [
+    {
+      "case": "locked-off",
+      "code": 0,
+      "unchanged": true,
+      "replaced": false,
+      "pending": false
+    },
+    {
+      "case": "locked-on",
+      "code": 1,
+      "unchanged": true,
+      "replaced": false,
+      "pending": false
+    },
+    {
+      "case": "retry",
+      "code": 0,
+      "unchanged": false,
+      "replaced": true,
+      "pending": false
+    }
+  ],
+  "signalsArchive": {
+    "sha256": "07de108d779cb64747b3fdf9f717ae434148602e4a5a7e2f0ac7b25eb0554f7b",
+    "files": 9668,
+    "size": 241972443
+  }
+}
