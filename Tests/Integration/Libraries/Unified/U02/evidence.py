@@ -66,9 +66,23 @@ elif role=='packet':
     include(work,'gh-*.csv')
     paths.update(work/x for x in ('check.csv','groups.json','packets.jsonl'))
 else:
-    completed('native','fronts04','observe01')
-    for k in ('native01','fronts01'):
-        report(k)
+    completed('fronts04','observe01')
+    report('fronts01')
+    if (logs/'native/exit').read_text().strip()=='2':
+        # The original M40 launcher was replaced while waiting for the nine
+        # processes. Only its separately checked, pinned run is eligible.
+        include(logs/'native')
+        completed('postcheck01')
+        assert sha(logs/'native/run.txt')=='813b0f31af3632921e04b2278e7c0754a305da4d5dfa10971ef3bf592afeeb0c'
+        record = json.loads((summary/'native02/report.json').read_text())
+        assert record['launcher_exit']==2 and record['missed_checksum_performed']
+        assert record['shards_passed']==len(record['xml'])==9
+        for shard,digest in record['xml'].items():
+            assert sha(work/'native'/shard/'tests.xml')==digest
+        report('native02')
+    else:
+        completed('native')
+        report('native01')
     # Keep unsuccessful trials separate. No input was changed to obtain a pass.
     for k in ('fronts','fronts02','fronts03'):
         include(logs/k)

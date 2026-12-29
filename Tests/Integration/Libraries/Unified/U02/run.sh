@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 # Execute from a NEW U02 directory on a research node, once per role.
+# Read the entire launcher before starting a long job. Updating a script on
+# disk must not change its unread tail while the shell waits for the workers.
+run_u02() {
 set -euo pipefail
 export LC_ALL=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 case "$1" in iris|packet|native|fronts|fronts[0-9][0-9]|known) ;; *) exit 2 ;; esac
@@ -52,3 +55,5 @@ native|fronts*)
 esac
 cd ..
 sha256sum --quiet -c frozen.sha256
+}
+run_u02 "$@"
