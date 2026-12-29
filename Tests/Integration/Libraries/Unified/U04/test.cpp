@@ -259,6 +259,22 @@ public:
     }
 };
 
+// Optional independent replay in a fresh process. Reads only the design file.
+void replay(int i) {
+    check(i>=0 && i<4,"choose model 1..4");
+    const auto id="m0"+std::to_string(i+1);
+    std::ifstream input(id+".design");
+    std::string saved;
+    check(bool(std::getline(input,saved)),"read design");
+    Experiment fresh(i,saved);
+    std::ofstream cold(id+".replay");
+    cold<<std::setprecision(17);
+    fresh.record(10+2*i,1.,cold);
+    cold.close();
+    check(cold.good(),"save replay");
+    std::cout<<"U04_REPLAY "<<id<<std::endl;
+}
+
 void run(int i) {
     check(i>=0 && i<4,"choose model 1..4");
     const auto id="m0"+std::to_string(i+1);
@@ -311,6 +327,7 @@ void run(int i) {
         check(bool(std::getline(f,saved)),"read design");
         Experiment fresh(i,saved);
         std::ofstream cold(id+".reload");
+        cold<<std::setprecision(17);
         const auto result=fresh.record(own,1.,cold);
         cold.close();
         check(cold.good() && result.v==original.v && result.out==original.out,"reloaded response differs");
@@ -324,8 +341,11 @@ int main(int argc,char** argv) {
     std::locale::global(std::locale::classic());
     NmsdkTests::SetPulseLibTestExecutable(argv[0]);
     try {
-        check(argc==2,"expected model number");
-        run(std::stoi(argv[1])-1);
+        if (argc==3 && std::string(argv[1])=="replay") replay(std::stoi(argv[2])-1);
+        else {
+            check(argc==2,"expected model number");
+            run(std::stoi(argv[1])-1);
+        }
         NmsdkTests::ShutdownEngineForPulseLibTests();
         return 0;
     } catch (const std::exception& e) {

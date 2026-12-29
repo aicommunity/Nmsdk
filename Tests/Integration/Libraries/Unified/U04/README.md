@@ -14,7 +14,7 @@ cd U04-repeat01
 mkdir -p protocol tools logs/tmp work runtime/Release
 here=src/Tests/Integration/Libraries/Unified/U04
 cp "$here/Protocol.md" protocol/
-cp "$here/run.sh" tools/
+cp "$here/run.sh" "$here/replay.sh" tools/
 sed 's/U03/U04/g' src/Tests/Integration/Libraries/Unified/U03/build.sh >tools/build.sh
 sed "s@/U03/@/$(basename "$PWD")/@g" ../U03/protocol/config.json >protocol/config.json
 sed "s@/U03/@/$(basename "$PWD")/@g" ../U03/runtime/Release/NeuroModelerConsole.ini >runtime/Release/NeuroModelerConsole.ini
@@ -23,18 +23,20 @@ sha256sum protocol/* >pre.sha256
 bash tools/build.sh build01 Test_PulseLib_SegmentedPattern
 bash tools/run.sh build01 series01 1 2 3 4
 (cd work/series01 && sha256sum m??.{tsv,design,paths,reload,threshold} >trace.sha256)
+bash tools/replay.sh build01 series01 replay01
 ```
 
 [Сценарий запуска](run.sh) создаёт независимый процесс и каталог на каждый нейрон. Встроенная проверка окончена при нулевом коде выхода и строке U04_PASS для каждого экземпляра. При ошибке сохранить журнал и выбрать новый номер серии. Выходные файлы в корне серии создаются только для завершившихся экземпляров. Файлы .tsv содержат исходные отсчёты, .paths — адрес, требуемую задержку и длину в сегментах, .threshold — обе границы и выбранный порог. При отсутствии зазора 1 обозначает отказ. Файл .design хранит запись для повторной сборки. В .reload сохранена повторная подпороговая реакция на собственный пример.
 
 ## Сверка на user-X99
 
-В новом каталоге опыта создать tools и work/series01. Передать в tools программы equations.py, measure.py и audit.py, а в work/series01 — только файлы, перечисленные в trace.sha256, и сам список. Использовать Python 3.10 или новее с NumPy. Выполнить один раз в чистом каталоге результатов.
+В новом каталоге опыта создать tools и work/series01. Передать в tools программы equations.py, measure.py и audit.py. В work/series01 перенести файлы из списка trace.sha256 и сам список. В work/replay01 перенести файлы из replay.sha256 и этот список. Использовать Python 3.10 или новее с NumPy. Выполнить один раз в чистом каталоге результатов.
 
 ```bash
 set -euo pipefail
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 (cd work/series01 && sha256sum --quiet -c trace.sha256)
+(cd work/replay01 && sha256sum --quiet -c replay.sha256)
 python3 tools/equations.py work/series01
 python3 tools/measure.py work/series01
 python3 tools/audit.py work/series01
@@ -46,4 +48,4 @@ python3 tools/audit.py work/series01
 
 ## Исходная серия
 
-Версия U03 была опубликована до начала U04. На M40 расчёты выполнялись в отдельном дереве с исходными пакетами U03 и файлами U04. В сборке build03 два запуска series01 и series02 выявили сохранение прежних путей при повторной выдаче объекта хранилищем. Проверки холодной сборки в них не прошли. Исправление отделяет очистку объекта при выдаче из хранилища от сброса времени наблюдения. Итоговая серия — build04, series03. Файлы check01 и check02 на user-X99 служили только для отладки. [Упаковка](evidence.py) предназначена для архивов именно первой серии и выполняется на каждом из двух узлов из каталога U04. Для других серий и имён каталогов этот сценарий не применяется.
+Версия U03 была опубликована до начала U04. На M40 расчёты выполнялись в отдельном дереве с исходными пакетами U03 и файлами U04. В сборке build03 два запуска series01 и series02 выявили сохранение прежних путей при повторной выдаче объекта хранилищем. Проверки холодной сборки в них не прошли. Исправление отделяет очистку объекта при выдаче из хранилища от сброса времени наблюдения. Итоговая серия — build04, series03, ревизия стенда 16f8fd9c16. Вспомогательный поток .reload сохранял шесть значащих цифр, основной — семнадцать. Сравнение потенциала зоны и выхода внутри программы было точным, побайтовое сравнение текстовых файлов обнаружило разницу форматов. В build05 выровнена точность записи и добавлен [повтор в отдельных процессах](replay.sh). Для исходной серии выполнен replay01 по сохранённым .design из series03. Сопоставлены все поля в полной точности. Прежняя вспомогательная запись отдельно проверена с учётом её формата. Архив расчёта на M40 упакован до сборки build05. Записи replay01 и исходник повторного предъявления входят в архив сверки на user-X99. Файлы check01 и check02 на user-X99 служили только для отладки. [Упаковка](evidence.py) предназначена для архивов именно первой серии и выполняется на каждом из двух узлов из каталога U04. Для других серий и имён каталогов этот сценарий не применяется.

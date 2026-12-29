@@ -19,7 +19,21 @@ def main(root):
         with (root / f'{name}.tsv').open('rb') as f:
             next(f)
             cold = b''.join(next(f) for _ in range(N))
-        need(cold == (root / f'{name}.reload').read_bytes(), 'cold response mismatch')
+        reload = (root / f'{name}.reload').read_bytes()
+        replay = root.parent / 'replay01' / (name+'.replay')
+        # The first M40 build wrote the auxiliary file with six significant
+        # digits. Do not waive equality: require a full independent replay.
+        if cold != reload:
+            need(replay.is_file(), 'full precision replay required')
+            short = []
+            for line in cold.decode('ascii').splitlines():
+                row = line.split('\t')
+                short.append('\t'.join(row[:2]+[format(float(v), '.6g') for v in row[2:]]))
+            need(('\n'.join(short)+'\n').encode('ascii') == reload, 'auxiliary file mismatch')
+        if replay.is_file():
+            need(cold == replay.read_bytes(), 'cold response mismatch')
+            need(replay.with_suffix('.design').read_bytes() == (root / f'{name}.design').read_bytes(),
+                 'different replay design')
         need((root / f'{name}.design').read_text().startswith('U04D1 '), 'design')
     report['reloads'] = len(models)
     report['traces_sha256'] = {

@@ -69,6 +69,9 @@ if role == 'native':
                     files.add(old)
     collect('work/previous.sha256')
 else:
+    verify('replay.sha256', 'work/replay01')
+    verify('files.sha256', 'work/replay01')
+    collect('work/replay01/*', 'captures/initial/audit.py')
     collect('work/series03/*.json', 'work/check*/equations.json', 'work/check*/trace.sha256')
     audit = json.loads((series/'audit.json').read_text())
     require(audit['reloads'] == 4 and json.loads((series/'equations.json').read_text())['ok'], 'verification')
