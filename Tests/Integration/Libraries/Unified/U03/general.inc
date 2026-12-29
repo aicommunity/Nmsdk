@@ -24,7 +24,9 @@ std::vector<int> levels(const Pattern& p,Tick now) {
 void live(const std::vector<Pattern>& training,const std::vector<Pattern>& controls) {
     Session s(20000);
     auto dataset=s.add<NDatasetMatrix>("NDatasetMatrix","Source");
-    const int n=static_cast<int>(controls.size());
+    std::vector<Pattern> schedule=training;
+    schedule.insert(schedule.end(),controls.begin(),controls.end());
+    const int n=static_cast<int>(schedule.size());
     MDMatrix<double> matrix;
     matrix.Assign(3*n,2,0.);
     MDMatrix<int> labels;
@@ -35,7 +37,7 @@ void live(const std::vector<Pattern>& training,const std::vector<Pattern>& contr
         for (int j=0;j<2;++j) {
             double prior=0.;
             for (int k=0;k<3;++k) {
-                const double time=controls[i].lines[j].events[k].tick/20000.;
+                const double time=schedule[i].lines[j].events[k].tick/20000.;
                 matrix(3*i+k,j)=time-prior;
                 prior=time;
             }
@@ -52,8 +54,7 @@ void live(const std::vector<Pattern>& training,const std::vector<Pattern>& contr
     dataset->Iteration=0;
     dataset->StateGeneration=2;
     auto c=s.learner();
-    c->LearnPatterns(training);
-    c->Listen=true;
+    c->InputAddresses=std::vector<int>{12,73};
     s.model->Init();
     std::vector<UEPtr<NPulseGeneratorTransit>> gen;
     for (int i=0;i<2;++i) {
@@ -67,17 +68,43 @@ void live(const std::vector<Pattern>& training,const std::vector<Pattern>& contr
     }
     s.start();
     const auto marker=s.model->OperationFailureSequence();
+    std::vector<Pattern> observed;
+    for (const auto& pattern : training) {
+        c->BeginRecording();
+        for (int t=0;t<640;++t) {
+            s.model->Calculate();
+            check(!s.model->HasOperationFailureSince(marker) && c->InputError.GetData().empty(),
+                  "recording input levels");
+            check(c->Detection(0,0)==0.,"detection during recording");
+            s.env->IncreaseModelTimeByStep();
+        }
+        auto p=c->EndRecording();
+        check(p.hz==20000 && p.window==640 && p.lines.size()==2,"recording format");
+        for (int j=0;j<2;++j) {
+            check(p.lines[j].address==pattern.lines[j].address && p.lines[j].events.size()==3,
+                  "recorded line");
+            for (int k=0;k<3;++k) {
+                const auto& edge=p.lines[j].events[k];
+                check(edge.tick==pattern.lines[j].events[k].tick && edge.width==20 &&
+                      edge.seconds==edge.tick/20000.,"recorded event");
+            }
+        }
+        observed.push_back(std::move(p));
+    }
+    c->LearnPatterns(observed);
+    c->Listen=true;
+    std::cout<<"recorded 4 training examples, 24 actual fronts"<<std::endl;
     const auto reference=c->LearnedStructure.GetData();
     for (int pass=0;pass<2;++pass) {
         if (pass) {
             // NDatasetBase::AReset resets its clock, not the current sample.
-            dataset->Iteration=0;
+            dataset->Iteration=int(training.size());
             dataset->StateGeneration=2;
             s.env->GetTime().SetTime(ULongTime(0));
             check(s.model->Reset(),"stream reset");
         }
         int hits=0,active=0;
-        for (int t=0;t<640*n;++t) {
+        for (int t=0;t<640*int(controls.size());++t) {
             s.model->Calculate();
             check(!s.model->HasOperationFailureSince(marker),"stream calculation");
             check(c->InputError.GetData().empty(),"binding "+c->InputError.GetData());
@@ -95,9 +122,9 @@ void live(const std::vector<Pattern>& training,const std::vector<Pattern>& contr
             s.env->IncreaseModelTimeByStep();
         }
         check(hits==4 && active==960 && c->LearnedStructure.GetData()==reference,"stream totals");
-        std::cout<<"live pass "<<pass+1<<" hits "<<hits<<" false 0 levels "<<2*n*640<<std::endl;
+        std::cout<<"live pass "<<pass+1<<" hits "<<hits<<" false 0 levels "<<2*controls.size()*640<<std::endl;
     }
-    dataset->Iteration=0;
+    dataset->Iteration=int(training.size());
     dataset->StateGeneration=2;
     s.env->GetTime().SetTime(ULongTime(0));
     check(s.model->Reset(),"reset before pause");
