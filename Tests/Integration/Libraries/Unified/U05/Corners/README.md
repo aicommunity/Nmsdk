@@ -40,7 +40,7 @@ set -euo pipefail
 mkdir -p protocol tools logs work/series04
 date -u >protocol/start.utc
 cp "$here/Protocol.md" protocol/
-cp "$here"/*.py "$here/../equations.py" "$here/../Threshold/sweep.py" tools/
+cp "$here"/{grid,audit,growth,measure,margin,crosscheck,evidence}.py "$here/../equations.py" "$here/../Threshold/sweep.py" tools/
 sha256sum ../U05-03/{pre.sha256,work/series03.sha256,U05-03-comparison.tar.gz,work/series03/grid.npz} >protocol/previous.sha256
 date -u >protocol/frozen.utc
 sha256sum protocol/* >pre.sha256
@@ -64,3 +64,7 @@ python3 tools/evidence.py
 ```
 
 [Проверка роста](growth.py) восстанавливает измерения и последовательность изменений. [Проверка по уравнениям](audit.py) пересчитывает потенциалы, обе границы, пороги и первые разряды. [Анализ измерений](measure.py) проверяет входы и объединяет выходы потактово. [Полная сетка](grid.py) сохраняет массивы `grid.npz` с индексами (номер правила от нуля, x−41, y−81). Такт 1600 означает молчание или отказ, состояние допуска хранится отдельно. Файл `grid-errors.tsv` содержит координаты ошибок. [Численные запасы](margin.py) вычисляются при неизменных порогах. [Сопоставление](crosscheck.py) разделяет использованные при обучении и остальные точки, проверяет полноту и сводит результаты. [Упаковка](evidence.py) читает созданные архивы и сверяет содержимое каждого файла с контрольной суммой.
+
+## Дополнительный анализ после испытаний
+
+[Сценарий](diagnostics.py) читает файлы `grid.npz`, `grid.json` и `margin.json` архива сравнения. На user-X99 выполнить `python3 "$here/diagnostics.py" work/series04`. Выводятся числа пар в каждой области, число реакций в промежутке 20 < d < 60 для трёх правил, изменения K2 относительно K1 и наименьшие численные запасы. В конце перечислены сдвиги, дающие слабейший пик на собственном квадрате. Это описание сохранённых карт, не входящее в критерий приёмки. Новые пороги по ним не вычисляются.
