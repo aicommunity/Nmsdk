@@ -3,6 +3,7 @@
 #include "NOmissionThresholdLearner.h"
 #include <limits>
 #include "NResponseWidthLearner.h"
+#include "NActiveStemLearner.h"
 #include "NDatasetMatrix.h"
 #include "NPulseLTZoneCommon.h"
 #include "NPulseSynapse.h"
@@ -46,6 +47,7 @@ struct Cable {
 };
 struct Response {
     std::vector<double> v,out;
+    Waves fronts;
     double peak(int start=0,int past=nTicks) const {
         return *std::max_element(v.begin()+start,v.begin()+past);
     }
@@ -58,13 +60,17 @@ class Experiment {
     UEPtr<Learner> learner;
     UEPtr<NPulseLTZoneCommon> zone;
     std::array<UEPtr<NPulseGeneratorTransit>,2> src;
+    std::array<UEPtr<NAxoneSegment>,2> stems{};
+    double gain;
+    bool traceStages;
     std::vector<Cable> cables;
     std::vector<Trial> rows;
 public:
     Experiment(const Experiment&)=delete;
     Experiment& operator=(const Experiment&)=delete;
     Experiment(std::vector<Trial> trials,const Waves& waves,const std::string& scheme,
-               const std::string& saved):rows(std::move(trials)) {
+               const std::string& saved,double activeGain=0.,bool stages=false):
+               gain(activeGain),traceStages(stages),rows(std::move(trials)) {
         check(!rows.empty() && rows.back().name=="pulse","last row must be the growth probe");
         const auto& core=NmsdkTests::InitEngineForPulseLibTests();
         env=core.environment;
@@ -115,7 +121,12 @@ public:
         learner->SetEnvironment(env);
         learner->SetGlobalTimeStep(hz);
         UEPtr<UContainer> data=dataset,component=learner;
-        check(model->AddComponent(data)!=ForbiddenId && model->AddComponent(component)!=ForbiddenId,"attach");
+        check(model->AddComponent(data)!=ForbiddenId,"attach data");
+        if (gain) {
+            check(!saved.empty() && traceStages,"active stage requires frozen paths");
+            for (int j=0;j<2;++j) stems[j]=NActiveStemLearner::Create(*model,"Stem"+std::to_string(j+1),gain);
+        }
+        check(model->AddComponent(component)!=ForbiddenId,"attach receiver");
         if (saved.empty()) {
             MultiInput::Pattern example{hz,640,{}};
             for (int j:{1,0}) {
@@ -146,7 +157,8 @@ public:
             src[j]->Amplitude=1.;
         }
         reject([&]{learner->Attach({{12,src[0]},{73,src[0]}});});
-        learner->Attach({{73,src[1]},{12,src[0]}});
+        if (gain) NActiveStemLearner::Bind(*learner,{{73,src[1]},{12,src[0]}},{{12,stems[0]},{73,stems[1]}});
+        else learner->Attach({{73,src[1]},{12,src[0]}});
         model->Build();
         initTree(model);
         check(model->Reset(),"reset first");
@@ -156,6 +168,11 @@ public:
     }
     void inspect() {
         cables.clear();
+        if (gain) for (int j=0;j<2;++j) {
+            NActiveStemLearner::Verify(stems[j],gain);
+            const auto links=stems[j]->Input.GetDataSources();
+            check(links.size()==1 && links.front()==&src[j]->Output,"stem driver");
+        }
         check(learner->Paths().size()==6 && neuron->NumSomaMembraneParts.GetData()==6,"six branches");
         size_t j=0;
         for (const auto& p:learner->Paths()) {
@@ -165,11 +182,12 @@ public:
             const int column=p.address==12?0:1;
             Cable path{neuron->GetComponentL<NPulseMembrane>("Soma"+idx,true),{},column,p.relays};
             UEPtr<NSource> driver=src[column];
+            if (gain) driver=stems[column];
             if (p.relays) {
                 auto relay=learner->GetComponentL<NAxoneRelayChain>("Relay"+idx,true);
                 check(bool(relay) && int(relay->UnitLinkCount())==p.relays,"relay count");
                 auto drivers=relay->Input.GetDataSources();
-                check(drivers.size()==1 && drivers.front()==&src[column]->Output,"source to relay");
+                check(drivers.size()==1 && drivers.front()==&driver->Output,"source to relay");
                 driver=relay;
             }
             check(bool(path.soma),"soma");
@@ -199,6 +217,7 @@ public:
             cables.push_back(path);
         }
     }
+    const std::vector<Learner::Path>& paths() const { return learner->Paths(); }
     std::string design() const { return learner->Design.GetData(); }
     void save() const {
         std::ofstream f("paths.tsv"), g("design.txt");
@@ -243,7 +262,14 @@ public:
                 if (x!=double(pulse))
                     throw std::runtime_error(name+" input "+std::to_string(j)+" tick "+std::to_string(t));
                 f<<'\t'<<x;
-                actual[j].push_back(int(x));
+            }
+            for (int j=0;j<2;++j) {
+                const double u=gain?stems[j]->Output(0,0):src[j]->Output(0,0);
+                check(u==0. || u==1.,"binary branch input");
+                if (gain) check(stems[j]->Input(0,0)==src[j]->Output(0,0),"stem input");
+                if (traceStages && !probe) f<<'\t'<<u;
+                if (u && (actual[j].empty() || !actual[j].back())) response.fronts[j].push_back(t);
+                actual[j].push_back(int(u));
             }
             const double v=zone->Potential.GetData(),out=neuron->Output(0,0);
             check(std::isfinite(v) && (out==0. || out==1.) && (fire || out==0.),"unexpected output");
