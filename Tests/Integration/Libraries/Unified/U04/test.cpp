@@ -270,8 +270,19 @@ void run(int i) {
     const int own=10+2*i;
     Response original;
     double threshold=1.;
+    // Exercise storage reuse before committing to the long recordings.
+    std::string firstDesign;
+    {
+        Experiment seed(i,"");
+        firstDesign=seed.design();
+    }
+    {
+        Experiment reused(i,firstDesign);
+        check(reused.design()==firstDesign,"storage reuse");
+    }
     {
         Experiment exp(i,"");
+        check(firstDesign==exp.design(),"repeated assembly");
         std::ofstream paths(id+".paths"),design(id+".design");
         exp.paths(paths);
         design<<exp.design()<<'\n';
