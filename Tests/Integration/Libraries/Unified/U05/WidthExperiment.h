@@ -48,6 +48,7 @@ struct Cable {
 struct Response {
     std::vector<double> v,out;
     Waves fronts;
+    std::vector<Series> deliveries;
     double peak(int start=0,int past=nTicks) const {
         return *std::max_element(v.begin()+start,v.begin()+past);
     }
@@ -61,6 +62,7 @@ class Experiment {
     UEPtr<NPulseLTZoneCommon> zone;
     std::array<UEPtr<NPulseGeneratorTransit>,2> src;
     std::array<UEPtr<NAxoneSegment>,2> stems{};
+    std::vector<UEPtr<NAxoneSegment>> separate;
     double gain;
     bool traceStages;
     std::vector<Cable> cables;
@@ -69,7 +71,7 @@ public:
     Experiment(const Experiment&)=delete;
     Experiment& operator=(const Experiment&)=delete;
     Experiment(std::vector<Trial> trials,const Waves& waves,const std::string& scheme,
-               const std::string& saved,double activeGain=0.,bool stages=false):
+               const std::string& saved,double activeGain=0.,bool stages=false,bool perBranch=false):
                gain(activeGain),traceStages(stages),rows(std::move(trials)) {
         check(!rows.empty() && rows.back().name=="pulse","last row must be the growth probe");
         const auto& core=NmsdkTests::InitEngineForPulseLibTests();
@@ -122,9 +124,17 @@ public:
         learner->SetGlobalTimeStep(hz);
         UEPtr<UContainer> data=dataset,component=learner;
         check(model->AddComponent(data)!=ForbiddenId,"attach data");
+        check(!perBranch || gain,"per-branch stages require active profile");
         if (gain) {
             check(!saved.empty() && traceStages,"active stage requires frozen paths");
             for (int j=0;j<2;++j) stems[j]=NActiveStemLearner::Create(*model,"Stem"+std::to_string(j+1),gain);
+            if (perBranch) {
+                for (int j=0;j<6;++j) {
+                    auto node=j%3==0?stems[j/3]:NActiveStemLearner::Create(*model,"Private"+std::to_string(j+1),gain);
+                    for (auto prior:separate) check(prior.Get()!=node.Get(),"distinct active nodes");
+                    separate.push_back(node);
+                }
+            }
         }
         check(model->AddComponent(component)!=ForbiddenId,"attach receiver");
         if (saved.empty()) {
@@ -159,6 +169,21 @@ public:
         reject([&]{learner->Attach({{12,src[0]},{73,src[0]}});});
         if (gain) NActiveStemLearner::Bind(*learner,{{73,src[1]},{12,src[0]}},{{12,stems[0]},{73,stems[1]}});
         else learner->Attach({{73,src[1]},{12,src[0]}});
+        for (size_t j=0;j<separate.size();++j) {
+            const auto column=j/3;
+            check(learner->Paths().at(j).address==(column?73:12),"separate branch order");
+            if (j%3==0) continue;
+            auto node=separate[j];
+            auto relay=learner->GetComponentL<NAxoneRelayChain>("Relay"+std::to_string(j+1),true);
+            check(relay && !node->Input.IsConnected(),"private relay");
+            auto dest=dynamic_pointer_cast<UConnector>(relay);
+            stems[column]->Disconnect(dest,"Output","Input",0);
+            check(!relay->Input.IsConnected(),"detach shared stage");
+            int slot=0;
+            check(src[column]->Connect(dynamic_pointer_cast<UConnector>(node),"Output","Input",slot),"private source");
+            slot=0;
+            check(node->Connect(dest,"Output","Input",slot),"private stage");
+        }
         model->Build();
         initTree(model);
         check(model->Reset(),"reset first");
@@ -183,6 +208,13 @@ public:
             Cable path{neuron->GetComponentL<NPulseMembrane>("Soma"+idx,true),{},column,p.relays};
             UEPtr<NSource> driver=src[column];
             if (gain) driver=stems[column];
+            if (!separate.empty()) {
+                auto node=separate.at(j-1);
+                NActiveStemLearner::Verify(node,gain);
+                const auto links=node->Input.GetDataSources();
+                check(links.size()==1 && links.front()==&src[column]->Output,"private input");
+                driver=node;
+            }
             if (p.relays) {
                 auto relay=learner->GetComponentL<NAxoneRelayChain>("Relay"+idx,true);
                 check(bool(relay) && int(relay->UnitLinkCount())==p.relays,"relay count");
@@ -231,12 +263,12 @@ public:
         env->DestroyModel();
     }
 
-    Response record(int r,double threshold,std::ostream& f,const std::string& prefix="") {
+    Response record(int r,double threshold,std::ostream& f,const std::string& prefix="",const std::string& label="") {
         const auto& trial=rows.at(r);
         const bool probe=trial.name=="pulse";
         const bool width=probe && design().rfind("U05W1",0)==0;
         const bool fire=threshold<1.;
-        const std::string name=prefix+trial.name;
+        const std::string name=label.empty()?prefix+trial.name:label;
         env->GetTime().SetTime(ULongTime(0));
         dataset->Iteration=r;
         dataset->StateGeneration=2;
@@ -244,6 +276,8 @@ public:
         check(model->Reset() && zone->Threshold.GetData()==threshold,"cold reset");
         const auto marker=model->OperationFailureSequence();
         Response response;
+        if (traceStages && !probe) response.deliveries.resize(cables.size());
+        std::vector<bool> high(cables.size());
         std::array<Series,2> actual;
 
         if (probe) {
@@ -271,14 +305,24 @@ public:
                 if (u && (actual[j].empty() || !actual[j].back())) response.fronts[j].push_back(t);
                 actual[j].push_back(int(u));
             }
+            for (size_t j=0;j<separate.size();++j)
+                check(separate[j]->Input(0,0)==src[j/3]->Output(0,0) &&
+                      separate[j]->Output(0,0)==stems[j/3]->Output(0,0),"private transfer");
             const double v=zone->Potential.GetData(),out=neuron->Output(0,0);
             check(std::isfinite(v) && (out==0. || out==1.) && (fire || out==0.),"unexpected output");
             f<<'\t'<<v<<'\t'<<out;
+            size_t branch=0;
             for (auto& c:cables) {
                 const double level=t<c.delay?0.:actual[c.column][t-c.delay];
                 for (const auto& contact:c.contacts)
                     if (contact->Input(0,0)!=level || contact->OutInCopy(0,0)!=level)
                         throw std::runtime_error(name+" undelivered "+std::to_string(t)+" path delay "+std::to_string(c.delay));
+                if (!response.deliveries.empty()) {
+                    const bool input=c.contacts.front()->Input(0,0)!=0.;
+                    if (input && !high[branch]) response.deliveries[branch].push_back(t);
+                    high[branch]=input;
+                }
+                ++branch;
                 double y=c.soma->SumPotential(0,0);
                 check(std::isfinite(y),"nonfinite potential");
                 if (probe) f<<'\t'<<y;
