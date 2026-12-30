@@ -75,7 +75,24 @@ std::string design(const Paths& paths) {
     return s.str();
 }
 
+std::pair<std::string,double> choice(std::istream& f,const std::string& arm) {
+    std::string name,code,number;
+    check(bool(std::getline(f,name,'\t')) && name==arm,"frozen arm "+arm);
+    check(bool(std::getline(f,code,'\t')) && (code=="R00" ||
+          (arm!="R" && (code==arm.substr(0,1)+"01" || code==arm.substr(0,1)+"02"))),
+          "frozen path "+arm);
+    check(bool(std::getline(f,number)),"missing threshold "+arm);
+    std::istringstream field(number);
+    double threshold;
+    check(bool(field>>threshold) && field.peek()==std::char_traits<char>::eof() &&
+          threshold>0. && threshold<1.,"frozen threshold "+arm);
+    return {code,threshold};
+}
+
 void contract() {
+    std::istringstream example("R\tR00\t0.0625\nAG\tA02\t0.125\n");
+    check(choice(example,"R")==std::make_pair(std::string("R00"),0.0625) &&
+          choice(example,"AG")==std::make_pair(std::string("A02"),0.125),"choice rows");
     const Paths p{{12,10,5,2,20},{73,0,1,1,1}};
     const Cut base{0.,.6,.1,true},worse{0.,.6,.09,true},high{0.,.6,.24,true};
     reject([&]{Selector invalid(p,{1},Dir::Dendrite,Rule::Preserve);});
@@ -321,10 +338,9 @@ void test(int i,int gain) {
     first<<"arm\tpattern\tcorner\ttick\n";
     std::map<std::string,std::pair<double,Series>> shared;
     for(const auto& arm:arms) {
-        std::string name,code;
-        double threshold;
-        check(bool(choices>>name>>code>>threshold) && name==arm && threshold>0. && threshold<1.,
-              "frozen choice");
+        const auto row=choice(choices,arm);
+        const auto& code=row.first;
+        const double threshold=row.second;
         const auto paths=readPaths(code+"/");
         const auto key=design(paths);
         auto it=shared.emplace(key,std::make_pair(threshold,Series{}));

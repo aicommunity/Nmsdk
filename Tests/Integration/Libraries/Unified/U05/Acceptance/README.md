@@ -35,7 +35,7 @@ bash tools/build.sh build01 Test_PulseLib_JointMargin
 test "$(df -BG --output=avail .|tail -1|tr -dc 0-9)" -ge 38
 mkdir work/series14
 cp "$here"/*.py tools/
-sha256sum ../U05-13/{U05-13-comparison.tar.gz,pre.sha256,work/series13/{train.sha256,test.sha256,train.json,grid13.npz}} ../U05-09/work/series09.sha256 ../U05-{12,13}/tools/*.py ../U05-07/domain/domain.npz >logs/previous.sha256
+sha256sum ../U05-13/{U05-13-comparison.tar.gz,pre.sha256,work/series13/{train.sha256,test.sha256,train.json,grid13.npz,maps13.json}} ../U05-09/work/series09.sha256 ../U05-{12,13}/tools/*.py ../U05-07/domain/domain.npz >logs/previous.sha256
 (cd ../U05-09/work/series09 && sha256sum --quiet -c ../series09.sha256)
 sha256sum tools/{check14,maps14,transfer14}.py >logs/source.sha256
 sha256sum tools/baseline.py >logs/baseline.sha256
@@ -52,11 +52,11 @@ sha256sum protocol/{Protocol.md,bounds.tsv}
 
 ## Выращивание и отбор
 
-На M40 выполнить сборку, самопроверку, выращивание для восьми новых центров, затем переходы для всех шестнадцати. В исходной серии первая попытка подготовки прервана из-за отключённой регистрации времён на контактах. Материалы сохранены в `logs/failed01`. После включения регистрации выполнена сборка build03 и подготовка начата заново. Здесь используется окончательный исходный текст.
+На M40 выполнить сборку, самопроверку, выращивание для восьми новых центров, затем переходы для всех шестнадцати. В исходной серии первая попытка подготовки прервана из-за отключённой регистрации времён на контактах. Материалы сохранены в `logs/failed01`. После включения регистрации выполнена сборка build03 и подготовка начата заново. Первая попытка контроля остановилась при чтении таблицы решений до измерений. После добавления явного разбора полей и его самопроверки выполнена сборка build04. Обучение и контрольные суммы принятых решений сохранены. Журналы этой остановки, прежний исходный текст и исполняемый файл сохранены в `logs/failed02`. Здесь для всех этапов используется окончательный исходный текст.
 
 ```bash
 sha256sum src/Tests/Integration/Libraries/{CMakeLists.txt,Unified/U05/Acceptance/{Protocol.md,test.cpp},Unified/U05/WidthExperiment.h} src/Libraries/Nmsdk-PulseLib/Core/{NPathAcceptanceLearner.h,NIntervalRelayLearner.h,NRelayDeadlineLearner.h,NToleranceThresholdLearner.h} >logs/source.sha256
-bash tools/build.sh build03 Test_PulseLib_PathAcceptance
+bash tools/build.sh build04 Test_PulseLib_PathAcceptance
 runtime/Release/Test_PulseLib_PathAcceptance --self-test | tee logs/contracts.log
 sha256sum tools/{run,build}.sh runtime/Release/{Test_PulseLib_PathAcceptance,NeuroModelerConsole.ini} >logs/active.sha256
 bash tools/run.sh prepare 12 >logs/prepare.log 2>&1
