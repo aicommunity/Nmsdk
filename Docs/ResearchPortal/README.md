@@ -40,6 +40,8 @@
 
 [Расчёт в открытом Проектировщике](ApplicationRun.md) связывает команды программы и портала. В четырёх сериях проверяются полная запись, остановка после первого импульса и выход до начала вычислений.
 
+[Открытие копии Fig5 из портала](Opening.md) показывает, как различать три одноимённых проекта, восстановить связь после перезапуска диспетчера и по результатам расчёта проверить выбор экземпляра.
+
 ### Порядок разработки
 
 В Nmsdk, Bin, Rdk и Nmsdk-PulseLib используется ветка `feature/neuromodeler-research-portal`. Основанием служит свой коммит develop2 в каждом репозитории. Четыре другие библиотеки остаются на закреплённых ревизиях. Если потребуется их менять, сначала создайте такие же ветки от проверенных develop2.
@@ -104,6 +106,8 @@ The [fixed Fig5 exercise](FixedInput.md) checks the active input limits and the 
 The [Designer snapshot exercise](Background.md) sends an unsaved Fig5 revision to the background queue and checks the actual signals after a later edit.
 
 The [shared queue exercise](NativeQueue.md) covers submission, resume and cancellation from the Designer and browser.
+
+The [opening exercise](Opening.md) distinguishes three Designer instances with the same project name, checks reconnection and verifies which copy produced a trace.
 
 The [in-app exercise](ApplicationRun.md) covers two simultaneous Designer processes, pause and resume across interfaces, partial cancellation and exit before the first step.
 
