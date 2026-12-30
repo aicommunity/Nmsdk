@@ -5,11 +5,13 @@
 #include "rdk_cpp_initdll.h"
 #include "../ResearchPortal/CanonicalFig5.h"
 #include "../ResearchPortal/Fig5Amplitude.h"
+#include "../ResearchPortal/Fig5Segments.h"
 #include "Application/UAppCore.h"
 #include "Application/UEngineControl.h"
 #include "Application/UServerTransportTcp.h"
 #include "Application/UProjectDeployer.h"
 #include "Engine/UController.h"
+#include "Engine/UStorage.h"
 #include "../../Libraries/Nmsdk-PulseLib/Core/NeuronExperimentSession.h"
 
 #include <QCoreApplication>
@@ -41,6 +43,51 @@ constexpr std::array<const char*, 9> fields = {
     "IaF.Output[0]", "IaF.Output[1]", "IaF.Output[2]", "PGenerator.Output"
 };
 using Columns = std::array<std::size_t, fields.size()>;
+using Core = RDK::UAppCore<RDK::UApplication, RDK::UEngineControl, RDK::UProject,
+    RDK::UServerControl, RDK::UTestManager, RDK::URpcDispatcher, RDK::URpcDecoderInternal,
+    RDK::URpcDecoderCommon, RDK::UServerTransportTcp, RDK::UProjectDeployer>;
+
+QJsonObject registeredClasses()
+{
+    const auto storage = RDK::GetStorageLock(0);
+    if (!storage) throw std::runtime_error("Missing component registry");
+    QJsonObject classes;
+    for (const char* name : {"NPGenerator", "NArticleNeuron", "UStatisticDoubleMatrix"})
+        classes.insert(QString::fromLatin1(name),storage->CheckClass(std::string(name)));
+    return classes;
+}
+
+// The existing canonical digest also covers all default parameters supplied
+// by the linked library. Reverse just CSNM.Ns on owned serialization buffers.
+void checkSegments(int ns)
+{
+    auto model = canonical_fig5::normalized(MModel_SaveComponent(0,""),1.);
+    auto parameters = canonical_fig5::normalized(MModel_SaveComponentParameters(0,""),1.);
+    if (!replaceFig5SomaCount(model,ns,1) || !replaceFig5SomaCount(parameters,ns,1))
+        throw std::runtime_error("Unexpected CSNM.Ns in the loaded Fig5 model or parameters");
+    if (digest(model + '\0' + parameters).toLatin1() != canonical_fig5::reference())
+        throw std::runtime_error("Loaded Fig5Segments model differs from the approved version");
+
+    const auto active = RDK::GetModelLock(0);
+    if (!active) throw std::runtime_error("Missing Fig5Segments model");
+    const auto verify = [&](const char* name, int soma, int mode) {
+        const auto node = active->GetComponentL(name,true);
+        if (!node || !node->IsInit() || node->GetCompClassName() != "NArticleNeuron") return false;
+        const auto parameter = [&](const char* key, int expected) {
+            const auto field = node->FindProperty(key);
+            const auto* value = dynamic_cast<RDK::UVBaseDataProperty<int>*>(field.Get());
+            return value && value->GetType() == ::ptPubParameter && !value->IsConnected() &&
+                   !value->UsesExternalDataSource() && value->GetData() == expected;
+        };
+        const auto* valid = node->AccessPropertyData<bool>("ConfigurationValid");
+        const auto* channels = node->AccessPropertyData<RDK::MDMatrix<double>>("Channels");
+        return valid && *valid && parameter("Ns",soma) && parameter("Nd",0) &&
+               parameter("Nsyn",1) && parameter("Mode",mode) && channels &&
+               channels->GetRows() == 1 && channels->GetCols() == 2*soma;
+    };
+    if (!verify("CSNM",ns,3) || !verify("IaF",1,2))
+        throw std::runtime_error("Invalid NArticleNeuron configuration after Fig5Segments reset");
+}
 
 Columns selectColumns(const lab::NeuronExperimentResult& result)
 {
@@ -127,9 +174,7 @@ public:
 Outcome calculate(const QString& dir, const ExperimentRecord& job, QByteArray& trace,
                   Fig5Journal* journal, const BackgroundReplay* queued)
 {
-    using Core = RDK::UAppCore<RDK::UApplication, RDK::UEngineControl, RDK::UProject,
-        RDK::UServerControl, RDK::UTestManager, RDK::URpcDispatcher, RDK::URpcDecoderInternal,
-        RDK::URpcDecoderCommon, RDK::UServerTransportTcp, RDK::UProjectDeployer>;
+    const bool segments = job.initial.experiment == "project:variant:Fig5Segments";
     const auto project = QDir(dir).filePath("work/project.ini");
     const auto executable = QCoreApplication::applicationFilePath().toLocal8Bit();
     if (QString::fromLocal8Bit(project.toLocal8Bit()) != project || !QDir::setCurrent(dir))
@@ -141,12 +186,18 @@ Outcome calculate(const QString& dir, const ExperimentRecord& job, QByteArray& t
     if (core.Init(executable.constData(), "snapshot/PortalWorker.ini", (dir + "/EventsLog/").toLocal8Bit().constData(),
                   "PortalWorker", 0, nullptr) != 0 || !core.application.IsInit())
         throw std::runtime_error("Cannot initialize the console");
+    if (segments) {
+        const auto classes = registeredClasses();
+        for (auto it = classes.constBegin(); it != classes.constEnd(); ++it)
+            if (!it.value().toBool())
+                throw std::runtime_error("Missing Fig5 component: " + it.key().toStdString());
+    }
     core.startProjectName = project.toLocal8Bit().constData();
     core.autoexecLastProjectFlag = core.autoStartProjectFlag = core.serverAutostartFlag = 0;
     if (core.PostInit() != 0 || !core.application.GetProjectOpenFlag() ||
         core.application.GetProjectConfig().NumChannels != 1)
         throw std::runtime_error("Cannot open a single-channel Fig5 project");
-    if (journal) {
+    if (journal || segments) {
         const auto active = QString::fromLocal8Bit(
             (core.application.GetProjectPath() + core.application.GetProjectFileName()).c_str());
         if (core.application.GetNumChannels() != 1 || Core_GetSelectedChannelIndex() != 0 ||
@@ -155,7 +206,7 @@ Outcome calculate(const QString& dir, const ExperimentRecord& job, QByteArray& t
     }
 
     const auto stimulus = stimulusFor(job);
-    if (!job.initial.source.isEmpty() &&
+    if (!segments && !job.initial.source.isEmpty() &&
         fig5ModelDigest() != job.initial.source.value("modelSha256").toString())
         throw std::runtime_error("Fig5 model differs from the selected Designer revision");
 
@@ -168,8 +219,9 @@ Outcome calculate(const QString& dir, const ExperimentRecord& job, QByteArray& t
     if (session.hz != frequency)
         throw std::runtime_error("Fig5 requires 8000 Hz");
     if (!checkFig5Model(stimulus,error)) throw std::runtime_error(error.toStdString());
+    if (segments) checkSegments(job.initial.source.value("ns").toInt());
     std::array<StepObserver, 4> components;
-    if (journal) {
+    if (journal || segments) {
         if (!fig5ClockAt(0) || !canonical_fig5::bindings())
             throw std::runtime_error("Unexpected Fig5 clock or connections after reset");
         const auto model = RDK::GetModelLock(0);
@@ -238,9 +290,9 @@ Outcome calculate(const QString& dir, const ExperimentRecord& job, QByteArray& t
                 }
                 session.step();
                 checkCalculation();
-                if (journal) {
-                    const auto& events = journal->record().changes;
-                    const auto expected = events.empty() ? stimulus.amplitude : events.back().accepted;
+                if (journal || segments) {
+                    const auto expected = journal && !journal->record().changes.empty()
+                        ? journal->record().changes.back().accepted : stimulus.amplitude;
                     if (!fig5ClockAt(ticks + 1) || readFig5Amplitude() != expected)
                         throw std::runtime_error("Unexpected Fig5 clock or amplitude after step");
                     for (const auto& component : components)
@@ -359,6 +411,42 @@ int execute(const QString& directory, const QJsonObject* approval, const QString
 }
 
 } // namespace
+
+int portalCapabilities(const QString& directory)
+{
+    const QDir root(directory);
+    const QFileInfo location(directory);
+    if (!root.isAbsolute() || root.isRoot() || !root.exists() ||
+        location.isSymbolicLink() || location.isJunction() || location.isShortcut() ||
+        !root.isEmpty(QDir::AllEntries | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot) ||
+        QString::fromLocal8Bit(directory.toLocal8Bit()) != directory || !QDir::setCurrent(directory))
+        return 2;
+    QLockFile lock(root.filePath("capabilities.lock"));
+    if (!lock.tryLock(0)) return 64;
+    try {
+        const auto executable = QCoreApplication::applicationFilePath();
+        const auto engine = fileDigest(executable);
+        if (engine.isEmpty()) return 64;
+        Core core;
+        core.application.SetWorkDirectory((directory + '/').toLocal8Bit().constData());
+        if (core.Init(executable.toLocal8Bit().constData(),"Capabilities.ini",
+                      root.filePath("EventsLog/").toLocal8Bit().constData(),"Capabilities",0,nullptr) ||
+            !core.application.IsInit()) return 64;
+        core.startProjectName.clear();
+        core.autoexecLastProjectFlag = core.autoStartProjectFlag = core.serverAutostartFlag = 0;
+        if (core.PostInit() || core.application.GetProjectOpenFlag()) return 64;
+        const auto bytes = compact({{"version",1},{"engineSha256",engine},{"classes",registeredClasses()}});
+        QFile output(root.filePath("capabilities.json"));
+        if (!output.open(QIODevice::WriteOnly | QIODevice::NewOnly) ||
+            output.write(bytes) != bytes.size() || !output.flush()) return 65;
+        return 0;
+    } catch (const std::exception& e) {
+        qCritical() << e.what();
+        return 64;
+    } catch (...) {
+        return 64;
+    }
+}
 
 int runPortalWorker(const QString& directory)
 {

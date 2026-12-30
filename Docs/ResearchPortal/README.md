@@ -74,6 +74,8 @@
 
 [Последовательное обучение Iris2022](IrisSources.md) сопоставляет опубликованные итоги с ответами на отдельные объекты и изменениями структуры нейрона. [Практикум](IrisPractice.md) показывает сравнение режимов, расчёт с паузами и запуск отдельной контрольной серии. [Порядок проверки](IrisVerification.md) охватывает исходные сигналы, ответы и повторный расчёт. Отдельно проверено [восстановление при прерывании записи](IrisStorage.md). В [итогах второго пилотного эксперимента](IrisPilot.md) сопоставлены десять полных серий и результаты изменения условий расчёта.
 
+[Проверка вычислительной среды](ComputeEnvironment.md) объясняет, как проверить классы выбранной сборки до первого такта и сопоставить два варианта Fig5 с разным числом сегментов.
+
 ### Порядок разработки
 
 В Nmsdk, Bin, Rdk и Nmsdk-PulseLib используется ветка `feature/neuromodeler-research-portal`. Основанием служит свой коммит develop2 в каждом репозитории. Четыре другие библиотеки остаются на закреплённых ревизиях. Если потребуется их менять, сначала создайте такие же ветки от проверенных develop2.
@@ -176,6 +178,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Two pulses in Fig5](Fig5Pilot.md) connects archive and laboratory measurements with five interactive experiments.
 
 [Sequential training in Iris2022](IrisSources.md) compares published totals with individual responses and structural changes. The [exercise](IrisPractice.md) covers the alternative control, native pauses and an independent browser launch. [Verification](IrisVerification.md) covers the underlying signals, responses and a new pair of runs. See also [request recovery](IrisStorage.md) and [the second pilot](IrisPilot.md).
+
+[Compute environment](ComputeEnvironment.md) covers the live registry, the negative fixture and two independent Fig5 variants.
 
 The [in-app exercise](ApplicationRun.md) covers two simultaneous Designer processes, pause and resume across interfaces, partial cancellation and exit before the first step.
 

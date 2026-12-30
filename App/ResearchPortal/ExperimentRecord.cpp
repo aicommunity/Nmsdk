@@ -1,5 +1,6 @@
 #include "ExperimentRecord.h"
 #include "DesignerSource.h"
+#include "Fig5Segments.h"
 
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -176,6 +177,8 @@ RecordError validateRecord(const ExperimentRecord& record)
             record.channels.size() != 1 ||
             record.channels.front().channelId != designer::sourceId(in.source,"channel"))
             return Error::Invalid;
+    } else if (in.experiment == "project:variant:Fig5Segments") {
+        if (!validFig5Segments(record)) return Error::Invalid;
     } else if (!in.source.isEmpty()) return Error::Invalid;
 
     std::map<Id, ChannelState> channels;

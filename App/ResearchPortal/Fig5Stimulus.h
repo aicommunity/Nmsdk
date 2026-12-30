@@ -60,10 +60,12 @@ inline bool validFig5Conditions(const ExperimentRecord& record, double amplitude
     }
     const auto& channel = record.channels.front();
     const auto& in = record.initial;
-    const bool original = in.experiment == "neuron:variant:Fig5" && amplitude == publishedFig5.amplitude;
+    const bool standardInput = (in.experiment == "neuron:variant:Fig5" ||
+                                in.experiment == "project:variant:Fig5Segments") &&
+                               amplitude == publishedFig5.amplitude;
     const bool variant = in.experiment == "project:variant:Fig5" &&
                          in.source.value("amplitude").toDouble(-1) == amplitude;
-    if ((!original && !variant) || channel.frequencyHz != 8000 || channel.targetTicks != 3200 ||
+    if ((!standardInput && !variant) || channel.frequencyHz != 8000 || channel.targetTicks != 3200 ||
         !FixedFig5Stimulus{amplitude}.valid(error)) {
         if (error.isEmpty()) error = QStringLiteral("Fig5 input or clock differs from the request");
         return false;

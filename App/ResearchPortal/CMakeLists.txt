@@ -71,3 +71,31 @@ if(WIN32)
             -P "${CMAKE_CURRENT_SOURCE_DIR}/CopyZlib.cmake"
         VERBATIM)
 endif()
+
+option(NMSDK_PORTAL_NETWORK "Enable authenticated connections to explicitly selected compute servers" OFF)
+if(NMSDK_PORTAL_NETWORK)
+    find_package(OpenSSL 3.0 REQUIRED COMPONENTS SSL Crypto)
+    add_library(NeuroModelerComputeTransport STATIC ComputeTransport.cpp ComputeTransport.h)
+    target_compile_features(NeuroModelerComputeTransport PUBLIC cxx_std_17)
+    target_include_directories(NeuroModelerComputeTransport PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+    target_link_libraries(NeuroModelerComputeTransport PUBLIC Nmsdk::Qt::Core Nmsdk::Qt::Network
+        PRIVATE OpenSSL::SSL OpenSSL::Crypto)
+
+    if(BUILD_TESTING)
+        add_executable(ComputeTransportTest EXCLUDE_FROM_ALL
+            "../../Tests/Integration/ResearchPortal/ComputeTransportTest.cpp")
+        target_link_libraries(ComputeTransportTest PRIVATE NeuroModelerComputeTransport)
+        set_target_properties(ComputeTransportTest PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${_portal_dir}")
+        if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+            enable_testing()
+        endif()
+        find_program(NMSDK_TEST_OPENSSL NAMES openssl)
+        find_package(Python3 QUIET COMPONENTS Interpreter)
+        if(NMSDK_TEST_OPENSSL AND Python3_Interpreter_FOUND)
+            add_test(NAME ResearchPortal.Network.Transport
+                COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/../../Scripts/ResearchPortal/network_transport.py"
+                    --openssl "${NMSDK_TEST_OPENSSL}" --test "$<TARGET_FILE:ComputeTransportTest>")
+            set_tests_properties(ResearchPortal.Network.Transport PROPERTIES TIMEOUT 90)
+        endif()
+    endif()
+endif()
