@@ -106,7 +106,7 @@ QByteArray resultManifest(const ExperimentRecord& job, const QByteArray& trace)
     return compact(m);
 }
 
-bool traceRows(const QByteArray& trace, QString& error, QJsonArray* samples = nullptr)
+bool traceRows(const QByteArray& trace, QString& error, FixedFig5Stimulus stimulus, QJsonArray* samples = nullptr)
 {
     if (trace.size() % rowBytes || trace.size() > tickCount * rowBytes)
         return fail(error, "Unexpected trace size");
@@ -116,6 +116,7 @@ bool traceRows(const QByteArray& trace, QString& error, QJsonArray* samples = nu
             const auto bits = qFromLittleEndian<quint64>(trace.constData() + i*rowBytes + c*8);
             double value;
             std::memcpy(&value, &bits, sizeof(value));
+            if (c == width - 1 && !stimulus.check(i, value, error)) return false;
             if (!std::isfinite(value) || (c < 2 && std::abs(value - (i + c)/8000.0) > 1e-12))
                 return fail(error, "Invalid time or signal at tick " + QString::number(i));
             if (samples) row.append(value);
@@ -293,7 +294,8 @@ bool saveResult(const QString& dir, const ExperimentRecord& job, Outcome outcome
 {
     if (QFileInfo::exists(dir + "/receipt.json") || !directory(dir + "/output"))
         return fail(error, "Cannot replace a terminal result or use missing output folder");
-    if (!traceRows(trace, error)) return false;
+    if (!pilot(job)) return fail(error, "Unsupported job definition");
+    if (!traceRows(trace, error, publishedFig5)) return false;
     const quint64 count = quint64(trace.size()/rowBytes);
     const auto manifest = resultManifest(job, trace);
     ExperimentRecord completed = job;
@@ -309,6 +311,7 @@ bool saveResult(const QString& dir, const ExperimentRecord& job, Outcome outcome
 bool loadResult(const QString& dir, const ExperimentRecord& job, RunResult& result,
                 QByteArray& trace, QString& error)
 {
+    if (!pilot(job)) return fail(error, "Unsupported job definition");
     const auto bytes = readLimited(dir + "/receipt.json", 65536);
     ExperimentRecord record;
     if (readRecord(bytes, record) != RecordError::None || !record.result ||
@@ -321,8 +324,9 @@ bool loadResult(const QString& dir, const ExperimentRecord& job, RunResult& resu
     const auto rows = readLimited(path, tickCount * rowBytes);
     const auto count = end.channels.at(0).completedTicks;
     if (!QFileInfo(path).isFile() || link(QFileInfo(path)) || QFileInfo(path).size() != rows.size()
-        || quint64(rows.size()) != count * rowBytes || !traceRows(rows, error))
+        || quint64(rows.size()) != count * rowBytes)
         return fail(error, "Invalid or incomplete trace");
+    if (!traceRows(rows, error, publishedFig5)) return false;
     const auto manifest = readLimited(dir + "/output/manifest.json", 65536);
     if (digest(manifest) != end.artifactSha256 || manifest != resultManifest(job, rows))
         return fail(error, "Result manifest mismatch");
@@ -332,12 +336,12 @@ bool loadResult(const QString& dir, const ExperimentRecord& job, RunResult& resu
 }
 
 bool browserResult(const QByteArray& trace, const QJsonArray& reference,
-                   QJsonObject& data, bool& matchesArchive, QString& error)
+                   QJsonObject& data, bool& matchesArchive, QString& error, FixedFig5Stimulus stimulus)
 {
     if (trace.size() != tickCount * rowBytes || reference.size() != tickCount)
         return fail(error, "Incomplete comparison");
     QJsonArray samples;
-    if (!traceRows(trace, error, &samples)) return false;
+    if (!traceRows(trace, error, stimulus, &samples)) return false;
     matchesArchive = true;
     for (int i = 0; i < tickCount; ++i) {
         const auto row = samples.at(i).toArray();

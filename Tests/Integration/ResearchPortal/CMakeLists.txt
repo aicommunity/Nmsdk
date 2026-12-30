@@ -76,7 +76,7 @@ add_executable(RunFilesTest RunFilesTest.cpp)
 target_link_libraries(RunFilesTest PRIVATE NeuroModelerExperimentContract)
 set_target_properties(RunFilesTest PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
-foreach(group IN ITEMS Inputs Receipts Failures)
+foreach(group IN ITEMS Inputs Receipts Failures Stimulus)
     add_test(NAME ResearchPortal.RunFiles.${group} COMMAND RunFilesTest "${_portal_fig5}" "${group}")
     if(WIN32)
         set_tests_properties(ResearchPortal.RunFiles.${group} PROPERTIES

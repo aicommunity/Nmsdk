@@ -299,7 +299,7 @@ QJsonObject RunQueue::result(int index)
     QJsonObject data;
     bool matches = false;
     if (!readRequest(row,job,error) || !acceptReceipt(row,job,trace,error) ||
-        !browserResult(trace, reference_, data, matches, error)) {
+        !browserResult(trace, reference_, data, matches, error, publishedFig5)) {
         failed(row,error);
         replace(index,row,storageError_);
         return reject(error);
