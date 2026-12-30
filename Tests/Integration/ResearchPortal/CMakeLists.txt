@@ -80,6 +80,11 @@ if(NMSDK_PORTAL_BROWSER_PYTHON)
                     "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_fig5.py"
                     --exe "$<TARGET_FILE:NeuroModelerPortal>" --browser "${browser}")
         set_tests_properties(ResearchPortal.Browser.${browser} PROPERTIES TIMEOUT 90)
+        add_test(NAME ResearchPortal.Fig5.Signals.${browser}
+            COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                    "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_fig5_signals.py"
+                    --exe "$<TARGET_FILE:NeuroModelerPortal>" --browser "${browser}")
+        set_tests_properties(ResearchPortal.Fig5.Signals.${browser} PROPERTIES TIMEOUT 150)
     endforeach()
 endif()
 

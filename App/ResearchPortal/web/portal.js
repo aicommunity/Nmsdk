@@ -103,15 +103,314 @@ function check() {
 }
 function page(moveFocus=false) {
   const hash=location.hash.slice(1);
-  const name=['course','fig5','help','control'].includes(hash)?hash:'fig5';
+  const name=['course','fig5','fig5-signals','help','control'].includes(hash)?hash:'fig5';
   document.querySelectorAll('.page').forEach(section=>{section.hidden=section.id!==name;});
   document.querySelectorAll('nav a').forEach(link=>{
-    if(link.hash==='#'+name)link.setAttribute('aria-current','page');
+    if(link.hash===(name==='fig5-signals'?'#fig5':'#'+name))link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   });
   document.title=$(name).querySelector('h1').textContent+' · NeuroModeler';
   if(moveFocus){$('main').focus({preventScroll:true});window.scrollTo(0,0);}
   if(name==='fig5'&&draw)draw(state.view,state.index,state.marks);
+  if(name==='fig5-signals') signals?.redraw();
+}
+
+// A sample reports the potential at t1. The event offset is relative to t0,
+// in seconds. The absence sentinel is not a negative duration.
+const signalsKey='NeuroModeler.lesson.fig5.signals.v1';
+let signals;
+
+function measureSignals(rows) {
+  const pulses=[], events=[[],[]], columns=[2,5];
+  for(const [i,row] of rows.entries()) {
+    const level=row[8];
+    if(level!==0 && level!==1) throw Error();
+    if(level===1) {
+      if(!i || !rows[i-1][8]) pulses.push({start:i});
+      pulses.at(-1).end=i;
+    }
+    for(const [k,col] of columns.entries()) {
+      const marker=row[col+1], offset=row[col+2];
+      if(marker===0 && offset===-1) continue;
+      if(marker!==1 || offset<0 || offset>1/8000) throw Error();
+      events[k].push({tick:i,ms:(row[0]+offset)*1000});
+    }
+  }
+  if(pulses.length!==2 || pulses.some(({start,end},n)=>start!==800+1600*n || end-start!==7))
+    throw Error();
+  for(const [n,p] of pulses.entries()) {
+    p.begin=rows[p.start][0]*1000;
+    p.duration=rows[p.end][1]*1000-p.begin;
+    const left=views.window.lo+n*1600, right=views.window.hi+n*1600;
+    p.responses=columns.map((col,k)=>{
+      const spike=events[k][n];
+      if(events[k].length!==2 || spike.ms<(p.start/8)-1e-9 ||
+         (n===0 && spike.ms>=pulses[1].start/8-1e-9)) throw Error();
+      let peak=left;
+      for(let i=left+1;i<=right;++i) if(rows[i][col]>rows[peak][col]) peak=i;
+      return {spike,peak,ms:rows[peak][1]*1000};
+    });
+  }
+  return pulses;
+}
+
+function signalReader(archive,pulses) {
+  const rows=archive.samples, view=$('signalView'), slider=$('signalSlider');
+  const svg=$('signalPlot'), field=$('signalTick');
+  const spans={all:[0,400],first:[99,105],early:[105,200],second:[299,305],late:[305,400]};
+  let tick=799, x, fromX;
+  function redraw() {
+    const w=svg.clientWidth;
+    if(!w) return;
+    const [a,b]=spans[view.value], left=48, right=w-16;
+    const lo=Number(slider.min), hi=Number(slider.max);
+    x=ms=>left+(ms-a)*(right-left)/(b-a);
+    fromX=pos=>Math.round(8*(a+(pos-left)*(b-a)/(right-left)))-1;
+    svg.setAttribute('viewBox','0 0 '+w+' 221');
+    let paths='<title>Генератор, потенциалы и маркеры разряда</title>';
+    for(const ms of [a,(a+b)/2,b]) {
+      const pos=x(ms);
+      paths+='<path stroke="#dbe4e2" d="M'+pos+' 17 V190"/>'+
+        '<text x="'+pos+'" y="208" text-anchor="middle">'+fmt(ms,Number.isInteger(ms)?0:1)+'</text>';
+    }
+    paths+='<text x="0" y="208">мс</text><text x="0" y="30">Вход</text>'+
+      '<path stroke="#849f9a" d="M'+left+' 37 H'+right+'"/>';
+    for(const p of pulses) {
+      if(p.begin>b || p.begin+p.duration<a) continue;
+      paths+='<rect x="'+x(p.begin)+'" y="17" width="'+(x(p.begin+p.duration)-x(p.begin))+
+        '" height="20" fill="#42636b" stroke="#42636b"/>';
+    }
+    let min=Infinity, max=-Infinity;
+    for(let i=lo;i<=hi;i++) {
+      min=Math.min(min,rows[i][2],rows[i][5]);
+      max=Math.max(max,rows[i][2],rows[i][5]);
+    }
+    for(const [k,col] of [2,5].entries()) {
+      const base=114+74*k, color=k?'#c65427':'#087968';
+      let curve='';
+      for(let i=lo;i<=hi;i++) {
+        const y=base-50*(rows[i][col]-min)/(max-min||1);
+        curve+=(i===lo?'M':'L')+x(rows[i][1]*1000).toFixed(2)+' '+y.toFixed(2);
+      }
+      paths+='<text x="0" y="'+(base-20)+'">'+labels[k]+'</text>'+
+        '<path fill="none" stroke="'+color+'" stroke-width="2" stroke-dasharray="'+(k?'6 3':'none')+'" d="'+curve+'"/>';
+      for(const p of pulses) {
+        const ms=p.responses[k].spike.ms;
+        if(ms>=a && ms<=b) paths+='<path fill="'+color+'" d="M'+x(ms)+' '+(base-68)+' l5 5 -5 5 -5 -5 Z"/>';
+      }
+    }
+    svg.innerHTML=paths+'<path id="signalPointer" stroke="#183b42" stroke-dasharray="3 2" d="M0 10 V190"/>';
+    pointer();
+  }
+  function pointer() {
+    if(x) $('signalPointer').setAttribute('transform','translate('+x(rows[tick][1]*1000)+',0)');
+  }
+  function selectTick(n) {
+    tick=limit(n,Number(slider.min),Number(slider.max));
+    const row=rows[tick];
+    field.value=slider.value=tick;
+    $('signalIssue').textContent='';
+    field.removeAttribute('aria-invalid');
+    $('signalBack').disabled=tick===Number(slider.min);
+    $('signalNext').disabled=tick===Number(slider.max);
+    const start=fmt(row[0]*1000)+' мс', end=fmt(row[1]*1000)+' мс';
+    $('signalT0').textContent=start;
+    $('signalT1').textContent=end;
+    $('signalPulse').textContent=row[8];
+    const spoken=['Такт '+tick,'начало '+start,'конец '+end,'вход '+row[8]];
+    for(const [k,name] of ['csnm','iaf'].entries()) {
+      const col=2+3*k, marker=row[col+1], text=potential(rows,tick,k);
+      const offset=marker?fmt(row[col+2]*1000,9)+' мс':'нет';
+      $(name+'Potential').textContent=text;
+      $(name+'Marker').textContent=marker;
+      $(name+'Marker').dataset.event=String(marker===1);
+      $(name+'Offset').textContent=offset;
+      spoken.push(labels[k]+' '+text+', маркер '+marker+', смещение '+offset);
+    }
+    slider.setAttribute('aria-valuetext',spoken.join(', '));
+    $('signalRaw').textContent=archive.columns.map((label,j)=>label+' = '+row[j]).join('\n');
+    pointer();
+  }
+  function setView(name,n) {
+    view.value=name;
+    const [a,b]=spans[name];
+    slider.min=Math.max(0,a*8-1);
+    slider.max=b*8-1;
+    selectTick(n);
+    redraw();
+  }
+  view.onchange=()=>{
+    const [a,b]=spans[view.value];
+    setView(view.value,tick<a*8-1 || tick>b*8-1 ? a*8-1 : tick);
+  };
+  slider.oninput=()=>selectTick(Number(slider.value));
+  $('signalBack').onclick=()=>selectTick(tick-1);
+  $('signalNext').onclick=()=>selectTick(tick+1);
+  svg.onclick=e=>{if(fromX) selectTick(fromX(e.clientX-svg.getBoundingClientRect().left));};
+  $('signalSeek').onsubmit=e=>{
+    e.preventDefault();
+    const text=field.value.trim(), value=Number(text);
+    if(!/^\d{1,4}$/.test(text) || value>=rows.length) {
+      field.setAttribute('aria-invalid','true');
+      $('signalIssue').textContent='Введите целый номер такта от 0 до 3199.';
+      return;
+    }
+    if(value>=Number(slider.min) && value<=Number(slider.max)) selectTick(value);
+    else setView(Object.keys(spans).find(key=>key!=='all' && value>=spans[key][0]*8-1 && value<spans[key][1]*8)||'all',value);
+  };
+  new ResizeObserver(redraw).observe(svg);
+  function reset() {
+    $('signalRecord').open=false;
+    setView('first',799);
+  }
+  reset();
+  return {redraw,reset};
+}
+
+function signalExercise(archive) {
+  const pulses=measureSignals(archive.samples), reader=signalReader(archive,pulses);
+  const form=$('signalAnswers'), task=$('signalTask'), output=$('signalFeedback');
+  const groups={pulse:[],event:[],peak:[],claim:[]};
+  const names=Object.keys(groups);
+  let credit={};
+  function add(name,id,label,caption,correct,kind='clock') {
+    const node=document.createElement('label'), title=document.createElement('span');
+    const field=document.createElement('input');
+    title.textContent=label+' · '+caption;
+    field.id=id;
+    field.inputMode=kind==='tick'?'numeric':'decimal';
+    field.setAttribute('aria-describedby','signalFormat');
+    node.append(title,field);
+    $(name+'Study').querySelector('.signalFields').append(node);
+    groups[name].push({field,correct,kind,label});
+  }
+  for(const [n,pulse] of pulses.entries()) {
+    const suffix='0'+(n+1), title='Импульс '+(n+1);
+    add('pulse','pulseStart'+suffix,title,'начало, мс',pulse.begin);
+    add('pulse','pulseLength'+suffix,title,'длительность, мс',pulse.duration);
+    for(const [k,r] of pulse.responses.entries()) {
+      const id=labels[k]+suffix, event=title+' · '+labels[k];
+      add('event','eventTick'+id,event,'такт',r.spike.tick,'tick');
+      add('event','eventTime'+id,event,'время, мс',r.spike.ms,'spike');
+      add('peak','peakTime'+id,labels[k],(n?'305–400':'105–200')+' мс',r.ms);
+    }
+  }
+  function valid(item,text) {
+    if(typeof text!=='string') return false;
+    if(item.kind==='tick') return /^\d{1,4}$/.test(text) && Number(text)===item.correct;
+    if(!/^\d{1,3}(?:[.,]\d{1,16})?$/.test(text)) return false;
+    return Math.abs(Number(text.replace(',','.'))-item.correct)<=(item.kind==='spike'?5e-7:1e-9);
+  }
+  function skills() {
+    for(const name of names) {
+      const node=$('skill'+name[0].toUpperCase()+name.slice(1));
+      node.textContent=credit[name]?'Подтверждено':'Ещё не проверено';
+    }
+    $('signalCount').textContent=Object.keys(credit).length+' из '+names.length;
+  }
+  function restoreCredits() {
+    try {
+      const saved=JSON.parse(localStorage.getItem(signalsKey));
+      if(!saved) return;
+      for(const name of names) {
+        const values=saved[name], items=groups[name];
+        if(name==='claim') {
+          if(values==='marker') {
+            form.elements.evidence.value=values;
+            credit[name]=values;
+          }
+        } else if(Array.isArray(values) && items.length===values.length && items.every((f,i)=>valid(f,values[i]))) {
+          items.forEach((f,i)=>{f.field.value=values[i];});
+          credit[name]=values;
+        }
+      }
+    } catch {warn('Не удалось прочитать результаты анализа сигналов. Можно выполнить задания заново.');}
+  }
+  function feedback(text='',ok=false) {
+    output.textContent=text;
+    output.dataset.ok=String(ok);
+    $('signalContinue').hidden=!ok || task.value==='claim';
+  }
+  function choose(name) {
+    task.value=name;
+    for(const other of names) $(other+'Study').hidden=other!==name;
+    $('signalFormat').hidden=name==='claim';
+    feedback();
+  }
+  function differences(event) {
+    return pulses.map(p=>{
+      const [a,b]=p.responses.map(r=>event?r.spike.ms:r.ms);
+      return fmt(b-a,event?6:3)+' мс';
+    });
+  }
+  const [firstEvent,secondEvent]=differences(true);
+  const [firstPeak,secondPeak]=differences(false);
+  const success={
+    pulse:'Оба импульса занимают по восемь тактов. Последний ненулевой такт входит в длительность.',
+    event:'Вы нашли четыре разряда. После первого импульса IaF разрядился на '+firstEvent+' позже CSNM, после второго — на '+secondEvent+' позже.',
+    peak:firstPeak===secondPeak?'В обоих интервалах максимум IaF наступил на '+firstPeak+' позже максимума CSNM.':
+      'Максимум IaF наступил позже максимума CSNM в первом интервале на '+firstPeak+', во втором — на '+secondPeak+'.',
+    claim:'Верно. Максимум характеризует потенциал в выбранном интервале. О разряде сообщает отдельный маркер. Его время определяется по смещению от начала такта.'
+  };
+  task.onchange=()=>choose(task.value);
+  form.oninput=e=>{
+    e.target.removeAttribute('aria-invalid');
+    feedback();
+  };
+  $('signalContinue').onclick=()=>{
+    choose(names[names.indexOf(task.value)+1]);
+    task.focus();
+  };
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const name=task.value, items=groups[name];
+    let values;
+    if(name==='claim') {
+      values=form.elements.evidence.value;
+      if(values!=='marker') {
+        feedback(values==='highest'?'Проверьте маркер в такте максимума и в такте разряда. Совпадают ли эти такты?' :
+          values==='input'?'Входной импульс сам по себе не доказывает, что в модели произошёл разряд. Исследуйте выходы модели.':'Выберите один ответ.');
+        return;
+      }
+    } else {
+      values=items.map(f=>f.field.value.trim());
+      let first;
+      for(const [i,item] of items.entries()) {
+        const ok=valid(item,values[i]);
+        item.field.setAttribute('aria-invalid',String(!ok));
+        if(!ok && !first) first=item;
+      }
+      if(first) {
+        const hint=name==='pulse'?'Сравните начало первого и конец последнего такта с единичным входом.':
+          first.kind==='tick'?'Нужен целый номер первого такта с маркером 1 после начала этого импульса.':
+          first.kind==='spike'?'Прибавьте смещение к t₀ в миллисекундах и округлите только сумму до шестого знака.':
+          'Выберите максимум в указанном интервале и прочитайте t₁, время конца такта.';
+        feedback(first.label+'. '+hint);
+        first.field.focus();
+        return;
+      }
+    }
+    credit[name]=values;
+    skills();
+    feedback(success[name],true);
+    try {localStorage.setItem(signalsKey,JSON.stringify(credit));}
+    catch {warn('Браузер запретил сохранение. Результаты доступны до закрытия страницы.');}
+  };
+  function reset() {
+    credit={};
+    form.reset();
+    for(const field of form.querySelectorAll('input')) field.removeAttribute('aria-invalid');
+    choose('pulse');
+    reader.reset();
+    skills();
+  }
+  choose('pulse');
+  restoreCredits();
+  skills();
+  $('signalLoading').hidden=true;
+  $('signalLab').hidden=false;
+  reader.redraw();
+  return {reset,redraw:reader.redraw};
 }
 
 $('question').addEventListener('submit',e=>{
@@ -126,7 +425,7 @@ $('question').addEventListener('submit',e=>{
   $('answer').dataset.ok=String(choice==='record');
   if(choice==='record'){state.interpret=true;save();}
 });
-$('about').onclick=()=>$('source').showModal();
+$('signalAbout').onclick=$('about').onclick=()=>$('source').showModal();
 $('dismiss').onclick=()=>$('source').close();
 $('tips').onclick=()=>{
   $('tip').hidden=!$('tip').hidden;
@@ -138,7 +437,10 @@ $('reset').onclick=()=>$('confirm').showModal();
 $('cancel').onclick=()=>$('confirm').close();
 $('forget').onclick=()=>{
   state=initial();
-  try {localStorage.removeItem(key);} catch {warn('Не удалось удалить данные из хранилища браузера.');}
+  for(const item of [key,signalsKey]) {
+    try {localStorage.removeItem(item);} catch {warn('Не удалось удалить данные из хранилища браузера.');}
+  }
+  signals?.reset();
   $('question').reset();$('answer').textContent='';feedback('');
   skills();marks();zoom(state.view,false);$('confirm').close();
 };
@@ -174,7 +476,14 @@ async function openArchive() {
     zoom(state.view,false);marks();
     if(state.measure&&state.marks.every((m,k)=>m===peaks[k])) check();
     new ResizeObserver(()=>draw(state.view,state.index,state.marks)).observe($('plot'));
+    try {signals=signalExercise(archive);}
+    catch {
+      $('signalLab').hidden=true;
+      $('signalLoading').hidden=false;
+      $('signalLoading').textContent='Не удалось проверить импульсы и маркеры разряда в архиве Fig5.';
+    }
   } catch {
+    $('signalLoading').textContent='Запись Fig5 недоступна.';
     $('archiveState').textContent='Запись не прочитана';
     $('loading').hidden=false;
     $('loading').textContent='График недоступен';

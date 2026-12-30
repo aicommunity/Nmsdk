@@ -88,6 +88,109 @@
       </form>
       <p role="status" id="answer"></p>
     </section>
+    <div class="under signalNext">
+      <div><b>Где произошёл разряд?</b>
+        <p>Проверьте оба импульса, найдите маркеры разряда и сопоставьте их с максимумами восстановления.</p></div>
+      <a id="openSignals" class="quiet" href="#fig5-signals">Исследовать сигналы →</a>
+    </div>
+  </section>
+  <section id="fig5-signals" class="page" hidden>
+    <div class="trail"><span>Публикации</span><a href="#fig5">Рис. 5</a><strong>Сигналы</strong></div>
+    <div class="heading">
+      <div><h1>Разряд и максимум потенциала</h1>
+        <p>Когда после каждого импульса произошёл разряд и когда потенциал достиг максимума восстановления?</p></div>
+      <button class="quiet" id="signalAbout">Условия и источники</button>
+    </div>
+    <p id="signalLoading" role="status">Читаем архив Fig5…</p>
+    <div class="signalLab" id="signalLab" hidden>
+      <section class="panel" aria-labelledby="signalsTitle">
+        <div class="panelHead"><h2 id="signalsTitle">Вход и ответы моделей</h2><span class="tag">Архив Fig5</span></div>
+        <label class="signalSelect">Участок записи
+          <select id="signalView">
+            <option value="all">Вся запись · 0–400 мс</option>
+            <option value="first" selected>Первый импульс · 99–105 мс</option>
+            <option value="early">Восстановление · 105–200 мс</option>
+            <option value="second">Второй импульс · 299–305 мс</option>
+            <option value="late">Восстановление · 305–400 мс</option>
+          </select>
+        </label>
+        <svg id="signalPlot" role="img" aria-labelledby="signalsTitle signalLegend"></svg>
+        <p class="note" id="signalLegend">Прямоугольник показывает входной импульс. Линии показывают потенциал на общей шкале в условных единицах, ромб — момент разряда по маркеру и смещению. Вертикальная черта отмечает конец выбранного такта.</p>
+        <div class="scrub">
+          <button id="signalBack" aria-label="На один такт раньше">−</button>
+          <input type="range" min="791" max="839" value="799" step="1" id="signalSlider" aria-label="Такт в выбранном интервале" aria-describedby="signalHelp">
+          <button id="signalNext" aria-label="На один такт позже">+</button>
+        </div>
+        <form id="signalSeek">
+          <label for="signalTick">Такт</label>
+          <input id="signalTick" inputmode="numeric" autocomplete="off" aria-describedby="signalHelp signalIssue">
+          <button class="quiet">Перейти</button>
+        </form>
+        <p id="signalIssue" role="status"></p>
+        <p id="signalHelp" class="note">Выберите точку на графике или введите номер такта от 0 до 3199. Стрелки на ползунке смещают указатель на один такт, то есть на 0,125 мс.</p>
+        <div class="signalTimes">
+          <div>Начало t₀<strong id="signalT0"></strong></div>
+          <div>Конец t₁<strong id="signalT1"></strong></div>
+          <div>Вход<strong id="signalPulse"></strong></div>
+        </div>
+        <div class="signalModels">
+          <section aria-labelledby="signalCSNM"><h3 id="signalCSNM"><i class="teal"></i> CSNM</h3>
+            <dl><dt>Потенциал</dt><dd id="csnmPotential"></dd><dt>Маркер</dt><dd id="csnmMarker"></dd><dt>Смещение</dt><dd id="csnmOffset"></dd></dl>
+          </section>
+          <section aria-labelledby="signalIaF"><h3 id="signalIaF"><i class="rust"></i> IaF</h3>
+            <dl><dt>Потенциал</dt><dd id="iafPotential"></dd><dt>Маркер</dt><dd id="iafMarker"></dd><dt>Смещение</dt><dd id="iafOffset"></dd></dl>
+          </section>
+        </div>
+        <details id="signalRecord"><summary>Девять полей без округления</summary>
+          <p>В исходной строке время и смещение заданы в секундах. Служебное значение −1 означает отсутствие разряда. Для времени в миллисекундах умножьте значение в секундах на 1000.</p>
+          <pre id="signalRaw"></pre>
+        </details>
+      </section>
+      <section class="panel signalPractice" aria-labelledby="signalTaskTitle">
+        <div class="panelHead"><h2 id="signalTaskTitle">Проверка по записи</h2><span class="tag" id="signalCount">0 из 4</span></div>
+        <label class="signalSelect">Что проверяем
+          <select id="signalTask">
+            <option value="pulse">1. Входные импульсы</option>
+            <option value="event">2. Моменты разряда</option>
+            <option value="peak">3. Максимумы восстановления</option>
+            <option value="claim">4. Вывод по записи</option>
+          </select>
+        </label>
+        <form id="signalAnswers" autocomplete="off" novalidate>
+          <fieldset id="pulseStudy">
+            <legend>Два импульса одного генератора</legend>
+            <p>Найдите участки, где PGenerator.Output равен единице. Укажите начало первого ненулевого такта t₀ и длительность каждого импульса в миллисекундах. Для длительности вычтите это начало из t₁ последнего ненулевого такта.</p>
+            <div class="signalFields"></div>
+          </fieldset>
+          <fieldset id="eventStudy" hidden>
+            <legend>Первый разряд после начала каждого импульса</legend>
+            <p>Ищите маркер Output[1] = 1 отдельно у каждой модели, от начала импульса до следующего импульса или конца записи. Укажите номер такта и время разряда в мс с точностью до шестого знака после запятой.</p>
+            <p>Смещение Output[2] отсчитывается от начала такта. В показаниях под графиком оно уже приведено к миллисекундам.</p>
+            <p class="signalFormula">Время разряда = t₀ + смещение</p>
+            <div class="signalFields"></div>
+          </fieldset>
+          <fieldset id="peakStudy" hidden>
+            <legend>Время максимума потенциала</legend>
+            <p>В каждом интервале найдите первое достижение наибольшего значения Output[0]. Обе границы входят в интервал. Сравните с соседними отсчётами. Запишите время конца такта t₁ в мс.</p>
+            <div class="signalFields"></div>
+          </fieldset>
+          <fieldset id="claimStudy" hidden>
+            <legend>Можно ли установить факт разряда по одному максимуму потенциала?</legend>
+            <label><input type="radio" name="evidence" value="highest">Да, время максимума всегда совпадает со временем разряда.</label>
+            <label><input type="radio" name="evidence" value="marker">Нет. Нужно проверить маркер разряда, а для времени события учесть смещение в такте.</label>
+            <label><input type="radio" name="evidence" value="input">Да, если перед максимумом на вход поступил импульс.</label>
+          </fieldset>
+          <p class="note" id="signalFormat">Десятичный разделитель — запятая или точка. Единицы в поля вводить не нужно.</p>
+          <button class="primary" id="signalCheck">Проверить ответ</button>
+          <p id="signalFeedback" role="status" aria-atomic="true"></p>
+          <button type="button" class="link" id="signalContinue" hidden>Следующее задание →</button>
+        </form>
+      </section>
+    </div>
+    <div class="under">
+      <a href="#fig5">← К первому упражнению</a>
+      <a href="#course" id="signalsCourse">Мои результаты →</a>
+    </div>
   </section>
   <section id="course" class="page prose" hidden>
     <div class="trail">Курс <span>Работа с записью</span></div>
@@ -97,23 +200,44 @@
       <p>После возбуждения потенциал падает, затем возрастает и постепенно приближается к уровню покоя. На участке между стимулами определим, в какой модели максимум этой фазы наступает раньше. Для сравнения нужны два выхода одной записи и общая шкала времени.</p>
       <p>На частоте 8 000 Гц один такт занимает 0,125 мс. Если такты нумеруются с нуля, время конца такта <i>n</i> в миллисекундах равно <span class="formula">1000 · (<i>n</i> + 1) / 8000</span>.</p>
       <a class="primary" href="#fig5">Открыть упражнение Fig5 →</a>
+      <p><a id="courseSignals" href="#fig5-signals">Исследовать оба импульса и маркеры разряда →</a></p>
     </article>
     <article class="panel"><h2>Мои результаты</h2>
       <dl class="skills"><dt>Измерение в браузере</dt><dd id="skillMeasure">Ещё не проверено</dd>
         <dt>Интерпретация</dt><dd id="skillInterpret">Ещё не проверено</dd>
+        <dt>Импульсы и длительность</dt><dd id="skillPulse">Ещё не проверено</dd>
+        <dt>Разряды и смещения</dt><dd id="skillEvent">Ещё не проверено</dd>
+        <dt>Максимумы в двух интервалах</dt><dd id="skillPeak">Ещё не проверено</dd>
+        <dt>Различение разряда и максимума</dt><dd id="skillClaim">Ещё не проверено</dd>
         <dt>Запуск в штатной программе</dt><dd>Проверка пока недоступна</dd></dl>
       <p id="storeNote">Отметки и результаты хранятся в этом браузере для текущего локального адреса и порта.</p>
       <button class="link" id="reset">Удалить мои результаты</button>
+    </article>
+    <article class="panel" id="signalPractice">
+      <h2>Как время команды влияет на второй импульс?</h2>
+      <p>Дополнительный эксперимент можно выполнить с локальным диспетчером. Оценки за работу с архивом от этого не зависят.</p>
+      <ol>
+        <li>В разделе «Управление» выберите интерактивный режим и запустите исходный Fig5. Во время паузы задайте амплитуду 0,5 перед тактом 2400. Продолжите расчёт.</li>
+        <li>Запустите исходный Fig5 заново. На этот раз задайте ту же амплитуду перед тактом 2401. До просмотра результатов предположите, как изменится сигнал генератора.</li>
+        <li>В каждом результате раскройте журнал. Сравните выход генератора на тактах 2399, 2400, 2401 и 2407. Затем выберите «Повторить расчёт…» и проверьте, совпал ли повтор со своим первичным расчётом.</li>
+      </ol>
+      <details>
+        <summary>Проверить объяснение</summary>
+        <p>Генератор запоминает амплитуду при начале импульса. На такте 2399 оба выхода равны нулю. На тактах 2400–2407 в первом расчёте выход равен 0,5, во втором — 1. Команда на такте 2401 отражена в журнале, хотя сигнал совпал с архивным. Совпадения кривых недостаточно для проверки журнала.</p>
+        <p>В первом расчёте после второго импульса разрядов нет. Максимумы потенциала в интервале 305–400 мс при этом есть. Чтобы установить факт разряда, проверьте его маркер в записи.</p>
+      </details>
+      <p><a id="courseControl" href="#control">Перейти к управлению →</a></p>
     </article>
   </section>
   <section id="help" class="page prose" hidden>
     <div class="trail">Справка <span>Fig5</span></div>
     <h1>Чтение архивной записи</h1>
     <article class="panel"><h2>Как выбрать такт</h2>
-      <p>Откройте весь интервал, чтобы увидеть оба стимула. Для упражнения выберите 105–200 мс. Кнопка «Крупно» показывает участок 108–125 мс. Выбор сохраняется, пока он находится в новом интервале. Используйте ползунок, стрелки или кнопки «−» и «+».</p>
+      <p>Откройте всю запись, чтобы увидеть оба ответа на стимулы. Для первого упражнения выберите 105–200 мс. Кнопка «Крупно» показывает участок 108–125 мс. Выбор сохраняется, пока он находится в новом интервале. Используйте ползунок, стрелки или кнопки «−» и «+».</p>
       <p>При повторном выборе модели её отметка заменяется текущей. Снятие отметок позволяет повторить упражнение. Уже подтверждённый навык сохраняется.</p>
       <h2>Что представлено на осях</h2>
       <p>Время измеряется по концу такта. Потенциал в каналах CSNM.Output[0] и IaF.Output[0] выражен в условных единицах. Между отсчётами проведены линии для чтения графика. Для измерения доступны только записанные значения.</p>
+      <p>В упражнении <a href="#fig5-signals">«Разряд и максимум потенциала»</a> каждому такту соответствуют две метки времени. Для такта с номером n начало t₀ равно n / 8 мс, конец t₁ равен (n + 1) / 8 мс. Момент разряда определяется внутри этого такта. Нулевой маркер и смещение −1 означают, что в этом такте разряда нет.</p>
       <a href="#fig5">Вернуться к Fig5 →</a>
     </article>
   </section>
@@ -582,6 +706,7 @@
   <p>Общий генератор подаёт на обе модели два импульса длительностью 1 мс. Начало импульсов приходится на 100 и 300 мс. У каждой модели один вход и один участок тела. Коэффициент воздействия Gain равен 1 для IaF и 0,3 для CSNM.</p>
   <p>В интеграторе с утечкой при достижении порога потенциал сбрасывается. В сегментной спайковой модели на мембрану продолжает действовать обратная связь генератора разряда. Сопоставление отражает поведение моделей при выбранных параметрах. Оно не позволяет отделить влияние механизма разряда от влияния Gain.</p>
   <p>Архив NeuroModeler содержит 3 200 тактов за 400 мс при частоте 8 000 Гц. В упражнении выбирается первое достижение максимума в интервале 105–200 мс по концу такта. Этот максимум относится к восстановлению потенциала после разряда.</p>
+  <p>Условия сравнения описаны в § 2.1 статьи и в разборе на сайте. Во втором упражнении мы дополнительно выделяем такой же интервал после второго импульса, 305–400 мс. Времена событий и максимумов измеряем по архиву NeuroModeler. Эти границы выбраны для упражнения.</p>
   <h3>Первоисточники</h3>
   <p>Бахшиев А. В., Демчева А. А. Сегментная спайковая модель нейрона CSNM. Известия вузов. Прикладная нелинейная динамика. 2022. Т. 30, вып. 3. С. 299–310. Рис. 5.</p>
   <a href="https://doi.org/10.18500/0869-6632-2022-30-3-299-310" target="_blank" rel="noopener noreferrer">Статья по DOI ↗</a>
@@ -589,7 +714,7 @@
   <p class="note">Внешние ссылки требуют подключения к сети. График и упражнение работают локально.</p>
 </dialog>
 <dialog id="confirm" aria-labelledby="confirmTitle"><h2 id="confirmTitle">Удалить личные результаты?</h2>
-<p>Будут удалены отметки и обе проверки Fig5 в этом браузере.</p>
+<p>Будут удалены отметки и результаты обоих упражнений Fig5 в этом браузере.</p>
 <div class="secondary"><button class="quiet" id="cancel">Отмена</button><button class="primary" id="forget">Удалить</button></div></dialog>
 </body>
 </html>

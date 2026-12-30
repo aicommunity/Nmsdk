@@ -104,6 +104,64 @@ h3{font-size:18px}
 .prose article{margin-top:23px}
 .prose .skills{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;font-size:15px}
 .skills dd{margin:0;font-weight:600;color:var(--strong)}
+.signalNext{align-items:center}
+.signalNext div{flex:1 1 32rem}
+.signalLab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(390px,1fr);gap:21px;align-items:start}
+.signalLab .panel,.signalLab fieldset{min-width:0;overflow-wrap:anywhere}
+.signalLab .panelHead,.signalModels h3,#signalSeek{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.signalSelect{display:grid;gap:5px;margin:16px 0;font-size:14px;color:var(--muted)}
+.signalLab select,.signalLab input:not([type=radio],[type=range]){
+  width:100%;min-width:0;min-height:42px;padding:7px 8px;border:1px solid #849f9a;
+  border-radius:8px;color:var(--ink);background:white;font:16px/1.35 "Segoe UI",Arial,sans-serif
+}
+.signalLab input[aria-invalid=true]:not([type=radio],[type=range]){border-color:var(--rust);background:#fff7ef}
+.signalLab select{max-width:100%;font-size:14px}
+#signalPlot{width:100%;display:block;height:221px;touch-action:pan-y;cursor:crosshair}
+#signalPlot text{font:13px "Segoe UI",Arial,sans-serif;fill:var(--muted)}
+#signalSeek{font-size:14px}
+#signalSeek #signalTick{flex:1 1 55px;max-width:120px}
+#signalIssue:not(:empty){font-size:14px;color:#7a4918;margin-top:8px}
+#signalHelp{margin:8px 0 16px}
+.signalTimes,.signalModels{display:grid;gap:10px;font-size:14px;font-variant-numeric:tabular-nums}
+.signalTimes{grid-template-columns:1fr 1fr auto;background:#f5f8f7;padding:12px;border-radius:10px;color:var(--muted)}
+.signalTimes strong{display:block;color:var(--ink);font-size:16px}
+.signalModels{grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));margin:14px 0}
+.signalModels h3{font-size:16px}
+.signalModels dl{display:grid;grid-template-columns:auto 1fr;gap:4px 6px;margin:5px 0}
+.signalModels dt{color:var(--muted)}
+.signalModels dd{margin:0;text-align:right}
+.signalModels dd[data-event=true]{color:var(--green);font-weight:700}
+#signalRecord{border-top:1px solid var(--stroke);padding-top:12px;font-size:14px}
+#signalRecord summary{color:var(--green);cursor:pointer;font-weight:600}
+#signalRecord p{margin:8px 0}
+#signalRaw{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:var(--paper);padding:10px;border-radius:8px}
+.signalLab fieldset{padding:0;margin:0;border:0}
+.signalLab legend{font-weight:650;padding:0;line-height:1.35}
+.signalPractice fieldset p,.signalPractice fieldset label{font-size:15px;margin-top:10px}
+.signalFormula{color:var(--strong);font-weight:600}
+.signalFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.signalFields label{display:grid;grid-template-rows:1fr auto;gap:5px}
+.signalFields label span{font-size:13px;color:var(--muted)}
+#claimStudy label{display:flex;align-items:flex-start;gap:8px;cursor:pointer}
+#claimStudy input{margin:5px 0 0;accent-color:var(--green)}
+#signalFormat{margin-top:12px}
+#signalCheck{margin-top:15px}
+#signalFeedback:not(:empty){margin-top:14px;border-radius:9px;padding:12px;color:#7a4918;background:#fff2df;font-size:15px}
+#signalFeedback[data-ok=true]{background:var(--mint);color:var(--strong)}
+#signalContinue{margin-top:10px}
+@media(max-width:910px){
+  .signalLab{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+  .signalTimes{gap:4px;padding:9px;font-size:12px}
+  .signalTimes strong{font-size:13px}
+  .signalFields{grid-template-columns:minmax(0,1fr)}
+  .signalFields label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .signalFields label input:not([type=radio],[type=range]){flex:0 0 51%;width:51%}
+  .signalLab select{font-size:13px;padding:7px 3px}
+  #signalPlot text{font-size:11px}
+  #signalCheck{width:100%}
+}
 dialog{max-width:min(93vw,640px);max-height:88dvh;overflow:auto;color:var(--ink);padding:28px}
 dialog::backdrop{background:#112e31a3}
 dialog a{display:block;margin:8px 0}
