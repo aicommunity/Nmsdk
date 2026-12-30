@@ -305,9 +305,15 @@
         {
           "id": "07.03",
           "name": "Повтор и обнаружение расхождений",
-          "status": "running"
+          "status": "passed",
+          "evidence": {
+            "file": "QueueReplayChecks.json",
+            "sha256": "6139e6e68b7da74fcdb37cebcb332c7856a2f7286ce751b277f92ace638dfa73",
+            "revision": "8d1a1f27cf33d9d275a2912c20d602b56b2172c8"
+          }
         }
-      ]
+      ],
+      "accepted": true
     },
     {
       "id": "08",
