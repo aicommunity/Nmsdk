@@ -137,9 +137,12 @@ def check_browser(engine, url, output=None):
             find("#question button").click()
             expect(find("#answer")).to_have_attribute("data-ok", str(option == "record").lower())
         # Exercise pointer selection and check that marks and credit are separate.
-        rect = find("#plot").bounding_box()
-        page.mouse.click(rect["x"] + rect["width"] / 2, rect["y"] + rect["height"] / 2)
-        expect(find("#moment")).not_to_have_text("115,625 мс")
+        # The interpretation question can leave the chart above the viewport.
+        # Click a visible axis label and check the exact end-of-tick sample.
+        find("#plot").scroll_into_view_if_needed()
+        find("#plot").get_by_text("117", exact=True).click()
+        expect(find("#moment")).to_have_text("117,000 мс")
+        expect(find("#cursor")).to_have_value("935")
         key("#clear")
         expect(find("#count")).to_have_text("0 из 2")
         for section in ("control", "help", "course"):
