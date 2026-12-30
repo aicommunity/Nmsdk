@@ -12,6 +12,7 @@
 #include "UComponentPropertyChanger.h"
 #include "NativeQueueChecks.h"
 #include "DesignerExperimentChecks.h"
+#include "ApplicationRunChecks.h"
 
 namespace designer_test {
 
@@ -76,6 +77,8 @@ inline void liveEditor(UGEngineControlWidget& w,RDK::UApplication& app,const QSt
     };
     cell(1);
     waitFor("01-input","queue.flag");
+    if(folder.exists("application.flag"))
+        return applicationRun(w,folder,check,waitFor,announce);
     if(folder.exists("experiment.flag"))
         return experiment(w,app,folder,check,announce);
     if(folder.exists("queue.flag"))

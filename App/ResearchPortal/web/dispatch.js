@@ -192,7 +192,7 @@ const designerErrors=new Map([
   ['project_changed','В Проектировщике сменился проект.'],
   ['channel_changed','Выбранный канал больше недоступен.'],
   ['editor_busy','Завершите ввод в Проектировщике.'],
-  ['calculation_active','Идёт расчёт. Дождитесь его окончания.'],
+  ['calculation_active','Идёт расчёт. Для управления экспериментом Fig5 выберите «В окне Проектировщика».'],
   ['no_project','Откройте проект в Проектировщике.'],
   ['designer_unavailable','Перейдите в режим «Проектировщик».'],
   ['property_unavailable','В этом канале амплитуда генератора недоступна.'],
@@ -215,6 +215,7 @@ function designerRow(s) {
 }
 
 function designerMessage(s,current,value) {
+  if(applicationActive(s)) return 'В Проектировщике идёт эксперимент. Параметры можно менять после завершения или остановки.';
   if(s.writing) return 'Ждём подтверждения от Проектировщика…';
   if(s.checking) return 'Получаем параметры выбранного проекта…';
   if(s.lost) return designerErrors.get(s.error)+(s.draft ?
@@ -238,6 +239,7 @@ function designerMessage(s,current,value) {
 
 function renderDesigner() {
   const s=designer, panel=$('designerPanel');
+  renderApplication(s);
   renderDesignerRun(s);
   renderStorage(s);
   const current=s.view?.channels.find(c=>c.channel===s.channel);
@@ -260,7 +262,7 @@ function renderDesigner() {
   if(select.length!==channels.length || channels.some((c,i)=>select.options[i].value!==c.channel))
     select.replaceChildren(...channels.map(c=>new Option('Канал '+c.index,c.channel)));
   if(select.value!==s.channel) select.value=s.channel||'';
-  const busy=s.writing || s.checking || storageLocked(s) || runLocked(s);
+  const busy=s.writing || s.checking || storageLocked(s) || runLocked(s) || applicationBusy(s);
   select.disabled=busy || s.draft || !!s.error || !current;
   input.disabled=!s.view || (unavailable && !s.draft);
   input.readOnly=busy || unavailable;
@@ -309,7 +311,8 @@ function designerFailure(s,error) {
 }
 
 async function inspectDesigner(s,manual=false) {
-  if(s.writing || s.lost || storageSending(s) || (!manual && s.read)) return;
+  if(s.writing || s.lost || storageSending(s) || (!manual && s.read) ||
+     s.app?.writing || applicationActive(s)) return;
   s.read?.abort();
   const controller=s.read=new AbortController();
   s.checking=manual;
@@ -402,7 +405,7 @@ const sameChannels=(a,b)=>a.length===b.length && a.every((row,i)=>
 
 function canStore(s) {
   const row=designerRow(s);
-  return !!s.view?.channels.length && !s.draft && !s.writing && !s.error && !s.lost && !s.stale && !s.gate &&
+  return !!s.view?.channels.length && !applicationBusy(s) && !s.draft && !s.writing && !s.error && !s.lost && !s.stale && !s.gate &&
     row?.dataset.current==='true' && row.dataset.active==='designer' &&
     row.querySelector('.instanceProject').dataset.open==='true';
 }
@@ -614,7 +617,7 @@ function bindStorage() {
 
 // A run is bound to the applied value and the revision on the confirmation
 // screen. The usual inspect poll can invalidate, but never retarget, a launch.
-const runLocked=s=>['confirm','sending'].includes(s.run?.state);
+const runLocked=s=>['confirm','sending'].includes(s.run?.state) || !!(s.app?.confirm || s.app?.writing);
 const validAmplitude=a=>Number.isFinite(a) && a>=0 && a<=1;
 const validTarget=t=>isId(t?.id) && isId(t.pid) && uuid(t.command) && uuid(t.project) &&
   uuid(t.revision) && uuid(t.channel) && validAmplitude(t.amplitude);
@@ -623,6 +626,10 @@ function runIssue(s) {
   if(pending && !sending) return 'В очереди есть неподтверждённая команда. Сверьте её перед новым запуском.';
   if(sending) return 'Дождитесь ответа диспетчера.';
   if($('connection').dataset.state!=='online') return 'Дождитесь подключения к диспетчеру.';
+  return projectIssue(s);
+}
+
+function projectIssue(s) {
   if(storageLocked(s) || s.storage?.state==='unknown') return 'Сначала завершите работу с файлами проекта.';
   if(s.gate || s.stale) return 'Обновите параметры и сверьте их с Проектировщиком.';
   if(s.draft) return 'Примените правку или сбросьте ввод перед запуском.';
@@ -695,15 +702,399 @@ function bindDesignerRun() {
   };
 }
 
+// In-window runs are owned by the selected process, independently of the
+// dispatcher's queue. Create this observer only on an explicit mode choice.
+const inProgress=r=>r?.phase==='running' || r?.phase==='paused';
+const applicationActive=s=>inProgress(s.app?.run);
+const applicationBusy=s=>applicationActive(s) || !!(s.app?.writing || s.app?.pending);
+const applicationErrors=new Map([
+  ...designerErrors,
+  ['unsupported_model','Нужен исходный Fig5. Можно изменить только амплитуду генератора.'],
+  ['revision_conflict',messages.get('revision_conflict')],
+  ['invalid_amplitude',messages.get('invalid_amplitude')],
+  ['run_changed','В окне уже другой запуск. Сверьте номер эксперимента.'],
+  ['invalid_transition','Состояние изменилось. Сверьте его перед следующей командой.'],
+  ['busy','Проектировщик занят. Сверьте состояние через несколько секунд.'],
+  ['storage_failed','Не удалось записать результат. Проверьте журнал Проектировщика.'],
+  ['calculation_failed','Расчёт прерван из-за ошибки. Проверьте журнал Проектировщика.']
+]);
+const appActions={
+  applicationStart:'Подготовка', applicationResume:'Продолжение',
+  applicationPause:'Пауза', applicationCancel:'Остановка'
+};
+const isDigest=h=>typeof h==='string' && /^[a-f0-9]{64}$/.test(h);
+const validSource=(s,t)=>validTarget(t) && t.id===s.id && t.pid===s.pid && Object.keys(t).length===9 &&
+  typeof t.dirty==='boolean' && isDigest(t.modelSha256);
+const sameSource=(a,b)=>Object.entries(a).every(([key,value])=>value===b[key]);
+
+function validApplication(s,r) {
+  if(!isId(r?.runId) || Object.keys(r).length!==10 || !validSource(s,r.source) ||
+     !uuid(r.command) || !uuid(r.control) || !['browser','window'].includes(r.actor) ||
+     !['browser','window'].includes(r.initiatedBy) || !Number.isInteger(r.ticks) ||
+     r.ticks<0 || r.ticks>3200) return false;
+  if(r.phase==='failed') return r.error==='storage_failed' ? r.artifactSha256==='' :
+    r.error==='calculation_failed' && isDigest(r.artifactSha256);
+  if(r.error!=='' || (r.phase==='completed')!==(r.ticks===3200)) return false;
+  return inProgress(r) ? r.artifactSha256==='' :
+    ['completed','cancelled'].includes(r.phase) && isDigest(r.artifactSha256);
+}
+
+function applicationReply(s,reply,write=false) {
+  if(!reply.ok && reply.error==='instance_unavailable') throw Error();
+  if(reply.id!==s.id || reply.pid!==s.pid || reply.version!==1) throw Error();
+  if(!reply.ok) {
+    if(Object.keys(reply).length!==5 || !applicationErrors.has(reply.error)) throw Error();
+    throw new Rejection(applicationErrors.get(reply.error),reply.error);
+  }
+  if(Object.keys(reply).length!==(write ? 6 : 5) || (write && typeof reply.replayed!=='boolean') ||
+     (reply.run===null ? write : !validApplication(s,reply.run))) throw Error();
+  return reply.run;
+}
+
+function stopApplication(a) {
+  if(!a) return;
+  clearTimeout(a.timer);
+  a.read?.abort();
+  a.read=null;
+  a.current=false;
+}
+
+// Save only the exact command and the evidence reviewed at issue time.
+// A subsequent poll can settle it, but can never execute it.
+const unresolved=new Map();
+const applicationKey=s=>'NeuroModeler.application.pending.v1.'+s.id+'.'+s.pid;
+function pendingApplication(s,p) {
+  const key=applicationKey(s);
+  s.app.pending=p;
+  s.app.checked=false;
+  if(p) unresolved.set(key,p);
+  else unresolved.delete(key);
+  try {
+    if(p) sessionStorage.setItem(key,JSON.stringify(p));
+    else sessionStorage.removeItem(key);
+  } catch { /* Still retained in this tab while the portal is open. */ }
+}
+
+function restoreApplication(s) {
+  const key=applicationKey(s);
+  try {
+    const p=unresolved.get(key) || JSON.parse(sessionStorage.getItem(key));
+    const b=p?.body;
+    if(!b || b.id!==s.id || b.pid!==s.pid || !uuid(b.command) || !Object.hasOwn(appActions,b.action) ||
+       Object.keys(b).length!==9) return null;
+    if(b.action==='applicationStart') {
+      if(validTarget(b) && b.reset===true && typeof p.dirty==='boolean') return p;
+    } else if(validSource(s,p.source) && controlMatches(b,p.source) && isId(b.runId) && uuid(b.control) &&
+              Number.isInteger(p.ticks) && p.ticks>=0 && p.ticks<3200) return p;
+  } catch { /* Never recover a malformed address. */ }
+  return null;
+}
+
+const controlMatches=(b,t)=>['id','pid','project','revision','channel'].every(k=>b[k]===t[k]);
+function matchesApplication(p,r,ack=false) {
+  const b=p.body;
+  if(!r || !controlMatches(b,r.source)) return false;
+  if(b.action==='applicationStart') {
+    return r.source.command===b.command && r.source.amplitude===b.amplitude && r.source.dirty===p.dirty &&
+      r.initiatedBy==='browser' && (!ack || (r.phase==='paused' && !r.ticks && r.command===b.command && r.actor==='browser'));
+  }
+  if(r.runId!==b.runId || !sameSource(p.source,r.source) || r.command!==b.command ||
+     r.actor!=='browser' || r.control===b.control || r.ticks<p.ticks) return false;
+  if(b.action==='applicationResume') return r.phase==='running' || (!ack && ['completed','failed'].includes(r.phase));
+  return r.phase===(b.action==='applicationPause' ? 'paused' : 'cancelled');
+}
+
+function acceptApplication(s,r) {
+  const a=s.app, old=a.run;
+  if(old && r?.runId===old.runId) {
+    if(!sameSource(old.source,r.source) || r.initiatedBy!==old.initiatedBy || r.ticks<old.ticks)
+      throw Error();
+    // At one control revision only a running clock can move. A published
+    // receipt is final, even while we poll for the next window launch.
+    if(r.control===old.control) {
+      if(r.actor!==old.actor || r.command!==old.command || r.phase!==old.phase ||
+         r.error!==old.error || r.artifactSha256!==old.artifactSha256 ||
+         (r.phase!=='running' && r.ticks!==old.ticks)) throw Error();
+    } else if(!inProgress(old)) throw Error();
+  } else if(old && !r) throw Error();
+  if(old && r.command!==old.command && !a.pending) {
+    a.rejected=false;
+    a.note='';
+  }
+  a.run=r;
+  a.current=true;
+  a.failure='';
+  if(inProgress(r)) {
+    s.read?.abort();
+    s.read=null;
+    s.checking=false;
+    s.error='calculation_active';
+    s.stale=true;
+  } else if(inProgress(old) || (r && old?.runId!==r.runId) || s.error==='calculation_active') {
+    s.stale=true;
+    inspectDesigner(s);
+  }
+}
+
+async function readApplication(s) {
+  const a=s.app;
+  if(!active() || s!==designer || !a || a.writing || a.read) return;
+  clearTimeout(a.timer);
+  const controller=a.read=new AbortController();
+  try {
+    const reply=await request('/api/designer',{action:'application',id:s.id,pid:s.pid},controller);
+    if(a.read!==controller || s!==designer || s.app!==a) return;
+    const r=applicationReply(s,reply);
+    acceptApplication(s,r);
+    if(a.pending) {
+      a.checked=true;
+      if(matchesApplication(a.pending,r)) {
+        a.note=appActions[a.pending.body.action]+' — команда подтверждена при сверке состояния.';
+        pendingApplication(s,null);
+      }
+    }
+  } catch(error) {
+    if(a.read!==controller) return;
+    a.current=false;
+    a.failure=error instanceof Rejection ? error.message : 'Не удалось сверить состояние с выбранным окном.';
+  } finally {
+    if(a.read===controller && s===designer && s.app===a) {
+      a.read=null;
+      renderDesigner();
+      const delay=!a.current ? 1800 : a.run?.phase==='running' ? (a.run.ticks ? 100 : 30) :
+        applicationActive(s) ? 750 : 1800;
+      if(active()) a.timer=setTimeout(()=>readApplication(s),delay);
+    }
+  }
+}
+
+function matchesStart(s,p) {
+  const {body:b}=p;
+  return !applicationActive(s) && !s.draft && !s.error && !s.stale && !s.gate &&
+    s.view?.channels.length===1 && controlMatches(b,{...s.view,channel:s.channel}) &&
+    b.amplitude===s.view.channels[0].amplitude && p.dirty===s.view.dirty;
+}
+
+function stillAddressed(s,p) {
+  const a=s.app, r=a.run, b=p.body, row=designerRow(s);
+  if(!a.current || row?.dataset.current!=='true' || row.dataset.active!=='designer' ||
+     row.querySelector('.instanceProject').dataset.open!=='true') return false;
+  if(b.action==='applicationStart') return matchesStart(s,p);
+  return inProgress(r) && (!s.view || s.view.project===r.source.project) &&
+    r.runId===b.runId && r.control===b.control &&
+    sameSource(p.source,r.source) && (b.action==='applicationCancel' ||
+      (b.action==='applicationPause' ? r.phase==='running' : r.phase==='paused'));
+}
+
+async function sendApplication(s,p) {
+  const a=s.app;
+  if(s!==designer || !a || a.writing || !stillAddressed(s,p) || (a.pending && a.pending!==p)) return;
+  const retry=!!a.pending;
+  stopApplication(a);
+  a.writing=true;
+  a.confirm=null;
+  a.note='';
+  a.rejected=false;
+  pendingApplication(s,p);
+  renderDesigner();
+  try {
+    const reply=await request('/api/designer',p.body);
+    const r=applicationReply(s,reply,true);
+    if(!matchesApplication(p,r,true)) throw Error();
+    // A replay contains the original receipt, not necessarily today's state.
+    if(!reply.replayed) acceptApplication(s,r);
+    pendingApplication(s,null);
+    a.note=reply.replayed ? 'Получена прежняя квитанция. Сверяем текущее состояние.' : '';
+  } catch(error) {
+    if(error instanceof Rejection && !retry) {
+      pendingApplication(s,null);
+      a.rejected=true;
+      a.note=error.message;
+      if(p.body.action==='applicationStart') s.stale=true;
+    }
+  } finally {
+    a.writing=false;
+    renderDesigner();
+    if(active()) {
+      if(s.stale && !applicationActive(s)) inspectDesigner(s);
+      readApplication(s);
+    }
+  }
+}
+
+function renderApplication(s) {
+  const a=s.app, node=$('applicationRun');
+  $('designerBackground').checked=!a;
+  $('designerApplication').checked=!!a;
+  $('designerMode').disabled=s.writing || storageLocked(s) || runLocked(s) || !!a?.pending;
+  $('designerRun').hidden=!!a;
+  node.hidden=!a;
+  if(!a) {
+    // Drop the former process address as well as hiding its controls.
+    if(node.dataset.instanceId) {
+      for(const field of Object.keys(node.dataset)) delete node.dataset[field];
+      node.dataset.state='loading';
+      $('applicationProof').open=false;
+      $('applicationView').hidden=true;
+    }
+    return;
+  }
+  const r=a.run, t=r?.source, ongoing=inProgress(r), row=designerRow(s);
+  const online=a.current && row?.dataset.current==='true' && row.dataset.active==='designer' &&
+    row.querySelector('.instanceProject').dataset.open==='true';
+  const other=!!(s.view && t && (t.project!==s.view.project || s.lost));
+  if(a.confirm && !stillAddressed(s,a.confirm)) {
+    a.confirm=null;
+    a.rejected=true;
+    a.note='Состояние изменилось. Сверьте проект и выберите действие заново.';
+  }
+  const state=a.writing ? 'writing' : a.pending ? 'unknown' : a.failure ? 'offline' :
+    !a.current ? 'loading' : a.confirm ? 'confirm' : a.rejected ? 'rejected' : 'ready';
+  Object.assign(node.dataset,{state,phase:r?.phase||'idle',instanceId:s.id,pid:s.pid,runId:r?.runId||'',
+    project:t?.project||'',channel:t?.channel||'',revision:t?.revision||'',amplitude:t?.amplitude??'',
+    initiatedBy:r?.initiatedBy||'',actor:r?.actor||'',ticks:r?.ticks??'',command:r?.command||'',
+    control:r?.control||'',artifact:r?.artifactSha256||''});
+  setText($('applicationAddress'),'ID '+s.id+' · PID '+s.pid+(r ? ' · запуск №'+r.runId : ''));
+  $('applicationView').hidden=!r;
+  $('applicationActions').hidden=!ongoing || !!a.confirm;
+  $('applicationChoices').hidden=ongoing || !!a.confirm;
+  $('applicationRefresh').disabled=a.writing;
+  $('applicationStart').disabled=!online || !!projectIssue(s) || !!a.pending || a.writing || !!a.confirm;
+  const blocked=!online || other || a.writing || !!a.pending || !!a.confirm;
+  for(const name of ['Resume','Pause','Cancel']) $('application'+name).disabled=blocked;
+  $('applicationPause').hidden=r?.phase!=='running';
+  $('applicationResume').hidden=r?.phase!=='paused';
+  if(r) {
+    const phase=r.phase==='cancelled' ? 'Остановлен' : states[r.phase];
+    setText($('applicationPhase'),(online ? '' : 'Последние данные · ')+phase);
+    setText($('applicationTicks'),r.ticks+' из 3 200 тактов · '+decimal(r.ticks/8)+' мс');
+    $('applicationProgress').value=r.ticks;
+    const origin=r.initiatedBy==='window' ? 'Запуск из окна Проектировщика' : 'Запуск из браузера';
+    const actor=r.actor==='window' ? 'из окна' : 'из браузера';
+    setText($('applicationOrigin'),origin+' · канал 0 · амплитуда '+decimal(t.amplitude)+
+      (t.dirty ? ' · с несохранёнными изменениями' : '')+'. Последняя команда '+actor+'.');
+    const proof=$('applicationProof');
+    if(proof.dataset.runId!==r.runId) proof.open=false;
+    proof.dataset.runId=r.runId;
+    setText($('applicationSummary'),(r.artifactSha256 ? 'Квитанция' : 'Адрес и команды')+
+      (other ? ' другого проекта' : '')+' · №'+r.runId);
+    setText($('applicationProject'),t.project);
+    setText($('applicationChannel'),t.channel);
+    setText($('applicationRevision'),t.revision);
+    setText($('applicationModel'),t.modelSha256);
+    setText($('applicationSource'),t.command);
+    setText($('applicationCommand'),r.command);
+    $('applicationHashLabel').hidden=$('applicationHash').hidden=!r.artifactSha256;
+    setText($('applicationHash'),r.artifactSha256);
+  }
+  $('applicationConfirmation').hidden=!a.confirm;
+  if(a.confirm) {
+    const {body:b,label,dirty}=a.confirm;
+    const start=b.action==='applicationStart';
+    setText($('applicationConfirmTitle'),start ?
+      'Подготовить Fig5 в проекте «'+(label.trim() || 'Без названия')+'»?' :
+      'Остановить расчёт №'+b.runId+'?');
+    setText($('applicationScope'),'PID '+s.pid+' · канал 0 · амплитуда '+decimal(start ? b.amplitude : t.amplitude)+
+      (dirty ? ' · есть несохранённые изменения' : '')+'. Редакция '+b.revision);
+    setText($('applicationWarning'),start ?
+      'Сбросятся текущее состояние модели и графики в окне. Файлы проекта и прежние записи останутся без изменений, несохранённые настройки — в памяти. Расчёт начнётся с паузы на нулевом такте.' :
+      'Проектировщик сохранит рассчитанную часть записи. Продолжить этот запуск после остановки нельзя.');
+    setText($('applicationCommit'),start ? 'Сбросить состояние и подготовить' : 'Остановить расчёт');
+  }
+  const unknown=!!a.pending && !a.writing;
+  $('applicationRecovery').hidden=!unknown;
+  if(unknown) {
+    const b=a.pending.body;
+    setText($('applicationPending'),b.command+' · '+appActions[b.action]+
+      (b.runId ? ' №'+b.runId : ' · редакция '+b.revision));
+    $('applicationRetry').hidden=!a.checked || !stillAddressed(s,a.pending);
+    $('applicationRelease').hidden=!a.checked;
+  }
+  setText($('applicationIssue'),a.failure || (!online && a.current ? 'Сведения об окне не подтверждены.' :
+    other && ongoing ? 'Сменился проект. Закройте параметры и выберите Проектировщик заново.' :
+    !a.confirm && !ongoing && !a.pending ? projectIssue(s) : ''));
+  setText($('applicationNote'),a.writing ? 'Ожидаем подтверждения команды…' :
+    unknown ? 'Исход команды неизвестен. Сверяем состояние. Автоматического повтора не будет.' :
+    !a.current && !a.failure ? 'Запрашиваем состояние в выбранном окне…' :
+    r?.error && !a.rejected ? applicationErrors.get(r.error) : a.note||'');
+}
+
+function bindApplication() {
+  $('designerMode').onchange=()=>{
+    const s=designer;
+    stopApplication(s.app);
+    s.app=$('designerApplication').checked ? {pending:restoreApplication(s)} : null;
+    renderDesigner();
+    if(s.app) readApplication(s);
+    else inspectDesigner(s);
+  };
+  $('applicationRefresh').onclick=()=>readApplication(designer);
+  const prepare=action=>{
+    const s=designer, a=s?.app;
+    if(!a || !a.current || a.confirm || a.writing || a.pending) return;
+    const command=crypto.randomUUID();
+    let p;
+    if(action==='applicationStart') {
+      if(applicationActive(s) || projectIssue(s)) return;
+      const {id,pid,project,revision,channels,label,dirty}=s.view;
+      const body={action,id,pid,project,revision,channel:s.channel,amplitude:channels[0].amplitude,command,reset:true};
+      p={body,label,dirty};
+    } else {
+      if(!applicationActive(s)) return;
+      const {runId,source,control,ticks}=a.run;
+      const {id,pid,project,revision,channel}=source;
+      p={body:{action,id,pid,project,revision,channel,runId,control,command},source,ticks,dirty:source.dirty};
+    }
+    if(!stillAddressed(s,p)) return;
+    if(action==='applicationResume' || action==='applicationPause') return sendApplication(s,p);
+    a.confirm=p;
+    a.rejected=false;
+    a.note='';
+    renderDesigner();
+    $('applicationConfirmTitle').focus({preventScroll:true});
+    $('applicationConfirmation').scrollIntoView({block:'nearest'});
+  };
+  for(const action of Object.keys(appActions)) $(action).onclick=()=>prepare(action);
+  $('applicationCommit').onclick=()=>{
+    renderDesigner();
+    if(designer.app?.confirm) sendApplication(designer,designer.app.confirm);
+  };
+  $('applicationBack').onclick=()=>{
+    const a=designer.app;
+    if(!a?.confirm) return;
+    const action=a.confirm.body.action;
+    a.confirm=null;
+    renderDesigner();
+    $(action).focus();
+  };
+  $('applicationConfirmation').onkeydown=event=>{
+    if(event.key==='Escape') $('applicationBack').click();
+  };
+  $('applicationRetry').onclick=()=>{
+    const a=designer.app;
+    if(a?.checked && a.pending) sendApplication(designer,a.pending);
+  };
+  $('applicationRelease').onclick=()=>{
+    const a=designer.app;
+    if(!a?.checked || !a.pending) return;
+    pendingApplication(designer,null);
+    a.note='Сверка завершена без подтверждения. Команда не повторялась.';
+    renderDesigner();
+    $('applicationTitle').focus();
+  };
+}
+
 function bindDesigner() {
   bindStorage();
   bindDesignerRun();
+  bindApplication();
   $('instances').onclick=event=>{
     const button=event.target.closest('button[data-action="inspect"]');
     if(!button || button.disabled || button.hidden) return;
     const {instanceId:id,pid}=button.closest('li').dataset;
     if(designer?.id!==id || designer.pid!==pid) {
       designer?.read?.abort();
+      stopApplication(designer?.app);
       designer={id,pid,draft:false,lost:false,writing:false,storage:restoreStorage(id,pid)};
       const restored=pending?.experiment===snapshot && pending.id===id && pending.pid===pid;
       if(restored) designer.run={state:sending ? 'sending' : 'unknown',target:pending};
@@ -718,6 +1109,9 @@ function bindDesigner() {
   $('designerClose').onclick=()=>{
     const row=designerRow(designer);
     designer.read?.abort();
+    stopApplication(designer.app);
+    designer.app=null;
+    renderApplication(designer);
     designer=null;
     $('designerPanel').hidden=true;
     if(row) designerButton(row);
@@ -1098,6 +1492,10 @@ export function start(archiveReady) {
   function visibility() {
     if(active()) showInstances('loading','Запрашиваем сведения об окнах…');
     pollInstances();
+    if(designer?.app) {
+      stopApplication(designer.app);
+      if(active()) readApplication(designer);
+    }
     if(!active()) {stopPolling();return;}
     connection('connecting');
     refresh();

@@ -369,6 +369,124 @@ void bridge(PortalServer& server)
         CHECK(received.size() == 1);
         received.clear();
     }
+    // Application runs belong to one open Designer. A control consumes
+    // the previous boundary token, even when the clock is still at zero.
+    {
+        const auto with = [](QJsonObject object, const QString& field, const QJsonValue& value) {
+            object.insert(field,value);
+            return object;
+        };
+        const QJsonObject query{{"action","application"},{"id",id},{"pid","51"}};
+        auto start = QJsonDocument::fromJson(capture).object();
+        start.insert("action","applicationStart");
+        start.insert("pid","51");
+        start.insert("reset",true);
+        auto source = start;
+        source.remove("action");
+        source.remove("reset");
+        source.insert("dirty",true);
+        source.insert("modelSha256",QString(64,'a'));
+        const QJsonObject initial{{"runId","17"},{"source",source},{"phase","paused"},{"ticks",0},
+            {"initiatedBy","browser"},{"actor","browser"},{"command",start.value("command")},
+            {"control","e1234567-89ab-4cde-8fed-0123456789ab"},{"error",""},{"artifactSha256",""}};
+        const QJsonObject resume{{"id",id},{"pid","51"},{"action","applicationResume"},{"runId","17"},
+            {"control",initial.value("control")},{"command","f1234567-89ab-4cde-8fed-0123456789ab"},
+            {"project",source.value("project")},{"revision",source.value("revision")},{"channel",source.value("channel")}};
+        for (const auto& invalid : {with(query,"pid","051"),with(query,"id",51),with(query,"path","private"),
+                                    with(start,"reset",false),with(start,"reset",1),with(start,"amplitude","0.5"),
+                                    with(start,"revision","bad"),with(start,"initiatedBy","window"),
+                                    with(resume,"runId","0"),with(resume,"runId","18446744073709551616"),
+                                    with(resume,"control","bad"),with(resume,"command","bad"),
+                                    with(resume,"action","resume"),with(resume,"ticks",0)})
+            status(exchange(server,designerPost(encode(invalid))),400);
+        for (const auto& valid : {query,start,resume}) {
+            status(exchange(server,post(encode(valid))),400);
+            status(exchange(server,designerPost(encode(valid)).replace(origin,"")),403);
+            status(exchange(server,designerPost(encode(valid)).replace(tag,"")),403);
+        }
+        CHECK(received.isEmpty());
+
+        const auto answer = [&](const QJsonObject& command, const QJsonObject& response, int code) {
+            reply = encode(response);
+            const auto body = encode(command);
+            const auto http = exchange(server,designerPost(body));
+            status(http,code);
+            CHECK(received.size() == 1 && received.takeFirst() == body + '\n');
+            if (code == 200 || code == 409) {
+                CHECK(http.endsWith("\r\n\r\n" + reply));
+                return;
+            }
+            const auto error = code == 503 ? "outcome_unknown" : "invalid_dispatcher_reply";
+            const QJsonObject expected{{"ok",false},{"error",error}};
+            CHECK(QJsonDocument::fromJson(http.mid(http.indexOf("\r\n\r\n")+4)).object() == expected);
+            CHECK(!http.contains("private") && !http.contains("modelSha256") && !http.contains("artifactSha256"));
+        };
+        const QJsonObject base{{"ok",true},{"id",id},{"pid","51"},{"version",1}};
+        const auto read = [&](const QJsonValue& run) { return with(base,"run",run); };
+        const auto ack = [&](const QJsonObject& run) { return with(read(run),"replayed",false); };
+        answer(query,read(QJsonValue::Null),200);
+        answer(query,read(initial),200);
+        answer(start,ack(initial),200);
+        answer(start,with(ack(initial),"replayed",true),200);
+        for (const auto& bad : {with(initial,"ticks",1),with(initial,"actor","window"),
+                               with(initial,"initiatedBy","window"),with(initial,"phase","running"),
+                               with(initial,"source",with(source,"amplitude",0.25)),
+                               with(initial,"source",with(source,"command",resume.value("command")))})
+            answer(start,ack(bad),503);
+        auto running = with(initial,"phase","running");
+        running.insert("command",resume.value("command"));
+        running.insert("control","11234567-89ab-4cde-8fed-0123456789ab");
+        answer(resume,ack(running),200);
+        for (const auto& bad : {with(running,"runId","18"),with(running,"control",initial.value("control")),
+                               with(running,"command",initial.value("command")),with(running,"phase","paused"),
+                               with(running,"source",with(source,"channel",source.value("revision"))),
+                               with(running,"source",with(source,"revision",source.value("channel")))})
+            answer(resume,ack(bad),503);
+        answer(resume,with(ack(running),"pid","52"),503);
+        answer(resume,with(ack(running),"path","private"),503);
+        answer(resume,read(running),503);
+        for (const auto* reason : {"run_changed","storage_failed","calculation_failed",
+                                   "invalid_transition","unsupported_model","invalid_amplitude"}) {
+            const auto refused = with(with(base,"ok",false),"error",reason);
+            answer(resume,refused,409);
+            answer(resume,with(refused,"id","18"),503);
+        }
+        auto hold = with(resume,"action","applicationPause");
+        hold.insert("control",running.value("control"));
+        hold.insert("command","21234567-89ab-4cde-8fed-0123456789ab");
+        auto paused = with(initial,"ticks",808);
+        paused.insert("command",hold.value("command"));
+        paused.insert("control","31234567-89ab-4cde-8fed-0123456789ab");
+        answer(hold,ack(paused),200);
+        auto cancel = with(hold,"action","applicationCancel");
+        cancel.insert("control",paused.value("control"));
+        cancel.insert("command","41234567-89ab-4cde-8fed-0123456789ab");
+        auto stopped = with(paused,"phase","cancelled");
+        stopped.insert("command",cancel.value("command"));
+        stopped.insert("control","51234567-89ab-4cde-8fed-0123456789ab");
+        answer(cancel,ack(stopped),503); // No artifact for the partial recording.
+        stopped.insert("artifactSha256",QString(64,'f'));
+        answer(cancel,ack(stopped),200);
+        answer(query,read(stopped),200);
+        const auto done = with(with(stopped,"phase","completed"),"ticks",3200);
+        const auto failed = with(with(stopped,"phase","failed"),"error","calculation_failed");
+        answer(query,read(with(done,"actor","window")),200);
+        answer(query,read(failed),200);
+        answer(query,read(with(with(failed,"error","storage_failed"),"artifactSha256","")),200);
+        for (const auto& bad : {with(initial,"ticks",-1),with(initial,"ticks",0.5),
+                               with(running,"ticks",3200),with(running,"artifactSha256",QString(64,'a')),
+                               with(running,"error","private"),with(running,"phase","unknown"),
+                               with(running,"source",with(source,"pid","52")),
+                               with(running,"source",with(source,"id","18")),
+                               with(running,"source",with(source,"modelSha256","private")),
+                               with(running,"source",with(source,"amplitude",1.01)),
+                               with(done,"ticks",3199),with(done,"artifactSha256",QString(64,'F')),
+                               with(stopped,"ticks",3200),with(failed,"error","storage_failed"),
+                               with(failed,"artifactSha256",""),with(failed,"error","private")})
+            answer(query,read(bad),502);
+        answer(query,with(read(initial),"pid","52"),502);
+        answer(query,ack(initial),502);
+    }
     QJsonObject view{{"ok",true},{"id",id},{"pid","51"},{"version",1},{"label","Fig5"},
                      {"project",editObject.value("project")},{"revision",editObject.value("revision")},
                      {"dirty",true},{"channels",QJsonArray{QJsonObject{{"channel",editObject.value("channel")},

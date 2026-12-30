@@ -42,6 +42,7 @@ class ScenarioController : public QObject {
 public:
     ScenarioRegistry registry;
     std::function<void()> requestExit;
+    std::function<bool()> allowSwitch;
     bool start(QString id,QString config={},bool force=false,bool persist=true,UComponentGuiContext component={});
     void change(QString id={});
     bool canExit();

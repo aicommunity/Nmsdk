@@ -85,14 +85,20 @@ def uint64(value):
             and int(value) < 2**64)
 
 
-def launch(stack, gui, instances, files, known, catalog=None, *, live=False, copies=None):
+def launch(stack, gui, instances, files, known, catalog=None, *, live=False, copies=None,
+           application_runs=None, language="en"):
     home = instances.parent / f"desktop-{len(known) + 1:02}"
     env = environment(home, instances)
-    env.update(NMSDK_PORTAL_TEST_HOME=str(home), NMSDK_LAB_TEST="1")
+    env.update(NMSDK_PORTAL_TEST_HOME=str(home), NMSDK_LAB_TEST="1", NMSDK_TRAINING_LANGUAGE=language)
     if copies is not None:
         require(copies == instances.parent / "copies" and copies.is_dir() and copies.resolve() == copies,
                 "Expected a private copies directory")
         env["NMSDK_PORTAL_COPIES"] = str(copies)
+    if application_runs is not None:
+        require(application_runs == home / "ApplicationRuns" and application_runs.resolve() == application_runs,
+                "Expected a private application run directory for this GUI")
+        application_runs.mkdir(mode=0o700)
+        env["NMSDK_PORTAL_APPLICATION_RUNS"] = str(application_runs)
     if live:
         require(not catalog and gui.name.startswith("GuiLayoutAudit"), "Expected the Qt layout driver")
         # The Windows offscreen plugin has no native font database. Without
@@ -107,6 +113,9 @@ def launch(stack, gui, instances, files, known, catalog=None, *, live=False, cop
         env.update(NMSDK_DESIGN_CHECK="live", LAYOUT_OUT=str(steps), LAYOUT_FIXED_SCALE="1",
                    QT_SCALE_FACTOR="1")
     exe = private_runtime(gui, home)
+    if application_runs is not None:
+        require(b"NMSDK_PORTAL_APPLICATION_RUNS" in exe.read_bytes(),
+                "GUI lacks isolated application result storage")
     project = home / "Fig5"
     project.mkdir()
     for name, data in files.items():

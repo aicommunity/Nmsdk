@@ -8,7 +8,8 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     endforeach()
 endif()
 
-add_library(NeuroModelerExperimentContract STATIC ExperimentRecord.cpp ExperimentRecord.h RunFiles.cpp RunFiles.h)
+add_library(NeuroModelerExperimentContract STATIC ExperimentRecord.cpp ExperimentRecord.h
+    RunFiles.cpp RunFiles.h ApplicationFiles.cpp ApplicationFiles.h)
 target_compile_features(NeuroModelerExperimentContract PUBLIC cxx_std_17)
 target_link_libraries(NeuroModelerExperimentContract PUBLIC Nmsdk::Qt::Core)
 target_include_directories(NeuroModelerExperimentContract PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
