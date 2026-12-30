@@ -1,0 +1,231 @@
+{
+  "status": "passed",
+  "revision": "db8098bad3519df3cb6d2485edd4200a853b84c0",
+  "checks": [
+    "04.01",
+    "04.02",
+    "04.03"
+  ],
+  "report": "PortalValidation.md",
+  "report_sha256": "887e4c2010b69719e36f778acd0219e49fcc84f696e8dc191f819ae626b3e30d",
+  "attachments": {
+    "Fig5Method.md": "dc02584543f11c6ee5992f1ce2b0d5e1115b7990881a0489b629b1678e7e0aec",
+    "Portal.md": "ccc6653b3d34b5cd5f1563563416e7fab0dc3470a0a7b788e2499f7ecf30f091",
+    "PilotData.json": "8465722bf3d40114dcb5b43cd66156768cb4dbc51a5d475791d88535480c6043"
+  },
+  "cases": [
+    "ProjectFileSet",
+    "ResearchPortal.Ledger",
+    "ResearchPortal.Verifiers",
+    "ResearchPortal.Fig5Method",
+    "ResearchPortal.PilotData",
+    "ResearchPortal.Manual",
+    "ResearchPortal.GuiCommands",
+    "ResearchPortal.Studies",
+    "ResearchPortal.Inventory",
+    "Rdk.FeedbackLinks.Pool",
+    "Rdk.FeedbackLinks.Reconnect",
+    "Rdk.FeedbackLinks.Errors",
+    "Rdk.FeedbackLinks.PeerError",
+    "PulseLib_IntervalScale",
+    "WatchReliabilityTest",
+    "ResearchPortal.ArchiveData",
+    "ResearchPortal.ArchiveMutations",
+    "ResearchPortal.RecordRoundTrip",
+    "ResearchPortal.RecordSchema",
+    "ResearchPortal.RecordAddresses",
+    "ResearchPortal.RecordTimeline",
+    "ResearchPortal.RecordReplay",
+    "ResearchPortal.RecordConditions",
+    "ResearchPortal.RecordOutcome",
+    "ResearchPortal.DataReader",
+    "ResearchPortal.Server.Resources",
+    "ResearchPortal.Server.Boundaries",
+    "ResearchPortal.Server.Lifecycle",
+    "ResearchPortal.Server.Timeout",
+    "ResearchPortal.Browser.chromium",
+    "ResearchPortal.Browser.firefox"
+  ],
+  "developer_tests": 88,
+  "windows": [
+    {
+      "environment": "MSVC 19.44",
+      "files": {
+        "NeuroModelerPortal.exe": "79e85d1ac75ed70edd23cdc66afe1d5368b7a05c612120f4e48eeec82db56102",
+        "Qt5Core.dll": "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a",
+        "Qt5Network.dll": "4ef341ae9302e793878020f0740b09b0f31cb380408a697f75c69fdbd20fc7a1",
+        "z.dll": "42cd3e95255c61cd0eae5370ef3970db3171a9f908c6517d3b57a3624c35584f"
+      },
+      "runs": 2
+    },
+    {
+      "environment": "MSVC 19.40",
+      "files": {
+        "NeuroModelerPortal.exe": "8ccdcfa64d6ebbc2b713fe744db949d099c8042c927313590badab9ab812852b",
+        "Qt5Core.dll": "8d2ff4ce9096ddccc4f4cd62c2e41fc854cfd1b0d6e8d296645a7f5fd4ae565a",
+        "Qt5Network.dll": "4ef341ae9302e793878020f0740b09b0f31cb380408a697f75c69fdbd20fc7a1",
+        "z.dll": "248584833236a40cc54597140e7865f907b90816ab69da60730f7b5ee2354feb"
+      },
+      "runs": 2
+    }
+  ],
+  "source_archive_sha256": "aa0876f4be877e1a465644988dfe7feed7d15960a50c4825c2d19ea38fc8b499",
+  "linux": [
+    {
+      "qt": "5.15.3",
+      "json_bytes": 240272
+    },
+    {
+      "qt": "6.2.4",
+      "json_bytes": 240270
+    }
+  ],
+  "measurement": {
+    "sha256_binary64": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+    "records": 3200,
+    "columns": 9,
+    "window_ms": [
+      105,
+      200
+    ],
+    "CSNM": {
+      "channel": "CSNM.Output[0]",
+      "step": 913,
+      "value": -0.06337811260261325,
+      "t0_ms": 114.125,
+      "t1_ms": 114.25
+    },
+    "IaF": {
+      "channel": "IaF.Output[0]",
+      "step": 924,
+      "value": -0.06523607170802592,
+      "t0_ms": 115.5,
+      "t1_ms": 115.625
+    },
+    "difference_ms": 1.375
+  },
+  "responses": {
+    "/": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 14370,
+      "sha256": "9549989955e1b03380afee24ba60a4cb8a98d766c7aca3dc129d728e6ee0032e"
+    },
+    "/portal.js": {
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 8658,
+      "sha256": "c8ccda42c574b9590aa86094557ea0a2578f082ff8586baa8c36cc6eacef2e1c"
+    },
+    "/portal.css": {
+      "status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "bytes": 9704,
+      "sha256": "213ed75cbeeecdc9ef4b76b05373bed57c7de85ceffa8184144e8a429ebdce28"
+    },
+    "/plot.js": {
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 4415,
+      "sha256": "cad4af23de650457f222bda8412cdaa5d5b3ba9b5599f2a49c2be82aa17ef54e"
+    },
+    "/archive/Fig5.json": {
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 240272,
+      "sha256": "1c6e798a9a10023123dc4fd7aecff9764edac53dd2fd1d7e8f3c38c8067e90a4"
+    },
+    "/archive/Iris2022.json": {
+      "status": 404,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 14,
+      "sha256": "5099d27284c2257d2983450585cbd4bede6475519755508047e213d985cbc7c9"
+    }
+  },
+  "browsers": [
+    {
+      "browser": "chromium",
+      "viewports": [
+        [
+          320,
+          680
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          940,
+          760
+        ],
+        [
+          1280,
+          720
+        ],
+        [
+          1920,
+          1080
+        ]
+      ],
+      "requests": [
+        "/",
+        "/archive/Fig5.json",
+        "/plot.js",
+        "/portal.css",
+        "/portal.js"
+      ],
+      "screenshot_sha256": {
+        "chromium-start.png": "8bf5f2869859a15b908ccf2fc60401b6d9e53157c7ef9c7f008f0bfa574db572",
+        "chromium-measured.png": "11be0cadc94ee1c1374be40996dc677cca3d8e9eda87ba0e14a686d1245cf243",
+        "chromium-390.png": "4f3e69f452105239c41ba3867a718b726c1f153324456d990a15ff9288c0c1cf",
+        "chromium-1280.png": "42bfa4db637cd0bf228809b5f13eba76b6cf3a9e5b22b1dcb4ec6d318b4d735a"
+      }
+    },
+    {
+      "browser": "firefox",
+      "viewports": [
+        [
+          320,
+          680
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          940,
+          760
+        ],
+        [
+          1280,
+          720
+        ],
+        [
+          1920,
+          1080
+        ]
+      ],
+      "requests": [
+        "/",
+        "/archive/Fig5.json",
+        "/plot.js",
+        "/portal.css",
+        "/portal.js"
+      ],
+      "screenshot_sha256": {
+        "firefox-start.png": "6a3782e4e4f4cd2ffa00b254b558a5802a449367ae730fb2ea259462dac83394",
+        "firefox-measured.png": "274ea271b154333539dc69ca9e6c5271cf230a5ca9944c4f1139904483ec1ea4",
+        "firefox-390.png": "55b8d9ce9b2e38bbcd5b396051a9a12a935d1f330b6927bde00caa1886f09fcb",
+        "firefox-1280.png": "08c1566b2b7a500eff06258cb1ba9b16287f183d2bf18caeec7c47226a5109e3"
+      }
+    }
+  ]
+}
