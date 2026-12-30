@@ -7,6 +7,7 @@
 #include "Application/ProjectFileSet.h"
 #include "Application/ProjectSettingsOutput.h"
 #include "Application/VerifiedSave.h"
+#include "../../../App/ResearchPortal/Fig5Model.h"
 #include "Engine/ProjectRevision.h"
 #include "Engine/TProjectLoadDiagnostics.h"
 #include "Engine/UGlogMirrorSink.h"
@@ -157,6 +158,8 @@ void checkPulses(double amplitude = 0.5)
     NMSDK::lab::NeuronExperimentSession session(NMSDK::lab::NeuronExperimentDefinition{});
     session.reset();
     check(session.hz == 8000., "Wrong Fig5 clock");
+    QString diagnostic;
+    check(NMSDK::portal::checkFig5Model({amplitude}, diagnostic), diagnostic);
     const auto& data = session.result;
     std::size_t column = 0;
     for (int tick = 0; tick < 3200; ++tick) {
@@ -175,6 +178,12 @@ void checkPulses(double amplitude = 0.5)
         const bool pulse = (tick >= 800 && tick < 808) || (tick >= 2400 && tick < 2408);
         check(data.row.at(column) == (pulse ? amplitude : 0.0),
               "Incorrect saved stimulus at tick " + QString::number(tick));
+        QString error;
+        const bool accepted=NMSDK::portal::FixedFig5Stimulus{amplitude}.check(tick,data.row.at(column),error);
+        check(accepted, error);
+        if (pulse && amplitude != 1.0)
+            check(!NMSDK::portal::publishedFig5.check(tick,data.row.at(column),error),
+                  "A modified stimulus was accepted as the original Fig5 input");
     }
     {
         const auto env = RDK::GetEnvironmentLock(0);
@@ -409,6 +418,28 @@ void exercise(const QString& input, const QString& group, const QTemporaryDir& w
     check(interfaceXml(app) == watch, "Saved Watch layout differs");
     check(app.GetProjectConfig().ProjectDescription == config.ProjectDescription, "Description not reloaded");
     checkPulses();
+    // A project edit can be valid for serialization and invalid for this
+    // experiment. Reject it before advancing time, preserving the edit.
+    for (const int amplitude : {-1, 2, 0, 1}) {
+        const auto setting = std::to_string(amplitude);
+        check(MModel_SetComponentPropertyValue(0, "PGenerator", "Amplitude", setting.c_str()) == RDK_SUCCESS,
+              "Cannot prepare a fixed stimulus variant");
+        checkDiagram(amplitude);
+        if (amplitude < 0 || amplitude > 1) {
+            const auto time = MModel_GetDoubleTime(0);
+            QString error;
+            check(!NMSDK::portal::checkFig5Model({double(amplitude)},error) &&
+                  error.contains("PGenerator.Amplitude"), "Out-of-range Fig5 input accepted");
+            check(!NMSDK::portal::checkFig5Model(NMSDK::portal::publishedFig5,error) &&
+                  error.contains("PGenerator.Amplitude"), "Live amplitude differs from request");
+            check(time == MModel_GetDoubleTime(0), "Rejected request advanced the model");
+            checkDiagram(amplitude);
+        } else {
+            checkPulses(amplitude);
+        }
+        checkSavedAmplitude(moved + "/Model_00.xml", "Save");
+        checkSavedAmplitude(moved + "/Parameters_00.xml", "SaveProperties");
+    }
     check(app.CloseProject(), "Cannot close saved project");
     unchanged(projects + "/detached", before);
 }

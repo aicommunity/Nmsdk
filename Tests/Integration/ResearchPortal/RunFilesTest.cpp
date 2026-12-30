@@ -8,6 +8,7 @@
 #include <QTemporaryDir>
 #include <QUuid>
 #include <QtEndian>
+#include <cmath>
 #include <cstdio>
 #include <cstring>
 #include <limits>
@@ -80,7 +81,7 @@ struct Job {
         if (outcome == Outcome::Failed) CHECK(!end.diagnostic.trimmed().isEmpty());
     }
 
-    void rejectResult() const
+    QString rejectResult() const
     {
         QString error;
         RunResult end;
@@ -88,6 +89,7 @@ struct Job {
         QByteArray data("unchanged");
         REJECT(loadResult(dir, record, end, data, error));
         CHECK(end.runId == 999 && data == "unchanged");
+        return error;
     }
 };
 
@@ -100,14 +102,17 @@ QByteArray encoded(double value)
 }
 
 // An independently specified shape and clock, with distinct synthetic signals.
-QByteArray sampleTrace(QJsonArray* reference = nullptr)
+QByteArray sampleTrace(QJsonArray* reference = nullptr, double amplitude = 1.0,
+                       int first = 800, int second = 2400)
 {
     QByteArray data;
     data.reserve(rows * rowBytes);
     for (int tick = 0; tick < rows; ++tick) {
         QJsonArray row;
+        const bool pulse = (tick >= first && tick < first + 8) || (tick >= second && tick < second + 8);
         for (int c = 0; c < columns; ++c) {
-            const double value = c < 2 ? (tick + c) / 8000.0 : (c - 2) * 32.0 + tick * 0.125;
+            const double value = c < 2 ? (tick + c) / 8000.0 :
+                                 c == 8 ? (pulse ? amplitude : 0.0) : (c - 2) * 32.0 + tick * 0.125;
             data.append(encoded(value));
             if (reference) row.append(value);
         }
@@ -225,7 +230,7 @@ void receipts(const QTemporaryDir& workspace, const QString& source)
     replace(samples, trace.left(trace.size() - blockBytes));
     job.rejectResult();
     auto changed = trace;
-    changed.replace(trace.size() - 8, 8, encoded(42.0));
+    changed.replace((rows - 1) * rowBytes + 5 * 8, 8, encoded(42.0)); // IaF.Output[0], not the input.
     replace(samples, changed); // Still finite, same shape and timestamps, wrong bytes.
     job.rejectResult();
     replace(samples, trace);
@@ -244,15 +249,120 @@ void receipts(const QTemporaryDir& workspace, const QString& source)
 
     QJsonObject data;
     bool matches = false;
-    OK(browserResult(trace, reference, data, matches, error));
+    const FixedFig5Stimulus expected{1.0};
+    OK(browserResult(trace, reference, data, matches, error, expected));
     CHECK(matches && data["kind"].toString() == "run" && data["samples"].toArray() == reference);
-    OK(browserResult(changed, reference, data, matches, error));
+    OK(browserResult(changed, reference, data, matches, error, expected));
     CHECK(!matches);
-    REJECT(browserResult(trace.left(blockBytes), reference, data, matches, error));
+    REJECT(browserResult(trace.left(blockBytes), reference, data, matches, error, expected));
     auto row = reference.at(0).toArray();
     row[0] = QJsonValue::Null; // A missing archive time must not silently equal zero.
     reference[0] = row;
-    REJECT(browserResult(trace, reference, data, matches, error));
+    REJECT(browserResult(trace, reference, data, matches, error, expected));
+}
+
+void checkStimulusError(const QString& error, int tick)
+{
+    check(error.contains(QStringLiteral("PGenerator.Output at tick %1:").arg(tick)) &&
+          error.contains("expected") && error.contains("observed"),
+          "first incorrect stimulus sample", __LINE__, error);
+}
+
+QByteArray withInput(QByteArray trace, int tick, double value)
+{
+    CHECK(tick >= 0 && (tick + 1) * rowBytes <= trace.size());
+    trace.replace(tick * rowBytes + 8 * 8, 8, encoded(value));
+    return trace;
+}
+
+// Model an internally consistent but scientifically wrong result. The request,
+// trace length and both hashes remain valid, so the reader must check the signal.
+void replaceWithConsistentHashes(const Job& job, const QByteArray& trace)
+{
+    const auto path = job.dir + "/output/manifest.json";
+    const auto receipt = job.dir + "/receipt.json";
+    auto manifest = readObject(path);
+    CHECK(manifest["bytes"].toInt(-1) == trace.size());
+    replace(job.dir + "/output/trace.bin", trace);
+    manifest["traceSha256"] = digest(trace);
+    replace(path, compact(manifest));
+
+    ExperimentRecord record;
+    CHECK(readRecord(bytes(receipt), record) == RecordError::None && record.result);
+    record.result->artifactSha256 = fileDigest(path);
+    QByteArray updated;
+    CHECK(writeRecord(record, updated) == RecordError::None);
+    replace(receipt, updated);
+}
+
+void stimulus(const QTemporaryDir& workspace, const QString& source)
+{
+    QString error;
+    QJsonArray reference;
+    const auto original = sampleTrace(&reference);
+    for (double invalid : {-1.0, -1e-15, std::nextafter(1.0, 2.0),
+                           std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::infinity()}) {
+        QJsonObject data;
+        bool matches = false;
+        REJECT(browserResult(original, reference, data, matches, error, FixedFig5Stimulus{invalid}));
+        CHECK(error.contains("PGenerator.Amplitude") && data.isEmpty() && !matches);
+    }
+    for (double amplitude : {0.0, 0.25, 0.5, 1.0}) {
+        const FixedFig5Stimulus expected{amplitude};
+        const auto trace = sampleTrace(nullptr, amplitude);
+        QJsonObject data;
+        bool matches = amplitude != 1.0;
+        OK(browserResult(trace, reference, data, matches, error, expected));
+        CHECK(matches == (amplitude == 1.0));
+        const auto samples = data["samples"].toArray();
+        CHECK(samples.size() == rows && data["columns"].toArray().at(8).toString() == "PGenerator.Output");
+        for (int tick : {799, 800, 807, 808, 2399, 2400, 2407, 2408}) {
+            const bool pulse = tick == 800 || tick == 807 || tick == 2400 || tick == 2407;
+            const auto actual = samples.at(tick).toArray().at(8);
+            CHECK(actual.isDouble() && actual.toDouble() == (pulse ? amplitude : 0.0));
+        }
+
+        const auto reject = [&](const QByteArray& bad, int tick) {
+            REJECT(browserResult(bad, reference, data, matches, error, expected));
+            checkStimulusError(error, tick);
+        };
+        if (amplitude != 1.0) reject(original, 800);
+        // With zero amplitude an omitted or shifted zero pulse is identical.
+        if (amplitude != 0.0) {
+            reject(sampleTrace(nullptr, amplitude, rows), 800);          // missing first pulse
+            reject(sampleTrace(nullptr, amplitude, 801), 800);           // one tick late
+            reject(sampleTrace(nullptr, amplitude, 800, 2399), 2399);    // second pulse early
+            reject(withInput(trace, 2407, 0.0), 2407);                    // short second pulse
+        }
+        reject(withInput(trace, 1000, -0.5), 1000);                     // extra stimulus
+        const double wrong = amplitude == 0.0 ? 1e-15 : std::nextafter(amplitude, 2.0);
+        reject(withInput(trace, 2400, wrong), 2400);
+        reject(withInput(trace, rows - 1, 1e-15), rows - 1);            // no tolerance outside pulses
+        reject(withInput(trace, 800, std::numeric_limits<double>::quiet_NaN()), 800);
+    }
+
+    // The pilot request binds amplitude 1. Interrupt just before and inside
+    // both pulses. No reader should demand samples beyond the completed prefix.
+    Id id = firstRun;
+    for (int count : {800, 801, 2400, 2404, 2408, rows}) {
+        const Job job(workspace, source, ++id);
+        const auto outcome = count == rows ? Outcome::Completed :
+                             count == 2404 ? Outcome::Failed : Outcome::Cancelled;
+        const auto diagnostic = outcome == Outcome::Failed ? QStringLiteral("Model stopped") : QString{};
+        const auto prefix = original.left(count * rowBytes);
+        const int tick = count - 1;
+        const auto bad = withInput(prefix, tick, 0.5);
+        REJECT(saveResult(job.dir, job.record, outcome, bad, diagnostic, error));
+        checkStimulusError(error, tick);
+        for (const auto* file : {"/receipt.json", "/output/trace.bin", "/output/manifest.json"})
+            CHECK(!QFileInfo::exists(job.dir + file));
+        OK(saveResult(job.dir, job.record, outcome, prefix, diagnostic, error));
+        job.verify(outcome, prefix);
+        replaceWithConsistentHashes(job, bad);
+        checkStimulusError(job.rejectResult(), tick);
+        replaceWithConsistentHashes(job, prefix);
+        job.verify(outcome, prefix);
+    }
 }
 
 void failures(const QTemporaryDir& workspace, const QString& source)
@@ -321,6 +431,7 @@ int main(int argc, char** argv)
         const auto source = QDir(args.at(1)).absolutePath();
         if (args.at(2) == "Inputs") inputs(workspace, source);
         else if (args.at(2) == "Receipts") receipts(workspace, source);
+        else if (args.at(2) == "Stimulus") stimulus(workspace, source);
         else if (args.at(2) == "Failures") failures(workspace, source);
         else return 2;
     } catch (const std::exception& e) {

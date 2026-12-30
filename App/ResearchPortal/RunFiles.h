@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ExperimentRecord.h"
+#include "Fig5Stimulus.h"
 #include <QJsonArray>
 #include <QJsonObject>
 
@@ -31,6 +32,6 @@ bool saveResult(const QString& dir, const ExperimentRecord& job, Outcome outcome
 bool loadResult(const QString& dir, const ExperimentRecord& job, RunResult& result,
                 QByteArray& trace, QString& error);
 bool browserResult(const QByteArray& trace, const QJsonArray& reference,
-                   QJsonObject& data, bool& matchesArchive, QString& error);
+                   QJsonObject& data, bool& matchesArchive, QString& error, FixedFig5Stimulus stimulus);
 
 } // namespace NMSDK::portal

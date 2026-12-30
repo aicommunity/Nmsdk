@@ -1,0 +1,309 @@
+{
+  "stage": "06.03",
+  "stage_status": "running",
+  "scope": "Fixed Fig5 startup parameters and observed stimulus only",
+  "report": "FixedInput.md",
+  "report_sha256_lf": "d14c3fb4dfed5e6a4765203fb2a0adfb7e6c71ec5297c784e61603c555456256",
+  "revision": "894e268cca72ca5e3cd1f0ae3b1f1d92585025ff",
+  "rdk": "43684995734c46bc1b00dcb8122c42caec454681",
+  "date": "2026-12-30",
+  "export_patch_sha256": "43d7a8b55c65e6912f0d0482c6b4aa57a1ab9d14bc81a52dfa2bf840852231f3",
+  "source_sha256_lf": {
+    "App/NeuroModelerConsole/PortalWorker.cpp": "bf4c6cc8cb9e61b5b66c92737dfe2688e30a3803be1e4222a2bd349225f75d93",
+    "App/ResearchPortal/Fig5Model.h": "617fd39b72ab176aeac5652c9dca7236f239ca61054536fc652e08ea1214e625",
+    "App/ResearchPortal/Fig5Stimulus.h": "fc1d3943e6e03f76507ddc32d00fd1821c66f32e3236698f809582ed2d491698",
+    "App/ResearchPortal/RunFiles.cpp": "43f152ed5b925f3a85fc3a51ddca7407c40573204038025215f590952f12bbef",
+    "App/ResearchPortal/RunFiles.h": "b154bc595d8490e4abbb00e5ec1148a54f064b7fc865308c6fda55679d68cc43",
+    "App/ResearchPortal/RunQueue.cpp": "c0ecacb1886e6aa770dafda6ac417c6ca7a7e93eb3e5a8efc6232bd5bc49713c",
+    "Scripts/ResearchPortal/disk_integration.py": "ee532a9e7a684380216edfc8c1b9df6c69a60d362dbe3ab977591a2f53abb33b",
+    "Scripts/ResearchPortal/dispatch_integration.py": "c153c9208ee20b79bcd093febc1d10b31b8024e65c379bf708dec1f8484eb363",
+    "Tests/Integration/ResearchPortal/CMakeLists.txt": "a5e2e7de54ea6b102cb414deede306bbe581a706b033f16e831bc2ac727f4f0c",
+    "Tests/Integration/ResearchPortal/ProjectCopyTest.cpp": "46d703ddddf72d2ce4813d62a21e8335de19d5691126956fc566708f50765b61",
+    "Tests/Integration/ResearchPortal/RunFilesTest.cpp": "8637d96ea9a46993c6a9f80ab1dcd3884d48a33b1ddec7132a063c33d10c1242"
+  },
+  "common_suite": {
+    "run_files": [
+      "Inputs",
+      "Receipts",
+      "Failures",
+      "Stimulus"
+    ],
+    "project": [
+      "Copy",
+      "Refusals",
+      "Reopen"
+    ],
+    "disk": [
+      "same-project",
+      "shared-parameters",
+      "same-size-and-time",
+      "removed",
+      "new-history",
+      "empty-settings",
+      "readme"
+    ],
+    "independent_reopens": 2,
+    "ticks_each": 3200,
+    "dispatcher": [
+      "exclusive dispatcher",
+      "duplicate submit",
+      "conflict",
+      "pause at zero",
+      "cancel queued",
+      "reconnect portal",
+      "restart dispatcher",
+      "same worker",
+      "duplicate worker",
+      "duplicate resume",
+      "late cancel",
+      "cancel paused",
+      "manifest write failure",
+      "full automatic execution",
+      "truncated result",
+      "terminal recovery",
+      "lost snapshot retains slot across restart",
+      "same worker after recovery",
+      "no-op cancellation conflict after restart",
+      "pending cancel at completion",
+      "queue write failure preserves accepted commands",
+      "damaged command history refused"
+    ]
+  },
+  "validation": {
+    "signals": "Compare PGenerator.Output at each available tick, also on interrupted prefixes",
+    "accepted_fixed_amplitude": [
+      0,
+      1
+    ],
+    "pulse_ticks_inclusive": [
+      [
+        800,
+        807
+      ],
+      [
+        2400,
+        2407
+      ]
+    ],
+    "synthetic_trace_amplitudes": [
+      0,
+      0.25,
+      0.5,
+      1
+    ],
+    "receipt_lengths": [
+      800,
+      801,
+      2400,
+      2404,
+      2408,
+      3200
+    ],
+    "reopened_engine_amplitudes": [
+      0.5,
+      0,
+      1
+    ],
+    "disk_recovery_amplitude": 0.75,
+    "rejected_edit_kept_without_advancing_clock": [
+      -1,
+      2
+    ]
+  },
+  "fixed_original_runs_per_platform": {
+    "scenarios": [
+      "live",
+      "unpaused",
+      "finish_race"
+    ],
+    "samples": 3200,
+    "columns": 9,
+    "bytes_each": 230400,
+    "identical_sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+    "peak_indices_zero_based": [
+      913,
+      924
+    ],
+    "max_abs_errors_vs_archive": [
+      0.0,
+      5.551115123125783e-17,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "platforms": {
+    "W1": {
+      "system": "Windows AMD64",
+      "qt": "5.15.2",
+      "common_suite": "passed",
+      "program_sha256": {
+        "NeuroModelerConsole": "273a12ee3d89205e8f9ef63b8210d767027be07861f3f8538b3b6eb3e129eb59",
+        "NeuroModelerPortal": "784f9350ac3ce7c0c98ccd78412655830f92ef230d7f95fa910dfed55ea22926",
+        "NeuroModelerDispatcher": "1b7faed6dd4ded47c1851c7a54ca7f7438ce8438923a8a82cfafba009cfaf465",
+        "ProjectCopyTest": "e8a91507919ac8ca65c66a1d8882fb10b5af9935f81f3038220788d2388a2b96",
+        "RunFilesTest": "a0c25c1a0943b74ef51c9e41bb09264a82018c0d4de3a0d596d8e26dfa62502a"
+      },
+      "reports_sha256": {
+        "summary": "374fce05b3a70e8e642d6e65ca149361f20fc07d51b104e0ac5250d34ad75614"
+      }
+    },
+    "W2": {
+      "system": "Windows x64",
+      "qt": "5.15.2",
+      "common_suite": "passed",
+      "program_sha256": {
+        "NeuroModelerConsole": "965e6e59f7049ea0b07b674cb4a3927de773a891db17ff854e7e1ee5f4ad34db",
+        "NeuroModelerPortal": "98df18cafccc8376bc23675e1b8206944bb74b999ebbe8d82f7396bff97b86ba",
+        "NeuroModelerDispatcher": "0f7053110485094bb53f46f683d062cea3d3acf24b97e40e2b5ad45474aed5a7",
+        "RunFilesTest": "9f9159dec7e6b8732f18692d3936b0fc14c6247f5f7def243cf9ebd5875333fb",
+        "ProjectCopyTest": "cd57baabc6d2501e5e5d6bf0647534164c8fb992d7ae2bf10459b7f6d4162894"
+      },
+      "reports_sha256": {
+        "summary": "837edea2c72d60b81a663b4179757d44a29f7d7da7d75c43ab0d5778bbd9a0db"
+      }
+    },
+    "L1": {
+      "system": "Linux x64",
+      "qt": "5.15.3",
+      "common_suite": "passed",
+      "program_sha256": {
+        "ProjectCopyTest": "166f8c1840d3d650009b106ffbe68379e84bf081466aadb16b5c308cbb2a52f3",
+        "NeuroModelerConsole": "22a323e25afb14455774b845d57f604c50b600ed8600abab411b2cf357a0b859",
+        "NeuroModelerPortal": "6aadfcd62b54b151aca450914f2cccd28d0497a411de9fddd430e46e623b1dfc",
+        "NeuroModelerDispatcher": "9544aa2f4c18d9302165cee7215f376c2a8b1add1893074c6bb594a211d86733",
+        "RunFilesTest": "9233d68d3f610f3a8af4a4f9bf51d8712bf11b4cf7262f7b59b2a6cf4b3a5d01"
+      },
+      "reports_sha256": {
+        "input01-Copy.log": "0af2c767c12b84ecb78c50207694eadacb523c2d3487969bd4ebc23d4db5e1ac",
+        "input01-digests.log": "2502712de1394d0a0de9739fe98472195a764d7325fea7add4cab93a607b7187",
+        "input01-Disk.log": "1857f9847fe4a44fe76b78e69d702ab6e9ce6880b1d3ce647caf3c05bc8b5173",
+        "input01-Dispatch.log": "b8f8201a9cdb50606f4d97d874553f9f96596e019a834d68be50e230bc9cab04",
+        "input01-Failures.log": "c4fa47b17e80106f5aea159567faaf90a8a726f9d44fabc176140f08c8a81572",
+        "input01-Inputs.log": "3403aaf4cfc1863d873ad4dc53672e9ff3ec99707c10c05e9626b43938916440",
+        "input01-Receipts.log": "24d910ec1536932f0231b9df46d5533c14a4e69cec6ab2d60728deef90ee9499",
+        "input01-Refusals.log": "5335deef6e0beb7efc880d99234a664c3870f0d0f3bb4a51697503b5e7515798",
+        "input01-Reopen.log": "2b62f947683eb73b9e726b0552c923a9140b112ad0518bab9da613b376e9403e",
+        "input01-Stimulus.log": "193edee32088dd457f608965a276157c4259f45473305afbada6ee2db187ad26"
+      }
+    },
+    "L2": {
+      "system": "Linux x64",
+      "qt": "6.2.4",
+      "common_suite": "passed",
+      "program_sha256": {
+        "ProjectCopyTest": "4c77736233ed5e05bb7bad555a22bee47c3f3766636a0ca39a0d5d95db513808",
+        "NeuroModelerConsole": "51b56516162ccf417a248f6e161dcd109d1df60a66e028ab5d04a04c27e51235",
+        "NeuroModelerPortal": "31d7bb984a988e242a724e56d39aeb91fb5342bfecfe871f6ff079a18233d8ba",
+        "NeuroModelerDispatcher": "ea0ecdd6e2d44c3227279f7e68d9e18a6c50a1cbb866102d68e9f92dad14acd7",
+        "RunFilesTest": "b68b5abdd312f3600886f714ab966aafeb45733e3cdd7e47eba75d3e6bbd9e0a"
+      },
+      "reports_sha256": {
+        "input01-Copy.log": "0af2c767c12b84ecb78c50207694eadacb523c2d3487969bd4ebc23d4db5e1ac",
+        "input01-digests.log": "3b9c50f4e11e1d9388316cef69be6faa6249f8fbcc2211c7f75faa200b5a3658",
+        "input01-Disk.log": "861c55054a97d7626a657d8bd26ee14b7151866ce3447d8323c63f32a0a80c06",
+        "input01-Dispatch.log": "e55c5343f11b2fccc58f0fd13262985ffc90d98d285075b143a6fc2cf14057c1",
+        "input01-Failures.log": "ab75973088df5a401c6067ce27ba3c0730c0e06ad504c109e695fdc9ab26d142",
+        "input01-Inputs.log": "bc007f9c0bedd716c83229464e8c1e33f7a856826c516e3057643605fe49b619",
+        "input01-Receipts.log": "2a042606df0054f7db5a1d9799af13e7118a4fe90533371c9ac2afd9ab48bbf6",
+        "input01-Refusals.log": "5335deef6e0beb7efc880d99234a664c3870f0d0f3bb4a51697503b5e7515798",
+        "input01-Reopen.log": "2b62f947683eb73b9e726b0552c923a9140b112ad0518bab9da613b376e9403e",
+        "input01-Stimulus.log": "db0937738719938b9a73e30876a1261be0b09e0e0a383c1b2b9a717517bc09d8"
+      }
+    },
+    "workstation": {
+      "system": "Windows x64",
+      "qt": "5.15.2",
+      "common_suite": "passed",
+      "program_sha256": {
+        "NeuroModelerConsole": "80f723c1ae7408458ae4153f124b54e8bc7014139acf8dca9bf15d7ade6c5e33",
+        "NeuroModelerPortal": "8379a1102b079fafac429a70bd38409f91fc96cc76b510de3d0bf9af37bfb2ab",
+        "NeuroModelerDispatcher": "089a378b2d0700c75f45e96fa839cecf1e76da54aa666ba0af804a911ea45d37",
+        "ProjectCopyTest": "af0d5d736165b8c05b06beceb0ab51ef06fe769323eee8bd83fac8015acfc1e8",
+        "RunFilesTest": "db82020d564e1c19427d945314efa54fc4941baab7509587e1978cf978f6f7fd"
+      },
+      "reports_sha256": {
+        "ctest": "2e49d5bd86f782f7664af1785cd845ae13bf5ce97a185b62413c7cf34c477146"
+      }
+    }
+  },
+  "workstation_only": {
+    "passed_groups": [
+      "ProjectFileSet",
+      "ResearchPortal.Ledger",
+      "ResearchPortal.Verifiers",
+      "ResearchPortal.Fig5Method",
+      "ResearchPortal.PilotData",
+      "ResearchPortal.Manual",
+      "ResearchPortal.GuiCommands",
+      "ResearchPortal.Studies",
+      "ResearchPortal.Inventory",
+      "Rdk.FeedbackLinks.Pool",
+      "Rdk.FeedbackLinks.Reconnect",
+      "Rdk.FeedbackLinks.Errors",
+      "Rdk.FeedbackLinks.PeerError",
+      "PulseLib_IntervalScale",
+      "WatchReliabilityTest",
+      "ResearchPortal.ArchiveData",
+      "ResearchPortal.ArchiveMutations",
+      "ResearchPortal.RecordRoundTrip",
+      "ResearchPortal.RecordSchema",
+      "ResearchPortal.RecordAddresses",
+      "ResearchPortal.RecordTimeline",
+      "ResearchPortal.RecordReplay",
+      "ResearchPortal.RecordConditions",
+      "ResearchPortal.RecordOutcome",
+      "ResearchPortal.DataReader",
+      "ResearchPortal.Server.Resources",
+      "ResearchPortal.Server.Boundaries",
+      "ResearchPortal.Server.Lifecycle",
+      "ResearchPortal.Server.Timeout",
+      "ResearchPortal.Server.Bridge",
+      "ResearchPortal.Browser.chromium",
+      "ResearchPortal.Browser.firefox",
+      "ResearchPortal.RunFiles.Inputs",
+      "ResearchPortal.RunFiles.Receipts",
+      "ResearchPortal.RunFiles.Failures",
+      "ResearchPortal.RunFiles.Stimulus",
+      "ResearchPortal.Dispatch",
+      "ResearchPortal.DispatchBrowser.chromium",
+      "ResearchPortal.DispatchBrowser.firefox",
+      "ResearchPortal.Desktop.Schema",
+      "ResearchPortal.Desktop.Lifecycle",
+      "ResearchPortal.Desktop.Instances",
+      "ResearchPortal.Designer.Instances",
+      "ResearchPortal.Save.Http",
+      "ResearchPortal.Desktop.chromium",
+      "ResearchPortal.Designer.chromium",
+      "ResearchPortal.Save.chromium",
+      "ResearchPortal.Desktop.firefox",
+      "ResearchPortal.Designer.firefox",
+      "ResearchPortal.Save.firefox",
+      "ResearchPortal.Live.Build",
+      "ResearchPortal.Live.Http",
+      "ResearchPortal.Live.chromium",
+      "ResearchPortal.Live.firefox",
+      "ResearchPortal.Desktop.Windows",
+      "ResearchPortal.Project.Copy",
+      "ResearchPortal.Project.Refusals",
+      "ResearchPortal.Project.Reopen",
+      "ResearchPortal.Project.Disk"
+    ],
+    "browsers": [
+      "chromium",
+      "firefox"
+    ],
+    "verifier_cases": 89,
+    "file_set_cases": 22
+  },
+  "resolved_failure": "An initial attempt to execute a serialized amplitude of -1 reached the Article2022 input guard. The two original pulse limits are now checked before the first tick. Serialization still preserves the value.",
+  "limits": [
+    "A zero trace cannot identify pulse timing. An interrupted prefix before the first pulse cannot establish the stimulus amplitude.",
+    "The dispatcher in this revision accepts the original pilot only. Changed inputs were exercised with the engine and synthetic traces separately.",
+    "No unsaved GUI handoff, choice of execution process, interactive replay, network management or independent scientific assessment is certified here."
+  ]
+}

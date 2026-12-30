@@ -3,6 +3,7 @@
 #include "ExperimentRecord.h"
 #include "RunFiles.h"
 #include "rdk_cpp_initdll.h"
+#include "../ResearchPortal/Fig5Model.h"
 #include "Application/UAppCore.h"
 #include "Application/UEngineControl.h"
 #include "Application/UServerTransportTcp.h"
@@ -57,6 +58,10 @@ void appendRow(QByteArray& trace, const lab::NeuronExperimentResult& result,
     std::array<quint64, fields.size()> row{};
     for (std::size_t i = 0; i < fields.size(); ++i) {
         const double value = result.row.at(columns[i]);
+        if (i == fields.size() - 1) {
+            QString error;
+            if (!publishedFig5.check(tick,value,error)) throw std::runtime_error(error.toStdString());
+        }
         if (!std::isfinite(value))
             throw std::runtime_error("Non-finite Fig5 sample");
         if (i < 2 && std::abs(value - static_cast<double>(tick + i) / frequency) > 1e-12)
@@ -114,11 +119,12 @@ Outcome calculate(const QString& dir, const ExperimentRecord& job, QByteArray& t
     checkCalculation();
     if (session.hz != frequency)
         throw std::runtime_error("Fig5 requires 8000 Hz");
+    QString error;
+    if (!checkFig5Model(publishedFig5,error)) throw std::runtime_error(error.toStdString());
     Columns columns{};
     quint64 ticks = 0;
     QString lastState;
     QElapsedTimer sinceProgress;
-    QString error;
     while (true) {
         // A request received after the final tick cannot change a completed experiment.
         const auto action = ticks == target ? QStringLiteral("run") : requestedAction(dir, job, error);
