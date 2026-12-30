@@ -67,6 +67,10 @@ async function request(path,command,controller=new AbortController()) {
   try {
     const reply=await fetch(path,options);
     const value=await reply.json();
+    if(path==='/api/lab' && reply.status===409 && value?.ok===false && value.version===1 &&
+       value.id===command.id && value.pid===command.pid && Object.keys(value).length===5 &&
+       labErrors.has(value.error)) throw new Rejection(labErrors.get(value.error),value.error);
+    if(path==='/api/lab' && reply.status!==200) throw Error();
     // Keep the GUI identity on a refusal. A lost edit reply has a different outcome.
     if(path==='/api/designer' && value?.ok===false && (reply.status===409 ||
        (reply.status===503 && value.error==='instance_unavailable'))) return value;
@@ -163,6 +167,319 @@ function renderLab(row,item,current) {
   field('Ticks').textContent=run.ticks;
   field('Time').textContent=milliseconds.format(run.ticks*1000/run.hz)+' мс';
   field('Hz').textContent=run.hz+' Гц';
+  const toggle=row.querySelector('[data-action="lab"]');
+  toggle.hidden=!!run.points;
+  toggle.setAttribute('aria-label','Управление консолью лаборатории, PID программы '+pid);
+  labButton(row);
+}
+
+// A selected laboratory always keeps the original address. The directory
+// supplies availability, never a new destination for an outstanding command.
+const labOperations={labStep:'Шаг',labPause:'Пауза',labResume:'Продолжить',labCancel:'Стоп'};
+const labErrors=new Map([
+  ['lab_unavailable','Проверьте, что окно лаборатории активно и видно.'],
+  ['project_changed','В лаборатории уже другой проект.'],
+  ['run_changed','В лаборатории уже другой запуск.'],
+  ['revision_conflict','Управление изменилось. Сверьте состояние.'],
+  ['invalid_transition','Это действие уже недоступно.'],
+  ['editor_busy','Окно занято. Завершите действие в программе.'],
+  ['unsupported_model','Управление этим экспериментом недоступно.'],
+  ['unavailable','Лаборатория недоступна.'],
+  ['command_conflict','Номер команды уже использован.'],
+  ['receipt_missing','Квитанция не найдена.']
+]);
+const labKey='NeuroModeler.lab.pending.v1';
+let laboratory;
+const labTerminal=phase=>['completed','cancelled','failed'].includes(phase);
+const labAddress=({id,pid,project,runId})=>({id,pid,project,runId});
+const addressed=(s,reply)=>Object.entries(s.address).every(([k,v])=>reply[k]===v);
+const permitsLab=(action,phase)=>action==='labCancel' ? !labTerminal(phase) && phase!=='stopping' :
+  action==='labPause' ? phase==='running' : phase==='paused';
+
+function labButton(row) {
+  const button=row.querySelector('[data-action="lab"]');
+  if(button.hidden) return;
+  const {instanceId,pid,current,active}=row.dataset;
+  const {project,runId,visible,minimized}=row.querySelector('.instanceLab').dataset;
+  const s=laboratory;
+  const selected=s && addressed(s,{id:instanceId,pid,project,runId});
+  button.setAttribute('aria-expanded',String(!!selected));
+  button.disabled=current!=='true' || active!=='neuron-lab' || visible!=='true' || minimized!=='false' ||
+    !!(s && !selected && (s.pending || s.busy || s.confirm));
+}
+
+function labItem(s) {
+  if(!active() || $('instancePanel').dataset.state!=='ready') return;
+  const item=lastInstances.find(x=>x.id===s.address.id && x.pid===s.address.pid);
+  if(!item || item.connection!=='online' || item.switching) return;
+  const {lab}=item, run=lab?.run;
+  if(!run || run.points || lab.project!==s.address.project || run.id!==s.address.runId ||
+     lab.label!==s.label || run.hz!==s.hz || (s.child && run.pid && s.child!==run.pid)) return;
+  return item;
+}
+
+function labIssue(s) {
+  const item=labItem(s);
+  if(!item) return 'Связь или адрес запуска не подтверждены. Проверьте список экземпляров.';
+  const win=item.windows.find(w=>w.scenario==='neuron-lab');
+  if(item.active!=='neuron-lab' || !win.visible || win.minimized)
+    return 'Вернитесь в окно лаборатории и разверните его для управления.';
+  if(!s.fresh) return s.failure || 'Дождитесь сверки с лабораторией.';
+  if(labTerminal(item.lab.run.phase) || labTerminal(s.status.phase)) return 'Этот запуск завершён.';
+  if(item.lab.run.phase==='stopping' || s.status.phase==='stopping') return 'Ожидаем завершения консоли.';
+  return '';
+}
+
+function validLabReply(s,r,pending=null,receipt=false) {
+  if(!r || r.ok!==true || r.version!==1 || Object.keys(r).length!==15 || !addressed(s,r) ||
+     !uuid(r.control) || r.hz!==s.hz || typeof r.replayed!=='boolean' ||
+     (r.actor==='desktop' ? r.command!=='' : r.actor!=='portal' || !uuid(r.command)) ||
+     (s.child && r.childPid && s.child!==r.childPid)) return false;
+  const run={id:r.runId,pid:r.childPid,phase:r.phase,ticks:r.ticks,hz:r.hz,point:0,points:0};
+  if(!validLab({view:'project',project:r.project,label:s.label,run},r.pid)) return false;
+  if(!pending) return r.operation==='labStatus' && !r.replayed;
+  const {body:b,before}=pending;
+  if(r.actor!=='portal' || r.operation!==b.action || r.command!==b.command ||
+     r.control===b.control || (receipt && !r.replayed) || r.ticks<before.ticks) return false;
+  if(b.action==='labCancel') return r.phase==='stopping';
+  if(b.action==='labPause') return r.phase==='paused' || r.phase==='pausing';
+  return r.phase==='running' && r.ticks===before.ticks;
+}
+
+function rememberLab(s,pending) {
+  s.pending=pending;
+  s.checked=false;
+  try {
+    if(pending) sessionStorage.setItem(labKey,JSON.stringify(pending));
+    else sessionStorage.removeItem(labKey);
+  } catch { /* The in-memory receipt address survives while this page stays open. */ }
+}
+
+function restoreLab() {
+  try {
+    const pending=JSON.parse(sessionStorage.getItem(labKey));
+    const {body:b,before,label}=pending;
+    if(!b || Object.keys(b).length!==7 || typeof b.action!=='string' || !Object.hasOwn(labOperations,b.action) ||
+       !isId(b.id) || !isId(b.pid) || !uuid(b.command) || b.control!==before.control ||
+       !permitsLab(b.action,before.phase)) return;
+    const s={address:labAddress(b),child:before.childPid,hz:before.hz,label,pending};
+    if(validLabReply(s,before)) return s;
+  } catch { /* Invalid storage can never authorize a command. */ }
+}
+
+function stopLabPoll(s) {
+  clearTimeout(s.timer);
+  s.read?.abort();
+  s.read=null;
+}
+
+function syncLab() {
+  const s=laboratory;
+  if(!s) return;
+  if(!labItem(s)) {
+    stopLabPoll(s);
+    s.fresh=false;
+  }
+  renderLabControl(s);
+  if(labItem(s) && !s.pending && !s.busy && !s.fresh) readLab(s);
+}
+
+function renderLabControl(s) {
+  for(const row of $('instances').children) labButton(row);
+  const panel=$('labControl');
+  panel.hidden=!s;
+  if(!s) return;
+  const a=s.address, r=s.status, issue=labIssue(s), b=s.pending?.body;
+  if(s.confirm && (issue || s.confirm!==r?.control)) {
+    s.confirm=null;
+    s.note='Подтверждение отменено. Проверьте окно и состояние расчёта.';
+  }
+  const state=s.busy || (b ? 'unknown' : s.confirm ? 'confirm' : !s.fresh ? 'unavailable' : issue ? 'blocked' : 'ready');
+  Object.assign(panel.dataset,{state,instanceId:a.id,pid:a.pid,project:a.project,runId:a.runId,
+    childPid:r?.childPid||'',phase:r?.phase||'',ticks:r?.ticks??'',control:r?.control||'',
+    actor:r?.actor||'',command:r?.command||'',receipt:s.proof?.command||'',pending:b?.command||''});
+  setText($('labTarget'),(s.label || 'Отдельный проект')+' · NeuroModeler · ID '+a.id+' · PID '+a.pid);
+  setText($('labAddress'),'NeuroModelerConsole'+(r?.childPid ? ' · PID '+r.childPid :
+    !r && s.child ? ' · последний PID '+s.child : '')+' · '+s.hz+' Гц');
+  setText($('labProjectId'),a.project);
+  setText($('labRunId'),a.runId);
+  $('labNow').hidden=!r;
+  if(r) {
+    setText($('labCurrent'),(s.fresh ? '' : 'Последние данные · ')+labPhases[r.phase]+' · тактов '+r.ticks+
+      ' · '+milliseconds.format(r.ticks*1000/r.hz)+' мс');
+    setText($('labActor'),r.actor==='desktop' ? 'Последнее действие в программе' : 'Последнее действие в портале · '+r.command);
+  }
+  setText($('labIssue'),issue);
+  $('labClose').disabled=!!(s.pending || s.busy);
+  $('labActions').hidden=!!s.confirm || !!s.pending;
+  for(const action of Object.keys(labOperations)) {
+    $(action).hidden=!r || !permitsLab(action,r.phase);
+    $(action).disabled=!!(issue || s.busy || s.pending || s.confirm);
+  }
+  $('labRefresh').disabled=!!s.busy || !labItem(s);
+  $('labConfirmation').hidden=!s.confirm;
+  $('labBack').disabled=$('labCommit').disabled=!!s.busy || !s.confirm;
+  if(s.confirm) setText($('labScope'),$('labTarget').textContent+' · '+$('labAddress').textContent+' · запуск '+a.runId);
+  $('labRecovery').hidden=!s.pending || s.busy==='writing';
+  $('labReceipt').disabled=!!s.busy;
+  $('labRelease').hidden=!s.checked || !!s.busy;
+  const waiting={checking:'Сверяем адрес и состояние…',writing:'Передаём команду…',reading:'Читаем квитанцию…'};
+  setText($('labNote'),waiting[s.busy] || (b ? 'Исход команды «'+labOperations[b.action]+'» неизвестен. Повторной отправки не будет.' : s.note||''));
+  $('labProof').hidden=!(s.pending || s.proof);
+  if(b) setText($('labProof'),'Команда '+b.command+(s.checked ? ' · Квитанция не подтверждена.' : ''));
+  else if(s.proof) setText($('labProof'),'Приём команды «'+labOperations[s.proof.operation]+'» подтверждён'+
+    (s.proof.replayed ? ' по квитанции' : '')+' · '+s.proof.command+' · тактов при приёме '+s.proof.ticks+'.');
+}
+
+async function readLab(s,preflight=false) {
+  if(s!==laboratory || s.read || s.pending || (s.busy && !preflight) || !labItem(s)) return false;
+  clearTimeout(s.timer);
+  const c=s.read=new AbortController();
+  try {
+    const reply=await request('/api/lab',{action:'labStatus',...s.address},c);
+    if(s.read!==c || s!==laboratory) return false;
+    const run=labItem(s)?.lab.run, prev=s.status, proof=s.proof;
+    if(!run || !validLabReply(s,reply) || reply.ticks<run.ticks ||
+       (run.pid && reply.childPid && run.pid!==reply.childPid) ||
+       (labTerminal(run.phase) && run.phase!==reply.phase) ||
+       // A phase change may advance control again, but the revision consumed
+       // by an acknowledged action is never current, even at the same tick.
+       reply.control===s.spent || (proof && (reply.ticks<proof.ticks ||
+        (reply.control===proof.control && (reply.actor!==proof.actor || reply.command!==proof.command)))) ||
+       (prev && (reply.ticks<prev.ticks || (labTerminal(prev.phase) && reply.phase!==prev.phase) ||
+        (prev.control===reply.control && (prev.actor!==reply.actor || prev.command!==reply.command)))))
+      throw Error();
+    s.child ||= reply.childPid;
+    s.status=reply;
+    s.fresh=true;
+    s.failure='';
+    return true;
+  } catch(error) {
+    if(s.read===c) {
+      s.fresh=false;
+      s.failure=error instanceof Rejection ? error.message : 'Ответ лаборатории не подтверждён.';
+    }
+    return false;
+  } finally {
+    if(s.read===c && s===laboratory) {
+      s.read=null;
+      renderLabControl(s);
+      if(!preflight && labItem(s) && !(s.fresh && labTerminal(s.status.phase)))
+        s.timer=setTimeout(()=>readLab(s),s.fresh && s.status.phase!=='paused' ? 350 : 1500);
+    }
+  }
+}
+
+async function submitLab(s,receipt=false) {
+  const p=s.pending;
+  const body=receipt ? {...p.body,action:'labReceipt',operation:p.body.action} : p.body;
+  s.busy=receipt ? 'reading' : 'writing';
+  s.fresh=false;
+  s.note='';
+  renderLabControl(s);
+  try {
+    const reply=await request('/api/lab',body);
+    if(!validLabReply(s,reply,p,receipt)) throw Error();
+    s.spent=p.body.control;
+    s.proof=reply;
+    rememberLab(s,null);
+  } catch(error) {
+    if(receipt) s.checked=true;
+    else if(error instanceof Rejection && error.code!=='receipt_missing') {
+      s.note='Команда отклонена. '+error.message;
+      rememberLab(s,null);
+    }
+  } finally {
+    s.busy='';
+    renderLabControl(s);
+    // The acknowledgement describes acceptance, not the current clock.
+    if(!s.pending) readLab(s);
+    if(active() && document.activeElement===document.body) $('labNote').focus({preventScroll:true});
+  }
+}
+
+async function actLab(action,confirmed=false) {
+  const s=laboratory;
+  if(!s || s.busy || s.pending || labIssue(s) || !permitsLab(action,s.status.phase)) return;
+  if(action==='labCancel' && !confirmed) {
+    s.confirm=s.status.control;
+    renderLabControl(s);
+    $('labConfirmTitle').focus();
+    return;
+  }
+  if(confirmed ? s.confirm!==s.status.control : s.confirm) return;
+  const control=s.status.control;
+  stopLabPoll(s);
+  s.busy='checking';
+  renderLabControl(s);
+  // A mode change or a new operation in Qt invalidates the user's choice.
+  if(confirmed) await pollInstances();
+  if(!await readLab(s,true) || labIssue(s) || s.status.control!==control ||
+     !permitsLab(action,s.status.phase) || (confirmed && s.confirm!==control)) {
+    s.busy='';
+    s.confirm=null;
+    s.note='Команда не отправлена. Сверьте адрес и состояние расчёта.';
+    renderLabControl(s);
+    if(labItem(s)) s.timer=setTimeout(()=>readLab(s),750);
+    return;
+  }
+  const body={action,...s.address,control,command:crypto.randomUUID()};
+  s.confirm=null;
+  s.proof=null;
+  rememberLab(s,{body,before:s.status,label:s.label});
+  await submitLab(s);
+}
+
+function bindLab() {
+  laboratory=restoreLab();
+  renderLabControl(laboratory);
+  $('instances').addEventListener('click',event=>{
+    const button=event.target.closest('button[data-action="lab"]');
+    if(!button || button.disabled || button.hidden) return;
+    const row=button.closest('li'), {instanceId:id,pid}=row.dataset;
+    const {project,runId}=row.querySelector('.instanceLab').dataset;
+    const address={id,pid,project,runId};
+    if(!laboratory || !addressed(laboratory,address)) {
+      if(laboratory) stopLabPoll(laboratory);
+      const item=lastInstances.find(x=>x.id===id && x.pid===pid);
+      if(!item?.lab?.run) return;
+      const s={address,label:item.lab.label,child:item.lab.run.pid,hz:item.lab.run.hz};
+      if(!labItem(s)) return;
+      laboratory=s;
+      syncLab();
+    }
+    $('labControlTitle').focus({preventScroll:true});
+    $('labControl').scrollIntoView({block:'nearest'});
+  });
+  for(const action of Object.keys(labOperations)) $(action).onclick=()=>actLab(action);
+  $('labRefresh').onclick=()=>readLab(laboratory);
+  $('labCommit').onclick=()=>actLab('labCancel',true);
+  $('labBack').onclick=()=>{
+    laboratory.confirm=null;
+    renderLabControl(laboratory);
+    $('labCancel').focus();
+  };
+  $('labConfirmation').onkeydown=event=>{if(event.key==='Escape') $('labBack').click();};
+  $('labReceipt').onclick=()=>{
+    const s=laboratory;
+    if(s?.pending && !s.busy) submitLab(s,true);
+  };
+  $('labRelease').onclick=()=>{
+    const s=laboratory;
+    if(!s?.pending || s.busy || !s.checked) return;
+    rememberLab(s,null);
+    s.note='Сверка завершена без подтверждения. Исход команды неизвестен.';
+    syncLab();
+    $('labControlTitle').focus();
+  };
+  $('labClose').onclick=()=>{
+    if(!laboratory || laboratory.busy || laboratory.pending) return;
+    stopLabPoll(laboratory);
+    const button=$('instances').querySelector('[data-action="lab"][aria-expanded="true"]');
+    laboratory=null;
+    renderLabControl(null);
+    (button && !button.disabled ? button : $('instanceTitle')).focus();
+  };
 }
 
 function designerButton(row) {
@@ -228,11 +545,13 @@ function showInstances(state,note,rows=[]) {
   list.hidden=!rows.length;
   if(rows.length!==list.children.length || rows.some((row,i)=>!row.isEqualNode(list.children[i]))) {
     const focused=document.activeElement.closest('#instances > li')?.dataset;
+    const action=document.activeElement.dataset.action;
     list.replaceChildren(...rows);
     if(focused) rows.find(row=>row.dataset.instanceId===focused.instanceId && row.dataset.pid===focused.pid)
-      ?.querySelector('button').focus({preventScroll:true});
+      ?.querySelector(action==='lab' ? '[data-action="lab"]' : '[data-action="inspect"]').focus({preventScroll:true});
   }
   renderOpening();
+  syncLab();
 }
 
 async function pollInstances() {
@@ -1745,6 +2064,7 @@ async function openResult(run) {
 export function start(archiveReady) {
   $('dispatch').hidden=false;
   bindDesigner();
+  bindLab();
   bindOpening();
   restorePending();
   $('submitRun').onclick=()=>send({action:'submit',command:crypto.randomUUID(),experiment,paused:$('startPaused').checked});
@@ -1780,6 +2100,7 @@ export function start(archiveReady) {
   });
   function visibility() {
     if(active()) showInstances('loading','Запрашиваем сведения об окнах…');
+    else syncLab();
     pollInstances();
     if(opening && active() && !openConfirm) checkOpening();
     if(designer?.app) {

@@ -6,6 +6,20 @@ namespace NMSDK::portal {
 
 inline constexpr int desktopLimit = 128;
 
+inline bool validLabWorker(const QJsonObject& run, const QJsonValue& worker, const QString& parentPid)
+{
+    const auto phase = run.value("phase").toString();
+    const auto pid = worker.toString();
+    const int ticks = run.value("ticks").toInt(-1);
+    if (!worker.isString() || ticks<0 || run.value("hz").toInt(-1)<=0) return false;
+    if (phase=="running" || phase=="pausing" || phase=="paused")
+        return designer::validId(pid) && pid!=parentPid;
+    if (!pid.isEmpty()) return false;
+    if (phase=="starting") return ticks==0;
+    if (phase=="completed") return ticks>0;
+    return phase=="stopping" || phase=="cancelled" || phase=="failed";
+}
+
 // A lab document has its own identity, unrelated to the shared RDK project.
 // Only catalogue keys may appear as labels. No path, draft or worker output.
 inline bool validLabState(const QJsonObject& lab, const QString& parentPid)
@@ -28,20 +42,11 @@ inline bool validLabState(const QJsonObject& lab, const QString& parentPid)
     if (value.isNull()) return true;
 
     const auto run = value.toObject();
-    const auto phase = run.value("phase").toString();
-    const auto pid = run.value("pid").toString();
-    const int ticks = run.value("ticks").toInt(-1);
     const int point = run.value("point").toInt(-1);
     const int count = run.value("points").toInt(-1);
     if (run.size()!=7 || !designer::validUuid(run.value("id")) || run.value("id")==project ||
-        !run.value("pid").isString() || ticks<0 || run.value("hz").toInt(-1)<=0 ||
         point<0 || count<point || (point==0 && count!=0)) return false;
-    if (phase=="running" || phase=="pausing" || phase=="paused")
-        return designer::validId(pid) && pid!=parentPid;
-    if (!pid.isEmpty()) return false;
-    if (phase=="starting") return ticks==0;
-    if (phase=="completed") return ticks>0;
-    return phase=="stopping" || phase=="cancelled" || phase=="failed";
+    return validLabWorker(run,run.value("pid"),parentPid);
 }
 
 inline bool validDesktopState(const QJsonObject& state, const QString& parentPid = {}, bool listed = false)

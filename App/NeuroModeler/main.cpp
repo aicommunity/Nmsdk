@@ -24,6 +24,7 @@
 #ifdef NMSDK_GUI_PRESENCE
 #include "DesktopPresence.h"
 #include "DesignerCommands.h"
+#include "LabCommands.h"
 #include "NativeQueueDialog.h"
 #endif
 #include "../../Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/StructuralTrainingMainWindow.h"
@@ -533,6 +534,7 @@ int main(int argc, char *argv[])
 #ifdef NMSDK_GUI_PRESENCE
     // The local client and the IPC handler share a single revision history.
     NMSDK::portal::DesignerCommands designerCommands;
+    NMSDK::portal::LabCommands labCommands;
     NMSDK::portal::DesktopPresence presence;
     QPointer<NMSDK::lab::NeuronLabMainWindow> labHost;
 #endif
@@ -732,6 +734,19 @@ int main(int argc, char *argv[])
         lastStable=readDesktop();
         return lastStable;
     },[&](const QJsonObject& command) -> QJsonObject {
+        if (NMSDK::portal::laboratory::validCommand(command)) {
+            return labCommands.handle(command,[&]() -> QJsonObject {
+                if (!labHost || controller.isSwitching())
+                    return {{"ok",false},{"error","lab_unavailable"}};
+                if (NMSDK::portal::laboratory::changesRun(command.value("action"))) {
+                    if (controller.activeWindow()!=labHost.data() || !labHost->isVisible() || labHost->isMinimized())
+                        return {{"ok",false},{"error","lab_unavailable"}};
+                    if (QApplication::activeModalWidget() || QApplication::activePopupWidget())
+                        return {{"ok",false},{"error","editor_busy"}};
+                }
+                return labHost->portalCommand(command);
+            });
+        }
         if(!designerHost || (command.value("action")!="receipt" &&
             (controller.isSwitching() || controller.activeWindow()!=designerHost.data())))
             return {{"ok",false},{"error","designer_unavailable"}};

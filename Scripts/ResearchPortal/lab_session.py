@@ -18,7 +18,7 @@ from desktop_integration import DesktopTemp, environment, fig5, launch, private_
 from dispatch_integration import Session, command, read, require, sha, stop, submit, until
 
 
-def start_lab(stack, args, instances, files, known):
+def start_lab(stack, args, instances, files, known, *, mode="portal"):
     home = instances.parent / "lab"
     env = environment(home, instances)
     steps = home / "lab" / "portal"
@@ -50,7 +50,7 @@ def start_lab(stack, args, instances, files, known):
         env["QT_QPA_FONTDIR"] = str(Path(os.environ["SystemRoot"]) / "Fonts")
     env.update(NMSDK_PORTAL_TEST_HOME=str(home), NMSDK_LAB_TEST="1", NMSDK_LAB_ASSETS=str(assets),
                NMSDK_PORTAL_APPLICATION_RUNS=str(home / "ApplicationRuns"),
-               NMSDK_PORTAL_COPIES=str(home / "Copies"), LAB_MODE="portal", LAB_WIDTH="1366",
+               NMSDK_PORTAL_COPIES=str(home / "Copies"), LAB_MODE=mode, LAB_WIDTH="1366",
                LAB_HEIGHT="768", LAB_JOB="01", LAYOUT_FIXED_SCALE="1", QT_SCALE_FACTOR="1")
     with (home / "gui.log").open("xb") as log:
         proc = subprocess.Popen([driver, "--scenario", "neuron-lab"], env=env, cwd=runtime,

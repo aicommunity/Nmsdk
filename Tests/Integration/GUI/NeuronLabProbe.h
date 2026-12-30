@@ -22,7 +22,7 @@ inline void ensure(bool ok,QString info){log((ok?"OK ":"FAIL ")+info);if(!ok)std
 // Keep pumping Qt while the independent HTTP observer inspects the same
 // child, switches the dispatcher off and starts a separate queue worker.
 inline void portalSession(scenarios::ScenarioController& controller,NeuronLabMainWindow& main,
-                          NeuronLabWorkspace& w){
+                          NeuronLabWorkspace& w,bool control){
     const auto steps=home()+"/portal/";
     ensure(QFile::exists(steps+"fixture.flag") && qApp->platformName()=="offscreen","private fixture");
     auto wait=[&](const QString& name,std::function<bool()> done){
@@ -63,7 +63,7 @@ inline void portalSession(scenarios::ScenarioController& controller,NeuronLabMai
     publish("00-ready");
     QString previous;
     for(int index=0;index<2;++index){
-        gate(index ? "07-step" : "01-step");
+        gate(index ? (control ? "11-step" : "07-step") : "01-step");
         ensure(w.step->isEnabled(),"step enabled");
         QTest::mouseClick(w.step,Qt::LeftButton);
         wait("step acknowledged",[&]{return !w.process || (w.paused && !w.busy);});
@@ -89,7 +89,54 @@ inline void portalSession(scenarios::ScenarioController& controller,NeuronLabMai
                    w.portalState()==paused && load(directory+"/trace.bin")==first,"same paused worker "+name);
             publish(name);
         };
-        if(!index){
+        if(control && !index){
+            // Only native gestures belong here. The other actions must reach
+            // this very QProcess through the portal, including after a switch.
+            auto sameWorker=[&]{
+                return w.process==worker && worker->state()==QProcess::Running &&
+                    worker->processId()==pid && !w.requestedStop && w.directory==directory;
+            };
+            auto pausedAt=[&](const QString& name,int count){
+                wait("paused "+name,[&]{return !w.process || (w.paused && !w.busy);});
+                ensure(sameWorker() && w.record.count()==count && w.step->isEnabled() &&
+                       load(directory+"/trace.bin").size()==count*first.size(),"same console "+name);
+                publish(name);
+            };
+            held("01-paused");
+            gate("02-web-step");
+            pausedAt("02-stepped",2);
+            gate("03-play");
+            ensure(w.play->isEnabled() && sameWorker() && w.record.count()==2,"resume after web step");
+            w.speed->setCurrentIndex(3); // 0.01x, enough time for a real browser to pause.
+            QTest::mouseClick(w.play,Qt::LeftButton);
+            wait("native progress",[&]{return !w.process || w.record.count()>2;});
+            ensure(sameWorker() && !w.paused && w.pause->isEnabled(),"native playback");
+            publish("03-running");
+            gate("04-web-pause");
+            wait("paused by portal",[&]{return !w.process || (w.paused && !w.busy);});
+            const int tick=w.record.count();
+            ensure(tick>2 && tick<3199,"pause before completion");
+            pausedAt("04-paused",tick);
+            gate("05-step");
+            ensure(sameWorker() && w.record.count()==tick && w.step->isEnabled(),"manual step after web pause");
+            QTest::mouseClick(w.step,Qt::LeftButton);
+            pausedAt("05-manual",tick+1);
+            const auto stable=load(directory+"/trace.bin");
+            gate("06-hide");
+            switchTo("designer");
+            pausedAt("06-hidden",tick+1);
+            for(const auto* phase:{"07-offline","08-online"}){
+                gate(phase);
+                pausedAt(phase,tick+1);
+            }
+            gate("09-show");
+            switchTo("neuron-lab");
+            w.speed->setCurrentIndex(0);
+            pausedAt("09-returned",tick+1);
+            ensure(stable==load(directory+"/trace.bin"),"unchanged paused trace");
+        }else if(control){
+            held("11-paused");
+        }else if(!index){
             held("01-paused");
             gate("02-hide");
             switchTo("designer");
@@ -106,19 +153,24 @@ inline void portalSession(scenarios::ScenarioController& controller,NeuronLabMai
             held("07-paused");
             gate("08-cancel");
         }
-        auto* button=index ? w.stop : w.play;
-        ensure(button->isEnabled() && w.process==worker && worker->processId()==pid,"same console before action");
-        QTest::mouseClick(button,Qt::LeftButton);
+        if(control){
+            gate(index ? "12-web-cancel" : "10-web-resume");
+        }else{
+            auto* button=index ? w.stop : w.play;
+            ensure(button->isEnabled() && w.process==worker && worker->processId()==pid,"same console before action");
+            QTest::mouseClick(button,Qt::LeftButton);
+        }
         wait("worker finished",[&]{return !w.process;});
         const auto bytes=QByteArray::fromRawData(reinterpret_cast<const char*>(w.record.data.constData()),
                                                  int(w.record.data.size()*8));
         ensure(exitCode==0 && w.directory==directory && w.record.count()==(index ? 1 : 3200) &&
                QFile::exists(directory+"/experiment.json") && bytes.startsWith(first) &&
                load(directory+"/trace.bin")==bytes,"normal exit and exact laboratory archive");
-        publish(index ? "08-cancelled" : "06-completed");
+        if(control)publish(index ? "12-cancelled" : "10-completed");
+        else publish(index ? "08-cancelled" : "06-completed");
     }
-    gate("09-exit");
-    log("DONE portal");
+    gate(control ? "13-exit" : "09-exit");
+    log(control ? "DONE control" : "DONE portal");
     qApp->quit();
 }
 #endif
@@ -270,9 +322,9 @@ inline void after(scenarios::ScenarioController& controller){
             if(qEnvironmentVariableIsSet("LAB_FONT")){auto f=qApp->font();f.setPointSize(13);qApp->setFont(f);}
             main->showNormal();main->resize(qEnvironmentVariableIntValue("LAB_WIDTH"),qEnvironmentVariableIntValue("LAB_HEIGHT"));
 #ifdef NMSDK_GUI_PRESENCE
-            if(mode=="portal"){
+            if(mode=="portal" || mode=="control"){
                 pick("Fig5");
-                portalSession(controller,*main,w);
+                portalSession(controller,*main,w,mode=="control");
                 return;
             }
 #endif

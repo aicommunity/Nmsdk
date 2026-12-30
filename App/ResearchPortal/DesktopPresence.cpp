@@ -1,6 +1,6 @@
 #include "DesktopPresence.h"
 #include "LocalEndpoint.h"
-#include "DesktopPresence.protocol.h"
+#include "LabCommand.protocol.h"
 
 #include <QCoreApplication>
 #include <QCryptographicHash>
@@ -114,7 +114,7 @@ void DesktopPresence::accept()
             const auto id = id_;
             const auto pid = QString::number(QCoreApplication::applicationPid());
             const bool snapshot = bytes == snapshotRequest(id) + '\n';
-            if (!snapshot && (request.value("id") != id || !designer::validCommand(request) ||
+            if (!snapshot && (request.value("id") != id || !desktop::validCommand(request) ||
                               !designer::matchesPid(request,pid) ||
                               bytes != QJsonDocument(request).toJson(QJsonDocument::Compact) + '\n')) {
                 peer->abort();
@@ -163,7 +163,7 @@ void DesktopPresence::accept()
             reply.insert("pid",pid);
             reply.insert("version",1);
             if (snapshot ? !validDesktopState(reply.value("state").toObject(),pid)
-                         : !designer::validReply(request,reply,pid)) {
+                         : !desktop::validReply(request,reply,pid)) {
                 peer->abort();
                 return;
             }

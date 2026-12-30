@@ -371,6 +371,81 @@ void bridge(PortalServer& server)
     const auto instancePost = [&](const QByteArray& body) {
         return post(body).replace("POST /api/runs ", "POST /api/instances ");
     };
+    {
+        const auto labPost = [&](const QByteArray& body) {
+            return post(body).replace("POST /api/runs ", "POST /api/lab ");
+        };
+        QJsonObject labRead{{"action","labStatus"},{"id",id},{"pid","51"},
+            {"project",editObject.value("project")},{"runId",editObject.value("channel")}};
+        auto labStep=labRead;
+        labStep.insert("action","labStep");
+        labStep.insert("control",editObject.value("revision"));
+        labStep.insert("command",editObject.value("command"));
+        auto receipt=labStep;
+        receipt.insert("action","labReceipt");
+        receipt.insert("operation","labStep");
+        const auto stepBody=encode(labStep);
+        const auto noLabRead=exchange(server,get("/api/lab"));
+        status(noLabRead,405);
+        CHECK(noLabRead.contains("\r\nAllow: POST\r\n"));
+        for (const auto& data : {encode(labRead),stepBody,encode(receipt)}) {
+            status(exchange(server,labPost(data).replace(origin,"")),403);
+            status(exchange(server,labPost(data).replace(tag,"")),403);
+            status(exchange(server,labPost(data).replace(type,"Content-Type: text/plain\r\n")),415);
+            status(exchange(server,designerPost(data)),400);
+            status(exchange(server,instancePost(data)),400);
+            status(exchange(server,post(data)),400);
+        }
+        for (const auto& bad : {edit,submit,inspect,
+                QByteArray(stepBody).replace("labStep","labStart"),
+                QByteArray(stepBody).replace("labStep","labStatus"),
+                QByteArray(stepBody).replace("}",",\"runId\":\"17\"}"),
+                QByteArray(stepBody).replace("}",",\"childPid\":\"52\"}"),
+                QByteArray(stepBody).replace("}",",\"path\":\"private\"}"),
+                QByteArray(stepBody).replace("c123","C123"),
+                QByteArray(stepBody).replace("d123","D123"),
+                QByteArray(stepBody).replace("\"pid\":\"51\"","\"pid\":51"),
+                QByteArray(encode(receipt)).replace("labStep","labStatus")})
+            status(exchange(server,labPost(bad)),400);
+        CHECK(received.isEmpty());
+        const auto labExchange=[&](const QJsonObject& req,const QJsonObject& response,int expected){
+            reply=encode(response);
+            const auto body=encode(req);
+            const auto http=exchange(server,labPost(body));
+            status(http,expected);
+            CHECK(received.size()==1 && received.takeFirst()==body+'\n');
+            if (expected==200 || expected==409) CHECK(http.endsWith(reply));
+            return http;
+        };
+        QJsonObject sample{{"ok",true},{"version",1},{"id",id},{"pid","51"},
+            {"project",labRead.value("project")},{"runId",labRead.value("runId")},
+            {"operation","labStatus"},{"control",labStep.value("control")},{"replayed",false},
+            {"actor","desktop"},{"command",""},{"phase","paused"},{"childPid","52"},{"ticks",1},{"hz",8000}};
+        labExchange(labRead,sample,200);
+        sample.insert("operation","labStep");
+        sample.insert("command",labStep.value("command"));
+        sample.insert("actor","portal");
+        sample.insert("phase","running");
+        sample.insert("control","e1234567-89ab-4cde-8fed-0123456789ab");
+        labExchange(labStep,sample,200);
+        const auto badReplay=labExchange(receipt,sample,502);
+        CHECK(!badReplay.contains("outcome_unknown"));
+        sample.insert("replayed",true);
+        labExchange(receipt,sample,200);
+        labExchange(labStep,sample,200);
+        for (const auto& field : {"control","command","project","runId","childPid","id","pid","version","private"}) {
+            auto bad=sample;
+            bad.insert(field,"not-public");
+            auto unknown=labExchange(labStep,bad,503);
+            CHECK(unknown.contains("outcome_unknown") && !unknown.contains("not-public"));
+        }
+        const QJsonObject conflict{{"ok",false},{"version",1},{"id",id},{"pid","51"},{"error","revision_conflict"}};
+        labExchange(labStep,conflict,409);
+        auto missingReceipt=conflict;
+        missingReceipt.insert("error","receipt_missing");
+        labExchange(receipt,missingReceipt,409);
+        labExchange(labRead,missingReceipt,502);
+    }
     const QJsonObject newWindow{{"action","openFig5"},{"command",editObject.value("command")}};
     const QJsonObject pollWindow{{"action","openStatus"},{"command",editObject.value("command")}};
     const auto opening=encode(newWindow);

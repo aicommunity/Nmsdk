@@ -2,7 +2,7 @@
 #include "DesktopDirectory.h"
 #include "DesignerOpening.h"
 #include "DesignerOpening.protocol.h"
-#include "DesktopPresence.protocol.h"
+#include "LabCommand.protocol.h"
 #include "PilotDataReader.h"
 
 #include <QCommandLineParser>
@@ -57,7 +57,7 @@ void serve(QLocalSocket* client, RunQueue& queue, DesktopDirectory& desktops,
             openings.handle(client,desktops,command,reply);
             return;
         }
-        if (command.value("action") != "capture" && designer::validCommand(command)) {
+        if (command.value("action") != "capture" && desktop::validCommand(command)) {
             desktops.request(client,command,reply);
             return;
         }
