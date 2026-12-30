@@ -146,6 +146,41 @@ if(TARGET NeuroModeler AND TEST ResearchPortal.Dispatch)
     endif()
 endif()
 
+# This fixture relinks only the test entry point, using the configured
+# compiler and the already built Designer objects. It is never installed.
+option(NMSDK_PORTAL_LIVE_QT_TESTS "Run the native Qt editor and the portal client in one session" OFF)
+if(NMSDK_PORTAL_LIVE_QT_TESTS)
+    if(NOT TARGET NeuroModeler OR NOT TEST ResearchPortal.Dispatch)
+        message(FATAL_ERROR "Live Qt tests need the Designer, console and Python 3.10+")
+    endif()
+    if(NOT ((WIN32 AND MSVC AND CMAKE_GENERATOR STREQUAL "Ninja") OR
+            (CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_GENERATOR STREQUAL "Unix Makefiles")))
+        message(FATAL_ERROR "The Qt test driver uses MSVC Ninja on Windows or Unix Makefiles on Linux")
+    endif()
+    set(_live_args -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/live_designer.py" ${_dispatch_args}
+        --gui "$<TARGET_FILE:NeuroModeler>"
+        --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}")
+    add_test(NAME ResearchPortal.Live.Build
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/StructuralTraining/probe.py"
+            "${CMAKE_BINARY_DIR}" --layout --tag Live01)
+    set_tests_properties(ResearchPortal.Live.Build PROPERTIES
+        FIXTURES_SETUP LiveDesigner RUN_SERIAL TRUE TIMEOUT 300)
+    add_test(NAME ResearchPortal.Live.Http COMMAND "${Python3_EXECUTABLE}" ${_live_args})
+    set(_live_tests ResearchPortal.Live.Http)
+    if(NMSDK_PORTAL_BROWSER_PYTHON)
+        foreach(browser IN ITEMS chromium firefox)
+            add_test(NAME ResearchPortal.Live.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_live_args} --browser "${browser}")
+            list(APPEND _live_tests ResearchPortal.Live.${browser})
+        endforeach()
+    endif()
+    set_tests_properties(${_live_tests} PROPERTIES FIXTURES_REQUIRED LiveDesigner TIMEOUT 210)
+    if(WIN32)
+        set_tests_properties(${_live_tests} PROPERTIES ENVIRONMENT
+            "QT_QPA_PLATFORM_PLUGIN_PATH=$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>/../plugins/platforms")
+    endif()
+endif()
+
 add_executable(ScenarioPresenceTest ScenarioPresenceTest.cpp
     "${CMAKE_SOURCE_DIR}/App/NeuroModeler/ScenarioLauncher.cpp"
     "${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UStyleManager.cpp"

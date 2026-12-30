@@ -85,10 +85,23 @@ def uint64(value):
             and int(value) < 2**64)
 
 
-def launch(stack, gui, instances, files, known, catalog=None):
+def launch(stack, gui, instances, files, known, catalog=None, *, live=False):
     home = instances.parent / f"desktop-{len(known) + 1:02}"
     env = environment(home, instances)
     env.update(NMSDK_PORTAL_TEST_HOME=str(home), NMSDK_LAB_TEST="1")
+    if live:
+        require(not catalog and gui.name.startswith("GuiLayoutAudit"), "Expected the Qt layout driver")
+        # The Windows offscreen plugin has no native font database. Without
+        # this setting it can paint an apparently valid tree with no labels.
+        if os.name == "nt":
+            fonts = Path(os.environ["SystemRoot"]) / "Fonts"
+            require(fonts.is_dir(), "No Windows fonts available for the Qt editor")
+            env["QT_QPA_FONTDIR"] = str(fonts)
+        steps = home / "steps"
+        steps.mkdir(mode=0o700)
+        (steps / "fixture.flag").touch(exist_ok=False)
+        env.update(NMSDK_DESIGN_CHECK="live", LAYOUT_OUT=str(steps), LAYOUT_FIXED_SCALE="1",
+                   QT_SCALE_FACTOR="1")
     exe = private_runtime(gui, home)
     project = home / "Fig5"
     project.mkdir()
