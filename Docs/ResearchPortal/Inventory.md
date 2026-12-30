@@ -32,6 +32,12 @@
 
 В двух языковых версиях уточнено назначение прототипов, изменение размерности и импорт задержек. Исправлены привязки 12 именованных элементов к разделам. Проверены 139 имён и 246 связей с темами. Для каждого языка найдено 32 страницы, 68 якорей и 10 иллюстраций в проверке структурного обучения. Если удалить требуемый якорь или добавить элемент без привязки, проверка должна закончиться ошибкой.
 
+### Исследования и границы выгрузки
+
+Во [внутреннем перечне](Studies.json) 34 исследовательских вопроса. Из них 18 относятся к свойствам моделей, восемь к численным проверкам, шесть к историческим сериям и два к измерениям. Проверены 84 разных файла с методиками и результатами на исходной ревизии Nmsdk. Несколько вопросов могут опираться на общие измерения. У шести вопросов указана связанная работа. Эта связь сама по себе не подтверждает публикацию серии. Сверка охватывает все пять тем без прямой привязки к статье в исходных каталогах. На этапе 11 каждую запись нужно разобрать по источнику, включая условия применимости и границы вывода.
+
+Первый разбор использует Fig5, второй — Iris2022. Для их подготовки [разрешены три файла](PilotData.json). В Fig5 сохранены матрица и описание столбцов, в Iris2022 — 14 опубликованных итогов, последовательности ответов и численности элементов структуры. Скрипт выбирает только эти поля и сверяет SHA-256 каждого файла. При выдаче файлов проверяются отсутствие посторонних записей и точный состав, включая скрытые имена. Внутренние перечни, справочные каталоги целиком и содержимое зарезервированных тем в выгрузку не входят. Эта проверка распространяется только на пилотные данные. Полный состав каждого установщика проверяется отдельно на этапе 14.
+
 ### Повторная проверка
 
 Запускайте команды из корня Nmsdk. Для компонента C++ нужен каталог сборки с `BUILD_TESTING=ON`. В Windows добавьте к имени программы расширение .exe и укажите в PATH каталог библиотек Qt. Путь к файлу WebDev передаётся при отдельной редакторской сверке.
@@ -40,6 +46,9 @@
 python -B Scripts/ResearchPortal/inventory.py --output ../inventory.internal.json
 python -B Scripts/ResearchPortal/inventory.py --check ../inventory.internal.json
 python -B Scripts/ResearchPortal/inventory.py --current
+python -B Scripts/ResearchPortal/studies.py
+python -B Scripts/ResearchPortal/pilot_data.py --out ../pilot-data
+python -B Scripts/ResearchPortal/pilot_data.py --check ../pilot-data
 python -B Scripts/ResearchPortal/bibliography.py /path/to/build/articles.json --check Docs/ResearchPortal/Bibliography.json
 python -B Scripts/StructuralTraining/check_manual.py
 cmake --build ../build --target PortalComponentInventory
@@ -55,3 +64,5 @@ python -B Scripts/ResearchPortal/features.py --runtime ../build/runtime/Release 
 The pinned catalogs contain 12 publication records, 32 topics and 340 variants using 338 project paths. The internal crosswalk maps each of the 12 records to one of 42 bibliography entries by DOI or title. A match does not establish reproduction. Five topics lack a direct publication link and 37 variants lack a topic link.
 
 The developer-only component probe enumerated 327 registered classes in the tested Windows configuration. Of these, 246 had a matching Russian XML file. The raw inventory and restricted materials must remain outside the web interface and installation bundles. The commands above check the Git snapshot, compare the WebDev bibliography, validate the bilingual guide and collect the active build inventory.
+
+The internal study register describes 34 questions backed by 84 distinct files. Source checks cover the five topics without publication links. The pilot export requires an empty destination that does not yet exist. It contains only three files for Fig5 and Iris2022 with pinned hashes. The study register is excluded.

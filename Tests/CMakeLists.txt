@@ -35,9 +35,13 @@ if(EXISTS "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/progress.py")
             COMMAND "${Python3_EXECUTABLE}" -B "${_portal_qa}/progress.py" --quiet)
         add_test(NAME ResearchPortal.Verifiers
             COMMAND "${Python3_EXECUTABLE}" -B -m unittest discover -s "${_portal_qa}")
+        add_test(NAME ResearchPortal.PilotData
+            COMMAND "${Python3_EXECUTABLE}" -B "${_portal_qa}/pilot_data.py")
         add_test(NAME ResearchPortal.Manual
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/StructuralTraining/check_manual.py")
         if(EXISTS "${CMAKE_SOURCE_DIR}/.git" AND EXISTS "${CMAKE_SOURCE_DIR}/Bin/.git")
+            add_test(NAME ResearchPortal.Studies
+                COMMAND "${Python3_EXECUTABLE}" -B "${_portal_qa}/studies.py" --root "${CMAKE_SOURCE_DIR}")
             add_test(NAME ResearchPortal.Inventory
                 COMMAND "${Python3_EXECUTABLE}" -B "${_portal_qa}/inventory.py" --current
                         --root "${CMAKE_SOURCE_DIR}")

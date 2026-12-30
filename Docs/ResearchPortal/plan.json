@@ -14,7 +14,7 @@
           "status": "passed",
           "evidence": {
             "file": "BaselineChecks.json",
-            "sha256": "ed69dd1f9d5febb5e4011c81ffb6bba75639e70755c5a979196617c492b6cf7d",
+            "sha256": "d108f6a8c704453eaa7f9422b99dbc23f842fc51d76e7f2866afc1c95c4e9f43",
             "revision": "82e3b681dfa4e1d2bab7af6d856df8d33d6b8011"
           }
         },
@@ -24,7 +24,7 @@
           "status": "passed",
           "evidence": {
             "file": "BaselineChecks.json",
-            "sha256": "ed69dd1f9d5febb5e4011c81ffb6bba75639e70755c5a979196617c492b6cf7d",
+            "sha256": "d108f6a8c704453eaa7f9422b99dbc23f842fc51d76e7f2866afc1c95c4e9f43",
             "revision": "82e3b681dfa4e1d2bab7af6d856df8d33d6b8011"
           }
         },
@@ -34,7 +34,7 @@
           "status": "passed",
           "evidence": {
             "file": "BaselineChecks.json",
-            "sha256": "ed69dd1f9d5febb5e4011c81ffb6bba75639e70755c5a979196617c492b6cf7d",
+            "sha256": "d108f6a8c704453eaa7f9422b99dbc23f842fc51d76e7f2866afc1c95c4e9f43",
             "revision": "82e3b681dfa4e1d2bab7af6d856df8d33d6b8011"
           }
         },
@@ -44,7 +44,7 @@
           "status": "passed",
           "evidence": {
             "file": "BaselineChecks.json",
-            "sha256": "ed69dd1f9d5febb5e4011c81ffb6bba75639e70755c5a979196617c492b6cf7d",
+            "sha256": "d108f6a8c704453eaa7f9422b99dbc23f842fc51d76e7f2866afc1c95c4e9f43",
             "revision": "82e3b681dfa4e1d2bab7af6d856df8d33d6b8011"
           }
         }
@@ -63,22 +63,32 @@
         {
           "id": "02.01",
           "name": "Команды и типы компонентов",
-          "status": "planned"
+          "status": "passed",
+          "evidence": {
+            "file": "InventoryChecks.json",
+            "sha256": "c68de6045155fd1e5af4ed1aa7dea648fe56228611a2131de94d0b2d2d76e04b",
+            "revision": "6275053f8eef00039b1919ad627df2eafb023f34"
+          }
         },
         {
           "id": "02.02",
           "name": "Справка и каталоги",
-          "status": "planned"
+          "status": "passed",
+          "evidence": {
+            "file": "InventoryChecks.json",
+            "sha256": "c68de6045155fd1e5af4ed1aa7dea648fe56228611a2131de94d0b2d2d76e04b",
+            "revision": "6275053f8eef00039b1919ad627df2eafb023f34"
+          }
         },
         {
           "id": "02.03",
           "name": "Первоисточники и самостоятельные исследования",
-          "status": "planned"
+          "status": "running"
         },
         {
           "id": "02.04",
           "name": "Проверка состава открытых материалов",
-          "status": "planned"
+          "status": "running"
         }
       ]
     },
@@ -94,17 +104,22 @@
         {
           "id": "03.01",
           "name": "Чтение архивов и проверка ошибок",
-          "status": "planned"
+          "status": "passed",
+          "evidence": {
+            "file": "ArchiveChecks.json",
+            "sha256": "850333525104deffea0263ed3fd98a87067444fc08ae201c949f063c13a84b98",
+            "revision": "7c41062cac424413abc98ee31236e58974f41b01"
+          }
         },
         {
           "id": "03.02",
           "name": "Идентификаторы и версии",
-          "status": "planned"
+          "status": "running"
         },
         {
           "id": "03.03",
           "name": "Исходные условия, команды и результаты",
-          "status": "planned"
+          "status": "running"
         }
       ]
     },
