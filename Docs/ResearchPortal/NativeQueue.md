@@ -40,7 +40,7 @@
 
 ### Границы проверки
 
-[Диалог](../../App/NeuroModeler/NativeQueueDialog.cpp) и браузер используют одну [очередь](../../App/ResearchPortal/RunQueue.cpp). Все новые запуски из этого диалога выполняются в фоне. Для них действуют [условия снимка Fig5](Background.md). Прежняя команда Start в Проектировщике управляет расчётом внутри приложения.
+[Диалог](../../App/NeuroModeler/NativeQueueDialog.cpp) и браузер используют одну [очередь](../../App/ResearchPortal/RunQueue.cpp). Все новые запуски из этого диалога выполняются в фоне. Для них действуют [условия снимка Fig5](Background.md). Для управляемого с портала расчёта на самой открытой модели служит команда [«Расчёт в Проектировщике · Fig5…»](ApplicationRun.md). Обычная команда Start сохранена.
 
 [Сквозной сценарий](../../Scripts/ResearchPortal/native_queue.py) использует два одноимённых проекта, реальный диспетчер и консоль. [Отдельная проверка](../../Tests/Integration/GUI/NativeRecoveryChecks.h) моделирует потерю ответа, смену очереди и завершение расчёта при открытом подтверждении отмены. [Методическая проверка](../../Scripts/ResearchPortal/native_method.py) сопоставляет таблицу с журналом команд, квитанциями и входным сигналом. Для проверки разработчиком из корня репозитория выполните `python -B Scripts/ResearchPortal/native_method.py <рабочая_папка> <номер_А> <номер_Б> <номер_В>`. Проверка читает уже завершённые задания. Она не устанавливает, видел ли исследователь сообщение об отказе и почему он выбрал действие. В [отчёте](NativeQueueChecks.json) техническая проверка отделена от независимого прохождения исследователем.
 
@@ -54,4 +54,4 @@ Start the [local dispatcher](Dispatcher.md) and open a working copy of Fig5 in t
 
 Reconnect to the same queue after restarting the dispatcher. When an acknowledgement is lost, check the target and retry the original command. Stopping the wait leaves the job untouched. A different queue at the same address requires an explicit reconnection.
 
-The [test report](NativeQueueChecks.json) covers the single-channel background pilot in 06.03. It separates live cross-interface checks from simulated connection faults. In-app execution, other workspaces, interactive replay, independent user trials and scientific acceptance remain open.
+The [test report](NativeQueueChecks.json) covers the single-channel background pilot in 06.03. It separates live cross-interface checks from simulated connection faults. See [in-app execution](ApplicationRun.md) for the other launch mode. Other workspaces, interactive replay, independent user trials and scientific acceptance remain open.

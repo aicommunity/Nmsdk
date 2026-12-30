@@ -84,6 +84,16 @@ foreach(group IN ITEMS Inputs Receipts Failures Stimulus Designer)
     endif()
 endforeach()
 
+add_executable(ApplicationFilesTest ApplicationFilesTest.cpp)
+target_link_libraries(ApplicationFilesTest PRIVATE NeuroModelerExperimentContract)
+set_target_properties(ApplicationFilesTest PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+add_test(NAME ResearchPortal.Application.Files COMMAND ApplicationFilesTest)
+if(WIN32)
+    set_tests_properties(ResearchPortal.Application.Files PROPERTIES
+        ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>")
+endif()
+
 if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL_TEST)
     set(_dispatch_args --portal "$<TARGET_FILE:NeuroModelerPortal>"
         --console "$<TARGET_FILE:NeuroModelerConsole>"
@@ -196,6 +206,11 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
         --gui "$<TARGET_FILE:NeuroModeler>"
         --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}")
     add_test(NAME ResearchPortal.Native.Http COMMAND "${Python3_EXECUTABLE}" ${_native_args})
+    set(_application_args -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/application_run.py" ${_dispatch_args}
+        --gui "$<TARGET_FILE:NeuroModeler>"
+        --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}")
+    add_test(NAME ResearchPortal.Application.Http COMMAND "${Python3_EXECUTABLE}" ${_application_args})
+    set(_application_tests ResearchPortal.Application.Http)
     add_test(NAME ResearchPortal.Designer.Steps
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/designer_steps.py"
             --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}"
@@ -207,10 +222,15 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_live_args} --browser "${browser}")
             add_test(NAME ResearchPortal.Native.${browser}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_native_args} --browser "${browser}")
+            add_test(NAME ResearchPortal.Application.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_application_args} --browser "${browser}")
+            list(APPEND _application_tests ResearchPortal.Application.${browser})
             list(APPEND _live_tests ResearchPortal.Live.${browser} ResearchPortal.Native.${browser})
         endforeach()
     endif()
     set_tests_properties(${_live_tests} PROPERTIES FIXTURES_REQUIRED LiveDesigner TIMEOUT 210)
+    set_tests_properties(${_application_tests} PROPERTIES FIXTURES_REQUIRED LiveDesigner TIMEOUT 360)
+    list(APPEND _live_tests ${_application_tests})
     if(WIN32)
         set_tests_properties(${_live_tests} PROPERTIES ENVIRONMENT
             "QT_QPA_PLATFORM_PLUGIN_PATH=$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>/../plugins/platforms")

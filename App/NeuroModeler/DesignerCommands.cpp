@@ -1,4 +1,8 @@
 #include "DesignerCommands.h"
+#include "ApplicationRunDialog.h"
+#include "DesktopPresence.h"
+#include <QPointer>
+#include <QRandomGenerator>
 
 #include "DesktopPresence.protocol.h"
 #include "DesignerFig5.h"
@@ -120,6 +124,7 @@ QByteArray copyPath(const RDK::UApplication& app,const QString& name)
 
 struct Receipt {
     QJsonObject request, reply;
+    bool window=false;
 };
 
 bool stopped(RDK::UApplication& app, int i)
@@ -139,6 +144,7 @@ struct DesignerCommands::State {
     std::vector<Channel> channels;
     std::deque<Receipt> recent;
     bool active=false;
+    QPointer<ApplicationRunDialog> dialog;
 
     QString inspect(UGEngineControlWidget& host, RDK::UApplication& app)
     {
@@ -260,9 +266,15 @@ struct DesignerCommands::State {
     }
 
     QJsonObject apply(UGEngineControlWidget& host, RDK::UApplication& app,
-                      const QString& label, const QJsonObject& request)
+                      const QString& label, const QJsonObject& request,bool window)
     {
         namespace rev = RDK::ProjectRevision;
+        const auto action=request.value("action");
+        if (designer::applicationCommand(action) && !dialog) return failure("designer_unavailable");
+        if (action=="application") return dialog->status();
+        if (dialog && dialog->busy()) return failure("editor_busy");
+        if (designer::applicationControl(action)) return dialog->control(request,window);
+        if (dialog && dialog->active()) return failure("calculation_active");
         const auto error = inspect(host,app);
         if (!error.isEmpty()) return failure(error);
         if (request.value("action")=="inspect") return snapshot(label);
@@ -274,7 +286,7 @@ struct DesignerCommands::State {
         if (found==channels.end()) return failure("channel_changed");
         if (request.value("revision")!=revision) return failure("revision_conflict");
         const auto index = int(found-channels.begin());
-        if (request.value("action")=="capture") {
+        if (action=="capture" || action=="applicationStart") {
             if (index!=0 || channels.size()!=1 || !found->amplitude) return failure("unsupported_model");
             const FixedFig5Stimulus stimulus{request.value("amplitude").toDouble()};
             QString reason;
@@ -286,9 +298,17 @@ struct DesignerCommands::State {
             if (!inspect(host,app).isEmpty() || request.value("project")!=project ||
                 request.value("revision")!=revision || channels.size()!=1 ||
                 request.value("channel")!=channels.front().id) return failure("revision_conflict");
-            return {{"ok",true},{"project",project},{"revision",revision},{"channel",channels.front().id},
-                    {"command",request.value("command")},{"amplitude",stimulus.amplitude},
-                    {"dirty",dirty},{"modelSha256",fingerprint}};
+            QJsonObject source{{"project",project},{"revision",revision},{"channel",channels.front().id},
+                               {"command",request.value("command")},{"amplitude",stimulus.amplitude},
+                               {"dirty",dirty},{"modelSha256",fingerprint}};
+            if (action=="applicationStart") {
+                source.insert("id",request.value("id"));
+                source.insert("pid",request.value("pid"));
+                revision=uuid(); // Spend this review even on a failed attempt to reset.
+                return dialog->begin(source,label,window);
+            }
+            source.insert("ok",true);
+            return source;
         }
         const auto desired = request.value("value").toDouble();
         {
@@ -322,8 +342,48 @@ struct DesignerCommands::State {
 DesignerCommands::DesignerCommands() : state_(std::make_unique<State>()) {}
 DesignerCommands::~DesignerCommands() = default;
 
+void DesignerCommands::install(UGEngineControlWidget& host, DesktopPresence& presence,
+                               std::function<QString()> label, std::function<bool()> available)
+{
+    if (state_->dialog) return;
+    // The local Designer can run even if IPC discovery could not bind.
+    const auto fallback=QString::number(QRandomGenerator::system()->generate64() | quint64(1));
+    state_->dialog=new ApplicationRunDialog(host,
+        [this,&host,&presence,label=std::move(label),available=std::move(available),fallback]
+        (QJsonObject request) {
+            if (!available()) return failure("designer_unavailable");
+            request.insert("id",presence.id().isEmpty()?fallback:presence.id());
+            if (request.value("action")!="inspect")
+                request.insert("pid",QString::number(QCoreApplication::applicationPid()));
+            return process(host,label(),request,true);
+        });
+}
+
+bool DesignerCommands::applicationActive() const
+{
+    return state_->dialog && (state_->dialog->active() || state_->dialog->busy());
+}
+
+bool DesignerCommands::confirmExit(const std::function<bool()>& review)
+{
+    if (state_->active) return false;
+    QScopedValueRollback<bool> guard(state_->active,true);
+    return state_->dialog?state_->dialog->confirmExit(review):review();
+}
+
+void DesignerCommands::shutdown()
+{
+    if (state_->dialog) state_->dialog->shutdown();
+}
+
 QJsonObject DesignerCommands::handle(UGEngineControlWidget& host, const QString& label,
                                      const QJsonObject& request)
+{
+    return process(host,label,request,false);
+}
+
+QJsonObject DesignerCommands::process(UGEngineControlWidget& host,const QString& label,
+                                      const QJsonObject& request,bool window)
 {
     if (QThread::currentThread()!=host.thread() || !host.engineApplication() ||
         !designer::validLabel(label) || !designer::validCommand(request) ||
@@ -343,7 +403,10 @@ QJsonObject DesignerCommands::handle(UGEngineControlWidget& host, const QString&
     if (!command.isEmpty()) {
         for (const auto& prior:state_->recent) {
             if (prior.request.value("command")!=command) continue;
-            if (prior.request!=original) return failure("command_conflict");
+            if (prior.window!=window || prior.request!=original ||
+                prior.request.value("amplitude").toDouble()!=original.value("amplitude").toDouble() ||
+                prior.request.value("value").toDouble()!=original.value("value").toDouble())
+                return failure("command_conflict");
             auto reply = prior.reply;
             if (reply.value("ok").toBool()) reply.insert("replayed",true);
             return reply;
@@ -352,7 +415,7 @@ QJsonObject DesignerCommands::handle(UGEngineControlWidget& host, const QString&
     if (lookup) return failure("receipt_missing");
     QJsonObject result;
     try {
-        result = state_->apply(host,*host.engineApplication(),label,request);
+        result = state_->apply(host,*host.engineApplication(),label,request,window);
     } catch (...) {
         result = failure(command.isEmpty() ? "unavailable" : "verification_failed");
     }
@@ -360,7 +423,7 @@ QJsonObject DesignerCommands::handle(UGEngineControlWidget& host, const QString&
     // an old acknowledgement but cannot make that old write valid again.
     if (!command.isEmpty()) {
         if (state_->recent.size()>=128) state_->recent.pop_front();
-        state_->recent.push_back({request,result});
+        state_->recent.push_back({request,result,window});
     }
     return result;
 }

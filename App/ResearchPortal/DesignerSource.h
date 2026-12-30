@@ -8,10 +8,7 @@ namespace NMSDK::portal::designer {
 
 inline bool validSource(const QJsonObject& source)
 {
-    QString error;
-    return source.size() == 9 && validCaptureFields(source) &&
-           source.value("dirty").isBool() && validDigest(source.value("modelSha256").toString()) &&
-           FixedFig5Stimulus{source.value("amplitude").toDouble()}.valid(error);
+    return verifiedSource(source);
 }
 
 inline QJsonObject publicSource(QJsonObject source)

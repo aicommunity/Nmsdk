@@ -232,7 +232,7 @@ void ScenarioController::installMenu(IScenario* scenario,QString id){
     addLang("en",QStringLiteral("English"));
 }
 bool ScenarioController::start(QString id,QString config,bool force,bool persist,UComponentGuiContext component){
-    if(switching || registry.items.isEmpty())return false;
+    if(switching || registry.items.isEmpty() || (allowSwitch && !allowSwitch()))return false;
     QScopedValueRollback<bool> lock(switching,true);
     bool prompted=false,direct=false;
     if(!force && id.isEmpty() && !settings.value("Startup/ShowScenarioSelector",true).toBool())

@@ -55,6 +55,7 @@ target_sources(NeuroModeler PRIVATE
   ${CMAKE_SOURCE_DIR}/App/NeuroModeler/ScenarioLauncher.cpp
   ${CMAKE_SOURCE_DIR}/App/NeuroModeler/DesignerCommands.cpp
   ${CMAKE_SOURCE_DIR}/App/NeuroModeler/DesignerExperiment.cpp
+  ${CMAKE_SOURCE_DIR}/App/NeuroModeler/ApplicationRunDialog.cpp
   ${CMAKE_SOURCE_DIR}/App/NeuroModeler/NativeQueueDialog.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/ExperimentCatalog/ExperimentCatalog.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/ExperimentCatalog/ExperimentComparison.cpp

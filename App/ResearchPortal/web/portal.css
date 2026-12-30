@@ -192,11 +192,18 @@ dialog a{display:block;margin:8px 0}
 #designerNote:not(:empty){margin-top:14px;padding:10px 12px;border-radius:8px;background:#fff2df;color:#754613}
 #designerPanel:is([data-state=applied],[data-state=ready],[data-state=editing],[data-state=loading]):not(:has(input[aria-invalid=true])) #designerNote{background:var(--mint);color:var(--strong)}
 .designerActions{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-top:14px}
-#designerStorage,#designerRun{border-top:1px solid var(--stroke);margin-top:16px;padding-top:16px}
+#designerStorage,#designerMode{border-top:1px solid var(--stroke);margin-top:16px;padding-top:16px}
+#designerMode{padding:0 0 14px;min-width:0;margin-inline:0;border:0}
+#designerMode legend{padding:14px 0 8px;border-top:1px solid var(--stroke);font-weight:600;width:100%;font-size:16px}
+#designerMode>div{display:flex;flex-wrap:wrap;gap:6px}
+#designerMode label{display:flex;align-items:center;gap:7px;min-height:42px;padding:8px 13px;background:white;border:1px solid var(--stroke);border-radius:8px;cursor:pointer}
+#designerMode input{accent-color:var(--green);margin:0;width:16px;height:16px}
+#designerMode label:has(input:checked){color:var(--strong);border-color:#86b9aa;background:var(--mint);font-weight:600}
+#designerMode label:has(input:disabled){opacity:.7;cursor:default}
 .storageHead,.storageButtons{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .storageHead{justify-content:space-between}
 .storageHead>div:first-child{flex:1 1 270px}
-#designerStorageTitle,#designerRunTitle{font-size:16px}
+#designerStorageTitle,#designerRunTitle,#applicationTitle{font-size:16px}
 #designerStorageHint,.storagePath,#designerRecovery,#designerRun .storageHead p,#designerRunHint{color:var(--muted)}
 #designerRunHint,#designerRunIssue:not(:empty){margin-top:8px}
 #designerRunIssue{color:#754613}
@@ -214,6 +221,23 @@ dialog a{display:block;margin:8px 0}
 #designerProof dd{margin:0}
 #designerProof code,#designerPendingId{font-size:13px;overflow-wrap:anywhere}
 #designerProofChannels{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px;max-height:8rem;overflow:auto;font-variant-numeric:tabular-nums}
+#applicationRun{overflow-wrap:anywhere}
+#applicationAddress,#applicationOrigin,#applicationChoices,#applicationRecovery{color:var(--muted)}
+#applicationAddress,#applicationTicks{font-variant-numeric:tabular-nums}
+#applicationView,#applicationConfirmation{margin-top:12px;background:white;padding:13px 15px;border:1px solid #bdd5cf;border-radius:10px}
+#applicationPhase,#applicationConfirmTitle{display:block;font-size:16px;color:var(--strong)}
+#applicationProgress{width:100%;display:block;height:12px;accent-color:var(--green);margin:10px 0}
+#applicationProof{margin-top:8px}
+#applicationProof summary{cursor:pointer;color:var(--green);font-weight:600}
+#applicationProof dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:10px 0 0}
+#applicationProof dt{color:var(--muted)}
+#applicationProof dd{margin:0;font:13px/1.5 monospace}
+#applicationConfirmation p{margin-top:7px}
+#applicationWarning,#applicationIssue{color:#754613}
+#applicationChoices,#applicationConfirmation .storageButtons,#applicationRecovery,#applicationRecovery .storageButtons,#applicationIssue:not(:empty){margin-top:12px}
+#applicationNote:not(:empty){margin-top:12px;border-radius:8px;padding:10px 12px;color:var(--strong);background:var(--mint)}
+#applicationRun:is([data-state=offline],[data-state=unknown],[data-state=rejected],[data-phase=failed]) #applicationNote{background:#fff2df;color:#754613}
+#applicationRun .link{white-space:normal}
 @media(max-width:1050px){
   .wrap{width:94%}.bar{gap:26px}nav{gap:21px}
   .lab{gap:15px;grid-template-columns:minmax(0,1fr) 310px}
@@ -242,7 +266,12 @@ dialog a{display:block;margin:8px 0}
   .designerFields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
   #designerApply{width:100%;margin-top:0;align-self:end}
   #designerCurrent{font-size:18px}
-  #designerStorage,#designerRun{margin-top:12px;padding-top:12px}
+  #designerStorage{margin-top:12px;padding-top:12px}
+  #designerMode label{flex:1 1 210px}
+  #applicationView,#applicationConfirmation{padding:10px}
+  #applicationProof dl{grid-template-columns:minmax(0,1fr);gap:1px}
+  #applicationProof dt:not(:first-child){margin-top:7px}
+  #applicationChoices button,.storageButtons button{justify-content:center}
   #designerRunChoices{gap:4px 12px}
   .storageButtons{width:100%;gap:8px}
   .storageButtons button{flex:1 1 auto;padding:9px 10px;font-size:14px}

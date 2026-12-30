@@ -307,6 +307,13 @@
               </dl>
             </details>
           </section>
+          <fieldset id="designerMode">
+            <legend>Где выполнить расчёт Fig5</legend>
+            <div>
+              <label><input type="radio" name="designerMode" id="designerBackground" aria-controls="designerRun" checked> В фоне по снимку</label>
+              <label><input type="radio" name="designerMode" id="designerApplication" aria-controls="applicationRun"> В окне Проектировщика</label>
+            </div>
+          </fieldset>
           <section id="designerRun" aria-labelledby="designerRunTitle" data-state="idle">
             <div class="storageHead">
               <div>
@@ -331,6 +338,67 @@
             </div>
             <p id="designerRunNote" role="status" aria-atomic="true" tabindex="-1"></p>
             <button type="button" class="link" id="designerShowQueue" hidden>К очереди ↑</button>
+          </section>
+          <section id="applicationRun" aria-labelledby="applicationTitle" data-state="loading" hidden>
+            <div class="storageHead">
+              <div>
+                <h3 id="applicationTitle" tabindex="-1">Fig5 в открытом проекте</h3>
+                <p id="applicationAddress"></p>
+              </div>
+              <button type="button" class="quiet" id="applicationRefresh">Сверить состояние</button>
+            </div>
+            <div id="applicationView" hidden>
+              <div class="storageHead">
+                <div>
+                  <strong id="applicationPhase" role="status"></strong>
+                  <span id="applicationTicks"></span>
+                </div>
+                <div class="storageButtons" id="applicationActions">
+                  <button type="button" class="primary" id="applicationResume">Продолжить</button>
+                  <button type="button" class="primary" id="applicationPause">Пауза</button>
+                  <button type="button" class="quiet" id="applicationCancel" aria-controls="applicationConfirmation">Остановить</button>
+                </div>
+              </div>
+              <progress max="3200" id="applicationProgress" aria-label="Такт в Проектировщике"></progress>
+              <p id="applicationOrigin"></p>
+              <details id="applicationProof">
+                <summary id="applicationSummary"></summary>
+                <dl>
+                  <dt>Проект</dt><dd id="applicationProject"></dd>
+                  <dt>Канал 0</dt><dd id="applicationChannel"></dd>
+                  <dt>Редакция запуска</dt><dd id="applicationRevision"></dd>
+                  <dt>Модель · SHA-256</dt><dd id="applicationModel"></dd>
+                  <dt>Команда запуска</dt><dd id="applicationSource"></dd>
+                  <dt>Последняя команда</dt><dd id="applicationCommand"></dd>
+                  <dt id="applicationHashLabel">Запись · SHA-256</dt><dd id="applicationHash"></dd>
+                </dl>
+              </details>
+            </div>
+            <div class="storageHead" id="applicationChoices">
+              <div>
+                <p>Один канал · 3 200 тактов · 8 кГц · 400 мс</p>
+                <p>Можно изменить только амплитуду генератора от 0 до 1. Проектировщик должен оставаться открытым.</p>
+              </div>
+              <button type="button" class="primary" id="applicationStart" aria-controls="applicationConfirmation" disabled>Подготовить запуск</button>
+            </div>
+            <div id="applicationConfirmation" role="group" aria-labelledby="applicationConfirmTitle" hidden>
+              <strong id="applicationConfirmTitle" tabindex="-1"></strong>
+              <p id="applicationScope"></p>
+              <p id="applicationWarning"></p>
+              <div class="storageButtons">
+                <button type="button" class="quiet" id="applicationBack">Назад</button>
+                <button type="button" class="primary" id="applicationCommit" aria-describedby="applicationScope applicationWarning"></button>
+              </div>
+            </div>
+            <p id="applicationIssue"></p>
+            <p id="applicationNote" role="status" aria-atomic="true" tabindex="-1"></p>
+            <div id="applicationRecovery" hidden>
+              <p>Команда <code id="applicationPending"></code></p>
+              <div class="storageButtons">
+                <button type="button" class="quiet" id="applicationRetry" hidden>Повторить ту же команду</button>
+                <button type="button" class="link" id="applicationRelease" hidden>Завершить сверку</button>
+              </div>
+            </div>
           </section>
         </section>
       </section>

@@ -42,11 +42,22 @@ inline bool saveOperation(const QJsonValue& operation)
     return operation == "save" || operation == "copy";
 }
 
+inline bool applicationControl(const QJsonValue& action)
+{
+    return action=="applicationResume" || action=="applicationPause" || action=="applicationCancel";
+}
+
+inline bool applicationCommand(const QJsonValue& action)
+{
+    return action=="application" || action=="applicationStart" || applicationControl(action);
+}
+
 inline bool mutates(const QJsonObject& request)
 {
     const auto action = request.value("action");
     // Looking up a receipt never resubmits the operation it refers to.
-    return action == "edit" || saveOperation(action);
+    return action == "edit" || saveOperation(action) || action=="applicationStart" ||
+           applicationControl(action);
 }
 
 inline bool matchesPid(const QJsonObject& request, const QString& pid)
@@ -88,6 +99,10 @@ inline bool validCommand(const QJsonObject& request)
     if (action == "capture") return request.size() == 8 && validCaptureFields(request);
     if (!validId(request.value("id").toString())) return false;
     if (action == "inspect") return request.size() == 2;
+    if (action=="application")
+        return request.size()==3 && validId(request.value("pid").toString());
+    if (action=="applicationStart")
+        return request.size()==9 && validCaptureFields(request) && request.value("reset")==true;
     if (!validUuid(request.value("command")) || !validUuid(request.value("project")) ||
         !validUuid(request.value("revision"))) return false;
     if (action == "edit")
@@ -95,6 +110,9 @@ inline bool validCommand(const QJsonObject& request)
                request.value("component") == "PGenerator" && request.value("property") == "Amplitude" &&
                validNumber(request.value("value"));
     if (!validId(request.value("pid").toString())) return false;
+    if (applicationControl(action))
+        return request.size()==9 && validUuid(request.value("channel")) &&
+               validId(request.value("runId").toString()) && validUuid(request.value("control"));
     if (action == "receipt")
         return request.size() == 7 && saveOperation(request.value("operation"));
     return request.size() == 6 && saveOperation(action);
@@ -106,6 +124,57 @@ inline bool validDigest(const QString& text)
     for (const auto ch : text)
         if (!(ch >= '0' && ch <= '9') && !(ch >= 'a' && ch <= 'f')) return false;
     return true;
+}
+
+inline bool verifiedSource(const QJsonObject& source)
+{
+    const auto amplitude=source.value("amplitude").toDouble();
+    return source.size()==9 && validCaptureFields(source) && source.value("dirty").isBool() &&
+           validDigest(source.value("modelSha256").toString()) && amplitude>=0. && amplitude<=1.;
+}
+
+// Only the process owner emits this state. Validate it on both IPC hops.
+// A command receipt describes its own boundary, even after the clock moved.
+inline bool applicationReply(const QJsonObject& request,const QJsonObject& reply)
+{
+    const auto action=request.value("action");
+    const bool reading=action=="application";
+    if (reply.size()!=(reading?5:6) || (!reading && !reply.value("replayed").isBool())) return false;
+    if (reading && reply.value("run").isNull()) return true;
+    const auto run=reply.value("run").toObject();
+    const auto source=run.value("source").toObject();
+    const auto phase=run.value("phase");
+    const auto ticks=run.value("ticks").toInt(-1);
+    const auto error=run.value("error");
+    const auto artifact=run.value("artifactSha256");
+    const auto origin=[](const QJsonValue& v){return v=="browser" || v=="window";};
+    if (run.size()!=10 || !verifiedSource(source) || source.value("id")!=reply.value("id") ||
+        source.value("pid")!=reply.value("pid") || !validId(run.value("runId").toString()) ||
+        !validUuid(run.value("control")) || !validUuid(run.value("command")) ||
+        !origin(run.value("actor")) || !origin(run.value("initiatedBy")) ||
+        ticks<0 || ticks>3200 || !error.isString() || !artifact.isString()) return false;
+    if (phase=="running" || phase=="paused") {
+        if (ticks>=3200 || error!="" || artifact!="") return false;
+    } else if (phase=="completed" || phase=="cancelled") {
+        if ((phase=="completed")!=(ticks==3200) || error!="" || !validDigest(artifact.toString()))
+            return false;
+    } else if (phase=="failed") {
+        if (error=="storage_failed") {
+            if (artifact!="") return false;
+        } else if (error!="calculation_failed" || !validDigest(artifact.toString())) return false;
+    } else return false;
+    if (reading) return true;
+    if (run.value("actor")!="browser" || run.value("command")!=request.value("command")) return false;
+    for (const auto* key:{"project","revision","channel"})
+        if (source.value(key)!=request.value(key)) return false;
+    if (action=="applicationStart")
+        return phase=="paused" && !ticks && run.value("initiatedBy")=="browser" &&
+               source.value("command")==request.value("command") &&
+               source.value("amplitude").toDouble()==request.value("amplitude").toDouble();
+    if (request.value("runId")!=run.value("runId") || run.value("control")==request.value("control"))
+        return false;
+    return action=="applicationResume" ? phase=="running" :
+           action=="applicationPause" ? phase=="paused" : phase=="cancelled";
 }
 
 // Validate the PID from discovery where available and bind both IPC hops
@@ -130,10 +199,16 @@ inline bool validReply(const QJsonObject& request, const QJsonObject& reply, con
             "disk_conflict","busy","save_failed","receipt_missing","copy_unavailable"
         };
         const auto error = reply.value("error").toString();
+        static const QSet<QString> runErrors{
+            "run_changed","storage_failed","calculation_failed","invalid_transition",
+            "unsupported_model","invalid_amplitude"
+        };
         return reply.size() == 5 && (errors.contains(error) || (disk && diskErrors.contains(error)) ||
+                (applicationCommand(action) && runErrors.contains(error)) ||
                 (capture && (error == "unsupported_model" || error == "invalid_amplitude")));
     }
 
+    if (applicationCommand(action)) return applicationReply(request,reply);
     if (capture) {
         const auto amplitude = reply.value("amplitude");
         return reply.size() == 11 && reply.value("command") == request.value("command") &&

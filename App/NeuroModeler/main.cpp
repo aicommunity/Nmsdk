@@ -524,6 +524,10 @@ int main(int argc, char *argv[])
         strip->bindHost(&w);
         shell->installWindowMenuActions();
 #ifdef NMSDK_GUI_PRESENCE
+        designerCommands.install(w,presence,[&]{return projectLabel(application);},[&]{
+            return designerHost && !controller.isSwitching() &&
+                   controller.activeWindow()==designerHost.data();
+        });
         NMSDK::portal::installNativeQueue(w,presence,[&] {
             if (!designerHost || controller.isSwitching() || controller.activeWindow()!=designerHost.data())
                 return QJsonObject{{"ok",false},{"error","designer_unavailable"}};
@@ -549,7 +553,14 @@ int main(int argc, char *argv[])
 #endif
 
 
+#ifdef NMSDK_GUI_PRESENCE
+        shell->confirmExit=[&]{
+            return designerCommands.confirmExit([&controller]{return controller.canExit();});
+        };
+        controller.allowSwitch=[&]{return !designerCommands.applicationActive();};
+#else
         shell->confirmExit=[&controller]{return controller.canExit();};
+#endif
         designer->shell=shell;
         designer->open=[&,shell](const QString& file){
             shell->applyStartupVisibility(startup && AppCore.hideAdminForm!=0,startup && AppCore.startMinimized!=0);
@@ -580,7 +591,7 @@ int main(int argc, char *argv[])
 #endif
     if(!controller.start(scenario,cliConfigPath,choose,!automation && cliConfigPath.isEmpty()))return 0;
     startup=false;
-    auto configureAutomation = [&AppCore]()
+    auto configureAutomation = [&]()
     {
         if(AppCore.calcTimeIntervalSec > 0.0 && AppCore.application.GetProjectOpenFlag())
         {
@@ -596,8 +607,11 @@ int main(int argc, char *argv[])
         if(AppCore.exitAfterCalcFlag)
         {
             QTimer* monitor = new QTimer(QApplication::instance());
-            QObject::connect(monitor, &QTimer::timeout, [&AppCore]()
+            QObject::connect(monitor, &QTimer::timeout, [&]()
             {
+#ifdef NMSDK_GUI_PRESENCE
+                if(designerCommands.applicationActive())return;
+#endif
                 if(!AppCore.application.GetProjectOpenFlag())
                     return;
                 const auto& cfg = AppCore.application.GetProjectConfig();
@@ -655,6 +669,7 @@ int main(int argc, char *argv[])
     const int result=a.exec();
 #ifdef NMSDK_GUI_PRESENCE
     presence.stop();
+    designerCommands.shutdown();
 #endif
     if(application.GetProjectOpenFlag() && !application.CloseProject())
     {

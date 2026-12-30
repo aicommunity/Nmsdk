@@ -4,7 +4,7 @@
 
 Рассмотрим последовательность из 3 200 тактов расчёта Fig5 в [открытом проекте](../../Bin/Configs/SpikeSamples/NM-Neurons/Article2022/Fig5/). В [фоновом режиме](NativeQueue.md) Проектировщик передаёт условия диспетчеру. В рассматриваемом режиме вычисления выполняет сам Проектировщик на открытой модели. Запуск из одного и того же окна возможен при разных способах выполнения, поэтому по виду окна нельзя определить, где выполняется расчёт.
 
-В этом разделе проверяем вычислительный механизм. Тестовый драйвер управляет им в настоящем приложении Qt. Выбор этого режима в рабочем окне и браузере, подтверждение сброса, защита выхода и запись итоговой квитанции ещё в разработке. Команда «Фоновые расчёты…» по-прежнему управляет независимой очередью.
+В этом разделе проверяем вычислительный механизм. Тестовый драйвер управляет им в настоящем приложении Qt. Выбор режима в рабочем окне и браузере, подтверждение сброса, защита выхода и запись итоговой квитанции разобраны в [следующем задании](ApplicationRun.md). Команда «Фоновые расчёты…» по-прежнему управляет независимой очередью.
 
 ### Что произойдёт при продолжении
 
@@ -43,4 +43,4 @@ ctest -C Release -R "^ResearchPortal\.(Project\.CanonicalFig5|Designer\.Steps)$"
 
 A fixed Fig5 run uses channel 0 of the open Designer model. The real Qt test driver prepares it paused, resumes at the same model time and verifies all 3,200 samples. After 804 completed steps the next interval starts at 100.5 ms, with four samples of the first pulse left. The final interval starts at 399.875 ms. An attempt to cancel after completion cannot change the result.
 
-The driver checks the reference and an unsaved amplitude of 0.5. It compares all six neuron outputs against independent results, checks the input pulse and keeps the original recorder files intact. Use the CTest command above with live Qt tests enabled. These are execution engine tests. The production controls for this mode, exit protection, lasting run receipts and scientific and user review remain open.
+The driver checks the reference and an unsaved amplitude of 0.5. It compares all six neuron outputs against independent results, checks the input pulse and keeps the original recorder files intact. Use the CTest command above with live Qt tests enabled. These are execution engine tests. See the [in-app exercise](ApplicationRun.md) for the controls, exit protection and run receipts. Scientific and user review remain open.
