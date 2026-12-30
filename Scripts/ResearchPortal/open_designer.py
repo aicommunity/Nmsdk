@@ -465,7 +465,8 @@ def main():
               "other windows preserved", "original unchanged", "empty queue", "application run at 0.5",
               "3200 ticks and both neuron responses", "verified private result receipt"]
     if args.browser:
-        checks += ["browser opening and recovery", "explicit browser selection"]
+        checks += ["browser opening and recovery", "explicit browser selection",
+                   "unreadable status after reload", "known address revalidated after unavailable status"]
     report = json.dumps({"status": "passed", "browser": args.browser, "gui_sha256": sha(args.gui),
                          "opened": opened, "checks": checks, "evidence": evidence}, indent=2)
     if args.out:

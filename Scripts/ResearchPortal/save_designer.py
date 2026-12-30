@@ -137,13 +137,27 @@ class Storage:
         self.storage = self.panel.locator("#designerStorage")
         self.inspect = {"action": "inspect", "id": key}
         self.allowed = self.dropped = None
+        self.requests = []
+        self.reloading = False
         self.page.route("**/*", self.route)
         self.page.on("requestfailed", self.failed)
         self.page.goto(self.url + "#control")
+        self.select()
+
+    def select(self):
+        key = self.inspect["id"]
         self.page.locator(f'#instances > li[data-instance-id="{key}"] button[data-action="inspect"]').click()
-        expect(self.panel).to_have_attribute("data-state", "ready", timeout=12000)
+        self.expect(self.panel).to_have_attribute("data-state", "ready", timeout=12000)
+        self.expect(self.panel).to_have_attribute("data-instance-id", key)
 
     def failed(self, request):
+        if self.reloading and request.failure in ("net::ERR_ABORTED", "NS_BINDING_ABORTED"):
+            # Navigation may cancel an in-flight poll. Never exempt writes or receipt lookups.
+            if request.method == "GET" and request.url in (self.url + "api/instances", self.url + "api/runs"):
+                return
+            if (request.method == "POST" and request.url == self.url + "api/designer"
+                    and request.post_data_json == self.inspect):
+                return
         if request.url == self.url + "api/designer" and request.method == "POST":
             if self.dropped and request.post_data_json == self.dropped:
                 return
@@ -157,10 +171,17 @@ class Storage:
             data = request.post_data_json
             if data == self.inspect:
                 return route.continue_()
+            self.requests.append(data)
             if self.allowed and self.allowed == data:
                 self.allowed = None
                 response = route.fetch()
                 self.result = data, response.json()
+                if self.mode == "unknown":
+                    # The real GUI has already responded. Only its HTTP acknowledgement is lost.
+                    require(data["action"] == "save" and response.status == 200 and self.result[1]["ok"] is True,
+                            "Expected a successful GUI save before replacing the response")
+                    return route.fulfill(status=503, content_type="application/json",
+                                         json={"ok": False, "error": "outcome_unknown"})
                 if self.mode == "drop":
                     self.dropped = data
                     return route.abort()
@@ -243,7 +264,8 @@ class Storage:
         token = self.storage.get_attribute("data-command")
         require(valid_uuid(token), "Confirmation lacks a command identifier")
         result = self.send(dict(operation(state, action), command=token), mode)
-        self.check({"pass": "02-saved", "drop": "03-lost", "conflict": "05-conflict"}[mode])
+        self.check({"pass": "02-saved", "drop": "03-lost", "conflict": "05-conflict",
+                    "unknown": "01-save-unknown"}[mode])
         return result
 
     def recover(self, message, receipt, latest):
@@ -257,6 +279,55 @@ class Storage:
                     "Wrong receipt returned to the browser")
         self.displayed(latest)
         self.check("04-recovered")
+
+    def reload_save(self, message, receipt, current):
+        self.displayed(current)
+        self.reloading = True
+        try:
+            self.page.reload()
+        finally:
+            self.reloading = False
+        self.select()
+        self.displayed(current)
+        for field, value in (("state", "unknown"), ("operation", "save"), ("command", message["command"]),
+                             ("revision", message["revision"])):
+            self.expect(self.storage).to_have_attribute("data-" + field, value)
+        self.expect(self.storage.locator("#designerPendingId")).to_have_text(message["command"])
+        self.expect(self.storage.locator("#designerProof")).to_be_hidden()
+        self.expect(self.storage.locator("#designerReceipt")).to_be_enabled()
+        require(self.requests == [message], "Reload retried save or queried its receipt automatically")
+        self.check("02-save-reloaded")
+        query = lookup(message)
+        data, actual = self.send(query, "pass")
+        require(data == query and actual == dict(receipt, replayed=True) and self.requests == [message, query],
+                "Expected one save and one exact read-only receipt request")
+        self.displayed(current)
+        self.check("03-save-recovered")
+        return actual
+
+
+def lost_save(args, base, files):
+    # A fresh project starts without History.xml. Its only save point must
+    # survive both the page reload and the explicit receipt lookup unchanged.
+    original, copies = base / "desktop-01" / "Fig5", base / "copies"
+    with desktop(args, base, {**files, "attachment.bin": ATTACHMENT}) as (api, key), ExitStack() as ui:
+        state = update(api, api.inspect(key), 0.5)
+        options = argparse.Namespace(browser=args.browser, out=args.out and args.out / "save-recovery")
+        browser = Storage(ui, options, api, key)
+        require(not (original / "History.xml").exists(), "Unexpected save before confirmation")
+        with browser.page.expect_response(lambda r: r.url == api.session.url + "api/designer"
+                                          and r.request.method == "POST"
+                                          and r.request.post_data_json.get("action") == "save") as delivered:
+            message, receipt = browser.submit(state, "save", "unknown")
+        require(delivered.value.status == 503 and delivered.value.json() == {"ok": False, "error": "outcome_unknown"},
+                "Browser did not receive an uncertain save outcome")
+        proof(state, message, receipt, original)
+        current = after_write(api, state, False)
+        saved = snapshot(original, copies)
+        recovered = browser.reload_save(message, receipt, current)
+        require(api.inspect(key) == current and snapshot(original, copies) == saved and not any(copies.iterdir()),
+                "Recovering a save receipt changed the live revision or rewrote project files")
+        proof(state, message, recovered, original, replayed=True)
 
 
 def exercise(args, base, api, key):
@@ -380,6 +451,8 @@ def main():
             verify_state(reopened, 0.75, False)
             require(reopened["project"] != current["project"] and reopened["id"] != current["id"],
                     "Independent designer reused an old opening")
+        if args.browser:
+            lost_save(args, root / "save-recovery", files)
     require(fig5(args.project) == files, "Original Fig5 files changed")
     checks = ["wrong PID", "missing receipt", "stale revisions", "save and readback",
               "seven-file digest", "lost reply", "late receipt", "dispatcher restart",
@@ -387,7 +460,8 @@ def main():
               "disk conflict", "independent recovery copy", "reopen without original", "empty queue"]
     if args.browser:
         checks += ["explicit confirmation", "stale confirmation cancelled",
-                   "invalid receipt refused", "explicit receipt recovery"]
+                   "invalid receipt refused", "explicit receipt recovery", "save outcome unknown after commit",
+                   "save receipt after reload", "one write and one save point"]
     print(json.dumps({"status": "passed", "browser": args.browser, "gui_sha256": sha(args.gui),
                       "checks": checks}, indent=2))
 

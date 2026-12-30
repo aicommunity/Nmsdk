@@ -1,5 +1,5 @@
 """Drive in-window Fig5 through the portal alongside application_run.py."""
-from application_run import control, start
+from application_run import checked, control, start
 from designer_integration import valid_uuid
 from dispatch_integration import require
 from native_browser import NativeBrowser
@@ -8,6 +8,7 @@ from native_browser import NativeBrowser
 class ApplicationBrowser(NativeBrowser):
     def __init__(self, stack, args, session):
         self.target = self.drop = self.lost = None
+        self.block_status = False
         super().__init__(stack, args, session)
         self.live = self.page.locator("#applicationRun")
 
@@ -16,6 +17,8 @@ class ApplicationBrowser(NativeBrowser):
         if request.method == "POST" and request.url == self.session.url + "api/designer":
             body = request.post_data_json
             if self.target and body == self.target:
+                if self.block_status:
+                    return route.fulfill(status=503, json={"ok": False, "error": "instance_unavailable"})
                 return route.continue_()
             if self.drop and self.allowed and self.drop == body.get("action"):
                 token = body.get("command")
@@ -25,6 +28,11 @@ class ApplicationBrowser(NativeBrowser):
                     # have accepted the command. No second write is permitted.
                     response = route.fetch(max_redirects=0)
                     self.lost = body, response.status, response.json()
+                    if body["action"] == "applicationStart":
+                        # The automatic status poll must not settle the command
+                        # until we have observed its recovery after navigation.
+                        self.block_status = True
+                        return route.fulfill(status=503, json={"ok": False, "error": "outcome_unknown"})
                     return route.abort()
         return super()._route(route)
 
@@ -88,6 +96,43 @@ class ApplicationBrowser(NativeBrowser):
                 self._capture("mobile-" + run["phase"])
         self.check()
 
+    def _recover_start(self, body, run):
+        token = body["command"]
+        require(run["source"]["command"] == token and run["phase"] == "paused" and run["ticks"] == 0,
+                "The lost response did not confirm the requested reset")
+
+        def pending():
+            self.expect(self.live).to_have_attribute("data-state", "unknown")
+            self.expect(self.live.locator("#applicationPending")).to_contain_text(token)
+            self.expect(self.live.locator("#applicationStart")).to_be_disabled()
+            self.expect(self.live.locator("#applicationRetry")).to_be_hidden()
+            self.expect(self.live.locator("#applicationRelease")).to_be_hidden()
+            self.check()
+
+        def status(response):
+            req = response.request
+            return (req.method == "POST" and req.url == self.session.url + "api/designer"
+                    and req.post_data_json == dict(action="application", id=body["id"], pid=body["pid"]))
+
+        pending()
+        self.page.reload()
+        self.target = self.inspection = None
+        with self.page.expect_response(status) as unavailable:
+            self._select(body)
+        require(unavailable.value.status == 503, "Unconfirmed start was reconciled before selection")
+        pending()
+        self._capture("start-pending-after-reload")
+        # NativeBrowser permits each write once. Only an addressed read can
+        # now account for the original command, even in a freshly loaded tab.
+        with self.page.expect_response(lambda r: status(r) and r.status == 200) as recovered:
+            self.block_status = False
+            self.live.locator("#applicationRefresh").click()
+        require(checked(recovered.value.json(), body) == run, "Status did not identify the accepted start")
+        self.expect(self.live).to_have_attribute("data-state", "ready")
+        self.expect(self.live).to_have_attribute("data-run-id", run["runId"])
+        self.expect(self.live.locator("#applicationSource")).to_have_text(token)
+        self.expect(self.live.locator("#applicationRecovery")).to_be_hidden()
+
     def _command(self, expected, lose_reply=False):
         action = expected["action"]
         button = self.live.locator("#" + action)
@@ -105,31 +150,39 @@ class ApplicationBrowser(NativeBrowser):
         self.allowed = (url, expected)
         if lose_reply:
             self.drop = action
+        if lose_reply and action == "applicationResume":
             button.click()
-            # Inspect the settled command, without waiting for a screenshot.
             # The next action needs to pause an actual running model promptly.
             self.page.wait_for_function(
                 """() => {const a=document.querySelector('#applicationRun').dataset;
                     return a.state==='ready' && a.phase==='running' && Number(a.ticks)>0}""")
-            require(self.lost is not None, "Did not intercept the actual GUI response")
-            body, status, reply = self.lost
-            self.lost = None
-            self.expect(self.live).to_have_attribute("data-command", body["command"])
-            self.expect(self.live.locator("#applicationNote")).to_contain_text("подтверждена при сверке")
         else:
             with self.page.expect_response(lambda r: r.request.method == "POST" and r.url == url
                                            and r.request.post_data_json["action"] == action) as result:
                 button.click()
             response = result.value
             body, status, reply = response.request.post_data_json, response.status, response.json()
+            if lose_reply:
+                require(status == 503 and reply == dict(ok=False, error="outcome_unknown"),
+                        "The browser received the start acknowledgement")
+        if lose_reply:
+            require(self.lost is not None, "Did not intercept the actual GUI response")
+            body, status, reply = self.lost
+            self.lost = None
         self.check()
         require(status == 200 and reply["ok"] is True and reply["replayed"] is False,
                 f"Unexpected GUI response to {action}: {status} {reply}")
+        if lose_reply:
+            if action == "applicationStart":
+                self._recover_start(body, checked(reply, expected, body))
+            self.expect(self.live).to_have_attribute("data-command", body["command"])
+            self.expect(self.live.locator("#applicationNote")).to_contain_text("подтверждена при сверке")
+            self.check()
         return body, reply
 
-    def start(self, state):
+    def start(self, state, lose_reply=False):
         self._select(state)
-        return self._command(start(state))
+        return self._command(start(state), lose_reply)
 
     def resume(self, run, lose_reply=False):
         return self._command(control(run, "applicationResume"), lose_reply)

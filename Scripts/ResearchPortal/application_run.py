@@ -314,7 +314,7 @@ def exercise(api, args, browser, original, other, roots, steps):
     # after one pulse. Compare the cancelled prefix to the other live GUI.
     restored = update(fresh, 1.0)
     if browser:
-        body, response = browser.start(restored)
+        body, response = browser.start(restored, lose_reply=True)
         latest = checked(response, restored, body)
         browser.observe(latest)
     else:
@@ -461,7 +461,7 @@ def main():
               "portal start", "automatic dialog", "window pause", "declined cancellation", "portal cancellation",
               "exact cancelled prefix", "immutable artifacts", "no implicit save", "empty queue",
               "confirmed hidden exit", "zero-tick cancellation receipt", "second GUI survived"]
-    checks += ["browser lost reply"] if args.browser else ["dispatcher restart"]
+    checks += ["browser lost reply", "lost start recovered after reload"] if args.browser else ["dispatcher restart"]
     print(json.dumps(dict(report, status="passed", checks=checks, browser=args.browser, language=language,
                           gui_sha256=sha(args.gui), driver_sha256=sha(args.driver)), indent=2))
 
