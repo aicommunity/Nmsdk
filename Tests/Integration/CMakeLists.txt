@@ -10,3 +10,4 @@ add_subdirectory(Migration)
 add_subdirectory(GUI)
 add_subdirectory(ConfigValidation)
 
+add_subdirectory(ResearchPortal)
