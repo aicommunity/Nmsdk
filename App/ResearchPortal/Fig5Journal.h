@@ -36,6 +36,9 @@ public:
                                const Step& step, QString& error);
     void cancel();
     [[nodiscard]] Fig5Delivery delivery(Id commandId) const;
+    [[nodiscard]] std::size_t commandCount() const { return received_.size(); }
+    [[nodiscard]] const Fig5Command* submitted(std::size_t order) const;
+    [[nodiscard]] Id unconfirmed() const { return unconfirmed_; }
     [[nodiscard]] quint64 completedTicks() const { return next_; }
     [[nodiscard]] bool closed() const { return failed_ || cancelled_ || next_ == record_.channels.front().targetTicks; }
     [[nodiscard]] const ExperimentRecord& record() const { return record_; }
@@ -59,6 +62,7 @@ private:
     Id unconfirmed_ = 0;
     bool busy_ = false, failed_ = false, cancelled_ = false;
     std::map<Id, Entry> commands_;
+    std::vector<Id> received_;
     // Equivalent multimap keys retain submission order. A command ID is
     // an identity, not a way of ordering edits at the same model time.
     std::multimap<quint64, Id> pending_;

@@ -2,6 +2,7 @@
 
 #include "ExperimentRecord.h"
 #include "Fig5Stimulus.h"
+#include "Fig5Schedule.h"
 #include <QJsonArray>
 #include <QJsonObject>
 
@@ -32,14 +33,17 @@ bool makeWorkingCopy(const QString& dir, const ExperimentRecord& job,
                      const QString& name, QString& error);
 bool readJob(const QString& dir, ExperimentRecord& job, QString& error);
 bool saveControl(const QString& dir, const ExperimentRecord& job, const QString& action,
-                 const QString& command, QString& error);
-QString requestedAction(const QString& dir, const ExperimentRecord& job, QString& error);
+                 const QString& command, QString& error, const Fig5Schedule* schedule = nullptr);
+QString requestedAction(const QString& dir, const ExperimentRecord& job, QString& error,
+                        Fig5Schedule* schedule = nullptr);
 bool saveProgress(const QString& dir, const ExperimentRecord& job, quint64 ticks,
-                  const QString& state, QString& error);
+                  const QString& state, QString& error, const Fig5Journal* journal = nullptr);
 bool saveResult(const QString& dir, const ExperimentRecord& job, Outcome outcome,
-                const QByteArray& trace, const QString& diagnostic, QString& error);
+                const QByteArray& trace, const QString& diagnostic, QString& error,
+                const Fig5Journal* journal = nullptr);
 bool loadResult(const QString& dir, const ExperimentRecord& job, RunResult& result,
-                QByteArray& trace, QString& error);
+                QByteArray& trace, QString& error, const Fig5Schedule* expected = nullptr,
+                ExperimentRecord* verified = nullptr, Id* unconfirmed = nullptr);
 bool browserResult(const QByteArray& trace, const QJsonArray& reference,
                    QJsonObject& data, bool& matchesArchive, QString& error, FixedFig5Stimulus stimulus);
 
