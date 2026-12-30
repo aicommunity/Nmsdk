@@ -127,6 +127,11 @@ def post(session, body, *, status=200, error=None, omit=None):
     except urllib.error.HTTPError as failure:
         response = failure
     with response:
+        if error == "invalid_source" and body["action"] == "openStatus" and response.code == 200:
+            pending = json.load(response)
+            require(pending == {"command": body["command"], "phase": "starting", "ok": True},
+                    "Invalid source was accepted for use")
+            return pending
         if response.code != status:
             raise ValueError(f"{body['action']} expected HTTP {status}, got "
                              f"{response.code}: {response.read(160)!r}")
@@ -165,6 +170,7 @@ def open_http(session, root, lose_reply):
             connection.close()  # No response consumed. Recover by reading only.
     else:
         require(post(session, body)["phase"] == "starting", "Missing initial opening phase")
+        require(post(session, body)["phase"] in ("starting", "ready"), "Duplicate opening lost its reservation")
 
     def ready():
         reply = post(session, status(body))
@@ -190,7 +196,8 @@ def refusals(session, exe, root):
     original = source.read_bytes()
     try:
         source.write_bytes(original + b"\n")
-        post(session, body, status=409, error="invalid_source")
+        require(post(session, body)["phase"] == "starting", "Preparation was not queued")
+        until(lambda: post(session, status(body), status=409, error="invalid_source") is None, 15)
     finally:
         source.write_bytes(original)
     folder = root / body["command"]

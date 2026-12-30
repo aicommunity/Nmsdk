@@ -121,9 +121,9 @@ void DesktopDirectory::request(QObject* client, const QJsonObject& command, Repl
     },it->pid);
 }
 
-bool DesktopDirectory::full() const
+bool DesktopDirectory::full(int pending) const
 {
-    return entries_.size()>=maxEndpoints;
+    return entries_.size()+pending>=maxEndpoints;
 }
 
 void DesktopDirectory::confirmOpening(QObject* client, const QString& pid, const QString& opening, Confirm reply) const

@@ -16,6 +16,10 @@ constexpr int replyTimeoutMs = 2500;
 
 // Leave time for the dispatcher to report a GUI failure to the HTTP bridge.
 constexpr int desktopTimeoutMs = 1500;
+// Explicit disk writes include atomic replacement and readback. Allow a
+// delayed flush on both hops, still inside the five-second HTTP lifetime.
+constexpr int desktopWriteMs = 3200;
+constexpr int dispatcherWriteMs = 4100;
 constexpr int maxDesignerBytes = 32 * 1024;
 
 class Exchange final : public QObject {
@@ -54,7 +58,12 @@ public:
         connect(&socket_, &QLocalSocket::readyRead, this, &Exchange::readReply);
         connect(&socket_, &QLocalSocket::errorOccurred, this, &Exchange::unavailable);
         connect(&socket_, &QLocalSocket::disconnected, this, &Exchange::unavailable);
-        QTimer::singleShot(pid_.isEmpty() ? replyTimeoutMs : desktopTimeoutMs, this, [this] {
+        const auto action = designerRequest_.value("action");
+        const bool durable = designer::saveOperation(action) || action=="applicationStart" ||
+                             action=="applicationCancel";
+        const int timeout = pid_.isEmpty() ? (durable ? dispatcherWriteMs : replyTimeoutMs)
+                                           : (durable ? desktopWriteMs : desktopTimeoutMs);
+        QTimer::singleShot(timeout, Qt::PreciseTimer, this, [this] {
             if (sentMutation_ || !pid_.isEmpty()) return unavailable();
             finish("504 Gateway Timeout", R"({"ok":false,"error":"dispatcher_timeout"})");
         });

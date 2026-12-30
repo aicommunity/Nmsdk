@@ -125,7 +125,7 @@ void DesktopPresence::accept()
         ++clients_;
         connect(peer,&QObject::destroyed,this,[this] { --clients_; });
         connect(peer,&QLocalSocket::disconnected,peer,&QObject::deleteLater);
-        QTimer::singleShot(3000,peer,[peer]{peer->abort(); peer->deleteLater();});
+        QTimer::singleShot(4300,peer,[peer]{peer->abort(); peer->deleteLater();});
         peer->setReadBufferSize(1025);
         const auto receive = [this,peer] {
             if (peer->state() != QLocalSocket::ConnectedState || !callbacks_) return;

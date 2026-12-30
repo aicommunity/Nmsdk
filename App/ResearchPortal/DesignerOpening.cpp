@@ -6,6 +6,7 @@
 #include <QDir>
 #include <QJsonDocument>
 #include <QProcess>
+#include <QRunnable>
 #include <utility>
 
 namespace NMSDK::portal {
@@ -48,16 +49,51 @@ bool valid(const QJsonObject& receipt,const QString& command)
         (pid.isEmpty() ? (issue.isEmpty() || issue=="open_failed" || issue=="storage_failed" ||
                           issue=="invalid_source") : (designer::validId(pid) && issue.isEmpty()));
 }
+
+void launch(const QString& key,const QString& folder,const QString& path,
+            const QString& project,const QString& executable)
+{
+    const auto marker=QUuid::createUuid().toString(QUuid::WithoutBraces);
+    QJsonObject record{{"version",1},{"command",key},{"opening",marker},
+        {"created",QString::number(QDateTime::currentMSecsSinceEpoch())},{"pid",""},{"error",""}};
+    const auto reject=[&](const QString& reason) {
+        record["error"]=reason;
+        save(path,record);
+    };
+    const auto copy=folder+"/Fig5";
+    QString code;
+    if (!copyOriginalFig5(project,copy,code)) return reject(code);
+
+    // Persist intent before creating the process. A failure to save its PID
+    // afterwards leaves the command in doubt. Never repeat the side effect.
+    if (!save(path,record)) return;
+    QProcess gui;
+    gui.setProgram(executable);
+    gui.setArguments({"--portal-open",marker,"--scenario","designer","--config",copy+"/project.ini"});
+    gui.setWorkingDirectory(folder);
+    gui.setStandardInputFile(QProcess::nullDevice());
+    gui.setStandardOutputFile(folder+"/gui.log");
+    gui.setStandardErrorFile(folder+"/gui-error.log");
+    qint64 pid=0;
+    if (!gui.startDetached(&pid)) return reject("open_failed");
+    if (pid<=0) return;
+    record["pid"]=QString::number(pid);
+    save(path,record);
+}
 } // namespace
 
 DesignerOpening::DesignerOpening(const QString& workspace,const QString& executable,const QString& project)
-    : root_(workspace+"/designers"), executable_(executable), project_(project) {}
+    : root_(workspace+"/designers"), executable_(executable), project_(project)
+{
+    pool_.setMaxThreadCount(2);
+}
 
 void DesignerOpening::handle(QObject* client,const DesktopDirectory& desktops,const QJsonObject& command,
-                             DesktopDirectory::Reply reply) const
+                             DesktopDirectory::Reply reply)
 {
     if (!opening::request(command)) return reply(error("open_unavailable"));
     const auto key=command.value("command").toString();
+    if (pending_.contains(key)) return reply(status(key,"starting"));
     const auto folder=root_+"/"+key;
     const auto path=folder+"/status.json";
     const bool read=command.value("action")=="openStatus";
@@ -89,36 +125,18 @@ void DesignerOpening::handle(QObject* client,const DesktopDirectory& desktops,co
     if (read) return reply(error("open_missing"));
     if (executable_.isEmpty()) return reply(error("gui_disabled"));
     if (!desktops.available()) return reply(error("open_unavailable"));
-    if (desktops.full()) return reply(error("open_limit"));
+    if (desktops.full(int(pending_.size()))) return reply(error("open_limit"));
     if ((!directory(root_) && !QDir().mkdir(root_)) || !directory(root_) ||
         !QDir().mkdir(folder) || !directory(folder)) return reply(error("storage_failed"));
 
-    const auto marker=QUuid::createUuid().toString(QUuid::WithoutBraces);
-    QJsonObject record{{"version",1},{"command",key},{"opening",marker},
-        {"created",QString::number(QDateTime::currentMSecsSinceEpoch())},{"pid",""},{"error",""}};
-    const auto reject=[&](const QString& reason) {
-        record["error"]=reason;
-        reply(error(save(path,record) ? reason : QStringLiteral("storage_failed")));
-    };
-    const auto copy=folder+"/Fig5";
-    QString code;
-    if (!copyOriginalFig5(project_,copy,code)) return reject(code);
-
-    // Persist intent before creating the process. A failure to save its PID
-    // afterwards leaves the command in doubt. Never repeat the side effect.
-    if (!save(path,record)) return reply(error("storage_failed"));
-    QProcess gui;
-    gui.setProgram(executable_);
-    gui.setArguments({"--portal-open",marker,"--scenario","designer","--config",copy+"/project.ini"});
-    gui.setWorkingDirectory(folder);
-    gui.setStandardInputFile(QProcess::nullDevice());
-    gui.setStandardOutputFile(folder+"/gui.log");
-    gui.setStandardErrorFile(folder+"/gui-error.log");
-    qint64 pid=0;
-    if (!gui.startDetached(&pid)) return reject("open_failed");
-    if (pid<=0) return reply(status(key,"unconfirmed"));
-    record["pid"]=QString::number(pid);
-    reply(status(key,save(path,record) ? "starting" : "unconfirmed"));
+    // The directory, not the HTTP connection, owns the command. Do not
+    // stall other requests during the verified copy or detached launch.
+    pending_.insert(key);
+    pool_.start(QRunnable::create([this,key,folder,path,project=project_,program=executable_] {
+        launch(key,folder,path,project,program);
+        QMetaObject::invokeMethod(this,[this,key]{ pending_.remove(key); },Qt::QueuedConnection);
+    }));
+    reply(status(key,"starting"));
 }
 
 } // namespace NMSDK::portal

@@ -189,6 +189,7 @@ void bridge(PortalServer& server)
     QLocalServer dispatcher;
     CHECK(dispatcher.listen(dispatcherName(workspace.path())));
     QList<QByteArray> received;
+    int tailDelayMs = 10;
     QByteArray reply = R"({"ok":true,"runs":[]})";
     QObject::connect(&dispatcher, &QLocalServer::newConnection, &dispatcher, [&] {
         auto* peer = dispatcher.nextPendingConnection();
@@ -200,7 +201,7 @@ void bridge(PortalServer& server)
             CHECK(!peer->bytesAvailable());
             if (reply.isEmpty()) return;
             peer->write(reply.left(4));
-            QTimer::singleShot(10, peer, [peer, tail = reply.mid(4)] {
+            QTimer::singleShot(tailDelayMs, peer, [peer, tail = reply.mid(4)] {
                 peer->write(tail + '\n');
                 // The client closes the pipe after consuming the complete frame.
             });
@@ -570,7 +571,11 @@ void bridge(PortalServer& server)
         }
         receipt.insert("replayed",body == lookup);
         reply = encode(receipt);
-        const auto answer = exchange(server, designerPost(body));
+        // A slow flush may exceed the timeout for a normal read. Even then
+        // exactly one save must reach the dispatcher.
+        tailDelayMs = body == save ? 2850 : 10;
+        const auto answer = exchange(server, designerPost(body), {}, 5200);
+        tailDelayMs = 10;
         status(answer, 200);
         CHECK(answer.endsWith("\r\n\r\n" + reply));
         CHECK(received.size() == 1);
@@ -627,7 +632,7 @@ void bridge(PortalServer& server)
     CHECK(pending.contains("dispatcher_timeout") && received.size() == 1);
     for (const auto& body : {edit,save}) {
         received.clear();
-        const auto lost = exchange(server, designerPost(body), {}, 4500);
+        const auto lost = exchange(server, designerPost(body), {}, 5200);
         status(lost, 503);
         CHECK(lost.contains("outcome_unknown") && received.size() == 1);
     }

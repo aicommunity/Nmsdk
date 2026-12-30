@@ -16,7 +16,7 @@ public:
     DesktopDirectory();
     QJsonObject list() const;
     bool available() const { return !folder_.isEmpty(); }
-    bool full() const;
+    bool full(int pending = 0) const;
     using Confirm = std::function<void(const QString&)>;
     void confirmOpening(QObject* client, const QString& pid, const QString& opening, Confirm reply) const;
     using Reply = std::function<void(const QJsonObject&)>;

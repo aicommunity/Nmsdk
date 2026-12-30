@@ -55,6 +55,7 @@ foreach(group IN ITEMS Resources Boundaries Lifecycle Timeout Bridge)
     list(APPEND _portal_cases ResearchPortal.Server.${group})
 endforeach()
 set_tests_properties(${_portal_cases} PROPERTIES TIMEOUT 20)
+set_tests_properties(ResearchPortal.Server.Bridge PROPERTIES TIMEOUT 30)
 if(WIN32)
     set_tests_properties(${_portal_cases} PROPERTIES ENVIRONMENT_MODIFICATION
         "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>")
