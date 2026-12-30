@@ -62,6 +62,8 @@
 
 [Управление одним расчётом из двух окон](ScheduleDelivery.md) показывает, как разделить четыре команды между браузером и Проектировщиком и проверить их исполнение.
 
+[Изменение амплитуды в открытой модели](DesignerSchedule.md) сопоставляет четыре варианта запуска и показывает, что запишется при отмене до первого такта.
+
 ### Порядок разработки
 
 В Nmsdk, Bin, Rdk и Nmsdk-PulseLib используется ветка `feature/neuromodeler-research-portal`. Основанием служит свой коммит develop2 в каждом репозитории. Четыре другие библиотеки остаются на закреплённых ревизиях. Если потребуется их менять, сначала создайте такие же ветки от проверенных develop2.
@@ -148,6 +150,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Scheduled writes in the console](WorkerSchedule.md) compares planned and confirmed changes in a background run.
 
 [One worker, two clients](ScheduleDelivery.md) shows how to schedule four writes in Designer and the browser and verify their application.
+
+[Amplitude changes in an open model](DesignerSchedule.md) compares the four execution options and checks cancellation before the first tick.
 
 The [in-app exercise](ApplicationRun.md) covers two simultaneous Designer processes, pause and resume across interfaces, partial cancellation and exit before the first step.
 
