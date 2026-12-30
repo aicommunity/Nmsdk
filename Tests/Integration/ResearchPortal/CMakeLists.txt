@@ -134,7 +134,7 @@ add_executable(DesktopDirectoryTest DesktopDirectoryTest.cpp
 target_link_libraries(DesktopDirectoryTest PRIVATE NeuroModelerDesktop NeuroModelerPortalCore)
 set_target_properties(DesktopDirectoryTest PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
-foreach(group IN ITEMS Schema Lifecycle Opening Lab)
+foreach(group IN ITEMS Schema Lifecycle Opening Lab LabControl)
     add_test(NAME ResearchPortal.Desktop.${group} COMMAND DesktopDirectoryTest "${group}")
     set_tests_properties(ResearchPortal.Desktop.${group} PROPERTIES TIMEOUT 45)
     if(WIN32)
@@ -221,11 +221,14 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
             "${CMAKE_BINARY_DIR}" --lab --tag Live01)
     set_tests_properties(ResearchPortal.Lab.Build PROPERTIES
         FIXTURES_SETUP LabSession RUN_SERIAL TRUE TIMEOUT 360)
-    set(_lab_args -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/lab_session.py" ${_dispatch_args}
+    set(_lab_runtime ${_dispatch_args}
         --gui "$<TARGET_FILE:NeuroModeler>"
         --driver "${CMAKE_BINARY_DIR}/runtime/Release/NeuronLabProbeLive01${CMAKE_EXECUTABLE_SUFFIX}")
+    set(_lab_args -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/lab_session.py" ${_lab_runtime})
+    set(_lab_control_args -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/lab_control.py" ${_lab_runtime})
     add_test(NAME ResearchPortal.Lab.Http COMMAND "${Python3_EXECUTABLE}" ${_lab_args})
-    set(_lab_tests ResearchPortal.Lab.Http)
+    add_test(NAME ResearchPortal.LabControl.Http COMMAND "${Python3_EXECUTABLE}" ${_lab_control_args})
+    set(_lab_tests ResearchPortal.Lab.Http ResearchPortal.LabControl.Http)
     set(_application_tests ResearchPortal.Application.Http)
     add_test(NAME ResearchPortal.Designer.Steps
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/designer_steps.py"
@@ -242,7 +245,9 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_application_args} --browser "${browser}")
             add_test(NAME ResearchPortal.Lab.${browser}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_lab_args} --browser "${browser}")
-            list(APPEND _lab_tests ResearchPortal.Lab.${browser})
+            add_test(NAME ResearchPortal.LabControl.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_lab_control_args} --browser ${browser})
+            list(APPEND _lab_tests ResearchPortal.Lab.${browser} ResearchPortal.LabControl.${browser})
             list(APPEND _application_tests ResearchPortal.Application.${browser})
             list(APPEND _live_tests ResearchPortal.Live.${browser} ResearchPortal.Native.${browser})
         endforeach()

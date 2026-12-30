@@ -1,5 +1,5 @@
 #include "PortalBridge.h"
-#include "DesktopState.protocol.h"
+#include "LabCommand.protocol.h"
 #include "DesignerOpening.protocol.h"
 
 #include <QJsonDocument>
@@ -45,7 +45,7 @@ public:
         } else if (opening::request(request)) {
             openingRequest_ = request;
             limit_ = 1024;
-        } else if (designer::validCommand(request)) {
+        } else if (desktop::validCommand(request)) {
             designerRequest_ = request;
             pid_ = expectedPid;
             limit_ = maxDesignerBytes;
@@ -53,7 +53,7 @@ public:
         socket_.setReadBufferSize(limit_ + 2);
         connect(&socket_, &QLocalSocket::connected, this, [this, command] {
             const auto line = command + '\n';
-            sentMutation_ = designer::mutates(designerRequest_) || openingRequest_.value("action")=="openFig5";
+            sentMutation_ = desktop::mutates(designerRequest_) || openingRequest_.value("action")=="openFig5";
             if (socket_.write(line) != line.size()) unavailable();
         });
         connect(&socket_, &QLocalSocket::readyRead, this, &Exchange::readReply);
@@ -107,7 +107,7 @@ private:
         if (pid_.isEmpty() && object.size() == 2 && object.value("ok") == false &&
             (error == "instance_unavailable" || (sentMutation_ && error == "outcome_unknown")))
             return finish("503 Service Unavailable",body);
-        if (!designer::validReply(designerRequest_,object,pid_)) return invalidReply();
+        if (!desktop::validReply(designerRequest_,object,pid_)) return invalidReply();
         finish(object.value("ok").toBool() ? "200 OK" : "409 Conflict",body);
     }
 
@@ -188,13 +188,17 @@ QByteArray runCommand(bool post, const QByteArray& path, const QByteArray& body)
         if (!designer::validId(id)) return {};
         return QJsonDocument(QJsonObject{{"action", "result"}, {"id", id}}).toJson(QJsonDocument::Compact);
     }
-    if (path != "/api/runs" && path != "/api/designer" && path != "/api/instances") return {};
+    if (path != "/api/runs" && path != "/api/designer" && path != "/api/instances" && path != "/api/lab") return {};
     const auto object = QJsonDocument::fromJson(body).object();
     // No permitted string contains a comma. Duplicate keys that Qt would
     // collapse must not pass as a valid flat command.
     if (object.size() != body.count(',') + 1) return {};
     if (path == "/api/instances") {
         if (!opening::request(object)) return {};
+        return QJsonDocument(object).toJson(QJsonDocument::Compact);
+    }
+    if (path == "/api/lab") {
+        if (!laboratory::validCommand(object)) return {};
         return QJsonDocument(object).toJson(QJsonDocument::Compact);
     }
     if (path == "/api/designer") {

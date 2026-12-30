@@ -1,6 +1,7 @@
 #include "DesktopDirectory.h"
 #include "DesktopPresence.h"
 #include "DesktopPresence.protocol.h"
+#include "LabCommands.h"
 #include "PortalBridge.h"
 #ifdef Q_OS_LINUX
 #include "RunFiles.h"
@@ -512,6 +513,122 @@ void longSocketPath()
 }
 #endif
 
+void labControl()
+{
+    const QString id="18446744073709551615", pid="407";
+    const auto fresh=[] { return QUuid::createUuid().toString(QUuid::WithoutBraces); };
+    const QJsonObject read{{"action","labStatus"},{"id",id},{"pid",pid},
+                           {"project",fresh()},{"runId",fresh()}};
+    auto request=read;
+    request.insert("action","labStep");
+    request.insert("control",fresh());
+    request.insert("command",fresh());
+    const auto receipt=[](QJsonObject original){
+        original.insert("operation",original.value("action"));
+        original.insert("action","labReceipt");
+        return original;
+    };
+    const auto wire=[&](QJsonObject result){
+        result.insert("id",id);
+        result.insert("pid",pid);
+        result.insert("version",1);
+        return result;
+    };
+    VERIFY(!designer::validCommand(request));
+    VERIFY(!desktop::mutates(read) && desktop::mutates(request) && !desktop::mutates(receipt(request)));
+    VERIFY(desktop::validCommand(read) && desktop::validCommand(request) && desktop::validCommand(receipt(request)));
+    for (const auto& k : request.keys()) {
+        auto wrong=request;
+        wrong.remove(k);
+        VERIFY(!desktop::validCommand(wrong));
+        wrong.insert(k,17);
+        VERIFY(!desktop::validCommand(wrong));
+    }
+    for (const auto& k : {"path","childPid","phase","actor","amplitude","revision","channel","replayed"}) {
+        auto wrong=request;
+        wrong.insert(k,fresh());
+        VERIFY(!desktop::validCommand(wrong));
+    }
+    const QJsonObject actual{{"ok",true},{"project",read.value("project")},{"runId",read.value("runId")},
+        {"control",fresh()},{"actor","desktop"},{"command",""},{"phase","paused"},{"hz",8000},
+        {"ticks",1},{"childPid","408"}};
+    LabCommands history;
+    bool unintended=false;
+    const auto missing=[&]{ unintended=true; return QJsonObject{{"ok",false},{"error","unavailable"}}; };
+    const auto initial=wire(history.handle(read,[&]{return actual;}));
+    VERIFY(desktop::validReply(read,initial,pid));
+    VERIFY(!desktop::validReply(read,initial,"408"));
+    const auto unknown=wire(history.handle(receipt(request),missing));
+    VERIFY(unknown.value("error")=="receipt_missing");
+    VERIFY(desktop::validReply(receipt(request),unknown,pid));
+    VERIFY(!desktop::validReply(request,unknown,pid));
+
+    // Feed the GUI cache a realistic acceptance boundary for each operation.
+    int executed=0;
+    for (const auto& op : {"labStep","labPause","labResume","labCancel"}) {
+        request.insert("action",op);
+        request.insert("command",fresh());
+        auto reply=actual;
+        reply.insert("actor","portal");
+        reply.insert("command",request.value("command"));
+        reply.insert("control",fresh());
+        const auto phase=request.value("action")=="labPause" ? "pausing" :
+                         request.value("action")=="labCancel" ? "stopping" : "running";
+        reply.insert("phase",phase);
+        if (request.value("action")=="labCancel") reply.insert("childPid","");
+        auto first=wire(history.handle(request,[&]{ ++executed;return reply; }));
+        VERIFY(desktop::validReply(request,first,pid));
+        VERIFY(first.value("replayed")==false);
+        VERIFY(!desktop::validReply(receipt(request),first,pid));
+        const auto again=wire(history.handle(request,missing));
+        first.insert("replayed",true);
+        VERIFY(first==again && desktop::validReply(request,again,pid));
+        VERIFY(wire(history.handle(receipt(request),missing))==again);
+        VERIFY(desktop::validReply(receipt(request),again,pid));
+        for (const auto& k : {"project","runId","control","action","pid","id"}) {
+            auto different=request;
+            if (QString(k)=="id" || QString(k)=="pid") different.insert(k,"17");
+            else if (QString(k)=="action") different.insert(k,request.value("action")=="labStep"?"labPause":"labStep");
+            else different.insert(k,fresh());
+            VERIFY(history.handle(different,missing).value("error")=="command_conflict");
+            VERIFY(history.handle(receipt(different),missing).value("error")=="command_conflict");
+        }
+        for (const auto& k : again.keys()) {
+            auto invalid=again;
+            invalid.remove(k);
+            VERIFY(!desktop::validReply(request,invalid,pid));
+        }
+        const QJsonObject corrupt{{"childPid",pid},{"control",request.value("control")},
+                {"project",fresh()},{"runId",fresh()},{"command",fresh()},{"replayed",1},
+                {"ticks",1.5},{"hz",0},{"phase","completed"},{"actor","desktop"},{"operation","labStatus"},
+                {"extra",true}};
+        for (auto it=corrupt.constBegin();it!=corrupt.constEnd();++it) {
+            auto invalid=again;
+            invalid.insert(it.key(),it.value());
+            VERIFY(!desktop::validReply(request,invalid,pid));
+        }
+    }
+    VERIFY(executed==4);
+    // Expiration never re-executes a receipt lookup. Old control tokens
+    // are independently invalidated by the live workspace.
+    const auto oldest=receipt(request);
+    for (int i=0;i<LabCommands::capacity;++i) {
+        request.insert("command",fresh());
+        const auto accepted=history.handle(request,[&]{
+            auto reply=actual;
+            reply.insert("actor","portal");
+            reply.insert("command",request.value("command"));
+            reply.insert("phase","stopping");
+            reply.insert("childPid","");
+            return reply;
+        });
+        VERIFY(accepted.value("replayed")==false);
+    }
+    VERIFY(history.handle(oldest,missing).value("error")=="receipt_missing");
+    VERIFY(history.handle(receipt(request),missing).value("replayed")==true);
+    VERIFY(!unintended);
+}
+
 void labSession()
 {
     QTemporaryDir root;
@@ -779,6 +896,7 @@ int main(int argc, char** argv)
         else if (app.arguments().at(1) == "Lifecycle") lifecycle();
         else if (app.arguments().at(1) == "Opening") openingLifecycle();
         else if (app.arguments().at(1) == "Lab") labSession();
+        else if (app.arguments().at(1) == "LabControl") labControl();
         else return 2;
         std::printf("%s OK (Qt %s)\n",argv[1],qVersion());
         return 0;

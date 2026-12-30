@@ -1,6 +1,6 @@
 #include "DesktopDirectory.h"
 #include "DesktopPresence.h"
-#include "DesktopPresence.protocol.h"
+#include "LabCommand.protocol.h"
 #include "PortalBridge.h"
 
 #include <QDirIterator>
@@ -106,7 +106,7 @@ void DesktopDirectory::request(QObject* client, const QJsonObject& command, Repl
     const auto it = entries_.constFind(id);
     // Never use a lock file alone, an unconfirmed endpoint or a cached
     // disconnected row. There is no fallback to another instance.
-    if (!designer::validCommand(command) || it == entries_.cend() || !it->listed ||
+    if (!desktop::validCommand(command) || it == entries_.cend() || !it->listed ||
         !designer::matchesPid(command,it->pid) ||
         it->confirmed < 0 || it->missed || clock_.elapsed() - it->confirmed > connectionDeadline) {
         reply({{"ok",false},{"error","instance_unavailable"}});

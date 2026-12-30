@@ -196,6 +196,25 @@ dialog a{display:block;margin:8px 0}
 .labMetrics dd{margin:0}
 .labKeys{margin-top:9px;padding-top:7px;border-top:1px solid var(--stroke)}
 .labKeys code{font-size:12px}
+#instances [data-action=lab]{grid-column:1/-1;justify-self:start;padding:9px 14px;font-size:14px}
+#instances [data-action=lab][aria-expanded=true]{background:var(--mint);border-color:#86b9aa;color:var(--strong)}
+#labControl{
+  margin-top:16px;padding:16px 18px;font-size:14px;background:var(--paper);
+  border:1px solid var(--stroke);border-radius:12px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums
+}
+#labControlTitle{scroll-margin:20px}
+#labControl .link{min-height:42px}
+#labControl .primary{margin:0}
+#labControl .storageButtons,#labTarget,#labIssue:not(:empty),#labProof{margin-top:8px}
+#labControl .labKeys,#labAddress,#labActor,#labProof{color:var(--muted)}
+#labActor{display:block;font-size:13px}
+#labIssue,#labControl[data-state=unknown] #labNote{color:#754613}
+#labNow,#labConfirmation,#labRecovery{margin-top:12px;padding:10px 12px;border-radius:8px;background:white}
+#labCurrent,#labNote{color:var(--strong)}
+#labNote:not(:empty){font-weight:600;margin-top:12px}
+#labConfirmation p{margin-top:7px}
+#labRecovery,#labConfirmation{background:#fff2df}
+#labControl .storageButtons button{min-height:42px}
 #designerPanel{margin-top:20px;padding:14px 20px 20px;background:var(--paper);border:1px solid var(--stroke);border-radius:13px;font-size:14px}
 #designerTitle{scroll-margin-top:26px}
 #designerPanel .link{min-height:42px;white-space:nowrap}
@@ -295,6 +314,8 @@ dialog a{display:block;margin:8px 0}
   .labPhase{margin-left:0}
   .labMetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:7px 10px;width:100%}
   .labKeys code{display:block}
+  #labControl{padding:10px}
+  #labControl .storageButtons button{flex:1 1 124px}
   #designerPanel{padding:9px 13px 15px}
   #designerInstance{display:block;margin-left:0}
   .designerFields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}

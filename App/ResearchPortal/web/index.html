@@ -292,8 +292,51 @@
                 <span hidden>Запуск <code class="labRun"></code></span>
               </div>
             </section>
+            <button type="button" class="quiet" data-action="lab" aria-controls="labControl" aria-expanded="false" hidden>Управление консолью</button>
           </li>
         </template>
+        <section id="labControl" aria-labelledby="labControlTitle" hidden>
+          <div class="panelHead">
+            <h3 id="labControlTitle" tabindex="-1">Консоль Нейронной лаборатории</h3>
+            <button type="button" class="link" id="labClose">Закрыть панель</button>
+          </div>
+          <p id="labTarget"></p>
+          <p id="labAddress"></p>
+          <div class="labKeys">
+            <span>Открытие <code id="labProjectId"></code></span>
+            <span>Запуск <code id="labRunId"></code></span>
+          </div>
+          <div id="labNow" hidden>
+            <strong id="labCurrent"></strong>
+            <span id="labActor"></span>
+          </div>
+          <p id="labIssue"></p>
+          <div class="storageButtons" id="labActions">
+            <button type="button" class="quiet" id="labStep">Шаг</button>
+            <button type="button" class="primary" id="labResume">Продолжить</button>
+            <button type="button" class="quiet" id="labPause">Пауза</button>
+            <button type="button" class="quiet" id="labCancel" aria-controls="labConfirmation">Стоп</button>
+            <button type="button" class="link" id="labRefresh">Сверить состояние</button>
+          </div>
+          <div id="labConfirmation" role="group" aria-labelledby="labConfirmTitle" hidden>
+            <strong id="labConfirmTitle" tabindex="-1">Остановить расчёт в лаборатории?</strong>
+            <p id="labScope"></p>
+            <p>Лаборатория примет последний блок и сохранит полученные отсчёты, если они есть. Продолжить этот запуск будет нельзя.</p>
+            <div class="storageButtons">
+              <button type="button" class="quiet" id="labBack">Назад</button>
+              <button type="button" class="primary" id="labCommit" aria-describedby="labScope">Остановить расчёт</button>
+            </div>
+          </div>
+          <p id="labNote" role="status" aria-atomic="true" tabindex="-1"></p>
+          <p id="labProof" hidden></p>
+          <div id="labRecovery" hidden>
+            <p>Запрос квитанции только читает ответ на прежнюю команду. Если квитанция недоступна, проверьте состояние в программе.</p>
+            <div class="storageButtons">
+              <button type="button" class="quiet" id="labReceipt">Запросить квитанцию</button>
+              <button type="button" class="link" id="labRelease" hidden>Завершить сверку без подтверждения</button>
+            </div>
+          </div>
+        </section>
         <section id="designerPanel" aria-labelledby="designerTitle" hidden>
           <div class="panelHead">
             <h3 id="designerTitle" tabindex="-1">Амплитуда генератора</h3>

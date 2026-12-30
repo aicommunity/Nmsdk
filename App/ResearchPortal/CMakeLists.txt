@@ -36,7 +36,8 @@ add_custom_target(NeuroModelerPortalData
     VERBATIM)
 add_dependencies(NeuroModelerPortal NeuroModelerPortalData)
 
-add_library(NeuroModelerDesktop STATIC DesktopPresence.h DesktopPresence.cpp DesktopState.protocol.h)
+add_library(NeuroModelerDesktop STATIC DesktopPresence.h DesktopPresence.cpp DesktopState.protocol.h
+    DesktopPresence.protocol.h LabCommand.protocol.h LabCommands.h)
 target_compile_features(NeuroModelerDesktop PUBLIC cxx_std_17)
 target_include_directories(NeuroModelerDesktop PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(NeuroModelerDesktop PUBLIC Nmsdk::Qt::Core Nmsdk::Qt::Network)

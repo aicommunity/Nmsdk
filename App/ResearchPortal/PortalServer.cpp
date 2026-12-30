@@ -250,11 +250,11 @@ void PortalServer::readRequest(QTcpSocket* client)
     if (path.size() > maxPathBytes) return respond(client, head, "414 URI Too Long");
     if (!validPath(path)) return respond(client, head, "400 Bad Request");
     if (api) {
-        const bool designer = path == "/api/designer";
+        const bool postOnly = path == "/api/designer" || path == "/api/lab";
         const bool writable = path == "/api/runs" || path == "/api/instances";
-        if (!post && (designer || parts.front() != "GET"))
+        if (!post && (postOnly || parts.front() != "GET"))
             return respond(client, head, "405 Method Not Allowed", nullptr,
-                           designer ? "POST" : writable ? "GET, POST" : "GET");
+                           postOnly ? "POST" : writable ? "GET, POST" : "GET");
         if (headers.marker != "portal" || ((post || !headers.origin.isEmpty()) &&
                                            headers.origin != "http://" + authority(port())))
             return respond(client, false, "403 Forbidden");
@@ -263,7 +263,7 @@ void PortalServer::readRequest(QTcpSocket* client)
         if (bytes.size() < end + 4 + headers.bytes) return;
         const auto command = runCommand(post, path, bytes.mid(end + 4));
         if (command.isEmpty())
-            return respond(client, false, post && (writable || designer)
+            return respond(client, false, post && (writable || postOnly)
                            ? "400 Bad Request" : "404 Not Found");
         // Never start a second command on the same connection while waiting for IPC.
         disconnect(client, &QTcpSocket::readyRead, this, nullptr);
