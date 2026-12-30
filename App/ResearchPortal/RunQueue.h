@@ -28,7 +28,10 @@ private:
     void recordError(QJsonObject& row, const QString& error);
     void validate(QJsonObject& row, const ExperimentRecord& job, QString& error);
     void launch(QJsonObject& row, const ExperimentRecord& job, QString& error);
-    bool readRequest(const QJsonObject& row, ExperimentRecord& job, QString& error) const;
+    bool readRequest(const QJsonObject& row, ExperimentRecord& job, QString& error,
+                     BackgroundReplay* replay = nullptr) const;
+    bool approvalFor(const QJsonObject& row, QJsonObject& approval, QString& error) const;
+    QJsonObject prepareReplay(const QJsonObject& request, Interface origin, QJsonObject& row) const;
     bool acceptReceipt(QJsonObject& row, const ExperimentRecord& job, QByteArray& trace, QString& error,
                        ExperimentRecord* verified = nullptr);
     bool persist(const QJsonArray& rows, const QJsonObject& commands, QString& error);

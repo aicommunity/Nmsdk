@@ -6,6 +6,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QJsonDocument>
+#include <QLockFile>
 #include <QTemporaryDir>
 #include <QUuid>
 #include <QtEndian>
@@ -632,6 +633,143 @@ void interactive(const QTemporaryDir& workspace, const QString& source)
         CHECK(reread == trace && end.outcome == Outcome::Completed);
     }
 }
+// Exercise the dispatcher and console sides independently on one approved
+// primary. No client command may add or remove a replay event.
+void queuedReplays(const QTemporaryDir& workspace, const Job& primary, QJsonObject approval,
+                   const QByteArray& trace, Id& next)
+{
+    const auto engine = primary.record.initial.engineSha256;
+    const auto uuid = [] { return QUuid::createUuid().toString(QUuid::WithoutBraces); };
+    const bool interactive = primary.record.run.mode == ExperimentMode::Interactive;
+    const auto originalReceipt = bytes(primary.dir + "/receipt.json");
+    QString error;
+    enum class Stop { BeforeStart, Partial, Completed, Failed };
+    for (const auto stop : {Stop::BeforeStart, Stop::Partial, Stop::Completed, Stop::Failed}) {
+        if (!interactive && stop == Stop::Failed) continue;
+        const auto id = QString::number(++next);
+        const auto dir = workspace.filePath(id);
+        approval.insert("version",2);
+        approval.insert("runId",id);
+        approval.insert("instanceId",QString::number(next + 500));
+        const auto pin = digest(compact(approval));
+        BackgroundReplay queued, console;
+        BackgroundReplayResult result;
+        REJECT(createReplay(dir,approval,queued,error));
+        REJECT(createQueuedReplay(dir,approval,digest("wrong binary"),queued,error));
+        CHECK(!QFileInfo::exists(dir));
+        OK(createQueuedReplay(dir,approval,engine,queued,error));
+        CHECK(!QFileInfo::exists(dir+"/control.json") && !QFileInfo::exists(dir+"/started"));
+        REJECT(createQueuedReplay(dir,approval,engine,queued,error));
+        REJECT(loadQueuedReplay(dir,approval,digest("other"),console,error));
+        OK(loadQueuedReplay(dir,approval,engine,console,error));
+        REJECT(readReplay(dir,approval,console,error));
+        REJECT(readPreparedReplay(dir,pin,console,error));
+        if (stop == Stop::BeforeStart) {
+            {
+                QLockFile lock(dir+"/worker.lock");
+                CHECK(lock.tryLock(0));
+                REJECT(cancelQueuedReplay(dir,approval,engine,error));
+            }
+            OK(cancelQueuedReplay(dir,approval,engine,error));
+            CHECK(!QFileInfo::exists(dir+"/started") && !QFileInfo::exists(dir+"/progress.json"));
+            REJECT(cancelQueuedReplay(dir,approval,engine,error));
+            OK(loadQueuedReplayResult(dir,approval,engine,result,error));
+            CHECK(result.record.result->outcome == Outcome::Cancelled && result.record.changes.empty() &&
+                  result.trace.isEmpty() && !result.matches && result.firstDifference.message().isEmpty());
+            REJECT(readPreparedReplay(dir,pin,console,error));
+            CHECK(bytes(primary.dir+"/receipt.json") == originalReceipt);
+            continue;
+        }
+
+        const auto& job = queued.job;
+        REJECT(saveReplayControl(dir,job,"stimulate",uuid(),error));
+        REJECT(saveReplayControl(dir,job,"pause","invalid",error));
+        REJECT(saveReplayControl(dir,primary.record,"pause",uuid(),error));
+        const auto command = uuid();
+        OK(saveReplayControl(dir,job,"pause",command,error));
+        const auto file = dir+"/control.json";
+        const auto control = readObject(file);
+        CHECK(control.size()==7 && control.value("version")==3 && control.value("runId")==id &&
+              control.value("command")==command && control.value("requestSha256")==fileDigest(dir+"/request.json"));
+        REJECT(readPreparedReplay(dir,digest("wrong approval"),console,error));
+        for (const auto* key : {"requestSha256","command","action","runId","instanceId","channelId","schedule"}) {
+            auto bad = control;
+            bad.insert(key,"0");
+            replace(file,compact(bad));
+            REJECT(readPreparedReplay(dir,pin,console,error));
+        }
+        replace(file,compact(control)+" ");
+        REJECT(readPreparedReplay(dir,pin,console,error));
+        replace(file,compact(control));
+        OK(readPreparedReplay(dir,pin,console,error));
+        CHECK(replayAction(dir,console,error) == "pause");
+        replace(dir+"/started",QByteArray::number(QCoreApplication::applicationPid())+'\n');
+        REJECT(cancelQueuedReplay(dir,approval,engine,error));
+        REJECT(readPreparedReplay(dir,pin,console,error));
+        double level = stimulusFor(job).amplitude;
+        auto journal = Fig5Journal::beginReplay(console.original,console.job,level,error);
+        CHECK(journal);
+        OK(saveReplayProgress(dir,console,0,"paused",*journal,error));
+        REJECT(saveReplayProgress(dir,console,1,"running",*journal,error));
+        const auto progress = dir+"/progress.json";
+        OK(validReplayProgress(queued,readObject(progress),error));
+        OK(saveReplayControl(dir,job,"run",uuid(),error));
+        CHECK(replayAction(dir,console,error) == "run");
+        const bool uncertain = stop == Stop::Failed;
+        const int steps = uncertain ? 800 : stop == Stop::Partial ? 802 : rows;
+        const auto step = [&](int tick) {
+            return journal->advance(tick,[&]{return level;},[&](double value){
+                level=value;
+                return !uncertain || value!=.75;
+            },[]{return true;},error);
+        };
+        for (int tick=0; tick<steps; ++tick) OK(step(tick));
+        OK(saveReplayProgress(dir,console,steps,"running",*journal,error));
+        const auto current = readObject(progress);
+        BackgroundReplay restarted;
+        OK(loadQueuedReplay(dir,approval,engine,restarted,error));
+        OK(validReplayProgress(restarted,current,error));
+        if (interactive) {
+            CHECK(current.value("scheduled")==4 && current.value("applied")==int(journal->record().changes.size()));
+            for (const auto* key : {"applied","scheduled","journalSha256","scheduleSha256"}) {
+                auto bad = current;
+                bad.insert(key,current.value(key).isDouble() ? QJsonValue(1) : QJsonValue(digest("foreign")));
+                REJECT(validReplayProgress(restarted,bad,error));
+            }
+        } else CHECK(!current.contains("scheduled") && !current.contains("applied"));
+        auto foreign = current;
+        foreign.insert("channelId","2");
+        REJECT(validReplayProgress(restarted,foreign,error));
+        Outcome outcome = Outcome::Completed;
+        if (uncertain) {
+            CHECK(!step(steps) && journal->failed() && journal->unconfirmed()==91);
+            outcome = Outcome::Failed;
+        } else if (stop == Stop::Partial) {
+            OK(saveReplayControl(dir,job,"pause",uuid(),error));
+            OK(saveReplayProgress(dir,console,steps,"paused",*journal,error));
+            OK(saveReplayControl(dir,job,"cancel",uuid(),error));
+            CHECK(replayAction(dir,console,error)=="cancel");
+            journal->cancel();
+            outcome = Outcome::Cancelled;
+        }
+        const auto partial = trace.left(steps*rowBytes);
+        const auto diagnostic = uncertain ? QStringLiteral("unconfirmed write") : QString{};
+        OK(saveReplayResult(dir,console,outcome,partial,diagnostic,*journal,result,error));
+        CHECK(QFile::remove(progress) && QFile::remove(file));
+        // A restart can miss every progress sample. The receipt is sufficient.
+        REJECT(loadReplayResult(dir,approval,result,error));
+        REJECT(loadQueuedReplayResult(dir,approval,digest("other"),result,error));
+        OK(loadQueuedReplayResult(dir,approval,engine,result,error));
+        CHECK(result.record.result->outcome == outcome && result.trace == partial &&
+              result.matches == (stop == Stop::Completed) && result.firstDifference.message().isEmpty() &&
+              result.unconfirmed == (uncertain ? 91 : 0));
+        CHECK(result.record.changes.size() == (!interactive ? 0u : uncertain ? 1u : steps==802 ? 3u : 4u));
+        CHECK(bytes(primary.dir+"/receipt.json") == originalReceipt);
+        REJECT(saveReplayControl(dir,job,"run",uuid(),error));
+        REJECT(cancelQueuedReplay(dir,approval,engine,error));
+    }
+}
+
 void replayFiles(const QTemporaryDir& workspace, const QString& source)
 {
     const auto uuid = [] { return QUuid::createUuid().toString(QUuid::WithoutBraces); };
@@ -833,6 +971,8 @@ void replayFiles(const QTemporaryDir& workspace, const QString& source)
             replace(path, saved);
         }
         OK(loadReplayResult(dir, approval, reopened, error));
+        if (kind == Case::Fixed || kind == Case::Interactive)
+            queuedReplays(workspace,job,approval,trace,id);
     }
     // Both originals have valid, self-consistent inputs, receipts and pins.
     // Neither is a completed experiment from this executable.

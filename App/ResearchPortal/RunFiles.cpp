@@ -7,6 +7,7 @@
 #include <QDir>
 #include <QFile>
 #include <QJsonDocument>
+#include <QLockFile>
 #include <QSaveFile>
 #include <QThread>
 #include <QUuid>
@@ -390,12 +391,8 @@ bool saveControl(const QString& dir, const ExperimentRecord& job, const QString&
     return atomicWrite(dir + "/control.json", bytes, error);
 }
 
-QString requestedAction(const QString& dir, const ExperimentRecord& job, QString& error, Fig5Schedule* schedule)
+static QByteArray controlBytes(const QString& dir)
 {
-    if (job.run.replayOf) {
-        error = "A replay does not accept live controls";
-        return {};
-    }
     const auto path = dir + "/control.json";
     auto bytes = readLimited(path, 65536);
 #ifdef Q_OS_WIN
@@ -410,6 +407,16 @@ QString requestedAction(const QString& dir, const ExperimentRecord& job, QString
         bytes = readLimited(path, 65536);
     }
 #endif
+    return bytes;
+}
+
+QString requestedAction(const QString& dir, const ExperimentRecord& job, QString& error, Fig5Schedule* schedule)
+{
+    if (job.run.replayOf) {
+        error = "A replay does not accept live controls";
+        return {};
+    }
+    const auto bytes = controlBytes(dir);
     auto obj = QJsonDocument::fromJson(bytes).object();
     const auto invalid = [&]() -> QString {
         error = "Missing or invalid control record";
@@ -531,7 +538,7 @@ bool containsFiles(const QString& path, int count)
                                                  QDir::NoDotAndDotDot).size() == count;
 }
 
-bool replayAddress(const QString& dir, const QJsonObject& approval)
+bool replayAddress(const QString& dir, const QJsonObject& approval, int version)
 {
     const auto path = QDir::fromNativeSeparators(dir);
     if (!QDir::isAbsolutePath(path) || path.startsWith("//") || path.startsWith(':') ||
@@ -539,7 +546,7 @@ bool replayAddress(const QString& dir, const QJsonObject& approval)
     const auto id = approval.value("runId").toString();
     const auto original = approval.value("replayOf").toString();
     const auto origin = approval.value("initiatedBy");
-    if (approval.value("version").toInt() != 1 || !designer::validId(id) ||
+    if (approval.value("version").toInt() != version || !designer::validId(id) ||
         !designer::validId(original) || original == id || QFileInfo(path).fileName() != id ||
         !designer::validId(approval.value("instanceId").toString()) ||
         (origin != "window" && origin != "browser") ||
@@ -564,16 +571,26 @@ QString originalDir(const QString& dir, const QJsonObject& approval)
 
 // Never use the archived worker's own output as the list of approved inputs.
 // Reopen and authenticate it also on save and on every subsequent comparison.
-bool originalForReplay(const QString& dir, const QJsonObject& approval,
+struct ReplayEngine {
+    int version; // 1: stand-alone, 2: dispatcher-controlled
+    QString sha;
+};
+
+ReplayEngine localEngine(int version)
+{
+    return {version, fileDigest(QCoreApplication::applicationFilePath())};
+}
+
+bool originalForReplay(const QString& dir, const QJsonObject& approval, const ReplayEngine& engine,
                        BackgroundReplay& replay, QString& error)
 {
     error.clear();
-    if (!replayAddress(dir, approval)) return fail(error, "Invalid Fig5 replay address or approval");
+    if (!replayAddress(dir, approval, engine.version)) return fail(error, "Invalid Fig5 replay address or approval");
     const auto from = originalDir(dir, approval);
     ExperimentRecord primary;
     if (!loadJob(from, primary, error)) return false;
     if (digest(requestBytes(primary)) != approval.value("requestSha256").toString() ||
-        primary.initial.engineSha256 != fileDigest(QCoreApplication::applicationFilePath()))
+        primary.initial.engineSha256 != engine.sha)
         return fail(error, "Original request or console binary changed");
 
     const bool interactive = primary.run.mode == ExperimentMode::Interactive;
@@ -629,7 +646,7 @@ bool frozenReplay(const QString& dir, const BackgroundReplay& replay, QString& e
 {
     QByteArray manifest;
     const auto& job = replay.job;
-    if (!directory(dir) || !vacant(dir + "/control.json") ||
+    if (!directory(dir) || (replay.approval.value("version") == 1 && !vacant(dir + "/control.json")) ||
         readLimited(dir + "/approval.json", 65536) != compact(replay.approval) ||
         readLimited(dir + "/request.json", 65536) != requestBytes(job))
         return fail(error, "Replay approval or request changed");
@@ -645,13 +662,28 @@ QByteArray replayBinding(const BackgroundReplay& replay, const QByteArray& recei
                     {"approvalSha256",digest(compact(replay.approval))}, {"receiptSha256",digest(receipt)}});
 }
 
-bool readyForOutput(const QString& dir)
+bool replayMarkersAbsent(const QString& dir)
 {
-    return vacant(dir + "/receipt.json") && vacant(dir + "/binding.json") &&
-           containsFiles(dir + "/output", 0);
+    return vacant(dir + "/receipt.json") && vacant(dir + "/binding.json");
 }
 
-// Derive the entire manifest from the authenticated inputs and recorded
+bool readyForOutput(const QString& dir)
+{
+    return replayMarkersAbsent(dir) && containsFiles(dir + "/output", 0);
+}
+
+// Unlike replaceable control/progress files, a terminal marker must never
+// replace one that appeared while the result was being written.
+bool publishReplayMarker(const QString& path, const QByteArray& bytes, QString& error)
+{
+    const auto pending = path + "." + QUuid::createUuid().toString(QUuid::WithoutBraces);
+    if (!atomicWrite(pending,bytes,error)) return false;
+    if (vacant(path) && QFile::rename(pending,path)) return true;
+    QFile::remove(pending);
+    return fail(error,"Cannot publish replay marker " + QFileInfo(path).fileName());
+}
+
+// Derive the entire manifest from the verified inputs and recorded
 // observations. A finite, structurally valid but different response is useful
 // evidence: keep it and report the first difference separately from I/O errors.
 bool replayManifest(const BackgroundReplay& replay, BackgroundReplayResult& result,
@@ -660,8 +692,8 @@ bool replayManifest(const BackgroundReplay& replay, BackgroundReplayResult& resu
     const auto& record = result.record;
     const auto& trace = result.trace;
     if (!record.result || !sameInitial(replay.job, record) ||
-        record.result->outcome == Outcome::Cancelled ||
-        (record.result->outcome == Outcome::Completed && !record.result->diagnostic.isEmpty()) ||
+        (record.result->outcome == Outcome::Cancelled && replay.approval.value("version") != 2) ||
+        (record.result->outcome != Outcome::Failed && !record.result->diagnostic.isEmpty()) ||
         record.result->channels.size() != 1 ||
         record.result->channels.front().completedTicks != quint64(trace.size()/rowBytes))
         return fail(error, "Replay result does not match the request");
@@ -688,12 +720,12 @@ bool replayManifest(const BackgroundReplay& replay, BackgroundReplayResult& resu
     manifest = compact(metadata);
     return true;
 }
-} // namespace
 
-bool createReplay(const QString& dir, const QJsonObject& approval, BackgroundReplay& replay, QString& error)
+bool prepareFiles(const QString& dir, const QJsonObject& approval, const ReplayEngine& engine,
+                  BackgroundReplay& replay, QString& error)
 {
     BackgroundReplay prepared;
-    if (!originalForReplay(dir, approval, prepared, error)) return false;
+    if (!originalForReplay(dir, approval, engine, prepared, error)) return false;
     if (!vacant(dir) || !QDir().mkdir(dir) || !QDir(dir).mkdir("output"))
         return fail(error, "Cannot reserve a new replay directory");
     const auto& job = prepared.job;
@@ -710,33 +742,46 @@ bool createReplay(const QString& dir, const QJsonObject& approval, BackgroundRep
     return true;
 }
 
-bool readReplay(const QString& dir, const QJsonObject& approval, BackgroundReplay& replay, QString& error)
+bool loadFiles(const QString& dir, const QJsonObject& approval, const ReplayEngine& engine,
+               BackgroundReplay& replay, QString& error, bool beforeStart)
 {
     BackgroundReplay prepared;
-    if (!originalForReplay(dir, approval, prepared, error) || !frozenReplay(dir, prepared, error))
+    if (!originalForReplay(dir, approval, engine, prepared, error) || !frozenReplay(dir, prepared, error))
         return false;
-    if (!vacant(dir + "/started") || !readyForOutput(dir)) return fail(error, "Replay already started");
-    QByteArray manifest;
-    if (!copyInputs(dir + "/work", {}, manifest, error, true, prepared.job.initial.source)) return false;
-    if (digest(manifest) != prepared.job.initial.snapshotSha256) return fail(error, "Replay working copy changed");
+    if (beforeStart) {
+        if (!vacant(dir + "/started") || !readyForOutput(dir) ||
+            (engine.version == 2 && !vacant(dir + "/progress.json")))
+            return fail(error, "Replay already started");
+        QByteArray manifest;
+        if (!copyInputs(dir + "/work", {}, manifest, error, true, prepared.job.initial.source)) return false;
+        if (digest(manifest) != prepared.job.initial.snapshotSha256) return fail(error, "Replay working copy changed");
+    }
     replay = std::move(prepared);
     return true;
 }
 
-bool saveReplayResult(const QString& dir, const BackgroundReplay& replay, Outcome outcome,
-                      const QByteArray& trace, const QString& diagnostic,
-                      const Fig5Journal& journal, BackgroundReplayResult& result, QString& error)
+bool loadOutput(const QString& dir, const QJsonObject& approval, const ReplayEngine& engine,
+                BackgroundReplayResult& result, QString& error);
+
+bool publishReplay(const QString& dir, const BackgroundReplay& replay, const ReplayEngine& engine,
+                   Outcome outcome, const QByteArray& trace, const QString& diagnostic,
+                   const Fig5Journal& journal, BackgroundReplayResult& result, QString& error, bool beforeStart)
 {
     BackgroundReplay current;
-    if (!originalForReplay(dir, replay.approval, current, error) || !frozenReplay(dir, current, error))
+    if (!loadFiles(dir, replay.approval, engine, current, error, false))
         return false;
+    // The dispatcher may only seal an unissued job at tick zero under
+    // worker.lock. Once started, only the owning console can publish.
+    const bool owner = beforeStart
+        ? engine.version == 2 && outcome == Outcome::Cancelled && trace.isEmpty() && vacant(dir + "/started")
+        : readLimited(dir + "/started", 64) == QByteArray::number(QCoreApplication::applicationPid()) + '\n';
     if (!readyForOutput(dir) ||
-        readLimited(dir + "/started", 64) != QByteArray::number(QCoreApplication::applicationPid()) + '\n' ||
+        !owner ||
         requestBytes(current.job) != requestBytes(replay.job) ||
         requestBytes(current.original) != requestBytes(replay.original) ||
         current.originalTrace != replay.originalTrace || !sameInitial(current.job, journal.record()) ||
         journal.completedTicks() != quint64(trace.size()/rowBytes) ||
-        (outcome == Outcome::Completed && (!journal.closed() || journal.failed())))
+        (outcome != Outcome::Failed && (!journal.closed() || journal.failed())))
         return fail(error, "Replay not owned, inputs changed or journal incomplete");
 
     Fig5Schedule plan;
@@ -758,20 +803,21 @@ bool saveReplayResult(const QString& dir, const BackgroundReplay& replay, Outcom
         !atomicWrite(dir + "/output/trace.bin", trace, error) ||
         !atomicWrite(dir + "/output/manifest.json", manifest, error) ||
         !frozenReplay(dir, current, error) ||
-        !atomicWrite(dir + "/binding.json", replayBinding(current, receipt), error) ||
-        !atomicWrite(dir + "/receipt.json", receipt, error)) return false;
+        !publishReplayMarker(dir + "/binding.json", replayBinding(current, receipt), error) ||
+        !publishReplayMarker(dir + "/receipt.json", receipt, error)) return false;
     BackgroundReplayResult verified;
-    if (!loadReplayResult(dir, replay.approval, verified, error)) return false;
+    if (!loadOutput(dir, replay.approval, engine, verified, error)) return false;
     if (requestBytes(verified.record) != receipt || verified.trace != trace)
         return fail(error, "Replay changed during publication");
     result = std::move(verified);
     return true;
 }
 
-bool loadReplayResult(const QString& dir, const QJsonObject& approval, BackgroundReplayResult& result, QString& error)
+bool loadOutput(const QString& dir, const QJsonObject& approval, const ReplayEngine& engine,
+                BackgroundReplayResult& result, QString& error)
 {
     BackgroundReplay current;
-    if (!originalForReplay(dir, approval, current, error) || !frozenReplay(dir, current, error))
+    if (!loadFiles(dir, approval, engine, current, error, false))
         return false;
     BackgroundReplayResult verified;
     const auto bytes = readLimited(dir + "/receipt.json", 65536);
@@ -795,8 +841,189 @@ bool loadReplayResult(const QString& dir, const QJsonObject& approval, Backgroun
                         uncertain, computed, error)) return false;
     if (computed != manifest || digest(manifest) != verified.record.result->artifactSha256)
         return fail(error, "Replay manifest mismatch");
+    verified.unconfirmed = uncertain;
     result = std::move(verified);
     return true;
+}
+
+QByteArray replayControl(const ExperimentRecord& job, const QString& action, const QString& command)
+{
+    if (!job.run.replayOf || job.result || !job.changes.empty() || !designer::validUuid(command) ||
+        (action != "run" && action != "pause" && action != "cancel")) return {};
+    const auto request = requestBytes(job);
+    if (request.isEmpty() || job.channels.size() != 1) return {};
+    auto fields = identity(job);
+    fields.insert("version",3);
+    fields.insert("requestSha256",digest(request));
+    fields.insert("action",action);
+    fields.insert("command",command);
+    return compact(fields);
+}
+
+// The dispatcher and the console both derive the same prefix at a model
+// boundary. The primary receipt is already in execution order. In particular,
+// equal writes and same-tick changes must not be coalesced.
+bool progressAt(const BackgroundReplay& replay, int ticks, const QString& state,
+                QJsonObject& fields, QString& error, const Fig5Journal* actual = nullptr)
+{
+    const auto& job = replay.job;
+    if (replay.approval.value("version") != 2 || ticks < 0 || ticks > tickCount ||
+        (state != "running" && state != "paused") || (state == "paused" && ticks == tickCount))
+        return fail(error,"Invalid queued replay boundary");
+    Fig5Schedule events;
+    QByteArray plan;
+    if (!replaySchedule(replay.original,job,events,error,&plan)) return false;
+    auto prefix = job;
+    for (auto event : replay.original.changes) {
+        if (event.completedTicks >= quint64(ticks)) break;
+        event.actor = Actor::Replay;
+        event.runId = job.run.runId;
+        prefix.changes.push_back(event);
+    }
+    const auto bytes = requestBytes(prefix);
+    if (bytes.isEmpty() || (actual && (actual->failed() || (actual->closed() && ticks < tickCount) ||
+        actual->completedTicks() != quint64(ticks) ||
+        actual->commandCount() != events.size() || requestBytes(actual->record()) != bytes)))
+        return fail(error,"Queued replay progress differs from its journal");
+    fields = identity(job);
+    fields.insert("ticks",ticks);
+    fields.insert("state",state);
+    fields.insert("seconds",ticks / 8000.);
+    if (job.run.mode == ExperimentMode::Interactive) {
+        fields.insert("scheduled",int(events.size()));
+        fields.insert("applied",int(prefix.changes.size()));
+        fields.insert("scheduleSha256",digest(plan));
+        fields.insert("journalSha256",digest(bytes));
+    }
+    return true;
+}
+
+} // namespace
+
+bool createReplay(const QString& dir, const QJsonObject& approval, BackgroundReplay& replay, QString& error)
+{
+    return prepareFiles(dir,approval,localEngine(1),replay,error);
+}
+
+bool readReplay(const QString& dir, const QJsonObject& approval, BackgroundReplay& replay, QString& error)
+{
+    return loadFiles(dir,approval,localEngine(1),replay,error,true);
+}
+
+bool loadReplayResult(const QString& dir, const QJsonObject& approval, BackgroundReplayResult& result, QString& error)
+{
+    return loadOutput(dir,approval,localEngine(1),result,error);
+}
+
+bool saveReplayResult(const QString& dir, const BackgroundReplay& replay, Outcome outcome,
+                      const QByteArray& trace, const QString& diagnostic,
+                      const Fig5Journal& journal, BackgroundReplayResult& result, QString& error)
+{
+    const auto engine = localEngine(replay.approval.value("version") == 2 ? 2 : 1);
+    return publishReplay(dir,replay,engine,outcome,trace,diagnostic,journal,result,error,false);
+}
+
+bool createQueuedReplay(const QString& dir, const QJsonObject& approval, const QString& engineSha256,
+                        BackgroundReplay& replay, QString& error)
+{
+    return prepareFiles(dir,approval,{2,engineSha256},replay,error);
+}
+
+bool loadQueuedReplay(const QString& dir, const QJsonObject& approval, const QString& engineSha256,
+                      BackgroundReplay& replay, QString& error)
+{
+    return loadFiles(dir,approval,{2,engineSha256},replay,error,false);
+}
+
+bool loadQueuedReplayResult(const QString& dir, const QJsonObject& approval, const QString& engineSha256,
+                            BackgroundReplayResult& result, QString& error)
+{
+    return loadOutput(dir,approval,{2,engineSha256},result,error);
+}
+
+bool cancelQueuedReplay(const QString& dir, const QJsonObject& approval, const QString& engineSha256, QString& error)
+{
+    if (!replayAddress(dir,approval,2) || !directory(dir)) return fail(error,"Invalid queued replay directory");
+    QLockFile lock(dir + "/worker.lock");
+    lock.setStaleLockTime(0);
+    if (!lock.tryLock(0)) return fail(error,"Queued replay is busy");
+    const ReplayEngine engine{2,engineSha256};
+    BackgroundReplay replay;
+    if (!loadFiles(dir,approval,engine,replay,error,true)) return false;
+    auto journal = Fig5Journal::beginReplay(replay.original,replay.job,stimulusFor(replay.job).amplitude,error);
+    if (!journal) return false;
+    journal->cancel();
+    BackgroundReplayResult result;
+    return publishReplay(dir,replay,engine,Outcome::Cancelled,{},{},*journal,result,error,true);
+}
+
+bool saveReplayControl(const QString& dir, const ExperimentRecord& job, const QString& action,
+                       const QString& command, QString& error)
+{
+    const auto bytes = replayControl(job,action,command);
+    const auto approval = readObject(dir + "/approval.json");
+    if (bytes.isEmpty() || !directory(dir) || !replayAddress(dir,approval,2) ||
+        approval.value("runId") != QString::number(job.run.runId) ||
+        approval.value("replayOf") != QString::number(*job.run.replayOf) ||
+        approval.value("instanceId") != QString::number(job.run.instance.instanceId) ||
+        readLimited(dir + "/request.json",65536) != requestBytes(job) || !replayMarkersAbsent(dir))
+        return fail(error,"Invalid queued replay control or address");
+    return atomicWrite(dir + "/control.json",bytes,error);
+}
+
+QString replayAction(const QString& dir, const BackgroundReplay& replay, QString& error)
+{
+    // Only the worker publishes these markers, after leaving the control
+    // loop. Seeing either one here must end even an indefinite pause.
+    if (!replayMarkersAbsent(dir)) {
+        error = "Unexpected terminal marker during queued replay";
+        return {};
+    }
+    // Missing addressing files could otherwise strand a paused console:
+    // the dispatcher must refuse to send even cancellation to a foreign job.
+    if (replay.approval.value("version") != 2 || !directory(dir) ||
+        readLimited(dir + "/approval.json",65536) != compact(replay.approval) ||
+        readLimited(dir + "/request.json",65536) != requestBytes(replay.job)) {
+        error = "Queued replay address changed";
+        return {};
+    }
+    const auto bytes = controlBytes(dir);
+    const auto fields = QJsonDocument::fromJson(bytes).object();
+    const auto action = fields.value("action").toString();
+    if (bytes.isEmpty() || bytes != replayControl(replay.job,action,fields.value("command").toString())) {
+        error = "Missing or invalid queued replay control";
+        return {};
+    }
+    return action;
+}
+
+bool readPreparedReplay(const QString& dir, const QString& approvalSha256, BackgroundReplay& replay, QString& error)
+{
+    const auto bytes = readLimited(dir + "/approval.json",65536);
+    if (bytes.isEmpty() || approvalSha256 != digest(bytes))
+        return fail(error,"Queued replay approval changed");
+    BackgroundReplay prepared;
+    if (!loadFiles(dir,QJsonDocument::fromJson(bytes).object(),localEngine(2),prepared,error,true) ||
+        replayAction(dir,prepared,error).isEmpty()) return false;
+    replay = std::move(prepared);
+    return true;
+}
+
+bool saveReplayProgress(const QString& dir, const BackgroundReplay& replay, quint64 ticks,
+                        const QString& state, const Fig5Journal& journal, QString& error)
+{
+    if (ticks > tickCount) return fail(error,"Invalid queued replay tick");
+    QJsonObject fields;
+    if (!progressAt(replay,int(ticks),state,fields,error,&journal)) return false;
+    return atomicWrite(dir + "/progress.json",compact(fields),error);
+}
+
+bool validReplayProgress(const BackgroundReplay& replay, const QJsonObject& progress, QString& error)
+{
+    QJsonObject expected;
+    if (!progressAt(replay,progress.value("ticks").toInt(-1),progress.value("state").toString(),expected,error))
+        return false;
+    return compact(progress) == compact(expected) || fail(error,"Incorrect queued replay progress");
 }
 
 bool browserResult(const QByteArray& trace, const QJsonArray& reference,

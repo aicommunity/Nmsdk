@@ -60,6 +60,7 @@ struct BackgroundReplayResult {
     QByteArray trace;
     bool matches = false;
     Fig5Difference firstDifference;
+    Id unconfirmed = 0;
 };
 
 [[nodiscard]] bool createReplay(const QString& dir, const QJsonObject& approval,
@@ -73,6 +74,29 @@ struct BackgroundReplayResult {
                                     const Fig5Journal& journal, BackgroundReplayResult& result, QString& error);
 [[nodiscard]] bool loadReplayResult(const QString& dir, const QJsonObject& approval,
                                     BackgroundReplayResult& result, QString& error);
+
+// Dispatcher-owned replays have version 2 approvals and their own immutable
+// plan. The dispatcher supplies the digest of its configured console, not
+// the digest of its own process. None of these calls consult a live GUI.
+[[nodiscard]] bool createQueuedReplay(const QString& dir, const QJsonObject& approval,
+                                      const QString& engineSha256, BackgroundReplay& replay, QString& error);
+[[nodiscard]] bool loadQueuedReplay(const QString& dir, const QJsonObject& approval,
+                                    const QString& engineSha256, BackgroundReplay& replay, QString& error);
+[[nodiscard]] bool cancelQueuedReplay(const QString& dir, const QJsonObject& approval,
+                                      const QString& engineSha256, QString& error);
+[[nodiscard]] bool loadQueuedReplayResult(const QString& dir, const QJsonObject& approval,
+                                          const QString& engineSha256, BackgroundReplayResult& result, QString& error);
+[[nodiscard]] bool saveReplayControl(const QString& dir, const ExperimentRecord& job, const QString& action,
+                                     const QString& command, QString& error);
+[[nodiscard]] bool validReplayProgress(const BackgroundReplay& replay, const QJsonObject& progress, QString& error);
+
+// Console side. Claim the started marker only after verifying the approval,
+// the executing binary, the work copy and a complete initial control file.
+[[nodiscard]] bool readPreparedReplay(const QString& dir, const QString& approvalSha256,
+                                      BackgroundReplay& replay, QString& error);
+QString replayAction(const QString& dir, const BackgroundReplay& replay, QString& error);
+[[nodiscard]] bool saveReplayProgress(const QString& dir, const BackgroundReplay& replay, quint64 ticks,
+                                      const QString& state, const Fig5Journal& journal, QString& error);
 
 bool browserResult(const QByteArray& trace, const QJsonArray& reference,
                    QJsonObject& data, bool& matchesArchive, QString& error, FixedFig5Stimulus stimulus,

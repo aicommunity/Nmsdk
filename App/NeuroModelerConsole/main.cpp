@@ -106,13 +106,25 @@ parser.addOption(checkConfigOption);
 #ifdef NMSDK_PORTAL_WORKER
  const QCommandLineOption portalRun("portal-run", "Run one local Fig5 job in an absolute directory.", "directory");
  const QCommandLineOption portalReplay("portal-replay", "Replay a verified local Fig5 run from an absolute approval file.", "file");
+ const QCommandLineOption portalReady("portal-replay-ready", "Execute a prepared queue replay. Supply its approval SHA-256 after the directory.", "directory");
  parser.addOption(portalRun);
  parser.addOption(portalReplay);
+ parser.addOption(portalReady);
  // Isolate this entry point before Qt handles --help/--version or forwards any RDK flags.
  const auto arguments = QCoreApplication::arguments();
  for (int i = 1; i < arguments.size(); ++i)
  {
   const auto& argument = arguments.at(i);
+  if (argument == "--portal-replay-ready" || argument.startsWith("--portal-replay-ready="))
+  {
+   if (i != 1 || argument != "--portal-replay-ready" || arguments.size() != 4 ||
+       !QDir::isAbsolutePath(arguments.at(2)))
+   {
+    qCritical() << "Expected --portal-replay-ready <absolute job directory> <approval SHA-256> alone.";
+    return 2;
+   }
+   return NMSDK::portal::queuedReplayWorker(QDir::cleanPath(arguments.at(2)), arguments.at(3));
+  }
   const bool replay = argument == "--portal-replay" || argument.startsWith("--portal-replay=");
   if (!replay && argument != "--portal-run" && !argument.startsWith("--portal-run="))
    continue;

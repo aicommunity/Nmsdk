@@ -120,6 +120,14 @@ if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/schedule_delivery.py"
                     ${_dispatch_args})
         set_tests_properties(ResearchPortal.Schedule.Delivery PROPERTIES TIMEOUT 180)
+        set(_replay_args ${_dispatch_args})
+        if(TARGET NeuroModeler)
+            list(APPEND _replay_args --gui "$<TARGET_FILE:NeuroModeler>")
+        endif()
+        add_test(NAME ResearchPortal.Queue.Replay.Http
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/queue_replay.py"
+                    ${_replay_args})
+        set_tests_properties(ResearchPortal.Queue.Replay.Http PROPERTIES TIMEOUT 360)
         if(WIN32)
             add_test(NAME ResearchPortal.Schedule.WindowsLock
                 COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/windows_control.py"
@@ -134,6 +142,11 @@ if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL
                         "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_dispatch.py"
                         ${_dispatch_args} --browser "${browser}")
             set_tests_properties(ResearchPortal.DispatchBrowser.${browser} PROPERTIES TIMEOUT 150)
+            add_test(NAME ResearchPortal.Queue.Replay.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                        "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/queue_replay_browser.py"
+                        ${_dispatch_args} --browser "${browser}")
+            set_tests_properties(ResearchPortal.Queue.Replay.${browser} PROPERTIES TIMEOUT 240)
         endforeach()
     endif()
 endif()
@@ -233,6 +246,11 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
         --gui "$<TARGET_FILE:NeuroModeler>"
         --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}")
     add_test(NAME ResearchPortal.Native.Http COMMAND "${Python3_EXECUTABLE}" ${_native_args})
+    add_test(NAME ResearchPortal.Native.Replay.Http
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/native_replay.py"
+            ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>"
+            --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}")
+    set_tests_properties(ResearchPortal.Native.Replay.Http PROPERTIES FIXTURES_REQUIRED LiveDesigner TIMEOUT 300)
     set(_application_args -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/application_run.py" ${_dispatch_args}
         --gui "$<TARGET_FILE:NeuroModeler>"
         --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}")
@@ -403,7 +421,11 @@ if(Python3_Interpreter_FOUND)
     add_test(NAME ResearchPortal.Worker.Replay
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/worker_replay.py"
         --console "$<TARGET_FILE:NeuroModelerConsole>" --project "${_portal_fig5}")
-    set_tests_properties(ResearchPortal.Worker.Interactive ResearchPortal.Worker.Replay PROPERTIES TIMEOUT 180)
+    add_test(NAME ResearchPortal.Worker.ReplayControl
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/worker_replay_control.py"
+        --console "$<TARGET_FILE:NeuroModelerConsole>" --project "${_portal_fig5}")
+    set_tests_properties(ResearchPortal.Worker.Interactive ResearchPortal.Worker.Replay
+        ResearchPortal.Worker.ReplayControl PROPERTIES TIMEOUT 180)
     add_test(NAME ResearchPortal.Project.Disk
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/disk_integration.py"
         --worker "$<TARGET_FILE:ProjectCopyTest>" --project "${_portal_fig5}")
