@@ -48,6 +48,8 @@
 
 [Управление одним запуском из двух интерфейсов](LabControl.md) позволяет передавать шаг, паузу, продолжение и остановку между лабораторией и браузером и проверять, какое действие приняла программа.
 
+[Сохранение при выходе из другого окна](LabExit.md) показывает, как отличить прерванную запись от эталона и проверить её после повторного открытия.
+
 ### Порядок разработки
 
 В Nmsdk, Bin, Rdk и Nmsdk-PulseLib используется ветка `feature/neuromodeler-research-portal`. Основанием служит свой коммит develop2 в каждом репозитории. Четыре другие библиотеки остаются на закреплённых ревизиях. Если потребуется их менять, сначала создайте такие же ветки от проверенных develop2.
@@ -120,6 +122,8 @@ The [recovery exercise](Recovery.md) covers a lost reply when opening a copy, sa
 The [two-console exercise](LabSession.md) tracks a hidden laboratory and a separate queue worker across a dispatcher restart and compares both traces by column name.
 
 The [laboratory control exercise](LabControl.md) follows one worker across both interfaces and checks command receipts, an interrupted trace and the independent queue.
+
+[Exit and recovery](LabExit.md) covers a hidden laboratory, recovery after a failed write and a fresh reading of the stopped trace.
 
 The [in-app exercise](ApplicationRun.md) covers two simultaneous Designer processes, pause and resume across interfaces, partial cancellation and exit before the first step.
 

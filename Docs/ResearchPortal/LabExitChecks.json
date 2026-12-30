@@ -1,0 +1,321 @@
+{
+  "stage": "06.03",
+  "stage_status": "running",
+  "report": "LabExit.md",
+  "report_sha256_lf": "9b2308ba8444181bbdb552d0a0514d6c4fa50b383ff10260120b1db61f3e406d",
+  "date": "2026-12-30",
+  "revision": "99c3f5de5996425949edd7e6d60343f1855c640f",
+  "pulse_revision": "06554f6169e65554cf4b34f080227257fc7a74b1",
+  "scope": "Closing a Designer with its hidden laboratory paused after one Fig5 step. A separate Designer and a separate queue task were running throughout each scenario.",
+  "method": [
+    "Use the real Designer exit action and standard Qt buttons in the updated application. Observe the same opening, run, worker PID, counter and first sample before and after a declined exit. Freeze the last stable portal snapshot while the modal review is in progress.",
+    "On approval, wait for the owned console and require an archive before allowing exit. Check both process lifetimes, removal of the desktop registration and the unchanged first row of the native recording.",
+    "In the retry case create a directory at the manifest location, then alter exactly one byte of the trace in the disposable profile. Neither attempt may publish an archive or close the GUI. Restore the acknowledged row before retrying.",
+    "Open the 16 files of each stopped experiment in another private Qt process. Read the model, one original row and the entire reference. Verify that opening the archive did not start a worker or change files.",
+    "Leave the independent queue task at zero through exit and reopen. Resume it explicitly to reach 3,200 ticks. Compare the nine shared columns of the first row with the queue and the reference.",
+    "For a series exercise the exit review in the visible laboratory. Deliver the final block before clicking Yes, then inspect the committed series manifest. Reopen that manifest in the same process, continue and check both traces, including the unchanged first point.",
+    "ex01 was the initial correction with a failed metadata write. ex02 added detection of an altered raw trace and the series boundary. The ex03 observer exports the two 48 by 30 matrices and their metadata. Remote binaries were unchanged between ex02 and ex03. The workstation rebuilt Qt probes and the console for the regression suite.",
+    "All package and file digests are SHA-256. Bundle digests cover sorted relative POSIX paths followed by one space, the lowercase file digest and LF. The first and series digests in measurements use little-endian binary64 with columns sorted by name."
+  ],
+  "observed": [
+    "Two full scenarios per final export. Qt performed 45 checks on normal exit, 63 with two refused writes, 12 per fresh reader and 20 in the series fixture.",
+    "Across five final exports, every recorded value agreed by column name. Native column order differed between the two operating systems. The first row contains 30 values, the two additional matrices contain 2,880 values together.",
+    "Each of 12 altered protocol copies failed the independent lesson verifier. The last valid export remained unchanged."
+  ],
+  "limits": [
+    "Local IPC and headless Qt only. Chromium and Firefox were exercised for the existing Laboratory and LabControl regressions on the workstation. The new exit prompt was exercised in Qt, without browser automation.",
+    "The series boundary is synchronized by the Qt driver. It calls the complete exit review and continues the archived series in-process. Only the single-point normal and retry cases close and restart the laboratory process.",
+    "The test does not simulate power loss, forced OS shutdown, every storage fault or a full disk. Unsaved recovery snapshots are in memory until a successful archive write. A later refusal by another subsystem does not restart an already stopped worker.",
+    "The local CTest regression ran on ex02 before adding the optional export of six series files. ex03 ran lab_exit.py with that export on all five systems. The previous 86-test suite predates the exit correction.",
+    "Windows compilation retains existing C4458 diagnostics. W2 logged QWindowsPipeWriter on a closed channel in the disconnect test. Lifecycle passed. Detached Linux builds can report an unknown build version. Source revisions and executable hashes are recorded separately.",
+    "No claim of complete stage 06, scientific replication or independent user acceptance."
+  ],
+  "source_sha256_lf": {
+    "App/NeuroModeler/ScenarioLauncher.cpp": "3ff75980a1a1d83dd0ffd30e74830fddf1a37d389de22c2b397ac632d6818ba5",
+    "Scripts/ResearchPortal/lab_exit.py": "2a43e4f09e387b8c4c3d0d9ce1a5cf5ae32f9135cd2adf65ee74f52572cda2f4",
+    "Scripts/ResearchPortal/lab_reopen.py": "624c60db6456c4a811b16733bc4851b6f88c1775b6299ae4c56a2e5307aad295",
+    "Tests/Integration/GUI/NeuronLabProbe.h": "b8fb8ac3654d2229ba0b2cb14b58631cd4b9b37a8b425dfbc66d842e1c201c9e",
+    "Tests/Integration/ResearchPortal/CMakeLists.txt": "543c52c66adff3de0b04c19fef35e9f95fba583987997e96b09938de3c5c8a78",
+    "Tests/Integration/ResearchPortal/ScenarioPresenceTest.cpp": "8a5b7072e27e2b565761338e9e450f15bc6ce5986cd3b37cc03ad4a95773056b"
+  },
+  "pulse_source_sha256_lf": {
+    "GUI/Qt/NeuronLab/Archives.cpp": "33fc3a8204601fed853b7fa932d474d9f83a448d145fc031a6ec19aa146d98b9",
+    "GUI/Qt/NeuronLab/NeuronLabMainWindow.cpp": "d0770d6db86947bebf587173e805b86f378e4ee3fbec981f0e1dcde3776c6f1c",
+    "GUI/Qt/NeuronLab/NeuronLabWorkspace.cpp": "3048301423323fd99299ef10b4e0532cbbfc4892326c7d3921f9245d85d08de3",
+    "GUI/Qt/NeuronLab/NeuronLabWorkspace.h": "5dff828f887bcba911edddd328b3322998e73760fd16938da8c3732e662251ff",
+    "GUI/Qt/NeuronLab/Series.cpp": "a021fe8a584a45d450603c230471cd57b5823ffb38800073dddfd61ec107f58e"
+  },
+  "prior": {
+    "revision": "19b48419f4e698e14ed1f44ac8c71e506f9b75ad",
+    "qt": "5.15.2 offscreen",
+    "original": "exit 3 in QMessageBox::showEvent before selecting an answer",
+    "original_log_sha256": "7e72f994937bcde3404b56271e207fb685edaca3a951d8725e70d63dc822983c",
+    "isolation": "Filtered only QEvent::Show on the question in this preliminary driver. No filters in the corrected tests.",
+    "parent_exit": 0,
+    "child_exit": 0,
+    "first_sample": "e74faac6a93b08cbdc6ec2cb0f9f08a7eba6304ab82fe8fa188f0a71f4a03f62",
+    "archive_present": false,
+    "report_sha256": "f7d22622efbd9b9c0f40076259049a5001ecbeb074b48f63c27518b445386049"
+  },
+  "packages": {
+    "ex01.tar.gz": "b14f5b99163a999ea8d60fdd5b31a73d4799f6b5849c6e1d723a4c22c2f529d3",
+    "ex02.tar.gz": "f7027b08b7bfde49e74a55ce23c7f19037fe4b4a6d82e3e909ab72378f10e3f7",
+    "ex03.tar.gz": "0ba32b366dbd02bb1130ee60ff8b5ca670bab52cf4112f7d1906f443f3845cad"
+  },
+  "ex02_revision": "7e7d0ff9054e9da223cb2943e51681f19a77a079",
+  "platforms": {
+    "workstation": {
+      "os": "Windows",
+      "qt": "5.15.2",
+      "exports": {
+        "ex02": {
+          "sha256": "b946e81a848d01f7d4edb38189c36f2d75e2f99e56a8dcf7ead17cd57630bf5f",
+          "bundle_sha256": "cf88551a27d9eb83c4b4e2cd487a5f7544b0e32eaa116fb620b081f8c60454fa",
+          "gui": "304025ab70793165deed45c18553faea2baa5121237e6c810bde1f24c39d51f3",
+          "driver": "2b1e510220acc0e734400570b7c3352930c3cbe241b8c7da9f17cdf6090c8e86",
+          "console": "8f17935e6a418ba19a5f4abb6dbfb1464df826e7a5d8580b46b64c564f5eb9e7"
+        },
+        "ex03": {
+          "sha256": "ba93ded8ffebd4f0e3520770fcb25d3486566b54f4db096ce96c4ef9f66fd832",
+          "bundle_sha256": "39efe24ad8478cb233a7beaccb0573ec09435b72a820d3dc1e35c28a91782c02",
+          "gui": "304025ab70793165deed45c18553faea2baa5121237e6c810bde1f24c39d51f3",
+          "driver": "2c0c01324e0d793145a834ed55e7c51c02bd353f9314f9db7d8e717250bc0a45",
+          "console": "80c25a0e7feb80d1ac0d66eba3a74983b4e965990f4e2007051848b30d670b85"
+        }
+      },
+      "series_raw_sha256": [
+        "567a51939a23f3ab227ddf7a8153f954129d7558ec3e4612cf6fe4d76d567e25",
+        "56e3137544f270c8b360b6534c5b3fa7a2bd5f2abc85cbad2f85733c4d0823da"
+      ]
+    },
+    "W1": {
+      "os": "Windows",
+      "qt": "5.15.2",
+      "exports": {
+        "ex02": {
+          "sha256": "902a5739f5e80678172c6aca7e77c5f14ea4380e1bb0ed086df3f94278658a00",
+          "bundle_sha256": "ba9140f982ff151f63c92a8f296832ee94fcc3199e10cadb6d2aa635a7e009c1"
+        },
+        "ex03": {
+          "sha256": "c09f7d206cf03122b9457000ffac9e74d63600fc841d541c6dded2a58663887b",
+          "bundle_sha256": "46fe5f4289f9b902a7e700afd2bb3e145445244dcc4d3680ecf3be1a4d5fc91b"
+        }
+      },
+      "ex02_summary_sha256": "5b506cb7da906d1ca8eb88d60fbdc691af95f3abdb48b8c751090ecbbc16ebf7",
+      "series_raw_sha256": [
+        "567a51939a23f3ab227ddf7a8153f954129d7558ec3e4612cf6fe4d76d567e25",
+        "56e3137544f270c8b360b6534c5b3fa7a2bd5f2abc85cbad2f85733c4d0823da"
+      ],
+      "ex02_executables_sha256": {
+        "NeuroModelerConsole": "2e5885703c64269902d2fba40b6bdf58d9915b6f75680ecfa3b1478565618282",
+        "NeuroModelerPortal": "b47a810ea52dff24b8c2ecb428ff7383e24e3f4672087116d1b58118510e5238",
+        "NeuroModelerDispatcher": "beda4127bd52d0a48ac15f742019378644d4add0e8415cd5ef51b5f6e141cd26",
+        "NeuroModeler": "ca4bb071ff7ae4cb63618e641efb2545806b2e9e0cfe27e9f2c38705b6420dce",
+        "DesktopDirectoryTest": "a8c6300477b937be43bbe38a9480dda19ccf066631cf9410cba9c78130a9556a",
+        "PortalServerTest": "51b9fe0eee2fa3d1bd11cf134bbd71432703940985d737a1dd817dbfa8a1d272",
+        "ScenarioPresenceTest": "447b730fa0818b4f82de3d67a4b1c47ad05c93c5502d2c004713347a7f63285a",
+        "NeuronLabProbeExit02": "8ea311c9c23473ebb3cfe84ad10f2c9215c1116775eaba913326576d5fb2f65c"
+      }
+    },
+    "W2": {
+      "os": "Windows",
+      "qt": "5.15.2",
+      "exports": {
+        "ex02": {
+          "sha256": "cb131462d35dd6be2a829a86e47c425ca4839611935f3bbb5323cb160e7ecc73",
+          "bundle_sha256": "23a9851bfb9b887da3d827214bdb88b2006f4884dc3dce156b4c5cff979e4f12"
+        },
+        "ex03": {
+          "sha256": "20ac1382053a2948af8a936cce6ee9e4d4ea8a2d0d0bf23801087081405252fb",
+          "bundle_sha256": "229b5f75137a4c4981ffc161db7b1344690d0455150e4b2dc4e00ea0f52b423b"
+        }
+      },
+      "ex02_summary_sha256": "8bdddcab4be1e665c47fea740908e3c14ea03ec465008c3970a573b6421238ca",
+      "series_raw_sha256": [
+        "567a51939a23f3ab227ddf7a8153f954129d7558ec3e4612cf6fe4d76d567e25",
+        "56e3137544f270c8b360b6534c5b3fa7a2bd5f2abc85cbad2f85733c4d0823da"
+      ],
+      "ex02_executables_sha256": {
+        "NeuroModeler": "5ebb304612ff065a849318ce494ef9dd5cad2ef2c06a90518f35a3fa62f5ec39",
+        "NeuroModelerConsole": "7b9f923639a2f26e34cfa6bce0793ceb838150f5ffc0db58f70d050848447806",
+        "NeuronLabProbeExit02": "e82ea488c6496fd8216d61a870fe36a65b1d51ffe465afd3f13e722847d4633c",
+        "NeuroModelerDispatcher": "3f70e2cc10dbbe30455bd9335b498d429614b66138e43e7e8fdfbd161c0af016",
+        "NeuroModelerPortal": "25fafa49e95ef08c899f26b536f77baded60b924cf202b1a59ae44b87b01d67d",
+        "ScenarioPresenceTest": "4c9eb3dbe896f331bb6d4c833d9ebddb0080f0fc453fbe0e3e0840c5e7e91c19",
+        "DesktopDirectoryTest": "06d1edf806ea50c6c54a4bf8cbf653559bef08b5c245fcc9b8ac47dbcba62fea",
+        "PortalServerTest": "51546634f42ccdb132b4445aaf21b2b5306f7539267b3431f49c4a3ee026dac5"
+      }
+    },
+    "L1": {
+      "os": "Linux",
+      "qt": "5.15.3",
+      "exports": {
+        "ex02": {
+          "sha256": "1f347b67fa39d8399c564d3fd0eebe1694d210f30fb095a63ca14bd8bdd29e86",
+          "bundle_sha256": "b07721a4be66eb269ab966008f018898f94ec84f1145fb8739c18649d2a74f38"
+        },
+        "ex03": {
+          "sha256": "5a277559aeaf8fd0814fcb25fc7c76e994be89ce16bec17ae9e7416c2d4b88b8",
+          "bundle_sha256": "dfde6defa0cb12d014f425d49a1e7e22c3612e38d84d98a2f0b4b0a80a056353"
+        }
+      },
+      "ex02_logs_and_evidence_sha256": "312a3c250f7ea05084dbfcbb289c99ff92ff0c303ffe660c63d45bdb80f5d1c9",
+      "series_raw_sha256": [
+        "a94c048f14623e9b8881128f835626ccb98ba80ed83bef03cb0bb903cc761b39",
+        "10b92f091c15edb21f8fc3aee541c40d373726f3c24224d159e71151c871e691"
+      ],
+      "ex02_executables_sha256": {
+        "ScenarioPresenceTest": "1df965c8e7631d2ab8732c9462413ac43ff6d95f95f14b1a23e321bbbb1b8b0f",
+        "NeuronLabProbeExit02": "41f42e1f6117659e680b93e0228833a2003951d33921bfb05a1362af16197185",
+        "DesktopDirectoryTest": "dae7c37d941beb7a3a71bacc79727a4675dfe84760512577242cbc3d1b94af1c",
+        "PortalServerTest": "b74c2e43eafe4248fc22646f42bc93eedb9bb6c9b63fdf0df99a81f80973f66f",
+        "NeuroModeler": "265a90e9f8ce49c725d8155b452bc4a0a31da1cb32ad9210b97baaa295877d6b",
+        "NeuroModelerConsole": "b549e284c7a29c199769f69b60ec857c966e7fcfc5d6e41fb79dc74e56e9da35",
+        "NeuroModelerPortal": "c73f7ec755d451d78c1c9d3a2e3a7c4d6bedcda28b1b126c65ada435270616bf",
+        "NeuroModelerDispatcher": "871db698b39bad4dcb33147affe3184558d3c3326955915a56697937e7a1160a"
+      }
+    },
+    "L2": {
+      "os": "Linux",
+      "qt": "6.2.4",
+      "exports": {
+        "ex02": {
+          "sha256": "2461523b31dd7ac18524d687890f4abfa85d1a000e088ab5a57056194c6cc199",
+          "bundle_sha256": "40da9561cd578c2c81bbd88cfca728d2d8acf70be24567fd49841361acce3260"
+        },
+        "ex03": {
+          "sha256": "da76662c4495c5c4d56af98b5f85871719d5c97ff100524dfd3117a4f0bc2dae",
+          "bundle_sha256": "6bc28c52e31fc55903037808c121ee391931271caf2d3f92ef47bf1c20b452d9"
+        }
+      },
+      "ex02_logs_and_evidence_sha256": "d2935262c318e39588860de303bb60077587c2d040a6da48a1fb526c4e39d82e",
+      "series_raw_sha256": [
+        "a94c048f14623e9b8881128f835626ccb98ba80ed83bef03cb0bb903cc761b39",
+        "10b92f091c15edb21f8fc3aee541c40d373726f3c24224d159e71151c871e691"
+      ],
+      "ex02_executables_sha256": {
+        "ScenarioPresenceTest": "5324ce6f80548e3ff53647535ace29b5c60f4a2665f2c292651265d8dc61bb8d",
+        "NeuronLabProbeExit02": "4f65e2be16155e3e901dd32013c0c71c0eb1d7a136c6ecfb41495c977ac67122",
+        "DesktopDirectoryTest": "065e8ecd4b9e2d4ceec223d841b9f814691a7e1eaf677cfb2b60784c5a9bbc51",
+        "PortalServerTest": "069ee78dd77ce2b9423699502cac344251b77749ec53754895d4a75f7b3bbbec",
+        "NeuroModeler": "edd14f17776d91bee452e3b9985b53b10c26e9ae7f4e5744506be98273abcf8e",
+        "NeuroModelerConsole": "57e6e4790f0162c5721da942c1e14469932a0bdd0afba5bfa3857b8ffb1f83f0",
+        "NeuroModelerPortal": "81dc70daf4a412cc8ff6bf4a3bbdd8072d67e42458c2ca65ef698ef8611c8db8",
+        "NeuroModelerDispatcher": "06c40cf50be84d8502d85fa15c5bca6fd5aa44683abf676e574cbeb2258ac1d2"
+      }
+    }
+  },
+  "checks": [
+    "visible Designer and hidden lab",
+    "exit prompt freezes discovery",
+    "No preserves worker",
+    "Yes stops worker",
+    "normal child exit",
+    "normal parent exit",
+    "registration removed",
+    "failed archive blocks exit",
+    "warning and retry",
+    "one recording per parent",
+    "30 original fields",
+    "nine archived signals",
+    "same independent queue",
+    "independent Designer unchanged",
+    "unchanged inputs",
+    "same-size trace conflict",
+    "native archive reader",
+    "series stop after final block",
+    "resume remaining point"
+  ],
+  "measurements": {
+    "status": "passed",
+    "exports": 5,
+    "rejected": 12,
+    "first": "bb6e5f163e94756ae7706b38dbefaf04faf66401a71c60ffb275aae41ccfd434",
+    "queue": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+    "reference": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+    "columns": [
+      "CSNM.Channels[0]",
+      "CSNM.Channels[1]",
+      "CSNM.Conductance[0]",
+      "CSNM.Conductance[1]",
+      "CSNM.EventCount",
+      "CSNM.GeneratorTrace",
+      "CSNM.Output[0]",
+      "CSNM.Output[1]",
+      "CSNM.Output[2]",
+      "CSNM.Signal",
+      "CSNM.SwitchOffset[0]",
+      "CSNM.SwitchOffset[1]",
+      "CSNM.Transmitter",
+      "IaF.Channels[0]",
+      "IaF.Channels[1]",
+      "IaF.Conductance[0]",
+      "IaF.Conductance[1]",
+      "IaF.EventCount",
+      "IaF.GeneratorTrace",
+      "IaF.Output[0]",
+      "IaF.Output[1]",
+      "IaF.Output[2]",
+      "IaF.Signal",
+      "IaF.SwitchOffset[0]",
+      "IaF.SwitchOffset[1]",
+      "IaF.Transmitter",
+      "PGenerator.Output",
+      "PGenerator.OutputPotential",
+      "t0",
+      "t1"
+    ],
+    "series": [
+      "cb941e13f246d18133dc692720e364b987f7a7e053988704b2b761aca9bd0ae7",
+      "fd177491e9503dcce597ba32e2bfef700663b818dbc2012623d3897e171ada30"
+    ]
+  },
+  "lesson": {
+    "source_sha256_lf": {
+      "test_lab_exit_lesson.py": "ec5608c3bb4f1d971ef62a5d6f10f4b2f4a6779992d7d7ab8a8390eb2f85b8d9",
+      "test_lab_lesson.py": "188812e1542251a842efb63ea65b24df317ce5484a719eb3b777cde45cde0425",
+      "test_lab_control_lesson.py": "fac02558783c7916e97f023f901f7af0f080476637113e8a1f8d5410ea258ac5"
+    },
+    "method_tests": 135,
+    "method_log_sha256": "4c1bf6a5bb3f3219cd4b23616ee106eb17efc93ba1cf5cc9e5e14f8f7ba1df3d",
+    "recheck_log_sha256": "2fffceb085e3b8ed6c2327db50927ee537da7125d7e6d61ad5ec2e5e354ab647"
+  },
+  "coverage": {
+    "workstation": {
+      "total": 20,
+      "groups": [
+        "ResearchPortal.Application.Http",
+        "ResearchPortal.Designer.Steps",
+        "ResearchPortal.Desktop.Lab",
+        "ResearchPortal.Desktop.LabControl",
+        "ResearchPortal.Desktop.Lifecycle",
+        "ResearchPortal.Desktop.Opening",
+        "ResearchPortal.Desktop.Schema",
+        "ResearchPortal.Desktop.Windows",
+        "ResearchPortal.Lab.Build",
+        "ResearchPortal.Lab.Http",
+        "ResearchPortal.Lab.chromium",
+        "ResearchPortal.Lab.firefox",
+        "ResearchPortal.LabControl.Http",
+        "ResearchPortal.LabControl.chromium",
+        "ResearchPortal.LabControl.firefox",
+        "ResearchPortal.LabExit.Http",
+        "ResearchPortal.Live.Build",
+        "ResearchPortal.Live.Http",
+        "ResearchPortal.Open.Http",
+        "ResearchPortal.Server.Bridge"
+      ],
+      "ctest_sha256": "2750cb3ca296b399622ed686866754ce24e804bff3465d60eb530c55fd5ad6fd",
+      "build_sha256": "771701f39c0b1c51d52083bed79015b9f12c17f6dea8533465c25ab12a1c08c9"
+    },
+    "remote": [
+      "DesktopDirectoryTest LabControl/Lab/Schema/Lifecycle/Opening",
+      "PortalServerTest Bridge",
+      "ScenarioPresenceTest",
+      "GET /dispatch.js",
+      "desktop_integration.py",
+      "lab_exit.py",
+      "Windows only: lab_control.py"
+    ]
+  }
+}
