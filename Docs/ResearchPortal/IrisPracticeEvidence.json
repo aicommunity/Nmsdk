@@ -1,0 +1,1365 @@
+{
+  "schema": 1,
+  "revision": "098babdbf2cb357bf48693a877f11cd1e0ee1d0d",
+  "report": "IrisPractice.md",
+  "report_sha256": "8e239f41e692daded26ed17b445a6398c1325dc3706df7a6fff271510e8f780f",
+  "scope": "Archive, browser controls and synthetic readback tests. Full calculations are recorded separately.",
+  "control": {
+    "compatibility": 1,
+    "protocol": 4,
+    "profileSha256": "5907026c1432500c28bdba2776d17fa4176ca97fc9d42cd74c8713d3e1742f72",
+    "recordsSha256": "1bcf8b3372cb89f172cb0d265f56b5afe7827699bfb4004ae24b4b0252198439",
+    "archiveSha256": "79d93a191938afe9701306d75a9bb81fcd8c520249f149037dd83c675d310b31",
+    "equalStructure": 140,
+    "equalResponses": 2095,
+    "changes": [
+      [
+        2,
+        60,
+        0,
+        1
+      ],
+      [
+        6,
+        134,
+        1,
+        0
+      ],
+      [
+        11,
+        62,
+        0,
+        1
+      ],
+      [
+        14,
+        62,
+        0,
+        1
+      ],
+      [
+        14,
+        96,
+        1,
+        0
+      ]
+    ],
+    "errors": [
+      28,
+      21,
+      13,
+      12,
+      12,
+      9,
+      10,
+      18,
+      26,
+      37,
+      44,
+      49,
+      50,
+      43
+    ],
+    "newRun": false,
+    "reviewSha256": "3a0330156b75a076174a93feff9f6e58e20e68311875c9c8b652fe83e6636b26"
+  },
+  "browser": {
+    "chromium": {
+      "archive": {
+        "reportSha256": "d504fc11e1fa77af4158db61c8bfa6bca5f252185d701c0b268f21631a9b0c66",
+        "status": "passed",
+        "browser": "chromium",
+        "canonical": "79d93a191938afe9701306d75a9bb81fcd8c520249f149037dd83c675d310b31",
+        "stages": [
+          {
+            "stage": 1,
+            "chart": 28,
+            "total": 28,
+            "published": 28,
+            "fp": 5,
+            "fn": 23,
+            "D": [
+              6,
+              11,
+              9,
+              10,
+              1
+            ],
+            "S": [
+              13,
+              21,
+              18,
+              20,
+              1
+            ],
+            "responses": [
+              "1",
+              "0"
+            ]
+          },
+          {
+            "stage": 2,
+            "chart": 20,
+            "total": 20,
+            "published": 20,
+            "fp": 5,
+            "fn": 15,
+            "D": [
+              7,
+              12,
+              10,
+              11,
+              1
+            ],
+            "S": [
+              15,
+              22,
+              20,
+              21,
+              1
+            ],
+            "responses": [
+              "1",
+              "0"
+            ]
+          },
+          {
+            "stage": 3,
+            "chart": 13,
+            "total": 13,
+            "published": 13,
+            "fp": 3,
+            "fn": 10,
+            "D": [
+              8,
+              13,
+              11,
+              12,
+              1
+            ],
+            "S": [
+              17,
+              24,
+              21,
+              22,
+              1
+            ],
+            "responses": [
+              "1",
+              "0"
+            ]
+          },
+          {
+            "stage": 4,
+            "chart": 12,
+            "total": 12,
+            "published": 12,
+            "fp": 3,
+            "fn": 9,
+            "D": [
+              9,
+              14,
+              12,
+              13,
+              1
+            ],
+            "S": [
+              18,
+              25,
+              22,
+              24,
+              1
+            ],
+            "responses": [
+              "1",
+              "0"
+            ]
+          },
+          {
+            "stage": 5,
+            "chart": 12,
+            "total": 12,
+            "published": 12,
+            "fp": 2,
+            "fn": 10,
+            "D": [
+              10,
+              15,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              20,
+              26,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "1",
+              "0"
+            ]
+          },
+          {
+            "stage": 6,
+            "chart": 8,
+            "total": 8,
+            "published": 8,
+            "fp": 3,
+            "fn": 5,
+            "D": [
+              11,
+              16,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              21,
+              27,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "1",
+              "1"
+            ]
+          },
+          {
+            "stage": 7,
+            "chart": 10,
+            "total": 10,
+            "published": 10,
+            "fp": 5,
+            "fn": 5,
+            "D": [
+              12,
+              17,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              22,
+              28,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "1",
+              "1"
+            ]
+          },
+          {
+            "stage": 8,
+            "chart": 18,
+            "total": 18,
+            "published": 18,
+            "fp": 14,
+            "fn": 4,
+            "D": [
+              13,
+              18,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              24,
+              29,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "1",
+              "1"
+            ]
+          },
+          {
+            "stage": 9,
+            "chart": 26,
+            "total": 26,
+            "published": 26,
+            "fp": 21,
+            "fn": 5,
+            "D": [
+              14,
+              19,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              25,
+              30,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "stage": 10,
+            "chart": 37,
+            "total": 37,
+            "published": 37,
+            "fp": 29,
+            "fn": 8,
+            "D": [
+              15,
+              20,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              26,
+              31,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "stage": 11,
+            "chart": 43,
+            "total": 43,
+            "published": 43,
+            "fp": 29,
+            "fn": 14,
+            "D": [
+              16,
+              21,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              27,
+              32,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "stage": 12,
+            "chart": 49,
+            "total": 49,
+            "published": 49,
+            "fp": 27,
+            "fn": 22,
+            "D": [
+              17,
+              22,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              28,
+              33,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "stage": 13,
+            "chart": 50,
+            "total": 50,
+            "published": 50,
+            "fp": 27,
+            "fn": 23,
+            "D": [
+              18,
+              21,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              29,
+              32,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "stage": 14,
+            "chart": 43,
+            "total": 43,
+            "published": 43,
+            "fp": 28,
+            "fn": 15,
+            "D": [
+              17,
+              21,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              28,
+              32,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "0",
+              "1"
+            ]
+          }
+        ],
+        "responses": 2100,
+        "structure": 140,
+        "rejected": [
+          "truncated",
+          "invalidBit",
+          "sameTotal",
+          "structure",
+          "wrongPair",
+          "wrongTotal",
+          "wrongKind"
+        ],
+        "skills": [
+          "changes",
+          "minimum",
+          "errors",
+          "sample"
+        ],
+        "requests": [
+          "/",
+          "/archive/Fig5.json",
+          "/archive/Iris2022.json",
+          "/iris.css",
+          "/iris.js",
+          "/plot.js",
+          "/portal.css",
+          "/portal.js"
+        ],
+        "viewports": [
+          320,
+          390,
+          1360,
+          320,
+          1360
+        ],
+        "screenshots": {
+          "chromium-comparison-320.png": "2ff59d120a98970df35f0fee2dbb6be443605a88f6cc229c09fe36611b0240f1",
+          "chromium-comparison-390.png": "8ec84f843dc8c2b0e817347294b98ea9604045b10d773d0ef6edf3e3e16d74a3",
+          "chromium-comparison-1360.png": "ab147bfd44ffba8accfb84fba62a29de7103e281d45dc7ac7752d6ac13030d9f",
+          "chromium-skills-320.png": "5db2592e5e08b8618ff6c5d5356d6b12ef69b9505ff8eb9a6ecec96ec7048b61",
+          "chromium-skills-1360.png": "550f5ea64e25f8d2bb55b9c4d3a177e1e97460722940ac6950ecd545aae2f883"
+        }
+      },
+      "comparison": {
+        "reportSha256": "7d043a61460e41d528907a9e9d1b3b9b737e5028c8b9b9f038a36993db987186",
+        "status": "passed",
+        "browser": "chromium",
+        "changes": [
+          [
+            2,
+            60,
+            0,
+            1
+          ],
+          [
+            6,
+            134,
+            1,
+            0
+          ],
+          [
+            11,
+            62,
+            0,
+            1
+          ],
+          [
+            14,
+            62,
+            0,
+            1
+          ],
+          [
+            14,
+            96,
+            1,
+            0
+          ]
+        ],
+        "compared": 2100,
+        "recordsSha256": "1bcf8b3372cb89f172cb0d265f56b5afe7827699bfb4004ae24b4b0252198439",
+        "screenshots": {
+          "order-320.png": "fd596004f34baadeea7cce42f265734d216a453824be1fc0989450f222b7d236",
+          "order-390.png": "c64332a267610504921ebe6da58ecec2e5c68cc102ffd3cd0ba317a9efafa56b",
+          "order-1360.png": "a892fe79307953010c87e87f3d83155627e233654972ccc0bd9fefcd5f0f5fa8"
+        }
+      },
+      "delivery": {
+        "reportSha256": "2aa5902e05cb3055885e8cac1b02e439a99efc357dc9a288c40dee8bb79dcae5",
+        "browser": "chromium",
+        "id": "ada7d154-afae-4a49-8595-a9e1317770fc",
+        "queue": "7e2ce98480648fceec4986f6446a5f01b0b5c1f7d91d3eaf54ad475945dfda79",
+        "messages": [
+          {
+            "action": "irisStart",
+            "queue": "7e2ce98480648fceec4986f6446a5f01b0b5c1f7d91d3eaf54ad475945dfda79",
+            "after": "",
+            "command": "ada7d154-afae-4a49-8595-a9e1317770fc"
+          },
+          {
+            "action": "irisStart",
+            "queue": "7e2ce98480648fceec4986f6446a5f01b0b5c1f7d91d3eaf54ad475945dfda79",
+            "after": "",
+            "command": "ada7d154-afae-4a49-8595-a9e1317770fc"
+          },
+          {
+            "action": "irisCancel",
+            "queue": "7e2ce98480648fceec4986f6446a5f01b0b5c1f7d91d3eaf54ad475945dfda79",
+            "id": "ada7d154-afae-4a49-8595-a9e1317770fc",
+            "command": "0f24868a-3cf6-479e-8720-aee67ac99c22"
+          }
+        ],
+        "dispatcher": "cb9155061609f709545bb523e9d1556794ec59f749961ed32b90c77af73bedee",
+        "portal": "a7c8ffc48365dfcf2d1972dbed3fb66193c13b05068e5f52172db45a6a8e2fed",
+        "engine": "9aeec79bbad49088f5e9039b535794ab81d8ef96b664abec6afba5a71ca97488",
+        "screenshots": {
+          "consent-320.png": "cf9fe98f1da2794f80a2de6c3c1b6c836dd45408991216f6d504565eee4a0319",
+          "live-320.png": "eccf153fb69ad9fbf69da165e3a68e22ea8d40da23aaf7dcda9eaf3938fa5bde",
+          "live-1360.png": "606c359f17b5731b190aa508ee322a761bdc7979d1208fa5e76634805cbc00c3",
+          "stopped-390.png": "d9c1e4af71d047ddae830026fa0e0a9bae23e098d138246dd1ac51498651c67a"
+        },
+        "run": {
+          "actor": "browser",
+          "engineSha256": "9aeec79bbad49088f5e9039b535794ab81d8ef96b664abec6afba5a71ca97488",
+          "id": "ada7d154-afae-4a49-8595-a9e1317770fc",
+          "partial": 0,
+          "profileSha256": "a31cdd026679f297deb594cadb10557544fca56b6063154b4b7d7efcb44814ab",
+          "receiptSha256": null,
+          "stages": [],
+          "state": "cancelled"
+        },
+        "synthetic": {
+          "changedAnswers": 2,
+          "changedStructure": 2,
+          "changedTotals": 0
+        },
+        "status": "passed"
+      }
+    },
+    "firefox": {
+      "archive": {
+        "reportSha256": "1a80a7920536bb289d272daa3518f2949da1c0a4efaf8cf1e341f97ee1aab12c",
+        "status": "passed",
+        "browser": "firefox",
+        "canonical": "79d93a191938afe9701306d75a9bb81fcd8c520249f149037dd83c675d310b31",
+        "stages": [
+          {
+            "stage": 1,
+            "chart": 28,
+            "total": 28,
+            "published": 28,
+            "fp": 5,
+            "fn": 23,
+            "D": [
+              6,
+              11,
+              9,
+              10,
+              1
+            ],
+            "S": [
+              13,
+              21,
+              18,
+              20,
+              1
+            ],
+            "responses": [
+              "1",
+              "0"
+            ]
+          },
+          {
+            "stage": 2,
+            "chart": 20,
+            "total": 20,
+            "published": 20,
+            "fp": 5,
+            "fn": 15,
+            "D": [
+              7,
+              12,
+              10,
+              11,
+              1
+            ],
+            "S": [
+              15,
+              22,
+              20,
+              21,
+              1
+            ],
+            "responses": [
+              "1",
+              "0"
+            ]
+          },
+          {
+            "stage": 3,
+            "chart": 13,
+            "total": 13,
+            "published": 13,
+            "fp": 3,
+            "fn": 10,
+            "D": [
+              8,
+              13,
+              11,
+              12,
+              1
+            ],
+            "S": [
+              17,
+              24,
+              21,
+              22,
+              1
+            ],
+            "responses": [
+              "1",
+              "0"
+            ]
+          },
+          {
+            "stage": 4,
+            "chart": 12,
+            "total": 12,
+            "published": 12,
+            "fp": 3,
+            "fn": 9,
+            "D": [
+              9,
+              14,
+              12,
+              13,
+              1
+            ],
+            "S": [
+              18,
+              25,
+              22,
+              24,
+              1
+            ],
+            "responses": [
+              "1",
+              "0"
+            ]
+          },
+          {
+            "stage": 5,
+            "chart": 12,
+            "total": 12,
+            "published": 12,
+            "fp": 2,
+            "fn": 10,
+            "D": [
+              10,
+              15,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              20,
+              26,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "1",
+              "0"
+            ]
+          },
+          {
+            "stage": 6,
+            "chart": 8,
+            "total": 8,
+            "published": 8,
+            "fp": 3,
+            "fn": 5,
+            "D": [
+              11,
+              16,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              21,
+              27,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "1",
+              "1"
+            ]
+          },
+          {
+            "stage": 7,
+            "chart": 10,
+            "total": 10,
+            "published": 10,
+            "fp": 5,
+            "fn": 5,
+            "D": [
+              12,
+              17,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              22,
+              28,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "1",
+              "1"
+            ]
+          },
+          {
+            "stage": 8,
+            "chart": 18,
+            "total": 18,
+            "published": 18,
+            "fp": 14,
+            "fn": 4,
+            "D": [
+              13,
+              18,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              24,
+              29,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "1",
+              "1"
+            ]
+          },
+          {
+            "stage": 9,
+            "chart": 26,
+            "total": 26,
+            "published": 26,
+            "fp": 21,
+            "fn": 5,
+            "D": [
+              14,
+              19,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              25,
+              30,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "stage": 10,
+            "chart": 37,
+            "total": 37,
+            "published": 37,
+            "fp": 29,
+            "fn": 8,
+            "D": [
+              15,
+              20,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              26,
+              31,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "stage": 11,
+            "chart": 43,
+            "total": 43,
+            "published": 43,
+            "fp": 29,
+            "fn": 14,
+            "D": [
+              16,
+              21,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              27,
+              32,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "stage": 12,
+            "chart": 49,
+            "total": 49,
+            "published": 49,
+            "fp": 27,
+            "fn": 22,
+            "D": [
+              17,
+              22,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              28,
+              33,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "stage": 13,
+            "chart": 50,
+            "total": 50,
+            "published": 50,
+            "fp": 27,
+            "fn": 23,
+            "D": [
+              18,
+              21,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              29,
+              32,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "stage": 14,
+            "chart": 43,
+            "total": 43,
+            "published": 43,
+            "fp": 28,
+            "fn": 15,
+            "D": [
+              17,
+              21,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              28,
+              32,
+              24,
+              25,
+              1
+            ],
+            "responses": [
+              "0",
+              "1"
+            ]
+          }
+        ],
+        "responses": 2100,
+        "structure": 140,
+        "rejected": [
+          "truncated",
+          "invalidBit",
+          "sameTotal",
+          "structure",
+          "wrongPair",
+          "wrongTotal",
+          "wrongKind"
+        ],
+        "skills": [
+          "changes",
+          "minimum",
+          "errors",
+          "sample"
+        ],
+        "requests": [
+          "/",
+          "/archive/Fig5.json",
+          "/archive/Iris2022.json",
+          "/iris.css",
+          "/iris.js",
+          "/plot.js",
+          "/portal.css",
+          "/portal.js"
+        ],
+        "viewports": [
+          320,
+          390,
+          1360,
+          320,
+          1360
+        ],
+        "screenshots": {
+          "firefox-comparison-320.png": "2cb4237a40db3115318296e9db6406df3d9262f52dd4dd9358c1cac231e22e8b",
+          "firefox-comparison-390.png": "f207c2d01ed9b049db6c00c8effaf986736a30854e3d386db90b5f05eebc2012",
+          "firefox-comparison-1360.png": "b32e4b64702add40cbfccb256f1ad85359011905b7f9191680dba667034699ea",
+          "firefox-skills-320.png": "b6b6e60a198c2edbda7bbf632918501d36da1cd84cc4c94e995b308407ee4796",
+          "firefox-skills-1360.png": "493807d085a538ce622577916db7f57fb0e45b0898b3f50e265afd7fd5da9a26"
+        }
+      },
+      "comparison": {
+        "reportSha256": "cc4946bb27fbf34abd55e00222226b6cb15cbaf34b533bfa076c70118f069018",
+        "status": "passed",
+        "browser": "firefox",
+        "changes": [
+          [
+            2,
+            60,
+            0,
+            1
+          ],
+          [
+            6,
+            134,
+            1,
+            0
+          ],
+          [
+            11,
+            62,
+            0,
+            1
+          ],
+          [
+            14,
+            62,
+            0,
+            1
+          ],
+          [
+            14,
+            96,
+            1,
+            0
+          ]
+        ],
+        "compared": 2100,
+        "recordsSha256": "1bcf8b3372cb89f172cb0d265f56b5afe7827699bfb4004ae24b4b0252198439",
+        "screenshots": {
+          "order-320.png": "c677dcc670f6862fe1293aed335a89d70c03c56ae748ba3a7dfd01ba913b6849",
+          "order-390.png": "7d4c50b2879cb5d6b83f64147eff05632e1e681b5d6f99add7619a9c7599d90a",
+          "order-1360.png": "b5aaff12ed6c2ff9309a5da1bf40e55cce46415845c3fe532fb0747144270526"
+        }
+      },
+      "delivery": {
+        "reportSha256": "1acff1ef5ac73fa5c04e213eabe93fe3d349264245e79c65ac18e8cd717f2fee",
+        "browser": "firefox",
+        "id": "83b337b1-486e-4910-8207-2544a4e2f1a3",
+        "queue": "cbcff3efd958c4e8a9385a8d98afc9f65209a210d925e01c34082677545aafd8",
+        "messages": [
+          {
+            "action": "irisStart",
+            "queue": "cbcff3efd958c4e8a9385a8d98afc9f65209a210d925e01c34082677545aafd8",
+            "after": "",
+            "command": "83b337b1-486e-4910-8207-2544a4e2f1a3"
+          },
+          {
+            "action": "irisStart",
+            "queue": "cbcff3efd958c4e8a9385a8d98afc9f65209a210d925e01c34082677545aafd8",
+            "after": "",
+            "command": "83b337b1-486e-4910-8207-2544a4e2f1a3"
+          },
+          {
+            "action": "irisCancel",
+            "queue": "cbcff3efd958c4e8a9385a8d98afc9f65209a210d925e01c34082677545aafd8",
+            "id": "83b337b1-486e-4910-8207-2544a4e2f1a3",
+            "command": "8cee44b7-f76a-4514-a8a8-4d2f56d6675a"
+          }
+        ],
+        "dispatcher": "cb9155061609f709545bb523e9d1556794ec59f749961ed32b90c77af73bedee",
+        "portal": "a7c8ffc48365dfcf2d1972dbed3fb66193c13b05068e5f52172db45a6a8e2fed",
+        "engine": "9aeec79bbad49088f5e9039b535794ab81d8ef96b664abec6afba5a71ca97488",
+        "screenshots": {
+          "consent-320.png": "0d8ea7539e3d2401b5530c40a1a8d206280b2312765715f8511f8bc7dfc7776f",
+          "live-320.png": "024a654888e569826469709bcda790203c9ced8b519c5b5dc9a9704a5085f748",
+          "live-1360.png": "3642f820deae37b99d7d7aee0a9d1ecb6e385772b73bbb18a18a69e906996fd7",
+          "stopped-390.png": "74131cc06951c36111b4e907bbe5d4ad75fe84f953fedc2e17aebb9c07116d99"
+        },
+        "run": {
+          "actor": "browser",
+          "engineSha256": "9aeec79bbad49088f5e9039b535794ab81d8ef96b664abec6afba5a71ca97488",
+          "id": "83b337b1-486e-4910-8207-2544a4e2f1a3",
+          "partial": 0,
+          "profileSha256": "a31cdd026679f297deb594cadb10557544fca56b6063154b4b7d7efcb44814ab",
+          "receiptSha256": null,
+          "stages": [],
+          "state": "cancelled"
+        },
+        "synthetic": {
+          "changedAnswers": 2,
+          "changedStructure": 2,
+          "changedTotals": 0
+        },
+        "status": "passed"
+      }
+    }
+  },
+  "dispatch": {
+    "local": {
+      "qt": "workstation",
+      "smoke": {
+        "reportSha256": "584607d27b49b5a6a711fe0b9ee4110e633c793393a580fcd902b1d6e271b300",
+        "status": "passed",
+        "queue": "f9fe98a3adc8184ccb85234e9f4dc16096069654304ce1327e920f5925b227f6",
+        "cancelled": {
+          "actor": "browser",
+          "engineSha256": "9aeec79bbad49088f5e9039b535794ab81d8ef96b664abec6afba5a71ca97488",
+          "id": "9d8b3c0d-22fd-41e5-9989-57ec6fba8a3c",
+          "partial": 0,
+          "profileSha256": "a31cdd026679f297deb594cadb10557544fca56b6063154b4b7d7efcb44814ab",
+          "receiptSha256": null,
+          "stages": [],
+          "state": "cancelled"
+        },
+        "source": {
+          "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+          "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+          "Model_00.xml": "757a76cd5046ee301a11df3c95535dee95f5e94fba411890e0cd6cb6c0064816",
+          "Parameters_00.xml": "2cdeb87b1909c9e31614e082b1ad1f318ec00733014ca79b051e82ee2f5b48f4",
+          "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+          "README.md": "02a9efbfe0e741a72b461e6fb7f5a9bf1ec04df3c15f7667a260fe79894731e3"
+        },
+        "engine": "9aeec79bbad49088f5e9039b535794ab81d8ef96b664abec6afba5a71ca97488",
+        "dispatcher": "cb9155061609f709545bb523e9d1556794ec59f749961ed32b90c77af73bedee",
+        "portal": "a7c8ffc48365dfcf2d1972dbed3fb66193c13b05068e5f52172db45a6a8e2fed"
+      },
+      "readback": {
+        "reportSha256": "4b88849d85a1e912f1e530e272349bde3764514eb28a0fc96d5170030d8ee323",
+        "status": "passed",
+        "synthetic": true,
+        "starts": 0,
+        "partialSnapshots": 29,
+        "rejected": [
+          "truncated",
+          "extra",
+          "header",
+          "invalidAnswer",
+          "answer51",
+          "sameTotal",
+          "D",
+          "S",
+          "Model_00.xml",
+          "Parameters_00.xml",
+          "receiptStage",
+          "receiptFile",
+          "receiptParent",
+          "request",
+          "anchor"
+        ],
+        "dispatcher": "cb9155061609f709545bb523e9d1556794ec59f749961ed32b90c77af73bedee",
+        "portal": "a7c8ffc48365dfcf2d1972dbed3fb66193c13b05068e5f52172db45a6a8e2fed"
+      }
+    },
+    "W08": {
+      "qt": "5.15.2",
+      "smoke": {
+        "reportSha256": "409056c006021f8c1e6d815d0c50f088a13ba17cf78353f92d7d3ab6ee7cc9a6",
+        "status": "passed",
+        "queue": "546709b4108d05e98ecc863fea2a26f9aeb8ea2f16ab5e10d85b12e972946164",
+        "cancelled": {
+          "actor": "browser",
+          "engineSha256": "b68d8dae62b3ba61fa64e01d338730e73402967c70c4f063c5a40ec994b83229",
+          "id": "8234e1e3-92b5-4dfd-9043-cc31135af28c",
+          "partial": 0,
+          "profileSha256": "a31cdd026679f297deb594cadb10557544fca56b6063154b4b7d7efcb44814ab",
+          "receiptSha256": null,
+          "stages": [],
+          "state": "cancelled"
+        },
+        "source": {
+          "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+          "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+          "Model_00.xml": "757a76cd5046ee301a11df3c95535dee95f5e94fba411890e0cd6cb6c0064816",
+          "Parameters_00.xml": "2cdeb87b1909c9e31614e082b1ad1f318ec00733014ca79b051e82ee2f5b48f4",
+          "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+          "README.md": "02a9efbfe0e741a72b461e6fb7f5a9bf1ec04df3c15f7667a260fe79894731e3"
+        },
+        "engine": "b68d8dae62b3ba61fa64e01d338730e73402967c70c4f063c5a40ec994b83229",
+        "dispatcher": "e765507cf1438f94f1ba16d17c5071060abc2dc7555748794ee9912fcf7ae8cc",
+        "portal": "82ab048167d0b0f344cd6ead737aefccb5848b9322d4f918951b49946f5c3b5d"
+      },
+      "readback": {
+        "reportSha256": "4edf16e7f2f7a75a078f157fa839dbbdd5f0139fc779b2823822063fb1d74ca4",
+        "status": "passed",
+        "synthetic": true,
+        "starts": 0,
+        "partialSnapshots": 29,
+        "rejected": [
+          "truncated",
+          "extra",
+          "header",
+          "invalidAnswer",
+          "answer51",
+          "sameTotal",
+          "D",
+          "S",
+          "Model_00.xml",
+          "Parameters_00.xml",
+          "receiptStage",
+          "receiptFile",
+          "receiptParent",
+          "request",
+          "anchor"
+        ],
+        "dispatcher": "e765507cf1438f94f1ba16d17c5071060abc2dc7555748794ee9912fcf7ae8cc",
+        "portal": "82ab048167d0b0f344cd6ead737aefccb5848b9322d4f918951b49946f5c3b5d"
+      }
+    },
+    "W15": {
+      "qt": "5.15.2",
+      "smoke": {
+        "reportSha256": "ffdf2e9b76452461a3fb41ef94ac79bd48232cff4cf5013329f44fa98770d58f",
+        "status": "passed",
+        "queue": "5455c029496e703ae7cc4eb25556de39bb05be869bf3659f9fc4f5951a78b462",
+        "cancelled": {
+          "actor": "browser",
+          "engineSha256": "6de3fe7e5630db1a7ffd554844bedbaed7bf4d8c9f5c754d3dd960e1459d3810",
+          "id": "2f97a97c-112d-4443-8a7d-9e948e58ca49",
+          "partial": 0,
+          "profileSha256": "a31cdd026679f297deb594cadb10557544fca56b6063154b4b7d7efcb44814ab",
+          "receiptSha256": null,
+          "stages": [],
+          "state": "cancelled"
+        },
+        "source": {
+          "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+          "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+          "Model_00.xml": "757a76cd5046ee301a11df3c95535dee95f5e94fba411890e0cd6cb6c0064816",
+          "Parameters_00.xml": "2cdeb87b1909c9e31614e082b1ad1f318ec00733014ca79b051e82ee2f5b48f4",
+          "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+          "README.md": "02a9efbfe0e741a72b461e6fb7f5a9bf1ec04df3c15f7667a260fe79894731e3"
+        },
+        "engine": "6de3fe7e5630db1a7ffd554844bedbaed7bf4d8c9f5c754d3dd960e1459d3810",
+        "dispatcher": "4f8e28264dd22ec9f679f064d6647097dceadf2454d34a2dd81f0e22a1603ddb",
+        "portal": "aeeaff38ce311821700d548f801e224f83423f20ea2d88cc964599efc24d5c4a"
+      },
+      "readback": {
+        "reportSha256": "ff13f637a6985a51e95ea20b7b03c11c28782294b9c474ea161b4bd85b235747",
+        "status": "passed",
+        "synthetic": true,
+        "starts": 0,
+        "partialSnapshots": 29,
+        "rejected": [
+          "truncated",
+          "extra",
+          "header",
+          "invalidAnswer",
+          "answer51",
+          "sameTotal",
+          "D",
+          "S",
+          "Model_00.xml",
+          "Parameters_00.xml",
+          "receiptStage",
+          "receiptFile",
+          "receiptParent",
+          "request",
+          "anchor"
+        ],
+        "dispatcher": "4f8e28264dd22ec9f679f064d6647097dceadf2454d34a2dd81f0e22a1603ddb",
+        "portal": "aeeaff38ce311821700d548f801e224f83423f20ea2d88cc964599efc24d5c4a"
+      }
+    },
+    "L11": {
+      "qt": "5.15.3",
+      "smoke": {
+        "reportSha256": "8b787ff6abccc3f087559b3911656719397d33aadf444a6c91ea5424e18eafc3",
+        "status": "passed",
+        "queue": "d9cc913fabfc3bb145e590102d1f984367b2d212e3ad81113600355e43677333",
+        "cancelled": {
+          "actor": "browser",
+          "engineSha256": "078bb310725aeaf17e99336613694be9dd6ec6c0f486ca8ad11db05c1412f0e3",
+          "id": "6c43bc52-7b20-4a21-8a0c-cdc49f46778c",
+          "partial": 0,
+          "profileSha256": "a31cdd026679f297deb594cadb10557544fca56b6063154b4b7d7efcb44814ab",
+          "receiptSha256": null,
+          "stages": [],
+          "state": "cancelled"
+        },
+        "source": {
+          "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+          "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+          "Model_00.xml": "757a76cd5046ee301a11df3c95535dee95f5e94fba411890e0cd6cb6c0064816",
+          "Parameters_00.xml": "2cdeb87b1909c9e31614e082b1ad1f318ec00733014ca79b051e82ee2f5b48f4",
+          "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+          "README.md": "02a9efbfe0e741a72b461e6fb7f5a9bf1ec04df3c15f7667a260fe79894731e3"
+        },
+        "engine": "078bb310725aeaf17e99336613694be9dd6ec6c0f486ca8ad11db05c1412f0e3",
+        "dispatcher": "9a2473ffca649c7fd66f0de10574a23caa651964afac00caf55b56f1e1d93ccb",
+        "portal": "016af006eb8f704f34b7c86553c1fd4c7917bcb205b617ff714aed58e0e13648"
+      },
+      "readback": {
+        "reportSha256": "17767f5d7f1ecf0507925a8cd4891c69e96d7f5d21f5cfc0b955bca6383da5b8",
+        "status": "passed",
+        "synthetic": true,
+        "starts": 0,
+        "partialSnapshots": 29,
+        "rejected": [
+          "truncated",
+          "extra",
+          "header",
+          "invalidAnswer",
+          "answer51",
+          "sameTotal",
+          "D",
+          "S",
+          "Model_00.xml",
+          "Parameters_00.xml",
+          "receiptStage",
+          "receiptFile",
+          "receiptParent",
+          "request",
+          "anchor"
+        ],
+        "dispatcher": "9a2473ffca649c7fd66f0de10574a23caa651964afac00caf55b56f1e1d93ccb",
+        "portal": "016af006eb8f704f34b7c86553c1fd4c7917bcb205b617ff714aed58e0e13648"
+      }
+    },
+    "L12": {
+      "qt": "6.2.4",
+      "smoke": {
+        "reportSha256": "8f6cc0f97455af79f89be01846eb6d7e34a66ca10086557361daa9e84aeaecc4",
+        "status": "passed",
+        "queue": "ad6c59dc3e3888dae70c8731ba21e96b2c76b6272fbda8212464f8dee35601c9",
+        "cancelled": {
+          "actor": "browser",
+          "engineSha256": "1c54e91946c7cbfb1347aeeed75415bda9014a53dd8f82b0511efde9c422221a",
+          "id": "7bfae62a-3cdb-49ed-86dc-b665db67cf82",
+          "partial": 0,
+          "profileSha256": "a31cdd026679f297deb594cadb10557544fca56b6063154b4b7d7efcb44814ab",
+          "receiptSha256": null,
+          "stages": [],
+          "state": "cancelled"
+        },
+        "source": {
+          "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+          "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+          "Model_00.xml": "757a76cd5046ee301a11df3c95535dee95f5e94fba411890e0cd6cb6c0064816",
+          "Parameters_00.xml": "2cdeb87b1909c9e31614e082b1ad1f318ec00733014ca79b051e82ee2f5b48f4",
+          "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+          "README.md": "02a9efbfe0e741a72b461e6fb7f5a9bf1ec04df3c15f7667a260fe79894731e3"
+        },
+        "engine": "1c54e91946c7cbfb1347aeeed75415bda9014a53dd8f82b0511efde9c422221a",
+        "dispatcher": "82cdddf95a1b878081c475216362e4e18631ca71162ded1d1afe4226acbee1c7",
+        "portal": "321a28b035e1e05729c6bcd34ed7282a2ebd63085acc23ff1bf002c4d56d469c"
+      },
+      "readback": {
+        "reportSha256": "4ab133c95e278699bb727274ddf38623caa6ba3b58e7366657de270a05089c65",
+        "status": "passed",
+        "synthetic": true,
+        "starts": 0,
+        "partialSnapshots": 29,
+        "rejected": [
+          "truncated",
+          "extra",
+          "header",
+          "invalidAnswer",
+          "answer51",
+          "sameTotal",
+          "D",
+          "S",
+          "Model_00.xml",
+          "Parameters_00.xml",
+          "receiptStage",
+          "receiptFile",
+          "receiptParent",
+          "request",
+          "anchor"
+        ],
+        "dispatcher": "82cdddf95a1b878081c475216362e4e18631ca71162ded1d1afe4226acbee1c7",
+        "portal": "321a28b035e1e05729c6bcd34ed7282a2ebd63085acc23ff1bf002c4d56d469c"
+      }
+    }
+  }
+}

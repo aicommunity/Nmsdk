@@ -89,7 +89,12 @@ if(NMSDK_PORTAL_BROWSER_PYTHON)
             COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
                     "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_iris.py"
                     --exe "$<TARGET_FILE:NeuroModelerPortal>" --browser "${browser}")
-        set_tests_properties(ResearchPortal.Iris2022.Archive.${browser} PROPERTIES TIMEOUT 150)
+        add_test(NAME ResearchPortal.Iris2022.Order.${browser}
+            COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                    "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_iris_order.py"
+                    --exe "$<TARGET_FILE:NeuroModelerPortal>" --browser "${browser}")
+        set_tests_properties(ResearchPortal.Iris2022.Archive.${browser} ResearchPortal.Iris2022.Order.${browser}
+                             PROPERTIES TIMEOUT 150)
     endforeach()
 endif()
 
@@ -131,7 +136,10 @@ if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL
         add_test(NAME ResearchPortal.Iris2022.Http
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/iris_http.py"
                     ${_dispatch_args})
-        set_tests_properties(ResearchPortal.Iris2022.Http PROPERTIES TIMEOUT 120)
+        add_test(NAME ResearchPortal.Iris2022.Readback
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/iris_readback.py"
+                    ${_dispatch_args})
+        set_tests_properties(ResearchPortal.Iris2022.Http ResearchPortal.Iris2022.Readback PROPERTIES TIMEOUT 120)
         add_test(NAME ResearchPortal.Schedule.Delivery
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/schedule_delivery.py"
                     ${_dispatch_args})

@@ -44,7 +44,22 @@ async function readArchive() {
   // canonical digest from SourceCheck.json to bind answers to object numbers.
   const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(canonical));
   if([...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('')!==digest) throw Error();
-  return stages;
+  // A sparse export of the separately measured order150 control. Its 140
+  // structure entries and all remaining decisions are identical. Check the
+  // digest of the *whole* expanded record before offering the comparison.
+  const entries=[[2,60,0],[6,134,1],[11,62,0],[14,62,0],[14,96,1]];
+  const order=stages.map(({D,S,bits},i)=>{
+    const answers=bits.split('');
+    for(const [stage,id,answer] of entries) if(stage===i+1) answers[id-1]=String(answer);
+    const fp=answers.filter((v,j)=>v==='1' && target(j+1)===0).length;
+    const fn=answers.filter((v,j)=>v==='0' && target(j+1)===1).length;
+    return {D,S,bits:answers.join(''),fp,fn,total:fp+fn};
+  });
+  const control=order.map(row=>row.D.join(',')+'|'+row.S.join(',')+'|'+row.bits+'\n').join('');
+  const sum=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(control));
+  if([...new Uint8Array(sum)].map(b=>b.toString(16).padStart(2,'0')).join('')!==
+     '1bcf8b3372cb89f172cb0d265f56b5afe7827699bfb4004ae24b4b0252198439') throw Error();
+  return {stages,order};
 }
 
 function choiceGroup(node,select) {
@@ -73,7 +88,7 @@ function highlight(node,selected) {
   node.setAttribute('aria-pressed',String(selected));
 }
 
-function explorer(stages) {
+function explorer(stages,order) {
   const graph=$('irisStages'), objects=$('irisObjects');
   const before=$('irisBefore'), after=$('irisAfter'), range=$('irisRange');
   let selected=51;
@@ -100,30 +115,41 @@ function explorer(stages) {
     button.append(document.createElement('span'),document.createElement('strong'));
     objects.append(button);
   }
+  before.add(new Option('IrisOrder','order'));
+  function pair() {
+    const n=Number(after.value);
+    return before.value==='order'
+      ?[order[n-1],stages[n-1],'IrisOrder','Iris2022']
+      :[stages[before.value-1],stages[n-1],'Этап '+before.value,'Этап '+n];
+  }
   function showObject(id) {
     selected=id;
-    const [a,b]=[before,after].map(input=>value(stages[input.value-1],id));
+    const [left,right,from,to]=pair();
+    const a=value(left,id), b=value(right,id);
     for(const button of objects.children) highlight(button,Number(button.value)===id);
-    $('irisObject').textContent='№ '+id+'. Ожидается '+target(id)+'. Этап '+before.value+' — '+a+
-      ' ('+verdict(id,a)+'). Этап '+after.value+' — '+b+' ('+verdict(id,b)+').';
+    $('irisObject').textContent='№ '+id+'. Ожидается '+target(id)+'. '+from+' — '+a+
+      ' ('+verdict(id,a)+'). '+to+' — '+b+' ('+verdict(id,b)+').';
   }
   function showRange(id) {
     const start=Number(range.value);
+    const [left,right,from,to]=pair();
     for(const [i,button] of [...objects.children].entries()) {
       const number=start+i;
-      const [a,b]=[before,after].map(input=>value(stages[input.value-1],number));
+      const a=value(left,number), b=value(right,number);
       button.value=number;
       button.firstElementChild.textContent=number;
       button.lastElementChild.textContent=a+'→'+b;
       button.dataset.changed=String(a!==b);
-      button.setAttribute('aria-label','Объект № '+number+'. Этап '+before.value+' — '+a+
-        ', этап '+after.value+' — '+b+', '+verdict(number,b));
+      button.setAttribute('aria-label','Объект № '+number+'. '+from+' — '+a+
+        ', '+to+' — '+b+', '+verdict(number,b));
     }
     showObject(id);
   }
   function selectStage(stage) {
     after.value=stage;
-    const a=stages[before.value-1], b=stages[stage-1];
+    const [a,b]=pair();
+    const variants=before.value==='order';
+    $('irisOrderConditions').hidden=!variants;
     for(const button of graph.children) highlight(button,Number(button.value)===stage);
     $('irisStage').textContent='Этап '+stage+' из 14';
     $('irisPublished').textContent=b.published;
@@ -137,7 +163,8 @@ function explorer(stages) {
     }
     for(const name of ['D','S']) b[name].forEach((n,j)=>{$('iris'+name).cells[j+1].textContent=n;});
     const changed=differences(a,b);
-    $('irisCompareTotals').textContent='Этапы '+before.value+' → '+stage+'. Ошибки '+a.total+' → '+b.total+
+    const names=variants?'Этап '+stage+'. IrisOrder → Iris2022':'Этапы '+before.value+' → '+stage;
+    $('irisCompareTotals').textContent=names+'. Ошибки '+a.total+' → '+b.total+
       ', ложные отклики '+a.fp+' → '+b.fp+', пропуски '+a.fn+' → '+b.fn+'.';
     $('irisChanges').textContent=a===b?'Выбран один и тот же этап. Для сравнения выберите другой.' :
       'Изменилось ответов — '+changed.length+' из 150.'+
@@ -155,6 +182,7 @@ function explorer(stages) {
   before.onchange=after.onchange=()=>selectStage(Number(after.value));
   range.onchange=()=>showRange(Number(range.value));
   $('irisCompare45').onclick=()=>compare(4,5,54);
+  $('irisCompareOrder').onclick=()=>compare('order',14,62);
   return ()=>compare(1,2,51);
 }
 
@@ -206,8 +234,8 @@ function exercise(stages) {
   };
   const explanations={
     minimum:'На этапе 6 число ошибок минимально, и впервые появился ответ на № 61. Оба образа распознаются на этапах 6–8. На этапе 9 ответ на № 51 исчезает.',
-    errors:'Рост с 8 до 43 ошибок складывается из 25 дополнительных ложных откликов и 10 дополнительных пропусков.',
-    changes:'При 12 ошибках на каждом этапе изменились шесть ответов. У № 54 пропуск исправлен, у № 57 появился. Ложных откликов стало на один меньше, пропусков — на один больше.',
+    errors:'Между этапами 6 и 14 изменились 45 решений. Появилось 40 ошибок, а пять прежних исправлены. Ложных откликов стало больше на 25 (с 3 до 28), пропусков — на 10 (с 5 до 15).',
+    changes:'При 12 ошибках на каждом этапе изменились шесть ответов. Исправлены ошибки на № 54, 94 и 134. Новые ошибки появились на № 57, 73 и 78. Ложных откликов стало на один меньше, пропусков — на один больше.',
     sample:'Это 14 проверок одной выборки, в том числе двух обучающих примеров. Чтобы оценить перенос на новые объекты, нужна отдельная выборка.'
   };
   function update() {
@@ -452,8 +480,8 @@ function control(archive) {
 
 async function initialize() {
   try {
-    const stages=await readArchive();
-    const resetData=explorer(stages), resetTasks=exercise(stages);
+    const {stages,order}=await readArchive();
+    const resetData=explorer(stages,order), resetTasks=exercise(stages);
     resetLesson=()=>{resetData();resetTasks();};
     resetLesson();
     $('irisLoading').hidden=true;
