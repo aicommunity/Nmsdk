@@ -38,3 +38,35 @@ foreach(group IN ITEMS RoundTrip Schema Addresses Timeline Replay Conditions Out
             ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>")
     endif()
 endforeach()
+
+add_executable(PilotDataReaderTests PilotDataReaderTests.cpp)
+add_executable(PortalServerTest PortalServerTest.cpp)
+foreach(tool IN ITEMS PilotDataReaderTests PortalServerTest)
+    target_link_libraries(${tool} PRIVATE NeuroModelerPortalCore)
+    set_target_properties(${tool} PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+endforeach()
+add_dependencies(PilotDataReaderTests NeuroModelerPortalData)
+add_test(NAME ResearchPortal.DataReader COMMAND PilotDataReaderTests
+    "${CMAKE_BINARY_DIR}/portal/$<CONFIG>/data" "${CMAKE_SOURCE_DIR}/Docs/ResearchPortal/PilotData.json")
+set(_portal_cases ResearchPortal.DataReader)
+foreach(group IN ITEMS Resources Boundaries Lifecycle Timeout)
+    add_test(NAME ResearchPortal.Server.${group} COMMAND PortalServerTest "${group}")
+    list(APPEND _portal_cases ResearchPortal.Server.${group})
+endforeach()
+set_tests_properties(${_portal_cases} PROPERTIES TIMEOUT 20)
+if(WIN32)
+    set_tests_properties(${_portal_cases} PROPERTIES ENVIRONMENT_MODIFICATION
+        "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>")
+endif()
+
+set(NMSDK_PORTAL_BROWSER_PYTHON "" CACHE FILEPATH "Optional Playwright Python for local portal acceptance tests")
+if(NMSDK_PORTAL_BROWSER_PYTHON)
+    foreach(browser IN ITEMS chromium firefox)
+        add_test(NAME ResearchPortal.Browser.${browser}
+            COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                    "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_fig5.py"
+                    --exe "$<TARGET_FILE:NeuroModelerPortal>" --browser "${browser}")
+        set_tests_properties(ResearchPortal.Browser.${browser} PROPERTIES TIMEOUT 90)
+    endforeach()
+endif()
