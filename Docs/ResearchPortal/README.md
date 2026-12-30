@@ -28,6 +28,8 @@
 
 [Совместная проверка](Live.md) прослеживает обе правки одной ячейки в одном сеансе и после перезапуска диспетчера.
 
+[Проверка сохранения](Saving.md) помогает различить текущее значение, записанную редакцию проекта и независимую копию, а также восстановить квитанцию после потери ответа.
+
 ### Порядок разработки
 
 В Nmsdk, Bin, Rdk и Nmsdk-PulseLib используется ветка `feature/neuromodeler-research-portal`. Основанием служит свой коммит develop2 в каждом репозитории. Четыре другие библиотеки остаются на закреплённых ревизиях. Если потребуется их менять, сначала создайте такие же ветки от проверенных develop2.
@@ -84,5 +86,7 @@ The [project copy guide](ProjectCopy.md) explains how to preserve live model and
 The [live Designer exercise](Designer.md) covers a bidirectional parameter edit and conflict handling.
 
 The [shared session check](Live.md) follows both edits in one real Qt editor through a dispatcher restart.
+
+The [save exercise](Saving.md) separates live edits, saved revisions and independent copies, including receipt recovery after a lost reply.
 
 The internal baseline source export excludes Git history. Record its digest and original commits with each build. The smoke check runs the console and offscreen Designer on separate copies of Fig5 and compares all seven signals against the reference. It does not assess interactive controls or visible layout.
