@@ -86,7 +86,7 @@ inline void schedule(UGEngineControlWidget& w,RDK::UApplication& app) {
         }
 #endif
         if(qEnvironmentVariableIsSet("NMSDK_DESIGN_CHECK"))
-            designer_test::checkProject(w,app,out);
+            return designer_test::checkProject(w,app,out);
         QSize size(qEnvironmentVariableIntValue("LAYOUT_W"),qEnvironmentVariableIntValue("LAYOUT_H"));
         using namespace NMSDK::Gui;
         const QString options=qEnvironmentVariable("LAYOUT_OPTIONS");

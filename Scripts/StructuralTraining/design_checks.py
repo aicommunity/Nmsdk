@@ -14,16 +14,17 @@ qt = Path(os.environ.get("QT_ROOT", "C:/Qt/5.15.2/msvc2019_64"))
 failed = []
 watch = "--watch" in sys.argv
 driver = "WatchChannelChecks.exe" if watch else "GuiLayoutAudit.exe"
-cases = ("watch",) if watch else ("cancel", "keys", "failed", "save", "reopen", "discard", "rename")
+cases = ("watch",) if watch else ("cancel", "keys", "failed", "description", "save", "reopen", "discard", "rename")
 address = "--address" in sys.argv
 copy = "--copy" in sys.argv
+description = "--description" in sys.argv
 native = "--native-dialog" in sys.argv
 if native and (not copy or sys.platform != "win32"):
     raise SystemExit("Use --native-dialog with --copy on Windows")
-if copy or address:
-    if watch or "--recovery" in sys.argv or (address and copy):
-        raise SystemExit('Run --copy or --address separately')
-    cases = ("address",) if address else ("snapshot", "copy-reopen")
+if copy or address or description:
+    if watch or "--recovery" in sys.argv or sum((copy, address, description)) != 1:
+        raise SystemExit('Run --copy, --description or --address separately')
+    cases = ("description",) if description else ("address",) if address else ("snapshot", "copy-reopen")
     if sys.platform.startswith("linux"):
         driver = "GuiLayoutAudit"
 recovery = "--recovery" in sys.argv
@@ -75,7 +76,13 @@ for case in cases:
                LAYOUT_FIXED_SCALE="1", QT_SCALE_FACTOR="1", QT_QPA_PLATFORM="offscreen" if watch or address or (copy and not native) else "windows",
                QT_PLUGIN_PATH=str(qt / "plugins"), NMSDK_LAB_HOME=str(folder / 'Lab'),
                NMSDK_TRAINING_USER_DIR=str(folder / 'Training'))
-    if (copy or address) and sys.platform.startswith("linux"):
+    if case == "description":
+        assets = folder / 'NeuronLab'
+        assets.mkdir()
+        shutil.copyfile(root / 'Bin/Configs/NeuronLab/catalog.json', assets / 'catalog.json')
+        env.update(NMSDK_LAB_ASSETS=str(assets), NMSDK_LAB_TEST="1")
+    if (copy or address or description) and sys.platform.startswith("linux"):
+        env["QT_QPA_PLATFORM"] = "offscreen"
         env["PATH"] = os.environ["PATH"]
         env.pop("QT_PLUGIN_PATH", None)
         if os.getenv("QT_PLUGIN_PATH"):

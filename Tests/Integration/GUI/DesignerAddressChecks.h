@@ -187,8 +187,14 @@ void checkAddresses(UGEngineControlWidget& w,RDK::UApplication& app,const QStrin
     const auto damaged=folder.entryList(QDir::AllEntries|QDir::Hidden);
     check(!app.CloneChannel(0,3) && app.GetNumChannels()==3 && selected==Core_GetSelectedChannelIndex() &&
           app.GetProjectConfig()==configBefore && folder.entryList(QDir::AllEntries|QDir::Hidden)==damaged &&
+          row(inspect(),1).value("amplitude")==0.125,"changed parameters block cloning without disturbing any channel");
+    check(app.OpenProject(configPath.constData()) && app.GetNumChannels()==3,"reload damaged fixture");
+    const auto damagedConfig=app.GetProjectConfig();
+    check(!app.CloneChannel(0,3) && app.GetNumChannels()==3 && app.GetProjectConfig()==damagedConfig &&
+          folder.entryList(QDir::AllEntries|QDir::Hidden)==damaged &&
           row(inspect(),1).value("amplitude")==0.125,"failed load rolls back the added channel and staged files");
-    check(broken.remove() && app.CloneChannel(0,3) && app.GetNumChannels()==4 &&
+    check(broken.remove() && !app.CloneChannel(0,3) && app.OpenProject(configPath.constData()) &&
+          app.CloneChannel(0,3) && app.GetNumChannels()==4 &&
           row(inspect(),3).value("amplitude").isDouble(),"clone without optional parameters");
 }
 } // namespace designer_test

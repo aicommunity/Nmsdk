@@ -22,6 +22,8 @@
 
 [Создание копии](ProjectCopy.md) показывает, как сохранить текущие параметры и графики Fig5 с проверкой исходного проекта после копирования.
 
+[Конфликт версий на диске](Disk.md) разбирает, как сохранить оба варианта эксперимента, если два окна открыли один проект или используют общий файл параметров.
+
 [Изменение амплитуды](Designer.md) позволяет проверить правку в обоих направлениях и разрешить конфликт между браузером и Проектировщиком.
 
 [Совместная проверка](Live.md) прослеживает обе правки одной ячейки в одном сеансе и после перезапуска диспетчера.
@@ -74,6 +76,8 @@ Run the commands above from the SDK root with Python 3.10 or later. A valid ledg
 The [background Fig5 guide](Dispatcher.md) covers the dispatcher, console, portal and recovery tests.
 
 The [desktop guide](Desktop.md) explains how to distinguish processes from windows and verify the read-only local connection.
+
+[Conflicting file revisions](Disk.md) shows how to keep independent edits when processes share a project or a channel file.
 
 The [project copy guide](ProjectCopy.md) explains how to preserve live model and Watch edits in a separate Fig5 project.
 

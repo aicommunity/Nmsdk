@@ -3,6 +3,10 @@
 #include "Application/UEngineControl.h"
 #include "Application/UServerTransportTcp.h"
 #include "Application/UProjectDeployer.h"
+#include "Application/ProjectDisk.h"
+#include "Application/ProjectFileSet.h"
+#include "Application/ProjectSettingsOutput.h"
+#include "Engine/ProjectRevision.h"
 #include "Engine/TProjectLoadDiagnostics.h"
 #include "Engine/UGlogMirrorSink.h"
 #include "../../../Libraries/Nmsdk-PulseLib/Core/NeuronExperimentSession.h"
@@ -11,10 +15,13 @@
 #include <QDebug>
 #include <QDir>
 #include <QDirIterator>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QFileInfo>
 #include <QMap>
+#include <QSettings>
 #include <QTemporaryDir>
+#include <QThread>
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -134,17 +141,17 @@ std::string interfaceXml(const RDK::UApplication& app)
     return xml;
 }
 
-void checkSavedAmplitude(const QString& path, const char* root)
+void checkSavedAmplitude(const QString& path, const char* root, double expected = 0.5)
 {
     // On reopen the parameter file can override the model. Check each independently.
     RDK::USerStorageXML xml;
     check(xml.LoadFromFile(encoded(path), root) && xml.SelectNode(0)
           && xml.SelectNode("Components") && xml.SelectNode("PGenerator")
-          && xml.SelectNode("Parameters") && xml.ReadFloat("Amplitude", -1.) == 0.5,
+          && xml.SelectNode("Parameters") && xml.ReadFloat("Amplitude", -1.) == expected,
           "Unsaved generator amplitude in " + path);
 }
 
-void checkPulses()
+void checkPulses(double amplitude = 0.5)
 {
     NMSDK::lab::NeuronExperimentSession session(NMSDK::lab::NeuronExperimentDefinition{});
     session.reset();
@@ -165,7 +172,7 @@ void checkPulses()
               "Incorrect model time at tick " + QString::number(tick));
         // Fig5 uses a 100 ms delay, a 200 ms period and a 1 ms pulse width.
         const bool pulse = (tick >= 800 && tick < 808) || (tick >= 2400 && tick < 2408);
-        check(data.row.at(column) == (pulse ? 0.5 : 0.0),
+        check(data.row.at(column) == (pulse ? amplitude : 0.0),
               "Incorrect saved stimulus at tick " + QString::number(tick));
     }
     {
@@ -174,6 +181,18 @@ void checkPulses()
     }
     const auto model = RDK::GetModelLock(0);
     check(model && !model->HasOperationFailureSince(0), "Fig5 model reported an operation failure");
+}
+
+void initialize(Core& core, const QTemporaryDir& work)
+{
+    auto& app = core.application;
+    app.SetWorkDirectory(encoded(work.path() + '/'));
+    check(core.Init(encoded(QCoreApplication::applicationFilePath()), encoded(work.filePath("CopyTest.ini")),
+                    encoded(work.filePath("EventsLog/")), "CopyTest", 0, nullptr) == 0 && app.IsInit(),
+          "Cannot initialize RDK");
+    core.startProjectName.clear();
+    core.autoexecLastProjectFlag = core.autoStartProjectFlag = core.serverAutostartFlag = 0;
+    check(core.PostInit() == 0 && !app.GetProjectOpenFlag(), "Unexpected startup project");
 }
 
 void exercise(const QString& input, const QString& group, const QTemporaryDir& work)
@@ -187,14 +206,8 @@ void exercise(const QString& input, const QString& group, const QTemporaryDir& w
         check(QFile::copy(input + '/' + name, source + '/' + name), "Cannot copy " + QString::fromLatin1(name));
 
     Core core;
+    initialize(core, work);
     auto& app = core.application;
-    app.SetWorkDirectory(encoded(work.path() + '/'));
-    check(core.Init(encoded(QCoreApplication::applicationFilePath()), encoded(work.filePath("CopyTest.ini")),
-                    encoded(work.filePath("EventsLog/")), "CopyTest", 0, nullptr) == 0 && app.IsInit(),
-          "Cannot initialize RDK");
-    core.startProjectName.clear();
-    core.autoexecLastProjectFlag = core.autoStartProjectFlag = core.serverAutostartFlag = 0;
-    check(core.PostInit() == 0 && !app.GetProjectOpenFlag(), "Unexpected startup project");
     const auto refuse = [&](const QString& name) {
         const auto before = tree(projects);
         check(!app.SaveProjectAs(encoded(name)), "Unexpected success: " + name);
@@ -291,6 +304,8 @@ void exercise(const QString& input, const QString& group, const QTemporaryDir& w
     check(app.CloseProject(), "Cannot close saved project");
     unchanged(projects + "/detached", before);
 }
+
+#include "ProjectDiskChecks.h"
 } // namespace
 
 int main(int argc, char** argv)
@@ -298,8 +313,10 @@ int main(int argc, char** argv)
     QCoreApplication app(argc, argv);
     const auto args = app.arguments();
     if (args.size() != 3 || !QDir::isAbsolutePath(args[1])
-        || (args[2] != "Copy" && args[2] != "Refusals" && args[2] != "Reopen")) {
-        qCritical() << "Usage: ProjectCopyTest ABSOLUTE_FIG5_DIRECTORY Copy|Refusals|Reopen";
+        || (args[2] != "Copy" && args[2] != "Refusals" && args[2] != "Reopen"
+            && args[2] != "DiskWriter" && args[2] != "DiskReader" && args[2] != "DiskReopen")) {
+        qCritical() << "Use ProjectCopyTest ABSOLUTE_FIG5_DIRECTORY Copy|Refusals|Reopen"
+                       " or Scripts/ResearchPortal/disk_integration.py";
         return 2;
     }
     try {
@@ -307,7 +324,8 @@ int main(int argc, char** argv)
         const QString previous = QDir::currentPath();
         check(work.isValid() && QDir::setCurrent(work.path()), "Cannot create isolated workspace");
         try {
-            exercise(args[1], args[2], work);
+            if (args[2].startsWith("Disk")) diskExercise(args[1], args[2], work);
+            else exercise(args[1], args[2], work);
         } catch (...) {
             QDir::setCurrent(previous);
             throw;
