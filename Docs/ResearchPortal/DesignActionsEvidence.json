@@ -1,0 +1,1701 @@
+{
+  "scope": "11.01",
+  "coverage": "partial",
+  "status": "passed",
+  "regression": {
+    "logSha256": "b7fd7e39688d6026e5d2cbed8795009c931ccc03dbfa5457f45b2724f0e291ba",
+    "tests": [
+      "ResearchPortal.Application.Http",
+      "ResearchPortal.Browser.chromium",
+      "ResearchPortal.Browser.firefox",
+      "ResearchPortal.Desktop.LabControl",
+      "ResearchPortal.Guide.Console",
+      "ResearchPortal.Guide.DesignActions",
+      "ResearchPortal.Guide.Designer",
+      "ResearchPortal.Guide.Source",
+      "ResearchPortal.Guide.chromium",
+      "ResearchPortal.Guide.firefox",
+      "ResearchPortal.Ledger",
+      "ResearchPortal.Live.Build",
+      "ResearchPortal.Live.Http",
+      "ResearchPortal.Native.Http",
+      "ResearchPortal.Verifiers"
+    ],
+    "python": 319
+  },
+  "guideSha256": "3e0da94de182796bec88ca2b82289f1869bda53798c31258949901862aa36915",
+  "assignments": {
+    "actionCreateConfig": "configuration-wizard.html",
+    "actionConfigOptions": "configuration-wizard.html",
+    "actionLoadConfig": "designer.html#open",
+    "actionCreateSimple": "designer.html#open",
+    "actionCloseConfig": "designer.html#open",
+    "actionExit": "designer.html#open",
+    "actionSaveConfig": "designer.html#save",
+    "actionCopyConfig": "designer.html#copy",
+    "actionAutocopyConfig": "designer.html#copy",
+    "actionRenameConfig": "designer.html#copy",
+    "actionCopyConfigFolderPath": "designer.html#copy",
+    "actionStart": "designer.html#run",
+    "actionPause": "designer.html#run",
+    "actionStep": "designer.html#run",
+    "actionReset": "designer.html#run",
+    "actionRunNSteps": "designer.html#run",
+    "actionAddCh": "channels-widget.html#edit",
+    "actionInsertCh": "channels-widget.html#edit",
+    "actionDeleteSelectedCh": "channels-widget.html#edit",
+    "actionCloneCh": "channels-widget.html#edit",
+    "actionStartCh": "channels-widget.html#control",
+    "actionPauseCh": "channels-widget.html#control",
+    "actionResetCh": "channels-widget.html#control",
+    "actionChannelsControl": "channels-widget.html",
+    "actionProjectDescription": "designer.html#description",
+    "actionComponentsControl": "component-property-editor.html",
+    "actionBuildMode1": "designer.html#libraries",
+    "actionBuildMode2": "designer.html#libraries",
+    "actionBuildMode3": "designer.html#libraries",
+    "actionImagesFromWindow": "images-widget.html",
+    "actionImages": "images-widget.html",
+    "actionWatchWindow": "watch-window.html",
+    "actionWatches": "watch-window.html",
+    "actionLogger": "logger-widget.html",
+    "actionTestCreator": "test-creator.html",
+    "actionProfiling": "profiling-widget.html",
+    "actionUserGuide": "index.html#manual",
+    "actionAbout": "index.html#manual",
+    "actionAddChannel": "channels-widget.html#edit",
+    "actionInsertChannel": "channels-widget.html#edit",
+    "actionDeleteSelectedChannel": "channels-widget.html#edit",
+    "actionCloneChannel": "channels-widget.html#edit",
+    "startSelectedChannelAction": "channels-widget.html#control",
+    "pauseSelectedChannelAction": "channels-widget.html#control",
+    "actionResetChannel": "channels-widget.html#control"
+  },
+  "local": {
+    "windows": true,
+    "qt": "5.15.2",
+    "programs": {
+      "portal": "807314c55db27ec9330987b35c9082126ad5d06ccc79da30877e21be9e506810",
+      "driver": "923577ace2efb61c568cb0e98edad5271c38aab0d825156217bd63ddc79455a8",
+      "console": "27fdd44301a1f3a21eaa9b838615bd6599a11e16034716b10f1fce3b7c1443fc",
+      "gui": "3c7eb9489cdd9a7f04d478b5f41a1cb3cb6718dd2adcb871bfd550d7ae7ff6d1"
+    },
+    "console": {
+      "keys": 34,
+      "ru": {
+        "options": 34,
+        "files": {
+          "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c",
+          "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+          "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d"
+        },
+        "events": {
+          "PGenerator": [],
+          "CSNM": [
+            817,
+            2417
+          ],
+          "IaF": [
+            820,
+            2420
+          ]
+        },
+        "ticks": 3200
+      },
+      "en": {
+        "options": 34,
+        "files": {
+          "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c",
+          "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+          "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d"
+        },
+        "events": {
+          "PGenerator": [],
+          "CSNM": [
+            817,
+            2417
+          ],
+          "IaF": [
+            820,
+            2420
+          ]
+        },
+        "ticks": 3200
+      }
+    },
+    "dialogs": {
+      "ru": {
+        "total": 377,
+        "readback": {
+          "actionAbout": "index.html#manual",
+          "actionAddCh": "channels-widget.html#edit",
+          "actionAddChannel": "channels-widget.html#edit",
+          "actionAutocopyConfig": "designer.html#copy",
+          "actionBuildMode1": "designer.html#libraries",
+          "actionBuildMode2": "designer.html#libraries",
+          "actionBuildMode3": "designer.html#libraries",
+          "actionChannelsControl": "channels-widget.html",
+          "actionCloneCh": "channels-widget.html#edit",
+          "actionCloneChannel": "channels-widget.html#edit",
+          "actionCloseConfig": "designer.html#open",
+          "actionComponentsControl": "component-property-editor.html",
+          "actionConfigOptions": "configuration-wizard.html",
+          "actionCopyConfig": "designer.html#copy",
+          "actionCopyConfigFolderPath": "designer.html#copy",
+          "actionCreateConfig": "configuration-wizard.html",
+          "actionCreateSimple": "designer.html#open",
+          "actionDeleteSelectedCh": "channels-widget.html#edit",
+          "actionDeleteSelectedChannel": "channels-widget.html#edit",
+          "actionExit": "designer.html#open",
+          "actionImages": "images-widget.html",
+          "actionImagesFromWindow": "images-widget.html",
+          "actionInsertCh": "channels-widget.html#edit",
+          "actionInsertChannel": "channels-widget.html#edit",
+          "actionLoadConfig": "designer.html#open",
+          "actionLogger": "logger-widget.html",
+          "actionPause": "designer.html#run",
+          "actionPauseCh": "channels-widget.html#control",
+          "actionProfiling": "profiling-widget.html",
+          "actionProjectDescription": "designer.html#description",
+          "actionRenameConfig": "designer.html#copy",
+          "actionReset": "designer.html#run",
+          "actionResetCh": "channels-widget.html#control",
+          "actionResetChannel": "channels-widget.html#control",
+          "actionRunNSteps": "designer.html#run",
+          "actionSaveConfig": "designer.html#save",
+          "actionStart": "designer.html#run",
+          "actionStartCh": "channels-widget.html#control",
+          "actionStep": "designer.html#run",
+          "actionTestCreator": "test-creator.html",
+          "actionUserGuide": "index.html#manual",
+          "actionWatchWindow": "watch-window.html",
+          "actionWatches": "watch-window.html",
+          "pauseSelectedChannelAction": "channels-widget.html#control",
+          "startSelectedChannelAction": "channels-widget.html#control",
+          "compact-clone": "channels-widget.html#edit",
+          "nested-inspector": "component-property-editor.html",
+          "channel-panel": "channels-widget.html",
+          "home": "index.html"
+        },
+        "untriggered": [
+          "actionAbout",
+          "actionAddCh",
+          "actionAddChannel",
+          "actionAutocopyConfig",
+          "actionBuildMode1",
+          "actionBuildMode2",
+          "actionBuildMode3",
+          "actionChannelsControl",
+          "actionCloneCh",
+          "actionCloneChannel",
+          "actionCloseConfig",
+          "actionComponentsControl",
+          "actionConfigOptions",
+          "actionCopyConfig",
+          "actionCopyConfigFolderPath",
+          "actionCreateConfig",
+          "actionCreateSimple",
+          "actionDeleteSelectedCh",
+          "actionDeleteSelectedChannel",
+          "actionExit",
+          "actionImages",
+          "actionImagesFromWindow",
+          "actionInsertCh",
+          "actionInsertChannel",
+          "actionLoadConfig",
+          "actionLogger",
+          "actionPause",
+          "actionPauseCh",
+          "actionProfiling",
+          "actionProjectDescription",
+          "actionRenameConfig",
+          "actionReset",
+          "actionResetCh",
+          "actionResetChannel",
+          "actionRunNSteps",
+          "actionSaveConfig",
+          "actionStart",
+          "actionStartCh",
+          "actionStep",
+          "actionTestCreator",
+          "actionUserGuide",
+          "actionWatchWindow",
+          "actionWatches",
+          "pauseSelectedChannelAction",
+          "startSelectedChannelAction"
+        ],
+        "menu": [
+          "actionAbout",
+          "actionAddCh",
+          "actionAutocopyConfig",
+          "actionBuildMode1",
+          "actionBuildMode2",
+          "actionBuildMode3",
+          "actionChannelsControl",
+          "actionCloneCh",
+          "actionCloseConfig",
+          "actionComponentsControl",
+          "actionConfigOptions",
+          "actionCopyConfig",
+          "actionCopyConfigFolderPath",
+          "actionCreateConfig",
+          "actionCreateSimple",
+          "actionDeleteSelectedCh",
+          "actionExit",
+          "actionImages",
+          "actionImagesFromWindow",
+          "actionInsertCh",
+          "actionLoadConfig",
+          "actionLogger",
+          "actionPause",
+          "actionPauseCh",
+          "actionProfiling",
+          "actionProjectDescription",
+          "actionRenameConfig",
+          "actionReset",
+          "actionResetCh",
+          "actionRunNSteps",
+          "actionSaveConfig",
+          "actionStart",
+          "actionStartCh",
+          "actionStep",
+          "actionTestCreator",
+          "actionUserGuide",
+          "actionWatchWindow",
+          "actionWatches"
+        ],
+        "tools": [
+          "actionAddChannel",
+          "actionCloneChannel",
+          "actionDeleteSelectedChannel",
+          "actionInsertChannel",
+          "actionResetChannel",
+          "pauseSelectedChannelAction",
+          "startSelectedChannelAction"
+        ],
+        "decisions": [
+          "compact channel menu",
+          "no compact action",
+          "one guide home",
+          "modified F1 ignored",
+          "unmodified Fig5",
+          "PASS"
+        ],
+        "logSha256": "a20895b5e15fcc9759dbf7153a3b11568135c9e56f6ec500234e1f265572c70a",
+        "screens": {
+          "actionCloneCh": "bf627df568ff5d3b91b594c82dbe697e56242c182c82b92fa6c17b22bfeff408",
+          "actionRunNSteps": "3e893bf113b4b8ea25a780e50d78b429680b289671b06b9911bc80352828fc6c"
+        }
+      },
+      "en": {
+        "total": 377,
+        "readback": {
+          "actionAbout": "index.html#manual",
+          "actionAddCh": "channels-widget.html#edit",
+          "actionAddChannel": "channels-widget.html#edit",
+          "actionAutocopyConfig": "designer.html#copy",
+          "actionBuildMode1": "designer.html#libraries",
+          "actionBuildMode2": "designer.html#libraries",
+          "actionBuildMode3": "designer.html#libraries",
+          "actionChannelsControl": "channels-widget.html",
+          "actionCloneCh": "channels-widget.html#edit",
+          "actionCloneChannel": "channels-widget.html#edit",
+          "actionCloseConfig": "designer.html#open",
+          "actionComponentsControl": "component-property-editor.html",
+          "actionConfigOptions": "configuration-wizard.html",
+          "actionCopyConfig": "designer.html#copy",
+          "actionCopyConfigFolderPath": "designer.html#copy",
+          "actionCreateConfig": "configuration-wizard.html",
+          "actionCreateSimple": "designer.html#open",
+          "actionDeleteSelectedCh": "channels-widget.html#edit",
+          "actionDeleteSelectedChannel": "channels-widget.html#edit",
+          "actionExit": "designer.html#open",
+          "actionImages": "images-widget.html",
+          "actionImagesFromWindow": "images-widget.html",
+          "actionInsertCh": "channels-widget.html#edit",
+          "actionInsertChannel": "channels-widget.html#edit",
+          "actionLoadConfig": "designer.html#open",
+          "actionLogger": "logger-widget.html",
+          "actionPause": "designer.html#run",
+          "actionPauseCh": "channels-widget.html#control",
+          "actionProfiling": "profiling-widget.html",
+          "actionProjectDescription": "designer.html#description",
+          "actionRenameConfig": "designer.html#copy",
+          "actionReset": "designer.html#run",
+          "actionResetCh": "channels-widget.html#control",
+          "actionResetChannel": "channels-widget.html#control",
+          "actionRunNSteps": "designer.html#run",
+          "actionSaveConfig": "designer.html#save",
+          "actionStart": "designer.html#run",
+          "actionStartCh": "channels-widget.html#control",
+          "actionStep": "designer.html#run",
+          "actionTestCreator": "test-creator.html",
+          "actionUserGuide": "index.html#manual",
+          "actionWatchWindow": "watch-window.html",
+          "actionWatches": "watch-window.html",
+          "pauseSelectedChannelAction": "channels-widget.html#control",
+          "startSelectedChannelAction": "channels-widget.html#control",
+          "compact-clone": "channels-widget.html#edit",
+          "nested-inspector": "component-property-editor.html",
+          "channel-panel": "channels-widget.html",
+          "home": "index.html"
+        },
+        "untriggered": [
+          "actionAbout",
+          "actionAddCh",
+          "actionAddChannel",
+          "actionAutocopyConfig",
+          "actionBuildMode1",
+          "actionBuildMode2",
+          "actionBuildMode3",
+          "actionChannelsControl",
+          "actionCloneCh",
+          "actionCloneChannel",
+          "actionCloseConfig",
+          "actionComponentsControl",
+          "actionConfigOptions",
+          "actionCopyConfig",
+          "actionCopyConfigFolderPath",
+          "actionCreateConfig",
+          "actionCreateSimple",
+          "actionDeleteSelectedCh",
+          "actionDeleteSelectedChannel",
+          "actionExit",
+          "actionImages",
+          "actionImagesFromWindow",
+          "actionInsertCh",
+          "actionInsertChannel",
+          "actionLoadConfig",
+          "actionLogger",
+          "actionPause",
+          "actionPauseCh",
+          "actionProfiling",
+          "actionProjectDescription",
+          "actionRenameConfig",
+          "actionReset",
+          "actionResetCh",
+          "actionResetChannel",
+          "actionRunNSteps",
+          "actionSaveConfig",
+          "actionStart",
+          "actionStartCh",
+          "actionStep",
+          "actionTestCreator",
+          "actionUserGuide",
+          "actionWatchWindow",
+          "actionWatches",
+          "pauseSelectedChannelAction",
+          "startSelectedChannelAction"
+        ],
+        "menu": [
+          "actionAbout",
+          "actionAddCh",
+          "actionAutocopyConfig",
+          "actionBuildMode1",
+          "actionBuildMode2",
+          "actionBuildMode3",
+          "actionChannelsControl",
+          "actionCloneCh",
+          "actionCloseConfig",
+          "actionComponentsControl",
+          "actionConfigOptions",
+          "actionCopyConfig",
+          "actionCopyConfigFolderPath",
+          "actionCreateConfig",
+          "actionCreateSimple",
+          "actionDeleteSelectedCh",
+          "actionExit",
+          "actionImages",
+          "actionImagesFromWindow",
+          "actionInsertCh",
+          "actionLoadConfig",
+          "actionLogger",
+          "actionPause",
+          "actionPauseCh",
+          "actionProfiling",
+          "actionProjectDescription",
+          "actionRenameConfig",
+          "actionReset",
+          "actionResetCh",
+          "actionRunNSteps",
+          "actionSaveConfig",
+          "actionStart",
+          "actionStartCh",
+          "actionStep",
+          "actionTestCreator",
+          "actionUserGuide",
+          "actionWatchWindow",
+          "actionWatches"
+        ],
+        "tools": [
+          "actionAddChannel",
+          "actionCloneChannel",
+          "actionDeleteSelectedChannel",
+          "actionInsertChannel",
+          "actionResetChannel",
+          "pauseSelectedChannelAction",
+          "startSelectedChannelAction"
+        ],
+        "decisions": [
+          "compact channel menu",
+          "no compact action",
+          "one guide home",
+          "modified F1 ignored",
+          "unmodified Fig5",
+          "PASS"
+        ],
+        "logSha256": "bef4232f5b23299c3719112664becac5f08e1dfc2e495fa78c0e33b4ec964291",
+        "screens": {
+          "actionCloneCh": "f9656b14b51964457b7e42bd145269fc764880af7e37052e8d9c7995d1b14718",
+          "actionRunNSteps": "fa7a843bd6d26b3fee6b30284d33e29cc16850bce0d92bead6bdf77d26d0a74e"
+        }
+      }
+    },
+    "browsers": {
+      "chromium": {
+        "browser": "chromium",
+        "status": "passed",
+        "pages": 34,
+        "figures": {
+          "catalog": [
+            2732,
+            1450
+          ],
+          "spikes": [
+            2732,
+            1450
+          ],
+          "initialStructure": [
+            2732,
+            1450
+          ],
+          "scale": [
+            2732,
+            1450
+          ],
+          "structure": [
+            2732,
+            1450
+          ],
+          "iterations": [
+            2732,
+            1450
+          ],
+          "recognition": [
+            2732,
+            1450
+          ],
+          "threshold": [
+            2732,
+            1450
+          ],
+          "archive": [
+            2732,
+            1450
+          ],
+          "steps": [
+            2732,
+            1450
+          ]
+        },
+        "headings": 364,
+        "keys": 34,
+        "links": 113,
+        "requests": [
+          "/",
+          "/archive/Fig5.json",
+          "/guide.css",
+          "/guide.js",
+          "/guide.json",
+          "/guide/archive.png",
+          "/guide/catalog.png",
+          "/guide/initialStructure.png",
+          "/guide/iterations.png",
+          "/guide/recognition.png",
+          "/guide/scale.png",
+          "/guide/spikes.png",
+          "/guide/steps.png",
+          "/guide/structure.png",
+          "/guide/threshold.png",
+          "/plot.js",
+          "/portal.css",
+          "/portal.js"
+        ],
+        "screens": {
+          "contents": "667baa812ea1c21938580a751182bac0e93523126b29ba75a7c3da067e4b8eb6",
+          "compact": "3499d465498ff8d7076bc341fa778b35a24d96059888ba275fb66a1942949dbd",
+          "console": "c7f522397a47ccb35dd1ec61ac89a10cef6e412224663772019017d80013a4a6",
+          "search": "4842b17f41dd4ceb53ea485df5aa9dca921b0a39cfa7d39403afa4b5fe5e1ee4"
+        },
+        "guideSha256": "3e0da94de182796bec88ca2b82289f1869bda53798c31258949901862aa36915"
+      },
+      "firefox": {
+        "browser": "firefox",
+        "status": "passed",
+        "pages": 34,
+        "figures": {
+          "catalog": [
+            2732,
+            1450
+          ],
+          "spikes": [
+            2732,
+            1450
+          ],
+          "initialStructure": [
+            2732,
+            1450
+          ],
+          "scale": [
+            2732,
+            1450
+          ],
+          "structure": [
+            2732,
+            1450
+          ],
+          "iterations": [
+            2732,
+            1450
+          ],
+          "recognition": [
+            2732,
+            1450
+          ],
+          "threshold": [
+            2732,
+            1450
+          ],
+          "archive": [
+            2732,
+            1450
+          ],
+          "steps": [
+            2732,
+            1450
+          ]
+        },
+        "headings": 364,
+        "keys": 34,
+        "links": 113,
+        "requests": [
+          "/",
+          "/archive/Fig5.json",
+          "/guide.css",
+          "/guide.js",
+          "/guide.json",
+          "/guide/archive.png",
+          "/guide/catalog.png",
+          "/guide/initialStructure.png",
+          "/guide/iterations.png",
+          "/guide/recognition.png",
+          "/guide/scale.png",
+          "/guide/spikes.png",
+          "/guide/steps.png",
+          "/guide/structure.png",
+          "/guide/threshold.png",
+          "/plot.js",
+          "/portal.css",
+          "/portal.js"
+        ],
+        "screens": {
+          "contents": "83bcbcdf8b7bd8b45901d65e2de919ced79ab371a02891a04f738623dc521d57",
+          "compact": "532185795be6482b50699f0f05b704dc0b30505d34e491e11cf79dc9c14b1a1c",
+          "console": "cb4f2ce885db137674f8dfb6a7938c988f44f07cd331193bf0b26931eb9715aa",
+          "search": "618fb59466ba3c489a77f88e6a8fc4c3a164e1659e4b53e87be9c35a2436e9f9"
+        },
+        "guideSha256": "3e0da94de182796bec88ca2b82289f1869bda53798c31258949901862aa36915"
+      }
+    }
+  },
+  "hosts": {
+    "L11": {
+      "windows": false,
+      "qt": "5.15.3",
+      "programs": {
+        "gui": "3ee5cdc82f391efa53024b291b0aabdc151864b8e66359307d294ed42130a7a4",
+        "console": "72f6d24f04e8fd77d6950b7500fb7af5e2472261e4877c174806a81cfe5c0677",
+        "driver": "4dca33b4c0b96266a985ce68e5e4f73d64f69f402a0e7337999157d0b5e886d1",
+        "portal": "606f9d612ad8626875b40ed44d915ae8355808c3c5aaad89c459bc7779f417ab"
+      },
+      "console": {
+        "keys": 34,
+        "ru": {
+          "options": 33,
+          "files": {
+            "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4",
+            "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+            "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118"
+          },
+          "events": {
+            "PGenerator": [],
+            "CSNM": [
+              817,
+              2417
+            ],
+            "IaF": [
+              820,
+              2420
+            ]
+          },
+          "ticks": 3200
+        },
+        "en": {
+          "options": 33,
+          "files": {
+            "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4",
+            "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+            "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118"
+          },
+          "events": {
+            "PGenerator": [],
+            "CSNM": [
+              817,
+              2417
+            ],
+            "IaF": [
+              820,
+              2420
+            ]
+          },
+          "ticks": 3200
+        }
+      },
+      "dialogs": {
+        "ru": {
+          "total": 377,
+          "readback": {
+            "actionAbout": "index.html#manual",
+            "actionAddCh": "channels-widget.html#edit",
+            "actionAddChannel": "channels-widget.html#edit",
+            "actionAutocopyConfig": "designer.html#copy",
+            "actionBuildMode1": "designer.html#libraries",
+            "actionBuildMode2": "designer.html#libraries",
+            "actionBuildMode3": "designer.html#libraries",
+            "actionChannelsControl": "channels-widget.html",
+            "actionCloneCh": "channels-widget.html#edit",
+            "actionCloneChannel": "channels-widget.html#edit",
+            "actionCloseConfig": "designer.html#open",
+            "actionComponentsControl": "component-property-editor.html",
+            "actionConfigOptions": "configuration-wizard.html",
+            "actionCopyConfig": "designer.html#copy",
+            "actionCopyConfigFolderPath": "designer.html#copy",
+            "actionCreateConfig": "configuration-wizard.html",
+            "actionCreateSimple": "designer.html#open",
+            "actionDeleteSelectedCh": "channels-widget.html#edit",
+            "actionDeleteSelectedChannel": "channels-widget.html#edit",
+            "actionExit": "designer.html#open",
+            "actionImages": "images-widget.html",
+            "actionImagesFromWindow": "images-widget.html",
+            "actionInsertCh": "channels-widget.html#edit",
+            "actionInsertChannel": "channels-widget.html#edit",
+            "actionLoadConfig": "designer.html#open",
+            "actionLogger": "logger-widget.html",
+            "actionPause": "designer.html#run",
+            "actionPauseCh": "channels-widget.html#control",
+            "actionProfiling": "profiling-widget.html",
+            "actionProjectDescription": "designer.html#description",
+            "actionRenameConfig": "designer.html#copy",
+            "actionReset": "designer.html#run",
+            "actionResetCh": "channels-widget.html#control",
+            "actionResetChannel": "channels-widget.html#control",
+            "actionRunNSteps": "designer.html#run",
+            "actionSaveConfig": "designer.html#save",
+            "actionStart": "designer.html#run",
+            "actionStartCh": "channels-widget.html#control",
+            "actionStep": "designer.html#run",
+            "actionTestCreator": "test-creator.html",
+            "actionUserGuide": "index.html#manual",
+            "actionWatchWindow": "watch-window.html",
+            "actionWatches": "watch-window.html",
+            "pauseSelectedChannelAction": "channels-widget.html#control",
+            "startSelectedChannelAction": "channels-widget.html#control",
+            "compact-clone": "channels-widget.html#edit",
+            "nested-inspector": "component-property-editor.html",
+            "channel-panel": "channels-widget.html",
+            "home": "index.html"
+          },
+          "untriggered": [
+            "actionAbout",
+            "actionAddCh",
+            "actionAddChannel",
+            "actionAutocopyConfig",
+            "actionBuildMode1",
+            "actionBuildMode2",
+            "actionBuildMode3",
+            "actionChannelsControl",
+            "actionCloneCh",
+            "actionCloneChannel",
+            "actionCloseConfig",
+            "actionComponentsControl",
+            "actionConfigOptions",
+            "actionCopyConfig",
+            "actionCopyConfigFolderPath",
+            "actionCreateConfig",
+            "actionCreateSimple",
+            "actionDeleteSelectedCh",
+            "actionDeleteSelectedChannel",
+            "actionExit",
+            "actionImages",
+            "actionImagesFromWindow",
+            "actionInsertCh",
+            "actionInsertChannel",
+            "actionLoadConfig",
+            "actionLogger",
+            "actionPause",
+            "actionPauseCh",
+            "actionProfiling",
+            "actionProjectDescription",
+            "actionRenameConfig",
+            "actionReset",
+            "actionResetCh",
+            "actionResetChannel",
+            "actionRunNSteps",
+            "actionSaveConfig",
+            "actionStart",
+            "actionStartCh",
+            "actionStep",
+            "actionTestCreator",
+            "actionUserGuide",
+            "actionWatchWindow",
+            "actionWatches",
+            "pauseSelectedChannelAction",
+            "startSelectedChannelAction"
+          ],
+          "menu": [
+            "actionAbout",
+            "actionAddCh",
+            "actionAutocopyConfig",
+            "actionBuildMode1",
+            "actionBuildMode2",
+            "actionBuildMode3",
+            "actionChannelsControl",
+            "actionCloneCh",
+            "actionCloseConfig",
+            "actionComponentsControl",
+            "actionConfigOptions",
+            "actionCopyConfig",
+            "actionCopyConfigFolderPath",
+            "actionCreateConfig",
+            "actionCreateSimple",
+            "actionDeleteSelectedCh",
+            "actionExit",
+            "actionImages",
+            "actionImagesFromWindow",
+            "actionInsertCh",
+            "actionLoadConfig",
+            "actionLogger",
+            "actionPause",
+            "actionPauseCh",
+            "actionProfiling",
+            "actionProjectDescription",
+            "actionRenameConfig",
+            "actionReset",
+            "actionResetCh",
+            "actionRunNSteps",
+            "actionSaveConfig",
+            "actionStart",
+            "actionStartCh",
+            "actionStep",
+            "actionTestCreator",
+            "actionUserGuide",
+            "actionWatchWindow",
+            "actionWatches"
+          ],
+          "tools": [
+            "actionAddChannel",
+            "actionCloneChannel",
+            "actionDeleteSelectedChannel",
+            "actionInsertChannel",
+            "actionResetChannel",
+            "pauseSelectedChannelAction",
+            "startSelectedChannelAction"
+          ],
+          "decisions": [
+            "compact channel menu",
+            "no compact action",
+            "one guide home",
+            "modified F1 ignored",
+            "unmodified Fig5",
+            "PASS"
+          ],
+          "logSha256": "a20895b5e15fcc9759dbf7153a3b11568135c9e56f6ec500234e1f265572c70a",
+          "screens": {
+            "actionCloneCh": "9f980368a6e80d4ca662b86a01d6a7c1caa84433b8f54f6ba33b020dc74c7016",
+            "actionRunNSteps": "88c471f16f515a2f4de8a24f32923e69d4c3e9f7a08e7e7a197034a06dc8a547"
+          }
+        },
+        "en": {
+          "total": 377,
+          "readback": {
+            "actionAbout": "index.html#manual",
+            "actionAddCh": "channels-widget.html#edit",
+            "actionAddChannel": "channels-widget.html#edit",
+            "actionAutocopyConfig": "designer.html#copy",
+            "actionBuildMode1": "designer.html#libraries",
+            "actionBuildMode2": "designer.html#libraries",
+            "actionBuildMode3": "designer.html#libraries",
+            "actionChannelsControl": "channels-widget.html",
+            "actionCloneCh": "channels-widget.html#edit",
+            "actionCloneChannel": "channels-widget.html#edit",
+            "actionCloseConfig": "designer.html#open",
+            "actionComponentsControl": "component-property-editor.html",
+            "actionConfigOptions": "configuration-wizard.html",
+            "actionCopyConfig": "designer.html#copy",
+            "actionCopyConfigFolderPath": "designer.html#copy",
+            "actionCreateConfig": "configuration-wizard.html",
+            "actionCreateSimple": "designer.html#open",
+            "actionDeleteSelectedCh": "channels-widget.html#edit",
+            "actionDeleteSelectedChannel": "channels-widget.html#edit",
+            "actionExit": "designer.html#open",
+            "actionImages": "images-widget.html",
+            "actionImagesFromWindow": "images-widget.html",
+            "actionInsertCh": "channels-widget.html#edit",
+            "actionInsertChannel": "channels-widget.html#edit",
+            "actionLoadConfig": "designer.html#open",
+            "actionLogger": "logger-widget.html",
+            "actionPause": "designer.html#run",
+            "actionPauseCh": "channels-widget.html#control",
+            "actionProfiling": "profiling-widget.html",
+            "actionProjectDescription": "designer.html#description",
+            "actionRenameConfig": "designer.html#copy",
+            "actionReset": "designer.html#run",
+            "actionResetCh": "channels-widget.html#control",
+            "actionResetChannel": "channels-widget.html#control",
+            "actionRunNSteps": "designer.html#run",
+            "actionSaveConfig": "designer.html#save",
+            "actionStart": "designer.html#run",
+            "actionStartCh": "channels-widget.html#control",
+            "actionStep": "designer.html#run",
+            "actionTestCreator": "test-creator.html",
+            "actionUserGuide": "index.html#manual",
+            "actionWatchWindow": "watch-window.html",
+            "actionWatches": "watch-window.html",
+            "pauseSelectedChannelAction": "channels-widget.html#control",
+            "startSelectedChannelAction": "channels-widget.html#control",
+            "compact-clone": "channels-widget.html#edit",
+            "nested-inspector": "component-property-editor.html",
+            "channel-panel": "channels-widget.html",
+            "home": "index.html"
+          },
+          "untriggered": [
+            "actionAbout",
+            "actionAddCh",
+            "actionAddChannel",
+            "actionAutocopyConfig",
+            "actionBuildMode1",
+            "actionBuildMode2",
+            "actionBuildMode3",
+            "actionChannelsControl",
+            "actionCloneCh",
+            "actionCloneChannel",
+            "actionCloseConfig",
+            "actionComponentsControl",
+            "actionConfigOptions",
+            "actionCopyConfig",
+            "actionCopyConfigFolderPath",
+            "actionCreateConfig",
+            "actionCreateSimple",
+            "actionDeleteSelectedCh",
+            "actionDeleteSelectedChannel",
+            "actionExit",
+            "actionImages",
+            "actionImagesFromWindow",
+            "actionInsertCh",
+            "actionInsertChannel",
+            "actionLoadConfig",
+            "actionLogger",
+            "actionPause",
+            "actionPauseCh",
+            "actionProfiling",
+            "actionProjectDescription",
+            "actionRenameConfig",
+            "actionReset",
+            "actionResetCh",
+            "actionResetChannel",
+            "actionRunNSteps",
+            "actionSaveConfig",
+            "actionStart",
+            "actionStartCh",
+            "actionStep",
+            "actionTestCreator",
+            "actionUserGuide",
+            "actionWatchWindow",
+            "actionWatches",
+            "pauseSelectedChannelAction",
+            "startSelectedChannelAction"
+          ],
+          "menu": [
+            "actionAbout",
+            "actionAddCh",
+            "actionAutocopyConfig",
+            "actionBuildMode1",
+            "actionBuildMode2",
+            "actionBuildMode3",
+            "actionChannelsControl",
+            "actionCloneCh",
+            "actionCloseConfig",
+            "actionComponentsControl",
+            "actionConfigOptions",
+            "actionCopyConfig",
+            "actionCopyConfigFolderPath",
+            "actionCreateConfig",
+            "actionCreateSimple",
+            "actionDeleteSelectedCh",
+            "actionExit",
+            "actionImages",
+            "actionImagesFromWindow",
+            "actionInsertCh",
+            "actionLoadConfig",
+            "actionLogger",
+            "actionPause",
+            "actionPauseCh",
+            "actionProfiling",
+            "actionProjectDescription",
+            "actionRenameConfig",
+            "actionReset",
+            "actionResetCh",
+            "actionRunNSteps",
+            "actionSaveConfig",
+            "actionStart",
+            "actionStartCh",
+            "actionStep",
+            "actionTestCreator",
+            "actionUserGuide",
+            "actionWatchWindow",
+            "actionWatches"
+          ],
+          "tools": [
+            "actionAddChannel",
+            "actionCloneChannel",
+            "actionDeleteSelectedChannel",
+            "actionInsertChannel",
+            "actionResetChannel",
+            "pauseSelectedChannelAction",
+            "startSelectedChannelAction"
+          ],
+          "decisions": [
+            "compact channel menu",
+            "no compact action",
+            "one guide home",
+            "modified F1 ignored",
+            "unmodified Fig5",
+            "PASS"
+          ],
+          "logSha256": "bef4232f5b23299c3719112664becac5f08e1dfc2e495fa78c0e33b4ec964291",
+          "screens": {
+            "actionCloneCh": "66bc241e3bf19715b17d7a9b64911b7235850a7bfcfcff058731c2270b51a64e",
+            "actionRunNSteps": "afb6456a59dc452122f72eaab68077f3c5412ae9313521fdf0a3f248ba6d2df2"
+          }
+        }
+      },
+      "browsers": {
+        "chromium": {
+          "browser": "chromium",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 364,
+          "keys": 34,
+          "links": 113,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "b480f2d5ab8b5d9ab067e76e5daaad00ac435f4fbe88b641d4f020a04d85351f",
+            "compact": "bb93b351a2a59202b4f61eee2434b5f210cec6c8a0f4c40ca16f36c44da6c49d",
+            "console": "b8627f389665db2691f5bbb3ddaf9fdd75bd15ee56f097c887c351137a18ab42",
+            "search": "609955ec549ffcaf3299ca75e1783c0d37219e2c653437381b52a5a7a25f79d3"
+          },
+          "guideSha256": "3e0da94de182796bec88ca2b82289f1869bda53798c31258949901862aa36915"
+        },
+        "firefox": {
+          "browser": "firefox",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 364,
+          "keys": 34,
+          "links": 113,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "e71b8c22bb419066968514c6ee42000377014192a7f86efdfd00c2ef9e263c08",
+            "compact": "31875449eb28eb9f785e1f5501494edc6e55eec92a943e4204c33ec17e69ed98",
+            "console": "ec4812cd322ddcd279c137992f2ce69a4c6dfb7d55ac692075a694d3813ce9b0",
+            "search": "0699eb029d1ee05632a42938b34ad4f135ee516daa5f4edb63db3e3cf102c42e"
+          },
+          "guideSha256": "3e0da94de182796bec88ca2b82289f1869bda53798c31258949901862aa36915"
+        }
+      },
+      "reportsSha256": "d091843c4eafdbe6f44cdc35a91edbb1e9017cf8b6ce02ada8726cfd228dc460",
+      "inputsSha256": "abb7a11c3f3dfe672f0992fca1bb51b4e562fe741db33b7ff2332eb80fd6e297",
+      "compilerSha256": "dcf48a91e141425ef4a21dd7f3c4f2555f789be43bc976c54a86657215b43568",
+      "builds": {
+        "NeuroModelerConsole": 2,
+        "NeuroModeler": 22
+      }
+    },
+    "L12": {
+      "windows": false,
+      "qt": "6.2.4",
+      "programs": {
+        "gui": "da3a030faa239742f3d20d07ec24acb0e3e4b0e697d8d854d75d94d7dd62919f",
+        "console": "0015e6ebc2e9772f6e423c10b5add1ba061fe6c315936405d6bd173a51198e23",
+        "driver": "e9577347abfdc08fd7acd2c7c785ca73a85042110b13e0584f9b67282dc1bee4",
+        "portal": "f84fbb721bb170d7f2d9fd3dc33b2acb691257bc6b57eabac4afc045070627cc"
+      },
+      "console": {
+        "keys": 34,
+        "ru": {
+          "options": 33,
+          "files": {
+            "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4",
+            "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+            "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118"
+          },
+          "events": {
+            "PGenerator": [],
+            "CSNM": [
+              817,
+              2417
+            ],
+            "IaF": [
+              820,
+              2420
+            ]
+          },
+          "ticks": 3200
+        },
+        "en": {
+          "options": 33,
+          "files": {
+            "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4",
+            "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+            "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118"
+          },
+          "events": {
+            "PGenerator": [],
+            "CSNM": [
+              817,
+              2417
+            ],
+            "IaF": [
+              820,
+              2420
+            ]
+          },
+          "ticks": 3200
+        }
+      },
+      "dialogs": {
+        "ru": {
+          "total": 377,
+          "readback": {
+            "actionAbout": "index.html#manual",
+            "actionAddCh": "channels-widget.html#edit",
+            "actionAddChannel": "channels-widget.html#edit",
+            "actionAutocopyConfig": "designer.html#copy",
+            "actionBuildMode1": "designer.html#libraries",
+            "actionBuildMode2": "designer.html#libraries",
+            "actionBuildMode3": "designer.html#libraries",
+            "actionChannelsControl": "channels-widget.html",
+            "actionCloneCh": "channels-widget.html#edit",
+            "actionCloneChannel": "channels-widget.html#edit",
+            "actionCloseConfig": "designer.html#open",
+            "actionComponentsControl": "component-property-editor.html",
+            "actionConfigOptions": "configuration-wizard.html",
+            "actionCopyConfig": "designer.html#copy",
+            "actionCopyConfigFolderPath": "designer.html#copy",
+            "actionCreateConfig": "configuration-wizard.html",
+            "actionCreateSimple": "designer.html#open",
+            "actionDeleteSelectedCh": "channels-widget.html#edit",
+            "actionDeleteSelectedChannel": "channels-widget.html#edit",
+            "actionExit": "designer.html#open",
+            "actionImages": "images-widget.html",
+            "actionImagesFromWindow": "images-widget.html",
+            "actionInsertCh": "channels-widget.html#edit",
+            "actionInsertChannel": "channels-widget.html#edit",
+            "actionLoadConfig": "designer.html#open",
+            "actionLogger": "logger-widget.html",
+            "actionPause": "designer.html#run",
+            "actionPauseCh": "channels-widget.html#control",
+            "actionProfiling": "profiling-widget.html",
+            "actionProjectDescription": "designer.html#description",
+            "actionRenameConfig": "designer.html#copy",
+            "actionReset": "designer.html#run",
+            "actionResetCh": "channels-widget.html#control",
+            "actionResetChannel": "channels-widget.html#control",
+            "actionRunNSteps": "designer.html#run",
+            "actionSaveConfig": "designer.html#save",
+            "actionStart": "designer.html#run",
+            "actionStartCh": "channels-widget.html#control",
+            "actionStep": "designer.html#run",
+            "actionTestCreator": "test-creator.html",
+            "actionUserGuide": "index.html#manual",
+            "actionWatchWindow": "watch-window.html",
+            "actionWatches": "watch-window.html",
+            "pauseSelectedChannelAction": "channels-widget.html#control",
+            "startSelectedChannelAction": "channels-widget.html#control",
+            "compact-clone": "channels-widget.html#edit",
+            "nested-inspector": "component-property-editor.html",
+            "channel-panel": "channels-widget.html",
+            "home": "index.html"
+          },
+          "untriggered": [
+            "actionAbout",
+            "actionAddCh",
+            "actionAddChannel",
+            "actionAutocopyConfig",
+            "actionBuildMode1",
+            "actionBuildMode2",
+            "actionBuildMode3",
+            "actionChannelsControl",
+            "actionCloneCh",
+            "actionCloneChannel",
+            "actionCloseConfig",
+            "actionComponentsControl",
+            "actionConfigOptions",
+            "actionCopyConfig",
+            "actionCopyConfigFolderPath",
+            "actionCreateConfig",
+            "actionCreateSimple",
+            "actionDeleteSelectedCh",
+            "actionDeleteSelectedChannel",
+            "actionExit",
+            "actionImages",
+            "actionImagesFromWindow",
+            "actionInsertCh",
+            "actionInsertChannel",
+            "actionLoadConfig",
+            "actionLogger",
+            "actionPause",
+            "actionPauseCh",
+            "actionProfiling",
+            "actionProjectDescription",
+            "actionRenameConfig",
+            "actionReset",
+            "actionResetCh",
+            "actionResetChannel",
+            "actionRunNSteps",
+            "actionSaveConfig",
+            "actionStart",
+            "actionStartCh",
+            "actionStep",
+            "actionTestCreator",
+            "actionUserGuide",
+            "actionWatchWindow",
+            "actionWatches",
+            "pauseSelectedChannelAction",
+            "startSelectedChannelAction"
+          ],
+          "menu": [
+            "actionAbout",
+            "actionAddCh",
+            "actionAutocopyConfig",
+            "actionBuildMode1",
+            "actionBuildMode2",
+            "actionBuildMode3",
+            "actionChannelsControl",
+            "actionCloneCh",
+            "actionCloseConfig",
+            "actionComponentsControl",
+            "actionConfigOptions",
+            "actionCopyConfig",
+            "actionCopyConfigFolderPath",
+            "actionCreateConfig",
+            "actionCreateSimple",
+            "actionDeleteSelectedCh",
+            "actionExit",
+            "actionImages",
+            "actionImagesFromWindow",
+            "actionInsertCh",
+            "actionLoadConfig",
+            "actionLogger",
+            "actionPause",
+            "actionPauseCh",
+            "actionProfiling",
+            "actionProjectDescription",
+            "actionRenameConfig",
+            "actionReset",
+            "actionResetCh",
+            "actionRunNSteps",
+            "actionSaveConfig",
+            "actionStart",
+            "actionStartCh",
+            "actionStep",
+            "actionTestCreator",
+            "actionUserGuide",
+            "actionWatchWindow",
+            "actionWatches"
+          ],
+          "tools": [
+            "actionAddChannel",
+            "actionCloneChannel",
+            "actionDeleteSelectedChannel",
+            "actionInsertChannel",
+            "actionResetChannel",
+            "pauseSelectedChannelAction",
+            "startSelectedChannelAction"
+          ],
+          "decisions": [
+            "compact channel menu",
+            "no compact action",
+            "one guide home",
+            "modified F1 ignored",
+            "unmodified Fig5",
+            "PASS"
+          ],
+          "logSha256": "a20895b5e15fcc9759dbf7153a3b11568135c9e56f6ec500234e1f265572c70a",
+          "screens": {
+            "actionCloneCh": "e00de5ec364a9e75a51e07da7698e22050e4a1ff103e5ec9acffe5080f2b556d",
+            "actionRunNSteps": "25b3190d3ec390fecf4f09a3afce3c2f3998e533a354b63d1ecf9a05da6682a6"
+          }
+        },
+        "en": {
+          "total": 377,
+          "readback": {
+            "actionAbout": "index.html#manual",
+            "actionAddCh": "channels-widget.html#edit",
+            "actionAddChannel": "channels-widget.html#edit",
+            "actionAutocopyConfig": "designer.html#copy",
+            "actionBuildMode1": "designer.html#libraries",
+            "actionBuildMode2": "designer.html#libraries",
+            "actionBuildMode3": "designer.html#libraries",
+            "actionChannelsControl": "channels-widget.html",
+            "actionCloneCh": "channels-widget.html#edit",
+            "actionCloneChannel": "channels-widget.html#edit",
+            "actionCloseConfig": "designer.html#open",
+            "actionComponentsControl": "component-property-editor.html",
+            "actionConfigOptions": "configuration-wizard.html",
+            "actionCopyConfig": "designer.html#copy",
+            "actionCopyConfigFolderPath": "designer.html#copy",
+            "actionCreateConfig": "configuration-wizard.html",
+            "actionCreateSimple": "designer.html#open",
+            "actionDeleteSelectedCh": "channels-widget.html#edit",
+            "actionDeleteSelectedChannel": "channels-widget.html#edit",
+            "actionExit": "designer.html#open",
+            "actionImages": "images-widget.html",
+            "actionImagesFromWindow": "images-widget.html",
+            "actionInsertCh": "channels-widget.html#edit",
+            "actionInsertChannel": "channels-widget.html#edit",
+            "actionLoadConfig": "designer.html#open",
+            "actionLogger": "logger-widget.html",
+            "actionPause": "designer.html#run",
+            "actionPauseCh": "channels-widget.html#control",
+            "actionProfiling": "profiling-widget.html",
+            "actionProjectDescription": "designer.html#description",
+            "actionRenameConfig": "designer.html#copy",
+            "actionReset": "designer.html#run",
+            "actionResetCh": "channels-widget.html#control",
+            "actionResetChannel": "channels-widget.html#control",
+            "actionRunNSteps": "designer.html#run",
+            "actionSaveConfig": "designer.html#save",
+            "actionStart": "designer.html#run",
+            "actionStartCh": "channels-widget.html#control",
+            "actionStep": "designer.html#run",
+            "actionTestCreator": "test-creator.html",
+            "actionUserGuide": "index.html#manual",
+            "actionWatchWindow": "watch-window.html",
+            "actionWatches": "watch-window.html",
+            "pauseSelectedChannelAction": "channels-widget.html#control",
+            "startSelectedChannelAction": "channels-widget.html#control",
+            "compact-clone": "channels-widget.html#edit",
+            "nested-inspector": "component-property-editor.html",
+            "channel-panel": "channels-widget.html",
+            "home": "index.html"
+          },
+          "untriggered": [
+            "actionAbout",
+            "actionAddCh",
+            "actionAddChannel",
+            "actionAutocopyConfig",
+            "actionBuildMode1",
+            "actionBuildMode2",
+            "actionBuildMode3",
+            "actionChannelsControl",
+            "actionCloneCh",
+            "actionCloneChannel",
+            "actionCloseConfig",
+            "actionComponentsControl",
+            "actionConfigOptions",
+            "actionCopyConfig",
+            "actionCopyConfigFolderPath",
+            "actionCreateConfig",
+            "actionCreateSimple",
+            "actionDeleteSelectedCh",
+            "actionDeleteSelectedChannel",
+            "actionExit",
+            "actionImages",
+            "actionImagesFromWindow",
+            "actionInsertCh",
+            "actionInsertChannel",
+            "actionLoadConfig",
+            "actionLogger",
+            "actionPause",
+            "actionPauseCh",
+            "actionProfiling",
+            "actionProjectDescription",
+            "actionRenameConfig",
+            "actionReset",
+            "actionResetCh",
+            "actionResetChannel",
+            "actionRunNSteps",
+            "actionSaveConfig",
+            "actionStart",
+            "actionStartCh",
+            "actionStep",
+            "actionTestCreator",
+            "actionUserGuide",
+            "actionWatchWindow",
+            "actionWatches",
+            "pauseSelectedChannelAction",
+            "startSelectedChannelAction"
+          ],
+          "menu": [
+            "actionAbout",
+            "actionAddCh",
+            "actionAutocopyConfig",
+            "actionBuildMode1",
+            "actionBuildMode2",
+            "actionBuildMode3",
+            "actionChannelsControl",
+            "actionCloneCh",
+            "actionCloseConfig",
+            "actionComponentsControl",
+            "actionConfigOptions",
+            "actionCopyConfig",
+            "actionCopyConfigFolderPath",
+            "actionCreateConfig",
+            "actionCreateSimple",
+            "actionDeleteSelectedCh",
+            "actionExit",
+            "actionImages",
+            "actionImagesFromWindow",
+            "actionInsertCh",
+            "actionLoadConfig",
+            "actionLogger",
+            "actionPause",
+            "actionPauseCh",
+            "actionProfiling",
+            "actionProjectDescription",
+            "actionRenameConfig",
+            "actionReset",
+            "actionResetCh",
+            "actionRunNSteps",
+            "actionSaveConfig",
+            "actionStart",
+            "actionStartCh",
+            "actionStep",
+            "actionTestCreator",
+            "actionUserGuide",
+            "actionWatchWindow",
+            "actionWatches"
+          ],
+          "tools": [
+            "actionAddChannel",
+            "actionCloneChannel",
+            "actionDeleteSelectedChannel",
+            "actionInsertChannel",
+            "actionResetChannel",
+            "pauseSelectedChannelAction",
+            "startSelectedChannelAction"
+          ],
+          "decisions": [
+            "compact channel menu",
+            "no compact action",
+            "one guide home",
+            "modified F1 ignored",
+            "unmodified Fig5",
+            "PASS"
+          ],
+          "logSha256": "bef4232f5b23299c3719112664becac5f08e1dfc2e495fa78c0e33b4ec964291",
+          "screens": {
+            "actionCloneCh": "24f5244046ee8072170edfc21c8f9b19cc602eb7b547b248b8fa2d013daf412c",
+            "actionRunNSteps": "9df7c08f9f2e8164733f36441c362f10566b6d53b4acf16683518a4de7ea401f"
+          }
+        }
+      },
+      "browsers": {
+        "chromium": {
+          "browser": "chromium",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 364,
+          "keys": 34,
+          "links": 113,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "b480f2d5ab8b5d9ab067e76e5daaad00ac435f4fbe88b641d4f020a04d85351f",
+            "compact": "bb93b351a2a59202b4f61eee2434b5f210cec6c8a0f4c40ca16f36c44da6c49d",
+            "console": "b8627f389665db2691f5bbb3ddaf9fdd75bd15ee56f097c887c351137a18ab42",
+            "search": "609955ec549ffcaf3299ca75e1783c0d37219e2c653437381b52a5a7a25f79d3"
+          },
+          "guideSha256": "3e0da94de182796bec88ca2b82289f1869bda53798c31258949901862aa36915"
+        },
+        "firefox": {
+          "browser": "firefox",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 364,
+          "keys": 34,
+          "links": 113,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "e71b8c22bb419066968514c6ee42000377014192a7f86efdfd00c2ef9e263c08",
+            "compact": "31875449eb28eb9f785e1f5501494edc6e55eec92a943e4204c33ec17e69ed98",
+            "console": "ec4812cd322ddcd279c137992f2ce69a4c6dfb7d55ac692075a694d3813ce9b0",
+            "search": "0699eb029d1ee05632a42938b34ad4f135ee516daa5f4edb63db3e3cf102c42e"
+          },
+          "guideSha256": "3e0da94de182796bec88ca2b82289f1869bda53798c31258949901862aa36915"
+        }
+      },
+      "reportsSha256": "9515fcd9b46d325b768596bedcec51a630a1bbae7dc19100744642712c6b40df",
+      "inputsSha256": "abb7a11c3f3dfe672f0992fca1bb51b4e562fe741db33b7ff2332eb80fd6e297",
+      "compilerSha256": "dcf48a91e141425ef4a21dd7f3c4f2555f789be43bc976c54a86657215b43568",
+      "builds": {
+        "NeuroModelerConsole": 2,
+        "NeuroModeler": 22
+      }
+    }
+  }
+}

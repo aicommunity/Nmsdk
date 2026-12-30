@@ -14,6 +14,7 @@
 #include "DesignerExperimentChecks.h"
 #include "ApplicationRunChecks.h"
 #include "RunHelpChecks.h"
+#include "DesignHelpChecks.h"
 #include "DesignerReopenChecks.h"
 #include "DesignerDocumentChecks.h"
 #include "TrainingExitChecks.h"
@@ -81,6 +82,13 @@ inline void liveEditor(UGEngineControlWidget& w,RDK::UApplication& app,const QSt
     };
     cell(1);
     waitFor("01-input","queue.flag");
+    if(folder.exists("design-help.flag")){
+        designHelp(w,folder,tree,check);
+        cell(1);
+        check(app.GetNumChannels()==1 && !w.hasUnsavedModelChanges(),"unmodified Fig5");
+        check(true,"PASS");
+        return announce("design-help.done");
+    }
     if(folder.exists("run-help.flag"))
         return runHelp(w,folder,check,announce);
     if(folder.exists("training.flag"))

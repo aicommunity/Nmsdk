@@ -248,12 +248,11 @@ ApplicationRunDialog::ApplicationRunDialog(UGEngineControlWidget& host,Command c
     run_help::topic("application-replay",{replay_});
     run_help::topic("schedule",{stimulus_,scheduled_,applied_,changes_,unconfirmed_,tick_,
                                 amplitude_,stimulate_,reviewDraft_});
-    auto* manual=run_help::install(*this);
+    run_help::install(*this);
     if (auto* menu=host.findChild<QMenu*>("menuCalculate")) {
         auto* action=menu->addAction(local("Расчёт в Проектировщике · Fig5…","Run in Designer · Fig5…"));
         action->setObjectName("nmApplicationRun");
         run_help::topic("application",{action});
-        new run_help::MenuHelp(*menu,host,*manual);
         connect(action,&QAction::triggered,this,&ApplicationRunDialog::showPanel);
     }
     setMinimumWidth(550);

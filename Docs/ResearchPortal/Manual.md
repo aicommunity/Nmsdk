@@ -37,9 +37,9 @@ cmake --build build --config Release --target NeuroModeler NeuroModelerPortal Ne
 ctest --test-dir build -C Release -R '^ResearchPortal[.]Guide[.]' --no-tests=error -V
 ```
 
-Команды предполагают подготовленную сборку с `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех пяти сценариев — Source, Console, Designer, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
+Команды предполагают подготовленную сборку с `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех шести сценариев — Source, Console, Designer, DesignActions, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
 
-### Проверенная часть этапа 11.01
+### Исходная проверка этапа 11.01 в редакции 44860bd083
 
 На рабочей станции Windows первая серия включала 12 проверок сервера и ранее созданных разборов. Из-за порядка определения интерпретатора в CMake в ней отсутствовали сценарии Source и Console. После исправления регистрации отдельно прошли эти сценарии, подготовка вспомогательной программы и Designer. В первом обходе справки в обоих браузерах проверка пустой выдачи ожидала видимого списка без строк. Тест исправлен. Теперь он проверяет текст сообщения о пустом результате и отсутствие ссылок. В итоговой совместной серии прошли 57 из 57 выбранных проверок, включая все пять сценариев справки.
 
@@ -47,8 +47,26 @@ ctest --test-dir build -C Release -R '^ResearchPortal[.]Guide[.]' --no-tests=err
 
 Краткая справка Windows показывает 34 обозначения, Linux — 33. Синоним `-?` относится к Windows. Примеры обеих редакций проверены на независимых копиях Fig5. Для Linux и Windows сравниваются число тактов и номера маркеров. Контрольные суммы текстовых файлов сверяются между редакциями внутри одной системы. Различия в окончаниях строк не следует интерпретировать как различия сигналов.
 
+[Отдельные проверки на двух машинах Windows](ManualWindowsEvidence.json) также относятся к редакции `44860bd083` с 368 заголовками. Для обеих машин проверили один и тот же архив. Из 3 410 исходных файлов 1 993 совпали с Git побайтно и 1 417 после приведения окончаний строк. Сборка без каталога Git показывает служебную версию `0.0.0.0`. Для идентификации в протокол записаны ревизия и контрольные суммы файлов. Повторно использовались проверенные статические библиотеки. Сетевая опция отключена. Консоль и F1 прошли проверку на обеих машинах. На W08 проверен также Chromium. На W15 Playwright отсутствовал. При первой попытке скопировать консоль на W08 связывание программы ещё не завершилось. Тест выполнен после готовности файла.
+
+### Команды Проектировщика и панель каналов
+
+В [меню Проектировщика](../../Bin/Help/ru/designer.html) выделите команду и нажмите F1. Чтобы узнать, что сохранится в копии, до выполнения команды прочтите раздел о копировании. В [панели каналов](../../Bin/Help/ru/channels-widget.html) установите фокус на кнопку либо раскройте меню скрытых кнопок и выделите команду. Через F1 можно проверить, к каким каналам относится действие. При отсоединении панели её теперь можно растянуть. При возврате в окно восстанавливается прежнее ограничение ширины.
+
+[Проверка команд](DesignActionsEvidence.json) охватила 38 доступных команд меню и семь кнопок панели в двух формах. Из 70 действий основной формы 15 не размещены, 13 скрыты и четыре остаются недоступными в проверяемом состоянии. Команда копирования пути проверена после открытия проекта. Динамические команды других окон в эти числа не входят.
+
+В первой серии проверка не нашла кнопку клонирования. Отсоединённая панель при рекомендуемой ширине 699 пикселей сохраняла ограничение в 200 пикселей. После исправления проверены и широкая панель, и меню скрытых кнопок. На рабочей станции Windows и на двух машинах Linux в каждом языке получено 49 адресов через F1, включая панель, вложенный редактор и оглавление. В каждом протоколе 377 успешных проверок. Ни одна из 45 команд не выполнилась. Использовалась платформа Qt `offscreen`.
+
+В этой редакции на всех трёх машинах Chromium и Firefox проверили 34 страницы с 364 заголовками, 113 адресами перехода и 10 изображениями. В двух языковых версиях совпадает 101 явно заданный якорь. Повторявшиеся инструкции о каналах объединены. На рабочей станции прошли 15 выбранных проверок, включая шесть сценариев справки и 319 тестов Python. Отчёты W08 и W15 выше относятся к предыдущей редакции.
+
 ## EN
 
 Open **Справка** in the local portal to search the Russian guide. The native manuals are available in [English](../../Bin/Help/en/index.html) and Russian. On the Calculate menu select a Fig5 action and press F1 without activating it. The [run guide](../../Bin/Help/en/portal-runs.html) explains confirmation, scheduled changes, recovery and replay. The [console guide](../../Bin/Help/en/console.html) includes Windows and Linux examples. Preserve case when looking up switches.
 
-Run the commands above after reviewing both editions. The portable web guide is embedded in the C++ executable. Rebuilding the reviewed data requires Python. Reading it does not. The [verification record](ManualEvidence.json) distinguishes address checks from live interactions. All 57 selected regression cases passed on the Windows workstation. Two Linux builds also passed the console examples, offscreen dialogs and Chromium and Firefox checks. Windows lists the additional alias `-?`. Coverage of the complete command and component inventories is still in progress.
+Run the commands above after reviewing both editions. The portable web guide is embedded in the C++ executable. Rebuilding the reviewed data requires Python. Reading it does not. The [verification record](ManualEvidence.json) distinguishes address checks from live interactions. All 57 selected regression cases passed on the Windows workstation. Two Linux builds also passed the console examples, offscreen dialogs and Chromium and Firefox checks. Windows lists the additional alias `-?`. [Additional Windows builds](ManualWindowsEvidence.json) cover revision `44860bd083` on W08 and W15. Both passed console and dialog checks. W08 also ran Chromium. The Git-free build used a placeholder version and was identified by file digests. Coverage of the complete command and component inventories is still in progress.
+
+### Designer actions and channel toolbar
+
+Highlight a [Designer command](../../Bin/Help/en/designer.html), focus a [channel button](../../Bin/Help/en/channels-widget.html) or select a hidden button in the overflow menu. Press F1 to read its topic before changing the project. Detaching the panel now allows it to expand beyond its docked limit.
+
+The [action checks](DesignActionsEvidence.json) verified 38 available commands and seven buttons without triggering them. Each offscreen session on the workstation and two Linux hosts checked 49 destinations in each language, including the compact menu. Other windows and actions unavailable in this state require separate checks. Both browsers read the updated 34 pages with 364 headings and 113 destinations. All 15 selected workstation checks passed.
