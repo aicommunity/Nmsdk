@@ -56,6 +56,8 @@
 
 [Два способа запуска Fig5](Integration.md) сопоставляют запись в Проектировщике с расчётом по снимку и сводят результаты проверок этапа 06.
 
+[Команда, такт и отсчёт](TickJournal.md) показывает, почему изменение амплитуды в ходе импульса проявляется на следующем фронте и какие события нельзя восстановить по графику.
+
 ### Порядок разработки
 
 В Nmsdk, Bin, Rdk и Nmsdk-PulseLib используется ветка `feature/neuromodeler-research-portal`. Основанием служит свой коммит develop2 в каждом репозитории. Четыре другие библиотеки остаются на закреплённых ревизиях. Если потребуется их менять, сначала создайте такие же ветки от проверенных develop2.
@@ -136,6 +138,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Structural Training drafts](TrainingSave.md) covers external file edits and reopening the same project while a training editor is hidden.
 
 [Stage 06 acceptance](Integration.md) compares execution in Designer with an independent run from the same unsaved input.
+
+[Commands and samples](TickJournal.md) explains how Fig5 applies changes at tick boundaries and why the output alone cannot establish that every command ran.
 
 The [in-app exercise](ApplicationRun.md) covers two simultaneous Designer processes, pause and resume across interfaces, partial cancellation and exit before the first step.
 
