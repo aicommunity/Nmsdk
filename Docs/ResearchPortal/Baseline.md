@@ -20,7 +20,11 @@
 | Ubuntu 22.04.5, GCC 11.4, Qt 5.15.3 | Исходные версии обеих программ, без исправления PulseLib | Обе собраны, Fig5 прошёл в обоих режимах. Журнал offscreen содержит предупреждения MenuBar, для проверки меню требуется обычный графический сеанс |
 | Ubuntu 22.04.5, GCC 11.4, Qt 6.2.4 | Исходная консоль и графическая программа | Консоль прошла Fig5. Графическая программа не собралась из-за разных типов аргументов std::max в TrainingMonitorWidget.cpp |
 | Та же Ubuntu с исправлением PulseLib | Повторная сборка и парный запуск Fig5 | Оба приложения прошли проверку |
+| Windows 11 A, MSVC 19.44 | Два запуска в каждом режиме. Версия Qt у библиотек 5.15.19, у двух расширений SQL 5.15.2. Повтор с единым набором 5.15.2 | Совпали семь рядов и контрольные суммы трёх файлов результатов всех четырёх запусков |
+| Windows 10 B, MSVC 19.40, Qt 5.15.2 | Две пары запусков с модулем qoffscreen из выбранного комплекта Qt | Обе прошли. С исходным архивом сверены 3 402 файла |
 | Windows, CTest | ProjectFileSet, PulseLib_IntervalScale, WatchReliabilityTest, ResearchPortal.Ledger и ResearchPortal.Verifiers | Прошли все пять выбранных проверок. В последней на момент исходного прогона было 24 теста |
+
+При подготовке дистрибутивов на этапе 14 сверяем версии всех библиотек и модулей Qt в каждом варианте поставки. Смешанный комплект на машине A появился при автоматическом копировании зависимостей. Совпадение результатов Fig5 не исключает ошибок загрузки других модулей. Для приёмки нужен единый комплект и проверка его на чистой системе. В [машиночитаемом отчёте](BaselineChecks.json) для машины B учтён последний повтор с проверкой новых журналов.
 
 Для Qt 6 индекс прототипа ограничен числом элементов, добавленных в список выбора. Тип `QComboBox::count()` согласуется с типом индекса и в Qt 5, и в Qt 6. Исправление `13a77154f9ed` вошло в рабочую ветку Nmsdk-PulseLib через слияние `32e983109b75`. Для проверки истории установлены оба родителя в ожидаемом порядке.
 
@@ -36,4 +40,4 @@
 
 ## EN
 
-Both the console and GUI passed on Ubuntu with Qt 5.15.3. The original baseline fixes all eight repository commits and the raw reference for Fig5. The initial local Windows build and both programs matched the reference. On Ubuntu with Qt 6 the console passed, while the original GUI failed to compile because the prototype selector mixed two integer types. Both applications passed with the one-line PulseLib fix. Offscreen checks do not certify visible layout. A short Iris2022 run matched 99 answers and ten structural values, with no complete learning stage. The initial help audit also identified twelve controls without topic mappings.
+Both the console and GUI passed on Ubuntu with Qt 5.15.3. The original baseline fixes all eight repository commits and the raw reference for Fig5. The initial local Windows build and both programs matched the reference. On Ubuntu with Qt 6 the console passed, while the original GUI failed to compile because the prototype selector mixed two integer types. Both applications passed with the one-line PulseLib fix. The two additional Windows builds passed. Host A produced identical Fig5 output with mixed Qt versions and with a uniform 5.15.2 runtime. Packaging must verify DLL and plugin versions independently. Offscreen checks do not certify visible layout. A short Iris2022 run matched 99 answers and ten structural values, with no complete learning stage. The initial help audit also identified twelve controls without topic mappings.

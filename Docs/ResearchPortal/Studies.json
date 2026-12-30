@@ -1,0 +1,508 @@
+{
+  "schema": 1,
+  "nmsdk": "82e3b681dfa4e1d2bab7af6d856df8d33d6b8011",
+  "publishable": false,
+  "reserved": true,
+  "scope": "Внутренний отбор серий с описанием эксперимента и сохранёнными данными. Единица учёта — вопрос и способ проверки. Серии могут использовать общие данные и не являются независимыми публикациями. Код темы или статьи указывает контекст, если он подтверждён источником. Пустое поле оставляет связь неустановленной.",
+  "status": "Сохранённые данные. Повторный расчёт при составлении перечня не выполнялся. Ревизия задаёт снимок документов, исходная версия каждого эксперимента определяется его протоколом.",
+  "studies": [
+    {
+      "id": "study:01",
+      "kind": "model",
+      "title": "Передача возбуждения вдоль кабеля",
+      "question": "Как длина кабеля и шаг расчёта влияют на максимум потенциала и первый разряд?",
+      "check": "Сопоставить строки одинаковой длины и частоты для вариантов кабельного канала.",
+      "limit": "Сравнение одиночного канала с одним возбуждающим синапсом не доказывает эквивалентности многоканальных проектов.",
+      "method": "Docs/Audit/Neuron-Models-Comparison/Results/Cable/README-RU.md",
+      "data": [
+        "Docs/Audit/Neuron-Models-Comparison/Results/Cable/Comparison.csv"
+      ],
+      "catalog_topic": "neuron:topic:110",
+      "article_context": null
+    },
+    {
+      "id": "study:02",
+      "kind": "numerical",
+      "title": "Пресинаптическое торможение при одиночном импульсе",
+      "question": "При каком шаге правильно определяется момент отсечения проводимости?",
+      "check": "Сверить численные значения проводимости с аналитическим решением для импульса длительностью 1 мс.",
+      "limit": "Совпадение реализаций на общей сетке может скрыть одинаковую ошибку метода Эйлера.",
+      "method": "Docs/Audit/Neuron-Models-Comparison/Convergence/Synapse/README-RU.md",
+      "data": [
+        "Docs/Audit/Neuron-Models-Comparison/Convergence/Synapse/Errors.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:03",
+      "kind": "model",
+      "title": "Остаточная концентрация медиатора",
+      "question": "Как интервал между двумя импульсами меняет проводимость на втором импульсе?",
+      "check": "Сопоставить концентрацию и проводимость при одинаковом коэффициенте торможения и разных периодах.",
+      "limit": "Период отсчитывается между передними фронтами. Нулевая проводимость сама по себе не означает нулевой концентрации.",
+      "method": "Docs/Audit/Neuron-Models-Comparison/Convergence/Synapse/Pair/README-RU.md",
+      "data": [
+        "Docs/Audit/Neuron-Models-Comparison/Convergence/Synapse/Pair/Comparison.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:04",
+      "kind": "model",
+      "title": "Удержание состояния мембраны",
+      "question": "При каких условиях сохраняются разряды после прекращения возбуждения?",
+      "check": "Сопоставить удерживаемый потенциал и интервалы разрядов после прекращения стимула в модели Multistate.",
+      "limit": "Исследованы два связанных участка мембраны. Перенос вывода на механизм памяти биологического нейрона требует экспериментальных данных.",
+      "method": "Docs/Audit/Neuron-Models-Comparison/Results/Multistate/Retention/Cycle/README-RU.md",
+      "data": [
+        "Docs/Audit/Neuron-Models-Comparison/Results/Multistate/Retention/Cycle/Periods.csv",
+        "Docs/Audit/Neuron-Models-Comparison/Results/Multistate/Retention/Cycle/Events.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:05",
+      "kind": "numerical",
+      "title": "Временная суммация в SlowComparison",
+      "question": "Насколько отклик зависит от шага и момента вычисления проводимости?",
+      "check": "Сравнить ошибки при одной и той же стадии обработки и разных частотах расчёта.",
+      "limit": "Сдвиг точки регистрации сигнала внутри такта смешивает ошибку наблюдения с ошибкой интегрирования.",
+      "method": "Docs/Audit/Neuron-Models-Comparison/Results/SlowComparison/Convergence/README-RU.md",
+      "data": [
+        "Docs/Audit/Neuron-Models-Comparison/Results/SlowComparison/Convergence/Errors.csv",
+        "Docs/Audit/Neuron-Models-Comparison/Results/SlowComparison/Comparison.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:06",
+      "kind": "numerical",
+      "title": "Возвратное торможение в паре клеток",
+      "question": "Как меняется согласие моментов разрядов при уменьшении шага и изменении силы торможения?",
+      "check": "В сериях N05 раздельно проверить число, начала и окончания импульсов мотонейрона и клетки Реншоу.",
+      "limit": "Согласие при одном коэффициенте торможения нельзя переносить на другой. При разном числе событий нужна явная регистрация непарных импульсов.",
+      "method": "Docs/Audit/Neuron-Models-Comparison/Results/N05-Saved/Grid/README-RU.md",
+      "data": [
+        "Docs/Audit/Neuron-Models-Comparison/Results/N05-Saved/Grid/Sensitivity.csv",
+        "Docs/Audit/Neuron-Models-Comparison/Results/N05-Saved/Grid/Convergence.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:07",
+      "kind": "model",
+      "title": "Реакция на афферентный сигнал",
+      "question": "Как уровень входа отражается на длительности и частоте разрядов после снятия воздействия?",
+      "check": "Сопоставить ряды NEU-12 по числу разрядов, длительности импульсов и остаточному потенциалу.",
+      "limit": "Прослежена реакция нейрона. Точность управления углом и компенсация нагрузки в замкнутом контуре не проверялись.",
+      "method": "Docs/Audit/Neuron-Models-Comparison/Results/NEU12/README-RU.md",
+      "data": [
+        "Docs/Audit/Neuron-Models-Comparison/Results/NEU12/Measurements.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:08",
+      "kind": "model",
+      "title": "Ограничение частоты афферентного нейрона",
+      "question": "Как параметр MaxFrequency ограничивает частоту разрядов?",
+      "check": "Сопоставить значения параметра, входного сигнала и измеренного отклика низкопороговой зоны по вариантам реализации.",
+      "limit": "Проверка относится к конкретной низкопороговой зоне и встроенному генератору. Другие реализации требуют своей проверки.",
+      "method": "Docs/Audit/Neuron-Models-Comparison/Parameters/Elements/Limit/README-RU.md",
+      "data": [
+        "Docs/Audit/Neuron-Models-Comparison/Parameters/Elements/Limit/Comparison.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:09",
+      "kind": "model",
+      "title": "Изменение постоянных времени активного синапса",
+      "question": "Сохраняется ли накопленная концентрация при изменении скорости выделения или распада медиатора?",
+      "check": "Сверить состояние непосредственно до изменения параметра и на следующем такте с расчётным значением.",
+      "limit": "Отделять изменение между тактами от явного сброса эксперимента. Поведение зависит от версии реализации синапса.",
+      "method": "Docs/Audit/Branch-History/Timing-RU.md",
+      "data": [
+        "Docs/Audit/Branch-History/Timing-States.csv",
+        "Docs/Audit/Branch-History/Timing-Results.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:10",
+      "kind": "historical",
+      "title": "Стабилизация длительности импульса",
+      "question": "Как включение стабилизатора меняет фактическую постоянную времени низкопороговой зоны?",
+      "check": "Сопоставить порядок установки свойств, фактическое значение и повторный отклик после сохранения.",
+      "limit": "Конечное значение флага не описывает переход между состояниями при загрузке параметров в уже созданную модель.",
+      "method": "Docs/Audit/Branch-History/Zone-RU.md",
+      "data": [
+        "Docs/Audit/Branch-History/Zone-Order.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:11",
+      "kind": "historical",
+      "title": "Сопротивления и переходный процесс в AsymRm",
+      "question": "Как меняется время отклика при совместном изменении сопротивлений канала и синапса?",
+      "check": "Сопоставить постоянную времени и ошибку переходного процесса девяти исторических вариантов на одной сетке.",
+      "limit": "При совпадении ёмкости могут различаться сопротивления. По одной ёмкости нельзя восстановить вариант нейрона.",
+      "method": "Docs/Audit/Branch-History/Asym-RU.md",
+      "data": [
+        "Docs/Audit/Branch-History/Asym-Response.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:12",
+      "kind": "model",
+      "title": "Восстановление и перезаряд мембраны",
+      "question": "Как различить действие двух сопротивлений в ионном механизме?",
+      "check": "Сопоставить контроль с равными сопротивлениями и эксперименты с разными сопротивлениями при неизменной схеме.",
+      "limit": "При равенстве сопротивлений форма отклика не позволяет определить, какое сопротивление используется на каждой фазе.",
+      "method": "Docs/Audit/Neuron-Models-Comparison/Results/IonLibrary/README-RU.md",
+      "data": [
+        "Docs/Audit/Neuron-Models-Comparison/Results/IonLibrary/Selection.csv",
+        "Docs/Audit/Neuron-Models-Comparison/Results/IonLibrary/Loop.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": "neuron:publication:2022"
+    },
+    {
+      "id": "study:13",
+      "kind": "numerical",
+      "title": "Передача обратной связи в пределах такта",
+      "question": "Как передача текущего или сохранённого значения влияет на число и время разрядов?",
+      "check": "Сверить 36 условий при частоте 32 кГц на общей части сигнала после входного фронта.",
+      "limit": "Результат одной схемы с одним участком нельзя распространять на все варианты. Окно сравнения ограничено первыми 100 мс после фронта.",
+      "method": "Docs/Audit/Neuron-Models-Comparison/Results/FeedbackMatrix/README-RU.md",
+      "data": [
+        "Docs/Audit/Neuron-Models-Comparison/Results/FeedbackMatrix/Comparison.csv",
+        "Docs/Audit/Neuron-Models-Comparison/Results/FeedbackMatrix/Criteria.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": "neuron:publication:2022"
+    },
+    {
+      "id": "study:14",
+      "kind": "numerical",
+      "title": "Интеграторы с утечкой и без утечки",
+      "question": "Когда совпадение числа разрядов сопровождается расхождением формы потенциала?",
+      "check": "Проверить число событий, задержки и ошибку потенциала. Отдельно сопоставить ток с аналитическим решением в узлах сетки.",
+      "limit": "Результат для интегратора без утечки не подтверждает воспроизведения схемы с утечкой. Учитывать способ интерполяции между отсчётами.",
+      "method": "Docs/Audit/Neuron-Models-Comparison/Results/IntegrateControl/README-RU.md",
+      "data": [
+        "Docs/Audit/Neuron-Models-Comparison/Results/IntegrateControl/Comparison.csv",
+        "Docs/Audit/Neuron-Models-Comparison/Results/IntegrateControl/Current.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": "neuron:publication:2022"
+    },
+    {
+      "id": "study:15",
+      "kind": "numerical",
+      "title": "Параметры проекта и порядок сброса",
+      "question": "Как разделить влияние настроек библиотеки, шага интегрирования и задержки сброса?",
+      "check": "Сопоставить факторные изменения двухимпульсного эксперимента с моментами срабатывания интегратора IaF.",
+      "limit": "Две стимуляции по 1 мс с интервалом 200 мс задают один контрольный режим. Он не определяет универсальных настроек.",
+      "method": "Docs/Audit/Neuron-Models-Comparison/Results/ProjectControls/README-RU.md",
+      "data": [
+        "Docs/Audit/Neuron-Models-Comparison/Results/ProjectControls/Factors.csv",
+        "Docs/Audit/Neuron-Models-Comparison/Results/ProjectControls/IaF-Reset.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": "neuron:publication:2022"
+    },
+    {
+      "id": "study:16",
+      "kind": "model",
+      "title": "Внешний синапс и потенциал тела",
+      "question": "Как число участков тела влияет на подпороговый отклик при одном внешнем синапсе?",
+      "check": "Сверить сигналы синапса, тела и низкопороговой зоны для одного и трёх участков при стимуляции первого участка.",
+      "limit": "Положение синапса в серии фиксировано. Дендрит имеет нулевую длину, генерация разрядов отключена.",
+      "method": "Docs/Audit/Neuron-Models-Comparison/Results/NewSyn/README-RU.md",
+      "data": [
+        "Docs/Audit/Neuron-Models-Comparison/Results/NewSyn/Response.csv",
+        "Docs/Audit/Neuron-Models-Comparison/Results/NewSyn/Control.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": "neuron:publication:2022"
+    },
+    {
+      "id": "study:17",
+      "kind": "measurement",
+      "title": "Время события и уровень общего выхода",
+      "question": "Когда подсчёт фронтов общего сигнала даёт иное число импульсов, чем список событий?",
+      "check": "Сверить число и метки одновременных активаций каналов и первый отсчёт после сброса.",
+      "limit": "Нулевая временная метка допустима в первом такте. Пустой список событий отличается от списка с нулевой меткой.",
+      "method": "Docs/Audit/Neuron-Models-Comparison/Results/PulseEvents/README-RU.md",
+      "data": [
+        "Docs/Audit/Neuron-Models-Comparison/Results/PulseEvents/Comparison.csv",
+        "Docs/Audit/Neuron-Models-Comparison/Results/PulseEvents/Relay.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:18",
+      "kind": "model",
+      "title": "Нормировка амплитуды при подборе структуры",
+      "question": "Как способ выбора целого числа синапсов меняет ошибку амплитуды и решение классификатора?",
+      "check": "Сопоставить покомпонентные пики с целью и раздельно проверить решения по первому импульсу и по сумме максимумов.",
+      "limit": "Выбор между двумя соседними структурами не гарантирует глобального минимума при немонотонной зависимости. Оценка распознавания относится к панели из 30 входов.",
+      "method": "Docs/Audit/Amplitude-Normalization/README-RU.md",
+      "data": [
+        "Docs/Audit/Amplitude-Normalization/Peaks.csv",
+        "Docs/Audit/Amplitude-Normalization/Predictions.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:19",
+      "kind": "historical",
+      "title": "Независимое обучение на примерах Iris",
+      "question": "Как порядок расчёта сегментов влияет на восстановление структуры при старте с нуля?",
+      "check": "Для 13 входов раздельно сопоставить траектории длин дендритов, числа синапсов и число итераций в разных режимах.",
+      "limit": "Длительность окна предъявления влияет на модельное время. Сокращение окна само по себе не ускоряет поиск структуры.",
+      "method": "Reports/StructTrainClassic/IrisColdPanel/README.md",
+      "data": [
+        "Reports/StructTrainClassic/IrisColdPanel/measurements.csv",
+        "Reports/StructTrainClassic/IrisColdPanel/iterations.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:20",
+      "kind": "historical",
+      "title": "Последовательность изменения структуры Iris",
+      "question": "Как порядок расчёта при обучении на примере № 51 отражается на последующих этапах для № 61?",
+      "check": "Сверить упорядоченные наборы длин и чисел синапсов по всем 14 этапам при фиксированном протоколе предъявлений.",
+      "limit": "Совпадение структуры не гарантирует совпадения всех решений классификатора. Сравнение относится к одной последовательности двух примеров.",
+      "method": "Reports/StructTrainClassic/EremenkoTraining/README.md",
+      "data": [
+        "Reports/StructTrainClassic/EremenkoTraining/structures.csv",
+        "Reports/StructTrainClassic/EremenkoTraining/summary.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": "structural:publication:incremental22"
+    },
+    {
+      "id": "study:21",
+      "kind": "historical",
+      "title": "Распознавание после загрузки обученного нейрона",
+      "question": "Какие синапсы реально проводят сигнал после чтения сохранённой модели и как меняются ошибки?",
+      "check": "Сопоставить число активных синапсов первого дендрита и решения по каждому входу при одинаковом пороге.",
+      "limit": "Сохранённое число синапсов не определяет число проводящих. Исторический режим чтения и современный режим образуют разные условия эксперимента.",
+      "method": "Reports/StructTrainClassic/EremenkoReproduction/README.md",
+      "data": [
+        "Reports/StructTrainClassic/EremenkoReproduction/synapses.csv",
+        "Reports/StructTrainClassic/EremenkoReproduction/objects.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:22",
+      "kind": "historical",
+      "title": "Повторное предъявление Iris после каждого этапа",
+      "question": "На каком этапе меняется ответ на первый пример и какие решения расходятся с контрольной записью?",
+      "check": "Сверить 150 решений на каждом из 14 этапов и локализовать первое расхождение по индексам входов.",
+      "limit": "Повторные предъявления одной выборки зависимы. Сравнение с прежней сборкой и сравнение с таблицей статьи имеют разные основания.",
+      "method": "Docs/GUI/Research/Iris14.ru.md",
+      "data": [
+        "Docs/GUI/Research/Iris14.json"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:23",
+      "kind": "model",
+      "title": "Встроенное начальное приближение",
+      "question": "Как отделить эффект начальной установки от эффекта последующего обучения?",
+      "check": "Для одних и тех же 13 входов сравнить обучение с нуля, приближение без обучения и дообучение. Отметить незавершённые запуски.",
+      "limit": "Повторы детерминированного расчёта проверяют воспроизводимость. Они не увеличивают число независимых примеров.",
+      "method": "Reports/StructTrainAutoPreset/Validation/03-results.ru.md",
+      "data": [
+        "Reports/StructTrainAutoPreset/Validation/summary.csv",
+        "Reports/StructTrainAutoPreset/Validation/physical_checks.csv"
+      ],
+      "catalog_topic": "structural:topic:preset",
+      "article_context": null
+    },
+    {
+      "id": "study:24",
+      "kind": "model",
+      "title": "Начальная структура при одинаковых синапсах",
+      "question": "Сколько модельного времени экономит предварительная установка длин и числа синапсов при одинаковых параметрах синапсов?",
+      "check": "В строках Equal сравнить режимы A и C внутри каждого входа, проверить амплитуду, число разрядов и конечную структуру.",
+      "limit": "Парное изменение модельного времени не равно изменению длительности расчёта на компьютере. Пригодность для распознавания проверяется отдельно.",
+      "method": "Reports/StructTrainAutoPreset/SynapseComparison/README.md",
+      "data": [
+        "Reports/StructTrainAutoPreset/SynapseComparison/pairs.csv",
+        "Reports/StructTrainAutoPreset/SynapseComparison/summary.csv"
+      ],
+      "catalog_topic": "structural:topic:equal",
+      "article_context": null
+    },
+    {
+      "id": "study:25",
+      "kind": "model",
+      "title": "Начальная структура при историческом правиле роста",
+      "question": "Как меняется эффект приближения при историческом правиле добавления синапсов?",
+      "check": "В строках Mixed сравнить число итераций A и C и проверить ограничения на изменение структуры по каждому входу.",
+      "limit": "Сравнивать режимы внутри одной схемы синапсов. Перенос выигрыша из серии Equal без парного контроля необоснован.",
+      "method": "Reports/StructTrainAutoPreset/SynapseComparison/README.md",
+      "data": [
+        "Reports/StructTrainAutoPreset/SynapseComparison/pairs.csv",
+        "Reports/StructTrainAutoPreset/SynapseComparison/bounds.csv"
+      ],
+      "catalog_topic": "structural:topic:mixed",
+      "article_context": null
+    },
+    {
+      "id": "study:26",
+      "kind": "model",
+      "title": "Совместная инициализация дендритов и синапсов",
+      "question": "Какой этап подбора структуры ограничивает выигрыш от раннего задания длины?",
+      "check": "Сопоставить итерации окончания коррекции длины и числа синапсов при раздельной и совместной инициализации.",
+      "limit": "Измерения относятся к диагностическим вариантам и запоминанию собственных входов. По ним нельзя оценить избирательность на новых объектах.",
+      "method": "Reports/StructTrainAutoPreset/Mechanism/README.md",
+      "data": [
+        "Reports/StructTrainAutoPreset/Mechanism/runs.csv",
+        "Reports/StructTrainAutoPreset/Mechanism/path22.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:27",
+      "kind": "numerical",
+      "title": "Дискретный расчёт при фиксированных сопротивлении и ёмкости",
+      "question": "Как дискретизация влияет на выбор длины дендрита и числа синапсов?",
+      "check": "Сопоставить сетку максимумов с парными измерениями числа эффективных шагов и времени обучения.",
+      "limit": "При нулевом числе шагов отношение для отдельного входа не определено. Экономию по сумме шагов следует отделять от модельного времени.",
+      "method": "Reports/StructTrainAutoPreset/FixedRC/README.md",
+      "data": [
+        "Reports/StructTrainAutoPreset/FixedRC/grid.csv",
+        "Reports/StructTrainAutoPreset/FixedRC/pairs.csv"
+      ],
+      "catalog_topic": "structural:topic:fixed",
+      "article_context": null
+    },
+    {
+      "id": "study:28",
+      "kind": "model",
+      "title": "Избирательность после начального приближения",
+      "question": "Как выбор начальной структуры меняет ответы на собственные и другие входы?",
+      "check": "Сопоставить матрицу откликов с числом неоднозначных ответов и отсутствием событий на одной панели.",
+      "limit": "Решение по наибольшему отклику и единственный активный класс имеют разный смысл. Не объединять собственные предъявления с проверочными.",
+      "method": "Reports/StructTrainAutoPreset/SynapseComparison/README.md",
+      "data": [
+        "Reports/StructTrainAutoPreset/SynapseComparison/classification-summary.csv",
+        "Reports/StructTrainAutoPreset/SynapseComparison/responses.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:29",
+      "kind": "model",
+      "title": "Число прототипов и ответы сети",
+      "question": "Как состав прототипов влияет на однозначные решения сети в сериях MC01–MC06?",
+      "check": "Сопоставить число проверочных входов и доли правильных, ошибочных, множественных и отсутствующих ответов у Learner и Trainer.",
+      "limit": "После исключения пересечений с обучением размеры панелей различаются. Сравнение абсолютных чисел без знаменателя некорректно.",
+      "method": "Reports/StructuralTraining/MC.ru.md",
+      "data": [
+        "Reports/StructuralTraining/summary.csv",
+        "Reports/StructuralTraining/decisions.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:30",
+      "kind": "model",
+      "title": "Торможение между выходами классификатора",
+      "question": "Как торможение меняет состав ответивших классов на одних и тех же входах?",
+      "check": "Сопоставить MC05 и MC06 на 30 общих входах и отдельно проверить изменение числа спайков.",
+      "limit": "Изменение числа спайков не всегда меняет набор ответивших классов. Наблюдение ограничено данной парой схем.",
+      "method": "Reports/StructuralTraining/MC.ru.md",
+      "data": [
+        "Reports/StructuralTraining/inhibition.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:31",
+      "kind": "model",
+      "title": "Избирательное дообучение сети",
+      "question": "Сохраняются ли структуры остальных прототипов при дообучении одного прототипа или класса?",
+      "check": "По MC07–MC09 проверить восстановление графов и число неизменившихся структур за пределами выбранной группы.",
+      "limit": "Неизменность структуры остальных прототипов не гарантирует неизменности выходного решения всей сети.",
+      "method": "Reports/StructuralTraining/MC.ru.md",
+      "data": [
+        "Reports/StructuralTraining/selective.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:32",
+      "kind": "model",
+      "title": "Калибровка порога классификатора",
+      "question": "Одинаково ли меняются сбалансированная точность по выходам и доля правильных однозначных решений сети?",
+      "check": "Для MC10 отделить девять калибровочных входов от 29 проверочных и сопоставить фиксированный и подобранный пороги.",
+      "limit": "Учитывать совпадения после кодирования входов. Панель входит в отложенное множество, поэтому две оценки нельзя складывать.",
+      "method": "Reports/StructuralTraining/MC.ru.md",
+      "data": [
+        "Reports/StructuralTraining/calibration.csv",
+        "Reports/StructuralTraining/holdout.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:33",
+      "kind": "measurement",
+      "title": "Передача разрядов между двумя нейронами",
+      "question": "Как сопротивление синапса второй клетки и задержка генератора меняют число её разрядов?",
+      "check": "Для четырёх комбинаций параметров сравнить число событий в обеих клетках за 160 мс и сверить сохранённую серию после открытия.",
+      "limit": "Это отдельная цепочка, построенная в Проектировщике. Опорная запись Fig5 не является эталоном числа событий второй клетки.",
+      "method": "Docs/GUI/Research/Example.ru.md",
+      "data": [
+        "Docs/GUI/Research/Series.json"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    },
+    {
+      "id": "study:34",
+      "kind": "numerical",
+      "title": "Сводное сопоставление реализаций нейрона",
+      "question": "В каких условиях общий критерий совпадения скрывает временной сдвиг отдельных разрядов?",
+      "check": "По карте сопоставлений проверить все времена разрядов и условия согласования трёх реализаций с допуском 0,25 мс.",
+      "limit": "Строки карты могут относиться к одному проекту. Согласие реализации со схемой и согласие с рисунком статьи требуют раздельной оценки.",
+      "method": "Docs/Audit/Neuron-Models-Comparison/Model-History/Matched-RU.md",
+      "data": [
+        "Docs/Audit/Neuron-Models-Comparison/Model-History/Matched-Cases.csv"
+      ],
+      "catalog_topic": null,
+      "article_context": null
+    }
+  ]
+}

@@ -8,7 +8,7 @@
     "01.04"
   ],
   "report": "Baseline.md",
-  "report_sha256": "ca3fa70d568b4bbe2169fdc507d05e864650d681c46550ff53622c8806524cfc",
+  "report_sha256": "042241882b5357228f862f92fd2ffde9d523c7743486e080276a63c87e209f1a",
   "pins": "baseline.json",
   "pins_lf_sha256": "18e8ec263ec6c2d451cf2222946a5128a5f3d91766bb262ea42390dfd32c8366",
   "qt6_fix": "32e983109b75910c7f1d51bc0c5f605c3c56e260",
@@ -143,6 +143,105 @@
         }
       },
       "environment": "Ubuntu GCC 11.4 Qt 5.15.3",
+      "with_selector_fix": false
+    },
+    {
+      "platform": "Windows-11-10.0.26200-SP0",
+      "status": "passed",
+      "step": "complete",
+      "control_sha256": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+      "inputs": {
+        "project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7",
+        "Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+        "Model_00.xml": "a41e9ee5f19b0098d21891133a9e58e51ff6ed29882f2c07fd512c39a93afbf0",
+        "Parameters_00.xml": "6a864bd44bb11fc09742d236416d34c43aacd3950765088ca1b55cc5ece1fbc1",
+        "README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"
+      },
+      "console": {
+        "executable_sha256": "a1c83a9b72da375803c4a9186431261a3db889a514f4cd13cbbdeb36bea0bec6",
+        "exit_code": 0,
+        "ticks": {
+          "PGenerator": 3200,
+          "CSNM": 3200,
+          "IaF": 3200
+        }
+      },
+      "gui": {
+        "executable_sha256": "839ba98618a78118967049fd978a1961531a7f248878a85ca882ae1f9c474311",
+        "exit_code": 0,
+        "ticks": {
+          "PGenerator": 3200,
+          "CSNM": 3200,
+          "IaF": 3200
+        }
+      },
+      "environment": "Windows MSVC 19.44 mixed Qt 5.15.19/5.15.2 A",
+      "with_selector_fix": false
+    },
+    {
+      "platform": "Windows-11-10.0.26200-SP0",
+      "status": "passed",
+      "step": "complete",
+      "control_sha256": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+      "inputs": {
+        "project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7",
+        "Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+        "Model_00.xml": "a41e9ee5f19b0098d21891133a9e58e51ff6ed29882f2c07fd512c39a93afbf0",
+        "Parameters_00.xml": "6a864bd44bb11fc09742d236416d34c43aacd3950765088ca1b55cc5ece1fbc1",
+        "README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"
+      },
+      "console": {
+        "executable_sha256": "a1c83a9b72da375803c4a9186431261a3db889a514f4cd13cbbdeb36bea0bec6",
+        "exit_code": 0,
+        "ticks": {
+          "PGenerator": 3200,
+          "CSNM": 3200,
+          "IaF": 3200
+        }
+      },
+      "gui": {
+        "executable_sha256": "839ba98618a78118967049fd978a1961531a7f248878a85ca882ae1f9c474311",
+        "exit_code": 0,
+        "ticks": {
+          "PGenerator": 3200,
+          "CSNM": 3200,
+          "IaF": 3200
+        }
+      },
+      "environment": "Windows MSVC 19.44 Qt 5.15.2 A",
+      "with_selector_fix": false
+    },
+    {
+      "platform": "Windows-10-10.0.19045-SP0",
+      "status": "passed",
+      "step": "complete",
+      "control_sha256": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+      "inputs": {
+        "project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7",
+        "Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+        "Model_00.xml": "a41e9ee5f19b0098d21891133a9e58e51ff6ed29882f2c07fd512c39a93afbf0",
+        "Parameters_00.xml": "6a864bd44bb11fc09742d236416d34c43aacd3950765088ca1b55cc5ece1fbc1",
+        "README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"
+      },
+      "console": {
+        "executable_sha256": "046ce4a000d495a108ddd803943b6ce9dcb19ff7f57c03e93f0f74d23374de61",
+        "exit_code": 0,
+        "ticks": {
+          "PGenerator": 3200,
+          "CSNM": 3200,
+          "IaF": 3200
+        }
+      },
+      "gui": {
+        "executable_sha256": "76c11301fd51ed372c60aba6af98d35c91a2c70bb3524b6620f5c3f6e39a201a",
+        "exit_code": 0,
+        "ticks": {
+          "PGenerator": 3200,
+          "CSNM": 3200,
+          "IaF": 3200
+        }
+      },
+      "environment": "Windows MSVC 19.40 Qt 5.15.2 B",
       "with_selector_fix": false
     }
   ]
