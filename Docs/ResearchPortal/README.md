@@ -60,6 +60,8 @@
 
 [Расписание воздействий](WorkerSchedule.md) сопоставляет принятые и исполненные команды в фоновом расчёте Fig5.
 
+[Управление одним расчётом из двух окон](ScheduleDelivery.md) показывает, как разделить четыре команды между браузером и Проектировщиком и проверить их исполнение.
+
 ### Порядок разработки
 
 В Nmsdk, Bin, Rdk и Nmsdk-PulseLib используется ветка `feature/neuromodeler-research-portal`. Основанием служит свой коммит develop2 в каждом репозитории. Четыре другие библиотеки остаются на закреплённых ревизиях. Если потребуется их менять, сначала создайте такие же ветки от проверенных develop2.
@@ -144,6 +146,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Commands and samples](TickJournal.md) explains how Fig5 applies changes at tick boundaries and why the output alone cannot establish that every command ran.
 
 [Scheduled writes in the console](WorkerSchedule.md) compares planned and confirmed changes in a background run.
+
+[One worker, two clients](ScheduleDelivery.md) shows how to schedule four writes in Designer and the browser and verify their application.
 
 The [in-app exercise](ApplicationRun.md) covers two simultaneous Designer processes, pause and resume across interfaces, partial cancellation and exit before the first step.
 

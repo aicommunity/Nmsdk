@@ -10,6 +10,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLineEdit>
+#include <QLabel>
 #include <QPointer>
 #include <QPushButton>
 #include <QTableWidget>
@@ -107,6 +108,78 @@ inline void nativeQueue(QWidget& window, const QDir& steps, Check check, Wait wa
     path->setText(QDir::toNativeSeparators(workspace));
     click("nmConnect");
     await("queue connected", [&] { return online() && button("nmPrepare")->isEnabled(); });
+    if (steps.exists("schedule.flag")) {
+        auto* interactive = dialog->findChild<QCheckBox*>("nmInteractive");
+        auto* tick = dialog->findChild<QLineEdit*>("nmStimulusTick");
+        auto* value = dialog->findChild<QLineEdit*>("nmStimulusAmplitude");
+        check(interactive && interactive->isEnabled() && !interactive->isChecked() && tick && value,
+              "interactive controls available, fixed by default");
+        QTest::keyClick(interactive, Qt::Key_Space);
+        check(interactive->isChecked() && paused->isChecked() && !paused->isEnabled(),
+              "interactive runs start paused");
+        prepare("11", 1.);
+        click("nmConfirm");
+        await("interactive run accepted", [&] { return state() == "accepted"; });
+        const auto key = text("acceptedId");
+        await("interactive pause", [&] {
+            return status(key) == "paused" && row(key)->isSelected() &&
+                   row(key)->data(Qt::UserRole + 2).toString() == "interactive" && tick->isEnabled();
+        });
+        const auto checkCounts = [&](int expected, int applied) {
+            for (const auto* label : {"nmScheduled", "nmConfirmed", "nmApplied"}) {
+                auto* field = dialog->findChild<QLabel*>(label);
+                check(field && field->isVisible() && field->property("value").isValid() &&
+                      field->property("value").toInt() == (QString::fromLatin1(label) == "nmApplied" ? applied : expected),
+                      QStringLiteral("count ") + label);
+            }
+        };
+        checkCounts(0,0);
+        tick->setText("3200");
+        value->setText("0.25");
+        check(!button("nmStimulate")->isEnabled(),"reject tick outside model");
+        tick->setText("800");
+        value->setText("1.125");
+        check(!button("nmStimulate")->isEnabled(),"reject amplitude outside model");
+        const auto apply = [&](int count, const QString& boundary, const QString& level) {
+            tick->setText(boundary);
+            value->setText(level);
+            click("nmStimulate");
+            await("worker confirmed command", [&] {
+                return state()=="accepted" && text("acceptedId")==key && status(key)=="paused" &&
+                       row(key)->data(Qt::UserRole+4).toInt()==count && tick->isEnabled();
+            });
+            checkCounts(count,0);
+        };
+        apply(1,"800","0,25");
+        record("12");
+        announce("12-first");
+        waitFor("13-browser");
+        await("two browser commands", [&] {
+            return status(key)=="paused" && row(key)->data(Qt::UserRole+4).toInt()==3 && tick->isEnabled();
+        });
+        apply(4,"802","0.5");
+        record("13");
+        announce("13-fourth");
+        waitFor("14-start");
+        await("interactive completion", [&] { return online() && status(key)=="completed"; });
+        checkCounts(4,4);
+        check(!button("nmStimulate")->isEnabled(),"closed run read-only");
+        record("14");
+        announce("14-observed");
+        waitFor("15-stop");
+        const auto second = selectPaused("15");
+        check(second!=key && tick->text().isEmpty() && value->text().isEmpty(),"draft scoped to run");
+        checkCounts(0,0);
+        click("nmCancel");
+        await("interactive cancellation confirmation", [&] { return state()=="cancel"; });
+        click("nmConfirmCancel");
+        await("second run cancelled", [&] { return status(second)=="cancelled" && state()=="accepted"; });
+        check(status(key)=="completed","preserved first result");
+        record("15");
+        check(true,"PASS");
+        announce("15-cancelled");
+        return;
+    }
     prepare("01", 1.0);
     const auto old = text("revision");
     announce("01-prepared");

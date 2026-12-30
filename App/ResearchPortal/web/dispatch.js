@@ -27,6 +27,11 @@ const messages=new Map([
   ['run_already_finished','Расчёт уже завершён.'],
   ['cancellation_pending','Диспетчер уже получил запрос на отмену.'],
   ['invalid_transition','Состояние расчёта изменилось. Проверьте очередь.'],
+  ['schedule_pending','Дождитесь подтверждения команд вычислителем.'],
+  ['schedule_full','Для этого запуска уже задано 128 команд.'],
+  ['schedule_late','Указанный такт уже выполнен. Выберите более поздний такт.'],
+  ['interactive_only','Изменять амплитуду можно только в интерактивном режиме.'],
+  ['workspace_changed','Рабочая область диспетчера изменилась. Команду нельзя передать в другую очередь.'],
   ['result_unavailable','Для этого запуска пока нет полного результата.'],
   ['Waiting for confirmed worker progress','Ожидаем от вычислителя подтверждения числа тактов.'],
   ['Unable to establish worker status','Не удалось установить состояние вычислителя.'],
@@ -41,7 +46,7 @@ const isId=id=>typeof id==='string' && /^[1-9]\d{0,19}$/.test(id) &&
 const active=()=>!$('control').hidden && !document.hidden;
 const dates=new Intl.DateTimeFormat('ru-RU',{dateStyle:'short',timeStyle:'medium'});
 let timer, polling, pending, sending=false, loading=false;
-let followId;
+let followId, awaitingQueue=false, queueId='', queueRefused=false;
 
 function setText(node,value) {
   if(node.textContent!==value) node.textContent=value;
@@ -80,7 +85,8 @@ async function request(path,command,controller=new AbortController()) {
         throw new Rejection(openErrors.get(value.error),value.error);
       }
       const reason=messages.get(value.error) || designerErrors.get(value.error);
-      if(command?.experiment===snapshot && (!reason || Object.keys(value).length!==2)) throw Error();
+      if((command?.experiment===snapshot || command?.mode==='interactive' || command?.action==='stimulate') &&
+         (!reason || Object.keys(value).length!==2)) throw Error();
       throw new Rejection(reason || value.error,value.error);
     }
     if(!reply.ok || value?.ok!==true || (command && path!=='/api/runs' && reply.status!==200)) throw Error();
@@ -807,13 +813,14 @@ const designerErrors=new Map([
   ['unavailable','Не удалось получить параметры Проектировщика.']
 ]);
 
-function designerValue() {
-  const text=$('designerValue').value.trim().replace(',','.');
+function decimalInput(field) {
+  const text=field.value.trim().replace(',','.');
   if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(text)) return null;
   const number=Number(text);
   if(!Number.isFinite(number) || (number===0 && /[1-9]/.test(text.split(/[eE]/)[0]))) return null;
   return number;
 }
+const designerValue=()=>decimalInput($('designerValue'));
 
 function designerRow(s) {
   return [...$('instances').children].find(row=>row.dataset.instanceId===s.id && row.dataset.pid===s.pid);
@@ -1228,10 +1235,23 @@ const validAmplitude=a=>Number.isFinite(a) && a>=0 && a<=1;
 const validTarget=t=>isId(t?.id) && isId(t.pid) && uuid(t.command) && uuid(t.project) &&
   uuid(t.revision) && uuid(t.channel) && validAmplitude(t.amplitude);
 
+// Keep fixed requests byte-for-byte compatible. Each form owns its pause choice.
+function bindInteractive(choice,pause,hint) {
+  choice.onchange=()=>{
+    if(choice.checked) pause.fixedChoice=pause.checked;
+    pause.checked=choice.checked || !!pause.fixedChoice;
+    if(hint) hint.hidden=!choice.checked;
+    enableControls();
+  };
+}
+function launchOptions(choice,pause) {
+  return choice.checked ? {mode:'interactive',paused:true} : {paused:pause.checked};
+}
+
 function runIssue(s) {
   if(pending && !sending) return 'В очереди есть неподтверждённая команда. Сверьте её перед новым запуском.';
   if(sending) return 'Дождитесь ответа диспетчера.';
-  if($('connection').dataset.state!=='online') return 'Дождитесь подключения к диспетчеру.';
+  if($('connection').dataset.state!=='online' || !queueId) return 'Дождитесь подключения к диспетчеру.';
   return projectIssue(s);
 }
 
@@ -1249,7 +1269,7 @@ function projectIssue(s) {
 
 function renderDesignerRun(s) {
   const p=s.run, t=p?.target, issue=runIssue(s);
-  if(p?.state==='confirm' && (issue || t.project!==s.view.project || t.revision!==s.view.revision ||
+  if(p?.state==='confirm' && (issue || t.queue!==queueId || t.project!==s.view.project || t.revision!==s.view.revision ||
      t.channel!==s.channel || t.amplitude!==s.view.channels[0].amplitude ||
      p.label!==s.view.label || p.dirty!==s.view.dirty)) {
     p.state='rejected';
@@ -1257,30 +1277,36 @@ function renderDesignerRun(s) {
   }
   const state=p?.state||'idle', confirm=state==='confirm', unknown=state==='unknown';
   Object.assign($('designerRun').dataset,{state,command:t?.command||'',runId:p?.runId||'',
-    revision:t?.revision||s.view?.revision||'',amplitude:t?.amplitude??s.view?.channels[0]?.amplitude??''});
+    revision:t?.revision||s.view?.revision||'',amplitude:t?.amplitude??s.view?.channels[0]?.amplitude??'',
+    mode:t?.mode||'fixed'});
   $('designerRunChoices').hidden=confirm;
-  $('designerRunStart').disabled=$('designerRunPaused').disabled=runLocked(s) || !!issue;
+  const locked=runLocked(s) || !!issue;
+  $('designerRunStart').disabled=$('designerRunInteractive').disabled=locked;
+  $('designerRunPaused').disabled=locked || $('designerRunInteractive').checked;
   $('designerRunConfirmation').hidden=!confirm;
   $('designerRunCommit').disabled=!confirm;
   if(confirm) {
     setText($('designerRunConfirmTitle'),'Запустить Fig5 по снимку проекта «'+(p.label.trim() || 'Без названия')+
-      '»'+(t.paused ? ' с паузы' : ' сразу')+'?');
+      '»'+(t.mode==='interactive' ? ' в интерактивном режиме с паузы' : t.paused ? ' с паузы' : ' сразу')+'?');
     setText($('designerRunScope'),'Проектировщик · PID '+t.pid+' · канал 0 · амплитуда '+decimal(t.amplitude)+
       '. Редакция '+t.revision+(p.dirty ? ' с несохранёнными изменениями.' : '.'));
   }
   const own=pending && pending===t;
   setText($('designerRunIssue'),own ? '' : issue);
-  setText($('designerRunNote'),unknown ? 'Запуск по снимку не подтверждён. В очереди можно повторить эту же команду.' :
+  setText($('designerRunNote'),unknown ? staleCommand() ? 'Запуск по снимку не подтверждён. Повтор заблокирован. Перейдите к очереди.' :
+    'Запуск по снимку не подтверждён. В очереди можно повторить эту же команду.' :
     state==='sending' ? 'Передаём запрос диспетчеру…' : p?.note||'');
   $('designerShowQueue').hidden=state!=='accepted' && (!pending || sending);
 }
 
 function bindDesignerRun() {
+  bindInteractive($('designerRunInteractive'),$('designerRunPaused'));
   $('designerRunStart').onclick=()=>{
     const s=designer;
     if(!s || runLocked(s) || runIssue(s)) return;
     const {project,revision,label,dirty,channels}=s.view;
-    const target={action:'submit',experiment:snapshot,command:crypto.randomUUID(),paused:$('designerRunPaused').checked,
+    const target={action:'submit',experiment:snapshot,command:crypto.randomUUID(),queue:queueId,
+      ...launchOptions($('designerRunInteractive'),$('designerRunPaused')),
       id:s.id,pid:s.pid,project,revision,channel:s.channel,amplitude:channels[0].amplitude};
     s.run={state:'confirm',target,label,dirty};
     renderDesigner();
@@ -1705,6 +1731,8 @@ function bindDesigner() {
       const restored=pending?.experiment===snapshot && pending.id===id && pending.pid===pid;
       if(restored) designer.run={state:sending ? 'sending' : 'unknown',target:pending};
       $('designerRunPaused').checked=restored && pending.paused;
+      $('designerRunInteractive').checked=restored && pending.mode==='interactive';
+      $('designerRunPaused').fixedChoice=false;
       $('designerValue').value='';
       $('designerPanel').hidden=false;
       inspectDesigner(designer,true);
@@ -1749,17 +1777,28 @@ function bindDesigner() {
 }
 
 function enableControls() {
-  const offline=$('connection').dataset.state!=='online';
+  const offline=$('connection').dataset.state!=='online' || !queueId;
   const locked=offline || !!pending || sending;
-  $('submitRun').disabled=locked;
-  $('startPaused').disabled=locked;
+  $('submitRun').disabled=$('startInteractive').disabled=locked;
+  $('startPaused').disabled=locked || $('startInteractive').checked;
   $('retryCommand').hidden=!pending || sending;
-  $('retryCommand').disabled=offline;
+  $('retryCommand').disabled=offline || staleCommand();
+  $('discardCommand').hidden=sending || !staleCommand();
+  if(pending && !sending) uncertain();
   $('refreshRuns').disabled=sending;
   if(designer) renderDesigner();
-  for(const button of $('runs').querySelectorAll('button:not([hidden])')) {
-    const disabled=button.dataset.action==='result' ? offline || loading : locked;
-    if(button.disabled!==disabled) button.disabled=disabled;
+  const locks=[offline,locked,loading,awaitingQueue].join(',');
+  for(const row of $('runs').children) {
+    if(row.controlLocks===locks) continue;
+    row.controlLocks=locks;
+    const run=row.lastRun, interactive=run.mode==='interactive';
+    const waiting=interactive && (awaitingQueue || run.scheduled!==run.confirmed);
+    for(const button of row.querySelectorAll('.runActions button:not([hidden])')) {
+      const {action}=button.dataset;
+      const disabled=action==='result' ? offline || loading : locked || (waiting && action!=='pause');
+      if(button.disabled!==disabled) button.disabled=disabled;
+    }
+    if(row.stimulusForm) validateStimulus(row,locked || waiting);
   }
 }
 
@@ -1776,6 +1815,7 @@ function connection(state,note='') {
 }
 
 function validExperiment(r) {
+  if(Object.hasOwn(r,'mode') && r.mode!=='interactive') return false;
   // Only a submission from a Designer window carries this field. Earlier
   // browser submissions omit it even when the project came from a live GUI.
   if(Object.hasOwn(r,'initiatedBy') && (r.experiment!==snapshot || r.initiatedBy!=='window')) return false;
@@ -1785,7 +1825,7 @@ function validExperiment(r) {
 }
 
 function sameExperiment(a,b) {
-  return a.experiment===b.experiment && a.initiatedBy===b.initiatedBy && (a.experiment===experiment ||
+  return a.mode===b.mode && a.experiment===b.experiment && a.initiatedBy===b.initiatedBy && (a.experiment===experiment ||
     Object.entries(a.source).every(([key,value])=>value===b.source[key]));
 }
 
@@ -1793,24 +1833,111 @@ function showSource(node,run,description) {
   const s=run.source;
   const origin=run.initiatedBy==='window' ? 'Запуск из окна Проектировщика' : 'Запуск из браузера';
   Object.assign(node.dataset,{runId:run.id,experiment:run.experiment,command:s?.command||'',
-    revision:s?.revision||'',amplitude:s?.amplitude??1,initiatedBy:run.initiatedBy??'browser'});
-  setText(description,s ? origin+' · снимок Fig5 · PID '+s.pid+' · амплитуда '+decimal(s.amplitude)+
+    revision:s?.revision||'',amplitude:s?.amplitude??1,initiatedBy:run.initiatedBy??'browser',mode:run.mode||'fixed'});
+  const prefix=run.mode==='interactive' ? 'Интерактивный режим · ' : '';
+  setText(description,prefix+(s ? origin+' · снимок Fig5 · PID '+s.pid+' · амплитуда '+decimal(s.amplitude)+
     (s.dirty ? ' · с несохранёнными изменениями' : ' · без несохранённых изменений')+' · редакция '+s.revision :
-    'Исходный Fig5 · амплитуда 1');
+    'Исходный Fig5 · амплитуда 1'));
+}
+
+function validSchedule(r) {
+  const keys=['scheduled','confirmed','applied'];
+  if(Object.hasOwn(r,'unconfirmed') && (r.mode!=='interactive' || r.state!=='failed' ||
+     !isId(r.unconfirmed) || Number(r.unconfirmed)>r.scheduled)) return false;
+  if(r.mode!=='interactive') return keys.every(key=>!Object.hasOwn(r,key));
+  return keys.every(key=>Number.isInteger(r[key]) && r[key]>=0 && r[key]<=128) &&
+    r.applied<=r.confirmed && r.confirmed<=r.scheduled &&
+    (r.state!=='completed' || r.applied===r.scheduled);
 }
 
 function validRun(r) {
-  return isId(r?.id) && validExperiment(r) && Object.hasOwn(states,r.state) &&
+  return isId(r?.id) && validExperiment(r) && validSchedule(r) && Object.hasOwn(states,r.state) &&
     Number.isInteger(r.ticks) && r.ticks>=0 && r.targetTicks===3200 && r.ticks<=r.targetTicks &&
     typeof r.created==='string' && Number.isFinite(Date.parse(r.created)) &&
     typeof r.diagnostic==='string';
 }
 
-function renderRuns(runs) {
-  if(!Array.isArray(runs) || !runs.every(validRun) || new Set(runs.map(r=>r.id)).size!==runs.length)
+const validTick=tick=>Number.isInteger(tick) && tick>=0 && tick<3200;
+const canStimulate=r=>r.mode==='interactive' && r.state==='paused' && r.scheduled===r.confirmed &&
+  r.scheduled<128 && validTick(r.ticks);
+
+function renderSchedule(row,run) {
+  const status=row.querySelector('.scheduleStatus');
+  status.hidden=run.mode!=='interactive';
+  const terminal=['completed','failed','cancelled'].includes(run.state);
+  if(row.stimulusForm && (status.hidden || terminal)) {
+    row.stimulusForm.remove();
+    row.stimulusForm=null;
+  }
+  if(status.hidden) return;
+  const {scheduled,confirmed,applied}=run;
+  Object.assign(row.dataset,{scheduled,confirmed,applied});
+  if(run.unconfirmed) row.dataset.unconfirmed=run.unconfirmed;
+  else delete row.dataset.unconfirmed;
+  const waiting=scheduled!==confirmed && !terminal;
+  const note=run.unconfirmed ? 'Для команды №'+run.unconfirmed+' нет подтверждения записи. Амплитуда могла измениться.' :
+    waiting ? messages.get('schedule_pending') :
+    scheduled===128 && run.state==='paused' ? messages.get('schedule_full') : '';
+  setText(status,'Команд в расписании — '+scheduled+' · подтверждено — '+confirmed+
+    ' · применено — '+applied+(note ? '. '+note : ''));
+  // Only paused rows need an editor. Keep any existing draft through
+  // progress updates, pending confirmation and temporary disconnection.
+  if(!canStimulate(run)) {
+    if(row.stimulusForm) row.stimulusForm.hidden=true;
+    return;
+  }
+  if(!row.stimulusForm) {
+    const form=row.stimulusForm=$('stimulusTemplate').content.firstElementChild.cloneNode(true);
+    form.setAttribute('aria-label','Изменение амплитуды для запуска №'+run.id);
+    const issue=form.querySelector('.stimulusIssue');
+    issue.id='stimulusIssue-'+run.id;
+    for(const field of form.querySelectorAll('input')) field.setAttribute('aria-describedby',issue.id);
+    status.after(form);
+  }
+  row.stimulusForm.hidden=false;
+  row.stimulusForm.querySelector('.stimulusTick').placeholder=run.ticks+'–3199';
+}
+
+function validateStimulus(row,locked=awaitingQueue || !!pending || sending || $('connection').dataset.state!=='online') {
+  const run=row.lastRun, form=row.stimulusForm;
+  if(!form) return null;
+  const tickField=form.querySelector('.stimulusTick'), valueField=form.querySelector('.stimulusAmplitude');
+  const text=tickField.value.trim();
+  const tick=/^\d{1,4}$/.test(text) ? Number(text) : null;
+  const amplitude=decimalInput(valueField);
+  const badTick=!validTick(tick) || tick<run.ticks, badValue=!validAmplitude(amplitude);
+  tickField.disabled=valueField.disabled=locked || !canStimulate(run);
+  tickField.setAttribute('aria-invalid',String(!!text && badTick));
+  valueField.setAttribute('aria-invalid',String(!!valueField.value && badValue));
+  setText(form.querySelector('.stimulusIssue'),text && badTick ?
+    'Укажите целый номер такта от '+run.ticks+' до 3199.' :
+    valueField.value && badValue ? 'Укажите амплитуду от 0 до 1.' : '');
+  const button=form.querySelector('button');
+  button.disabled=tickField.disabled || badTick || badValue;
+  return button.disabled ? null : {tick,amplitude};
+}
+
+function renderRuns(runs,queue) {
+  if(!isDigest(queue) || !Array.isArray(runs) || !runs.every(validRun) ||
+     new Set(runs.map(r=>r.id)).size!==runs.length)
     throw Error();
   // Update existing controls in place so polling does not steal keyboard focus.
   const list=$('runs');
+  if(queueId && queueId!==queue) {
+    // IDs can occur in several workspaces. Never transfer an editor,
+    // selection or result to a same-numbered run after a reconnect.
+    list.replaceChildren();
+    followId=null;
+    pointers?.abort();
+    result=draw=null;
+    $('runResult').hidden=true;
+    setText($('resultNote'),'');
+    setText($('commandNote'),'Открыта другая очередь. Проверьте задание перед отправкой команды.');
+    if(designer?.run?.state==='accepted')
+      designer.run={state:'rejected',note:'Запуск принят в другой рабочей области.'};
+  }
+  list.dataset.queue=queueId=queue;
+  queueRefused=false;
   const firstView=!list.children.length;
   const current=new Map([...list.children].map(node=>[node.dataset.runId,node]));
   let follow;
@@ -1822,9 +1949,13 @@ function renderRuns(runs) {
     // History can be long. Do not rewrite unchanged rows at every poll.
     const previous=row.lastRun;
     if(previous && sameExperiment(previous,run) && previous.state===run.state && previous.ticks===run.ticks &&
-        previous.created===run.created && previous.diagnostic===run.diagnostic) continue;
+        previous.created===run.created && previous.diagnostic===run.diagnostic &&
+        previous.scheduled===run.scheduled && previous.confirmed===run.confirmed && previous.applied===run.applied &&
+        previous.unconfirmed===run.unconfirmed) continue;
     row.lastRun=run;
+    row.controlLocks=null;
     showSource(row,run,row.querySelector('.runSource'));
+    renderSchedule(row,run);
     row.dataset.state=run.state;
     const name='Запуск №'+run.id;
     setText(row.querySelector('strong'),name);
@@ -1845,7 +1976,7 @@ function renderRuns(runs) {
       cancel:cancellable.includes(run.state), result:run.state==='completed'
     };
     row.querySelector('.runActions').setAttribute('aria-label',name);
-    for(const button of row.querySelectorAll('button')) button.hidden=!allowed[button.dataset.action];
+    for(const button of row.querySelectorAll('.runActions button')) button.hidden=!allowed[button.dataset.action];
   }
   for(const row of current.values()) row.remove();
   if(follow || firstView) {
@@ -1871,7 +2002,8 @@ async function refresh() {
   try {
     const response=await request('/api/runs',null,controller);
     if(controller!==polling) return;
-    renderRuns(response.runs);
+    renderRuns(response.runs,response.queue);
+    awaitingQueue=false;
     connection('online');
     if(response.runs.some(run=>cancellable.includes(run.state) || run.state==='cancelling')) interval=750;
   } catch(error) {
@@ -1896,34 +2028,76 @@ function remember(command) {
   } catch { /* The same command remains available in this tab until reload. */ }
 }
 
-function describe({action,id,paused,experiment:kind,pid,revision,amplitude}) {
+function staleCommand() {
+  return !!pending && (!isDigest(pending.queue) || queueRefused || (!!queueId && pending.queue!==queueId));
+}
+
+function bindDiscard() {
+  const discard=document.createElement('button');
+  discard.type='button';
+  discard.id='discardCommand';
+  discard.className='quiet';
+  discard.hidden=true;
+  discard.textContent='Сбросить повтор';
+  discard.setAttribute('aria-describedby','commandNote');
+  discard.onclick=()=>{
+    if(sending || !staleCommand()) return;
+    if(designer?.run?.target===pending) designer.run=null;
+    remember(null);
+    setText($('commandNote'),'Повтор удалён. Новых команд не отправлено. Проверьте прежнюю очередь отдельно.');
+    enableControls();
+    $('commandNote').focus();
+  };
+  $('retryCommand').after(discard);
+}
+
+function describe({action,id,paused,experiment:kind,pid,revision,amplitude,tick,mode}) {
   if(action==='submit') {
     const label=kind===snapshot ? 'запуск по снимку Fig5 · PID '+pid+' · амплитуда '+decimal(amplitude)+
       ' · редакция '+revision : 'запуск исходного Fig5';
-    return label+(paused ? ' с паузы' : '');
+    return label+(mode==='interactive' ? ' в интерактивном режиме с паузы' : paused ? ' с паузы' : '');
   }
+  if(action==='stimulate') return 'запуск №'+id+' · перед тактом '+tick+' · амплитуда '+decimal(amplitude);
   return ({pause:'пауза',resume:'продолжение',cancel:'отмена'})[action]+' для №'+id;
 }
 
 function uncertain() {
-  $('commandNote').textContent='Нет подтверждения команды «'+describe(pending)+'». Можно повторить отправку той же команды.';
+  if(staleCommand()) {
+    const reason=isDigest(pending.queue) ? messages.get('workspace_changed') :
+      'Сохранённая команда не содержит проверяемого адреса очереди. Повтор заблокирован.';
+    setText($('commandNote'),reason+' Сброс повтора не отменяет уже переданную команду.');
+    return;
+  }
+  setText($('commandNote'),'Нет подтверждения команды «'+describe(pending)+'». '+
+    (queueId ? 'Можно повторить отправку той же команды.' : 'Проверяем адрес очереди.'));
 }
 
 function restorePending() {
+  let raw;
+  try {raw=sessionStorage.getItem(pendingKey);} catch {return;}
+  if(raw===null) return;
+  // Keep old or malformed entries blocked until explicitly dismissed.
+  // In particular, never attach today's queue to an unaddressed retry.
+  pending={};
   try {
-    const saved=JSON.parse(sessionStorage.getItem(pendingKey));
-    if(!uuid(saved?.command)) return;
-    const {action,id,paused}=saved, count=Object.keys(saved).length;
+    const saved=JSON.parse(raw);
+    if(!uuid(saved?.command) || !isDigest(saved.queue)) return;
+    const {action,id,paused}=saved, count=Object.keys(saved).length-1;
     if(action==='submit' && typeof paused==='boolean') {
-      if((saved.experiment===experiment && count===4) ||
-         (saved.experiment===snapshot && count===10 && validTarget(saved))) pending=saved;
+      if(Object.hasOwn(saved,'mode') && (saved.mode!=='interactive' || !paused)) return;
+      const size=count-(saved.mode==='interactive' ? 1 : 0);
+      if((saved.experiment===experiment && size===4) ||
+         (saved.experiment===snapshot && size===10 && validTarget(saved))) pending=saved;
+    } else if(action==='stimulate' && count===5 && isId(id) && validTick(saved.tick) && validAmplitude(saved.amplitude)) {
+      pending=saved;
     } else if(['pause','resume','cancel'].includes(action) && isId(id) && count===3) pending=saved;
-    if(pending) uncertain();
-  } catch { /* No readable session storage. Never infer a new command. */ }
+  } catch { /* Never infer a replacement command. */ }
+  finally {uncertain();}
 }
 
 async function send(command) {
-  if(sending || (pending && pending!==command) || $('connection').dataset.state!=='online') return;
+  if(sending || (pending && pending!==command) || !queueId || command.queue!==queueId ||
+     staleCommand() || $('connection').dataset.state!=='online') return;
   stopPolling();
   const fromDesigner=command.experiment===snapshot;
   const updateRun=(state,note='',runId='')=>{
@@ -1942,14 +2116,23 @@ async function send(command) {
        (command.action!=='submit' && reply.id!==command.id)) throw Error();
     remember(null);
     if(command.action==='submit') followId=reply.id;
+    if(command.action==='stimulate') {
+      const row=[...$('runs').children].find(item=>item.dataset.runId===reply.id);
+      if(row?.stimulusForm) row.stimulusForm.querySelector('.stimulusAmplitude').value='';
+    }
     const accepted='Диспетчер принял запуск №'+reply.id+
       (fromDesigner ? ' по снимку Fig5 с амплитудой '+decimal(command.amplitude)+'. Окна можно закрыть.' : '.');
     updateRun('accepted',accepted,reply.id);
     $('commandNote').textContent=command.action==='submit'
-      ? accepted
+      ? accepted+(command.mode==='interactive' ? ' Дождитесь паузы в очереди.' : '')
+      : command.action==='stimulate' ? 'Команда «'+describe(command)+'» передана диспетчеру. Сверьте число подтверждённых команд в очереди.'
       : 'Принята команда «'+describe(command)+'».';
   } catch(error) {
-    if(error instanceof Rejection) {
+    if(error instanceof Rejection && error.code==='workspace_changed') {
+      queueRefused=true;
+      updateRun('unknown');
+      connection('offline','Проверяем рабочую область диспетчера…');
+    } else if(error instanceof Rejection) {
       remember(null);
       $('commandNote').textContent='Команда отклонена. '+error.message;
       updateRun('rejected',$('commandNote').textContent);
@@ -1962,6 +2145,9 @@ async function send(command) {
     }
   } finally {
     sending=false;
+    // A reply confirms delivery to the dispatcher. Only a fresh queue
+    // snapshot can authorize the next operation on the paused worker.
+    awaitingQueue=command.action==='stimulate' || command.action==='resume' || command.action==='cancel';
     enableControls();
     if(fromDesigner && active() && designer?.run?.target===command && document.activeElement===document.body)
       $('designerRunNote').focus({preventScroll:true});
@@ -2004,6 +2190,36 @@ function zoom(next,i=index) {
   select(i<views[view].lo || i>views[view].hi ? 895 : i);
 }
 
+function showJournal(changes) {
+  const journal=$('runJournal'), list=$('runChanges');
+  list.replaceChildren();
+  journal.hidden=!changes;
+  if(!changes) return;
+  journal.open=true;
+  setText($('runChangeCount'),'· '+changes.length);
+  setText($('runJournalHint'),changes.length ?
+    'Изменения применены перед указанными тактами. Для перехода к отсчёту выберите такт. На графике время указано на конец такта.' :
+    'За время расчёта амплитуда не менялась.');
+  for(const entry of changes) {
+    const {completedTicks:tick,order,actor,commandId,previous,accepted}=entry;
+    const item=document.createElement('li'), jump=document.createElement('button');
+    Object.assign(item.dataset,{tick,order,actor,commandId,previous,accepted});
+    jump.type='button';
+    jump.className='link';
+    jump.textContent='Такт '+tick+' · '+fmt(entry.modelTimeSeconds*1000)+' мс';
+    jump.onclick=()=>{
+      zoom('all',Number(tick));
+      $('runCursor').focus();
+    };
+    const change=document.createElement('strong');
+    change.textContent=decimal(previous)+' → '+decimal(accepted);
+    const origin=document.createElement('span');
+    origin.textContent=(actor==='window' ? 'Окно' : 'Браузер')+' · команда №'+commandId+' · порядок '+order;
+    item.append(jump,change,origin);
+    list.append(item);
+  }
+}
+
 function showResult(reply) {
   const {id,data,matchesArchive,source}=reply;
   pointers?.abort();
@@ -2012,13 +2228,15 @@ function showResult(reply) {
   peaks=maxima(result);
   draw=createPlot($('runPlot'),result,select,pointers.signal);
   showSource($('runResult'),reply,$('runSource'));
+  showJournal(reply.changes);
   $('runTitle').textContent='Результат запуска №'+id+' · Fig5';
   $('runMatch').dataset.match=String(matchesArchive);
   $('runMatch').textContent=matchesArchive ? 'Значения совпадают с архивом в пределах допуска.' :
-    source && source.amplitude!==1 ? 'Значения отличаются от архива. В архиве амплитуда равна 1, в снимке — '+
+    !reply.mode && source && source.amplitude!==1 ? 'Значения отличаются от архива. В архиве амплитуда равна 1, в снимке — '+
       decimal(source.amplitude)+'.' : 'Значения отличаются от архива.';
-  $('runScope').hidden=!source;
-  if(source) setText($('runScope'),'Сравниваются только числа. Расчёт по снимку не подтверждает воспроизведение статьи и не меняет отметки в упражнении.');
+  $('runScope').hidden=!source && !reply.mode;
+  if(reply.mode==='interactive') setText($('runScope'),'С исходным Fig5 сравниваются только числа. Интерактивный расчёт не подтверждает воспроизведение статьи и не меняет отметки в упражнении.');
+  else if(source) setText($('runScope'),'Сравниваются только числа. Расчёт по снимку не подтверждает воспроизведение статьи и не меняет отметки в упражнении.');
   peakButtons.forEach((b,k)=>{b.querySelector('strong').textContent=time(peaks[k]);});
   $('runDelay').textContent=fmt((peaks[1]-peaks[0])/8)+' мс';
   $('runResult').hidden=false;
@@ -2026,32 +2244,64 @@ function showResult(reply) {
   if(active()) $('runTitle').focus();
 }
 
-// An intact time axis alone cannot establish that the requested stimulus
-// reached the model. Check both pulses and every intervening sample.
+// The journal is in application order. IDs reflect submission order, which
+// may differ across ticks. Even a write of the existing value needs a row.
+function pulses(run,changes) {
+  let value=run.source?.amplitude??1;
+  const pair=[value,value];
+  if(!Array.isArray(changes) || changes.length!==run.applied) return null;
+  const seen=new Set(), channel=run.source ? changes[0]?.channelId : '1';
+  let tick=-1, order=-1, previousId=0;
+  for(const entry of changes) {
+    if(!entry || Object.keys(entry).length!==10 || entry.runId!==run.id ||
+       !isId(entry.commandId) || Number(entry.commandId)>changes.length || seen.has(entry.commandId) ||
+       !isId(entry.channelId) || entry.channelId!==channel ||
+       !['browser','window'].includes(entry.actor) || entry.target?.object!=='PGenerator' ||
+       entry.target.parameter!=='Amplitude' || entry.target.unit!=='1' || Object.keys(entry.target).length!==3 ||
+       entry.previous!==value || !validAmplitude(entry.accepted)) return null;
+    const n=Number(entry.completedTicks);
+    if(!validTick(n) || String(n)!==entry.completedTicks || n<tick || (n===tick && Number(entry.commandId)<=previousId) ||
+       !Number.isFinite(entry.modelTimeSeconds) || Math.abs(entry.modelTimeSeconds-n/8000)>1e-12) return null;
+    order=n===tick ? order+1 : 0;
+    if(entry.order!==String(order)) return null;
+    seen.add(entry.commandId);
+    previousId=Number(entry.commandId);
+    tick=n;
+    value=entry.accepted;
+    if(tick<=800) pair[0]=value;
+    if(tick<=2400) pair[1]=value;
+  }
+  return pair;
+}
+
 function validResult(reply,run) {
   if(reply.id!==run.id || !validExperiment(reply) || !sameExperiment(reply,run) ||
      typeof reply.matchesArchive!=='boolean' || !validFig5(reply.data,'run')) return false;
   const amplitude=run.source?.amplitude??1;
-  if(reply.matchesArchive && amplitude!==1) return false;
+  if(!run.mode && Object.hasOwn(reply,'changes')) return false;
+  const pair=run.mode==='interactive' ? pulses(run,reply.changes) : [amplitude,amplitude];
+  if(!pair || (reply.matchesArchive && pair.some(value=>value!==1))) return false;
   return reply.data.samples.every((r,i)=>{
-    const pulse=(i>=800 && i<808) || (i>=2400 && i<2408);
-    return r[8]===(pulse ? amplitude : 0);
+    const expected=i>=800 && i<808 ? pair[0] : i>=2400 && i<2408 ? pair[1] : 0;
+    return r[8]===expected;
   });
 }
 
 async function openResult(run) {
   if(loading) return;
-  const id=run.id;
+  const id=run.id, queue=queueId;
   loading=true;
   enableControls();
   $('resultNote').textContent='Читаем результат запуска №'+id+'…';
   $('runResult').hidden=true;
   try {
     const reply=await request('/api/runs/'+id+'/result');
+    if(queue!==queueId) return;
     if(!validResult(reply,run)) throw new Rejection('Проверьте источник и запись сигнала. Данные не прошли сверку.');
     showResult(reply);
     $('resultNote').textContent='';
   } catch(error) {
+    if(queue!==queueId) return;
     $('resultNote').textContent='Не удалось открыть результат №'+id+'. '+
       (error instanceof Rejection ? error.message : 'Проверьте связь и повторите запрос.');
     refresh();
@@ -2063,19 +2313,30 @@ async function openResult(run) {
 
 export function start(archiveReady) {
   $('dispatch').hidden=false;
+  bindDiscard();
   bindDesigner();
   bindLab();
   bindOpening();
+  bindInteractive($('startInteractive'),$('startPaused'),$('interactiveHint'));
   restorePending();
-  $('submitRun').onclick=()=>send({action:'submit',command:crypto.randomUUID(),experiment,paused:$('startPaused').checked});
+  $('submitRun').onclick=()=>send({action:'submit',command:crypto.randomUUID(),experiment,queue:queueId,
+    ...launchOptions($('startInteractive'),$('startPaused'))});
   $('retryCommand').onclick=()=>{if(pending) send(pending);};
   $('refreshRuns').onclick=refresh;
   $('runs').onclick=e=>{
-    const button=e.target.closest('button');
+    const button=e.target.closest('.runActions button');
     if(!button || button.disabled || button.hidden) return;
     const {action}=button.dataset, run=button.closest('li').lastRun;
     if(action==='result') openResult(run);
-    else send({action,command:crypto.randomUUID(),id:run.id});
+    else send({action,command:crypto.randomUUID(),id:run.id,queue:queueId});
+  };
+  $('runs').oninput=e=>{
+    if(e.target.closest('.stimulusForm')) validateStimulus(e.target.closest('li'));
+  };
+  $('runs').onsubmit=e=>{
+    e.preventDefault();
+    const row=e.target.closest('li'), values=validateStimulus(row);
+    if(values) send({action:'stimulate',id:row.lastRun.id,command:crypto.randomUUID(),queue:queueId,...values});
   };
   $('backToQueue').onclick=()=>$('queueTitle').focus();
   $('runCursor').oninput=e=>select(Number(e.target.value));

@@ -45,6 +45,7 @@ bool loadResult(const QString& dir, const ExperimentRecord& job, RunResult& resu
                 QByteArray& trace, QString& error, const Fig5Schedule* expected = nullptr,
                 ExperimentRecord* verified = nullptr, Id* unconfirmed = nullptr);
 bool browserResult(const QByteArray& trace, const QJsonArray& reference,
-                   QJsonObject& data, bool& matchesArchive, QString& error, FixedFig5Stimulus stimulus);
+                   QJsonObject& data, bool& matchesArchive, QString& error, FixedFig5Stimulus stimulus,
+                   const ExperimentRecord* interactive = nullptr);
 
 } // namespace NMSDK::portal

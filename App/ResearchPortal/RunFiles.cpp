@@ -384,7 +384,20 @@ bool saveControl(const QString& dir, const ExperimentRecord& job, const QString&
 
 QString requestedAction(const QString& dir, const ExperimentRecord& job, QString& error, Fig5Schedule* schedule)
 {
-    const auto bytes = readLimited(dir + "/control.json", 65536);
+    const auto path = dir + "/control.json";
+    auto bytes = readLimited(path, 65536);
+#ifdef Q_OS_WIN
+    // An overlapping lock can also deny a reader access to the previous
+    // complete file during replacement. Hold the model at this boundary.
+    // Retry only unreadable bytes, never reuse the previous action. Any
+    // readable invalid command still fails validation immediately.
+    for (unsigned attempt = 1; bytes.isEmpty() && attempt <= 8; ++attempt) {
+        const QFileInfo info(path);
+        if (!info.isFile() || link(info) || info.size() <= 0 || info.size() > 65536) break;
+        QThread::msleep(5u * attempt);
+        bytes = readLimited(path, 65536);
+    }
+#endif
     auto obj = QJsonDocument::fromJson(bytes).object();
     const auto invalid = [&]() -> QString {
         error = "Missing or invalid control record";
@@ -493,12 +506,19 @@ bool loadResult(const QString& dir, const ExperimentRecord& job, RunResult& resu
 }
 
 bool browserResult(const QByteArray& trace, const QJsonArray& reference,
-                   QJsonObject& data, bool& matchesArchive, QString& error, FixedFig5Stimulus stimulus)
+                   QJsonObject& data, bool& matchesArchive, QString& error, FixedFig5Stimulus stimulus,
+                   const ExperimentRecord* interactive)
 {
     if (trace.size() != tickCount * rowBytes || reference.size() != tickCount)
         return fail(error, "Incomplete comparison");
     QJsonArray samples;
-    if (!traceRows(trace, error, stimulus, &samples)) return false;
+    if (interactive) {
+        if (interactive->run.mode != ExperimentMode::Interactive || !interactive->result ||
+            interactive->result->outcome != Outcome::Completed)
+            return fail(error, "Missing completed interactive result");
+        const auto pulses = Fig5PulseTrace::from(stimulus.amplitude, *interactive, error);
+        if (!pulses || !traceRows(trace, error, *pulses, &samples)) return false;
+    } else if (!traceRows(trace, error, stimulus, &samples)) return false;
     matchesArchive = true;
     for (int i = 0; i < tickCount; ++i) {
         const auto row = samples.at(i).toArray();

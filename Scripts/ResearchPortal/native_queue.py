@@ -179,6 +179,7 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--browser", choices=("chromium", "firefox"))
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--schedule", action="store_true")
     args = parser.parse_args()
     for name in paths:
         setattr(args, name, getattr(args, name).resolve(strict=True))
@@ -217,8 +218,12 @@ def main():
             browser = NativeBrowser(stack, args, session)
         elif args.out:
             args.out.mkdir(parents=True, exist_ok=False)
-        report = exercise(api, steps, known[first][0], browser, original, other)
-        captures(steps, args.out)
+        if args.schedule:
+            from schedule_clients import exercise as scheduled_run
+            report = scheduled_run(api, steps, known[first][0], browser, original, other, args.out)
+        else:
+            report = exercise(api, steps, known[first][0], browser, original, other)
+            captures(steps, args.out)
         require(project_files(base, files) == before and not any(copies.iterdir()),
                 "Queue activity wrote to the original projects or created a saved copy")
         require({p.name: sha(p) for p in session.project.iterdir()} == session.before,
@@ -232,6 +237,12 @@ def main():
               "late confirmation invalidated", "lost reply with same command retry", "changed queue refused"]
     if args.browser:
         checks += ["browser provenance", "incomplete result rejected", "browser resume and submit"]
+    if args.schedule:
+        checks = ["Qt interactive run", "worker acknowledgement on pause", "four mixed commands",
+                  "same signal and trace as worker", "portal resume", "Qt cancellation of second run",
+                  "no implicit save", "unchanged projects"]
+        if args.browser:
+            checks += ["browser input validation", "omission refused", "journal navigation"]
     print(json.dumps(dict(report, status="passed", browser=args.browser, checks=checks,
                           gui_sha256=sha(args.gui), driver_sha256=sha(args.driver)), indent=2))
 

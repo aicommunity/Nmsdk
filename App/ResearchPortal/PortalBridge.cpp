@@ -30,7 +30,8 @@ public:
 
     void start(const QString& name, const QByteArray& command, const QString& expectedPid)
     {
-        const auto request = QJsonDocument::fromJson(command).object();
+        auto request = QJsonDocument::fromJson(command).object();
+        request.remove("queue"); // Transport binding, forwarded unchanged in command.
         snapshot_ = request.value("action")=="snapshot";
         instances_ = request.value("action")=="instances";
         windowList_ = request.size() == 1 && request.value("action") == "windowList";
@@ -134,13 +135,14 @@ private:
             if (!snapshot_ && object.contains("opening")) return invalidReply();
             if (!designerRequest_.isEmpty()) return designerReply(object);
             const auto ok = object.value("ok");
-            // The queue identity belongs to windowList alone. It never
-            // crosses the HTTP bridge, even in a mismatched IPC reply.
+            // Raw owner and machine IDs belong to windowList alone. Only
+            // an opaque queue fingerprint crosses the HTTP bridge.
             if (!windowList_ && (object.contains("owner") || object.contains("machine")))
                 return invalidReply();
             if (runList_ && ok.toBool()) {
                 if (!object.value("runs").isArray() || object.value("runs").toArray().size() > 2000 ||
-                    object.size() != (windowList_ ? 4 : 2)) return invalidReply();
+                    object.size() != (windowList_ ? 4 : 3)) return invalidReply();
+                if (!windowList_ && !designer::validDigest(object.value("queue").toString())) return invalidReply();
                 if (windowList_ && (!designer::validId(object.value("owner").toString()) ||
                                     !designer::validId(object.value("machine").toString()))) return invalidReply();
             }
@@ -189,7 +191,7 @@ QByteArray runCommand(bool post, const QByteArray& path, const QByteArray& body)
         return QJsonDocument(QJsonObject{{"action", "result"}, {"id", id}}).toJson(QJsonDocument::Compact);
     }
     if (path != "/api/runs" && path != "/api/designer" && path != "/api/instances" && path != "/api/lab") return {};
-    const auto object = QJsonDocument::fromJson(body).object();
+    auto object = QJsonDocument::fromJson(body).object();
     // No permitted string contains a comma. Duplicate keys that Qt would
     // collapse must not pass as a valid flat command.
     if (object.size() != body.count(',') + 1) return {};
@@ -205,17 +207,28 @@ QByteArray runCommand(bool post, const QByteArray& path, const QByteArray& body)
         if (object.value("action") == "capture" || !designer::validCommand(object)) return {};
         return QJsonDocument(object).toJson(QJsonDocument::Compact);
     }
+    // The browser pins retries to the queue it actually observed. Preserve
+    // this field on IPC, but validate the original flat command separately.
+    const auto queue = object.take("queue");
+    if (!queue.isUndefined() && !designer::validDigest(queue.toString())) return {};
     if (!designer::validUuid(object.value("command"))) return {};
     const auto action = object.value("action").toString();
     if (action == "submit") {
-        const bool archive = object.size() == 4 && object.value("experiment") == "neuron:variant:Fig5" &&
+        const bool archive = designer::validSubmissionMode(object, 4) && object.value("experiment") == "neuron:variant:Fig5" &&
                              object.value("paused").isBool();
         if (!archive && !designer::validSubmission(object)) return {};
+    } else if (action == "stimulate") {
+        const auto tick = object.value("tick").toInt(-1);
+        const auto amplitude = object.value("amplitude");
+        if (object.size() != 5 || !designer::validId(object.value("id").toString()) ||
+            tick < 0 || tick >= 3200 || !designer::validNumber(amplitude) ||
+            amplitude.toDouble() < 0. || amplitude.toDouble() > 1.) return {};
     } else if (action == "pause" || action == "resume" || action == "cancel") {
         if (object.size() != 3 || !designer::validId(object.value("id").toString())) return {};
     } else {
         return {};
     }
+    if (!queue.isUndefined()) object.insert("queue", queue);
     return QJsonDocument(object).toJson(QJsonDocument::Compact);
 }
 

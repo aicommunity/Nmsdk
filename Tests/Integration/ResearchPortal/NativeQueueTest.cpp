@@ -208,7 +208,13 @@ int main(int argc, char** argv)
         CHECK(captures == 2 && native != browser);
         saved = immediate(queue,desktops,query);
         const auto web = immediate(queue,desktops,{{"action","list"}});
-        CHECK(web.size() == 2 && web.value("runs") == saved.value("runs"));
+        CHECK(web.size() == 3 && web.value("runs") == saved.value("runs"));
+        CHECK(designer::validDigest(web.value("queue").toString()));
+        auto stale = second;
+        stale.insert("queue",QString(64,'b'));
+        refused(immediate(queue,desktops,stale),"workspace_changed");
+        stale.insert("queue",web.value("queue"));
+        CHECK(immediate(queue,desktops,stale) == browser);
         const auto runs = web.value("runs").toArray();
         CHECK(runs.size() == 2 && runs.first().toObject().value("initiatedBy") == "window");
         CHECK(!runs.last().toObject().contains("initiatedBy"));

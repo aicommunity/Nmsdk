@@ -137,7 +137,27 @@ dialog a{display:block;margin:8px 0}
 .runStatus progress{display:block;flex-basis:100%;height:10px;accent-color:var(--green);min-width:0}
 .runActions{justify-content:flex-end;gap:8px}
 .runActions .quiet{padding:7px 12px;font-size:14px;min-height:38px}
-.diagnostic,.runSource{grid-column:1/-1}
+.diagnostic,.runSource,.scheduleStatus,.stimulusForm{grid-column:1/-1}
+.scheduleStatus,#interactiveHint{color:var(--strong);font-size:14px}
+#interactiveHint{margin-top:8px}
+.scheduleStatus{font-variant-numeric:tabular-nums}
+#runs [data-unconfirmed] .scheduleStatus{color:var(--rust)}
+.stimulusForm{
+  display:grid;grid-template-columns:repeat(2,minmax(0,10rem)) auto;gap:8px 14px;
+  justify-content:start;align-items:end;background:var(--paper);border-radius:10px;padding:12px 14px;font-size:14px
+}
+.stimulusForm p{grid-column:1/-1;color:var(--muted)}
+.stimulusForm label{display:grid;gap:4px;min-width:0}
+.stimulusForm .stimulusIssue{color:var(--rust)}
+.stimulusIssue:empty{display:none}
+.stimulusForm button{min-height:44px}
+#runJournal{padding:14px 18px;margin:0 0 16px}
+#runJournalHint,#runChanges{font-size:14px;color:var(--muted)}
+#runChanges{margin:0;padding:0;list-style:none;max-height:17rem;overflow:auto;font-variant-numeric:tabular-nums}
+#runChanges li{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:6px 4px}
+#runChanges li+li{border-top:1px solid var(--stroke)}
+#runChanges strong{color:var(--ink)}
+#runChanges button{min-height:32px;text-align:left}
 .runSource,#runSource{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .runSource{margin-top:-4px}
 #runSource{margin:-6px 0 16px}
@@ -226,11 +246,11 @@ dialog a{display:block;margin:8px 0}
 .designerFields{display:grid;grid-template-columns:1fr 1fr 1.15fr auto;align-items:start;gap:12px 20px;margin-top:18px}
 .designerFields>*{min-width:0}
 .designerFields label,.designerReading{display:grid;gap:4px}
-.designerFields input,.designerFields select,#designerCurrent{
+.designerFields input,.designerFields select,#designerCurrent,.stimulusForm input{
   width:100%;min-width:0;min-height:44px;font:inherit;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums
 }
-.designerFields input,.designerFields select{border-radius:8px;border:1px solid #849f9a;background:white;padding:8px 10px}
-.designerFields input[aria-invalid=true]{border-color:var(--rust)}
+.designerFields input,.designerFields select,.stimulusForm input{border-radius:8px;border:1px solid #849f9a;background:white;padding:8px 10px}
+.designerFields input[aria-invalid=true],.stimulusForm input[aria-invalid=true]{border-color:var(--rust)}
 .designerFields input:read-only,.designerFields select:disabled{background:#edf1ef}
 #designerCurrent{display:flex;align-items:center;color:var(--strong);font-size:21px;font-weight:600}
 #designerApply{min-height:44px;margin-top:25px}
@@ -334,6 +354,10 @@ dialog a{display:block;margin:8px 0}
   #designerProof dl{grid-template-columns:minmax(0,1fr);gap:1px}
   #designerProof dt:not(:first-child){margin-top:7px}
   #runs li{grid-template-columns:minmax(0,1fr)}
+  .stimulusForm{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
+  .stimulusForm button{grid-column:1/-1;justify-content:center}
+  #runJournal{padding:12px}
+  #runChanges li{gap:4px 12px}
   .dispatchBar,.setup{gap:6px}
   .runName{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
   .runName time,.tickCount,#reference,.launch,.dispatchBar{font-size:13px}

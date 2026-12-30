@@ -29,12 +29,15 @@ private:
     void validate(QJsonObject& row, const ExperimentRecord& job, QString& error);
     void launch(QJsonObject& row, const ExperimentRecord& job, QString& error);
     bool readRequest(const QJsonObject& row, ExperimentRecord& job, QString& error) const;
-    bool acceptReceipt(QJsonObject& row, const ExperimentRecord& job, QByteArray& trace, QString& error);
+    bool acceptReceipt(QJsonObject& row, const ExperimentRecord& job, QByteArray& trace, QString& error,
+                       ExperimentRecord* verified = nullptr);
     bool persist(const QJsonArray& rows, const QJsonObject& commands, QString& error);
     bool replace(int index, const QJsonObject& row, QString& error);
     QString folder(const QJsonObject& row) const;
     QJsonObject result(int index);
     QJsonObject list() const;
+    QString queueId() const;
+    bool sameRequest(const QJsonObject& row, const ExperimentRecord& job, const QString& sha) const;
     void submitDesigner(DesktopDirectory& desktops, const QJsonObject& request, Interface origin,
                         DesktopDirectory::Reply reply);
     QJsonObject change(const QJsonObject& request, Interface origin, const QJsonObject& source = {});
