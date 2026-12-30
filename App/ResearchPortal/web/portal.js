@@ -143,9 +143,10 @@ function restoreIrisSkills() {
   } catch { warn('Личные результаты Iris2022 недоступны для этого адреса.'); }
 }
 
+let guide;
 function page(moveFocus=false) {
   const hash=location.hash.slice(1);
-  const name=['course','fig5','fig5-signals','iris2022','help','control','servers'].includes(hash)?hash:'fig5';
+  const name=hash.startsWith('help/') ? 'help' : ['course','fig5','fig5-signals','iris2022','help','control','servers'].includes(hash)?hash:'fig5';
   document.querySelectorAll('.page').forEach(section=>{section.hidden=section.id!==name;});
   const paper=['fig5','fig5-signals','iris2022'].includes(name);
   $('papers').hidden=!paper;
@@ -165,6 +166,11 @@ function page(moveFocus=false) {
   if(name==='servers') openServers();
   else serverModule?.close();
   if(name==='course') restoreIrisSkills();
+  if(name==='help') {
+    (guide ??= import('./guide.js')).then(m=>m.show(hash,moveFocus)).catch(()=>{
+      $('guideStatus').textContent='Не удалось открыть справку. Обновите страницу.';
+    });
+  } else if($('guideFigure').open) $('guideFigure').close();
 }
 
 // A sample reports the potential at t1. The event offset is relative to t0,

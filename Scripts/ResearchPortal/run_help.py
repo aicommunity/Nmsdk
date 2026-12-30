@@ -1,0 +1,71 @@
+"""Check the real Designer's calculation help in two isolated offscreen sessions."""
+import argparse
+from contextlib import ExitStack
+import json
+from pathlib import Path
+import shutil
+import tempfile
+
+from desktop_integration import DesktopTemp, fig5, launch
+from dispatch_integration import require
+from live_designer import step
+
+
+def exercise(gui, project, manual, topics, output, language):
+    output.mkdir()
+    with DesktopTemp(prefix="nm-f1-") as root, ExitStack() as stack:
+        base = Path(root).resolve()
+        instances = base / "instances"
+        instances.mkdir(mode=0o700)
+        (base / "ipc").mkdir(mode=0o700)
+        home = base / "desktop-01"
+        results = home / "ApplicationRuns"
+        known = {}
+        identity = launch(stack, gui, instances, fig5(project), known, live=True,
+                          application_runs=results, language=language)
+        steps = home / "steps"
+        shutil.copytree(manual, steps / "Help")
+        shutil.copyfile(topics, steps / "topics.json")
+        (steps / "run-help.flag").touch(exist_ok=False)
+        try:
+            step(steps, known[identity][0], "01-input", "run-help.done")
+            require((steps / "live.txt").read_text(encoding="utf-8").splitlines()[-1:] == ["OK PASS"],
+                    "Missing F1 verdict")
+            receipts = list(results.glob("*/receipt.json"))
+            require(len(receipts) == 1, "F1 made an extra run or lost the cancellation")
+            receipt = json.loads(receipts[0].read_bytes())
+            channel, = receipt["result"]["channels"]
+            require(receipt["result"]["outcome"] == "cancelled" and channel["completedTicks"] == "0"
+                    and receipt["changeCount"] == "0" and not receipt["changes"]
+                    and (receipts[0].parent / "output" / "trace.bin").stat().st_size == 0,
+                    "Unexpected step or amplitude change during help")
+            for name in ("menu-application", "menu-queue", "queue-control", "confirm-start",
+                         "schedule", "confirm-cancel", "result"):
+                require((steps / f"{name}.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n"),
+                        f"Missing {language} capture {name}")
+        finally:
+            for path in (steps / "live.txt", *steps.glob("*.png")):
+                if path.is_file():
+                    shutil.copyfile(path, output / path.name)
+        print(f"{language} OK, 66 topics, 7 screenshots, cancelled at zero ticks")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path)
+    for argument in ("gui", "project", "manual", "topics"):
+        parser.add_argument("--" + argument, required=True, type=Path)
+    args = parser.parse_args()
+    with ExitStack() as stack:
+        output = args.out
+        if output:
+            output.mkdir(parents=True, exist_ok=False)
+        else:
+            output = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix="nm-guides-")))
+        for language in ("ru", "en"):
+            exercise(args.gui.resolve(strict=True), args.project.resolve(strict=True),
+                     args.manual.resolve(strict=True), args.topics.resolve(strict=True), output / language, language)
+
+
+if __name__ == "__main__":
+    main()

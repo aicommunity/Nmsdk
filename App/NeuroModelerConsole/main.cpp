@@ -16,6 +16,7 @@
 #include <boost/program_options/options_description.hpp>
 #include <boost/program_options/parsers.hpp>
 #include "ClDescGenerator.h"
+#include "ConsoleHelp.h"
 #include "ModelTimeSaveSchedule.h"
 #include "../../../Rdk/Deploy/Include/rdk_cpp_initdll.h"
 #include "../../../Rdk/Core/Application/UAppCore.h"
@@ -168,6 +169,7 @@ parser.addOption(checkConfigOption);
   return replay ? NMSDK::portal::replayPortalWorker(path) : NMSDK::portal::runPortalWorker(path);
  }
 #endif
+ console_help::beforeProcess(parser);
  parser.process(a);
 
  auto buildForwardArgs = [&parser]() {

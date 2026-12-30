@@ -249,7 +249,7 @@ def check_browser(engine, url, output):
         rejected = negative_controls(context, url, archive)
         browser.close()
     check(not failures, str(failures))
-    check(set(requests) == {"/", "/portal.js", "/portal.css", "/plot.js", "/archive/Fig5.json",
+    check(set(requests) == {"/", "/portal.js", "/portal.css", "/guide.css", "/plot.js", "/archive/Fig5.json",
                             "/iris.js", "/iris.css", ARCHIVE}, f"Unexpected requests: {set(requests)}")
     return dict(status="passed", browser=engine, canonical=CANONICAL, stages=stages,
                 responses=150*len(stages), structure=10*len(stages), rejected=rejected,

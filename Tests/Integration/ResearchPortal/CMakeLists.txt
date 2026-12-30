@@ -75,6 +75,11 @@ endif()
 set(NMSDK_PORTAL_BROWSER_PYTHON "" CACHE FILEPATH "Optional Playwright Python for local portal acceptance tests")
 if(NMSDK_PORTAL_BROWSER_PYTHON)
     foreach(browser IN ITEMS chromium firefox)
+        add_test(NAME ResearchPortal.Guide.${browser}
+            COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                    "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_guide.py"
+                    --exe "$<TARGET_FILE:NeuroModelerPortal>" --browser "${browser}")
+        set_tests_properties(ResearchPortal.Guide.${browser} PROPERTIES TIMEOUT 150)
         add_test(NAME ResearchPortal.Browser.${browser}
             COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
                     "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_fig5.py"
@@ -99,6 +104,17 @@ if(NMSDK_PORTAL_BROWSER_PYTHON)
 endif()
 
 set(_portal_fig5 "${CMAKE_SOURCE_DIR}/Bin/Configs/SpikeSamples/NM-Neurons/Article2022/Fig5")
+
+find_package(Python3 3.10 QUIET COMPONENTS Interpreter)
+if(Python3_Interpreter_FOUND)
+    add_test(NAME ResearchPortal.Guide.Source
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/guide_bundle.py")
+    add_test(NAME ResearchPortal.Guide.Console
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/console_help.py"
+                --console "$<TARGET_FILE:NeuroModelerConsole>" --project "${_portal_fig5}"
+                --help-root "${CMAKE_SOURCE_DIR}/Bin/Help")
+    set_tests_properties(ResearchPortal.Guide.Console PROPERTIES TIMEOUT 180)
+endif()
 
 # The negative fixture links an independent copy of the console with the same
 # descriptors but one fewer live registration. Never package either test binary.
@@ -161,7 +177,6 @@ if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL
     set(_dispatch_args --portal "$<TARGET_FILE:NeuroModelerPortal>"
         --console "$<TARGET_FILE:NeuroModelerConsole>"
         --dispatcher "$<TARGET_FILE:NeuroModelerDispatcher>" --project "${_portal_fig5}")
-    find_package(Python3 3.10 QUIET COMPONENTS Interpreter)
     if(NMSDK_PORTAL_NETWORK AND NMSDK_TEST_OPENSSL AND Python3_Interpreter_FOUND)
         set(_net_args ${_dispatch_args} --compute "$<TARGET_FILE:NeuroModelerCompute>"
             --partial "$<TARGET_FILE:PortalPartialConsole>" --openssl "${NMSDK_TEST_OPENSSL}")
@@ -356,6 +371,12 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
             "${CMAKE_BINARY_DIR}" --layout --tag Live01)
     set_tests_properties(ResearchPortal.Live.Build PROPERTIES
         FIXTURES_SETUP LiveDesigner RUN_SERIAL TRUE TIMEOUT 300)
+    add_test(NAME ResearchPortal.Guide.Designer
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/run_help.py"
+                --gui "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}"
+                --project "${_portal_fig5}" --manual "${CMAKE_SOURCE_DIR}/Bin/Help"
+                --topics "${CMAKE_SOURCE_DIR}/Tests/Integration/GUI/RunHelpTopics.json")
+    set_tests_properties(ResearchPortal.Guide.Designer PROPERTIES FIXTURES_REQUIRED LiveDesigner TIMEOUT 150)
     add_test(NAME ResearchPortal.Live.Http COMMAND "${Python3_EXECUTABLE}" ${_live_args})
     set(_native_args -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/native_queue.py" ${_dispatch_args}
         --gui "$<TARGET_FILE:NeuroModeler>"

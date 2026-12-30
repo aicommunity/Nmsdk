@@ -1,0 +1,67 @@
+#help{overflow-wrap:anywhere}
+.guideHead,#guideFigure>div{display:flex;align-items:center;justify-content:space-between;gap:12px 30px}
+#guideTitle:focus,#guideArticle :is(h2,h3):focus{outline:none}
+#guideForm{flex:none;width:min(42%,460px)}
+#guideForm label{font-size:13px;font-weight:600;color:var(--muted)}
+.guideField{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border:1px solid #c8d6d3;border-radius:12px;background:white}
+.guideField:focus-within{border-color:var(--green)}
+.guideField svg{color:var(--muted);flex:none}
+#guideSearch{width:0;flex:1;min-width:0;border:0;background:transparent;padding:6px 0;font-size:15px}
+#guideStatus{margin:8px 0 24px;font-size:15px}
+#guideContents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#guideContents h2{display:flex;gap:10px;align-items:baseline}
+#guideContents h2 span{color:var(--green);font-size:14px;letter-spacing:.04em}
+#guideContents ul{padding:0;list-style:none;margin:17px 0 0}
+#guideContents li+li{border-top:1px solid #edf2f0}
+#guideContents a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;padding:9px 0;text-decoration:none}
+#guideContents a::after{content:"→";color:#708f87}
+#guideContents a:hover,#guideOutline a:hover{text-decoration:underline}
+#guideResults{max-width:854px}
+#guideResults article{padding:17px 0 21px;border-top:1px solid var(--stroke)}
+#guideResults span{font-size:14px;color:var(--muted)}
+#guideResults h2{margin:4px 0 10px}
+#guideReader{display:grid;grid-template-columns:minmax(205px,24%) minmax(0,1fr);align-items:start;gap:clamp(16px,2.4vw,36px)}
+.guideSidebar{position:sticky;top:15px;max-height:calc(100vh - 26px);overflow:auto;padding:5px;font-size:15px}
+#guideOutline{margin-top:16px;border-left:2px solid var(--stroke)}
+#guideOutline a{display:block;color:var(--muted);font-weight:500;line-height:1.38;text-decoration:none;padding:7px 12px;margin-left:-2px;border-left:2px solid transparent}
+#guideOutline a.guideChild{padding-left:26px;font-size:14px}
+#guideOutline a[aria-current]{background:var(--mint);color:var(--strong);border-color:var(--green);font-weight:600}
+#guideArticle,#guideFig5 article{font-size:17px;line-height:1.63;min-width:0;padding:clamp(18px,3vw,46px);max-width:900px}
+#guideFig5 article{margin-top:18px}
+#guideArticle>*+*,#guideFig5 article>*+*{margin:14px 0 0}
+#guideArticle :is(h2,h3),#guideFig5 h2:not(:first-child){scroll-margin-top:24px;color:var(--strong);margin-top:30px}
+#guideArticle :is(h2,h3):focus{box-shadow:inset 4px 0 0 var(--green);padding-left:12px}
+#guideArticle :is(ul,ol){padding-left:1.3em}
+#guideArticle li+li{margin-top:.5em}
+#guideArticle :is(code,kbd){background:var(--paper);font: .92em Consolas,monospace;padding:1px 3px}
+#guideArticle pre{font:15px/1.6 Consolas,monospace;background:#163438;color:#f8fffe;border-radius:8px;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+#guideArticle img{display:block;max-width:100%;height:auto;margin:12px auto}
+#guideArticle [data-zoom]{cursor:zoom-in}
+#guideArticle table{border-collapse:collapse;display:block;overflow-x:auto;font-size:15px}
+#guideArticle :is(th,td){text-align:left;vertical-align:top;padding:8px;border:1px solid var(--stroke)}
+#guideArticle th{background:var(--paper)}
+.manual-info,.manual-warning{border-left:3px solid var(--green);background:var(--mint);padding:14px}
+.manual-warning{border-color:var(--rust);background:#fff3e6}
+.manual-divider{border-top:1px solid var(--stroke)}
+#guideFigure{width:fit-content;max-width:94vw;max-height:92vh;color:var(--ink);padding:14px}
+#guideFigure>div{margin:0 0 12px;flex-wrap:wrap}
+#guideCaption{font-size:17px;flex:1;min-width:120px}
+#guideBig{display:block;width:auto;max-width:100%;height:auto;margin:auto}
+@media(max-width:1020px){
+  #guideContents{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+  .guideHead{align-items:flex-start;flex-direction:column}
+  #guideForm{width:100%}
+  #guideReader{grid-template-columns:minmax(0,1fr)}
+  .guideSidebar{position:static;max-height:245px}
+  #guideArticle,#guideFig5 article{font-size:16px}
+}
+@media(max-width:590px){
+  #guideContents{grid-template-columns:minmax(0,1fr)}
+  #guideContents .panel{padding:19px}
+  #guideSearch{font-size:16px}
+  #guideForm .primary{padding:9px 12px}
+  .guideField{padding-left:6px;gap:4px}
+  .guideField svg{width:16px}
+}

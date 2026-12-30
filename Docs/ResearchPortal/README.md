@@ -12,7 +12,7 @@
 
 [Запись эксперимента](ExperimentRecord.md) связывает снимок проекта с каналами, воздействиями и результатом.
 
-[Команды трёх окон](GuiCommands.md) и [проверка генерации описаний](ComponentChecks.md) уточняют состав работ по справке.
+[Команды трёх окон](GuiCommands.md) и [проверка генерации описаний](ComponentChecks.md) уточняют состав работ по справке. [Справка по расчётам](Manual.md) описывает поиск в портале и вызов из меню, диалогов и консоли.
 
 [Первый разбор Fig5](Portal.md) открывается локально. [Методическая проверка](Fig5Method.md) объясняет критерии измерения и интерпретации. [Отчёт этапа 04](PortalValidation.md) содержит результаты проверок серверов и браузеров.
 
@@ -126,6 +126,8 @@ After each verified integration merge, run `python -B Scripts/ResearchPortal/pro
 Run the commands above from the SDK root with Python 3.10 or later. A valid ledger may still contain unfinished work. Use `--require 15` to enforce acceptance before integration. Completed, failed and reviewed checks need a relative evidence path and an LF-normalized SHA-256 digest. Skipped and unsuccessful checks cannot satisfy acceptance.
 
 The [background Fig5 guide](Dispatcher.md) covers the dispatcher, console, portal and recovery tests.
+
+The [calculation guide](Manual.md) describes help in the portal, native dialogs, menus and console.
 
 The [desktop guide](Desktop.md) explains how to distinguish processes from windows and verify the read-only local connection.
 

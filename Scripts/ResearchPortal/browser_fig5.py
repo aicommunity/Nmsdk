@@ -148,6 +148,8 @@ def check_browser(engine, url, output=None):
         for section in ("control", "help", "course"):
             key(f"nav a[href='#{section}']")
             expect(find("#" + section)).to_be_visible()
+            if section == "help":
+                expect(find("#guideContents")).to_be_visible()
         page.reload()
         expect(find("#skillMeasure")).to_have_text("Подтверждено")
         expect(find("#skillInterpret")).to_have_text("Подтверждено")
@@ -186,7 +188,7 @@ def check_browser(engine, url, output=None):
         isolated.close()
         browser.close()
     check(not errors, str(errors))
-    check(requests == {"/", "/portal.js", "/portal.css", "/plot.js", "/archive/Fig5.json"},
+    check(requests == {"/", "/portal.js", "/portal.css", "/guide.css", "/guide.js", "/guide.json", "/plot.js", "/archive/Fig5.json"},
           f"Unexpected request list {requests}")
     return {"browser": engine, "viewports": sizes, "requests": sorted(requests), "screenshots": screenshots}
 

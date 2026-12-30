@@ -3,6 +3,7 @@
 #include "DesktopPresence.h"
 #include "DesktopPresence.protocol.h"
 #include "PortalBridge.h"
+#include "RunContextHelp.h"
 #include "RunFiles.h"
 #include "ScenarioLauncher.h"
 
@@ -491,6 +492,15 @@ NativeQueueDialog::NativeQueueDialog(QMainWindow& host,DesktopPresence& presence
     connect(stimulate_,&QPushButton::clicked,this,[this] {control("stimulate");});
     connect(confirmCancel_,&QPushButton::clicked,this,[this] {if (phase_=="cancel") send();});
     connect(close,&QPushButton::clicked,this,&QDialog::hide);
+    run_help::topic("queue",{this,path_,browse_,connect_,link_});
+    run_help::topic("queue-start",{description,prepare_,confirm_,interactive_,paused_,reject_});
+    run_help::topic("queue-control",{table_,detailsScroll_,details_,pause_,resume_,cancel_,
+                                     confirmCancel_,close});
+    run_help::topic("schedule",{stimulus_,scheduled_,confirmed_,applied_,tick_,amplitude_,
+                                stimulate_,hint_});
+    run_help::topic("queue-recovery",{notice_,retry_,forget_});
+    run_help::topic("queue-replay",{replayPaused_,replay_,confirmReplay_});
+    run_help::install(*this);
     setProperty("online",false);
     state("idle");
 }
@@ -944,6 +954,7 @@ void installNativeQueue(QMainWindow& host, DesktopPresence& presence, Inspect in
     menu->addSeparator();
     auto* action=menu->addAction(local("Фоновые расчёты…","Background runs…"));
     action->setObjectName("nmBackgroundQueue");
+    run_help::topic("queue",{action});
     QObject::connect(action,&QAction::triggered,&host,
         [&host,&presence,inspect=std::move(inspect),dialog=QPointer<NativeQueueDialog>{}]() mutable {
             if (!dialog) dialog=new NativeQueueDialog(host,presence,inspect);

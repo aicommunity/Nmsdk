@@ -1,6 +1,7 @@
 #include "ApplicationRunDialog.h"
 
 #include "ApplicationFiles.h"
+#include "RunContextHelp.h"
 #include "DesignerExperiment.h"
 #include "ScenarioLauncher.h"
 #include "UGEngineControlWidget.h"
@@ -80,6 +81,8 @@ bool confirm(QWidget* owner,const QString& title,const QString& prompt,const QSt
     layout->addWidget(controls);
     QObject::connect(controls,&QDialogButtonBox::accepted,&panel,&QDialog::accept);
     QObject::connect(controls,&QDialogButtonBox::rejected,&panel,&QDialog::reject);
+    run_help::topic("confirm",{&panel,yes,back});
+    run_help::install(panel);
     return panel.exec()==QDialog::Accepted;
 }
 
@@ -238,9 +241,19 @@ ApplicationRunDialog::ApplicationRunDialog(UGEngineControlWidget& host,Command c
     });
     batch_.setSingleShot(true);
     connect(&batch_,&QTimer::timeout,this,&ApplicationRunDialog::advance);
+    run_help::topic("application",{this,project_,condition_,refresh_,interactive_,start_});
+    run_help::topic("application-control",{progress_,origin_,state_,resume_,pause_,close});
+    run_help::topic("confirm",{cancel_,exit_});
+    run_help::topic("application-result",{path_,note_,folder_,copyReference_});
+    run_help::topic("application-replay",{replay_});
+    run_help::topic("schedule",{stimulus_,scheduled_,applied_,changes_,unconfirmed_,tick_,
+                                amplitude_,stimulate_,reviewDraft_});
+    auto* manual=run_help::install(*this);
     if (auto* menu=host.findChild<QMenu*>("menuCalculate")) {
         auto* action=menu->addAction(local("Расчёт в Проектировщике · Fig5…","Run in Designer · Fig5…"));
         action->setObjectName("nmApplicationRun");
+        run_help::topic("application",{action});
+        new run_help::MenuHelp(*menu,host,*manual);
         connect(action,&QAction::triggered,this,&ApplicationRunDialog::showPanel);
     }
     setMinimumWidth(550);
