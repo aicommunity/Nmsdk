@@ -78,8 +78,17 @@ class Designer:
             if reject:
                 require(response.code == reject, f"Expected refusal {reject}, got {response.code}")
                 return
-            require(response.code in (200, 409) and response.headers.get_content_type() == "application/json",
-                    f"{message['action']} returned HTTP {response.code}")
+            if response.code not in (200, 409) or response.headers.get_content_type() != "application/json":
+                # Preserve the transport diagnostic without logging project data or credentials.
+                error = "unclassified"
+                try:
+                    details = json.loads(response.read(512))
+                    if isinstance(details, dict) and details.get("error") in (
+                            "instance_unavailable", "dispatcher_unavailable", "outcome_unknown"):
+                        error = details["error"]
+                except (ValueError, UnicodeError):
+                    pass
+                raise ValueError(f"{message['action']} returned HTTP {response.code} ({error})")
             data = json.load(response)
             key = message["id"]
             require(data["ok"] is (response.code == 200) and data["id"] == key

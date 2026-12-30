@@ -625,7 +625,9 @@ void bridge(PortalServer& server)
         stopped.insert("artifactSha256",QString(64,'f'));
         answer(cancel,ack(stopped),200);
         answer(query,read(stopped),200);
-        const auto done = with(with(stopped,"phase","completed"),"ticks",3200);
+        auto done = with(with(stopped,"phase","completed"),"ticks",3200);
+        answer(query,read(done),502); // The manifest alone cannot identify the completed experiment.
+        done.insert("receiptSha256",QString(64,'c'));
         const auto failed = with(with(stopped,"phase","failed"),"error","calculation_failed");
         answer(query,read(with(done,"actor","window")),200);
         answer(query,read(failed),200);
@@ -638,6 +640,9 @@ void bridge(PortalServer& server)
                                with(running,"source",with(source,"modelSha256","private")),
                                with(running,"source",with(source,"amplitude",1.01)),
                                with(done,"ticks",3199),with(done,"artifactSha256",QString(64,'F')),
+                               with(done,"receiptSha256",QString(64,'G')),with(done,"receiptSha256",false),
+                               with(initial,"receiptSha256",QString(64,'a')),with(stopped,"receiptSha256",""),
+                               with(failed,"receiptSha256",QString(64,'a')),
                                with(stopped,"ticks",3200),with(failed,"error","storage_failed"),
                                with(failed,"artifactSha256",""),with(failed,"error","private")})
             answer(query,read(bad),502);
@@ -704,6 +709,91 @@ void bridge(PortalServer& server)
         answer(query,read(with(stimulated,"stimuli",limit)),200);
         limit.append(second);
         answer(query,read(with(stimulated,"stimuli",limit)),502);
+
+        // A replay references a completed receipt. It is independent of
+        // replayed, which acknowledges a retry of the same HTTP command.
+        const QString originalHash(64,'b');
+        const auto reference = [&](QJsonObject object) {
+            object.insert("replayOf","16");
+            object.insert("originalReceiptSha256",originalHash);
+            return object;
+        };
+        const auto replayState = [&](QJsonObject run,const QString& comparison) {
+            run.insert("comparison",comparison);
+            run.insert("firstDifference","");
+            return reference(run);
+        };
+        const auto replayStart=reference(start);
+        const auto repeatInteractive=reference(interactive);
+        for (const auto& invalid : {with(start,"replayOf","16"),with(start,"originalReceiptSha256",originalHash),
+                with(replayStart,"replayOf",16),with(replayStart,"replayOf","0"),with(replayStart,"replayOf","016"),
+                with(replayStart,"replayOf","18446744073709551616"),with(replayStart,"mode","fixed"),
+                with(replayStart,"originalReceiptSha256",QString(63,'b')),
+                with(repeatInteractive,"originalReceiptSha256",QString(64,'B')),
+                with(repeatInteractive,"reset",false),with(repeatInteractive,"stimuli",QJsonArray{}),
+                with(repeatInteractive,"path","private"),reference(inject),reference(query),reference(resume)})
+            status(exchange(server,designerPost(encode(invalid))),400);
+        status(exchange(server,post(encode(replayStart))),400);
+        status(exchange(server,designerPost(encode(replayStart).replace("}",",\"replayOf\":\"16\"}"))),400);
+        CHECK(received.isEmpty());
+        const auto waiting=replayState(initial,"pending");
+        answer(replayStart,ack(waiting),200);
+        answer(replayStart,with(ack(waiting),"replayed",true),200);
+        answer(start,ack(waiting),503);
+        answer(replayStart,ack(initial),503);
+        answer(replayStart,ack(with(waiting,"replayOf","15")),503);
+        answer(replayStart,ack(with(waiting,"originalReceiptSha256",QString(64,'a'))),503);
+        answer(resume,ack(replayState(running,"pending")),200);
+        answer(hold,ack(replayState(paused,"pending")),200);
+        answer(cancel,ack(replayState(stopped,"unavailable")),200);
+        answer(query,read(replayState(failed,"unavailable")),200);
+        const auto matched=replayState(done,"match");
+        const auto different=with(replayState(done,"different"),"firstDifference",
+                                  "CSNM.Output[2] at tick 123: expected -1.125, observed -1");
+        answer(query,read(matched),200);
+        answer(query,read(different),200);
+        answer(query,read(with(different,"firstDifference",QString(512,'a'))),200);
+        for (const auto& invalid : {reference(initial),with(initial,"comparison","pending"),
+                with(waiting,"replayOf","17"),with(waiting,"replayOf","016"),
+                with(waiting,"originalReceiptSha256",QString(64,'B')),
+                with(waiting,"originalReceiptSha256",QJsonValue::Undefined),
+                with(waiting,"firstDifference",QJsonValue::Undefined),with(waiting,"firstDifference",false),
+                with(waiting,"firstDifference","private"),with(waiting,"comparison","match"),
+                replayState(running,"unavailable"),replayState(stopped,"pending"),replayState(failed,"match"),
+                replayState(done,"pending"),replayState(done,"different"),replayState(done,"unavailable"),
+                with(matched,"firstDifference","private"),with(matched,"receiptSha256",QJsonValue::Undefined),
+                with(matched,"receiptSha256",originalHash),
+                with(different,"firstDifference",QString(513,'a')),with(different,"firstDifference","  "),
+                with(different,"firstDifference","private\ntext"),with(different,"path","private")})
+            answer(query,read(invalid),502);
+
+        // A replay starts with the original actors and UUIDs in acceptance
+        // order. No later applicationStimulate may acknowledge a new event.
+        const auto recorded=with(interactivePause,"stimuli",QJsonArray{event,second});
+        answer(interactive,ack(recorded),503);
+        answer(repeatInteractive,ack(replayState(recorded,"pending")),200);
+        answer(repeatInteractive,ack(replayState(interactivePause,"pending")),200);
+        answer(replayStart,ack(replayState(recorded,"pending")),503);
+        answer(repeatInteractive,ack(waiting),503);
+        answer(inject,ack(replayState(stimulated,"pending")),503);
+        auto replayDone=with(matched,"mode","interactive");
+        replayDone.insert("stimuli",recorded.value("stimuli"));
+        replayDone.insert("applied",2);
+        replayDone.insert("unconfirmed",0);
+        answer(query,read(replayDone),200);
+        answer(query,read(with(with(replayDone,"command",second.value("command")),
+                               "actor",second.value("actor"))),502);
+        answer(query,read(with(replayDone,"applied",1)),502);
+        answer(query,read(with(replayDone,"stimuli",QJsonArray{event,event})),502);
+        answer(query,read(with(replayDone,"stimuli",limit)),502);
+        limit.removeLast();
+        answer(repeatInteractive,ack(replayState(with(recorded,"stimuli",limit),"pending")),200);
+        for (const auto* reason : {"replay_unavailable","replay_changed","replay_read_only"}) {
+            const auto refused=with(with(base,"ok",false),"error",reason);
+            answer(QByteArray(reason)=="replay_read_only" ? inject : replayStart,refused,409);
+            answer(editObject,refused,503);
+            answer(QJsonDocument::fromJson(inspect).object(),refused,502);
+        }
     }
     QJsonObject view{{"ok",true},{"id",id},{"pid","51"},{"version",1},{"label","Fig5"},
                      {"project",editObject.value("project")},{"revision",editObject.value("revision")},

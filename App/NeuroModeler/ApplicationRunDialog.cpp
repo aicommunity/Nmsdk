@@ -9,6 +9,9 @@
 #include "../ResearchPortal/DesignerSource.h"
 
 #include <QCheckBox>
+#include <QClipboard>
+#include <QGuiApplication>
+#include <QJsonDocument>
 #include <QComboBox>
 #include <QDesktopServices>
 #include <QDialogButtonBox>
@@ -197,19 +200,31 @@ ApplicationRunDialog::ApplicationRunDialog(UGEngineControlWidget& host,Command c
         return b;
     };
     start_=add(controls,"nmApplicationStart",local("Подготовить расчёт…","Prepare run…"));
+    replay_=add(controls,"nmApplicationReplay",local("Повторить расчёт…","Replay run…"));
     resume_=add(controls,"nmApplicationResume",local("Продолжить","Resume"));
     pause_=add(controls,"nmApplicationPause",local("Пауза","Pause"));
     cancel_=add(controls,"nmApplicationCancel",local("Отменить…","Cancel run…"));
     controls->addStretch();
     refresh_=add(controls,"nmApplicationRefresh",local("Обновить","Refresh"));
     folder_=add(links,"nmApplicationFolder",local("Открыть папку результата","Open result folder"));
+    copyReference_=add(links,"nmApplicationReference",local("Скопировать ссылку на расчёт","Copy run reference"));
+    copyReference_->setToolTip(local("Номер первичного расчёта и SHA-256 квитанции в формате JSON",
+                                    "Original run ID and receipt SHA-256 as JSON"));
+    connect(copyReference_,&QPushButton::clicked,this,[this]{
+        if (run_.value("phase")!="completed" || run_.contains("replayOf")) return;
+        const QJsonObject reference{{"replayOf",run_.value("runId")},
+                                    {"originalReceiptSha256",run_.value("receiptSha256")}};
+        if (auto* clipboard=QGuiApplication::clipboard())
+            clipboard->setText(QString::fromUtf8(QJsonDocument(reference).toJson(QJsonDocument::Compact)));
+    });
     links->addStretch();
     exit_=add(links,"nmApplicationExit",local("Выйти из NeuroModeler…","Exit NeuroModeler…"));
     auto* close=add(links,"nmApplicationClose",local("Закрыть","Close"));
     connect(close,&QPushButton::clicked,this,&ApplicationRunDialog::reject);
     layout->addLayout(controls);
     layout->addLayout(links);
-    connect(start_,&QPushButton::clicked,this,&ApplicationRunDialog::start);
+    connect(start_,&QPushButton::clicked,this,[this]{start(false);});
+    connect(replay_,&QPushButton::clicked,this,[this]{start(true);});
     connect(refresh_,&QPushButton::clicked,this,&ApplicationRunDialog::refresh);
     connect(resume_,&QPushButton::clicked,this,[this]{send("applicationResume");});
     connect(pause_,&QPushButton::clicked,this,[this]{send("applicationPause");});
@@ -252,13 +267,14 @@ void ApplicationRunDialog::recordAction(const QString& command,bool window)
 {
     // The reply cache is bounded. An accepted UUID must still be spent
     // after eviction, even if a client supplies a fresh control token.
-    if (run_.contains("stimuli")) commands_.insert(command);
+    commands_.insert(command);
     run_["actor"]=actor(window);
     run_["command"]=command;
     run_["control"]=uuid();
 }
 
-QJsonObject ApplicationRunDialog::begin(const QJsonObject& source,const QString& label,bool window,bool interactive)
+QJsonObject ApplicationRunDialog::begin(const QJsonObject& source,const QString& label,bool window,bool interactive,
+                                        const QString& replayOf,const QString& originalReceipt)
 {
     if (active() || busy()) return failed("calculation_active");
     QScopedValueRollback<bool> lock(changing_,true);
@@ -272,7 +288,26 @@ QJsonObject ApplicationRunDialog::begin(const QJsonObject& source,const QString&
     const auto path=QString::fromLocal8Bit(host_.engineApplication()->GetProjectPath().c_str());
     // Reserve the run and its immutable inputs before touching transient state.
     const auto mode=interactive?ExperimentMode::Interactive:ExperimentMode::Fixed;
-    if (!files->begin(source,window?Interface::Window:Interface::Browser,path,reason,mode)) {
+    const auto sender=window?Interface::Window:Interface::Browser;
+    const bool replay=!replayOf.isEmpty();
+    if (replay) {
+        ExperimentRecord original;
+        QString digest;
+        if (!ApplicationFiles::inspectOriginal(replayOf,original,digest,reason)) {
+            qWarning() << "Cannot verify primary Designer run" << reason;
+            return failed("replay_unavailable");
+        }
+        const auto& prior=original.initial.source;
+        if (digest!=originalReceipt || original.run.mode!=mode ||
+            prior.value("modelSha256")!=source.value("modelSha256") ||
+            prior.value("amplitude").toDouble()!=input.amplitude)
+            return failed("replay_changed");
+        if (!files->beginReplay(replayOf,digest,source.value("id").toString(),sender,path,reason,
+                                source.value("command").toString())) {
+            qWarning() << "Cannot reserve Designer replay" << reason;
+            return failed(reason=="command_conflict"?"command_conflict":"replay_unavailable");
+        }
+    } else if (!files->begin(source,sender,path,reason,mode)) {
         qWarning() << "Cannot reserve Designer result" << reason;
         return failed("storage_failed");
     }
@@ -287,13 +322,21 @@ QJsonObject ApplicationRunDialog::begin(const QJsonObject& source,const QString&
           {"initiatedBy",actor(window)},{"error",""},{"artifactSha256",""}};
     if (interactive) {
         run_["mode"]="interactive";
-        run_["stimuli"]=QJsonArray{};
+        run_["stimuli"]=files_->originalStimuli();
         run_["applied"]=0;
         run_["unconfirmed"]=0;
     }
+    if (replay) {
+        run_["replayOf"]=replayOf;
+        run_["originalReceiptSha256"]=originalReceipt;
+        run_["comparison"]="pending";
+        run_["firstDifference"]="";
+        for (const auto& event:files_->originalStimuli())
+            commands_.insert(event.toObject().value("command").toString());
+    }
     recordAction(source.value("command").toString(),window);
     if (!engine_->prepare(host_,input,source.value("modelSha256").toString(),
-                          interactive?&files_->initial():nullptr)) {
+                          (interactive || replay)?&files_->initial():nullptr,files_->original())) {
         publish();
         return failed(run_.value("error").toString());
     }
@@ -337,6 +380,7 @@ QJsonObject ApplicationRunDialog::control(const QJsonObject& request,bool window
 
 QJsonObject ApplicationRunDialog::stimulate(const QJsonObject& request,bool window)
 {
+    if (run_.contains("replayOf")) return failed("replay_read_only");
     if (!run_.contains("stimuli")) return failed("interactive_only");
     if (engine_->phase()!=Phase::Paused) return failed("invalid_transition");
     const int tick=request.value("tick").toInt(-1);
@@ -383,6 +427,7 @@ QJsonObject ApplicationRunDialog::stimulate(const QJsonObject& request,bool wind
 
 void ApplicationRunDialog::readJournal()
 {
+    if (!run_.contains("stimuli")) return;
     if (const auto* journal=engine_->journal()) {
         run_["applied"]=int(journal->record().changes.size());
         run_["unconfirmed"]=int(journal->unconfirmed());
@@ -434,15 +479,26 @@ void ApplicationRunDialog::publish()
     run_["error"]=diagnostic;
     readJournal();
     if (outcome==Outcome::Failed) qWarning() << "Designer calculation failed" << engine_->error();
-    const bool beforeReset=outcome==Outcome::Failed && run_.value("mode")=="interactive" &&
+    const bool replay=run_.contains("replayOf");
+    if (replay) run_["comparison"]="unavailable";
+    const bool beforeReset=outcome==Outcome::Failed && (replay || run_.contains("stimuli")) &&
                            !engine_->journal() && !engine_->ticks() && engine_->trace().isEmpty() &&
-                           run_.value("stimuli").toArray().isEmpty();
+                           (replay || run_.value("stimuli").toArray().isEmpty());
     if (!(beforeReset ? files_->preparationFailed(error)
                       : files_->finish(outcome,engine_->trace(),diagnostic,error,engine_->journal()))) {
         qWarning() << "Cannot verify Designer result" << error;
         run_["phase"]="failed";
         run_["error"]="storage_failed";
-    } else run_["artifactSha256"]=files_->artifactSha256();
+    } else {
+        run_["artifactSha256"]=files_->artifactSha256();
+        if (outcome==Outcome::Completed) {
+            run_["receiptSha256"]=files_->receiptSha256();
+            if (const auto* result=files_->replayResult()) {
+                run_["comparison"]=result->matches?"match":"different";
+                if (!result->matches) run_["firstDifference"]=result->firstDifference.message();
+            }
+        }
+    }
     setGuarded(false);
     render();
 }
@@ -502,7 +558,8 @@ void ApplicationRunDialog::editStimulus()
     // of commands at this boundary while the user was typing in Designer.
     const bool stale=!draftControl_.isEmpty() && draftControl_!=token;
     const bool room=run_.value("stimuli").toArray().size()<int(Fig5Journal::capacity);
-    const bool paused=run_.value("mode")=="interactive" && run_.value("phase")=="paused";
+    const bool paused=run_.value("mode")=="interactive" && run_.value("phase")=="paused" &&
+                      !run_.contains("replayOf");
     inputs_->setVisible(paused && room);
     reviewDraft_->setVisible(stale);
     stimulate_->setVisible(!stale);
@@ -570,6 +627,15 @@ void ApplicationRunDialog::render()
         ? local("%1  ·  Интерактивный расчёт №%2","%1  ·  Interactive run %2")
         : local("%1  ·  Расчёт №%2","%1  ·  Run %2");
     state_->setText(run_.isEmpty()?stateLabel({}):runTitle.arg(stateLabel(phase),run_.value("runId").toString()));
+    if (run_.contains("replayOf")) {
+        const auto comparison=run_.value("comparison").toString();
+        const auto verdict=comparison=="match"?local("Результаты совпали","Results match"):
+            comparison=="different"?local("Первое расхождение","First difference")+"\n"+run_.value("firstDifference").toString():
+            comparison=="pending"?local("Сравнение после завершения","Comparison after completion"):
+                                  local("Сравнение недоступно","Comparison unavailable");
+        state_->setText(state_->text()+local("\nПовтор №%1  ·  %2","\nReplay of run %1  ·  %2")
+                       .arg(run_.value("replayOf").toString(),verdict));
+    }
     progress_->setFormat(local("%v из %m тактов","%v of %m steps"));
     progress_->setValue(run_.value("ticks").toInt());
     progress_->setVisible(!run_.isEmpty());
@@ -587,11 +653,17 @@ void ApplicationRunDialog::render()
         const auto hash=run_.value("artifactSha256").toString();
         path_->setToolTip(QDir::toNativeSeparators(files_->directory()));
         path_->setText(path_->toolTip()+
-                       (hash.isEmpty()?QString():"\nSHA-256 "+hash.left(32)+"\n"+hash.mid(32)));
+                       (hash.isEmpty()?QString():local("\nЗапись · SHA-256\n","\nArtifact · SHA-256\n")+hash.left(32)+"\n"+hash.mid(32)));
     }
     folder_->setVisible(!running && files_);
     start_->setVisible(!running);
     start_->setEnabled(reviewed);
+    copyReference_->setVisible(phase=="completed" && !run_.contains("replayOf"));
+    replay_->setVisible(phase=="completed" && !run_.contains("replayOf"));
+    replay_->setEnabled(reviewed && phase=="completed" && !run_.contains("replayOf") &&
+                        review_.value("project")==last.value("project") &&
+                        review_.value("channel")==last.value("channel") &&
+                        review_.value("amplitude").toDouble()==last.value("amplitude").toDouble());
     refresh_->setVisible(!running);
     pause_->setVisible(running);
     resume_->setVisible(running);
@@ -610,6 +682,13 @@ void ApplicationRunDialog::report(const QString& error)
         "Result not verified. Check access to the result folder and available space.");
     else if (error=="calculation_failed") text=local("Ошибка расчёта. Проверьте журнал и квитанцию.",
         "Calculation failed. Check the log and receipt.");
+    else if (error=="replay_changed") text=local("Изменились условия или квитанция. Сверьте исходный расчёт.",
+        "The conditions or receipt changed. Check the original run.");
+    else if (error=="replay_unavailable") text=local("Не удалось проверить архив. Проверьте снимок, квитанцию и версию программы.",
+        "Cannot verify the archive. Check the snapshot, receipt and executable version.");
+    else if (error=="replay_read_only" || (error.isEmpty() && active() && run_.contains("replayOf")))
+        text=local("Повтор воспроизводит условия первичного расчёта. Изменять их во время повтора нельзя.",
+                   "Replay uses the original conditions. They cannot be edited during replay.");
     else if (error=="interactive_only") text=local("Для воздействия нужен интерактивный расчёт.",
         "Scheduling a change requires an interactive run.");
     else if (error=="schedule_full" || (error.isEmpty() && active() &&
@@ -658,11 +737,16 @@ void ApplicationRunDialog::report(const QString& error)
     layout()->activate();
 }
 
-void ApplicationRunDialog::start()
+void ApplicationRunDialog::start(bool replay)
 {
     if (active() || busy() || review_.isEmpty()) return;
     auto request=review_;
-    const bool interactive=interactive_->isChecked();
+    if (replay) {
+        if (!replay_->isEnabled() || run_.contains("replayOf") || run_.value("phase")!="completed") return;
+        request["replayOf"]=run_.value("runId");
+        request["originalReceiptSha256"]=run_.value("receiptSha256");
+    }
+    const bool interactive=replay?run_.value("mode")=="interactive":interactive_->isChecked();
     if (interactive) request["mode"]="interactive";
     // Keep the reviewed revision through the nested confirmation event loop.
     {
@@ -672,8 +756,13 @@ void ApplicationRunDialog::start()
                     "Prepare a paused interactive Fig5 run with amplitude %1?\n\nDynamic state and charts will reset. Changes apply only to this run. Parameters, unsaved edits and project files will be retained.")
             : local("Начать расчёт Fig5 с амплитудой %1 в этом окне?\n\nТекущее динамическое состояние и графики будут сброшены. Параметры, несохранённые правки и файлы проекта сохранятся.",
                     "Prepare Fig5 with amplitude %1 in this window?\n\nThis resets the current dynamic state and charts. Parameters, unsaved edits and project files will be retained.");
-        if (!confirm(this,local("Сброс модели","Reset the model"),
-            description.arg(amplitude(request.value("amplitude"))),
+        const auto prompt=replay
+            ? local("Повторить расчёт Fig5 №%1 с начальной амплитудой %2? Число воздействий в журнале — %3.\n\nСостояние модели и графики сбросятся. Повтор начнётся на паузе. Программа сравнит результаты и сохранит их отдельно.",
+                    "Replay Fig5 run %1 with initial amplitude %2 and %3 recorded changes?\n\nDynamic state and charts will reset. Replay starts paused. Results are compared and stored separately.")
+                .arg(request.value("replayOf").toString(),amplitude(request.value("amplitude")),
+                     QString::number(run_.value("stimuli").toArray().size()))
+            : description.arg(amplitude(request.value("amplitude")));
+        if (!confirm(this,local("Сброс модели","Reset the model"),prompt,
             local("Сбросить и подготовить","Reset and prepare"))) return;
     }
     request["action"]="applicationStart";

@@ -39,6 +39,21 @@ def checked(reply, state, message=None):
     if run is None and not message:
         return None
     extras = {"mode", "stimuli", "applied", "unconfirmed"} if "mode" in run else set()
+    interactive = bool(extras)
+    if run["phase"] == "completed":
+        extras.add("receiptSha256")
+        require(re.fullmatch("[0-9a-f]{64}", run["receiptSha256"]), "Invalid issued receipt digest")
+    if "replayOf" in run:
+        extras.update({"replayOf", "originalReceiptSha256", "comparison", "firstDifference"})
+        phase = run["phase"]
+        verdict = run["comparison"]
+        detail = run["firstDifference"]
+        require(uint64(run["replayOf"]) and run["replayOf"] != run["runId"]
+                and re.fullmatch("[0-9a-f]{64}", run["originalReceiptSha256"])
+                and (verdict in ("match", "different") if phase == "completed" else
+                     verdict == ("pending" if phase in ("paused", "running") else "unavailable"))
+                and isinstance(detail, str) and len(detail) <= 512 and bool(detail) == (verdict == "different"),
+                "Invalid replay comparison")
     require(set(run) == {*extras, "runId", "source", "phase", "ticks", "initiatedBy", "actor", "command",
                          "control", "artifactSha256", "error"} and uint64(run["runId"])
             and valid_uuid(run["control"]) and valid_uuid(run["command"]) and run["error"] == ""
@@ -54,7 +69,7 @@ def checked(reply, state, message=None):
             and 0 <= ticks <= 3200 and (ticks == 3200) == (phase == "completed")
             and (re.fullmatch("[0-9a-f]{64}", run["artifactSha256"]) if phase in ("completed", "cancelled")
                  else run["artifactSha256"] == ""), f"Invalid application boundary {run}")
-    if extras:
+    if interactive:
         rows = run["stimuli"]
         require(run["mode"] == "interactive" and isinstance(rows, list) and len(rows) <= 128 and
                 type(run["applied"]) is int and type(run["unconfirmed"]) is int and run["unconfirmed"] == 0,
@@ -142,6 +157,8 @@ def finished(folder, run, binding, data, prefix=None):
     home = folder / run["runId"]
     require(all(sha(path) == digest for path, digest in binding.items()), "Run inputs changed after reset")
     receipt = read(home / "receipt.json")
+    if run["phase"] == "completed":
+        require(run["receiptSha256"] == sha(home / "receipt.json"), "Issued receipt digest changed")
     require(read(home / "binding.json") == dict(version=1, runId=run["runId"],
             requestSha256=sha(home / "request.json"), receiptSha256=sha(home / "receipt.json")),
             "Missing independent binding for the fixed result")

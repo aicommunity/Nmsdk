@@ -1348,6 +1348,9 @@ const applicationErrors=new Map([
   ['revision_conflict',messages.get('revision_conflict')],
   ['invalid_amplitude',messages.get('invalid_amplitude')],
   ['run_changed','В окне уже другой запуск. Сверьте номер эксперимента.'],
+  ['replay_unavailable','Повтор недоступен. Проверьте архив исходного расчёта и версию программы.'],
+  ['replay_changed','Квитанция, модель или режим отличаются от исходного расчёта. Обновите данные.'],
+  ['replay_read_only','При повторе нельзя добавлять команды изменения амплитуды.'],
   ['invalid_transition','Состояние изменилось. Сверьте его перед следующей командой.'],
   ['busy','Проектировщик занят. Сверьте состояние через несколько секунд.'],
   ['storage_failed','Не удалось записать результат. Проверьте журнал Проектировщика.'],
@@ -1375,14 +1378,14 @@ function validStimuli(items,start) {
 }
 
 function validApplicationSchedule(r) {
-  if(!Object.hasOwn(r,'mode')) return Object.keys(r).length===10;
+  if(!Object.hasOwn(r,'mode')) return true;
   const {stimuli,applied,unconfirmed,ticks}=r;
-  if(r.mode!=='interactive' || Object.keys(r).length!==14 || !validStimuli(stimuli,r.source.command) ||
+  if(r.mode!=='interactive' || !validStimuli(stimuli,r.source.command) ||
      !Number.isInteger(applied) || !Number.isInteger(unconfirmed) || unconfirmed<0 || unconfirmed>stimuli.length)
     return false;
   const past=stimuli.filter(item=>item.tick<ticks).length;
   const last=stimuli.find(item=>item.command===r.command);
-  if(last && (last!==stimuli[stimuli.length-1] || last.actor!==r.actor)) return false;
+  if(last && (r.replayOf || last!==stimuli[stimuli.length-1] || last.actor!==r.actor)) return false;
   if(r.phase!=='failed') return applied===past && !unconfirmed;
   // Reads and writes at the boundary can precede a failed model step.
   const boundary=stimuli.filter(item=>item.tick===ticks);
@@ -1393,8 +1396,27 @@ function validApplicationSchedule(r) {
 const sameStimuli=(before,after)=>before.length<=after.length &&
   before.every((item,i)=>sameSource(item,after[i]));
 
+const validReplayLink=r=>isId(r.replayOf) && isDigest(r.originalReceiptSha256);
+const hasReplayLink=r=>Object.hasOwn(r,'replayOf') || Object.hasOwn(r,'originalReceiptSha256');
+const sameReplayLink=(a,b)=>a.replayOf===b.replayOf && a.originalReceiptSha256===b.originalReceiptSha256;
+const samePlan=(a,b)=>a.stimuli?.length===b.stimuli?.length && (!a.stimuli || sameStimuli(a.stimuli,b.stimuli));
+const primaryResult=r=>r?.phase==='completed' && !r.replayOf;
+function validReplayFields(r) {
+  const completed=r.phase==='completed', replay=Object.hasOwn(r,'replayOf');
+  const count=10+(Object.hasOwn(r,'mode') ? 4 : 0)+(completed ? 1 : 0)+(replay ? 4 : 0);
+  if(Object.keys(r).length!==count || (completed ? !isDigest(r.receiptSha256) :
+     Object.hasOwn(r,'receiptSha256'))) return false;
+  if(!replay) return true;
+  if(!validReplayLink(r) || r.replayOf===r.runId || r.receiptSha256===r.originalReceiptSha256 ||
+     typeof r.firstDifference!=='string' ||
+     r.firstDifference.length>512) return false;
+  if(r.comparison==='different')
+    return completed && !!r.firstDifference.trim() && !/[\p{Cc}\p{Cf}]/u.test(r.firstDifference);
+  return r.firstDifference==='' && r.comparison===(completed ? 'match' : inProgress(r) ? 'pending' : 'unavailable');
+}
+
 function validApplication(s,r) {
-  if(!isId(r?.runId) || !validSource(s,r.source) || !validApplicationSchedule(r) ||
+  if(!isId(r?.runId) || !validSource(s,r.source) || !validReplayFields(r) || !validApplicationSchedule(r) ||
      !uuid(r.command) || !uuid(r.control) || !['browser','window'].includes(r.actor) ||
      !['browser','window'].includes(r.initiatedBy) || !Number.isInteger(r.ticks) ||
      r.ticks<0 || r.ticks>3200) return false;
@@ -1449,10 +1471,15 @@ function restoreApplication(s) {
     if(!b || b.id!==s.id || b.pid!==s.pid || !uuid(b.command) || !Object.hasOwn(appActions,b.action)) return null;
     const count=Object.keys(b).length;
     if(b.action==='applicationStart') {
-      if(validTarget(b) && b.reset===true && typeof p.dirty==='boolean' &&
-         (count===9 || (count===10 && b.mode==='interactive'))) return p;
+      const replay=hasReplayLink(b), interactive=Object.hasOwn(b,'mode');
+      if(!validTarget(b) || b.reset!==true || typeof p.dirty!=='boolean' ||
+         count!==9+(replay ? 2 : 0)+(interactive ? 1 : 0) || (interactive && b.mode!=='interactive') ||
+         (replay && !validReplayLink(b))) return null;
+      if(replay && interactive ? !validStimuli(p.stimuli,b.command) : Object.hasOwn(p,'stimuli')) return null;
+      return p;
     } else if(validSource(s,p.source) && controlMatches(b,p.source) && isId(b.runId) && uuid(b.control) &&
               validTick(p.ticks) && (!Object.hasOwn(p,'stimuli') || validStimuli(p.stimuli,p.source.command))) {
+      if(hasReplayLink(p) && (!validReplayLink(p) || p.replayOf===b.runId || b.action==='applicationStimulate')) return null;
       if(b.action!=='applicationStimulate') return count===9 ? p : null;
       if(count===11 && validTick(b.tick) && b.tick>=p.ticks && validAmplitude(b.amplitude) &&
          p.stimuli?.length<128 && !p.stimuli.some(item=>item.command===b.command)) return p;
@@ -1466,15 +1493,16 @@ function matchesApplication(p,r,ack=false) {
   const b=p.body;
   if(!r || !controlMatches(b,r.source)) return false;
   if(b.action==='applicationStart') {
-    return r.mode===b.mode && r.source.command===b.command && r.source.amplitude===b.amplitude && r.source.dirty===p.dirty &&
-      (!ack || !r.stimuli?.length) &&
+    return r.mode===b.mode && sameReplayLink(b,r) && r.source.command===b.command &&
+      r.source.amplitude===b.amplitude && r.source.dirty===p.dirty &&
+      (b.replayOf ? samePlan(p,r) : !ack || !r.stimuli?.length) &&
       r.initiatedBy==='browser' && (!ack || (r.phase==='paused' && !r.ticks && r.command===b.command && r.actor==='browser'));
   }
-  if(r.runId!==b.runId || !sameSource(p.source,r.source) || r.control===b.control || r.ticks<p.ticks ||
+  if(!sameReplayLink(p,r) || r.runId!==b.runId || !sameSource(p.source,r.source) || r.control===b.control || r.ticks<p.ticks ||
      !!p.stimuli!==!!r.stimuli || (p.stimuli && !sameStimuli(p.stimuli,r.stimuli))) return false;
   if(b.action==='applicationStimulate') {
     const entry=r.stimuli[p.stimuli.length];
-    return entry?.command===b.command && entry.actor==='browser' && entry.tick===b.tick && entry.amplitude===b.amplitude &&
+    return !r.replayOf && entry?.command===b.command && entry.actor==='browser' && entry.tick===b.tick && entry.amplitude===b.amplitude &&
       (!ack || (r.phase==='paused' && r.ticks===p.ticks && r.command===b.command && r.actor==='browser' &&
                 r.stimuli.length===p.stimuli.length+1));
   }
@@ -1485,8 +1513,13 @@ function matchesApplication(p,r,ack=false) {
 
 function acceptApplication(s,r) {
   const a=s.app, old=a.run;
+  // An acknowledgement may be lost. Never promote a poll with the same
+  // launch UUID but a different archive or list of approved stimuli.
+  if(a.pending?.body.action==='applicationStart' && a.pending.body.command===r?.source.command &&
+     !matchesApplication(a.pending,r)) throw Error();
   if(old && r?.runId===old.runId) {
-    if(!sameSource(old.source,r.source) || r.initiatedBy!==old.initiatedBy || r.ticks<old.ticks || old.mode!==r.mode ||
+    if(!sameSource(old.source,r.source) || !sameReplayLink(old,r) || (r.replayOf && !samePlan(old,r)) ||
+       r.initiatedBy!==old.initiatedBy || r.ticks<old.ticks || old.mode!==r.mode ||
        (old.stimuli && (!sameStimuli(old.stimuli,r.stimuli) || old.applied>r.applied ||
         r.stimuli.slice(old.stimuli.length).some(item=>item.tick<old.ticks))))
       throw Error();
@@ -1495,11 +1528,24 @@ function acceptApplication(s,r) {
     if(r.control===old.control) {
       if(r.actor!==old.actor || r.command!==old.command || r.phase!==old.phase ||
          r.stimuli?.length!==old.stimuli?.length || r.unconfirmed!==old.unconfirmed ||
-         r.error!==old.error || r.artifactSha256!==old.artifactSha256 ||
+         r.error!==old.error || r.artifactSha256!==old.artifactSha256 || r.receiptSha256!==old.receiptSha256 ||
+         r.comparison!==old.comparison || r.firstDifference!==old.firstDifference ||
          (r.phase!=='running' && r.ticks!==old.ticks)) throw Error();
     } else if(!inProgress(old)) throw Error();
-  } else if(old && !r) throw Error();
-  else clearApplicationDraft(a);
+  } else {
+    if(old && (!r || r.control===old.control || r.source.command===old.source.command)) throw Error();
+    if(old && r.replayOf===old.runId) {
+      // While this tab was away the window may have accepted more events,
+      // finished the original and already started its replay.
+      const linked=inProgress(old)
+        ? !old.replayOf && (!old.stimuli || (r.stimuli && sameStimuli(old.stimuli,r.stimuli)))
+        : primaryResult(old) && r.originalReceiptSha256===old.receiptSha256 && samePlan(old,r);
+      if(!linked || old.mode!==r.mode || r.source.project!==old.source.project ||
+         r.source.channel!==old.source.channel || r.source.amplitude!==old.source.amplitude ||
+         r.source.modelSha256!==old.source.modelSha256) throw Error();
+    }
+    clearApplicationDraft(a);
+  }
   if(old && r.command!==old.command && !a.pending) {
     a.rejected=false;
     a.note='';
@@ -1552,9 +1598,21 @@ async function readApplication(s) {
   }
 }
 
+// The archive identifies the original. Only inspect supplies the revision
+// of the open project that will be reset for a new calculation.
+function replayReady(s,r) {
+  const t=r?.source, v=s.view;
+  return primaryResult(r) && v?.channels.length===1 && v.project===t.project && s.channel===t.channel &&
+    v.channels[0].channel===t.channel && v.channels[0].amplitude===t.amplitude;
+}
+
 function matchesStart(s,p) {
   const {body:b}=p;
-  return !applicationActive(s) && !s.draft && !s.error && !s.stale && !s.gate &&
+  const r=s.app.run;
+  if(b.replayOf && (!replayReady(s,r) || b.replayOf!==r.runId || b.originalReceiptSha256!==r.receiptSha256 ||
+     b.mode!==r.mode || !samePlan(p,r))) return false;
+  return !applicationActive(s) && !s.draft && !s.error && !s.stale && !s.gate && !s.lost &&
+    !s.writing && !s.checking && !storageLocked(s) && s.storage?.state!=='unknown' &&
     s.view?.channels.length===1 && controlMatches(b,{...s.view,channel:s.channel}) &&
     b.amplitude===s.view.channels[0].amplitude && p.dirty===s.view.dirty;
 }
@@ -1564,9 +1622,8 @@ function stillAddressed(s,p) {
   if(!a.current || row?.dataset.current!=='true' || row.dataset.active!=='designer' ||
      row.querySelector('.instanceProject').dataset.open!=='true') return false;
   if(b.action==='applicationStart') return matchesStart(s,p);
-  if(!inProgress(r) || !!p.stimuli!==!!r.stimuli || (p.stimuli &&
-     (p.stimuli.length!==r.stimuli.length || !sameStimuli(p.stimuli,r.stimuli)))) return false;
-  if(b.action==='applicationStimulate' && (r.phase!=='paused' || r.ticks!==p.ticks || r.stimuli.length>=128 ||
+  if(!inProgress(r) || !sameReplayLink(p,r) || !samePlan(p,r)) return false;
+  if(b.action==='applicationStimulate' && (r.replayOf || !r.stimuli || r.phase!=='paused' || r.ticks!==p.ticks || r.stimuli.length>=128 ||
      !validTick(b.tick) || b.tick<r.ticks || !validAmplitude(b.amplitude))) return false;
   return (!s.view || s.view.project===r.source.project) &&
     r.runId===b.runId && r.control===b.control &&
@@ -1623,7 +1680,7 @@ function applicationInput(a,blocked) {
   const amplitude=decimalInput(valueField);
   const badTick=!validTick(tick) || tick<r.ticks, badValue=!validAmplitude(amplitude);
   const stale=!!a.stimulusControl && a.stimulusControl!==r.control;
-  const locked=blocked || r.phase!=='paused' || r.stimuli.length>=128;
+  const locked=blocked || !!r.replayOf || r.phase!=='paused' || r.stimuli.length>=128;
   tickField.placeholder=r.ticks+'–3199';
   tickField.disabled=valueField.disabled=locked;
   tickField.setAttribute('aria-invalid',String(!!text && badTick));
@@ -1643,20 +1700,23 @@ function renderApplicationSchedule(a,blocked) {
   const r=a.run, box=$('applicationSchedule'), list=$('applicationChanges');
   box.hidden=!r?.stimuli;
   if(box.hidden) {
+    $('applicationStimulusForm').hidden=true;
+    $('applicationTick').disabled=$('applicationAmplitude').disabled=$('applicationStimulate').disabled=true;
     if(a.shown) list.replaceChildren();
     a.shown=null;
     return;
   }
   const items=r.stimuli, full=items.length===128;
   const form=$('applicationStimulusForm');
-  form.hidden=r.phase!=='paused' || full || !!a.confirm;
+  form.hidden=!!r.replayOf || r.phase!=='paused' || full || !!a.confirm;
   applicationInput(a,blocked);
   const old=a.shown;
   if(old && old.runId===r.runId && old.phase===r.phase && old.stimuli.length===items.length &&
      old.applied===r.applied && old.unconfirmed===r.unconfirmed) return;
   a.shown=r;
-  const status='Интерактивный режим · принято команд — '+items.length+' · применено — '+r.applied;
-  setText($('applicationCounts'),status+(full && inProgress(r) ? '. '+messages.get('schedule_full') : ''));
+  const status=(r.replayOf ? 'Команд исходного расчёта — ' : 'Интерактивный режим · принято команд — ')+
+    items.length+' · применено — '+r.applied;
+  setText($('applicationCounts'),status+(full && !r.replayOf && inProgress(r) ? '. '+messages.get('schedule_full') : ''));
   $('applicationUnconfirmed').hidden=!r.unconfirmed;
   if(r.unconfirmed) setText($('applicationUnconfirmed'),'Команда №'+r.unconfirmed+
     '. Запись не подтверждена. Амплитуда могла измениться.');
@@ -1689,6 +1749,37 @@ function renderApplicationSchedule(a,blocked) {
       setText(node.lastElementChild,labels[state]);
     }
   });
+}
+
+function renderReplay(s,r,online) {
+  const replay=!!r?.replayOf, button=$('applicationReplay');
+  $('applicationReplayPanel').hidden=!primaryResult(r) || !!s.app.confirm;
+  button.disabled=$('applicationStart').disabled || !replayReady(s,r);
+  if(primaryResult(r)) {
+    const hint=!online || s.stale || s.error ? 'Дождитесь сверки с Проектировщиком.' :
+      !replayReady(s,r) ? 'Для повтора нужны тот же проект, канал и начальная амплитуда '+decimal(r.source.amplitude)+'.' :
+      'Повторить №'+r.runId+' '+(r.stimuli ? 'с исходным журналом команд' : 'с постоянной амплитудой')+
+        ' и сравнить все девять сигналов по тактам.';
+    setText($('applicationReplayHint'),hint);
+  }
+  $('applicationReceiptLabel').hidden=$('applicationReceipt').hidden=!r?.receiptSha256;
+  $('applicationOriginalReceiptLabel').hidden=$('applicationOriginalReceipt').hidden=!replay;
+  setText($('applicationReceipt'),r?.receiptSha256||'');
+  setText($('applicationOriginalReceipt'),r?.originalReceiptSha256||'');
+  $('applicationComparison').hidden=!replay;
+  if(!replay) return;
+  setText($('applicationComparisonTitle'),'Повтор №'+r.runId+' · исходный расчёт №'+r.replayOf);
+  const note={
+    pending:(r.phase==='paused' ? 'Нажмите «Продолжить». ' : '')+
+      (r.stimuli ? 'Команды исходного расчёта применяются автоматически. ' : '')+
+      'Сравнение выполнится после 3 200 тактов.',
+    match:'Журнал и все девять сигналов совпали на 3 200 тактах.',
+    different:'Обнаружено расхождение. Первое отличие приведено ниже.',
+    unavailable:'Повтор не завершён. Сравнение недоступно.'
+  };
+  setText($('applicationComparisonNote'),note[r.comparison]);
+  $('applicationDifference').hidden=r.comparison!=='different';
+  setText($('applicationDifference'),r.firstDifference);
 }
 
 function renderApplication(s) {
@@ -1726,7 +1817,8 @@ function renderApplication(s) {
   Object.assign(node.dataset,{state,phase:r?.phase||'idle',instanceId:s.id,pid:s.pid,runId:r?.runId||'',
     project:t?.project||'',channel:t?.channel||'',revision:t?.revision||'',amplitude:t?.amplitude??'',
     initiatedBy:r?.initiatedBy||'',actor:r?.actor||'',ticks:r?.ticks??'',command:r?.command||'',
-    control:r?.control||'',artifact:r?.artifactSha256||'',mode:r?.mode||'fixed',
+    control:r?.control||'',artifact:r?.artifactSha256||'',mode:r?.mode||'fixed',receipt:r?.receiptSha256||'',
+    replayOf:r?.replayOf||'',originalReceipt:r?.originalReceiptSha256||'',comparison:r?.comparison||'',
     scheduled:r?.stimuli?.length??'',applied:r?.applied??'',unconfirmed:r?.unconfirmed??''});
   setText($('applicationAddress'),'ID '+s.id+' · PID '+s.pid+(r ? ' · запуск №'+r.runId : ''));
   $('applicationView').hidden=!r;
@@ -1735,6 +1827,7 @@ function renderApplication(s) {
   $('applicationRefresh').disabled=a.writing;
   $('applicationStart').disabled=!online || !!projectIssue(s) || !!a.pending || a.writing || !!a.confirm;
   $('applicationInteractive').disabled=ongoing || $('applicationStart').disabled;
+  renderReplay(s,r,online);
   const blocked=!online || other || a.writing || !!a.pending || !!a.confirm;
   renderApplicationSchedule(a,blocked);
   for(const name of ['Resume','Pause','Cancel']) $('application'+name).disabled=blocked;
@@ -1767,21 +1860,27 @@ function renderApplication(s) {
   if(a.confirm) {
     const {body:b,label,dirty}=a.confirm;
     const start=b.action==='applicationStart';
-    setText($('applicationConfirmTitle'),start ?
+    setText($('applicationConfirmTitle'),b.replayOf ? 'Повторить расчёт №'+b.replayOf+' в проекте «'+
+      (label.trim() || 'Без названия')+'»?' : start ?
       'Подготовить Fig5 '+(b.mode==='interactive' ? 'в интерактивном режиме ' : '')+'в проекте «'+(label.trim() || 'Без названия')+'»?' :
       'Остановить расчёт №'+b.runId+'?');
     setText($('applicationScope'),'PID '+s.pid+' · канал 0 · амплитуда '+decimal(start ? b.amplitude : t.amplitude)+
-      (dirty ? ' · есть несохранённые изменения' : '')+'. Редакция '+b.revision);
+      (dirty ? ' · есть несохранённые изменения' : '')+'. Редакция '+b.revision+
+      (b.replayOf ? '. '+(b.mode ? 'Команд исходного расчёта — '+a.confirm.stimuli.length : 'Постоянная амплитуда')+
+        '. SHA-256 исходной квитанции — '+b.originalReceiptSha256 : ''));
     setText($('applicationWarning'),start ?
-      'Сбросятся текущее состояние модели и графики в окне. Файлы проекта и прежние записи останутся без изменений, несохранённые настройки — в памяти. Расчёт начнётся с паузы на нулевом такте.' :
+      'Сбросятся текущее состояние модели и графики в окне. Файлы проекта и прежние записи останутся без изменений, несохранённые настройки — в памяти. Расчёт начнётся с паузы на нулевом такте.'+
+      (b.replayOf ? ' При повторе нельзя добавлять команды изменения амплитуды.' : '') :
       'Проектировщик сохранит рассчитанную часть записи. Продолжить этот запуск после остановки нельзя.');
-    setText($('applicationCommit'),start ? 'Сбросить состояние и подготовить' : 'Остановить расчёт');
+    setText($('applicationCommit'),b.replayOf ? 'Сбросить состояние и подготовить повтор' :
+      start ? 'Сбросить состояние и подготовить' : 'Остановить расчёт');
   }
   const unknown=!!a.pending && !a.writing;
   $('applicationRecovery').hidden=!unknown;
   if(unknown) {
     const b=a.pending.body;
     setText($('applicationPending'),b.command+' · '+appActions[b.action]+
+      (b.replayOf ? ' повтора №'+b.replayOf : '')+
       (b.runId ? ' №'+b.runId : ' · редакция '+b.revision)+
       (b.action==='applicationStimulate' ? ' · такт '+b.tick+' · амплитуда '+decimal(b.amplitude) : ''));
     $('applicationRetry').hidden=!a.checked || !stillAddressed(s,a.pending);
@@ -1806,7 +1905,7 @@ function bindApplication() {
     else inspectDesigner(s);
   };
   $('applicationRefresh').onclick=()=>readApplication(designer);
-  const prepare=action=>{
+  const prepare=(action,replay=false)=>{
     const s=designer, a=s?.app;
     if(!a || !a.current || a.confirm || a.writing || a.pending) return;
     const command=crypto.randomUUID();
@@ -1815,16 +1914,29 @@ function bindApplication() {
       if(applicationActive(s) || projectIssue(s)) return;
       const {id,pid,project,revision,channels,label,dirty}=s.view;
       const body={action,id,pid,project,revision,channel:s.channel,amplitude:channels[0].amplitude,command,reset:true};
-      if($('applicationInteractive').checked) body.mode='interactive';
       p={body,label,dirty};
+      if(replay) {
+        const r=a.run;
+        if(!replayReady(s,r)) return;
+        body.replayOf=r.runId;
+        body.originalReceiptSha256=r.receiptSha256;
+        if(r.stimuli) {
+          body.mode='interactive';
+          p.stimuli=r.stimuli;
+        }
+      } else if($('applicationInteractive').checked) body.mode='interactive';
     } else {
       if(!applicationActive(s)) return;
       const {runId,source,control,ticks}=a.run;
       const {id,pid,project,revision,channel}=source;
       p={body:{action,id,pid,project,revision,channel,runId,control,command},source,ticks,dirty:source.dirty};
+      if(a.run.replayOf) {
+        p.replayOf=a.run.replayOf;
+        p.originalReceiptSha256=a.run.originalReceiptSha256;
+      }
       if(a.run.stimuli) p.stimuli=a.run.stimuli;
       if(action==='applicationStimulate') {
-        if(!a.run.stimuli || a.stimulusControl!==control) return;
+        if(a.run.replayOf || !a.run.stimuli || a.stimulusControl!==control) return;
         const values=applicationInput(a,false);
         if(!values) return;
         Object.assign(p.body,values);
@@ -1842,20 +1954,21 @@ function bindApplication() {
   for(const action of Object.keys(appActions)) {
     if(action!=='applicationStimulate') $(action).onclick=()=>prepare(action);
   }
+  $('applicationReplay').onclick=()=>prepare('applicationStart',true);
   $('applicationStimulusForm').onsubmit=event=>{
     event.preventDefault();
     prepare('applicationStimulate');
   };
   $('applicationStimulusForm').oninput=()=>{
     const a=designer.app;
-    if(!a?.run?.stimuli) return;
+    if(!a?.run?.stimuli || a.run.replayOf) return;
     if(!$('applicationTick').value && !$('applicationAmplitude').value) a.stimulusControl='';
     else if(!a.stimulusControl) a.stimulusControl=a.run.control;
     renderDesigner();
   };
   $('applicationReview').onclick=()=>{
     const a=designer.app;
-    if(!a?.current || a.run.phase!=='paused') return;
+    if(!a?.current || a.run.phase!=='paused' || a.run.replayOf) return;
     a.stimulusControl=a.run.control;
     renderDesigner();
     $('applicationTick').focus();
@@ -1872,7 +1985,7 @@ function bindApplication() {
   $('applicationBack').onclick=()=>{
     const a=designer.app;
     if(!a?.confirm) return;
-    const action=a.confirm.body.action;
+    const action=a.confirm.body.replayOf ? 'applicationReplay' : a.confirm.body.action;
     a.confirm=null;
     renderDesigner();
     $(action).focus();

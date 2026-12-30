@@ -4,6 +4,7 @@
 #include <QAction>
 #include <QApplication>
 #include <QCheckBox>
+#include <QClipboard>
 #include <QComboBox>
 #include <QDialog>
 #include <QDir>
@@ -98,7 +99,7 @@ inline void applicationRun(UGEngineControlWidget& window, const QDir& steps, Che
     const bool russian = qEnvironmentVariable("NMSDK_TRAINING_LANGUAGE")=="ru";
     check(dialog->windowTitle().contains(russian ? QStringLiteral("Проектировщик")
                                                  : QStringLiteral("Designer")), "dialog language");
-    if (steps.exists("schedule.flag")) {
+    if (steps.exists("schedule.flag") || steps.exists("replay.flag")) {
         const auto count = [&]{ return run().value("stimuli").toArray().size(); };
         const auto counters = [&](int planned, int applied) {
             const auto matches = [&](const char* name, int n) {
@@ -146,6 +147,124 @@ inline void applicationRun(UGEngineControlWidget& window, const QDir& steps, Che
             counters(size+1,0);
         };
         const auto signature=window.projectSignature();
+        if (steps.exists("replay.flag")) {
+            const auto follow = [&](const QString& name) {
+                await(name,[&]{ return steps.exists(name); },170000);
+            };
+            const auto restored = [&] {
+                check(window.projectSignature()==signature && !window.hasUnsavedModelChanges(),
+                      "original Designer model restored");
+            };
+            const auto noEditing = [&] {
+                auto* send=dialog->findChild<QPushButton*>("nmApplicationStimulate");
+                check(send && (!send->isVisible() || !send->isEnabled()),"immutable replay schedule");
+            };
+            auto* replay=dialog->findChild<QPushButton*>("nmApplicationReplay");
+            check(replay && (!replay->isVisible() || !replay->isEnabled()),"no initial replay");
+            announce("20-open");
+            for (const int first:{21,25}) {
+                const bool interactive=first==25;
+                const auto id=[&](int step){ return QString::number(first+step); };
+                if (interactive) {
+                    follow("25-first");
+                    add(800,"0.25",.25);
+                    record("25-first",false);
+                    announce("25-first-added");
+                    follow("25-last");
+                    counters(3,0);
+                    dialog->findChild<QLineEdit*>("nmApplicationTick")->setText("802");
+                    dialog->findChild<QLineEdit*>("nmApplicationAmplitude")->setText("0.5");
+                    add(802,"0.5",.5);
+                    record("25-last",false);
+                    announce("25-last-added");
+                }
+                follow(id(0)+"-source");
+                const auto original=run();
+                check(phase()=="completed" && ticks()==3200 && !original.contains("replayOf") &&
+                      original.value("receiptSha256").toString().size()==64,"completed primary receipt");
+                restored();
+                if (interactive) counters(4,4);
+                check(replay->isVisible() && !replay->isEnabled(),"refresh required before replay");
+                if (QGuiApplication::platformName()=="offscreen") {
+                    click("Reference");
+                    const auto reference=QJsonDocument::fromJson(QGuiApplication::clipboard()->text().toUtf8()).object();
+                    check(reference.size()==2 && reference.value("replayOf")==original.value("runId") &&
+                          reference.value("originalReceiptSha256")==original.value("receiptSha256"),
+                          "private reference pins the full receipt");
+                }
+                record(id(0));
+                click("Refresh");
+                const auto again=[&]{click("Replay");};
+                answer(again,QMessageBox::Cancel);
+                check(run()==original && replay->isEnabled(),"declined replay did not reset");
+                answer(again,QMessageBox::Yes);
+                const auto linked=[&] {
+                    const auto item=run();
+                    check(item.value("runId")!=original.value("runId") &&
+                          item.value("replayOf")==original.value("runId") &&
+                          item.value("originalReceiptSha256")==original.value("receiptSha256") &&
+                          item.value("mode")==original.value("mode") &&
+                          item.value("stimuli")==original.value("stimuli"),"replay attached to primary");
+                };
+                const auto pausedReplay=[&](const QString& actor) {
+                    await("replay pause",[&]{return phase()=="paused" && !ticks() && visible();});
+                    linked();
+                    check(run().value("initiatedBy")==actor && run().value("comparison")=="pending" &&
+                          run().value("firstDifference")=="" && !run().contains("receiptSha256") &&
+                          dialog->isModal(),"paused replay identity and modal protection");
+                    if (interactive) { counters(4,0); noEditing(); }
+                };
+                pausedReplay("window");
+                record(id(1));
+                announce(id(1)+"-paused");
+                const auto completed=[&](const QString& key,const QString& actor) {
+                    follow(key+"-observe");
+                    linked();
+                    check(phase()=="completed" && ticks()==3200 && run().value("comparison")=="match" &&
+                          run().value("firstDifference")=="" && run().value("actor")==actor &&
+                          run().value("receiptSha256").toString().size()==64 &&
+                          run().value("receiptSha256")!=original.value("receiptSha256"),
+                          "completed replay has its own receipt");
+                    check(!replay->isVisible() || !replay->isEnabled(),"cannot replay a replay");
+                    if (interactive) counters(4,4);
+                    restored();
+                    record(key);
+                    announce(key+"-checked");
+                };
+                completed(id(2),"browser");
+                follow(id(3)+"-resume");
+                pausedReplay("browser");
+                click("Resume");
+                await("Qt resumed replay",[&]{return phase()=="running";});
+                record(id(3)+"-running",false);
+                announce(id(3)+"-running");
+                completed(id(3),"window");
+            }
+            follow("29-cancel");
+            check(phase()=="paused" && ticks()==0 && run().value("comparison")=="pending" &&
+                  run().value("initiatedBy")=="browser","last replay starts paused");
+            counters(4,0);
+            noEditing();
+            click("Resume");
+            await("replay reached first pulse",[&]{return phase()=="running" && ticks()>=808;},60000);
+            click("Pause");
+            check(phase()=="paused" && ticks()>=808 && ticks()<3200,"partial replay paused by Qt");
+            counters(4,4);
+            noEditing();
+            const auto boundary=run();
+            record("29-partial",false);
+            answer([&]{ click("Cancel"); },QMessageBox::Yes);
+            await("partial replay cancelled",[&]{return phase()=="cancelled";});
+            check(run().value("runId")==boundary.value("runId") &&
+                  run().value("ticks")==boundary.value("ticks") && run().value("comparison")=="unavailable" &&
+                  run().value("firstDifference")=="" && !run().contains("receiptSha256"),
+                  "cancelled prefix cannot certify numerical agreement");
+            restored();
+            record("29");
+            check(true,"PASS");
+            announce("29-finished");
+            return;
+        }
         auto* mode=dialog->findChild<QCheckBox*>("nmApplicationInteractive");
         check(mode && mode->isVisible() && mode->isEnabled() && !mode->isChecked(),"interactive mode opt-in");
         QTest::mouseClick(mode,Qt::LeftButton,Qt::NoModifier,QPoint(7,mode->height()/2));

@@ -165,7 +165,7 @@ QByteArray encode(const ExperimentRecord& record)
     return bytes;
 }
 
-bool checkRequest(const QString& dir, const ExperimentRecord& item, QString& error)
+bool checkSnapshot(const QString& dir, const ExperimentRecord& item, QByteArray& descriptor, QString& error)
 {
     const auto id = QFileInfo(dir).fileName();
     const auto snapshot = dir + "/snapshot";
@@ -173,14 +173,23 @@ bool checkRequest(const QString& dir, const ExperimentRecord& item, QString& err
         QDir(snapshot).entryList(QDir::AllEntries | QDir::Hidden | QDir::System |
                                  QDir::NoDotAndDotDot).size() != 2)
         return fail(error,"Invalid application snapshot directory");
-    QJsonObject ids;
-    if (!identity(QFileInfo(dir).absolutePath(),false,ids,error)) return false;
-    const auto descriptor = readLimited(dir + "/inputs.json",65536);
+    descriptor = readLimited(dir + "/inputs.json",65536);
     const auto version = QJsonDocument::fromJson(descriptor).object().value("applicationVersion").toString();
     const auto& source = item.initial.source;
-    if (descriptor.isEmpty() || descriptor != inputs(source,version,
+    if (descriptor.isEmpty() || digest(descriptor) != item.initial.snapshotSha256 || descriptor != inputs(source,version,
             readLimited(snapshot + "/Model_00.xml",maxXml),readLimited(snapshot + "/Parameters_00.xml",maxXml)))
         return fail(error,"Application inputs changed");
+    return true;
+}
+
+bool checkRequest(const QString& dir, const ExperimentRecord& item, QString& error)
+{
+    const auto id = QFileInfo(dir).fileName();
+    QByteArray descriptor;
+    QJsonObject ids;
+    if (!checkSnapshot(dir,item,descriptor,error) ||
+        !identity(QFileInfo(dir).absolutePath(),false,ids,error)) return false;
+    const auto& source = item.initial.source;
     const auto bytes = encode(request(source,item.run.initiatedBy,ids,id,item.initial.engineSha256,descriptor,
                                       item.run.mode));
     return (!bytes.isEmpty() && bytes == encode(item) && matches(dir + "/request.json",bytes)) ||
@@ -252,9 +261,11 @@ bool readApproval(const QString& dir, const ExperimentRecord& initial,
 }
 
 bool checkOutput(const ExperimentRecord& item, const QByteArray& trace, const Fig5Schedule* expected,
-                 Id uncertain, QString& error)
+                 Id uncertain, QString& error, const ExperimentRecord* original = nullptr,
+                 const QByteArray& replayPlan = {})
 {
-    if (!item.result || (item.run.mode == ExperimentMode::Interactive) != (expected != nullptr))
+    if (!item.result || item.run.replayOf.has_value() != (original != nullptr) ||
+        (item.run.mode == ExperimentMode::Interactive) != (expected != nullptr))
         return fail(error,"Application mode or approved schedule mismatch");
     const int count = int(trace.size()/rowBytes);
     const auto outcome = item.result->outcome;
@@ -263,7 +274,9 @@ bool checkOutput(const ExperimentRecord& item, const QByteArray& trace, const Fi
         (outcome == Outcome::Completed && count != ticks) ||
         (outcome == Outcome::Cancelled && count == ticks))
         return fail(error,"Invalid application trace length");
-    if (expected && !matchSchedule(item,*expected,error)) return false;
+    if (original) {
+        if (!matchReplaySchedule(*original,item,replayPlan,error)) return false;
+    } else if (expected && !matchSchedule(item,*expected,error)) return false;
     if (uncertain) {
         // A failed boundary may have applied a prefix of the writes at this
         // tick. Only the next write, in stable execution order, can be in doubt.
@@ -300,7 +313,8 @@ bool checkOutput(const ExperimentRecord& item, const QByteArray& trace, const Fi
 }
 
 QByteArray manifest(const ExperimentRecord& item, const QByteArray& trace, const ExperimentRecord& applied,
-                    const QByteArray& schedule, Id uncertain, Outcome outcome, const QString& diagnostic)
+                    const QByteArray& schedule, Id uncertain, Outcome outcome, const QString& diagnostic,
+                    const ApplicationReplayResult* replay = nullptr, const QByteArray& approval = {})
 {
     const QJsonArray columns{"t0","t1","CSNM.Output[0]","CSNM.Output[1]","CSNM.Output[2]",
                              "IaF.Output[0]","IaF.Output[1]","IaF.Output[2]","PGenerator.Output"};
@@ -311,7 +325,7 @@ QByteArray manifest(const ExperimentRecord& item, const QByteArray& trace, const
                     {"columns",columns},{"timeUnit","s"},{"potentialUnit","1"},{"frequencyHz",8000},
                     {"ticks",int(trace.size()/rowBytes)},{"bytes",int(trace.size())},
                     {"traceSha256",digest(trace)}};
-    if (item.run.mode == ExperimentMode::Interactive) {
+    if (item.run.mode == ExperimentMode::Interactive || replay) {
         metadata.insert("version",2);
         metadata.insert("scheduleSha256",digest(schedule));
         metadata.insert("journalSha256",digest(encode(applied)));
@@ -320,7 +334,114 @@ QByteArray manifest(const ExperimentRecord& item, const QByteArray& trace, const
         metadata.insert("diagnosticSha256",digest(diagnostic.toUtf8()));
         if (uncertain) metadata.insert("unconfirmed",QString::number(uncertain));
     }
+    if (replay) {
+        metadata.insert("version",3);
+        metadata.insert("approvalSha256",digest(approval));
+        metadata.insert("matches",replay->matches);
+        metadata.insert("firstDifference",replay->firstDifference.message());
+    }
     return compact(metadata);
+}
+
+struct ReplayContext {
+    ExperimentRecord original;
+    QByteArray trace, plan, approval;
+    Fig5Schedule events;
+    QJsonArray stimuli;
+};
+
+ExperimentRecord replayRequest(const ExperimentRecord& original, Id run, Id instance, Interface origin)
+{
+    auto next = original;
+    next.result.reset();
+    next.changes.clear();
+    next.run.replayOf = original.run.runId;
+    next.run.runId = run;
+    next.run.instance.instanceId = instance;
+    next.run.initiatedBy = origin;
+    return next;
+}
+
+// The original binding also pins the ordered client UUIDs. The replay plan
+// is derived from the verified applied journal and has no live commands.
+bool planReplay(const QString& primary, const ExperimentRecord& job, ReplayContext& ctx, QString& error)
+{
+    if (!replaySchedule(ctx.original,job,ctx.events,error,&ctx.plan)) return false;
+    auto initial = ctx.original;
+    initial.changes.clear();
+    initial.result.reset();
+    QByteArray signedOff;
+    Fig5Schedule list;
+    if (!readApproval(primary,initial,signedOff,list,error)) return false;
+    const auto receipt = encode(ctx.original);
+    const auto binding = bindingBytes(initial,signedOff,receipt);
+    if (!matches(primary+"/binding.json",binding) || !matches(primary+"/receipt.json",receipt))
+        return fail(error,"Original changed while reading application approvals");
+    if (initial.run.mode == ExperimentMode::Interactive) {
+        if (!matchSchedule(ctx.original,list,error)) return false;
+        const auto ids = QJsonDocument::fromJson(signedOff).object().value("commands").toArray();
+        for (std::size_t n = 0; n < list.size(); ++n) {
+            const auto& c = list[n];
+            if (c.commandId != n+1) return fail(error,"Original command ID differs from submission position");
+            ctx.stimuli.append(QJsonObject{{"command",ids.at(int(n))},
+                {"actor",c.actor == Actor::Window ? "window" : "browser"},
+                {"tick",int(c.tick)},{"amplitude",c.value}});
+        }
+    }
+    ctx.approval = compact({{"version",1},{"runId",QString::number(job.run.runId)},
+        {"instanceId",QString::number(job.run.instance.instanceId)},
+        {"replayOf",QString::number(ctx.original.run.runId)},{"requestSha256",digest(encode(job))},
+        {"originalReceiptSha256",digest(receipt)},{"originalBindingSha256",digest(binding)},
+        {"scheduleSha256",digest(ctx.plan)}});
+    return true;
+}
+
+// Re-establish every link on save and on reopening. Only an original run
+// in this store can serve as the source, never the replay's own output.
+bool frozenReplay(const QString& dir, const ExperimentRecord& job, const QString& engine,
+                  ReplayContext& ctx, QString& error)
+{
+    const auto root = QFileInfo(dir).absolutePath();
+    if (!plainPath(dir) || QFileInfo(root) != QFileInfo(storageRoot()) || !job.run.replayOf ||
+        QString::number(job.run.runId) != QFileInfo(dir).fileName() || !approvalMatches(dir,{}))
+        return fail(error,"Invalid application replay directory");
+    const auto primary = QDir(root).filePath(QString::number(*job.run.replayOf));
+    Fig5Schedule accepted;
+    if (!ApplicationFiles::verifyArchive(primary,engine,ctx.original,ctx.trace,accepted,error)) return false;
+    const auto expected = replayRequest(ctx.original,job.run.runId,job.run.instance.instanceId,job.run.initiatedBy);
+    const auto bytes = encode(expected);
+    if (bytes.isEmpty() || bytes != encode(job) || !matches(dir+"/request.json",bytes))
+        return fail(error,"Application replay request changed");
+    QByteArray descriptor;
+    if (!checkSnapshot(dir,job,descriptor,error) || !planReplay(primary,job,ctx,error)) return false;
+    if (!matches(dir+"/approval.json",ctx.approval))
+        return fail(error,"Application replay approval changed");
+    return true;
+}
+
+QByteArray replayBinding(const QByteArray& approval, const ExperimentRecord& job, const QByteArray& receipt)
+{
+    return compact({{"version",1},{"runId",QString::number(job.run.runId)},
+                    {"approvalSha256",digest(approval)},{"receiptSha256",digest(receipt)}});
+}
+
+bool replayManifest(const ReplayContext& ctx, const ExperimentRecord& job,
+                    ApplicationReplayResult& result, QByteArray& bytes, QString& error)
+{
+    const auto& record = result.record;
+    const auto* expected = job.run.mode == ExperimentMode::Interactive ? &ctx.events : nullptr;
+    if (validateRecord(record) != RecordError::None || !record.result ||
+        (record.result->outcome == Outcome::Completed && !record.result->diagnostic.isEmpty()))
+        return fail(error,"Invalid application replay outcome");
+    if (!checkOutput(record,result.trace,expected,result.unconfirmed,error,&ctx.original,ctx.plan)) return false;
+    const auto& end = *record.result;
+    result.matches = end.outcome == Outcome::Completed &&
+                     compareFig5Replay(ctx.original,ctx.trace,record,result.trace,result.firstDifference);
+    auto applied = record;
+    applied.result.reset();
+    bytes = manifest(job,result.trace,applied,ctx.plan,result.unconfirmed,end.outcome,end.diagnostic,
+                     &result,ctx.approval);
+    return true;
 }
 } // namespace
 
@@ -330,6 +451,72 @@ ApplicationFiles::ApplicationFiles(QByteArray model, QByteArray parameters)
 QString ApplicationFiles::runId() const
 {
     return directory_.isEmpty() ? QString() : QString::number(request_.run.runId);
+}
+
+bool ApplicationFiles::inspectOriginal(const QString& originalRunId, ExperimentRecord& record,
+                                       QString& receiptSha256, QString& error)
+{
+    const auto root = storageRoot();
+    if (!designer::validId(originalRunId) || !plainPath(root))
+        return fail(error,"Invalid original application ID or storage");
+    const auto primary = QDir(root).filePath(originalRunId);
+    ExperimentRecord item;
+    QByteArray data;
+    Fig5Schedule accepted;
+    if (!verifyArchive(primary,fileDigest(QCoreApplication::applicationFilePath()),item,data,accepted,error))
+        return false;
+    receiptSha256 = digest(encode(item));
+    record = std::move(item);
+    return true;
+}
+
+bool ApplicationFiles::beginReplay(const QString& originalRunId, const QString& originalReceiptSha256,
+                                   const QString& instanceId, Interface initiatedBy,
+                                   const QString& projectDir, QString& error, const QString& startCommand)
+{
+    error.clear();
+    const auto root = storageRoot();
+    const auto project = QDir::cleanPath(QDir::fromNativeSeparators(projectDir));
+    if (!directory_.isEmpty() || !designer::validId(originalRunId) ||
+        !designer::validDigest(originalReceiptSha256) || !designer::validId(instanceId) ||
+        !QFileInfo(project).isDir() || !plainPath(project,root) || !plainPath(root,project))
+        return fail(error,"Invalid original selection, instance or replay storage");
+    const auto primary = QDir(root).filePath(originalRunId);
+    const auto engine = fileDigest(QCoreApplication::applicationFilePath());
+    ReplayContext ctx;
+    Fig5Schedule accepted;
+    if (!verifyArchive(primary,engine,ctx.original,ctx.trace,accepted,error)) return false;
+    if (digest(encode(ctx.original)) != originalReceiptSha256)
+        return fail(error,"Original application receipt changed after review");
+    // The historical PID, UUIDs, revision and dirty flag describe the
+    // archived input. The current live project is checked byte for byte.
+    const auto descriptor = readLimited(primary+"/inputs.json",65536);
+    if (digest(descriptor) != ctx.original.initial.snapshotSha256 ||
+        !matches(primary+"/snapshot/Model_00.xml",model_) ||
+        !matches(primary+"/snapshot/Parameters_00.xml",parameters_))
+        return fail(error,"Open Designer model or parameters differ from the original application snapshot");
+    const auto id = newId();
+    const auto job = replayRequest(ctx.original,id.toULongLong(),instanceId.toULongLong(),initiatedBy);
+    if (!planReplay(primary,job,ctx,error)) return false;
+    for (const auto& entry : ctx.stimuli)
+        if (entry.toObject().value("command") == startCommand) return fail(error,"command_conflict");
+    const auto dir = QDir(root).filePath(id);
+    if (!QDir(root).mkdir(id) || !QDir(dir).mkdir("snapshot"))
+        return fail(error,"Cannot reserve a new application replay directory");
+    if (!publish(dir+"/snapshot/Model_00.xml",model_,error) ||
+        !publish(dir+"/snapshot/Parameters_00.xml",parameters_,error) ||
+        !publish(dir+"/inputs.json",descriptor,error) || !publish(dir+"/approval.json",ctx.approval,error) ||
+        !publish(dir+"/request.json",encode(job),error)) return false;
+    ReplayContext reread;
+    if (!frozenReplay(dir,job,engine,reread,error)) return false;
+    if (reread.approval != ctx.approval) return fail(error,"Original changed during replay preparation");
+    original_ = std::move(ctx.original);
+    originalStimuli_ = ctx.stimuli;
+    request_ = job;
+    approval_ = ctx.approval;
+    directory_ = dir;
+    project_ = project;
+    return true;
 }
 
 bool ApplicationFiles::begin(const QJsonObject& source, Interface initiatedBy,
@@ -378,7 +565,7 @@ bool ApplicationFiles::begin(const QJsonObject& source, Interface initiatedBy,
 bool ApplicationFiles::saveSchedule(const Fig5Journal& journal, const QString& uuid, QString& error)
 {
     error.clear();
-    if (approval_.isEmpty() || approvalFailed_ || !artifact_.isEmpty() || journal.closed() ||
+    if (request_.run.replayOf || approval_.isEmpty() || approvalFailed_ || !artifact_.isEmpty() || journal.closed() ||
         !journal.commandCount() || !designer::validUuid(uuid))
         return fail(error,"No active interactive application command");
     Fig5Schedule list;
@@ -414,9 +601,11 @@ bool ApplicationFiles::saveSchedule(const Fig5Journal& journal, const QString& u
 
 bool ApplicationFiles::preparationFailed(QString& error)
 {
-    if (request_.run.mode != ExperimentMode::Interactive || directory_.isEmpty())
+    if ((request_.run.mode != ExperimentMode::Interactive && !original_) || directory_.isEmpty())
         return fail(error,"No interactive preparation in progress");
-    auto empty = Fig5Journal::begin(request_,stimulusFor(request_).amplitude,error);
+    const double level = stimulusFor(request_).amplitude;
+    auto empty = original_ ? Fig5Journal::beginReplay(*original_,request_,level,error)
+                           : Fig5Journal::begin(request_,level,error);
     if (!empty) return false;
     empty->cancel();
     return finish(Outcome::Failed,{},QStringLiteral("calculation_failed"),error,&*empty);
@@ -428,6 +617,10 @@ bool ApplicationFiles::finish(Outcome outcome, const QByteArray& trace, const QS
     error.clear();
     if (directory_.isEmpty() || !artifact_.isEmpty() || approvalFailed_ || !plainPath(directory_,project_))
         return fail(error,"No active application run");
+    if (original_) {
+        if (!journal) return fail(error,"Missing replay journal");
+        return finishReplay(outcome,trace,diagnostic,error,*journal);
+    }
     if ((request_.run.mode == ExperimentMode::Interactive) != (journal != nullptr))
         return fail(error,"Application mode or journal mismatch");
     const auto count = quint64(trace.size()/rowBytes);
@@ -450,6 +643,7 @@ bool ApplicationFiles::finish(Outcome outcome, const QByteArray& trace, const QS
         {{request_.channels.front().channelId,count}},digest(metadata),diagnostic};
     const auto receipt = encode(completed);
     if (receipt.isEmpty()) return fail(error,"Invalid application outcome or diagnostic");
+    const auto pin = digest(receipt);
     if (!checkOutput(completed,trace,expected,uncertain,error)) return false;
     if (!checkRequest(directory_,request_,error)) return false;
     if (!approvalMatches(directory_,approval_)) return fail(error,"Stored application approval changed");
@@ -475,6 +669,70 @@ bool ApplicationFiles::finish(Outcome outcome, const QByteArray& trace, const QS
         !approvalMatches(directory_,approval_))
         return fail(error,"Application result changed during publication");
     artifact_ = completed.result->artifactSha256;
+    receiptSha_ = pin;
+    return true;
+}
+
+bool ApplicationFiles::finishReplay(Outcome outcome, const QByteArray& trace, const QString& diagnostic,
+                                    QString& error, const Fig5Journal& journal)
+{
+    const auto engine = fileDigest(QCoreApplication::applicationFilePath());
+    ReplayContext ctx;
+    if (!frozenReplay(directory_,request_,engine,ctx,error)) return false;
+    if (ctx.approval != approval_ || encode(ctx.original) != encode(*original_))
+        return fail(error,"Original changed during application replay");
+    auto job = journal.record();
+    job.changes.clear();
+    if (encode(job) != encode(request_) || journal.completedTicks() != quint64(trace.size()/rowBytes) ||
+        (outcome != Outcome::Failed && (journal.failed() || !journal.closed())) ||
+        journal.commandCount() != ctx.events.size())
+        return fail(error,"Wrong or incomplete application replay journal");
+    // On cancellation, future commands are not in record.changes. Check
+    // those pending commands too before committing a partial result.
+    for (std::size_t n = 0; n < ctx.events.size(); ++n) {
+        const auto& c = ctx.events[n];
+        const auto* event = journal.submitted(n);
+        if (!event || event->actor != Actor::Replay || !fig5AmplitudeControl(event->target) ||
+            event->commandId != c.commandId || event->runId != c.runId ||
+            event->channelId != c.channelId || event->tick != c.tick || event->value != c.value)
+            return fail(error,"Application replay plan differs from the original");
+    }
+
+    ApplicationReplayResult observed;
+    observed.record = journal.record();
+    observed.trace = trace;
+    observed.unconfirmed = journal.unconfirmed();
+    // Validate the complete record before deriving its manifest digest.
+    // The placeholder is replaced before serializing the actual receipt.
+    observed.record.result = RunResult{request_.run.runId,outcome,
+        {{request_.channels.front().channelId,journal.completedTicks()}},QString(64,'0'),diagnostic};
+    QByteArray metadata;
+    if (!replayManifest(ctx,request_,observed,metadata,error)) return false;
+    observed.record.result->artifactSha256 = digest(metadata);
+    const auto receipt = encode(observed.record);
+    if (receipt.isEmpty()) return fail(error,"Invalid application replay receipt");
+    const auto pin = digest(receipt);
+    const auto output = directory_+"/output";
+    const auto terminal = directory_+"/receipt.json";
+    const auto anchor = directory_+"/binding.json";
+    if (QFileInfo::exists(terminal) || linked(QFileInfo(terminal)) ||
+        QFileInfo::exists(anchor) || linked(QFileInfo(anchor)) || !QDir(directory_).mkdir("output"))
+        return fail(error,"Application replay result already reserved or unavailable");
+    if (!publish(output+"/schedule.json",ctx.plan,error) ||
+        !publish(output+"/trace.bin",trace,error) ||
+        !publish(output+"/manifest.json",metadata,error) ||
+        !publish(anchor,replayBinding(approval_,request_,receipt),error)) return false;
+    ReplayContext frozen;
+    if (!frozenReplay(directory_,request_,engine,frozen,error)) return false;
+    if (frozen.approval != approval_) return fail(error,"Application replay changed before publication");
+    if (!publish(terminal,receipt,error)) return false;
+    ApplicationReplayResult stored;
+    if (!verifyReplay(directory_,engine,stored,error)) return false;
+    if (encode(stored.record) != receipt || stored.trace != trace)
+        return fail(error,"Application replay result changed during publication");
+    artifact_ = stored.record.result->artifactSha256;
+    receiptSha_ = pin;
+    replayResult_ = std::move(stored);
     return true;
 }
 
@@ -551,6 +809,41 @@ bool ApplicationFiles::verifyArchive(const QString& directory, const QString& en
     approved.swap(list);
     record = std::move(item);
     trace = data;
+    return true;
+}
+
+bool ApplicationFiles::verifyReplay(const QString& directory, const QString& engineSha256,
+                                    ApplicationReplayResult& result, QString& error)
+{
+    error.clear();
+    const auto dir = QDir::cleanPath(QDir::fromNativeSeparators(directory));
+    const auto output = dir+"/output";
+    if (!plainPath(output) || QDir(output).entryList(QDir::AllEntries | QDir::Hidden |
+                                                   QDir::System | QDir::NoDotAndDotDot).size() != 3)
+        return fail(error,"Invalid application replay output directory");
+    const auto receipt = readLimited(dir+"/receipt.json",65536);
+    ApplicationReplayResult observed;
+    if (readRecord(receipt,observed.record) != RecordError::None || !observed.record.result ||
+        !observed.record.run.replayOf || encode(observed.record) != receipt)
+        return fail(error,"Missing or invalid application replay receipt");
+    auto job = observed.record;
+    job.result.reset();
+    job.changes.clear();
+    ReplayContext ctx;
+    if (!frozenReplay(dir,job,engineSha256,ctx,error)) return false;
+    if (!matches(dir+"/binding.json",replayBinding(ctx.approval,job,receipt)))
+        return fail(error,"Application replay binding mismatch");
+    if (!matches(output+"/schedule.json",ctx.plan)) return fail(error,"Application replay schedule changed");
+    const auto file = output+"/trace.bin";
+    observed.trace = readLimited(file,ticks*rowBytes);
+    if (!matches(file,observed.trace)) return fail(error,"Incomplete application replay trace");
+    const auto path = output+"/manifest.json";
+    observed.unconfirmed = readObject(path).value("unconfirmed").toString().toULongLong();
+    QByteArray metadata;
+    if (!replayManifest(ctx,job,observed,metadata,error)) return false;
+    if (digest(metadata) != observed.record.result->artifactSha256 || !matches(path,metadata))
+        return fail(error,"Application replay manifest mismatch");
+    result = std::move(observed);
     return true;
 }
 

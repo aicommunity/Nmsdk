@@ -225,7 +225,7 @@ struct DesignerExperiment::State {
         return finish(Phase::Failed);
     }
 
-    bool begin(const ExperimentRecord* interactive)
+    bool begin(const ExperimentRecord* request, const ExperimentRecord* original)
     {
         if (!usable() || host->hasPendingEditor() || reviewed.isEmpty() ||
             !designerFig5(*app,stimulus) || fig5ModelDigest()!=reviewed)
@@ -233,19 +233,23 @@ struct DesignerExperiment::State {
         // A matching fingerprint alone only establishes that the reviewed
         // model is still open. Also compare it with the approved experiment.
         if (!canonicalFig5(stimulus,error)) return finish(Phase::Failed);
-        if (interactive) {
-            const auto& source=interactive->initial.source;
+        if (original && !request) return fail("Missing replay request");
+        if (request) {
+            const auto& source=request->initial.source;
             signature=host->projectSignature();
             saved=host->property("savedProjectSignature").toByteArray();
-            if (interactive->run.mode!=ExperimentMode::Interactive ||
-                interactive->run.execution!=Execution::Application ||
-                interactive->initial.experiment!="project:variant:Fig5" ||
-                source.value("id")!=QString::number(interactive->run.instance.instanceId) ||
-                source.value("pid")!=QString::number(QCoreApplication::applicationPid()) ||
-                source.value("modelSha256")!=reviewed || signature.isEmpty() ||
-                source.value("dirty")!=(signature!=saved) || !usable())
-                return fail("Interactive request differs from the reviewed Designer model");
-            journal=Fig5Journal::begin(*interactive,stimulus.amplitude,error);
+            // A replay retains its original source. Ownership and the live
+            // revision are checked separately in the host and in each batch.
+            if (request->run.execution!=Execution::Application ||
+                request->initial.experiment!="project:variant:Fig5" ||
+                source.value("modelSha256")!=reviewed || signature.isEmpty() || !usable() ||
+                (!original && (request->run.mode!=ExperimentMode::Interactive ||
+                               source.value("id")!=QString::number(request->run.instance.instanceId) ||
+                               source.value("pid")!=QString::number(QCoreApplication::applicationPid()) ||
+                               source.value("dirty")!=(signature!=saved))))
+                return fail("Request differs from the reviewed Designer model");
+            journal=original ? Fig5Journal::beginReplay(*original,*request,stimulus.amplitude,error)
+                             : Fig5Journal::begin(*request,stimulus.amplitude,error);
             if (!journal) return finish(Phase::Failed);
             pulse=Fig5PulseTrace::from(stimulus.amplitude,journal->record(),error);
             if (!pulse) return finish(Phase::Failed);
@@ -394,7 +398,8 @@ DesignerExperiment::DesignerExperiment() : state_(std::make_unique<State>()) {}
 DesignerExperiment::~DesignerExperiment() = default;
 
 bool DesignerExperiment::prepare(UGEngineControlWidget& host, FixedFig5Stimulus stimulus,
-                                 const QString& reviewed, const ExperimentRecord* interactive)
+                                 const QString& reviewed, const ExperimentRecord* request,
+                                 const ExperimentRecord* original)
 {
     auto& s=*state_;
     if (host.thread()!=QThread::currentThread() || s.phase!=Phase::Idle || State::owner) return false;
@@ -407,7 +412,7 @@ bool DesignerExperiment::prepare(UGEngineControlWidget& host, FixedFig5Stimulus 
         s.edits=rev::edits();
         s.stimulus=stimulus;
         s.reviewed=reviewed;
-        return s.begin(interactive);
+        return s.begin(request,original);
     } catch (...) {
         return s.fail("Exception while preparing native Fig5");
     }

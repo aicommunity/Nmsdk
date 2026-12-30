@@ -33,7 +33,8 @@ public:
     bool confirmExit(const std::function<bool()>& review);
     void shutdown();
     QJsonObject status() const;
-    QJsonObject begin(const QJsonObject& source,const QString& label,bool window,bool interactive=false);
+    QJsonObject begin(const QJsonObject& source,const QString& label,bool window,bool interactive=false,
+                      const QString& replayOf={},const QString& originalReceipt={});
     QJsonObject control(const QJsonObject& request,bool window);
 
 protected:
@@ -52,7 +53,7 @@ private:
     QJsonObject stimulate(const QJsonObject& request,bool window);
     void readJournal();
     void report(const QString& error);
-    void start();
+    void start(bool replay);
     void send(const QString& action);
     void advance();
     void schedule();
@@ -79,7 +80,7 @@ private:
     QComboBox* changes_;
     QLineEdit *tick_,*amplitude_;
     QPushButton *stimulate_,*reviewDraft_;
-    QPushButton *start_,*resume_,*pause_,*cancel_,*refresh_,*exit_,*folder_;
+    QPushButton *start_,*replay_,*resume_,*pause_,*cancel_,*refresh_,*exit_,*folder_,*copyReference_;
 };
 
 } // namespace NMSDK::portal
