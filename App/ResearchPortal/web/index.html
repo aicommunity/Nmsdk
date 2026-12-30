@@ -475,6 +475,11 @@
               </div>
               <progress max="3200" id="applicationProgress" aria-label="Такт в Проектировщике"></progress>
               <p id="applicationOrigin"></p>
+              <div id="applicationComparison" role="status" aria-atomic="true" hidden>
+                <strong id="applicationComparisonTitle"></strong>
+                <p id="applicationComparisonNote"></p>
+                <p id="applicationDifference" hidden></p>
+              </div>
               <div id="applicationSchedule" hidden>
                 <p id="applicationCounts" role="status" aria-atomic="true"></p>
                 <p id="applicationUnconfirmed" role="status" hidden></p>
@@ -504,8 +509,15 @@
                   <dt>Команда запуска</dt><dd id="applicationSource"></dd>
                   <dt>Последняя команда</dt><dd id="applicationCommand"></dd>
                   <dt id="applicationHashLabel">Запись · SHA-256</dt><dd id="applicationHash"></dd>
+                  <dt id="applicationReceiptLabel">Квитанция · SHA-256</dt><dd id="applicationReceipt"></dd>
+                  <dt id="applicationOriginalReceiptLabel">Исходная квитанция · SHA-256</dt><dd id="applicationOriginalReceipt"></dd>
                 </dl>
               </details>
+              <div id="applicationReplayPanel" class="storageHead" hidden>
+                <p id="applicationReplayHint"></p>
+                <button type="button" class="quiet" id="applicationReplay" aria-controls="applicationConfirmation"
+                        aria-describedby="applicationReplayHint" disabled>Повторить расчёт</button>
+              </div>
             </div>
             <div class="storageHead" id="applicationChoices">
               <div>

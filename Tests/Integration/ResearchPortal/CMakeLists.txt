@@ -254,7 +254,12 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
     set(_lab_tests ResearchPortal.Lab.Http ResearchPortal.LabControl.Http ResearchPortal.LabExit.Http)
     add_test(NAME ResearchPortal.Application.Interactive.Http
         COMMAND "${Python3_EXECUTABLE}" ${_application_args} --schedule)
-    set(_application_tests ResearchPortal.Application.Http ResearchPortal.Application.Interactive.Http)
+    add_test(NAME ResearchPortal.Application.Replay.Http
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/application_replay.py"
+            ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>"
+            --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}")
+    set(_application_tests ResearchPortal.Application.Http ResearchPortal.Application.Interactive.Http
+        ResearchPortal.Application.Replay.Http)
     add_test(NAME ResearchPortal.Designer.Steps
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/designer_steps.py"
             --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}"
@@ -294,13 +299,24 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
             list(APPEND _lab_tests ResearchPortal.Lab.${browser} ResearchPortal.LabControl.${browser})
             add_test(NAME ResearchPortal.Application.Interactive.${browser}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_application_args} --schedule --browser "${browser}")
+            add_test(NAME ResearchPortal.Application.Replay.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                    "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/application_replay_browser.py"
+                    ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>" --browser "${browser}")
+            add_test(NAME ResearchPortal.Application.Return.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                    "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/application_replay_browser.py"
+                    ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>" --browser "${browser}" --missed-final)
             list(APPEND _application_tests ResearchPortal.Application.${browser}
-                 ResearchPortal.Application.Interactive.${browser})
+                 ResearchPortal.Application.Interactive.${browser} ResearchPortal.Application.Replay.${browser}
+                 ResearchPortal.Application.Return.${browser})
             list(APPEND _live_tests ResearchPortal.Live.${browser} ResearchPortal.Native.${browser})
         endforeach()
     endif()
     set_tests_properties(${_live_tests} PROPERTIES FIXTURES_REQUIRED LiveDesigner TIMEOUT 210)
     set_tests_properties(${_application_tests} PROPERTIES FIXTURES_REQUIRED LiveDesigner TIMEOUT 360)
+    # Eight complete experiments and a ninth cancelled during execution.
+    set_tests_properties(ResearchPortal.Application.Replay.Http PROPERTIES TIMEOUT 600)
     set_tests_properties(${_lab_tests} PROPERTIES FIXTURES_REQUIRED LabSession TIMEOUT 360)
     add_test(NAME ResearchPortal.Training.Build
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/StructuralTraining/probe.py"

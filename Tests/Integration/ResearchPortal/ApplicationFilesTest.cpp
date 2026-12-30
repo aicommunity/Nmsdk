@@ -161,6 +161,7 @@ ExperimentRecord completed(const QString& root, const QString& project, const QB
     OK(files.begin(source,Interface::Window,project,error));
     const auto dir = files.directory();
     CHECK(designer::validId(files.runId()) && dir == root + "/" + files.runId());
+    CHECK(!files.original() && files.originalStimuli().isEmpty() && files.receiptSha256().isEmpty());
     REJECT(files.begin(source,Interface::Browser,project,error));
     CHECK(dir == files.directory());
     ExperimentRecord initial;
@@ -213,6 +214,7 @@ ExperimentRecord completed(const QString& root, const QString& project, const QB
     }
     CHECK(files.artifactSha256().isEmpty() && !QFileInfo::exists(dir+"/receipt.json"));
     OK(files.finish(Outcome::Completed,data,{},error));
+    CHECK(files.receiptSha256() == fileDigest(dir+"/receipt.json"));
     CHECK(files.artifactSha256() == fileDigest(dir+"/output/manifest.json"));
     const auto metadata = readObject(dir+"/output/manifest.json");
     CHECK(metadata.value("version") == 1 && !metadata.contains("journalSha256") &&
@@ -259,6 +261,16 @@ Fig5Schedule commands(const ExperimentRecord& initial)
             {93,run,channel,Actor::Window,control,802,.5}};
 }
 
+Fig5Schedule uiCommands(const ExperimentRecord& initial)
+{
+    const auto list = commands(initial);
+    // The last physical write was requested first. Application command
+    // numbers identify the UUID in submission order, even after sorting.
+    Fig5Schedule ui{list[3],list[0],list[1],list[2]};
+    for (std::size_t n = 0; n < ui.size(); ++n) ui[n].commandId = n+1;
+    return ui;
+}
+
 QByteArray encoded(const ExperimentRecord& item)
 {
     QByteArray bytes;
@@ -301,10 +313,10 @@ void approve(ApplicationFiles& files, Fig5Journal& journal, const Fig5Schedule& 
 }
 
 // Neither the owner object nor the journal is alive when this reader opens the archive.
-void reopened(const QString& dir, const ExperimentRecord& original, const QByteArray& trace)
+void reopened(const QString& dir, const ExperimentRecord& original, const QByteArray& trace, bool ui = false)
 {
     const bool interactive = original.run.mode == ExperimentMode::Interactive;
-    const auto expected = interactive ? commands(original) : Fig5Schedule{};
+    const auto expected = ui ? uiCommands(original) : interactive ? commands(original) : Fig5Schedule{};
     const auto path = dir+"/approved.json";
     const auto anchor = dir+"/binding.json";
     const auto bound = readLimited(anchor,1024);
@@ -433,7 +445,7 @@ void tampering(const QString& dir, const Fig5Schedule& approved, const Experimen
     unpublished(dir,&approved);
 }
 
-ExperimentRecord interactive(const QString& project, const QByteArray& trace)
+ExperimentRecord interactive(const QString& project, const QByteArray& trace, bool ui = false)
 {
     QString error;
     {
@@ -457,7 +469,7 @@ ExperimentRecord interactive(const QString& project, const QByteArray& trace)
     CHECK(initial.run.mode == ExperimentMode::Interactive && initial.run.execution == Execution::Application);
     CHECK(initial.channels.front().controls.size() == 1 && fig5AmplitudeControl(initial.channels.front().controls[0]));
     CHECK(encoded(initial) == readLimited(dir+"/request.json",65536));
-    const auto expected = commands(initial);
+    const auto expected = ui ? uiCommands(initial) : commands(initial);
     auto journal = Fig5Journal::begin(initial,.5,error);
     CHECK(journal);
     approve(files,*journal,expected);
@@ -478,6 +490,7 @@ ExperimentRecord interactive(const QString& project, const QByteArray& trace)
     REJECT(files.finish(Outcome::Cancelled,trace.left(801*row),{},error,&*journal));
     CHECK(!QFileInfo::exists(dir+"/output") && !QFileInfo::exists(dir+"/receipt.json"));
     OK(files.finish(Outcome::Completed,trace,{},error,&*journal));
+    CHECK(files.receiptSha256() == fileDigest(dir+"/receipt.json") && files.originalStimuli().isEmpty());
     const auto manifest = readObject(dir+"/output/manifest.json");
     CHECK(manifest.value("version") == 2 && manifest.value("outcome") == "completed" &&
           manifest.value("journalSha256") == digest(encoded(journal->record())) &&
@@ -490,8 +503,8 @@ ExperimentRecord interactive(const QString& project, const QByteArray& trace)
     Id uncertain = 42;
     OK(ApplicationFiles::verify(dir,verified,stored,error,&expected,&uncertain));
     CHECK(!uncertain && stored == trace && verified.result->artifactSha256 == files.artifactSha256());
-    CHECK(verified.changes.size() == 4 && verified.changes[0].commandId == 94 &&
-          verified.changes[1].commandId == 91 && verified.changes[3].previous == verified.changes[3].accepted);
+    CHECK(verified.changes.size() == 4 && verified.changes[0].commandId == (ui ? 2u : 94u) &&
+          verified.changes[1].commandId == (ui ? 3u : 91u) && verified.changes[3].previous == verified.changes[3].accepted);
     REJECT(files.finish(Outcome::Completed,trace,{},error,&*journal));
     return verified;
 }
@@ -601,6 +614,232 @@ void interruptedApproval(const QString& project)
     }
 }
 
+void rejectReplay(const QString& dir, const QString& engine = engineDigest())
+{
+    QString error;
+    ApplicationReplayResult result;
+    result.record.run.runId = 99;
+    result.trace = "unchanged";
+    result.unconfirmed = 42;
+    REJECT(ApplicationFiles::verifyReplay(dir,engine,result,error));
+    CHECK(result.record.run.runId == 99 && result.trace == "unchanged" && result.unconfirmed == 42);
+}
+
+void replaySelection(const QString& root, const QString& project, const ExperimentRecord& first)
+{
+    QString error, pin;
+    ExperimentRecord item;
+    const auto id = QString::number(first.run.runId);
+    const auto dir = root+"/"+id;
+    const auto absent = root+"-absent";
+    storage(absent);
+    REJECT(ApplicationFiles::inspectOriginal(id,item,pin,error));
+    CHECK(!QFileInfo::exists(absent));
+    storage(root);
+    OK(ApplicationFiles::inspectOriginal(id,item,pin,error));
+    CHECK(pin == digest(encoded(first)) && encoded(item) == encoded(first));
+    REJECT(ApplicationFiles::inspectOriginal("../"+id,item,pin,error));
+    CHECK(pin == digest(encoded(first)) && encoded(item) == encoded(first));
+    const auto contents = QDir(root).entryList();
+    ApplicationFiles invalid(model,parameters);
+    REJECT(invalid.beginReplay(id,digest("wrong"),"33",Interface::Browser,project,error));
+    REJECT(invalid.beginReplay(id,pin,"0",Interface::Browser,project,error));
+    REJECT(invalid.beginReplay(id,pin,"33",Interface::Browser,dir,error));
+    REJECT(invalid.beginReplay("0"+id,pin,"33",Interface::Browser,project,error));
+    ApplicationFiles changedModel(model+" ",parameters), changedParameters(model,parameters+" ");
+    REJECT(changedModel.beginReplay(id,pin,"33",Interface::Browser,project,error));
+    REJECT(changedParameters.beginReplay(id,pin,"33",Interface::Browser,project,error));
+
+    // Simulate a different valid receipt between review and execution in
+    // this disposable fixture. A fixed v1 artifact digest would not notice.
+    const auto bound = readObject(dir+"/binding.json");
+    auto other = first;
+    other.result->diagnostic = "other original";
+    auto rebound = bound;
+    rebound.insert("receiptSha256",digest(encoded(other)));
+    replace(dir+"/receipt.json",encoded(other));
+    replace(dir+"/binding.json",compact(rebound));
+    QString newPin;
+    OK(ApplicationFiles::inspectOriginal(id,item,newPin,error));
+    CHECK(newPin != pin && item.result->artifactSha256 == first.result->artifactSha256);
+    REJECT(invalid.beginReplay(id,pin,"33",Interface::Browser,project,error));
+    CHECK(error.contains("after review") && invalid.directory().isEmpty() && !invalid.original());
+    replace(dir+"/receipt.json",encoded(first));
+    replace(dir+"/binding.json",compact(bound));
+    CHECK(QDir(root).entryList() == contents);
+    rejectReplay(dir);
+}
+
+void replayRuns(const QString& root, const QString& project, const ExperimentRecord& first,
+                const QByteArray& trace)
+{
+    const auto id = QString::number(first.run.runId);
+    const auto primary = root+"/"+id;
+    const auto interactive = first.run.mode == ExperimentMode::Interactive;
+    QString pin, error;
+    ExperimentRecord reviewed;
+    OK(ApplicationFiles::inspectOriginal(id,reviewed,pin,error));
+    CHECK(encoded(reviewed) == encoded(first) && pin == fileDigest(primary+"/receipt.json"));
+    QJsonArray stimuli;
+    if (interactive) {
+        const auto ids = readObject(primary+"/approved.json").value("commands").toArray();
+        for (const auto& c : uiCommands(first))
+            stimuli.append(QJsonObject{{"command",ids.at(int(c.commandId)-1)},
+                {"actor",c.actor == Actor::Window ? "window" : "browser"},{"tick",int(c.tick)},{"amplitude",c.value}});
+        CHECK(stimuli.first().toObject().value("tick") == 802 && first.changes.front().completedTicks == 800);
+        ApplicationFiles conflict(model,parameters);
+        const auto before = QDir(root).entryList();
+        REJECT(conflict.beginReplay(id,pin,"27",Interface::Browser,project,error,ids.first().toString()));
+        CHECK(error == "command_conflict" && conflict.directory().isEmpty() && before == QDir(root).entryList());
+    }
+
+    enum Case { Same, Different, Cancelled, Preparation, WriteFailure };
+    for (auto test : {Same,Different,Cancelled,Preparation,WriteFailure}) {
+        if (test == WriteFailure && !interactive) continue;
+        const auto instance = test == Same ? QString::number(first.run.instance.instanceId) : QStringLiteral("27");
+        const auto count = test == Preparation ? 0 : test == WriteFailure ? 800 : test == Cancelled ? 801 : 3200;
+        const auto outcome = test == Cancelled ? Outcome::Cancelled :
+            count < 3200 ? Outcome::Failed : Outcome::Completed;
+        auto data = trace.left(count*row);
+        if (test == Different) {
+            put(data,23,2,.75);
+            put(data,123,5,.25);
+        }
+        QString dir, newId;
+        ApplicationReplayResult issued;
+        {
+            ApplicationFiles files(model,parameters);
+            OK(files.beginReplay(id,pin,instance,Interface::Browser,project,error));
+            dir = files.directory();
+            newId = files.runId();
+            CHECK(files.original() && encoded(*files.original()) == encoded(first) && !files.replayResult());
+            CHECK(files.receiptSha256().isEmpty() && files.originalStimuli() == stimuli);
+            REJECT(files.beginReplay(id,pin,instance,Interface::Browser,project,error));
+            const auto& job = files.initial();
+            CHECK(newId != id && designer::validId(newId) && dir == root+"/"+newId);
+            CHECK(job.run.replayOf == first.run.runId && job.run.instance.instanceId == instance.toULongLong());
+            CHECK(job.run.mode == first.run.mode && job.run.execution == Execution::Application &&
+                  job.run.initiatedBy == Interface::Browser && job.changes.empty() && !job.result);
+            CHECK(designer::sameSource(job.initial.source,first.initial.source) &&
+                  job.initial.snapshotSha256 == first.initial.snapshotSha256 && job.initial.engineSha256 == engineDigest());
+            for (const QString name : {"/inputs.json","/snapshot/Model_00.xml","/snapshot/Parameters_00.xml"})
+                CHECK(fileDigest(dir+name) == fileDigest(primary+name));
+            CHECK(readLimited(dir+"/request.json",65536) == encoded(job));
+            CHECK(readObject(dir+"/approval.json").value("originalReceiptSha256") == pin);
+            CHECK(!QFileInfo::exists(dir+"/receipt.json") && !QFileInfo::exists(dir+"/binding.json"));
+            CHECK(!Fig5Journal::begin(job,.5,error));
+            REJECT(files.finish(Outcome::Cancelled,{},{},error));
+            if (test == Preparation) {
+                OK(files.preparationFailed(error));
+            } else {
+                auto journal = Fig5Journal::beginReplay(*files.original(),job,.5,error);
+                CHECK(journal && journal->commandCount() == first.changes.size());
+                CHECK(journal->submit(commands(job).front()) == Fig5Decision::Forbidden);
+                REJECT(files.saveSchedule(*journal,newCommand(),error));
+                if (interactive && test == Cancelled) {
+                    // Pending, so the applied prefix cannot reveal this swap.
+                    auto wrong = first;
+                    wrong.changes.back().commandId = 52;
+                    auto foreign = Fig5Journal::beginReplay(wrong,job,.5,error);
+                    CHECK(foreign);
+                    foreign->cancel();
+                    REJECT(files.finish(Outcome::Cancelled,{},{},error,&*foreign));
+                }
+                double level = .5;
+                const auto advance = [&] {
+                    return journal->advance(journal->completedTicks(),[&]{return level;},
+                        [&](double v){level = v; return test != WriteFailure || v != .75;},
+                        []{return true;},error);
+                };
+                for (int i = 0; i < count; ++i) OK(advance());
+                if (test == Cancelled) journal->cancel();
+                if (test == WriteFailure) REJECT(advance());
+                const auto diagnostic = test == WriteFailure ? QStringLiteral("write not confirmed") : QString{};
+                if (test == Same) {
+                    const auto path = dir+"/approval.json";
+                    const auto old = readLimited(path,65536);
+                    replace(path,old+" ");
+                    REJECT(files.finish(outcome,data,diagnostic,error,&*journal));
+                    CHECK(!QFileInfo::exists(dir+"/receipt.json") && !files.replayResult());
+                    replace(path,old);
+                }
+                OK(files.finish(outcome,data,diagnostic,error,&*journal));
+                REJECT(files.finish(outcome,data,diagnostic,error,&*journal));
+            }
+            CHECK(files.replayResult());
+            CHECK(files.receiptSha256() == fileDigest(dir+"/receipt.json") && files.originalStimuli() == stimuli);
+            issued = *files.replayResult();
+            CHECK(issued.record.result && issued.record.result->outcome == outcome && issued.trace == data);
+            CHECK(issued.record.result->artifactSha256 == files.artifactSha256() &&
+                  files.artifactSha256() == fileDigest(dir+"/output/manifest.json"));
+            CHECK(issued.matches == (test == Same) &&
+                  issued.unconfirmed == (test == WriteFailure ? first.changes[1].commandId : 0u));
+            CHECK(issued.firstDifference.message().isEmpty() == (test != Different));
+            if (test == Different) CHECK(issued.firstDifference.tick == 23 &&
+                                         issued.firstDifference.signal == "CSNM.Output[0]");
+            const auto n = !interactive || test == Preparation ? 0u : test == WriteFailure ? 1u :
+                           test == Cancelled ? 2u : 4u;
+            CHECK(issued.record.changes.size() == n);
+            for (std::size_t i = 0; i < n; ++i) {
+                const auto& event = issued.record.changes[i];
+                CHECK(event.actor == Actor::Replay && event.runId == job.run.runId &&
+                      event.commandId == first.changes[i].commandId);
+            }
+        }
+        ApplicationReplayResult opened;
+        OK(ApplicationFiles::verifyReplay(dir,engineDigest(),opened,error));
+        CHECK(opened.matches == issued.matches && opened.trace == data && opened.unconfirmed == issued.unconfirmed);
+        CHECK(opened.firstDifference.message() == issued.firstDifference.message() &&
+              encoded(opened.record) == encoded(issued.record));
+        const auto metadata = readObject(dir+"/output/manifest.json");
+        CHECK(metadata.value("version") == 3 && metadata.value("matches") == issued.matches &&
+              metadata.value("firstDifference") == issued.firstDifference.message() &&
+              metadata.value("approvalSha256") == fileDigest(dir+"/approval.json"));
+        CHECK(readObject(dir+"/binding.json").value("receiptSha256") == fileDigest(dir+"/receipt.json"));
+        refuseArchive(dir);
+        unpublished(dir);
+        QString ignored;
+        REJECT(ApplicationFiles::inspectOriginal(newId,reviewed,ignored,error));
+        rejectReplay(dir,digest("another engine"));
+        if (test == Different) {
+            // Even a coherent but false positive written to all three result
+            // documents must fail an independent comparison on reopening.
+            auto fake = metadata;
+            fake.insert("matches",true);
+            fake.insert("firstDifference","");
+            auto changed = issued.record;
+            changed.result->artifactSha256 = digest(compact(fake));
+            const auto binding = readObject(dir+"/binding.json");
+            auto rebound = binding;
+            rebound.insert("receiptSha256",digest(encoded(changed)));
+            replace(dir+"/output/manifest.json",compact(fake));
+            replace(dir+"/receipt.json",encoded(changed));
+            rejectReplay(dir);
+            replace(dir+"/binding.json",compact(rebound));
+            rejectReplay(dir);
+            replace(dir+"/output/manifest.json",compact(metadata));
+            replace(dir+"/receipt.json",encoded(issued.record));
+            replace(dir+"/binding.json",compact(binding));
+            OK(ApplicationFiles::verifyReplay(dir,engineDigest(),opened,error));
+            CHECK(!opened.matches && opened.firstDifference.tick == 23);
+        }
+        if (test != Same) continue;
+        for (const auto& path : {dir+"/approval.json",dir+"/request.json",dir+"/inputs.json",
+                                 dir+"/snapshot/Model_00.xml",dir+"/snapshot/Parameters_00.xml",
+                                 dir+"/output/trace.bin",dir+"/output/schedule.json",dir+"/output/manifest.json",
+                                 dir+"/binding.json",dir+"/receipt.json",primary+"/binding.json"}) {
+            const auto bytes = readLimited(path,1024*1024);
+            CHECK(!bytes.isEmpty());
+            replace(path,bytes+" ");
+            rejectReplay(dir);
+            replace(path,bytes);
+        }
+        OK(ApplicationFiles::verifyReplay(dir,engineDigest(),opened,error));
+        CHECK(opened.matches);
+    }
+    reopened(primary,first,trace,interactive);
+}
+
 void interruption(const QString& project, const QByteArray& data, const ExperimentRecord& first)
 {
     QString error;
@@ -666,6 +905,16 @@ int main(int argc, char** argv)
         const auto second = interactive(project,trace);
         const auto dir = root+"/"+QString::number(second.run.runId);
         reopened(dir,second,trace);
+        // The low-level historical test has non-ordinal IDs. The archive is
+        // readable, but exposing them as GUI positions would mislabel actions.
+        ApplicationFiles nonOrdinal(model,parameters);
+        QString error;
+        REJECT(nonOrdinal.beginReplay(QString::number(second.run.runId),digest(encoded(second)),
+                                      "27",Interface::Browser,project,error));
+        CHECK(error.contains("submission position") && nonOrdinal.directory().isEmpty());
+        replaySelection(root,project,first);
+        replayRuns(root,project,first,data);
+        replayRuns(root,project,interactive(project,trace,true),trace);
         tampering(dir,commands(second),second,trace);
         boundaries(project,data);
         interruptedApproval(project);

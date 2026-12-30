@@ -25,7 +25,7 @@ public:
     // Takes the fingerprint of the already reviewed, live model. Reset is
     // destructive to transient model state, so call only after confirmation.
     bool prepare(UGEngineControlWidget& host, FixedFig5Stimulus stimulus, const QString& reviewed,
-                 const ExperimentRecord* interactive = nullptr);
+                 const ExperimentRecord* request = nullptr, const ExperimentRecord* original = nullptr);
     const Fig5Journal* journal() const;
     bool schedule(const Fig5Command& command, QString& error);
     bool resume();

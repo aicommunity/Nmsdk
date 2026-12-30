@@ -62,6 +62,8 @@ def archive(root, run, binding):
             "The live journal and expected schedule disagree")
     report = dict(runId=key, initiatedBy=run["initiatedBy"], actor=run["actor"], stimuli=run["stimuli"],
                   applied=run["applied"], receiptSha256=sha(home / "receipt.json"))
+    if run["phase"] == "completed":
+        require(report["receiptSha256"] == run["receiptSha256"], "Issued interactive receipt digest changed")
     worker.verify(home, identity, read(home / "request.json"), run["phase"], commands, changes, report)
     require(report["artifactSha256"] == run["artifactSha256"] and int(report["ticks"]) == run["ticks"]
             and (not changes or report["traceSha256"] == TRACE), "Unexpected live artifact or Fig5 trace")

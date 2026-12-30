@@ -66,6 +66,8 @@
 
 [Повтор расчёта по архиву](WorkerReplay.md) связывает первичную квитанцию с повтором в консоли и поясняет, как определить первое расхождение.
 
+[Повтор в Проектировщике](DesignerReplay.md) показывает, как продолжить расчёт из другого интерфейса и сверить команды в порядке их исполнения.
+
 ### Порядок разработки
 
 В Nmsdk, Bin, Rdk и Nmsdk-PulseLib используется ветка `feature/neuromodeler-research-portal`. Основанием служит свой коммит develop2 в каждом репозитории. Четыре другие библиотеки остаются на закреплённых ревизиях. Если потребуется их менять, сначала создайте такие же ветки от проверенных develop2.
@@ -156,6 +158,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Amplitude changes in an open model](DesignerSchedule.md) compares the four execution options and checks cancellation before the first tick.
 
 [Replaying an archive](WorkerReplay.md) explains how to verify the primary receipt, run the console again and locate the first difference.
+
+[Replay in Designer](DesignerReplay.md) covers switching clients and comparing the actual order of recorded changes.
 
 The [in-app exercise](ApplicationRun.md) covers two simultaneous Designer processes, pause and resume across interfaces, partial cancellation and exit before the first step.
 

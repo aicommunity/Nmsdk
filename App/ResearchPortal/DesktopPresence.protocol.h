@@ -111,6 +111,20 @@ inline bool validStimulus(const QJsonObject& event)
     return tick>=0 && tick<3200 && validNumber(value) && value.toDouble()>=0. && value.toDouble()<=1.;
 }
 
+inline bool validDigest(const QString& text)
+{
+    if (text.size() != 64) return false;
+    for (const auto ch : text)
+        if (!(ch >= '0' && ch <= '9') && !(ch >= 'a' && ch <= 'f')) return false;
+    return true;
+}
+
+inline bool validReplayReference(const QJsonObject& object)
+{
+    return validId(object.value("replayOf").toString()) &&
+           validDigest(object.value("originalReceiptSha256").toString());
+}
+
 inline bool validCommand(const QJsonObject& request)
 {
     const auto action = request.value("action");
@@ -119,10 +133,14 @@ inline bool validCommand(const QJsonObject& request)
     if (action == "inspect") return request.size() == 2;
     if (action=="application")
         return request.size()==3 && validId(request.value("pid").toString());
-    if (action=="applicationStart")
-        return validCaptureFields(request) && request.value("reset")==true &&
-               (request.contains("mode") ? request.size()==10 && request.value("mode")=="interactive"
-                                         : request.size()==9);
+    if (action=="applicationStart") {
+        const bool replay=request.contains("replayOf");
+        const bool interactive=request.contains("mode");
+        return request.size()==9+(interactive?1:0)+(replay?2:0) &&
+               validCaptureFields(request) && request.value("reset")==true &&
+               (!interactive || request.value("mode")=="interactive") &&
+               (!replay || validReplayReference(request));
+    }
     if (!validUuid(request.value("command")) || !validUuid(request.value("project")) ||
         !validUuid(request.value("revision"))) return false;
     if (action == "edit")
@@ -139,14 +157,6 @@ inline bool validCommand(const QJsonObject& request)
     return request.size() == 6 && saveOperation(action);
 }
 
-inline bool validDigest(const QString& text)
-{
-    if (text.size() != 64) return false;
-    for (const auto ch : text)
-        if (!(ch >= '0' && ch <= '9') && !(ch >= 'a' && ch <= 'f')) return false;
-    return true;
-}
-
 inline bool verifiedSource(const QJsonObject& source)
 {
     const auto amplitude=source.value("amplitude").toDouble();
@@ -159,10 +169,8 @@ inline bool verifiedSource(const QJsonObject& source)
 // Its 1-based position in the array is the numerical journal command ID.
 inline bool applicationSchedule(const QJsonObject& run, int ticks)
 {
-    if (!run.contains("mode"))
-        return run.size()==10 && !run.contains("stimuli") && !run.contains("applied") &&
-               !run.contains("unconfirmed");
-    if (run.size()!=14 || run.value("mode")!="interactive" || !run.value("stimuli").isArray()) return false;
+    if (!run.contains("mode")) return true;
+    if (run.value("mode")!="interactive" || !run.value("stimuli").isArray()) return false;
     const auto stimuli=run.value("stimuli").toArray();
     const int applied=run.value("applied").toInt(-1);
     const int uncertain=run.value("unconfirmed").toInt(-1);
@@ -178,7 +186,7 @@ inline bool applicationSchedule(const QJsonObject& run, int ticks)
             (item.value("actor")!="browser" && item.value("actor")!="window")) return false;
         ids.insert(uuid);
         if (item.value("command")==run.value("command") &&
-            (i+1!=stimuli.size() || item.value("actor")!=run.value("actor"))) return false;
+            (run.contains("replayOf") || i+1!=stimuli.size() || item.value("actor")!=run.value("actor"))) return false;
         const auto tick=item.value("tick").toInt();
         if (tick<ticks) ++before;
         if (tick==ticks) {
@@ -188,6 +196,34 @@ inline bool applicationSchedule(const QJsonObject& run, int ticks)
     }
     return before<=applied && applied<=before+(failed?boundary:0) &&
            (!uncertain || pendingIndex==applied-before);
+}
+
+// Only a completed experiment can be selected as a replay source. Its
+// receipt covers the whole experiment, not just the output manifest.
+inline bool applicationComparison(const QJsonObject& run)
+{
+    const auto phase=run.value("phase");
+    const bool replay=run.contains("replayOf");
+    const bool completed=phase=="completed";
+    const int size=10+(run.contains("mode")?4:0)+(replay?4:0)+(completed?1:0);
+    if (run.size()!=size || (completed && !validDigest(run.value("receiptSha256").toString())))
+        return false;
+    if (!replay) return true;
+    if (!validReplayReference(run) || run.value("replayOf")==run.value("runId") ||
+        (completed && run.value("receiptSha256")==run.value("originalReceiptSha256")) ||
+        !run.value("firstDifference").isString()) return false;
+    const auto comparison=run.value("comparison");
+    const auto difference=run.value("firstDifference").toString();
+    if (difference.size()>512) return false;
+    if (completed && comparison=="different") {
+        if (difference.trimmed().isEmpty()) return false;
+        for (const auto ch : difference)
+            if (ch.category()==QChar::Other_Control || ch.category()==QChar::Other_Format) return false;
+        return true;
+    }
+    if (!difference.isEmpty()) return false;
+    if (completed) return comparison=="match";
+    return (phase=="running" || phase=="paused") ? comparison=="pending" : comparison=="unavailable";
 }
 
 // Only the process owner emits this state. Validate it on both IPC hops.
@@ -205,7 +241,8 @@ inline bool applicationReply(const QJsonObject& request,const QJsonObject& reply
     const auto error=run.value("error");
     const auto artifact=run.value("artifactSha256");
     const auto origin=[](const QJsonValue& v){return v=="browser" || v=="window";};
-    if (!applicationSchedule(run,ticks) || !verifiedSource(source) || source.value("id")!=reply.value("id") ||
+    if (!applicationComparison(run) || !applicationSchedule(run,ticks) ||
+        !verifiedSource(source) || source.value("id")!=reply.value("id") ||
         source.value("pid")!=reply.value("pid") || !validId(run.value("runId").toString()) ||
         !validUuid(run.value("control")) || !validUuid(run.value("command")) ||
         !origin(run.value("actor")) || !origin(run.value("initiatedBy")) ||
@@ -226,12 +263,16 @@ inline bool applicationReply(const QJsonObject& request,const QJsonObject& reply
         if (source.value(key)!=request.value(key)) return false;
     if (action=="applicationStart")
         return phase=="paused" && !ticks && run.value("initiatedBy")=="browser" &&
-               run.value("mode")==request.value("mode") && run.value("stimuli").toArray().isEmpty() &&
+               run.value("mode")==request.value("mode") &&
+               run.value("replayOf")==request.value("replayOf") &&
+               run.value("originalReceiptSha256")==request.value("originalReceiptSha256") &&
+               (run.contains("replayOf") || run.value("stimuli").toArray().isEmpty()) &&
                source.value("command")==request.value("command") &&
                source.value("amplitude").toDouble()==request.value("amplitude").toDouble();
     if (request.value("runId")!=run.value("runId") || run.value("control")==request.value("control"))
         return false;
     if (action=="applicationStimulate") {
+        if (run.contains("replayOf")) return false;
         const auto list=run.value("stimuli").toArray();
         if (list.isEmpty() || phase!="paused" || request.value("tick").toInt()<ticks) return false;
         const auto last=list.last().toObject();
@@ -267,7 +308,8 @@ inline bool validReply(const QJsonObject& request, const QJsonObject& reply, con
         const auto error = reply.value("error").toString();
         static const QSet<QString> runErrors{
             "run_changed","storage_failed","calculation_failed","invalid_transition",
-            "unsupported_model","invalid_amplitude","interactive_only","schedule_late","schedule_full"
+            "unsupported_model","invalid_amplitude","interactive_only","schedule_late","schedule_full",
+            "replay_unavailable","replay_changed","replay_read_only"
         };
         return reply.size() == 5 && (errors.contains(error) || (disk && diskErrors.contains(error)) ||
                 (applicationCommand(action) && runErrors.contains(error)) ||
