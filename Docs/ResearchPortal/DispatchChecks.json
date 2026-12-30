@@ -1,0 +1,222 @@
+{
+  "status": "passed",
+  "revision": "0614fff8519a007c603d12d77d25ca707d362c45",
+  "checks": [
+    "05.01",
+    "05.02",
+    "05.03"
+  ],
+  "report": "Dispatcher.md",
+  "report_sha256": "a2fa1d3b262c6dceddcdca8d5cfd23463c0413918cb7182402f6ce31998ea227",
+  "source_delta_sha256": "d1061b14408ac363b229f80cd2160e568f9a3edfb1bf524dd8b45d9bba94feb4",
+  "hosts": {
+    "W1": {
+      "platform": "Windows",
+      "qt": "5.15.2",
+      "sha256": "77d0a1e9613d22081d6be771f2273f9663943745e53484a02862e4a13d41778d",
+      "engine_sha256": "ca2335f617a83d3f4cefeba931149b66bca989010ba8749c79a7d9b75afc404e",
+      "traces": 3,
+      "checks": 22
+    },
+    "W2": {
+      "platform": "Windows",
+      "qt": "5.15.2",
+      "sha256": "3442422ca2e978c52f9dfe2fcaebf1fda55e026eee05dc7e627c33ec67134891",
+      "engine_sha256": "136531614b08defb8bafd7a704cca338d4dc7a5005b5b24f1b816bbd48b347a8",
+      "traces": 3,
+      "checks": 22
+    },
+    "L1": {
+      "platform": "Linux",
+      "qt": "5.15.3",
+      "sha256": "a76421def1b151a6d75a90fab3425525188f86b4f4b7eb157ea9c12d41593488",
+      "engine_sha256": "72cf66a4ac7556cd53589891e89a7f481bf4ca673f859ec04965164ddbdd5740",
+      "traces": 3,
+      "checks": 22
+    },
+    "L2": {
+      "platform": "Linux",
+      "qt": "6.2.4",
+      "sha256": "82e4d9bb797e9f8224b0811423bbff9c55aff277dbeeb2732b03825c51d602e7",
+      "engine_sha256": "2e170310109b7ee7b6b012d31033b528d02c9c8e6cf08b5f6bcd7bdd1c6f8b03",
+      "traces": 3,
+      "checks": 22
+    }
+  },
+  "checks_per_host": [
+    "exclusive dispatcher",
+    "duplicate submit",
+    "conflict",
+    "pause at zero",
+    "cancel queued",
+    "reconnect portal",
+    "restart dispatcher",
+    "same worker",
+    "duplicate worker",
+    "duplicate resume",
+    "late cancel",
+    "cancel paused",
+    "manifest write failure",
+    "full automatic execution",
+    "truncated result",
+    "terminal recovery",
+    "lost snapshot retains slot across restart",
+    "same worker after recovery",
+    "no-op cancellation conflict after restart",
+    "pending cancel at completion",
+    "queue write failure preserves accepted commands",
+    "damaged command history refused"
+  ],
+  "run_modes": [
+    "live",
+    "unpaused",
+    "finish_race"
+  ],
+  "independent_windows_preview": {
+    "sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+    "ticks": 3200,
+    "max_abs_errors": [
+      0.0,
+      5.551115123125783e-17,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "peak_ticks": [
+      913,
+      924
+    ],
+    "engine_sha256": "318a82534ec765c6eb3e2ae3e62934f7617223be992102cc6d0073478c8c7aae"
+  },
+  "browsers": [
+    {
+      "status": "passed",
+      "browser": "chromium",
+      "live": {
+        "sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+        "ticks": 3200,
+        "max_abs_errors": [
+          0.0,
+          5.551115123125783e-17,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "peak_ticks": [
+          913,
+          924
+        ],
+        "engine_sha256": "318a82534ec765c6eb3e2ae3e62934f7617223be992102cc6d0073478c8c7aae"
+      },
+      "same_command": true,
+      "runs": 2,
+      "viewports": [
+        1360,
+        390,
+        320,
+        960
+      ],
+      "screenshot_sha256": {
+        "1360": "d1b4a3df9883be84ee495e1db8b256e07a17d73c6db1940264915ff09439d67a",
+        "390": "7a705b8796ca4392d9a2aff4aa6b1833bbccc60a2af1153b46396de7f52be63a"
+      }
+    },
+    {
+      "status": "passed",
+      "browser": "firefox",
+      "live": {
+        "sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+        "ticks": 3200,
+        "max_abs_errors": [
+          0.0,
+          5.551115123125783e-17,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "peak_ticks": [
+          913,
+          924
+        ],
+        "engine_sha256": "318a82534ec765c6eb3e2ae3e62934f7617223be992102cc6d0073478c8c7aae"
+      },
+      "same_command": true,
+      "runs": 2,
+      "viewports": [
+        1360,
+        390,
+        320,
+        960
+      ],
+      "screenshot_sha256": {
+        "1360": "bde11ced07a8efde2418387d7a99782d2d3305927e1116fccc95a57b7f661a78",
+        "390": "a661806612d85f48ed4228170f2f5355012bc8d199918ba52401dede1cc7de14"
+      }
+    }
+  ],
+  "linux_run_file_checks": [
+    "Inputs",
+    "Receipts",
+    "Failures"
+  ],
+  "cases": [
+    "ProjectFileSet",
+    "ResearchPortal.Ledger",
+    "ResearchPortal.Verifiers",
+    "ResearchPortal.Fig5Method",
+    "ResearchPortal.PilotData",
+    "ResearchPortal.Manual",
+    "ResearchPortal.GuiCommands",
+    "ResearchPortal.Studies",
+    "ResearchPortal.Inventory",
+    "Rdk.FeedbackLinks.Pool",
+    "Rdk.FeedbackLinks.Reconnect",
+    "Rdk.FeedbackLinks.Errors",
+    "Rdk.FeedbackLinks.PeerError",
+    "PulseLib_IntervalScale",
+    "WatchReliabilityTest",
+    "ResearchPortal.ArchiveData",
+    "ResearchPortal.ArchiveMutations",
+    "ResearchPortal.RecordRoundTrip",
+    "ResearchPortal.RecordSchema",
+    "ResearchPortal.RecordAddresses",
+    "ResearchPortal.RecordTimeline",
+    "ResearchPortal.RecordReplay",
+    "ResearchPortal.RecordConditions",
+    "ResearchPortal.RecordOutcome",
+    "ResearchPortal.DataReader",
+    "ResearchPortal.Server.Resources",
+    "ResearchPortal.Server.Boundaries",
+    "ResearchPortal.Server.Lifecycle",
+    "ResearchPortal.Server.Timeout",
+    "ResearchPortal.Server.Bridge",
+    "ResearchPortal.Browser.chromium",
+    "ResearchPortal.Browser.firefox",
+    "ResearchPortal.RunFiles.Inputs",
+    "ResearchPortal.RunFiles.Receipts",
+    "ResearchPortal.RunFiles.Failures",
+    "ResearchPortal.Dispatch",
+    "ResearchPortal.DispatchBrowser.chromium",
+    "ResearchPortal.DispatchBrowser.firefox"
+  ],
+  "unit_tests": 88,
+  "ctest_sha256": "85cc4967a5469f765b36ef23ed0c66819b7fe7919c68cfbb2c2fc5d41fdd97a1",
+  "limits": [
+    "local fixed Fig5 only",
+    "remote browsers not tested",
+    "no GUI synchronization or interactive replay",
+    "independent review pending"
+  ]
+}
