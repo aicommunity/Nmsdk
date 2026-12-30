@@ -1,4 +1,4 @@
-import {createPlot, views, time, potential, fmt, limit, maxima, labels} from './plot.js';
+import {createPlot, views, time, potential, fmt, limit, maxima, labels, validFig5} from './plot.js';
 
 const $ = id => document.getElementById(id);
 const buttons = [...document.querySelectorAll('[data-mark]')];
@@ -149,6 +149,12 @@ buttons.forEach((b,k)=>{b.onclick=()=>mark(k);});
 scales.forEach(b=>{b.onclick=()=>zoom(b.dataset.zoom);});
 window.addEventListener('hashchange',()=>page(true));
 
+const dispatchEnabled=document.documentElement.dataset.dispatch==='on';
+if(dispatchEnabled) {
+  $('archiveOnly').hidden=true;
+  $('sessionTitle').textContent='Управление расчётами';
+  $('control').classList.remove('prose');
+}
 restore();skills();page();
 $('address').textContent=location.host;
 const controls=[...buttons,...scales,$('cursor'),$('later'),$('earlier')];
@@ -158,10 +164,7 @@ async function openArchive() {
     const response=await fetch('/archive/Fig5.json');
     if(!response.ok)throw Error();
     const archive=await response.json();
-    if(archive.kind!=='archive'||archive.version!==1||archive.hz!==8000||archive.samples?.length!==3200||
-       archive.columns?.[2]!=='CSNM.Output[0]'||archive.columns?.[5]!=='IaF.Output[0]'||
-       !archive.samples.every((r,i)=>r.length===9&&r.every(Number.isFinite)&&Math.abs(r[1]-(i+1)/8000)<1e-12))
-      throw Error();
+    if(!validFig5(archive,'archive')) throw Error();
     data=archive.samples;
     peaks=maxima(data);
     draw=createPlot($('plot'),data,select);
@@ -180,4 +183,9 @@ async function openArchive() {
     warn('Не удалось открыть запись Fig5. Проверьте локальный сервис и обновите страницу.');
   }
 }
-openArchive();
+const archiveReady=openArchive().then(()=>data);
+if(dispatchEnabled) {
+  import('./dispatch.js').then(module=>module.start(archiveReady)).catch(()=>{
+    warn('Не удалось подключить управление расчётами. Обновите страницу.');
+  });
+}

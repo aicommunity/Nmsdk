@@ -21,7 +21,7 @@ public:
     explicit PortalServer(QHash<QByteArray, Resource> resources, QObject* parent = nullptr);
     ~PortalServer() override;
 
-    [[nodiscard]] bool listen(quint16 port = 0);
+    [[nodiscard]] bool listen(quint16 port = 0, const QString& workspace = {});
     quint16 port() const;
     QUrl url() const;
     QString errorString() const { return error_; }
@@ -34,6 +34,7 @@ private:
     const QHash<QByteArray, Resource> resources_;
     QTcpServer listener_;
     QSet<QTcpSocket*> clients_;
+    QString dispatcher_;
     QString error_;
 };
 

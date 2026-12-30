@@ -1,0 +1,49 @@
+#pragma once
+
+#include <QElapsedTimer>
+#include <QJsonArray>
+#include <QJsonObject>
+#include <QLockFile>
+#include <QObject>
+#include <QProcess>
+#include <QTimer>
+
+#include "RunFiles.h"
+
+namespace NMSDK::portal {
+
+// Single writer, on the dispatcher's event loop. A launched console is independent
+// of the lifetime of the dispatcher, portal and all browser tabs.
+class RunQueue final : public QObject {
+public:
+    RunQueue(QString workspace, QString executable, QString fig5, QJsonArray reference);
+    bool open(QString& error);
+    QJsonObject handle(const QJsonObject& request);
+
+private:
+    void tick();
+    void inspect(QJsonObject& row, QString& error);
+    void recordError(QJsonObject& row, const QString& error);
+    void validate(QJsonObject& row, const ExperimentRecord& job, QString& error);
+    void launch(QJsonObject& row, const ExperimentRecord& job, QString& error);
+    bool readRequest(const QJsonObject& row, ExperimentRecord& job, QString& error) const;
+    bool acceptReceipt(QJsonObject& row, const ExperimentRecord& job, QByteArray& trace, QString& error);
+    bool persist(const QJsonArray& rows, const QJsonObject& commands, QString& error);
+    bool replace(int index, const QJsonObject& row, QString& error);
+    QString folder(const QJsonObject& row) const;
+    QJsonObject result(int index);
+    QJsonObject list() const;
+    QJsonObject change(const QJsonObject& request);
+    bool recheck_ = true;
+    const QString workspace_, executable_, fig5_;
+    const QJsonArray reference_;
+    QLockFile lock_;
+    QTimer timer_;
+    QProcess validator_;
+    QElapsedTimer checking_;
+    QJsonArray rows_;
+    QJsonObject commands_;
+    QString owner_, machine_, storageError_;
+};
+
+} // namespace NMSDK::portal

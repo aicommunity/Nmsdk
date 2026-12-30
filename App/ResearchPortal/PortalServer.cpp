@@ -1,5 +1,9 @@
 #include "PortalServer.h"
+#include "PortalBridge.h"
+#include "RunFiles.h"
 
+#include <QDir>
+#include <QFileInfo>
 #include <QHostAddress>
 #include <QList>
 #include <QNetworkProxy>
@@ -11,6 +15,7 @@ namespace NMSDK::portal {
 namespace {
 constexpr int maxClients = 16;
 constexpr int maxHeaderBytes = 16 * 1024;
+constexpr int maxCommandBytes = 1024;
 constexpr int maxPathBytes = 2048;
 constexpr int maxBodyBytes = 16 * 1024 * 1024;
 constexpr int connectionLifetimeMs = 5000;
@@ -18,6 +23,19 @@ constexpr int connectionLifetimeMs = 5000;
 QByteArray authority(quint16 port)
 {
     return "127.0.0.1:" + QByteArray::number(port);
+}
+
+bool localDirectory(const QString& workspace)
+{
+    const auto path = QDir::fromNativeSeparators(workspace);
+#ifdef Q_OS_WIN
+    // Exclude drive-relative paths as well as UNC and device names.
+    if (path.size() < 3 || !path.at(0).isLetter() || path.mid(1, 2) != ":/") return false;
+#endif
+    const QFileInfo dir(path);
+    if (path.startsWith("//") || !dir.isAbsolute() || !dir.isNativePath() || !dir.isDir()) return false;
+    const auto canonical = dir.canonicalFilePath();
+    return !canonical.isEmpty() && !canonical.startsWith("//");
 }
 
 bool validPath(const QByteArray& path)
@@ -45,7 +63,8 @@ QByteArray contentType(QByteArray mime)
     return {};
 }
 
-void respond(QTcpSocket* client, bool head, const QByteArray& status, const Resource* resource = nullptr)
+void respond(QTcpSocket* client, bool head, const QByteArray& status, const Resource* resource = nullptr,
+             const QByteArray& allow = "GET, HEAD")
 {
     const QByteArray body = resource ? resource->body : status + '\n';
     const QByteArray type = resource ? contentType(resource->mimeType) : QByteArray("text/plain; charset=utf-8");
@@ -57,14 +76,21 @@ void respond(QTcpSocket* client, bool head, const QByteArray& status, const Reso
         "Cross-Origin-Resource-Policy: same-origin\r\n"
         "Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; "
         "object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'\r\n";
-    if (status.startsWith("405 ")) headers += "Allow: GET, HEAD\r\n";
+    if (status.startsWith("405 ")) headers += "Allow: " + allow + "\r\n";
     headers += "Content-Type: " + type + "\r\nContent-Length: " + QByteArray::number(body.size()) + "\r\n\r\n";
     client->write(headers);
     if (!head && !body.isEmpty()) client->write(body);
     client->disconnectFromHost();
 }
 
-bool validHeaders(const QList<QByteArray>& lines, quint16 port)
+struct Headers {
+    int bytes = 0;
+    QByteArray origin;
+    QByteArray marker;
+    QByteArray type;
+};
+
+bool validHeaders(const QList<QByteArray>& lines, quint16 port, bool api, Headers& headers)
 {
     bool host = false, length = false;
     for (int i = 1; i < lines.size(); ++i) {
@@ -85,10 +111,23 @@ bool validHeaders(const QList<QByteArray>& lines, quint16 port)
             if (host || value != authority(port)) return false;
             host = true;
         } else if (name == "content-length") {
-            if (length || value != "0") return false;
+            bool ok = false;
+            const auto count = value.toUInt(&ok);
+            if (length || !ok || count > maxCommandBytes || value != QByteArray::number(count)) return false;
+            headers.bytes = static_cast<int>(count);
             length = true;
         } else if (name == "transfer-encoding" || name == "expect" || name == "upgrade") {
             return false;
+        } else if (api) {
+            QByteArray* field = nullptr;
+            if (name == "origin") field = &headers.origin;
+            else if (name == "x-neuromodeler") field = &headers.marker;
+            else if (name == "content-type") field = &headers.type;
+            else if (name == "content-encoding") return false;
+            if (field) {
+                if (!field->isEmpty() || value.isEmpty()) return false;
+                *field = value;
+            }
         }
     }
     return host;
@@ -108,11 +147,23 @@ PortalServer::~PortalServer()
     close();
 }
 
-bool PortalServer::listen(quint16 requestedPort)
+bool PortalServer::listen(quint16 requestedPort, const QString& workspace)
 {
     if (listener_.isListening()) {
         error_ = QStringLiteral("Portal is already listening");
         return false;
+    }
+    dispatcher_.clear();
+    if (!workspace.isEmpty()) {
+        if (!localDirectory(workspace)) {
+            error_ = QStringLiteral("Workspace must be an existing absolute local directory");
+            return false;
+        }
+        dispatcher_ = dispatcherName(workspace);
+        if (dispatcher_.isEmpty()) {
+            error_ = QStringLiteral("Invalid dispatcher workspace");
+            return false;
+        }
     }
     for (auto it = resources_.cbegin(); it != resources_.cend(); ++it) {
         if (!validPath(it.key()) || contentType(it->mimeType).isEmpty() || it->body.size() > maxBodyBytes) {
@@ -171,28 +222,56 @@ void PortalServer::acceptClients()
 void PortalServer::readRequest(QTcpSocket* client)
 {
     if (client->state() != QAbstractSocket::ConnectedState) return;
-    const auto bytes = client->peek(maxHeaderBytes + 1);
+    const auto bytes = client->peek(maxHeaderBytes + maxCommandBytes + 1);
     const bool head = bytes.startsWith("HEAD ");
-    if (bytes.size() > maxHeaderBytes) {
+    const auto end = bytes.indexOf("\r\n\r\n");
+    if ((end < 0 && bytes.size() > maxHeaderBytes) || end + 4 > maxHeaderBytes) {
         client->readAll();
         return respond(client, head, "431 Request Header Fields Too Large");
     }
-    const auto end = bytes.indexOf("\r\n\r\n");
     if (end < 0) return;
-    client->readAll();
     const auto lines = bytes.left(end).split('\n');
-    if (end + 4 != bytes.size() || lines.size() < 2 || !lines.front().endsWith('\r'))
+    if (lines.size() < 2 || !lines.front().endsWith('\r'))
         return respond(client, head, "400 Bad Request");
     auto request = lines.front();
     request.chop(1);
     const auto parts = request.split(' ');
-    if (parts.size() != 3 || parts.at(2) != "HTTP/1.1" || !validHeaders(lines, port()))
+    if (parts.size() != 3 || parts.at(2) != "HTTP/1.1")
         return respond(client, head, "400 Bad Request");
-    if (parts.front() != "GET" && !head)
-        return respond(client, false, "405 Method Not Allowed");
     const auto& path = parts.at(1);
+    const bool api = !dispatcher_.isEmpty() && path.startsWith("/api/");
+    const bool post = api && parts.front() == "POST";
+    Headers headers;
+    if (!validHeaders(lines, port(), api, headers) || (!post && headers.bytes) ||
+        bytes.size() > end + 4 + headers.bytes)
+        return respond(client, head, "400 Bad Request");
+    if (parts.front() != "GET" && !api && !head)
+        return respond(client, false, "405 Method Not Allowed");
     if (path.size() > maxPathBytes) return respond(client, head, "414 URI Too Long");
     if (!validPath(path)) return respond(client, head, "400 Bad Request");
+    if (api) {
+        if (!post && parts.front() != "GET")
+            return respond(client, head, "405 Method Not Allowed", nullptr, path == "/api/runs" ? "GET, POST" : "GET");
+        if (headers.marker != "portal" || ((post || !headers.origin.isEmpty()) &&
+                                           headers.origin != "http://" + authority(port())))
+            return respond(client, false, "403 Forbidden");
+        if (post && contentType(headers.type) != "application/json")
+            return respond(client, false, "415 Unsupported Media Type");
+        if (bytes.size() < end + 4 + headers.bytes) return;
+        const auto command = runCommand(post, path, bytes.mid(end + 4));
+        if (command.isEmpty())
+            return respond(client, false, post && path == "/api/runs" ? "400 Bad Request" : "404 Not Found");
+        // Never start a second command on the same connection while waiting for IPC.
+        disconnect(client, &QTcpSocket::readyRead, this, nullptr);
+        client->readAll();
+        dispatch(client, dispatcher_, command, [client](const QByteArray& status, const QByteArray& json) {
+            if (client->state() != QAbstractSocket::ConnectedState) return;
+            const Resource reply{"application/json", json};
+            respond(client, false, status, &reply);
+        });
+        return;
+    }
+    client->readAll();
     auto it = resources_.constFind(path);
     if (it == resources_.cend() && path == "/") it = resources_.constFind("/index.html");
     if (it == resources_.cend()) return respond(client, head, "404 Not Found");

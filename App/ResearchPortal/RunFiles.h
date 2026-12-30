@@ -1,0 +1,36 @@
+#pragma once
+
+#include "ExperimentRecord.h"
+#include <QJsonArray>
+#include <QJsonObject>
+
+namespace NMSDK::portal {
+
+// Local workspace protocol. Only the dispatcher issues requests and control changes.
+// The console owns the output and receipt after start. Both verify the immutable input.
+QString dispatcherName(const QString& workspace);
+QString digest(const QByteArray& bytes);
+QString fileDigest(const QString& path);
+bool atomicWrite(const QString& path, const QByteArray& bytes, QString& error);
+QByteArray readLimited(const QString& path, qint64 limit);
+QJsonObject readObject(const QString& path, qint64 limit = 65536);
+QByteArray compact(const QJsonObject& value);
+bool createJob(const QString& dir, const QString& source, const QString& engine,
+               ExperimentRecord& job, QString& error);
+bool loadJob(const QString& dir, ExperimentRecord& job, QString& error);
+bool makeWorkingCopy(const QString& dir, const ExperimentRecord& job,
+                     const QString& name, QString& error);
+bool readJob(const QString& dir, ExperimentRecord& job, QString& error);
+bool saveControl(const QString& dir, const ExperimentRecord& job, const QString& action,
+                 const QString& command, QString& error);
+QString requestedAction(const QString& dir, const ExperimentRecord& job, QString& error);
+bool saveProgress(const QString& dir, const ExperimentRecord& job, quint64 ticks,
+                  const QString& state, QString& error);
+bool saveResult(const QString& dir, const ExperimentRecord& job, Outcome outcome,
+                const QByteArray& trace, const QString& diagnostic, QString& error);
+bool loadResult(const QString& dir, const ExperimentRecord& job, RunResult& result,
+                QByteArray& trace, QString& error);
+bool browserResult(const QByteArray& trace, const QJsonArray& reference,
+                   QJsonObject& data, bool& matchesArchive, QString& error);
+
+} // namespace NMSDK::portal

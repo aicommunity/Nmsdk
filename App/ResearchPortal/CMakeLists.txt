@@ -8,16 +8,16 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     endforeach()
 endif()
 
-add_library(NeuroModelerExperimentContract STATIC ExperimentRecord.cpp ExperimentRecord.h)
+add_library(NeuroModelerExperimentContract STATIC ExperimentRecord.cpp ExperimentRecord.h RunFiles.cpp RunFiles.h)
 target_compile_features(NeuroModelerExperimentContract PUBLIC cxx_std_17)
 target_link_libraries(NeuroModelerExperimentContract PUBLIC Nmsdk::Qt::Core)
 target_include_directories(NeuroModelerExperimentContract PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 
 find_package(ZLIB 1.2.9 REQUIRED)
-add_library(NeuroModelerPortalCore STATIC PilotDataReader.cpp PilotDataReader.h PortalServer.cpp PortalServer.h)
+add_library(NeuroModelerPortalCore STATIC PilotDataReader.cpp PilotDataReader.h PortalServer.cpp PortalServer.h PortalBridge.cpp PortalBridge.h)
 target_compile_features(NeuroModelerPortalCore PUBLIC cxx_std_17)
 target_include_directories(NeuroModelerPortalCore PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
-target_link_libraries(NeuroModelerPortalCore PUBLIC Nmsdk::Qt::Core Nmsdk::Qt::Network PRIVATE ZLIB::ZLIB)
+target_link_libraries(NeuroModelerPortalCore PUBLIC Nmsdk::Qt::Core Nmsdk::Qt::Network NeuroModelerExperimentContract PRIVATE ZLIB::ZLIB)
 
 add_executable(NeuroModelerPortal main.cpp Portal.qrc)
 target_link_libraries(NeuroModelerPortal PRIVATE NeuroModelerPortalCore)
@@ -34,6 +34,12 @@ add_custom_target(NeuroModelerPortalData
         "${_portal_dir}/data"
     VERBATIM)
 add_dependencies(NeuroModelerPortal NeuroModelerPortalData)
+
+add_executable(NeuroModelerDispatcher DispatcherMain.cpp RunQueue.h RunQueue.cpp)
+target_link_libraries(NeuroModelerDispatcher PRIVATE NeuroModelerPortalCore)
+set_target_properties(NeuroModelerDispatcher PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${_portal_dir}")
+# Both tools run from the same directory and share one verified data and DLL set.
+add_dependencies(NeuroModelerDispatcher NeuroModelerPortal)
 
 if(WIN32 AND NOT QT_FEATURE_static)
     add_custom_command(TARGET NeuroModelerPortal POST_BUILD
