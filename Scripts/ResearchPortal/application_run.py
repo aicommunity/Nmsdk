@@ -142,6 +142,9 @@ def finished(folder, run, binding, data, prefix=None):
     home = folder / run["runId"]
     require(all(sha(path) == digest for path, digest in binding.items()), "Run inputs changed after reset")
     receipt = read(home / "receipt.json")
+    require(read(home / "binding.json") == dict(version=1, runId=run["runId"],
+            requestSha256=sha(home / "request.json"), receiptSha256=sha(home / "receipt.json")),
+            "Missing independent binding for the fixed result")
     result = receipt.pop("result")
     count = run["ticks"]
     channel = source_id(run["source"]["channel"])
@@ -497,7 +500,8 @@ def main():
                   "receipt replay", "stale control refused", "command conflict", "portal resume",
                   "four verified writes", "nine columns match standalone worker", "initial amplitude restored",
                   "portal interactive reset", "declined and confirmed Qt cancellation", "unsaved edit preserved",
-                  "first archive unchanged", "independent second window", "empty queue"]
+                  "first archive unchanged", "independent second window", "empty queue",
+                  "lost independent approval stopped before acknowledgement"]
         if args.browser:
             checks.append("lost stimulus reply")
     print(json.dumps(dict(report, status="passed", checks=checks, browser=args.browser, language=language,

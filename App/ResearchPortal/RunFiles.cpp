@@ -123,14 +123,14 @@ Fig5Schedule submissions(const Fig5Journal& journal)
     return schedule;
 }
 
-QByteArray resultManifest(const ExperimentRecord& job, const QByteArray& trace,
-                          const ExperimentRecord& applied, const Fig5Schedule& schedule, Id uncertain,
-                          Outcome outcome, const QString& diagnostic)
+QJsonObject resultMetadata(const ExperimentRecord& job, const QByteArray& trace,
+                           const ExperimentRecord& applied, const QByteArray& schedule, Id uncertain,
+                           Outcome outcome, const QString& diagnostic)
 {
     auto m = identity(job);
-    if (job.run.mode == ExperimentMode::Interactive) {
+    if (job.run.mode == ExperimentMode::Interactive || job.run.replayOf) {
         m.insert("version", 2);
-        m.insert("scheduleSha256", digest(scheduleBytes(schedule)));
+        m.insert("scheduleSha256", digest(schedule));
         m.insert("journalSha256", digest(requestBytes(applied)));
         m.insert("outcome", outcome == Outcome::Completed ? "completed" :
                             outcome == Outcome::Cancelled ? "cancelled" : "failed");
@@ -146,7 +146,14 @@ QByteArray resultManifest(const ExperimentRecord& job, const QByteArray& trace,
     m.insert("ticks", int(trace.size()/rowBytes));
     m.insert("bytes", int(trace.size()));
     m.insert("traceSha256", digest(trace));
-    return compact(m);
+    return m;
+}
+
+QByteArray resultManifest(const ExperimentRecord& job, const QByteArray& trace,
+                          const ExperimentRecord& applied, const Fig5Schedule& schedule, Id uncertain,
+                          Outcome outcome, const QString& diagnostic)
+{
+    return compact(resultMetadata(job, trace, applied, scheduleBytes(schedule), uncertain, outcome, diagnostic));
 }
 
 template<class Stimulus>
@@ -364,6 +371,7 @@ bool readJob(const QString& dir, ExperimentRecord& job, QString& error)
 bool saveControl(const QString& dir, const ExperimentRecord& job, const QString& action,
                  const QString& command, QString& error, const Fig5Schedule* schedule)
 {
+    if (job.run.replayOf) return fail(error, "A replay does not accept live controls");
     auto obj = identity(job);
     if (job.run.mode == ExperimentMode::Interactive) {
         if (!schedule || schedule->size() > Fig5Journal::capacity || command.isEmpty() || (action != "run" && action != "pause" && action != "cancel"))
@@ -384,6 +392,10 @@ bool saveControl(const QString& dir, const ExperimentRecord& job, const QString&
 
 QString requestedAction(const QString& dir, const ExperimentRecord& job, QString& error, Fig5Schedule* schedule)
 {
+    if (job.run.replayOf) {
+        error = "A replay does not accept live controls";
+        return {};
+    }
     const auto path = dir + "/control.json";
     auto bytes = readLimited(path, 65536);
 #ifdef Q_OS_WIN
@@ -422,6 +434,7 @@ QString requestedAction(const QString& dir, const ExperimentRecord& job, QString
 bool saveProgress(const QString& dir, const ExperimentRecord& job, quint64 ticks,
                   const QString& state, QString& error, const Fig5Journal* journal)
 {
+    if (job.run.replayOf) return fail(error, "A replay does not use worker progress");
     if (ticks > tickCount || (state != "running" && state != "paused"))
         return fail(error, "Invalid worker progress");
     auto obj = identity(job);
@@ -502,6 +515,287 @@ bool loadResult(const QString& dir, const ExperimentRecord& job, RunResult& resu
     trace = rows;
     if (verified) *verified = std::move(record);
     if (unconfirmed) *unconfirmed = uncertain;
+    return true;
+}
+
+namespace {
+bool vacant(const QString& path)
+{
+    const QFileInfo info(path);
+    return !info.exists() && !link(info);
+}
+
+bool containsFiles(const QString& path, int count)
+{
+    return directory(path) && QDir(path).entryList(QDir::AllEntries | QDir::Hidden | QDir::System |
+                                                 QDir::NoDotAndDotDot).size() == count;
+}
+
+bool replayAddress(const QString& dir, const QJsonObject& approval)
+{
+    const auto path = QDir::fromNativeSeparators(dir);
+    if (!QDir::isAbsolutePath(path) || path.startsWith("//") || path.startsWith(':') ||
+        path.contains(QChar::Null) || path != QDir::cleanPath(path)) return false;
+    const auto id = approval.value("runId").toString();
+    const auto original = approval.value("replayOf").toString();
+    const auto origin = approval.value("initiatedBy");
+    if (approval.value("version").toInt() != 1 || !designer::validId(id) ||
+        !designer::validId(original) || original == id || QFileInfo(path).fileName() != id ||
+        !designer::validId(approval.value("instanceId").toString()) ||
+        (origin != "window" && origin != "browser") ||
+        !designer::validDigest(approval.value("requestSha256").toString()) ||
+        !designer::validDigest(approval.value("receiptSha256").toString()) ||
+        approval.size() != (approval.contains("schedule") ? 8 : 7) ||
+        compact(approval).size() > 65536) return false;
+    // The only path selected by the approval is a numeric sibling.
+    auto parent = QFileInfo(path).absolutePath();
+    for (;;) {
+        if (!directory(parent)) return false;
+        const auto next = QFileInfo(parent).absolutePath();
+        if (parent == next) return true;
+        parent = next;
+    }
+}
+
+QString originalDir(const QString& dir, const QJsonObject& approval)
+{
+    return QFileInfo(dir).dir().filePath(approval.value("replayOf").toString());
+}
+
+// Never use the archived worker's own output as the list of approved inputs.
+// Reopen and authenticate it also on save and on every subsequent comparison.
+bool originalForReplay(const QString& dir, const QJsonObject& approval,
+                       BackgroundReplay& replay, QString& error)
+{
+    error.clear();
+    if (!replayAddress(dir, approval)) return fail(error, "Invalid Fig5 replay address or approval");
+    const auto from = originalDir(dir, approval);
+    ExperimentRecord primary;
+    if (!loadJob(from, primary, error)) return false;
+    if (digest(requestBytes(primary)) != approval.value("requestSha256").toString() ||
+        primary.initial.engineSha256 != fileDigest(QCoreApplication::applicationFilePath()))
+        return fail(error, "Original request or console binary changed");
+
+    const bool interactive = primary.run.mode == ExperimentMode::Interactive;
+    if (approval.contains("schedule") != interactive ||
+        (interactive && !approval.value("schedule").isArray()) ||
+        !containsFiles(from + "/output", interactive ? 3 : 2))
+        return fail(error, "Original Fig5 mode or schedule differs from approval");
+    Fig5Schedule accepted;
+    if (interactive && !decodeSchedule(primary, approval.value("schedule").toArray(), accepted, error))
+        return false;
+    if (interactive) {
+        const auto raw = readLimited(from + "/output/schedule.json", 65536);
+        if (raw != scheduleBytes(accepted)) {
+            Fig5Schedule archived;
+            if (!decodeSchedule(primary, QJsonDocument::fromJson(raw).array(), archived, error)) return false;
+            // Each list is in submission order. Compare in stable execution
+            // order for the diagnosis, while still requiring identical bytes.
+            const auto byTick = [](const auto& a, const auto& b){ return a.tick < b.tick; };
+            std::stable_sort(archived.begin(), archived.end(), byTick);
+            std::stable_sort(accepted.begin(), accepted.end(), byTick);
+            for (std::size_t n=0; n<std::max(archived.size(),accepted.size()); ++n) {
+                if (n<archived.size() && n<accepted.size() &&
+                    scheduleBytes({archived[n]}) == scheduleBytes({accepted[n]})) continue;
+                const auto& event = n==archived.size() || (n<accepted.size() && byTick(accepted[n],archived[n]))
+                    ? accepted[n] : archived[n];
+                return fail(error, QStringLiteral("PGenerator.Amplitude at tick %1, commandId=%2: approval and archive differ")
+                                   .arg(event.tick).arg(event.commandId));
+            }
+            return fail(error, "Original schedule encoding or submission order changed");
+        }
+    }
+    RunResult end;
+    if (!loadResult(from, primary, end, replay.originalTrace, error,
+                    interactive ? &accepted : nullptr, &replay.original)) return false;
+    if (end.outcome != Outcome::Completed ||
+        digest(requestBytes(replay.original)) != approval.value("receiptSha256").toString())
+        return fail(error, "Expected the approved completed original receipt");
+
+    const auto instance = approval.value("instanceId").toString().toULongLong();
+    if (instance == primary.run.instance.instanceId) return fail(error, "A replay needs a fresh instance");
+    replay.approval = approval;
+    replay.job = primary;
+    auto& run = replay.job.run;
+    run.replayOf = primary.run.runId;
+    run.runId = approval.value("runId").toString().toULongLong();
+    run.instance.instanceId = instance;
+    run.initiatedBy = approval.value("initiatedBy") == "window" ? Interface::Window : Interface::Browser;
+    Fig5Schedule plan;
+    return replaySchedule(replay.original, replay.job, plan, error);
+}
+
+bool frozenReplay(const QString& dir, const BackgroundReplay& replay, QString& error)
+{
+    QByteArray manifest;
+    const auto& job = replay.job;
+    if (!directory(dir) || !vacant(dir + "/control.json") ||
+        readLimited(dir + "/approval.json", 65536) != compact(replay.approval) ||
+        readLimited(dir + "/request.json", 65536) != requestBytes(job))
+        return fail(error, "Replay approval or request changed");
+    if (!copyInputs(dir + "/snapshot", {}, manifest, error, true, job.initial.source)) return false;
+    return (manifest == readLimited(dir + "/inputs.json", 65536) && digest(manifest) == job.initial.snapshotSha256)
+        || fail(error, "Replay snapshot changed");
+}
+
+QByteArray replayBinding(const BackgroundReplay& replay, const QByteArray& receipt)
+{
+    // Keep an independent reference to the issued result outside output.
+    return compact({{"version",1}, {"runId",QString::number(replay.job.run.runId)},
+                    {"approvalSha256",digest(compact(replay.approval))}, {"receiptSha256",digest(receipt)}});
+}
+
+bool readyForOutput(const QString& dir)
+{
+    return vacant(dir + "/receipt.json") && vacant(dir + "/binding.json") &&
+           containsFiles(dir + "/output", 0);
+}
+
+// Derive the entire manifest from the authenticated inputs and recorded
+// observations. A finite, structurally valid but different response is useful
+// evidence: keep it and report the first difference separately from I/O errors.
+bool replayManifest(const BackgroundReplay& replay, BackgroundReplayResult& result,
+                    const QByteArray& schedule, Id uncertain, QByteArray& manifest, QString& error)
+{
+    const auto& record = result.record;
+    const auto& trace = result.trace;
+    if (!record.result || !sameInitial(replay.job, record) ||
+        record.result->outcome == Outcome::Cancelled ||
+        (record.result->outcome == Outcome::Completed && !record.result->diagnostic.isEmpty()) ||
+        record.result->channels.size() != 1 ||
+        record.result->channels.front().completedTicks != quint64(trace.size()/rowBytes))
+        return fail(error, "Replay result does not match the request");
+    if (!matchReplaySchedule(replay.original, record, schedule, error)) return false;
+    const auto& end = *record.result;
+    if (uncertain) {
+        const auto next = record.changes.size();
+        if (end.outcome != Outcome::Failed || next >= replay.original.changes.size() ||
+            replay.original.changes[next].commandId != uncertain ||
+            replay.original.changes[next].completedTicks != end.channels.front().completedTicks)
+            return fail(error, "Unconfirmed replay command outside failed boundary");
+    }
+    const auto pulse = Fig5PulseTrace::from(stimulusFor(record).amplitude, record, error);
+    if (!pulse || !traceRows(trace, error, *pulse)) return false;
+    result.matches = end.outcome == Outcome::Completed &&
+        compareFig5Replay(replay.original, replay.originalTrace, record, trace, result.firstDifference);
+    auto applied = record;
+    applied.result.reset();
+    auto metadata = resultMetadata(replay.job, trace, applied, schedule, uncertain, end.outcome, end.diagnostic);
+    metadata.insert("version", 3);
+    metadata.insert("approvalSha256", digest(compact(replay.approval)));
+    metadata.insert("matches", result.matches);
+    metadata.insert("firstDifference", result.firstDifference.message());
+    manifest = compact(metadata);
+    return true;
+}
+} // namespace
+
+bool createReplay(const QString& dir, const QJsonObject& approval, BackgroundReplay& replay, QString& error)
+{
+    BackgroundReplay prepared;
+    if (!originalForReplay(dir, approval, prepared, error)) return false;
+    if (!vacant(dir) || !QDir().mkdir(dir) || !QDir(dir).mkdir("output"))
+        return fail(error, "Cannot reserve a new replay directory");
+    const auto& job = prepared.job;
+    QByteArray manifest;
+    // Strict mode preserves the archived amplitude and even the original line endings.
+    if (!copyInputs(originalDir(dir, approval) + "/snapshot", dir + "/snapshot",
+                    manifest, error, true, job.initial.source)) return false;
+    if (digest(manifest) != job.initial.snapshotSha256) return fail(error, "Original snapshot changed");
+    if (!atomicWrite(dir + "/approval.json", compact(approval), error) ||
+        !atomicWrite(dir + "/inputs.json", manifest, error) ||
+        !atomicWrite(dir + "/request.json", requestBytes(job), error) ||
+        !makeWorkingCopy(dir, job, "work", error) || !frozenReplay(dir, prepared, error)) return false;
+    replay = std::move(prepared);
+    return true;
+}
+
+bool readReplay(const QString& dir, const QJsonObject& approval, BackgroundReplay& replay, QString& error)
+{
+    BackgroundReplay prepared;
+    if (!originalForReplay(dir, approval, prepared, error) || !frozenReplay(dir, prepared, error))
+        return false;
+    if (!vacant(dir + "/started") || !readyForOutput(dir)) return fail(error, "Replay already started");
+    QByteArray manifest;
+    if (!copyInputs(dir + "/work", {}, manifest, error, true, prepared.job.initial.source)) return false;
+    if (digest(manifest) != prepared.job.initial.snapshotSha256) return fail(error, "Replay working copy changed");
+    replay = std::move(prepared);
+    return true;
+}
+
+bool saveReplayResult(const QString& dir, const BackgroundReplay& replay, Outcome outcome,
+                      const QByteArray& trace, const QString& diagnostic,
+                      const Fig5Journal& journal, BackgroundReplayResult& result, QString& error)
+{
+    BackgroundReplay current;
+    if (!originalForReplay(dir, replay.approval, current, error) || !frozenReplay(dir, current, error))
+        return false;
+    if (!readyForOutput(dir) ||
+        readLimited(dir + "/started", 64) != QByteArray::number(QCoreApplication::applicationPid()) + '\n' ||
+        requestBytes(current.job) != requestBytes(replay.job) ||
+        requestBytes(current.original) != requestBytes(replay.original) ||
+        current.originalTrace != replay.originalTrace || !sameInitial(current.job, journal.record()) ||
+        journal.completedTicks() != quint64(trace.size()/rowBytes) ||
+        (outcome == Outcome::Completed && (!journal.closed() || journal.failed())))
+        return fail(error, "Replay not owned, inputs changed or journal incomplete");
+
+    Fig5Schedule plan;
+    QByteArray schedule;
+    if (!replaySchedule(current.original, current.job, plan, error, &schedule)) return false;
+    BackgroundReplayResult observed;
+    observed.trace = trace;
+    observed.record = journal.record();
+    // The comparison validates the result structure, but the result hash
+    // itself depends on the comparison. Replace this placeholder before I/O.
+    observed.record.result = RunResult{current.job.run.runId, outcome,
+        {{current.job.channels.front().channelId, journal.completedTicks()}}, QString(64, '0'), diagnostic};
+    QByteArray manifest;
+    if (!replayManifest(current, observed, schedule, journal.unconfirmed(), manifest, error)) return false;
+    observed.record.result->artifactSha256 = digest(manifest);
+    const auto receipt = requestBytes(observed.record);
+    if (receipt.isEmpty() || receipt.size() > 65536) return fail(error, "Invalid replay receipt");
+    if (!atomicWrite(dir + "/output/schedule.json", schedule, error) ||
+        !atomicWrite(dir + "/output/trace.bin", trace, error) ||
+        !atomicWrite(dir + "/output/manifest.json", manifest, error) ||
+        !frozenReplay(dir, current, error) ||
+        !atomicWrite(dir + "/binding.json", replayBinding(current, receipt), error) ||
+        !atomicWrite(dir + "/receipt.json", receipt, error)) return false;
+    BackgroundReplayResult verified;
+    if (!loadReplayResult(dir, replay.approval, verified, error)) return false;
+    if (requestBytes(verified.record) != receipt || verified.trace != trace)
+        return fail(error, "Replay changed during publication");
+    result = std::move(verified);
+    return true;
+}
+
+bool loadReplayResult(const QString& dir, const QJsonObject& approval, BackgroundReplayResult& result, QString& error)
+{
+    BackgroundReplay current;
+    if (!originalForReplay(dir, approval, current, error) || !frozenReplay(dir, current, error))
+        return false;
+    BackgroundReplayResult verified;
+    const auto bytes = readLimited(dir + "/receipt.json", 65536);
+    const auto out = dir + "/output/";
+    if (!containsFiles(dir + "/output", 3) || readRecord(bytes, verified.record) != RecordError::None ||
+        !verified.record.result || requestBytes(verified.record) != bytes)
+        return fail(error, "Missing or invalid replay receipt");
+    if (readLimited(dir + "/binding.json", 1024) != replayBinding(current, bytes))
+        return fail(error, "Replay receipt differs from the issued result");
+    QFile file(out + "trace.bin");
+    const QFileInfo info(file);
+    if (link(info) || !info.isFile() || !file.open(QIODevice::ReadOnly))
+        return fail(error, "Missing replay trace");
+    verified.trace = file.read(tickCount * rowBytes + 1);
+    if (file.error() != QFileDevice::NoError || file.size() != verified.trace.size())
+        return fail(error, "Incomplete replay trace");
+    const auto manifest = readLimited(out + "manifest.json", 65536);
+    const auto uncertain = QJsonDocument::fromJson(manifest).object().value("unconfirmed").toString().toULongLong();
+    QByteArray computed;
+    if (!replayManifest(current, verified, readLimited(out + "schedule.json", 65536),
+                        uncertain, computed, error)) return false;
+    if (computed != manifest || digest(manifest) != verified.record.result->artifactSha256)
+        return fail(error, "Replay manifest mismatch");
+    result = std::move(verified);
     return true;
 }
 

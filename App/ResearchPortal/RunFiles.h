@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ExperimentRecord.h"
+#include "Fig5Compare.h"
 #include "Fig5Stimulus.h"
 #include "Fig5Schedule.h"
 #include <QJsonArray>
@@ -44,6 +45,35 @@ bool saveResult(const QString& dir, const ExperimentRecord& job, Outcome outcome
 bool loadResult(const QString& dir, const ExperimentRecord& job, RunResult& result,
                 QByteArray& trace, QString& error, const Fig5Schedule* expected = nullptr,
                 ExperimentRecord* verified = nullptr, Id* unconfirmed = nullptr);
+
+// Local, single-use console replay. The caller supplies independent pins for
+// the original request, receipt and (if interactive) accepted command list.
+// The sibling directory is named by the new run ID. No live controls apply.
+struct BackgroundReplay {
+    ExperimentRecord original, job;
+    QByteArray originalTrace;
+    QJsonObject approval;
+};
+
+struct BackgroundReplayResult {
+    ExperimentRecord record;
+    QByteArray trace;
+    bool matches = false;
+    Fig5Difference firstDifference;
+};
+
+[[nodiscard]] bool createReplay(const QString& dir, const QJsonObject& approval,
+                                BackgroundReplay& replay, QString& error);
+// Recheck under the worker lock, before claiming the exclusive started marker.
+[[nodiscard]] bool readReplay(const QString& dir, const QJsonObject& approval,
+                              BackgroundReplay& replay, QString& error);
+// Successful storage and numerical agreement are separate outcomes.
+[[nodiscard]] bool saveReplayResult(const QString& dir, const BackgroundReplay& replay,
+                                    Outcome outcome, const QByteArray& trace, const QString& diagnostic,
+                                    const Fig5Journal& journal, BackgroundReplayResult& result, QString& error);
+[[nodiscard]] bool loadReplayResult(const QString& dir, const QJsonObject& approval,
+                                    BackgroundReplayResult& result, QString& error);
+
 bool browserResult(const QByteArray& trace, const QJsonArray& reference,
                    QJsonObject& data, bool& matchesArchive, QString& error, FixedFig5Stimulus stimulus,
                    const ExperimentRecord* interactive = nullptr);

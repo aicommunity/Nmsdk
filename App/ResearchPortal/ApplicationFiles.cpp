@@ -8,6 +8,7 @@
 #include <QJsonDocument>
 #include <QLockFile>
 #include <QRandomGenerator>
+#include <QSet>
 #include <QStandardPaths>
 #include <QtEndian>
 #include <algorithm>
@@ -191,6 +192,65 @@ QByteArray scheduleBytes(const Fig5Schedule& schedule)
     return QJsonDocument(encodeSchedule(schedule)).toJson(QJsonDocument::Compact);
 }
 
+bool submitted(const ExperimentRecord& request, const Fig5Journal& journal,
+               Fig5Schedule& schedule, QString& error)
+{
+    auto initial = journal.record();
+    initial.changes.clear();
+    if (encode(initial) != encode(request))
+        return fail(error,"Application journal belongs to another request");
+    for (std::size_t n = 0; n < journal.commandCount(); ++n)
+        schedule.push_back(*journal.submitted(n));
+    return true;
+}
+
+// Retain the client UUIDs in submission order, paired by position with
+// the numerical commands. The applied journal instead uses model order.
+QByteArray approvalBytes(const ExperimentRecord& request, const Fig5Schedule& schedule,
+                         const QJsonArray& commands)
+{
+    return compact({{"version",1},{"runId",QString::number(request.run.runId)},
+                    {"requestSha256",digest(encode(request))},{"schedule",encodeSchedule(schedule)},
+                    {"commands",commands}});
+}
+
+QByteArray bindingBytes(const ExperimentRecord& request, const QByteArray& approval,
+                        const QByteArray& receipt)
+{
+    QJsonObject binding{{"version",1},{"runId",QString::number(request.run.runId)},
+                        {"requestSha256",digest(encode(request))},{"receiptSha256",digest(receipt)}};
+    if (!approval.isEmpty()) binding.insert("approvedSha256",digest(approval));
+    return compact(binding);
+}
+
+bool approvalMatches(const QString& dir, const QByteArray& approval)
+{
+    const auto path = dir + "/approved.json";
+    if (approval.isEmpty()) return !linked(QFileInfo(path)) && !QFileInfo::exists(path);
+    return matches(path,approval);
+}
+
+bool readApproval(const QString& dir, const ExperimentRecord& initial,
+                  QByteArray& approval, Fig5Schedule& list, QString& error)
+{
+    if (initial.run.mode == ExperimentMode::Fixed)
+        return approvalMatches(dir,{}) || fail(error,"Unexpected approval in a fixed application run");
+    approval = readLimited(dir + "/approved.json",65536);
+    const auto object = QJsonDocument::fromJson(approval).object();
+    const auto commands = object.value("commands").toArray();
+    const auto rows = object.value("schedule").toArray();
+    if (commands.size() != rows.size() || commands.size() > int(Fig5Journal::capacity))
+        return fail(error,"Incorrect application command count");
+    QSet<QString> ids{initial.initial.source.value("command").toString()};
+    for (const auto& uuid : commands) {
+        if (!designer::validUuid(uuid) || ids.contains(uuid.toString()))
+            return fail(error,"Invalid or duplicate application command UUID");
+        ids.insert(uuid.toString());
+    }
+    if (!decodeSchedule(initial,rows,list,error)) return false;
+    return approval == approvalBytes(initial,list,commands) || fail(error,"Invalid application approval");
+}
+
 bool checkOutput(const ExperimentRecord& item, const QByteArray& trace, const Fig5Schedule* expected,
                  Id uncertain, QString& error)
 {
@@ -304,9 +364,51 @@ bool ApplicationFiles::begin(const QJsonObject& source, Interface initiatedBy,
         !publish(dir + "/inputs.json",descriptor,error) ||
         !publish(dir + "/request.json",bytes,error) ||
         !checkRequest(dir,item,error)) return false;
+    if (mode == ExperimentMode::Interactive) {
+        const auto empty = approvalBytes(item,{},{});
+        if (!publish(dir + "/approved.json",empty,error)) return false;
+        approval_ = empty;
+    }
     request_ = item;
     directory_ = dir;
     project_ = project;
+    return true;
+}
+
+bool ApplicationFiles::saveSchedule(const Fig5Journal& journal, const QString& uuid, QString& error)
+{
+    error.clear();
+    if (approval_.isEmpty() || approvalFailed_ || !artifact_.isEmpty() || journal.closed() ||
+        !journal.commandCount() || !designer::validUuid(uuid))
+        return fail(error,"No active interactive application command");
+    Fig5Schedule list;
+    if (!submitted(request_,journal,list,error)) return false;
+    const auto previous = std::size_t(commands_.size());
+    const bool repeat = list.size() == previous;
+    if (repeat ? commands_.last().toString() != uuid
+               : list.size() != previous + 1 || commands_.contains(uuid) ||
+                 uuid == request_.initial.source.value("command").toString())
+        return fail(error,"Incorrect application command UUID or submission count");
+    const Fig5Schedule prefix(list.begin(),list.begin()+previous);
+    if (approvalBytes(request_,prefix,commands_) != approval_)
+        return fail(error,"Application command prefix changed");
+
+    // Never repair a changed or missing approval from the live journal. If
+    // durability is uncertain, no subsequent finish may endorse this session.
+    approvalFailed_ = true;
+    if (!plainPath(directory_,project_) || !approvalMatches(directory_,approval_))
+        return fail(error,"Stored application approval changed");
+    if (!checkRequest(directory_,request_,error)) return false;
+    if (!repeat) {
+        auto ids = commands_;
+        ids.append(uuid);
+        const auto next = approvalBytes(request_,list,ids);
+        if (!atomicWrite(directory_ + "/approved.json",next,error)) return false;
+        if (!approvalMatches(directory_,next)) return fail(error,"Application approval readback failed");
+        commands_ = ids;
+        approval_ = next;
+    }
+    approvalFailed_ = false;
     return true;
 }
 
@@ -324,7 +426,7 @@ bool ApplicationFiles::finish(Outcome outcome, const QByteArray& trace, const QS
                               QString& error, const Fig5Journal* journal)
 {
     error.clear();
-    if (directory_.isEmpty() || !artifact_.isEmpty() || !plainPath(directory_,project_))
+    if (directory_.isEmpty() || !artifact_.isEmpty() || approvalFailed_ || !plainPath(directory_,project_))
         return fail(error,"No active application run");
     if ((request_.run.mode == ExperimentMode::Interactive) != (journal != nullptr))
         return fail(error,"Application mode or journal mismatch");
@@ -335,13 +437,10 @@ bool ApplicationFiles::finish(Outcome outcome, const QByteArray& trace, const QS
         if (journal->completedTicks() != count ||
             (outcome != Outcome::Failed && (journal->failed() || !journal->closed())))
             return fail(error,"Application journal outcome or length differs from trace");
-        auto initial = journal->record();
-        initial.changes.clear();
-        if (encode(initial) != encode(request_))
-            return fail(error,"Application journal belongs to another request");
+        if (!submitted(request_,*journal,accepted,error)) return false;
+        if (approvalBytes(request_,accepted,commands_) != approval_)
+            return fail(error,"Application schedule was not approved");
         completed.changes = journal->record().changes;
-        for (std::size_t n = 0; n < journal->commandCount(); ++n)
-            accepted.push_back(*journal->submitted(n));
     }
     const auto* expected = journal ? &accepted : nullptr;
     const auto schedule = journal ? scheduleBytes(accepted) : QByteArray{};
@@ -353,20 +452,27 @@ bool ApplicationFiles::finish(Outcome outcome, const QByteArray& trace, const QS
     if (receipt.isEmpty()) return fail(error,"Invalid application outcome or diagnostic");
     if (!checkOutput(completed,trace,expected,uncertain,error)) return false;
     if (!checkRequest(directory_,request_,error)) return false;
+    if (!approvalMatches(directory_,approval_)) return fail(error,"Stored application approval changed");
+    const auto binding = bindingBytes(request_,approval_,receipt);
+    const auto anchor = directory_ + "/binding.json";
     const auto output = directory_ + "/output";
     const auto terminal = directory_ + "/receipt.json";
-    if (QFileInfo::exists(terminal) || linked(QFileInfo(terminal)) || !QDir(directory_).mkdir("output"))
+    if (QFileInfo::exists(terminal) || linked(QFileInfo(terminal)) ||
+        QFileInfo::exists(anchor) || linked(QFileInfo(anchor)) || !QDir(directory_).mkdir("output"))
         return fail(error,"Application result already reserved or unavailable");
     // The receipt is the only commit point. If interrupted before then,
     // partial output can never be accepted as a completed run.
     if ((journal && !publish(output + "/schedule.json",schedule,error)) ||
         !publish(output + "/trace.bin",trace,error) ||
         !publish(output + "/manifest.json",metadata,error) ||
-        !checkRequest(directory_,request_,error) || !publish(terminal,receipt,error)) return false;
+        !checkRequest(directory_,request_,error) || !publish(anchor,binding,error)) return false;
+    if (!approvalMatches(directory_,approval_)) return fail(error,"Stored application approval changed");
+    if (!publish(terminal,receipt,error)) return false;
     ExperimentRecord verified;
     QByteArray stored;
     if (!verify(directory_,verified,stored,error,expected)) return false;
-    if (encode(verified) != receipt || trace != stored)
+    if (encode(verified) != receipt || trace != stored || !matches(anchor,binding) ||
+        !approvalMatches(directory_,approval_))
         return fail(error,"Application result changed during publication");
     artifact_ = completed.result->artifactSha256;
     return true;
@@ -405,6 +511,44 @@ bool ApplicationFiles::verify(const QString& directory, ExperimentRecord& record
     if (!matches(manifestFile,metadata) || item.result->artifactSha256 != digest(metadata))
         return fail(error,"Application result manifest mismatch");
     if (unconfirmed) *unconfirmed = uncertain;
+    record = std::move(item);
+    trace = data;
+    return true;
+}
+
+bool ApplicationFiles::verifyArchive(const QString& directory, const QString& engineSha256,
+                                     ExperimentRecord& record, QByteArray& trace,
+                                     Fig5Schedule& approved, QString& error)
+{
+    error.clear();
+    const auto dir = QDir::cleanPath(QDir::fromNativeSeparators(directory));
+    if (!plainPath(dir)) return fail(error,"Invalid application archive directory");
+    const auto requestBytes = readLimited(dir + "/request.json",65536);
+    ExperimentRecord initial;
+    if (readRecord(requestBytes,initial) != RecordError::None || encode(initial) != requestBytes ||
+        initial.result || !initial.changes.empty() || initial.run.execution != Execution::Application ||
+        initial.run.replayOf)
+        return fail(error,"Invalid original application request");
+    if (initial.initial.engineSha256 != engineSha256)
+        return fail(error,"Application engine SHA-256 differs from the original");
+
+    QByteArray approval, data;
+    Fig5Schedule list;
+    if (!readApproval(dir,initial,approval,list,error)) return false;
+    ExperimentRecord item;
+    const auto* expected = initial.run.mode == ExperimentMode::Interactive ? &list : nullptr;
+    if (!verify(dir,item,data,error,expected)) return false;
+    if (item.result->outcome != Outcome::Completed)
+        return fail(error,"Application replay requires a completed experiment");
+    const auto receipt = encode(item);
+    auto source = item;
+    source.result.reset();
+    source.changes.clear();
+    if (encode(source) != requestBytes || !approvalMatches(dir,approval) ||
+        !matches(dir + "/binding.json",bindingBytes(initial,approval,receipt)) ||
+        !matches(dir + "/receipt.json",receipt))
+        return fail(error,"Application archive binding mismatch");
+    approved.swap(list);
     record = std::move(item);
     trace = data;
     return true;

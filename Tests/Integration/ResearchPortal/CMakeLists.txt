@@ -27,7 +27,7 @@ if(WIN32)
         "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>")
 endif()
 
-foreach(name IN ITEMS Fig5PulseTrace Fig5Journal Fig5Schedule)
+foreach(name IN ITEMS Fig5PulseTrace Fig5Journal Fig5Schedule Fig5Compare)
     add_executable(${name}Test ${name}Test.cpp)
     target_link_libraries(${name}Test PRIVATE NeuroModelerExperimentContract)
     set_target_properties(${name}Test PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
@@ -88,7 +88,7 @@ add_executable(RunFilesTest RunFilesTest.cpp)
 target_link_libraries(RunFilesTest PRIVATE NeuroModelerExperimentContract)
 set_target_properties(RunFilesTest PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
-foreach(group IN ITEMS Inputs Receipts Failures Stimulus Designer Interactive)
+foreach(group IN ITEMS Inputs Receipts Failures Stimulus Designer Interactive Replay)
     add_test(NAME ResearchPortal.RunFiles.${group} COMMAND RunFilesTest "${_portal_fig5}" "${group}")
     if(WIN32)
         set_tests_properties(ResearchPortal.RunFiles.${group} PROPERTIES
@@ -384,7 +384,10 @@ if(Python3_Interpreter_FOUND)
     add_test(NAME ResearchPortal.Worker.Interactive
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/worker_interactive.py"
         --worker "$<TARGET_FILE:NeuroModelerConsole>" --project "${_portal_fig5}")
-    set_tests_properties(ResearchPortal.Worker.Interactive PROPERTIES TIMEOUT 180)
+    add_test(NAME ResearchPortal.Worker.Replay
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/worker_replay.py"
+        --console "$<TARGET_FILE:NeuroModelerConsole>" --project "${_portal_fig5}")
+    set_tests_properties(ResearchPortal.Worker.Interactive ResearchPortal.Worker.Replay PROPERTIES TIMEOUT 180)
     add_test(NAME ResearchPortal.Project.Disk
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/disk_integration.py"
         --worker "$<TARGET_FILE:ProjectCopyTest>" --project "${_portal_fig5}")

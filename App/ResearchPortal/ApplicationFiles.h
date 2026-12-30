@@ -17,6 +17,9 @@ public:
     const ExperimentRecord& initial() const { return request_; }
     QString runId() const;
     QString directory() const { return directory_; }
+    // On the paused model thread, after submit and before acknowledging
+    // the command. A storage failure must stop the session.
+    bool saveSchedule(const Fig5Journal& journal, const QString& uuid, QString& error);
     bool finish(Outcome outcome, const QByteArray& trace, const QString& diagnostic,
                 QString& error, const Fig5Journal* journal = nullptr);
     // Only for a rejected interactive setup, before a journal or reset exists.
@@ -29,10 +32,18 @@ public:
     static bool verify(const QString& directory, ExperimentRecord& record,
                        QByteArray& trace, QString& error, const Fig5Schedule* expected = nullptr,
                        Id* unconfirmed = nullptr);
+    // Completed original runs with independent approvals and receipt binding.
+    // Pass the digest of the actual executable selected for the replay.
+    static bool verifyArchive(const QString& directory, const QString& engineSha256,
+                              ExperimentRecord& record, QByteArray& trace,
+                              Fig5Schedule& approved, QString& error);
 private:
     QByteArray model_, parameters_;
     ExperimentRecord request_;
     QString directory_, project_, artifact_;
+    QByteArray approval_;
+    QJsonArray commands_;
+    bool approvalFailed_ = false;
 };
 
 } // namespace NMSDK::portal

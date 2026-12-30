@@ -240,6 +240,123 @@ void uncheckedCommands()
     CHECK(!matchSchedule(cancelled, {last, last}, error));
 }
 
+void replayInputs()
+{
+    const auto original = ended(Outcome::Completed, 3200, 5);
+    auto replay = sample();
+    replay.run.replayOf = run;
+    replay.run.runId = run + 7;
+    QString error;
+    const auto refuse = [&](const ExperimentRecord& source, const ExperimentRecord& request) {
+        Fig5Schedule out{last};
+        QByteArray canonical("unchanged");
+        CHECK(!replaySchedule(source, request, out, error, &canonical) && !error.isEmpty());
+        CHECK(bytes(out) == bytes({last}) && canonical == "unchanged");
+        CHECK(!Fig5Journal::beginReplay(source, request, 1., error) && !error.isEmpty());
+    };
+    refuse(record(5), replay);
+    refuse(ended(Outcome::Cancelled, 3, 4), replay);
+    refuse(ended(Outcome::Failed, 3, 4), replay);
+    refuse(original, sample());
+    auto bad = replay; bad.run.runId = run; refuse(original, bad);
+    bad = replay; bad.run.replayOf = run + 2; refuse(original, bad);
+    bad = replay; bad.run.project.revision++; refuse(original, bad);
+    bad = replay; bad.initial.engineSha256 = QString(64, 'd'); refuse(original, bad);
+    bad = replay; bad.initial.snapshotSha256 = QString(64, 'd'); refuse(original, bad);
+    bad = replay;
+    bad.result = RunResult{bad.run.runId, Outcome::Completed, {{channel, 3200}}, QString(64, 'f'), {}};
+    refuse(original, bad);
+    bad = replay;
+    bad.changes = {{1, bad.run.runId, channel, Actor::Replay, amplitude, 1., .25, 0, 0, 0.}};
+    CHECK(validateRecord(bad) == RecordError::None);
+    refuse(original, bad);
+    bad = original;
+    bad.run.replayOf = run - 1;
+    for (auto& e : bad.changes) e.actor = Actor::Replay;
+    CHECK(validateRecord(bad) == RecordError::None);
+    refuse(bad, replay);
+    bad = original;
+    bad.changes.back().previous = .125;
+    refuse(bad, replay);
+    bad = original;
+    bad.changes.back().modelTimeSeconds = std::nextafter(3199. / 8000., 1.);
+    CHECK(validateRecord(bad) == RecordError::None);
+    refuse(bad, replay);
+    bad = ended(Outcome::Completed, 3200, 0);
+    for (Id i = 0; i < Fig5Journal::capacity; ++i)
+        bad.changes.push_back({i + 1, run, channel, Actor::Window, amplitude, 1., 1., 0, i, 0.});
+    CHECK(Fig5Journal::beginReplay(bad, replay, 1., error));
+    bad.changes.push_back({maximum, run, channel, Actor::Window, amplitude, 1., 1., 1, 0, 1. / 8000.});
+    CHECK(validateRecord(bad) == RecordError::None);
+    refuse(bad, replay);
+}
+
+void replayOutcomes()
+{
+    QString error;
+    const auto original = ended(Outcome::Completed, 3200, 5);
+    auto replay = sample();
+    replay.run.replayOf = run;
+    replay.run.runId = run + 7;
+    Fig5Schedule plan;
+    QByteArray canonical;
+    CHECK(replaySchedule(original, replay, plan, error, &canonical) && plan.size() == 5 && error.isEmpty());
+    const auto rows = QJsonDocument::fromJson(canonical).array();
+    CHECK(rows.size() == 5);
+    for (int i = 0; i < rows.size(); ++i) {
+        const auto row = rows.at(i).toObject();
+        const auto& e = original.changes.at(i);
+        CHECK(row.value("actor") == "replay" && row.value("runId") == QString::number(replay.run.runId));
+        CHECK(row.value("commandId") == QString::number(e.commandId) &&
+              row.value("tick") == QString::number(e.completedTicks) && row.value("value") == e.accepted);
+    }
+    reject(rows);
+    reject(rows, replay);
+    CHECK(encodeSchedule(plan) == QJsonArray{QJsonValue::Null});
+    auto j = Fig5Journal::beginReplay(original, replay, 1., error);
+    CHECK(j && !updateSchedule(*j, plan, plan, error) && j->commandCount() == 5);
+    const auto outcome = [&](Outcome state, quint64 ticks, std::size_t n) {
+        auto actual = ended(state, ticks, n);
+        actual.run = replay.run;
+        actual.result->runId = replay.run.runId;
+        for (auto& e : actual.changes) {
+            e.actor = Actor::Replay;
+            e.runId = replay.run.runId;
+        }
+        return actual;
+    };
+    auto done = outcome(Outcome::Completed, 3200, 5);
+    CHECK(matchReplaySchedule(original, done, canonical, error) && error.isEmpty());
+    CHECK(!matchSchedule(done, plan, error));
+    CHECK(!matchReplaySchedule(original, original, canonical, error));
+    CHECK(!matchReplaySchedule(original, replay, canonical, error));
+    CHECK(!matchReplaySchedule(original, done, canonical + '\n', error));
+    CHECK(!matchReplaySchedule(original, done, bytes(all), error));
+    auto reordered = rows;
+    reordered.removeAt(1);
+    reordered.insert(2, rows.at(1));
+    CHECK(!matchReplaySchedule(original, done, QJsonDocument(reordered).toJson(QJsonDocument::Compact), error));
+    for (std::size_t n = 0; n <= 5; ++n) {
+        CHECK(matchReplaySchedule(original, outcome(Outcome::Cancelled, 1, n), canonical, error) == (n == 1));
+        CHECK(matchReplaySchedule(original, outcome(Outcome::Failed, 1, n), canonical, error) == (n >= 1 && n <= 3));
+    }
+    CHECK(!matchReplaySchedule(original, outcome(Outcome::Cancelled, 3200, 5), canonical, error));
+    done.changes.erase(done.changes.begin() + 3); // Omitted same-value write.
+    CHECK(validateRecord(done) == RecordError::None && !matchReplaySchedule(original, done, canonical, error));
+    CHECK(error.contains("PGenerator.Amplitude at tick 2, commandId=" + QString::number(same.commandId)));
+
+    auto fixed = ended(Outcome::Completed, 3200, 0);
+    fixed.run.mode = replay.run.mode = ExperimentMode::Fixed;
+    fixed.channels.front().controls.clear();
+    replay.channels.front().controls.clear();
+    CHECK(replaySchedule(fixed, replay, plan, error, &canonical) && plan.empty() && canonical == "[]");
+    j = Fig5Journal::beginReplay(fixed, replay, 1., error);
+    CHECK(j && !updateSchedule(*j, plan, {}, error));
+    replay.result = RunResult{replay.run.runId, Outcome::Completed, {{channel, 3200}}, QString(64, 'f'), {}};
+    CHECK(matchReplaySchedule(fixed, replay, canonical, error));
+    CHECK(!matchReplaySchedule(fixed, replay, {}, error));
+}
+
 void variant()
 {
     QString error;
@@ -254,10 +371,19 @@ void variant()
     c.channelId = r.channels.front().channelId = designer::sourceId(r.initial.source, "channel");
     Fig5Schedule out;
     CHECK(decodeSchedule(r, encodeSchedule({c}), out, error));
+    auto replay = r;
+    replay.run.replayOf = run;
+    replay.run.runId = run + 7;
     r.changes = {{c.commandId, run, c.channelId, c.actor, c.target, 0.75, c.value, 0, 0, 0.}};
     CHECK(matchSchedule(r, out, error));
+    r.result = RunResult{run, Outcome::Completed, {{c.channelId, 3200}}, QString(64, 'e'), {}};
+    CHECK(replaySchedule(r, replay, out, error) && out.size() == 1 && out.front().channelId == c.channelId);
+    CHECK(Fig5Journal::beginReplay(r, replay, .75, error));
+    CHECK(!Fig5Journal::beginReplay(r, replay, 1., error));
+    replay.initial.source.insert("dirty", false);
+    CHECK(!replaySchedule(r, replay, out, error));
     r.changes.front().previous = 1.;
-    CHECK(!matchSchedule(r, out, error));
+    CHECK(!matchSchedule(r, {c}, error));
 }
 } // namespace
 
@@ -267,6 +393,8 @@ int main()
     updates();
     outcomes();
     uncheckedCommands();
+    replayInputs();
+    replayOutcomes();
     variant();
     std::puts("Fig5ScheduleTest passed");
 }
