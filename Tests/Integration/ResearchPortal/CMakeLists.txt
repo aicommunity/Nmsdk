@@ -147,6 +147,11 @@ if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL
                         "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_dispatch.py"
                         ${_dispatch_args} --browser "${browser}")
             set_tests_properties(ResearchPortal.DispatchBrowser.${browser} PROPERTIES TIMEOUT 150)
+            add_test(NAME ResearchPortal.Fig5.Practice.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                        "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_fig5_practice.py"
+                        ${_dispatch_args} --browser "${browser}")
+            set_tests_properties(ResearchPortal.Fig5.Practice.${browser} PROPERTIES TIMEOUT 210)
             add_test(NAME ResearchPortal.Queue.Replay.${browser}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
                         "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/queue_replay_browser.py"

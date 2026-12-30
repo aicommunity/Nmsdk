@@ -195,11 +195,14 @@ function signalReader(archive,pulses) {
       paths+='<text x="0" y="'+(base-20)+'">'+labels[k]+'</text>'+
         '<path fill="none" stroke="'+color+'" stroke-width="2" stroke-dasharray="'+(k?'6 3':'none')+'" d="'+curve+'"/>';
       for(const p of pulses) {
-        const ms=p.responses[k].spike.ms;
-        if(ms>=a && ms<=b) paths+='<path fill="'+color+'" d="M'+x(ms)+' '+(base-68)+' l5 5 -5 5 -5 -5 Z"/>';
+        const spike=p.responses[k].spike;
+        if(spike.ms>=a && spike.ms<=b) {
+          paths+='<path data-tick="'+spike.tick+'" fill="'+color+'" cursor="pointer" stroke="transparent" stroke-width="8" '+
+            'd="M'+x(spike.ms)+' '+(base-68)+' l5 5 -5 5 -5 -5 Z"/>';
+        }
       }
     }
-    svg.innerHTML=paths+'<path id="signalPointer" stroke="#183b42" stroke-dasharray="3 2" d="M0 10 V190"/>';
+    svg.innerHTML=paths+'<path id="signalPointer" pointer-events="none" stroke="#183b42" stroke-dasharray="3 2" d="M0 10 V190"/>';
     pointer();
   }
   function pointer() {
@@ -246,7 +249,12 @@ function signalReader(archive,pulses) {
   slider.oninput=()=>selectTick(Number(slider.value));
   $('signalBack').onclick=()=>selectTick(tick-1);
   $('signalNext').onclick=()=>selectTick(tick+1);
-  svg.onclick=e=>{if(fromX) selectTick(fromX(e.clientX-svg.getBoundingClientRect().left));};
+  svg.onclick=e=>{
+    // A diamond belongs to the event's enclosing tick. Its nearest t1 can be the previous tick.
+    const marker=e.target.closest('[data-tick]');
+    if(marker) selectTick(Number(marker.dataset.tick));
+    else if(fromX) selectTick(fromX(e.clientX-svg.getBoundingClientRect().left));
+  };
   $('signalSeek').onsubmit=e=>{
     e.preventDefault();
     const text=field.value.trim(), value=Number(text);

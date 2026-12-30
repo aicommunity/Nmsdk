@@ -2578,7 +2578,12 @@ function select(i) {
   $('runCursor').min=lo;
   $('runCursor').max=hi;
   $('runCursor').value=index;
-  $('runCursor').setAttribute('aria-valuetext',moment+', CSNM '+csnm+', IaF '+iaf+', вход '+signal);
+  const a=result[index][3], b=result[index][6];
+  $('runTick').textContent=index;
+  $('runCsnmMarker').textContent=a;
+  $('runIafMarker').textContent=b;
+  $('runCursor').setAttribute('aria-valuetext','Такт '+index+', '+moment+', CSNM '+csnm+', маркер '+a+
+    ', IaF '+iaf+', маркер '+b+', вход '+signal);
   $('runEarlier').disabled=index===lo;
   $('runLater').disabled=index===hi;
   $('runMoment').textContent=moment;
@@ -2596,6 +2601,32 @@ function zoom(next,i=index) {
   view=next;
   for(const button of scales) button.setAttribute('aria-pressed',String(button.dataset.runZoom===view));
   select(i<views[view].lo || i>views[view].hi ? 895 : i);
+}
+
+function showDischarges() {
+  const entries=[];
+  for(const [tick,row] of result.entries()) {
+    for(const [model,col] of [['CSNM',3],['IaF',6]]) {
+      if(row[col]===1) entries.push({model,tick,ms:(row[0]+row[col+1])*1000});
+    }
+  }
+  const list=$('runEvents');
+  list.replaceChildren();
+  $('runEventPanel').open=false;
+  $('runNoEvents').hidden=entries.length!==0;
+  for(const {model,tick,ms} of entries.sort((a,b)=>a.ms-b.ms)) {
+    const item=document.createElement('li'), jump=document.createElement('button');
+    Object.assign(item.dataset,{model,tick});
+    jump.type='button';
+    jump.className='link';
+    jump.textContent=model+' · '+fmt(ms,6)+' мс · такт '+tick;
+    jump.onclick=()=>{
+      zoom('all',tick);
+      $('runCursor').focus();
+    };
+    item.append(jump);
+    list.append(item);
+  }
 }
 
 function showJournal(changes) {
@@ -2643,6 +2674,7 @@ function showResult(reply) {
   $('runOriginalReceipt').parentElement.hidden=!reply.replayOf;
   $('runReceipts').open=false;
   showJournal(reply.changes);
+  showDischarges();
   $('runTitle').textContent='Результат запуска №'+id+' · Fig5';
   $('runMatch').dataset.match=String(matchesArchive);
   $('runMatch').textContent=matchesArchive ? 'Значения совпадают с архивом в пределах допуска.' :
@@ -2695,6 +2727,8 @@ function validResult(reply,run) {
   if(reply.id!==run.id || !validExperiment(reply) || !validComparison(reply,reply.id,'completed') ||
      !sameExperiment(reply,run) ||
      typeof reply.matchesArchive!=='boolean' || !validFig5(reply.data,'run')) return false;
+  if(!reply.data.samples.every(row=>[3,6].every(col=>
+    (row[col]===0 && row[col+1]===-1) || (row[col]===1 && row[col+1]>=0 && row[col+1]<=1/8000)))) return false;
   const amplitude=run.source?.amplitude??1;
   if(!run.mode && Object.hasOwn(reply,'changes')) return false;
   const pair=run.mode==='interactive' ? pulses(run,reply.changes) : [amplitude,amplitude];
