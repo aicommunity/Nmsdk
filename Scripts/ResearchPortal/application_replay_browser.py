@@ -7,7 +7,7 @@ import shutil
 
 from application_browser import ApplicationBrowser
 from application_interactive import added, approved, stimulus
-from application_run import advance, checked, current, prepared, start
+from application_run import advance, checked, control, current, prepared, start, wait_completed
 from background_designer import source_id
 from designer_integration import Designer, verify_state
 from desktop_integration import DesktopTemp, environment, fig5, launch
@@ -144,13 +144,13 @@ class ReplayBrowser(ApplicationBrowser):
         return done, fresh
 
 
-def archive(root, run, primary=None):
-    """Derive both orderings independently. Submission IDs 2,4,1,3 are applied in that order."""
+def archive(root, run, primary=None, *, order=(2, 4, 1, 3)):
+    """Derive the submission IDs in execution order independently of the stored journal."""
     key = run["runId"]
     home = root / key
     channel = source_id(run["source"]["channel"])
     schedule, changes = worker.events(key)
-    for ordinal, command, change in zip((2, 4, 1, 3), schedule, changes):
+    for ordinal, command, change in zip(order, schedule, changes):
         for row in (command, change):
             row.update(commandId=str(ordinal), actor="replay" if primary else "browser", channelId=channel)
     request = read(home / "request.json")
@@ -188,40 +188,85 @@ def archive(root, run, primary=None):
     worker.same("replay receipt", dict(journal, result=result), read(home / "receipt.json"))
 
 
-def exercise(browser, api, state, root, gui):
+def missed_final(browser, api, state, prefix):
+    """Keep the original page alive with only two accepted commands while another client runs Fig5."""
+    browser.observe(prefix)
+    browser.page.locator('nav a[href="#course"]').click()
+    browser.expect(browser.page.locator("#course")).to_be_visible()
+    browser.expect(browser.live).to_be_hidden()
+    run = prefix
+    for tick in (801, 802):  # The fourth command leaves the amplitude unchanged.
+        body = stimulus(run, tick, .5)
+        updated = checked(api.post(body), state, body)
+        added(run, updated, "browser", tick, .5)
+        run = updated
+    body = control(run, "applicationResume")
+    running = checked(api.post(body), state, body)
+    advance(run, running, "browser", "running")
+    primary, fresh = wait_completed(api, state, running)
+    require(primary["stimuli"] == run["stimuli"] and primary["applied"] == 4, "Incomplete original")
+    return primary, fresh
+
+
+def return_to_replay(browser, api, fresh, primary, prefix):
+    body = dict(start(fresh, interactive=True), replayOf=primary["runId"],
+                originalReceiptSha256=primary["receiptSha256"])
+    replay = checked(api.post(body), fresh, body)
+    require(replay["phase"] == "paused" and replay["ticks"] == 0 and replay["comparison"] == "pending"
+            and replay["replayOf"] == primary["runId"] and replay["originalReceiptSha256"] == primary["receiptSha256"]
+            and replay["source"]["revision"] == fresh["revision"] != primary["source"]["revision"]
+            and replay["stimuli"] == primary["stimuli"], "Wrong replay prepared during absence")
+    # Do not reload or select the instance again. A new observer would miss this regression.
+    browser.expect(browser.live).to_have_attribute("data-control", prefix["control"])
+    browser.expect(browser.live).to_have_attribute("data-scheduled", "2")
+    browser.page.locator('nav a[href="#control"]').click()
+    browser.expect(browser.live).to_be_visible()
+    browser.observe(replay)
+    require(len(browser.commands) == 3, "Returning to the active Designer sent an extra write")
+    return replay
+
+
+def exercise(browser, api, state, root, gui, *, skip_final=False):
     body, reply = browser.start(state, interactive=True)
     run = checked(reply, state, body)
     frozen = prepared(root, run, state, "browser", gui, interactive=True)
     browser.observe(run)
-    for tick, amplitude in ((801, .5), (800, .25), (802, .5), (800, .75)):
+    steps = ((800, .25), (800, .75)) if skip_final else ((801, .5), (800, .25), (802, .5), (800, .75))
+    order = (1, 2, 3, 4) if skip_final else (2, 4, 1, 3)
+    for tick, amplitude in steps:
         body, reply = browser.stimulate(run, tick, amplitude)
         updated = checked(reply, state, body)
         added(run, updated, "browser", tick, amplitude)
         run = updated
-    primary, fresh = browser.finish(api, state, run)
+    primary, fresh = missed_final(browser, api, state, run) if skip_final else browser.finish(api, state, run)
     require(all(sha(p) == digest for p, digest in frozen.items()), "Primary snapshot was rewritten")
-    archive(root, primary)
+    archive(root, primary, order=order)
     before = snapshot(root / primary["runId"])
-    replay = browser.replay(fresh, primary)
+    replay = return_to_replay(browser, api, fresh, primary, run) if skip_final else browser.replay(fresh, primary)
     denied = stimulus(replay, 803, .125)
     api.conflict(denied, "replay_read_only")
     require(current(api, fresh) == replay, "Rejected live input changed the replay")
     completed, _ = browser.finish(api, fresh, replay)
     require(completed["comparison"] == "match" and completed["firstDifference"] == "",
             "The application did not confirm an exact match")
-    archive(root, completed, primary)
+    archive(root, completed, primary, order=order)
     require(before == snapshot(root / primary["runId"]), "The replay changed its original")
     require({p.name for p in root.iterdir()} == {"identity.json", primary["runId"], replay["runId"]},
             "Missing or duplicate run directory")
     browser.check()
     writes = browser.commands
-    require([item["body"]["action"] for item in writes] == ["applicationStart"] +
-            ["applicationStimulate"] * 4 + ["applicationResume", "applicationStart", "applicationResume"]
-            and [item["status"] for item in writes] == [200] * 6 + [503, 200]
-            and len({item["body"]["command"] for item in writes}) == 8,
-            "Unexpected or duplicated browser write after lost acknowledgement")
-    return dict(primary=primary, replay=completed, address=fresh, paused=replay, traceSha256=TRACE,
-                rejected=dict(path="/api/designer", method="POST", body=denied, status=409, error="replay_read_only"))
+    actions = ["applicationStart"] + ["applicationStimulate"] * len(steps) + ["applicationResume"]
+    if not skip_final:
+        actions.extend(["applicationStart", "applicationResume"])
+    require([item["body"]["action"] for item in writes] == actions
+            and [item["status"] for item in writes] == ([200] * 4 if skip_final else [200] * 6 + [503, 200])
+            and len({item["body"]["command"] for item in writes}) == len(actions),
+            "Unexpected or duplicated browser write")
+    report = dict(primary=primary, replay=completed, address=fresh, paused=replay, traceSha256=TRACE,
+                  rejected=dict(path="/api/designer", method="POST", body=denied, status=409, error="replay_read_only"))
+    if skip_final:
+        report["beforeLeaving"] = run
+    return report
 
 
 def main():
@@ -230,6 +275,7 @@ def main():
     for arg in paths:
         parser.add_argument("--" + arg, type=Path, required=True)
     parser.add_argument("--browser", choices=("chromium", "firefox"), required=True)
+    parser.add_argument("--missed-final", action="store_true", help="Leave the primary at two stimuli and return to its replay")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     for arg in paths:
@@ -256,7 +302,7 @@ def main():
         verify_state(state, 1, False)
         before = snapshot(root.parent / "Fig5")
         browser = ReplayBrowser(stack, args, session)
-        report = exercise(browser, api, state, root, args.gui)
+        report = exercise(browser, api, state, root, args.gui, skip_final=args.missed_final)
         require(before == snapshot(root.parent / "Fig5") and not any(copies.iterdir())
                 and session.api()["runs"] == [] and fig5(args.project) == files, "Unexpected project or queue change")
         report.update(status="passed", browser=args.browser, gui_sha256=sha(args.gui),
@@ -265,8 +311,9 @@ def main():
             shutil.copytree(root, args.out / "desktop-01")
             for path, (digest, _, _) in snapshot(root).items():
                 require(sha(args.out / "desktop-01" / path.relative_to(root)) == digest, "Incomplete archive export")
-            (args.out / "commands.json").write_bytes(worker.compact(browser.commands))
-            (args.out / "application-replay.json").write_bytes(worker.compact(report))
+            suffix = "-missed-final" if args.missed_final else ""
+            (args.out / f"commands{suffix}.json").write_bytes(worker.compact(browser.commands))
+            (args.out / f"application-replay{suffix}.json").write_bytes(worker.compact(report))
     print(json.dumps(report, indent=2))
 
 

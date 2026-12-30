@@ -185,6 +185,14 @@ inline void applicationRun(UGEngineControlWidget& window, const QDir& steps, Che
                 restored();
                 if (interactive) counters(4,4);
                 check(replay->isVisible() && !replay->isEnabled(),"refresh required before replay");
+                const auto fits=[&](const QString& name){
+                    const auto* button=dialog->findChild<QPushButton*>("nmApplication"+name);
+                    return button && button->isVisible() && button->width()>=button->minimumWidth() &&
+                           button->width()>=button->fontMetrics().horizontalAdvance(button->text())+20 &&
+                           dialog->rect().contains(button->geometry());
+                };
+                check(fits("Folder") && fits("Reference") && fits("Close") &&
+                      fits("Refresh") && fits("Replay") && fits("Start"),"action labels fit the result window");
                 if (QGuiApplication::platformName()=="offscreen") {
                     click("Reference");
                     const auto reference=QJsonDocument::fromJson(QGuiApplication::clipboard()->text().toUtf8()).object();

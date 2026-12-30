@@ -13,6 +13,7 @@ class QLabel;
 class QLineEdit;
 class QProgressBar;
 class QPushButton;
+class QHBoxLayout;
 class UGEngineControlWidget;
 
 namespace NMSDK::portal {
@@ -72,6 +73,7 @@ private:
     QSet<QString> commands_;
     QString draftControl_;
     QString reviewLabel_, runLabel_;
+    QHBoxLayout *controls_,*links_;
     QLabel *project_,*condition_,*state_,*origin_,*note_,*path_;
     QProgressBar* progress_;
     QCheckBox* interactive_;

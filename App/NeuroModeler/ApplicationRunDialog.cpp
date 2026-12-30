@@ -204,10 +204,12 @@ ApplicationRunDialog::ApplicationRunDialog(UGEngineControlWidget& host,Command c
     resume_=add(controls,"nmApplicationResume",local("Продолжить","Resume"));
     pause_=add(controls,"nmApplicationPause",local("Пауза","Pause"));
     cancel_=add(controls,"nmApplicationCancel",local("Отменить…","Cancel run…"));
+    controls_=controls;
+    links_=links;
     controls->addStretch();
     refresh_=add(controls,"nmApplicationRefresh",local("Обновить","Refresh"));
-    folder_=add(links,"nmApplicationFolder",local("Открыть папку результата","Open result folder"));
-    copyReference_=add(links,"nmApplicationReference",local("Скопировать ссылку на расчёт","Copy run reference"));
+    folder_=add(links,"nmApplicationFolder",local("Папка результата","Result folder"));
+    copyReference_=add(links,"nmApplicationReference",local("Копировать ссылку","Copy reference"));
     copyReference_->setToolTip(local("Номер первичного расчёта и SHA-256 квитанции в формате JSON",
                                     "Original run ID and receipt SHA-256 as JSON"));
     connect(copyReference_,&QPushButton::clicked,this,[this]{
@@ -728,6 +730,9 @@ void ApplicationRunDialog::report(const QString& error)
     else if (!run_.isEmpty()) text=local("Квитанция и запись проверены. Для нового расчёта обновите данные проекта.",
         "The receipt and trace have been verified. Refresh the project before another run.");
     note_->setText(text);
+    const auto margins=layout()->contentsMargins();
+    const int rowWidth=qMax(controls_->minimumSize().width(),links_->minimumSize().width());
+    setMinimumWidth(qMax(550,rowWidth+margins.left()+margins.right()));
     // Word-wrapped labels compete with the action rows when the receipt
     // replaces the running state. Reserve all lines at the minimum width.
     const int available=minimumWidth()-layout()->contentsMargins().left()-layout()->contentsMargins().right();

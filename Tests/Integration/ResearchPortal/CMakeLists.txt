@@ -303,8 +303,13 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
                     "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/application_replay_browser.py"
                     ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>" --browser "${browser}")
+            add_test(NAME ResearchPortal.Application.Return.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                    "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/application_replay_browser.py"
+                    ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>" --browser "${browser}" --missed-final)
             list(APPEND _application_tests ResearchPortal.Application.${browser}
-                 ResearchPortal.Application.Interactive.${browser} ResearchPortal.Application.Replay.${browser})
+                 ResearchPortal.Application.Interactive.${browser} ResearchPortal.Application.Replay.${browser}
+                 ResearchPortal.Application.Return.${browser})
             list(APPEND _live_tests ResearchPortal.Live.${browser} ResearchPortal.Native.${browser})
         endforeach()
     endif()
