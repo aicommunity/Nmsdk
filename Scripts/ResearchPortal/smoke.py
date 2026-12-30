@@ -145,7 +145,7 @@ def run(root, runtime, out, report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parent.parent.parent)
     parser.add_argument("--runtime", type=Path, required=True, help="directory with both binaries")
     parser.add_argument("--out", type=Path, required=True, help="new directory outside the sources")
     args = parser.parse_args()
