@@ -17,6 +17,7 @@ class OpenBrowser:
         self.inspections = set()
         self.submission = self.intercepted = None
         self.allow_open = self.lose_reply = False
+        self.unreadable = None
         self.page.route("**/*", self._route)
         self.page.goto(self.base + "#control")
         self.panel = self.page.locator("#openPanel")
@@ -30,6 +31,9 @@ class OpenBrowser:
             body = req.post_data_json
             token = body.get("command")
             if body == dict(action="openStatus", command=token) and token in self.commands:
+                if token == self.unreadable:
+                    issue = "storage_failed" if self.lose_reply else "open_unavailable"
+                    return route.fulfill(status=409, json=dict(ok=False, error=issue))
                 return route.continue_()
             if self.allow_open and body == dict(action="openFig5", command=token) and valid_uuid(token) \
                     and token not in self.commands:
@@ -41,6 +45,7 @@ class OpenBrowser:
                     # the request. A second openFig5 is never allowed here.
                     response = route.fetch(max_redirects=0)
                     self.intercepted = response.status, response.json()
+                    self.unreadable = token
                     return route.abort()
                 return route.continue_()
         if req.method == "POST" and req.url == self.base + "api/designer":
@@ -86,19 +91,55 @@ class OpenBrowser:
             require(status == 200 and received["ok"] is True and received["command"] == token
                     and received["phase"] in ("starting", "ready"), "Opening was not accepted")
             self.expect(self.panel.locator("#openRetry")).to_be_hidden()
-            with self.page.expect_request(lambda r: self._status(r, token)):
+            # Keep the read fault active across reload, even if a scheduled
+            # status check happened to arrive before the page navigated.
+            with self.page.expect_response(lambda r: self._status(r.request, token)) as failed:
                 self.page.reload()
+            require(failed.value.status == 409 and failed.value.json() == dict(ok=False, error="storage_failed"),
+                    "Missing transient status read failure")
+            self.expect(self.panel).to_have_attribute("data-phase", "unknown")
+            self.expect(self.panel.locator("#openCommand")).to_have_text(token)
+            self.expect(self.panel.locator("#openNote")).to_contain_text("Не удалось прочитать запись")
+            self.expect(self.panel.locator("#openNew")).to_be_disabled()
+            self.expect(self.panel.locator("#openRetry")).to_be_hidden()
+            self.expect(self.panel.locator("#openChoose")).to_be_hidden()
+            self.expect(self.panel.locator("#openCheck")).to_be_enabled()
+            self.check()
+            self.unreadable = None
+            with self.page.expect_response(lambda r: self._status(r.request, token)) as recovered:
+                self.panel.locator("#openCheck").click()
+            reply = recovered.value.json()
+            require(recovered.value.status == 200 and reply.get("command") == token and reply.get("ok") is True
+                    and reply.get("phase") in ("starting", "ready"), "Failed to recover the original opening")
         self.expect(self.panel).to_have_attribute("data-phase", "ready", timeout=90000)
+        self.expect(self.panel.locator("#openNew")).to_be_enabled()
         self.check()
         token = self.submission["command"]
         self.expect(self.panel.locator("#openCommand")).to_have_text(token)
         self.expect(self.panel.locator("#openChoose")).to_be_enabled(timeout=15000)
+        if not lose_reply:
+            # Even a previously confirmed address cannot authorize selection
+            # while the dispatcher cannot validate the original command.
+            prior = (self.panel.get_attribute("data-instance-id"), self.panel.get_attribute("data-pid"))
+            self.unreadable = token
+            with self.page.expect_response(lambda r: self._status(r.request, token)) as unavailable:
+                self.panel.locator("#openCheck").click()
+            require(unavailable.value.status == 409 and unavailable.value.json() ==
+                    dict(ok=False, error="open_unavailable"), "Missing failure after initial confirmation")
+            self.expect(self.panel).to_have_attribute("data-phase", "unknown")
+            self.expect(self.panel).to_have_attribute("data-instance-id", "")
+            self.expect(self.panel.locator("#openNew")).to_be_disabled()
+            self.expect(self.panel.locator("#openChoose")).to_be_hidden()
+            self.expect(self.panel.locator("#openRetry")).to_be_hidden()
+            self.unreadable = None
         with self.page.expect_response(lambda r: self._status(r.request, token)) as read:
             self.panel.locator("#openCheck").click()
         ready = read.value.json()
         require(read.value.status == 200 and ready["ok"] is True and uint64(ready["id"]) and uint64(ready["pid"])
                 and ready == dict(ok=True, phase="ready", command=token, id=ready["id"], pid=ready["pid"]),
                 f"Wrong window confirmation: {ready}")
+        if not lose_reply:
+            require(prior == (ready["id"], ready["pid"]), "Recovered a different window")
         for field in ("command", "pid", "id"):
             self.expect(self.panel).to_have_attribute("data-" + ("instance-id" if field == "id" else field),
                                                       ready[field])

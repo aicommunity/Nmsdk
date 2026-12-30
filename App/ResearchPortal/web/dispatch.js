@@ -248,6 +248,7 @@ function openingNote(s) {
     ' Проверьте рабочую область перед повтором.');
   if(s.phase==='unconfirmed') return 'Открытие копии сейчас не подтверждено. Проверьте список окон и сверьте состояние ещё раз.';
   if(s.phase==='rejected') return openErrors.get(s.error);
+  if(s.error==='storage_failed') return 'Не удалось прочитать запись об открытии. Исход команды неизвестен. Сверьте состояние ещё раз.';
   return 'Исход команды неизвестен. Сверьте состояние. Браузер не откроет ещё одно окно автоматически.';
 }
 
@@ -258,8 +259,8 @@ function renderOpening() {
     pid:phase==='ready' ? s.pid : '',busy:openBusy});
   $('openConfirmation').hidden=!openConfirm;
   $('openNew').hidden=!!openConfirm;
-  $('openNew').disabled=openBusy || phase==='starting' || phase==='checking' ||
-    (!!s && !s.known && (phase==='unknown' || phase==='missing'));
+  $('openNew').disabled=openBusy || phase==='starting' || phase==='checking' || phase==='unknown' ||
+    (phase==='missing' && !s.known);
   $('openCommit').disabled=openBusy || !openConfirm;
   $('openDetails').hidden=!s || !!openConfirm;
   if(!s || openConfirm) return;
@@ -292,6 +293,7 @@ async function checkOpening(send=false,choose=false) {
   clearTimeout(openTimer);
   openBusy=true;
   const action=send ? 'openFig5' : 'openStatus';
+  s.error='';
   if(send) s.phase='sending';
   else if(!choose && s.phase!=='starting') s.phase='checking';
   renderOpening();
@@ -319,7 +321,10 @@ async function checkOpening(send=false,choose=false) {
   } catch(error) {
     if(error instanceof Rejection) {
       s.error=error.code;
-      s.phase=!send && s.error==='open_missing' ? 'missing' : 'rejected';
+      // The window may already be open even if its status file cannot be read.
+      if(!send && (s.error==='storage_failed' || s.error==='open_unavailable')) s.phase='unknown';
+      else if(!send && s.error==='open_missing') s.phase='missing';
+      else s.phase='rejected';
       if(send) s.known=true;
     } else s.phase='unknown';
   } finally {
@@ -1276,7 +1281,7 @@ function bindApplication() {
     const a=designer.app;
     if(!a?.checked || !a.pending) return;
     pendingApplication(designer,null);
-    a.note='Сверка завершена без подтверждения. Команда не повторялась.';
+    a.note='Сверка завершена без подтверждения. Исход команды неизвестен.';
     renderDesigner();
     $('applicationTitle').focus();
   };
