@@ -103,13 +103,19 @@ function buildIndex(book){
   const rows=[];
   for(const [name,page] of Object.entries(book.pages)){
     let row;
-    for(const node of page.nodes){
+    // Some original contents pages nest whole sections inside a nav element.
+    function add(node){
+      if(Array.isArray(node)&&node[0]==='nav'){
+        node[2].forEach(add);
+        return;
+      }
       if(Array.isArray(node)&&/^h[1-3]$/.test(node[0])){
         const title=plain(node).trim();
         row={page:page.title,path:name+'/'+node[1],title,body:''};
         rows.push(row);
       }else if(row)row.body+=' '+plain(node);
     }
+    page.nodes.forEach(add);
   }
   rows.push({page:'Публикации',path:archive,title:archiveTitle,
              body:$('guideFig5').querySelector('article').textContent});

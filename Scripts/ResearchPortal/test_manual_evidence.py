@@ -120,6 +120,35 @@ class GuideEvidence(unittest.TestCase):
     def test_interactions(self):
         validate(self.data)
 
+    def test_separate_windows_builds(self):
+        data = json.loads((DOC/"ManualWindowsEvidence.json").read_bytes(), object_pairs_hook=json_object)
+        self.assertEqual(data["scope"], "11.01")
+        self.assertEqual(data["coverage"], "partial")
+        self.assertEqual(data["ref"], "44860bd0832ccabd736231a65583682c3d5c3b8f")
+        agents = data["hosts"]
+        self.assertEqual(set(agents), {"08", "15"})
+        self.assertEqual(agents["08"]["package"], agents["15"]["package"])
+        self.assertEqual(agents["08"]["manifest"], agents["15"]["manifest"])
+        for machine, row in agents.items():
+            self.assertEqual(row["revision"], data["ref"])
+            self.assertEqual((row["byteMatch"], row["lineEndings"]), (1993, 1417))
+            self.assertEqual(row["package"]["entries"], 3410)
+            self.assertEqual(row["qt"], "5.15.2")
+            self.assertEqual(row["gui"], "offscreen")
+            self.assertFalse(row["networkOption"])
+            self.assertTrue(row["nmsdkVersion"].startswith("0.0.0.0"))
+            for key in ("manifest", "gitProofSha256", "reportSha256"):
+                check_sha(row[key])
+            for exe in row["executables"].values():
+                check_sha(exe)
+            verify_console(row["console"], True)
+            self.assertEqual(row["console"], self.data["local"]["console"])
+            for lang in ("ru", "en"):
+                verify_dialog(row["dialogs"][lang], lang, self.data["local"]["dialogs"][lang]["mapping"])
+            self.assertEqual(list(row["browsers"]), ["chromium"] if machine == "08" else [])
+            for engine, result in row["browsers"].items():
+                verify_browser(result, engine, self.data)
+
     def test_partial_or_mismatched_results(self):
         for fault in ("key", "scope", "figure", "address", "tick", "event", "language", "browser", "suite"):
             data = deepcopy(self.data)

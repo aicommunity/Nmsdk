@@ -6,6 +6,7 @@ import re
 import shutil
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 
 from console_help import GROUPS as OPTIONS, guide
 from guide_bundle import Body, GROUPS, ROOT, compile_guide
@@ -31,7 +32,7 @@ class CompiledGuide(unittest.TestCase):
         self.assertEqual((base/"web/guide.json").read_text(encoding="utf-8"), data)
         self.assertEqual((base/"Guide.qrc").read_text(encoding="utf-8"), resource)
         self.assertEqual(list(book["pages"]), [key for _, group in GROUPS for key in group.split()])
-        self.assertEqual((34, 368, 10), (len(book["pages"]), sum(len(p["entries"]) for p in book["pages"].values()),
+        self.assertEqual((34, 364, 10), (len(book["pages"]), sum(len(p["entries"]) for p in book["pages"].values()),
                                          len(book["figures"])))
         self.assertNotIn("<script", data.lower())
 
@@ -60,7 +61,7 @@ class CompiledGuide(unittest.TestCase):
                     entries = Targets(path).names
                     self.assertEqual(len(set(entries)), len(entries))
                     localized[path.name] = set(entries)
-            self.assertEqual(sum(map(len, localized.values())), 93)
+            self.assertEqual(sum(map(len, localized.values())), 101)
             locales.append(localized)
             for url in set(mapping.values()) | set(expected.values()):
                 filename, anchor = url.split("#")
@@ -70,6 +71,41 @@ class CompiledGuide(unittest.TestCase):
                 for page in ("portal-runs", "console"):
                     self.assertIn('href="'+page+'.html"', html)
         self.assertEqual(*locales)
+
+    def test_designer_forms(self):
+        manifest = ROOT/"Tests/Integration/GUI/DesignHelpTopics.json"
+        targets = json.loads(manifest.read_bytes(), object_pairs_hook=json_object)
+        expected = set()
+        skip = {"unplaced": [], "hidden": [], "disabled": []}
+        runtime = {"actionStartChannel": "startSelectedChannelAction",
+                   "actionPauseChannel": "pauseSelectedChannelAction"}
+        for file in ("UGEngineControllWidget", "UCalculationChannelsWidget"):
+            tree = ET.parse(ROOT/"Rdk/GUI/Qt"/(file+".ui"))
+            placed = {x.get("name") for x in tree.findall(".//addaction")}
+            for command in tree.findall(".//action"):
+                name = command.get("name")
+                if file == "UCalculationChannelsWidget":
+                    # The toolbar and context menu are assembled in C++.
+                    expected.add(runtime.get(name, name))
+                elif name not in placed:
+                    skip["unplaced"].append(name)
+                elif command.findtext("./property[@name='visible']/bool") == "false":
+                    skip["hidden"].append(name)
+                elif name != "actionCopyConfigFolderPath" and command.findtext("./property[@name='enabled']/bool") == "false":
+                    skip["disabled"].append(name)
+                else:
+                    expected.add(name)
+        self.assertEqual(set(targets), expected)
+        self.assertEqual({key: len(rows) for key, rows in skip.items()}, {"unplaced": 15, "hidden": 13, "disabled": 4})
+        self.assertEqual(targets["actionCloneCh"], targets["actionCloneChannel"])
+        self.assertEqual(targets["actionStep"], "designer.html#run")
+        for topic in set(targets.values()):
+            filename, _, anchor = topic.partition("#")
+            for lang in ("ru", "en"):
+                path = ROOT/"Bin/Help"/lang/filename
+                self.assertTrue(path.is_file())
+                if anchor:
+                    self.assertIn(anchor, Targets(path).names)
 
     def test_typed_nodes(self):
         body = Body("sample.html", '<body><h1>A</h1><h2><a name="entry"></a>B</h2>'
