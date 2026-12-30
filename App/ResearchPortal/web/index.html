@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-dispatch="off">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -119,12 +119,107 @@
   </section>
   <section id="control" class="page prose" hidden>
     <div class="trail">Управление <span>Локальный сеанс</span></div>
-    <h1>Состояние сеанса</h1>
-    <article class="panel"><h2>Автономный просмотр</h2>
+    <h1 id="sessionTitle">Состояние сеанса</h1>
+    <article class="panel" id="archiveOnly"><h2>Автономный просмотр</h2>
       <dl class="skills"><dt>Источник данных</dt><dd id="archiveState">Проверка…</dd><dt>Сервис</dt><dd id="address"></dd><dt>Связь с вычислителем</dt><dd>Не подключён</dd></dl>
       <p>Для чтения записи расчёт не запускается. В этой версии нет диспетчера. Состояние других экземпляров NeuroModeler не запрашивается.</p>
       <a href="#fig5">Вернуться к архиву →</a>
     </article>
+    <div id="dispatch" hidden>
+      <div class="dispatchBar">
+        <span id="connection" role="status" data-state="connecting">Подключение к диспетчеру…</span>
+        <button id="refreshRuns" class="link">Обновить очередь</button>
+      </div>
+      <p id="connectionNote" class="notice" role="status" hidden></p>
+      <section class="panel" aria-labelledby="experimentTitle">
+        <div class="setup">
+          <div>
+            <h2 id="experimentTitle">Восстановление потенциала · Fig5</h2>
+            <p>3 200 тактов · 8 000 Гц · 400 мс</p>
+          </div>
+          <div class="launch">
+            <label><input id="startPaused" type="checkbox"> Начать с паузы</label>
+            <button type="button" class="primary" id="submitRun" disabled>Запустить расчёт</button>
+          </div>
+        </div>
+        <div class="commandBar">
+          <p id="commandNote" role="status"></p>
+          <button type="button" class="quiet" id="retryCommand" hidden>Повторить отправку</button>
+        </div>
+        <h3 id="queueTitle" tabindex="-1">Очередь и история<span id="queueSize"></span></h3>
+        <p id="noRuns" class="note">Запрашиваем список запусков…</p>
+        <ol id="runs" aria-labelledby="queueTitle"></ol>
+        <template id="runRow">
+          <li>
+            <div class="runName"><strong></strong><time></time></div>
+            <div class="runStatus">
+              <span class="runState" role="status"></span>
+              <span class="tickCount"></span>
+              <progress max="3200"></progress>
+            </div>
+            <div class="runActions" role="group">
+              <button type="button" class="quiet" data-action="pause">Пауза</button>
+              <button type="button" class="quiet" data-action="resume">Продолжить</button>
+              <button type="button" class="quiet" data-action="cancel">Отменить</button>
+              <button type="button" class="quiet" data-action="result" aria-controls="runResult">Открыть результат</button>
+            </div>
+            <p class="diagnostic" hidden></p>
+          </li>
+        </template>
+        <p id="resultNote" role="status"></p>
+      </section>
+      <section id="runResult" aria-labelledby="runTitle" hidden>
+        <div class="panelHead">
+          <h2 id="runTitle" tabindex="-1"></h2>
+          <button class="link" id="backToQueue">К очереди ↑</button>
+        </div>
+        <div class="lab">
+          <div class="panel chart">
+            <div class="plotTools">
+              <div class="legend"><span><i class="teal"></i>CSNM</span><span><i class="rust"></i>IaF</span></div>
+              <div class="scales" role="group" aria-label="Интервал результата">
+                <button data-run-zoom="all">Вся запись</button><button data-run-zoom="window">105–200 мс</button>
+                <button data-run-zoom="detail">Крупно</button>
+              </div>
+            </div>
+            <svg id="runPlot" role="img" aria-label="Потенциал мембраны CSNM и IaF в новом расчёте. Значения доступны под графиком.">
+              <g id="runDrawing"></g>
+            </svg>
+            <div class="scrub">
+              <button id="runEarlier" aria-label="Предыдущий такт результата">−</button>
+              <input type="range" min="0" max="3199" step="1" id="runCursor" aria-label="Выбор такта результата" aria-describedby="runHint">
+              <button id="runLater" aria-label="Следующий такт результата">+</button>
+            </div>
+            <div class="readings">
+              <div><span>Конец такта</span><strong id="runMoment"></strong></div>
+              <div><span><i class="teal"></i>CSNM</span><strong id="runCsnm"></strong></div>
+              <div><span><i class="rust"></i>IaF</span><strong id="runIaf"></strong></div>
+            </div>
+            <div id="reference" class="readings" hidden>
+              <div>В архиве</div><div id="refCsnm"></div><div id="refIaf"></div>
+            </div>
+            <p id="runHint" class="note">Потенциал в условных единицах. Стрелки ← и → сдвигают указатель на один такт (0,125 мс).</p>
+          </div>
+          <aside class="panel practice" aria-labelledby="peaksTitle">
+            <h3 id="peaksTitle">Максимумы восстановления</h3>
+            <p>Выберите модель, чтобы перейти к первому достижению максимума на участке <b>105–200 мс</b>.</p>
+            <button id="peakCsnm" class="mark" data-saved="true"><span><i class="teal"></i>CSNM</span><strong></strong></button>
+            <button id="peakIaf" class="mark" data-saved="true"><span><i class="rust"></i>IaF</span><strong></strong></button>
+            <div class="delta"><span>Разность <span class="formula">t<sub>IaF</sub> − t<sub>CSNM</sub></span></span><strong id="runDelay"></strong></div>
+            <h3>Сравнение с архивом Fig5</h3>
+            <p id="runMatch"></p>
+            <p id="referenceNote"></p>
+            <details class="note"><summary>Как проверено совпадение</summary>
+              <p>Диспетчер сравнил девять столбцов на каждом из 3 200 тактов. Для входа и дискретных выходов обеих моделей требуется точное совпадение. Для остальных сигналов и границ такта абсолютный допуск равен 10⁻¹². На графике числа округлены.</p>
+            </details>
+          </aside>
+        </div>
+      </section>
+      <div class="under">
+        <p>Запуски и просмотр результатов не меняют ваши отметки в упражнении.</p>
+        <a href="#fig5">К архивному упражнению →</a>
+      </div>
+    </div>
   </section>
 </main>
 <dialog id="source" aria-labelledby="sourceTitle">

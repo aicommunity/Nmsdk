@@ -16,6 +16,8 @@
 
 [Первый разбор Fig5](Portal.md) открывается локально. [Методическая проверка](Fig5Method.md) объясняет критерии измерения и интерпретации. [Отчёт этапа 04](PortalValidation.md) содержит результаты проверок серверов и браузеров.
 
+[Диспетчер и независимый расчёт Fig5](Dispatcher.md) описывают запуск, повторное подключение и численную проверку.
+
 ### Порядок разработки
 
 В Nmsdk, Bin, Rdk и Nmsdk-PulseLib используется ветка `feature/neuromodeler-research-portal`. Основанием служит свой коммит develop2 в каждом репозитории. Четыре другие библиотеки остаются на закреплённых ревизиях. Если потребуется их менять, сначала создайте такие же ветки от проверенных develop2.
@@ -60,5 +62,7 @@ python -B Scripts/ResearchPortal/smoke.py --runtime ../build/runtime/Release --o
 The [ledger](plan.json) tracks 17 stages, their prerequisites, acceptance criteria and checks. The [baseline](baseline.json) records the original Git commits. Use a task branch from the common feature branch in every affected repository. Merge with `--no-ff` in submodules first, then update the root pointers. Promote the accepted feature to develop2, verify it, then merge develop2 into master and verify again.
 
 Run the commands above from the SDK root with Python 3.10 or later. A valid ledger may still contain unfinished work. Use `--require 15` to enforce acceptance before integration. Completed, failed and reviewed checks need a relative evidence path and an LF-normalized SHA-256 digest. Skipped and unsuccessful checks cannot satisfy acceptance.
+
+The [background Fig5 guide](Dispatcher.md) covers the dispatcher, console, portal and recovery tests.
 
 The internal baseline source export excludes Git history. Record its digest and original commits with each build. The smoke check runs the console and offscreen Designer on separate copies of Fig5 and compares all seven signals against the reference. It does not assess interactive controls or visible layout.

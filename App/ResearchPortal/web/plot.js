@@ -1,5 +1,5 @@
 // Like mlcourse/ui/viewport.js the displayed frame is separate from the source series.
-// Here selection always resolves to an archived row. No subsampling or interpolation.
+// Here selection always resolves to a recorded row. No subsampling or interpolation.
 export const views = {
   all:    {lo:0,   hi:3199, floor:-.105, step:.01,  ticks:5, x:[0,80,160,240,320,400]},
   window: {lo:839, hi:1599, floor:-.085, step:.005, ticks:5, x:[105,120,140,160,180,200]},
@@ -12,6 +12,17 @@ export const fmt = (v, places=3) => v.toFixed(places).replace('.',',').replace('
 export const time = i => fmt((i+1)/8)+' мс';
 export const potential = (data,i,k) => fmt(data[i][columns[k]],8);
 export const limit = (v,low,high) => Math.min(high,Math.max(low,v));
+
+export function validFig5(data,kind) {
+  const names=['t0','t1','CSNM.Output[0]','CSNM.Output[1]','CSNM.Output[2]',
+               'IaF.Output[0]','IaF.Output[1]','IaF.Output[2]','PGenerator.Output'];
+  return data?.kind===kind && data.version===1 && data.hz===8000 && data.rows===3200 &&
+    Array.isArray(data.columns) && data.columns.length===names.length &&
+    names.every((name,i)=>data.columns[i]===name) &&
+    Array.isArray(data.samples) && data.samples.length===data.rows &&
+    data.samples.every((r,i)=>Array.isArray(r) && r.length===names.length && r.every(Number.isFinite) &&
+      Math.abs(r[0]-i/data.hz)<=1e-12 && Math.abs(r[1]-(i+1)/data.hz)<=1e-12);
+}
 
 export function maxima(data) {
   const {lo,hi} = views.window;
@@ -29,12 +40,23 @@ function line(x1,y1,x2,y2,cls='grid') {
   return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}"/>`;
 }
 
-export function createPlot(svg,data,select) {
+export function createPlot(svg,data,select,signal) {
   let frame = null;
   let cacheKey = '';
-  const drawing = svg.querySelector('#drawing');
+  const drawing = svg.querySelector('g');
   function refresh(view,w,h) {
-    const {lo,hi,floor,step,ticks,x} = views[view];
+    const {lo,hi,ticks,x} = views[view];
+    let {floor,step} = views[view];
+    // Keep the familiar archive scale unless a new trace exceeds its limits.
+    let ceiling=floor+step*ticks;
+    for(let i=lo;i<=hi;++i) {
+      floor=Math.min(floor,data[i][2],data[i][5]);
+      ceiling=Math.max(ceiling,data[i][2],data[i][5]);
+    }
+    if(floor!==views[view].floor || ceiling!==views[view].floor+step*ticks) {
+      floor=Math.floor(floor*1000)/1000;
+      step=Math.ceil((ceiling-floor)*1000/ticks)/1000;
+    }
     const compact = w < 500;
     const left=compact?49:64, right=w-(compact?14:21), top=39, bottom=h-31;
     const start = view==='all' ? -1 : lo;
@@ -63,7 +85,7 @@ export function createPlot(svg,data,select) {
       for(let i=lo;i<=hi;++i) d+=(i===lo?'M':'L')+xAt(i).toFixed(2)+' '+yAt(data[i][col]).toFixed(2);
       grid+=`<path class="signal" d="${d}" stroke="${colors[k]}" stroke-dasharray="${k?'7 5':'none'}"/>`;
     }
-    drawing.innerHTML=grid+'<g id="overlay"></g>';
+    drawing.innerHTML=grid+'<g class="overlay"></g>';
   }
   function draw(view,index,marks) {
     const w=svg.clientWidth, h=svg.clientHeight;
@@ -85,7 +107,7 @@ export function createPlot(svg,data,select) {
       }
       g+=point(x,yAt(data[index][col]),4.6,colors[k],'white');
     }
-    drawing.querySelector('#overlay').innerHTML=g;
+    drawing.querySelector('.overlay').innerHTML=g;
   }
   function pick(e) {
     if(!frame) return;
@@ -97,7 +119,7 @@ export function createPlot(svg,data,select) {
     if(e.button!==0) return;
     svg.setPointerCapture(e.pointerId);
     pick(e);
-  });
-  svg.addEventListener('pointermove',e=>{if(svg.hasPointerCapture(e.pointerId))pick(e);});
+  },{signal});
+  svg.addEventListener('pointermove',e=>{if(svg.hasPointerCapture(e.pointerId))pick(e);},{signal});
   return draw;
 }

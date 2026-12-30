@@ -30,7 +30,7 @@ h1{font-size:clamp(30px,3.05vw,43px);line-height:1.18;letter-spacing:-.038em;fon
 h2{font-size:21px;line-height:1.3;letter-spacing:-.024em;font-weight:660}
 h3{font-size:18px}
 .trail{font-size:14px;color:var(--muted);margin:0 0 13px;flex-wrap:wrap;gap:10px}
-.trail>*+*::before,.prose .trail>span::before{content:"/";color:#839791;margin-right:10px;font-weight:400}
+.trail>*+*::before,.prose .trail>span::before,#control .trail>span::before{content:"/";color:#839791;margin-right:10px;font-weight:400}
 .trail strong{font-weight:600;color:var(--green)}
 .heading,.panelHead,.plotTools,.mark,.delta,.secondary,.under{justify-content:space-between;gap:14px}
 .heading{margin-bottom:25px}
@@ -56,13 +56,13 @@ h3{font-size:18px}
 .scales button{font-size:13px;font-weight:600;padding:6px 12px;border-radius:6px;color:var(--muted)}
 .scales button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #163c3620;color:var(--green)}
 #canvasBox{position:relative}
-#plot{width:100%;height:clamp(260px,31vh,365px);display:block;touch-action:pan-y;cursor:crosshair;user-select:none;overflow:visible}
-#plot text{fill:#4c6368;font:13px "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
-#plot .grid{stroke:#e2ebe7;stroke-width:1}
-#plot .tick{stroke:#aabfbb}
-#plot .signal{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
-#plot .cursor{stroke:#425e61;stroke-dasharray:4 4;stroke-width:1.3}
-#plot .label{fill:white;font-weight:600}
+:is(#plot,#runPlot){width:100%;height:clamp(260px,31vh,365px);display:block;touch-action:pan-y;cursor:crosshair;user-select:none;overflow:visible}
+:is(#plot,#runPlot) text{fill:#4c6368;font:13px "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+:is(#plot,#runPlot) .grid{stroke:#e2ebe7;stroke-width:1}
+:is(#plot,#runPlot) .tick{stroke:#aabfbb}
+:is(#plot,#runPlot) .signal{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+:is(#plot,#runPlot) .cursor{stroke:#425e61;stroke-dasharray:4 4;stroke-width:1.3}
+:is(#plot,#runPlot) .label{fill:white;font-weight:600}
 #loading{position:absolute;inset:30% 0;text-align:center;color:var(--muted)}
 .scrub{gap:13px;margin:9px 0 16px}
 .scrub button,.close{flex:none;width:33px;height:33px;font-size:20px;line-height:1;border:1px solid var(--stroke);border-radius:8px;color:var(--strong)}
@@ -107,6 +107,46 @@ h3{font-size:18px}
 dialog{max-width:min(93vw,640px);max-height:88dvh;overflow:auto;color:var(--ink);padding:28px}
 dialog::backdrop{background:#112e31a3}
 dialog a{display:block;margin:8px 0}
+.dispatchBar,.setup,.launch,.runActions,.commandBar,.launch label,#connection{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap
+}
+.dispatchBar,.setup,.commandBar{justify-content:space-between}
+.dispatchBar{margin:8px 0 18px;font-size:15px}
+#connection{color:var(--muted);gap:8px}
+#connection::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+#connection[data-state=online],#runs [data-state=completed] .runState,#runs [data-state=running] .runState{color:var(--green)}
+#connection[data-state=offline],#runs [data-state=failed] .runState,#runs [data-state=disconnected] .runState,
+#runs [data-action=cancel],.diagnostic{color:var(--rust)}
+#dispatch{overflow-wrap:anywhere}
+.notice,.diagnostic,#runMatch{border-radius:9px;background:#fff2df;padding:10px 12px;font-size:14px;color:#7a4918}
+.notice{margin-bottom:16px}
+.setup p,.launch,.runName time,.tickCount,#reference{color:var(--muted);font-size:14px}
+.setup p{margin-top:5px}
+.launch label{gap:7px;cursor:pointer;min-height:36px}
+.launch input{margin:0;accent-color:var(--green);width:17px;height:17px}
+.commandBar{font-size:15px;margin-top:12px}
+#resultNote:not(:empty){font-size:15px;margin-top:12px}
+#queueTitle{padding-top:17px;margin:17px 0 10px;border-top:1px solid var(--stroke)}
+#runs{list-style:none;padding:0 6px;margin:0 -6px;max-height:24rem;overflow:auto}
+#runs li{display:grid;align-items:center;grid-template-columns:1fr 1.65fr 1fr;gap:10px 20px;padding:12px 0}
+#runs li+li{border-top:1px solid var(--stroke)}
+.runName time{display:block;margin-top:2px}
+.runStatus{display:flex;align-items:baseline;justify-content:space-between;gap:5px 8px;flex-wrap:wrap;font-size:15px}
+.runState{font-weight:600}
+.tickCount,#reference{font-variant-numeric:tabular-nums}
+.runStatus progress{display:block;flex-basis:100%;height:10px;accent-color:var(--green);min-width:0}
+.runActions{justify-content:flex-end;gap:8px}
+.runActions .quiet{padding:7px 12px;font-size:14px;min-height:38px}
+.diagnostic{grid-column:1/-1}
+#runResult>.panelHead{margin:23px 0 15px;flex-wrap:wrap}
+#runResult .plotTools{margin-top:0}
+#runMatch[data-match=true]{background:var(--mint);color:var(--strong)}
+#runMatch,#referenceNote{margin:12px 0}
+#runTitle,#queueTitle{scroll-margin-top:18px}
+#runResult summary{cursor:pointer;color:var(--green);font-size:14px;font-weight:600}
+#runResult details p{font-size:14px;margin-bottom:0}
+#reference{background:white;padding:9px 0 0}
+#runHint{margin-top:12px}
 @media(max-width:1050px){
   .wrap{width:94%}.bar{gap:26px}nav{gap:21px}
   .lab{gap:15px;grid-template-columns:minmax(0,1fr) 310px}
@@ -114,12 +154,22 @@ dialog a{display:block;margin:8px 0}
   .legend{gap:12px}.readings div{padding:0 8%}
 }
 @media(max-width:910px){
+  #runs li{grid-template-columns:1fr 1.5fr}
+  .runActions{grid-column:1/-1;justify-content:flex-start}
+  .runActions:not(:has(button:not([hidden]))){display:none}
   .lab{grid-template-columns:1fr}.wrap{max-width:790px}
   .plotTools{flex-wrap:wrap}.local{display:none}
   .bar{justify-content:space-between}.heading{flex-wrap:wrap}
   .heading .quiet{margin:0}.under{flex-wrap:wrap}
 }
 @media(max-width:700px){
+  #runs li{grid-template-columns:minmax(0,1fr)}
+  .dispatchBar,.setup{gap:6px}
+  .runName{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+  .runName time,.tickCount,#reference,.launch,.dispatchBar{font-size:13px}
+  .launch{gap:6px 12px;justify-content:space-between;width:100%}
+  .launch .primary{padding:9px 11px;font-size:14px}
+  #runTitle{font-size:18px}
   .wrap{width:92%}.bar{flex-wrap:wrap;gap:0;padding-top:13px}
   nav{order:3;justify-content:space-between;width:100%;gap:9px}
   nav a{min-height:49px;font-size:14px}
@@ -135,10 +185,12 @@ dialog a{display:block;margin:8px 0}
   .readings{padding:10px 0}.readings div{padding:0 6%}
   .readings strong{font-size:14px}.readings span{font-size:12px;gap:4px}
   .readings i{width:14px}.scrub{gap:8px}.scrub button{width:37px;height:37px}
-  #plot{height:242px}#plot text{font-size:11px}
+  :is(#plot,#runPlot){height:242px}:is(#plot,#runPlot) text{font-size:11px}
   .prose .skills{grid-template-columns:1fr;gap:4px}.skills dd{margin-bottom:10px}
 }
 @media(max-width:395px){
+  #reference{font-size:11px}
+  .launch .primary{width:100%}
   nav a{font-size:12px}.panel{padding:13px}.panelHead{gap:7px}
   .tag{padding:4px 5px}h2{font-size:17px}.readings strong{font-size:12px}
   .scales button{font-size:12px}.readings span{font-size:11px}
@@ -149,6 +201,6 @@ dialog a{display:block;margin:8px 0}
   nav a{min-height:60px}main{padding-top:17px}
   .trail{margin-bottom:7px}.heading{margin-bottom:18px}
   .chart,.practice{padding:19px 22px}.plotTools{margin:11px 0 7px}
-  #plot{height:235px}.scrub{margin:5px 0 12px}.readings{padding:9px 0}
+  :is(#plot,#runPlot){height:235px}.scrub{margin:5px 0 12px}.readings{padding:9px 0}
   .under{margin-top:19px}
 }

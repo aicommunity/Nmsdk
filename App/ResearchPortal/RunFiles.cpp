@@ -1,0 +1,357 @@
+#include "RunFiles.h"
+
+#include <QCoreApplication>
+#include <QCryptographicHash>
+#include <QDir>
+#include <QFile>
+#include <QJsonDocument>
+#include <QSaveFile>
+#include <QThread>
+#include <QUuid>
+#include <QtEndian>
+#include <cmath>
+#include <cstring>
+#include <iterator>
+#include <utility>
+
+namespace NMSDK::portal {
+namespace {
+constexpr int tickCount = 3200;
+constexpr int width = 9;
+constexpr int rowBytes = width * sizeof(double);
+static_assert(sizeof(double) == 8);
+struct Input {
+    const char* name;
+    const char* normalizedSha;
+};
+// Pilot configuration from Bin. Preserve original bytes, accepting either Git line ending.
+const Input inputs[] = {
+    {"Interface.xml", "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2"},
+    {"Model_00.xml", "a41e9ee5f19b0098d21891133a9e58e51ff6ed29882f2c07fd512c39a93afbf0"},
+    {"Parameters_00.xml", "6a864bd44bb11fc09742d236416d34c43aacd3950765088ca1b55cc5ece1fbc1"},
+    {"README.md", "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"},
+    {"project.ini", "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"}
+};
+
+QJsonArray columns()
+{
+    return {"t0", "t1", "CSNM.Output[0]", "CSNM.Output[1]", "CSNM.Output[2]",
+            "IaF.Output[0]", "IaF.Output[1]", "IaF.Output[2]", "PGenerator.Output"};
+}
+
+bool fail(QString& error, const QString& reason)
+{
+    error = reason;
+    return false;
+}
+
+bool link(const QFileInfo& info)
+{
+    return info.isSymbolicLink() || info.isJunction() || info.isShortcut();
+}
+
+bool directory(const QString& path)
+{
+    const QFileInfo info(path);
+    return info.isDir() && !link(info);
+}
+
+bool copyInputs(const QString& src, const QString& dest, QByteArray& manifest, QString& error,
+                bool strict)
+{
+    if (!directory(src)) return fail(error, "Missing input folder");
+    if (strict && QDir(src).entryList(QDir::AllEntries | QDir::Hidden | QDir::System |
+                                       QDir::NoDotAndDotDot).size() != int(std::size(inputs)))
+        return fail(error, "Unexpected input set");
+    if (!dest.isEmpty() && !QDir().mkdir(dest)) return fail(error, "Cannot create isolated directory");
+    QJsonArray files;
+    for (const auto& input : inputs) {
+        const auto bytes = readLimited(src + "/" + input.name, 1024 * 1024);
+        if (bytes.isEmpty() || digest(QByteArray(bytes).replace("\r\n","\n")) != input.normalizedSha)
+            return fail(error, "Unrecognized Fig5 input: " + QString::fromLatin1(input.name));
+        files.append(QJsonObject{{"path", input.name}, {"bytes", int(bytes.size())}, {"sha256", digest(bytes)}});
+        if (!dest.isEmpty() && !atomicWrite(dest + "/" + input.name, bytes, error)) return false;
+    }
+    manifest = compact({{"version", 1}, {"files", files}});
+    return true;
+}
+
+QJsonObject identity(const ExperimentRecord& job)
+{
+    return {{"version", 1}, {"runId", QString::number(job.run.runId)},
+            {"instanceId", QString::number(job.run.instance.instanceId)},
+            {"channelId", QString::number(job.channels.at(0).channelId)}};
+}
+
+QByteArray requestBytes(const ExperimentRecord& record)
+{
+    QByteArray bytes;
+    if (writeRecord(record, bytes) != RecordError::None) return {};
+    return bytes;
+}
+
+QByteArray resultManifest(const ExperimentRecord& job, const QByteArray& trace)
+{
+    auto m = identity(job);
+    m.insert("requestSha256", digest(requestBytes(job)));
+    m.insert("encoding", "binary64-le");
+    m.insert("columns", columns());
+    m.insert("timeUnit", "s");
+    m.insert("potentialUnit", "1");
+    m.insert("frequencyHz", 8000);
+    m.insert("ticks", int(trace.size()/rowBytes));
+    m.insert("bytes", int(trace.size()));
+    m.insert("traceSha256", digest(trace));
+    return compact(m);
+}
+
+bool traceRows(const QByteArray& trace, QString& error, QJsonArray* samples = nullptr)
+{
+    if (trace.size() % rowBytes || trace.size() > tickCount * rowBytes)
+        return fail(error, "Unexpected trace size");
+    for (int i = 0; i < trace.size()/rowBytes; ++i) {
+        QJsonArray row;
+        for (int c = 0; c < width; ++c) {
+            const auto bits = qFromLittleEndian<quint64>(trace.constData() + i*rowBytes + c*8);
+            double value;
+            std::memcpy(&value, &bits, sizeof(value));
+            if (!std::isfinite(value) || (c < 2 && std::abs(value - (i + c)/8000.0) > 1e-12))
+                return fail(error, "Invalid time or signal at tick " + QString::number(i));
+            if (samples) row.append(value);
+        }
+        if (samples) samples->append(row);
+    }
+    return true;
+}
+
+bool pilot(const ExperimentRecord& job)
+{
+    return !job.result && job.changes.empty() && job.initial.experiment == "neuron:variant:Fig5" &&
+           job.run.execution == Execution::Background && job.run.mode == ExperimentMode::Fixed &&
+           !job.run.replayOf && !job.initial.seed && job.channels.size() == 1 &&
+           job.channels[0].frequencyHz == 8000 && job.channels[0].targetTicks == tickCount &&
+           job.channels[0].controls.empty();
+}
+} // namespace
+
+QString dispatcherName(const QString& workspace)
+{
+    auto path = QDir(workspace).canonicalPath();
+#ifdef Q_OS_WIN
+    path = path.toCaseFolded();
+#endif
+    return "NeuroModeler-" + digest(path.toUtf8()).left(32);
+}
+
+QString digest(const QByteArray& bytes)
+{
+    return QString::fromLatin1(QCryptographicHash::hash(bytes, QCryptographicHash::Sha256).toHex());
+}
+
+QString fileDigest(const QString& path)
+{
+    QFile file(path);
+    QCryptographicHash hash(QCryptographicHash::Sha256);
+    if (!file.open(QIODevice::ReadOnly) || !hash.addData(&file) || file.error() != QFileDevice::NoError)
+        return {};
+    return QString::fromLatin1(hash.result().toHex());
+}
+
+QByteArray compact(const QJsonObject& value)
+{
+    return QJsonDocument(value).toJson(QJsonDocument::Compact);
+}
+
+QByteArray readLimited(const QString& path, qint64 limit)
+{
+    QFileInfo info(path);
+    if (link(info) || !info.isFile() || info.size() > limit) return {};
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) return {};
+    const auto size = file.size();
+    if (size > limit) return {};
+    const auto bytes = file.read(limit + 1);
+    if (bytes.size() != size || file.error() != QFileDevice::NoError) return {};
+    return bytes;
+}
+
+QJsonObject readObject(const QString& path, qint64 limit)
+{
+    return QJsonDocument::fromJson(readLimited(path, limit)).object();
+}
+
+bool atomicWrite(const QString& path, const QByteArray& bytes, QString& error)
+{
+    if (link(QFileInfo(path))) return fail(error, "Linked destination");
+    for (int attempt = 0; ; ++attempt) {
+        QSaveFile file(path);
+        file.setDirectWriteFallback(false);
+        if (!file.open(QIODevice::WriteOnly) || file.write(bytes) != bytes.size())
+            return fail(error, "Cannot write " + QFileInfo(path).fileName() + ": " + file.errorString());
+        if (file.commit()) return true;
+#ifdef Q_OS_WIN
+        // A Qt reader on Windows can temporarily hold the previous file without
+        // FILE_SHARE_DELETE. Retry a fresh atomic replacement, never truncate in place.
+        if (attempt < 8 && QFileInfo(path).isFile() && !link(QFileInfo(path))) {
+            QThread::msleep(5u * (attempt + 1));
+            continue;
+        }
+#endif
+        return fail(error, "Cannot commit " + QFileInfo(path).fileName() + ": " + file.errorString());
+    }
+}
+
+bool createJob(const QString& dir, const QString& source, const QString& engine,
+               ExperimentRecord& job, QString& error)
+{
+    if (!pilot(job)) return fail(error, "Unsupported job definition");
+    job.initial.engineSha256 = fileDigest(engine);
+    if (job.initial.engineSha256.isEmpty()) return fail(error, "Cannot read console binary");
+    if (!QDir().mkdir(dir) || !QDir(dir).mkdir("output")) return fail(error, "Cannot create run folder");
+    QByteArray manifest;
+    if (!copyInputs(source, dir + "/snapshot", manifest, error, false)) return false;
+    job.initial.snapshotSha256 = digest(manifest);
+    const auto request = requestBytes(job);
+    if (request.isEmpty()) return fail(error, "Invalid experiment request");
+    return atomicWrite(dir + "/inputs.json", manifest, error) &&
+           atomicWrite(dir + "/request.json", request, error);
+}
+
+bool loadJob(const QString& dir, ExperimentRecord& job, QString& error)
+{
+    const auto bytes = readLimited(dir + "/request.json", 65536);
+    ExperimentRecord request;
+    if (!directory(dir) || readRecord(bytes, request) != RecordError::None || !pilot(request)
+        || bytes != requestBytes(request) || QString::number(request.run.runId) != QFileInfo(dir).fileName())
+        return fail(error, "Invalid or foreign request");
+    QByteArray manifest;
+    if (!copyInputs(dir + "/snapshot", {}, manifest, error, true)) return false;
+    if (manifest != readLimited(dir + "/inputs.json", 65536) || digest(manifest) != request.initial.snapshotSha256)
+        return fail(error, "Snapshot mismatch");
+    job = std::move(request);
+    return true;
+}
+
+bool makeWorkingCopy(const QString& dir, const ExperimentRecord& job, const QString& name, QString& error)
+{
+    const auto uuid = QUuid(name.mid(11));
+    if (name != "work" && (uuid.isNull() || name != "validation-" + uuid.toString(QUuid::WithoutBraces)))
+        return fail(error, "Unexpected destination");
+    QByteArray manifest;
+    if (!copyInputs(dir + "/snapshot", dir + "/" + name, manifest, error, true)) return false;
+    return digest(manifest) == job.initial.snapshotSha256 || fail(error, "Input changed before execution");
+}
+
+bool readJob(const QString& dir, ExperimentRecord& job, QString& error)
+{
+    if (!loadJob(dir, job, error)) return false;
+    QByteArray manifest;
+    if (!copyInputs(dir + "/work", {}, manifest, error, true)) return false;
+    if (digest(manifest) != job.initial.snapshotSha256) return fail(error, "Working copy changed");
+    if (fileDigest(QCoreApplication::applicationFilePath()) != job.initial.engineSha256)
+        return fail(error, "Console binary changed");
+    return true;
+}
+
+bool saveControl(const QString& dir, const ExperimentRecord& job, const QString& action,
+                 const QString& command, QString& error)
+{
+    auto obj = identity(job);
+    obj.insert("action", action);
+    obj.insert("command", command);
+    return atomicWrite(dir + "/control.json", compact(obj), error);
+}
+
+QString requestedAction(const QString& dir, const ExperimentRecord& job, QString& error)
+{
+    auto obj = readObject(dir + "/control.json");
+    const auto command = obj.take("command").toString();
+    const auto action = obj.take("action").toString();
+    if (obj != identity(job) || command.isEmpty() ||
+        (action != "run" && action != "pause" && action != "cancel")) {
+        error = "Missing or invalid control record";
+        return {};
+    }
+    return action;
+}
+
+bool saveProgress(const QString& dir, const ExperimentRecord& job, quint64 ticks,
+                  const QString& state, QString& error)
+{
+    if (ticks > tickCount || (state != "running" && state != "paused"))
+        return fail(error, "Invalid worker progress");
+    auto obj = identity(job);
+    obj.insert("ticks", int(ticks));
+    obj.insert("state", state);
+    obj.insert("seconds", ticks / 8000.0);
+    return atomicWrite(dir + "/progress.json", compact(obj), error);
+}
+
+bool saveResult(const QString& dir, const ExperimentRecord& job, Outcome outcome,
+                const QByteArray& trace, const QString& diagnostic, QString& error)
+{
+    if (QFileInfo::exists(dir + "/receipt.json") || !directory(dir + "/output"))
+        return fail(error, "Cannot replace a terminal result or use missing output folder");
+    if (!traceRows(trace, error)) return false;
+    const quint64 count = quint64(trace.size()/rowBytes);
+    const auto manifest = resultManifest(job, trace);
+    ExperimentRecord completed = job;
+    completed.result = RunResult{job.run.runId, outcome, {{job.channels.at(0).channelId, count}},
+                                 digest(manifest), diagnostic};
+    const auto receipt = requestBytes(completed);
+    if (receipt.isEmpty()) return fail(error, "Invalid terminal result");
+    return atomicWrite(dir + "/output/trace.bin", trace, error) &&
+           atomicWrite(dir + "/output/manifest.json", manifest, error) &&
+           atomicWrite(dir + "/receipt.json", receipt, error);
+}
+
+bool loadResult(const QString& dir, const ExperimentRecord& job, RunResult& result,
+                QByteArray& trace, QString& error)
+{
+    const auto bytes = readLimited(dir + "/receipt.json", 65536);
+    ExperimentRecord record;
+    if (readRecord(bytes, record) != RecordError::None || !record.result ||
+        requestBytes(record) != bytes || !directory(dir + "/output"))
+        return fail(error, "Invalid worker receipt");
+    const auto end = *record.result;
+    record.result.reset();
+    if (requestBytes(record) != requestBytes(job)) return fail(error, "Result belongs to another request");
+    const auto path = dir + "/output/trace.bin";
+    const auto rows = readLimited(path, tickCount * rowBytes);
+    const auto count = end.channels.at(0).completedTicks;
+    if (!QFileInfo(path).isFile() || link(QFileInfo(path)) || QFileInfo(path).size() != rows.size()
+        || quint64(rows.size()) != count * rowBytes || !traceRows(rows, error))
+        return fail(error, "Invalid or incomplete trace");
+    const auto manifest = readLimited(dir + "/output/manifest.json", 65536);
+    if (digest(manifest) != end.artifactSha256 || manifest != resultManifest(job, rows))
+        return fail(error, "Result manifest mismatch");
+    result = end;
+    trace = rows;
+    return true;
+}
+
+bool browserResult(const QByteArray& trace, const QJsonArray& reference,
+                   QJsonObject& data, bool& matchesArchive, QString& error)
+{
+    if (trace.size() != tickCount * rowBytes || reference.size() != tickCount)
+        return fail(error, "Incomplete comparison");
+    QJsonArray samples;
+    if (!traceRows(trace, error, &samples)) return false;
+    matchesArchive = true;
+    for (int i = 0; i < tickCount; ++i) {
+        const auto row = samples.at(i).toArray();
+        const auto expected = reference.at(i).toArray();
+        if (expected.size() != width) return fail(error, "Invalid archive");
+        for (int c = 0; c < width; ++c) {
+            if (!expected.at(c).isDouble() || !std::isfinite(expected.at(c).toDouble()))
+                return fail(error, "Non-numeric archive sample");
+            const double tolerance = (c == 3 || c == 6 || c == 8) ? 0.0 : 1e-12;
+            if (std::abs(row.at(c).toDouble() - expected.at(c).toDouble()) > tolerance)
+                matchesArchive = false;
+        }
+    }
+    data = {{"kind", "run"}, {"version", 1}, {"hz", 8000}, {"rows", tickCount},
+            {"columns", columns()}, {"samples", samples}};
+    return true;
+}
+} // namespace NMSDK::portal

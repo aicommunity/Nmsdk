@@ -19,10 +19,14 @@ int main(int argc, char **argv)
                       QStringLiteral("number"), QStringLiteral("18724")});
     parser.addOption({QStringLiteral("data-dir"), QStringLiteral("Approved pilot archive directory."),
                       QStringLiteral("folder"), QCoreApplication::applicationDirPath() + "/data"});
+    parser.addOption({QStringLiteral("workspace"), QStringLiteral("Connect to a separate local dispatcher."),
+                      QStringLiteral("absolute-directory")});
     parser.process(app);
     bool valid = false;
     const auto port = parser.value("port").toUShort(&valid);
-    if (!valid || !parser.positionalArguments().isEmpty()) parser.showHelp(2);
+    const auto workspace = parser.value("workspace");
+    if (!valid || !parser.positionalArguments().isEmpty() || parser.values("workspace").size() > 1 ||
+        (parser.isSet("workspace") && workspace.isEmpty())) parser.showHelp(2);
 
     PilotArchiveData archives;
     QString error;
@@ -31,21 +35,30 @@ int main(int argc, char **argv)
         return 3;
     }
     QHash<QByteArray, Resource> resources;
-    const QHash<QByteArray, QByteArray> types = {
+    QHash<QByteArray, QByteArray> types = {
         {"/index.html", "text/html"}, {"/portal.css", "text/css"},
         {"/portal.js", "text/javascript"}, {"/plot.js", "text/javascript"}};
+    if (!workspace.isEmpty()) types.insert("/dispatch.js", "text/javascript");
     for (auto it = types.cbegin(); it != types.cend(); ++it) {
         QFile file(QStringLiteral(":/portal") + QString::fromLatin1(it.key()));
         if (!file.open(QIODevice::ReadOnly) || !file.size()) {
             std::fprintf(stderr, "Missing embedded resource %s\n", it.key().constData());
             return 4;
         }
-        resources.insert(it.key(), Resource{it.value(), file.readAll()});
+        auto body = file.readAll();
+        if (!workspace.isEmpty() && it.key() == "/index.html") {
+            if (body.count("data-dispatch=\"off\"") != 1) {
+                std::fprintf(stderr, "Missing or ambiguous dispatcher marker\n");
+                return 4;
+            }
+            body.replace("data-dispatch=\"off\"", "data-dispatch=\"on\"");
+        }
+        resources.insert(it.key(), Resource{it.value(), body});
     }
     // Iris is validated as part of the pilot bundle, but has no public route until the second pilot.
     resources.insert("/archive/Fig5.json", Resource{"application/json", archives.fig5});
     PortalServer server(std::move(resources));
-    if (!server.listen(port)) {
+    if (!server.listen(port, workspace)) {
         std::fprintf(stderr, "Local portal failed: %s\n", qPrintable(server.errorString()));
         return 5;
     }

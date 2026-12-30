@@ -20,6 +20,8 @@ target_include_directories(NeuroModelerConsole
 
 target_sources(NeuroModelerConsole PRIVATE
   ${CMAKE_SOURCE_DIR}/App/NeuroModelerConsole/main.cpp
+  ${CMAKE_SOURCE_DIR}/App/NeuroModelerConsole/PortalWorker.cpp
+  ${CMAKE_SOURCE_DIR}/App/NeuroModelerConsole/PortalWorker.h
   ${CMAKE_SOURCE_DIR}/App/NeuroModelerConsole/ClDescGenerator.cpp
   ${CMAKE_SOURCE_DIR}/App/NeuroModelerConsole/PropertyAliasAnalyzer.cpp
   ${CMAKE_SOURCE_DIR}/Libraries/Libraries.cpp
@@ -28,12 +30,13 @@ target_sources(NeuroModelerConsole PRIVATE
   ${CMAKE_SOURCE_DIR}/Rdk/Core/Application/UProjectDeployer.cpp
 )
 
-target_compile_definitions(NeuroModelerConsole PRIVATE QT_DLL)
+target_compile_definitions(NeuroModelerConsole PRIVATE QT_DLL NMSDK_PORTAL_WORKER)
 
 # Configure Qt (Qt5/Qt6) via shared module
 include(${CMAKE_SOURCE_DIR}/cmake/SelectQt.cmake)
 
 target_link_libraries(NeuroModelerConsole PRIVATE
+  NeuroModelerExperimentContract
   rdk.static.qt
   Rdk-BasicLib.qt
   Rdk-CvBasicLib.qt

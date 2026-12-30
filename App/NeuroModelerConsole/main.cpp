@@ -34,6 +34,9 @@ using ConsoleControl = live::Control;
 using ConsoleControl = RDK::UEngineControl;
 #endif
 #include "NeuronLabWorker.h"
+#ifdef NMSDK_PORTAL_WORKER
+#include "PortalWorker.h"
+#endif
 using namespace std;
 
 //namespace po = boost::program_options;
@@ -100,6 +103,25 @@ parser.addOption(clDescClassOption);
 parser.addOption(clDescForceOption);
 parser.addOption(checkConfigOption);
  parser.addOption(QCommandLineOption("neuron-lab","Read isolated lab commands from stdin."));
+#ifdef NMSDK_PORTAL_WORKER
+ const QCommandLineOption portalRun("portal-run", "Run one local Fig5 job in an absolute directory.", "directory");
+ parser.addOption(portalRun);
+ // Isolate this entry point before Qt handles --help/--version or forwards any RDK flags.
+ const auto arguments = QCoreApplication::arguments();
+ for (int i = 1; i < arguments.size(); ++i)
+ {
+  const bool separate = arguments.at(i) == "--portal-run";
+  if (!separate && !arguments.at(i).startsWith("--portal-run="))
+   continue;
+  if (i != 1 || arguments.size() != (separate ? 3 : 2) ||
+      !parser.parse(arguments) || !QDir::isAbsolutePath(parser.value(portalRun)))
+  {
+   qCritical() << "Expected --portal-run <absolute job directory> without other options.";
+   return 2;
+  }
+  return NMSDK::portal::runPortalWorker(QDir::cleanPath(parser.value(portalRun)));
+ }
+#endif
  parser.process(a);
 
  auto buildForwardArgs = [&parser]() {

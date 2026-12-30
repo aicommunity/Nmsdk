@@ -50,7 +50,7 @@ add_dependencies(PilotDataReaderTests NeuroModelerPortalData)
 add_test(NAME ResearchPortal.DataReader COMMAND PilotDataReaderTests
     "${CMAKE_BINARY_DIR}/portal/$<CONFIG>/data" "${CMAKE_SOURCE_DIR}/Docs/ResearchPortal/PilotData.json")
 set(_portal_cases ResearchPortal.DataReader)
-foreach(group IN ITEMS Resources Boundaries Lifecycle Timeout)
+foreach(group IN ITEMS Resources Boundaries Lifecycle Timeout Bridge)
     add_test(NAME ResearchPortal.Server.${group} COMMAND PortalServerTest "${group}")
     list(APPEND _portal_cases ResearchPortal.Server.${group})
 endforeach()
@@ -69,4 +69,39 @@ if(NMSDK_PORTAL_BROWSER_PYTHON)
                     --exe "$<TARGET_FILE:NeuroModelerPortal>" --browser "${browser}")
         set_tests_properties(ResearchPortal.Browser.${browser} PROPERTIES TIMEOUT 90)
     endforeach()
+endif()
+
+set(_portal_fig5 "${CMAKE_SOURCE_DIR}/Bin/Configs/SpikeSamples/NM-Neurons/Article2022/Fig5")
+add_executable(RunFilesTest RunFilesTest.cpp)
+target_link_libraries(RunFilesTest PRIVATE NeuroModelerExperimentContract)
+set_target_properties(RunFilesTest PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+foreach(group IN ITEMS Inputs Receipts Failures)
+    add_test(NAME ResearchPortal.RunFiles.${group} COMMAND RunFilesTest "${_portal_fig5}" "${group}")
+    if(WIN32)
+        set_tests_properties(ResearchPortal.RunFiles.${group} PROPERTIES
+            ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>")
+    endif()
+endforeach()
+
+if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL_TEST)
+    set(_dispatch_args --portal "$<TARGET_FILE:NeuroModelerPortal>"
+        --console "$<TARGET_FILE:NeuroModelerConsole>"
+        --dispatcher "$<TARGET_FILE:NeuroModelerDispatcher>" --project "${_portal_fig5}")
+    find_package(Python3 3.10 QUIET COMPONENTS Interpreter)
+    if(Python3_Interpreter_FOUND)
+        add_test(NAME ResearchPortal.Dispatch
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/dispatch_integration.py"
+                    ${_dispatch_args})
+        set_tests_properties(ResearchPortal.Dispatch PROPERTIES TIMEOUT 150)
+    endif()
+    if(NMSDK_PORTAL_BROWSER_PYTHON)
+        foreach(browser IN ITEMS chromium firefox)
+            add_test(NAME ResearchPortal.DispatchBrowser.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                        "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_dispatch.py"
+                        ${_dispatch_args} --browser "${browser}")
+            set_tests_properties(ResearchPortal.DispatchBrowser.${browser} PROPERTIES TIMEOUT 150)
+        endforeach()
+    endif()
 endif()
