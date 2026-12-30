@@ -1,5 +1,5 @@
 #include "PortalBridge.h"
-#include "DesktopPresence.protocol.h"
+#include "DesktopState.protocol.h"
 #include "DesignerOpening.protocol.h"
 
 #include <QJsonDocument>
@@ -32,6 +32,7 @@ public:
     {
         const auto request = QJsonDocument::fromJson(command).object();
         snapshot_ = request.value("action")=="snapshot";
+        instances_ = request.value("action")=="instances";
         windowList_ = request.size() == 1 && request.value("action") == "windowList";
         if (windowList_ || (request.size() == 1 && request.value("action") == "list")) {
             // Up to 2000 rows, each with a Designer descriptor and up to
@@ -119,6 +120,12 @@ private:
         if (end >= 0 && end <= limit_ && end + 1 == bytes_.size()) {
             bytes_.chop(1);
             const auto object = QJsonDocument::fromJson(bytes_).object();
+            if (instances_) {
+                if (!validDesktopList(object)) return invalidReply();
+                // Re-encode validated fields rather than passing opaque IPC bytes.
+                return finish(object.value("ok")==true ? "200 OK" : "409 Conflict",
+                              QJsonDocument(object).toJson(QJsonDocument::Compact));
+            }
             if (!openingRequest_.isEmpty()) {
                 const auto json=QJsonDocument(object).toJson(QJsonDocument::Compact);
                 if (json!=bytes_ || !opening::validReply(openingRequest_,object)) return invalidReply();
@@ -158,6 +165,7 @@ private:
     QJsonObject designerRequest_;
     QJsonObject openingRequest_;
     bool snapshot_ = false;
+    bool instances_ = false;
     QString pid_;
     int limit_ = maxReplyBytes;
     bool sentMutation_ = false;

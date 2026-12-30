@@ -268,6 +268,30 @@
               <span class="projectChannels"></span>
               <button type="button" class="quiet" data-action="inspect" aria-controls="designerPanel" aria-expanded="false">Параметры</button>
             </div>
+            <section class="instanceLab" hidden>
+              <div class="labHeader">
+                <h3>Нейронная лаборатория</h3>
+                <span class="labWindow"></span>
+                <strong class="labPhase" hidden></strong>
+              </div>
+              <p class="labWarning" hidden></p>
+              <div class="labOverview">
+                <div>
+                  <strong class="labProject"></strong>
+                  <p class="labOwner"></p>
+                </div>
+                <dl class="labMetrics" hidden>
+                  <div class="labSeries" hidden><dt>Точка серии</dt><dd class="labPoint"></dd></div>
+                  <div><dt>Подтверждённые такты</dt><dd class="labTicks"></dd></div>
+                  <div><dt class="labClock">Модельное время</dt><dd class="labTime"></dd></div>
+                  <div><dt>Частота</dt><dd class="labHz"></dd></div>
+                </dl>
+              </div>
+              <div class="labKeys" hidden>
+                <span>Открытие <code class="labOpening"></code></span>
+                <span hidden>Запуск <code class="labRun"></code></span>
+              </div>
+            </section>
           </li>
         </template>
         <section id="designerPanel" aria-labelledby="designerTitle" hidden>

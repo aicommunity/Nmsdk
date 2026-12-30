@@ -512,6 +512,131 @@ void longSocketPath()
 }
 #endif
 
+void labSession()
+{
+    QTemporaryDir root;
+    VERIFY(root.isValid() && qputenv("NMSDK_PORTAL_INSTANCES",root.path().toUtf8()));
+    const auto parent=QString::number(QCoreApplication::applicationPid());
+    const auto child=QString::number(QCoreApplication::applicationPid()+1);
+    const auto uuid=[] {return QUuid::createUuid().toString(QUuid::WithoutBraces);};
+    const auto project=uuid();
+    QJsonObject lab{{"view","catalog"},{"project",""},{"label",""},{"run",QJsonValue::Null}};
+    auto snapshot=state();
+    const auto valid=[&](const QJsonObject& value) {
+        auto row=snapshot;
+        row.insert("lab",value);
+        return validDesktopState(row,parent);
+    };
+    VERIFY(valid(lab));
+    lab["project"]=project;
+    VERIFY(!valid(lab));
+    lab["view"]="record";
+    VERIFY(valid(lab));
+    lab["label"]="Fig5";
+    VERIFY(!valid(lab));
+    lab["view"]="project";
+    VERIFY(valid(lab));
+    auto bad=lab;
+    bad["notes"]="private";
+    VERIFY(!valid(bad));
+    bad=lab;
+    bad.remove("run");
+    VERIFY(!valid(bad));
+    for (const auto& text:QStringList{"../Fig5","C:Fig5","user project",QString(65,'A')}) {
+        bad=lab;
+        bad["label"]=text;
+        VERIFY(!valid(bad));
+    }
+    QJsonObject run{{"id",uuid()},{"pid",child},{"phase","paused"},{"ticks",1},
+                    {"hz",8000},{"point",0},{"points",0}};
+    const auto accept=[&](const QJsonObject& value) {
+        auto view=lab;
+        view.insert("run",value);
+        return valid(view);
+    };
+    VERIFY(accept(run));
+    for (const auto* phase:{"running","pausing","paused","starting","stopping","cancelled","failed","completed"}) {
+        const QString name=phase;
+        const bool live=name=="running" || name=="paused" || name=="pausing";
+        auto next=run;
+        next["phase"]=name;
+        next["ticks"]=name=="starting" ? 0 : 1;
+        next["pid"]=live ? child : QString();
+        VERIFY(accept(next));
+        next["pid"]=live ? QString() : child;
+        VERIFY(!accept(next));
+    }
+    auto zero=run;
+    zero["phase"]="cancelled";
+    zero["pid"]="";
+    zero["ticks"]=0;
+    VERIFY(accept(zero));
+    zero["phase"]="completed";
+    VERIFY(!accept(zero));
+    auto series=run;
+    series["point"]=1;
+    series["points"]=2;
+    VERIFY(accept(series));
+    series["point"]=2;
+    VERIFY(accept(series));
+    const auto reject=[&](const QString& name,const QJsonValue& value) {
+        auto modified=run;
+        modified.insert(name,value);
+        VERIFY(!accept(modified));
+    };
+    reject("pid",parent);
+    reject("pid","001");
+    reject("pid",123);
+    reject("id",project);
+    reject("id","private");
+    reject("output","private");
+    reject("phase","ready");
+    reject("ticks",0.5);
+    reject("ticks",-1);
+    reject("hz",0);
+    reject("hz","8000");
+    reject("point",1);
+    reject("points",1);
+    reject("points",-1);
+    lab["run"]=run;
+    bad=lab;
+    bad["view"]="record";
+    bad["label"]="";
+    VERIFY(!valid(bad));
+
+    // The active Designer and a hidden lab deliberately have the same title.
+    // Losing only the child must leave the parent and its project intact.
+    snapshot["lab"]=lab;
+    auto detached=snapshot;
+    detached["windows"]=QJsonArray{snapshot.value("windows").toArray().at(1)};
+    VERIFY(!validDesktopState(detached,parent));
+    DesktopPresence app;
+    VERIFY(app.start([&]{return snapshot;}));
+    DesktopDirectory dir;
+    const auto row=[&]{return lookup(dir,app.id());};
+    waitFor([&]{return row().value("lab")==lab;},"no hidden lab");
+    VERIFY(row().value("pid")==parent && row().value("active")=="designer");
+    const auto list=dir.list();
+    const auto original=QJsonDocument(list).toJson();
+    VERIFY(validDesktopList(list));
+    VERIFY(original==QJsonDocument(list).toJson());
+    const QJsonArray duplicate{row(),row()};
+    const QJsonObject repeated{{"ok",true},{"instances",duplicate}};
+    VERIFY(!validDesktopList(repeated));
+    bad=lab;
+    bad["private"]="private";
+    snapshot["lab"]=bad;
+    waitFor([&]{return row().value("connection")=="disconnected";},"invalid lab remained online");
+    VERIFY(row().value("lab")==lab && !QJsonDocument(dir.list()).toJson().contains("private"));
+    run["pid"]="";
+    run["phase"]="completed";
+    run["ticks"]=3200;
+    lab["run"]=run;
+    snapshot["lab"]=lab;
+    waitFor([&]{return row().value("connection")=="online" && row().value("lab")==lab;},"no lab result");
+    VERIFY(row().value("pid")==parent && row().value("project")==snapshot.value("project"));
+}
+
 void openingLifecycle()
 {
     QTemporaryDir root;
@@ -653,6 +778,7 @@ int main(int argc, char** argv)
         if (app.arguments().at(1) == "Schema") schema();
         else if (app.arguments().at(1) == "Lifecycle") lifecycle();
         else if (app.arguments().at(1) == "Opening") openingLifecycle();
+        else if (app.arguments().at(1) == "Lab") labSession();
         else return 2;
         std::printf("%s OK (Qt %s)\n",argv[1],qVersion());
         return 0;

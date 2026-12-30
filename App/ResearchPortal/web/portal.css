@@ -181,6 +181,21 @@ dialog a{display:block;margin:8px 0}
 #instances [data-current=false] :is(.instanceWindows,.projectLabel){color:var(--muted)}
 #instances [data-action=inspect]{margin-top:5px;padding:8px 14px;font-size:14px}
 #instances [data-action=inspect][aria-expanded=true]{background:var(--mint);border-color:#86b9aa;color:var(--strong)}
+.instanceLab{
+  grid-column:1/-1;min-width:0;padding:13px 16px;border:1px solid var(--stroke);border-radius:11px;
+  background:var(--paper);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere
+}
+.labHeader,.labOverview,.labMetrics,.labKeys{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.labHeader h3{font-size:15px;color:var(--ink)}
+.labPhase{margin-left:auto;border-radius:7px;padding:3px 9px;background:var(--mint);color:var(--strong)}
+.instanceLab:is([data-current=false],[data-phase=failed]) .labPhase{color:#754613;background:#fff2df}
+.labWarning{margin-top:5px;color:#754613;font-weight:600}
+.labOverview{margin-top:7px;justify-content:space-between;align-items:center;gap:8px 18px}
+.labProject,.labMetrics dd{font-size:14px;color:var(--ink);font-weight:600}
+.labMetrics{margin:0;gap:6px 22px}
+.labMetrics dd{margin:0}
+.labKeys{margin-top:9px;padding-top:7px;border-top:1px solid var(--stroke)}
+.labKeys code{font-size:12px}
 #designerPanel{margin-top:20px;padding:14px 20px 20px;background:var(--paper);border:1px solid var(--stroke);border-radius:13px;font-size:14px}
 #designerTitle{scroll-margin-top:26px}
 #designerPanel .link{min-height:42px;white-space:nowrap}
@@ -275,6 +290,11 @@ dialog a{display:block;margin:8px 0}
   .instanceStatus{width:100%}
   .instanceWindows{gap:7px}
   .instanceWindows li{column-gap:8px}
+  .instanceLab{padding:10px}
+  .labHeader{gap:4px 10px}
+  .labPhase{margin-left:0}
+  .labMetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:7px 10px;width:100%}
+  .labKeys code{display:block}
   #designerPanel{padding:9px 13px 15px}
   #designerInstance{display:block;margin-left:0}
   .designerFields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
