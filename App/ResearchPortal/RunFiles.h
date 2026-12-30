@@ -7,6 +7,13 @@
 
 namespace NMSDK::portal {
 
+inline FixedFig5Stimulus stimulusFor(const ExperimentRecord& job)
+{
+    if (job.initial.experiment == "neuron:variant:Fig5" && job.initial.source.isEmpty())
+        return publishedFig5;
+    return {job.initial.source.value("amplitude").toDouble(-1.0)};
+}
+
 // Local workspace protocol. Only the dispatcher issues requests and control changes.
 // The console owns the output and receipt after start. Both verify the immutable input.
 QString dispatcherName(const QString& workspace);

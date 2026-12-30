@@ -38,8 +38,7 @@ struct FixedFig5Stimulus {
     }
 };
 
-// Only the five byte-checked original Fig5 inputs are currently accepted
-// by the dispatcher. A Designer variant needs its own verified amplitude.
+// Default for the five original Fig5 inputs only. Designer variants carry their own amplitude.
 inline constexpr FixedFig5Stimulus publishedFig5{1.0};
 
 } // namespace NMSDK::portal

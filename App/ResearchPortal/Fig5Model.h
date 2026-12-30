@@ -1,9 +1,30 @@
 #pragma once
 
 #include "Fig5Stimulus.h"
+#include <QCryptographicHash>
+#include <memory>
 #include "../../Rdk/Deploy/Include/rdk_cpp_initdll.h"
 
 namespace NMSDK::portal {
+
+// Compare the active model and its parameter tree on the two owner threads.
+// Exclude layout of the Watch tabs and transient state. A worker always resets.
+inline QString fig5ModelDigest()
+{
+    QCryptographicHash hash(QCryptographicHash::Sha256);
+    const auto append = [&](const char* text) {
+        if (!text) return false;
+        const auto release = [](const char* data) { MEngine_FreeBufString(0,data); };
+        const std::unique_ptr<const char,decltype(release)> held(text,release);
+        if (!*text) return false;
+        hash.addData(QByteArray(text));
+        return true;
+    };
+    if (!append(MModel_SaveComponent(0,""))) return {};
+    hash.addData(QByteArray(1,'\0'));
+    if (!append(MModel_SaveComponentParameters(0,""))) return {};
+    return QString::fromLatin1(hash.result().toHex());
+}
 
 // Call on the model owner thread. Inspect the active parameters after
 // reset, before advancing time or advertising a paused worker as ready.

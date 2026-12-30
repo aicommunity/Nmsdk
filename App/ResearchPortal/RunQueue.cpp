@@ -1,5 +1,6 @@
 #include "RunQueue.h"
 #include "PortalBridge.h"
+#include "DesignerSource.h"
 
 #include <QDateTime>
 #include <QDir>
@@ -115,6 +116,7 @@ bool RunQueue::open(QString& error)
             rows_.size() > maxRuns)
             return fail(error, "Cannot read queue index");
         QSet<QString> ids;
+        QSet<QString> submissions;
         int active = 0;
         for (const auto& value : std::as_const(rows_)) {
             const auto row = value.toObject();
@@ -141,6 +143,11 @@ bool RunQueue::open(QString& error)
                 (state == "cancelled" && desired != "cancel") ||
                 (activeState(state) && state != "checking" && !row.contains("issued")))
                 return fail(error, "Command does not match run");
+            if (designer::validSubmission(submitted)
+                    ? !designer::matchesSource(submitted,row.value("source").toObject())
+                    : row.contains("source"))
+                return fail(error,"Inconsistent Designer source");
+            submissions.insert(row.value("submission").toString());
             ids.insert(id);
             if (activeState(state)) ++active;
         }
@@ -150,7 +157,7 @@ bool RunQueue::open(QString& error)
             const auto request = event.value("request").toObject();
             const auto id = event.value("id").toString();
             if (!ids.contains(id) || request.value("command") != it.key() ||
-                (request.value("action") != "submit" && request.value("id") != id) ||
+                (request.value("action") == "submit" ? !submissions.contains(it.key()) : request.value("id") != id) ||
                 runCommand(true, "/api/runs", compact(request)).isEmpty())
                 return fail(error, "Invalid command history");
         }
@@ -184,6 +191,8 @@ bool RunQueue::readRequest(const QJsonObject& row, ExperimentRecord& job, QStrin
     const auto dir = folder(row);
     if (!loadJob(dir, job, error)) return false;
     if (row.value("requestSha256").toString() != fileDigest(dir + "/request.json") ||
+        QString::number(job.run.runId) != row.value("id").toString() || job.initial.experiment != row.value("experiment").toString() ||
+        !designer::sameSource(job.initial.source,row.value("source").toObject()) ||
         job.run.ownerId != owner_.toULongLong() || job.run.instance.machineId != machine_.toULongLong())
         return fail(error, "Request identity changed");
     return true;
@@ -197,6 +206,8 @@ QJsonObject RunQueue::list() const
         QJsonObject item;
         for (const auto* key : {"id","experiment","state","created","ticks","targetTicks","diagnostic"})
             item.insert(key, row.value(key));
+        if (row.contains("source"))
+            item.insert("source",designer::publicSource(row.value("source").toObject()));
         runs.append(item);
     }
     return {{"ok",true},{"runs",runs}};
@@ -216,16 +227,49 @@ QJsonObject RunQueue::handle(const QJsonObject& request)
     return change(request);
 }
 
-QJsonObject RunQueue::change(const QJsonObject& request)
+void RunQueue::submitDesigner(DesktopDirectory& desktops, const QJsonObject& request, DesktopDirectory::Reply reply)
+{
+    if (!designer::validSubmission(request)) return reply(reject("invalid_command"));
+    const auto command = request.value("command").toString();
+    // A retry can recover a durable acknowledgement even after the GUI has
+    // closed, without consulting the current revision or exporting it again.
+    if (commands_.contains(command)) return reply(change(request));
+    auto pending = captures_.find(command);
+    if (pending != captures_.end()) {
+        if (!designer::sameSource(pending->request,request)) return reply(reject("command_conflict"));
+        if (pending->replies.size() >= 16) return reply(reject("submission_pending"));
+        pending->replies.push_back(std::move(reply));
+        return;
+    }
+    QString error;
+    if (!FixedFig5Stimulus{request.value("amplitude").toDouble()}.valid(error))
+        return reply(reject("invalid_amplitude"));
+    if (captures_.size() >= 32) return reply(reject("busy"));
+    captures_.insert(command,Pending{request,{std::move(reply)}});
+    // The operation belongs to the queue. Closing a tab only loses its reply.
+    desktops.request(this,designer::captureRequest(request),[this,command](QJsonObject source) {
+        const auto pending = captures_.take(command);
+        const auto ok = source.take("ok").toBool();
+        source.remove("version");
+        const auto result = ok ? change(pending.request,source)
+                               : reject(source.value("error").toString("instance_unavailable"));
+        for (const auto& respond : pending.replies) respond(result);
+    });
+}
+
+QJsonObject RunQueue::change(const QJsonObject& request, const QJsonObject& source)
 {
     const auto action = request.value("action").toString();
     const auto command = request.value("command").toString();
     if (commands_.contains(command)) {
         const auto prior = commands_.value(command).toObject();
-        if (prior.value("request") != request) return reject("command_conflict");
+        if (!designer::sameSource(prior.value("request").toObject(),request)) return reject("command_conflict");
         return acknowledged(prior.value("id").toString());
     }
-    if (!storageError_.isEmpty()) return reject(storageError_);
+    if (captures_.contains(command)) return reject("command_conflict");
+    if (designer::validSubmission(request) && !designer::matchesSource(request,source))
+        return reject("verification_failed");
+    if (!storageError_.isEmpty()) return reject(source.isEmpty() ? storageError_ : QStringLiteral("queue_write_failed"));
     QString error;
     auto next = rows_;
     auto id = request.value("id").toString();
@@ -237,14 +281,22 @@ QJsonObject RunQueue::change(const QJsonObject& request)
                    {machine_.toULongLong(), newId().toULongLong()},
                    Interface::Browser, Execution::Background, ExperimentMode::Fixed, {}};
         job.initial.experiment = request.value("experiment").toString();
-        job.initial.publication = "neuron:publication:2022";
         job.channels = {{1,8000.0,{},3200}};
+        if (source.isEmpty()) {
+            job.initial.publication = "neuron:publication:2022";
+        } else {
+            job.initial.source = source;
+            job.run.project = {designer::sourceId(source,"project"),designer::sourceId(source,"revision")};
+            job.channels.front().channelId = designer::sourceId(source,"channel");
+        }
         QJsonObject row{{"id",id}, {"created",now()}, {"experiment",job.initial.experiment},
                         {"submission",command}, {"command",command}, {"state","queued"},
                         {"desired",request.value("paused").toBool() ? "pause" : "run"},
                         {"ticks",0}, {"targetTicks",3200}, {"diagnostic",QString()}};
+        if (!source.isEmpty()) row.insert("source",source);
         const auto dir = folder(row);
-        if (!createJob(dir, fig5_, executable_, job, error)) return reject(error);
+        if (!createJob(dir, fig5_, executable_, job, error))
+            return reject(source.isEmpty() ? error : QStringLiteral("snapshot_failed"));
         row.insert("requestSha256", fileDigest(dir + "/request.json"));
         next.append(row);
     } else {
@@ -269,7 +321,8 @@ QJsonObject RunQueue::change(const QJsonObject& request)
     commands.insert(command,QJsonObject{{"request",request},{"id",id}});
     // A confirmed command and its run are one durable change. Recovery never issues
     // a second job for a delivered command, even when the response was lost.
-    if (!persist(next,commands,error)) return reject(error);
+    if (!persist(next,commands,error))
+        return reject(source.isEmpty() ? error : QStringLiteral("queue_write_failed"));
     QTimer::singleShot(0,this,&RunQueue::tick);
     return acknowledged(id);
 }
@@ -299,13 +352,15 @@ QJsonObject RunQueue::result(int index)
     QJsonObject data;
     bool matches = false;
     if (!readRequest(row,job,error) || !acceptReceipt(row,job,trace,error) ||
-        !browserResult(trace, reference_, data, matches, error, publishedFig5)) {
+        !browserResult(trace, reference_, data, matches, error, stimulusFor(job))) {
         failed(row,error);
         replace(index,row,storageError_);
         return reject(error);
     }
-    return {{"ok",true},{"id",row.value("id")},{"experiment",job.initial.experiment},
-            {"data",data},{"matchesArchive",matches}};
+    QJsonObject response{{"ok",true},{"id",row.value("id")},{"experiment",job.initial.experiment},
+                         {"data",data},{"matchesArchive",matches}};
+    if (!job.initial.source.isEmpty()) response.insert("source",designer::publicSource(job.initial.source));
+    return response;
 }
 
 // Configuration validation is a short-lived child. It never writes to the

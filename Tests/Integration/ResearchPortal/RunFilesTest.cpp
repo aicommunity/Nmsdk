@@ -1,4 +1,5 @@
 #include "RunFiles.h"
+#include "DesignerSource.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -53,13 +54,19 @@ struct Job {
     QString dir;
     ExperimentRecord record;
 
-    Job(const QTemporaryDir& workspace, const QString& source, Id id)
+    Job(const QTemporaryDir& workspace, const QString& source, Id id, const QJsonObject& captured = {})
         : dir(workspace.filePath(QString::number(id)))
     {
         record.run = {id, 12, {34, 0}, {56, id + 100}, Interface::Browser,
                       Execution::Background, ExperimentMode::Fixed, {}};
         record.initial.experiment = "neuron:variant:Fig5";
         record.channels = {{firstRun + 300, 8000, {}, rows}};
+        if (!captured.isEmpty()) {
+            record.initial.experiment = "project:variant:Fig5";
+            record.initial.source = captured;
+            record.run.project = {designer::sourceId(captured,"project"),designer::sourceId(captured,"revision")};
+            record.channels[0].channelId = designer::sourceId(captured,"channel");
+        }
         QString error;
         OK(createJob(dir, source, QCoreApplication::applicationFilePath(), record, error));
         OK(makeWorkingCopy(dir, record, "work", error));
@@ -365,6 +372,79 @@ void stimulus(const QTemporaryDir& workspace, const QString& source)
     }
 }
 
+void designerInputs(const QTemporaryDir& workspace, const QString& source)
+{
+    const auto uuid = [] { return QUuid::createUuid().toString(QUuid::WithoutBraces); };
+    QString error;
+    Id id = firstRun;
+    for (double amplitude : {0.0,0.5,0.7,std::nextafter(1.,0.),1.0}) {
+        const QJsonObject captured{{"id","9007199254740993"},{"pid","98"},{"channel",uuid()},
+            {"project",uuid()},{"revision",uuid()},{"command",uuid()},{"dirty",true},
+            {"amplitude",amplitude},{"modelSha256",digest("model")}};
+        const Job job(workspace, source, ++id, captured);
+        ExperimentRecord reread;
+        OK(readJob(job.dir, reread, error));
+        CHECK(designer::sameSource(reread.initial.source,captured));
+        CHECK(stimulusFor(reread).amplitude == amplitude && reread.initial.publication.isEmpty());
+        const auto inputs = readObject(job.dir + "/inputs.json");
+        CHECK(inputs.value("version") == 2 && inputs.value("files").toArray().size() == 5);
+        CHECK(designer::sameSource(inputs.value("source").toObject(),captured));
+        CHECK(fileDigest(job.dir + "/inputs.json") == reread.initial.snapshotSha256);
+        for (const auto* name : {"Model_00.xml", "Parameters_00.xml"}) {
+            const auto original = bytes(source + "/" + name);
+            auto correct = original;
+            CHECK(correct.count(">1</Amplitude>") == 1);
+            correct.replace(">1</Amplitude>",">" + QByteArray::number(amplitude,'g',17) + "</Amplitude>");
+            for (const auto* folder : {"snapshot","work"}) {
+                const auto path = job.dir + "/" + folder + "/" + name;
+                CHECK(bytes(path) == correct);
+                replace(path,amplitude == 1.0 ? original + "x" : original);
+                REJECT(readJob(job.dir,reread,error));
+                replace(path,correct);
+                OK(readJob(job.dir,reread,error));
+            }
+        }
+        for (const auto* key : {"id","pid","project","revision","channel","command","dirty",
+                                "amplitude","modelSha256"}) {
+            auto bad = reread;
+            bad.initial.source.remove(key);
+            CHECK(validateRecord(bad)!=RecordError::None);
+        }
+        auto bad = reread;
+        bad.initial.publication = "neuron:publication:2022";
+        CHECK(validateRecord(bad)!=RecordError::None);
+        bad = reread;
+        bad.initial.experiment = "neuron:variant:Fig5";
+        CHECK(validateRecord(bad)!=RecordError::None);
+        bad = reread;
+        bad.initial.source.insert("revision",uuid());
+        CHECK(validateRecord(bad)!=RecordError::None);
+        bad = reread;
+        bad.initial.source.insert("amplitude",1.01);
+        CHECK(validateRecord(bad)!=RecordError::None);
+        bad = reread;
+        bad.initial.source.insert("modelSha256","invalid");
+        CHECK(validateRecord(bad)!=RecordError::None);
+        bad = reread;
+        bad.initial.source.insert("modelSha256",digest("other"));
+        QByteArray alternate;
+        CHECK(writeRecord(bad,alternate)==RecordError::None);
+        const auto requestPath = job.dir + "/request.json";
+        const auto accepted = bytes(requestPath);
+        replace(requestPath,alternate);
+        REJECT(readJob(job.dir,reread,error));
+        replace(requestPath,accepted);
+        OK(readJob(job.dir,reread,error));
+        const auto trace = sampleTrace(nullptr,amplitude);
+        const auto wrong = sampleTrace(nullptr,amplitude == 1.0 ? 0.5 : 1.0);
+        REJECT(saveResult(job.dir, reread, Outcome::Completed, wrong, {}, error));
+        OK(saveResult(job.dir, reread, Outcome::Completed, trace, {}, error));
+        job.verify(Outcome::Completed,trace);
+        replaceWithConsistentHashes(job,wrong);
+        checkStimulusError(job.rejectResult(),800);
+    }
+}
+
 void failures(const QTemporaryDir& workspace, const QString& source)
 {
     QString error;
@@ -432,6 +512,7 @@ int main(int argc, char** argv)
         if (args.at(2) == "Inputs") inputs(workspace, source);
         else if (args.at(2) == "Receipts") receipts(workspace, source);
         else if (args.at(2) == "Stimulus") stimulus(workspace, source);
+        else if (args.at(2) == "Designer") designerInputs(workspace, source);
         else if (args.at(2) == "Failures") failures(workspace, source);
         else return 2;
     } catch (const std::exception& e) {

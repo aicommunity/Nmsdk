@@ -10,6 +10,7 @@
 #include <QLocalServer>
 #include <QLocalSocket>
 #include <QTimer>
+#include <QPointer>
 #include <cstdio>
 
 using namespace NMSDK::portal;
@@ -44,12 +45,16 @@ void serve(QLocalSocket* client, RunQueue& queue, DesktopDirectory& desktops)
         QObject::disconnect(client, &QLocalSocket::readyRead, client, nullptr);
         // Let the reader close after consuming LF. On Windows closing a named
         // pipe at write completion can discard an unread reply.
-        const auto reply = [client](const QJsonObject& result) {
-            if (client->state() != QLocalSocket::ConnectedState) return;
+        const auto reply = [client = QPointer<QLocalSocket>(client)](const QJsonObject& result) {
+            if (!client || client->state() != QLocalSocket::ConnectedState) return;
             const auto response = compact(result) + '\n';
             if (client->write(response) != response.size()) client->abort();
         };
-        if (designer::validCommand(command)) {
+        if (designer::validSubmission(command)) {
+            queue.submitDesigner(desktops,command,reply);
+            return;
+        }
+        if (command.value("action") != "capture" && designer::validCommand(command)) {
             desktops.request(client,command,reply);
             return;
         }

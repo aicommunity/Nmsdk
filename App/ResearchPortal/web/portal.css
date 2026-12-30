@@ -137,7 +137,11 @@ dialog a{display:block;margin:8px 0}
 .runStatus progress{display:block;flex-basis:100%;height:10px;accent-color:var(--green);min-width:0}
 .runActions{justify-content:flex-end;gap:8px}
 .runActions .quiet{padding:7px 12px;font-size:14px;min-height:38px}
-.diagnostic{grid-column:1/-1}
+.diagnostic,.runSource{grid-column:1/-1}
+.runSource,#runSource{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.runSource{margin-top:-4px}
+#runSource{margin:-6px 0 16px}
+#runs [data-experiment="project:variant:Fig5"] .runSource,#runSignal{color:var(--strong)}
 #runResult>.panelHead{margin:23px 0 15px;flex-wrap:wrap}
 #runResult .plotTools{margin-top:0}
 #runMatch[data-match=true]{background:var(--mint);color:var(--strong)}
@@ -188,19 +192,21 @@ dialog a{display:block;margin:8px 0}
 #designerNote:not(:empty){margin-top:14px;padding:10px 12px;border-radius:8px;background:#fff2df;color:#754613}
 #designerPanel:is([data-state=applied],[data-state=ready],[data-state=editing],[data-state=loading]):not(:has(input[aria-invalid=true])) #designerNote{background:var(--mint);color:var(--strong)}
 .designerActions{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-top:14px}
-#designerStorage{border-top:1px solid var(--stroke);margin-top:16px;padding-top:16px}
+#designerStorage,#designerRun{border-top:1px solid var(--stroke);margin-top:16px;padding-top:16px}
 .storageHead,.storageButtons{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .storageHead{justify-content:space-between}
 .storageHead>div:first-child{flex:1 1 270px}
-#designerStorageTitle{font-size:16px}
-#designerStorageHint,.storagePath,#designerRecovery{color:var(--muted)}
+#designerStorageTitle,#designerRunTitle{font-size:16px}
+#designerStorageHint,.storagePath,#designerRecovery,#designerRun .storageHead p,#designerRunHint{color:var(--muted)}
+#designerRunHint,#designerRunIssue:not(:empty){margin-top:8px}
+#designerRunIssue{color:#754613}
 .storageButtons button{min-height:44px}
-#designerConfirmation,#designerProof{background:white;border:1px solid #bdd5cf;border-radius:10px;padding:13px 15px;margin-top:12px}
-#designerConfirmTitle{display:block;font-size:16px}
-#designerScope,#designerLocation,#designerPendingLocation{margin-top:5px}
-#designerConfirmation .storageButtons,#designerRecovery .storageButtons{margin-top:12px}
-#designerStorageNote:not(:empty){margin-top:12px;border-radius:8px;padding:10px 12px;color:var(--strong);background:var(--mint)}
-#designerStorage:is([data-state=rejected],[data-state=unknown]) #designerStorageNote{background:#fff2df;color:#754613}
+#designerConfirmation,#designerRunConfirmation,#designerProof{background:white;border:1px solid #bdd5cf;border-radius:10px;padding:13px 15px;margin-top:12px}
+#designerConfirmTitle,#designerRunConfirmTitle{display:block;font-size:16px}
+#designerScope,#designerRunConfirmation p,#designerLocation,#designerPendingLocation{margin-top:5px}
+#designerConfirmation .storageButtons,#designerRecovery .storageButtons,#designerRunConfirmation .storageButtons{margin-top:12px}
+#designerStorageNote:not(:empty),#designerRunNote:not(:empty){margin-top:12px;border-radius:8px;padding:10px 12px;color:var(--strong);background:var(--mint)}
+:is(#designerStorage,#designerRun):is([data-state=rejected],[data-state=unknown]) [role=status]{background:#fff2df;color:#754613}
 #designerRecovery{margin-top:10px}
 #designerProof summary{color:var(--green);font-weight:600;cursor:pointer}
 #designerProof dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;margin:12px 0 0}
@@ -236,10 +242,11 @@ dialog a{display:block;margin:8px 0}
   .designerFields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
   #designerApply{width:100%;margin-top:0;align-self:end}
   #designerCurrent{font-size:18px}
-  #designerStorage{margin-top:12px;padding-top:12px}
+  #designerStorage,#designerRun{margin-top:12px;padding-top:12px}
+  #designerRunChoices{gap:4px 12px}
   .storageButtons{width:100%;gap:8px}
   .storageButtons button{flex:1 1 auto;padding:9px 10px;font-size:14px}
-  #designerConfirmation,#designerProof{padding:10px}
+  #designerConfirmation,#designerRunConfirmation,#designerProof{padding:10px}
   #designerProof dl{grid-template-columns:minmax(0,1fr);gap:1px}
   #designerProof dt:not(:first-child){margin-top:7px}
   #runs li{grid-template-columns:minmax(0,1fr)}
@@ -275,7 +282,8 @@ dialog a{display:block;margin:8px 0}
   #designerCurrent{width:auto;min-height:26px}
   .designerActions{gap:6px 10px;justify-content:space-between}
   .storageButtons button{flex-basis:100%}
-  #designerStorage .link{white-space:normal}
+  #designerStorage .link,#designerShowQueue{white-space:normal}
+  #designerRunChoices,#designerRunStart{width:100%}
   #designerRefresh{padding:8px 10px;font-size:14px}
   #reference{font-size:11px}
   .launch .primary{width:100%}

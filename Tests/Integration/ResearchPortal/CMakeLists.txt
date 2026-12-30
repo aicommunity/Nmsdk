@@ -76,7 +76,7 @@ add_executable(RunFilesTest RunFilesTest.cpp)
 target_link_libraries(RunFilesTest PRIVATE NeuroModelerExperimentContract)
 set_target_properties(RunFilesTest PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
-foreach(group IN ITEMS Inputs Receipts Failures Stimulus)
+foreach(group IN ITEMS Inputs Receipts Failures Stimulus Designer)
     add_test(NAME ResearchPortal.RunFiles.${group} COMMAND RunFilesTest "${_portal_fig5}" "${group}")
     if(WIN32)
         set_tests_properties(ResearchPortal.RunFiles.${group} PROPERTIES
@@ -130,7 +130,11 @@ if(TARGET NeuroModeler AND TEST ResearchPortal.Dispatch)
     add_test(NAME ResearchPortal.Save.Http
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/save_designer.py"
                 ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>")
-    set(_desktop_tests ResearchPortal.Desktop.Instances ResearchPortal.Designer.Instances ResearchPortal.Save.Http)
+    add_test(NAME ResearchPortal.Background.Http
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/background_designer.py"
+                ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>")
+    set(_desktop_tests ResearchPortal.Desktop.Instances ResearchPortal.Designer.Instances
+                       ResearchPortal.Save.Http ResearchPortal.Background.Http)
     if(NMSDK_PORTAL_BROWSER_PYTHON)
         foreach(browser IN ITEMS chromium firefox)
             add_test(NAME ResearchPortal.Desktop.${browser}
@@ -142,8 +146,11 @@ if(TARGET NeuroModeler AND TEST ResearchPortal.Dispatch)
             add_test(NAME ResearchPortal.Save.${browser}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/save_designer.py"
                         ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>" --browser "${browser}")
+            add_test(NAME ResearchPortal.Background.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/background_designer.py"
+                        ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>" --browser "${browser}")
             list(APPEND _desktop_tests ResearchPortal.Desktop.${browser} ResearchPortal.Designer.${browser}
-                 ResearchPortal.Save.${browser})
+                 ResearchPortal.Save.${browser} ResearchPortal.Background.${browser})
         endforeach()
     endif()
     set_tests_properties(${_desktop_tests} PROPERTIES TIMEOUT 210)

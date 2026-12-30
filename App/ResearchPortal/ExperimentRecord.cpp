@@ -1,4 +1,5 @@
 #include "ExperimentRecord.h"
+#include "DesignerSource.h"
 
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -168,6 +169,15 @@ RecordError validateRecord(const ExperimentRecord& record)
     if (!validDigest(in.snapshotSha256) || !validDigest(in.engineSha256) || !validReferences(in))
         return Error::Invalid;
 
+    if (in.experiment == "project:variant:Fig5") {
+        if (!designer::validSource(in.source) || !in.publication.isEmpty() ||
+            run.project.projectId != designer::sourceId(in.source,"project") ||
+            run.project.revision != designer::sourceId(in.source,"revision") ||
+            record.channels.size() != 1 ||
+            record.channels.front().channelId != designer::sourceId(in.source,"channel"))
+            return Error::Invalid;
+    } else if (!in.source.isEmpty()) return Error::Invalid;
+
     std::map<Id, ChannelState> channels;
     for (const auto& channel : record.channels) {
         if (!channel.channelId || !channel.targetTicks || !std::isfinite(channel.frequencyHz) ||
@@ -267,6 +277,7 @@ RecordError writeRecord(const ExperimentRecord& record, QByteArray& json)
     if (!in.publication.isEmpty()) initial["publication"] = in.publication;
     if (!in.lesson.isEmpty()) initial["lesson"] = in.lesson;
     if (!in.skill.isEmpty()) initial["skill"] = in.skill;
+    if (!in.source.isEmpty()) initial["source"] = in.source;
     if (in.seed) initial["seed"] = QString::number(*in.seed);
     QJsonArray channels, changes;
     for (const auto& c : record.channels) {
@@ -326,6 +337,10 @@ RecordError readRecord(const QByteArray& json, ExperimentRecord& record)
         in.experiment = text(initial["experiment"]);
         in.snapshotSha256 = text(initial["snapshotSha256"]);
         in.engineSha256 = text(initial["engineSha256"]);
+        if (initial.contains("source")) {
+            in.source = object(initial["source"]);
+            if (in.source.isEmpty()) return Error::Invalid;
+        }
         if (initial.contains("publication")) in.publication = text(initial["publication"]);
         if (initial.contains("lesson")) in.lesson = text(initial["lesson"]);
         if (initial.contains("skill")) in.skill = text(initial["skill"]);

@@ -55,10 +55,38 @@ inline bool matchesPid(const QJsonObject& request, const QString& pid)
     return !request.contains("pid") || request.value("pid") == pid;
 }
 
+inline bool validCaptureFields(const QJsonObject& request)
+{
+    return validId(request.value("id").toString()) && validId(request.value("pid").toString()) &&
+           validUuid(request.value("command")) && validUuid(request.value("project")) &&
+           validUuid(request.value("revision")) && validUuid(request.value("channel")) &&
+           validNumber(request.value("amplitude"));
+}
+
+inline bool validSubmission(const QJsonObject& request)
+{
+    return request.size() == 10 && request.value("action") == "submit" &&
+           request.value("experiment") == "project:variant:Fig5" && request.value("paused").isBool() &&
+           validCaptureFields(request);
+}
+
+// Only the dispatcher converts an accepted queue request into a read of
+// the selected GUI. Queue policy and the worker's start mode stay outside it.
+inline QJsonObject captureRequest(const QJsonObject& submission)
+{
+    if (!validSubmission(submission)) return {};
+    auto request = submission;
+    request.remove("experiment");
+    request.remove("paused");
+    request.insert("action","capture");
+    return request;
+}
+
 inline bool validCommand(const QJsonObject& request)
 {
-    if (!validId(request.value("id").toString())) return false;
     const auto action = request.value("action");
+    if (action == "capture") return request.size() == 8 && validCaptureFields(request);
+    if (!validId(request.value("id").toString())) return false;
     if (action == "inspect") return request.size() == 2;
     if (!validUuid(request.value("command")) || !validUuid(request.value("project")) ||
         !validUuid(request.value("revision"))) return false;
@@ -89,7 +117,9 @@ inline bool validReply(const QJsonObject& request, const QJsonObject& reply, con
         !matchesPid(request,process) ||
         reply.value("id") != request.value("id") || reply.value("version").toInt() != 1 ||
         !reply.value("ok").isBool()) return false;
-    const bool disk = request.contains("pid");
+    const auto action = request.value("action");
+    const bool capture = action == "capture";
+    const bool disk = saveOperation(action) || action == "receipt";
     if (!reply.value("ok").toBool()) {
         static const QSet<QString> errors{
             "revision_conflict","project_changed","channel_changed","editor_busy","calculation_active",
@@ -100,10 +130,21 @@ inline bool validReply(const QJsonObject& request, const QJsonObject& reply, con
             "disk_conflict","busy","save_failed","receipt_missing","copy_unavailable"
         };
         const auto error = reply.value("error").toString();
-        return reply.size() == 5 && (errors.contains(error) || (disk && diskErrors.contains(error)));
+        return reply.size() == 5 && (errors.contains(error) || (disk && diskErrors.contains(error)) ||
+                (capture && (error == "unsupported_model" || error == "invalid_amplitude")));
     }
 
-    const bool edit = request.value("action") == "edit";
+    if (capture) {
+        const auto amplitude = reply.value("amplitude");
+        return reply.size() == 11 && reply.value("command") == request.value("command") &&
+               reply.value("project") == request.value("project") &&
+               reply.value("revision") == request.value("revision") &&
+               reply.value("channel") == request.value("channel") && validNumber(amplitude) &&
+               amplitude.toDouble() == request.value("amplitude").toDouble() &&
+               reply.value("dirty").isBool() && validDigest(reply.value("modelSha256").toString());
+    }
+
+    const bool edit = action == "edit";
     if ((edit || disk) && (reply.value("command") != request.value("command") ||
                            reply.value("project") != request.value("project") ||
                            !reply.value("replayed").isBool())) return false;

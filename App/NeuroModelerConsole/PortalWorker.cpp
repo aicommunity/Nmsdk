@@ -50,7 +50,7 @@ Columns selectColumns(const lab::NeuronExperimentResult& result)
 }
 
 void appendRow(QByteArray& trace, const lab::NeuronExperimentResult& result,
-               const Columns& columns, quint64 tick)
+               const Columns& columns, quint64 tick, FixedFig5Stimulus stimulus)
 {
     static_assert(sizeof(double) == 8 && std::numeric_limits<double>::is_iec559);
     if (result.ticks != static_cast<long long>(tick + 1) || result.row.size() != result.names.size())
@@ -60,7 +60,7 @@ void appendRow(QByteArray& trace, const lab::NeuronExperimentResult& result,
         const double value = result.row.at(columns[i]);
         if (i == fields.size() - 1) {
             QString error;
-            if (!publishedFig5.check(tick,value,error)) throw std::runtime_error(error.toStdString());
+            if (!stimulus.check(tick,value,error)) throw std::runtime_error(error.toStdString());
         }
         if (!std::isfinite(value))
             throw std::runtime_error("Non-finite Fig5 sample");
@@ -114,13 +114,18 @@ Outcome calculate(const QString& dir, const ExperimentRecord& job, QByteArray& t
         core.application.GetProjectConfig().NumChannels != 1)
         throw std::runtime_error("Cannot open a single-channel Fig5 project");
 
+    const auto stimulus = stimulusFor(job);
+    if (!job.initial.source.isEmpty() &&
+        fig5ModelDigest() != job.initial.source.value("modelSha256").toString())
+        throw std::runtime_error("Fig5 model differs from the selected Designer revision");
+
     lab::NeuronExperimentSession session(lab::NeuronExperimentDefinition{});
     session.reset();
     checkCalculation();
     if (session.hz != frequency)
         throw std::runtime_error("Fig5 requires 8000 Hz");
     QString error;
-    if (!checkFig5Model(publishedFig5,error)) throw std::runtime_error(error.toStdString());
+    if (!checkFig5Model(stimulus,error)) throw std::runtime_error(error.toStdString());
     Columns columns{};
     quint64 ticks = 0;
     QString lastState;
@@ -151,7 +156,7 @@ Outcome calculate(const QString& dir, const ExperimentRecord& job, QByteArray& t
             session.step();
             checkCalculation();
             if (ticks == 0) columns = selectColumns(session.result);
-            appendRow(trace, session.result, columns, ticks);
+            appendRow(trace, session.result, columns, ticks, stimulus);
             ++ticks;
         }
         lastState.clear(); // Publish the next boundary even when the state has not changed.
