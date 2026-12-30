@@ -4,6 +4,12 @@
 
 namespace NMSDK::portal::iris {
 
+// Count from receipt of a complete, validated command. Creating a series
+// requires six verified copies and two durable metadata commits. A status
+// check can be queued behind the same writes.
+constexpr int replyTimeoutMs = 25000;
+constexpr int socketLifetimeMs = replyTimeoutMs + 2000;
+
 inline const QString profileHash = QStringLiteral("a31cdd026679f297deb594cadb10557544fca56b6063154b4b7d7efcb44814ab");
 
 inline bool request(const QJsonObject& o)

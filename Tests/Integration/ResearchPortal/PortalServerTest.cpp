@@ -149,7 +149,7 @@ void timeout(PortalServer& server)
     status(exchange(server, request(server, "/")), 200);
 }
 
-void bridge(PortalServer& server)
+void bridge(PortalServer& server, bool irisOnly=false)
 {
     QTemporaryDir workspace;
     CHECK(workspace.isValid());
@@ -211,6 +211,36 @@ void bridge(PortalServer& server)
         read();
     });
 
+    if (irisOnly) {
+        const auto id=QStringLiteral("a1234567-89ab-4cde-8fed-0123456789ab");
+        const QString queue(64, 'a');
+        const auto start=compact({{"action","irisStart"},{"after",""},{"command",id},{"queue",queue}});
+        const auto body=post(start).replace("POST /api/runs ", "POST /api/iris2022 ");
+        status(exchange(server,QByteArray(body).replace(tag,"")),403);
+        status(exchange(server,QByteArray(body).replace(origin,"")),403);
+        status(exchange(server,post(start)),400);
+        CHECK(received.isEmpty());
+        // Emulate six slow durable writes, including the case where a status
+        // read has to wait for the pending copy. The short deadline for
+        // incomplete HTTP headers is exercised independently in Timeout.
+        tailDelayMs=5500;
+        reply=compact({{"ok",true},{"id",id},{"queue",queue}});
+        const auto accepted=exchange(server,body,{},9500);
+        status(accepted,200);
+        CHECK(accepted.endsWith("\r\n\r\n"+reply) && received.size()==1);
+        CHECK(received.takeFirst()==start+'\n');
+        reply=compact({{"ok",true},{"enabled",true},{"run",QJsonValue::Null},{"queue",queue}});
+        const auto statusReply=exchange(server,get("/api/iris2022"),{},9500);
+        status(statusReply,200);
+        CHECK(statusReply.endsWith("\r\n\r\n"+reply) && received.size()==1);
+        CHECK(received.takeFirst()=="{\"action\":\"irisStatus\"}\n");
+        tailDelayMs=10;
+        reply=compact({{"ok",true},{"id",id},{"queue",QString(64,'b')}});
+        const auto changed=exchange(server,body);
+        status(changed,503);
+        CHECK(changed.contains("outcome_unknown") && received.size()==1);
+        return;
+    }
     const QByteArray submit = R"({"action":"submit","command":"a1234567-89ab-4cde-8fed-0123456789ab","experiment":"neuron:variant:Fig5","paused":false})";
     const QByteArray capture = R"({"action":"capture","id":"18446744073709551615","pid":"18446744073709551615","command":"a1234567-89ab-4cde-8fed-0123456789ab","project":"b1234567-89ab-4cde-8fed-0123456789ab","revision":"c1234567-89ab-4cde-8fed-0123456789ab","channel":"d1234567-89ab-4cde-8fed-0123456789ab","amplitude":0.5})";
     const auto projectSubmit = QByteArray(capture).replace("\"capture\"",
@@ -1015,6 +1045,7 @@ int main(int argc, char** argv)
     else if (group == "Lifecycle") lifecycle(server);
     else if (group == "Timeout") timeout(server);
     else if (group == "Bridge") bridge(server);
+    else if (group == "IrisBridge") bridge(server,true);
     else return 2;
     std::printf("%s OK (Qt %s)\n", argv[1], qVersion());
     return 0;

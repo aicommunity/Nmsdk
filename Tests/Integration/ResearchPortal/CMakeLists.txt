@@ -61,7 +61,7 @@ add_dependencies(PilotDataReaderTests NeuroModelerPortalData)
 add_test(NAME ResearchPortal.DataReader COMMAND PilotDataReaderTests
     "${CMAKE_BINARY_DIR}/portal/$<CONFIG>/data" "${CMAKE_SOURCE_DIR}/Docs/ResearchPortal/PilotData.json")
 set(_portal_cases ResearchPortal.DataReader)
-foreach(group IN ITEMS Resources Boundaries Lifecycle Timeout Bridge)
+foreach(group IN ITEMS Resources Boundaries Lifecycle Timeout Bridge IrisBridge)
     add_test(NAME ResearchPortal.Server.${group} COMMAND PortalServerTest "${group}")
     list(APPEND _portal_cases ResearchPortal.Server.${group})
 endforeach()
@@ -139,7 +139,11 @@ if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL
         add_test(NAME ResearchPortal.Iris2022.Readback
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/iris_readback.py"
                     ${_dispatch_args})
-        set_tests_properties(ResearchPortal.Iris2022.Http ResearchPortal.Iris2022.Readback PROPERTIES TIMEOUT 120)
+        add_test(NAME ResearchPortal.Iris2022.Recovery
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/iris_recovery.py"
+                    ${_dispatch_args})
+        set_tests_properties(ResearchPortal.Iris2022.Http ResearchPortal.Iris2022.Readback
+            ResearchPortal.Iris2022.Recovery PROPERTIES TIMEOUT 120)
         add_test(NAME ResearchPortal.Schedule.Delivery
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/schedule_delivery.py"
                     ${_dispatch_args})
@@ -259,6 +263,10 @@ endif()
 # This fixture relinks only the test entry point, using the configured
 # compiler and the already built Designer objects. It is never installed.
 option(NMSDK_PORTAL_LIVE_QT_TESTS "Run the native Qt editor and the portal client in one session" OFF)
+option(NMSDK_PORTAL_IRIS_FULL_TESTS "Run and retain complete GUI and browser Iris2022 calculations" OFF)
+if(NMSDK_PORTAL_IRIS_FULL_TESTS AND (NOT NMSDK_PORTAL_LIVE_QT_TESTS OR NOT NMSDK_PORTAL_BROWSER_PYTHON))
+    message(FATAL_ERROR "Full Iris2022 tests need NMSDK_PORTAL_LIVE_QT_TESTS and NMSDK_PORTAL_BROWSER_PYTHON")
+endif()
 if(NMSDK_PORTAL_LIVE_QT_TESTS)
     if(NOT TARGET NeuroModeler OR NOT TEST ResearchPortal.Dispatch)
         message(FATAL_ERROR "Live Qt tests need the Designer, console and Python 3.10+")
@@ -385,6 +393,19 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
             --driver "${CMAKE_BINARY_DIR}/runtime/Release/ScenarioProbeLive01${CMAKE_EXECUTABLE_SUFFIX}"
             --project "${CMAKE_SOURCE_DIR}/Bin/Configs/StructuralTraining/Learner")
     set_tests_properties(ResearchPortal.Training.Archive PROPERTIES FIXTURES_REQUIRED TrainingSession TIMEOUT 210)
+    if(NMSDK_PORTAL_IRIS_FULL_TESTS)
+        foreach(browser IN ITEMS chromium firefox)
+            set(_iris_test ResearchPortal.Iris2022.Full.${browser})
+            add_test(NAME ${_iris_test}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/iris_pilot.py"
+                    run ${_dispatch_args} --browser "${browser}"
+                    --driver "${CMAKE_BINARY_DIR}/runtime/Release/ScenarioProbeLive01${CMAKE_EXECUTABLE_SUFFIX}"
+                    --out "${CMAKE_BINARY_DIR}/iris-evidence")
+            set_tests_properties(${_iris_test} PROPERTIES FIXTURES_REQUIRED TrainingSession
+                TIMEOUT 45000 RUN_SERIAL TRUE LABELS "Iris2022;Long")
+            list(APPEND _live_tests ${_iris_test})
+        endforeach()
+    endif()
     list(APPEND _live_tests ${_application_tests} ${_lab_tests} ResearchPortal.Training.Archive)
     if(WIN32)
         set_tests_properties(${_live_tests} PROPERTIES ENVIRONMENT

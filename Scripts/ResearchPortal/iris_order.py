@@ -1,4 +1,4 @@
-"""Verify the independently archived IrisOrder contrast and optional new console output."""
+"""Compare the IrisOrder archive and optional supplied outputs. This verifier never starts the solver."""
 import argparse
 from pathlib import Path
 import json
@@ -80,8 +80,8 @@ def verify(project=None, review=None):
         outputs = {k: (project/k).read_bytes() for k in measurement.NAMES}
         observed = [measurement.read_console(data, name) for name, data in outputs.items()]
         for n, (actual, expected) in enumerate(zip(observed, rows), 1):
-            require(actual == expected, f"IrisOrder stage {n}: independent calculation differs")
-        result.update(newRun=True, inputs=inputs, outputs={k: digest(v) for k, v in outputs.items()})
+            require(actual == expected, f"IrisOrder stage {n}: supplied output differs")
+        result.update(outputsVerified=True, inputs=inputs, outputs={k: digest(v) for k, v in outputs.items()})
     return result
 
 

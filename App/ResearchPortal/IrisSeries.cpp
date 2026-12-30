@@ -9,7 +9,11 @@
 #include <QLockFile>
 #include <QProcess>
 #include <QProcessEnvironment>
+#include <QRegularExpression>
+#include <QRunnable>
+#include <QTemporaryDir>
 #include <QThread>
+#include <utility>
 
 namespace NMSDK::portal {
 namespace {
@@ -143,12 +147,61 @@ bool validJob(const QJsonObject& job,const QString& id)
            command.value("action")=="irisStart" && command.value("command")==id;
 }
 
+// A prepared command is durable before moving the folder. The supervisor
+// can only start after the final two-field anchor has been committed.
+// Recovery never executes a request merely because someone reads status.
+bool publish(const QString& root,const QJsonObject& pending,const QString& queue,bool recovering)
+{
+    const auto id=pending.value("id").toString();
+    const auto hash=pending.value("requestSha256").toString();
+    const auto name=pending.value("preparing").toString();
+    static const QRegularExpression preparedName(QStringLiteral("\\A\\.iris-prepare-[a-zA-Z0-9]{6}\\z"));
+    if (pending.size()!=3 || !designer::validUuid(pending.value("id")) ||
+        !designer::validDigest(hash) || !preparedName.match(name).hasMatch()) return false;
+    const auto source=QFileInfo(root).absolutePath()+"/"+name;
+    const auto dest=root+"/"+id;
+    const bool ready=QFileInfo::exists(dest);
+    if (QFileInfo(source).isSymLink() || QFileInfo(dest).isSymLink() ||
+        ready==QFileInfo::exists(source)) return false;
+    const auto folder=ready ? dest : source;
+    if (!regularDirectory(folder)) return false;
+    const auto job=readObject(folder+"/request.json",4096);
+    if (!validJob(job,id) || digest(compact(job))!=hash ||
+        job.value("command").toObject().value("queue")!=queue ||
+        readProfile(folder+"/Iris2022",true)!=job.value("inputs").toObject()) return false;
+    const auto files=QDir(folder).entryList(QDir::AllEntries|QDir::NoDotAndDotDot|QDir::Hidden|QDir::System);
+    const bool receipt=files.contains("receipt.json");
+    if (files.size()!=(receipt ? 3 : 2) || !files.contains("Iris2022") || !files.contains("request.json") ||
+        (receipt && (!recovering || !ready || readObject(folder+"/receipt.json")!=result(id,"failed",hash,{}))))
+        return false;
+    if (!ready && !QDir().rename(source,dest)) return false;
+    if (!regularDirectory(dest)) return false;
+    if (recovering && !receipt && !recordTerminal(dest,id,"failed",hash)) return false;
+    return store(root+"/latest.json",{{"id",id},{"requestSha256",hash}});
+}
+
 } // namespace
 
 IrisSeries::IrisSeries(const QString& workspace,const QString& executable,const QString& profile,
                        const QString& queue)
     : root_(workspace+"/iris2022"),executable_(executable),profile_(profile),queue_(queue)
 {
+    pool_.setMaxThreadCount(1);
+}
+
+void IrisSeries::process(const QJsonObject& request,std::function<void(const QJsonObject&)> reply)
+{
+    // One writer, including status reads. Slow flushes cannot block the
+    // dispatcher's event loop or cause a second client to see a half-copy.
+    if (outstanding_ >= 16) return reply(reject("iris_busy"));
+    ++outstanding_;
+    pool_.start(QRunnable::create([this,request,reply=std::move(reply)] {
+        const auto result=handle(request);
+        QMetaObject::invokeMethod(this,[this,result,reply] {
+            --outstanding_;
+            reply(result);
+        },Qt::QueuedConnection);
+    }));
 }
 
 QJsonObject IrisSeries::latest() const
@@ -160,7 +213,11 @@ QJsonObject IrisSeries::latest() const
         const auto entries=QDir(root_).entryList(QDir::AllEntries|QDir::NoDotAndDotDot|QDir::Hidden|QDir::System);
         return entries.isEmpty() && !QFileInfo(path).isSymLink() ? status : reject("iris_storage");
     }
-    const auto handle=readObject(path,1024);
+    auto handle=readObject(path,1024);
+    if (handle.contains("preparing")) {
+        if (!publish(root_,handle,queue_,true)) return reject("iris_storage");
+        handle=readObject(path,1024);
+    }
     if (handle.size()!=2 || !designer::validUuid(handle.value("id"))) return reject("iris_storage");
     const auto id=handle.value("id").toString();
     const auto dir=root_+"/"+id;
@@ -228,8 +285,13 @@ QJsonObject IrisSeries::submit(const QJsonObject& request)
     if (hashes.isEmpty()) return reject("iris_source");
     if (!QDir().mkpath(root_) || !regularDirectory(root_)) return reject("iris_storage");
     if (QFileInfo::exists(dir)) return reject("iris_conflict");
-    const auto project=dir+"/Iris2022";
-    if (!QDir(root_).mkdir(id) || !regularDirectory(dir) || !QDir(dir).mkdir("Iris2022") ||
+    // Prepare outside the published job tree, on the same filesystem.
+    // If the dispatcher exits halfway through a copy, a new dispatcher
+    // must not mistake the unfinished files for a lost history pointer.
+    QTemporaryDir preparing(QFileInfo(root_).absolutePath()+"/.iris-prepare-XXXXXX");
+    if (!preparing.isValid() || !regularDirectory(preparing.path())) return reject("iris_storage");
+    const auto project=preparing.path()+"/Iris2022";
+    if (!QDir(preparing.path()).mkdir("Iris2022") ||
         !regularDirectory(project) || readProfile(profile_,true,project)!=hashes ||
         readProfile(project,true)!=hashes) return reject("iris_storage");
     const auto engine=fileDigest(executable_);
@@ -238,8 +300,12 @@ QJsonObject IrisSeries::submit(const QJsonObject& request)
                      {"createdMs",QString::number(QDateTime::currentMSecsSinceEpoch())},{"inputs",hashes},
                      {"profileSha256",iris::profileHash},{"engineSha256",engine}};
     const auto hash=digest(compact(job));
-    if (!store(dir+"/request.json",job) ||
-        !store(root_+"/latest.json",{{"id",id},{"requestSha256",hash}})) return reject("iris_storage");
+    const QJsonObject pending{{"id",id},{"requestSha256",hash},
+                              {"preparing",QFileInfo(preparing.path()).fileName()}};
+    if (!store(preparing.path()+"/request.json",job) ||
+        !store(root_+"/latest.json",pending)) return reject("iris_storage");
+    preparing.setAutoRemove(false);
+    if (!publish(root_,pending,queue_,false)) return reject("iris_storage");
     QProcess worker;
     worker.setProgram(QCoreApplication::applicationFilePath());
     worker.setArguments({"--supervise-iris2022",dir,executable_,hash});

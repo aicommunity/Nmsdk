@@ -1,5 +1,6 @@
 #include "PortalServer.h"
 #include "PortalBridge.h"
+#include "IrisProtocol.h"
 #include "RunFiles.h"
 
 #include <QDir>
@@ -212,14 +213,17 @@ void PortalServer::acceptClients()
             clients_.remove(client);
             client->deleteLater();
         });
-        connect(client, &QTcpSocket::readyRead, this, [this, client] { readRequest(client); });
         // A slow stream of fragments never extends the original deadline.
-        QTimer::singleShot(connectionLifetimeMs, client, [client] { client->abort(); });
-        if (client->bytesAvailable()) readRequest(client);
+        auto* expiry = new QTimer(client);
+        expiry->setSingleShot(true);
+        connect(expiry, &QTimer::timeout, client, [client] { client->abort(); });
+        expiry->start(connectionLifetimeMs);
+        connect(client, &QTcpSocket::readyRead, this, [this, client, expiry] { readRequest(client, expiry); });
+        if (client->bytesAvailable()) readRequest(client, expiry);
     }
 }
 
-void PortalServer::readRequest(QTcpSocket* client)
+void PortalServer::readRequest(QTcpSocket* client, QTimer* expiry)
 {
     if (client->state() != QAbstractSocket::ConnectedState) return;
     const auto bytes = client->peek(maxHeaderBytes + maxCommandBytes + 1);
@@ -268,6 +272,7 @@ void PortalServer::readRequest(QTcpSocket* client)
         // Never start a second command on the same connection while waiting for IPC.
         disconnect(client, &QTcpSocket::readyRead, this, nullptr);
         client->readAll();
+        if (path == "/api/iris2022") expiry->start(iris::socketLifetimeMs);
         dispatch(client, dispatcher_, command, [client](const QByteArray& status, const QByteArray& json) {
             if (client->state() != QAbstractSocket::ConnectedState) return;
             const Resource reply{"application/json", json};

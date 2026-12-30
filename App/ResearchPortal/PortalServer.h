@@ -7,6 +7,7 @@
 #include <QString>
 #include <QTcpServer>
 #include <QUrl>
+#include <QTimer>
 
 namespace NMSDK::portal {
 
@@ -29,7 +30,7 @@ public:
 
 private:
     void acceptClients();
-    void readRequest(QTcpSocket* client);
+    void readRequest(QTcpSocket* client, QTimer* expiry);
 
     const QHash<QByteArray, Resource> resources_;
     QTcpServer listener_;
