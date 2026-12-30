@@ -20,6 +20,8 @@
 
 [Список открытых окон](Desktop.md) показывает, как различать процессы NeuroModeler и рабочие области внутри одного приложения.
 
+[Создание копии](ProjectCopy.md) показывает, как сохранить текущие параметры и графики Fig5 с проверкой исходного проекта после копирования.
+
 ### Порядок разработки
 
 В Nmsdk, Bin, Rdk и Nmsdk-PulseLib используется ветка `feature/neuromodeler-research-portal`. Основанием служит свой коммит develop2 в каждом репозитории. Четыре другие библиотеки остаются на закреплённых ревизиях. Если потребуется их менять, сначала создайте такие же ветки от проверенных develop2.
@@ -68,5 +70,7 @@ Run the commands above from the SDK root with Python 3.10 or later. A valid ledg
 The [background Fig5 guide](Dispatcher.md) covers the dispatcher, console, portal and recovery tests.
 
 The [desktop guide](Desktop.md) explains how to distinguish processes from windows and verify the read-only local connection.
+
+The [project copy guide](ProjectCopy.md) explains how to preserve live model and Watch edits in a separate Fig5 project.
 
 The internal baseline source export excludes Git history. Record its digest and original commits with each build. The smoke check runs the console and offscreen Designer on separate copies of Fig5 and compares all seven signals against the reference. It does not assess interactive controls or visible layout.

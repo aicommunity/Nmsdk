@@ -1,0 +1,109 @@
+{
+  "stage": "06.02",
+  "scope": "Independent Designer and core project copy only",
+  "stage_status": "running",
+  "rdk": "e7400c3a6737af17b05aed1aa4f236f88eae56b6",
+  "report": "ProjectCopy.md",
+  "report_sha256_lf": "f878493258a0ae2028092e6634e0c7a29d631537473b4f676d6d21da45f0f711",
+  "checks": [
+    "Copy",
+    "Refusals",
+    "Reopen"
+  ],
+  "windows_test_sources": [
+    "Rdk/Core/Application/ProjectFileSet.h",
+    "Rdk/Core/Application/ProjectSettingsOutput.h",
+    "Rdk/Core/Application/ProjectSnapshot.h",
+    "Rdk/Core/Application/UApplication.cpp",
+    "Rdk/Core/Application/UProject.cpp",
+    "Tests/Integration/ResearchPortal/ProjectCopyTest.cpp"
+  ],
+  "fig5_sha256_lf": {
+    "Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+    "Model_00.xml": "a41e9ee5f19b0098d21891133a9e58e51ff6ed29882f2c07fd512c39a93afbf0",
+    "Parameters_00.xml": "6a864bd44bb11fc09742d236416d34c43aacd3950765088ca1b55cc5ece1fbc1",
+    "project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7",
+    "README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"
+  },
+  "hosts": {
+    "W1": {
+      "platform": "Windows",
+      "qt": "5.15.2",
+      "groups": 3,
+      "report_sha256": "6fab2fb7b2342d965189166b44c48e91e14597017b79edc7fbc7723e3bb7e996",
+      "test_sha256": "70bcf53d75605b598780527f96c9d922bd03f309eb5098832491dad86864bf98",
+      "designer_test": false
+    },
+    "W2": {
+      "platform": "Windows",
+      "qt": "5.15.2",
+      "groups": 3,
+      "report_sha256": "7e411f8ca47e1d28274df29c4de68a19966e14b15257ad54335d220d1cccbedc",
+      "test_sha256": "f5040e4f27177b5a357464e4d550b3a25e7535163e43a8943fb1bd84b83a75ce",
+      "designer_test": false
+    },
+    "L1": {
+      "platform": "Linux",
+      "qt": "5.15.3",
+      "groups": 3,
+      "report_sha256": "eaed81c65df82167495265eca0178d93fc365bd547159415d572e638f9091a52",
+      "test_sha256": "093d2dcc44e2aac3468675deda7dc7580e83824fe28ef172c91513662af00144",
+      "designer_test": true,
+      "driver_sha256": "918230151fe6ab5f6118f3e2e76b6990b00441bfb13a60e81dbccb519a1534e3",
+      "dialog": "offscreen"
+    },
+    "L2": {
+      "platform": "Linux",
+      "qt": "6.2.4",
+      "groups": 3,
+      "report_sha256": "85b8a8d051fae68625dfccf665db3e9601a725722b63c5391dfb30b9e46e279a",
+      "test_sha256": "d039116e731be3191b0c392f3998b6736957ca49fe2cecd26d70c927e1927a9c",
+      "designer_test": true,
+      "driver_sha256": "3fdbe0b66d573bacad14a035492e7f5a0f1b58e0efa315ec03d8d9017be89caa",
+      "dialog": "offscreen"
+    }
+  },
+  "source_sha256_lf": {
+    "Rdk/Core/Application/ProjectFileSet.h": "b930ac517568bcc79fcd3002d79bb860ef4af29664cbdfcb348e4b3a8a142779",
+    "Rdk/Core/Application/ProjectSettingsOutput.h": "2b5923dd232497875c1b7632dfcf2ab38fd4ea96533f056dcd1b8eed228fb50c",
+    "Rdk/Core/Application/ProjectSnapshot.h": "6e774dafecda8745fd8227bde663d87591e793e98a8941a184b8cf1312b6193e",
+    "Rdk/Core/Application/UApplication.cpp": "c1a45cc87f45c197fa281a8ede90d3ac1916f32f3e612ed7dcb01c97b985464a",
+    "Rdk/Core/Application/UProject.cpp": "94d2e7b084b3203e2137c6df12c6bead52c5572c0a959e976fce1efb7e27a702",
+    "Rdk/GUI/Qt/UGEngineControlWidget.cpp": "5ab8e5ed45f1fc5d048b5d2ec99ed5c14ca6519f7857bd7121fb546d62ada049",
+    "Rdk/GUI/Qt/UGEngineControlWidget.h": "56a91dcbb08e0420511558c2a463e31ab8831b221d56c125a13c7edaffead590",
+    "Rdk/GUI/Qt/UProjectDescriptionWindow.h": "2c846083cd361e7699e96a5db0fd40f4e4760f93b0d2e570cfb8b75f60fcedd7",
+    "Rdk/GUI/Qt/UVisualControllerMainWidget.cpp": "6452d682f7696bf5e5253a73a6e0e7d687d74b809954ce415d5191840b9af549",
+    "Rdk/GUI/Qt/UVisualControllerWidget.cpp": "1406144907bd2df52498e878784612b066fd97b9c96b441ab7c8743b61d76286",
+    "Rdk/GUI/Qt/UWatchTab.cpp": "bb8985809c35b921cf8729f4e4a0f9b77078caf42d2efb3c44623796418d84f9",
+    "Rdk/Tests/Unit/Test_ProjectFileSet.cpp": "765f1d003909c7d5d3d3240c8496c73ca7e422ac65be16561b06ee9e18a8bf2d",
+    "Scripts/StructuralTraining/design_checks.py": "396f899393e6ca5f0609295541bf8bb2d26540c29ebbb7245855f98623a62d5e",
+    "Scripts/StructuralTraining/probe.py": "4306e3fcc718ef60cd6e58a4921edf992170948cbb9fe173f838736cf7babd00",
+    "Tests/Integration/GUI/DesignerProtectionChecks.h": "5aa173200d86604e317ad8c0fcfb7e8ed4103992d4042d52516bdf86ce2e476e",
+    "Tests/Integration/ResearchPortal/CMakeLists.txt": "02770b6aaefab33dc63f97e25ec4774d2968fbb582aa2df851fa6d7aec8530da",
+    "Tests/Integration/ResearchPortal/ProjectCopyTest.cpp": "0d5fa98c496078c94a27cf3183c9e1e19d98de023b49abfb65b2610f69afd332"
+  },
+  "local": {
+    "platform": "Windows",
+    "qt": "5.15.2",
+    "ctest_passed": 47,
+    "ctest_sha256": "9e173039fb0455ef6506f3ed6558d98eb46ef1a641bf699cb7d1076dcf974ad6",
+    "file_tests": 12,
+    "ledger_and_data_tests": 88,
+    "test_sha256": "c89cbb78b3162353c5454a118d999929b4c5209aeb4669fe6fd1849a2602be02",
+    "driver_sha256": "122b04663baa79d119cf1a7c293ccb8950eaf2b379ee8f3095b77acedcb2eb3c",
+    "offscreen": {
+      "snapshot_sha256": "2f686fb50ef0cc4047ec2b25f7006bbc70b2720d2eaf6bf65b17318dd9c6d534",
+      "reopen_sha256": "970fc6f7a4003a33be9dd4390a41c650aec74d696a786dd39a0d73caeafb2b42",
+      "cancel": false
+    },
+    "windows": {
+      "snapshot_sha256": "cb04bae39a4937f0ffc7e47cdaf6bc21fd03c42b552d6aa892e12960251af564",
+      "reopen_sha256": "970fc6f7a4003a33be9dd4390a41c650aec74d696a786dd39a0d73caeafb2b42",
+      "cancel": true
+    }
+  },
+  "limitations": [
+    "The Windows Qt 5 offscreen dialog aborted during the first trial. Cancel passed on a separate native Windows desktop.",
+    "Cross-client version conflicts, channel renumbering, background submission, all-project coverage and independent user review are pending."
+  ]
+}

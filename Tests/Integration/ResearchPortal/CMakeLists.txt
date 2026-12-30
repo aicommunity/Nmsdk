@@ -157,3 +157,24 @@ if(WIN32)
     set_tests_properties(ResearchPortal.Desktop.Windows PROPERTIES ENVIRONMENT_MODIFICATION
         "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>;QT_QPA_PLATFORM_PLUGIN_PATH=set:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>/../plugins/platforms")
 endif()
+
+# Exercise the same RDK and component registrations as the installed console.
+add_executable(ProjectCopyTest ProjectCopyTest.cpp
+    "${CMAKE_SOURCE_DIR}/Libraries/Libraries.cpp"
+    "${CMAKE_SOURCE_DIR}/Rdk/Core/Application/UEngineControl.cpp"
+    "${CMAKE_SOURCE_DIR}/Rdk/Core/Application/UServerTransportTcp.cpp"
+    "${CMAKE_SOURCE_DIR}/Rdk/Core/Application/UProjectDeployer.cpp")
+target_include_directories(ProjectCopyTest PRIVATE
+    "$<TARGET_PROPERTY:NeuroModelerConsole,INCLUDE_DIRECTORIES>")
+target_link_libraries(ProjectCopyTest PRIVATE
+    "$<TARGET_PROPERTY:NeuroModelerConsole,LINK_LIBRARIES>")
+set_target_properties(ProjectCopyTest PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+foreach(group IN ITEMS Copy Refusals Reopen)
+    add_test(NAME ResearchPortal.Project.${group} COMMAND ProjectCopyTest "${_portal_fig5}" "${group}")
+    set_tests_properties(ResearchPortal.Project.${group} PROPERTIES TIMEOUT 90)
+    if(WIN32)
+        set_tests_properties(ResearchPortal.Project.${group} PROPERTIES
+            ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:NeuroModelerConsole>")
+    endif()
+endforeach()
