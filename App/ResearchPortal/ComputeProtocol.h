@@ -165,7 +165,8 @@ inline bool validReply(const QJsonObject& query, const QJsonObject& response)
     if (query.value("action") != "inspectServer") return sharedReply(query,response);
     const auto os = response.value("platform");
     static const QRegularExpression version("\\A[56]\\.[0-9]{1,2}\\.[0-9]{1,2}\\z");
-    if (response.size() != 12 || response.value("server") != query.value("server") ||
+    if (response.size() != 13 || !designer::validUuid(response.value("workspaceId")) ||
+        response.value("server") != query.value("server") ||
         (os != "Windows" && os != "Linux") || !version.match(response.value("qt").toString()).hasMatch() ||
         !validNumber(response.value("member").toString()) ||
         !validNumber(response.value("machine").toString()) || !response.value("missing").isArray()) return false;

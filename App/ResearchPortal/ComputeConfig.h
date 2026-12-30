@@ -25,5 +25,5 @@ bool serverSettings(const QString& path, Service& settings);
 QJsonObject projectBundle(const QString& folder);
 QJsonObject inspectProfile(const QString& program, const QString& workspace);
 QJsonObject inspection(const QJsonObject& query, const QJsonObject& profile, const QString& member,
-                       const QString& machine, const QString& project);
+                       const QString& machine, const QString& project, const QString& workspaceId);
 } // namespace NMSDK::portal::network

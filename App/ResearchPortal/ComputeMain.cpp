@@ -8,6 +8,7 @@
 #include <QDir>
 #include <QJsonDocument>
 #include <QLockFile>
+#include <QUuid>
 #include <cstdio>
 
 using namespace NMSDK::portal;
@@ -29,10 +30,31 @@ bool inside(const QString& path, const QString& base)
     return path.compare(base,compare) == 0 || path.startsWith(base + '/',compare);
 }
 
+// An endpoint and a build can be reused for a different empty store. Retain
+// the identity with the queues, across restarts and address changes.
+bool workspaceIdentity(const QString& path, const QString& machine, const QString& project,
+                       QByteArray& data)
+{
+    QFileInfo file(path);
+    if (file.isSymbolicLink() || file.isJunction() || file.isShortcut()) return false;
+    if (!file.exists()) {
+        const auto id = QUuid::createUuid().toString(QUuid::WithoutBraces);
+        const auto record = compact({{"version",1},{"workspaceId",id},{"machine",machine},{"project",project}});
+        QString error;
+        if (!atomicWrite(path,record,error)) return false;
+    }
+    data = readLimited(path,1024);
+    const auto item = QJsonDocument::fromJson(data).object();
+    return item.size() == 4 && item.value("version") == 1 && data == compact(item) &&
+           item.value("machine") == machine && item.value("project") == project &&
+           designer::validUuid(item.value("workspaceId"));
+}
+
 class ComputeService {
 public:
     network::Service settings;
-    QString engine, projectPath;
+    QString engine, projectPath, markerPath, workspaceId;
+    QByteArray marker;
     QJsonObject profile, project;
     network::SharedProject runs;
 
@@ -44,14 +66,14 @@ public:
             !network::request(query) || query.value("action") == "listServers")
             return network::refuse("invalid_server_reply");
         if (member.isEmpty() || call.value("member") != member) return network::refuse("access_denied");
-        if (call.value("machine") != settings.machine || call.value("engineSha256") != profile.value("engineSha256") ||
+        if (readLimited(markerPath,1024) != marker || call.value("machine") != settings.machine || call.value("engineSha256") != profile.value("engineSha256") ||
             fileDigest(engine) != profile.value("engineSha256").toString())
             return network::refuse("server_changed");
         // Compare the entire normalized closure, never consume a remote path,
         // class registration command, program, or unverified XML.
         if (call.value("project") != project || network::projectBundle(projectPath) != project)
             return network::refuse("project_changed");
-        const auto status = network::inspection(query,profile,member,settings.machine,digest(compact(project)));
+        const auto status = network::inspection(query,profile,member,settings.machine,digest(compact(project)),workspaceId);
         if (query.value("action") == "inspectServer") return status;
         if (query.value("binding") != status.value("binding")) return network::refuse("server_changed");
         if (!status.value("compatible").toBool()) return network::refuse("incompatible");
@@ -108,6 +130,10 @@ int main(int argc, char** argv)
     QString error;
     if (!service.runs.open(workspace,service.engine,service.projectPath,context,error))
         return fail("Cannot open a project queue with the selected build");
+    service.markerPath = workspace + "/project-identity.json";
+    if (!workspaceIdentity(service.markerPath,service.settings.machine,context.projectSha256,service.marker))
+        return fail("Cannot verify compute workspace identity");
+    service.workspaceId = QJsonDocument::fromJson(service.marker).object().value("workspaceId").toString();
     network::Transport transport;
     const auto& cfg = service.settings;
     if (!transport.listen(cfg.identity, cfg.address, cfg.port, cfg.members,

@@ -173,6 +173,14 @@ if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/network_shared.py"
                 ${_net_args})
         set_tests_properties(ResearchPortal.Network.Shared PROPERTIES TIMEOUT 180)
+        add_test(NAME ResearchPortal.Network.Recovery
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/network_recovery.py"
+                ${_net_args})
+        set_tests_properties(ResearchPortal.Network.Recovery PROPERTIES TIMEOUT 240)
+        add_test(NAME ResearchPortal.Network.LostReply
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/network_disconnect.py"
+                ${_net_args})
+        set_tests_properties(ResearchPortal.Network.LostReply PROPERTIES TIMEOUT 120)
         if(NMSDK_PORTAL_BROWSER_PYTHON)
             add_test(NAME ResearchPortal.Network.Browsers
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
@@ -184,6 +192,11 @@ if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL
                     "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/network_shared.py" ${_net_args}
                     --browser chromium --browser firefox)
             set_tests_properties(ResearchPortal.Network.SharedBrowsers PROPERTIES TIMEOUT 300)
+            add_test(NAME ResearchPortal.Network.RecoveryBrowsers
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                    "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/network_recovery.py" ${_net_args}
+                    --browser chromium --browser firefox)
+            set_tests_properties(ResearchPortal.Network.RecoveryBrowsers PROPERTIES TIMEOUT 300)
         endif()
     endif()
     if(Python3_Interpreter_FOUND)

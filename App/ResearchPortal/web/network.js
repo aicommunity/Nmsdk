@@ -51,7 +51,9 @@ function validList(value) {
 }
 function validReport(value,server) {
   return exact(value,['ok','server','member','machine','profileSha256','engineSha256','projectSha256',
-                       'compatible','missing','platform','qt','binding']) &&
+                       'compatible','missing','platform','qt','binding','workspaceId']) &&
+    typeof value.workspaceId==='string' && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(value.workspaceId) &&
+    value.workspaceId!=='00000000-0000-0000-0000-000000000000' &&
     value.ok===true && value.server===server && id(value.member) && id(value.machine) &&
     [value.profileSha256,value.engineSha256,value.projectSha256,value.binding].every(digest) &&
     ['Windows','Linux'].includes(value.platform) && typeof value.qt==='string' &&

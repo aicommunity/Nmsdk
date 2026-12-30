@@ -150,7 +150,7 @@ QJsonObject inspectProfile(const QString& program, const QString& workspace)
 }
 
 QJsonObject inspection(const QJsonObject& query, const QJsonObject& profile, const QString& member,
-                       const QString& machine, const QString& project)
+                       const QString& machine, const QString& project, const QString& workspaceId)
 {
     const auto classes = profile.value("classes").toObject();
     QJsonArray missing;
@@ -158,10 +158,10 @@ QJsonObject inspection(const QJsonObject& query, const QJsonObject& profile, con
         if (!i.value().toBool()) missing.append(i.key());
     const auto profileId = digest(compact(profile));
     const auto binding = digest(compact({{"project",project},{"profile",profileId},{"machine",machine},
-                                         {"member",member},{"server",query.value("server")}}));
+                                         {"member",member},{"workspaceId",workspaceId},{"server",query.value("server")}}));
     return {{"ok",true},{"server",query.value("server")},{"member",member},{"machine",machine},
             {"profileSha256",profileId},{"engineSha256",profile.value("engineSha256")},
-            {"projectSha256",project},{"binding",binding},{"compatible",missing.isEmpty()},
+            {"projectSha256",project},{"workspaceId",workspaceId},{"binding",binding},{"compatible",missing.isEmpty()},
             {"missing",missing},{"platform",profile.value("platform")},{"qt",profile.value("qt")}};
 }
 } // namespace NMSDK::portal::network

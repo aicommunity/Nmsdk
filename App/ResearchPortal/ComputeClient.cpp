@@ -25,7 +25,8 @@ bool matchesInspection(const QJsonObject& command, const QJsonObject& response,
         classes.insert(key, !missing.contains(key));
     const QJsonObject profile{{"version",1},{"classes",classes},{"engineSha256",peer.engine},
                               {"qt",response.value("qt")},{"platform",response.value("platform")}};
-    return response == inspection(command, profile, peer.member, peer.machine, project);
+    return response == inspection(command, profile, peer.member, peer.machine, project,
+                                  response.value("workspaceId").toString());
 }
 } // namespace
 

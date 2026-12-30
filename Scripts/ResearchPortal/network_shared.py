@@ -172,7 +172,7 @@ def cleanup(a, b):
     until(lambda: all(item["state"] in FINAL for item in a.rows()), 30)
 
 
-def trial(args, base, browser=None):
+def trial(args, base, browser=None, exercise=None):
     keys = base/"certificates"
     keys.mkdir()
     pins = api.provision(args.openssl, keys)
@@ -186,7 +186,8 @@ def trial(args, base, browser=None):
         stack.callback(cleanup, a, b)
         if browser:
             from playwright.sync_api import sync_playwright
-            from browser_shared import exercise
+            if exercise is None:
+                from browser_shared import exercise
             with sync_playwright() as pw:
                 proc = getattr(pw, browser).launch()
                 try:
@@ -209,15 +210,19 @@ def trial(args, base, browser=None):
     return result
 
 
-if __name__ == "__main__":
+def execute(runner):
     options = api.options()
     if options.out:
         options.out.mkdir(parents=True, exist_ok=False)
     for channel in options.browser or [None]:
         with TemporaryDirectory(prefix="nm-shared-") as tmp:
-            report = trial(options, Path(tmp), channel)
+            report = runner(options, Path(tmp), channel)
             report["binaries"] = {name: sha(getattr(options, name)) for name in
                                   ("console", "compute", "dispatcher", "portal")}
         if options.out:
             api.export(options.out/((channel or "http")+".json"), report)
         print("Shared project passed", channel or "http", [row["ns"] for row in report["runs"]])
+
+
+if __name__ == "__main__":
+    execute(trial)

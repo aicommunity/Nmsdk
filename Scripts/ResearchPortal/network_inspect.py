@@ -11,6 +11,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import urllib.error
 import urllib.request
+from uuid import UUID
 
 from dispatch_integration import Session, require, sha, stop
 from network_transport import provision
@@ -60,14 +61,18 @@ def call(s, query=None, status=200):
             return answer
 
 
-def check(report, server, engine, project, member="151", machine="31", missing=()):
+def check(report, server, engine, project, member="151", machine="31", missing=(), *, archived=False):
     classes = {name: name not in missing for name in CLASSES}
     profile = dict(version=1, engineSha256=engine, classes=classes, qt=report["qt"], platform=report["platform"])
     profile_id = digest(profile)
-    binding = digest(dict(project=project, profile=profile_id, machine=machine, member=member, server=server))
+    store = {} if archived else {"workspaceId": report["workspaceId"]}
+    if not archived:
+        key = UUID(store["workspaceId"])
+        require(str(key) == store["workspaceId"] and key.int, "Invalid workspace identifier")
+    binding = digest(dict(project=project, profile=profile_id, machine=machine, member=member, server=server, **store))
     expected = dict(ok=True, member=member, machine=machine, server=server, compatible=not missing,
                     missing=list(missing), profileSha256=profile_id, engineSha256=engine,
-                    projectSha256=project, binding=binding, qt=report["qt"], platform=report["platform"])
+                    projectSha256=project, binding=binding, qt=report["qt"], platform=report["platform"], **store)
     require(report == expected, f"Wrong project or build: {report}")
 
 
@@ -181,7 +186,7 @@ def integrated(args, base, output):
         require(session.api()["runs"] == [], "Preflight created a local job")
         require({p.name: sha(p) for p in session.project.iterdir()} == session.before, "Source changed")
         for folder in (base/"normal/workspace", base/"reduced/workspace"):
-            require({p.name for p in folder.iterdir()} == {"compute.lock"}, "Unexpected submission")
+            require({p.name for p in folder.iterdir()} == {"compute.lock", "project-identity.json"}, "Unexpected submission")
     result["binaries"] = {name: sha(getattr(args, name)) for name in
                           ("console", "partial", "compute", "dispatcher", "portal")}
     result["status"] = "passed"
