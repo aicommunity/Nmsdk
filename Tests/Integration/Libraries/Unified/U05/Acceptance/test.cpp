@@ -1,0 +1,381 @@
+// U05.14. Fixed-topology search with two independent acceptance rules.
+#include "NPathAcceptanceLearner.h"
+#include "NRelayDeadlineLearner.h"
+#include "NIntervalRelayLearner.h"
+#include "../WidthExperiment.h"
+#include <filesystem>
+#include <map>
+#include <sstream>
+
+using namespace WidthExperiment;
+namespace {
+using Selector=NPathAcceptanceLearner;
+using Paths=Selector::Paths;
+using Cut=Selector::Cut;
+using Dir=Selector::Direction;
+using Rule=Selector::Criterion;
+using Mask=Selector::Mask;
+using State=Selector::State;
+using Train=Selector::Train;
+using Early=NRelayDeadlineLearner;
+using Window=NIntervalRelayLearner;
+
+const std::vector<std::string> signs{"mm","mp","pm","pp"};
+const std::vector<std::string> calibration{"00","10","01","20","02"};
+const std::vector<std::string> control{"00","30","03","21","12","back"};
+const std::vector<std::string> arms{"R","AM","AG","DM","DG","JM","JG"};
+
+Waves sample(int i) {
+    static const std::map<int,Series> cycles{{9,{132,363,242,458}},{25,{111,269,199,471}},
+        {29,{117,338,204,465}},{33,{144,402,213,306}}};
+    const int k=(i-1)%4;
+    const auto& c=cycles.at(i-k);
+    return {Series{20,c[k],520}, Series{60,c[(k+1)%4],520}};
+}
+std::vector<Trial> stimuli(int i,bool test) {
+    const auto w=sample(i);
+    std::vector<Trial> rows;
+    if (!test) {
+        rows={{"center",w},{"quiet",{}},{"lineA",{w[0],{}}},{"lineB",{Series{},w[1]}}};
+        for (int j=0;j<2;++j) for (int k=0;k<3;++k) {
+            auto copy=w;
+            copy[j].erase(copy[j].begin()+k);
+            rows.push_back({"drop"+std::to_string(3*j+k+1),copy});
+        }
+    }
+    for (const auto& pattern:(test?control:calibration)) {
+        for (const auto& sign:signs) {
+            auto copy=w;
+            for (int j=0;j<2;++j) {
+                copy[j][1]+=sign[j]=='m'?-20:20;
+                if (pattern!="back") copy[j][2]+=pattern[j]-'0';
+            }
+            rows.push_back({pattern+sign,copy});
+        }
+    }
+    check(rows.size()==(test?24:30),"stimulus count");
+    rows.push_back({"pulse",{Series{20},Series{20}}});
+    return rows;
+}
+
+Paths readPaths(const std::string& dir) {
+    std::ifstream f(dir+"paths.tsv");
+    Paths paths(6);
+    for(auto& p:paths)
+        check(bool(f>>p.address>>p.lag>>p.length>>p.contacts>>p.relays),"path fields");
+    f>>std::ws;
+    check(f.eof(),"unexpected path data");
+    return paths;
+}
+std::string design(const Paths& paths) {
+    std::ostringstream s;
+    s<<"U05W1 W 2 12 73 6";
+    for (const auto& p:paths)
+        s<<' '<<p.address<<' '<<p.lag<<' '<<p.length<<' '<<p.contacts<<' '<<p.relays;
+    return s.str();
+}
+
+void contract() {
+    const Paths p{{12,10,5,2,20},{73,0,1,1,1}};
+    const Cut base{0.,.6,.1,true},worse{0.,.6,.09,true},high{0.,.6,.24,true};
+    reject([&]{Selector invalid(p,{1},Dir::Dendrite,Rule::Preserve);});
+    reject([&]{Selector invalid(p,{0,0},Dir::Axon,Rule::Margin);});
+    reject([&]{Selector::Distinct({{{3}}},{{{4,3}}});});
+    check(Selector::Distinct({{{3,4},{}}},{{{3,4},{}},{{5},{6}},{{5},{6}},{{5},{}}})==10,
+          "whole input pairs and repeated probes");
+    Selector guard(p,{0},Dir::Joint,Rule::Preserve);
+    reject([&]{guard.UndoStep();});
+    guard.Observe(base,7,5);
+    check(guard.Protected()==5 && guard.Current()[0].length==4 &&
+          guard.Current()[0].relays==21,"first joint step");
+    guard.Observe(high,3);
+    check(guard.Best()==0 && guard.Lost()==4 && guard.Current()[0].relays==22,"veto and continue");
+    guard.Observe({0.,.6,.2,true},5);
+    check(guard.Best()==2 && guard.Edits()==3 && guard.Choice().threshold==.2,"second candidate");
+    Selector d(p,{0},Dir::Dendrite,Rule::Margin);
+    d.Observe(base); d.Observe(worse); d.Observe(high);
+    check(d.Best()==2 && d.Current()[0].length==3 && d.Current()[0].relays==20,"temporary loss");
+    Selector a(p,{0},Dir::Axon,Rule::Preserve);
+    a.Observe(base,3,7); a.Observe(high,7); a.Observe({0.,.6,.24+1.e-11,true},3);
+    a.UndoStep();
+    check(a.Best()==1 && a.Edits()==3 && a.Current()[0].relays==21 && a.Current()[0].length==5,"tie");
+    Selector rollback(p,{0},Dir::Joint,Rule::Preserve);
+    rollback.Observe(base,7,7); rollback.Observe(high,4); rollback.Observe(high,2);
+    rollback.UndoStep(); rollback.UndoStep();
+    check(rollback.Current()==p && rollback.Edits()==6 && rollback.Best()==0,"full rollback");
+    Selector none(p,{0},Dir::Axon,Rule::Margin);
+    none.Observe({.6,.2,.4,false});
+    check(none.Status()==State::Refused && none.Edits()==0,"no admitted anchor");
+    reject([&]{none.Choice();});
+}
+
+void savePaths(const std::string& dir,const Paths& paths) {
+    std::ofstream out(dir+"paths.tsv");
+    for (const auto& p:paths)
+        out<<p.address<<'\t'<<p.lag<<'\t'<<p.length<<'\t'<<p.contacts<<'\t'<<p.relays<<'\n';
+    out.close();
+    check(out.good() && readPaths(dir)==paths,"saved paths");
+}
+
+Series assigned(const Response& r) {
+    Series a;
+    check(r.deliveries.size()==6,"six contact trains");
+    for (size_t j=0;j<6;++j) {
+        const auto& ticks=r.deliveries[j];
+        check(ticks.size()==3,"missing event");
+        a.push_back(ticks[j%3]);
+    }
+    return a;
+}
+
+Cut calibrate(const std::vector<Response>& rows,int corners) {
+    const auto& center=rows.at(0);
+    const auto upper=center.peak(520,1021);
+    auto lower=std::max(center.peak(0,520),center.peak(1021));
+    for (int j=1;j<=9;++j) lower=std::max(lower,rows.at(j).peak());
+    NToleranceThresholdLearner c(corners,lower,upper);
+    for (int k=0;k<corners;++k) {
+        const auto& corner=rows.at(10+k);
+        c.ObservePositive(k,corner.peak(520,1021),std::max(corner.peak(0,520),corner.peak(1021)));
+    }
+    return c.Finish().capped;
+}
+
+void direct(int i) {
+    Experiment exp(stimuli(i,false),sample(i),"V20","",0.,true);
+    exp.grow("V20");
+    exp.save();
+    std::ofstream trace("center.tsv"),ref("reference.tsv");
+    trace<<std::setprecision(17);
+    for(int tick:assigned(exp.record(0,1.,trace))) ref<<tick<<'\n';
+    trace.close();ref.close();
+    check(trace.good() && ref.good(),"reference trace");
+}
+
+Series reference(const std::string& dir) {
+    std::ifstream in(dir+"reference.tsv");
+    Series ref(6);
+    for (int& v:ref) check(bool(in>>v),"assigned reference");
+    return ref;
+}
+int offset(const std::string& dir) {
+    std::ifstream f(dir+"steps.tsv");
+    std::string row;
+    int c=-1;
+    while(std::getline(f,row)) {
+        int n,prev,next,done;
+        std::istringstream s(row);
+        check(bool(s>>n>>prev>>next>>done) && c<0,"previous trajectory");
+        if(done) c=next;
+    }
+    check(c>=0,"previous shift");
+    return c;
+}
+
+template<class Model>
+void settle(int i,int gain,Model& m) {
+    std::ofstream history("steps.tsv"),trace("iterations.tsv");
+    trace<<std::setprecision(17);
+    do {
+        Experiment exp(stimuli(i,false),sample(i),"V20",m.Design(),gain/10.,true);
+        const auto before=m.Paths();
+        check(exp.paths()==before,"presented geometry");
+        const int n=m.Presentations()+1,c=m.Offset();
+        const auto trial="iter"+std::to_string(n+100).substr(1);
+        auto a=assigned(exp.record(0,1.,trace,"",trial));
+        const auto state=m.Observe(a);
+        history<<n<<'\t'<<c<<'\t'<<m.Offset()<<'\t'<<int(state==Model::State::Aligned);
+        for (auto& p:before) history<<'\t'<<p.relays;
+        for (int t:a) history<<'\t'<<t;
+        for (auto& p:m.Paths()) history<<'\t'<<p.relays;
+        history<<'\n';
+    } while (m.Status()==Model::State::Running);
+    history.close();trace.close();
+    check(history.good() && trace.good() && m.Status()==Model::State::Aligned,"alignment failed");
+}
+
+void initial(int i,int gain,const std::string& dir) {
+    int code,lo,hi;
+    std::ifstream bounds("../../../protocol/bounds.tsv");
+    while (bounds>>code>>lo>>hi) {
+        if(code!=gain) continue;
+        Window m(readPaths(dir),reference(dir),lo,hi,40);
+        settle(i,gain,m);
+        Experiment exp(stimuli(i,false),sample(i),"V20",m.Design(),gain/10.,true);
+        exp.save();
+        std::ofstream trace("anchor.tsv"),th("threshold.tsv");
+        trace<<std::setprecision(17);
+        std::vector<Response> rows;
+        for (int k=0;k<14;++k) rows.push_back(exp.record(k,1.,trace));
+        const auto cut=calibrate(rows,4);
+        check(cut.admitted,"initial calibration");
+        th<<std::setprecision(17)<<cut.threshold<<'\t'<<cut.lower<<'\t'<<cut.upper<<'\t'<<cut.threshold<<'\n';
+        trace.close();th.close();
+        check(trace.good() && th.good(),"initial K2");
+        return;
+    }
+    throw std::runtime_error("missing gain bounds");
+}
+
+struct Result { Cut cut; Mask distinct,timely; };
+double value(const Cut& c) { return c.admitted?c.threshold:1.; }
+
+Result measure(int i,int gain,const Paths& paths,const std::string& tag) {
+    check(std::filesystem::create_directory(tag),"candidate directory");
+    const auto dir=tag+"/";
+    Experiment exp(stimuli(i,false),sample(i),"V20",design(paths),gain/10.,true);
+    check(exp.paths()==paths,"active paths");
+    savePaths(dir,paths);
+    std::ofstream trace(dir+"train.tsv");
+    trace<<std::setprecision(17);
+    std::vector<Response> rows;
+    std::vector<Train> fit,probes;
+    for(int k=0;k<30;++k) {
+        rows.push_back(exp.record(k,1.,trace));
+        const auto& fronts=rows.back().fronts;
+        (k<22?fit:probes).push_back({fronts[0],fronts[1]});
+    }
+    const auto c=calibrate(rows,12);
+    Mask timely=0;
+    for(int k=0;k<8;++k) {
+        const auto& v=rows[k+22].v;
+        const auto t=std::find_if(v.begin(),v.end(),[&](double u){return u>=value(c);})-v.begin();
+        if(t>=520 && t<=1020) timely|=Mask(1)<<k;
+    }
+    trace.close();
+    check(trace.good() && exp.paths()==paths,"calibration trace");
+    return {c,Selector::Distinct(fit,probes),timely};
+}
+
+void train(int i,int gain,const std::string& suffix,const std::string& root) {
+    const auto src=root+"/W"+std::to_string(28-gain)+suffix+"/";
+    const auto dst=root+"/W"+std::to_string(gain)+suffix+"/";
+    const auto ref=reference(root+"/D"+suffix+"/");
+    std::ifstream in(src+"threshold.tsv");
+    double th;
+    check(bool(in>>th>>th>>th>>th) && th>0. && th<1.,"old K2");
+    std::ofstream old("old.tsv");
+    old<<std::setprecision(17)<<th<<'\n';
+    old.close();
+    check(old.good(),"old threshold");
+    Early m(ref,readPaths(src),offset(src),Early::Rule::PresentationsFirst,0);
+    settle(i,gain,m);
+    const auto start=m.Paths();
+    check(start==readPaths(dst) && m.Offset()==offset(dst),"earliest after transition");
+    const auto r=measure(i,gain,start,"R00");
+    check(r.cut.admitted,"baseline refused");
+    const auto protect=r.timely & r.distinct;
+    std::ofstream scores("scores.tsv"),choices("arms.tsv"),cost("cost.tsv");
+    scores<<std::setprecision(17)<<"design\tlower\tupper\tthreshold\tadmitted\tdistinct\tprotect\tlost\n";
+    choices<<std::setprecision(17)<<"arm\tdesign\tthreshold\nR\tR00\t"<<value(r.cut)<<'\n';
+    cost<<"arm\tforward\tundo\tnet\nR\t0\t0\t0\n";
+    auto log=[&](const std::string& code,const Result& row) {
+        check(row.distinct==r.distinct,"probe signatures");
+        const auto& c=row.cut;
+        scores<<code<<'\t'<<c.lower<<'\t'<<c.upper<<'\t'<<value(c)<<'\t'
+              <<int(c.admitted)<<'\t'<<row.distinct<<'\t'<<protect<<'\t'<<(protect & ~row.timely)<<'\n';
+    };
+    log("R00",r);
+    for(char axis:std::string("ADJ")) {
+        const auto dir=axis=='A'?Dir::Axon:axis=='D'?Dir::Dendrite:Dir::Joint;
+        Selector margin(start,{1,4},dir,Rule::Margin);
+        Selector guard(start,{1,4},dir,Rule::Preserve);
+        margin.Observe(r.cut);
+        guard.Observe(r.cut,r.timely,r.distinct);
+        for(int step=1;step<=2;++step) {
+            check(margin.Step()==step && guard.Step()==step && margin.Current()==guard.Current(),
+                  "unpaired exploratory step");
+            const auto code=std::string(1,axis)+"0"+std::to_string(step);
+            const auto row=measure(i,gain,margin.Current(),code);
+            margin.Observe(row.cut);
+            guard.Observe(row.cut,row.timely);
+            check(guard.Protected()==protect && guard.Lost()==(protect & ~row.timely),"preservation mask");
+            log(code,row);
+        }
+        auto finish=[&](Selector& learner,char mode) {
+            const size_t forward=learner.Edits();
+            while(learner.Status()==State::Returning) learner.UndoStep();
+            const auto code=learner.Step()?std::string(1,axis)+"0"+std::to_string(learner.Step()):"R00";
+            check(learner.Status()==State::Selected && learner.Current()==readPaths(code+"/") &&
+                  learner.Step()==learner.Best() && learner.Edits()<=12,"rollback or budget");
+            const size_t undo=learner.Edits()-forward;
+            check(undo<=forward,"reverse cost");
+            choices<<axis<<mode<<'\t'<<code<<'\t'<<learner.Choice().threshold<<'\n';
+            cost<<axis<<mode<<'\t'<<forward<<'\t'<<undo<<'\t'<<(forward-undo)<<'\n';
+        };
+        finish(margin,'M');
+        finish(guard,'G');
+    }
+    scores.close();choices.close();cost.close();
+    check(scores.good() && choices.good() && cost.good(),"decision logs");
+}
+
+void test(int i,int gain) {
+    std::ifstream choices("arms.tsv"),old("old.tsv");
+    double previous;
+    std::string header;
+    check(bool(old>>previous) && previous>0. && previous<1.,"return threshold");
+    check(bool(std::getline(choices,header)) && header=="arm\tdesign\tthreshold","arm header");
+    std::ofstream trace("test.tsv"),first("first.tsv");
+    trace<<std::setprecision(17);
+    first<<"arm\tpattern\tcorner\ttick\n";
+    std::map<std::string,std::pair<double,Series>> shared;
+    for(const auto& arm:arms) {
+        std::string name,code;
+        double threshold;
+        check(bool(choices>>name>>code>>threshold) && name==arm && threshold>0. && threshold<1.,
+              "frozen choice");
+        const auto paths=readPaths(code+"/");
+        const auto key=design(paths);
+        auto it=shared.emplace(key,std::make_pair(threshold,Series{}));
+        auto& ticks=it.first->second.second;
+        check(it.first->second.first==threshold,"shared threshold");
+        if(it.second) for(bool back:{false,true}) {
+            Experiment exp(stimuli(i,true),sample(i),"V20",key,(back?28-gain:gain)/10.,true);
+            check(exp.paths()==paths,"frozen paths");
+            for(int k=back?20:0;k<(back?24:20);++k) {
+                auto r=exp.record(k,back?previous:threshold,trace,arm);
+                ticks.push_back(int(std::find(r.out.begin(),r.out.end(),1.)-r.out.begin()));
+            }
+        }
+        check(ticks.size()==24,"corner count");
+        for(size_t k=0;k<ticks.size();++k)
+            first<<arm<<'\t'<<control[k/4]<<'\t'<<signs[k%4]<<'\t'<<ticks[k]<<'\n';
+    }
+    choices>>std::ws;
+    first.close();trace.close();
+    check(choices.eof() && first.good() && trace.good(),"control output");
+}
+} // namespace
+
+int main(int argc,char** argv) {
+    try {
+        std::locale::global(std::locale::classic());
+        contract();
+        if(argc==2 && std::string(argv[1])=="--self-test") {
+            std::cout<<"ACCEPTANCE_CONTRACT_PASS\n";
+            return 0;
+        }
+        check(argc==4,"ID base_dir direct|initial|train|test");
+        const std::string key=argv[1],root=argv[2],stage=argv[3];
+        check(key.size()==3 || key.size()==5,"model ID");
+        const auto suffix=key.substr(key.size()-2);
+        const int i=std::stoi(suffix),gain=key.size()==5?std::stoi(key.substr(1,2)):0;
+        check((i>=9 && i<=12) || (i>=25 && i<=36),"center");
+        check(gain==12 || gain==16 || (gain==0 && stage=="direct"),"gain");
+        const std::string dest=stage=="test"?"test.tsv":stage=="direct"?"growth.tsv":"steps.tsv";
+        check(!std::filesystem::exists(dest),"existing output");
+        NmsdkTests::SetPulseLibTestExecutable(argv[0]);
+        if(stage=="direct" && key.front()=='D') direct(i);
+        else if(stage=="initial" && key.front()=='W') initial(i,gain,root+"/D"+suffix+"/");
+        else if(stage=="train" && key.front()=='T') train(i,gain,suffix,root);
+        else if(stage=="test" && key.front()=='T') test(i,gain);
+        else throw std::invalid_argument("stage");
+        NmsdkTests::ShutdownEngineForPulseLibTests();
+        std::cout<<"ACCEPTANCE_PASS "<<key<<" "<<stage<<std::endl;
+        return 0;
+    } catch (const std::exception& e) {
+        std::cerr<<"ACCEPTANCE ERROR "<<e.what()<<std::endl;
+        return 1;
+    }
+}
