@@ -249,6 +249,21 @@ bool verifyOriginalFig5(const QString& folder)
     return copyInputs(folder,{},manifest,error,true,{});
 }
 
+QJsonObject portableFig5(const QString& folder)
+{
+    // Do not enumerate or upload other files in a researcher's working copy.
+    if (!directory(folder)) return {};
+    QJsonObject files;
+    for (const auto& input : inputs) {
+        const auto name = QString::fromLatin1(input.name);
+        auto data = readLimited(folder + '/' + name, 1024 * 1024);
+        data.replace("\r\n","\n");
+        if (digest(data) != input.normalizedSha) return {};
+        files.insert(name, QString::fromLatin1(data.toBase64()));
+    }
+    return files;
+}
+
 bool copyOriginalFig5(const QString& source, const QString& destination, QString& error)
 {
     // The source may contain old charts and logs. A new copy must contain

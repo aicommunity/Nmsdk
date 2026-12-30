@@ -162,6 +162,21 @@ if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL
         --console "$<TARGET_FILE:NeuroModelerConsole>"
         --dispatcher "$<TARGET_FILE:NeuroModelerDispatcher>" --project "${_portal_fig5}")
     find_package(Python3 3.10 QUIET COMPONENTS Interpreter)
+    if(NMSDK_PORTAL_NETWORK AND NMSDK_TEST_OPENSSL AND Python3_Interpreter_FOUND)
+        set(_net_args ${_dispatch_args} --compute "$<TARGET_FILE:NeuroModelerCompute>"
+            --partial "$<TARGET_FILE:PortalPartialConsole>" --openssl "${NMSDK_TEST_OPENSSL}")
+        add_test(NAME ResearchPortal.Network.Selection
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/network_inspect.py"
+                ${_net_args})
+        set_tests_properties(ResearchPortal.Network.Selection PROPERTIES TIMEOUT 150)
+        if(NMSDK_PORTAL_BROWSER_PYTHON)
+            add_test(NAME ResearchPortal.Network.Browsers
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                    "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/network_inspect.py" ${_net_args}
+                    --browser chromium --browser firefox)
+            set_tests_properties(ResearchPortal.Network.Browsers PROPERTIES TIMEOUT 240)
+        endif()
+    endif()
     if(Python3_Interpreter_FOUND)
         add_test(NAME ResearchPortal.Dispatch
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/dispatch_integration.py"

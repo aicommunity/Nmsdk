@@ -1,4 +1,5 @@
 #include "RunQueue.h"
+#include "ComputeClient.h"
 #include "IrisSeries.h"
 #include "IrisProtocol.h"
 #include "DesktopDirectory.h"
@@ -39,7 +40,7 @@ int fail(const QString& message)
 // A local connection represents exactly one command. Only the dispatcher can
 // choose the executable and source project. Neither path travels through IPC.
 void serve(QLocalSocket* client, RunQueue& queue, DesktopDirectory& desktops,
-           DesignerOpening& openings, IrisSeries& irisRuns)
+           DesignerOpening& openings, IrisSeries& irisRuns, network::Client& computes)
 {
     client->setReadBufferSize(4097);
     QObject::connect(client,&QLocalSocket::disconnected,client,&QObject::deleteLater);
@@ -47,7 +48,7 @@ void serve(QLocalSocket* client, RunQueue& queue, DesktopDirectory& desktops,
     expiry->setSingleShot(true);
     QObject::connect(expiry,&QTimer::timeout,client,[client] {client->abort();});
     expiry->start(5000);
-    const auto receive = [&queue,&desktops,&openings,&irisRuns,client,expiry] {
+    const auto receive = [&queue,&desktops,&openings,&irisRuns,&computes,client,expiry] {
         if (client->state() != QLocalSocket::ConnectedState) return;
         if (client->bytesAvailable() > 4096) {
             client->abort();
@@ -68,6 +69,10 @@ void serve(QLocalSocket* client, RunQueue& queue, DesktopDirectory& desktops,
             const auto response = compact(result) + '\n';
             if (client->write(response) != response.size()) client->abort();
         };
+        if (network::request(command)) {
+            expiry->start(network::socketTimeoutMs);
+            return computes.handle(command,reply);
+        }
         if (iris::request(command)) {
             expiry->start(iris::socketLifetimeMs);
             return irisRuns.process(command,reply);
@@ -102,6 +107,7 @@ int main(int argc, char** argv)
     parser.addOption({"workspace","Local working directory containing queue and snapshots.","folder"});
     parser.addOption({"console","Absolute path to NeuroModelerConsole.","executable"});
     parser.addOption({"gui","Enable opening independent copies with this absolute NeuroModeler path.","executable"});
+    parser.addOption({"servers","Local configuration for explicitly selected compute servers.","file"});
     parser.addOption({"iris2022","Enable independent runs of the approved Iris2022 profile.","folder"});
     parser.addOption({"fig5","Approved Fig5 input directory containing project.ini.","folder"});
     parser.addOption({"data-dir","Approved archive directory.","folder",
@@ -157,6 +163,9 @@ int main(int argc, char** argv)
     if (!PilotDataReader::readAll(parser.value("data-dir"), archives, error)) return fail(error);
     const auto reference = QJsonDocument::fromJson(archives.fig5).object().value("samples").toArray();
     if (reference.size() != 3200) return fail("Invalid reference");
+    network::Client computes;
+    if (parser.isSet("servers") && (parser.values("servers").size() != 1 ||
+        !computes.open(parser.value("servers"),project))) return fail("Invalid or unsupported compute server configuration");
     RunQueue queue(workspace,executable.canonicalFilePath(),project,reference);
     if (!queue.open(error)) return fail(error);
 
@@ -170,7 +179,7 @@ int main(int argc, char** argv)
     QLocalServer::removeServer(name);
     if (!server.listen(name)) return fail(server.errorString());
     QObject::connect(&server,&QLocalServer::newConnection,&app,[&] {
-        while (auto* connection = server.nextPendingConnection()) serve(connection,queue,desktops,openings,irisRuns);
+        while (auto* connection = server.nextPendingConnection()) serve(connection,queue,desktops,openings,irisRuns,computes);
     });
     std::printf("READY\n");
     std::fflush(stdout);

@@ -102,7 +102,21 @@ function check() {
   save();
 }
 const irisKey='NeuroModeler.lesson.iris2022.v1';
-let irisModule, irisStyles;
+let irisModule, serverModule;
+const pageStyles=new Map();
+function loadStyle(path) {
+  if(!pageStyles.has(path)) {
+    pageStyles.set(path,new Promise((resolve,reject)=>{
+      const link=document.createElement('link');
+      link.rel='stylesheet';
+      link.href=path;
+      link.onload=resolve;
+      link.onerror=()=>{link.remove();pageStyles.delete(path);reject(Error());};
+      document.head.append(link);
+    }));
+  }
+  return pageStyles.get(path);
+}
 function loadIris() {
   return import('./iris.js').then(module=>{
     irisModule=module;
@@ -110,18 +124,16 @@ function loadIris() {
   });
 }
 function openIris() {
-  if(!irisStyles) {
-    irisStyles=new Promise((resolve,reject)=>{
-      const link=document.createElement('link');
-      link.rel='stylesheet';
-      link.href='/iris.css';
-      link.onload=resolve;
-      link.onerror=()=>{link.remove();irisStyles=null;reject(Error());};
-      document.head.append(link);
-    });
-  }
-  Promise.all([loadIris(),irisStyles]).then(([module])=>module.start()).catch(()=>{
+  Promise.all([loadIris(),loadStyle('/iris.css')]).then(([module])=>module.start()).catch(()=>{
     warn('Не удалось открыть разбор Iris2022. Проверьте локальный сервис и обновите страницу.');
+  });
+}
+function openServers() {
+  Promise.all([import('./network.js'),loadStyle('/network.css')]).then(([module])=>{
+    serverModule=module;
+    if(!$('servers').hidden) module.open(dispatchEnabled);
+  }).catch(()=>{
+    $('serverStatus').textContent='Не удалось открыть список серверов. Обновите страницу.';
   });
 }
 function restoreIrisSkills() {
@@ -133,7 +145,7 @@ function restoreIrisSkills() {
 
 function page(moveFocus=false) {
   const hash=location.hash.slice(1);
-  const name=['course','fig5','fig5-signals','iris2022','help','control'].includes(hash)?hash:'fig5';
+  const name=['course','fig5','fig5-signals','iris2022','help','control','servers'].includes(hash)?hash:'fig5';
   document.querySelectorAll('.page').forEach(section=>{section.hidden=section.id!==name;});
   const paper=['fig5','fig5-signals','iris2022'].includes(name);
   $('papers').hidden=!paper;
@@ -142,7 +154,7 @@ function page(moveFocus=false) {
     else link.removeAttribute('aria-current');
   });
   document.querySelectorAll('nav a').forEach(link=>{
-    if(link.hash===(paper?'#fig5':'#'+name))link.setAttribute('aria-current','page');
+    if(link.hash===(paper?'#fig5':name==='servers'?'#control':'#'+name))link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   });
   document.title=$(name).querySelector('h1').textContent+' · NeuroModeler';
@@ -150,6 +162,8 @@ function page(moveFocus=false) {
   if(name==='fig5'&&draw)draw(state.view,state.index,state.marks);
   if(name==='fig5-signals') signals?.redraw();
   if(name==='iris2022') openIris();
+  if(name==='servers') openServers();
+  else serverModule?.close();
   if(name==='course') restoreIrisSkills();
 }
 
