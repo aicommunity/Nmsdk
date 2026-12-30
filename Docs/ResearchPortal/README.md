@@ -42,6 +42,8 @@
 
 [Открытие копии Fig5 из портала](Opening.md) показывает, как различать три одноимённых проекта, восстановить связь после перезапуска диспетчера и по результатам расчёта проверить выбор экземпляра.
 
+[Восстановление связи с Проектировщиком](Recovery.md) помогает установить, какую команду приняла программа при потере ответа браузером. Разобраны открытие копии, сохранение файлов и подготовка расчёта.
+
 ### Порядок разработки
 
 В Nmsdk, Bin, Rdk и Nmsdk-PulseLib используется ветка `feature/neuromodeler-research-portal`. Основанием служит свой коммит develop2 в каждом репозитории. Четыре другие библиотеки остаются на закреплённых ревизиях. Если потребуется их менять, сначала создайте такие же ветки от проверенных develop2.
@@ -108,6 +110,8 @@ The [Designer snapshot exercise](Background.md) sends an unsaved Fig5 revision t
 The [shared queue exercise](NativeQueue.md) covers submission, resume and cancellation from the Designer and browser.
 
 The [opening exercise](Opening.md) distinguishes three Designer instances with the same project name, checks reconnection and verifies which copy produced a trace.
+
+The [recovery exercise](Recovery.md) covers a lost reply when opening a copy, saving a project or preparing a calculation.
 
 The [in-app exercise](ApplicationRun.md) covers two simultaneous Designer processes, pause and resume across interfaces, partial cancellation and exit before the first step.
 
