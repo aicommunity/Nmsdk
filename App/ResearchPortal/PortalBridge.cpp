@@ -1,5 +1,6 @@
 #include "PortalBridge.h"
 #include "DesktopPresence.protocol.h"
+#include "DesignerOpening.protocol.h"
 
 #include <QJsonDocument>
 #include <QJsonArray>
@@ -15,6 +16,10 @@ constexpr int replyTimeoutMs = 2500;
 
 // Leave time for the dispatcher to report a GUI failure to the HTTP bridge.
 constexpr int desktopTimeoutMs = 1500;
+// Explicit disk writes include atomic replacement and readback. Allow a
+// delayed flush on both hops, still inside the five-second HTTP lifetime.
+constexpr int desktopWriteMs = 3200;
+constexpr int dispatcherWriteMs = 4100;
 constexpr int maxDesignerBytes = 32 * 1024;
 
 class Exchange final : public QObject {
@@ -26,6 +31,7 @@ public:
     void start(const QString& name, const QByteArray& command, const QString& expectedPid)
     {
         const auto request = QJsonDocument::fromJson(command).object();
+        snapshot_ = request.value("action")=="snapshot";
         windowList_ = request.size() == 1 && request.value("action") == "windowList";
         if (windowList_ || (request.size() == 1 && request.value("action") == "list")) {
             // Up to 2000 rows, each with a Designer descriptor and up to
@@ -35,6 +41,9 @@ public:
         } else if (designer::validSubmission(request) || request.value("action") == "window") {
             queueAck_ = true;
             limit_ = maxDesignerBytes;
+        } else if (opening::request(request)) {
+            openingRequest_ = request;
+            limit_ = 1024;
         } else if (designer::validCommand(request)) {
             designerRequest_ = request;
             pid_ = expectedPid;
@@ -43,13 +52,18 @@ public:
         socket_.setReadBufferSize(limit_ + 2);
         connect(&socket_, &QLocalSocket::connected, this, [this, command] {
             const auto line = command + '\n';
-            sentMutation_ = designer::mutates(designerRequest_);
+            sentMutation_ = designer::mutates(designerRequest_) || openingRequest_.value("action")=="openFig5";
             if (socket_.write(line) != line.size()) unavailable();
         });
         connect(&socket_, &QLocalSocket::readyRead, this, &Exchange::readReply);
         connect(&socket_, &QLocalSocket::errorOccurred, this, &Exchange::unavailable);
         connect(&socket_, &QLocalSocket::disconnected, this, &Exchange::unavailable);
-        QTimer::singleShot(pid_.isEmpty() ? replyTimeoutMs : desktopTimeoutMs, this, [this] {
+        const auto action = designerRequest_.value("action");
+        const bool durable = designer::saveOperation(action) || action=="applicationStart" ||
+                             action=="applicationCancel";
+        const int timeout = pid_.isEmpty() ? (durable ? dispatcherWriteMs : replyTimeoutMs)
+                                           : (durable ? desktopWriteMs : desktopTimeoutMs);
+        QTimer::singleShot(timeout, Qt::PreciseTimer, this, [this] {
             if (sentMutation_ || !pid_.isEmpty()) return unavailable();
             finish("504 Gateway Timeout", R"({"ok":false,"error":"dispatcher_timeout"})");
         });
@@ -105,6 +119,12 @@ private:
         if (end >= 0 && end <= limit_ && end + 1 == bytes_.size()) {
             bytes_.chop(1);
             const auto object = QJsonDocument::fromJson(bytes_).object();
+            if (!openingRequest_.isEmpty()) {
+                const auto json=QJsonDocument(object).toJson(QJsonDocument::Compact);
+                if (json!=bytes_ || !opening::validReply(openingRequest_,object)) return invalidReply();
+                return finish(object.value("ok")==true ? "200 OK" : "409 Conflict",json);
+            }
+            if (!snapshot_ && object.contains("opening")) return invalidReply();
             if (!designerRequest_.isEmpty()) return designerReply(object);
             const auto ok = object.value("ok");
             // The queue identity belongs to windowList alone. It never
@@ -136,6 +156,8 @@ private:
     PortalReply reply_;
     QByteArray bytes_;
     QJsonObject designerRequest_;
+    QJsonObject openingRequest_;
+    bool snapshot_ = false;
     QString pid_;
     int limit_ = maxReplyBytes;
     bool sentMutation_ = false;
@@ -158,11 +180,15 @@ QByteArray runCommand(bool post, const QByteArray& path, const QByteArray& body)
         if (!designer::validId(id)) return {};
         return QJsonDocument(QJsonObject{{"action", "result"}, {"id", id}}).toJson(QJsonDocument::Compact);
     }
-    if (path != "/api/runs" && path != "/api/designer") return {};
+    if (path != "/api/runs" && path != "/api/designer" && path != "/api/instances") return {};
     const auto object = QJsonDocument::fromJson(body).object();
     // No permitted string contains a comma. Duplicate keys that Qt would
     // collapse must not pass as a valid flat command.
     if (object.size() != body.count(',') + 1) return {};
+    if (path == "/api/instances") {
+        if (!opening::request(object)) return {};
+        return QJsonDocument(object).toJson(QJsonDocument::Compact);
+    }
     if (path == "/api/designer") {
         if (object.value("action") == "capture" || !designer::validCommand(object)) return {};
         return QJsonDocument(object).toJson(QJsonDocument::Compact);

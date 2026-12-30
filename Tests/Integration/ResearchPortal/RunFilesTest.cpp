@@ -149,6 +149,23 @@ void inputs(const QTemporaryDir& workspace, const QString& source)
     if (alternate.contains("\r\n")) alternate.replace("\r\n", "\n");
     else alternate.replace("\n", "\r\n");
     CHECK(alternate != original);
+    const auto copy=workspace.filePath("Fig5");
+    OK(copyOriginalFig5(source,copy,error));
+    CHECK(verifyOriginalFig5(copy));
+    REJECT(copyOriginalFig5(source,copy,error));
+    CHECK(error=="storage_failed");
+    const auto model=copy+"/Model_00.xml";
+    CHECK(bytes(model)==original);
+    replace(model,alternate);
+    CHECK(verifyOriginalFig5(copy));
+    replace(model,alternate+"x");
+    CHECK(!verifyOriginalFig5(copy));
+    REJECT(copyOriginalFig5(copy,workspace.filePath("rejected"),error));
+    CHECK(error=="invalid_source" && !QFileInfo::exists(workspace.filePath("rejected")));
+    replace(model,original);
+    OK(atomicWrite(copy+"/unexpected.ini","extra",error));
+    CHECK(!verifyOriginalFig5(copy));
+    CHECK(bytes(source+"/Model_00.xml")==original);
     for (const auto* folder : {"work", "snapshot"}) {
         const auto path = dir + "/" + folder + "/Model_00.xml";
         CHECK(bytes(path) == original);

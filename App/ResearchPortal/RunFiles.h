@@ -17,6 +17,8 @@ inline FixedFig5Stimulus stimulusFor(const ExperimentRecord& job)
 // Local workspace protocol. Only the dispatcher issues requests and control changes.
 // The console owns the output and receipt after start. Both verify the immutable input.
 QString dispatcherName(const QString& workspace);
+bool verifyOriginalFig5(const QString& folder);
+bool copyOriginalFig5(const QString& source, const QString& destination, QString& error);
 QString digest(const QByteArray& bytes);
 QString fileDigest(const QString& path);
 bool atomicWrite(const QString& path, const QByteArray& bytes, QString& error);

@@ -14,6 +14,26 @@ namespace {
 constexpr int scanInterval = 750;
 constexpr int connectionDeadline = 4000;
 constexpr int maxEndpoints = 128;
+
+bool validSnapshot(const QJsonObject& message, const QString& id, const QString& pid)
+{
+    if (message.contains("opening") && !designer::validUuid(message.value("opening"))) return false;
+    return message.size()==(message.contains("opening") ? 6 : 5) && message.value("ok")==true &&
+           message.value("version")==1 && message.value("id")==id && message.value("pid")==pid &&
+           validDesktopState(message.value("state").toObject());
+}
+
+bool ready(const QJsonObject& state)
+{
+    const auto project=state.value("project").toObject();
+    if (state.value("active")!="designer" || state.value("switching")!=false ||
+        project.value("open")!=true || project.value("channels")!=1) return false;
+    for (const auto& value:state.value("windows").toArray()) {
+        const auto w=value.toObject();
+        if (w.value("scenario")=="designer") return w.value("visible")==true && w.value("minimized")==false;
+    }
+    return false;
+}
 }
 
 DesktopDirectory::DesktopDirectory() : folder_(presenceFolder())
@@ -38,11 +58,11 @@ void DesktopDirectory::query(const QString& id, const QString& pid)
         current.pending = false;
         const auto message = QJsonDocument::fromJson(bytes).object();
         const auto state = message.value("state").toObject();
-        if (status != "200 OK" || message.size() != 5 || message.value("ok") != true || message.value("version") != 1
-            || message.value("id") != id || message.value("pid") != pid || !validDesktopState(state)) {
+        if (status != "200 OK" || !validSnapshot(message,id,pid)) {
             ++current.missed;
             return;
         }
+        current.opening = message.value("opening").toString();
         current.state = state;
         current.confirmed = clock_.elapsed();
         current.missed = 0;
@@ -99,6 +119,34 @@ void DesktopDirectory::request(QObject* client, const QJsonObject& command, Repl
              [reply = std::move(reply)](const QByteArray&,const QByteArray& bytes) {
         reply(QJsonDocument::fromJson(bytes).object());
     },it->pid);
+}
+
+bool DesktopDirectory::full(int pending) const
+{
+    return entries_.size()+pending>=maxEndpoints;
+}
+
+void DesktopDirectory::confirmOpening(QObject* client, const QString& pid, const QString& opening, Confirm reply) const
+{
+    QString id;
+    if (designer::validId(pid) && designer::validUuid(opening)) {
+        for (auto it=entries_.constBegin();it!=entries_.constEnd();++it) {
+            if (it->pid!=pid || it->opening!=opening || !it->listed || it->missed ||
+                it->confirmed<0 || clock_.elapsed()-it->confirmed>connectionDeadline) continue;
+            if (!id.isEmpty()) return reply({});
+            id=it.key();
+        }
+    }
+    if (id.isEmpty()) return reply({});
+    // Neither the project label nor a cached row proves the opening is
+    // still current. Ask the same GUI again before returning its address.
+    dispatch(client,presenceName(folder_,id),snapshotRequest(id),
+        [id,pid,opening,reply=std::move(reply)](const QByteArray& status,const QByteArray& bytes) {
+            const auto response=QJsonDocument::fromJson(bytes).object();
+            const bool confirmed=status=="200 OK" && validSnapshot(response,id,pid) &&
+                response.value("opening")==opening && ready(response.value("state").toObject());
+            reply(confirmed ? id : QString());
+        },pid);
 }
 
 QJsonObject DesktopDirectory::list() const

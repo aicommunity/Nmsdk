@@ -512,6 +512,73 @@ void longSocketPath()
 }
 #endif
 
+void openingLifecycle()
+{
+    QTemporaryDir root;
+    VERIFY(root.isValid() && qputenv("NMSDK_PORTAL_INSTANCES",root.path().toUtf8()));
+    const auto key=QUuid::createUuid().toString(QUuid::WithoutBraces);
+    const auto pid=QString::number(QCoreApplication::applicationPid());
+    auto marker=key;
+    auto snapshot=state();
+    int reads=0;
+    DesktopPresence launched,ordinary;
+    VERIFY(launched.start([&]{++reads;return snapshot;},{},[&]{return marker;}));
+    VERIFY(ordinary.start([&]{return snapshot;}));
+    DesktopDirectory dir;
+    waitFor([&]{return dir.list().value("instances").toArray().size()==2;},"no distinct windows");
+    const auto confirm=[&](const QString& target,const QString& nonce) {
+        QObject client;
+        bool answered=false;
+        QString id;
+        dir.confirmOpening(&client,target,nonce,[&](const QString& result){
+            id=result;
+            answered=true;
+        });
+        waitFor([&]{return answered;},"opening not checked");
+        return id;
+    };
+    VERIFY(!QJsonDocument(dir.list()).toJson().contains(key.toUtf8()));
+    VERIFY(confirm(pid,key).isEmpty()); // minimized
+    auto rows=snapshot.value("windows").toArray();
+    auto w=rows.at(1).toObject();
+    w["minimized"]=false;
+    rows.replace(1,w);
+    snapshot["windows"]=rows;
+    const auto earlier=reads;
+    VERIFY(confirm(pid,key)==launched.id() && reads>earlier);
+    VERIFY(confirm(pid+"1",key).isEmpty());
+    VERIFY(confirm(pid,QUuid::createUuid().toString(QUuid::WithoutBraces)).isEmpty());
+    snapshot["switching"]=true;
+    VERIFY(confirm(pid,key).isEmpty());
+    snapshot["switching"]=false;
+    snapshot["active"]="neuron-lab";
+    VERIFY(confirm(pid,key).isEmpty());
+    snapshot["active"]="designer";
+    auto project=snapshot.value("project").toObject();
+    project["channels"]=2;
+    snapshot["project"]=project;
+    VERIFY(confirm(pid,key).isEmpty());
+    project["channels"]=1;
+    snapshot["project"]=project;
+    w["visible"]=false;
+    rows.replace(1,w);
+    snapshot["windows"]=rows;
+    VERIFY(confirm(pid,key).isEmpty());
+    w["visible"]=true;
+    rows.replace(1,w);
+    snapshot["windows"]=rows;
+    VERIFY(confirm(pid,key)==launched.id());
+
+    // A close and reopen can leave the public state identical. A cached
+    // opening must no longer confirm this newly opened document.
+    marker.clear();
+    VERIFY(confirm(pid,key).isEmpty());
+    VERIFY(!QJsonDocument(dir.list()).toJson().contains("opening"));
+    launched.stop();
+    VERIFY(confirm(pid,key).isEmpty());
+    VERIFY(lookup(dir,ordinary.id()).value("connection")=="online");
+}
+
 void lifecycle()
 {
 #ifdef Q_OS_LINUX
@@ -585,6 +652,7 @@ int main(int argc, char** argv)
         if (argc != 2) return 2;
         if (app.arguments().at(1) == "Schema") schema();
         else if (app.arguments().at(1) == "Lifecycle") lifecycle();
+        else if (app.arguments().at(1) == "Opening") openingLifecycle();
         else return 2;
         std::printf("%s OK (Qt %s)\n",argv[1],qVersion());
         return 0;

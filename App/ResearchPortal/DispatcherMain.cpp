@@ -1,5 +1,7 @@
 #include "RunQueue.h"
 #include "DesktopDirectory.h"
+#include "DesignerOpening.h"
+#include "DesignerOpening.protocol.h"
 #include "DesktopPresence.protocol.h"
 #include "PilotDataReader.h"
 
@@ -24,12 +26,13 @@ int fail(const QString& message)
 
 // A local connection represents exactly one command. Only the dispatcher can
 // choose the executable and source project. Neither path travels through IPC.
-void serve(QLocalSocket* client, RunQueue& queue, DesktopDirectory& desktops)
+void serve(QLocalSocket* client, RunQueue& queue, DesktopDirectory& desktops,
+           DesignerOpening& openings)
 {
     client->setReadBufferSize(4097);
     QObject::connect(client,&QLocalSocket::disconnected,client,&QObject::deleteLater);
     QTimer::singleShot(5000,client,[client] {client->abort();});
-    const auto receive = [&queue,&desktops,client] {
+    const auto receive = [&queue,&desktops,&openings,client] {
         if (client->state() != QLocalSocket::ConnectedState) return;
         if (client->bytesAvailable() > 4096) {
             client->abort();
@@ -50,6 +53,10 @@ void serve(QLocalSocket* client, RunQueue& queue, DesktopDirectory& desktops)
             const auto response = compact(result) + '\n';
             if (client->write(response) != response.size()) client->abort();
         };
+        if (opening::request(command)) {
+            openings.handle(client,desktops,command,reply);
+            return;
+        }
         if (command.value("action") != "capture" && designer::validCommand(command)) {
             desktops.request(client,command,reply);
             return;
@@ -72,6 +79,7 @@ int main(int argc, char** argv)
     parser.addHelpOption();
     parser.addOption({"workspace","Local working directory containing queue and snapshots.","folder"});
     parser.addOption({"console","Absolute path to NeuroModelerConsole.","executable"});
+    parser.addOption({"gui","Enable opening independent copies with this absolute NeuroModeler path.","executable"});
     parser.addOption({"fig5","Approved Fig5 input directory containing project.ini.","folder"});
     parser.addOption({"data-dir","Approved archive directory.","folder",
                       QCoreApplication::applicationDirPath() + "/data"});
@@ -84,6 +92,16 @@ int main(int argc, char** argv)
     }
     const auto executable = QFileInfo(parser.value("console"));
     if (!executable.isFile() || !executable.isExecutable()) return fail("Missing console executable");
+    QString gui;
+    if (parser.isSet("gui")) {
+        const auto path=QDir::fromNativeSeparators(parser.value("gui"));
+        const QFileInfo program(path);
+        gui=program.canonicalFilePath();
+        if (parser.values("gui").size()!=1 || !program.isAbsolute() || path.startsWith("//") ||
+            !program.isFile() || !program.isExecutable() || !program.isNativePath() ||
+            gui.isEmpty() || gui.startsWith("//") || program==executable)
+            return fail("Invalid GUI executable");
+    }
     const auto project = QDir(parser.value("fig5")).canonicalPath();
     if (project.isEmpty() || !QFileInfo::exists(project + "/project.ini")) return fail("Missing Fig5 project");
     const QDir folder(parser.value("workspace"));
@@ -101,6 +119,7 @@ int main(int argc, char** argv)
     if (!queue.open(error)) return fail(error);
 
     DesktopDirectory desktops;
+    DesignerOpening openings(workspace,gui,project);
     QLocalServer server;
     server.setSocketOptions(QLocalServer::UserAccessOption);
     const auto name = dispatcherName(workspace);
@@ -108,7 +127,7 @@ int main(int argc, char** argv)
     QLocalServer::removeServer(name);
     if (!server.listen(name)) return fail(server.errorString());
     QObject::connect(&server,&QLocalServer::newConnection,&app,[&] {
-        while (auto* connection = server.nextPendingConnection()) serve(connection,queue,desktops);
+        while (auto* connection = server.nextPendingConnection()) serve(connection,queue,desktops,openings);
     });
     std::printf("READY\n");
     std::fflush(stdout);

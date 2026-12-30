@@ -71,11 +71,15 @@ async function request(path,command,controller=new AbortController()) {
     if(path==='/api/designer' && value?.ok===false && (reply.status===409 ||
        (reply.status===503 && value.error==='instance_unavailable'))) return value;
     if(reply.status===409 && value?.ok===false && typeof value.error==='string') {
+      if(path==='/api/instances' && command) {
+        if(Object.keys(value).length!==2 || !openErrors.has(value.error)) throw Error();
+        throw new Rejection(openErrors.get(value.error),value.error);
+      }
       const reason=messages.get(value.error) || designerErrors.get(value.error);
       if(command?.experiment===snapshot && (!reason || Object.keys(value).length!==2)) throw Error();
       throw new Rejection(reason || value.error,value.error);
     }
-    if(!reply.ok || value?.ok!==true || (path==='/api/designer' && reply.status!==200)) throw Error();
+    if(!reply.ok || value?.ok!==true || (command && path!=='/api/runs' && reply.status!==200)) throw Error();
     return value;
   } finally {clearTimeout(timeout);}
 }
@@ -151,6 +155,7 @@ function showInstances(state,note,rows=[]) {
     if(focused) rows.find(row=>row.dataset.instanceId===focused.instanceId && row.dataset.pid===focused.pid)
       ?.querySelector('button').focus({preventScroll:true});
   }
+  renderOpening();
 }
 
 async function pollInstances() {
@@ -180,6 +185,198 @@ async function pollInstances() {
       }
     }
   }
+}
+
+// Opening a GUI is separate from submitting a calculation. The browser only
+// sends a command UUID. Neither project paths nor executables cross this API.
+const openKey='NeuroModeler.openFig5.v1';
+const openErrors=new Map([
+  ['gui_disabled','Диспетчер не настроен для открытия новых окон NeuroModeler.'],
+  ['invalid_source','Не удалось проверить исходные файлы Fig5.'],
+  ['open_failed','Не удалось запустить Проектировщик. Проверьте установку NeuroModeler.'],
+  ['open_missing','Диспетчер не нашёл эту команду в текущей рабочей области.'],
+  ['storage_failed','Не удалось подготовить копию или прочитать запись об открытии. Проверьте рабочую папку.'],
+  ['open_limit','Достигнуто ограничение на открытие копий. Проверьте уже открытые окна.'],
+  ['open_unavailable','Сведения об открытии временно недоступны.']
+]);
+const openings=new Map();
+let opening, openConfirm, openTimer, openBusy=false;
+
+function saveOpenings() {
+  // A restored address is only a pin for comparison. Never trust a cached
+  // "ready" or a cached permission to repeat a command.
+  const history=Array.from(openings.values(),({command,id,pid,known})=>({command,id,pid,known}));
+  try {
+    sessionStorage.setItem(openKey,JSON.stringify({selected:opening.command,history}));
+  } catch { /* The current tab still has the command until reload. */ }
+}
+
+function restoreOpenings() {
+  try {
+    const data=JSON.parse(sessionStorage.getItem(openKey));
+    if(!uuid(data?.selected) || !Array.isArray(data.history) || data.history.length>20) return;
+    for(const entry of data.history) {
+      if(!uuid(entry?.command) || typeof entry.known!=='boolean') continue;
+      const {command,id,pid,known}=entry;
+      if((id!==undefined || pid!==undefined) && !(known && isId(id) && isId(pid))) continue;
+      openings.set(command,{command,id,pid,known,phase:'checking'});
+    }
+    opening=openings.get(data.selected);
+  } catch { /* Invalid history cannot authorize opening a window. */ }
+}
+
+function openedButton(s) {
+  const row=designerRow(s);
+  if(row?.dataset.current!=='true' || row.dataset.active!=='designer' ||
+     row.querySelector('.instanceProject').dataset.open!=='true') return;
+  return row.querySelector('[data-action="inspect"]');
+}
+
+function openingNote(s) {
+  if(s.phase==='ready') {
+    const button=openedButton(s);
+    const address='ID '+s.id+' · PID '+s.pid+'.';
+    if(!button) return 'Последнее подтверждение · '+address+' Ждём доступного окна в списке экземпляров.';
+    return 'Копия открыта · '+address+(button.disabled ?
+      ' Завершите правку или подтверждение в выбранном проекте перед переходом.' : '');
+  }
+  if(s.phase==='starting') return 'Проектировщик запускается. Ожидаем подтверждения открытия копии…';
+  if(s.phase==='checking') return 'Сверяем команду с диспетчером…';
+  if(s.phase==='sending') return 'Передаём команду открытия…';
+  if(s.phase==='missing') return openErrors.get('open_missing')+(s.known ?
+    ' Ранее был получен ответ. Проверьте рабочую область и список окон.' :
+    ' Проверьте рабочую область перед повтором.');
+  if(s.phase==='unconfirmed') return 'Открытие копии сейчас не подтверждено. Проверьте список окон и сверьте состояние ещё раз.';
+  if(s.phase==='rejected') return openErrors.get(s.error);
+  return 'Исход команды неизвестен. Сверьте состояние. Браузер не откроет ещё одно окно автоматически.';
+}
+
+function renderOpening() {
+  const s=opening, phase=s?.phase||'idle';
+  const panel=$('openPanel');
+  Object.assign(panel.dataset,{phase,command:s?.command||'',instanceId:phase==='ready' ? s.id : '',
+    pid:phase==='ready' ? s.pid : '',busy:openBusy});
+  $('openConfirmation').hidden=!openConfirm;
+  $('openNew').hidden=!!openConfirm;
+  $('openNew').disabled=openBusy || phase==='starting' || phase==='checking' ||
+    (!!s && !s.known && (phase==='unknown' || phase==='missing'));
+  $('openCommit').disabled=openBusy || !openConfirm;
+  $('openDetails').hidden=!s || !!openConfirm;
+  if(!s || openConfirm) return;
+  const history=$('openHistory');
+  $('openHistoryLabel').hidden=openings.size<2;
+  history.disabled=openBusy;
+  let i=0;
+  for(const entry of openings.values()) {
+    const label='№'+(++i)+' · '+(entry.pid ? 'PID '+entry.pid : entry.command.slice(0,8));
+    const option=history.options[i-1];
+    if(!option) history.add(new Option(label,entry.command));
+    else if(option.value!==entry.command || option.text!==label) {
+      option.text=label;
+      option.value=entry.command;
+    }
+  }
+  if(history.value!==s.command) history.value=s.command;
+  setText($('openCommand'),s.command);
+  setText($('openNote'),openingNote(s));
+  $('openCheck').disabled=openBusy;
+  $('openChoose').hidden=phase!=='ready';
+  $('openChoose').disabled=openBusy || phase!=='ready' || openedButton(s)?.disabled!==false;
+  $('openRetry').hidden=phase!=='missing' || s.known;
+  $('openRetry').disabled=openBusy;
+}
+
+async function checkOpening(send=false,choose=false) {
+  const s=opening, previous=designer;
+  if(!s || openBusy || openConfirm || !active()) return;
+  clearTimeout(openTimer);
+  openBusy=true;
+  const action=send ? 'openFig5' : 'openStatus';
+  if(send) s.phase='sending';
+  else if(!choose && s.phase!=='starting') s.phase='checking';
+  renderOpening();
+  try {
+    const reply=await request('/api/instances',{action,command:s.command});
+    const ready=reply.phase==='ready';
+    if(reply.command!==s.command || !['starting','unconfirmed','ready'].includes(reply.phase) ||
+       Object.keys(reply).length!==(ready ? 5 : 3) ||
+       (ready && (!isId(reply.id) || !isId(reply.pid) || (s.id && (reply.id!==s.id || reply.pid!==s.pid)) ||
+         [...openings.values()].some(other=>other!==s && other.id===reply.id))))
+      throw Error();
+    s.known=true;
+    s.phase=reply.phase;
+    if(ready) {
+      s.id=reply.id;
+      s.pid=reply.pid;
+      // Selection requires a fresh status and the matching live row. A
+      // delayed reply must never steal a selection made during the request.
+      if(choose && active() && designer===previous) {
+        const button=openedButton(s);
+        if(button && !button.disabled) button.click();
+      }
+      if(!openedButton(s)) pollInstances();
+    }
+  } catch(error) {
+    if(error instanceof Rejection) {
+      s.error=error.code;
+      s.phase=!send && s.error==='open_missing' ? 'missing' : 'rejected';
+      if(send) s.known=true;
+    } else s.phase='unknown';
+  } finally {
+    openBusy=false;
+    saveOpenings();
+    renderOpening();
+    // Only read-only status checks may run automatically, including after
+    // a timeout, a lost reply or a page reload.
+    if(active() && (s.phase==='starting' || (send && s.phase==='unknown')))
+      openTimer=setTimeout(()=>checkOpening(),s.phase==='starting' ? 850 : 2000);
+  }
+}
+
+function bindOpening() {
+  restoreOpenings();
+  renderOpening();
+  const confirm=retry=>{
+    if(openBusy || openConfirm || (retry && (opening?.phase!=='missing' || opening.known))) return;
+    openConfirm=retry ? opening.command : crypto.randomUUID();
+    setText($('openConfirmTitle'),retry ? 'Повторить команду '+openConfirm+'?' : 'Открыть новый Проектировщик с копией Fig5?');
+    setText($('openScope'),(retry ? 'Используется прежний номер команды. ' :
+      opening ? 'Это новая команда. Ранее открытые окна останутся открытыми. ' : '')+
+      'Диспетчер создаст отдельную папку с копией исходного Fig5. Амплитуда — 1. Правки из других окон в неё не переносятся.');
+    setText($('openCommit'),retry ? 'Повторить команду' : 'Открыть в новом окне');
+    renderOpening();
+    $('openConfirmTitle').focus({preventScroll:true});
+    $('openConfirmation').scrollIntoView({block:'nearest'});
+  };
+  $('openNew').onclick=()=>confirm(false);
+  $('openRetry').onclick=()=>confirm(true);
+  $('openBack').onclick=()=>{
+    const retry=opening?.command===openConfirm;
+    openConfirm=null;
+    renderOpening();
+    $(retry ? 'openRetry' : 'openNew').focus();
+  };
+  $('openConfirmation').onkeydown=event=>{
+    if(event.key==='Escape') $('openBack').click();
+  };
+  $('openCommit').onclick=()=>{
+    if(!openConfirm || openBusy) return;
+    opening={command:openConfirm,phase:'sending',known:false};
+    openings.set(openConfirm,opening);
+    if(openings.size>20) openings.delete(openings.keys().next().value);
+    openConfirm=null;
+    saveOpenings();
+    checkOpening(true);
+    $('openNote').focus({preventScroll:true});
+  };
+  $('openHistory').onchange=event=>{
+    if(openBusy || openConfirm || !openings.has(event.target.value)) return;
+    opening=openings.get(event.target.value);
+    saveOpenings();
+    checkOpening();
+  };
+  $('openCheck').onclick=()=>checkOpening();
+  $('openChoose').onclick=()=>checkOpening(false,true);
 }
 
 // The list is replaced during discovery. Keep the edit target and the unsent
@@ -273,6 +470,7 @@ function renderDesigner() {
   $('designerRefresh').disabled=busy || s.lost;
   setText($('designerNote'),designerMessage(s,current,value));
   for(const row of $('instances').children) designerButton(row);
+  renderOpening();
 }
 
 function validChannels(channels) {
@@ -1115,6 +1313,7 @@ function bindDesigner() {
     designer=null;
     $('designerPanel').hidden=true;
     if(row) designerButton(row);
+    renderOpening();
     const button=row?.querySelector('button');
     (button && !button.hidden && !button.disabled ? button : $('instanceTitle')).focus();
   };
@@ -1457,6 +1656,7 @@ async function openResult(run) {
 export function start(archiveReady) {
   $('dispatch').hidden=false;
   bindDesigner();
+  bindOpening();
   restorePending();
   $('submitRun').onclick=()=>send({action:'submit',command:crypto.randomUUID(),experiment,paused:$('startPaused').checked});
   $('retryCommand').onclick=()=>{if(pending) send(pending);};
@@ -1492,6 +1692,7 @@ export function start(archiveReady) {
   function visibility() {
     if(active()) showInstances('loading','Запрашиваем сведения об окнах…');
     pollInstances();
+    if(opening && active() && !openConfirm) checkOpening();
     if(designer?.app) {
       stopApplication(designer.app);
       if(active()) readApplication(designer);

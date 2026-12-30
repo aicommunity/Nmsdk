@@ -158,6 +158,25 @@ bool pilot(const ExperimentRecord& job)
 }
 } // namespace
 
+bool verifyOriginalFig5(const QString& folder)
+{
+    QString error;
+    QByteArray manifest;
+    return copyInputs(folder,{},manifest,error,true,{});
+}
+
+bool copyOriginalFig5(const QString& source, const QString& destination, QString& error)
+{
+    // The source may contain old charts and logs. A new copy must contain
+    // exactly the five approved files, with identical bytes on readback.
+    QByteArray original, written, checked;
+    if (!copyInputs(source,{},original,error,false,{})) return fail(error,"invalid_source");
+    if (destination.isEmpty() || !copyInputs(source,destination,written,error,false,{}) ||
+        !copyInputs(destination,{},checked,error,true,{}) || written!=original || checked!=original)
+        return fail(error,"storage_failed");
+    return true;
+}
+
 QString dispatcherName(const QString& workspace)
 {
     auto path = QDir(workspace).canonicalPath();

@@ -224,6 +224,35 @@
           <span class="tag">На этом компьютере</span>
         </div>
         <p id="instanceNote" class="note" role="status">Запрашиваем сведения об окнах…</p>
+        <section id="openPanel" aria-labelledby="openTitle" data-phase="idle">
+          <div class="storageHead">
+            <div>
+              <h3 id="openTitle" tabindex="-1">Копия Fig5 в новом окне</h3>
+              <p>Откройте исходный проект в отдельном Проектировщике. Расчёт начнётся только по вашей команде.</p>
+            </div>
+            <button type="button" class="quiet" id="openNew" aria-controls="openConfirmation">Открыть копию Fig5</button>
+          </div>
+          <div id="openConfirmation" role="group" aria-labelledby="openConfirmTitle" hidden>
+            <strong id="openConfirmTitle" tabindex="-1"></strong>
+            <p id="openScope"></p>
+            <div class="storageButtons">
+              <button type="button" class="quiet" id="openBack">Назад</button>
+              <button type="button" class="primary" id="openCommit" aria-describedby="openConfirmTitle openScope">Открыть в новом окне</button>
+            </div>
+          </div>
+          <div id="openDetails" hidden>
+            <label id="openHistoryLabel" hidden>Открытия в этой вкладке
+              <select id="openHistory"></select>
+            </label>
+            <p class="openToken">Команда <code id="openCommand"></code></p>
+            <p id="openNote" role="status" tabindex="-1" aria-atomic="true"></p>
+            <div class="storageButtons">
+              <button type="button" class="primary" id="openChoose" aria-controls="designerPanel" hidden>Перейти к параметрам копии</button>
+              <button type="button" class="quiet" id="openRetry" aria-controls="openConfirmation" hidden>Повторить ту же команду</button>
+              <button type="button" class="link" id="openCheck">Сверить состояние</button>
+            </div>
+          </div>
+        </section>
         <ul id="instances" aria-labelledby="instanceTitle" hidden></ul>
         <template id="instanceRow">
           <li>

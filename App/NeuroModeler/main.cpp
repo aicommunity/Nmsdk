@@ -40,6 +40,9 @@
 #include "../../../Rdk/Core/Application/Qt/UProjectDeployerQt.h"
 #include "../../../Rdk/GUI/Qt/UGuiModelSnapshot.h"
 #include "../../../Rdk/GUI/Qt/Plot/WatchDebug.h"
+#ifdef NMSDK_GUI_PRESENCE
+#include "PortalOpening.h"
+#endif
 
 #ifdef NMSDK_EDUCATION_TEST
 #include "../../Scripts/Education/Capture.h"
@@ -236,6 +239,11 @@ int main(int argc, char *argv[])
         settings.sync();
         if (settings.status() != QSettings::NoError) return 2;
     }
+    NMSDK::portal::PortalOpening opening;
+    if (!opening.prepare(a)) {
+        qCritical() << "Invalid or unavailable isolated Designer opening";
+        return 2;
+    }
 #endif
     a.setQuitOnLastWindowClosed(false);
     // Qt may call setlocale(LC_ALL, "") during QApplication init; keep numeric C
@@ -277,6 +285,11 @@ int main(int argc, char *argv[])
     parser.addOption(watchDebugOption);
     parser.addOption(QCommandLineOption("scenario","Workspace to open (designer, structural-training or neuron-lab).","id"));
     parser.addOption(QCommandLineOption("select-scenario","Show the workspace chooser."));
+#ifdef NMSDK_GUI_PRESENCE
+    QCommandLineOption portalOpen("portal-open","Open a dispatcher-prepared Fig5 copy.","uuid");
+    portalOpen.setFlags(QCommandLineOption::HiddenFromHelp);
+    parser.addOption(portalOpen);
+#endif
     parser.process(a);
     a.setApplicationVersion(QString::fromLatin1(nmsdk::build_version()));
 
@@ -302,6 +315,9 @@ int main(int argc, char *argv[])
         for(int i=1; i<original.size(); ++i)
         {
             const QString token = original[i];
+#ifdef NMSDK_GUI_PRESENCE
+            if(token=="--portal-open"){++i;continue;}
+#endif
             if(token=="--scenario"){++i;continue;}
             if(token=="--select-scenario" || token.startsWith("--scenario=") ||
                token.startsWith("--config=") || token.startsWith("--calc-time="))continue;
@@ -435,8 +451,17 @@ int main(int argc, char *argv[])
     });
     eventTimer->start(50); // Обрабатывать события каждые 50 мс для обеспечения отзывчивости
 
-     int init_res=AppCore.Init(QApplication::applicationFilePath().toLocal8Bit().constData(), "NeuroModeler.ini",
-                  (QApplication::applicationDirPath()+"/EventsLog/").toLocal8Bit().constData(), default_user_name,
+    QString startupIni = "NeuroModeler.ini";
+    QString startupLog = QApplication::applicationDirPath()+"/EventsLog/";
+#ifdef NMSDK_GUI_PRESENCE
+    if (opening.enabled()) {
+        opening.isolate(AppCore.application,AppCore.serverControl);
+        startupIni = opening.profile()+"/NeuroModeler.ini";
+        startupLog = opening.profile()+"/EventsLog/";
+    }
+#endif
+     int init_res=AppCore.Init(QApplication::applicationFilePath().toLocal8Bit().constData(), startupIni.toLocal8Bit().constData(),
+                  startupLog.toLocal8Bit().constData(), default_user_name,
                   forwardedArgc, forwardedArgv);
 
      // Останавливаем таймер после завершения инициализации (включая случай отмены)
@@ -458,6 +483,19 @@ int main(int argc, char *argv[])
      if(init_res != 0)
       return init_res;
 
+#ifdef NMSDK_GUI_PRESENCE
+    if (opening.enabled()) {
+        if (!AppCore.application.IsInit() || AppCore.application.IsTestMode() ||
+            AppCore.application.GetProjectOpenFlag() || !AppCore.application.GetLastProjectsList().empty() ||
+            !AppCore.startProjectName.empty() || AppCore.autoexecLastProjectFlag ||
+            AppCore.autoStartProjectFlag || AppCore.exitAfterCalcFlag || AppCore.calcTimeIntervalSec != 0. ||
+            AppCore.hideAdminForm || AppCore.startMinimized || AppCore.serverAutostartFlag ||
+            AppCore.serverAddress != "127.0.0.1" || AppCore.serverPort != 0) {
+            qCritical() << "Unexpected startup configuration for isolated Designer";
+            return 2;
+        }
+    }
+#endif
     if(!cliConfigPath.isEmpty())
     {
         AppCore.startProjectName = cliConfigPath.toLocal8Bit().constData();
@@ -564,6 +602,12 @@ int main(int argc, char *argv[])
         designer->shell=shell;
         designer->open=[&,shell](const QString& file){
             shell->applyStartupVisibility(startup && AppCore.hideAdminForm!=0,startup && AppCore.startMinimized!=0);
+#ifdef NMSDK_GUI_PRESENCE
+            if (opening.enabled() && startup) {
+                opening.open(application,file);
+                return;
+            }
+#endif
             if(application.GetProjectOpenFlag()){
                 RDK::UIVisualControllerStorage::AfterLoadProject();
             }else{
@@ -589,7 +633,12 @@ int main(int argc, char *argv[])
 #ifdef NMSDK_EDUCATION_TEST
     scenario="designer";choose=false;
 #endif
-    if(!controller.start(scenario,cliConfigPath,choose,!automation && cliConfigPath.isEmpty()))return 0;
+    if(!controller.start(scenario,cliConfigPath,choose,!automation && cliConfigPath.isEmpty())) {
+#ifdef NMSDK_GUI_PRESENCE
+        if (opening.enabled()) return 2;
+#endif
+        return 0;
+    }
     startup=false;
     auto configureAutomation = [&]()
     {
@@ -642,6 +691,11 @@ int main(int argc, char *argv[])
         EducationTest::capture(AppCore.application, w);
 #endif
 #ifdef NMSDK_GUI_PRESENCE
+    if (opening.enabled() && (!designerHost || controller.activeWindow()!=designerHost.data() ||
+                              !opening.ready(application,*designerHost))) {
+        qCritical() << "Isolated Fig5 did not open in a stopped, visible Designer";
+        return 2;
+    }
     const auto readDesktop=[&]{
         auto state=controller.windowSnapshot();
         const bool open=application.GetProjectOpenFlag();
@@ -650,7 +704,7 @@ int main(int argc, char *argv[])
         return state;
     };
     auto lastStable=readDesktop();
-    presence.start([&]() -> QJsonObject {
+    const bool registered = presence.start([&]() -> QJsonObject {
         // A modal dialog can run a nested event loop between suspend() and activate().
         if(controller.isSwitching()){
             auto state=lastStable;
@@ -664,7 +718,11 @@ int main(int argc, char *argv[])
             (controller.isSwitching() || controller.activeWindow()!=designerHost.data())))
             return {{"ok",false},{"error","designer_unavailable"}};
         return designerCommands.handle(*designerHost,projectLabel(application),command);
-    });
+    },[&]{ return opening.token(application); });
+    if (opening.enabled() && !registered) {
+        qCritical() << "Cannot register isolated Designer";
+        return 2;
+    }
 #endif
     const int result=a.exec();
 #ifdef NMSDK_GUI_PRESENCE
