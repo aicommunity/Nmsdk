@@ -57,7 +57,7 @@ async function request(path,command,controller=new AbortController()) {
        (reply.status===503 && value.error==='instance_unavailable'))) return value;
     if(reply.status===409 && value?.ok===false && typeof value.error==='string')
       throw new Rejection(messages.get(value.error) || value.error);
-    if(!reply.ok || value?.ok!==true) throw Error();
+    if(!reply.ok || value?.ok!==true || (path==='/api/designer' && reply.status!==200)) throw Error();
     return value;
   } finally {clearTimeout(timeout);}
 }
@@ -75,7 +75,7 @@ function designerButton(row) {
   const selected=designer?.id===instanceId && designer.pid===pid;
   button.hidden=active!=='designer';
   button.disabled=button.hidden || current!=='true' || row.querySelector('.instanceProject').dataset.open!=='true' ||
-    !!(designer && !selected && (designer.draft || designer.writing));
+    !!(designer && !selected && (designer.draft || designer.writing || storageLocked(designer)));
   button.setAttribute('aria-expanded',String(selected));
 }
 
@@ -219,6 +219,7 @@ function designerMessage(s,current,value) {
 
 function renderDesigner() {
   const s=designer, panel=$('designerPanel');
+  renderStorage(s);
   const current=s.view?.channels.find(c=>c.channel===s.channel);
   const amplitude=current?.amplitude, value=designerValue();
   const unavailable=!!s.error || amplitude==null;
@@ -239,17 +240,24 @@ function renderDesigner() {
   if(select.length!==channels.length || channels.some((c,i)=>select.options[i].value!==c.channel))
     select.replaceChildren(...channels.map(c=>new Option('Канал '+c.index,c.channel)));
   if(select.value!==s.channel) select.value=s.channel||'';
-  const busy=s.writing || s.checking;
+  const busy=s.writing || s.checking || storageLocked(s);
   select.disabled=busy || s.draft || !!s.error || !current;
   input.disabled=!s.view || (unavailable && !s.draft);
   input.readOnly=busy || unavailable;
   input.setAttribute('aria-invalid',String(s.draft && value===null));
-  $('designerApply').disabled=busy || unavailable || !!s.gate || value===null || value===amplitude;
-  $('designerClose').disabled=s.writing || s.draft;
+  $('designerApply').disabled=busy || unavailable || s.stale || !!s.gate || value===null || value===amplitude;
+  $('designerClose').disabled=s.writing || s.draft || storageLocked(s);
   $('designerReset').disabled=busy || !s.draft;
   $('designerRefresh').disabled=busy || s.lost;
   setText($('designerNote'),designerMessage(s,current,value));
   for(const row of $('instances').children) designerButton(row);
+}
+
+function validChannels(channels) {
+  return Array.isArray(channels) && channels.length<=128 &&
+    channels.every((c,i)=>uuid(c?.channel) && c.index===i &&
+      (c.amplitude===null || Number.isFinite(c.amplitude)) && Object.keys(c).length===3) &&
+    new Set(channels.map(c=>c.channel)).size===channels.length;
 }
 
 function checkDesignerReply(s,reply,edit) {
@@ -261,9 +269,7 @@ function checkDesignerReply(s,reply,edit) {
   }
   const {channels,project,revision,label,dirty}=reply;
   if(!uuid(project) || !uuid(revision) || typeof label!=='string' || label.length>100 ||
-     /[\\/:]/.test(label) || typeof dirty!=='boolean' || !Array.isArray(channels) || channels.length>128 ||
-     channels.some((c,i)=>!uuid(c.channel) || c.index!==i || !(c.amplitude===null || Number.isFinite(c.amplitude))) ||
-     new Set(channels.map(c=>c.channel)).size!==channels.length) throw Error();
+     /[\\/:]/.test(label) || typeof dirty!=='boolean' || !validChannels(channels)) throw Error();
   const selected=channels.find(c=>c.channel===s.channel);
   if(edit && (reply.command!==edit.command || typeof reply.replayed!=='boolean' ||
       reply.project!==edit.project || reply.applied!==edit.value || reply.applied!==selected?.amplitude)) throw Error();
@@ -283,7 +289,7 @@ function designerFailure(s,error) {
 }
 
 async function inspectDesigner(s,manual=false) {
-  if(s.writing || s.lost || (!manual && s.read)) return;
+  if(s.writing || s.lost || storageSending(s) || (!manual && s.read)) return;
   s.read?.abort();
   const controller=s.read=new AbortController();
   s.checking=manual;
@@ -357,14 +363,244 @@ async function applyDesigner() {
   }
 }
 
+// A receipt describes the requested revision. Only a separate inspect may
+// replace the live values, even if an earlier acknowledgement is replayed.
+const storageSending=s=>['saving','checking'].includes(s.storage?.state);
+const storageLocked=s=>storageSending(s) || s.storage?.state==='confirm';
+const diskErrors=new Map([
+  ...designerErrors,
+  ['revision_conflict','Проект изменился. Сверьте его с текущими данными и выберите действие заново.'],
+  ['disk_conflict','Файлы на диске изменились. Сверьте версии проекта в Проектировщике.'],
+  ['busy','Каталог проекта занят. Дождитесь окончания записи.'],
+  ['save_failed','Сохранить проект не удалось. Проверьте файлы и журнал Проектировщика.'],
+  ['copy_unavailable','Каталог копий недоступен. Проверьте параметры размещения и права на запись.']
+]);
+const copyLocation=command=>'По умолчанию — «Документы»/NeuroModeler/Copies/NM-'+command+
+  '/project.ini. Администратор может задать другую папку в NMSDK_PORTAL_COPIES.';
+const sameChannels=(a,b)=>a.length===b.length && a.every((row,i)=>
+  row.channel===b[i].channel && row.index===b[i].index && row.amplitude===b[i].amplitude);
+
+function canStore(s) {
+  const row=designerRow(s);
+  return !!s.view?.channels.length && !s.draft && !s.writing && !s.error && !s.lost && !s.stale && !s.gate &&
+    row?.dataset.current==='true' && row.dataset.active==='designer' &&
+    row.querySelector('.instanceProject').dataset.open==='true';
+}
+
+// Keep an unresolved operation available after closing the panel or reloading
+// the tab. A restored request can only be used for a read-only receipt query.
+const outstanding=new Map();
+const storageKey=(id,pid)=>'NeuroModeler.designer.pending.v1.'+id+'.'+pid;
+function rememberStorage(s,pending) {
+  const key=storageKey(s.id,s.pid);
+  if(pending) outstanding.set(key,{target:pending.target,channels:pending.channels});
+  else outstanding.delete(key);
+  try {
+    if(pending) sessionStorage.setItem(key,JSON.stringify(outstanding.get(key)));
+    else sessionStorage.removeItem(key);
+  } catch { /* The in-memory record remains available until reload. */ }
+}
+
+function restoreStorage(id,pid) {
+  const key=storageKey(id,pid);
+  try {
+    const saved=outstanding.get(key) || JSON.parse(sessionStorage.getItem(key));
+    if(!saved) return;
+    const {target,channels}=saved;
+    if(target.id===id && target.pid===pid && Object.keys(target).length===6 &&
+       ['save','copy'].includes(target.operation) && uuid(target.project) && uuid(target.revision) &&
+       uuid(target.command) && validChannels(channels) && channels.length)
+      return {state:'unknown',target,channels};
+  } catch { /* Never send a malformed address. */ }
+}
+
+function renderProof(p) {
+  const proof=$('designerProof'), r=p?.receipt;
+  proof.hidden=!r;
+  if(!r || proof.dataset.command===r.command) return;
+  Object.assign(proof.dataset,{command:r.command,destination:r.destination,sha256:r.sha256,
+    files:r.files,replayed:r.replayed});
+  setText($('designerDestination'),r.operation==='copy' ? copyLocation(r.command) : 'Исходный каталог проекта');
+  setText($('designerFiles'),String(r.files));
+  setText($('designerHash'),r.sha256);
+  setText($('designerProofCommand'),r.command);
+  setText($('designerProofRevision'),r.revision);
+  const list=$('designerProofChannels');
+  list.replaceChildren(...r.channels.map(c=>{
+    const item=document.createElement('li');
+    item.textContent='Канал '+c.index+' · '+(c.amplitude===null ? 'недоступна' : decimal(c.amplitude));
+    return item;
+  }));
+  list.tabIndex=r.channels.length>4 ? 0 : -1;
+  proof.open=true;
+}
+
+function renderStorage(s) {
+  const p=s.storage, target=p?.target, copy=target?.operation==='copy';
+  if(p?.state==='confirm' && (!canStore(s) || target.project!==s.view.project ||
+     target.revision!==s.view.revision || p.label!==s.view.label || p.dirty!==s.view.dirty ||
+     !sameChannels(p.channels,s.view.channels))) {
+    p.state='rejected';
+    p.note='Подтверждение отменено. Данные изменились или связь прервалась. Сверьте проект перед записью.';
+  }
+  const state=p?.state||'idle', confirm=state==='confirm', unknown=state==='unknown';
+  const recovery=unknown || state==='checking';
+  Object.assign($('designerStorage').dataset,{state,operation:target?.operation||'',
+    command:target?.command||'',revision:target?.revision||''});
+  $('designerChoices').hidden=confirm || recovery || state==='saving';
+  $('designerSave').disabled=$('designerCopy').disabled=storageLocked(s) || recovery || s.checking || !canStore(s);
+  setText($('designerStorageHint'),s.draft ? 'Перед записью примените правку или сбросьте ввод.' :
+    'Сохраняются все каналы открытого проекта и настройки графиков.');
+  $('designerConfirmation').hidden=!confirm;
+  if(confirm) {
+    setText($('designerConfirmTitle'),(copy ? 'Создать независимую копию' : 'Записать изменения в файлы')+
+      ' проекта «'+(s.view.label.trim() || 'Без названия')+'»?');
+    setText($('designerScope'),'Проектировщик · PID '+s.pid+' · каналов — '+p.channels.length+'. '+
+      (copy ? 'Копия включит текущие изменения. Исходный проект останется открытым без записи в его файлы.' :
+        'Проектировщик обновит весь проект в исходном каталоге, включая изменения из окна программы.'));
+    $('designerLocation').hidden=!copy;
+    if(copy) setText($('designerLocation'),copyLocation(target.command));
+    setText($('designerCommit'),copy ? 'Подтвердить копирование' : 'Подтвердить запись');
+  }
+  $('designerCommit').disabled=!confirm || s.checking;
+  $('designerRecovery').hidden=!recovery;
+  if(recovery) {
+    setText($('designerPendingId'),target.command);
+    $('designerPendingLocation').hidden=!copy;
+    if(copy) setText($('designerPendingLocation'),copyLocation(target.command));
+  }
+  $('designerReceipt').disabled=!unknown || s.checking || s.writing;
+  $('designerRelease').hidden=!unknown || !p.checked;
+  $('designerRelease').disabled=s.checking || s.writing;
+  let note=p?.note||'';
+  if(unknown) note=(note || 'Исход записи неизвестен.')+' Запрос квитанции не повторяет запись.'+
+    (p.checked ? ' Перед завершением сверки проверьте файлы вручную.' : '');
+  if(state==='saving') note=copy ? 'Создаём независимую копию…' : 'Сохраняем проект…';
+  if(state==='checking') note='Запрашиваем только квитанцию…';
+  if(state==='confirmed') note=(copy ? 'Создание независимой копии подтверждено.' : 'Запись проекта подтверждена.')+
+    (p.receipt.replayed ? ' Получена прежняя квитанция.' : '')+' Текущие параметры показаны отдельно.';
+  if((unknown || state==='confirmed') && (s.error==='project_changed' || (s.view && target.project!==s.view.project)))
+    note='Команда относится к ранее открытому проекту. '+note;
+  setText($('designerStorageNote'),note);
+  renderProof(p);
+}
+
+function checkReceipt(p,reply) {
+  const {target:t,channels}=p;
+  if(reply.ok===false) {
+    const {error}=reply;
+    if(error==='instance_unavailable' && Object.keys(reply).length===2)
+      return p.checked ? null : diskErrors.get(error);
+    if(reply.version!==1 || reply.id!==t.id || reply.pid!==t.pid || Object.keys(reply).length!==5)
+      throw Error();
+    if(error==='verification_failed') {
+      p.note='Запись не подтверждена. Обязательно проверьте файлы вручную.';
+      return null;
+    }
+    if(error==='receipt_missing') {
+      p.note='Квитанция не найдена. Исход записи неизвестен.';
+      return null;
+    }
+    // A refusal of a read says nothing about the original write.
+    if(p.checked) {
+      p.note='Не удалось прочитать квитанцию. Исход записи неизвестен.';
+      return null;
+    }
+    return diskErrors.get(error);
+  }
+  if(reply.ok!==true || reply.version!==1 || Object.keys(reply).length!==13 ||
+     Object.entries(t).some(([key,value])=>reply[key]!==value) ||
+     reply.destination!==(t.operation==='save' ? 'original' : 'NM-'+t.command) ||
+     typeof reply.sha256!=='string' || !/^[0-9a-f]{64}$/.test(reply.sha256) ||
+     !Number.isSafeInteger(reply.files) || reply.files<=0 || typeof reply.replayed!=='boolean' ||
+     (p.checked && !reply.replayed) ||
+     !validChannels(reply.channels) || !sameChannels(channels,reply.channels)) throw Error();
+  p.receipt=reply;
+}
+
+async function submitStorage(check) {
+  const s=designer, p=s?.storage;
+  if(!p || s.writing || s.checking || p.state!==(check ? 'unknown' : 'confirm')) return;
+  if(!check) {
+    renderStorage(s);
+    if(p.state!=='confirm') return renderDesigner();
+    rememberStorage(s,p);
+  }
+  s.read?.abort();
+  s.read=null;
+  p.checked=check;
+  p.state=check ? 'checking' : 'saving';
+  p.note='';
+  const {operation,...address}=p.target;
+  const command=check ? {action:'receipt',operation,...address} : {action:operation,...address};
+  renderDesigner();
+  try {
+    const reply=await request('/api/designer',command);
+    const refusal=checkReceipt(p,reply);
+    if(refusal) p.note=reply.error==='save_failed' ? refusal : 'Команда отклонена. '+refusal;
+    p.state=p.receipt ? 'confirmed' : refusal ? 'rejected' : 'unknown';
+  } catch {
+    p.state='unknown';
+    p.note='Не удалось получить и сверить квитанцию. Исход записи неизвестен.';
+  }
+  if(p.state!=='unknown') rememberStorage(s,null);
+  if(!check) {
+    s.stale=true;
+    s.applied=false;
+    s.notice='';
+  }
+  renderDesigner();
+  if(active()) {
+    if(document.activeElement===document.body) $('designerStorageNote').focus({preventScroll:true});
+    inspectDesigner(s);
+  }
+}
+
+function bindStorage() {
+  const begin=operation=>{
+    const s=designer;
+    if(!s || !canStore(s) || s.checking || storageLocked(s) || s.storage?.state==='unknown') return;
+    const {project,revision,channels,dirty,label}=s.view;
+    const target={operation,id:s.id,pid:s.pid,command:crypto.randomUUID(),project,revision};
+    s.storage={state:'confirm',target,channels,dirty,label};
+    renderDesigner();
+    $('designerConfirmTitle').focus({preventScroll:true});
+    $('designerConfirmation').scrollIntoView({block:'nearest'});
+  };
+  $('designerSave').onclick=()=>begin('save');
+  $('designerCopy').onclick=()=>begin('copy');
+  $('designerCommit').onclick=()=>submitStorage(false);
+  $('designerReceipt').onclick=()=>submitStorage(true);
+  $('designerCancel').onclick=()=>{
+    if(designer?.storage?.state!=='confirm') return;
+    const action=designer.storage.target.operation;
+    designer.storage=null;
+    renderDesigner();
+    $(action==='save' ? 'designerSave' : 'designerCopy').focus();
+  };
+  $('designerConfirmation').onkeydown=event=>{
+    if(event.key==='Escape') $('designerCancel').click();
+  };
+  $('designerRelease').onclick=()=>{
+    const s=designer;
+    if(s?.storage?.state!=='unknown' || !s.storage.checked) return;
+    rememberStorage(s,null);
+    s.storage=null;
+    renderDesigner();
+    inspectDesigner(s,true);
+    $('designerStorageTitle').focus();
+  };
+}
+
 function bindDesigner() {
+  bindStorage();
   $('instances').onclick=event=>{
     const button=event.target.closest('button[data-action="inspect"]');
     if(!button || button.disabled || button.hidden) return;
     const {instanceId:id,pid}=button.closest('li').dataset;
     if(designer?.id!==id || designer.pid!==pid) {
       designer?.read?.abort();
-      designer={id,pid,draft:false,lost:false,writing:false};
+      designer={id,pid,draft:false,lost:false,writing:false,storage:restoreStorage(id,pid)};
       $('designerValue').value='';
       $('designerPanel').hidden=false;
       inspectDesigner(designer,true);

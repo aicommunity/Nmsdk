@@ -2,6 +2,10 @@
 #include "DesktopPresence.h"
 #include "DesktopPresence.protocol.h"
 #include "PortalBridge.h"
+#ifdef Q_OS_LINUX
+#include "RunFiles.h"
+#include <QFile>
+#endif
 
 #include <QCoreApplication>
 #include <QElapsedTimer>
@@ -59,10 +63,32 @@ QJsonObject edit(const QString& id)
             {"property","Amplitude"},{"value",0.5}};
 }
 
+QJsonObject disk(const QString& id, const QString& pid, const QString& operation, bool lookup = false)
+{
+    const auto sample = edit(id);
+    QJsonObject request{{"action",operation},{"id",id},{"pid",pid},{"command",sample.value("command")},
+                        {"project",sample.value("project")},{"revision",sample.value("revision")}};
+    if (lookup) {
+        request.insert("action","receipt");
+        request.insert("operation",operation);
+    }
+    return request;
+}
+
 QJsonObject result(const QJsonObject& request)
 {
     const auto sample = edit(request.value("id").toString());
     const auto row = QJsonObject{{"channel",sample.value("channel")},{"index",0},{"amplitude",0.5}};
+    if (request.contains("pid")) {
+        const bool lookup = request.value("action") == "receipt";
+        const auto operation = request.value(lookup ? "operation" : "action");
+        const auto destination = operation == "save" ? QStringLiteral("original") :
+                                 QStringLiteral("NM-") + sample.value("command").toString();
+        return {{"ok",true},{"operation",operation},{"command",sample.value("command")},
+                {"project",sample.value("project")},{"revision",sample.value("revision")},
+                {"destination",destination},{"sha256",QString(64,'a')},{"files",5},
+                {"channels",QJsonArray{row}},{"replayed",lookup}};
+    }
     QJsonObject reply{{"ok",true},{"project",sample.value("project")},{"label","Fig5"},
                       {"revision","e1234567-89ab-4cde-8fed-0123456789ab"},{"dirty",true},
                       {"channels",QJsonArray{row}}};
@@ -72,6 +98,79 @@ QJsonObject result(const QJsonObject& request)
         reply.insert("replayed",false);
     }
     return reply;
+}
+
+void diskSchema()
+{
+    const auto rejected = [](const QJsonObject& request, QJsonObject reply,
+                             const QString& key, const QJsonValue& value) {
+        reply.insert(key,value);
+        VERIFY(!designer::validReply(request,reply));
+    };
+    for (const auto* operation : {"save","copy"}) {
+        const auto write = disk("7","51",operation);
+        const auto lookup = disk("7","51",operation,true);
+        for (const auto& request : {write,lookup}) {
+            VERIFY(designer::validCommand(request));
+            VERIFY(designer::mutates(request) == (request == write));
+            for (const auto& key : request.keys()) {
+                auto missing = request;
+                missing.remove(key);
+                VERIFY(!designer::validCommand(missing));
+            }
+            auto extra = request;
+            extra.insert("destination","original");
+            VERIFY(!designer::validCommand(extra));
+        }
+        auto reply = result(write);
+        reply.insert("version",1);
+        reply.insert("id","7");
+        reply.insert("pid","51");
+        VERIFY(designer::validReply(write,reply,"51"));
+        VERIFY(!designer::validReply(write,reply,"52"));
+        VERIFY(!designer::validReply(lookup,reply)); // Must acknowledge an earlier write.
+        reply.insert("replayed",true);
+        VERIFY(designer::validReply(lookup,reply));
+        VERIFY(designer::validReply(write,reply));
+        for (const auto& key : reply.keys()) {
+            auto missing = reply;
+            missing.remove(key);
+            VERIFY(!designer::validReply(lookup,missing));
+        }
+        for (const auto* key : {"command","project","revision"})
+            rejected(lookup,reply,key,"e1234567-89ab-4cde-8fed-0123456789ab");
+        rejected(lookup,reply,"id","8");
+        rejected(lookup,reply,"pid","52");
+        rejected(lookup,reply,"operation",reply.value("operation") == "copy" ? "save" : "copy");
+        rejected(lookup,reply,"destination","NM-e1234567-89ab-4cde-8fed-0123456789ab");
+        rejected(lookup,reply,"replayed",1);
+        rejected(lookup,reply,"path","private");
+        for (const auto& value : QJsonArray{0,-1,1.5,true,"1",QJsonValue::Null})
+            rejected(write,reply,"files",value);
+        for (const auto& value : {QString(63,'a'),QString(65,'1'),QString(64,'A'),QString(64,'g')})
+            rejected(write,reply,"sha256",value);
+        rejected(write,reply,"channels",QJsonArray{});
+        auto row = reply.value("channels").toArray().at(0).toObject();
+        rejected(write,reply,"channels",QJsonArray{row,row});
+        auto rows = QJsonArray{row};
+        row.insert("index",1);
+        rejected(write,reply,"channels",QJsonArray{row});
+        rejected(write,reply,"channels",QJsonArray{rows.at(0),row});
+        for (int i = 1; i <= 128; ++i) {
+            rows.append(QJsonObject{{"channel",QUuid::createUuid().toString(QUuid::WithoutBraces)},
+                                    {"index",i},{"amplitude",QJsonValue::Null}});
+            if (i < 127) continue;
+            reply.insert("channels",rows);
+            VERIFY(designer::validReply(lookup,reply) == (i == 127));
+        }
+        for (const auto* error : {"disk_conflict","busy","save_failed","receipt_missing","copy_unavailable"}) {
+            const QJsonObject failure{{"ok",false},{"version",1},{"id","7"},{"pid","51"},{"error",error}};
+            VERIFY(designer::validReply(lookup,failure));
+            VERIFY(!designer::validReply(edit("7"),failure));
+            rejected(lookup,failure,"pid","52");
+            rejected(lookup,failure,"error","private");
+        }
+    }
 }
 
 void designerSchema()
@@ -142,6 +241,7 @@ void designerSchema()
 void schema()
 {
     designerSchema();
+    diskSchema();
     auto obj = state();
     VERIFY(validDesktopState(obj));
     obj.insert("path","/private");
@@ -215,7 +315,10 @@ void routing()
     // Address and exact command schema are checked at the GUI endpoint too.
     auto extra = command;
     extra.insert("path","private");
-    for (const auto& wrong : {edit(second.id()),extra}) {
+    const auto wrongPid = disk(id,pid + "1","save");
+    VERIFY(send(dir,wrongPid).value("error") == "instance_unavailable");
+    for (const auto& wrong : {edit(second.id()),extra,wrongPid,disk(second.id(),pid,"copy"),
+                              disk(id,pid + "1","copy",true)}) {
         QObject client;
         QByteArray response;
         dispatch(&client,presenceName(presenceFolder(),id),QJsonDocument(wrong).toJson(QJsonDocument::Compact),
@@ -236,14 +339,14 @@ void routing()
     VERIFY(send(dir,command).value("error") == "instance_unavailable");
     VERIFY(calls == 4 && others == 0);
 
-    // A confirmed peer accepts an edit but never replies. A separate instance
-    // is still usable in the same event loop. There is exactly one delivery.
+    // A confirmed peer accepts writes but never replies. A separate instance
+    // stays usable in the same event loop. Each command is delivered only once.
     const QString slowId = "18446744073709551615";
     QLockFile marker(root.filePath(slowId + ".lock"));
     VERIFY(marker.tryLock(0));
     QLocalServer slow;
     VERIFY(slow.listen(presenceName(presenceFolder(),slowId)));
-    int deliveries = 0;
+    QList<QJsonObject> deliveries;
     QObject::connect(&slow,&QLocalServer::newConnection,&slow,[&] {
         auto* peer = slow.nextPendingConnection();
         QObject::connect(peer,&QLocalSocket::disconnected,peer,&QObject::deleteLater);
@@ -251,12 +354,15 @@ void routing()
             if (!peer->canReadLine()) return;
             const auto request = QJsonDocument::fromJson(peer->readLine()).object();
             const auto action = request.value("action");
-            if (action == "edit") {++deliveries; return;}
+            if (action == "edit" || action == "save" || action == "copy") {
+                deliveries.append(request);
+                return;
+            }
             QJsonObject reply = action == "snapshot"
                 ? QJsonObject{{"ok",true},{"state",state()}} : result(request);
             reply.insert("version",1);
             reply.insert("id",slowId);
-            reply.insert("pid",action == "snapshot" ? pid : pid + "1");
+            reply.insert("pid",action == "snapshot" || action == "receipt" ? pid : pid + "1");
             peer->write(QJsonDocument(reply).toJson(QJsonDocument::Compact) + '\n');
         };
         QObject::connect(peer,&QLocalSocket::readyRead,peer,receive);
@@ -264,18 +370,64 @@ void routing()
     });
     waitFor([&]{return lookup(dir,slowId).value("connection") == "online";},"slow setup");
     VERIFY(send(dir,{{"action","inspect"},{"id",slowId}}).value("error") == "instance_unavailable");
-    QObject client;
-    QJsonObject unanswered;
-    dir.request(&client,edit(slowId),[&](const QJsonObject& value){unanswered = value;});
-    waitFor([&]{return deliveries == 1;},"edit not delivered");
-    VERIFY(send(dir,edit(second.id())).value("ok").toBool());
-    VERIFY(others == 1 && calls == 4 && unanswered.isEmpty());
-    waitFor([&]{return !unanswered.isEmpty();},"no timeout");
-    VERIFY(unanswered.value("error") == "outcome_unknown" && deliveries == 1);
+    for (const auto& write : {edit(slowId),disk(slowId,pid,"save"),disk(slowId,pid,"copy")}) {
+        QObject client;
+        QJsonObject unanswered;
+        dir.request(&client,write,[&](const QJsonObject& value){unanswered = value;});
+        waitFor([&]{return !deliveries.isEmpty();},"write not delivered");
+        auto other = write;
+        other.insert("id",second.id());
+        const auto applied = send(dir,other);
+        VERIFY(designer::validReply(other,applied,pid) && applied.value("ok").toBool());
+        VERIFY(unanswered.isEmpty());
+        waitFor([&]{return !unanswered.isEmpty();},"no timeout");
+        VERIFY(unanswered.value("error") == "outcome_unknown");
+        if (write.contains("pid")) {
+            const auto receipt = disk(slowId,pid,write.value("action").toString(),true);
+            const auto answer = send(dir,receipt);
+            VERIFY(designer::validReply(receipt,answer,pid) && answer.value("replayed").toBool());
+        }
+        VERIFY(deliveries.size() == 1 && deliveries.takeFirst() == write);
+    }
+    VERIFY(others == 3 && calls == 4);
 }
+
+#ifdef Q_OS_LINUX
+void longSocketPath()
+{
+    const auto saved=qgetenv("TMPDIR");
+    QTemporaryDir root("/tmp/nmsdk-XXXXXX");
+    VERIFY(root.isValid());
+    const auto maximum=QStringLiteral("18446744073709551615");
+    // Old desktop path of exactly 107 bytes with a 20-digit id. Exercise
+    // the dispatcher fallback too, including a non-ASCII directory name.
+    for (int length : {55,67}) {
+        const auto prefix=root.path()+QString::fromUtf8("/т");
+        const auto dir=prefix+QString(length-QFile::encodeName(prefix).size(),'x');
+        VERIFY(QDir().mkpath(dir) && qputenv("TMPDIR",QFile::encodeName(dir)));
+        VERIFY(QDir::tempPath()==dir);
+        const auto desktop=presenceName(dir,maximum), manager=dispatcherName(dir);
+        VERIFY(desktop!=manager && desktop!=presenceName(dir,"18446744073709551614"));
+        for (const auto& name : {desktop,manager}) {
+            QLocalServer server;
+            server.setSocketOptions(QLocalServer::UserAccessOption);
+            VERIFY(server.listen(name));
+            VERIFY(QFileInfo(server.fullServerName()).absolutePath()==dir);
+            QLocalSocket client;
+            client.connectToServer(name);
+            VERIFY(client.waitForConnected(1000) && server.waitForNewConnection(1000));
+        }
+    }
+    if (saved.isNull()) qunsetenv("TMPDIR");
+    else qputenv("TMPDIR",saved);
+}
+#endif
 
 void lifecycle()
 {
+#ifdef Q_OS_LINUX
+    longSocketPath();
+#endif
     routing();
     QTemporaryDir root;
     VERIFY(root.isValid());

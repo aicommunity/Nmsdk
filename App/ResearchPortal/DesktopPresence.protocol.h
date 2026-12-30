@@ -37,45 +37,95 @@ inline bool validLabel(const QJsonValue& value)
     return true;
 }
 
+inline bool saveOperation(const QJsonValue& operation)
+{
+    return operation == "save" || operation == "copy";
+}
+
+inline bool mutates(const QJsonObject& request)
+{
+    const auto action = request.value("action");
+    // Looking up a receipt never resubmits the operation it refers to.
+    return action == "edit" || saveOperation(action);
+}
+
+inline bool matchesPid(const QJsonObject& request, const QString& pid)
+{
+    // Only inspect and edit use the original, instance-only address.
+    return !request.contains("pid") || request.value("pid") == pid;
+}
+
 inline bool validCommand(const QJsonObject& request)
 {
     if (!validId(request.value("id").toString())) return false;
     const auto action = request.value("action");
     if (action == "inspect") return request.size() == 2;
-    return action == "edit" && request.size() == 9 && validUuid(request.value("command")) &&
-           validUuid(request.value("project")) && validUuid(request.value("revision")) &&
-           validUuid(request.value("channel")) && request.value("component") == "PGenerator" &&
-           request.value("property") == "Amplitude" && validNumber(request.value("value"));
+    if (!validUuid(request.value("command")) || !validUuid(request.value("project")) ||
+        !validUuid(request.value("revision"))) return false;
+    if (action == "edit")
+        return request.size() == 9 && validUuid(request.value("channel")) &&
+               request.value("component") == "PGenerator" && request.value("property") == "Amplitude" &&
+               validNumber(request.value("value"));
+    if (!validId(request.value("pid").toString())) return false;
+    if (action == "receipt")
+        return request.size() == 7 && saveOperation(request.value("operation"));
+    return request.size() == 6 && saveOperation(action);
 }
 
-// Only the dispatcher knows the PID from discovery. The HTTP leg checks its
-// representation and still binds the response to the original browser request.
+inline bool validDigest(const QString& text)
+{
+    if (text.size() != 64) return false;
+    for (const auto ch : text)
+        if (!(ch >= '0' && ch <= '9') && !(ch >= 'a' && ch <= 'f')) return false;
+    return true;
+}
+
+// Validate the PID from discovery where available and bind both IPC hops
+// to the same original browser request, including negative acknowledgements.
 inline bool validReply(const QJsonObject& request, const QJsonObject& reply, const QString& pid = {})
 {
     const auto process = reply.value("pid").toString();
-    if (!validId(process) || (!pid.isEmpty() && pid != process) ||
+    if (!validCommand(request) || !validId(process) || (!pid.isEmpty() && pid != process) ||
+        !matchesPid(request,process) ||
         reply.value("id") != request.value("id") || reply.value("version").toInt() != 1 ||
         !reply.value("ok").isBool()) return false;
+    const bool disk = request.contains("pid");
     if (!reply.value("ok").toBool()) {
         static const QSet<QString> errors{
             "revision_conflict","project_changed","channel_changed","editor_busy","calculation_active",
             "no_project","designer_unavailable","property_unavailable","command_conflict",
             "verification_failed","unavailable","too_many_channels"
         };
-        return reply.size() == 5 && errors.contains(reply.value("error").toString());
+        static const QSet<QString> diskErrors{
+            "disk_conflict","busy","save_failed","receipt_missing","copy_unavailable"
+        };
+        const auto error = reply.value("error").toString();
+        return reply.size() == 5 && (errors.contains(error) || (disk && diskErrors.contains(error)));
     }
 
     const bool edit = request.value("action") == "edit";
-    if (reply.size() != (edit ? 12 : 9) || !validUuid(reply.value("project")) ||
-        !validUuid(reply.value("revision")) || !validLabel(reply.value("label")) ||
-        !reply.value("dirty").isBool() || !reply.value("channels").isArray()) return false;
-    if (edit && (reply.value("command") != request.value("command") ||
-                 reply.value("project") != request.value("project") ||
-                 !reply.value("replayed").isBool() || !validNumber(reply.value("applied")) ||
-                 reply.value("applied") != request.value("value"))) return false;
+    if ((edit || disk) && (reply.value("command") != request.value("command") ||
+                           reply.value("project") != request.value("project") ||
+                           !reply.value("replayed").isBool())) return false;
+    if (disk) {
+        const bool lookup = request.value("action") == "receipt";
+        const auto operation = request.value(lookup ? "operation" : "action");
+        const auto destination = operation == "save" ? QStringLiteral("original") :
+                                 QStringLiteral("NM-") + request.value("command").toString();
+        if (reply.size() != 13 || reply.value("operation") != operation ||
+            reply.value("revision") != request.value("revision") ||
+            reply.value("destination") != destination || !validDigest(reply.value("sha256").toString()) ||
+            reply.value("files").toInt() <= 0 || (lookup && !reply.value("replayed").toBool())) return false;
+    } else {
+        if (reply.size() != (edit ? 12 : 9) || !validUuid(reply.value("project")) ||
+            !validUuid(reply.value("revision")) || !validLabel(reply.value("label")) ||
+            !reply.value("dirty").isBool()) return false;
+        if (edit && (!validNumber(reply.value("applied")) ||
+                     reply.value("applied") != request.value("value"))) return false;
+    }
 
     const auto channels = reply.value("channels").toArray();
-    if (channels.size() > 128) return false;
+    if (!reply.value("channels").isArray() || channels.size() > 128 || (disk && channels.isEmpty())) return false;
     QSet<QString> seen;
     bool matched = false;
     for (const auto& value : channels) {

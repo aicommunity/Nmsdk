@@ -257,12 +257,53 @@
             </label>
             <button type="button" class="primary" id="designerApply" disabled>Применить</button>
           </div>
-          <p id="designerHint">Параметр <code>PGenerator.Amplitude</code> изменится только в выбранном канале открытого проекта. Для записи на диск сохраните проект в Проектировщике.</p>
+          <p id="designerHint">«Применить» меняет <code>PGenerator.Amplitude</code> только в выбранном канале. «Обновить» читает параметры из Проектировщика и сохраняет введённый текст.</p>
           <p id="designerNote" role="status" aria-atomic="true" tabindex="-1"></p>
           <div class="designerActions">
             <button type="button" class="quiet" id="designerRefresh">Обновить</button>
             <button type="button" class="link" id="designerReset" disabled>Сбросить ввод</button>
           </div>
+          <section id="designerStorage" aria-labelledby="designerStorageTitle" data-state="idle">
+            <div class="storageHead">
+              <div>
+                <h3 id="designerStorageTitle" tabindex="-1">Файлы проекта</h3>
+                <p id="designerStorageHint"></p>
+              </div>
+              <div class="storageButtons" id="designerChoices">
+                <button type="button" class="quiet" id="designerSave" aria-controls="designerConfirmation" disabled>Сохранить проект</button>
+                <button type="button" class="quiet" id="designerCopy" aria-controls="designerConfirmation" disabled>Создать копию</button>
+              </div>
+            </div>
+            <div id="designerConfirmation" role="group" aria-labelledby="designerConfirmTitle" hidden>
+              <strong id="designerConfirmTitle" tabindex="-1"></strong>
+              <p id="designerScope"></p>
+              <p id="designerLocation" class="storagePath" hidden></p>
+              <div class="storageButtons">
+                <button type="button" class="quiet" id="designerCancel">Отмена</button>
+                <button type="button" class="primary" id="designerCommit" aria-describedby="designerConfirmTitle designerScope"></button>
+              </div>
+            </div>
+            <p id="designerStorageNote" role="status" aria-atomic="true" tabindex="-1"></p>
+            <div id="designerRecovery" hidden>
+              <p>Команда <code id="designerPendingId"></code></p>
+              <p id="designerPendingLocation" class="storagePath" hidden></p>
+              <div class="storageButtons">
+                <button type="button" class="quiet" id="designerReceipt">Проверить квитанцию</button>
+                <button type="button" class="link" id="designerRelease" hidden>Завершить сверку</button>
+              </div>
+            </div>
+            <details id="designerProof" hidden>
+              <summary>Квитанция Проектировщика</summary>
+              <dl>
+                <dt>Место записи</dt><dd id="designerDestination" class="storagePath"></dd>
+                <dt>Число файлов</dt><dd id="designerFiles"></dd>
+                <dt>SHA-256</dt><dd><code id="designerHash"></code></dd>
+                <dt>Команда</dt><dd><code id="designerProofCommand"></code></dd>
+                <dt>Исходная редакция</dt><dd><code id="designerProofRevision"></code></dd>
+                <dt>Амплитуда при записи</dt><dd><ul id="designerProofChannels"></ul></dd>
+              </dl>
+            </details>
+          </section>
         </section>
       </section>
       <div class="under">

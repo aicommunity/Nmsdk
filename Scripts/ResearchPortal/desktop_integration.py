@@ -85,10 +85,14 @@ def uint64(value):
             and int(value) < 2**64)
 
 
-def launch(stack, gui, instances, files, known, catalog=None, *, live=False):
+def launch(stack, gui, instances, files, known, catalog=None, *, live=False, copies=None):
     home = instances.parent / f"desktop-{len(known) + 1:02}"
     env = environment(home, instances)
     env.update(NMSDK_PORTAL_TEST_HOME=str(home), NMSDK_LAB_TEST="1")
+    if copies is not None:
+        require(copies == instances.parent / "copies" and copies.is_dir() and copies.resolve() == copies,
+                "Expected a private copies directory")
+        env["NMSDK_PORTAL_COPIES"] = str(copies)
     if live:
         require(not catalog and gui.name.startswith("GuiLayoutAudit"), "Expected the Qt layout driver")
         # The Windows offscreen plugin has no native font database. Without

@@ -33,14 +33,14 @@ public:
         socket_.setReadBufferSize(limit_ + 2);
         connect(&socket_, &QLocalSocket::connected, this, [this, command] {
             const auto line = command + '\n';
-            sentEdit_ = designerRequest_.value("action") == "edit";
+            sentMutation_ = designer::mutates(designerRequest_);
             if (socket_.write(line) != line.size()) unavailable();
         });
         connect(&socket_, &QLocalSocket::readyRead, this, &Exchange::readReply);
         connect(&socket_, &QLocalSocket::errorOccurred, this, &Exchange::unavailable);
         connect(&socket_, &QLocalSocket::disconnected, this, &Exchange::unavailable);
         QTimer::singleShot(pid_.isEmpty() ? replyTimeoutMs : desktopTimeoutMs, this, [this] {
-            if (sentEdit_ || !pid_.isEmpty()) return unavailable();
+            if (sentMutation_ || !pid_.isEmpty()) return unavailable();
             finish("504 Gateway Timeout", R"({"ok":false,"error":"dispatcher_timeout"})");
         });
         socket_.connectToServer(name);
@@ -59,7 +59,7 @@ private:
 
     void unavailable()
     {
-        if (sentEdit_)
+        if (sentMutation_)
             return finish("503 Service Unavailable", R"({"ok":false,"error":"outcome_unknown"})");
         if (!pid_.isEmpty())
             return finish("503 Service Unavailable", R"({"ok":false,"error":"instance_unavailable"})");
@@ -68,7 +68,7 @@ private:
 
     void invalidReply()
     {
-        if (sentEdit_ || !pid_.isEmpty()) return unavailable();
+        if (sentMutation_ || !pid_.isEmpty()) return unavailable();
         finish("502 Bad Gateway", R"({"ok":false,"error":"invalid_dispatcher_reply"})");
     }
 
@@ -80,7 +80,7 @@ private:
         if (body != bytes_) return invalidReply();
         const auto error = object.value("error").toString();
         if (pid_.isEmpty() && object.size() == 2 && object.value("ok") == false &&
-            (error == "instance_unavailable" || (sentEdit_ && error == "outcome_unknown")))
+            (error == "instance_unavailable" || (sentMutation_ && error == "outcome_unknown")))
             return finish("503 Service Unavailable",body);
         if (!designer::validReply(designerRequest_,object,pid_)) return invalidReply();
         finish(object.value("ok").toBool() ? "200 OK" : "409 Conflict",body);
@@ -109,7 +109,7 @@ private:
     QJsonObject designerRequest_;
     QString pid_;
     int limit_ = maxReplyBytes;
-    bool sentEdit_ = false;
+    bool sentMutation_ = false;
 };
 } // namespace
 

@@ -1,4 +1,5 @@
 #include "DesktopPresence.h"
+#include "LocalEndpoint.h"
 #include "DesktopPresence.protocol.h"
 
 #include <QCoreApplication>
@@ -40,7 +41,7 @@ QString presenceName(const QString& folder, const QString& id)
     path = path.toCaseFolded();
 #endif
     const auto tag = QCryptographicHash::hash(path.toUtf8(),QCryptographicHash::Sha256).toHex().left(20);
-    return "NMDesktop-" + QString::fromLatin1(tag) + "-" + id;
+    return localEndpoint("NMDesktop-" + QString::fromLatin1(tag) + "-" + id);
 }
 
 QByteArray snapshotRequest(const QString& id)
@@ -137,6 +138,7 @@ void DesktopPresence::accept()
             const auto pid = QString::number(QCoreApplication::applicationPid());
             const bool snapshot = bytes == snapshotRequest(id) + '\n';
             if (!snapshot && (request.value("id") != id || !designer::validCommand(request) ||
+                              !designer::matchesPid(request,pid) ||
                               bytes != QJsonDocument(request).toJson(QJsonDocument::Compact) + '\n')) {
                 peer->abort();
                 return;
@@ -156,7 +158,7 @@ void DesktopPresence::accept()
                     else reply = {{"ok",false},{"error","unavailable"}};
                 }
             } catch (...) {
-                // An edit may already have reached the engine. A lost reply is
+                // A write may already have reached the engine or disk. A lost reply is
                 // safer than reporting a rejection or exposing exception text.
                 if (connected) connected->abort();
                 return;
