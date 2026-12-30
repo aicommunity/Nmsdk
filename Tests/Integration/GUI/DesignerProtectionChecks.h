@@ -1,5 +1,6 @@
 #pragma once
 #include <QTest>
+#include <QDialogButtonBox>
 #include <QTemporaryDir>
 #include "ProjectFileChecks.h"
 #include "UGuiShellController.h"
@@ -580,7 +581,17 @@ inline void checkProject(UGEngineControlWidget& w,RDK::UApplication& app,const Q
         QObject::connect(&timer,&QTimer::timeout,&w,[&]{
             QSignalBlocker block(&timer);
             auto* active=QApplication::activeModalWidget();
-            if(auto* box=qobject_cast<QMessageBox*>(active)){
+            if(active && active->objectName()=="designerSaveQuestion"){
+                ++prompts;
+                auto* buttons=active->findChild<QDialogButtonBox*>();
+                const auto decision=mode=="discard"?QDialogButtonBox::Discard:
+                                    mode=="cancel"?QDialogButtonBox::Cancel:QDialogButtonBox::Save;
+                check(buttons && buttons->button(decision),"designer save decision");
+                buttons->button(decision)->click();
+            }else if(active && active->objectName()=="designerSaveWarning"){
+                ++errors;
+                active->close();
+            }else if(auto* box=qobject_cast<QMessageBox*>(active)){
                 if(box->button(QMessageBox::Save)){
                     ++prompts;
                     auto choice=mode=="discard"?QMessageBox::Discard:mode=="cancel"?QMessageBox::Cancel:QMessageBox::Save;
