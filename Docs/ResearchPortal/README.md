@@ -44,6 +44,8 @@
 
 [Восстановление связи с Проектировщиком](Recovery.md) помогает установить, какую команду приняла программа при потере ответа браузером. Разобраны открытие копии, сохранение файлов и подготовка расчёта.
 
+[Две консоли Fig5](LabSession.md) помогают различить скрытое окно лаборатории и независимое задание в очереди, а затем сравнить записи по именам столбцов.
+
 ### Порядок разработки
 
 В Nmsdk, Bin, Rdk и Nmsdk-PulseLib используется ветка `feature/neuromodeler-research-portal`. Основанием служит свой коммит develop2 в каждом репозитории. Четыре другие библиотеки остаются на закреплённых ревизиях. Если потребуется их менять, сначала создайте такие же ветки от проверенных develop2.
@@ -112,6 +114,8 @@ The [shared queue exercise](NativeQueue.md) covers submission, resume and cancel
 The [opening exercise](Opening.md) distinguishes three Designer instances with the same project name, checks reconnection and verifies which copy produced a trace.
 
 The [recovery exercise](Recovery.md) covers a lost reply when opening a copy, saving a project or preparing a calculation.
+
+The [two-console exercise](LabSession.md) tracks a hidden laboratory and a separate queue worker across a dispatcher restart and compares both traces by column name.
 
 The [in-app exercise](ApplicationRun.md) covers two simultaneous Designer processes, pause and resume across interfaces, partial cancellation and exit before the first step.
 

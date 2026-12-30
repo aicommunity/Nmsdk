@@ -1,0 +1,479 @@
+{
+  "stage": "06.03",
+  "stage_status": "running",
+  "report": "LabSession.md",
+  "report_sha256_lf": "090555d9e37223d4d39f3227a0aa9df6601198b08f4d80a428a7b8be9ce44e66",
+  "date": "2026-12-30",
+  "revision": "8fcf589e9a04fe873d1e5b837a7f327d7c655ecb",
+  "pulse_revision": "155c7a6622b6f0864a8415ca2bdfba7921145d11",
+  "scope": "Local observation of a live Neuron Lab session alongside an independently opened Designer and a separate queue. No new browser commands for the laboratory.",
+  "method": [
+    "Build incrementally from the verified op04 exports. Both lab packages contain 43 files including five in Nmsdk-PulseLib and the existing test dependencies.",
+    "Select Fig5 directly with the native Qt driver under offscreen. Start the GUI processes before the dispatcher. Check the original Designer remains unchanged.",
+    "Record Qt at nine checkpoints and check the matching HTTP replies at eight. Only Qt is authoritative during the actual dispatcher outage. Check the same hidden worker and queue PID after reconnecting.",
+    "At 8000 Hz, run the laboratory to 1 tick and the separate job to 0 ticks before reconnection. Finish the job first, then resume the laboratory. Start a fresh run, step, and stop at 1.",
+    "Compare 3200 by 30 float64 values after sorting by column name. Recheck the cancelled row, nine common columns and the original reference. Maxima use zero-based indices at end-of-tick times from 105 through 200 ms.",
+    "All log and screenshot set hashes use SHA-256 over sorted lines of basename, one space, file SHA-256, LF."
+  ],
+  "observed": [
+    "Four simultaneous process IDs distinguished the two GUI parents, one laboratory console and one independent queue worker. The laboratory opening survived the scenario switch. Each laboratory launch used a new UUID.",
+    "Two raw layouts across platforms. After matching names all 30 columns and the cancelled first row agreed across all 14 exports. The nine selected columns agreed byte for byte with the queue trace in each run. Only t1 differed from the archive within 1e-12 seconds.",
+    "On Qt 5 mutating a shared nested JSON object during list validation could drop the instance ID from the forwarded reply. The validator now reads const values. Invalid IDs and exact forwarded bytes have regression coverage.",
+    "The first broad run passed 81 of 82 groups. Windows temporarily denied cleanup of a private NeuroModeler.exe after the Firefox desktop scenario. Retry is bounded for specific Windows errors. Method tests simulate persistent and unrelated errors. A separate local file handle test exercised a real sharing violation."
+  ],
+  "source_sha256_lf": {
+    "App/NeuroModeler/main.cpp": "15972bfcde3ff063a78148212038f5f3a31c2b27f4e2288814692eefbe3463f7",
+    "App/ResearchPortal/CMakeLists.txt": "6b6835fbbfa42a4e285c078011122750d280ad674dcfccbda5b867e533cec194",
+    "App/ResearchPortal/DesktopDirectory.cpp": "1c4fc65955baaec094f5fa28c73c4bf35a1e79256dc2ca8b220291e27001660d",
+    "App/ResearchPortal/DesktopPresence.cpp": "994c0a60131b1abc70a56985d2cc5bfd4f62f8a6adc17b2507f33670969bca47",
+    "App/ResearchPortal/DesktopPresence.h": "53e24e89c37250c757c9a3b93b29b65059b5d8f0bf4bbba6454b448269b9068a",
+    "App/ResearchPortal/DesktopState.protocol.h": "3b561ebf492563d21324f6b6c12864b99c573351911f6e6fd11323e2b0983010",
+    "App/ResearchPortal/PortalBridge.cpp": "557c246d92ce835a71be1da4273c09c6eefc2239e9eb72d6da5bd41617ea40e9",
+    "App/ResearchPortal/web/dispatch.js": "95a1891b2193e92fe819f7623f980606a26a14d44a66c05cca9493497b1d71b2",
+    "App/ResearchPortal/web/index.html": "f5c70e01e80e1023b1795266f051d99cc69fea87fa338a38cc4d9b2dfea9c9d5",
+    "App/ResearchPortal/web/portal.css": "3e42ea2b07968975698b85b613c4fef4c6dc84ae63e35089762ea77695618509",
+    "Scripts/ResearchPortal/desktop_integration.py": "4f11def6ae4f97558dad6a0f7c0bd51201206ea5361fe593ed4f7d79debe57b2",
+    "Scripts/ResearchPortal/lab_browser.py": "6ea92b62938beb50c6297f29e5c14c5aff9245d5b6f9af313936c49e5506af91",
+    "Scripts/ResearchPortal/lab_session.py": "5802c8357541cba68246db0c44372b7c0c31364090e547abbee495bc3a124827",
+    "Scripts/StructuralTraining/probe.py": "b5054906d1ff772a473179dd57496e86b17b95768d34c85dfcfaeb1e62b9d898",
+    "Tests/Integration/GUI/NeuronLabProbe.h": "5b44cfd394c788a8ba5f96acb690fbbd468df8d646109ba3b978b875d32bdcc1",
+    "Tests/Integration/ResearchPortal/CMakeLists.txt": "66f9c5967d742eefa6cb8550bd623e1d2490351b60fde916e4c307132d0d5c93",
+    "Tests/Integration/ResearchPortal/DesktopDirectoryTest.cpp": "f843a6b3ee64f0f656c385a5e87e9d413acd20f7470a98be73117c2d9a5b8354",
+    "Tests/Integration/ResearchPortal/PortalServerTest.cpp": "976d6ce8f8b8b9eadfa96cde8043120c31cb19a462c3d318c4201bcd68cbcd02"
+  },
+  "pulse_source_sha256_lf": {
+    "GUI/Qt/NeuronLab/NeuronLabMainWindow.cpp": "5ec01d152c0b7fcebcc973c6c37cd4531fa0e65d1722ac4b08b81c5d9059c232",
+    "GUI/Qt/NeuronLab/NeuronLabMainWindow.h": "8874082561795a6fd4de8fb0c4fa31dc5d6ebbc4e9f9ec097d52103af8ab2d3e",
+    "GUI/Qt/NeuronLab/NeuronLabWorkspace.cpp": "cbf3731224d44a352b1792f20061041b851bbc12c986324dd157da524b95cd68",
+    "GUI/Qt/NeuronLab/NeuronLabWorkspace.h": "a0a3d1fd8f036f28a0d8abe1052bcf5a714c36aca03242e2d4ee59e94a8d3837",
+    "GUI/Qt/NeuronLab/Series.cpp": "d22ff959ac6f15affc2d140f0fa481b027987da6728d4d06d4f9030ffe3b1c69"
+  },
+  "packages": {
+    "lab01.tar.gz": "9ab6a7f79c6694c616c54b636484a1057631e182b19554cb4759e827e2d786f1",
+    "lab02.tar.gz": "5be5f7fe5b8bdfb0d226f788b6af904e482925533c315824ba235cb58a72ef9f"
+  },
+  "files_per_package": 43,
+  "lab02_changes": [
+    "Scripts/ResearchPortal/desktop_integration.py",
+    "Scripts/ResearchPortal/lab_session.py"
+  ],
+  "platforms": {
+    "W1": {
+      "system": "Windows",
+      "qt": "5.15.2",
+      "executables_sha256": {
+        "NeuroModelerConsole": "2e5885703c64269902d2fba40b6bdf58d9915b6f75680ecfa3b1478565618282",
+        "NeuroModelerPortal": "f6d2667075689b8132d8baa02d9e5611969cf0870f91c3d4122c17c7014c178f",
+        "NeuroModelerDispatcher": "70a962485f738c5be1921df645fd704c44389d13a5892ad28329de10a35529cc",
+        "NeuroModeler": "8ac330e469e4ac9c18cc7cd87db4620031a67f0543de29a6517aa6dd6c7e80ab",
+        "DesktopDirectoryTest": "ff5e4404f70a8f5ec7d43792f74697445e3b5b5841acec945210c4bd08b0d4db",
+        "PortalServerTest": "5e22050919699d6683722988302e91780b4feb218bb6b32a6635f39ffbec5805",
+        "NeuronLabProbeLab01": "df5be3e1da0b4140022b8c7968d178ff26b02224ca236f1f4bf0746a1d3eb85f"
+      }
+    },
+    "W2": {
+      "system": "Windows",
+      "qt": "5.15.2",
+      "executables_sha256": {
+        "NeuroModeler": "322726f4dee0a77f44e80a4d692e0b699923c1be1d1eb5799939b0288488c73f",
+        "NeuroModelerConsole": "7b9f923639a2f26e34cfa6bce0793ceb838150f5ffc0db58f70d050848447806",
+        "NeuronLabProbeLab01": "5371fe5382903b26fbf0363d8df967f675de8bb749be49edf649d255e11f22ed",
+        "NeuroModelerDispatcher": "fdb152f5515c6220777772ea600c394d742c1e840bd41d3e9a450ac97be862a9",
+        "NeuroModelerPortal": "f54d2422d035ab2fcac67753a47a81f0cb0dc4af0ee180fe1a9a18665b71bb7f",
+        "DesktopDirectoryTest": "ceee1bfe79d6736eec02debedf3744bbc09d4ab8b92eb1c55a2819829ccd17fc",
+        "PortalServerTest": "4eae2d2aa8532e63be320f721585161459b3c3f27a16c5ed4b3e2916aa365ddf"
+      }
+    },
+    "L1": {
+      "system": "Linux",
+      "qt": "5.15.3",
+      "executables_sha256": {
+        "NeuronLabProbeLab01": "9a899351acd79a106addf04f915d3f8e2c364c2eafff918725388910056b0036",
+        "DesktopDirectoryTest": "056302fd595e232aaf4f8ebe19946d676367b3a9e087160876ce475cbe45ca6b",
+        "PortalServerTest": "fd5c57bf54a5c8832a815238962f6413bc398f26089df57eb69c31bcea2c0fad",
+        "NeuroModeler": "21d42473c6982ceeefca7ec8154b6595e924067901c614651564ae6f7717df6c",
+        "NeuroModelerConsole": "b549e284c7a29c199769f69b60ec857c966e7fcfc5d6e41fb79dc74e56e9da35",
+        "NeuroModelerPortal": "70f95c59b154c733a41eae43a3157d79bd3fabaeeb75f02113686b5ae2ca49c4",
+        "NeuroModelerDispatcher": "dc9ff9ebfa422889a01427d4875cace6758044097c0d9a93bb0148214c0bdf88"
+      }
+    },
+    "L2": {
+      "system": "Linux",
+      "qt": "6.2.4",
+      "executables_sha256": {
+        "NeuronLabProbeLab01": "885b17c6c3577c3e4e43b5d72c1f3a97ba76aebd9dca6bbd3060baaa2a9793de",
+        "DesktopDirectoryTest": "19065bfa51332ca9cc85e630a7990217cb5c1a9565d5becb826320a46c3f2050",
+        "PortalServerTest": "593d84495626f70e48f687e54f9b3e69085c5f56a01a70553c2b02d51a6baa63",
+        "NeuroModeler": "9f0ebb942bcb3461c60fba620241fc8ab1f49c3f9d91087de55f0c31cf13baeb",
+        "NeuroModelerConsole": "57e6e4790f0162c5721da942c1e14469932a0bdd0afba5bfa3857b8ffb1f83f0",
+        "NeuroModelerPortal": "03e58b83c9523a2afe10d241f6cf0eeaccd35b5e1f45e6932527b2aa741bf214",
+        "NeuroModelerDispatcher": "26b2b32a2e5d6490d31e7e5f362ab83fad899a6405437ed6aed92ad42cbaf70e"
+      }
+    }
+  },
+  "raw_evidence": {
+    "lab01": {
+      "HTTP": {
+        "session_sha256": "4a6d2df29c4bc6a118c48f1dd90b925225e3ba71c77e42814676e7782644130e",
+        "qt_sha256": "45852f6fb9899a0354dc4f3be49be64311420a4264fcf514cbea6880cdf24974",
+        "complete_sha256": "02f28868d8fc85784f37b9143d7ce8ceea247abcfab7451d7e699a7c4f786dbf",
+        "partial_sha256": "e74faac6a93b08cbdc6ec2cb0f9f08a7eba6304ab82fe8fa188f0a71f4a03f62",
+        "tested_gui_sha256": "ce5082eca9daf9e33b3e6a2d0a7cbc3622da9befd74e9468614c7bbc35dc10f5",
+        "tested_driver_sha256": "90c8839f281784ab6119a54e8e19a9902f4dc67686fd5732511fa31e849b6520",
+        "tested_console_sha256": "29d0f5b806e8a94f2328d2f9a694a830e9bce1a7aec80756caea8390c5125a37"
+      },
+      "Chromium": {
+        "session_sha256": "e98bbc84eaf205f2e47b9854521948fd6b55e7b358d68f77cb34d233236453af",
+        "qt_sha256": "5d22d7dc937618596db95317c3b64f0bb501e8f5537b8e32c22031b7350483d4",
+        "complete_sha256": "02f28868d8fc85784f37b9143d7ce8ceea247abcfab7451d7e699a7c4f786dbf",
+        "partial_sha256": "e74faac6a93b08cbdc6ec2cb0f9f08a7eba6304ab82fe8fa188f0a71f4a03f62",
+        "screenshots_sha256": "7c79b3cae8d9f4c712eefa71c4593080683c0bc0a01479af98b430cc36bba0c5",
+        "tested_gui_sha256": "ce5082eca9daf9e33b3e6a2d0a7cbc3622da9befd74e9468614c7bbc35dc10f5",
+        "tested_driver_sha256": "90c8839f281784ab6119a54e8e19a9902f4dc67686fd5732511fa31e849b6520",
+        "tested_console_sha256": "29d0f5b806e8a94f2328d2f9a694a830e9bce1a7aec80756caea8390c5125a37"
+      },
+      "Firefox": {
+        "session_sha256": "f230f0e651ad491f215bdcb2224464aa2316d7585e13eff97a39956de2a91030",
+        "qt_sha256": "5283bd53b67207da127c150df3a8f278834baf18f5db5dc68d6dcd520a48e857",
+        "complete_sha256": "02f28868d8fc85784f37b9143d7ce8ceea247abcfab7451d7e699a7c4f786dbf",
+        "partial_sha256": "e74faac6a93b08cbdc6ec2cb0f9f08a7eba6304ab82fe8fa188f0a71f4a03f62",
+        "screenshots_sha256": "8e584da23516827fe445f0ad3a6f774189628e212e833dcb0f8db853099d8bca",
+        "tested_gui_sha256": "ce5082eca9daf9e33b3e6a2d0a7cbc3622da9befd74e9468614c7bbc35dc10f5",
+        "tested_driver_sha256": "90c8839f281784ab6119a54e8e19a9902f4dc67686fd5732511fa31e849b6520",
+        "tested_console_sha256": "29d0f5b806e8a94f2328d2f9a694a830e9bce1a7aec80756caea8390c5125a37"
+      },
+      "W1": {
+        "session_sha256": "471c605eb06298ebd72a922b1a782315c3298686bb7640891995fe62456662e9",
+        "qt_sha256": "6f03868265c9f9d00eff0c55e13cccd40c571af8bfa2a62b6dbb51e3c79bd25c",
+        "complete_sha256": "02f28868d8fc85784f37b9143d7ce8ceea247abcfab7451d7e699a7c4f786dbf",
+        "partial_sha256": "e74faac6a93b08cbdc6ec2cb0f9f08a7eba6304ab82fe8fa188f0a71f4a03f62",
+        "summary_sha256": "03ffbe0c395058a3f6cdd0b05542a5278ca440a3f1a8ad96e0dab16c3677c02e"
+      },
+      "W2": {
+        "session_sha256": "5e4bd5eaf7745aa25a32f5029b827ba23151d34888081e0e2711ccd51f17562d",
+        "qt_sha256": "b745a86aba6e109edbe1210906b7858b81b728a41adf3c8e596ea5e312f707bb",
+        "complete_sha256": "02f28868d8fc85784f37b9143d7ce8ceea247abcfab7451d7e699a7c4f786dbf",
+        "partial_sha256": "e74faac6a93b08cbdc6ec2cb0f9f08a7eba6304ab82fe8fa188f0a71f4a03f62",
+        "summary_sha256": "1c6b80c0444431e9f6747625bbb99b78f8748658ef2d055b3d4bba240b90e3cc"
+      },
+      "L1": {
+        "session_sha256": "d0847e1c90c8b2391b8c44d4f206f3989545a1181ede4503948ecb23ca25f7bb",
+        "qt_sha256": "f5f19a59561c1a098050ea8f38d4a46ab307d2d92669a75efb770c976cec9333",
+        "complete_sha256": "a93407bb10a8fcdbb5c6a12c07fe89c4f253a485d643a1d055a97be513e05210",
+        "partial_sha256": "ee6077110e9c56dfb747284ecd44f61b6f0bd7a6e21e451d7f2f99ec7bc45e1d",
+        "logs_sha256": "830cbf03733ce07030566d0577c1e405f5a89ceb5384d993bf7131f7068cdc0a"
+      },
+      "L2": {
+        "session_sha256": "6cd2e813803f0fc7c7013175e1c877418cd6572b911e14b50fa598b93eb0e60e",
+        "qt_sha256": "f6a897147d4d5e84f87f1964ae35db12d7cf870e647a0dc171163e0e5483cb06",
+        "complete_sha256": "a93407bb10a8fcdbb5c6a12c07fe89c4f253a485d643a1d055a97be513e05210",
+        "partial_sha256": "ee6077110e9c56dfb747284ecd44f61b6f0bd7a6e21e451d7f2f99ec7bc45e1d",
+        "logs_sha256": "2abd15c53a0bdc7b0a00e55904ed4aacfbe868b7dea3fc20e1d10f1e62fb6beb"
+      }
+    },
+    "lab02": {
+      "HTTP": {
+        "session_sha256": "5c4524aca2f7b63340e46c2a5389d7d7f85a3c1ed0d5e4bfab1926e5ae82dc14",
+        "qt_sha256": "d1cfad687aa45dd03498caae1b9c78151ea5d2b5019975f2e60bd6424a8e62d8",
+        "complete_sha256": "02f28868d8fc85784f37b9143d7ce8ceea247abcfab7451d7e699a7c4f786dbf",
+        "partial_sha256": "e74faac6a93b08cbdc6ec2cb0f9f08a7eba6304ab82fe8fa188f0a71f4a03f62",
+        "tested_gui_sha256": "ce5082eca9daf9e33b3e6a2d0a7cbc3622da9befd74e9468614c7bbc35dc10f5",
+        "tested_driver_sha256": "a9383b81bb9a13ae32b931624c0055bd79e60be63fef4be0b3a430c377e208cf",
+        "tested_console_sha256": "29d0f5b806e8a94f2328d2f9a694a830e9bce1a7aec80756caea8390c5125a37"
+      },
+      "Chromium": {
+        "session_sha256": "a8497ea5bf7fb0988f3261926d2dddc6b5bc23fb6fe07e4eaf0e51cafdf527c2",
+        "qt_sha256": "8c2b2fb015178d16ff378ec349868e8163dc1b9ce4e54899c88d1ac3601fd80c",
+        "complete_sha256": "02f28868d8fc85784f37b9143d7ce8ceea247abcfab7451d7e699a7c4f786dbf",
+        "partial_sha256": "e74faac6a93b08cbdc6ec2cb0f9f08a7eba6304ab82fe8fa188f0a71f4a03f62",
+        "screenshots_sha256": "3181b9590da8db8a30c5c9913826368fb951a49f5b430ce60554162d0e3d3004",
+        "tested_gui_sha256": "ce5082eca9daf9e33b3e6a2d0a7cbc3622da9befd74e9468614c7bbc35dc10f5",
+        "tested_driver_sha256": "a9383b81bb9a13ae32b931624c0055bd79e60be63fef4be0b3a430c377e208cf",
+        "tested_console_sha256": "29d0f5b806e8a94f2328d2f9a694a830e9bce1a7aec80756caea8390c5125a37"
+      },
+      "Firefox": {
+        "session_sha256": "246492d9b94d0b3380f10ac2110f62c04dbd7ec8804c2805cd688e3785a3b55b",
+        "qt_sha256": "9a88a659a88f16668b540f3cfc842bc68deb3ad558673dea3c70ca2eb1fc5714",
+        "complete_sha256": "02f28868d8fc85784f37b9143d7ce8ceea247abcfab7451d7e699a7c4f786dbf",
+        "partial_sha256": "e74faac6a93b08cbdc6ec2cb0f9f08a7eba6304ab82fe8fa188f0a71f4a03f62",
+        "screenshots_sha256": "31db17ac72c7d430c7b2e189dc7ffe186b3c574c38a870c4f91b8d86e566afc7",
+        "tested_gui_sha256": "ce5082eca9daf9e33b3e6a2d0a7cbc3622da9befd74e9468614c7bbc35dc10f5",
+        "tested_driver_sha256": "a9383b81bb9a13ae32b931624c0055bd79e60be63fef4be0b3a430c377e208cf",
+        "tested_console_sha256": "29d0f5b806e8a94f2328d2f9a694a830e9bce1a7aec80756caea8390c5125a37"
+      },
+      "W1": {
+        "session_sha256": "99ef0bce6f220f752d30a1d15cbfe8237497dae8ec928015c067d71aef090978",
+        "qt_sha256": "39aea17a2844ed353fef6e0ecd679e878d3b0bd7ddd60211870323cf6456e341",
+        "complete_sha256": "02f28868d8fc85784f37b9143d7ce8ceea247abcfab7451d7e699a7c4f786dbf",
+        "partial_sha256": "e74faac6a93b08cbdc6ec2cb0f9f08a7eba6304ab82fe8fa188f0a71f4a03f62",
+        "summary_sha256": "c59d1da74cb020656bcdde6fc3081faf3137aea3d95f3d3d52ddee95553354f6"
+      },
+      "W2": {
+        "session_sha256": "4199a3658728e019661645ac255f2587108e72b3093940429d23f096a2882942",
+        "qt_sha256": "dfb5811be8b4a917561e13a6e47c315d3ff38127d7f3b16cf316a056813e48d4",
+        "complete_sha256": "02f28868d8fc85784f37b9143d7ce8ceea247abcfab7451d7e699a7c4f786dbf",
+        "partial_sha256": "e74faac6a93b08cbdc6ec2cb0f9f08a7eba6304ab82fe8fa188f0a71f4a03f62",
+        "summary_sha256": "fe6abdb2e711949ccd086527af69ae2b4cb7c9bd2b1b5b69db12acad926092f7"
+      },
+      "L1": {
+        "session_sha256": "dbb13664dacd8b2eb933503480442f5c048068c5fe3770dcc82b88bed748b703",
+        "qt_sha256": "bf4e039c02dffb6da4bc011fd40ba9039e9fdc9f8ab9286a1ec9d4577abd2314",
+        "complete_sha256": "a93407bb10a8fcdbb5c6a12c07fe89c4f253a485d643a1d055a97be513e05210",
+        "partial_sha256": "ee6077110e9c56dfb747284ecd44f61b6f0bd7a6e21e451d7f2f99ec7bc45e1d",
+        "logs_sha256": "fafb140d9f6dfd3440a9d30082e622439a762e10a37978f982839dde1f77f261"
+      },
+      "L2": {
+        "session_sha256": "734654be6b449ff330f3a88b47e55e353310cc400c92204d730caef04e0c7538",
+        "qt_sha256": "b933e55e3b8d77e9917cbea92160dfb9b706036f81ffd559f17d4cf26b9917b1",
+        "complete_sha256": "a93407bb10a8fcdbb5c6a12c07fe89c4f253a485d643a1d055a97be513e05210",
+        "partial_sha256": "ee6077110e9c56dfb747284ecd44f61b6f0bd7a6e21e451d7f2f99ec7bc45e1d",
+        "logs_sha256": "20aca8c860249afb3308fc3789f5ca130c0a12643f6bd99e08bf36d77ff5a0ab"
+      }
+    }
+  },
+  "checks": [
+    "two GUI parents",
+    "idle catalogue Fig5",
+    "pause at tick 1",
+    "child PID",
+    "hidden laboratory",
+    "separate queue worker",
+    "offline pause",
+    "dispatcher restart",
+    "same worker after return",
+    "3200 ticks",
+    "nine named signals",
+    "archive comparison",
+    "queue agreement",
+    "new run UUID",
+    "stop at tick 1",
+    "exact cancelled prefix",
+    "normal child exits",
+    "unchanged neighbouring Designer",
+    "unchanged inputs"
+  ],
+  "measurements": {
+    "status": "passed",
+    "exports": 14,
+    "columns": [
+      "CSNM.Channels[0]",
+      "CSNM.Channels[1]",
+      "CSNM.Conductance[0]",
+      "CSNM.Conductance[1]",
+      "CSNM.EventCount",
+      "CSNM.GeneratorTrace",
+      "CSNM.Output[0]",
+      "CSNM.Output[1]",
+      "CSNM.Output[2]",
+      "CSNM.Signal",
+      "CSNM.SwitchOffset[0]",
+      "CSNM.SwitchOffset[1]",
+      "CSNM.Transmitter",
+      "IaF.Channels[0]",
+      "IaF.Channels[1]",
+      "IaF.Conductance[0]",
+      "IaF.Conductance[1]",
+      "IaF.EventCount",
+      "IaF.GeneratorTrace",
+      "IaF.Output[0]",
+      "IaF.Output[1]",
+      "IaF.Output[2]",
+      "IaF.Signal",
+      "IaF.SwitchOffset[0]",
+      "IaF.SwitchOffset[1]",
+      "IaF.Transmitter",
+      "PGenerator.Output",
+      "PGenerator.OutputPotential",
+      "t0",
+      "t1"
+    ],
+    "normalized_sha256": "133c40304e71e8c6a7a5d8c2e4a24a01761e5762a442577ecd500fe32f72b9f4",
+    "selected_sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+    "first_sha256": "bb6e5f163e94756ae7706b38dbefaf04faf66401a71c60ffb275aae41ccfd434",
+    "peaks": [
+      913,
+      924
+    ],
+    "max_abs_errors": [
+      0,
+      5.551115123125783e-17,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "lesson": {
+    "source_sha256_lf": {
+      "test_lab_lesson.py": "188812e1542251a842efb63ea65b24df317ce5484a719eb3b777cde45cde0425"
+    },
+    "method_tests": 122,
+    "method_log_sha256": "dd8a9ae76d8337ba251b2d43a7cc8c029ee0e13d3f044cf8ed4ec78859459414",
+    "recheck_log_sha256": "09df3e864886f8179d32da4f509aa907e4f0dab56d1608995117d4c8908a8895",
+    "native_pairs": 7,
+    "simulated_article_metadata": 1,
+    "expected_refusals": [
+      "swapped directories",
+      "same full trace twice",
+      "renamed extra column",
+      "one changed byte in an extra column"
+    ]
+  },
+  "coverage": {
+    "workstation": {
+      "groups": [
+        "ProjectFileSet",
+        "PulseLib_IntervalScale",
+        "Rdk.FeedbackLinks.Errors",
+        "Rdk.FeedbackLinks.PeerError",
+        "Rdk.FeedbackLinks.Pool",
+        "Rdk.FeedbackLinks.Reconnect",
+        "ResearchPortal.Application.Files",
+        "ResearchPortal.Application.Http",
+        "ResearchPortal.Application.chromium",
+        "ResearchPortal.Application.firefox",
+        "ResearchPortal.ArchiveData",
+        "ResearchPortal.ArchiveMutations",
+        "ResearchPortal.Background.Http",
+        "ResearchPortal.Background.chromium",
+        "ResearchPortal.Background.firefox",
+        "ResearchPortal.Browser.chromium",
+        "ResearchPortal.Browser.firefox",
+        "ResearchPortal.DataReader",
+        "ResearchPortal.Designer.Instances",
+        "ResearchPortal.Designer.Steps",
+        "ResearchPortal.Designer.chromium",
+        "ResearchPortal.Designer.firefox",
+        "ResearchPortal.Desktop.Instances",
+        "ResearchPortal.Desktop.Lab",
+        "ResearchPortal.Desktop.Lifecycle",
+        "ResearchPortal.Desktop.Opening",
+        "ResearchPortal.Desktop.Schema",
+        "ResearchPortal.Desktop.Windows",
+        "ResearchPortal.Desktop.chromium",
+        "ResearchPortal.Desktop.firefox",
+        "ResearchPortal.Dispatch",
+        "ResearchPortal.DispatchBrowser.chromium",
+        "ResearchPortal.DispatchBrowser.firefox",
+        "ResearchPortal.Fig5Method",
+        "ResearchPortal.GuiCommands",
+        "ResearchPortal.Inventory",
+        "ResearchPortal.Lab.Build",
+        "ResearchPortal.Lab.Http",
+        "ResearchPortal.Lab.chromium",
+        "ResearchPortal.Lab.firefox",
+        "ResearchPortal.Ledger",
+        "ResearchPortal.Live.Build",
+        "ResearchPortal.Live.Http",
+        "ResearchPortal.Live.chromium",
+        "ResearchPortal.Live.firefox",
+        "ResearchPortal.Manual",
+        "ResearchPortal.Native.Http",
+        "ResearchPortal.Native.Protocol",
+        "ResearchPortal.Native.chromium",
+        "ResearchPortal.Native.firefox",
+        "ResearchPortal.Open.Http",
+        "ResearchPortal.Open.chromium",
+        "ResearchPortal.Open.firefox",
+        "ResearchPortal.PilotData",
+        "ResearchPortal.Project.CanonicalFig5",
+        "ResearchPortal.Project.Copy",
+        "ResearchPortal.Project.Disk",
+        "ResearchPortal.Project.Refusals",
+        "ResearchPortal.Project.Reopen",
+        "ResearchPortal.RecordAddresses",
+        "ResearchPortal.RecordConditions",
+        "ResearchPortal.RecordOutcome",
+        "ResearchPortal.RecordReplay",
+        "ResearchPortal.RecordRoundTrip",
+        "ResearchPortal.RecordSchema",
+        "ResearchPortal.RecordTimeline",
+        "ResearchPortal.RunFiles.Designer",
+        "ResearchPortal.RunFiles.Failures",
+        "ResearchPortal.RunFiles.Inputs",
+        "ResearchPortal.RunFiles.Receipts",
+        "ResearchPortal.RunFiles.Stimulus",
+        "ResearchPortal.Save.Http",
+        "ResearchPortal.Save.chromium",
+        "ResearchPortal.Save.firefox",
+        "ResearchPortal.Server.Boundaries",
+        "ResearchPortal.Server.Bridge",
+        "ResearchPortal.Server.Lifecycle",
+        "ResearchPortal.Server.Resources",
+        "ResearchPortal.Server.Timeout",
+        "ResearchPortal.Studies",
+        "ResearchPortal.Verifiers",
+        "WatchReliabilityTest"
+      ],
+      "total": 82,
+      "ctest_sha256": "fcca53fff6568fae405f8184b179cf6eb314708ca606512e2aaefde420cf6d5c",
+      "build_sha256": "b1bfc799b74ea8a4119b5579a8505d781a8c8f0e0e8f7335de522f99df95001f",
+      "python_in_ctest": 120,
+      "python_after_lesson_review": 122,
+      "browsers": [
+        "Chromium",
+        "Firefox"
+      ],
+      "viewports_px": [
+        320,
+        390,
+        1360
+      ],
+      "images_per_browser_export": 12,
+      "real_browser_checkpoints": 6,
+      "synthetic_browser_conditions": [
+        "switching",
+        "stale connection",
+        "child PID equal to parent"
+      ],
+      "windows_temporary_file_lock": {
+        "status": "passed",
+        "code": 32,
+        "handle_released_after_ms": 280,
+        "elapsed_ms": 354,
+        "exists": false,
+        "log_sha256": "42789943202eb5dbfc7bc57117bb7b7cab447bc493c05a1a1410bc52cdd073e1"
+      }
+    },
+    "remote": {
+      "both_windows_and_linux": [
+        "DesktopDirectoryTest Lab",
+        "DesktopDirectoryTest Schema",
+        "DesktopDirectoryTest Lifecycle",
+        "DesktopDirectoryTest Opening",
+        "PortalServerTest Bridge",
+        "GET /dispatch.js",
+        "desktop_integration.py",
+        "lab_session.py"
+      ],
+      "checks_per_session": {
+        "desktop": 10,
+        "lab": 19,
+        "qt": 54
+      },
+      "lab02": "Only two Python drivers changed. Existing executables reused on all four hosts. Windows reran both Python scenarios. Linux also repeated the five C++ groups and GET.",
+      "served_resource": {
+        "name": "/dispatch.js",
+        "bytes": 92080,
+        "sha256": "95a1891b2193e92fe819f7623f980606a26a14d44a66c05cca9493497b1d71b2"
+      }
+    },
+    "previous_logs_sha256": {
+      "labsession01": "7e798afeca70d2049e0d69d8c9526834ed8daae9231bae33a130c0bd73eae837",
+      "labsession02": "a77bbfcabd6e6a7947a4b60626dc51506daa5e4735f37ff4775fc4b8d703d698",
+      "labsession03": "dc2e01b3c018b8bdc191b858683999b2f097629e0cf202cd0c71e0e29251336e",
+      "labsessionfull": "d962a56698fabbc014666c39376ced42fa0c73e1ca1eec606f32423a96910af0"
+    }
+  },
+  "limits": [
+    "Checks use a single local workspace per test with an offscreen Qt driver. Remote nodes ran tests of their local components. Network control and installed packages were not tested.",
+    "Browser exercises ran on the Windows workstation only. The driver opens Fig5 programmatically. The Russian article comparison window in the standalone recording check uses simulated metadata. Independent passage through the catalog and scientific review remain outstanding.",
+    "The archived calculation and queue receipts were checked live. The exported fixture retains native traces and the queue digest. The standalone recording check cannot establish which process received a command.",
+    "Series, draft protection, bidirectional laboratory commands and structural training need additional coverage. The stage remains running.",
+    "Build warnings include existing MSVC C4458 name shadowing in the laboratory workspace.",
+    "Build version strings come from the parent checkout before committing. The listed Git revisions identify the verified source changes. The report confirms normalized source hashes against both working trees and the lab02 package."
+  ]
+}
