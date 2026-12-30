@@ -930,6 +930,7 @@
               <dt>Идентификатор привязки</dt><dd id="serverBinding"></dd>
             </dl>
           </details>
+          <button type="button" class="primary" id="openShared" hidden>Открыть общий проект</button>
         </section>
       </section>
       <aside class="panel" aria-labelledby="serverProjectTitle">
@@ -947,9 +948,84 @@
             <li>Описание · <code>README.md</code></li>
           </ul>
         </details>
-        <p class="serverScope">Здесь доступна только проверка. Она не запускает расчёт и не изменяет проект.</p>
+        <p class="serverScope">Проверка совместимости не запускает расчёт. После неё откройте общий проект и выберите параметры своей копии.</p>
       </aside>
     </div>
+    <section id="sharedProject" hidden aria-labelledby="sharedTitle">
+      <div class="panel">
+        <div class="panelHead">
+          <h2 tabindex="-1" id="sharedTitle">Общий проект Fig5</h2>
+          <button type="button" class="quiet" id="sharedLeave">К выбору сервера</button>
+        </div>
+        <p id="sharedAddress"></p>
+        <p class="note">Укажите число сегментов тела нейрона CSNM в своей копии. Входные импульсы и модель IaF остаются прежними. Частота 8 кГц, длительность 400 мс, всего 3 200 тактов.</p>
+        <div class="sharedTools">
+          <label for="sharedNs">Число сегментов</label>
+          <select id="sharedNs"><option value="2">2</option><option value="3">3</option></select>
+          <label><input id="sharedPaused" type="checkbox"> Начать с паузы</label>
+          <button type="button" class="primary" id="sharedStart">Подготовить расчёт</button>
+        </div>
+        <p id="sharedStatus" role="status" aria-atomic="true"></p>
+        <div id="sharedRecovery" hidden>
+          <p id="sharedCommand"></p>
+          <div class="sharedTools">
+            <button type="button" class="quiet" id="sharedLookup">Сверить команду</button>
+            <button type="button" class="primary" id="sharedRetry" hidden>Повторить ту же команду</button>
+          </div>
+        </div>
+        <dialog id="sharedConfirmation" aria-labelledby="sharedQuestion">
+          <h2 id="sharedQuestion"></h2>
+          <p id="sharedSummary"></p>
+          <div class="sharedTools">
+            <button type="button" class="quiet" id="sharedBack" autofocus>Назад</button>
+            <button type="button" class="primary" id="sharedAccept">Запустить</button>
+          </div>
+        </dialog>
+      </div>
+      <section class="panel" aria-labelledby="sharedQueueTitle">
+        <div class="panelHead">
+          <h3 id="sharedQueueTitle">Эксперименты участников</h3>
+          <button type="button" class="quiet" id="sharedRefresh">Обновить список</button>
+        </div>
+        <p class="note">Управлять можно только своими расчётами. Любой завершённый вариант можно повторить в своей копии или выбрать для сравнения.</p>
+        <p id="sharedConnection" role="status" aria-atomic="true"></p>
+        <ol id="sharedRuns"></ol>
+        <div class="sharedTools" id="sharedPages" hidden>
+          <button type="button" class="quiet" id="sharedPrev">К новым</button>
+          <span id="sharedRange"></span>
+          <button type="button" class="quiet" id="sharedNext">К прежним</button>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="sharedCompareTitle">
+        <h3 id="sharedCompareTitle">Сравнение на одной машине</h3>
+        <p id="sharedChoice" role="status"></p>
+        <div class="sharedTools">
+          <button type="button" class="primary" id="sharedCompare" disabled>Сравнить результаты</button>
+          <button type="button" class="quiet" id="sharedClear" disabled>Сбросить выбор</button>
+        </div>
+        <p id="sharedReport" role="status"></p>
+        <div id="sharedComparison" hidden>
+          <h3 tabindex="-1" id="sharedPlotTitle">Потенциал тела нейрона CSNM</h3>
+          <div class="legend">
+            <span><i class="teal"></i><b id="sharedLegendA"></b></span>
+            <span><i class="rust"></i><b id="sharedLegendB"></b></span>
+          </div>
+          <div class="scales" aria-label="Интервал времени" role="group">
+            <button type="button" data-scale="all" aria-pressed="true">0–400 мс</button>
+            <button type="button" data-scale="window" aria-pressed="false">105–200 мс</button>
+          </div>
+          <svg id="sharedPlot" role="img" aria-labelledby="sharedPlotTitle" aria-describedby="sharedFinding"><g></g></svg>
+          <input type="range" id="sharedSample" aria-label="Конец такта на графике" step="1" min="0" max="3199">
+          <div class="readings">
+            <div><span>Конец такта</span><strong id="sharedTime"></strong></div>
+            <div><span>А, усл. ед.</span><strong id="sharedA"></strong></div>
+            <div><span>Б, усл. ед.</span><strong id="sharedB"></strong></div>
+          </div>
+          <p id="sharedFinding"></p>
+          <p class="note">Каждая точка показывает значение в конце такта. Выделен интервал 105–200 мс. Сравнение относится к этим двум экспериментам и не меняет отметок курса.</p>
+        </div>
+      </section>
+    </section>
   </section>
 </main>
 <dialog id="source" aria-labelledby="sourceTitle">

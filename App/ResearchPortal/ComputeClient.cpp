@@ -47,12 +47,14 @@ void Client::handle(const QJsonObject& command, Reply reply)
     const auto projectId = digest(compact(project));
     const auto data = compact({{"version",1},{"machine",peer.machine},{"member",peer.member},
                                {"engineSha256",peer.engine},{"project",project},{"query",command}});
-    transport_.send(peer.destination, data, [reply,command,peer,projectId](Failure failure, QByteArray body, bool) {
-        if (failure != Failure::None) return reply(refuse(reason(failure)));
+    transport_.send(peer.destination, data, [reply,command,peer,projectId](Failure failure, QByteArray body, bool sent) {
+        const auto uncertain = sent && mutates(command);
+        if (failure != Failure::None) return reply(refuse(uncertain ? QStringLiteral("outcome_unknown") : reason(failure)));
         const auto response = QJsonDocument::fromJson(body).object();
         if (body != compact(response) || !validReply(command, response))
-            return reply(refuse("invalid_server_reply"));
-        if (!validError(response) && !matchesInspection(command, response, peer, projectId))
+            return reply(refuse(uncertain ? "outcome_unknown" : "invalid_server_reply"));
+        if (command.value("action") == "inspectServer" && !validError(response) &&
+            !matchesInspection(command, response, peer, projectId))
             return reply(refuse("server_changed"));
         reply(response);
     });

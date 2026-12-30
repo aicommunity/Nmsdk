@@ -1,5 +1,8 @@
 #pragma once
 
+#include "DesktopPresence.protocol.h"
+#include <QCryptographicHash>
+#include <QDateTime>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QRegularExpression>
@@ -33,17 +36,106 @@ inline bool sha256(const QString& value)
     return hash.match(value).hasMatch();
 }
 
+inline bool mutates(const QJsonObject& value)
+{
+    const auto action = value.value("action");
+    return action == "projectStart" || action == "projectPause" ||
+           action == "projectResume" || action == "projectCancel";
+}
+
+inline bool variant(const QJsonValue& value)
+{
+    return value.toInt() == 2 || value.toInt() == 3;
+}
+
+inline bool provenance(const QJsonObject& row)
+{
+    const auto owner = row.value("parentOwner"), id = row.value("parentRun");
+    const auto receipt = row.value("parentReceiptSha256");
+    return (owner == "" && id == "" && receipt == "") ||
+           (validNumber(owner.toString()) && validNumber(id.toString()) && sha256(receipt.toString()));
+}
+
 inline bool request(const QJsonObject& value)
 {
     const auto action = value.value("action");
     if (action == "listServers") return value.size() == 1;
-    return action == "inspectServer" && value.size() == 2 && validServer(value.value("server").toString());
+    if (!validServer(value.value("server").toString())) return false;
+    if (action == "inspectServer") return value.size() == 2;
+    if (!sha256(value.value("binding").toString())) return false;
+    if (action == "projectRuns") {
+        const auto offset = value.value("offset").toInt(-1);
+        return value.size() == 4 && offset >= 0 && offset <= 128000 && offset % 50 == 0;
+    }
+    const auto target = validNumber(value.value("owner").toString()) && validNumber(value.value("id").toString());
+    if (action == "projectResult") return value.size() == 6 && target &&
+        sha256(value.value("receiptSha256").toString());
+    if (!designer::validUuid(value.value("command"))) return false;
+    if (action == "projectLookup") return value.size() == 4;
+    if (action == "projectStart")
+        return value.size() == 9 && variant(value.value("ns")) && value.value("paused").isBool() && provenance(value);
+    return mutates(value) && value.size() == 6 && target;
+}
+
+inline bool validRow(const QJsonObject& row)
+{
+    static const QSet<QString> states = {"checking","starting","running","paused","pausing","queued",
+        "resuming","cancelling","disconnected","completed","cancelled","failed"};
+    const auto state = row.value("state").toString();
+    const auto ticks = row.value("ticks").toInt(-1);
+    const auto desired = row.value("desired");
+    const auto receipt = row.value("receiptSha256");
+    const auto created = row.value("created").toString();
+    return row.size() == 11 && states.contains(state) && ticks >= 0 && ticks <= 3200 &&
+           (desired == "run" || desired == "pause" || desired == "cancel") &&
+           (state == "completed" ? (ticks == 3200 && sha256(receipt.toString())) : receipt == "") &&
+           validNumber(row.value("id").toString()) && validNumber(row.value("owner").toString()) &&
+           variant(row.value("ns")) && provenance(row) && row.value("parentRun") != row.value("id") &&
+           created.size() == 24 && created.endsWith('Z') &&
+           QDateTime::fromString(created,Qt::ISODateWithMs).toString(Qt::ISODateWithMs) == created;
+}
+
+inline bool sharedReply(const QJsonObject& query, const QJsonObject& response)
+{
+    if (response.value("server") != query.value("server") ||
+        response.value("binding") != query.value("binding")) return false;
+    const auto action = query.value("action");
+    if (action == "projectRuns") {
+        const int offset = query.value("offset").toInt(-1);
+        const int count = response.value("total").toInt(-1);
+        const auto rows = response.value("runs").toArray();
+        if (response.size() != 6 || !response.value("runs").isArray() ||
+            response.value("offset").toInt(-1) != offset || count < 0 || count > 128000 ||
+            rows.size() != qMin(50,qMax(0,count-offset))) return false;
+        QSet<QString> ids;
+        for (const auto& entry : rows) {
+            const auto row = entry.toObject();
+            const auto key = row.value("owner").toString() + '/' + row.value("id").toString();
+            if (ids.contains(key) || !validRow(row)) return false;
+            ids.insert(key);
+        }
+        return true;
+    }
+    const auto id = response.value("id");
+    if (!validNumber(id.toString()) || (query.contains("id") && query.value("id") != id)) return false;
+    if (action != "projectResult") return response.size() == 4;
+    if (response.size() != 9 || !variant(response.value("ns")) ||
+        response.value("owner") != query.value("owner") ||
+        response.value("receiptSha256") != query.value("receiptSha256")) return false;
+    const auto encoded = response.value("trace").toString().toLatin1();
+    if (encoded.size() != 307200) return false;
+    const auto trace = QByteArray::fromBase64(encoded, QByteArray::AbortOnBase64DecodingErrors);
+    return trace.size() == 230400 && response.value("traceSha256").toString() ==
+           QString::fromLatin1(QCryptographicHash::hash(trace,QCryptographicHash::Sha256).toHex());
 }
 
 inline bool validError(const QJsonObject& value)
 {
     static const QSet<QString> codes = {"server_unavailable","server_identity","server_changed",
-        "unknown_server","invalid_server_reply","project_changed","server_timeout","access_denied"};
+        "unknown_server","invalid_server_reply","project_changed","server_timeout","access_denied",
+        "invalid_command","command_conflict","unknown_command","unknown_run","invalid_transition",
+        "run_already_finished","cancellation_pending","queue_full","snapshot_failed","storage_failed",
+        "result_unavailable","parent_changed","outcome_unknown","incompatible"};
     return value.size() == 2 && value.value("ok") == false && codes.contains(value.value("error").toString());
 }
 
@@ -70,6 +162,7 @@ inline bool validReply(const QJsonObject& query, const QJsonObject& response)
         }
         return true;
     }
+    if (query.value("action") != "inspectServer") return sharedReply(query,response);
     const auto os = response.value("platform");
     static const QRegularExpression version("\\A[56]\\.[0-9]{1,2}\\.[0-9]{1,2}\\z");
     if (response.size() != 12 || response.value("server") != query.value("server") ||

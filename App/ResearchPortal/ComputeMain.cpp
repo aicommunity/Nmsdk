@@ -1,4 +1,5 @@
 #include "ComputeConfig.h"
+#include "SharedProject.h"
 #include "ComputeProtocol.h"
 #include "RunFiles.h"
 
@@ -33,13 +34,14 @@ public:
     network::Service settings;
     QString engine, projectPath;
     QJsonObject profile, project;
+    network::SharedProject runs;
 
-    QJsonObject receive(const QString& member, const QByteArray& data) const
+    QJsonObject receive(const QString& member, const QByteArray& data)
     {
         const auto call = QJsonDocument::fromJson(data).object();
         const auto query = call.value("query").toObject();
         if (call.size() != 6 || call.value("version").toInt() != 1 || compact(call) != data ||
-            !network::request(query) || query.value("action") != "inspectServer")
+            !network::request(query) || query.value("action") == "listServers")
             return network::refuse("invalid_server_reply");
         if (member.isEmpty() || call.value("member") != member) return network::refuse("access_denied");
         if (call.value("machine") != settings.machine || call.value("engineSha256") != profile.value("engineSha256") ||
@@ -49,7 +51,18 @@ public:
         // class registration command, program, or unverified XML.
         if (call.value("project") != project || network::projectBundle(projectPath) != project)
             return network::refuse("project_changed");
-        return network::inspection(query,profile,member,settings.machine,digest(compact(project)));
+        const auto status = network::inspection(query,profile,member,settings.machine,digest(compact(project)));
+        if (query.value("action") == "inspectServer") return status;
+        if (query.value("binding") != status.value("binding")) return network::refuse("server_changed");
+        if (!status.value("compatible").toBool()) return network::refuse("incompatible");
+        auto result = runs.handle(member,query);
+        if (result.value("ok").toBool()) {
+            result.insert("server",status.value("server"));
+            result.insert("binding",status.value("binding"));
+        }
+        if (!network::validReply(query,result)) return network::refuse(
+            network::mutates(query) ? "outcome_unknown" : "invalid_server_reply");
+        return result;
     }
 };
 } // namespace
@@ -90,6 +103,11 @@ int main(int argc, char** argv)
     if (service.project.isEmpty()) return fail("Unrecognized Fig5 project");
     service.profile = network::inspectProfile(service.engine, workspace);
     if (service.profile.isEmpty()) return fail("Console registry check failed");
+    const SharedFig5 context{{},service.settings.machine,digest(compact(service.project)),
+                             digest(compact(service.profile)),service.profile.value("engineSha256").toString()};
+    QString error;
+    if (!service.runs.open(workspace,service.engine,service.projectPath,context,error))
+        return fail("Cannot open a project queue with the selected build");
     network::Transport transport;
     const auto& cfg = service.settings;
     if (!transport.listen(cfg.identity, cfg.address, cfg.port, cfg.members,

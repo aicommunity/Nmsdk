@@ -83,8 +83,10 @@ if(NMSDK_PORTAL_NETWORK)
 
     add_library(NeuroModelerComputeConfig STATIC ComputeConfig.cpp ComputeConfig.h ComputeProtocol.h)
     target_link_libraries(NeuroModelerComputeConfig PUBLIC NeuroModelerComputeTransport NeuroModelerExperimentContract)
-    add_executable(NeuroModelerCompute ComputeMain.cpp)
-    target_link_libraries(NeuroModelerCompute PRIVATE NeuroModelerComputeConfig)
+    add_executable(NeuroModelerCompute ComputeMain.cpp SharedProject.cpp SharedProject.h
+        RunQueue.cpp RunQueue.h DesktopDirectory.cpp DesktopDirectory.h)
+    target_link_libraries(NeuroModelerCompute PRIVATE NeuroModelerComputeConfig
+        NeuroModelerPortalCore NeuroModelerDesktop)
     set_target_properties(NeuroModelerCompute PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${_portal_dir}")
     target_sources(NeuroModelerDispatcher PRIVATE ComputeClient.cpp ComputeClient.h)
     target_compile_definitions(NeuroModelerDispatcher PRIVATE NMSDK_PORTAL_NETWORK)
