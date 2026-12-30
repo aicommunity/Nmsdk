@@ -304,6 +304,27 @@ inline void after(scenarios::ScenarioController& controller,RDK::UApplication& a
                 app.CloseProject();
                 controller.change("structural-training");
                 check(home->isVisible() && !work->ready(),"detached on close");
+                // The last model change left a draft. Close the visible window
+                // through the product controller and explicitly discard it.
+                QTimer finish;
+                int choices=0;
+                QObject::connect(&finish,&QTimer::timeout,window,[&]{
+                    auto* panel=QApplication::activeModalWidget();
+                    if(!panel)return;
+                    auto* box=panel->findChild<QDialogButtonBox*>();
+                    check(++choices==1 && panel->objectName()=="trainingSaveQuestion" &&
+                          panel->parentWidget()==window && box && box->button(QDialogButtonBox::Discard),
+                          "review detached draft at final exit");
+                    box->button(QDialogButtonBox::Discard)->click();
+                });
+                finish.start(40);
+                window->close();
+                finish.stop();
+                check(choices==1 && !app.GetProjectOpenFlag(),"discard detached draft");
+                record("exit confirmed");
+                QTimer::singleShot(8000,qApp,[]{check(false,"exit after confirmed review");});
+                record("PASS");
+                return;
             }
         }
         record("PASS");qApp->quit();
