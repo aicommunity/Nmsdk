@@ -168,7 +168,7 @@ def evidence(s, steps, out):
                                                             and h["fits"] for h in geometry["headers"])
                 and sum(row["whole"] for row in geometry["rows"]) == geometry["wholeRows"] > 0
                 and all(row[name]["width"] >= row[name]["required"] > 0 and row[name]["fits"]
-                        for row in geometry["rows"] for name in ("origin", "status"))
+                        for row in geometry["rows"] for name in ("origin", "status", "ticks"))
                 and geometry["description"]["fits"] and geometry["details"]["fits"]
                 and (geometry["description"]["visible"] or number in (21, 22))
                 and geometry["details"]["visible"] and "viewport" in geometry["details"],

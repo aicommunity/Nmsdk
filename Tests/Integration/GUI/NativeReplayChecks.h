@@ -94,7 +94,7 @@ inline QJsonObject replayGeometry(QDialog* dialog,QTableWidget* table,const QStr
         const bool visible=!table->isRowHidden(i) && height>0 && y>=0 && y+height<=viewport->height();
         if (visible) ++whole;
         QJsonObject rowSize{{"row",i},{"y",y},{"height",height},{"whole",visible}};
-        for (const int c:{1,3}) {
+        for (const int c:{1,3,4}) {
             auto* item=table->item(i,c);
             if (!item) {errors.append("missing cell");continue;}
             QStyleOptionViewItem option;
@@ -114,7 +114,7 @@ inline QJsonObject replayGeometry(QDialog* dialog,QTableWidget* table,const QStr
             const int width=table->columnWidth(c)-grid;
             const bool fits=advance>0 && width>=needed && height-grid>=requiredHeight;
             if (!fits) errors.append(QStringLiteral("cell %1,%2").arg(i).arg(c));
-            rowSize.insert(c==1?"origin":"status",QJsonObject{{"text",item->text()},
+            rowSize.insert(c==1?"origin":c==3?"status":"ticks",QJsonObject{{"text",item->text()},
                 {"width",width},{"advance",advance},{"margin",margin},{"hint",hint.width()},
                 {"required",needed},{"requiredHeight",requiredHeight},{"fits",fits}});
         }

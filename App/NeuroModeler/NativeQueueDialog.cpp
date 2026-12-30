@@ -354,7 +354,7 @@ NativeQueueDialog::NativeQueueDialog(QMainWindow& host,DesktopPresence& presence
     table_=new QTableWidget(0,5,this);
     table_->setObjectName("nmRuns");
     table_->setAccessibleName(local("Очередь и история","Queue and history"));
-    table_->setHorizontalHeaderLabels({local("Номер расчёта","Run ID"),local("Инициатор","Initiator"),
+    table_->setHorizontalHeaderLabels({local("Номер расчёта","Run ID"),local("Запуск","Client"),
         local("Амплитуда","Amplitude"),local("Состояние","State"),local("Такты","Ticks")});
     table_->setSelectionMode(QAbstractItemView::SingleSelection);
     table_->setSelectionBehavior(QAbstractItemView::SelectRows);
@@ -363,13 +363,15 @@ NativeQueueDialog::NativeQueueDialog(QMainWindow& host,DesktopPresence& presence
     table_->horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
     // A stretching phase column can shrink to a single ellipsis. Use
     // explicit line breaks for the second line and reserve a full row.
-    table_->setWordWrap(false);
+    table_->setWordWrap(true);
+    table_->setTextElideMode(Qt::ElideNone);
     table_->horizontalHeader()->setStretchLastSection(true);
+    table_->horizontalHeaderItem(4)->setToolTip(local("Выполнено тактов из 3 200","Ticks completed out of 3,200"));
     table_->horizontalHeaderItem(2)->setToolTip(local("Начальная амплитуда","Initial amplitude"));
     table_->ensurePolished();
     const int line=table_->fontMetrics().lineSpacing();
     table_->setMinimumHeight(table_->horizontalHeader()->sizeHint().height()+
-                             2*line+14+table_->horizontalScrollBar()->sizeHint().height());
+                             2*line+24+table_->horizontalScrollBar()->sizeHint().height());
     table_->setAlternatingRowColors(true);
     table_->setShowGrid(false);
     layout->addWidget(table_,1);
@@ -615,7 +617,7 @@ void NativeQueueDialog::updateRows(const QJsonArray& rows)
         const auto id=row.value("id").toString();
         const auto source=row.value("source").toObject();
         const auto state=row.value("state").toString();
-        auto origin=row.value("initiatedBy")=="window" ? local("Проектировщик","Designer")
+        auto origin=row.value("initiatedBy")=="window" ? local("Окно","Window")
                                                         : local("Браузер","Browser");
         if (row.contains("replayOf")) origin+=local("\nповтор","\nreplay");
         // Keep both the phase and the mode readable on compact displays.
@@ -623,11 +625,11 @@ void NativeQueueDialog::updateRows(const QJsonArray& rows)
                                            : stateText(state);
         const auto single=table_->verticalHeader()->defaultSectionSize();
         const auto height=interactive(row) || row.contains("replayOf")
-            ? std::max(single,2*table_->fontMetrics().lineSpacing()+8) : single;
+            ? std::max(single,2*table_->fontMetrics().height()+16) : std::max(single,table_->fontMetrics().height()+8);
         if (table_->rowHeight(i)!=height) table_->setRowHeight(i,height);
         const QStringList values{id, origin,
             QString::number(source.value("amplitude").toDouble(1),'g',17),
-            status,QStringLiteral("%1 / 3200").arg(row.value("ticks").toInt())};
+            status,QString::number(row.value("ticks").toInt())};
         for (int j=0;j<values.size();++j) {
             auto* item=table_->item(i,j);
             if (!item) {
@@ -647,7 +649,11 @@ void NativeQueueDialog::updateRows(const QJsonArray& rows)
         table_->item(i,0)->setData(Qt::UserRole+8,row.value("comparison").toVariant());
         table_->item(i,0)->setData(Qt::UserRole+9,row.value("originalReceiptSha256").toVariant());
         table_->item(i,0)->setData(Qt::UserRole+10,row.value("firstDifference").toVariant());
+        table_->item(i,1)->setToolTip(row.value("initiatedBy")=="window" ?
+            local("Запуск из Проектировщика","Started in Designer") :
+            local("Запуск из браузера","Started in the browser"));
         table_->item(i,3)->setToolTip(status);
+        table_->item(i,4)->setToolTip(QStringLiteral("%1 / 3200").arg(row.value("ticks").toInt()));
         if (id==selected) target=i;
     }
     if (target>=0) {
