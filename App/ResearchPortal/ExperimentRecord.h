@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QByteArray>
+#include <QJsonObject>
 #include <QString>
 #include <QtGlobal>
 #include <optional>
@@ -67,6 +68,7 @@ struct InitialConditions {
     QString snapshotSha256; // The project, settings and all inputs, including unsaved edits.
     QString engineSha256;
     std::optional<quint64> seed;
+    QJsonObject source; // Only for a verified Designer variant.
 };
 
 enum class Outcome { Completed, Cancelled, Failed };

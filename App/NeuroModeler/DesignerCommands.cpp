@@ -1,6 +1,7 @@
 #include "DesignerCommands.h"
 
 #include "DesktopPresence.protocol.h"
+#include "../ResearchPortal/Fig5Model.h"
 #include "UGEngineControlWidget.h"
 #include "../../Rdk/Core/Application/UEngineControlThread.h"
 #include "../../Rdk/Core/Engine/ProjectRevision.h"
@@ -273,6 +274,41 @@ struct DesignerCommands::State {
         if (found==channels.end()) return failure("channel_changed");
         if (request.value("revision")!=revision) return failure("revision_conflict");
         const auto index = int(found-channels.begin());
+        if (request.value("action")=="capture") {
+            if (index!=0 || channels.size()!=1 || !found->amplitude) return failure("unsupported_model");
+            const FixedFig5Stimulus stimulus{request.value("amplitude").toDouble()};
+            QString reason;
+            if (!stimulus.valid(reason)) return failure("invalid_amplitude");
+            if (*found->amplitude!=stimulus.amplitude) return failure("revision_conflict");
+            const auto& config=app.GetProjectConfig();
+            const auto& channel=config.ChannelsConfig[0];
+            if (config.CalcSourceTimeMode!=0 || channel.DefaultTimeStep!=8000 ||
+                channel.GlobalTimeStep!=8000 || !channel.InitAfterLoad || !channel.ResetAfterLoad ||
+                channel.CalculationMode!=1 || channel.MinInterstepsInterval!=0 ||
+                channel.MaxCalculationModelTime!=0 || !channel.StatesFileName.empty() ||
+                channel.UseIndTimeStepFlag || channel.FractionalModelTime ||
+                !checkFig5Model(stimulus,reason)) return failure("unsupported_model");
+            // Timing belongs to the environment, outside the serialized model.
+            // Verify live settings as well as the project values before reset.
+            {
+                const auto environment=RDK::GetEnvironmentLock(0);
+                if (!environment || !environment->IsInit() || environment->GetMaxCalcTime()!=0 ||
+                    environment->GetUseIndTimeStepFlag() || environment->GetTime().GetFractionalModelTime())
+                    return failure("unsupported_model");
+            }
+            {
+                const auto model=RDK::GetModelLock(0);
+                if (!model || model->GetTimeStep()!=8000) return failure("unsupported_model");
+            }
+            const auto fingerprint=fig5ModelDigest();
+            if (fingerprint.isEmpty()) return failure("verification_failed");
+            if (!inspect(host,app).isEmpty() || request.value("project")!=project ||
+                request.value("revision")!=revision || channels.size()!=1 ||
+                request.value("channel")!=channels.front().id) return failure("revision_conflict");
+            return {{"ok",true},{"project",project},{"revision",revision},{"channel",channels.front().id},
+                    {"command",request.value("command")},{"amplitude",stimulus.amplitude},
+                    {"dirty",dirty},{"modelSha256",fingerprint}};
+        }
         const auto desired = request.value("value").toDouble();
         {
             const auto engine = RDK::GetEngineLock(index);
@@ -314,7 +350,8 @@ QJsonObject DesignerCommands::handle(UGEngineControlWidget& host, const QString&
         return failure("unavailable");
     if (state_->active) return failure("editor_busy");
     QScopedValueRollback<bool> guard(state_->active,true);
-    const auto command = request.value("command").toString();
+    // Capture is a fresh read. Only the dispatcher can acknowledge a queued job.
+    const auto command = request.value("action")=="capture" ? QString{} : request.value("command").toString();
     const bool lookup=request.value("action")=="receipt";
     auto original=request;
     if (lookup) {

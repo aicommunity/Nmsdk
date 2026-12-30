@@ -134,16 +134,16 @@
       <section class="panel" aria-labelledby="experimentTitle">
         <div class="setup">
           <div>
-            <h2 id="experimentTitle">Восстановление потенциала · Fig5</h2>
-            <p>3 200 тактов · 8 000 Гц · 400 мс</p>
+            <h2 id="experimentTitle">Исходный эксперимент Fig5</h2>
+            <p>Амплитуда 1 · 3 200 тактов · 8 кГц · 400 мс</p>
           </div>
           <div class="launch">
             <label><input id="startPaused" type="checkbox"> Начать с паузы</label>
-            <button type="button" class="primary" id="submitRun" disabled>Запустить расчёт</button>
+            <button type="button" class="primary" id="submitRun" disabled>Запустить исходный Fig5</button>
           </div>
         </div>
         <div class="commandBar">
-          <p id="commandNote" role="status"></p>
+          <p id="commandNote" role="status" tabindex="-1"></p>
           <button type="button" class="quiet" id="retryCommand" hidden>Повторить отправку</button>
         </div>
         <h3 id="queueTitle" tabindex="-1">Очередь и история<span id="queueSize"></span></h3>
@@ -163,6 +163,7 @@
               <button type="button" class="quiet" data-action="cancel">Отменить</button>
               <button type="button" class="quiet" data-action="result" aria-controls="runResult">Открыть результат</button>
             </div>
+            <p class="runSource"></p>
             <p class="diagnostic" hidden></p>
           </li>
         </template>
@@ -173,6 +174,7 @@
           <h2 id="runTitle" tabindex="-1"></h2>
           <button class="link" id="backToQueue">К очереди ↑</button>
         </div>
+        <p id="runSource"></p>
         <div class="lab">
           <div class="panel chart">
             <div class="plotTools">
@@ -198,16 +200,17 @@
             <div id="reference" class="readings" hidden>
               <div>В архиве</div><div id="refCsnm"></div><div id="refIaf"></div>
             </div>
-            <p id="runHint" class="note">Потенциал в условных единицах. Стрелки ← и → сдвигают указатель на один такт (0,125 мс).</p>
+            <p id="runHint" class="note">Сигнал генератора на этом такте — <strong id="runSignal"></strong>. Потенциал в условных единицах. Стрелки ← и → сдвигают указатель на один такт (0,125 мс).</p>
           </div>
           <aside class="panel practice" aria-labelledby="peaksTitle">
-            <h3 id="peaksTitle">Максимумы восстановления</h3>
+            <h3 id="peaksTitle">Максимумы потенциала</h3>
             <p>Выберите модель, чтобы перейти к первому достижению максимума на участке <b>105–200 мс</b>.</p>
             <button id="peakCsnm" class="mark" data-saved="true"><span><i class="teal"></i>CSNM</span><strong></strong></button>
             <button id="peakIaf" class="mark" data-saved="true"><span><i class="rust"></i>IaF</span><strong></strong></button>
             <div class="delta"><span>Разность <span class="formula">t<sub>IaF</sub> − t<sub>CSNM</sub></span></span><strong id="runDelay"></strong></div>
             <h3>Сравнение с архивом Fig5</h3>
             <p id="runMatch"></p>
+            <p class="note" id="runScope" hidden>Сравниваются только числа. Запуск из Проектировщика не подтверждает воспроизведение статьи и не меняет отметки в упражнении.</p>
             <p id="referenceNote"></p>
             <details class="note"><summary>Как проверено совпадение</summary>
               <p>Диспетчер сравнил девять столбцов на каждом из 3 200 тактов. Для входа и дискретных выходов обеих моделей требуется точное совпадение. Для остальных сигналов и границ такта абсолютный допуск равен 10⁻¹². На графике числа округлены.</p>
@@ -303,6 +306,31 @@
                 <dt>Амплитуда при записи</dt><dd><ul id="designerProofChannels"></ul></dd>
               </dl>
             </details>
+          </section>
+          <section id="designerRun" aria-labelledby="designerRunTitle" data-state="idle">
+            <div class="storageHead">
+              <div>
+                <h3 id="designerRunTitle">Фоновый расчёт по снимку · Fig5</h3>
+                <p>Один канал · 3 200 тактов · 8 кГц · 400 мс</p>
+              </div>
+              <div class="launch" id="designerRunChoices">
+                <label><input id="designerRunPaused" type="checkbox" disabled> Начать с паузы</label>
+                <button type="button" class="primary" id="designerRunStart" aria-controls="designerRunConfirmation" aria-describedby="designerRunHint" disabled>Запустить по снимку</button>
+              </div>
+            </div>
+            <p id="designerRunHint">В исходном Fig5 можно изменить только амплитуду генератора от 0 до 1. Диспетчер возьмёт применённые параметры из Проектировщика без записи в исходные файлы.</p>
+            <p id="designerRunIssue"></p>
+            <div id="designerRunConfirmation" role="group" aria-labelledby="designerRunConfirmTitle" hidden>
+              <strong id="designerRunConfirmTitle" tabindex="-1"></strong>
+              <p id="designerRunScope"></p>
+              <p>После принятия запуска диспетчером окна можно закрыть. Расчёт выполняется отдельно.</p>
+              <div class="storageButtons">
+                <button type="button" class="quiet" id="designerRunCancel">Отмена</button>
+                <button type="button" class="primary" id="designerRunCommit" aria-describedby="designerRunConfirmTitle designerRunScope">Подтвердить запуск</button>
+              </div>
+            </div>
+            <p id="designerRunNote" role="status" aria-atomic="true" tabindex="-1"></p>
+            <button type="button" class="link" id="designerShowQueue" hidden>К очереди ↑</button>
           </section>
         </section>
       </section>

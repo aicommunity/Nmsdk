@@ -1,4 +1,5 @@
 #include "RunFiles.h"
+#include "DesignerSource.h"
 #include "LocalEndpoint.h"
 
 #include <QCoreApplication>
@@ -58,7 +59,7 @@ bool directory(const QString& path)
 }
 
 bool copyInputs(const QString& src, const QString& dest, QByteArray& manifest, QString& error,
-                bool strict)
+                bool strict, const QJsonObject& source)
 {
     if (!directory(src)) return fail(error, "Missing input folder");
     if (strict && QDir(src).entryList(QDir::AllEntries | QDir::Hidden | QDir::System |
@@ -67,13 +68,30 @@ bool copyInputs(const QString& src, const QString& dest, QByteArray& manifest, Q
     if (!dest.isEmpty() && !QDir().mkdir(dest)) return fail(error, "Cannot create isolated directory");
     QJsonArray files;
     for (const auto& input : inputs) {
-        const auto bytes = readLimited(src + "/" + input.name, 1024 * 1024);
-        if (bytes.isEmpty() || digest(QByteArray(bytes).replace("\r\n","\n")) != input.normalizedSha)
-            return fail(error, "Unrecognized Fig5 input: " + QString::fromLatin1(input.name));
+        const auto name = QString::fromLatin1(input.name);
+        auto bytes = readLimited(src + "/" + name, 1024 * 1024);
+        auto base = bytes;
+        // Only this one value may differ in the two verified XML files.
+        // On every read, reverse that exact substitution before checking
+        // the complete original bytes. Never accept XML from the desktop.
+        if (!source.isEmpty() && (name == "Model_00.xml" || name == "Parameters_00.xml")) {
+            const QByteArray prefix = "<Amplitude Type=\"d\" PType=\"257\" IoType=\"17\">";
+            const auto original = prefix + "1</Amplitude>";
+            const auto value = QByteArray::number(source.value("amplitude").toDouble(),'g',17);
+            const auto selected = prefix + value + "</Amplitude>";
+            if (bytes.count(strict ? selected : original) != 1)
+                return fail(error,"Incorrect Fig5 amplitude in " + name);
+            if (strict) base.replace(selected,original);
+            else bytes.replace(original,selected);
+        }
+        if (bytes.isEmpty() || digest(base.replace("\r\n","\n")) != input.normalizedSha)
+            return fail(error, "Unrecognized Fig5 input: " + name);
         files.append(QJsonObject{{"path", input.name}, {"bytes", int(bytes.size())}, {"sha256", digest(bytes)}});
         if (!dest.isEmpty() && !atomicWrite(dest + "/" + input.name, bytes, error)) return false;
     }
-    manifest = compact({{"version", 1}, {"files", files}});
+    QJsonObject descriptor{{"version", source.isEmpty() ? 1 : 2}, {"files", files}};
+    if (!source.isEmpty()) descriptor.insert("source",source);
+    manifest = compact(descriptor);
     return true;
 }
 
@@ -128,7 +146,11 @@ bool traceRows(const QByteArray& trace, QString& error, FixedFig5Stimulus stimul
 
 bool pilot(const ExperimentRecord& job)
 {
-    return !job.result && job.changes.empty() && job.initial.experiment == "neuron:variant:Fig5" &&
+    const auto& in = job.initial;
+    const bool archive = in.experiment == "neuron:variant:Fig5" && in.source.isEmpty();
+    const bool variant = in.experiment == "project:variant:Fig5" && in.publication.isEmpty() &&
+                         designer::validSource(in.source);
+    return !job.result && job.changes.empty() && (archive || variant) &&
            job.run.execution == Execution::Background && job.run.mode == ExperimentMode::Fixed &&
            !job.run.replayOf && !job.initial.seed && job.channels.size() == 1 &&
            job.channels[0].frequencyHz == 8000 && job.channels[0].targetTicks == tickCount &&
@@ -211,7 +233,7 @@ bool createJob(const QString& dir, const QString& source, const QString& engine,
     if (job.initial.engineSha256.isEmpty()) return fail(error, "Cannot read console binary");
     if (!QDir().mkdir(dir) || !QDir(dir).mkdir("output")) return fail(error, "Cannot create run folder");
     QByteArray manifest;
-    if (!copyInputs(source, dir + "/snapshot", manifest, error, false)) return false;
+    if (!copyInputs(source, dir + "/snapshot", manifest, error, false, job.initial.source)) return false;
     job.initial.snapshotSha256 = digest(manifest);
     const auto request = requestBytes(job);
     if (request.isEmpty()) return fail(error, "Invalid experiment request");
@@ -227,7 +249,7 @@ bool loadJob(const QString& dir, ExperimentRecord& job, QString& error)
         || bytes != requestBytes(request) || QString::number(request.run.runId) != QFileInfo(dir).fileName())
         return fail(error, "Invalid or foreign request");
     QByteArray manifest;
-    if (!copyInputs(dir + "/snapshot", {}, manifest, error, true)) return false;
+    if (!copyInputs(dir + "/snapshot", {}, manifest, error, true, request.initial.source)) return false;
     if (manifest != readLimited(dir + "/inputs.json", 65536) || digest(manifest) != request.initial.snapshotSha256)
         return fail(error, "Snapshot mismatch");
     job = std::move(request);
@@ -240,7 +262,7 @@ bool makeWorkingCopy(const QString& dir, const ExperimentRecord& job, const QStr
     if (name != "work" && (uuid.isNull() || name != "validation-" + uuid.toString(QUuid::WithoutBraces)))
         return fail(error, "Unexpected destination");
     QByteArray manifest;
-    if (!copyInputs(dir + "/snapshot", dir + "/" + name, manifest, error, true)) return false;
+    if (!copyInputs(dir + "/snapshot", dir + "/" + name, manifest, error, true, job.initial.source)) return false;
     return digest(manifest) == job.initial.snapshotSha256 || fail(error, "Input changed before execution");
 }
 
@@ -248,7 +270,7 @@ bool readJob(const QString& dir, ExperimentRecord& job, QString& error)
 {
     if (!loadJob(dir, job, error)) return false;
     QByteArray manifest;
-    if (!copyInputs(dir + "/work", {}, manifest, error, true)) return false;
+    if (!copyInputs(dir + "/work", {}, manifest, error, true, job.initial.source)) return false;
     if (digest(manifest) != job.initial.snapshotSha256) return fail(error, "Working copy changed");
     if (fileDigest(QCoreApplication::applicationFilePath()) != job.initial.engineSha256)
         return fail(error, "Console binary changed");
@@ -295,7 +317,7 @@ bool saveResult(const QString& dir, const ExperimentRecord& job, Outcome outcome
     if (QFileInfo::exists(dir + "/receipt.json") || !directory(dir + "/output"))
         return fail(error, "Cannot replace a terminal result or use missing output folder");
     if (!pilot(job)) return fail(error, "Unsupported job definition");
-    if (!traceRows(trace, error, publishedFig5)) return false;
+    if (!traceRows(trace, error, stimulusFor(job))) return false;
     const quint64 count = quint64(trace.size()/rowBytes);
     const auto manifest = resultManifest(job, trace);
     ExperimentRecord completed = job;
@@ -326,7 +348,7 @@ bool loadResult(const QString& dir, const ExperimentRecord& job, RunResult& resu
     if (!QFileInfo(path).isFile() || link(QFileInfo(path)) || QFileInfo(path).size() != rows.size()
         || quint64(rows.size()) != count * rowBytes)
         return fail(error, "Invalid or incomplete trace");
-    if (!traceRows(rows, error, publishedFig5)) return false;
+    if (!traceRows(rows, error, stimulusFor(job))) return false;
     const auto manifest = readLimited(dir + "/output/manifest.json", 65536);
     if (digest(manifest) != end.artifactSha256 || manifest != resultManifest(job, rows))
         return fail(error, "Result manifest mismatch");

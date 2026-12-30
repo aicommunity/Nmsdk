@@ -24,6 +24,9 @@
 #include <QSettings>
 #include <QTemporaryDir>
 #include <QThread>
+#include <QCryptographicHash>
+#include <QtEndian>
+#include <cstring>
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -162,6 +165,13 @@ void checkPulses(double amplitude = 0.5)
     check(NMSDK::portal::checkFig5Model({amplitude}, diagnostic), diagnostic);
     const auto& data = session.result;
     std::size_t column = 0;
+    // Independent of the dispatcher's XML substitution and trace writer.
+    // These are the six responses from a saved and reopened native project.
+    const std::array<std::string,6> signalsToRead{
+        "CSNM.Output[0]", "CSNM.Output[1]", "CSNM.Output[2]",
+        "IaF.Output[0]", "IaF.Output[1]", "IaF.Output[2]"};
+    std::array<std::size_t,6> indices{};
+    QByteArray responses;
     for (int tick = 0; tick < 3200; ++tick) {
         session.step();
         if (tick == 0) {
@@ -169,11 +179,25 @@ void checkPulses(double amplitude = 0.5)
             check(std::count(names.begin(), names.end(), "PGenerator.Output") == 1,
                   "Missing or ambiguous generator output");
             column = std::find(names.begin(), names.end(), "PGenerator.Output") - names.begin();
+            for (std::size_t i = 0; i < indices.size(); ++i) {
+                const auto& signal = signalsToRead[i];
+                check(std::count(names.begin(),names.end(),signal)==1, "Missing or ambiguous neuron output");
+                indices[i] = std::find(names.begin(),names.end(),signal) - names.begin();
+            }
         }
         check(data.ticks == tick + 1 && data.row.size() == data.names.size()
               && std::abs(data.row.at(0) - tick / 8000.) < 1e-12
               && std::abs(data.row.at(1) - (tick + 1) / 8000.) < 1e-12,
               "Incorrect model time at tick " + QString::number(tick));
+        for (const auto index : indices) {
+            const auto value = data.row.at(index);
+            check(std::isfinite(value),"Non-finite neuron output");
+            quint64 bits = 0;
+            static_assert(sizeof(value) == sizeof(bits));
+            std::memcpy(&bits,&value,sizeof(bits));
+            bits = qToLittleEndian(bits);
+            responses.append(reinterpret_cast<const char*>(&bits),sizeof(bits));
+        }
         // Fig5 uses a 100 ms delay, a 200 ms period and a 1 ms pulse width.
         const bool pulse = (tick >= 800 && tick < 808) || (tick >= 2400 && tick < 2408);
         check(data.row.at(column) == (pulse ? amplitude : 0.0),
@@ -191,6 +215,12 @@ void checkPulses(double amplitude = 0.5)
     }
     const auto model = RDK::GetModelLock(0);
     check(model && !model->HasOperationFailureSince(0), "Fig5 model reported an operation failure");
+    if (amplitude == 0.5) {
+        const auto fingerprint = QCryptographicHash::hash(responses,QCryptographicHash::Sha256).toHex();
+        qInfo().noquote() << "Fig5 native half-amplitude responses" << fingerprint;
+        check(fingerprint == "bf274e41f31163cf9c2dae42a43330c70ad7c168dd2456a53758c53c76d3feaf",
+              "Unexpected native Fig5 responses at half amplitude");
+    }
 }
 
 void initialize(Core& core, const QTemporaryDir& work)

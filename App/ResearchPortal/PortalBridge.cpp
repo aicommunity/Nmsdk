@@ -2,6 +2,7 @@
 #include "DesktopPresence.protocol.h"
 
 #include <QJsonDocument>
+#include <QJsonArray>
 #include <QJsonObject>
 #include <QLocalSocket>
 #include <QTimer>
@@ -25,7 +26,15 @@ public:
     void start(const QString& name, const QByteArray& command, const QString& expectedPid)
     {
         const auto request = QJsonDocument::fromJson(command).object();
-        if (designer::validCommand(request)) {
+        if (request.size() == 1 && request.value("action") == "list") {
+            // Up to 2000 rows, each with a Designer descriptor and up to
+            // 250 diagnostic characters (six bytes each when JSON-escaped).
+            runList_ = true;
+            limit_ = 5 * maxReplyBytes;
+        } else if (designer::validSubmission(request)) {
+            projectSubmission_ = true;
+            limit_ = maxDesignerBytes;
+        } else if (designer::validCommand(request)) {
             designerRequest_ = request;
             pid_ = expectedPid;
             limit_ = maxDesignerBytes;
@@ -97,6 +106,18 @@ private:
             const auto object = QJsonDocument::fromJson(bytes_).object();
             if (!designerRequest_.isEmpty()) return designerReply(object);
             const auto ok = object.value("ok");
+            if (runList_ && ok.toBool() &&
+                (!object.value("runs").isArray() || object.value("runs").toArray().size() > 2000))
+                return invalidReply();
+            if (projectSubmission_) {
+                // Only a queue acknowledgement crosses the HTTP boundary.
+                // A GUI capture also has ok and id, but its id is an instance.
+                if (!ok.isBool() || object.size() != 2 ||
+                    (ok.toBool() ? !designer::validId(object.value("id").toString())
+                                 : !object.value("error").isString())) return invalidReply();
+                return finish(ok.toBool() ? "200 OK" : "409 Conflict",
+                              QJsonDocument(object).toJson(QJsonDocument::Compact));
+            }
             if (ok.isBool() && (ok.toBool() || object.value("error").isString()))
                 return finish(ok.toBool() ? "200 OK" : "409 Conflict", bytes_);
         }
@@ -110,6 +131,8 @@ private:
     QString pid_;
     int limit_ = maxReplyBytes;
     bool sentMutation_ = false;
+    bool runList_ = false;
+    bool projectSubmission_ = false;
 };
 } // namespace
 
@@ -132,14 +155,15 @@ QByteArray runCommand(bool post, const QByteArray& path, const QByteArray& body)
     // collapse must not pass as a valid flat command.
     if (object.size() != body.count(',') + 1) return {};
     if (path == "/api/designer") {
-        if (!designer::validCommand(object)) return {};
+        if (object.value("action") == "capture" || !designer::validCommand(object)) return {};
         return QJsonDocument(object).toJson(QJsonDocument::Compact);
     }
     if (!designer::validUuid(object.value("command"))) return {};
     const auto action = object.value("action").toString();
     if (action == "submit") {
-        if (object.size() != 4 || object.value("experiment").toString() != "neuron:variant:Fig5" ||
-            !object.value("paused").isBool()) return {};
+        const bool archive = object.size() == 4 && object.value("experiment") == "neuron:variant:Fig5" &&
+                             object.value("paused").isBool();
+        if (!archive && !designer::validSubmission(object)) return {};
     } else if (action == "pause" || action == "resume" || action == "cancel") {
         if (object.size() != 3 || !designer::validId(object.value("id").toString())) return {};
     } else {

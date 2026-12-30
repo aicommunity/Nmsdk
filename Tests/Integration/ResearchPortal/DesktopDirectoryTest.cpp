@@ -17,6 +17,7 @@
 #include <QLockFile>
 #include <QTemporaryDir>
 #include <QThread>
+#include <cmath>
 #include <cstdio>
 #include <stdexcept>
 
@@ -75,10 +76,22 @@ QJsonObject disk(const QString& id, const QString& pid, const QString& operation
     return request;
 }
 
+QJsonObject submission(const QString& id, const QString& pid)
+{
+    const auto sample = edit(id);
+    return {{"action","submit"},{"experiment","project:variant:Fig5"},{"paused",true},
+            {"id",id},{"pid",pid},{"command",sample.value("command")},{"project",sample.value("project")},
+            {"revision",sample.value("revision")},{"channel",sample.value("channel")},{"amplitude",0.5}};
+}
+
 QJsonObject result(const QJsonObject& request)
 {
     const auto sample = edit(request.value("id").toString());
     const auto row = QJsonObject{{"channel",sample.value("channel")},{"index",0},{"amplitude",0.5}};
+    if (request.value("action") == "capture")
+        return {{"ok",true},{"command",sample.value("command")},{"project",sample.value("project")},
+                {"revision",sample.value("revision")},{"channel",sample.value("channel")},
+                {"amplitude",0.5},{"dirty",true},{"modelSha256",QString(64,'a')}};
     if (request.contains("pid")) {
         const bool lookup = request.value("action") == "receipt";
         const auto operation = request.value(lookup ? "operation" : "action");
@@ -98,6 +111,72 @@ QJsonObject result(const QJsonObject& request)
         reply.insert("replayed",false);
     }
     return reply;
+}
+
+void captureSchema()
+{
+    const auto job = submission("7","51");
+    const auto capture = designer::captureRequest(job);
+    VERIFY(designer::validSubmission(job) && !designer::validCommand(job));
+    VERIFY(capture.size() == 8 && capture.value("action") == "capture");
+    VERIFY(!capture.contains("paused") && !capture.contains("experiment"));
+    VERIFY(designer::validCommand(capture) && !designer::mutates(capture));
+    VERIFY(!designer::validSubmission(capture) && designer::captureRequest(capture).isEmpty());
+    for (const auto& key : job.keys()) {
+        auto missing = job;
+        missing.remove(key);
+        VERIFY(!designer::validSubmission(missing) && designer::captureRequest(missing).isEmpty());
+    }
+    for (const auto& key : capture.keys()) {
+        if (key != "action") VERIFY(capture.value(key) == job.value(key));
+        auto missing = capture;
+        missing.remove(key);
+        VERIFY(!designer::validCommand(missing));
+    }
+    for (const auto* key : {"paused","experiment","path","modelSha256"}) {
+        auto extra = capture;
+        extra.insert(key,"private");
+        VERIFY(!designer::validCommand(extra));
+    }
+    auto other = job;
+    other.insert("paused",false);
+    VERIFY(designer::captureRequest(other) == capture);
+    other.insert("amplitude",-1.0e120);
+    VERIFY(designer::validSubmission(other) && designer::validCommand(designer::captureRequest(other)));
+
+    auto reply = result(capture);
+    reply.insert("version",1);
+    reply.insert("id","7");
+    reply.insert("pid","51");
+    VERIFY(designer::validReply(capture,reply,"51"));
+    VERIFY(!designer::validReply(job,reply,"51") && !designer::validReply(capture,reply,"52"));
+    for (const auto& key : reply.keys()) {
+        auto missing = reply;
+        missing.remove(key);
+        VERIFY(!designer::validReply(capture,missing));
+    }
+    const auto reject = [&](const QString& name, const QJsonValue& value) {
+        auto bad = reply;
+        bad.insert(name,value);
+        VERIFY(!designer::validReply(capture,bad));
+    };
+    for (const auto* key : {"command","project","revision","channel"})
+        reject(key,"e1234567-89ab-4cde-8fed-0123456789ab");
+    reject("id","8");
+    reject("pid","52");
+    reject("dirty",1);
+    reject("replayed",false);
+    reject("amplitude",std::nextafter(0.5,1.0));
+    reject("amplitude","0.5");
+    reject("modelSha256",QString(64,'A'));
+    reject("modelSha256",QString(63,'a'));
+    reject("modelSha256",QString(64,'g'));
+    for (const auto* error : {"unsupported_model","invalid_amplitude","revision_conflict"}) {
+        const QJsonObject refusal{{"ok",false},{"version",1},{"id","7"},{"pid","51"},{"error",error}};
+        VERIFY(designer::validReply(capture,refusal));
+        if (refusal.value("error") != "revision_conflict")
+            VERIFY(!designer::validReply(edit("7"),refusal));
+    }
 }
 
 void diskSchema()
@@ -242,6 +321,7 @@ void schema()
 {
     designerSchema();
     diskSchema();
+    captureSchema();
     auto obj = state();
     VERIFY(validDesktopState(obj));
     obj.insert("path","/private");
@@ -317,8 +397,11 @@ void routing()
     extra.insert("path","private");
     const auto wrongPid = disk(id,pid + "1","save");
     VERIFY(send(dir,wrongPid).value("error") == "instance_unavailable");
+    const auto staleCapture = designer::captureRequest(submission(id,pid + "1"));
+    VERIFY(send(dir,staleCapture).value("error") == "instance_unavailable");
+    VERIFY(send(dir,submission(id,pid)).value("error") == "instance_unavailable");
     for (const auto& wrong : {edit(second.id()),extra,wrongPid,disk(second.id(),pid,"copy"),
-                              disk(id,pid + "1","copy",true)}) {
+                              disk(id,pid + "1","copy",true),staleCapture}) {
         QObject client;
         QByteArray response;
         dispatch(&client,presenceName(presenceFolder(),id),QJsonDocument(wrong).toJson(QJsonDocument::Compact),
@@ -370,6 +453,8 @@ void routing()
     });
     waitFor([&]{return lookup(dir,slowId).value("connection") == "online";},"slow setup");
     VERIFY(send(dir,{{"action","inspect"},{"id",slowId}}).value("error") == "instance_unavailable");
+    const auto forged = designer::captureRequest(submission(slowId,pid));
+    VERIFY(send(dir,forged).value("error") == "instance_unavailable");
     for (const auto& write : {edit(slowId),disk(slowId,pid,"save"),disk(slowId,pid,"copy")}) {
         QObject client;
         QJsonObject unanswered;
@@ -390,6 +475,10 @@ void routing()
         VERIFY(deliveries.size() == 1 && deliveries.takeFirst() == write);
     }
     VERIFY(others == 3 && calls == 4);
+    const auto capture = designer::captureRequest(submission(second.id(),pid));
+    const auto answer = send(dir,capture);
+    VERIFY(answer.value("ok") == true && designer::validReply(capture,answer,pid));
+    VERIFY(others == 4 && calls == 4);
 }
 
 #ifdef Q_OS_LINUX

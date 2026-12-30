@@ -2,6 +2,7 @@ import {createPlot, fmt, limit, maxima, potential, time, validFig5, views} from 
 
 const $ = id => document.getElementById(id);
 const experiment='neuron:variant:Fig5';
+const snapshot='project:variant:Fig5';
 const pendingKey='NeuroModeler.dispatch.pending.v1';
 const states={
   queued:'В очереди', checking:'Проверка', starting:'Запуск', running:'Выполняется',
@@ -12,6 +13,15 @@ const states={
 const cancellable=['queued','checking','starting','running','pausing','paused','resuming','disconnected'];
 const messages=new Map([
   ['command_conflict','Другая команда уже зарегистрирована с этим идентификатором.'],
+  ['invalid_command','Диспетчер не распознал команду.'],
+  ['busy','Диспетчер занят. Дождитесь освобождения очереди.'],
+  ['snapshot_failed','Не удалось создать снимок. Проверьте файлы Fig5 и возможность записи в рабочую папку.'],
+  ['queue_write_failed','Не удалось записать задание. Проверьте рабочую папку диспетчера.'],
+  ['Fig5 model differs from the selected Designer revision','Расчёт остановлен до первого такта. Модель выбранной редакции отличается от Fig5. Можно изменить только амплитуду генератора.'],
+  ['verification_failed','Диспетчер не подтвердил данные снимка. Обновите параметры перед запуском.'],
+  ['revision_conflict','Проект изменился. Обновите параметры и проверьте редакцию перед запуском.'],
+  ['unsupported_model','Для снимка нужен исходный Fig5 с одним каналом. Допускается изменение только амплитуды генератора.'],
+  ['invalid_amplitude','Примените амплитуду от 0 до 1 в выбранном канале.'],
   ['unknown_run','Запуск не найден в рабочей области.'],
   ['queue_full','Достигнуто предельное число запусков в рабочей области.'],
   ['run_already_finished','Расчёт уже завершён.'],
@@ -39,7 +49,12 @@ function setText(node,value) {
 
 // Only the dispatcher's reply is definitive. The HTTP bridge can lose contact
 // after forwarding a command, including when it returns a 5xx error.
-class Rejection extends Error {}
+class Rejection extends Error {
+  constructor(message,code) {
+    super(message);
+    this.code=code;
+  }
+}
 async function request(path,command,controller=new AbortController()) {
   const headers={'X-NeuroModeler':'portal'};
   const options={headers,signal:controller.signal,cache:'no-store',redirect:'error'};
@@ -55,8 +70,11 @@ async function request(path,command,controller=new AbortController()) {
     // Keep the GUI identity on a refusal. A lost edit reply has a different outcome.
     if(path==='/api/designer' && value?.ok===false && (reply.status===409 ||
        (reply.status===503 && value.error==='instance_unavailable'))) return value;
-    if(reply.status===409 && value?.ok===false && typeof value.error==='string')
-      throw new Rejection(messages.get(value.error) || value.error);
+    if(reply.status===409 && value?.ok===false && typeof value.error==='string') {
+      const reason=messages.get(value.error) || designerErrors.get(value.error);
+      if(command?.experiment===snapshot && (!reason || Object.keys(value).length!==2)) throw Error();
+      throw new Rejection(reason || value.error,value.error);
+    }
     if(!reply.ok || value?.ok!==true || (path==='/api/designer' && reply.status!==200)) throw Error();
     return value;
   } finally {clearTimeout(timeout);}
@@ -75,7 +93,7 @@ function designerButton(row) {
   const selected=designer?.id===instanceId && designer.pid===pid;
   button.hidden=active!=='designer';
   button.disabled=button.hidden || current!=='true' || row.querySelector('.instanceProject').dataset.open!=='true' ||
-    !!(designer && !selected && (designer.draft || designer.writing || storageLocked(designer)));
+    !!(designer && !selected && (designer.draft || designer.writing || storageLocked(designer) || runLocked(designer)));
   button.setAttribute('aria-expanded',String(selected));
 }
 
@@ -206,7 +224,8 @@ function designerMessage(s,current,value) {
     'Получено прежнее подтверждение. Обновите данные и проверьте текущее значение.' :
     'Результат изменения неизвестен. Обновите данные и сравните значения. Автоматического повтора не будет.';
   if(s.error) return designerErrors.get(s.error)+' Обновите данные для проверки.';
-  if(s.gate==='conflict') return 'Проект изменился. Нажмите «Обновить» и сверьте значения перед применением. Введённый текст останется в поле.';
+  if(s.gate==='conflict') return 'Проект изменился. Нажмите «Обновить» и сверьте значения.'+
+    (s.draft ? ' Введённый текст останется в поле.' : '');
   if(!s.view) return 'Получаем параметры выбранного проекта…';
   if(!current) return 'В проекте нет каналов.';
   if(current.amplitude===null) return designerErrors.get('property_unavailable');
@@ -219,6 +238,7 @@ function designerMessage(s,current,value) {
 
 function renderDesigner() {
   const s=designer, panel=$('designerPanel');
+  renderDesignerRun(s);
   renderStorage(s);
   const current=s.view?.channels.find(c=>c.channel===s.channel);
   const amplitude=current?.amplitude, value=designerValue();
@@ -240,13 +260,13 @@ function renderDesigner() {
   if(select.length!==channels.length || channels.some((c,i)=>select.options[i].value!==c.channel))
     select.replaceChildren(...channels.map(c=>new Option('Канал '+c.index,c.channel)));
   if(select.value!==s.channel) select.value=s.channel||'';
-  const busy=s.writing || s.checking || storageLocked(s);
+  const busy=s.writing || s.checking || storageLocked(s) || runLocked(s);
   select.disabled=busy || s.draft || !!s.error || !current;
   input.disabled=!s.view || (unavailable && !s.draft);
   input.readOnly=busy || unavailable;
   input.setAttribute('aria-invalid',String(s.draft && value===null));
   $('designerApply').disabled=busy || unavailable || s.stale || !!s.gate || value===null || value===amplitude;
-  $('designerClose').disabled=s.writing || s.draft || storageLocked(s);
+  $('designerClose').disabled=s.writing || s.draft || storageLocked(s) || runLocked(s);
   $('designerReset').disabled=busy || !s.draft;
   $('designerRefresh').disabled=busy || s.lost;
   setText($('designerNote'),designerMessage(s,current,value));
@@ -448,7 +468,7 @@ function renderStorage(s) {
   Object.assign($('designerStorage').dataset,{state,operation:target?.operation||'',
     command:target?.command||'',revision:target?.revision||''});
   $('designerChoices').hidden=confirm || recovery || state==='saving';
-  $('designerSave').disabled=$('designerCopy').disabled=storageLocked(s) || recovery || s.checking || !canStore(s);
+  $('designerSave').disabled=$('designerCopy').disabled=storageLocked(s) || recovery || s.checking || runLocked(s) || !canStore(s);
   setText($('designerStorageHint'),s.draft ? 'Перед записью примените правку или сбросьте ввод.' :
     'Сохраняются все каналы открытого проекта и настройки графиков.');
   $('designerConfirmation').hidden=!confirm;
@@ -559,7 +579,7 @@ async function submitStorage(check) {
 function bindStorage() {
   const begin=operation=>{
     const s=designer;
-    if(!s || !canStore(s) || s.checking || storageLocked(s) || s.storage?.state==='unknown') return;
+    if(!s || !canStore(s) || s.checking || runLocked(s) || storageLocked(s) || s.storage?.state==='unknown') return;
     const {project,revision,channels,dirty,label}=s.view;
     const target={operation,id:s.id,pid:s.pid,command:crypto.randomUUID(),project,revision};
     s.storage={state:'confirm',target,channels,dirty,label};
@@ -592,8 +612,92 @@ function bindStorage() {
   };
 }
 
+// A run is bound to the applied value and the revision on the confirmation
+// screen. The usual inspect poll can invalidate, but never retarget, a launch.
+const runLocked=s=>['confirm','sending'].includes(s.run?.state);
+const validAmplitude=a=>Number.isFinite(a) && a>=0 && a<=1;
+const validTarget=t=>isId(t?.id) && isId(t.pid) && uuid(t.command) && uuid(t.project) &&
+  uuid(t.revision) && uuid(t.channel) && validAmplitude(t.amplitude);
+
+function runIssue(s) {
+  if(pending && !sending) return 'В очереди есть неподтверждённая команда. Сверьте её перед новым запуском.';
+  if(sending) return 'Дождитесь ответа диспетчера.';
+  if($('connection').dataset.state!=='online') return 'Дождитесь подключения к диспетчеру.';
+  if(storageLocked(s) || s.storage?.state==='unknown') return 'Сначала завершите работу с файлами проекта.';
+  if(s.gate || s.stale) return 'Обновите параметры и сверьте их с Проектировщиком.';
+  if(s.draft) return 'Примените правку или сбросьте ввод перед запуском.';
+  if(s.writing || s.checking || !s.view) return 'Ждём параметры проекта.';
+  if(!canStore(s)) return 'Для запуска нужен открытый проект в выбранном Проектировщике.';
+  if(s.view.channels.length!==1 || s.channel!==s.view.channels[0].channel)
+    return 'Для этого эксперимента нужен проект с одним каналом.';
+  if(!validAmplitude(s.view.channels[0].amplitude)) return messages.get('invalid_amplitude');
+  return '';
+}
+
+function renderDesignerRun(s) {
+  const p=s.run, t=p?.target, issue=runIssue(s);
+  if(p?.state==='confirm' && (issue || t.project!==s.view.project || t.revision!==s.view.revision ||
+     t.channel!==s.channel || t.amplitude!==s.view.channels[0].amplitude ||
+     p.label!==s.view.label || p.dirty!==s.view.dirty)) {
+    p.state='rejected';
+    p.note='Подтверждение отменено. Проверьте проект и связь перед новым запуском.';
+  }
+  const state=p?.state||'idle', confirm=state==='confirm', unknown=state==='unknown';
+  Object.assign($('designerRun').dataset,{state,command:t?.command||'',runId:p?.runId||'',
+    revision:t?.revision||s.view?.revision||'',amplitude:t?.amplitude??s.view?.channels[0]?.amplitude??''});
+  $('designerRunChoices').hidden=confirm;
+  $('designerRunStart').disabled=$('designerRunPaused').disabled=runLocked(s) || !!issue;
+  $('designerRunConfirmation').hidden=!confirm;
+  $('designerRunCommit').disabled=!confirm;
+  if(confirm) {
+    setText($('designerRunConfirmTitle'),'Запустить Fig5 по снимку проекта «'+(p.label.trim() || 'Без названия')+
+      '»'+(t.paused ? ' с паузы' : ' сразу')+'?');
+    setText($('designerRunScope'),'Проектировщик · PID '+t.pid+' · канал 0 · амплитуда '+decimal(t.amplitude)+
+      '. Редакция '+t.revision+(p.dirty ? ' с несохранёнными изменениями.' : '.'));
+  }
+  const own=pending && pending===t;
+  setText($('designerRunIssue'),own ? '' : issue);
+  setText($('designerRunNote'),unknown ? 'Запуск по снимку не подтверждён. В очереди можно повторить эту же команду.' :
+    state==='sending' ? 'Передаём запрос диспетчеру…' : p?.note||'');
+  $('designerShowQueue').hidden=state!=='accepted' && (!pending || sending);
+}
+
+function bindDesignerRun() {
+  $('designerRunStart').onclick=()=>{
+    const s=designer;
+    if(!s || runLocked(s) || runIssue(s)) return;
+    const {project,revision,label,dirty,channels}=s.view;
+    const target={action:'submit',experiment:snapshot,command:crypto.randomUUID(),paused:$('designerRunPaused').checked,
+      id:s.id,pid:s.pid,project,revision,channel:s.channel,amplitude:channels[0].amplitude};
+    s.run={state:'confirm',target,label,dirty};
+    renderDesigner();
+    $('designerRunConfirmTitle').focus({preventScroll:true});
+    $('designerRunConfirmation').scrollIntoView({block:'nearest'});
+  };
+  $('designerRunCommit').onclick=()=>{
+    renderDesigner();
+    if(designer.run?.state==='confirm') send(designer.run.target);
+  };
+  $('designerRunCancel').onclick=()=>{
+    if(designer?.run?.state!=='confirm') return;
+    designer.run=null;
+    renderDesigner();
+    $('designerRunStart').focus();
+  };
+  $('designerRunConfirmation').onkeydown=event=>{
+    if(event.key==='Escape') $('designerRunCancel').click();
+  };
+  $('designerShowQueue').onclick=()=>{
+    const id=designer.run?.runId;
+    const row=id && [...$('runs').children].find(item=>item.dataset.runId===id);
+    if(row) $('runs').scrollTop=row.offsetTop-$('runs').offsetTop;
+    $(pending ? 'commandNote' : 'queueTitle').focus();
+  };
+}
+
 function bindDesigner() {
   bindStorage();
+  bindDesignerRun();
   $('instances').onclick=event=>{
     const button=event.target.closest('button[data-action="inspect"]');
     if(!button || button.disabled || button.hidden) return;
@@ -601,6 +705,9 @@ function bindDesigner() {
     if(designer?.id!==id || designer.pid!==pid) {
       designer?.read?.abort();
       designer={id,pid,draft:false,lost:false,writing:false,storage:restoreStorage(id,pid)};
+      const restored=pending?.experiment===snapshot && pending.id===id && pending.pid===pid;
+      if(restored) designer.run={state:sending ? 'sending' : 'unknown',target:pending};
+      $('designerRunPaused').checked=restored && pending.paused;
       $('designerValue').value='';
       $('designerPanel').hidden=false;
       inspectDesigner(designer,true);
@@ -648,6 +755,7 @@ function enableControls() {
   $('retryCommand').hidden=!pending || sending;
   $('retryCommand').disabled=offline;
   $('refreshRuns').disabled=sending;
+  if(designer) renderDesigner();
   for(const button of $('runs').querySelectorAll('button:not([hidden])')) {
     const disabled=button.dataset.action==='result' ? offline || loading : locked;
     if(button.disabled!==disabled) button.disabled=disabled;
@@ -666,8 +774,28 @@ function connection(state,note='') {
   enableControls();
 }
 
+function validExperiment(r) {
+  if(r.experiment===experiment) return !Object.hasOwn(r,'source');
+  const s=r.source;
+  return r.experiment===snapshot && validTarget(s) && typeof s.dirty==='boolean' && Object.keys(s).length===8;
+}
+
+function sameExperiment(a,b) {
+  return a.experiment===b.experiment && (a.experiment===experiment ||
+    Object.entries(a.source).every(([key,value])=>value===b.source[key]));
+}
+
+function showSource(node,run,description) {
+  const s=run.source;
+  Object.assign(node.dataset,{runId:run.id,experiment:run.experiment,command:s?.command||'',
+    revision:s?.revision||'',amplitude:s?.amplitude??1});
+  setText(description,s ? 'Снимок Fig5 · Проектировщик PID '+s.pid+' · амплитуда '+decimal(s.amplitude)+
+    (s.dirty ? ' · с несохранёнными изменениями' : ' · без несохранённых изменений')+' · редакция '+s.revision :
+    'Исходный Fig5 · амплитуда 1');
+}
+
 function validRun(r) {
-  return isId(r?.id) && r.experiment===experiment && Object.hasOwn(states,r.state) &&
+  return isId(r?.id) && validExperiment(r) && Object.hasOwn(states,r.state) &&
     Number.isInteger(r.ticks) && r.ticks>=0 && r.targetTicks===3200 && r.ticks<=r.targetTicks &&
     typeof r.created==='string' && Number.isFinite(Date.parse(r.created)) &&
     typeof r.diagnostic==='string';
@@ -688,10 +816,10 @@ function renderRuns(runs) {
     if(list.children[i]!==row) list.insertBefore(row,list.children[i]||null);
     // History can be long. Do not rewrite unchanged rows at every poll.
     const previous=row.lastRun;
-    if(previous && previous.state===run.state && previous.ticks===run.ticks &&
+    if(previous && sameExperiment(previous,run) && previous.state===run.state && previous.ticks===run.ticks &&
         previous.created===run.created && previous.diagnostic===run.diagnostic) continue;
     row.lastRun=run;
-    row.dataset.runId=run.id;
+    showSource(row,run,row.querySelector('.runSource'));
     row.dataset.state=run.state;
     const name='Запуск №'+run.id;
     setText(row.querySelector('strong'),name);
@@ -763,8 +891,12 @@ function remember(command) {
   } catch { /* The same command remains available in this tab until reload. */ }
 }
 
-function describe({action,id,paused}) {
-  if(action==='submit') return paused?'запуск Fig5 с паузы':'запуск Fig5';
+function describe({action,id,paused,experiment:kind,pid,revision,amplitude}) {
+  if(action==='submit') {
+    const label=kind===snapshot ? 'запуск по снимку Fig5 · PID '+pid+' · амплитуда '+decimal(amplitude)+
+      ' · редакция '+revision : 'запуск исходного Fig5';
+    return label+(paused ? ' с паузы' : '');
+  }
   return ({pause:'пауза',resume:'продолжение',cancel:'отмена'})[action]+' для №'+id;
 }
 
@@ -775,12 +907,12 @@ function uncertain() {
 function restorePending() {
   try {
     const saved=JSON.parse(sessionStorage.getItem(pendingKey));
-    if(!saved || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(saved.command)) return;
-    const {action,id,command,paused}=saved;
-    if(action==='submit' && saved.experiment===experiment && typeof paused==='boolean')
-      pending={action,command,experiment,paused};
-    else if(['pause','resume','cancel'].includes(action) && isId(id))
-      pending={action,command,id};
+    if(!uuid(saved?.command)) return;
+    const {action,id,paused}=saved, count=Object.keys(saved).length;
+    if(action==='submit' && typeof paused==='boolean') {
+      if((saved.experiment===experiment && count===4) ||
+         (saved.experiment===snapshot && count===10 && validTarget(saved))) pending=saved;
+    } else if(['pause','resume','cancel'].includes(action) && isId(id) && count===3) pending=saved;
     if(pending) uncertain();
   } catch { /* No readable session storage. Never infer a new command. */ }
 }
@@ -788,29 +920,46 @@ function restorePending() {
 async function send(command) {
   if(sending || (pending && pending!==command) || $('connection').dataset.state!=='online') return;
   stopPolling();
+  const fromDesigner=command.experiment===snapshot;
+  const updateRun=(state,note='',runId='')=>{
+    if(!fromDesigner || designer?.run?.target!==command) return;
+    Object.assign(designer.run,{state,note,runId});
+  };
+  updateRun('sending');
   sending=true;
   remember(command);
   enableControls();
   $('commandNote').textContent='Отправляем команду «'+describe(command)+'»…';
   try {
     const reply=await request('/api/runs',command);
-    if(!isId(reply.id) || (command.id && reply.id!==command.id)) throw Error();
+    // On submit, the source process and the newly allocated run have different identities.
+    if(!isId(reply.id) || Object.keys(reply).length!==2 ||
+       (command.action!=='submit' && reply.id!==command.id)) throw Error();
     remember(null);
     if(command.action==='submit') followId=reply.id;
+    const accepted='Диспетчер принял запуск №'+reply.id+
+      (fromDesigner ? ' по снимку Fig5 с амплитудой '+decimal(command.amplitude)+'. Окна можно закрыть.' : '.');
+    updateRun('accepted',accepted,reply.id);
     $('commandNote').textContent=command.action==='submit'
-      ? 'Диспетчер принял запуск №'+reply.id+'.'
+      ? accepted
       : 'Принята команда «'+describe(command)+'».';
   } catch(error) {
     if(error instanceof Rejection) {
       remember(null);
       $('commandNote').textContent='Команда отклонена. '+error.message;
+      updateRun('rejected',$('commandNote').textContent);
+      if(fromDesigner && error.code==='revision_conflict' && designer?.run?.target===command &&
+         designer.view?.revision===command.revision) designerFailure(designer,error.code);
     } else {
+      updateRun('unknown');
       uncertain();
       connection('offline','Проверяем связь с диспетчером…');
     }
   } finally {
     sending=false;
     enableControls();
+    if(fromDesigner && active() && designer?.run?.target===command && document.activeElement===document.body)
+      $('designerRunNote').focus({preventScroll:true});
     refresh();
   }
 }
@@ -826,15 +975,17 @@ function select(i) {
   const {lo,hi}=views[view];
   index=limit(i,lo,hi);
   const moment=time(index), csnm=potential(result,index,0), iaf=potential(result,index,1);
+  const signal=decimal(result[index][8]);
   $('runCursor').min=lo;
   $('runCursor').max=hi;
   $('runCursor').value=index;
-  $('runCursor').setAttribute('aria-valuetext',moment+', CSNM '+csnm+', IaF '+iaf);
+  $('runCursor').setAttribute('aria-valuetext',moment+', CSNM '+csnm+', IaF '+iaf+', вход '+signal);
   $('runEarlier').disabled=index===lo;
   $('runLater').disabled=index===hi;
   $('runMoment').textContent=moment;
   $('runCsnm').textContent=csnm;
   $('runIaf').textContent=iaf;
+  $('runSignal').textContent=signal;
   if(reference) {
     $('refCsnm').textContent=potential(reference,index,0);
     $('refIaf').textContent=potential(reference,index,1);
@@ -848,18 +999,20 @@ function zoom(next,i=index) {
   select(i<views[view].lo || i>views[view].hi ? 895 : i);
 }
 
-function showResult({id,data,matchesArchive}) {
+function showResult(reply) {
+  const {id,data,matchesArchive,source}=reply;
   pointers?.abort();
   pointers=new AbortController();
   result=data.samples;
   peaks=maxima(result);
   draw=createPlot($('runPlot'),result,select,pointers.signal);
-  $('runResult').dataset.runId=id;
+  showSource($('runResult'),reply,$('runSource'));
   $('runTitle').textContent='Результат запуска №'+id+' · Fig5';
   $('runMatch').dataset.match=String(matchesArchive);
-  $('runMatch').textContent=matchesArchive
-    ? 'Расчёт совпадает с архивом в пределах допуска.'
-    : 'В расчёте есть расхождения с архивом.';
+  $('runMatch').textContent=matchesArchive ? 'Значения совпадают с архивом в пределах допуска.' :
+    source && source.amplitude!==1 ? 'Значения отличаются от архива. В архиве амплитуда равна 1, в снимке — '+
+      decimal(source.amplitude)+'.' : 'Значения отличаются от архива.';
+  $('runScope').hidden=!source;
   peakButtons.forEach((b,k)=>{b.querySelector('strong').textContent=time(peaks[k]);});
   $('runDelay').textContent=fmt((peaks[1]-peaks[0])/8)+' мс';
   $('runResult').hidden=false;
@@ -867,16 +1020,29 @@ function showResult({id,data,matchesArchive}) {
   if(active()) $('runTitle').focus();
 }
 
-async function openResult(id) {
+// An intact time axis alone cannot establish that the requested stimulus
+// reached the model. Check both pulses and every intervening sample.
+function validResult(reply,run) {
+  if(reply.id!==run.id || !validExperiment(reply) || !sameExperiment(reply,run) ||
+     typeof reply.matchesArchive!=='boolean' || !validFig5(reply.data,'run')) return false;
+  const amplitude=run.source?.amplitude??1;
+  if(reply.matchesArchive && amplitude!==1) return false;
+  return reply.data.samples.every((r,i)=>{
+    const pulse=(i>=800 && i<808) || (i>=2400 && i<2408);
+    return r[8]===(pulse ? amplitude : 0);
+  });
+}
+
+async function openResult(run) {
   if(loading) return;
+  const id=run.id;
   loading=true;
   enableControls();
   $('resultNote').textContent='Читаем результат запуска №'+id+'…';
   $('runResult').hidden=true;
   try {
     const reply=await request('/api/runs/'+id+'/result');
-    if(reply.id!==id || reply.experiment!==experiment || typeof reply.matchesArchive!=='boolean' ||
-       !validFig5(reply.data,'run')) throw new Rejection('Получены неполные или неверные данные.');
+    if(!validResult(reply,run)) throw new Rejection('Проверьте источник и запись сигнала. Данные не прошли сверку.');
     showResult(reply);
     $('resultNote').textContent='';
   } catch(error) {
@@ -899,9 +1065,9 @@ export function start(archiveReady) {
   $('runs').onclick=e=>{
     const button=e.target.closest('button');
     if(!button || button.disabled || button.hidden) return;
-    const {action}=button.dataset, id=button.closest('li').dataset.runId;
-    if(action==='result') openResult(id);
-    else send({action,command:crypto.randomUUID(),id});
+    const {action}=button.dataset, run=button.closest('li').lastRun;
+    if(action==='result') openResult(run);
+    else send({action,command:crypto.randomUUID(),id:run.id});
   };
   $('backToQueue').onclick=()=>$('queueTitle').focus();
   $('runCursor').oninput=e=>select(Number(e.target.value));

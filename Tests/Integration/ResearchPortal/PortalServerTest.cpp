@@ -209,6 +209,9 @@ void bridge(PortalServer& server)
     });
 
     const QByteArray submit = R"({"action":"submit","command":"a1234567-89ab-4cde-8fed-0123456789ab","experiment":"neuron:variant:Fig5","paused":false})";
+    const QByteArray capture = R"({"action":"capture","id":"18446744073709551615","pid":"18446744073709551615","command":"a1234567-89ab-4cde-8fed-0123456789ab","project":"b1234567-89ab-4cde-8fed-0123456789ab","revision":"c1234567-89ab-4cde-8fed-0123456789ab","channel":"d1234567-89ab-4cde-8fed-0123456789ab","amplitude":0.5})";
+    const auto projectSubmit = QByteArray(capture).replace("\"capture\"",
+        R"("submit","experiment":"project:variant:Fig5","paused":false)");
     const QByteArray pause = R"({"action":"pause","command":"a1234567-89ab-4cde-8fed-0123456789ab","id":"17"})";
     status(exchange(server, request(server, "/api/runs")), 403);
     status(exchange(server, request(server, "/api/runs", "OPTIONS")), 405);
@@ -223,6 +226,28 @@ void bridge(PortalServer& server)
     status(exchange(server, post(submit).replace(type, type + "Content-Length: 0\r\n")), 400);
     status(exchange(server, post(submit) + post(submit)), 400);
     status(exchange(server, post(QByteArray(1025, ' '))), 400);
+    status(exchange(server, designerPost(capture)), 400);
+    status(exchange(server, designerPost(projectSubmit)), 400);
+    status(exchange(server, post(projectSubmit).replace(tag, "")), 403);
+    status(exchange(server, post(projectSubmit).replace(origin, "")), 403);
+    for (const auto& invalid : {capture,
+            QByteArray(submit).replace("neuron:", "project:"),
+            QByteArray(projectSubmit).replace("project:", "neuron:"),
+            QByteArray(projectSubmit).replace("Fig5","Iris"),
+            QByteArray(projectSubmit).replace("false","0"),
+            QByteArray(projectSubmit).replace("a123","A123"),
+            QByteArray(projectSubmit).replace("b123","B123"),
+            QByteArray(projectSubmit).replace("c123","C123"),
+            QByteArray(projectSubmit).replace("d123","D123"),
+            QByteArray(projectSubmit).replace("\"pid\":\"18446744073709551615\"","\"pid\":1"),
+            QByteArray(projectSubmit).replace("\"id\":\"18446744073709551615\"","\"id\":\"01\""),
+            QByteArray(projectSubmit).replace("0.5","false"),
+            QByteArray(projectSubmit).replace("0.5","\"0.5\""),
+            QByteArray(projectSubmit).replace("0.5","1e9999"),
+            QByteArray(projectSubmit).replace("0.5","0,\"amplitude\":1"),
+            QByteArray(projectSubmit).replace("}",",\"path\":\"private\"}"),
+            QByteArray(projectSubmit).replace("}",",\"dirty\":false}")})
+        status(exchange(server, post(invalid)), 400);
     for (const auto* path : {"/api/runs/0/result", "/api/runs/01/result", "/api/runs/-1/result",
                              "/api/runs/18446744073709551616/result", "/api/runs/17/file"})
         status(exchange(server, get(path)), 404);
@@ -302,6 +327,37 @@ void bridge(PortalServer& server)
     const auto encode = [](const QJsonObject& value) {
         return QJsonDocument(value).toJson(QJsonDocument::Compact);
     };
+    for (const auto& body : {projectSubmit,QByteArray(projectSubmit).replace("false","true")}) {
+        reply = encode({{"ok",true},{"id","17"}});
+        const auto request = post(body);
+        const auto accepted = exchange(server,request.left(request.size()-4),request.right(4));
+        status(accepted, 200);
+        CHECK(accepted.endsWith("\r\n\r\n" + reply));
+        CHECK(received.size() == 1);
+        CHECK(received.takeFirst() == QJsonDocument::fromJson(body).toJson(QJsonDocument::Compact) + '\n');
+    }
+    // Transport accepts a finite number. Only the queue decides the physical range.
+    const auto outside = QByteArray(projectSubmit).replace("0.5","-1.7976931348623157e+308");
+    reply = encode({{"ok",false},{"error","invalid_amplitude"}});
+    const auto rejectedInput = exchange(server,post(outside));
+    status(rejectedInput,409);
+    CHECK(rejectedInput.endsWith("\r\n\r\n" + reply));
+    CHECK(received.size() == 1 && received.takeFirst() == QJsonDocument::fromJson(outside).toJson(QJsonDocument::Compact) + '\n');
+    auto internal = QJsonDocument::fromJson(capture).object();
+    internal.remove("action");
+    internal.insert("ok",true);
+    internal.insert("version",1);
+    internal.insert("dirty",true);
+    internal.insert("modelSha256",QString(64,'a'));
+    for (const auto& bad : {internal,QJsonObject{{"ok",true},{"id","01"}},
+                            QJsonObject{{"ok",false},{"error","invalid_amplitude"},{"path","private"}}}) {
+        reply = encode(bad);
+        const auto hidden = exchange(server,post(projectSubmit));
+        status(hidden,502);
+        CHECK(!hidden.contains("modelSha256") && !hidden.contains("private"));
+        CHECK(received.size() == 1);
+        received.clear();
+    }
     QJsonObject view{{"ok",true},{"id",id},{"pid","51"},{"version",1},{"label","Fig5"},
                      {"project",editObject.value("project")},{"revision",editObject.value("revision")},
                      {"dirty",true},{"channels",QJsonArray{QJsonObject{{"channel",editObject.value("channel")},
@@ -385,6 +441,10 @@ void bridge(PortalServer& server)
     status(hidden, 502);
     CHECK(!hidden.contains("private"));
     reply.clear();
+    received.clear();
+    const auto pending = exchange(server,post(projectSubmit),{},4500);
+    status(pending,504);
+    CHECK(pending.contains("dispatcher_timeout") && received.size() == 1);
     for (const auto& body : {edit,save}) {
         received.clear();
         const auto lost = exchange(server, designerPost(body), {}, 4500);
@@ -400,6 +460,17 @@ void bridge(PortalServer& server)
     status(exchange(server, list), 502);
     reply = "{\"ok\":true,\"data\":\"" + QByteArray(1024 * 1024, 'x') + "\"}";
     status(exchange(server, list), 502);
+
+    // A complete queue of Designer jobs can exceed the old one-MiB
+    // envelope. Keep a separate row and byte bound on this endpoint.
+    const QByteArray record = "{\"diagnostic\":\"" + QByteArray(250,'x') + "\",\"source\":\"" +
+                              QByteArray(306,'y') + "\"}";
+    reply = "{\"ok\":true,\"runs\":[" + (record + ",").repeated(1999) + record + "]}";
+    status(exchange(server,list), 200);
+    reply = "{\"ok\":true,\"runs\":[" + QByteArray("{},").repeated(2000) + "{}]}";
+    status(exchange(server,list), 502);
+    reply = "{\"ok\":true,\"runs\":[\"" + QByteArray(5 * 1024 * 1024,'x') + "\"]}";
+    status(exchange(server,list), 502);
 
     // A non-responsive dispatcher must leave the archive usable.
     reply.clear();
