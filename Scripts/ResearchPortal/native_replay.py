@@ -4,6 +4,7 @@ from contextlib import ExitStack
 import json
 from pathlib import Path
 import shutil
+import sys
 
 from background_designer import request, source
 from designer_integration import Designer, edit, project_files, valid_uuid, verify_state
@@ -143,18 +144,37 @@ def exercise(api, steps, driver, initial, other):
                 paper=paper, interactive=interactive, fixed=fixed, cancelled=third)
 
 
+def copy_steps(steps, out):
+    """Keep the last observed dialog even when the offscreen driver exits early."""
+    for path in [steps / "live.txt", *(steps / f"{number}.{suffix}"
+                 for number in range(21, 28) for suffix in ("png", "json"))]:
+        if path.is_file():
+            target = out / (path.name if path.name == "live.txt" else "qt-" + path.name)
+            shutil.copyfile(path, target)
+            require(sha(target) == sha(path), "Incomplete capture " + path.name)
+
+
 def evidence(s, steps, out):
     shots = {}
+    measurements = []
     for number in range(21, 28):
         png = steps / f"{number}.png"
         require(png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n") and png.stat().st_size > 1000,
                 f"Invalid Qt screenshot {number}")
         shots[str(number)] = sha(png)
-        if out:
-            for suffix in ("png", "json"):
-                shutil.copyfile(steps / f"{number}.{suffix}", out / f"qt-{number}.{suffix}")
+        geometry = read(steps / f"{number}.json")["geometry"]
+        require(geometry["step"] == str(number) and geometry["fits"] is True and not geometry["errors"]
+                and len(geometry["headers"]) == 5 and all(h["width"] >= h["required"] > 0
+                                                            and h["fits"] for h in geometry["headers"])
+                and sum(row["whole"] for row in geometry["rows"]) == geometry["wholeRows"] > 0
+                and all(row[name]["width"] >= row[name]["required"] > 0 and row[name]["fits"]
+                        for row in geometry["rows"] for name in ("origin", "status"))
+                and geometry["description"]["fits"] and geometry["details"]["fits"]
+                and (geometry["description"]["visible"] or number in (21, 22))
+                and geometry["details"]["visible"] and "viewport" in geometry["details"],
+                f"Invalid replay layout at step {number}")
+        measurements.append(geometry)
     if out:
-        shutil.copyfile(steps / "live.txt", out / "live.txt")
         shutil.copyfile(s.home / "queue.json", out / "queue.json")
         for row in s.api()["runs"]:
             folder = s.run_dir(row["id"])
@@ -166,7 +186,7 @@ def evidence(s, steps, out):
                     shutil.copytree(item, destination / name)
                 elif item.is_file():
                     shutil.copyfile(item, destination / name)
-    return shots
+    return shots, measurements
 
 
 def main():
@@ -205,12 +225,24 @@ def main():
         steps = base / "desktop-01" / "steps"
         (steps / "russian.flag").touch(exist_ok=False)
         require((steps / "fixture.flag").is_file(), "Missing private Qt test fixture")
-        report = exercise(api, steps, known[first][0], original, other)
+        try:
+            report = exercise(api, steps, known[first][0], original, other)
+        finally:
+            if args.out:
+                # The driver may terminate inside check(). Collect the PNG,
+                # dimensions and live log before DesktopTemp removes the fixture.
+                active_error = sys.exc_info()[0] is not None
+                try:
+                    copy_steps(steps, args.out)
+                except (OSError, ValueError, RuntimeError) as error:
+                    if not active_error:
+                        raise
+                    print(f"Partial Qt evidence: {error}", file=sys.stderr)
         require(project_files(base, files) == before and not any(copies.iterdir()),
                 "Queue activity wrote to the original projects or created a saved copy")
         require({p.name: sha(p) for p in session.project.iterdir()} == session.before,
                 "The dispatcher's project changed")
-        report["screenshots"] = evidence(session, steps, args.out)
+        report["screenshots"], report["geometry"] = evidence(session, steps, args.out)
     require(fig5(args.project) == files, "Original project changed")
     report.update(status="passed", gui_sha256=sha(args.gui), driver_sha256=sha(args.driver),
                   checks=["interactive snapshot", "published fixed run", "changed editor revision",
@@ -218,7 +250,7 @@ def main():
                           "same worker schedule", "read-only replay", "replay actor", "trace equality",
                           "independent publication comparison", "native replay of published data",
                           "browser retry", "injected failed primary", "native cancellation",
-                          "same-name designer isolation", "no implicit save"])
+                          "same-name designer isolation", "no implicit save", "seven measured queue layouts"])
     if args.out:
         write(args.out / "native-replay.json", report)
     print(json.dumps(report, indent=2))

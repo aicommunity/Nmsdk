@@ -10,6 +10,8 @@
 #include <QFileDialog>
 #include <QHeaderView>
 #include <QJsonDocument>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QSignalBlocker>
 #include <QTableWidget>
 #include <algorithm>
@@ -261,6 +263,8 @@ private:
     QPushButton* stimulate_;
     QLabel *scheduled_, *confirmed_, *applied_, *hint_;
     QLabel *link_, *notice_, *details_;
+    QGroupBox* newRun_;
+    QScrollArea* detailsScroll_;
     QTableWidget* table_;
     QString workspace_, endpoint_, owner_, machine_, focusId_, phase_, stimulusId_;
     QJsonObject pending_;
@@ -279,7 +283,7 @@ NativeQueueDialog::NativeQueueDialog(QMainWindow& host,DesktopPresence& presence
     resize(920,625);
     auto* layout=new QVBoxLayout(this);
     layout->setContentsMargins(18,16,18,16);
-    layout->setSpacing(10);
+    layout->setSpacing(6);
     const auto label=[&](const QString& text) {
         auto* widget=new QLabel(text,this);
         widget->setTextFormat(Qt::PlainText);
@@ -312,11 +316,13 @@ NativeQueueDialog::NativeQueueDialog(QMainWindow& host,DesktopPresence& presence
     link_=label(local("Выберите папку запущенного диспетчера.","Choose the running dispatcher's folder."));
     link_->setObjectName("nmConnection");
     layout->addWidget(link_);
-    auto* group=new QGroupBox(local("Новый расчёт по снимку Fig5","New run from a Fig5 snapshot"),this);
-    auto* options=new QVBoxLayout(group);
-    options->addWidget(label(local(
-        "Один канал · 8 кГц · 3 200 тактов. Изменять можно только амплитуду. После передачи в очередь окна можно закрыть.",
-        "One channel · 8 kHz · 3,200 ticks. Only the amplitude may change. After submission you can close the windows.")));
+    newRun_=new QGroupBox(local("Новый расчёт по снимку Fig5","New run from a Fig5 snapshot"),this);
+    auto* options=new QVBoxLayout(newRun_);
+    auto* description=label(local(
+        "Один канал · 8 кГц · 3 200 тактов. Менять можно только амплитуду.",
+        "One channel · 8 kHz · 3,200 ticks. Only the amplitude may change."));
+    description->setObjectName("nmQueueDescription");
+    options->addWidget(description);
     auto* start=new QHBoxLayout;
     interactive_=new QCheckBox(local("Интерактивный расчёт","Interactive run"),this);
     interactive_->setObjectName("nmInteractive");
@@ -332,7 +338,7 @@ NativeQueueDialog::NativeQueueDialog(QMainWindow& host,DesktopPresence& presence
     confirm_=button("nmConfirm",local("Запустить в фоне","Start in background"));
     start->addWidget(confirm_);
     options->addLayout(start);
-    layout->addWidget(group);
+    layout->addWidget(newRun_);
     notice_=label({});
     notice_->setObjectName("nmQueueNotice");
     layout->addWidget(notice_);
@@ -349,19 +355,37 @@ NativeQueueDialog::NativeQueueDialog(QMainWindow& host,DesktopPresence& presence
     table_->setObjectName("nmRuns");
     table_->setAccessibleName(local("Очередь и история","Queue and history"));
     table_->setHorizontalHeaderLabels({local("Номер расчёта","Run ID"),local("Инициатор","Initiator"),
-        local("Начальная амплитуда","Initial amplitude"),local("Состояние","State"),local("Такты","Ticks")});
+        local("Амплитуда","Amplitude"),local("Состояние","State"),local("Такты","Ticks")});
     table_->setSelectionMode(QAbstractItemView::SingleSelection);
     table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
     table_->verticalHeader()->hide();
     table_->horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
-    table_->horizontalHeader()->setSectionResizeMode(3,QHeaderView::Stretch);
+    // A stretching phase column can shrink to a single ellipsis. Use
+    // explicit line breaks for the second line and reserve a full row.
+    table_->setWordWrap(false);
+    table_->horizontalHeader()->setStretchLastSection(true);
+    table_->horizontalHeaderItem(2)->setToolTip(local("Начальная амплитуда","Initial amplitude"));
+    table_->ensurePolished();
+    const int line=table_->fontMetrics().lineSpacing();
+    table_->setMinimumHeight(table_->horizontalHeader()->sizeHint().height()+
+                             2*line+14+table_->horizontalScrollBar()->sizeHint().height());
     table_->setAlternatingRowColors(true);
     table_->setShowGrid(false);
     layout->addWidget(table_,1);
     details_=label({});
     details_->setObjectName("nmRunDetails");
-    layout->addWidget(details_);
+    details_->setAlignment(Qt::AlignLeft|Qt::AlignTop);
+    details_->setTextInteractionFlags(Qt::TextSelectableByMouse|Qt::TextSelectableByKeyboard);
+    detailsScroll_=new QScrollArea(this);
+    detailsScroll_->setObjectName("nmDetailsScroll");
+    detailsScroll_->setAccessibleName(local("Подробности расчёта","Run details"));
+    detailsScroll_->setFrameShape(QFrame::NoFrame);
+    detailsScroll_->setWidgetResizable(true);
+    detailsScroll_->setWidget(details_);
+    detailsScroll_->setMinimumHeight(3*line+4);
+    detailsScroll_->setMaximumHeight(6*line+4);
+    layout->addWidget(detailsScroll_,1);
     stimulus_=new QWidget(this);
     stimulus_->setObjectName("nmStimulus");
     auto* panel=new QVBoxLayout(stimulus_);
@@ -593,12 +617,13 @@ void NativeQueueDialog::updateRows(const QJsonArray& rows)
         const auto state=row.value("state").toString();
         auto origin=row.value("initiatedBy")=="window" ? local("Проектировщик","Designer")
                                                         : local("Браузер","Browser");
-        if (row.contains("replayOf")) origin+=local(" · повтор"," · replay");
+        if (row.contains("replayOf")) origin+=local("\nповтор","\nreplay");
         // Keep both the phase and the mode readable on compact displays.
         const auto status=interactive(row) ? stateText(state)+local("\nИнтерактивный","\nInteractive")
                                            : stateText(state);
         const auto single=table_->verticalHeader()->defaultSectionSize();
-        const auto height=interactive(row) ? std::max(single,2*table_->fontMetrics().lineSpacing()+8) : single;
+        const auto height=interactive(row) || row.contains("replayOf")
+            ? std::max(single,2*table_->fontMetrics().lineSpacing()+8) : single;
         if (table_->rowHeight(i)!=height) table_->setRowHeight(i,height);
         const QStringList values{id, origin,
             QString::number(source.value("amplitude").toDouble(1),'g',17),
@@ -687,7 +712,7 @@ void NativeQueueDialog::stimulusControls(const QJsonObject& row,bool ready)
     const auto status=row.value("state").toString();
     const bool paused=status=="paused" && completed<3200;
     const bool replay=row.contains("replayOf");
-    inputs_->setVisible(!replay);
+    inputs_->setVisible(!replay && canCancel(status));
     const bool editable=ready && !replay && paused && !awaitingSchedule(row) && scheduled<scheduleLimit;
     tick_->setPlaceholderText(paused ? QStringLiteral("%1…3199").arg(completed) : QString{});
     tick_->setEnabled(editable);
@@ -723,6 +748,7 @@ void NativeQueueDialog::controls()
     const bool replay=phase_=="replay";
     const bool locked=sending || unknown || confirm || cancelling || replay;
     const bool ready=connected_ && !locked && !refreshing_;
+    newRun_->setVisible(pending_.value("action")!="replay");
     path_->setReadOnly(locked);
     browse_->setEnabled(!locked);
     connect_->setEnabled(!locked && !path_->text().isEmpty());
@@ -766,14 +792,22 @@ void NativeQueueDialog::controls()
     const auto diagnostic=selected.value("diagnostic").toString();
     const auto created=QDateTime::fromString(selected.value("created").toString(),Qt::ISODateWithMs)
                            .toLocalTime().toString("yyyy-MM-dd HH:mm:ss");
-    auto description=created+" · "+origin+"\n"+runPath(selected.value("id").toString());
+    const auto key=selected.value("id").toString();
+    QStringList lines;
+    if (selected.contains("replayOf")) lines<<comparisonText(selected);
+    if (!diagnostic.isEmpty()) lines<<reason(diagnostic);
+    lines<<created+" · "+origin<<runPath(key);
     if (selected.contains("replayOf"))
-        description+="\n"+comparisonText(selected)+local("\nИсходная квитанция SHA-256 · ","\nOriginal receipt SHA-256 · ")+
-                     selected.value("originalReceiptSha256").toString();
+        lines<<local("Исходная квитанция SHA-256 · ","Original receipt SHA-256 · ")+
+               selected.value("originalReceiptSha256").toString();
     if (selected.contains("receiptSha256"))
-        description+=local("\nКвитанция SHA-256 · ","\nReceipt SHA-256 · ")+selected.value("receiptSha256").toString();
-    if (!diagnostic.isEmpty()) description+="\n"+reason(diagnostic);
-    details_->setText(description);
+        lines<<local("Квитанция SHA-256 · ","Receipt SHA-256 · ")+selected.value("receiptSha256").toString();
+    details_->setText(lines.join('\n'));
+    if (details_->property("runId").toString()!=key) {
+        details_->setProperty("runId",key);
+        detailsScroll_->verticalScrollBar()->setValue(0);
+        detailsScroll_->horizontalScrollBar()->setValue(0);
+    }
 }
 
 void NativeQueueDialog::state(const QString& phase,const QString& message,const QString& error)

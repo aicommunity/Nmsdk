@@ -2,10 +2,13 @@
 
 #include "../../../App/ResearchPortal/PortalBridge.h"
 #include "../../../App/ResearchPortal/RunFiles.h"
+#include <QAbstractItemDelegate>
 #include <QCheckBox>
 #include <QDialog>
 #include <QDir>
 #include <QFile>
+#include <QFontMetrics>
+#include <QHeaderView>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QLabel>
@@ -14,10 +17,122 @@
 #include <QLocalSocket>
 #include <QPointer>
 #include <QPushButton>
+#include <QSaveFile>
+#include <QScrollArea>
+#include <QScrollBar>
+#include <QStyle>
+#include <QStyleOptionViewItem>
 #include <QTableWidget>
 #include <QTest>
 
 namespace designer_test {
+
+// Measure the polished widgets at their actual size. A scrollable parent
+// allows a tall label only if the whole label is reachable in its viewport.
+inline QJsonObject replayLabelSize(QLabel* label,QScrollArea* scroll,bool allowHidden)
+{
+    if (!label) return {{"present",false},{"fits",false}};
+    if (!label->isVisible()) return {{"present",true},{"visible",false},{"fits",allowHidden}};
+    const auto metrics=label->fontMetrics();
+    const int indent=label->indent()>=0 ? label->indent() :
+        (label->frameWidth() ? metrics.horizontalAdvance(QLatin1Char('x'))/2 : 0);
+    const auto area=label->contentsRect();
+    const int width=area.width()-2*label->margin()-indent;
+    const int height=area.height()-2*label->margin();
+    const auto bounds=metrics.boundingRect(QRect(0,0,qMax(width,1),32767),
+        Qt::AlignLeft|Qt::AlignTop|(label->wordWrap()?Qt::TextWordWrap:0),label->text());
+    const int preferred=label->heightForWidth(label->width());
+    bool fits=!label->text().isEmpty() && width>=bounds.width() && height>=bounds.height() &&
+              label->height()>=preferred;
+    QJsonObject result{{"present",true},{"visible",true},{"width",label->width()},
+        {"height",label->height()},{"availableWidth",width},{"availableHeight",height},
+        {"textWidth",bounds.width()},{"textHeight",bounds.height()},{"heightForWidth",preferred}};
+    if (scroll) {
+        auto* viewport=scroll->viewport();
+        if (!scroll->isVisible() || !viewport->isAncestorOf(label)) fits=false;
+        else {
+            const auto offset=label->mapTo(viewport,QPoint(0,0));
+            const auto* bar=scroll->verticalScrollBar();
+            const bool enabled=scroll->verticalScrollBarPolicy()!=Qt::ScrollBarAlwaysOff;
+            const int top=offset.y()+(enabled ? bar->value()-bar->minimum() : 0);
+            const int bottom=offset.y()+label->height()-(enabled ? bar->maximum()-bar->value() : 0);
+            result.insert("viewport",QJsonObject{{"width",viewport->width()},{"height",viewport->height()},
+                {"x",offset.x()},{"y",offset.y()},{"scroll",bar->value()},{"maximum",bar->maximum()}});
+            fits=fits && offset.x()>=0 && offset.x()+label->width()<=viewport->width() &&
+                 viewport->height()>=metrics.height() && top>=0 && bottom<=viewport->height();
+        }
+    }
+    result.insert("fits",fits);
+    return result;
+}
+
+inline QJsonObject replayGeometry(QDialog* dialog,QTableWidget* table,const QString& step)
+{
+    QJsonArray headers,rows;
+    QStringList errors;
+    auto* head=table->horizontalHeader();
+    auto* viewport=table->viewport();
+    const int count=table->columnCount();
+    if (!table->isVisible() || !head->isVisible() || count!=5) errors.append("table");
+    for (int c=0;c<count;++c) {
+        const auto text=table->model()->headerData(c,Qt::Horizontal).toString();
+        const int advance=head->fontMetrics().horizontalAdvance(text);
+        const int x=head->sectionViewportPosition(c),width=head->sectionSize(c);
+        // sectionSizeHint includes the style's header margins and sort indicator.
+        const int needed=qMax(advance,head->sectionSizeHint(c));
+        const bool fits=!text.isEmpty() && !head->isSectionHidden(c) && x>=0 &&
+                        x+width<=head->viewport()->width() && width>=needed &&
+                        head->viewport()->height()>=head->fontMetrics().height();
+        if (!fits) errors.append("header "+QString::number(c));
+        headers.append(QJsonObject{{"text",text},{"x",x},{"width",width},{"required",needed},
+                                  {"advance",advance},{"fits",fits}});
+    }
+    int whole=0;
+    const int grid=table->showGrid()?1:0;
+    for (int i=0;i<table->rowCount();++i) {
+        const int y=table->rowViewportPosition(i),height=table->rowHeight(i);
+        const bool visible=!table->isRowHidden(i) && height>0 && y>=0 && y+height<=viewport->height();
+        if (visible) ++whole;
+        QJsonObject rowSize{{"row",i},{"y",y},{"height",height},{"whole",visible}};
+        for (const int c:{1,3}) {
+            auto* item=table->item(i,c);
+            if (!item) {errors.append("missing cell");continue;}
+            QStyleOptionViewItem option;
+            option.initFrom(table);
+            option.widget=table;
+            option.rect=QRect(); // Unconstrained, no wrapping or ellipsis.
+            const auto index=table->model()->index(i,c);
+            const auto hint=table->itemDelegate()->sizeHint(option,index);
+            const auto font=item->data(Qt::FontRole).isValid()?item->font():table->font();
+            const QFontMetrics metrics(font,table);
+            int advance=0;
+            const auto lines=item->text().split('\n');
+            for (const auto& line:lines) advance=qMax(advance,metrics.horizontalAdvance(line));
+            const int margin=table->style()->pixelMetric(QStyle::PM_FocusFrameHMargin,&option,table)+1;
+            const int needed=qMax(advance+2*margin,hint.width());
+            const int requiredHeight=metrics.height()+(int(lines.size())-1)*metrics.lineSpacing();
+            const int width=table->columnWidth(c)-grid;
+            const bool fits=advance>0 && width>=needed && height-grid>=requiredHeight;
+            if (!fits) errors.append(QStringLiteral("cell %1,%2").arg(i).arg(c));
+            rowSize.insert(c==1?"origin":"status",QJsonObject{{"text",item->text()},
+                {"width",width},{"advance",advance},{"margin",margin},{"hint",hint.width()},
+                {"required",needed},{"requiredHeight",requiredHeight},{"fits",fits}});
+        }
+        rows.append(rowSize);
+    }
+    if (!whole) errors.append("no complete row");
+    const auto description=replayLabelSize(dialog->findChild<QLabel*>("nmQueueDescription"),
+                                           nullptr,step=="21" || step=="22");
+    auto* scroll=dialog->findChild<QScrollArea*>("nmDetailsScroll");
+    auto details=replayLabelSize(dialog->findChild<QLabel*>("nmRunDetails"),scroll,false);
+    if (!description.value("fits").toBool()) errors.append("description");
+    if (!scroll || !details.value("fits").toBool()) errors.append("details");
+    return {{"step",step},{"width",dialog->width()},{"height",dialog->height()},
+            {"viewportWidth",viewport->width()},{"viewportHeight",viewport->height()},
+            {"headerHeight",head->viewport()->height()},{"headers",headers},{"rows",rows},
+            {"wholeRows",whole},{"description",description},{"details",details},
+            {"errors",QJsonArray::fromStringList(errors)},{"fits",errors.isEmpty()}};
+}
 
 // Relay real window commands to the real dispatcher. The deliberately lost
 // response is dropped only after its successful acknowledgement. For two
@@ -39,6 +154,25 @@ inline void nativeReplay(QDialog* dialog,const QDir& steps,const QString& worksp
         return b;
     };
     check(table && path && paused && notice && details,"replay controls");
+    const auto capture=[&](const QString& name) {
+        dialog->ensurePolished();
+        QTest::qWait(35);
+        record(name);
+        const auto geometry=replayGeometry(dialog,table,name);
+        // Persist both the PNG and the measurements before check() can exit.
+        const auto pathName=steps.filePath(name+".json");
+        QFile input(pathName);
+        check(input.open(QIODevice::ReadOnly),"read capture "+name);
+        auto data=QJsonDocument::fromJson(input.readAll()).object();
+        input.close();
+        data.insert("geometry",geometry);
+        const auto bytes=QJsonDocument(data).toJson(QJsonDocument::Compact);
+        QSaveFile output(pathName);
+        check(output.open(QIODevice::WriteOnly) && output.write(bytes)==bytes.size() &&
+              output.commit(),"save geometry "+name);
+        check(geometry.value("fits").toBool(),"geometry "+name+" "+
+              QString::fromUtf8(QJsonDocument(geometry.value("errors").toArray()).toJson(QJsonDocument::Compact)));
+    };
     const auto state=[&] { return dialog->property("commandState").toString(); };
     const auto online=[&] { return dialog->property("online").toBool(); };
     const auto accepted=[&] { return dialog->property("acceptedId").toString(); };
@@ -146,12 +280,12 @@ inline void nativeReplay(QDialog* dialog,const QDir& steps,const QString& worksp
     await("original receipt restored",[&]{return online() && field(original,7)==digest;});
     click("nmReplay");
     check(paused->isChecked() && !paused->isEnabled(),"pinned paused option");
-    record("21");
+    capture("21");
     click("nmConfirmReplay");
     await("lost reply acknowledged by queue only",[&]{return state()=="unknown" && online();});
     check(requests.size()==1 && path->isReadOnly() && !table->isEnabled() &&
           notice->text().contains(digest) && notice->text().contains(original),"same receipt pending");
-    record("22");
+    capture("22");
     click("nmRetry");
     await("precise paused replay selected",[&]{
         return state()=="accepted" && accepted()==replayId && field(replayId,1)=="paused" &&
@@ -163,7 +297,7 @@ inline void nativeReplay(QDialog* dialog,const QDir& steps,const QString& worksp
     check(field(replayId,3)=="4" && field(replayId,4)=="4" && field(replayId,5)=="0" &&
           !button("nmStimulate")->isVisible() && !button("nmStimulate")->isEnabled() &&
           !button("nmReplay")->isVisible() && details->text().contains(digest),"replay schedule read-only");
-    record("23");
+    capture("23");
     announce("23-paused");
     waitFor("24-resume");
     click("nmResume");
@@ -171,7 +305,7 @@ inline void nativeReplay(QDialog* dialog,const QDir& steps,const QString& worksp
     check(field(replayId,8)=="match" && field(replayId,10).isEmpty() && field(replayId,5)=="4" &&
           field(replayId,7).size()==64 && details->text().contains(field(replayId,7)) &&
           details->text().contains(digest) && !button("nmReplay")->isVisible(),"compare to primary, no replay chain");
-    record("24");
+    capture("24");
     select(fixed,"completed");
     if (paused->isChecked()) QTest::keyClick(paused,Qt::Key_Space);
     click("nmReplay");
@@ -182,7 +316,7 @@ inline void nativeReplay(QDialog* dialog,const QDir& steps,const QString& worksp
     });
     check(field(accepted(),6)==fixed && field(accepted(),9)==otherDigest && field(accepted(),8)=="match" &&
           field(accepted(),2)=="fixed" && requests.size()==3,"fixed replay, primary preserved");
-    record("25");
+    capture("25");
     announce("25-completed");
     waitFor("26-cancel");
     const auto third=target("browser").value("id").toString();
@@ -193,13 +327,13 @@ inline void nativeReplay(QDialog* dialog,const QDir& steps,const QString& worksp
                button("nmCancel")->isEnabled();
     });
     check(field(third,6)==original && row(third)->isSelected(),"browser replay remains addressable");
-    record("26");
+    capture("26");
     click("nmCancel");
     click("nmConfirmCancel");
     await("browser replay cancelled",[&]{return state()=="accepted" && field(third,1)=="cancelled";});
     check(accepted()==third && field(third,8)=="unavailable" && field(third,7).isEmpty() &&
           !button("nmReplay")->isVisible(),"cancel retained original reference without completion claim");
-    record("27");
+    capture("27");
     dialog->hide();
     check(true,"PASS");
     announce("27-cancelled");

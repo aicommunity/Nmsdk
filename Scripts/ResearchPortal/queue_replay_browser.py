@@ -14,6 +14,7 @@ from schedule_delivery import PILOT, interactive, paused, stimulate, verify
 class QueueBrowser(NativeBrowser):
     def __init__(self, stack, args, test):
         self.commands = []
+        self.confirmations = []
         self.drop = self.lost = self.mask = None
         super().__init__(stack, args, test)
         self.url = test.url + "api/runs"
@@ -35,9 +36,42 @@ class QueueBrowser(NativeBrowser):
                     return route.fulfill(status=503, json=dict(ok=False, error="outcome_unknown"))
         return super()._route(route)
 
+    def confirmation_bounds(self, focus, short=False):
+        # Do not let Playwright scroll the controls into view before measuring.
+        bounds = self.page.evaluate("""async () => {
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            const box = n => {
+                const {left, top, right, bottom} = n.getBoundingClientRect();
+                return {left, top, right, bottom};
+            };
+            const list = document.getElementById('runs'), area = box(list);
+            const left = area.left + list.clientLeft, top = area.top + list.clientTop;
+            const root = document.documentElement;
+            const visible = {left: Math.max(0, left), top: Math.max(0, top),
+                right: Math.min(root.clientWidth, left + list.clientWidth),
+                bottom: Math.min(root.clientHeight, top + list.clientHeight)};
+            const panel = document.getElementById('queueReplay');
+            const elements = [panel, ...panel.querySelectorAll('[id]')];
+            return {width: innerWidth, height: innerHeight, focus: document.activeElement.id,
+                visible, boxes: Object.fromEntries(elements.map(n => [n.id, box(n)]))};
+        }""")
+        require(bounds["focus"] == focus, f"Replay focus moved: {bounds}")
+        view = bounds["visible"]
+        for key, rect in bounds["boxes"].items():
+            if short and key != focus:
+                continue
+            require(view["left"] - 1 <= rect["left"] < rect["right"] <= view["right"] + 1 and
+                    view["top"] - 1 <= rect["top"] < rect["bottom"] <= view["bottom"] + 1,
+                    f"Replay control clipped: {key} {bounds}")
+        self.confirmations.append(bounds)
+
     def geometry(self, name):
         for width in (320, 390, 1360):
             self.page.set_viewport_size(dict(width=width, height=900))
+            if name == "confirmation":
+                self.confirmation_bounds("queueReplayCommit")
+                if self.observer.out:
+                    self.page.screenshot(path=str(self.observer.out / f"confirmation-viewport-{width}.png"))
             require(self.page.evaluate("""() => document.documentElement.scrollWidth <= innerWidth &&
                 ['runs','queueReplay','runResult'].every(id => {
                   const n = document.getElementById(id);
@@ -52,15 +86,29 @@ class QueueBrowser(NativeBrowser):
         self.expect(row).to_have_attribute("data-receipt", receipt, timeout=15000)
         button = row.locator('[data-action="replay"]')
         before = len(self.commands)
+        if lose:
+            self.page.set_viewport_size(dict(width=320, height=900))
         button.click()
         self.expect(row.locator("#queueReplayTitle")).to_contain_text(original["id"])
         self.expect(row.locator("#queueReplayReceipt")).to_have_text(receipt)
+        if lose:
+            self.confirmation_bounds("queueReplayPaused")
+            self.page.set_viewport_size(dict(width=320, height=300))
+            for control in ("queueReplayPaused", "queueReplayCommit", "queueReplayCancel"):
+                if control != "queueReplayPaused":
+                    self.page.keyboard.press("Tab")
+                self.confirmation_bounds(control, short=True)
         row.locator("#queueReplayCancel").click()
         self.expect(self.page.locator("#queueReplay")).to_have_count(0)
         require(len(self.commands) == before, "Declining a replay sent a command")
+        if lose:
+            self.expect(button).to_be_focused()
+            self.page.set_viewport_size(dict(width=1360, height=900))
         button.click()
         row.locator("#queueReplayPaused").set_checked(pause)
         if lose:
+            self.expect(row.locator("#queueReplayPaused")).to_be_focused()
+            self.page.keyboard.press("Tab")
             self.geometry("confirmation")
         expected = command("replay", replayOf=original["id"], originalReceiptSha256=receipt, paused=pause)
         commit = row.locator("#queueReplayCommit")
@@ -225,7 +273,7 @@ def main():
     with session(args) as test, ExitStack() as stack:
         browser = QueueBrowser(stack, args, test)
         report = exercise(browser, test)
-        report.update(browser=args.browser, commands=browser.commands)
+        report.update(browser=args.browser, commands=browser.commands, confirmations=browser.confirmations)
         text = json.dumps(report, indent=2)
         if args.out:
             (args.out / "queue-replay.json").write_text(text + "\n", encoding="utf-8")

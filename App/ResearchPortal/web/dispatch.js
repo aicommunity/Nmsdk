@@ -2257,6 +2257,16 @@ function dismissReplay(focus=false) {
   if(focus && !button.hidden) button.focus();
 }
 
+function revealReplay() {
+  const panel=replayChoice?.panel, focused=document.activeElement;
+  if(!panel?.contains(focused)) return;
+  // Both the queue and the page can scroll. On a short screen keep the
+  // active control in view without taking focus away from it on resize.
+  const space=Math.min($('runs').clientHeight,document.documentElement.clientHeight);
+  const target=panel.offsetHeight<=space ? panel : focused;
+  target.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+
 function chooseReplay(row,button) {
   const run=row.lastRun, queue=queueId;
   if(!primaryRun(run) || sending || pending || !queue || $('connection').dataset.state!=='online') return;
@@ -2282,7 +2292,8 @@ function chooseReplay(row,button) {
       originalReceiptSha256:run.receiptSha256,paused:pause.checked});
     $('commandNote').focus();
   };
-  pause.focus();
+  pause.focus({preventScroll:true});
+  revealReplay();
 }
 
 function currentResult(run,items) {
@@ -2734,6 +2745,7 @@ export function start(archiveReady) {
     ...launchOptions($('startInteractive'),$('startPaused'))});
   $('retryCommand').onclick=()=>{if(pending) send(pending);};
   $('refreshRuns').onclick=refresh;
+  window.addEventListener('resize',revealReplay);
   $('runs').onclick=e=>{
     const button=e.target.closest('.runActions button');
     if(!button || button.disabled || button.hidden) return;
