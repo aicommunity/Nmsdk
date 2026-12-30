@@ -35,6 +35,8 @@ if(EXISTS "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/progress.py")
             COMMAND "${Python3_EXECUTABLE}" -B "${_portal_qa}/progress.py" --quiet)
         add_test(NAME ResearchPortal.Verifiers
             COMMAND "${Python3_EXECUTABLE}" -B -m unittest discover -s "${_portal_qa}")
+        add_test(NAME ResearchPortal.Fig5Method
+            COMMAND "${Python3_EXECUTABLE}" -B "${_portal_qa}/fig5_method.py" --root "${CMAKE_SOURCE_DIR}")
         add_test(NAME ResearchPortal.PilotData
             COMMAND "${Python3_EXECUTABLE}" -B "${_portal_qa}/pilot_data.py")
         add_test(NAME ResearchPortal.Manual

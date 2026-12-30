@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Восстановление потенциала · NeuroModeler</title>
+  <link rel="stylesheet" href="/portal.css">
+  <script type="module" src="/portal.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header><div class="wrap bar">
+  <a class="brand" href="#fig5" aria-label="NeuroModeler, разбор Fig5">
+    <svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true">
+      <rect width="42" height="42" rx="12" fill="#115c54"/>
+      <path d="M5 24h7l4-13 6 21 5-16 3 8h7" fill="none" stroke="#dcffe4" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>NeuroModeler
+  </a>
+  <nav aria-label="Основные разделы">
+    <a href="#course">Курс</a><a href="#fig5">Публикации</a>
+    <a href="#help">Справка</a><a href="#control">Управление</a>
+  </nav>
+  <span class="local"><i></i>Локально</span>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <p id="warning" role="alert" hidden></p>
+  <section id="fig5" class="page">
+    <div class="trail"><span>Публикации</span><span>Бахшиев, Демчева · 2022</span><strong>Рис. 5</strong></div>
+    <div class="heading">
+      <div><h1>Восстановление потенциала</h1>
+        <p>В какой модели потенциал раньше достигает максимума после первого разряда?</p></div>
+      <button id="about" class="quiet"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg>Условия и источники</button>
+    </div>
+    <div class="lab">
+      <section class="panel chart" aria-labelledby="graphTitle">
+        <div class="panelHead"><h2 id="graphTitle">Потенциал мембраны</h2><span class="tag">Архив Fig5</span></div>
+        <div class="plotTools">
+          <div class="legend"><span><i class="teal"></i>CSNM</span><span><i class="rust"></i>IaF</span></div>
+          <div class="scales" role="group" aria-label="Интервал графика">
+            <button data-zoom="all">Вся запись</button><button data-zoom="window">105–200 мс</button>
+            <button data-zoom="detail" aria-pressed="true">Крупно</button>
+          </div>
+        </div>
+        <div id="canvasBox">
+          <svg id="plot" role="img" aria-labelledby="plotTitle plotDesc">
+            <title id="plotTitle">Кривые потенциала CSNM и IaF</title>
+            <desc id="plotDesc">Ось времени в миллисекундах. Вертикальная ось показывает потенциал в условных безразмерных единицах. Значения доступны под графиком.</desc>
+            <g id="drawing"></g>
+          </svg>
+          <p id="loading" role="status">Читаем архив…</p>
+        </div>
+        <div class="scrub">
+          <button id="earlier" aria-label="На один такт раньше">−</button>
+          <input type="range" min="863" max="999" value="895" step="1" id="cursor" aria-label="Выбор такта на графике" aria-describedby="hint">
+          <button id="later" aria-label="На один такт позже">+</button>
+        </div>
+        <div class="readings">
+          <div><span>Конец такта</span><strong id="moment">—</strong></div>
+          <div><span><i class="teal"></i>CSNM</span><strong id="csnm">—</strong></div>
+          <div><span><i class="rust"></i>IaF</span><strong id="iaf">—</strong></div>
+        </div>
+        <p id="hint">Нажмите на график или передвиньте указатель. Стрелки ← и → перемещают его на один такт, 0,125 мс.</p>
+      </section>
+      <aside class="panel practice" aria-labelledby="taskTitle">
+        <div class="panelHead"><h2 id="taskTitle">Измерение</h2><span id="count">0 из 2</span></div>
+        <p>В интервале <b>105–200 мс</b> найдите наибольшее значение каждой кривой. Отметьте время по концу такта.</p>
+        <button class="mark" data-mark="0"><span><i class="teal"></i>CSNM</span><strong>Отметить</strong></button>
+        <button class="mark" data-mark="1"><span><i class="rust"></i>IaF</span><strong>Отметить</strong></button>
+        <div class="delta"><span>Разность <span class="formula">t<sub>IaF</sub> − t<sub>CSNM</sub></span></span><strong id="delay">—</strong></div>
+        <button class="primary" id="check" disabled>Проверить измерение</button>
+        <div id="feedback" role="status" aria-live="polite"></div>
+        <div class="secondary"><button class="link" id="tips" aria-controls="tip" aria-expanded="false">Подсказка</button><button class="link" id="clear" disabled>Снять отметки</button></div>
+        <p id="tip" hidden>В режиме «Крупно» сравните значение с соседними отсчётами. Чем ближе отрицательное значение к нулю, тем оно больше. Чтобы заменить отметку, снова нажмите кнопку модели.</p>
+      </aside>
+    </div>
+    <div class="under">
+      <div><b>Как читать график</b><p>Сплошная линия показывает потенциал сегментной спайковой модели (CSNM), штриховая — интегратора с утечкой (IaF). Потенциал выражен в условных безразмерных единицах.</p></div>
+      <a href="#course" id="goCourse">К теме курса <span aria-hidden="true">→</span></a>
+    </div>
+    <section class="panel interpretation" aria-labelledby="interpret">
+      <h2 id="interpret">Какой вывод допускает запись?</h2>
+      <p>Чем ограничено сопоставление двух максимумов?</p>
+      <form id="question">
+        <label><input type="radio" name="claim" value="all">Оно устанавливает порядок восстановления для любых нейронов.</label>
+        <label><input type="radio" name="claim" value="record">Оно относится к двум моделям с выбранными параметрами в заданном интервале.</label>
+        <label><input type="radio" name="claim" value="spike">Оно определяет времена первых разрядов по вершинам восстановления.</label>
+        <button class="quiet" type="submit">Проверить вывод</button>
+      </form>
+      <p role="status" id="answer"></p>
+    </section>
+  </section>
+  <section id="course" class="page prose" hidden>
+    <div class="trail">Курс <span>Работа с записью</span></div>
+    <h1>Сравнение двух моделей нейрона</h1>
+    <p>Научимся выбирать временной интервал, измерять потенциал в конце такта и отделять максимум восстановления от момента разряда.</p>
+    <article class="panel"><h2>Что видит исследователь</h2>
+      <p>После возбуждения потенциал падает, затем возрастает и постепенно приближается к уровню покоя. На участке между стимулами определим, в какой модели максимум этой фазы наступает раньше. Для сравнения нужны два выхода одной записи и общая шкала времени.</p>
+      <p>На частоте 8 000 Гц один такт занимает 0,125 мс. Если такты нумеруются с нуля, время конца такта <i>n</i> в миллисекундах равно <span class="formula">1000 · (<i>n</i> + 1) / 8000</span>.</p>
+      <a class="primary" href="#fig5">Открыть упражнение Fig5 →</a>
+    </article>
+    <article class="panel"><h2>Мои результаты</h2>
+      <dl class="skills"><dt>Измерение в браузере</dt><dd id="skillMeasure">Ещё не проверено</dd>
+        <dt>Интерпретация</dt><dd id="skillInterpret">Ещё не проверено</dd>
+        <dt>Запуск в штатной программе</dt><dd>Проверка пока недоступна</dd></dl>
+      <p id="storeNote">Отметки и результаты хранятся в этом браузере для текущего локального адреса и порта.</p>
+      <button class="link" id="reset">Удалить мои результаты</button>
+    </article>
+  </section>
+  <section id="help" class="page prose" hidden>
+    <div class="trail">Справка <span>Fig5</span></div>
+    <h1>Чтение архивной записи</h1>
+    <article class="panel"><h2>Как выбрать такт</h2>
+      <p>Откройте весь интервал, чтобы увидеть оба стимула. Для упражнения выберите 105–200 мс. Кнопка «Крупно» показывает участок 108–125 мс. Выбор сохраняется, пока он находится в новом интервале. Используйте ползунок, стрелки или кнопки «−» и «+».</p>
+      <p>При повторном выборе модели её отметка заменяется текущей. Снятие отметок позволяет повторить упражнение. Уже подтверждённый навык сохраняется.</p>
+      <h2>Что представлено на осях</h2>
+      <p>Время измеряется по концу такта. Потенциал в каналах CSNM.Output[0] и IaF.Output[0] выражен в условных единицах. Между отсчётами проведены линии для чтения графика. Для измерения доступны только записанные значения.</p>
+      <a href="#fig5">Вернуться к Fig5 →</a>
+    </article>
+  </section>
+  <section id="control" class="page prose" hidden>
+    <div class="trail">Управление <span>Локальный сеанс</span></div>
+    <h1>Состояние сеанса</h1>
+    <article class="panel"><h2>Автономный просмотр</h2>
+      <dl class="skills"><dt>Источник данных</dt><dd id="archiveState">Проверка…</dd><dt>Сервис</dt><dd id="address"></dd><dt>Связь с вычислителем</dt><dd>Не подключён</dd></dl>
+      <p>Для чтения записи расчёт не запускается. В этой версии нет диспетчера. Состояние других экземпляров NeuroModeler не запрашивается.</p>
+      <a href="#fig5">Вернуться к архиву →</a>
+    </article>
+  </section>
+</main>
+<dialog id="source" aria-labelledby="sourceTitle">
+  <div class="panelHead"><h2 id="sourceTitle">Условия эксперимента</h2><button class="close" aria-label="Закрыть" id="dismiss">×</button></div>
+  <p>Общий генератор подаёт на обе модели два импульса длительностью 1 мс. Начало импульсов приходится на 100 и 300 мс. У каждой модели один вход и один участок тела. Коэффициент воздействия Gain равен 1 для IaF и 0,3 для CSNM.</p>
+  <p>В интеграторе с утечкой при достижении порога потенциал сбрасывается. В сегментной спайковой модели на мембрану продолжает действовать обратная связь генератора разряда. Сопоставление отражает поведение моделей при выбранных параметрах. Оно не позволяет отделить влияние механизма разряда от влияния Gain.</p>
+  <p>Архив NeuroModeler содержит 3 200 тактов за 400 мс при частоте 8 000 Гц. В упражнении выбирается первое достижение максимума в интервале 105–200 мс по концу такта. Этот максимум относится к восстановлению потенциала после разряда.</p>
+  <h3>Первоисточники</h3>
+  <p>Бахшиев А. В., Демчева А. А. Сегментная спайковая модель нейрона CSNM. Известия вузов. Прикладная нелинейная динамика. 2022. Т. 30, вып. 3. С. 299–310. Рис. 5.</p>
+  <a href="https://doi.org/10.18500/0869-6632-2022-30-3-299-310" target="_blank" rel="noopener noreferrer">Статья по DOI ↗</a>
+  <a href="https://neuromodeler.ru/index.php?Itemid=676&amp;id=72&amp;lang=ru&amp;option=com_content&amp;view=article" target="_blank" rel="noopener noreferrer">Разбор на сайте NeuroModeler ↗</a>
+  <p class="note">Внешние ссылки требуют подключения к сети. График и упражнение работают локально.</p>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle"><h2 id="confirmTitle">Удалить личные результаты?</h2>
+<p>Будут удалены отметки и обе проверки Fig5 в этом браузере.</p>
+<div class="secondary"><button class="quiet" id="cancel">Отмена</button><button class="primary" id="forget">Удалить</button></div></dialog>
+</body>
+</html>
