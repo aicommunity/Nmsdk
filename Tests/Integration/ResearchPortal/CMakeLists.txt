@@ -106,6 +106,18 @@ if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL
     endif()
 endif()
 
+add_executable(NativeQueueTest NativeQueueTest.cpp
+    "${CMAKE_SOURCE_DIR}/App/ResearchPortal/RunQueue.cpp"
+    "${CMAKE_SOURCE_DIR}/App/ResearchPortal/DesktopDirectory.cpp")
+target_link_libraries(NativeQueueTest PRIVATE NeuroModelerDesktop NeuroModelerPortalCore)
+set_target_properties(NativeQueueTest PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+add_test(NAME ResearchPortal.Native.Protocol COMMAND NativeQueueTest "${_portal_fig5}")
+set_tests_properties(ResearchPortal.Native.Protocol PROPERTIES TIMEOUT 60)
+if(WIN32)
+    set_tests_properties(ResearchPortal.Native.Protocol PROPERTIES
+        ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:NeuroModelerPortal>")
+endif()
+
 add_executable(DesktopDirectoryTest DesktopDirectoryTest.cpp
     "${CMAKE_SOURCE_DIR}/App/ResearchPortal/DesktopDirectory.cpp")
 target_link_libraries(DesktopDirectoryTest PRIVATE NeuroModelerDesktop NeuroModelerPortalCore)
@@ -180,12 +192,18 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
     set_tests_properties(ResearchPortal.Live.Build PROPERTIES
         FIXTURES_SETUP LiveDesigner RUN_SERIAL TRUE TIMEOUT 300)
     add_test(NAME ResearchPortal.Live.Http COMMAND "${Python3_EXECUTABLE}" ${_live_args})
-    set(_live_tests ResearchPortal.Live.Http)
+    set(_native_args -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/native_queue.py" ${_dispatch_args}
+        --gui "$<TARGET_FILE:NeuroModeler>"
+        --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}")
+    add_test(NAME ResearchPortal.Native.Http COMMAND "${Python3_EXECUTABLE}" ${_native_args})
+    set(_live_tests ResearchPortal.Live.Http ResearchPortal.Native.Http)
     if(NMSDK_PORTAL_BROWSER_PYTHON)
         foreach(browser IN ITEMS chromium firefox)
             add_test(NAME ResearchPortal.Live.${browser}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_live_args} --browser "${browser}")
-            list(APPEND _live_tests ResearchPortal.Live.${browser})
+            add_test(NAME ResearchPortal.Native.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_native_args} --browser "${browser}")
+            list(APPEND _live_tests ResearchPortal.Live.${browser} ResearchPortal.Native.${browser})
         endforeach()
     endif()
     set_tests_properties(${_live_tests} PROPERTIES FIXTURES_REQUIRED LiveDesigner TIMEOUT 210)

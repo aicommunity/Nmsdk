@@ -1,0 +1,176 @@
+#pragma once
+
+#include "NativeRecoveryChecks.h"
+#include <QAction>
+#include <QCheckBox>
+#include <QDialog>
+#include <QDir>
+#include <QElapsedTimer>
+#include <QFile>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QLineEdit>
+#include <QPointer>
+#include <QPushButton>
+#include <QTableWidget>
+#include <QTest>
+
+namespace designer_test {
+
+// Called only after liveEditor has checked the private offscreen Fig5 fixture.
+// The GUI and portal processes communicate exclusively through the real queue.
+template<class Check, class Wait, class Announce>
+inline void nativeQueue(QWidget& window, const QDir& steps, Check check, Wait waitFor, Announce announce)
+{
+    const auto workspace = QDir::cleanPath(steps.absoluteFilePath("../../workspace"));
+    check(QDir(workspace).canonicalPath() == workspace, "private workspace");
+    auto* action = window.findChild<QAction*>("nmBackgroundQueue");
+    check(action && action->isEnabled() && action->isVisible(), "queue action");
+    // Exercise both label sets without changing settings on the workstation.
+    if (steps.exists("russian.flag")) qputenv("NMSDK_TRAINING_LANGUAGE","ru");
+    action->trigger();
+    QTest::qWait(50);
+    QPointer<QDialog> dialog = window.findChild<QDialog*>("nmQueueDialog");
+    check(dialog && dialog->isVisible() && !dialog->isModal(), "nonmodal queue dialog");
+    auto* path = dialog->findChild<QLineEdit*>("nmWorkspace");
+    auto* paused = dialog->findChild<QCheckBox*>("nmPaused");
+    auto* table = dialog->findChild<QTableWidget*>("nmRuns");
+    check(path && path->isVisible() && path->isEnabled() && paused && table, "queue controls");
+    const auto button = [&](const QString& name) {
+        auto* b = dialog->findChild<QPushButton*>(name);
+        if(!b) check(false, "missing button " + name);
+        return b;
+    };
+    const auto click = [&](const QString& name) {
+        auto* b = button(name);
+        check(b->isEnabled() && b->isVisible(), "click " + name);
+        QTest::mouseClick(b, Qt::LeftButton);
+    };
+    const auto text = [&](const char* property) { return dialog->property(property).toString(); };
+    const auto state = [&] { return text("commandState"); };
+    const auto online = [&] { return dialog->property("online").toBool(); };
+    const auto await = [&](const QString& label, auto ready) {
+        QElapsedTimer clock;
+        clock.start();
+        while(dialog && !ready() && clock.elapsed() < 15000) QTest::qWait(20);
+        check(dialog && dialog->isVisible() && ready(), label +
+              (dialog ? " (" + state() + " " + text("errorCode") + ")" : " (closed)"));
+    };
+    const auto record = [&](const QString& step) {
+        QJsonObject data;
+        for(const auto* name : {"online","commandState","acceptedId","errorCode","revision","amplitude"})
+            data.insert(QString::fromLatin1(name), QJsonValue::fromVariant(dialog->property(name)));
+        const auto bytes = QJsonDocument(data).toJson(QJsonDocument::Compact);
+        QFile report(steps.filePath(step + ".json"));
+        check(report.open(QIODevice::NewOnly | QIODevice::WriteOnly) &&
+              report.write(bytes) == bytes.size() && report.flush(), "state " + step);
+        check(dialog->grab().save(steps.filePath(step + ".png")), "dialog " + step);
+    };
+    const auto row = [&](const QString& id) -> QTableWidgetItem* {
+        QTableWidgetItem* target = nullptr;
+        for(int i = 0; i < table->rowCount(); ++i) {
+            auto* item = table->item(i, 0);
+            if(item && item->data(Qt::UserRole).toString() == id) {
+                if(target) check(false, "duplicate queue row " + id);
+                target = item;
+            }
+        }
+        return target;
+    };
+    const auto status = [&](const QString& id) {
+        const auto* item = row(id);
+        return item ? item->data(Qt::UserRole + 1).toString() : QString();
+    };
+    const auto selectPaused = [&](const QString& step) {
+        QFile file(steps.filePath(step + ".id"));
+        check(file.open(QIODevice::ReadOnly), "read target " + step);
+        const auto id = QString::fromLatin1(file.readAll());
+        check(id.toULongLong() > 0 && QString::number(id.toULongLong()) == id, "valid run id");
+        await("paused " + id, [&] { return online() && status(id) == "paused"; });
+        auto* item = row(id);
+        table->scrollToItem(item);
+        const auto center = table->visualItemRect(item).center();
+        check(table->viewport()->rect().contains(center), "visible run id");
+        QTest::mouseClick(table->viewport(), Qt::LeftButton, Qt::NoModifier, center);
+        check(row(id) && row(id)->isSelected(), "selected " + id);
+        return id;
+    };
+    const auto prepare = [&](const QString& step, double value) {
+        click("nmPrepare");
+        await("prepared " + step, [&] { return state() == "confirm"; });
+        if(!paused->isChecked()) QTest::keyClick(paused, Qt::Key_Space);
+        check(paused->isChecked() && !text("revision").isEmpty() &&
+              dialog->property("amplitude").toDouble() == value, "paused with live amplitude " + step);
+        record(step);
+    };
+
+    path->setText(QDir::toNativeSeparators(workspace));
+    click("nmConnect");
+    await("queue connected", [&] { return online() && button("nmPrepare")->isEnabled(); });
+    prepare("01", 1.0);
+    const auto old = text("revision");
+    announce("01-prepared");
+    waitFor("02-changed");
+    check(state() == "confirm" && text("revision") == old, "confirmation retained original revision");
+    click("nmConfirm");
+    await("stale revision refused", [&] { return state() == "rejected"; });
+    check(text("errorCode") == "revision_conflict" && table->rowCount() == 0, "no stale submission");
+    record("02");
+    announce("02-rejected");
+    waitFor("03-submit");
+    prepare("03", 0.5);
+    check(text("revision") != old, "fresh revision");
+    click("nmConfirm");
+    await("submission accepted", [&] { return state() == "accepted"; });
+    const auto first = text("acceptedId");
+    check(!first.isEmpty(), "accepted run id");
+    await("native run paused", [&] { return status(first) == "paused"; });
+    record("04");
+    announce("04-paused");
+    waitFor("05-offline");
+    await("connection lost", [&] { return !online(); });
+    check(status(first) == "paused", "last known row retained");
+    for(const auto* name : {"nmPrepare","nmConfirm","nmRetry","nmResume","nmPause","nmCancel","nmConfirmCancel"}) {
+        auto* b = button(name);
+        check(!b->isVisible() || !b->isEnabled(), QString("offline: ") + name);
+    }
+    record("05");
+    announce("05-disconnected");
+    waitFor("06-restart");
+    await("same run after restart", [&] { return online() && status(first) == "paused"; });
+    check(text("acceptedId") == first && table->rowCount() == 1, "same accepted id");
+    record("06");
+    announce("06-recovered");
+    waitFor("07-complete");
+    await("portal resumed native run", [&] { return status(first) == "completed"; });
+    record("07");
+    announce("07-observed");
+    waitFor("08-resume");
+    const auto second = selectPaused("08");
+    click("nmResume");
+    await("native resume accepted", [&] { return state() == "accepted" && status(second) == "completed"; });
+    record("08");
+    announce("08-completed");
+    waitFor("09-review");
+    const auto third = selectPaused("09");
+    click("nmCancel");
+    await("cancel requires confirmation", [&] { return state() == "cancel"; });
+    record("09");
+    click("nmReject");
+    check(state() == "idle" && status(third) == "paused", "rejection left run paused");
+    announce("09-kept");
+    waitFor("10-cancel");
+    check(selectPaused("09") == third, "same cancellation target");
+    click("nmCancel");
+    await("second confirmation", [&] { return state() == "cancel"; });
+    click("nmConfirmCancel");
+    await("cancelled in dialog", [&] { return state() == "accepted" && status(third) == "cancelled"; });
+    check(status(first) == "completed" && status(second) == "completed" && table->rowCount() == 3,
+          "only selected run cancelled");
+    record("10");
+    nativeRecovery(dialog.data(),steps,path,table,check,click,await);
+    check(true, "PASS");
+    announce("10-cancelled");
+}
+
+} // namespace designer_test

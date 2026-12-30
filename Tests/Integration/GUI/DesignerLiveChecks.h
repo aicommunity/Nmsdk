@@ -10,6 +10,7 @@
 #include <QTest>
 #include <QTreeWidgetItemIterator>
 #include "UComponentPropertyChanger.h"
+#include "NativeQueueChecks.h"
 
 namespace designer_test {
 
@@ -31,13 +32,15 @@ inline void liveEditor(UGEngineControlWidget& w,RDK::UApplication& app,const QSt
         log.flush();
         if(!ok)std::_Exit(3);
     };
-    const auto waitFor=[&](const QString& name){
+    const auto waitFor=[&](const QString& name,const QString& alternative=QString()){
         QElapsedTimer elapsed;
         elapsed.start();
+        const auto ready=[&]{return folder.exists(name) ||
+                                   (!alternative.isEmpty() && folder.exists(alternative));};
         // Keep processing the normal event queue including local IPC while
         // Playwright is observing the DOM. Never hold an engine lock here.
-        while(!folder.exists(name) && elapsed.elapsed()<45000)QTest::qWait(20);
-        check(folder.exists(name),name);
+        while(!ready() && elapsed.elapsed()<45000)QTest::qWait(20);
+        check(ready(),folder.exists(name) ? name : alternative);
     };
     const auto announce=[&](const QString& name){
         QFile marker(folder.filePath(name));
@@ -71,7 +74,9 @@ inline void liveEditor(UGEngineControlWidget& w,RDK::UApplication& app,const QSt
         check(tree->grab().save(folder.filePath(step+".png")),"capture "+step);
     };
     cell(1);
-    waitFor("01-input");
+    waitFor("01-input","queue.flag");
+    if(folder.exists("queue.flag"))
+        return nativeQueue(w,folder,check,waitFor,announce);
     cell(1);
     tree->setCurrentItem(amplitude(),1);
     tree->setFocus();

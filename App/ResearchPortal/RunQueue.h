@@ -20,8 +20,7 @@ class RunQueue final : public QObject {
 public:
     RunQueue(QString workspace, QString executable, QString fig5, QJsonArray reference);
     bool open(QString& error);
-    QJsonObject handle(const QJsonObject& request);
-    void submitDesigner(DesktopDirectory& desktops, const QJsonObject& request, DesktopDirectory::Reply reply);
+    void handle(DesktopDirectory& desktops, const QJsonObject& command, DesktopDirectory::Reply reply);
 
 private:
     void tick();
@@ -36,9 +35,12 @@ private:
     QString folder(const QJsonObject& row) const;
     QJsonObject result(int index);
     QJsonObject list() const;
-    QJsonObject change(const QJsonObject& request, const QJsonObject& source = {});
+    void submitDesigner(DesktopDirectory& desktops, const QJsonObject& request, Interface origin,
+                        DesktopDirectory::Reply reply);
+    QJsonObject change(const QJsonObject& request, Interface origin, const QJsonObject& source = {});
     struct Pending {
         QJsonObject request;
+        Interface origin;
         std::vector<DesktopDirectory::Reply> replies;
     };
     QMap<QString,Pending> captures_;

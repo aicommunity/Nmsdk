@@ -1,4 +1,5 @@
 #include "PortalServer.h"
+#include "PortalBridge.h"
 #include "RunFiles.h"
 
 #include <QCoreApplication>
@@ -213,6 +214,16 @@ void bridge(PortalServer& server)
     const auto projectSubmit = QByteArray(capture).replace("\"capture\"",
         R"("submit","experiment":"project:variant:Fig5","paused":false)");
     const QByteArray pause = R"({"action":"pause","command":"a1234567-89ab-4cde-8fed-0123456789ab","id":"17"})";
+    const QByteArray windowList = R"({"action":"windowList"})";
+    const auto window = [](const QByteArray& inner) {
+        return compact({{"action","window"},{"owner","1"},{"machine","2"},
+                        {"request",QJsonDocument::fromJson(inner).object()}});
+    };
+    for (const auto& internal : {windowList,window(projectSubmit),window(pause),
+                                 QByteArray(projectSubmit).replace("}",",\"initiatedBy\":\"window\"}")}) {
+        status(exchange(server,post(internal)),400);
+        status(exchange(server,designerPost(internal)),400);
+    }
     status(exchange(server, request(server, "/api/runs")), 403);
     status(exchange(server, request(server, "/api/runs", "OPTIONS")), 405);
     status(exchange(server, QByteArray(list).replace(tag, tag + "Origin: null\r\n")), 403);
@@ -463,14 +474,53 @@ void bridge(PortalServer& server)
 
     // A complete queue of Designer jobs can exceed the old one-MiB
     // envelope. Keep a separate row and byte bound on this endpoint.
+    const auto native = [&](const QByteArray& command, const QByteArray& expected) {
+        received.clear();
+        QEventLoop loop;
+        QByteArray statusLine, body;
+        dispatch(&loop,dispatcherName(workspace.path()),command,
+                 [&](const QByteArray& status, const QByteArray& data) {
+            statusLine = status;
+            body = data;
+            loop.quit();
+        });
+        QTimer::singleShot(4000,&loop,&QEventLoop::quit);
+        if (statusLine.isEmpty()) loop.exec();
+        CHECK(received.size() == 1 && received.takeFirst() == command + '\n');
+        CHECK(statusLine == expected);
+        if (expected == "502 Bad Gateway") CHECK(body.contains("invalid_dispatcher_reply"));
+        else CHECK(body == reply);
+    };
+    reply = encode({{"ok",true},{"id","17"}});
+    native(window(projectSubmit),"200 OK");
+    reply = encode({{"ok",false},{"error","workspace_changed"}});
+    native(window(pause),"409 Conflict");
+    for (const auto& bad : {internal,QJsonObject{{"ok",true},{"id","0"}},
+                            QJsonObject{{"ok",false},{"error",""}}}) {
+        reply = encode(bad);
+        native(window(projectSubmit),"502 Bad Gateway");
+    }
     const QByteArray record = "{\"diagnostic\":\"" + QByteArray(250,'x') + "\",\"source\":\"" +
                               QByteArray(306,'y') + "\"}";
     reply = "{\"ok\":true,\"runs\":[" + (record + ",").repeated(1999) + record + "]}";
     status(exchange(server,list), 200);
+    native(windowList,"502 Bad Gateway"); // no workspace identity
+    const auto identity = QByteArray(R"("machine":"18446744073709551615","owner":"17",)");
+    reply.insert(1,identity);
+    native(windowList,"200 OK");
+    status(exchange(server,list),502);
     reply = "{\"ok\":true,\"runs\":[" + QByteArray("{},").repeated(2000) + "{}]}";
     status(exchange(server,list), 502);
+    reply.insert(1,identity);
+    native(windowList,"502 Bad Gateway");
     reply = "{\"ok\":true,\"runs\":[\"" + QByteArray(5 * 1024 * 1024,'x') + "\"]}";
     status(exchange(server,list), 502);
+    reply.insert(1,identity);
+    native(windowList,"502 Bad Gateway");
+    for (const auto& invalid : {QJsonValue(1),QJsonValue(""),QJsonValue("00"),QJsonValue("18446744073709551616")}) {
+        reply = encode({{"ok",true},{"owner","17"},{"machine",invalid},{"runs",QJsonArray{}}});
+        native(windowList,"502 Bad Gateway");
+    }
 
     // A non-responsive dispatcher must leave the archive usable.
     reply.clear();

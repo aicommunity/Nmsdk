@@ -24,6 +24,7 @@
 #ifdef NMSDK_GUI_PRESENCE
 #include "DesktopPresence.h"
 #include "DesignerCommands.h"
+#include "NativeQueueDialog.h"
 #endif
 #include "../../Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/StructuralTrainingMainWindow.h"
 #include "../../Libraries/Nmsdk-PulseLib/GUI/Qt/NeuronLab/NeuronLabMainWindow.h"
@@ -491,6 +492,11 @@ int main(int argc, char *argv[])
     AppCore.autoexecLastProjectFlag=0;
     if(int code=AppCore.PostInit())return code;
     d->hide();delete d;d=nullptr;
+#ifdef NMSDK_GUI_PRESENCE
+    // The local client and the IPC handler share a single revision history.
+    NMSDK::portal::DesignerCommands designerCommands;
+    NMSDK::portal::DesktopPresence presence;
+#endif
     scenarios::ScenarioController controller;
     using scenarios::local;
     QPointer<UGEngineControlWidget> designerHost;
@@ -517,6 +523,14 @@ int main(int argc, char *argv[])
         shell->setStrip(strip);
         strip->bindHost(&w);
         shell->installWindowMenuActions();
+#ifdef NMSDK_GUI_PRESENCE
+        NMSDK::portal::installNativeQueue(w,presence,[&] {
+            if (!designerHost || controller.isSwitching() || controller.activeWindow()!=designerHost.data())
+                return QJsonObject{{"ok",false},{"error","designer_unavailable"}};
+            return designerCommands.handle(*designerHost,projectLabel(application),
+                                          {{"action","inspect"},{"id",presence.id()}});
+        });
+#endif
         w.setProperty("workspaceCaption"," · Design");
         NMSDK::structural::ui::routeTrainingComponents(w,[&controller](const UComponentGuiContext& component){
             controller.start("structural-training",{},false,true,component);
@@ -622,8 +636,6 @@ int main(int argc, char *argv[])
         return state;
     };
     auto lastStable=readDesktop();
-    NMSDK::portal::DesignerCommands designerCommands;
-    NMSDK::portal::DesktopPresence presence;
     presence.start([&]() -> QJsonObject {
         // A modal dialog can run a nested event loop between suspend() and activate().
         if(controller.isSwitching()){
