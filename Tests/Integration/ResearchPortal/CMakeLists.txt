@@ -228,7 +228,9 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
     set(_lab_control_args -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/lab_control.py" ${_lab_runtime})
     add_test(NAME ResearchPortal.Lab.Http COMMAND "${Python3_EXECUTABLE}" ${_lab_args})
     add_test(NAME ResearchPortal.LabControl.Http COMMAND "${Python3_EXECUTABLE}" ${_lab_control_args})
-    set(_lab_tests ResearchPortal.Lab.Http ResearchPortal.LabControl.Http)
+    add_test(NAME ResearchPortal.LabExit.Http
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/lab_exit.py" ${_lab_runtime})
+    set(_lab_tests ResearchPortal.Lab.Http ResearchPortal.LabControl.Http ResearchPortal.LabExit.Http)
     set(_application_tests ResearchPortal.Application.Http)
     add_test(NAME ResearchPortal.Designer.Steps
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/designer_steps.py"
