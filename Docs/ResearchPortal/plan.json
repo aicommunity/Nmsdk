@@ -431,9 +431,15 @@
         {
           "id": "10.03",
           "name": "Сбои соединения",
-          "status": "running"
+          "status": "passed",
+          "evidence": {
+            "file": "ConnectionRecoveryChecks.json",
+            "sha256": "d4f18c226b215a24a4ddf1e9f4650721a77785d95752a5f5318ce531d904496e",
+            "revision": "0e8a5bdd76a2c25c668c20d7d196cb1d07ef3f2f"
+          }
         }
-      ]
+      ],
+      "accepted": true
     },
     {
       "id": "11",
