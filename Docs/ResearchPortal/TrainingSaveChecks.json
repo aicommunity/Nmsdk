@@ -1,0 +1,521 @@
+{
+  "stage": "06.03",
+  "stage_status": "running",
+  "date": "2026-12-30",
+  "report": "TrainingSave.md",
+  "report_sha256_lf": "eb5c64a47fd1b2a07e1cc046e64fdca61f5ab0b2015824df50f2d39de4e6fbf2",
+  "revision": "41ac206fbc2028e47629c6da4962d58724f86598",
+  "pulse_revision": "4cb83df1f9c6950b36ccbd87272b83a885507782",
+  "rdk": "19eb03fe35966dcf0c6d31976e0e914aa58545eb",
+  "source_sha256_lf": {
+    "Scripts/ResearchPortal/project_documents.py": "5f7e4eab716a225b1239e0712f8e3587a08313bd53bca58339e2335ff80d400b",
+    "Scripts/ResearchPortal/training_archive.py": "6f4dd261616e41209500d235cb1b1ec4543a0e54765dbb32ef48daac2014fcae",
+    "Scripts/ResearchPortal/training_exit.py": "69ac92ced7a9fcf8274fad214682fbc20b25c4ac3e476cd6047b88805ef73bc6",
+    "Scripts/StructuralTraining/probe.py": "c090ca170f90721191d5c1828caf87400c50a4a5f31ca18d96ba85e01e7f78c6",
+    "Tests/Integration/GUI/DesignerDocumentChecks.h": "553357c07c4d3d3c881f0d26e34234705f342e648f10450d4653c7ad11d9762d",
+    "Tests/Integration/GUI/DesignerLiveChecks.h": "d5ba03bc09d599c2a05ce40ace0689131fa8fe5a7db2175001b4ce2acfb787a2",
+    "Tests/Integration/GUI/DesignerProtectionChecks.h": "7be561e772c32707e156ae91dab86f62b068e80b17ccfca87c0836681e9f4600",
+    "Tests/Integration/GUI/ExperimentCatalogChecks.h": "78d203c504e99b4c0f0aa28e735f049c5c1d8ad280b47ffe5b24dc34c01240b4",
+    "Tests/Integration/GUI/ScenarioProbe.h": "a2b80cedf465559b3c5f71303a088d63adf7f979c69e0bbde25542a572de99e2",
+    "Tests/Integration/GUI/StructuralGuiProbe.h": "7978e232a3b7439688abf1624702362328e3d2fb79d3d17722ff3bb3cac09b0b",
+    "Tests/Integration/GUI/TrainingExitChecks.h": "abd8d5c8b62efddc5395842e8b215629abf644b43ddd54bb972b61a3b9af8ca0",
+    "Tests/Integration/ResearchPortal/CMakeLists.txt": "a97f3fa2712dddb2e849077de70f8004354ab9356ea5ec9e854eae2e67290df7",
+    "Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/PatternDatasetWidget.cpp": "42b4194733209d63b9ab59c9b4fc8ff42bb40cc4d02887126074eb08fce5cdec",
+    "Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/PatternDatasetWidget.h": "efd7dc66223364bf56b3d7506f7d0be92c0d8eb76e54d67d531e4b2282aab17b",
+    "Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/StructuralTrainingMainWindow.cpp": "97b404cb7b7f4e1166ee071e8a057dcfbfd67005e3b678b89f50ee8bbeaafe18",
+    "Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/StructuralTrainingMainWindow.h": "bacd4cd3d07225fc35c00e1aad8538556edfe87893bc1c952b3ec9c921fdfd11",
+    "Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/StructuralTrainingWorkspace.cpp": "77a319a38d4c972279ebd4455140ab8f667478e282fe2843aba7efc7c02f467d",
+    "Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/StructuralTrainingWorkspace.h": "a195bc9caffc1cd30d43470e5c84f3edaabc1464febf2e09cecdc9acae5551ee",
+    "Rdk/Core/Application/ProjectDisk.h": "4ea251b0b6298bdff22a3a2ab47eafd5ab8aca8912b7f86b3aafee89a45b720f",
+    "Rdk/Core/Application/ProjectDiskState.h": "f427aa5dc6e2fa5d8720ec8255864ca764931d3d8a40fcd5791a0219d3ba5bda",
+    "Rdk/Core/Application/UApplication.cpp": "6b8abc0804e5b763e997426d8041e993d9db80a6a34bc95f8931289e6d3173a0",
+    "Rdk/GUI/Qt/ProjectDecisionDialog.h": "a3ca03284dac1158a5b8016d958df8ba368891f7d05fd30139b736debebab450",
+    "Rdk/GUI/Qt/UGEngineControlWidget.cpp": "1ca9382cec75c60b55bbd56e37231badf480be1a55821a98631a9320036385de"
+  },
+  "packages": {
+    "tr05": "db19da92f489c4403e8d50951f5695ce663b4b8594a28cb32fb853060bd0295b",
+    "tr03": "91f48c3befb4165f6ba2d27a0ca60207412f15b0d0900005ce9c8527cefce801",
+    "tr04": "54419bf893d0d52f89030778768a106297ee3017d0f95a5ed7124f2439947ad5"
+  },
+  "files_per_package": 53,
+  "build_basis": "Sources in tr05 checked against Git after LF normalization, including the 23 files changed by this task. Binaries built from the working tree before creating the final commit. Product code identical in tr03, tr04 and tr05.",
+  "observed": "tr03 ran document, two-way hidden editor, Designer reopen and live HTTP checks on four remote hosts. tr04 enabled Linux Makefile builds of the scenario driver. tr05 used explicit confirmation on final exit and required successful process termination.",
+  "measurements": {
+    "document_checks": 72,
+    "exit_checks": 153,
+    "restored_saves": 2,
+    "discarded_after_switch": 2,
+    "negative_controls": 9
+  },
+  "platforms": {
+    "W1": {
+      "os": "Windows",
+      "qt": "5.15.2",
+      "summary_sha256": "1ff58eee31f5936abd3c51ad03d1f63e744d2a014ec71a0cb069138cd38391aa",
+      "summary05_sha256": "8ff26e8cd4fc1b65c6e63e6451ba1f91c039aa88dec931188d9de4c1913804ab",
+      "archive": {
+        "status": "passed",
+        "driver_sha256": "175f31ef44cb84817a49fdfa616d4d50fad9dea4c8e34765d928732a6a32c7cb",
+        "document_sha256": {
+          "History.xml": "0153b58ef6b1bfcae438eb8acf53aa5493b861797287c800a9fb7072f3b52313",
+          "training-settings.json": "1128090ee4e5f66151d05bfb1fce1e3352d443d4d586476c3cfd5f5fe23fc2ae",
+          "patterns.json": "b719c9b05f701f8a1135b70966096d81ad59f454bc9106db1bfb1ac5c24291f3"
+        },
+        "protocol": {
+          "effective": 20,
+          "seconds": 15.341,
+          "complete": true
+        },
+        "qt_checks": 120,
+        "history_entries": 1,
+        "restored_archives": 1,
+        "switches": 10
+      },
+      "cases": [
+        {
+          "case": "settings",
+          "qt_checks": 44,
+          "exit": "save"
+        },
+        {
+          "case": "patterns",
+          "qt_checks": 44,
+          "exit": "save"
+        },
+        {
+          "case": "detached",
+          "qt_checks": 32,
+          "exit": "discard"
+        },
+        {
+          "case": "reopened",
+          "qt_checks": 33,
+          "exit": "discard"
+        }
+      ],
+      "executables_sha256": {
+        "NeuroModelerConsole": "bd8bdc6933094aa59526790561591ac86fe797da3d1c001051c4f7bc2283eaaa",
+        "NeuroModelerPortal": "b47a810ea52dff24b8c2ecb428ff7383e24e3f4672087116d1b58118510e5238",
+        "NeuroModelerDispatcher": "beda4127bd52d0a48ac15f742019378644d4add0e8415cd5ef51b5f6e141cd26",
+        "NeuroModeler": "3ace4019a2ed68732e8237620ac2eb5372d160c6884145a9322505261dc7cad3",
+        "GuiLayoutAuditTrain03": "98722f7ae80a6f5088de194fdea2aa54a11de6e4df07859a4a912f336c589489",
+        "ScenarioProbeTrain05": "175f31ef44cb84817a49fdfa616d4d50fad9dea4c8e34765d928732a6a32c7cb"
+      },
+      "reports_sha256": {
+        "training_exit": "a03c55e9450abb8047950a8b79cdb758adc27726ac3ad65f91b86bd90ec61ea1",
+        "training_archive": "33ce6e83bffbbc7e8d342e66528f00cda84f5280a63c25c15183ce63b669388a",
+        "project_documents": "26a763392046f063101ffc5d66833d5c1984dd72f180048cab57149ceedcb41d",
+        "reopen_designer": "1d726fe292447e4da87fe3cee9c9be107765f707f20418089655be935ffc6cdf",
+        "live_designer": "91da5ea1b18cb161cbe6a78560bd93a93f1ea27f3fdc607b0dc743786e510170"
+      }
+    },
+    "W2": {
+      "os": "Windows",
+      "qt": "5.15.2",
+      "summary_sha256": "269a499982c049c56c222f759ea7f820491fe66e258445b113fcc04f01a9d406",
+      "summary05_sha256": "2f152f58f7e58602c8e8f8a390ff00bc5a056af7c243827d403735b7d09fb071",
+      "archive": {
+        "status": "passed",
+        "driver_sha256": "61628dfc960b0163300d1154feb24b4370994485ad4ab93dfc3294f1b7e381da",
+        "document_sha256": {
+          "History.xml": "02e706b7f108be00c22d8a04798cfa23c175b6f625812b40539641b2ad2d6d26",
+          "training-settings.json": "1128090ee4e5f66151d05bfb1fce1e3352d443d4d586476c3cfd5f5fe23fc2ae",
+          "patterns.json": "b719c9b05f701f8a1135b70966096d81ad59f454bc9106db1bfb1ac5c24291f3"
+        },
+        "protocol": {
+          "effective": 20,
+          "seconds": 15.341,
+          "complete": true
+        },
+        "qt_checks": 120,
+        "history_entries": 1,
+        "restored_archives": 1,
+        "switches": 10
+      },
+      "cases": [
+        {
+          "case": "settings",
+          "qt_checks": 44,
+          "exit": "save"
+        },
+        {
+          "case": "patterns",
+          "qt_checks": 44,
+          "exit": "save"
+        },
+        {
+          "case": "detached",
+          "qt_checks": 32,
+          "exit": "discard"
+        },
+        {
+          "case": "reopened",
+          "qt_checks": 33,
+          "exit": "discard"
+        }
+      ],
+      "executables_sha256": {
+        "GuiLayoutAuditTrain03": "0608ddc4d980b34bcdf914ad2633549bcf856852ec43b2e8b9e3d46fd7570a53",
+        "NeuroModeler": "318b85f447df83ab44cd319ab46196d86ebd19f6d79c10c3b2edb7f6bcd137ec",
+        "NeuroModelerConsole": "05a7ca521805569600c8148879780978a8cfd448eb56081866e449ef3a71fad7",
+        "NeuroModelerDispatcher": "3f70e2cc10dbbe30455bd9335b498d429614b66138e43e7e8fdfbd161c0af016",
+        "NeuroModelerPortal": "25fafa49e95ef08c899f26b536f77baded60b924cf202b1a59ae44b87b01d67d",
+        "ScenarioProbeTrain05": "61628dfc960b0163300d1154feb24b4370994485ad4ab93dfc3294f1b7e381da"
+      },
+      "reports_sha256": {
+        "training_exit": "13bcdff5f275cc6c61fbbf086734dafcc85aba6d3fe4822f38c22cc15840588a",
+        "training_archive": "ea5d118a442a817582facb9f7b17351506cc8774edd56c3c51e0ceed0bde6701",
+        "project_documents": "c3b0113dbe2dad42babef728c57f6945e3406b3d99fe271e6c18055959b3e328",
+        "reopen_designer": "752cbaa7542acb6adbbce23848da750252702af431e46e7a423a6e28cb9b0f23",
+        "live_designer": "8988750836368792786369c2fe83d206a6cb9562f9042c7ad1b1864b58081315"
+      }
+    },
+    "L1": {
+      "os": "Linux",
+      "qt": "5.15.3",
+      "linux_logs_sha256": {
+        "tr03-Bridge.log": "f6b597acbc03b08fbcacdb34c746ab8cea2954502d9dd20ee02ceda077b5821f",
+        "tr03-digests.log": "bddd8a002b5c20d647ea60109b9ebcfae355dcc4c4df7ecdc1de67ab8f1d34f5",
+        "tr03-Instances.log": "bf23012c539bee536a042a7802a314b260517b634369d92b82bd0986ee9e0847",
+        "tr03-js.log": "03041d6f156148c27e6a189a4033ee8256fb98c042b088fc3953a1b2603f5436",
+        "tr03-Lab.log": "4029a168511f391c632a9126717763c73c7ca3d1fafa9d83d1ba5fa9adf750ba",
+        "tr03-LabControl.log": "75aaa393b95a892ba256a3724a0c0a61a61da1e78eeb33cea937586190404391",
+        "tr03-Lifecycle.log": "2d12232f2edc393e2565ad62d51f0aa93d8f48e0b71c99a112950d6acc932751",
+        "tr03-Opening.log": "688d0402adac4614cba955bdebb60be43ccb7454fe57d62bd0d82b67ca529fd6",
+        "tr03-probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tr03-probe2.log": "b41a64ef0b693f6df798d5de6ad467506ee9627b08cdb890b50791628961000d",
+        "tr03-Schema.log": "903d42965bfd2262c4657602ab7f733968996cc54af0b3792096a993115479ec",
+        "tr03-Windows.log": "c5900fd6678796cf5b7aca37b4209aee06dd7b011bb84db2fd4703ad1016b9c4",
+        "tr05-digests.log": "17b2fed9eef09753f7b15eccacfad83b880f0455d1ffe7f3373a929d9d8e6283",
+        "tr05-probe2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "archive": {
+        "status": "passed",
+        "driver_sha256": "bc404ad6d4bad5798febd314e6dfecbbbfac04e9facc668ff7342d485ea8190e",
+        "document_sha256": {
+          "History.xml": "333e9e25434f071d69a71e61195babfba89b30948e7412463ac8d99b79e303fa",
+          "training-settings.json": "1128090ee4e5f66151d05bfb1fce1e3352d443d4d586476c3cfd5f5fe23fc2ae",
+          "patterns.json": "b719c9b05f701f8a1135b70966096d81ad59f454bc9106db1bfb1ac5c24291f3"
+        },
+        "protocol": {
+          "effective": 20,
+          "seconds": 15.341,
+          "complete": true
+        },
+        "qt_checks": 120,
+        "history_entries": 1,
+        "restored_archives": 1,
+        "switches": 10
+      },
+      "cases": [
+        {
+          "case": "settings",
+          "qt_checks": 44,
+          "exit": "save"
+        },
+        {
+          "case": "patterns",
+          "qt_checks": 44,
+          "exit": "save"
+        },
+        {
+          "case": "detached",
+          "qt_checks": 32,
+          "exit": "discard"
+        },
+        {
+          "case": "reopened",
+          "qt_checks": 33,
+          "exit": "discard"
+        }
+      ],
+      "executables_sha256": {
+        "ScenarioPresenceTest": "1df965c8e7631d2ab8732c9462413ac43ff6d95f95f14b1a23e321bbbb1b8b0f",
+        "GuiLayoutAuditTrain03": "d11154eaef128fc378d17eedd3fb60f4693c2a43b5f5999dc81fa95e5afbf05d",
+        "DesktopDirectoryTest": "dae7c37d941beb7a3a71bacc79727a4675dfe84760512577242cbc3d1b94af1c",
+        "PortalServerTest": "b74c2e43eafe4248fc22646f42bc93eedb9bb6c9b63fdf0df99a81f80973f66f",
+        "NeuroModeler": "76485dab7fa70271a8db2751b530627e70758dfe97f36aedb9dea135b6375719",
+        "NeuroModelerConsole": "6c6cfefeec4479425a676831ccf2eb69f69600191c06bc1c09c9a63acee806fc",
+        "NeuroModelerPortal": "c73f7ec755d451d78c1c9d3a2e3a7c4d6bedcda28b1b126c65ada435270616bf",
+        "NeuroModelerDispatcher": "871db698b39bad4dcb33147affe3184558d3c3326955915a56697937e7a1160a",
+        "ScenarioProbeTrain05": "bc404ad6d4bad5798febd314e6dfecbbbfac04e9facc668ff7342d485ea8190e"
+      },
+      "reports_sha256": {
+        "training_exit": "2bd921648d85c23972aefb1747d7dd3d3c9b539d813947171b21a9dd4acaf92a",
+        "training_archive": "f57a826760e14b28833af889d67523dee1cae68fe0ed4fde4ac3c828542b4c4f",
+        "project_documents": "082c46cb44a40be33aeb3d985d7d7e4306b67e4a1756293a085b47e7f0483e71",
+        "reopen_designer": "5574d6144980c514c1ee1ac3aa6f30c6676e4fac0020f1af454b9efe80078d41",
+        "live_designer": "cfbf77bf1f324f7ea2f99f1930f9354d33d7decbe30cf1ab4a82af0ef393f941"
+      }
+    },
+    "L2": {
+      "os": "Linux",
+      "qt": "6.2.4",
+      "linux_logs_sha256": {
+        "tr03-Bridge.log": "3840eafa29ed500cee26f69b229296d2da3f517c95a3091afa9e0f38e9a4b360",
+        "tr03-digests.log": "41b98e82b58042b8c3b0a6f083a6a0f2e51739bad13f9c7267e88f4a7458f25d",
+        "tr03-Instances.log": "6cd2fc40ef74b58c028b059534759b85d06c2b36f16e6b6b58a003535d43b695",
+        "tr03-js.log": "8b5543f4c2bda49c670064d59a0a894c88b67d70f1988901cd16c53a95353ad2",
+        "tr03-Lab.log": "f2babf2e1c9e178063fa4ac74f95fedbc143a45dbd0835680915f22f83b08672",
+        "tr03-LabControl.log": "c327f474f8d01e3feb73bf0e07658c9d4b8e46ec914e3a7478de60b8ecc3d0d1",
+        "tr03-Lifecycle.log": "0c0709db824b3bee8d2628ed758067eb45b29a90f591fa06e2df2fb7a7db842d",
+        "tr03-Opening.log": "9793db89ec1bf775c02c34ace9e43f4126734a229539737b1fbe0567732b116a",
+        "tr03-probe.log": "b2c6ca80c792fb8b41aa3930ed581e8de4ab2acad3cce725d552752aa47bb3a4",
+        "tr03-probe2.log": "b41a64ef0b693f6df798d5de6ad467506ee9627b08cdb890b50791628961000d",
+        "tr03-Schema.log": "e3414645ff42da8a295f88f0d72527c9bfbf0cd33d144c05c3137740686b3054",
+        "tr03-Windows.log": "6aacb89c0480257816865d46bc22b9dd44d7a1024754831261ac11a3d27589e6",
+        "tr05-digests.log": "5f771d59063d79b1710d63b626dc05df5ce16cc65d5df064a310d644167482ac",
+        "tr05-probe2.log": "53dfbeb01e82eb55c2dfc4208e8e40fe3f4e6f0abadc9b9b2f22b9310868b4d6"
+      },
+      "archive": {
+        "status": "passed",
+        "driver_sha256": "e72f01191326aa43bc305e9d4238d773322c06d78ffc5ef6cc829140c0b399ec",
+        "document_sha256": {
+          "History.xml": "06ba8cbcb9d863b41aea747b81cea5d4ec0d3546827ccfd540ba1fd0bf712a6d",
+          "training-settings.json": "1128090ee4e5f66151d05bfb1fce1e3352d443d4d586476c3cfd5f5fe23fc2ae",
+          "patterns.json": "b719c9b05f701f8a1135b70966096d81ad59f454bc9106db1bfb1ac5c24291f3"
+        },
+        "protocol": {
+          "effective": 20,
+          "seconds": 15.341,
+          "complete": true
+        },
+        "qt_checks": 120,
+        "history_entries": 1,
+        "restored_archives": 1,
+        "switches": 10
+      },
+      "cases": [
+        {
+          "case": "settings",
+          "qt_checks": 44,
+          "exit": "save"
+        },
+        {
+          "case": "patterns",
+          "qt_checks": 44,
+          "exit": "save"
+        },
+        {
+          "case": "detached",
+          "qt_checks": 32,
+          "exit": "discard"
+        },
+        {
+          "case": "reopened",
+          "qt_checks": 33,
+          "exit": "discard"
+        }
+      ],
+      "executables_sha256": {
+        "ScenarioPresenceTest": "5324ce6f80548e3ff53647535ace29b5c60f4a2665f2c292651265d8dc61bb8d",
+        "GuiLayoutAuditTrain03": "d40cfd7637e00f30086fea24020794cc47cf4f6f7be5914982a10b0c7239c00e",
+        "DesktopDirectoryTest": "065e8ecd4b9e2d4ceec223d841b9f814691a7e1eaf677cfb2b60784c5a9bbc51",
+        "PortalServerTest": "069ee78dd77ce2b9423699502cac344251b77749ec53754895d4a75f7b3bbbec",
+        "NeuroModeler": "8d1a4d69bcc5929f255bc8fa1fe2bf18d6ba8c7be94ea2ad2611472f16c21f2f",
+        "NeuroModelerConsole": "7fa2d1e725ee30a436b44936dff6af4ef5b9e8e117e259847a44f8fd01553895",
+        "NeuroModelerPortal": "81dc70daf4a412cc8ff6bf4a3bbdd8072d67e42458c2ca65ef698ef8611c8db8",
+        "NeuroModelerDispatcher": "06c40cf50be84d8502d85fa15c5bca6fd5aa44683abf676e574cbeb2258ac1d2",
+        "ScenarioProbeTrain05": "e72f01191326aa43bc305e9d4238d773322c06d78ffc5ef6cc829140c0b399ec"
+      },
+      "reports_sha256": {
+        "training_exit": "284bd6d53ae2d9800c479a2cefabc061c34a8283fbd77b5bde6e8d2df2e73c7e",
+        "training_archive": "bbbcc9dd59b87c0cb0c4cff0be55a4a40b459048e35ad9b204f5790b6c0b2447",
+        "project_documents": "c939972fc153c8fa6a981a1cadb7758c1a0d10d3ce3f2537c9a97ae93d00448d",
+        "reopen_designer": "7f21600044cd0be8b34461c2a97a06c63ccda9ed17a6caadd9ab62b84a9a0995",
+        "live_designer": "20cb8a6385d20eb69db24de7e0c84aab0d2ff0de1b4660640f4485b27fb116e1"
+      }
+    },
+    "workstation": {
+      "os": "Windows",
+      "qt": "5.15.2",
+      "archive": {
+        "status": "passed",
+        "driver_sha256": "3ddedb8b003ae3b60b72ae24c6b445ded11679bcd96ec19ac8f635dd19d9b685",
+        "document_sha256": {
+          "History.xml": "c0f2df40238ac8043ab0fb32a9848e1ac93e916f240606fe3141a8a8684f9a98",
+          "training-settings.json": "1128090ee4e5f66151d05bfb1fce1e3352d443d4d586476c3cfd5f5fe23fc2ae",
+          "patterns.json": "b719c9b05f701f8a1135b70966096d81ad59f454bc9106db1bfb1ac5c24291f3"
+        },
+        "protocol": {
+          "effective": 20,
+          "seconds": 15.341,
+          "complete": true
+        },
+        "qt_checks": 120,
+        "history_entries": 1,
+        "restored_archives": 1,
+        "switches": 10
+      },
+      "cases": [
+        {
+          "case": "settings",
+          "qt_checks": 44,
+          "exit": "save"
+        },
+        {
+          "case": "patterns",
+          "qt_checks": 44,
+          "exit": "save"
+        },
+        {
+          "case": "detached",
+          "qt_checks": 32,
+          "exit": "discard"
+        },
+        {
+          "case": "reopened",
+          "qt_checks": 33,
+          "exit": "discard"
+        }
+      ],
+      "executables_sha256": {
+        "NeuroModeler": "6f3de97d20273137954a6d9257b43bb6460df181a9180aeb098958ee282c6fb6",
+        "NeuroModelerConsole": "f6f0a10f31b4f63d360dfc95ee29978b86e85183912e59b02fe65a8dff673775",
+        "GuiLayoutAuditLive01": "effed6d595f0aa3820a86774e84b39ae2e0c0b50de8fe669619a582c5a0dcdc6",
+        "ScenarioProbeLive01": "3ddedb8b003ae3b60b72ae24c6b445ded11679bcd96ec19ac8f635dd19d9b685",
+        "NeuroModelerPortal": "0627745fb2b7fd47fdde4bdebd273b0f6b9a67168558344d36a647469ffd7724",
+        "NeuroModelerDispatcher": "f8082454ab9ffd0970e596e52332eebfad572d9d339cdf79e4eedd136cd51ff3"
+      },
+      "reports_sha256": {
+        "training_exit": "cb9586c320e50bf42b8f355b3f3db71c4a8c299dbdb49cdcc1274ee723b538cd",
+        "training_archive": "827858e49ecf86178a3585aef9ccb7c03707363457324e7490650b78d9f7a284",
+        "project_documents": "0af209eb3acf62e9a9e130c9d31d8a944d11586b68a960e32e4c76c70de68119",
+        "reopen_designer": "bdc4388575bd5edefb026aacc5b6c2df6c8b0bc17f2560baee80935e4952ad97",
+        "live_designer": "f7b3e0d9993050dc20534d3a8828d829cf8137fb347c2ecf44b6cca4a3f1c5da"
+      }
+    }
+  },
+  "lesson": {
+    "source_sha256_lf": {
+      "test_training_save_lesson.py": "317cbd6909c101a4b99aa988907eb75101e4e3a1f545792447a4349e7987b8e7"
+    },
+    "negative_controls_per_run": 9
+  },
+  "coverage": {
+    "workstation": {
+      "groups": [
+        "ProjectFileSet",
+        "PulseLib_IntervalScale",
+        "Rdk.FeedbackLinks.Errors",
+        "Rdk.FeedbackLinks.PeerError",
+        "Rdk.FeedbackLinks.Pool",
+        "Rdk.FeedbackLinks.Reconnect",
+        "ResearchPortal.Application.Files",
+        "ResearchPortal.Application.Http",
+        "ResearchPortal.Application.chromium",
+        "ResearchPortal.Application.firefox",
+        "ResearchPortal.ArchiveData",
+        "ResearchPortal.ArchiveMutations",
+        "ResearchPortal.Background.Http",
+        "ResearchPortal.Background.chromium",
+        "ResearchPortal.Background.firefox",
+        "ResearchPortal.Browser.chromium",
+        "ResearchPortal.Browser.firefox",
+        "ResearchPortal.DataReader",
+        "ResearchPortal.Designer.Documents",
+        "ResearchPortal.Designer.Instances",
+        "ResearchPortal.Designer.Reopen",
+        "ResearchPortal.Designer.Steps",
+        "ResearchPortal.Designer.chromium",
+        "ResearchPortal.Designer.firefox",
+        "ResearchPortal.Desktop.Instances",
+        "ResearchPortal.Desktop.Lab",
+        "ResearchPortal.Desktop.LabControl",
+        "ResearchPortal.Desktop.Lifecycle",
+        "ResearchPortal.Desktop.Opening",
+        "ResearchPortal.Desktop.Schema",
+        "ResearchPortal.Desktop.Windows",
+        "ResearchPortal.Desktop.chromium",
+        "ResearchPortal.Desktop.firefox",
+        "ResearchPortal.Dispatch",
+        "ResearchPortal.DispatchBrowser.chromium",
+        "ResearchPortal.DispatchBrowser.firefox",
+        "ResearchPortal.Fig5Method",
+        "ResearchPortal.GuiCommands",
+        "ResearchPortal.Inventory",
+        "ResearchPortal.Lab.Build",
+        "ResearchPortal.Lab.Http",
+        "ResearchPortal.Lab.chromium",
+        "ResearchPortal.Lab.firefox",
+        "ResearchPortal.LabControl.Http",
+        "ResearchPortal.LabControl.chromium",
+        "ResearchPortal.LabControl.firefox",
+        "ResearchPortal.LabExit.Http",
+        "ResearchPortal.Ledger",
+        "ResearchPortal.Live.Build",
+        "ResearchPortal.Live.Http",
+        "ResearchPortal.Live.chromium",
+        "ResearchPortal.Live.firefox",
+        "ResearchPortal.Manual",
+        "ResearchPortal.Native.Http",
+        "ResearchPortal.Native.Protocol",
+        "ResearchPortal.Native.chromium",
+        "ResearchPortal.Native.firefox",
+        "ResearchPortal.Open.Http",
+        "ResearchPortal.Open.chromium",
+        "ResearchPortal.Open.firefox",
+        "ResearchPortal.PilotData",
+        "ResearchPortal.Project.CanonicalFig5",
+        "ResearchPortal.Project.Copy",
+        "ResearchPortal.Project.Disk",
+        "ResearchPortal.Project.Refusals",
+        "ResearchPortal.Project.Reopen",
+        "ResearchPortal.RecordAddresses",
+        "ResearchPortal.RecordConditions",
+        "ResearchPortal.RecordOutcome",
+        "ResearchPortal.RecordReplay",
+        "ResearchPortal.RecordRoundTrip",
+        "ResearchPortal.RecordSchema",
+        "ResearchPortal.RecordTimeline",
+        "ResearchPortal.RunFiles.Designer",
+        "ResearchPortal.RunFiles.Failures",
+        "ResearchPortal.RunFiles.Inputs",
+        "ResearchPortal.RunFiles.Receipts",
+        "ResearchPortal.RunFiles.Stimulus",
+        "ResearchPortal.Save.Http",
+        "ResearchPortal.Save.chromium",
+        "ResearchPortal.Save.firefox",
+        "ResearchPortal.Server.Boundaries",
+        "ResearchPortal.Server.Bridge",
+        "ResearchPortal.Server.Lifecycle",
+        "ResearchPortal.Server.Resources",
+        "ResearchPortal.Server.Timeout",
+        "ResearchPortal.Studies",
+        "ResearchPortal.Training.Archive",
+        "ResearchPortal.Training.Build",
+        "ResearchPortal.Training.Exit",
+        "ResearchPortal.Verifiers",
+        "WatchReliabilityTest"
+      ],
+      "total": 92,
+      "ctest_sha256": "e5c956238d657646a3e50e9ac6a1d5e9a6c84f6a789041c93031f3c385c78d5f",
+      "build_sha256": "ccafb77c008f2eccb340b580a11818e03096811424f59dfcffecfffd79158074",
+      "python_in_ctest": 141
+    },
+    "remote": [
+      "training_exit",
+      "training_archive",
+      "project_documents",
+      "reopen_designer",
+      "live_designer"
+    ]
+  },
+  "diagnostics": {
+    "initial_overwrite_and_invalid_markup": {
+      "diagnostic_sha256": "3b765bdc1e68bad4164edb5ff05b25e0765237b19567d6fde258d61f4b56e451",
+      "bad_interface_sha256": "ac1c8c13f8f81454e3f9f34fa84ff193287f1a8093def0b3dff0ed24b22fb387"
+    },
+    "earlier_90_group_suite": {
+      "sha256": "fc478fdc2b29b89e73fd84a3e345abd939d6d0fb6cfe8780b5407398dcc614c2",
+      "outcome": "89/90. An earlier layout driver lacked the new 01-iris checkpoint. Rebuilt both probes before relying on the 92-group suite."
+    },
+    "linux_scenario": "The Makefile build initially looked for build.ninja. A subsequent Qt 6 run reached the last assertion but timed out during exit. Both failures were excluded. The final test closes the real window and explicitly discards the detached draft."
+  },
+  "limits": [
+    "Private copies and offscreen Qt. Tests on each host are local to the host. The remote suites do not run browsers.",
+    "The single-pattern Iris2022 draft tests persistence only. The separate Learner run checks retry and reopening. These are not acceptance of the Iris2022 publication.",
+    "No power-failure simulation. The archive test blocks directory creation and then restores access. Event logs and two cache files are excluded from project comparisons.",
+    "Builds retain existing compiler warnings, including MSVC C4189, C4458 and C4702."
+  ]
+}
