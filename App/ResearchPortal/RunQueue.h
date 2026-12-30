@@ -10,18 +10,27 @@
 
 #include "RunFiles.h"
 #include "DesktopDirectory.h"
+#include <optional>
 #include <vector>
 
 namespace NMSDK::portal {
+
+// Provided by the authenticated compute service, never by the client.
+struct SharedFig5 {
+    QString member, machine, projectSha256, profileSha256, engineSha256;
+};
 
 // Single writer, on the dispatcher's event loop. A launched console is independent
 // of the lifetime of the dispatcher, portal and all browser tabs.
 class RunQueue final : public QObject {
 public:
-    RunQueue(QString workspace, QString executable, QString fig5, QJsonArray reference);
+    RunQueue(QString workspace, QString executable, QString fig5, QJsonArray reference,
+             std::optional<SharedFig5> shared = std::nullopt);
     bool open(QString& error);
     QString fingerprint() const { return queueId(); }
     void handle(DesktopDirectory& desktops, const QJsonObject& command, DesktopDirectory::Reply reply);
+    // The service checks ownership and approves the parent before a new submission.
+    [[nodiscard]] QJsonObject sharedCommand(const QJsonObject& command);
 
 private:
     void tick();
@@ -54,6 +63,7 @@ private:
     bool recheck_ = true;
     const QString workspace_, executable_, fig5_;
     const QJsonArray reference_;
+    const std::optional<SharedFig5> shared_;
     QLockFile lock_;
     QTimer timer_;
     QProcess validator_;

@@ -1,6 +1,7 @@
 #include "RunQueue.h"
 #include "PortalBridge.h"
 #include "DesignerSource.h"
+#include "Fig5Segments.h"
 
 #include <QDateTime>
 #include <QDir>
@@ -34,6 +35,37 @@ QString now()
 bool validId(const QString& id)
 {
     return id.toULongLong() && id == QString::number(id.toULongLong());
+}
+
+bool validSharedChange(const QJsonObject& request)
+{
+    const auto action = request.value("action");
+    if (!designer::validUuid(request.value("command"))) return false;
+    if (action != "submit")
+        return (action == "pause" || action == "resume" || action == "cancel") &&
+               request.size() == 3 && validId(request.value("id").toString());
+    const auto owner = request.value("parentOwner");
+    const auto run = request.value("parentRun");
+    const auto receipt = request.value("parentReceiptSha256");
+    const auto ns = request.value("ns").toInt();
+    return request.size() == 8 && request.value("experiment") == "project:variant:Fig5Segments" &&
+           request.value("paused").isBool() && (ns == 2 || ns == 3) &&
+           ((owner == "" && run == "" && receipt == "") ||
+            (validId(owner.toString()) && validId(run.toString()) && designer::validDigest(receipt.toString())));
+}
+
+QJsonObject sharedIdentity(const SharedFig5& peer)
+{
+    return {{"projectSha256",peer.projectSha256},{"profileSha256",peer.profileSha256},
+            {"engineSha256",peer.engineSha256}};
+}
+
+// Keep the full authenticated submission (including the parent receipt) next
+// to the frozen request. A later control must never become its provenance.
+QByteArray sharedOrigin(const QJsonObject& row, const QJsonObject& submitted)
+{
+    return compact({{"version",1},{"id",row.value("id")},{"requestSha256",row.value("requestSha256")},
+                    {"submission",submitted}});
 }
 
 // Version 1 queues predate the window client. An absent marker denotes a
@@ -246,9 +278,10 @@ bool ended(QJsonObject& row, const RunResult& result, QString& error)
 }
 } // namespace
 
-RunQueue::RunQueue(QString workspace, QString executable, QString fig5, QJsonArray reference)
+RunQueue::RunQueue(QString workspace, QString executable, QString fig5, QJsonArray reference,
+                   std::optional<SharedFig5> shared)
     : workspace_(std::move(workspace)), executable_(std::move(executable)), fig5_(std::move(fig5)),
-      reference_(std::move(reference)), lock_(workspace_ + "/dispatcher.lock")
+      reference_(std::move(reference)), shared_(std::move(shared)), lock_(workspace_ + "/dispatcher.lock")
 {
     lock_.setStaleLockTime(0);
     connect(&timer_, &QTimer::timeout, this, &RunQueue::tick);
@@ -261,6 +294,12 @@ QString RunQueue::folder(const QJsonObject& row) const
 
 bool RunQueue::open(QString& error)
 {
+    if (shared_ && (!validId(shared_->member) || !validId(shared_->machine) ||
+                    !designer::validDigest(shared_->profileSha256) ||
+                    !designer::validDigest(shared_->projectSha256) ||
+                    !designer::validDigest(shared_->engineSha256) ||
+                    fileDigest(executable_) != shared_->engineSha256))
+        return fail(error,"Invalid compute queue identity or changed console");
     if (!lock_.tryLock(0)) return fail(error, "Workspace already in use or not writable");
     const QString runs = workspace_ + "/runs";
     if (!QDir().mkpath(runs) || QFileInfo(runs).isSymLink() || QFileInfo(runs).isJunction())
@@ -268,19 +307,29 @@ bool RunQueue::open(QString& error)
     const QString path = workspace_ + "/queue.json";
     if (!QFileInfo::exists(path)) {
         if (!QDir(runs).isEmpty()) return fail(error, "Missing queue index, retained run folders");
-        owner_ = newId();
-        machine_ = newId();
+        owner_ = shared_ ? shared_->member : newId();
+        machine_ = shared_ ? shared_->machine : newId();
         if (!persist({}, {}, error)) return false;
     } else {
-        const auto queue = readObject(path, maxQueueBytes);
+        const auto bytes = readLimited(path, maxQueueBytes);
+        auto queue = QJsonDocument::fromJson(bytes).object();
         rows_ = queue.value("runs").toArray();
         commands_ = queue.value("commands").toObject();
         owner_ = queue.value("owner").toString();
         machine_ = queue.value("machine").toString();
-        if (queue.value("version") != 1 || !queue.value("runs").isArray() ||
+        if (queue.value("version") != (shared_ ? 2 : 1) || !queue.value("runs").isArray() ||
             !queue.value("commands").isObject() || !validId(owner_) || !validId(machine_) ||
-            rows_.size() > maxRuns)
+            rows_.size() > maxRuns || queue.contains("shared") != bool(shared_))
             return fail(error, "Cannot read queue index");
+        if (shared_) {
+            if (queue.size() != 7 || compact(queue) != bytes || owner_ != shared_->member ||
+                machine_ != shared_->machine || queue.value("shared").toObject() != sharedIdentity(*shared_))
+                return fail(error,"Compute queue identity changed");
+            // Detect accidental loss of older UUIDs, including superseded
+            // controls that are no longer referenced by the latest row.
+            const auto checksum = queue.take("indexSha256");
+            if (checksum != digest(compact(queue))) return fail(error,"Compute queue index changed");
+        }
         QSet<QString> ids;
         QSet<QString> submissions, stimuli;
         QMap<QString,QJsonObject> originals;
@@ -347,13 +396,26 @@ bool RunQueue::open(QString& error)
                 (state == "cancelled" && desired != "cancel") ||
                 (activeState(state) && state != "checking" && !row.contains("issued")))
                 return fail(error, "Command does not match run");
-            if (!replaying(row) && (designer::validSubmission(submitted)
+            if (shared_) {
+                ExperimentRecord frozen;
+                const auto directory = folder(row);
+                const auto request = readLimited(directory + "/request.json",65536);
+                if (!validSharedChange(submitted) || submitted.value("action") != "submit" ||
+                    replaying(row) || row.contains("initiatedBy") || submitted.value("parentRun") == id ||
+                    row.value("source").toObject().value("ns") != submitted.value("ns") ||
+                    !QDateTime::fromString(row.value("created").toString(),Qt::ISODateWithMs).isValid() ||
+                    (state == "completed" && !designer::validDigest(row.value("receiptSha256").toString())) ||
+                    readRecord(request,frozen) != RecordError::None || frozen.result ||
+                    !sameRequest(row,frozen,digest(request)) ||
+                    readLimited(directory + "/submission.json",65536) != sharedOrigin(row,submitted))
+                    return fail(error,"Inconsistent shared Fig5 submission");
+            } else if (!replaying(row) && (designer::validSubmission(submitted)
                     ? !designer::matchesSource(submitted,row.value("source").toObject())
                     : row.contains("source")))
                 return fail(error,"Inconsistent Designer source");
             if (row.value("initiatedBy") != submission.value("initiatedBy"))
                 return fail(error,"Inconsistent submission origin");
-            if (row.contains("source")) {
+            if (!shared_ && row.contains("source")) {
                 // Failed and waiting runs may be skipped by tick(). Check the
                 // origin of their frozen request too. A missing file still
                 // follows the usual per-run recovery path for an active worker.
@@ -375,19 +437,26 @@ bool RunQueue::open(QString& error)
                 (submissionAction(request.value("action")) ? !submissions.contains(it.key()) : request.value("id") != id) ||
                 (event.contains("initiatedBy") && event.value("initiatedBy") != "window") ||
                 (request.value("action") == "stimulate") != stimuli.contains(it.key()) ||
-                !validRequest(request,originOf(event)))
+                (shared_ ? (event.size() != 2 || !validSharedChange(request)) : !validRequest(request,originOf(event))))
                 return fail(error, "Invalid command history");
         }
     }
     tick();
+    if (shared_ && !storageError_.isEmpty()) return fail(error,"Cannot restore compute queue");
     timer_.start(75);
     return true;
 }
 
 bool RunQueue::persist(const QJsonArray& rows, const QJsonObject& commands, QString& error)
 {
-    const auto bytes = compact({{"version",1}, {"runs",rows}, {"commands",commands},
-                                {"owner",owner_}, {"machine",machine_}});
+    QJsonObject queue{{"version",shared_ ? 2 : 1}, {"runs",rows}, {"commands",commands},
+                      {"owner",owner_}, {"machine",machine_}};
+    if (shared_) {
+        queue.insert("shared",sharedIdentity(*shared_));
+        const auto checksum = digest(compact(queue));
+        queue.insert("indexSha256",checksum);
+    }
+    const auto bytes = compact(queue);
     if (bytes.size() > maxQueueBytes) return fail(error, "Queue index size limit");
     if (!atomicWrite(workspace_ + "/queue.json", bytes, error)) return false;
     rows_ = rows;
@@ -442,6 +511,11 @@ bool RunQueue::readRequest(const QJsonObject& row, ExperimentRecord& job, QStrin
                            BackgroundReplay* replay) const
 {
     const auto dir = folder(row);
+    if (shared_) {
+        const auto submission = commands_.value(row.value("submission").toString()).toObject();
+        if (readLimited(dir + "/submission.json",65536) != sharedOrigin(row,submission.value("request").toObject()))
+            return fail(error,"Shared submission changed");
+    }
     if (replaying(row)) {
         QJsonObject approval;
         BackgroundReplay other;
@@ -455,6 +529,10 @@ bool RunQueue::readRequest(const QJsonObject& row, ExperimentRecord& job, QStrin
 
 bool RunQueue::sameRequest(const QJsonObject& row, const ExperimentRecord& job, const QString& sha) const
 {
+    if (shared_ && (!validFig5Segments(job) || job.run.project.revision != job.run.runId ||
+                    job.initial.engineSha256 != shared_->engineSha256 ||
+                    job.initial.source != fig5SegmentsSource(job.initial.source.value("ns").toInt(),
+                        job.run.runId,shared_->projectSha256,shared_->profileSha256))) return false;
     const auto prior=job.run.replayOf;
     return bool(prior)==replaying(row) &&
            (!prior || (row.value("replayOf")==QString::number(*prior) &&
@@ -473,7 +551,44 @@ QString RunQueue::queueId() const
 {
     // An identity for optimistic concurrency, not a credential. A copied
     // workspace at a new path is a distinct destination for pending retries.
-    return digest(compact({{"owner",owner_},{"machine",machine_},{"workspace",workspace_}}));
+    QJsonObject identity{{"owner",owner_},{"machine",machine_},{"workspace",workspace_}};
+    if (shared_) identity.insert("shared",sharedIdentity(*shared_));
+    return digest(compact(identity));
+}
+
+QJsonObject RunQueue::sharedCommand(const QJsonObject& request)
+{
+    if (!shared_) return reject("access_denied");
+    if (!timer_.isActive() || !lock_.isLocked() || !storageError_.isEmpty()) return reject("storage_failed");
+    const auto action = request.value("action");
+    if (action == "list" && request.size() == 1) {
+        QJsonArray rows;
+        for (const auto& value : rows_) {
+            const auto row = value.toObject();
+            const auto entry = commands_.value(row.value("submission").toString()).toObject();
+            const auto submitted = entry.value("request").toObject();
+            QJsonObject item;
+            for (const auto* key : {"id","created","submission","command","state","ticks","desired"})
+                item.insert(key,row.value(key));
+            for (const auto* key : {"ns","parentOwner","parentRun","parentReceiptSha256"})
+                item.insert(key,submitted.value(key));
+            item.insert("receiptSha256",row.value("state") == "completed"
+                ? row.value("receiptSha256").toString() : QString());
+            rows.append(item);
+        }
+        return {{"ok",true},{"runs",rows}};
+    }
+    if (action == "lookup" && request.size() == 2 && designer::validUuid(request.value("command"))) {
+        const auto prior = commands_.value(request.value("command").toString()).toObject();
+        return prior.isEmpty() ? reject("unknown_command") : acknowledged(prior.value("id").toString());
+    }
+    if (action == "result" && request.size() == 2 && validId(request.value("id").toString())) {
+        for (int i = 0; i < rows_.size(); ++i)
+            if (rows_.at(i).toObject().value("id") == request.value("id")) return result(i);
+        return reject("unknown_run");
+    }
+    if (!validSharedChange(request)) return reject("invalid_command");
+    return change(request,Interface::Browser);
 }
 
 QJsonObject RunQueue::list() const
@@ -495,6 +610,8 @@ QJsonObject RunQueue::list() const
 
 void RunQueue::handle(DesktopDirectory& desktops, const QJsonObject& command, DesktopDirectory::Reply reply)
 {
+    if (shared_) return reply(reject("access_denied"));
+    if (!timer_.isActive() || !lock_.isLocked()) return reply(reject("storage_failed"));
     const auto action = command.value("action").toString();
     if ((action == "list" || action == "windowList") && command.size() == 1) {
         if (!storageError_.isEmpty()) return reply(reject(storageError_));
@@ -631,13 +748,18 @@ QJsonObject RunQueue::change(const QJsonObject& request, Interface origin, const
         next.append(row);
     } else if (action == "submit") {
         id = newId();
+        while (shared_ && request.value("parentRun") == id) id = newId();
         ExperimentRecord job;
         job.run = {id.toULongLong(), owner_.toULongLong(), {5, 1},
                    {machine_.toULongLong(), newId().toULongLong()},
                    origin, Execution::Background, ExperimentMode::Fixed, {}};
         job.initial.experiment = request.value("experiment").toString();
         job.channels = {{1,8000.0,{},3200}};
-        if (source.isEmpty()) {
+        if (shared_) {
+            job.run.project.revision = job.run.runId;
+            job.initial.source = fig5SegmentsSource(request.value("ns").toInt(),job.run.project.revision,
+                                                    shared_->projectSha256,shared_->profileSha256);
+        } else if (source.isEmpty()) {
             job.initial.publication = "neuron:publication:2022";
         } else {
             job.initial.source = source;
@@ -657,12 +779,19 @@ QJsonObject RunQueue::change(const QJsonObject& request, Interface origin, const
             row.insert("confirmed",0);
             row.insert("applied",0);
         }
-        if (!source.isEmpty()) row.insert("source",source);
+        if (!job.initial.source.isEmpty()) row.insert("source",job.initial.source);
         if (origin == Interface::Window) row.insert("initiatedBy","window");
         const auto dir = folder(row);
         if (!createJob(dir, fig5_, executable_, job, error))
-            return reject(source.isEmpty() ? error : QStringLiteral("snapshot_failed"));
+            return reject(job.initial.source.isEmpty() ? error : QStringLiteral("snapshot_failed"));
         row.insert("requestSha256", fileDigest(dir + "/request.json"));
+        if (shared_) {
+            if (job.initial.engineSha256 != shared_->engineSha256) return reject("server_changed");
+            QByteArray bytes;
+            if (writeRecord(job,bytes) != RecordError::None || row.value("requestSha256") != digest(bytes) ||
+                !atomicWrite(dir + "/submission.json",sharedOrigin(row,request),error))
+                return reject("storage_failed");
+        }
         next.append(row);
     } else {
         int i = 0;
@@ -688,7 +817,9 @@ QJsonObject RunQueue::change(const QJsonObject& request, Interface origin, const
                 row.insert("events", events);
                 row.insert("scheduled", ordinal);
             } else {
-                if ((action == "pause" && state != "running") || (action == "resume" && state != "paused"))
+                if ((action == "pause" && state != "running") || (action == "resume" && state != "paused") ||
+                    (shared_ && ((action == "pause" && row.value("desired") != "run") ||
+                                 (action == "resume" && row.value("desired") != "pause"))))
                     return reject("invalid_transition");
                 row.insert("desired", action == "resume" ? "run" : action);
             }
@@ -704,7 +835,8 @@ QJsonObject RunQueue::change(const QJsonObject& request, Interface origin, const
     // A confirmed command and its run are one durable change. Recovery never issues
     // a second job for a delivered command, even when the response was lost.
     if (!persist(next,commands,error))
-        return reject(source.isEmpty() ? error : QStringLiteral("queue_write_failed"));
+        return reject(shared_ ? QStringLiteral("storage_failed") :
+                      (source.isEmpty() ? error : QStringLiteral("queue_write_failed")));
     QTimer::singleShot(0,this,&RunQueue::tick);
     return acknowledged(id);
 }
@@ -762,12 +894,17 @@ QJsonObject RunQueue::result(int index)
     bool matches = false;
     ExperimentRecord verified;
     if (!readRequest(row,job,error) || !acceptReceipt(row,job,trace,error,&verified) ||
-        !browserResult(trace, reference_, data, matches, error, stimulusFor(job),
-                       interactive(row) ? &verified : nullptr)) {
+        (shared_ ? row.value("state") != "completed" :
+         !browserResult(trace, reference_, data, matches, error, stimulusFor(job),
+                        interactive(row) ? &verified : nullptr))) {
         failed(row,error);
         replace(index,row,storageError_);
-        return reject(error);
+        return reject(shared_ ? QStringLiteral("result_unavailable") : error);
     }
+    if (shared_)
+        return {{"ok",true},{"id",row.value("id")},{"ns",job.initial.source.value("ns")},
+                {"receiptSha256",row.value("receiptSha256")},{"traceSha256",digest(trace)},
+                {"trace",QString::fromLatin1(trace.toBase64())}};
     QJsonObject response{{"ok",true},{"id",row.value("id")},{"experiment",job.initial.experiment},
                          {"data",data},{"matchesArchive",matches}};
     if (interactive(row)) {

@@ -59,7 +59,7 @@ public:
         socket_.setReadBufferSize(limit_ + 2);
         connect(&socket_, &QLocalSocket::connected, this, [this, command] {
             const auto line = command + '\n';
-            sentMutation_ = desktop::mutates(designerRequest_) || openingRequest_.value("action")=="openFig5" ||
+            sentMutation_ = network::mutates(serverRequest_) || desktop::mutates(designerRequest_) || openingRequest_.value("action")=="openFig5" ||
                             (!irisRequest_.isEmpty() && irisRequest_.value("action")!="irisStatus");
             if (socket_.write(line) != line.size()) unavailable();
         });

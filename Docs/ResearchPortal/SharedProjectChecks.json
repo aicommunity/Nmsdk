@@ -1,0 +1,2992 @@
+{
+  "status": "passed",
+  "checks": [
+    "10.02"
+  ],
+  "revision": "2680ca5065c7eaf3db0b94b1cfdb922a040fb617",
+  "report": "SharedProject.md",
+  "cases": {
+    "local": {
+      "http": {
+        "runs": [
+          {
+            "created": "2026-12-30T22:43:16.807Z",
+            "desired": "run",
+            "id": "4965421523943151425",
+            "ns": 2,
+            "owner": "152",
+            "parentOwner": "151",
+            "parentReceiptSha256": "58107020c6244fa2062e2ac33a128829dd8ab97cc5c4538514674e79b8305e78",
+            "parentRun": "14642681292707328189",
+            "receiptSha256": "b43c5df52cab6d8e06c0e580a367f4601b01fa8b981901fef924076d59a2e448",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:43:16.601Z",
+            "desired": "run",
+            "id": "473661832227064565",
+            "ns": 3,
+            "owner": "151",
+            "parentOwner": "152",
+            "parentReceiptSha256": "c650c5b4e45aafd3dbe0ff4dd845e71731aaf8c61c3d93b1893a27ec26211aba",
+            "parentRun": "16056645393209138194",
+            "receiptSha256": "2d518a09b428337599341ebc18b4ae26bc981fe919f81d2eed20228ec058e460",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:43:10.458Z",
+            "desired": "run",
+            "id": "16056645393209138194",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "c650c5b4e45aafd3dbe0ff4dd845e71731aaf8c61c3d93b1893a27ec26211aba",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:43:08.146Z",
+            "desired": "run",
+            "id": "14642681292707328189",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "58107020c6244fa2062e2ac33a128829dd8ab97cc5c4538514674e79b8305e78",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "files": {
+          "4965421523943151425": {
+            "submission.json": "33b67d55d772918d801f288199c7de7370353e177b6b286fc68dc22596a9521a",
+            "request.json": "9e8d35d7548378bd48fec808e5d2763bcfcee62917866d0d5c31d3a25808ce6c",
+            "inputs.json": "4f8669c3e49394a4bae9d9aa8f94ead13eec3e0821ae873b8b414ecf6c4fb35c",
+            "receipt.json": "b43c5df52cab6d8e06c0e580a367f4601b01fa8b981901fef924076d59a2e448",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "473661832227064565": {
+            "submission.json": "997c9e3306a7a8e9d18ec1d87a9c52cf14d6b3f2dda3c0d67a467745db237230",
+            "request.json": "fac290f288e87a0e4151cfb0b98b6d44eaf1a87dec2f610c1c059bebf9b8ff69",
+            "inputs.json": "7dfe7adec404edb4eecbf1048b95313e65675ca37c3b5b7e5eef0630204b0e69",
+            "receipt.json": "2d518a09b428337599341ebc18b4ae26bc981fe919f81d2eed20228ec058e460",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "16056645393209138194": {
+            "submission.json": "55ab4c365a9db3e3ce4fe971d3d9b26abcc987ad9fe8911102968119ce489f5e",
+            "request.json": "4ad313921c90a2fa6c05e424444adf5c9b9af37c820e5b8ca8d3a5ff63de0128",
+            "inputs.json": "cbc5a1c0686eefdccf3e1f592ca1b3852414f67594cb7fef44b448b53cc9be96",
+            "receipt.json": "c650c5b4e45aafd3dbe0ff4dd845e71731aaf8c61c3d93b1893a27ec26211aba",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "14642681292707328189": {
+            "submission.json": "a34da98fc62ba6e5503cda1c25fe83f4d73d6fb10567dc03a16e8ceddc88e521",
+            "request.json": "7273db2dc603a74ed1ed090938b4d4f91cc3a8d6658b37e3496c1480934969f4",
+            "inputs.json": "489656ff3f6d8c0a56bbb8333b67f52e3df8ebed8462cb99c9f04f803a70851b",
+            "receipt.json": "58107020c6244fa2062e2ac33a128829dd8ab97cc5c4538514674e79b8305e78",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          }
+        },
+        "difference": 0.004500769517913637,
+        "hashes": {
+          "2": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "3": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb"
+        },
+        "rejectedOtherControls": 3,
+        "status": "passed",
+        "binaries": {
+          "console": "2ff6372dd25f43cba5f85c166ee9030053bbc271ae5f7510f5b519dbf8e1ac9a",
+          "compute": "28d3d57f0364f9d457845d6872896e6b3bb6f09bd158b7a9edea5814390ca778",
+          "dispatcher": "dc72cf56c5f3389e59b1dba71929ee14de59a987c778601462a9b3807b51378b",
+          "portal": "ab208a7b919bc1c88f836e52ec3ce6535f68c2b6c2ce03377b1b957cdcacb1d4"
+        },
+        "logSha256": "06e1ee77b4be3735e2065e23785701a4a13639540ebdbb46c44b4ae9286f036c"
+      },
+      "chromium": {
+        "status": "passed",
+        "browser": "chromium",
+        "runs": [
+          {
+            "created": "2026-12-30T22:48:30.787Z",
+            "desired": "run",
+            "id": "4554582269219934851",
+            "ns": 2,
+            "owner": "152",
+            "parentOwner": "151",
+            "parentReceiptSha256": "a8515ce173f9ec04fd2090bb895d6dfbb7ace4e78637687e77fe4f80c3b360fb",
+            "parentRun": "7879280423896834948",
+            "receiptSha256": "184a96bd67cf6bf1fa03eaa33babe17f0cd6b3d44973e6fee687e82548b29236",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:48:27.225Z",
+            "desired": "run",
+            "id": "4743423588954424476",
+            "ns": 3,
+            "owner": "151",
+            "parentOwner": "152",
+            "parentReceiptSha256": "fdf8cfc92410612af116f7204db37b3c850c5699fb0691a5a832a49649585d01",
+            "parentRun": "10434255856644184492",
+            "receiptSha256": "45bfcc6e117a80cd3163527a1da0eb600ea8e2f061f2107562a44671580657b6",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:48:20.689Z",
+            "desired": "run",
+            "id": "10434255856644184492",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "fdf8cfc92410612af116f7204db37b3c850c5699fb0691a5a832a49649585d01",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:48:18.194Z",
+            "desired": "run",
+            "id": "7879280423896834948",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "a8515ce173f9ec04fd2090bb895d6dfbb7ace4e78637687e77fe4f80c3b360fb",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "comparison": {
+          "first": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "second": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb",
+          "maximum": 0.004500769517913637,
+          "tick": 856,
+          "timeMs": 107.125
+        },
+        "commands": [
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "2ae186d646d953d24deb01d5b1a01febb3fed98955e4836a2e4c442621fe1996",
+            "command": "78a9b78a-c980-40ea-bd3a-fe5bbea70ecf",
+            "ns": 2,
+            "paused": true,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectResume",
+            "server": "win",
+            "binding": "2ae186d646d953d24deb01d5b1a01febb3fed98955e4836a2e4c442621fe1996",
+            "owner": "151",
+            "id": "7879280423896834948",
+            "command": "ce8f5ece-703b-4403-8760-41d2a15d83c8"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "2ae186d646d953d24deb01d5b1a01febb3fed98955e4836a2e4c442621fe1996",
+            "command": "5bd4eb09-b2d0-41df-9089-4e2e5ace2fd1",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "152",
+            "parentRun": "10434255856644184492",
+            "parentReceiptSha256": "fdf8cfc92410612af116f7204db37b3c850c5699fb0691a5a832a49649585d01"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "b651be4bb82b950ad463403297c1408fbc62cd25ba77be1c8c10f1e67019f4b0",
+            "command": "a147bddd-16cc-4a28-8b85-8de6d9843adb",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "b651be4bb82b950ad463403297c1408fbc62cd25ba77be1c8c10f1e67019f4b0",
+            "command": "daa6d1b4-0f77-4277-b2f8-e4afd32d477b",
+            "ns": 2,
+            "paused": false,
+            "parentOwner": "151",
+            "parentRun": "7879280423896834948",
+            "parentReceiptSha256": "a8515ce173f9ec04fd2090bb895d6dfbb7ace4e78637687e77fe4f80c3b360fb"
+          }
+        ],
+        "files": {
+          "4554582269219934851": {
+            "submission.json": "186e367dab265af05b4faf2a1fc881d46e90784c1a97a5e9891287de3ff69fd7",
+            "request.json": "e8d2c0a561c277e819a8236aebd41728430827ab20cc6cd044c278250f12fd1e",
+            "inputs.json": "cf8be1c13a143ce8e925eac4e1967d6bcb4c76ffdf648f8b238283106a6a20ca",
+            "receipt.json": "184a96bd67cf6bf1fa03eaa33babe17f0cd6b3d44973e6fee687e82548b29236",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "4743423588954424476": {
+            "submission.json": "c8d39b674ed8d927414650e04c17fe1eb164c071fe034c50a9afd0700f60bdef",
+            "request.json": "b2a9989e63629a1ce9fb0678e20c4ca12408012b421777e200c8aca571c3e90b",
+            "inputs.json": "801214d98b70e41bbaef86620356c29c038c7d0b858de67498593b7601239d99",
+            "receipt.json": "45bfcc6e117a80cd3163527a1da0eb600ea8e2f061f2107562a44671580657b6",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "10434255856644184492": {
+            "submission.json": "9e5489199eb9d917b669444b9c7c7bb98baf364d51ad849466836e37ec9f9294",
+            "request.json": "893788fa362695561f095306416661e20e6769f3ad80143d08ee9d69f2733a00",
+            "inputs.json": "9dc621c5769cd487b78bbee443a2eaf59092e5edf30f57b3c7673a29a61b126e",
+            "receipt.json": "fdf8cfc92410612af116f7204db37b3c850c5699fb0691a5a832a49649585d01",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "7879280423896834948": {
+            "submission.json": "cc5f0bc5300f9359757cf89b0d99a89344d5f2968a384382ddf0346b1faeb4e9",
+            "request.json": "61c3803651230372152e26db2e6a09db0d173c568515995a6d7a5fa98cae237e",
+            "inputs.json": "9d9d7899108b9ca27b8a023f3e92336c6650f91d7241ada61b3678e3f7726b26",
+            "receipt.json": "a8515ce173f9ec04fd2090bb895d6dfbb7ace4e78637687e77fe4f80c3b360fb",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          }
+        },
+        "binaries": {
+          "console": "2ff6372dd25f43cba5f85c166ee9030053bbc271ae5f7510f5b519dbf8e1ac9a",
+          "compute": "28d3d57f0364f9d457845d6872896e6b3bb6f09bd158b7a9edea5814390ca778",
+          "dispatcher": "dc72cf56c5f3389e59b1dba71929ee14de59a987c778601462a9b3807b51378b",
+          "portal": "739a62899b1f8d8c0ee72617b0ad3475200a2779313efbaab6aa4980267c0cd7"
+        },
+        "logSha256": "93a369ee0c9fdc39540a45b0b26c73f37264027d72996997eba9644a9797c74b",
+        "shots": {
+          "chromium-shared-paused-320.png": "1d9f9797af93d4b3d97588dcbca0db6b4dc57db28e67bd5cc573fda3ced0605e",
+          "chromium-shared-pair-320.png": "468c09ed49f9d5fadbc7525fb72b46bcb5fefe40dbba1a505b206168a591353d",
+          "chromium-shared-reentry-1280.png": "7f900d794624ee43328dd09a7cd144c88adeb6109b0c2d16b99ceccf0c66f9e0",
+          "chromium-shared-pair-1280.png": "25ec29e9f5386f4207ebbbd8abe85a7ac0be6356a06fe591b45c6363d2f60094"
+        }
+      },
+      "firefox": {
+        "status": "passed",
+        "browser": "firefox",
+        "runs": [
+          {
+            "created": "2026-12-30T22:48:54.354Z",
+            "desired": "run",
+            "id": "15433224454536544631",
+            "ns": 2,
+            "owner": "152",
+            "parentOwner": "151",
+            "parentReceiptSha256": "fa5bd5e76da2079e4094338b8977bedb65a512c77248d10582484f31f28c5e06",
+            "parentRun": "1004908140989525258",
+            "receiptSha256": "86c6ea1bc5bed1a6d1a6e0f1678bb08b1ede914aac9e51646152ac4247e2366f",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:48:49.165Z",
+            "desired": "run",
+            "id": "16977691998963003725",
+            "ns": 3,
+            "owner": "151",
+            "parentOwner": "152",
+            "parentReceiptSha256": "3cf16e796e2b76f05c09ef44ac0cf1915029bc8a5f6dcaa10a5b124a79612cb0",
+            "parentRun": "18148550053208976236",
+            "receiptSha256": "5d3134fdee86f57dc2b06c618cb2a68a0234e134dd436ebe3cf1a87903e36b24",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:48:42.416Z",
+            "desired": "run",
+            "id": "18148550053208976236",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "3cf16e796e2b76f05c09ef44ac0cf1915029bc8a5f6dcaa10a5b124a79612cb0",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:48:39.812Z",
+            "desired": "run",
+            "id": "1004908140989525258",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "fa5bd5e76da2079e4094338b8977bedb65a512c77248d10582484f31f28c5e06",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "comparison": {
+          "first": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "second": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb",
+          "maximum": 0.004500769517913637,
+          "tick": 856,
+          "timeMs": 107.125
+        },
+        "commands": [
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "2ae186d646d953d24deb01d5b1a01febb3fed98955e4836a2e4c442621fe1996",
+            "command": "8846dc39-46f0-4c58-8418-c69bd59e815b",
+            "ns": 2,
+            "paused": true,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectResume",
+            "server": "win",
+            "binding": "2ae186d646d953d24deb01d5b1a01febb3fed98955e4836a2e4c442621fe1996",
+            "owner": "151",
+            "id": "1004908140989525258",
+            "command": "f2e53083-1229-4968-ba18-7086f8919adb"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "2ae186d646d953d24deb01d5b1a01febb3fed98955e4836a2e4c442621fe1996",
+            "command": "ac4e2325-3e42-41c7-9451-097eec60362d",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "152",
+            "parentRun": "18148550053208976236",
+            "parentReceiptSha256": "3cf16e796e2b76f05c09ef44ac0cf1915029bc8a5f6dcaa10a5b124a79612cb0"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "b651be4bb82b950ad463403297c1408fbc62cd25ba77be1c8c10f1e67019f4b0",
+            "command": "99170fcd-4a0d-445c-b82f-80482b325428",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "b651be4bb82b950ad463403297c1408fbc62cd25ba77be1c8c10f1e67019f4b0",
+            "command": "e61f33f6-e57f-450c-9415-67ef1cf5d0bd",
+            "ns": 2,
+            "paused": false,
+            "parentOwner": "151",
+            "parentRun": "1004908140989525258",
+            "parentReceiptSha256": "fa5bd5e76da2079e4094338b8977bedb65a512c77248d10582484f31f28c5e06"
+          }
+        ],
+        "files": {
+          "15433224454536544631": {
+            "submission.json": "8c01cd0f86c4fb0a13c07b7989b1181e0de46e350d46d5ce3880840f3707621a",
+            "request.json": "d29f21deefd7102407f4363fa95f6782b555016fed2137cb309528a2f087b4b1",
+            "inputs.json": "4911a0a643deb9d09d3e385d2a35e5b70254af2cef9758e8f994e60d225d2b98",
+            "receipt.json": "86c6ea1bc5bed1a6d1a6e0f1678bb08b1ede914aac9e51646152ac4247e2366f",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "16977691998963003725": {
+            "submission.json": "9b9bc8e88d448b683d3b1a98f11bb30ab4216e102c83968461a0aee3dd745e1f",
+            "request.json": "58f0dc7324ad8d6c458318ec68694466cdfe056813218be6935b9be93197daf4",
+            "inputs.json": "9ea0d0287bd5f6170175c3ff520c9b974489bc4435ff5e89aa9c46d433388744",
+            "receipt.json": "5d3134fdee86f57dc2b06c618cb2a68a0234e134dd436ebe3cf1a87903e36b24",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "18148550053208976236": {
+            "submission.json": "65fd328b80a0b647724cc0590149d48787bc94fcf986fee40c07bcf050090dfb",
+            "request.json": "b3f9f6c448989212f5e89826009f5edbe88ad76b97c235698dfca421eebe7733",
+            "inputs.json": "1a6b75df5590cd7b3424a4118b85b5b246600c725b473d2af9c6a8ccb7c99199",
+            "receipt.json": "3cf16e796e2b76f05c09ef44ac0cf1915029bc8a5f6dcaa10a5b124a79612cb0",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "1004908140989525258": {
+            "submission.json": "c13dadc8a28d400ffbb30f6b01aaada20b22c85fdc49026f7f2fb8600a21acbf",
+            "request.json": "6f9f850accec5a82fe4aea1f82e731a667003efda7ac1b840f53f1e44532bb43",
+            "inputs.json": "5bed5d2c8d0b917d4a61f822273efe096e1383852530209a3f59929498fa156b",
+            "receipt.json": "fa5bd5e76da2079e4094338b8977bedb65a512c77248d10582484f31f28c5e06",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          }
+        },
+        "binaries": {
+          "console": "2ff6372dd25f43cba5f85c166ee9030053bbc271ae5f7510f5b519dbf8e1ac9a",
+          "compute": "28d3d57f0364f9d457845d6872896e6b3bb6f09bd158b7a9edea5814390ca778",
+          "dispatcher": "dc72cf56c5f3389e59b1dba71929ee14de59a987c778601462a9b3807b51378b",
+          "portal": "739a62899b1f8d8c0ee72617b0ad3475200a2779313efbaab6aa4980267c0cd7"
+        },
+        "logSha256": "ff78cded9edf0fc611e9de457c818e6a6e8ea7f0018863316fbda528f04c5f59",
+        "shots": {
+          "firefox-shared-paused-320.png": "3628c3345399c4b5c432c3df78009c1d047ba8bb14cd7f661bebc3ce21f77ffb",
+          "firefox-shared-pair-320.png": "4efb1beb637fbb7542c2153e4627dfcee4a7b9926a87d63de5d0f2f7ed66d467",
+          "firefox-shared-reentry-1280.png": "3b3e3dc1307e1980cb4d38d4a935c950d97e8fa87c0aa02c3d9f1792bebb9e55",
+          "firefox-shared-pair-1280.png": "1b8405e6d74309b3bd85737dee90557431b6fef8846daff16ff764d0b0166c4e"
+        }
+      }
+    },
+    "W15": {
+      "http": {
+        "runs": [
+          {
+            "created": "2026-12-30T22:48:45.859Z",
+            "desired": "run",
+            "id": "6420929576950347316",
+            "ns": 2,
+            "owner": "152",
+            "parentOwner": "151",
+            "parentReceiptSha256": "ceeb674bd274283885a720bdc21d1ca0abcfb4286dfbba8a47bcb18849ba9433",
+            "parentRun": "6921092403497201792",
+            "receiptSha256": "8991183c7336d668ef9927fd443088d32905e9b363af136ad60013f7347e518b",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:48:45.484Z",
+            "desired": "run",
+            "id": "7490285812298044527",
+            "ns": 3,
+            "owner": "151",
+            "parentOwner": "152",
+            "parentReceiptSha256": "d1c8a7470576228d888c2372284b1a43c942d54021a825d22fe4c33827b413d2",
+            "parentRun": "15563333570751695524",
+            "receiptSha256": "706cc38a7a109a68048f50e7ef1b0668b44756416cd668804e4b45c0f8613430",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:48:35.372Z",
+            "desired": "run",
+            "id": "15563333570751695524",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "d1c8a7470576228d888c2372284b1a43c942d54021a825d22fe4c33827b413d2",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:48:32.681Z",
+            "desired": "run",
+            "id": "6921092403497201792",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "ceeb674bd274283885a720bdc21d1ca0abcfb4286dfbba8a47bcb18849ba9433",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "files": {
+          "6420929576950347316": {
+            "submission.json": "fce80a67f6eac87d1be52d6c9fc78ab6cd61c37c7965f50bde00b6fd15911a10",
+            "request.json": "b6a7de86cc8a35ceb475f6aed0dc3ecc4811077565ca03e2216efdaaae8bfca1",
+            "inputs.json": "bd0024834b4abb853efe99413f45d6c70b0c223b21834307f498452bb9236152",
+            "receipt.json": "8991183c7336d668ef9927fd443088d32905e9b363af136ad60013f7347e518b",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "7490285812298044527": {
+            "submission.json": "24ac8329ad0c5e0659f0f4f10647a88a0588165f61fd792f13a446575a7d87dc",
+            "request.json": "161b794000a071e1d55bfb3ce389e8db74aa418314cf9357a4a34f1aafcee95d",
+            "inputs.json": "4d58d44a930f0387f2b82668842c1505c0b20a33e867c7ee8c5e54f15205d650",
+            "receipt.json": "706cc38a7a109a68048f50e7ef1b0668b44756416cd668804e4b45c0f8613430",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "15563333570751695524": {
+            "submission.json": "7de0ee03796f5b015742ae2604e25742fafb050bab1c073c3591a823c7a28805",
+            "request.json": "a92d3da446f2ab4689cf5f88d7ab1d8b9c742ec91bf21878068a3821616c3fbe",
+            "inputs.json": "fa738087aed994fb30659ab1e31f4fc0f4e0820d63efa540c14c14f6e4e2baf1",
+            "receipt.json": "d1c8a7470576228d888c2372284b1a43c942d54021a825d22fe4c33827b413d2",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "6921092403497201792": {
+            "submission.json": "d32b6ba7249d58f109ab7f341a330a0e27c3a7eabddac20a961d45f84d26830c",
+            "request.json": "c94295e77d1ab7098d5158fa20044f1f8f5e958585b91598286e64435e69a097",
+            "inputs.json": "9db9ca880a9a9e00dfa51040edb5e9c477d019da6643a993908ec89a67a8fb04",
+            "receipt.json": "ceeb674bd274283885a720bdc21d1ca0abcfb4286dfbba8a47bcb18849ba9433",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          }
+        },
+        "difference": 0.004500769517913637,
+        "hashes": {
+          "2": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "3": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb"
+        },
+        "rejectedOtherControls": 3,
+        "status": "passed",
+        "binaries": {
+          "console": "5c8ef1f6b35801ebe6f53befdfa6880f9448e1ba7d05416b7576d83c539b9fb0",
+          "compute": "c06b41636d833f46ba0292fc29d81042c11ce15f5d5ce77cacc2ad1ea74ab1d6",
+          "dispatcher": "40293af691efdc01cb4cb3abda0476ec42ec9cf64c52ab2f225481fd88b3f2e9",
+          "portal": "eed5fa85fcc451594ceb5f95cc1b88958b3e40d58097bdb40135e719be2e231c"
+        },
+        "logSha256": "fe954b3fb934a6688868099d754ad045fd7447e106814d258d400393bef3d346"
+      }
+    },
+    "L11": {
+      "http": {
+        "runs": [
+          {
+            "created": "2026-12-30T22:47:18.025Z",
+            "desired": "run",
+            "id": "5727031550140559372",
+            "ns": 2,
+            "owner": "152",
+            "parentOwner": "151",
+            "parentReceiptSha256": "ef9f9f922036e14569fabba7c51874ba39b06d9b0b2f3c166010dfbc6ed56be6",
+            "parentRun": "7788862613169561373",
+            "receiptSha256": "baba3bded8a8ea8a6817e0a4d31836c89adf7ed996294a841296a26d19c8e01b",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:47:17.567Z",
+            "desired": "run",
+            "id": "3810346564037320888",
+            "ns": 3,
+            "owner": "151",
+            "parentOwner": "152",
+            "parentReceiptSha256": "d809b9f8495e659a6e61b9422017f2442a51c95e23dbef655fc95bfbca9c5e13",
+            "parentRun": "7405284649964346213",
+            "receiptSha256": "351d5fa5fcdd7e8fa1d31f8f283bff70645d779525b68399509350cdf386d6d9",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:47:11.957Z",
+            "desired": "run",
+            "id": "7405284649964346213",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "d809b9f8495e659a6e61b9422017f2442a51c95e23dbef655fc95bfbca9c5e13",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:47:08.268Z",
+            "desired": "run",
+            "id": "7788862613169561373",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "ef9f9f922036e14569fabba7c51874ba39b06d9b0b2f3c166010dfbc6ed56be6",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "files": {
+          "5727031550140559372": {
+            "submission.json": "72cd5c1776582ab5adc3a414f5446af741d85984d3d1022da560be4c066f3944",
+            "request.json": "d611fe8d4454a7312c49419708ad505613d3c648196fd5de9bd676fe2265c0dc",
+            "inputs.json": "bd30a99ceb8da30015a646c4b60ba2c90f476dcdea21ea6920fa599267aa4269",
+            "receipt.json": "baba3bded8a8ea8a6817e0a4d31836c89adf7ed996294a841296a26d19c8e01b",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "3810346564037320888": {
+            "submission.json": "1d30ed9bd8a630f0306bb565e96e99a63b7566f5ee269b5a572883d185dae5f9",
+            "request.json": "be369873a0a1443fcd5eaf7a8b07b7e3ce2502869a972b17b797345a803dec89",
+            "inputs.json": "d9f3802277941aad04b8db9505da391f5555ffe60d3c68030d2328c01cfae2c5",
+            "receipt.json": "351d5fa5fcdd7e8fa1d31f8f283bff70645d779525b68399509350cdf386d6d9",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "7405284649964346213": {
+            "submission.json": "3e6e99e617860de6aa1649e3c3c04a06d434f5b437990f5e0d93a86ad44164c6",
+            "request.json": "5d9b8b8c6a6810e2649237b7ec0aaccae65b6ffe0975817baad8dfd4b6520580",
+            "inputs.json": "c66d027f1ea1dd1facd57e94a469ab84e9a7873f8d73d01219bc9c45c66fbd7b",
+            "receipt.json": "d809b9f8495e659a6e61b9422017f2442a51c95e23dbef655fc95bfbca9c5e13",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "7788862613169561373": {
+            "submission.json": "1ff8febdc848cf35d98eb14365c74e006f88d9b8adcbe4fd3b798a164dbb44ee",
+            "request.json": "5fc6f2aa360e6441b8ada894ab5ff46050fa6b73a6acf53aa0c4e62e71efd103",
+            "inputs.json": "9986a43e9bc7aa9392b12d9ec2bebef15826fb62e08c3b4a18b35186625602e9",
+            "receipt.json": "ef9f9f922036e14569fabba7c51874ba39b06d9b0b2f3c166010dfbc6ed56be6",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          }
+        },
+        "difference": 0.004500769517913637,
+        "hashes": {
+          "2": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "3": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb"
+        },
+        "rejectedOtherControls": 3,
+        "status": "passed",
+        "binaries": {
+          "console": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+          "compute": "ae5405f3c5bbc5e51aa0480b40b85ec271d8a9099feee7d593ff7e218a806054",
+          "dispatcher": "922f19db2402950262f7ac499ab3c26affc3f205422cf58277df042154b32a4f",
+          "portal": "3006e36ac43681be01ef841fd977b45adff24853b4e9e605602caf53670c2c6d"
+        },
+        "logSha256": "98728451eec1dff8f36b811a7cd6283bc6a8be802144d6e37a1e790f20ca11c8"
+      },
+      "chromium": {
+        "status": "passed",
+        "browser": "chromium",
+        "runs": [
+          {
+            "created": "2026-12-30T22:52:01.758Z",
+            "desired": "run",
+            "id": "15584809538117621938",
+            "ns": 2,
+            "owner": "152",
+            "parentOwner": "151",
+            "parentReceiptSha256": "4734d9a184dce77bea320eb76c08ef743b6e335ff52322f2b6ced34207a3ad1b",
+            "parentRun": "4738566825649404881",
+            "receiptSha256": "96a276bfd3ac07af1e9b49f9873132690a015504837a108a3e7e629131033af5",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:51:57.341Z",
+            "desired": "run",
+            "id": "8520281753495151423",
+            "ns": 3,
+            "owner": "151",
+            "parentOwner": "152",
+            "parentReceiptSha256": "1d45656146f3eaf3103cfe3f39fa8f0e4e6016a185fb38d4e4b23e2016abe181",
+            "parentRun": "4354354964984896550",
+            "receiptSha256": "e98797f53aa21f20fbdcf315fd34700f89d8a1cd2a37faf50ecf3f8982a55330",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:51:47.340Z",
+            "desired": "run",
+            "id": "4354354964984896550",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "1d45656146f3eaf3103cfe3f39fa8f0e4e6016a185fb38d4e4b23e2016abe181",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:51:42.142Z",
+            "desired": "run",
+            "id": "4738566825649404881",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "4734d9a184dce77bea320eb76c08ef743b6e335ff52322f2b6ced34207a3ad1b",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "comparison": {
+          "first": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "second": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb",
+          "maximum": 0.004500769517913637,
+          "tick": 856,
+          "timeMs": 107.125
+        },
+        "commands": [
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "89b1f9cae661ff82e36d6eb2abd6c2c991d40b48abb60c6835ceba324dc44974",
+            "command": "287f638f-35d0-4c55-8a79-98c59acbfd4d",
+            "ns": 2,
+            "paused": true,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectResume",
+            "server": "win",
+            "binding": "89b1f9cae661ff82e36d6eb2abd6c2c991d40b48abb60c6835ceba324dc44974",
+            "owner": "151",
+            "id": "4738566825649404881",
+            "command": "4fc69ecb-38dc-444f-8aeb-e271091de5aa"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "89b1f9cae661ff82e36d6eb2abd6c2c991d40b48abb60c6835ceba324dc44974",
+            "command": "ce9987de-a280-403a-b8ea-c256f39d706a",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "152",
+            "parentRun": "4354354964984896550",
+            "parentReceiptSha256": "1d45656146f3eaf3103cfe3f39fa8f0e4e6016a185fb38d4e4b23e2016abe181"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "4e3506a816b3e5140690cb7629ee74d8fd39440a2725cc26bd5e9c44ce4031d0",
+            "command": "e4f86dbb-79d3-4727-a90a-b230d19e85f7",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "4e3506a816b3e5140690cb7629ee74d8fd39440a2725cc26bd5e9c44ce4031d0",
+            "command": "44e7486b-3976-462b-b06e-27c893a47399",
+            "ns": 2,
+            "paused": false,
+            "parentOwner": "151",
+            "parentRun": "4738566825649404881",
+            "parentReceiptSha256": "4734d9a184dce77bea320eb76c08ef743b6e335ff52322f2b6ced34207a3ad1b"
+          }
+        ],
+        "files": {
+          "15584809538117621938": {
+            "submission.json": "ee8026c59b3fca33b40fad755ce33e1bf9b09df307b6f8d0310eb17c38dafdda",
+            "request.json": "2b7249ba5b1205b17e2657fc96b9819214011a88c053d0929a93bd1dd758f40a",
+            "inputs.json": "04819e0d5042b4f5c613bccfdc07d3f0f02df04c5d26db506880eb95db0daa57",
+            "receipt.json": "96a276bfd3ac07af1e9b49f9873132690a015504837a108a3e7e629131033af5",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "8520281753495151423": {
+            "submission.json": "ba945d1b59838a71781f08025467374c98108d45c51c89a041a188fc4c5b33ad",
+            "request.json": "de1fe2a135def0444efd5746f1664e7dc01ad840168083febfb9cd46545288b1",
+            "inputs.json": "f14b7e843d372decba9e074dc93404b51d5ee86b275e6f828bd84ebc44379579",
+            "receipt.json": "e98797f53aa21f20fbdcf315fd34700f89d8a1cd2a37faf50ecf3f8982a55330",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "4354354964984896550": {
+            "submission.json": "c310fe1270b8a68ffdb5eff235f067b3c6bd65d9512969a9af6dd525b9f94c3f",
+            "request.json": "ed94284e41ee74895214c2464396fefe693c8647a3023628c46804a8c2cad43a",
+            "inputs.json": "ff6213bc0c9293e64ad968ecd1e937e3787c58979a69d4017dcf063cc0d3e8fa",
+            "receipt.json": "1d45656146f3eaf3103cfe3f39fa8f0e4e6016a185fb38d4e4b23e2016abe181",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "4738566825649404881": {
+            "submission.json": "afdedc6db45084d5470706d3de2f2b20020fe394431992ea9d8fe0e44efeeada",
+            "request.json": "cc5ee6c0762dd1d196be91e8d607d43119d3a08471a6fad7d55240ac0e3c477d",
+            "inputs.json": "ed6f91bd9e41a414a92ae2ec15c5dd49f59d393ddc0c744f9a5fddcd57a30165",
+            "receipt.json": "4734d9a184dce77bea320eb76c08ef743b6e335ff52322f2b6ced34207a3ad1b",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          }
+        },
+        "binaries": {
+          "console": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+          "compute": "ae5405f3c5bbc5e51aa0480b40b85ec271d8a9099feee7d593ff7e218a806054",
+          "dispatcher": "922f19db2402950262f7ac499ab3c26affc3f205422cf58277df042154b32a4f",
+          "portal": "8ba1860bd1212fe3292088009cb15ad17a423480eff2669bfc438b891846264e"
+        },
+        "logSha256": "5103f246c921209b03edbddec210eb14cb65958490696f476541fadb6f329e39",
+        "shots": {
+          "chromium-shared-paused-320.png": "bad395f27ce685b0897eeeced3550d18707b00e0d47d2980535e1d72afbc037a",
+          "chromium-shared-pair-320.png": "93747dae8941b222716d4c20a627866f4f3eb0b8070c207eb1171869c1801001",
+          "chromium-shared-reentry-1280.png": "f82cb9f4498963703afe47f504208d6aa6a1ec9ed8e25ce67b6c22367b9bf8f8",
+          "chromium-shared-pair-1280.png": "21c7573c5092893528600312d56baf2978b50fc01c359603492e28ad4a9b1291"
+        }
+      },
+      "firefox": {
+        "status": "passed",
+        "browser": "firefox",
+        "runs": [
+          {
+            "created": "2026-12-30T22:52:33.196Z",
+            "desired": "run",
+            "id": "1831063368830720197",
+            "ns": 2,
+            "owner": "152",
+            "parentOwner": "151",
+            "parentReceiptSha256": "2c4af07e366008845671f47dd8b5e84fb6708ce024e9b2bc70f77949435637aa",
+            "parentRun": "14677026701095090358",
+            "receiptSha256": "13cdc54f77333df00460e31fe0069416ffc323f4807fb799ed3084abd011441e",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:52:28.647Z",
+            "desired": "run",
+            "id": "11582477695539978541",
+            "ns": 3,
+            "owner": "151",
+            "parentOwner": "152",
+            "parentReceiptSha256": "a7c4920c44f6a817a8ce3ce35684f7786e5e500df4193264a5b2b4a1af573e74",
+            "parentRun": "1169262560827388762",
+            "receiptSha256": "396a781723f369baecfa48bf831ff7fd5994fd75262b5b73aced5cb6e0e59693",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:52:19.146Z",
+            "desired": "run",
+            "id": "1169262560827388762",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "a7c4920c44f6a817a8ce3ce35684f7786e5e500df4193264a5b2b4a1af573e74",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:52:13.726Z",
+            "desired": "run",
+            "id": "14677026701095090358",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "2c4af07e366008845671f47dd8b5e84fb6708ce024e9b2bc70f77949435637aa",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "comparison": {
+          "first": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "second": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb",
+          "maximum": 0.004500769517913637,
+          "tick": 856,
+          "timeMs": 107.125
+        },
+        "commands": [
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "89b1f9cae661ff82e36d6eb2abd6c2c991d40b48abb60c6835ceba324dc44974",
+            "command": "09e1738d-5b5c-4a89-a3d8-96ce74941523",
+            "ns": 2,
+            "paused": true,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectResume",
+            "server": "win",
+            "binding": "89b1f9cae661ff82e36d6eb2abd6c2c991d40b48abb60c6835ceba324dc44974",
+            "owner": "151",
+            "id": "14677026701095090358",
+            "command": "305d1dfa-a8fb-40c9-94d3-1f4d3e05f737"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "89b1f9cae661ff82e36d6eb2abd6c2c991d40b48abb60c6835ceba324dc44974",
+            "command": "c1cc5f73-ef63-4be2-a44e-7dc205ff7366",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "152",
+            "parentRun": "1169262560827388762",
+            "parentReceiptSha256": "a7c4920c44f6a817a8ce3ce35684f7786e5e500df4193264a5b2b4a1af573e74"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "4e3506a816b3e5140690cb7629ee74d8fd39440a2725cc26bd5e9c44ce4031d0",
+            "command": "edf9f382-116b-498e-8e00-a4f19737c666",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "4e3506a816b3e5140690cb7629ee74d8fd39440a2725cc26bd5e9c44ce4031d0",
+            "command": "3e289777-5ee0-4c3a-a46a-93a3e26a23cb",
+            "ns": 2,
+            "paused": false,
+            "parentOwner": "151",
+            "parentRun": "14677026701095090358",
+            "parentReceiptSha256": "2c4af07e366008845671f47dd8b5e84fb6708ce024e9b2bc70f77949435637aa"
+          }
+        ],
+        "files": {
+          "1831063368830720197": {
+            "submission.json": "edd1878cf6f92d0db2655cc70a88dfbc084ad633ec54ccac5c76c7701d64e262",
+            "request.json": "89381424930fbdf9fed2ab8afb4cebec14f4514d629a002126035cc6f0e8903b",
+            "inputs.json": "bc0be3686ac4289a4c5ae82966f3c9140e5aa00b3b33396815cf1b64a350b746",
+            "receipt.json": "13cdc54f77333df00460e31fe0069416ffc323f4807fb799ed3084abd011441e",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "11582477695539978541": {
+            "submission.json": "b352f8d99d40b6768ccb3c9720660a2ee8ccd73c1087346472b09d9c6fa5c1e1",
+            "request.json": "80eb8282a4be40b61c29b64ceaaccb0d19f5385090f15f8f85c5f45da81a95ba",
+            "inputs.json": "53d803cff02a505d844da5319f7ec21f383a71b51dd9aa4e6c7dc7bd28b86c72",
+            "receipt.json": "396a781723f369baecfa48bf831ff7fd5994fd75262b5b73aced5cb6e0e59693",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "1169262560827388762": {
+            "submission.json": "ad45c7a03b4e53f57f545873d5859712bd73ef235eb2f461c813acee103b5c2b",
+            "request.json": "5f743c7d133fbc061434219e7521c7eb097cb07fb76a59b7dbe0f18a4ecb3ef8",
+            "inputs.json": "976112ff1c68d1031f0aa4fc43c9374086f2d9a654df03800ae2bbe629cafb58",
+            "receipt.json": "a7c4920c44f6a817a8ce3ce35684f7786e5e500df4193264a5b2b4a1af573e74",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "14677026701095090358": {
+            "submission.json": "c9abd2decfef41a1c876c7f81085dcf9eb1c8ebdf8e035d40e9d196f815129ca",
+            "request.json": "2a052c39f6801309f32bd62446a8f157a8026de06843fffe35a8ed967fe34465",
+            "inputs.json": "bfee225d3310f61377100c8784c42efcea96599ce586dc548d48c07692e55226",
+            "receipt.json": "2c4af07e366008845671f47dd8b5e84fb6708ce024e9b2bc70f77949435637aa",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          }
+        },
+        "binaries": {
+          "console": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+          "compute": "ae5405f3c5bbc5e51aa0480b40b85ec271d8a9099feee7d593ff7e218a806054",
+          "dispatcher": "922f19db2402950262f7ac499ab3c26affc3f205422cf58277df042154b32a4f",
+          "portal": "8ba1860bd1212fe3292088009cb15ad17a423480eff2669bfc438b891846264e"
+        },
+        "logSha256": "bdd6005ebe82b93c781de34044f0b2303c7d72f399990977b0c13a4a66d5348c",
+        "shots": {
+          "firefox-shared-paused-320.png": "acef4833aa5a6baa3f9c5e1f9166dbbb5fa7abc2f2b095c132387f4bb8c7ad05",
+          "firefox-shared-pair-320.png": "dd500eb6aaf8dbc1f5f9eb044f4e7542e4974f71665e6012441481ae12625a6f",
+          "firefox-shared-reentry-1280.png": "8e452e70b35357ce2fa5a744efc7a92eac7487d1c2ebd02909904eead0e6c1b9",
+          "firefox-shared-pair-1280.png": "6b2cb4f080fd1caa68486f25622782f4fe21205dd3e5435f1694ac97c355495b"
+        }
+      },
+      "lan": {
+        "runs": [
+          {
+            "created": "2026-12-30T22:53:08.930Z",
+            "desired": "run",
+            "id": "8950521885900179715",
+            "ns": 2,
+            "owner": "152",
+            "parentOwner": "151",
+            "parentReceiptSha256": "36fb1d6d2905f4eba2e1dd4f20dc1c88774568a7268e42af3f8f51ca65a97dde",
+            "parentRun": "415751396245442882",
+            "receiptSha256": "650cd9846394de8796a9a534a8ed231fe821e6e6178ed139a347a2e6d338c474",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:53:08.462Z",
+            "desired": "run",
+            "id": "1428669083002151747",
+            "ns": 3,
+            "owner": "151",
+            "parentOwner": "152",
+            "parentReceiptSha256": "5432d6b79a7d26fa1669c567491ce264c2ea1d120240001a9686b74de82685c1",
+            "parentRun": "17567574884763263042",
+            "receiptSha256": "b490b27dc8efd5b1b3c4221e4164a7743fa755b77b32c3f898ef3cad3d8e22d6",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:53:02.634Z",
+            "desired": "run",
+            "id": "17567574884763263042",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "5432d6b79a7d26fa1669c567491ce264c2ea1d120240001a9686b74de82685c1",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:52:58.981Z",
+            "desired": "run",
+            "id": "415751396245442882",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "36fb1d6d2905f4eba2e1dd4f20dc1c88774568a7268e42af3f8f51ca65a97dde",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "files": {
+          "8950521885900179715": {
+            "submission.json": "c53e656e049695cfb679548a30077bffcd4acb130b9567056cc298ccb57a492a",
+            "request.json": "18e24c2087429c1c886010c3e08a0b8d669304813e757d5538ef777ca10dce44",
+            "inputs.json": "f8526cb61ca05966ce97ac2af6dd5207151793fa37d8cdb84e84faf5455160a6",
+            "receipt.json": "650cd9846394de8796a9a534a8ed231fe821e6e6178ed139a347a2e6d338c474",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "1428669083002151747": {
+            "submission.json": "4b6ef00c9f479978733336582e2749e6e2439f843f03c4db25769df75cf8fd4f",
+            "request.json": "7789ead064d8ce6bddd03df854e9e534b9f12a3013b08fcd4e8d4afc61c35d98",
+            "inputs.json": "6b68b6957501825da76ba11d8b48d6cdba57a6c4941fbd301792eb8ed96d18b2",
+            "receipt.json": "b490b27dc8efd5b1b3c4221e4164a7743fa755b77b32c3f898ef3cad3d8e22d6",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "17567574884763263042": {
+            "submission.json": "82b5521aa3f978d786e140806bc43a7f1605b76b6bc6eba364936f4436fa093d",
+            "request.json": "c8edb0d98745e2f8e04bf76b19f269846b125d24cbe28af0e029b978712ef525",
+            "inputs.json": "253b65e0ae0414172dbe4c388883cb79967fd6031344ebad644aeeb890837ff1",
+            "receipt.json": "5432d6b79a7d26fa1669c567491ce264c2ea1d120240001a9686b74de82685c1",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "415751396245442882": {
+            "submission.json": "5132991a5e69b17d5e3fa1e9eade91f02efa48be5a746d83d7a26a8f22ab10cc",
+            "request.json": "dc705cbb2ca576716c2a51477e235e4140becb50c737223ee62b2dec1c55d85b",
+            "inputs.json": "785033157fb444afc48414ef00bf461805be19f3bef57c2f5e0291abf0cf3d2f",
+            "receipt.json": "36fb1d6d2905f4eba2e1dd4f20dc1c88774568a7268e42af3f8f51ca65a97dde",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          }
+        },
+        "difference": 0.004500769517913637,
+        "hashes": {
+          "2": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "3": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb"
+        },
+        "rejectedOtherControls": 3,
+        "path": "Windows to Linux directly on the LAN",
+        "profiles": [
+          {
+            "binding": "b23c80ec14cde0b7e9200f34ff3f52c57dc92f4c4e710c47204612d5f339a05d",
+            "compatible": true,
+            "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+            "machine": "11",
+            "member": "151",
+            "missing": [],
+            "ok": true,
+            "platform": "Linux",
+            "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "5.15.3",
+            "server": "win"
+          },
+          {
+            "binding": "95c4123f4661204676dd38f7eb6caf7bddec0a8231f03f30f814f34fb889173e",
+            "compatible": true,
+            "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+            "machine": "11",
+            "member": "152",
+            "missing": [],
+            "ok": true,
+            "platform": "Linux",
+            "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "5.15.3",
+            "server": "win"
+          }
+        ],
+        "metadata": {
+          "17567574884763263042": {
+            "submission.json": {
+              "id": "17567574884763263042",
+              "requestSha256": "c8edb0d98745e2f8e04bf76b19f269846b125d24cbe28af0e029b978712ef525",
+              "submission": {
+                "action": "submit",
+                "command": "3252019a-5a1f-4b59-8116-6c7692151192",
+                "experiment": "project:variant:Fig5Segments",
+                "ns": 3,
+                "parentOwner": "",
+                "parentReceiptSha256": "",
+                "parentRun": "",
+                "paused": false
+              },
+              "version": 1
+            },
+            "request.json": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "1",
+                  "controls": [],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+                "experiment": "project:variant:Fig5Segments",
+                "snapshotSha256": "253b65e0ae0414172dbe4c388883cb79967fd6031344ebad644aeeb890837ff1",
+                "source": {
+                  "amplitude": 1,
+                  "ns": 3,
+                  "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+                  "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                  "revision": "17567574884763263042"
+                }
+              },
+              "run": {
+                "execution": "background",
+                "initiatedBy": "browser",
+                "instanceId": "16913344264065866643",
+                "machineId": "11",
+                "mode": "fixed",
+                "ownerId": "152",
+                "projectId": "5",
+                "revision": "17567574884763263042",
+                "runId": "17567574884763263042"
+              }
+            },
+            "inputs.json": {
+              "files": [
+                {
+                  "bytes": 6306,
+                  "path": "Interface.xml",
+                  "sha256": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2"
+                },
+                {
+                  "bytes": 5415,
+                  "path": "Model_00.xml",
+                  "sha256": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e"
+                },
+                {
+                  "bytes": 4682,
+                  "path": "Parameters_00.xml",
+                  "sha256": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716"
+                },
+                {
+                  "bytes": 6635,
+                  "path": "README.md",
+                  "sha256": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"
+                },
+                {
+                  "bytes": 1759,
+                  "path": "project.ini",
+                  "sha256": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+                }
+              ],
+              "source": {
+                "amplitude": 1,
+                "ns": 3,
+                "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+                "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                "revision": "17567574884763263042"
+              },
+              "version": 3
+            },
+            "receipt.json": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "1",
+                  "controls": [],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+                "experiment": "project:variant:Fig5Segments",
+                "snapshotSha256": "253b65e0ae0414172dbe4c388883cb79967fd6031344ebad644aeeb890837ff1",
+                "source": {
+                  "amplitude": 1,
+                  "ns": 3,
+                  "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+                  "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                  "revision": "17567574884763263042"
+                }
+              },
+              "result": {
+                "artifactSha256": "1abf0fe028570273bcea0070d7eb2ff36c57865ec18b9a48818f3e64b73d8963",
+                "channels": [
+                  {
+                    "channelId": "1",
+                    "completedTicks": "3200"
+                  }
+                ],
+                "outcome": "completed",
+                "runId": "17567574884763263042"
+              },
+              "run": {
+                "execution": "background",
+                "initiatedBy": "browser",
+                "instanceId": "16913344264065866643",
+                "machineId": "11",
+                "mode": "fixed",
+                "ownerId": "152",
+                "projectId": "5",
+                "revision": "17567574884763263042",
+                "runId": "17567574884763263042"
+              }
+            }
+          },
+          "8950521885900179715": {
+            "submission.json": {
+              "id": "8950521885900179715",
+              "requestSha256": "18e24c2087429c1c886010c3e08a0b8d669304813e757d5538ef777ca10dce44",
+              "submission": {
+                "action": "submit",
+                "command": "69312a64-d15a-475e-8aae-61299ef5d0ab",
+                "experiment": "project:variant:Fig5Segments",
+                "ns": 2,
+                "parentOwner": "151",
+                "parentReceiptSha256": "36fb1d6d2905f4eba2e1dd4f20dc1c88774568a7268e42af3f8f51ca65a97dde",
+                "parentRun": "415751396245442882",
+                "paused": false
+              },
+              "version": 1
+            },
+            "request.json": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "1",
+                  "controls": [],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+                "experiment": "project:variant:Fig5Segments",
+                "snapshotSha256": "f8526cb61ca05966ce97ac2af6dd5207151793fa37d8cdb84e84faf5455160a6",
+                "source": {
+                  "amplitude": 1,
+                  "ns": 2,
+                  "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+                  "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                  "revision": "8950521885900179715"
+                }
+              },
+              "run": {
+                "execution": "background",
+                "initiatedBy": "browser",
+                "instanceId": "8771228765414161365",
+                "machineId": "11",
+                "mode": "fixed",
+                "ownerId": "152",
+                "projectId": "5",
+                "revision": "8950521885900179715",
+                "runId": "8950521885900179715"
+              }
+            },
+            "inputs.json": {
+              "files": [
+                {
+                  "bytes": 6306,
+                  "path": "Interface.xml",
+                  "sha256": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2"
+                },
+                {
+                  "bytes": 5415,
+                  "path": "Model_00.xml",
+                  "sha256": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4"
+                },
+                {
+                  "bytes": 4682,
+                  "path": "Parameters_00.xml",
+                  "sha256": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338"
+                },
+                {
+                  "bytes": 6635,
+                  "path": "README.md",
+                  "sha256": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"
+                },
+                {
+                  "bytes": 1759,
+                  "path": "project.ini",
+                  "sha256": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+                }
+              ],
+              "source": {
+                "amplitude": 1,
+                "ns": 2,
+                "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+                "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                "revision": "8950521885900179715"
+              },
+              "version": 3
+            },
+            "receipt.json": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "1",
+                  "controls": [],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+                "experiment": "project:variant:Fig5Segments",
+                "snapshotSha256": "f8526cb61ca05966ce97ac2af6dd5207151793fa37d8cdb84e84faf5455160a6",
+                "source": {
+                  "amplitude": 1,
+                  "ns": 2,
+                  "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+                  "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                  "revision": "8950521885900179715"
+                }
+              },
+              "result": {
+                "artifactSha256": "cb30937ef0f70196452f9736d85216663572ee8bbe46f910b7d4ef77ceeefccc",
+                "channels": [
+                  {
+                    "channelId": "1",
+                    "completedTicks": "3200"
+                  }
+                ],
+                "outcome": "completed",
+                "runId": "8950521885900179715"
+              },
+              "run": {
+                "execution": "background",
+                "initiatedBy": "browser",
+                "instanceId": "8771228765414161365",
+                "machineId": "11",
+                "mode": "fixed",
+                "ownerId": "152",
+                "projectId": "5",
+                "revision": "8950521885900179715",
+                "runId": "8950521885900179715"
+              }
+            }
+          },
+          "415751396245442882": {
+            "submission.json": {
+              "id": "415751396245442882",
+              "requestSha256": "dc705cbb2ca576716c2a51477e235e4140becb50c737223ee62b2dec1c55d85b",
+              "submission": {
+                "action": "submit",
+                "command": "66088110-a3bf-4022-ac3c-8a5695912f2d",
+                "experiment": "project:variant:Fig5Segments",
+                "ns": 2,
+                "parentOwner": "",
+                "parentReceiptSha256": "",
+                "parentRun": "",
+                "paused": true
+              },
+              "version": 1
+            },
+            "request.json": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "1",
+                  "controls": [],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+                "experiment": "project:variant:Fig5Segments",
+                "snapshotSha256": "785033157fb444afc48414ef00bf461805be19f3bef57c2f5e0291abf0cf3d2f",
+                "source": {
+                  "amplitude": 1,
+                  "ns": 2,
+                  "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+                  "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                  "revision": "415751396245442882"
+                }
+              },
+              "run": {
+                "execution": "background",
+                "initiatedBy": "browser",
+                "instanceId": "7575128463942483895",
+                "machineId": "11",
+                "mode": "fixed",
+                "ownerId": "151",
+                "projectId": "5",
+                "revision": "415751396245442882",
+                "runId": "415751396245442882"
+              }
+            },
+            "inputs.json": {
+              "files": [
+                {
+                  "bytes": 6306,
+                  "path": "Interface.xml",
+                  "sha256": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2"
+                },
+                {
+                  "bytes": 5415,
+                  "path": "Model_00.xml",
+                  "sha256": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4"
+                },
+                {
+                  "bytes": 4682,
+                  "path": "Parameters_00.xml",
+                  "sha256": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338"
+                },
+                {
+                  "bytes": 6635,
+                  "path": "README.md",
+                  "sha256": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"
+                },
+                {
+                  "bytes": 1759,
+                  "path": "project.ini",
+                  "sha256": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+                }
+              ],
+              "source": {
+                "amplitude": 1,
+                "ns": 2,
+                "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+                "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                "revision": "415751396245442882"
+              },
+              "version": 3
+            },
+            "receipt.json": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "1",
+                  "controls": [],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+                "experiment": "project:variant:Fig5Segments",
+                "snapshotSha256": "785033157fb444afc48414ef00bf461805be19f3bef57c2f5e0291abf0cf3d2f",
+                "source": {
+                  "amplitude": 1,
+                  "ns": 2,
+                  "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+                  "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                  "revision": "415751396245442882"
+                }
+              },
+              "result": {
+                "artifactSha256": "8b81e385f83b0984d5a7fb1cd7a81d1a954eb668ee330b071e930ff5a6d0d7b9",
+                "channels": [
+                  {
+                    "channelId": "1",
+                    "completedTicks": "3200"
+                  }
+                ],
+                "outcome": "completed",
+                "runId": "415751396245442882"
+              },
+              "run": {
+                "execution": "background",
+                "initiatedBy": "browser",
+                "instanceId": "7575128463942483895",
+                "machineId": "11",
+                "mode": "fixed",
+                "ownerId": "151",
+                "projectId": "5",
+                "revision": "415751396245442882",
+                "runId": "415751396245442882"
+              }
+            }
+          },
+          "1428669083002151747": {
+            "submission.json": {
+              "id": "1428669083002151747",
+              "requestSha256": "7789ead064d8ce6bddd03df854e9e534b9f12a3013b08fcd4e8d4afc61c35d98",
+              "submission": {
+                "action": "submit",
+                "command": "29be0616-3493-4bd1-9d3e-c66624efbe9d",
+                "experiment": "project:variant:Fig5Segments",
+                "ns": 3,
+                "parentOwner": "152",
+                "parentReceiptSha256": "5432d6b79a7d26fa1669c567491ce264c2ea1d120240001a9686b74de82685c1",
+                "parentRun": "17567574884763263042",
+                "paused": false
+              },
+              "version": 1
+            },
+            "request.json": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "1",
+                  "controls": [],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+                "experiment": "project:variant:Fig5Segments",
+                "snapshotSha256": "6b68b6957501825da76ba11d8b48d6cdba57a6c4941fbd301792eb8ed96d18b2",
+                "source": {
+                  "amplitude": 1,
+                  "ns": 3,
+                  "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+                  "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                  "revision": "1428669083002151747"
+                }
+              },
+              "run": {
+                "execution": "background",
+                "initiatedBy": "browser",
+                "instanceId": "8138782129653618473",
+                "machineId": "11",
+                "mode": "fixed",
+                "ownerId": "151",
+                "projectId": "5",
+                "revision": "1428669083002151747",
+                "runId": "1428669083002151747"
+              }
+            },
+            "inputs.json": {
+              "files": [
+                {
+                  "bytes": 6306,
+                  "path": "Interface.xml",
+                  "sha256": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2"
+                },
+                {
+                  "bytes": 5415,
+                  "path": "Model_00.xml",
+                  "sha256": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e"
+                },
+                {
+                  "bytes": 4682,
+                  "path": "Parameters_00.xml",
+                  "sha256": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716"
+                },
+                {
+                  "bytes": 6635,
+                  "path": "README.md",
+                  "sha256": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"
+                },
+                {
+                  "bytes": 1759,
+                  "path": "project.ini",
+                  "sha256": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+                }
+              ],
+              "source": {
+                "amplitude": 1,
+                "ns": 3,
+                "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+                "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                "revision": "1428669083002151747"
+              },
+              "version": 3
+            },
+            "receipt.json": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "1",
+                  "controls": [],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+                "experiment": "project:variant:Fig5Segments",
+                "snapshotSha256": "6b68b6957501825da76ba11d8b48d6cdba57a6c4941fbd301792eb8ed96d18b2",
+                "source": {
+                  "amplitude": 1,
+                  "ns": 3,
+                  "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+                  "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                  "revision": "1428669083002151747"
+                }
+              },
+              "result": {
+                "artifactSha256": "55cb54ad213b6fdb95c83813dacc77c989c2e1f0bdfd2a2cee1e0cf6d6ac3e6f",
+                "channels": [
+                  {
+                    "channelId": "1",
+                    "completedTicks": "3200"
+                  }
+                ],
+                "outcome": "completed",
+                "runId": "1428669083002151747"
+              },
+              "run": {
+                "execution": "background",
+                "initiatedBy": "browser",
+                "instanceId": "8138782129653618473",
+                "machineId": "11",
+                "mode": "fixed",
+                "ownerId": "151",
+                "projectId": "5",
+                "revision": "1428669083002151747",
+                "runId": "1428669083002151747"
+              }
+            }
+          }
+        },
+        "binaries": {
+          "portal": "739a62899b1f8d8c0ee72617b0ad3475200a2779313efbaab6aa4980267c0cd7",
+          "dispatcher": "dc72cf56c5f3389e59b1dba71929ee14de59a987c778601462a9b3807b51378b",
+          "compute": "ae5405f3c5bbc5e51aa0480b40b85ec271d8a9099feee7d593ff7e218a806054",
+          "console": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1"
+        },
+        "status": "passed",
+        "logSha256": "f6b4467d593a49f9f5353d7e10ae7381e439b187603d54aecdc94aba5cf63fa9"
+      }
+    },
+    "L12": {
+      "http": {
+        "runs": [
+          {
+            "created": "2026-12-30T22:47:35.234Z",
+            "desired": "run",
+            "id": "12642466343872569959",
+            "ns": 2,
+            "owner": "152",
+            "parentOwner": "151",
+            "parentReceiptSha256": "98e4d7a2de5f8b44a37941bcb63071b521c78c75165045e83cb6967c307fa398",
+            "parentRun": "3871207127744617357",
+            "receiptSha256": "95ae005129d90b0a77a3054ddaf4a50d1241ac920067c9f55d6b0beb6309b3eb",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:47:34.579Z",
+            "desired": "run",
+            "id": "16199236462580009303",
+            "ns": 3,
+            "owner": "151",
+            "parentOwner": "152",
+            "parentReceiptSha256": "c0b27b1f18c13d7adfdf3c6dbc1bb9d8b2ff61ad5c0d3af2553bd4dce35f70d5",
+            "parentRun": "12266554896783129985",
+            "receiptSha256": "ab9262af63fcacb7cd8d943a828c9139cc31f7fd4fa56b1f1afcbaf8d03bfb2f",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:47:26.452Z",
+            "desired": "run",
+            "id": "12266554896783129985",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "c0b27b1f18c13d7adfdf3c6dbc1bb9d8b2ff61ad5c0d3af2553bd4dce35f70d5",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:47:21.526Z",
+            "desired": "run",
+            "id": "3871207127744617357",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "98e4d7a2de5f8b44a37941bcb63071b521c78c75165045e83cb6967c307fa398",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "files": {
+          "12642466343872569959": {
+            "submission.json": "ba7ef27bea7bdebf676b455d8c82864579aa0ba9887b95db6b9388b3b08bdf8d",
+            "request.json": "580dd2a06227f0a30d0e47f7fda01224cfbd130e7ea2d2825195bd29fd937152",
+            "inputs.json": "43c27321812e8a8ec75d185948ecb530dc4b8b3c4f8d008508da1d5d88c88227",
+            "receipt.json": "95ae005129d90b0a77a3054ddaf4a50d1241ac920067c9f55d6b0beb6309b3eb",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "16199236462580009303": {
+            "submission.json": "584309439475f508781bc5c1325ccc2eff8f4da5d164993866b24418ee3b2f06",
+            "request.json": "88a7db211b822f11b736db89af27523434c6fe97976099d8de2866a2a14d5068",
+            "inputs.json": "70fa2ea7d4ac7c875ed0796cd8c7bbd0bfe75def56411f4bd0f755a206d8cc03",
+            "receipt.json": "ab9262af63fcacb7cd8d943a828c9139cc31f7fd4fa56b1f1afcbaf8d03bfb2f",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "12266554896783129985": {
+            "submission.json": "05c91550ff3a931775c6d93bc2e9630dacfe5273857f34d21dd0b9ecd612b854",
+            "request.json": "c8e0ff9412d7ef86c1475394aab4fae24fd9d523d43c809c121b481575e9ae00",
+            "inputs.json": "b9e425e104c432f616d26913e4c6aa099639052a392cb0700594ed52d749e412",
+            "receipt.json": "c0b27b1f18c13d7adfdf3c6dbc1bb9d8b2ff61ad5c0d3af2553bd4dce35f70d5",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "3871207127744617357": {
+            "submission.json": "81f33456f51a214aa066de34573c8407ee22374621d7c5020817b97ff937c68f",
+            "request.json": "ee1564f3cddb7cf7db88c708a3a249a5362a5a72d3858aee81096c9946bd2712",
+            "inputs.json": "cb5c954f4847c19484d0cab2176872a0120b71c1facf32ce42207c99787bf769",
+            "receipt.json": "98e4d7a2de5f8b44a37941bcb63071b521c78c75165045e83cb6967c307fa398",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          }
+        },
+        "difference": 0.004500769517913637,
+        "hashes": {
+          "2": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "3": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb"
+        },
+        "rejectedOtherControls": 3,
+        "status": "passed",
+        "binaries": {
+          "console": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+          "compute": "fbc33c59cd0cc9a3022b0994cf7b9a13f73e4ff0606533e44ce7181033251495",
+          "dispatcher": "a5fc7f8c0cdbf9b18cc88fc83bcf08c1fb132b11ab152b22c174ad82b8696b23",
+          "portal": "aca53a3541dadf9ea0064d31b8b22d6a9eee4f0101979dc947b979bd28df2a2d"
+        },
+        "logSha256": "4ccf58a42e028af3df1d2a285297e87b012a1d1ffc7bc1d50fb64e7a529f7d07"
+      },
+      "chromium": {
+        "status": "passed",
+        "browser": "chromium",
+        "runs": [
+          {
+            "created": "2026-12-30T22:52:17.643Z",
+            "desired": "run",
+            "id": "2229140474373590745",
+            "ns": 2,
+            "owner": "152",
+            "parentOwner": "151",
+            "parentReceiptSha256": "05aabd588357e2aaa6732b2d6720764d181ea51e150ec35f4f6c9a3891cc8a6a",
+            "parentRun": "1919567741061462554",
+            "receiptSha256": "e9b3e1067edc9a6856bd44303320e84d0b4e6a0376c6d4d06dd874208a0b07bc",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:52:12.924Z",
+            "desired": "run",
+            "id": "8684933440701211629",
+            "ns": 3,
+            "owner": "151",
+            "parentOwner": "152",
+            "parentReceiptSha256": "d5a5973a55b4ab5aebe04eadcebb91aa8e5b3141cc972a3f1a29a8b364e66e98",
+            "parentRun": "12091500117219493744",
+            "receiptSha256": "cb6bf291da5310a9311fdee9cd7c2076a585c67920ac33c322565a81cdb809a7",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:52:01.697Z",
+            "desired": "run",
+            "id": "12091500117219493744",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "d5a5973a55b4ab5aebe04eadcebb91aa8e5b3141cc972a3f1a29a8b364e66e98",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:51:55.850Z",
+            "desired": "run",
+            "id": "1919567741061462554",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "05aabd588357e2aaa6732b2d6720764d181ea51e150ec35f4f6c9a3891cc8a6a",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "comparison": {
+          "first": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "second": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb",
+          "maximum": 0.004500769517913637,
+          "tick": 856,
+          "timeMs": 107.125
+        },
+        "commands": [
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "f5110c2f5963408f5d987113450186e954882b373afd8f559b15b17040c66c7d",
+            "command": "0135d6c2-dea7-4104-a1c9-0cf34326c8ea",
+            "ns": 2,
+            "paused": true,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectResume",
+            "server": "win",
+            "binding": "f5110c2f5963408f5d987113450186e954882b373afd8f559b15b17040c66c7d",
+            "owner": "151",
+            "id": "1919567741061462554",
+            "command": "aaf0e078-faa8-4596-a940-00233a7a36f4"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "f5110c2f5963408f5d987113450186e954882b373afd8f559b15b17040c66c7d",
+            "command": "061df598-859c-48c8-a42c-bf621b9ea5dc",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "152",
+            "parentRun": "12091500117219493744",
+            "parentReceiptSha256": "d5a5973a55b4ab5aebe04eadcebb91aa8e5b3141cc972a3f1a29a8b364e66e98"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "65d9788d38d896aa9e09ac9324846c55cc104f760af50861afef75600747f9ef",
+            "command": "e12b495a-ca73-4487-a864-159ece3455b4",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "65d9788d38d896aa9e09ac9324846c55cc104f760af50861afef75600747f9ef",
+            "command": "ef9ca978-bd26-4f99-b042-b0a88b3138e9",
+            "ns": 2,
+            "paused": false,
+            "parentOwner": "151",
+            "parentRun": "1919567741061462554",
+            "parentReceiptSha256": "05aabd588357e2aaa6732b2d6720764d181ea51e150ec35f4f6c9a3891cc8a6a"
+          }
+        ],
+        "files": {
+          "2229140474373590745": {
+            "submission.json": "a08bcef7922e8dbc9d3591a3e81cd416fa5ad5954977189ac80248627221dfb4",
+            "request.json": "083e78c1a77c8a91579ddf4e01377f10c1e293de9b8cc759db52433c818d711f",
+            "inputs.json": "7e0cc1d94d4368d10237b39e21f9aed9594689e284ce45249079e6d7b105b69a",
+            "receipt.json": "e9b3e1067edc9a6856bd44303320e84d0b4e6a0376c6d4d06dd874208a0b07bc",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "8684933440701211629": {
+            "submission.json": "6610f8a6341c484d12c1c09e0f9ef09b3a82f2a1a0d036f1e2edd29a79e3ae93",
+            "request.json": "8d787c886a4b3e82250e538cf479b763dcec1d130da253fa144671fd8e271b6e",
+            "inputs.json": "5dbb779aa730e506dd0ea12a5e9cfd3aca574d273f7520862d0754a6c1eaecc8",
+            "receipt.json": "cb6bf291da5310a9311fdee9cd7c2076a585c67920ac33c322565a81cdb809a7",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "12091500117219493744": {
+            "submission.json": "2a0da8cbb209757592c303dafb067eac952362bcda69bee9508aa5947efdb96e",
+            "request.json": "7205b81961354f850a7dd05ec6f0b663e6c2cac8ca4751bb88fdd490d3726bc9",
+            "inputs.json": "6ee8b50863e0b23acd5bf6c24203093d6af1c8b613e6c956493372bff27e20e0",
+            "receipt.json": "d5a5973a55b4ab5aebe04eadcebb91aa8e5b3141cc972a3f1a29a8b364e66e98",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "1919567741061462554": {
+            "submission.json": "73d9e8d32e2b7cfbc6c9ef57c56b31eaec1c711b4b4837148c385fbc27fb8d25",
+            "request.json": "57b58c4725170acb95378713ead6a3b252aa69ed40a6f30684d4a7ec5f3e8cea",
+            "inputs.json": "b2bbb4c3807935954ce71e4eac5f3c75da48087ac38cad5fcb5dbdf3f9519834",
+            "receipt.json": "05aabd588357e2aaa6732b2d6720764d181ea51e150ec35f4f6c9a3891cc8a6a",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          }
+        },
+        "binaries": {
+          "console": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+          "compute": "fbc33c59cd0cc9a3022b0994cf7b9a13f73e4ff0606533e44ce7181033251495",
+          "dispatcher": "a5fc7f8c0cdbf9b18cc88fc83bcf08c1fb132b11ab152b22c174ad82b8696b23",
+          "portal": "a9a07031acdab908f7d7576be24513126c6f92f1a2d49c628eecaa8f4d7fadd4"
+        },
+        "logSha256": "da265b8df4d77e893c2abdc178bf98f413d30218c3f33f96c83a18668aaeea7e",
+        "shots": {
+          "chromium-shared-paused-320.png": "093a3d66e21dbf2a759e54bfdd1acd82a673c8f4edcf1fe569dca2c3876f0618",
+          "chromium-shared-pair-320.png": "dc1bcabd33007dcd101918ed62015bea0556c91d91914dc9a8b044aaa8c4aa8c",
+          "chromium-shared-reentry-1280.png": "dde64795595227a94823a4a23af687e01c2f83b804675a9ad13d65cd42e26dd3",
+          "chromium-shared-pair-1280.png": "4aa9b19a35167daa29aeadd580d039ae590e78c70223fed261c3e64a3f92f07f"
+        }
+      },
+      "firefox": {
+        "status": "passed",
+        "browser": "firefox",
+        "runs": [
+          {
+            "created": "2026-12-30T22:52:56.787Z",
+            "desired": "run",
+            "id": "16537135241696879680",
+            "ns": 2,
+            "owner": "152",
+            "parentOwner": "151",
+            "parentReceiptSha256": "c9a152899ac3122631e88b59ee0e776f948463c1a2127ddaa3431d142a38b792",
+            "parentRun": "88546808112785987",
+            "receiptSha256": "48f5e2fb4f6e1e579d533687c79e6e0cf94d79e4880fcecdc53d12af3cceffcc",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:52:51.726Z",
+            "desired": "run",
+            "id": "10320812055988540473",
+            "ns": 3,
+            "owner": "151",
+            "parentOwner": "152",
+            "parentReceiptSha256": "d932431867886d6e84a1371f80a3135f19a09dbb59e819331b608be83f35d283",
+            "parentRun": "13780395910329944863",
+            "receiptSha256": "36d6f966194cf3f79aa5dcb93a186b89f23c02495dc1cd1bf431c013ee6c7a0d",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:52:40.004Z",
+            "desired": "run",
+            "id": "13780395910329944863",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "d932431867886d6e84a1371f80a3135f19a09dbb59e819331b608be83f35d283",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:52:33.480Z",
+            "desired": "run",
+            "id": "88546808112785987",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "c9a152899ac3122631e88b59ee0e776f948463c1a2127ddaa3431d142a38b792",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "comparison": {
+          "first": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "second": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb",
+          "maximum": 0.004500769517913637,
+          "tick": 856,
+          "timeMs": 107.125
+        },
+        "commands": [
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "f5110c2f5963408f5d987113450186e954882b373afd8f559b15b17040c66c7d",
+            "command": "23f43672-f43d-4ab9-a6cd-e3a6e09ed3fd",
+            "ns": 2,
+            "paused": true,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectResume",
+            "server": "win",
+            "binding": "f5110c2f5963408f5d987113450186e954882b373afd8f559b15b17040c66c7d",
+            "owner": "151",
+            "id": "88546808112785987",
+            "command": "28af6b0b-be9b-4bd1-abb5-2b7ca6929d72"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "f5110c2f5963408f5d987113450186e954882b373afd8f559b15b17040c66c7d",
+            "command": "e4799b3a-e485-4c34-8b76-e13d1a317f9b",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "152",
+            "parentRun": "13780395910329944863",
+            "parentReceiptSha256": "d932431867886d6e84a1371f80a3135f19a09dbb59e819331b608be83f35d283"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "65d9788d38d896aa9e09ac9324846c55cc104f760af50861afef75600747f9ef",
+            "command": "15501874-8036-41c6-a628-b623a1d29fe8",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "65d9788d38d896aa9e09ac9324846c55cc104f760af50861afef75600747f9ef",
+            "command": "eb4a1ec3-2a90-4bc7-a85e-9bcfdb887486",
+            "ns": 2,
+            "paused": false,
+            "parentOwner": "151",
+            "parentRun": "88546808112785987",
+            "parentReceiptSha256": "c9a152899ac3122631e88b59ee0e776f948463c1a2127ddaa3431d142a38b792"
+          }
+        ],
+        "files": {
+          "16537135241696879680": {
+            "submission.json": "6791733c7492a0dce724db175884e0994ae6a80cd8868112edae2eddc6a1b435",
+            "request.json": "36395ef02ad6fb10bb4f30391b958b2009e2ee96db6480973d7dd4dab18e2776",
+            "inputs.json": "69b787ae561345cd4f1cf62cba8dddd6cecd297ec4120499aec41e90daa03d94",
+            "receipt.json": "48f5e2fb4f6e1e579d533687c79e6e0cf94d79e4880fcecdc53d12af3cceffcc",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "10320812055988540473": {
+            "submission.json": "0ffbdb1a92839dcd8bb0159cad7f3cf174b909c65ac56dbd6ea396387b3521e5",
+            "request.json": "cfcb55f340d41e405b166f63a4fc90529d870721149434ae984d30d403c47057",
+            "inputs.json": "d6cda27b7c38c8feb6d0845a45d0d35e3727c2e3456423380f6f9d1bde89679e",
+            "receipt.json": "36d6f966194cf3f79aa5dcb93a186b89f23c02495dc1cd1bf431c013ee6c7a0d",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "13780395910329944863": {
+            "submission.json": "e3f703ac897ebb504e18bde30593b6566c4efd22c7a550e893e95c4049606e3d",
+            "request.json": "50935cea2ff73231d5d439f8289b7dd5374158edba482130f07307b51833a493",
+            "inputs.json": "47f4e58ca79b63c06675a4cf5d581b920b60001316efeea4b230b25e7973ec30",
+            "receipt.json": "d932431867886d6e84a1371f80a3135f19a09dbb59e819331b608be83f35d283",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "88546808112785987": {
+            "submission.json": "b0f46f1479cccb97934512c55074b1276c40cc1cc29d4ce0f7ded2641bf19678",
+            "request.json": "9c0130e472b2a3fced8a464899d1757b7ec048730a22872229ab8135567fff54",
+            "inputs.json": "8fb3b68538ed3dd8f8cf401c37621317dcd24b3b1df4e01b3e777f3f393d3830",
+            "receipt.json": "c9a152899ac3122631e88b59ee0e776f948463c1a2127ddaa3431d142a38b792",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          }
+        },
+        "binaries": {
+          "console": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+          "compute": "fbc33c59cd0cc9a3022b0994cf7b9a13f73e4ff0606533e44ce7181033251495",
+          "dispatcher": "a5fc7f8c0cdbf9b18cc88fc83bcf08c1fb132b11ab152b22c174ad82b8696b23",
+          "portal": "a9a07031acdab908f7d7576be24513126c6f92f1a2d49c628eecaa8f4d7fadd4"
+        },
+        "logSha256": "67357e1a7ac89ddd8ffb96a3210e848a54d13574a47abaeb765057f62b6c0794",
+        "shots": {
+          "firefox-shared-paused-320.png": "1de30c6836f45172d88c451b015c14b9c31edebb160e9addd4af2ed609244ced",
+          "firefox-shared-pair-320.png": "a4343e4910e4af60d39198022b5c08cd4579444665104e064c9a19fd5e581df9",
+          "firefox-shared-reentry-1280.png": "ceca0b5ab36d766303679862692b3688b7b48d365f4f512f4497b91a9da9ddda",
+          "firefox-shared-pair-1280.png": "7d26d8aeaf98c45abec65699a479bfafdd634af26974d9b65a6254e298778880"
+        }
+      },
+      "lan": {
+        "runs": [
+          {
+            "created": "2026-12-30T22:53:25.719Z",
+            "desired": "run",
+            "id": "14006779732903295885",
+            "ns": 2,
+            "owner": "152",
+            "parentOwner": "151",
+            "parentReceiptSha256": "77a767506646194b76efbd6733d2b347d86d4b584257f3d25b452a41d44d3e99",
+            "parentRun": "17414447661182908552",
+            "receiptSha256": "cf382e55ac71dde3e50da88f1efe668e5edfda548d8cdd79843cbf50e2bcc496",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:53:25.055Z",
+            "desired": "run",
+            "id": "9218659134296194983",
+            "ns": 3,
+            "owner": "151",
+            "parentOwner": "152",
+            "parentReceiptSha256": "5362d85dfab92520cb5a9565dc50b63ff7baf36ad33c8a8a5e9132ae032671bc",
+            "parentRun": "13793012221370618171",
+            "receiptSha256": "9b9677f8309be84187f0ce2019d66521d4d516fd66356c06b91fd8a276b47f21",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:53:16.895Z",
+            "desired": "run",
+            "id": "13793012221370618171",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "5362d85dfab92520cb5a9565dc50b63ff7baf36ad33c8a8a5e9132ae032671bc",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:53:12.138Z",
+            "desired": "run",
+            "id": "17414447661182908552",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "77a767506646194b76efbd6733d2b347d86d4b584257f3d25b452a41d44d3e99",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "files": {
+          "14006779732903295885": {
+            "submission.json": "94c7508616bfaf158882defd7d9d4849edbe89298a4ffeac2726b02b3a5a761a",
+            "request.json": "ea6801715b8b48fee2cdd78b21d75990fe5a35c9412976c8e0bd70126a78ac6d",
+            "inputs.json": "1b54d8380749fc25d3deeb722c4bbbc618fdf49e2168270591d7ece80d5c9a7b",
+            "receipt.json": "cf382e55ac71dde3e50da88f1efe668e5edfda548d8cdd79843cbf50e2bcc496",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "9218659134296194983": {
+            "submission.json": "012c2f83d1d3e937227353324bb419f04c122fcf9dad74b5f486223ab97ff692",
+            "request.json": "3bca7aa6208345aa0295993a3380e1db7e7504d798b15fc10b51776b049661f3",
+            "inputs.json": "b93732e586beeb429f65616c009fc647650307b0de9b7db2d050094a72368c7e",
+            "receipt.json": "9b9677f8309be84187f0ce2019d66521d4d516fd66356c06b91fd8a276b47f21",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "13793012221370618171": {
+            "submission.json": "b684179c46d2c9d38e7bf6986c218bbb7995106121f3ebd5767c54f3eb4b7418",
+            "request.json": "cc5e987f562f420e1ac87dced3329099124080e4c032c6d7245b3ab325d40721",
+            "inputs.json": "883345ff6fa0040bd2bd3dcd3fb2278ed38237ef0d298ec619264f1a67c03a90",
+            "receipt.json": "5362d85dfab92520cb5a9565dc50b63ff7baf36ad33c8a8a5e9132ae032671bc",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "17414447661182908552": {
+            "submission.json": "cc84bcf11a7b990c0fcb16d5c21391db090df2ffcbe5e913dfd25faa7e453ca3",
+            "request.json": "9ab85abb1961cad502df9cebf17cab7e38358b6bfc0c75a7cd38ea9df12bddd3",
+            "inputs.json": "8fdd78a979a60a601d4d4bbad7b7155dba9b50b984c15f9aa4a438b2ed4e694b",
+            "receipt.json": "77a767506646194b76efbd6733d2b347d86d4b584257f3d25b452a41d44d3e99",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          }
+        },
+        "difference": 0.004500769517913637,
+        "hashes": {
+          "2": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "3": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb"
+        },
+        "rejectedOtherControls": 3,
+        "path": "Windows to Linux directly on the LAN",
+        "profiles": [
+          {
+            "binding": "dfc8be0da4ccf4f41546ec7b1b29087fd3fde7d83028c1538953c23d01f0952a",
+            "compatible": true,
+            "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+            "machine": "12",
+            "member": "151",
+            "missing": [],
+            "ok": true,
+            "platform": "Linux",
+            "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "6.2.4",
+            "server": "win"
+          },
+          {
+            "binding": "cd38a734b5ab3c82e7ab811e5785a2bd235c24df020d62da5cfc6b6a0118ccf3",
+            "compatible": true,
+            "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+            "machine": "12",
+            "member": "152",
+            "missing": [],
+            "ok": true,
+            "platform": "Linux",
+            "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "6.2.4",
+            "server": "win"
+          }
+        ],
+        "metadata": {
+          "14006779732903295885": {
+            "submission.json": {
+              "id": "14006779732903295885",
+              "requestSha256": "ea6801715b8b48fee2cdd78b21d75990fe5a35c9412976c8e0bd70126a78ac6d",
+              "submission": {
+                "action": "submit",
+                "command": "4fcc2b8f-e975-4f18-9cbe-11b5864862ba",
+                "experiment": "project:variant:Fig5Segments",
+                "ns": 2,
+                "parentOwner": "151",
+                "parentReceiptSha256": "77a767506646194b76efbd6733d2b347d86d4b584257f3d25b452a41d44d3e99",
+                "parentRun": "17414447661182908552",
+                "paused": false
+              },
+              "version": 1
+            },
+            "request.json": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "1",
+                  "controls": [],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+                "experiment": "project:variant:Fig5Segments",
+                "snapshotSha256": "1b54d8380749fc25d3deeb722c4bbbc618fdf49e2168270591d7ece80d5c9a7b",
+                "source": {
+                  "amplitude": 1,
+                  "ns": 2,
+                  "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+                  "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                  "revision": "14006779732903295885"
+                }
+              },
+              "run": {
+                "execution": "background",
+                "initiatedBy": "browser",
+                "instanceId": "8915258609384270133",
+                "machineId": "12",
+                "mode": "fixed",
+                "ownerId": "152",
+                "projectId": "5",
+                "revision": "14006779732903295885",
+                "runId": "14006779732903295885"
+              }
+            },
+            "inputs.json": {
+              "files": [
+                {
+                  "bytes": 6306,
+                  "path": "Interface.xml",
+                  "sha256": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2"
+                },
+                {
+                  "bytes": 5415,
+                  "path": "Model_00.xml",
+                  "sha256": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4"
+                },
+                {
+                  "bytes": 4682,
+                  "path": "Parameters_00.xml",
+                  "sha256": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338"
+                },
+                {
+                  "bytes": 6635,
+                  "path": "README.md",
+                  "sha256": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"
+                },
+                {
+                  "bytes": 1759,
+                  "path": "project.ini",
+                  "sha256": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+                }
+              ],
+              "source": {
+                "amplitude": 1,
+                "ns": 2,
+                "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+                "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                "revision": "14006779732903295885"
+              },
+              "version": 3
+            },
+            "receipt.json": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "1",
+                  "controls": [],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+                "experiment": "project:variant:Fig5Segments",
+                "snapshotSha256": "1b54d8380749fc25d3deeb722c4bbbc618fdf49e2168270591d7ece80d5c9a7b",
+                "source": {
+                  "amplitude": 1,
+                  "ns": 2,
+                  "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+                  "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                  "revision": "14006779732903295885"
+                }
+              },
+              "result": {
+                "artifactSha256": "4c2e924321357937ee17d932f801860f7ddc04ae055db20a8a6b084b802ebd6d",
+                "channels": [
+                  {
+                    "channelId": "1",
+                    "completedTicks": "3200"
+                  }
+                ],
+                "outcome": "completed",
+                "runId": "14006779732903295885"
+              },
+              "run": {
+                "execution": "background",
+                "initiatedBy": "browser",
+                "instanceId": "8915258609384270133",
+                "machineId": "12",
+                "mode": "fixed",
+                "ownerId": "152",
+                "projectId": "5",
+                "revision": "14006779732903295885",
+                "runId": "14006779732903295885"
+              }
+            }
+          },
+          "13793012221370618171": {
+            "submission.json": {
+              "id": "13793012221370618171",
+              "requestSha256": "cc5e987f562f420e1ac87dced3329099124080e4c032c6d7245b3ab325d40721",
+              "submission": {
+                "action": "submit",
+                "command": "cf816e76-d575-42a0-95a7-bf6c8594d316",
+                "experiment": "project:variant:Fig5Segments",
+                "ns": 3,
+                "parentOwner": "",
+                "parentReceiptSha256": "",
+                "parentRun": "",
+                "paused": false
+              },
+              "version": 1
+            },
+            "request.json": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "1",
+                  "controls": [],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+                "experiment": "project:variant:Fig5Segments",
+                "snapshotSha256": "883345ff6fa0040bd2bd3dcd3fb2278ed38237ef0d298ec619264f1a67c03a90",
+                "source": {
+                  "amplitude": 1,
+                  "ns": 3,
+                  "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+                  "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                  "revision": "13793012221370618171"
+                }
+              },
+              "run": {
+                "execution": "background",
+                "initiatedBy": "browser",
+                "instanceId": "5421393562401014501",
+                "machineId": "12",
+                "mode": "fixed",
+                "ownerId": "152",
+                "projectId": "5",
+                "revision": "13793012221370618171",
+                "runId": "13793012221370618171"
+              }
+            },
+            "inputs.json": {
+              "files": [
+                {
+                  "bytes": 6306,
+                  "path": "Interface.xml",
+                  "sha256": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2"
+                },
+                {
+                  "bytes": 5415,
+                  "path": "Model_00.xml",
+                  "sha256": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e"
+                },
+                {
+                  "bytes": 4682,
+                  "path": "Parameters_00.xml",
+                  "sha256": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716"
+                },
+                {
+                  "bytes": 6635,
+                  "path": "README.md",
+                  "sha256": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"
+                },
+                {
+                  "bytes": 1759,
+                  "path": "project.ini",
+                  "sha256": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+                }
+              ],
+              "source": {
+                "amplitude": 1,
+                "ns": 3,
+                "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+                "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                "revision": "13793012221370618171"
+              },
+              "version": 3
+            },
+            "receipt.json": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "1",
+                  "controls": [],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+                "experiment": "project:variant:Fig5Segments",
+                "snapshotSha256": "883345ff6fa0040bd2bd3dcd3fb2278ed38237ef0d298ec619264f1a67c03a90",
+                "source": {
+                  "amplitude": 1,
+                  "ns": 3,
+                  "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+                  "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                  "revision": "13793012221370618171"
+                }
+              },
+              "result": {
+                "artifactSha256": "e2a1e6db739fa844bb6c3ce49ff35f16a5493a674b45918df88d6bdc954a2664",
+                "channels": [
+                  {
+                    "channelId": "1",
+                    "completedTicks": "3200"
+                  }
+                ],
+                "outcome": "completed",
+                "runId": "13793012221370618171"
+              },
+              "run": {
+                "execution": "background",
+                "initiatedBy": "browser",
+                "instanceId": "5421393562401014501",
+                "machineId": "12",
+                "mode": "fixed",
+                "ownerId": "152",
+                "projectId": "5",
+                "revision": "13793012221370618171",
+                "runId": "13793012221370618171"
+              }
+            }
+          },
+          "9218659134296194983": {
+            "submission.json": {
+              "id": "9218659134296194983",
+              "requestSha256": "3bca7aa6208345aa0295993a3380e1db7e7504d798b15fc10b51776b049661f3",
+              "submission": {
+                "action": "submit",
+                "command": "f67de7aa-c35b-49cb-a6d7-0f8c203595f3",
+                "experiment": "project:variant:Fig5Segments",
+                "ns": 3,
+                "parentOwner": "152",
+                "parentReceiptSha256": "5362d85dfab92520cb5a9565dc50b63ff7baf36ad33c8a8a5e9132ae032671bc",
+                "parentRun": "13793012221370618171",
+                "paused": false
+              },
+              "version": 1
+            },
+            "request.json": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "1",
+                  "controls": [],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+                "experiment": "project:variant:Fig5Segments",
+                "snapshotSha256": "b93732e586beeb429f65616c009fc647650307b0de9b7db2d050094a72368c7e",
+                "source": {
+                  "amplitude": 1,
+                  "ns": 3,
+                  "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+                  "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                  "revision": "9218659134296194983"
+                }
+              },
+              "run": {
+                "execution": "background",
+                "initiatedBy": "browser",
+                "instanceId": "12755647020048182971",
+                "machineId": "12",
+                "mode": "fixed",
+                "ownerId": "151",
+                "projectId": "5",
+                "revision": "9218659134296194983",
+                "runId": "9218659134296194983"
+              }
+            },
+            "inputs.json": {
+              "files": [
+                {
+                  "bytes": 6306,
+                  "path": "Interface.xml",
+                  "sha256": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2"
+                },
+                {
+                  "bytes": 5415,
+                  "path": "Model_00.xml",
+                  "sha256": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e"
+                },
+                {
+                  "bytes": 4682,
+                  "path": "Parameters_00.xml",
+                  "sha256": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716"
+                },
+                {
+                  "bytes": 6635,
+                  "path": "README.md",
+                  "sha256": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"
+                },
+                {
+                  "bytes": 1759,
+                  "path": "project.ini",
+                  "sha256": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+                }
+              ],
+              "source": {
+                "amplitude": 1,
+                "ns": 3,
+                "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+                "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                "revision": "9218659134296194983"
+              },
+              "version": 3
+            },
+            "receipt.json": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "1",
+                  "controls": [],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+                "experiment": "project:variant:Fig5Segments",
+                "snapshotSha256": "b93732e586beeb429f65616c009fc647650307b0de9b7db2d050094a72368c7e",
+                "source": {
+                  "amplitude": 1,
+                  "ns": 3,
+                  "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+                  "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                  "revision": "9218659134296194983"
+                }
+              },
+              "result": {
+                "artifactSha256": "af9bab8227af244923e13797d5dfd4866a1d2946eb6dbd28d65cf23e4c324d4b",
+                "channels": [
+                  {
+                    "channelId": "1",
+                    "completedTicks": "3200"
+                  }
+                ],
+                "outcome": "completed",
+                "runId": "9218659134296194983"
+              },
+              "run": {
+                "execution": "background",
+                "initiatedBy": "browser",
+                "instanceId": "12755647020048182971",
+                "machineId": "12",
+                "mode": "fixed",
+                "ownerId": "151",
+                "projectId": "5",
+                "revision": "9218659134296194983",
+                "runId": "9218659134296194983"
+              }
+            }
+          },
+          "17414447661182908552": {
+            "submission.json": {
+              "id": "17414447661182908552",
+              "requestSha256": "9ab85abb1961cad502df9cebf17cab7e38358b6bfc0c75a7cd38ea9df12bddd3",
+              "submission": {
+                "action": "submit",
+                "command": "cbc5c849-3420-46a2-acc6-382b24a4747b",
+                "experiment": "project:variant:Fig5Segments",
+                "ns": 2,
+                "parentOwner": "",
+                "parentReceiptSha256": "",
+                "parentRun": "",
+                "paused": true
+              },
+              "version": 1
+            },
+            "request.json": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "1",
+                  "controls": [],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+                "experiment": "project:variant:Fig5Segments",
+                "snapshotSha256": "8fdd78a979a60a601d4d4bbad7b7155dba9b50b984c15f9aa4a438b2ed4e694b",
+                "source": {
+                  "amplitude": 1,
+                  "ns": 2,
+                  "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+                  "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                  "revision": "17414447661182908552"
+                }
+              },
+              "run": {
+                "execution": "background",
+                "initiatedBy": "browser",
+                "instanceId": "14668867982938397696",
+                "machineId": "12",
+                "mode": "fixed",
+                "ownerId": "151",
+                "projectId": "5",
+                "revision": "17414447661182908552",
+                "runId": "17414447661182908552"
+              }
+            },
+            "inputs.json": {
+              "files": [
+                {
+                  "bytes": 6306,
+                  "path": "Interface.xml",
+                  "sha256": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2"
+                },
+                {
+                  "bytes": 5415,
+                  "path": "Model_00.xml",
+                  "sha256": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4"
+                },
+                {
+                  "bytes": 4682,
+                  "path": "Parameters_00.xml",
+                  "sha256": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338"
+                },
+                {
+                  "bytes": 6635,
+                  "path": "README.md",
+                  "sha256": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"
+                },
+                {
+                  "bytes": 1759,
+                  "path": "project.ini",
+                  "sha256": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+                }
+              ],
+              "source": {
+                "amplitude": 1,
+                "ns": 2,
+                "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+                "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                "revision": "17414447661182908552"
+              },
+              "version": 3
+            },
+            "receipt.json": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "1",
+                  "controls": [],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+                "experiment": "project:variant:Fig5Segments",
+                "snapshotSha256": "8fdd78a979a60a601d4d4bbad7b7155dba9b50b984c15f9aa4a438b2ed4e694b",
+                "source": {
+                  "amplitude": 1,
+                  "ns": 2,
+                  "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+                  "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+                  "revision": "17414447661182908552"
+                }
+              },
+              "result": {
+                "artifactSha256": "b6e4d432f2fa76790fb70916694ea7eb001bb43299915431e1961d3517f64555",
+                "channels": [
+                  {
+                    "channelId": "1",
+                    "completedTicks": "3200"
+                  }
+                ],
+                "outcome": "completed",
+                "runId": "17414447661182908552"
+              },
+              "run": {
+                "execution": "background",
+                "initiatedBy": "browser",
+                "instanceId": "14668867982938397696",
+                "machineId": "12",
+                "mode": "fixed",
+                "ownerId": "151",
+                "projectId": "5",
+                "revision": "17414447661182908552",
+                "runId": "17414447661182908552"
+              }
+            }
+          }
+        },
+        "binaries": {
+          "portal": "739a62899b1f8d8c0ee72617b0ad3475200a2779313efbaab6aa4980267c0cd7",
+          "dispatcher": "dc72cf56c5f3389e59b1dba71929ee14de59a987c778601462a9b3807b51378b",
+          "compute": "fbc33c59cd0cc9a3022b0994cf7b9a13f73e4ff0606533e44ce7181033251495",
+          "console": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6"
+        },
+        "status": "passed",
+        "logSha256": "5e90d2830e97287a557e9d7661310136d2a803128717ed0f124cc35e5c952255"
+      }
+    }
+  },
+  "regression": {
+    "logSha256": "3a119e4e7423e517cd2683564319b553446209db5bb33f0fe9d2f3cbccdcb7dc",
+    "tests": [
+      "ResearchPortal.Browser.chromium",
+      "ResearchPortal.Browser.firefox",
+      "ResearchPortal.DataReader",
+      "ResearchPortal.Dispatch",
+      "ResearchPortal.Fig5Compare",
+      "ResearchPortal.Fig5Journal",
+      "ResearchPortal.Fig5PulseTrace",
+      "ResearchPortal.Fig5Schedule",
+      "ResearchPortal.Iris2022.Archive.chromium",
+      "ResearchPortal.Iris2022.Archive.firefox",
+      "ResearchPortal.Iris2022.Order.chromium",
+      "ResearchPortal.Iris2022.Order.firefox",
+      "ResearchPortal.Ledger",
+      "ResearchPortal.Network.Browsers",
+      "ResearchPortal.Network.MissingClass",
+      "ResearchPortal.Network.Segments",
+      "ResearchPortal.Network.Selection",
+      "ResearchPortal.Network.Shared",
+      "ResearchPortal.Network.SharedBrowsers",
+      "ResearchPortal.Network.Transport",
+      "ResearchPortal.RecordAddresses",
+      "ResearchPortal.RecordConditions",
+      "ResearchPortal.RecordOutcome",
+      "ResearchPortal.RecordReplay",
+      "ResearchPortal.RecordRoundTrip",
+      "ResearchPortal.RecordSchema",
+      "ResearchPortal.RecordTimeline",
+      "ResearchPortal.RunFiles.Designer",
+      "ResearchPortal.RunFiles.Failures",
+      "ResearchPortal.RunFiles.Inputs",
+      "ResearchPortal.RunFiles.Interactive",
+      "ResearchPortal.RunFiles.Receipts",
+      "ResearchPortal.RunFiles.Replay",
+      "ResearchPortal.RunFiles.Stimulus",
+      "ResearchPortal.Server.Boundaries",
+      "ResearchPortal.Server.Bridge",
+      "ResearchPortal.Server.IrisBridge",
+      "ResearchPortal.Server.Lifecycle",
+      "ResearchPortal.Server.Resources",
+      "ResearchPortal.Server.Timeout",
+      "ResearchPortal.Verifiers"
+    ],
+    "python": 301
+  },
+  "report_sha256": "03b5035a82ef7ead13c00d4ff299511d3dbc4d121c231a138ae4bf243c549bae"
+}
