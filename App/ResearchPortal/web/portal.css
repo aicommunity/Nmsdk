@@ -154,6 +154,18 @@ dialog a{display:block;margin:8px 0}
 #instancePanel{margin-top:20px}
 #instancePanel .panelHead{flex-wrap:wrap;gap:8px}
 #instanceNote{margin-top:6px}
+#openPanel{margin-top:16px;padding:14px 18px;font-size:14px;border:1px solid var(--stroke);border-radius:12px;background:var(--paper);overflow-wrap:anywhere}
+#openTitle,#openConfirmTitle{display:block;font-size:16px}
+#openPanel .storageHead p,.openToken,#openHistoryLabel{color:var(--muted)}
+#openPanel .storageHead p,#openScope{margin-top:4px}
+#openPanel .storageButtons{margin-top:10px}
+#openPanel .primary{margin:0}
+#openDetails,#openConfirmation{border-top:1px solid var(--stroke);margin-top:12px;padding-top:12px}
+#openHistoryLabel{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-bottom:10px}
+#openHistory{font:inherit;color:var(--ink);border:1px solid #849f9a;border-radius:8px;padding:7px;min-height:40px;max-width:100%;background:white}
+#openNote{margin-top:5px;font-weight:600;color:var(--strong);font-variant-numeric:tabular-nums}
+#openPanel:is([data-phase=unknown],[data-phase=unconfirmed],[data-phase=missing],[data-phase=rejected]) #openNote{color:#85490e}
+#openCommand{font-size:13px}
 #instancePanel[data-state=offline] #instanceNote,#instances [data-current=false] .instanceStatus{color:var(--rust)}
 #instances,.instanceWindows{list-style:none;padding:0;margin:0}
 #instances>li{
@@ -257,6 +269,8 @@ dialog a{display:block;margin:8px 0}
 }
 @media(max-width:700px){
   #instances>li{grid-template-columns:minmax(0,1fr)}
+  #openPanel{padding:12px}
+  #openNew,#openHistory{width:100%}
   .instanceIdentity{display:flex;gap:3px 12px;flex-wrap:wrap}
   .instanceStatus{width:100%}
   .instanceWindows{gap:7px}

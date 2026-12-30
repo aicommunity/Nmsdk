@@ -15,12 +15,17 @@ class DesktopDirectory final : public QObject {
 public:
     DesktopDirectory();
     QJsonObject list() const;
+    bool available() const { return !folder_.isEmpty(); }
+    bool full() const;
+    using Confirm = std::function<void(const QString&)>;
+    void confirmOpening(QObject* client, const QString& pid, const QString& opening, Confirm reply) const;
     using Reply = std::function<void(const QJsonObject&)>;
     void request(QObject* client, const QJsonObject& command, Reply reply) const;
 
 private:
     struct Entry {
         QString pid;
+        QString opening;
         QJsonObject state;
         qint64 confirmed = -1;
         bool pending = false;

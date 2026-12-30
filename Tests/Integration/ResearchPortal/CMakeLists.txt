@@ -133,7 +133,7 @@ add_executable(DesktopDirectoryTest DesktopDirectoryTest.cpp
 target_link_libraries(DesktopDirectoryTest PRIVATE NeuroModelerDesktop NeuroModelerPortalCore)
 set_target_properties(DesktopDirectoryTest PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
-foreach(group IN ITEMS Schema Lifecycle)
+foreach(group IN ITEMS Schema Lifecycle Opening)
     add_test(NAME ResearchPortal.Desktop.${group} COMMAND DesktopDirectoryTest "${group}")
     set_tests_properties(ResearchPortal.Desktop.${group} PROPERTIES TIMEOUT 45)
     if(WIN32)
@@ -155,7 +155,10 @@ if(TARGET NeuroModeler AND TEST ResearchPortal.Dispatch)
     add_test(NAME ResearchPortal.Background.Http
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/background_designer.py"
                 ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>")
-    set(_desktop_tests ResearchPortal.Desktop.Instances ResearchPortal.Designer.Instances
+    set(_opening_args -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/open_designer.py" ${_dispatch_args}
+        --gui "$<TARGET_FILE:NeuroModeler>")
+    add_test(NAME ResearchPortal.Open.Http COMMAND "${Python3_EXECUTABLE}" ${_opening_args})
+    set(_desktop_tests ResearchPortal.Open.Http ResearchPortal.Desktop.Instances ResearchPortal.Designer.Instances
                        ResearchPortal.Save.Http ResearchPortal.Background.Http)
     if(NMSDK_PORTAL_BROWSER_PYTHON)
         foreach(browser IN ITEMS chromium firefox)
@@ -171,7 +174,9 @@ if(TARGET NeuroModeler AND TEST ResearchPortal.Dispatch)
             add_test(NAME ResearchPortal.Background.${browser}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/background_designer.py"
                         ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>" --browser "${browser}")
-            list(APPEND _desktop_tests ResearchPortal.Desktop.${browser} ResearchPortal.Designer.${browser}
+            add_test(NAME ResearchPortal.Open.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_opening_args} --browser "${browser}")
+            list(APPEND _desktop_tests ResearchPortal.Open.${browser} ResearchPortal.Desktop.${browser} ResearchPortal.Designer.${browser}
                  ResearchPortal.Save.${browser} ResearchPortal.Background.${browser})
         endforeach()
     endif()

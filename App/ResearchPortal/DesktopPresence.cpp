@@ -72,7 +72,7 @@ bool validDesktopState(const QJsonObject& state)
            (project.value("open").toBool() || (label.isEmpty() && channels == 0));
 }
 
-bool DesktopPresence::start(Snapshot read, Handler handler)
+bool DesktopPresence::start(Snapshot read, Handler handler, Opening opening)
 {
     if (!read || marker_) return false;
     const auto root = presenceFolder();
@@ -87,7 +87,7 @@ bool DesktopPresence::start(Snapshot read, Handler handler)
     if (!server_.listen(presenceName(root,id))) return false;
     marker_ = std::move(marker);
     id_ = id;
-    callbacks_ = std::make_shared<Callbacks>(Callbacks{std::move(read),std::move(handler)});
+    callbacks_ = std::make_shared<Callbacks>(Callbacks{std::move(read),std::move(handler),std::move(opening)});
     connect(&server_, &QLocalServer::newConnection, this, &DesktopPresence::accept, Qt::UniqueConnection);
     connect(QCoreApplication::instance(), &QCoreApplication::aboutToQuit, this,
             &DesktopPresence::stop, Qt::UniqueConnection);
@@ -153,7 +153,21 @@ void DesktopPresence::accept()
                     reply = {{"ok",false},{"error","editor_busy"}};
                 } else {
                     QScopedValueRollback<bool> guard(callbacks->busy,true);
-                    if (snapshot) reply = {{"ok",true},{"state",callbacks->read()}};
+                    if (snapshot) {
+                        reply = {{"ok",true},{"state",callbacks->read()}};
+                        // Private correlation for a dispatcher-created window only.
+                        // Do not put this token in the discovery file or public state.
+                        if (callbacks->opening) {
+                            const auto token = callbacks->opening();
+                            if (!token.isEmpty()) {
+                                if (!designer::validUuid(token)) {
+                                    if (connected) connected->abort();
+                                    return;
+                                }
+                                reply.insert("opening",token);
+                            }
+                        }
+                    }
                     else if (callbacks->handle) reply = callbacks->handle(request);
                     else reply = {{"ok",false},{"error","unavailable"}};
                 }

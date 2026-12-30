@@ -338,6 +338,57 @@ void bridge(PortalServer& server)
     const auto encode = [](const QJsonObject& value) {
         return QJsonDocument(value).toJson(QJsonDocument::Compact);
     };
+    const auto instancePost = [&](const QByteArray& body) {
+        return post(body).replace("POST /api/runs ", "POST /api/instances ");
+    };
+    const QJsonObject newWindow{{"action","openFig5"},{"command",editObject.value("command")}};
+    const QJsonObject pollWindow{{"action","openStatus"},{"command",editObject.value("command")}};
+    const auto opening=encode(newWindow);
+    status(exchange(server,instancePost(opening).replace(origin,"")),403);
+    status(exchange(server,instancePost(opening).replace(tag,"")),403);
+    status(exchange(server,instancePost(opening).replace(type,"Content-Type: text/plain\r\n")),415);
+    status(exchange(server,post(opening)),400);
+    status(exchange(server,designerPost(opening)),400);
+    for (const auto& bad:{QByteArray(opening).replace("a123","A123"),
+                         QByteArray(opening).replace("}",",\"path\":\"private\"}"),
+                         QByteArray(opening).replace("}",",\"action\":\"openStatus\"}"),
+                         QByteArray(opening).replace("openFig5","open"),
+                         edit,submit,inspect})
+        status(exchange(server,instancePost(bad)),400);
+    CHECK(received.isEmpty());
+    const QJsonObject started{{"ok",true},{"phase","starting"},{"command",newWindow.value("command")}};
+    auto ready=started;
+    ready.insert("phase","ready");
+    ready.insert("id","1234");
+    ready.insert("pid","5678");
+    auto notConfirmed=started;
+    notConfirmed.insert("phase","unconfirmed");
+    const auto verifyOpening=[&](const QJsonObject& request,const QByteArray& response,int expected) {
+        reply=response;
+        const auto result=exchange(server,instancePost(encode(request)));
+        status(result,expected);
+        CHECK(received.size()==1 && received.takeFirst()==encode(request)+'\n');
+        if (expected==200 || expected==409) CHECK(result.endsWith("\r\n\r\n"+response));
+        else CHECK(!result.contains("private") && !result.contains("5678") &&
+                   result.contains(expected==503 ? "outcome_unknown" : "invalid_dispatcher_reply"));
+    };
+    for (const auto& req:{newWindow,pollWindow}) {
+        for (const auto& good:{started,notConfirmed,ready}) verifyOpening(req,encode(good),200);
+        verifyOpening(req,encode({{"ok",false},{"error","invalid_source"}}),409);
+        const int reject=req==newWindow ? 503 : 502;
+        for (const auto& bad:{encode(ready).replace("\"5678\"","5678"),
+                             encode(ready).replace("1234\"","01234\""),
+                             encode(ready).replace("ready","starting"),
+                             encode(ready).replace("a123","b123"),
+                             encode(ready).replace("}",",\"opening\":\"private\"}"),
+                             encode(started).replace("starting","ready"),
+                             encode(ready).replace("}",",\"id\":\"1234\"}"),
+                             encode({{"ok",false},{"error","private"}})})
+            verifyOpening(req,bad,reject);
+    }
+    const auto missing=encode({{"ok",false},{"error","open_missing"}});
+    verifyOpening(pollWindow,missing,409);
+    verifyOpening(newWindow,missing,503);
     for (const auto& body : {projectSubmit,QByteArray(projectSubmit).replace("false","true")}) {
         reply = encode({{"ok",true},{"id","17"}});
         const auto request = post(body);

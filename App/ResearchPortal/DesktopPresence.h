@@ -20,7 +20,8 @@ class DesktopPresence final : public QObject {
 public:
     using Snapshot = std::function<QJsonObject()>;
     using Handler = std::function<QJsonObject(const QJsonObject&)>;
-    bool start(Snapshot read, Handler handler = {});
+    using Opening = std::function<QString()>;
+    bool start(Snapshot read, Handler handler = {}, Opening opening = {});
     void stop();
     ~DesktopPresence() override;
     QString id() const { return id_; }
@@ -32,6 +33,7 @@ private:
     struct Callbacks {
         Snapshot read;
         Handler handle;
+        Opening opening;
         bool busy = false;
     };
     std::shared_ptr<Callbacks> callbacks_;
