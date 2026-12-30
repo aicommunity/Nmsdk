@@ -46,6 +46,8 @@
 
 [Две консоли Fig5](LabSession.md) помогают различить скрытое окно лаборатории и независимое задание в очереди, а затем сравнить записи по именам столбцов.
 
+[Управление одним запуском из двух интерфейсов](LabControl.md) позволяет передавать шаг, паузу, продолжение и остановку между лабораторией и браузером и проверять, какое действие приняла программа.
+
 ### Порядок разработки
 
 В Nmsdk, Bin, Rdk и Nmsdk-PulseLib используется ветка `feature/neuromodeler-research-portal`. Основанием служит свой коммит develop2 в каждом репозитории. Четыре другие библиотеки остаются на закреплённых ревизиях. Если потребуется их менять, сначала создайте такие же ветки от проверенных develop2.
@@ -116,6 +118,8 @@ The [opening exercise](Opening.md) distinguishes three Designer instances with t
 The [recovery exercise](Recovery.md) covers a lost reply when opening a copy, saving a project or preparing a calculation.
 
 The [two-console exercise](LabSession.md) tracks a hidden laboratory and a separate queue worker across a dispatcher restart and compares both traces by column name.
+
+The [laboratory control exercise](LabControl.md) follows one worker across both interfaces and checks command receipts, an interrupted trace and the independent queue.
 
 The [in-app exercise](ApplicationRun.md) covers two simultaneous Designer processes, pause and resume across interfaces, partial cancellation and exit before the first step.
 
