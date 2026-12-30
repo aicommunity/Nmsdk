@@ -6,14 +6,13 @@ import json
 from pathlib import Path
 import re
 import shutil
-import tempfile
 from xml.etree import ElementTree
 import zlib
 
 from background_designer import ADDRESS, VARIANT, refused, request, source, source_id
 from designer_integration import Designer, edit, project_files, valid_uuid, verify_state
 from designer_steps import verify
-from desktop_integration import environment, fig5, launch, uint64
+from desktop_integration import DesktopTemp, environment, fig5, launch, uint64
 from dispatch_integration import Session, command, read, require, sha, stop, until
 from live_designer import step
 from save_designer import operation, snapshot
@@ -440,7 +439,7 @@ def main():
         setattr(args, name, getattr(args, name).resolve(strict=True))
     require(not args.driver.samefile(args.gui), "Separate Qt driver and regular GUI required")
     files = fig5(args.project)
-    with tempfile.TemporaryDirectory(prefix="nm-a-") as root, ExitStack() as stack:
+    with DesktopTemp(prefix="nm-a-") as root, ExitStack() as stack:
         base = Path(root).resolve()
         instances, copies = base / "instances", base / "copies"
         for path in (instances, copies, base / "ipc"):
