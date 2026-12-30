@@ -52,7 +52,9 @@
 #iris2022 thead th{color:var(--muted);font-size:14px;background:var(--paper)}
 #iris2022 .irisControls{align-items:end}
 #iris2022 .irisControls label{flex:1 1 112px}
-#iris2022 .irisControls button{flex:1 1 155px}
+#iris2022 .irisControls button{flex:1 1 190px;white-space:normal;height:auto;min-height:42px}
+#iris2022 #irisOrderConditions{margin-top:14px;overflow-wrap:anywhere}
+#iris2022 #irisOrderConditions p{margin-block:8px}
 #iris2022 .irisRange{max-width:330px;margin-top:16px}
 #iris2022 label{display:grid;gap:6px;font-size:14px;min-width:0}
 #iris2022 select,#iris2022 input:not([type=radio]){
