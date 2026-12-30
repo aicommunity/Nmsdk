@@ -12,6 +12,7 @@
 #include <QJsonDocument>
 #include <QSignalBlocker>
 #include <QTableWidget>
+#include <algorithm>
 #include <cmath>
 #include <utility>
 
@@ -500,8 +501,12 @@ void NativeQueueDialog::updateRows(const QJsonArray& rows)
         const auto state=row.value("state").toString();
         const auto origin=row.value("initiatedBy")=="window" ? local("Проектировщик","Designer")
                                                             : local("Браузер","Browser");
-        const auto status=interactive(row) ? stateText(state)+local(" · интерактивный"," · interactive")
+        // Keep both the phase and the mode readable on compact displays.
+        const auto status=interactive(row) ? stateText(state)+local("\nИнтерактивный","\nInteractive")
                                            : stateText(state);
+        const auto single=table_->verticalHeader()->defaultSectionSize();
+        const auto height=interactive(row) ? std::max(single,2*table_->fontMetrics().lineSpacing()+8) : single;
+        if (table_->rowHeight(i)!=height) table_->setRowHeight(i,height);
         const QStringList values{id, origin,
             QString::number(source.value("amplitude").toDouble(1),'g',17),
             status,QStringLiteral("%1 / 3200").arg(row.value("ticks").toInt())};

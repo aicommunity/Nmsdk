@@ -8,10 +8,16 @@
 #include "../ResearchPortal/CanonicalFig5.h"
 #include "../ResearchPortal/DesignerSource.h"
 
+#include <QCheckBox>
+#include <QComboBox>
 #include <QDesktopServices>
 #include <QDialogButtonBox>
+#include <QJsonArray>
+#include <QLineEdit>
 #include <QScopedValueRollback>
+#include <QSignalBlocker>
 #include <QUrl>
+#include <cmath>
 
 namespace NMSDK::portal {
 namespace {
@@ -112,6 +118,70 @@ ApplicationRunDialog::ApplicationRunDialog(UGEngineControlWidget& host,Command c
     progress_->setAccessibleName(local("Выполнено тактов","Completed steps"));
     layout->addWidget(progress_);
     origin_=label("nmApplicationOrigin");
+    interactive_=new QCheckBox(local("Менять амплитуду по тактам","Schedule amplitude changes by tick"),this);
+    interactive_->setObjectName("nmApplicationInteractive");
+    layout->addWidget(interactive_);
+
+    stimulus_=new QWidget(this);
+    stimulus_->setObjectName("nmApplicationStimulus");
+    auto* panel=new QVBoxLayout(stimulus_);
+    panel->setContentsMargins(0,0,0,0);
+    panel->setSpacing(6);
+    auto* counts=new QHBoxLayout;
+    scheduled_=new QLabel(stimulus_);
+    scheduled_->setObjectName("nmApplicationScheduled");
+    applied_=new QLabel(stimulus_);
+    applied_->setObjectName("nmApplicationApplied");
+    counts->addWidget(scheduled_);
+    counts->addStretch();
+    counts->addWidget(applied_);
+    panel->addLayout(counts);
+    changes_=new QComboBox(stimulus_);
+    changes_->setObjectName("nmApplicationChanges");
+    changes_->setAccessibleName(local("Команды в порядке приёма","Commands in submission order"));
+    changes_->setSizePolicy(QSizePolicy::Ignored,QSizePolicy::Fixed);
+    changes_->setMaxVisibleItems(8);
+    connect(changes_,QOverload<int>::of(&QComboBox::currentIndexChanged),this,[this](int index){
+        changes_->setToolTip(changes_->itemData(index,Qt::ToolTipRole).toString());
+    });
+    panel->addWidget(changes_);
+    unconfirmed_=new QLabel(stimulus_);
+    unconfirmed_->setObjectName("nmApplicationUnconfirmed");
+    panel->addWidget(unconfirmed_);
+    inputs_=new QWidget(stimulus_);
+    auto* fields=new QHBoxLayout(inputs_);
+    fields->setContentsMargins(0,0,0,0);
+    const auto editor=[&](const char* name,const QString& title,int stretch) {
+        auto* caption=new QLabel(title,inputs_);
+        auto* field=new QLineEdit(inputs_);
+        field->setObjectName(name);
+        field->setAccessibleName(title);
+        caption->setBuddy(field);
+        fields->addWidget(caption);
+        fields->addWidget(field,stretch);
+        connect(field,&QLineEdit::textChanged,this,&ApplicationRunDialog::editStimulus);
+        return field;
+    };
+    tick_=editor("nmApplicationTick",local("Такт","Tick"),1);
+    tick_->setMinimumWidth(tick_->fontMetrics().horizontalAdvance("3198…3199")+16);
+    amplitude_=editor("nmApplicationAmplitude",local("Амплитуда","Amplitude"),2);
+    amplitude_->setPlaceholderText(local("от 0 до 1","0 to 1"));
+    stimulate_=new QPushButton(local("Запланировать","Schedule"),inputs_);
+    stimulate_->setObjectName("nmApplicationStimulate");
+    reviewDraft_=new QPushButton(local("Сверить ввод","Review input"),inputs_);
+    reviewDraft_->setObjectName("nmApplicationReview");
+    for (auto* button:{stimulate_,reviewDraft_}) {
+        button->setAutoDefault(false);
+        fields->addWidget(button);
+    }
+    panel->addWidget(inputs_);
+    layout->addWidget(stimulus_);
+    connect(stimulate_,&QPushButton::clicked,this,[this]{send("applicationStimulate");});
+    connect(reviewDraft_,&QPushButton::clicked,this,[this] {
+        draftControl_=run_.value("control").toString();
+        editStimulus();
+        report({});
+    });
     path_=label("nmApplicationPath");
     path_->setMinimumWidth(0);
     path_->setSizePolicy(QSizePolicy::Ignored,QSizePolicy::Preferred);
@@ -180,12 +250,15 @@ QJsonObject ApplicationRunDialog::accepted() const
 
 void ApplicationRunDialog::recordAction(const QString& command,bool window)
 {
+    // The reply cache is bounded. An accepted UUID must still be spent
+    // after eviction, even if a client supplies a fresh control token.
+    if (run_.contains("stimuli")) commands_.insert(command);
     run_["actor"]=actor(window);
     run_["command"]=command;
     run_["control"]=uuid();
 }
 
-QJsonObject ApplicationRunDialog::begin(const QJsonObject& source,const QString& label,bool window)
+QJsonObject ApplicationRunDialog::begin(const QJsonObject& source,const QString& label,bool window,bool interactive)
 {
     if (active() || busy()) return failed("calculation_active");
     QScopedValueRollback<bool> lock(changing_,true);
@@ -198,7 +271,8 @@ QJsonObject ApplicationRunDialog::begin(const QJsonObject& source,const QString&
     auto files=std::make_unique<ApplicationFiles>(model,parameters);
     const auto path=QString::fromLocal8Bit(host_.engineApplication()->GetProjectPath().c_str());
     // Reserve the run and its immutable inputs before touching transient state.
-    if (!files->begin(source,window?Interface::Window:Interface::Browser,path,reason)) {
+    const auto mode=interactive?ExperimentMode::Interactive:ExperimentMode::Fixed;
+    if (!files->begin(source,window?Interface::Window:Interface::Browser,path,reason,mode)) {
         qWarning() << "Cannot reserve Designer result" << reason;
         return failed("storage_failed");
     }
@@ -206,10 +280,20 @@ QJsonObject ApplicationRunDialog::begin(const QJsonObject& source,const QString&
     files_=std::move(files);
     runLabel_=label;
     review_={};
+    commands_.clear();
+    clearStimulus();
+    interactive_->setChecked(false);
     run_={{"source",source},{"runId",files_->runId()},{"phase","paused"},{"ticks",0},
           {"initiatedBy",actor(window)},{"error",""},{"artifactSha256",""}};
+    if (interactive) {
+        run_["mode"]="interactive";
+        run_["stimuli"]=QJsonArray{};
+        run_["applied"]=0;
+        run_["unconfirmed"]=0;
+    }
     recordAction(source.value("command").toString(),window);
-    if (!engine_->prepare(host_,input,source.value("modelSha256").toString())) {
+    if (!engine_->prepare(host_,input,source.value("modelSha256").toString(),
+                          interactive?&files_->initial():nullptr)) {
         publish();
         return failed(run_.value("error").toString());
     }
@@ -229,14 +313,18 @@ QJsonObject ApplicationRunDialog::control(const QJsonObject& request,bool window
     if (request.value("runId")!=run_.value("runId") || request.value("control")!=run_.value("control"))
         return failed("run_changed");
     const auto action=request.value("action");
-    if (!active() || (action=="applicationResume" && engine_->phase()!=Phase::Paused) ||
-        (action=="applicationPause" && engine_->phase()!=Phase::Running))
-        return failed("invalid_transition");
+    if (!active()) return failed("invalid_transition");
+    const auto command=request.value("command").toString();
+    if (commands_.contains(command)) return failed("command_conflict");
     QScopedValueRollback<bool> lock(changing_,true);
+    if (action=="applicationStimulate") return stimulate(request,window);
+    bool success=false;
+    if (action=="applicationResume" && engine_->phase()==Phase::Paused) success=engine_->resume();
+    else if (action=="applicationPause" && engine_->phase()==Phase::Running) success=engine_->pause();
+    else if (action=="applicationCancel") success=engine_->cancel();
+    else return failed("invalid_transition");
     batch_.stop();
-    const bool success=action=="applicationResume"?engine_->resume():
-                       action=="applicationPause"?engine_->pause():engine_->cancel();
-    recordAction(request.value("command").toString(),window);
+    recordAction(command,window);
     if (!active()) publish();
     else {
         run_["phase"]=engine_->phase()==Phase::Running?"running":"paused";
@@ -245,6 +333,46 @@ QJsonObject ApplicationRunDialog::control(const QJsonObject& request,bool window
     }
     if (!success || run_.value("phase")=="failed") return failed(run_.value("error").toString());
     return accepted();
+}
+
+QJsonObject ApplicationRunDialog::stimulate(const QJsonObject& request,bool window)
+{
+    if (!run_.contains("stimuli")) return failed("interactive_only");
+    if (engine_->phase()!=Phase::Paused) return failed("invalid_transition");
+    const int tick=request.value("tick").toInt(-1);
+    if (tick<0 || quint64(tick)>=DesignerExperiment::target) return failed("invalid_transition");
+    if (quint64(tick)<engine_->ticks()) return failed("schedule_late");
+    const double value=request.value("amplitude").toDouble(-1.);
+    if (!std::isfinite(value) || value<0. || value>1.) return failed("invalid_amplitude");
+    auto list=run_.value("stimuli").toArray();
+    if (list.size()>=int(Fig5Journal::capacity)) return failed("schedule_full");
+    const auto command=request.value("command").toString();
+    const auto& initial=files_->initial();
+    const Fig5Command change{Id(list.size()+1),initial.run.runId,initial.channels.front().channelId,
+        window?Actor::Window:Actor::Browser,{"PGenerator","Amplitude","1"},quint64(tick),value};
+    list.append(QJsonObject{{"command",command},{"actor",actor(window)},{"tick",tick},{"amplitude",value}});
+    QString error;
+    if (!engine_->schedule(change,error)) {
+        // Ordinary refusals leave both the pause and the control token intact.
+        // A changed model detected at this boundary closes the session.
+        if (active()) return failed(error);
+        run_["control"]=uuid();
+        publish();
+        return failed(run_.value("error").toString());
+    }
+    run_["stimuli"]=list;
+    recordAction(command,window);
+    if (window) clearStimulus();
+    render();
+    return accepted();
+}
+
+void ApplicationRunDialog::readJournal()
+{
+    if (const auto* journal=engine_->journal()) {
+        run_["applied"]=int(journal->record().changes.size());
+        run_["unconfirmed"]=int(journal->unconfirmed());
+    }
 }
 
 void ApplicationRunDialog::schedule()
@@ -271,6 +399,9 @@ void ApplicationRunDialog::advance()
         publish();
         return;
     }
+    const auto prior=run_.value("applied");
+    readJournal();
+    if (prior!=run_.value("applied")) renderStimuli();
     setProperty("run",QVariant::fromValue(run_));
     progress_->setValue(int(engine_->ticks()));
     schedule();
@@ -287,8 +418,13 @@ void ApplicationRunDialog::publish()
     run_["ticks"]=int(engine_->ticks());
     run_["phase"]=outcome==Outcome::Completed?"completed":outcome==Outcome::Cancelled?"cancelled":"failed";
     run_["error"]=diagnostic;
+    readJournal();
     if (outcome==Outcome::Failed) qWarning() << "Designer calculation failed" << engine_->error();
-    if (!files_->finish(outcome,engine_->trace(),diagnostic,error)) {
+    const bool beforeReset=outcome==Outcome::Failed && run_.value("mode")=="interactive" &&
+                           !engine_->journal() && !engine_->ticks() && engine_->trace().isEmpty() &&
+                           run_.value("stimuli").toArray().isEmpty();
+    if (!(beforeReset ? files_->preparationFailed(error)
+                      : files_->finish(outcome,engine_->trace(),diagnostic,error,engine_->journal()))) {
         qWarning() << "Cannot verify Designer result" << error;
         run_["phase"]="failed";
         run_["error"]="storage_failed";
@@ -323,6 +459,85 @@ void ApplicationRunDialog::refresh()
     if (review_.isEmpty()) report(response.value("error").toString("unsupported_model"));
 }
 
+bool ApplicationRunDialog::stimulusValues(int& tick,double& value) const
+{
+    const auto text=tick_->text().trimmed();
+    if (text.isEmpty() || text.size()>4 || amplitude_->text().size()>32) return false;
+    bool integer=false,number=false;
+    tick=text.toInt(&integer);
+    value=amplitude_->text().trimmed().replace(',', '.').toDouble(&number);
+    return integer && QString::number(tick)==text && tick>=run_.value("ticks").toInt() &&
+           quint64(tick)<DesignerExperiment::target && number && std::isfinite(value) && value>=0. && value<=1.;
+}
+
+void ApplicationRunDialog::clearStimulus()
+{
+    const QSignalBlocker blockTick(tick_),blockAmplitude(amplitude_);
+    tick_->clear();
+    amplitude_->clear();
+    draftControl_.clear();
+}
+
+void ApplicationRunDialog::editStimulus()
+{
+    const auto token=run_.value("control").toString();
+    const bool wasStale=!draftControl_.isEmpty() && draftControl_!=token;
+    if (tick_->text().isEmpty() && amplitude_->text().isEmpty()) draftControl_.clear();
+    else if (draftControl_.isEmpty()) draftControl_=token;
+    // A browser action may have advanced the clock or changed the order
+    // of commands at this boundary while the user was typing in Designer.
+    const bool stale=!draftControl_.isEmpty() && draftControl_!=token;
+    const bool room=run_.value("stimuli").toArray().size()<int(Fig5Journal::capacity);
+    const bool paused=run_.value("mode")=="interactive" && run_.value("phase")=="paused";
+    inputs_->setVisible(paused && room);
+    reviewDraft_->setVisible(stale);
+    stimulate_->setVisible(!stale);
+    int tick=0;
+    double value=0.;
+    stimulate_->setEnabled(!stale && paused && room && stimulusValues(tick,value));
+    if (wasStale && !stale && paused && !busy()) report({});
+}
+
+void ApplicationRunDialog::renderStimuli()
+{
+    const bool interactive=run_.value("mode")=="interactive";
+    stimulus_->setVisible(interactive);
+    if (!interactive) return;
+    const auto list=run_.value("stimuli").toArray();
+    const int applied=run_.value("applied").toInt();
+    const int uncertain=run_.value("unconfirmed").toInt();
+    scheduled_->setProperty("value",int(list.size()));
+    applied_->setProperty("value",applied);
+    scheduled_->setText(local("Запланировано %1 из 128","Scheduled %1 of 128").arg(list.size()));
+    applied_->setText(local("Исполнено %1","Applied %1").arg(applied));
+    unconfirmed_->setVisible(uncertain!=0);
+    unconfirmed_->setProperty("value",uncertain);
+    unconfirmed_->setText(local("Исполнение команды №%1 не подтверждено.",
+                                "The effect of command %1 is unconfirmed.").arg(uncertain));
+    const auto* journal=engine_->journal();
+    const int focus=changes_->count()==list.size()?changes_->currentIndex():int(list.size())-1;
+    changes_->clear();
+    for (int i=0;i<list.size();++i) {
+        // Submission order differs from execution order for future ticks.
+        const auto row=list.at(i).toObject();
+        const auto delivery=journal?journal->delivery(Id(i+1)):Fig5Delivery::Unknown;
+        const auto state=delivery==Fig5Delivery::Applied?local("исполнена","applied"):
+                         delivery==Fig5Delivery::Unconfirmed?local("не подтверждена","unconfirmed"):
+                         delivery==Fig5Delivery::NotExecuted?local("не исполнена","not applied"):
+                         local("ожидает","pending");
+        const auto text=local("№%1 · такт %2 · A=%3 · %4 · %5","%1 · tick %2 · A=%3 · %4 · %5")
+            .arg(i+1).arg(row.value("tick").toInt())
+            .arg(amplitude(row.value("amplitude")),actorLabel(row.value("actor")),state);
+        changes_->addItem(text,row.value("command").toString());
+        changes_->setItemData(i,text+"\n"+row.value("command").toString(),Qt::ToolTipRole);
+    }
+    changes_->setCurrentIndex(focus);
+    changes_->setToolTip(changes_->currentData(Qt::ToolTipRole).toString());
+    changes_->setVisible(!list.isEmpty());
+    tick_->setPlaceholderText(QStringLiteral("%1…3199").arg(run_.value("ticks").toInt()));
+    editStimulus();
+}
+
 void ApplicationRunDialog::render()
 {
     setProperty("run",QVariant::fromValue(run_));
@@ -334,11 +549,13 @@ void ApplicationRunDialog::render()
     const auto pid=QString::number(QCoreApplication::applicationPid());
     project_->setText(local("%1  ·  Канал 0  ·  Процесс %2","%1  ·  Channel 0  ·  Process %2")
                        .arg(label.isEmpty()?QStringLiteral("Fig5"):label,pid));
-    condition_->setText(source.isEmpty()?QString():local("Амплитуда %1   ·   8 000 Гц   ·   400 мс\nРедакция %2",
-        "Amplitude %1   ·   8,000 Hz   ·   400 ms\nRevision %2")
+    condition_->setText(source.isEmpty()?QString():local("Начальная амплитуда %1   ·   8 000 Гц   ·   400 мс\nРедакция %2",
+        "Initial amplitude %1   ·   8,000 Hz   ·   400 ms\nRevision %2")
         .arg(amplitude(source.value("amplitude")),source.value("revision").toString()));
-    state_->setText(run_.isEmpty()?stateLabel({}):
-        local("%1  ·  Расчёт №%2","%1  ·  Run %2").arg(stateLabel(phase),run_.value("runId").toString()));
+    const auto runTitle=run_.value("mode")=="interactive"
+        ? local("%1  ·  Интерактивный расчёт №%2","%1  ·  Interactive run %2")
+        : local("%1  ·  Расчёт №%2","%1  ·  Run %2");
+    state_->setText(run_.isEmpty()?stateLabel({}):runTitle.arg(stateLabel(phase),run_.value("runId").toString()));
     progress_->setFormat(local("%v из %m тактов","%v of %m steps"));
     progress_->setValue(run_.value("ticks").toInt());
     progress_->setVisible(!run_.isEmpty());
@@ -349,6 +566,8 @@ void ApplicationRunDialog::render()
         (!reviewed || run_.isEmpty()?QString():local("\nПредыдущий расчёт · %1 · амплитуда %2 · редакция %3",
             "\nPrevious run · %1 · amplitude %2 · revision %3")
             .arg(runLabel_,amplitude(last.value("amplitude")),last.value("revision").toString())));
+    interactive_->setVisible(!running && reviewed);
+    renderStimuli();
     path_->setVisible(!running && files_);
     if (files_) {
         const auto hash=run_.value("artifactSha256").toString();
@@ -377,6 +596,22 @@ void ApplicationRunDialog::report(const QString& error)
         "Result not verified. Check access to the result folder and available space.");
     else if (error=="calculation_failed") text=local("Ошибка расчёта. Проверьте журнал и квитанцию.",
         "Calculation failed. Check the log and receipt.");
+    else if (error=="interactive_only") text=local("Для воздействия нужен интерактивный расчёт.",
+        "Scheduling a change requires an interactive run.");
+    else if (error=="schedule_full" || (error.isEmpty() && active() &&
+             run_.value("stimuli").toArray().size()>=int(Fig5Journal::capacity)))
+        text=local("Достигнут предел в 128 команд. Новые воздействия не принимаются.",
+                   "The limit of 128 commands has been reached. No further changes can be scheduled.");
+    else if (error=="schedule_late") text=local("Этот такт уже выполнен. Выберите более поздний такт.",
+        "This step has already run. Choose a later tick.");
+    else if (error=="invalid_transition") text=local("Состояние расчёта изменилось. Проверьте текущий такт и паузу.",
+        "Run state has changed. Check the current tick and pause state.");
+    else if (error=="command_conflict") text=local("Номер команды уже использован. Сверьте журнал.",
+        "This command ID was already used. Check the journal.");
+    else if (error=="run_changed") text=local("Расчёт или список команд изменился. Сверьте данные.",
+        "The run or command list changed. Review the current state.");
+    else if (active() && error=="invalid_amplitude") text=local("Введите амплитуду от 0 до 1.",
+        "Enter an amplitude from 0 to 1.");
     else if (error=="unsupported_model" || error=="invalid_amplitude")
         text=local("Откройте одноканальный Fig5. Можно менять только амплитуду генератора в пределах от 0 до 1.",
                    "Open single-channel Fig5. Only generator amplitude may change, within 0 to 1.");
@@ -385,6 +620,14 @@ void ApplicationRunDialog::report(const QString& error)
                    "Finish editing or stop the current calculation, then refresh.");
     else if (!error.isEmpty()) text=local("Команда отклонена. Обновите данные и проверьте проект, редакцию и номер расчёта.",
         "Command rejected. Refresh and check the project, revision and run ID.");
+    else if (active() && run_.value("mode")=="interactive" && run_.value("phase")=="paused") {
+        if (!draftControl_.isEmpty() && draftControl_!=run_.value("control").toString())
+            text=local("Во время ввода поступила другая команда. Сверьте такт и журнал. Кнопка «Сверить ввод» не отправляет команду.",
+                       "Another command arrived while you were typing. Check the tick and journal. Review input does not submit a command.");
+        else text=local("Укажите целый такт от %1 до 3199. Амплитуда меняется перед этим тактом. Генератор считывает её на тактах 800 и 2400.",
+                        "Enter an integer tick from %1 to 3199. Amplitude changes before that step. The generator samples it at ticks 800 and 2400.")
+                      .arg(run_.value("ticks").toInt());
+    }
     else if (active()) text=local("Расчёт выполняется в этом процессе. До его завершения проект защищён от изменений. Закрытие браузера расчёт не прерывает.",
         "This process owns the run. Editing is locked until the run ends. Closing the browser will not interrupt it.");
     else if (!review_.isEmpty()) text=local("После подтверждения модель сбросится. Расчёт начнётся на паузе. Для независимого запуска выберите «Фоновые расчёты…» в меню Calculate.",
@@ -405,13 +648,18 @@ void ApplicationRunDialog::start()
 {
     if (active() || busy() || review_.isEmpty()) return;
     auto request=review_;
+    const bool interactive=interactive_->isChecked();
+    if (interactive) request["mode"]="interactive";
     // Keep the reviewed revision through the nested confirmation event loop.
     {
         QScopedValueRollback<bool> lock(confirming_,true);
+        const auto description=interactive
+            ? local("Начать интерактивный расчёт Fig5 с амплитудой %1 на паузе?\n\nСостояние модели и графики сбросятся. Воздействия относятся только к этому расчёту. Параметры, несохранённые правки и файлы проекта сохранятся.",
+                    "Prepare a paused interactive Fig5 run with amplitude %1?\n\nDynamic state and charts will reset. Changes apply only to this run. Parameters, unsaved edits and project files will be retained.")
+            : local("Начать расчёт Fig5 с амплитудой %1 в этом окне?\n\nТекущее динамическое состояние и графики будут сброшены. Параметры, несохранённые правки и файлы проекта сохранятся.",
+                    "Prepare Fig5 with amplitude %1 in this window?\n\nThis resets the current dynamic state and charts. Parameters, unsaved edits and project files will be retained.");
         if (!confirm(this,local("Сброс модели","Reset the model"),
-            local("Начать расчёт Fig5 с амплитудой %1 в этом окне?\n\nТекущее динамическое состояние и графики будут сброшены. Параметры, несохранённые правки и файлы проекта сохранятся.",
-                  "Prepare Fig5 with amplitude %1 in this window?\n\nThis resets the current dynamic state and charts. Parameters, unsaved edits and project files will be retained.")
-                .arg(amplitude(request.value("amplitude"))),
+            description.arg(amplitude(request.value("amplitude"))),
             local("Сбросить и подготовить","Reset and prepare"))) return;
     }
     request["action"]="applicationStart";
@@ -428,9 +676,16 @@ void ApplicationRunDialog::send(const QString& action)
 {
     if (!active() || busy()) return;
     const auto source=run_.value("source").toObject();
-    const QJsonObject request{{"action",action},{"runId",run_.value("runId")},{"control",run_.value("control")},
+    QJsonObject request{{"action",action},{"runId",run_.value("runId")},{"control",run_.value("control")},
         {"project",source.value("project")},{"revision",source.value("revision")},
         {"channel",source.value("channel")},{"command",uuid()}};
+    if (action=="applicationStimulate") {
+        int tick=0;
+        double value=0.;
+        if (draftControl_!=run_.value("control").toString() || !stimulusValues(tick,value)) return;
+        request.insert("tick",tick);
+        request.insert("amplitude",value);
+    }
     if (action=="applicationCancel") {
         batch_.stop();
         bool agreed;

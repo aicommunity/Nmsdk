@@ -38,6 +38,30 @@ def verify(trace, reference, amplitude):
             "amplitude": amplitude, "max_abs_errors": errors}
 
 
+def interactive(trace, fixed):
+    require(len(trace) == len(fixed) == 3200*72, "Expected 3,200 interactive samples")
+    difference = None
+    signals = sha256()
+    for tick, (sample, original) in enumerate(zip(struct.iter_unpack("<9d", trace),
+                                                   struct.iter_unpack("<9d", fixed), strict=True)):
+        expected = .75 if 800 <= tick < 808 else .5 if 2400 <= tick < 2408 else 0
+        require(sample[8] == expected and sample[:2] == original[:2] and all(map(math.isfinite, sample)),
+                f"Changed clocks or pulse at tick {tick}")
+        signals.update(struct.pack("<6d", *sample[2:8]))
+        if difference is None:
+            for column, (a, b) in enumerate(zip(sample, original, strict=True)):
+                if a != b:
+                    difference = dict(tick=tick, column=column, expected=b, observed=a)
+                    break
+    require(difference and (difference["tick"], difference["column"]) == (800, 2),
+            f"Unexpected first difference {difference}")
+    fingerprint = sha256(trace).hexdigest()
+    require(fingerprint == "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+            "Designer sample data differs from background worker")
+    return dict(ticks=3200, sha256=fingerprint, responses_sha256=signals.hexdigest(),
+                first_difference_from_fixed=difference)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("driver", "project", "archive"):
@@ -100,9 +124,11 @@ def main():
         for name, amplitude in (("original", 1.), ("edited", 0.5)):
             trace = (steps / f"{name}.bin").read_bytes()
             report[name] = verify(trace, reference, amplitude)
+        report["interactive"] = interactive((steps / "interactive.bin").read_bytes(),
+                                            (steps / "original.bin").read_bytes())
         if args.out:
             args.out.mkdir(parents=True, exist_ok=False)
-            for name in ("original.bin", "edited.bin", "live.txt"):
+            for name in ("original.bin", "edited.bin", "interactive.bin", "live.txt"):
                 (args.out / name).write_bytes((steps / name).read_bytes())
         print(json.dumps(report, indent=2))
 

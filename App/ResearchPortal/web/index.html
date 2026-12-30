@@ -475,6 +475,25 @@
               </div>
               <progress max="3200" id="applicationProgress" aria-label="Такт в Проектировщике"></progress>
               <p id="applicationOrigin"></p>
+              <div id="applicationSchedule" hidden>
+                <p id="applicationCounts" role="status" aria-atomic="true"></p>
+                <p id="applicationUnconfirmed" role="status" hidden></p>
+                <form id="applicationStimulusForm" class="stimulusForm" aria-label="Амплитуда генератора в Проектировщике" autocomplete="off" hidden>
+                  <p>Команда задаёт амплитуду перед выбранным тактом. Генератор запоминает её в начале импульса, на тактах 800 и 2400.</p>
+                  <label>Такт <input id="applicationTick" type="text" inputmode="numeric" aria-describedby="applicationInputIssue" required></label>
+                  <label>Амплитуда <input id="applicationAmplitude" type="text" inputmode="decimal" placeholder="0–1" aria-describedby="applicationInputIssue" required></label>
+                  <button type="submit" class="quiet" id="applicationStimulate" disabled>Добавить команду</button>
+                  <p id="applicationInputIssue" class="stimulusIssue" role="status"></p>
+                  <div class="storageButtons" id="applicationDraft" hidden>
+                    <button type="button" class="quiet" id="applicationReview">Принять новое состояние</button>
+                    <button type="button" class="link" id="applicationClear">Сбросить ввод</button>
+                  </div>
+                </form>
+                <details id="applicationJournal" hidden>
+                  <summary>Журнал команд в порядке приёма</summary>
+                  <ol id="applicationChanges"></ol>
+                </details>
+              </div>
               <details id="applicationProof">
                 <summary id="applicationSummary"></summary>
                 <dl>
@@ -493,7 +512,10 @@
                 <p>Один канал · 3 200 тактов · 8 кГц · 400 мс</p>
                 <p>Можно изменить только амплитуду генератора от 0 до 1. Проектировщик должен оставаться открытым.</p>
               </div>
-              <button type="button" class="primary" id="applicationStart" aria-controls="applicationConfirmation" disabled>Подготовить запуск</button>
+              <div class="launch">
+                <label><input id="applicationInteractive" type="checkbox" disabled> Интерактивный режим</label>
+                <button type="button" class="primary" id="applicationStart" aria-controls="applicationConfirmation" disabled>Подготовить запуск</button>
+              </div>
             </div>
             <div id="applicationConfirmation" role="group" aria-labelledby="applicationConfirmTitle" hidden>
               <strong id="applicationConfirmTitle" tabindex="-1"></strong>

@@ -13,7 +13,8 @@ namespace NMSDK::portal {
 
 // The session supplies the actual model clock read immediately before the step.
 // Borrow output matrices only for this sample, while the owner holds the model lock.
-inline bool appendFig5Sample(QByteArray& trace, quint64 tick, FixedFig5Stimulus stimulus,
+template<class Stimulus>
+inline bool appendFig5Sample(QByteArray& trace, quint64 tick, const Stimulus& stimulus,
                              QString& error, double start)
 {
     static_assert(sizeof(double) == 8 && std::numeric_limits<double>::is_iec559);

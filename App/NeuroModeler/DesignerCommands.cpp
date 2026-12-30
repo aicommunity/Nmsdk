@@ -305,7 +305,7 @@ struct DesignerCommands::State {
                 source.insert("id",request.value("id"));
                 source.insert("pid",request.value("pid"));
                 revision=uuid(); // Spend this review even on a failed attempt to reset.
-                return dialog->begin(source,label,window);
+                return dialog->begin(source,label,window,request.value("mode")=="interactive");
             }
             source.insert("ok",true);
             return source;

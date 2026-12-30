@@ -252,7 +252,9 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
     add_test(NAME ResearchPortal.LabExit.Http
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/lab_exit.py" ${_lab_runtime})
     set(_lab_tests ResearchPortal.Lab.Http ResearchPortal.LabControl.Http ResearchPortal.LabExit.Http)
-    set(_application_tests ResearchPortal.Application.Http)
+    add_test(NAME ResearchPortal.Application.Interactive.Http
+        COMMAND "${Python3_EXECUTABLE}" ${_application_args} --schedule)
+    set(_application_tests ResearchPortal.Application.Http ResearchPortal.Application.Interactive.Http)
     add_test(NAME ResearchPortal.Designer.Steps
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/designer_steps.py"
             --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}"
@@ -290,7 +292,10 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
             add_test(NAME ResearchPortal.LabControl.${browser}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_lab_control_args} --browser ${browser})
             list(APPEND _lab_tests ResearchPortal.Lab.${browser} ResearchPortal.LabControl.${browser})
-            list(APPEND _application_tests ResearchPortal.Application.${browser})
+            add_test(NAME ResearchPortal.Application.Interactive.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_application_args} --schedule --browser "${browser}")
+            list(APPEND _application_tests ResearchPortal.Application.${browser}
+                 ResearchPortal.Application.Interactive.${browser})
             list(APPEND _live_tests ResearchPortal.Live.${browser} ResearchPortal.Native.${browser})
         endforeach()
     endif()

@@ -643,6 +643,67 @@ void bridge(PortalServer& server)
             answer(query,read(bad),502);
         answer(query,with(read(initial),"pid","52"),502);
         answer(query,ack(initial),502);
+        const auto interactive=with(start,"mode","interactive");
+        const auto inject=with(with(with(resume,"action","applicationStimulate"),"tick",800),"amplitude",0.25);
+        auto interactivePause=with(initial,"mode","interactive");
+        interactivePause.insert("stimuli",QJsonArray{});
+        interactivePause.insert("applied",0);
+        interactivePause.insert("unconfirmed",0);
+        answer(interactive,ack(interactivePause),200);
+        answer(interactive,ack(initial),503);
+        answer(start,ack(interactivePause),503);
+        for (const auto& invalid : {with(start,"mode","fixed"),with(interactive,"reset",false),
+                with(inject,"tick",800.25),with(inject,"tick",-1),with(inject,"tick",3200),
+                with(inject,"tick",true),with(inject,"amplitude",true),with(inject,"amplitude","0.25"),
+                with(inject,"amplitude",-0.1),with(inject,"amplitude",1.01),
+                with(inject,"component","CSNM"),with(inject,"mode","interactive"),
+                with(inject,"action","applicationResume"),with(resume,"action","applicationStimulate")})
+            status(exchange(server,designerPost(encode(invalid))),400);
+        CHECK(received.isEmpty());
+        const QJsonObject event{{"actor","browser"},{"tick",800},{"command",inject.value("command")},{"amplitude",0.25}};
+        auto stimulated=with(interactivePause,"stimuli",QJsonArray{event});
+        stimulated.insert("control","11234567-89ab-4cde-8fed-0123456789ab");
+        stimulated.insert("command",inject.value("command"));
+        answer(inject,ack(stimulated),200);
+        answer(inject,with(ack(stimulated),"replayed",true),200);
+        answer(query,read(stimulated),200);
+        answer(interactive,ack(stimulated),503);
+        for (const auto& invalid : {with(stimulated,"applied",1),with(stimulated,"unconfirmed",1),
+                with(stimulated,"control",initial.value("control")),with(stimulated,"phase","running"),
+                with(stimulated,"ticks",801),with(stimulated,"stimuli",QJsonArray{}),
+                with(stimulated,"stimuli",QJsonArray{with(event,"actor","window")}),
+                with(stimulated,"stimuli",QJsonArray{with(event,"tick",801)}),
+                with(stimulated,"stimuli",QJsonArray{with(event,"amplitude",0.5)})})
+            answer(inject,ack(invalid),503);
+        for (const auto& bad : {with(stimulated,"mode","fixed"),with(stimulated,"stimuli",true),
+                with(stimulated,"stimuli",QJsonArray{event,event}),with(stimulated,"applied",0.1),
+                with(stimulated,"stimuli",QJsonArray{with(event,"command",source.value("command"))}),
+                with(stimulated,"stimuli",QJsonArray{with(event,"extra","private")}),
+                with(stimulated,"stimuli",QJsonArray{with(event,"actor","other")})})
+            answer(query,read(bad),502);
+        auto second=with(event,"command","21234567-89ab-4cde-8fed-0123456789ab");
+        second.insert("actor","window");
+        second.insert("amplitude",0.75);
+        auto broken=with(with(with(stimulated,"phase","failed"),"error","calculation_failed"),
+                         "artifactSha256",QString(64,'b'));
+        broken.insert("stimuli",QJsonArray{event,second});
+        broken.insert("ticks",800);
+        broken.insert("applied",1);
+        broken.insert("unconfirmed",2);
+        answer(query,read(broken),502); // A later stimulus already superseded the reported command.
+        broken.insert("command",second.value("command"));
+        answer(query,read(broken),502); // Last stimulus belongs to the window.
+        broken.insert("actor","window");
+        answer(query,read(broken),200);
+        answer(query,read(with(broken,"unconfirmed",1)),502);
+        answer(query,read(with(broken,"applied",2)),502);
+        answer(query,read(with(broken,"ticks",801)),502);
+        QJsonArray limit;
+        for (int i=0;i<128;++i)
+            limit.append(with(event,"command",QString("%1-89ab-4cde-8fed-0123456789ab").arg(i,8,16,QChar('0'))));
+        answer(query,read(with(stimulated,"stimuli",limit)),200);
+        limit.append(second);
+        answer(query,read(with(stimulated,"stimuli",limit)),502);
     }
     QJsonObject view{{"ok",true},{"id",id},{"pid","51"},{"version",1},{"label","Fig5"},
                      {"project",editObject.value("project")},{"revision",editObject.value("revision")},

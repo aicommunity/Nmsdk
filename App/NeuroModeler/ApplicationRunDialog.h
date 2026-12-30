@@ -2,11 +2,15 @@
 
 #include <QDialog>
 #include <QJsonObject>
+#include <QSet>
 #include <QTimer>
 #include <functional>
 #include <memory>
 
+class QCheckBox;
+class QComboBox;
 class QLabel;
+class QLineEdit;
 class QProgressBar;
 class QPushButton;
 class UGEngineControlWidget;
@@ -29,7 +33,7 @@ public:
     bool confirmExit(const std::function<bool()>& review);
     void shutdown();
     QJsonObject status() const;
-    QJsonObject begin(const QJsonObject& source,const QString& label,bool window);
+    QJsonObject begin(const QJsonObject& source,const QString& label,bool window,bool interactive=false);
     QJsonObject control(const QJsonObject& request,bool window);
 
 protected:
@@ -41,6 +45,12 @@ private:
     void showPanel();
     void refresh();
     void render();
+    void renderStimuli();
+    void editStimulus();
+    void clearStimulus();
+    bool stimulusValues(int& tick,double& value) const;
+    QJsonObject stimulate(const QJsonObject& request,bool window);
+    void readJournal();
     void report(const QString& error);
     void start();
     void send(const QString& action);
@@ -58,9 +68,17 @@ private:
     std::unique_ptr<DesignerExperiment> engine_;
     std::unique_ptr<ApplicationFiles> files_;
     QJsonObject review_, run_;
+    QSet<QString> commands_;
+    QString draftControl_;
     QString reviewLabel_, runLabel_;
     QLabel *project_,*condition_,*state_,*origin_,*note_,*path_;
     QProgressBar* progress_;
+    QCheckBox* interactive_;
+    QWidget *stimulus_,*inputs_;
+    QLabel *scheduled_,*applied_,*unconfirmed_;
+    QComboBox* changes_;
+    QLineEdit *tick_,*amplitude_;
+    QPushButton *stimulate_,*reviewDraft_;
     QPushButton *start_,*resume_,*pause_,*cancel_,*refresh_,*exit_,*folder_;
 };
 

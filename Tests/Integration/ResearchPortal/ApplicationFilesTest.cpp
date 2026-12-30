@@ -5,6 +5,7 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
+#include <QJsonDocument>
 #include <QTemporaryDir>
 #include <QUuid>
 #include <QtEndian>
@@ -75,14 +76,15 @@ void replace(const QString& path, const QByteArray& data)
     CHECK(f.write(data) == data.size() && f.flush());
 }
 
-void unpublished(const QString& dir)
+void unpublished(const QString& dir, const Fig5Schedule* expected = nullptr)
 {
     QString error;
     ExperimentRecord item;
     item.run.runId = 99;
     QByteArray data("unchanged");
-    REJECT(ApplicationFiles::verify(dir,item,data,error));
-    CHECK(item.run.runId == 99 && data == "unchanged");
+    Id uncertain = 42;
+    REJECT(ApplicationFiles::verify(dir,item,data,error,expected,&uncertain));
+    CHECK(item.run.runId == 99 && data == "unchanged" && uncertain == 42);
 }
 
 void invalidInputs(const QString& root, const QString& project)
@@ -142,6 +144,11 @@ ExperimentRecord completed(const QString& root, const QString& project, const QB
     CHECK(!initial.result && initial.run.instance.instanceId == (std::numeric_limits<Id>::max)());
     CHECK(initial.run.execution == Execution::Application && initial.run.initiatedBy == Interface::Window);
     CHECK(initial.run.mode == ExperimentMode::Fixed && initial.initial.source == source);
+    CHECK(initial.channels.front().controls.empty());
+    auto other = Fig5Journal::begin(initial,.5,error);
+    CHECK(other);
+    other->cancel();
+    REJECT(files.finish(Outcome::Cancelled,{},{},error,&*other));
     CHECK(initial.initial.engineSha256 == fileDigest(QCoreApplication::applicationFilePath()));
     CHECK(initial.initial.snapshotSha256 == fileDigest(dir+"/inputs.json"));
     CHECK(readObject(dir+"/inputs.json").value("applicationVersion") == QCoreApplication::applicationVersion());
@@ -183,6 +190,10 @@ ExperimentRecord completed(const QString& root, const QString& project, const QB
     OK(files.finish(Outcome::Completed,data,{},error));
     CHECK(files.artifactSha256() == fileDigest(dir+"/output/manifest.json"));
     const auto metadata = readObject(dir+"/output/manifest.json");
+    CHECK(metadata.value("version") == 1 && !metadata.contains("journalSha256") &&
+          !metadata.contains("scheduleSha256") && !QFileInfo::exists(dir+"/output/schedule.json"));
+    const Fig5Schedule empty;
+    unpublished(dir,&empty);
     CHECK(metadata.value("requestSha256") == fileDigest(dir+"/request.json"));
     CHECK(metadata.value("traceSha256") == digest(data) && metadata.value("ticks") == 3200);
     const auto receipt = readLimited(dir+"/receipt.json",65536);
@@ -209,6 +220,191 @@ ExperimentRecord completed(const QString& root, const QString& project, const QB
     CHECK(stored == data && verified.result && verified.result->artifactSha256 == files.artifactSha256());
     CHECK(verified.result->channels[0].completedTicks == 3200 && verified.result->outcome == Outcome::Completed);
     return verified;
+}
+
+Fig5Schedule commands(const ExperimentRecord& initial)
+{
+    const auto run = initial.run.runId;
+    const auto channel = initial.channels.front().channelId;
+    const Control control{"PGenerator","Amplitude","1"};
+    // Both same-tick order and the ineffective assignment at 802 matter.
+    return {{94,run,channel,Actor::Window,control,800,.25},
+            {91,run,channel,Actor::Browser,control,800,.75},
+            {92,run,channel,Actor::Browser,control,801,.5},
+            {93,run,channel,Actor::Window,control,802,.5}};
+}
+
+QByteArray encoded(const ExperimentRecord& item)
+{
+    QByteArray bytes;
+    CHECK(writeRecord(item,bytes) == RecordError::None);
+    return bytes;
+}
+
+void tampering(const QString& dir, const Fig5Schedule& approved, const ExperimentRecord& original,
+               const QByteArray& trace)
+{
+    const auto output = dir + "/output/";
+    const auto metadata = readObject(output+"manifest.json");
+    auto rewrite = [&](ExperimentRecord item, const Fig5Schedule& list, const QByteArray& data) {
+        const auto schedule = QJsonDocument(encodeSchedule(list)).toJson(QJsonDocument::Compact);
+        auto applied = item;
+        applied.result.reset();
+        auto manifest = metadata;
+        manifest.insert("traceSha256",digest(data));
+        manifest.insert("journalSha256",digest(encoded(applied)));
+        manifest.insert("scheduleSha256",digest(schedule));
+        item.result->artifactSha256 = digest(compact(manifest));
+        replace(output+"schedule.json",schedule);
+        replace(output+"trace.bin",data);
+        replace(output+"manifest.json",compact(manifest));
+        replace(dir+"/receipt.json",encoded(item));
+    };
+    // Even internally consistent replacements must match the independent
+    // approvals. Neither change below is visible in the nine output signals.
+    auto fake = original;
+    auto list = approved;
+    fake.changes.pop_back();
+    list.pop_back();
+    rewrite(fake,list,trace);
+    unpublished(dir,&approved);
+    fake = original;
+    list = approved;
+    fake.changes.front().actor = list.front().actor = Actor::Browser;
+    rewrite(fake,list,trace);
+    unpublished(dir,&approved);
+    auto wrong = trace;
+    put(wrong,801,8,.5);
+    rewrite(original,approved,wrong);
+    unpublished(dir,&approved);
+    rewrite(original,approved,trace);
+    QString error;
+    ExperimentRecord restored;
+    QByteArray data;
+    OK(ApplicationFiles::verify(dir,restored,data,error,&approved));
+    CHECK(data == trace && encoded(restored) == encoded(original));
+    CHECK(QFile::remove(output+"schedule.json"));
+    unpublished(dir,&approved);
+}
+
+void interactive(const QString& project, const QByteArray& data)
+{
+    QString error;
+    {
+        ApplicationFiles pending(model,parameters);
+        REJECT(pending.preparationFailed(error));
+        OK(pending.begin(descriptor(),Interface::Browser,project,error,ExperimentMode::Interactive));
+        OK(pending.preparationFailed(error));
+        ExperimentRecord reread;
+        QByteArray stored;
+        const Fig5Schedule empty;
+        OK(ApplicationFiles::verify(pending.directory(),reread,stored,error,&empty));
+        CHECK(reread.result && reread.result->outcome == Outcome::Failed &&
+              reread.result->diagnostic == "calculation_failed" && reread.changes.empty() && stored.isEmpty());
+        REJECT(pending.preparationFailed(error));
+    }
+    ApplicationFiles files(model,parameters);
+    OK(files.begin(descriptor(),Interface::Browser,project,error,ExperimentMode::Interactive));
+    const auto& initial = files.initial();
+    const auto dir = files.directory();
+    CHECK(initial.run.mode == ExperimentMode::Interactive && initial.run.execution == Execution::Application);
+    CHECK(initial.channels.front().controls.size() == 1 && fig5AmplitudeControl(initial.channels.front().controls[0]));
+    CHECK(encoded(initial) == readLimited(dir+"/request.json",65536));
+    const auto expected = commands(initial);
+    auto journal = Fig5Journal::begin(initial,.5,error);
+    CHECK(journal);
+    for (const auto& c : expected) CHECK(journal->submit(c) == Fig5Decision::Queued);
+    REJECT(files.finish(Outcome::Cancelled,{},{},error));
+    REJECT(files.finish(Outcome::Cancelled,{},{},error,&*journal));
+    auto foreign = initial;
+    foreign.initial.engineSha256 = digest("another engine");
+    auto other = Fig5Journal::begin(foreign,.5,error);
+    CHECK(other);
+    other->cancel();
+    REJECT(files.finish(Outcome::Cancelled,{},{},error,&*other));
+    double amplitude = .5;
+    for (quint64 tick=0; tick<3200; ++tick)
+        OK(journal->advance(tick,[&]{return amplitude;},[&](double v){amplitude=v; return true;},
+                            []{return true;},error));
+    auto trace = data;
+    for (int tick=800; tick<808; ++tick) put(trace,tick,8,.75);
+    REJECT(files.finish(Outcome::Completed,data,{},error,&*journal));
+    CHECK(error.contains("PGenerator.Output at tick 800"));
+    REJECT(files.finish(Outcome::Cancelled,trace.left(801*row),{},error,&*journal));
+    CHECK(!QFileInfo::exists(dir+"/output") && !QFileInfo::exists(dir+"/receipt.json"));
+    OK(files.finish(Outcome::Completed,trace,{},error,&*journal));
+    const auto manifest = readObject(dir+"/output/manifest.json");
+    CHECK(manifest.value("version") == 2 && manifest.value("outcome") == "completed" &&
+          manifest.value("journalSha256") == digest(encoded(journal->record())) &&
+          manifest.value("requestSha256") == digest(encoded(initial)) &&
+          manifest.value("scheduleSha256") == fileDigest(dir+"/output/schedule.json") &&
+          manifest.value("diagnosticSha256") == digest({}) && !manifest.contains("unconfirmed"));
+    unpublished(dir);
+    ExperimentRecord verified;
+    QByteArray stored;
+    Id uncertain = 42;
+    OK(ApplicationFiles::verify(dir,verified,stored,error,&expected,&uncertain));
+    CHECK(!uncertain && stored == trace && verified.result->artifactSha256 == files.artifactSha256());
+    CHECK(verified.changes.size() == 4 && verified.changes[0].commandId == 94 &&
+          verified.changes[1].commandId == 91 && verified.changes[3].previous == verified.changes[3].accepted);
+    REJECT(files.finish(Outcome::Completed,trace,{},error,&*journal));
+    tampering(dir,expected,verified,trace);
+}
+
+void boundaries(const QString& project, const QByteArray& data)
+{
+    QString error;
+    enum Stop { Empty, Cancel, Readback, Step };
+    for (auto stop : {Empty,Cancel,Readback,Step}) {
+        ApplicationFiles files(model,parameters);
+        OK(files.begin(descriptor(),Interface::Window,project,error,ExperimentMode::Interactive));
+        const auto& initial = files.initial();
+        const auto list = stop == Empty ? Fig5Schedule{} : commands(initial);
+        auto journal = Fig5Journal::begin(initial,.5,error);
+        CHECK(journal);
+        for (const auto& c : list) CHECK(journal->submit(c) == Fig5Decision::Queued);
+        double amplitude = .5;
+        const auto advance = [&] {
+            const auto tick = journal->completedTicks();
+            return journal->advance(tick,[&]{return amplitude;},[&](double v){
+                if (stop != Readback || v != .75) amplitude = v;
+                return true;
+            },[&]{return stop != Step || tick != 800;},error);
+        };
+        const int count = stop == Empty ? 0 : stop == Cancel ? 801 : 800;
+        for (int i=0; i<count; ++i) OK(advance());
+        const auto outcome = stop == Readback || stop == Step ? Outcome::Failed : Outcome::Cancelled;
+        auto trace = data.left(count*row);
+        if (count > 800) put(trace,800,8,.75);
+        QString diagnostic;
+        if (outcome == Outcome::Failed) {
+            REJECT(advance());
+            diagnostic = error;
+            REJECT(files.finish(Outcome::Cancelled,trace,{},error,&*journal));
+        } else journal->cancel();
+        OK(files.finish(outcome,trace,diagnostic,error,&*journal));
+        ExperimentRecord reread;
+        QByteArray bytes;
+        Id uncertain = 42;
+        const auto dir = files.directory();
+        OK(ApplicationFiles::verify(dir,reread,bytes,error,&list,&uncertain));
+        CHECK(bytes == trace && reread.result->channels.front().completedTicks == quint64(count));
+        CHECK(reread.result->outcome == outcome && reread.result->diagnostic == diagnostic);
+        CHECK(uncertain == (stop == Readback ? 91u : 0u));
+        CHECK(reread.changes.size() == (stop == Empty ? 0u : stop == Readback ? 1u : 2u));
+        const auto path = dir+"/output/manifest.json";
+        auto manifest = readObject(path);
+        CHECK(manifest.value("diagnosticSha256") == digest(diagnostic.toUtf8()));
+        CHECK(manifest.contains("unconfirmed") == (stop == Readback));
+        if (stop == Readback) {
+            CHECK(manifest.value("unconfirmed") == "91");
+            manifest.insert("unconfirmed","94"); // Already confirmed on the same boundary.
+            reread.result->artifactSha256 = digest(compact(manifest));
+            replace(path,compact(manifest));
+            replace(dir+"/receipt.json",encoded(reread));
+            unpublished(dir,&list);
+        }
+    }
 }
 
 void interruption(const QString& project, const QByteArray& data, const ExperimentRecord& first)
@@ -270,6 +466,8 @@ int main(int argc, char** argv)
         invalidInputs(root,project);
         const auto data = sample();
         const auto first = completed(root,project,data);
+        interactive(project,data);
+        boundaries(project,data);
         interruption(project,data,first);
         CHECK(QDir(project).entryList(QDir::AllEntries|QDir::NoDotAndDotDot) == QStringList{"Model_00.xml"});
         CHECK(readLimited(project + "/Model_00.xml",256) == "unsaved changes are only in memory");

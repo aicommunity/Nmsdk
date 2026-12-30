@@ -3,14 +3,18 @@
 #include "UGuiShellController.h"
 #include <QAction>
 #include <QApplication>
+#include <QCheckBox>
+#include <QComboBox>
 #include <QDialog>
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFile>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QMessageBox>
 #include <QLabel>
+#include <QLineEdit>
 #include <QPointer>
 #include <QPushButton>
 #include <QTest>
@@ -94,6 +98,118 @@ inline void applicationRun(UGEngineControlWidget& window, const QDir& steps, Che
     const bool russian = qEnvironmentVariable("NMSDK_TRAINING_LANGUAGE")=="ru";
     check(dialog->windowTitle().contains(russian ? QStringLiteral("Проектировщик")
                                                  : QStringLiteral("Designer")), "dialog language");
+    if (steps.exists("schedule.flag")) {
+        const auto count = [&]{ return run().value("stimuli").toArray().size(); };
+        const auto counters = [&](int planned, int applied) {
+            const auto matches = [&](const char* name, int n) {
+                auto* field=dialog->findChild<QLabel*>(name);
+                return field && field->isVisible() && field->property("value").isValid() &&
+                       field->property("value").toInt()==n;
+            };
+            check(run().value("mode")=="interactive" && count()==planned &&
+                  run().value("applied").toInt(-1)==applied && run().value("unconfirmed").toInt(-1)==0 &&
+                  matches("nmApplicationScheduled",planned) && matches("nmApplicationApplied",applied),
+                  "interactive counters match the application run");
+            auto* changes=dialog->findChild<QComboBox*>("nmApplicationChanges");
+            check(changes && changes->count()==planned,"visible stimulus list length");
+            const auto events=run().value("stimuli").toArray();
+            for (int i=0; i<planned; ++i)
+                check(changes->itemData(i).toString()==events.at(i).toObject().value("command").toString(),
+                      "stimulus identity in receipt order");
+        };
+        const auto add = [&](int tick, const QString& value, double amplitude) {
+            const auto prior=run();
+            const int size=int(count());
+            auto* form=dialog->findChild<QWidget*>("nmApplicationStimulus");
+            auto* when=dialog->findChild<QLineEdit*>("nmApplicationTick");
+            auto* level=dialog->findChild<QLineEdit*>("nmApplicationAmplitude");
+            auto* submit=dialog->findChild<QPushButton*>("nmApplicationStimulate");
+            check(form && form->isVisible() && when && when->isVisible() && level && level->isVisible() &&
+                  submit && submit->isVisible() && phase()=="paused" && !ticks(),"editable schedule at zero");
+            if (!size) {
+                when->setText("3200");
+                level->setText(value);
+                check(!submit->isEnabled(),"tick 3200 is outside the experiment");
+                when->setText(QString::number(tick));
+                level->setText("1.125");
+                check(!submit->isEnabled() && run()==prior,"invalid amplitude blocked");
+                level->setText(value);
+            }
+            check(when->text()==QString::number(tick) && level->text()==value,"reviewed native fields");
+            click("Stimulate");
+            await("stimulus accepted",[&]{ return count()==size+1; });
+            const auto event=run().value("stimuli").toArray().last().toObject();
+            check(when->text().isEmpty() && level->text().isEmpty() && run().value("actor")=="window" &&
+                  event.value("command")==run().value("command") && event.value("actor")=="window" &&
+                  event.value("tick").toInt(-1)==tick && event.value("amplitude").toDouble()==amplitude &&
+                  run().value("control")!=prior.value("control"),"one native command, draft cleared");
+            counters(size+1,0);
+        };
+        const auto signature=window.projectSignature();
+        auto* mode=dialog->findChild<QCheckBox*>("nmApplicationInteractive");
+        check(mode && mode->isVisible() && mode->isEnabled() && !mode->isChecked(),"interactive mode opt-in");
+        QTest::mouseClick(mode,Qt::LeftButton,Qt::NoModifier,QPoint(7,mode->height()/2));
+        check(mode->isChecked(),"interactive mode selected");
+        answer(start,QMessageBox::Yes);
+        await("interactive window paused",[&]{return phase()=="paused" && ticks()==0;});
+        check(dialog->isModal() && run().value("initiatedBy")=="window","native start and modal protection");
+        counters(0,0);
+        record("11");
+        announce("11-launched");
+
+        waitFor("12-add");
+        add(800,"0,25",.25);
+        auto* when=dialog->findChild<QLineEdit*>("nmApplicationTick");
+        auto* level=dialog->findChild<QLineEdit*>("nmApplicationAmplitude");
+        when->setText("802");
+        level->setText("0.5");
+        record("12");
+        announce("12-added");
+
+        await("portal edits",[&]{return steps.exists("13-add");},120000);
+        counters(3,0);
+        auto* submit=dialog->findChild<QPushButton*>("nmApplicationStimulate");
+        check(submit && !submit->isEnabled() && when->text()=="802" && level->text()=="0.5",
+              "stale native input preserved and blocked");
+        const auto before=run();
+        click("Review");
+        check(before==run(),"review alone did not submit the stale draft");
+        add(802,"0.5",.5);
+        record("13");
+        announce("13-added");
+        await("portal resumed and finished",[&]{return phase()=="completed" && ticks()==3200;},130000);
+        counters(4,4);
+        check(window.projectSignature()==signature && !window.hasUnsavedModelChanges(),
+              "in-window execution restored the original signature");
+        record("14");
+        check(dialog->close(),"closed completed interactive dialog");
+        announce("14-completed");
+
+        await("portal reset",[&]{return steps.exists("15-review");},120000);
+        await("browser start reopened paused dialog",[&]{
+            return visible() && phase()=="paused" && ticks()==0 && run().value("initiatedBy")=="browser";
+        });
+        counters(1,0);
+        const auto kept=run();
+        const auto unsaved=window.projectSignature();
+        check(window.hasUnsavedModelChanges() && unsaved!=signature,"unsaved browser edit remains in Designer");
+        answer([&]{ click("Cancel"); },QMessageBox::Cancel);
+        check(kept==run(),"declining cancellation preserved pending command and boundary");
+        record("15");
+        announce("15-kept");
+
+        waitFor("16-cancel");
+        answer([&]{ click("Cancel"); },QMessageBox::Yes);
+        await("interactive cancellation",[&]{return phase()=="cancelled" && ticks()==0;});
+        counters(1,0);
+        check(run().value("runId")==kept.value("runId") && run().value("actor")=="window" &&
+              run().value("stimuli")==kept.value("stimuli") && window.hasUnsavedModelChanges() &&
+              window.projectSignature()==unsaved,"cancellation kept unsaved project and skipped future change");
+        record("16");
+        check(true,"PASS");
+        announce("16-finished");
+        return;
+    }
     answer(start,QMessageBox::Cancel);
     check(run().isEmpty(),"declined reset did not start a run");
     record("01");
