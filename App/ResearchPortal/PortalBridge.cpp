@@ -65,10 +65,10 @@ public:
         connect(&socket_, &QLocalSocket::errorOccurred, this, &Exchange::unavailable);
         connect(&socket_, &QLocalSocket::disconnected, this, &Exchange::unavailable);
         const auto action = designerRequest_.value("action");
-        const bool durable = (!irisRequest_.isEmpty() && irisRequest_.value("action")!="irisStatus") ||
-                             designer::saveOperation(action) || action=="applicationStart" ||
+        const bool durable = designer::saveOperation(action) || action=="applicationStart" ||
                              action=="applicationCancel";
-        const int timeout = pid_.isEmpty() ? (durable ? dispatcherWriteMs : replyTimeoutMs)
+        const int timeout = !irisRequest_.isEmpty() ? iris::replyTimeoutMs
+                          : pid_.isEmpty() ? (durable ? dispatcherWriteMs : replyTimeoutMs)
                                            : (durable ? desktopWriteMs : desktopTimeoutMs);
         QTimer::singleShot(timeout, Qt::PreciseTimer, this, [this] {
             if (sentMutation_ || !pid_.isEmpty()) return unavailable();

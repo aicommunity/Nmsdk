@@ -43,8 +43,11 @@ void serve(QLocalSocket* client, RunQueue& queue, DesktopDirectory& desktops,
 {
     client->setReadBufferSize(4097);
     QObject::connect(client,&QLocalSocket::disconnected,client,&QObject::deleteLater);
-    QTimer::singleShot(5000,client,[client] {client->abort();});
-    const auto receive = [&queue,&desktops,&openings,&irisRuns,client] {
+    auto* expiry = new QTimer(client);
+    expiry->setSingleShot(true);
+    QObject::connect(expiry,&QTimer::timeout,client,[client] {client->abort();});
+    expiry->start(5000);
+    const auto receive = [&queue,&desktops,&openings,&irisRuns,client,expiry] {
         if (client->state() != QLocalSocket::ConnectedState) return;
         if (client->bytesAvailable() > 4096) {
             client->abort();
@@ -65,7 +68,10 @@ void serve(QLocalSocket* client, RunQueue& queue, DesktopDirectory& desktops,
             const auto response = compact(result) + '\n';
             if (client->write(response) != response.size()) client->abort();
         };
-        if (iris::request(command)) return reply(irisRuns.handle(command));
+        if (iris::request(command)) {
+            expiry->start(iris::socketLifetimeMs);
+            return irisRuns.process(command,reply);
+        }
         if (opening::request(command)) {
             openings.handle(client,desktops,command,reply);
             return;

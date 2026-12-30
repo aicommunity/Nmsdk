@@ -76,7 +76,7 @@ def check(session, args):
                     if drop:
                         # Commit once, lose the response to the browser, then retry with the same UUID.
                         drop = False
-                        response = route.fetch()
+                        response = route.fetch(timeout=32000)
                         require(response.ok and response.json()["id"] == msg["command"], "Start not accepted")
                         response.dispose()
                         route.abort()
@@ -88,7 +88,7 @@ def check(session, args):
 
         context.route("**/*", monitor)
         page = context.new_page()
-        page.set_default_timeout(12000)
+        page.set_default_timeout(32000)
         find = page.locator
 
         def capture(width, name):
@@ -124,9 +124,9 @@ def check(session, args):
         require(not messages and api(s)["run"] is None, "A navigation or dismissed prompt launched a job")
         find("#irisStart").click()
         find("#irisCommit").click()
-        expect(find("#irisRunIssue")).to_contain_text("неизвестен")
+        expect(find("#irisRunIssue")).to_contain_text("неизвестен", timeout=32000)
         find("#irisRetry").click()
-        expect(find("#irisStop")).to_be_visible(timeout=16000)
+        expect(find("#irisStop")).to_be_visible(timeout=32000)
         require(len(messages) == 2 and messages[0] == messages[1], "Retry changed command")
         key = messages[0]["command"]
         folder = s.home / "iris2022" / key

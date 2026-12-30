@@ -42,7 +42,7 @@ def api(s, message=None, expected=200):
         headers["Content-Type"] = "application/json"
     req = urllib.request.Request(s.url+"api/iris2022", data=content, headers=headers)
     try:
-        response = s.http.open(req, timeout=9)
+        response = s.http.open(req, timeout=30)
     except urllib.error.HTTPError as error:
         response = error
     with response:
