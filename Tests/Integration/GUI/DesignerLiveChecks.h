@@ -14,6 +14,8 @@
 #include "DesignerExperimentChecks.h"
 #include "ApplicationRunChecks.h"
 #include "DesignerReopenChecks.h"
+#include "DesignerDocumentChecks.h"
+#include "TrainingExitChecks.h"
 
 namespace designer_test {
 
@@ -78,6 +80,10 @@ inline void liveEditor(UGEngineControlWidget& w,RDK::UApplication& app,const QSt
     };
     cell(1);
     waitFor("01-input","queue.flag");
+    if(folder.exists("training.flag"))
+        return trainingExit(w,app,folder,check,waitFor,announce);
+    if(folder.exists("documents.flag"))
+        return projectDocuments(app,check,waitFor,announce);
     if(folder.exists("reopen.flag"))
         return reopenDesigner(w,app,check,waitFor,announce);
     if(folder.exists("application.flag"))

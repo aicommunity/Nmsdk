@@ -241,7 +241,16 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/reopen_designer.py"
             ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>"
             --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}")
-    list(APPEND _live_tests ResearchPortal.Designer.Reopen)
+    add_test(NAME ResearchPortal.Designer.Documents
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/project_documents.py"
+            --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}"
+            --project "${_portal_fig5}")
+    list(APPEND _live_tests ResearchPortal.Designer.Reopen ResearchPortal.Designer.Documents)
+    add_test(NAME ResearchPortal.Training.Exit
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/training_exit.py"
+            --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}"
+            --project "${_portal_fig5}" --iris "${CMAKE_SOURCE_DIR}/Bin/Configs/StructuralTraining/Catalog/Profiles/Iris2022")
+    list(APPEND _live_tests ResearchPortal.Training.Exit)
     if(NMSDK_PORTAL_BROWSER_PYTHON)
         foreach(browser IN ITEMS chromium firefox)
             add_test(NAME ResearchPortal.Live.${browser}
@@ -262,7 +271,17 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
     set_tests_properties(${_live_tests} PROPERTIES FIXTURES_REQUIRED LiveDesigner TIMEOUT 210)
     set_tests_properties(${_application_tests} PROPERTIES FIXTURES_REQUIRED LiveDesigner TIMEOUT 360)
     set_tests_properties(${_lab_tests} PROPERTIES FIXTURES_REQUIRED LabSession TIMEOUT 360)
-    list(APPEND _live_tests ${_application_tests} ${_lab_tests})
+    add_test(NAME ResearchPortal.Training.Build
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/StructuralTraining/probe.py"
+            "${CMAKE_BINARY_DIR}" --scenarios --tag Live01)
+    set_tests_properties(ResearchPortal.Training.Build PROPERTIES
+        FIXTURES_SETUP TrainingSession RUN_SERIAL TRUE TIMEOUT 360)
+    add_test(NAME ResearchPortal.Training.Archive
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/training_archive.py"
+            --driver "${CMAKE_BINARY_DIR}/runtime/Release/ScenarioProbeLive01${CMAKE_EXECUTABLE_SUFFIX}"
+            --project "${CMAKE_SOURCE_DIR}/Bin/Configs/StructuralTraining/Learner")
+    set_tests_properties(ResearchPortal.Training.Archive PROPERTIES FIXTURES_REQUIRED TrainingSession TIMEOUT 210)
+    list(APPEND _live_tests ${_application_tests} ${_lab_tests} ResearchPortal.Training.Archive)
     if(WIN32)
         set_tests_properties(${_live_tests} PROPERTIES ENVIRONMENT
             "QT_QPA_PLATFORM_PLUGIN_PATH=$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>/../plugins/platforms")

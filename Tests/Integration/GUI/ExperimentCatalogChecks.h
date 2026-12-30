@@ -18,7 +18,14 @@ inline void studies(QWidget* window,RDK::UApplication& app){
     if(qEnvironmentVariableIsSet("STUDY_FONT")){QFont font=qApp->font();font.setPointSize(13);qApp->setFont(font);}
     auto watch=new QTimer(qApp);
     QObject::connect(watch,&QTimer::timeout,qApp,[]{
-        if(auto dialog=qobject_cast<QMessageBox*>(QApplication::activeModalWidget())){
+        auto* current=QApplication::activeModalWidget();
+        if(current && (current->objectName()=="trainingSaveQuestion" || current->objectName()=="designerSaveQuestion")){
+            auto* buttons=current->findChild<QDialogButtonBox*>();
+            check(buttons && buttons->button(QDialogButtonBox::Discard),"discard in test copy");
+            buttons->button(QDialogButtonBox::Discard)->click();
+            return;
+        }
+        if(auto dialog=qobject_cast<QMessageBox*>(current)){
             record("message "+dialog->text());
             if(auto discard=dialog->button(QMessageBox::Discard))discard->click();
             else check(false,"unexpected modal");
