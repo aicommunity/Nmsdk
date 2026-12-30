@@ -255,7 +255,10 @@ bool ScenarioController::start(QString id,QString config,bool force,bool persist
             QMessageBox::warning(activeWindow(),local("Переход отменён","Switch cancelled"),QString::fromUtf8(e.what()));
             return false;
         }
-        ScenarioContext ctx{config,[this](QString target){change(target);},[this]{if(canExit())qApp->quit();},component};
+        ScenarioContext ctx{config,[this](QString target){change(target);},[this]{
+            if(requestExit)requestExit();
+            else if(canExit())qApp->quit();
+        },component};
         if(!next->activate(ctx)){
             if(prev)prev->activate({{},ctx.switchTo,ctx.exit});
             return false;

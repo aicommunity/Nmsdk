@@ -219,3 +219,15 @@ foreach(group IN ITEMS Copy Refusals Reopen)
             ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:NeuroModelerConsole>")
     endif()
 endforeach()
+
+find_package(Python3 3.10 QUIET COMPONENTS Interpreter)
+if(Python3_Interpreter_FOUND)
+    add_test(NAME ResearchPortal.Project.Disk
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/disk_integration.py"
+        --worker "$<TARGET_FILE:ProjectCopyTest>" --project "${_portal_fig5}")
+    set_tests_properties(ResearchPortal.Project.Disk PROPERTIES TIMEOUT 240)
+    if(WIN32)
+        set_tests_properties(ResearchPortal.Project.Disk PROPERTIES
+            ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:NeuroModelerConsole>")
+    endif()
+endif()

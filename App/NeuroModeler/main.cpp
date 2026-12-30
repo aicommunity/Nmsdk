@@ -494,6 +494,14 @@ int main(int argc, char *argv[])
     scenarios::ScenarioController controller;
     using scenarios::local;
     QPointer<UGEngineControlWidget> designerHost;
+    // Other scenarios can close while the designer is hidden. Keep the
+    // event loop alive if saving that project's files fails.
+    controller.requestExit=[&]{
+        if(designerHost && designerHost->shellController())
+            designerHost->shellController()->requestApplicationExit();
+        else if(controller.canExit())
+            qApp->quit();
+    };
     bool startup=true;
     controller.registry.add({"designer",local("Общий (Проектирование)","General (Design)"),
        local("Собирайте модели из компонентов, настраивайте связи и параметры. Запускайте расчёты и наблюдайте сигналы на графиках.",

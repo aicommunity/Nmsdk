@@ -41,6 +41,7 @@ class ScenarioController : public QObject {
     void installMenu(IScenario*,QString id);
 public:
     ScenarioRegistry registry;
+    std::function<void()> requestExit;
     bool start(QString id,QString config={},bool force=false,bool persist=true,UComponentGuiContext component={});
     void change(QString id={});
     bool canExit();
