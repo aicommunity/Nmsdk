@@ -215,6 +215,29 @@
           </aside>
         </div>
       </section>
+      <section id="instancePanel" class="panel" data-state="loading" aria-labelledby="instanceTitle">
+        <div class="panelHead">
+          <h2 id="instanceTitle">Экземпляры NeuroModeler</h2>
+          <span class="tag">Только просмотр</span>
+        </div>
+        <p id="instanceNote" class="note" role="status">Запрашиваем сведения об окнах…</p>
+        <ul id="instances" aria-labelledby="instanceTitle" hidden></ul>
+        <template id="instanceRow">
+          <li>
+            <div class="instanceIdentity">
+              <strong class="instanceStatus"></strong>
+              <span class="instanceId"></span>
+              <span class="instancePid"></span>
+            </div>
+            <ul class="instanceWindows" aria-label="Режимы и состояние окон"></ul>
+            <div class="instanceProject">
+              <span>Общий проект</span>
+              <strong class="projectLabel"></strong>
+              <span class="projectChannels"></span>
+            </div>
+          </li>
+        </template>
+      </section>
       <div class="under">
         <p>Запуски и просмотр результатов не меняют ваши отметки в упражнении.</p>
         <a href="#fig5">К архивному упражнению →</a>

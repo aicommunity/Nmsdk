@@ -10,6 +10,8 @@ else()
 endif()
 
 nmsdk_add_build_version(NeuroModeler)
+target_compile_definitions(NeuroModeler PRIVATE NMSDK_GUI_PRESENCE)
+target_link_libraries(NeuroModeler PRIVATE NeuroModelerDesktop)
 
 # Set DLL runtime library for compatibility with vcpkg
 # Enable AUTOUIC at the target level to avoid conflicts with global settings

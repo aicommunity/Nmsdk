@@ -84,6 +84,7 @@ QByteArray runCommand(bool post, const QByteArray& path, const QByteArray& body)
     if (!post) {
         if (!body.isEmpty()) return {};
         if (path == "/api/runs") return R"({"action":"list"})";
+        if (path == "/api/instances") return R"({"action":"instances"})";
         const auto parts = path.split('/');
         if (parts.size() != 5 || !parts.at(0).isEmpty() || parts.at(1) != "api" ||
             parts.at(2) != "runs" || parts.at(4) != "result") return {};

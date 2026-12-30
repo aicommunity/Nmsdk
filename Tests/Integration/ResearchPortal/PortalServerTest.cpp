@@ -151,6 +151,7 @@ void bridge(PortalServer& server)
     QTemporaryDir workspace;
     CHECK(workspace.isValid());
     status(exchange(server, request(server, "/api/runs")), 404);
+    status(exchange(server, request(server, "/api/instances")), 404);
     server.close();
     CHECK(!server.listen(0, "."));
     CHECK(!server.listen(0, workspace.filePath("missing")));
@@ -226,6 +227,9 @@ void bridge(PortalServer& server)
     status(response, 200);
     CHECK(response.endsWith("\r\n\r\n" + reply));
     CHECK(received.takeFirst() == "{\"action\":\"list\"}\n");
+    status(exchange(server, request(server, "/api/instances")), 403);
+    status(exchange(server, get("/api/instances")), 200);
+    CHECK(received.takeFirst() == "{\"action\":\"instances\"}\n");
     status(exchange(server, get("/api/runs/17/result")), 200);
     CHECK(received.takeFirst() == "{\"action\":\"result\",\"id\":\"17\"}\n");
     for (const auto& body : {submit, QByteArray(submit).replace("false", "true"), pause,

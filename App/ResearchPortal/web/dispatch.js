@@ -39,7 +39,7 @@ function setText(node,value) {
 // Only the dispatcher's reply is definitive. The HTTP bridge can lose contact
 // after forwarding a command, including when it returns a 5xx error.
 class Rejection extends Error {}
-async function request(path='',command,controller=new AbortController()) {
+async function request(path,command,controller=new AbortController()) {
   const headers={'X-NeuroModeler':'portal'};
   const options={headers,signal:controller.signal,cache:'no-store',redirect:'error'};
   if(command) {
@@ -49,13 +49,96 @@ async function request(path='',command,controller=new AbortController()) {
   }
   const timeout=setTimeout(()=>controller.abort(),6000);
   try {
-    const reply=await fetch('/api/runs'+path,options);
+    const reply=await fetch(path,options);
     const value=await reply.json();
     if(reply.status===409 && value?.ok===false && typeof value.error==='string')
       throw new Rejection(messages.get(value.error) || value.error);
     if(!reply.ok || value?.ok!==true) throw Error();
     return value;
   } finally {clearTimeout(timeout);}
+}
+
+// Window registration is read-only. Its availability never gates the run queue.
+const scenarios={
+  designer:'Проектировщик', 'neuron-lab':'Нейронные эксперименты',
+  'structural-training':'Структурное обучение'
+};
+let instanceTimer, instanceRequest;
+
+function instanceRow(item) {
+  const {id,pid,connection,active,switching,windows,project}=item;
+  if(!isId(id) || !isId(pid) || !['online','checking','disconnected'].includes(connection) ||
+     !Object.hasOwn(scenarios,active) || typeof switching!=='boolean' ||
+     !Array.isArray(windows) || !windows.some(w=>w.scenario===active) ||
+     new Set(windows.map(w=>w.scenario)).size!==windows.length ||
+     typeof project.open!=='boolean' || typeof project.label!=='string' || /[\\/]/.test(project.label) ||
+     !Number.isInteger(project.channels) || project.channels<0) throw Error();
+  const row=$('instanceRow').content.firstElementChild.cloneNode(true);
+  const current=connection==='online' && !switching;
+  Object.assign(row.dataset,{instanceId:id,pid,connection,active,switching,current});
+  const status=connection==='disconnected' ? 'Нет связи' : connection==='checking' ? 'Проверяем связь' :
+    switching ? 'Смена режима' : 'На связи';
+  row.querySelector('.instanceStatus').textContent=current ? status : status+' · данные не подтверждены';
+  row.querySelector('.instanceId').textContent='ID '+id;
+  row.querySelector('.instancePid').textContent='PID '+pid;
+
+  const list=row.querySelector('.instanceWindows');
+  for(const {scenario,visible,minimized} of windows) {
+    if(!Object.hasOwn(scenarios,scenario) || typeof visible!=='boolean' || typeof minimized!=='boolean')
+      throw Error();
+    const entry=document.createElement('li');
+    const selected=scenario===active;
+    Object.assign(entry.dataset,{scenario,active:selected,visible,minimized});
+    const name=document.createElement('span');
+    name.textContent=scenarios[scenario];
+    const state=document.createElement('span');
+    const visibility=visible ? 'видно' : 'скрыто';
+    const detail=minimized ? (visible ? 'свёрнуто' : 'скрыто и свёрнуто') : visibility;
+    state.textContent=(selected ? 'режим выбран · ' : '')+'окно '+detail;
+    entry.append(name,state);
+    if(selected) list.prepend(entry);
+    else list.append(entry);
+  }
+  row.querySelector('.instanceProject').dataset.open=project.open;
+  row.querySelector('.projectLabel').textContent=project.open ? (project.label.trim() || 'Без названия') : 'Не открыт';
+  if(project.open) row.querySelector('.projectChannels').textContent='Число каналов — '+project.channels;
+  return row;
+}
+
+function showInstances(state,note,rows=[]) {
+  $('instancePanel').dataset.state=state;
+  setText($('instanceNote'),note);
+  const list=$('instances');
+  // Keep the text selection and accessibility tree stable between unchanged polls.
+  list.hidden=!rows.length;
+  if(rows.length!==list.children.length || rows.some((row,i)=>!row.isEqualNode(list.children[i])))
+    list.replaceChildren(...rows);
+}
+
+async function pollInstances() {
+  clearTimeout(instanceTimer);
+  instanceRequest?.abort();
+  instanceRequest=null;
+  if(!active()) return;
+  const controller=instanceRequest=new AbortController();
+  try {
+    const {instances}=await request('/api/instances',null,controller);
+    if(controller!==instanceRequest) return;
+    if(!Array.isArray(instances) || new Set(instances.map(item=>item.id)).size!==instances.length) throw Error();
+    if(instances.length) {
+      showInstances('ready','Общий проект используют Проектировщик и «Структурное обучение». К режиму «Нейронные эксперименты» эти данные не относятся.',instances.map(instanceRow));
+    } else {
+      showInstances('empty','Зарегистрированных экземпляров с графическим интерфейсом пока нет.');
+    }
+  } catch {
+    if(controller===instanceRequest)
+      showInstances('offline','Сведения об окнах недоступны. Повторяем запрос автоматически.');
+  } finally {
+    if(controller===instanceRequest) {
+      instanceRequest=null;
+      if(active()) instanceTimer=setTimeout(pollInstances,2000);
+    }
+  }
 }
 
 function enableControls() {
@@ -154,7 +237,7 @@ async function refresh() {
   const controller=polling=new AbortController();
   let interval=2000;
   try {
-    const response=await request('',null,controller);
+    const response=await request('/api/runs',null,controller);
     if(controller!==polling) return;
     renderRuns(response.runs);
     connection('online');
@@ -211,7 +294,7 @@ async function send(command) {
   enableControls();
   $('commandNote').textContent='Отправляем команду «'+describe(command)+'»…';
   try {
-    const reply=await request('',command);
+    const reply=await request('/api/runs',command);
     if(!isId(reply.id) || (command.id && reply.id!==command.id)) throw Error();
     remember(null);
     if(command.action==='submit') followId=reply.id;
@@ -292,7 +375,7 @@ async function openResult(id) {
   $('resultNote').textContent='Читаем результат запуска №'+id+'…';
   $('runResult').hidden=true;
   try {
-    const reply=await request('/'+id+'/result');
+    const reply=await request('/api/runs/'+id+'/result');
     if(reply.id!==id || reply.experiment!==experiment || typeof reply.matchesArchive!=='boolean' ||
        !validFig5(reply.data,'run')) throw new Rejection('Получены неполные или неверные данные.');
     showResult(reply);
@@ -342,6 +425,8 @@ export function start(archiveReady) {
     }
   });
   function visibility() {
+    if(active()) showInstances('loading','Запрашиваем сведения об окнах…');
+    pollInstances();
     if(!active()) {stopPolling();return;}
     connection('connecting');
     refresh();

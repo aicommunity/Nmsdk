@@ -21,6 +21,9 @@
 #include "../../../Rdk/Deploy/Include/rdk_cpp_initdll.h"
 
 #include "ScenarioLauncher.h"
+#ifdef NMSDK_GUI_PRESENCE
+#include "DesktopPresence.h"
+#endif
 #include "../../Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/StructuralTrainingMainWindow.h"
 #include "../../Libraries/Nmsdk-PulseLib/GUI/Qt/NeuronLab/NeuronLabMainWindow.h"
 #include "UGEngineControlWidget.h"
@@ -69,6 +72,27 @@ public:
     }
     bool canExit() override {return !host || host->confirmProjectChange();}
 };
+#ifdef NMSDK_GUI_PRESENCE
+QString projectLabel(const RDK::UApplication& app)
+{
+    // Work on path components only. Reading presence must never access the project files.
+    const auto leaf=[](const std::string& path){
+        QString text=QString::fromLocal8Bit(path.c_str());
+        text.replace('\\','/');
+        const QString name=QDir::cleanPath(text).section('/',-1).section(':',-1);
+        return name=="." || name==".." ? QString() : name;
+    };
+    auto label=leaf(app.GetProjectFileName());
+    if(label.compare("project.ini",Qt::CaseInsensitive)==0){
+        const auto folder=leaf(app.GetProjectPath());
+        if(!folder.isEmpty())label=folder;
+    }
+    for(auto& ch:label)
+        if(ch.category()==QChar::Other_Control || ch.category()==QChar::Other_Format)ch=' ';
+    if(label.size()>100)label.truncate(label.at(99).isHighSurrogate()?99:100);
+    return label;
+}
+#endif
 }
 QProgressDialog* d(NULL);
 std::atomic<bool> g_cancelRequested(false);
@@ -193,6 +217,24 @@ int main(int argc, char *argv[])
 
     // Создаем QApplication
     QApplication a(argc, argv);
+#ifdef NMSDK_GUI_PRESENCE
+    // Dedicated offscreen integration profiles must never update a real desktop's settings.
+    if (qEnvironmentVariableIsSet("NMSDK_PORTAL_TEST_HOME")) {
+        const auto dir = QDir::fromNativeSeparators(qEnvironmentVariable("NMSDK_PORTAL_TEST_HOME"));
+        if (a.platformName() != "offscreen" || !QDir::isAbsolutePath(dir) || QDir(dir).isRoot() ||
+            dir.startsWith("//") || !QFileInfo(dir).isDir() || QFileInfo(dir).isSymLink() ||
+            QFileInfo(dir).isJunction()) return 2;
+        QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir + "/user");
+        QSettings::setPath(QSettings::IniFormat,QSettings::SystemScope,dir + "/system");
+        const auto file = dir + "/ui-test.ini";
+        a.setProperty("uiTestIni",file);
+        QSettings settings(file,QSettings::IniFormat);
+        settings.setValue("Portal/Offscreen",true);
+        settings.sync();
+        if (settings.status() != QSettings::NoError) return 2;
+    }
+#endif
     a.setQuitOnLastWindowClosed(false);
     // Qt may call setlocale(LC_ALL, "") during QApplication init; keep numeric C
     // so strtod/printf and property paths always use '.' as decimal separator.
@@ -561,6 +603,27 @@ int main(int argc, char *argv[])
         Develop2Test::watchSmoke(w);
     else
         EducationTest::capture(AppCore.application, w);
+#endif
+#ifdef NMSDK_GUI_PRESENCE
+    const auto readDesktop=[&]{
+        auto state=controller.windowSnapshot();
+        const bool open=application.GetProjectOpenFlag();
+        state["project"]=QJsonObject{{"open",open},{"label",open?projectLabel(application):QStringLiteral("")},
+                                     {"channels",open?application.GetNumChannels():0}};
+        return state;
+    };
+    auto lastStable=readDesktop();
+    NMSDK::portal::DesktopPresence presence;
+    presence.start([&]() -> QJsonObject {
+        // A modal dialog can run a nested event loop between suspend() and activate().
+        if(controller.isSwitching()){
+            auto state=lastStable;
+            state["switching"]=true;
+            return state;
+        }
+        lastStable=readDesktop();
+        return lastStable;
+    });
 #endif
     const int result=a.exec();
     if(application.GetProjectOpenFlag() && !application.CloseProject())

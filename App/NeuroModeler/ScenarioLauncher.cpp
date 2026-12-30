@@ -138,6 +138,19 @@ bool ScenarioSelectionDialog::eventFilter(QObject* obj,QEvent* e){
     return false;
 }
 QMainWindow* ScenarioController::activeWindow(){return current.isEmpty()?nullptr:instances.at(current)->mainWindow();}
+#ifdef NMSDK_GUI_PRESENCE
+QJsonObject ScenarioController::windowSnapshot() const
+{
+    QJsonArray windows;
+    for(const auto& item:activatedWindows){
+        const auto* window=item.second.data();
+        if(!window)continue;
+        windows.append(QJsonObject{{"scenario",item.first},{"visible",window->isVisible()},
+                                   {"minimized",window->isMinimized()}});
+    }
+    return {{"active",current},{"switching",switching},{"windows",windows}};
+}
+#endif
 bool ScenarioController::canExit(){
     for(auto& pair:instances)if(pair.second && !pair.second->canExit())return false;
     return true;
@@ -248,6 +261,10 @@ bool ScenarioController::start(QString id,QString config,bool force,bool persist
             return false;
         }
         current=id;
+#ifdef NMSDK_GUI_PRESENCE
+        // A newly constructed scenario may fail to activate or the previous one may refuse suspension.
+        activatedWindows[id]=next->mainWindow();
+#endif
         auto field=lastFocus[id];
         if(config.isEmpty() && component.componentLongName.isEmpty() && field &&
            field->window()==next->mainWindow() && field->isEnabled() && field->isVisible())
