@@ -72,7 +72,7 @@
 
 [Два импульса в эксперименте Fig5](Fig5Pilot.md) связывают измерения по архиву и в лаборатории с пятью вариантами интерактивного расчёта.
 
-[Последовательное обучение Iris2022](IrisSources.md) сопоставляет опубликованные итоги с ответами на отдельные объекты и изменениями структуры нейрона. [Практикум](IrisPractice.md) показывает сравнение режимов, расчёт с паузами и запуск отдельной контрольной серии. [Порядок проверки](IrisVerification.md) охватывает исходные сигналы, ответы и повторный расчёт. Отдельно проверено [восстановление при прерывании записи](IrisStorage.md). В [итогах второго пилотного эксперимента](IrisPilot.md) сопоставлены десять полных серий и результаты изменения условий расчёта.
+[Последовательное обучение Iris2022](IrisSources.md) сопоставляет опубликованные итоги с ответами на отдельные объекты и изменениями структуры нейрона. [Практикум](IrisPractice.md) показывает сравнение режимов, расчёт с паузами и запуск отдельной контрольной серии. [Порядок проверки](IrisVerification.md) охватывает исходные сигналы, ответы и повторный расчёт. Отдельно проверено [восстановление при прерывании записи](IrisStorage.md). В [итогах второго пилотного эксперимента](IrisPilot.md) сопоставлены десять полных серий и результаты изменения условий расчёта. Отдельно приведены [три дополнительные серии на Windows и Linux](IrisReplications.md).
 
 [Проверка вычислительной среды](ComputeEnvironment.md) объясняет, как проверить классы выбранной сборки до первого такта и сопоставить два варианта Fig5 с разным числом сегментов. В [руководстве по выбору сервера](ServerSelection.md) приведены примеры настройки и результаты переключения между машинами. [Общий проект Fig5](SharedProject.md) показывает, как два исследователя сравнивают свои варианты модели и повторяют расчёты друг друга. В [руководстве по восстановлению связи](ConnectionRecovery.md) описаны сверка команд и смена рабочего места.
 
@@ -177,7 +177,7 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 
 [Two pulses in Fig5](Fig5Pilot.md) connects archive and laboratory measurements with five interactive experiments.
 
-[Sequential training in Iris2022](IrisSources.md) compares published totals with individual responses and structural changes. The [exercise](IrisPractice.md) covers the alternative control, native pauses and an independent browser launch. [Verification](IrisVerification.md) covers the underlying signals, responses and a new pair of runs. See also [request recovery](IrisStorage.md) and [the second pilot](IrisPilot.md).
+[Sequential training in Iris2022](IrisSources.md) compares published totals with individual responses and structural changes. The [exercise](IrisPractice.md) covers the alternative control, native pauses and an independent browser launch. [Verification](IrisVerification.md) covers the underlying signals, responses and a new pair of runs. See also [request recovery](IrisStorage.md), [the second pilot](IrisPilot.md) and [three further runs](IrisReplications.md).
 
 [Compute environment](ComputeEnvironment.md) covers the live registry, the negative fixture and two independent Fig5 variants. [Server selection](ServerSelection.md) describes the configuration and the cross-host checks. The [shared Fig5 project](SharedProject.md) covers independent queues, comparison and repeat runs. [Connection recovery](ConnectionRecovery.md) covers lost replies and switching workstations.
 
