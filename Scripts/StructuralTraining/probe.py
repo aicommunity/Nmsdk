@@ -3,6 +3,7 @@ import argparse
 import sys
 from pathlib import Path
 import re
+import shlex
 import subprocess
 
 root=Path(__file__).resolve().parents[2]
@@ -82,6 +83,28 @@ if args.layout:
         'if(!qEnvironmentVariableIsSet("LAYOUT_FIXED_SCALE")) QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);')
     text=text.replace('QApplication a(argc, argv);','QApplication a(argc, argv); a.setApplicationName("GuiLayoutAudit"); a.setProperty("uiTestIni",qEnvironmentVariable("LAYOUT_INI",qEnvironmentVariable("LAYOUT_OUT")+"/user.ini"));')
 (build/(target+".cpp")).write_text(text,encoding="utf-8")
+if sys.platform.startswith("linux") and args.layout and (build / "Makefile").is_file():
+    # Use the configured Qt 5/6 Designer objects. Replace only main, and never
+    # run the deployment commands or link over the production executable.
+    app = build / "App/NeuroModeler"
+    objects = Path("CMakeFiles/NeuroModeler.dir")
+    flags = []
+    for line in (app / objects / "flags.make").read_text().splitlines():
+        if line.startswith(("CXX_DEFINES =", "CXX_INCLUDES =", "CXX_FLAGS =")):
+            flags.extend(shlex.split(line.split("=", 1)[1]))
+    link = shlex.split((app / objects / "link.txt").read_text())
+    main_object = str(objects / "main.cpp.o")
+    if link.count(main_object) != 1 or link.count("-o") != 1 or not flags:
+        raise SystemExit("Unexpected CMake flags or link command for the Designer")
+    obj = build / (target + ".cpp.o")
+    output = build / "runtime/Release" / target
+    subprocess.run([link[0], *flags, "-I" + str(source.parent),
+                    "-I" + str(root / "Libraries/Nmsdk-PulseLib"),
+                    "-c", str(build / (target + ".cpp")), "-o", str(obj)], cwd=app, check=True)
+    link[link.index("-o") + 1] = str(output)
+    link[link.index(main_object)] = str(obj)
+    subprocess.run(link, cwd=app, check=True)
+    raise SystemExit
 ninja=(build/"build.ninja").read_text(encoding="utf-8")
 if sys.platform.startswith("linux") and args.scenarios:
     # Single-configuration Ninja. Use the same objects, flags, Qt and Rdk libraries.

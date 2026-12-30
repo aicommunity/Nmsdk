@@ -169,6 +169,92 @@ inline void checkProject(UGEngineControlWidget& w,RDK::UApplication& app,const Q
           QFileInfo::exists(out+"fixture.flag"),"isolated Fig5");
     w.showNormal();w.resize(1366,728);QTest::qWait(150);
     check(contains("CSNM") && contains("IaF"),"original cells");
+    if(mode=="snapshot" || mode=="copy-reopen"){
+        auto* watch=w.findChild<UWatch*>();
+        check(watch && watch->watchTabCount()==2,"two Watch tabs");
+        auto* tab=watch->watchTabAt(0);
+        const auto inspect=[&]{
+            QStringList properties;
+            for(int i=0;i<watch->watchTabCount();++i){
+                const auto doc=watch->watchTabAt(i)->capturePlotDocument();
+                for(const auto& panel:doc.panels)
+                    for(const auto& series:panel.series){
+                        const auto& prop=series.binding.y.prop;
+                        properties.push_back(prop.component+"."+prop.property);
+                    }
+            }
+            properties.sort();
+            check(properties==QStringList({"CSNM.Output","IaF.Output","PGenerator.Output"}),
+                  "Fig5 live Watch bindings "+properties.join(", "));
+            const auto doc=tab->capturePlotDocument();
+            check(!doc.panels.empty() && doc.panels.front().title=="Snapshot panel","edited Watch title");
+        };
+        if(mode=="copy-reopen"){
+            inspect();
+            check(w.confirmProjectChange(),"reopened copy is clean");
+            check(true,"PASS");
+            std::_Exit(0);
+        }
+        check(!app.GetProjectConfig().ProjectAutoSaveFlag && tab &&
+              tab->renamePanel(0,"Snapshot panel"),"pending Watch edit");
+        const auto signature=w.property("savedProjectSignature").toByteArray();
+        const auto profile=[]{
+            auto prefs=NMSDK::Gui::preferences();
+            prefs.sync();
+            QVariantMap values;
+            for(const auto& key:prefs.allKeys())values.insert(key,prefs.value(key));
+            return values;
+        };
+        const auto preferences=profile();
+        const auto original=[&]{
+            QMap<QString,QByteArray> files;
+            for(const auto& name:QDir(project).entryList(QDir::Files|QDir::Hidden)){
+                QFile f(project+"/"+name);
+                check(f.open(QIODevice::ReadOnly),"read "+name);
+                files.insert(name,f.readAll());
+            }
+            return files;
+        };
+        const auto before=original();
+        const auto next=out+"Bin/Configs/Independent";
+        const auto path=next+"/project.ini";
+        {
+            struct BrokenPlot final:UVisualControllerWidget{
+                using UVisualControllerWidget::UVisualControllerWidget;
+                void ASaveParameters(RDK::USerStorageXML&) override {
+                    throw std::runtime_error("diagnostic: interrupted plot export");
+                }
+            } broken(&w,&app);
+            broken.setAccessibleName("InterruptedPlot");
+            check(!w.saveProjectCopy(path) && !QFileInfo::exists(next),"refuse incomplete layout");
+        }
+        check(original()==before && profile()==preferences,"failed export leaves files and preferences intact");
+        check(w.saveProjectCopy(path) && QFileInfo::exists(next+"/settings.qt"),"save live Designer");
+        check(original()==before && profile()==preferences,"success leaves files and preferences intact");
+        check(!signature.isEmpty() && signature==w.property("savedProjectSignature").toByteArray(),
+              "original saved signature retained");
+        inspect();
+        check(w.hasUnsavedModelChanges(),"original remains dirty");
+        // Qt 5 on Windows needs a native platform window to show QMessageBox.
+#ifdef Q_OS_WIN
+        if(QApplication::platformName()=="windows")
+#endif
+        {
+            int questions=0;
+            QTimer timer;
+            QObject::connect(&timer,&QTimer::timeout,&w,[&]{
+                if(auto* box=qobject_cast<QMessageBox*>(QApplication::activeModalWidget())){
+                    if(auto* cancel=box->button(QMessageBox::Cancel)){++questions;cancel->click();}
+                    else box->reject();
+                }
+            });
+            timer.start(50);
+            check(!w.confirmProjectChange() && questions==1 && app.GetProjectOpenFlag(),
+                  "original still prompts before discarding the Watch edit");
+        }
+        check(true,"PASS");
+        std::_Exit(0);
+    }
     if(mode=="interrupt"){
         // Use the real journal, but deliberately invalid replacement channels.
         // On startup only recovery before XML loading can open the original Fig5.

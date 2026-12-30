@@ -15,6 +15,16 @@ failed = []
 watch = "--watch" in sys.argv
 driver = "WatchChannelChecks.exe" if watch else "GuiLayoutAudit.exe"
 cases = ("watch",) if watch else ("cancel", "keys", "failed", "save", "reopen", "discard", "rename")
+copy = "--copy" in sys.argv
+native = "--native-dialog" in sys.argv
+if native and (not copy or sys.platform != "win32"):
+    raise SystemExit("Use --native-dialog with --copy on Windows")
+if copy:
+    if watch or "--recovery" in sys.argv:
+        raise SystemExit('Run --copy separately')
+    cases = ("snapshot", "copy-reopen")
+    if sys.platform.startswith("linux"):
+        driver = "GuiLayoutAudit"
 recovery = "--recovery" in sys.argv
 if recovery:
     if watch:
@@ -27,10 +37,16 @@ def snapshot(folder):
 
 
 for case in cases:
-    folder = out / ("interrupt" if recovery else "save" if case == "reopen" else case)
+    folder = out / ("snapshot" if copy else "interrupt" if recovery else "save" if case == "reopen" else case)
     work = folder / 'Bin/Platform/Win'
     project = folder / 'Bin/Configs' / ('Опыт переноса' if watch else 'Test')
-    if case not in ("reopen", "recovered"):
+    if case == "copy-reopen":
+        if failed:
+            print("copy-reopen skipped after snapshot failure", flush=True)
+            break
+        project.rename(project.with_name("Original"))
+        project.with_name("Independent").rename(project)
+    if case not in ("reopen", "recovered", "copy-reopen"):
         work.mkdir(parents=True)
         for file in runtime.iterdir():
             if file.name == driver or file.suffix.lower() in (".ini", ".conf"):
@@ -43,9 +59,14 @@ for case in cases:
             original = snapshot(project)
     env = dict(os.environ, NMSDK_DESIGN_CHECK=case, LAYOUT_OUT=folder.as_posix(),
                PATH=os.pathsep.join((str(runtime), str(qt / "bin"), os.environ["PATH"])),
-               LAYOUT_FIXED_SCALE="1", QT_SCALE_FACTOR="1", QT_QPA_PLATFORM="offscreen" if watch else "windows",
+               LAYOUT_FIXED_SCALE="1", QT_SCALE_FACTOR="1", QT_QPA_PLATFORM="offscreen" if watch or (copy and not native) else "windows",
                QT_PLUGIN_PATH=str(qt / "plugins"), NMSDK_LAB_HOME=str(folder / 'Lab'),
                NMSDK_TRAINING_USER_DIR=str(folder / 'Training'))
+    if copy and sys.platform.startswith("linux"):
+        env["PATH"] = os.environ["PATH"]
+        env.pop("QT_PLUGIN_PATH", None)
+        if os.getenv("QT_PLUGIN_PATH"):
+            env["QT_PLUGIN_PATH"] = os.environ["QT_PLUGIN_PATH"]
     with (folder / (case + '.log')).open("wb") as stream:
         try:
             rc = subprocess.run([work / driver, '--scenario', 'designer',
@@ -75,5 +96,8 @@ for case in cases:
         raise RuntimeError('Did not restore all the original project files')
     if rc or not lines or lines[-1] != 'OK PASS':
         failed.append(case)
+    elif case == "snapshot" and (native or sys.platform.startswith("linux")):
+        if "OK original still prompts before discarding the Watch edit" not in lines:
+            failed.append("cancel")
     print(case, rc, lines[-2:], flush=True)
 sys.exit(bool(failed))
