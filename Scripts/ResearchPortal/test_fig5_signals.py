@@ -1,6 +1,10 @@
 """Synthetic controls for Fig5 measurements. No dispatcher or installed data required."""
+from hashlib import sha256
+import json
 import math
+from pathlib import Path
 import struct
+import tempfile
 import unittest
 import zlib
 
@@ -139,6 +143,86 @@ class Fig5Signals(unittest.TestCase):
         self.assertEqual(signals.analyse(before)["maxima"], signals.analyse(after)["maxima"])
         diff = signals.compare_archive(before, after)
         self.assertEqual((diff["tick"], diff["column"]), (123, "IaF.Output[0]"))
+
+    def test_pilot_peaks_and_spikes_are_independent(self):
+        rows = matrix(.25, .5)
+        rows[858][2] = rows[858][5] = rows[2457][2] = rows[2458][5] = 0
+        signals.check_pilot_response("C", signals.analyse(pack(rows)))
+        # A formally valid marker and offset no longer describe the silent C trial.
+        rows[825][3:5] = 1, .000025
+        with self.assertRaisesRegex(ValueError, "CSNM discharge ticks"):
+            signals.check_pilot_response("C", signals.analyse(pack(rows)))
+        rows[825][3:5] = 0, -1
+        rows[2459][5] = .25
+        with self.assertRaisesRegex(ValueError, "IaF maximum ticks"):
+            signals.check_pilot_response("C", signals.analyse(pack(rows)))
+
+    def test_pilot_rejects_an_unchanged_neuron_under_a_changed_input(self):
+        for left, right, tick in (("A", "C", 800), ("D", "E", 2400)):
+            a, b = matrix(*signals.HEIGHTS[left]), matrix(*signals.HEIGHTS[right])
+            # The input alone has the expected first difference, even with
+            # identical neuron outputs in a primary and its exact replay.
+            def compare():
+                signals.check_contrast({left: pack(a), right: pack(b)}, left, right, tick)
+
+            for col, model in ((2, "CSNM"), (5, "IaF")):
+                with self.subTest(case=left, model=model), self.assertRaisesRegex(ValueError, model):
+                    compare()
+                a[tick][col] += a[tick][8] - b[tick][8]
+            compare()
+            b[tick - 1][2] += .1
+            with self.assertRaisesRegex(ValueError, "histories"):
+                compare()
+
+    def test_named_laboratory_projection_and_engine(self):
+        rows = matrix()
+        projection = pack(rows)
+        columns = [f"extra{i}" for i in range(21)] + signals.COLUMNS[::-1]
+        full = b"".join(struct.pack("<30d", *([0] * 21), *reversed(row)) for row in rows)
+        engine = "a" * 64
+        with tempfile.TemporaryDirectory() as tmp:
+            lab = Path(tmp)
+            (lab / "completed").mkdir()
+            (lab / "fixed").mkdir()
+            fixed = lab / "fixed/trace.bin"
+            fixed.write_bytes(projection)
+            files = {}
+
+            def record(name, value):
+                payload = value if isinstance(value, bytes) else json.dumps(value).encode()
+                (lab / "completed" / name).write_bytes(payload)
+                files[name] = sha256(payload).hexdigest()
+
+            record("trace.bin", full)
+            record("trace.json", dict(columns=columns, hz=8000))
+            record("experiment.json", dict(hz=8000, duration=400, name="Fig5", state="Complete",
+                                           changes={}, runId="run", referenceId="ref"))
+            digest = sha256(projection).hexdigest()
+            observation = dict(observations=dict(record=dict(trace="run", sha256=files["trace.bin"])))
+            report = dict(version=1, status="passed", columns=signals.COLUMNS, fullColumns=columns, files=files,
+                          original=observation, reopened=observation, fixed=dict(traceSha256=digest),
+                          sha256=dict(console=engine, projection=digest),
+                          completed=dict(width=30, ticks=3200, sha256=files["trace.bin"],
+                                         experiment_sha256=files["experiment.json"], selected_sha256=digest))
+            metadata = lab / "fig5-lab.json"
+            metadata.write_text(json.dumps(report), encoding="utf-8")
+            self.assertEqual(signals.laboratory_projection(fixed, engine), projection)
+            with self.assertRaisesRegex(ValueError, "engines"):
+                signals.laboratory_projection(fixed, "b" * 64)
+            # Even consistent hashes for a different laboratory recording
+            # cannot prove that the nine supplied columns came from it.
+            extra = bytearray(full)
+            struct.pack_into("<d", extra, 27 * 8, .25)
+            record("trace.bin", bytes(extra))
+            observation["observations"]["record"]["sha256"] = report["completed"]["sha256"] = files["trace.bin"]
+            metadata.write_text(json.dumps(report), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "measured laboratory projection"):
+                signals.laboratory_projection(fixed, engine)
+            columns[0] = "CSNM.Output[0]"
+            record("trace.json", dict(columns=columns, hz=8000))
+            metadata.write_text(json.dumps(report), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "ambiguous"):
+                signals.laboratory_projection(fixed, engine)
 
     def test_identical_levels_cannot_validate_an_omitted_assignment(self):
         changes = []

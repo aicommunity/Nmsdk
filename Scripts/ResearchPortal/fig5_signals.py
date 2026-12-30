@@ -3,6 +3,8 @@
 Use analyse(raw_bytes, (first_height, second_height)) for a single trace.
 Without expected heights, the two levels are measured at the rising edges.
 Only read_archive() handles the Qt-compressed publication reference.
+verify() checks the full pilot bundle, including the laboratory recording
+beside fixed/trace.bin and each primary and replay input snapshot.
 """
 import argparse
 from hashlib import sha256
@@ -126,6 +128,78 @@ def read_json(path):
     return json.loads(path.read_bytes())
 
 
+def laboratory_projection(fixed, engine):
+    """Reconstruct the nine signals by name, independently of laboratory column order."""
+    fixed = Path(fixed).resolve(strict=True)
+    lab = fixed.parent.parent
+    require(fixed == lab / "fixed/trace.bin", "Expected the laboratory fixed/trace.bin projection")
+    report = read_json(lab / "fig5-lab.json")
+    require(report["version"] == 1 and report["status"] == "passed" and report["columns"] == COLUMNS,
+            "Expected the completed Fig5 laboratory report")
+    require(re.fullmatch("[0-9a-f]{64}", engine) and report["sha256"]["console"] == engine,
+            "Laboratory and pairs used different engines")
+
+    def recorded(name):
+        payload = (lab / "completed" / name).read_bytes()
+        require(sha256(payload).hexdigest() == report["files"][name], f"Laboratory {name} changed")
+        return payload
+
+    meta = json.loads(recorded("trace.json"))
+    experiment = json.loads(recorded("experiment.json"))
+    full = recorded("trace.bin")
+    columns = meta["columns"]
+    require(meta["hz"] == experiment["hz"] == HZ and experiment["name"] == "Fig5"
+            and experiment["state"] == "Complete" and experiment["duration"] == 400
+            and experiment["changes"] == {} and columns == report["fullColumns"]
+            and len(columns) == len(set(columns)) == 30 and set(COLUMNS) <= set(columns),
+            "Invalid laboratory recording or ambiguous signal names")
+    info = report["completed"]
+    require(info["ticks"] == COUNT and info["width"] == len(columns)
+            and info["experiment_sha256"] == report["files"]["experiment.json"]
+            and info["sha256"] == report["files"]["trace.bin"], "Laboratory recording mismatch")
+    for phase in ("original", "reopened"):
+        observed = report[phase]["observations"]["record"]
+        require(observed["trace"] == experiment["runId"] != experiment["referenceId"]
+                and observed["sha256"] == info["sha256"], f"Wrong {phase} laboratory trace")
+    row = struct.Struct("<30d")
+    require(len(full) == COUNT * row.size, "Incomplete laboratory trace")
+    indices = [columns.index(c) for c in COLUMNS]
+    projection = b"".join(ROW.pack(*(values[j] for j in indices)) for values in row.iter_unpack(full))
+    require(projection == fixed.read_bytes() and sha256(projection).hexdigest() == info["selected_sha256"]
+            == report["fixed"]["traceSha256"] == report["sha256"]["projection"],
+            "Fixed trace is not the measured laboratory projection")
+    return projection
+
+
+def check_pilot_response(case, result):
+    """Reference observations only for the five prescribed stimuli, never for arbitrary traces."""
+    # A maximum in the measurement window does not imply a discharge.
+    # The two lists per model are discharge ticks and end-of-tick maxima.
+    expected = {
+        "A": {"CSNM": ([825], [967, 2457]), "IaF": ([830], [1008, 2458])},
+        "C": {"CSNM": ([], [858, 2457]), "IaF": ([], [858, 2458])},
+        "D": {"CSNM": ([817], [913, 2457]), "IaF": ([820], [924, 2458])},
+        "E": {"CSNM": ([817, 2417], [913, 2513]), "IaF": ([820, 2420], [924, 2524])},
+    }
+    for model, (spikes, peaks) in expected["A" if case == "B" else case].items():
+        actual = [event["tick"] for event in result["discharges"][model]]
+        require(actual == spikes, f"{case}: {model} discharge ticks expected {spikes}, observed {actual}")
+        maxima = [window[model]["tick"] for window in result["maxima"]]
+        require(maxima == peaks, f"{case}: {model} maximum ticks expected {peaks}, observed {maxima}")
+
+
+def check_contrast(traces, left, right, tick):
+    # Changing the generator alone is insufficient. Both potentials must respond
+    # on the very first changed tick after identical histories.
+    a, b = traces[left], traces[right]
+    offset = tick * ROW.size
+    require(a[:offset] == b[:offset], f"{left}/{right}: different histories before tick {tick}")
+    x, y = ROW.unpack_from(a, offset), ROW.unpack_from(b, offset)
+    for model, col in MODELS.items():
+        require((x[col] - y[col]) * (x[8] - y[8]) > 0,
+                f"{left}/{right}: wrong {model} response at tick {tick}")
+
+
 def check_events(name, changes, repeated):
     # Independent model-order expectation. B lacks the equal write at 802,
     # and E changes a parameter only after the second rising edge.
@@ -143,7 +217,7 @@ def check_events(name, changes, repeated):
         previous, last = level, tick
 
 
-def pair_trace(folder, name, info, primary, seen):
+def pair_trace(folder, name, info, primary, seen, initial):
     key = info["id"]
     require(isinstance(key, str) and re.fullmatch(r"[1-9][0-9]{0,19}", key) and int(key) < 2**64 and key not in seen,
             f"{name}: invalid or duplicate run ID")
@@ -153,6 +227,19 @@ def pair_trace(folder, name, info, primary, seen):
     manifest = (root / "output/manifest.json").read_bytes()
     receipt = (root / "receipt.json").read_bytes()
     meta, record = json.loads(manifest), json.loads(receipt)
+    request = read_json(root / "request.json")
+    inputs = (root / "inputs.json").read_bytes()
+    require(request["initial"] == record["initial"] == initial and request["run"] == record["run"]
+            and request["channels"] == record["channels"] and request["changes"] == []
+            and sha256(inputs).hexdigest() == initial["snapshotSha256"], f"{name}: initial conditions changed")
+    files = json.loads(inputs)["files"]
+    require([item["path"] for item in files] ==
+            ["Interface.xml", "Model_00.xml", "Parameters_00.xml", "README.md", "project.ini"],
+            f"{name}: unexpected Fig5 snapshot")
+    for item in files:
+        content = (root / "snapshot" / item["path"]).read_bytes()
+        require(len(content) == item["bytes"] and sha256(content).hexdigest() == item["sha256"],
+                f"{name}: changed input {item['path']}")
     require(sha256(raw).hexdigest() == meta["traceSha256"] == info["traceSha256"] and
             sha256(receipt).hexdigest() == info["receiptSha256"] and
             sha256(manifest).hexdigest() == record["result"]["artifactSha256"], f"{name}: archive digest")
@@ -176,21 +263,27 @@ def verify(archive, pairs, fixed):
     reference = read_archive(archive)
     source = analyse(reference, (1, 1))
     check_reference(source)
-    fixed_bytes = Path(fixed).read_bytes()
-    standard = analyse(fixed_bytes, (1, 1))
-    diff = compare_archive(reference, fixed_bytes)
-    require(diff is None, f"Fixed calculation differs from publication: {diff}")
     folder = Path(pairs)
     report = read_json(folder / "fig5-pairs.json")
     require(report["version"] == 1 and report["status"] == "passed" and set(report["cases"]) == set(HEIGHTS),
             "Expected all five verified Fig5 pairs")
-    results, seen = {}, set()
+    initial = report["initial"]
+    require(initial["experiment"] == "neuron:variant:Fig5" and initial["publication"] == "neuron:publication:2022",
+            "Wrong initial Fig5 project")
+    fixed_bytes = laboratory_projection(fixed, initial["engineSha256"])
+    standard = analyse(fixed_bytes, (1, 1))
+    diff = compare_archive(reference, fixed_bytes)
+    require(diff is None, f"Fixed calculation differs from publication: {diff}")
+    results, traces, seen = {}, {}, set()
     for name, heights in HEIGHTS.items():
         case = report["cases"][name]
-        primary = pair_trace(folder, name, case["primary"], None, seen)
-        replay = pair_trace(folder, name, case["replay"], case["primary"], seen)
+        primary = pair_trace(folder, name, case["primary"], None, seen, initial)
+        replay = pair_trace(folder, name, case["replay"], case["primary"], seen, initial)
         first, second = analyse(primary, heights), analyse(replay, heights)
         require(primary == replay, f"{name}: replay changed the recorded matrix")
+        require(primary[:800 * ROW.size] == fixed_bytes[:800 * ROW.size], f"{name}: different pre-stimulus history")
+        check_pilot_response(name, first)
+        traces[name] = primary
         diff = compare_archive(reference, primary)
         require((diff is None) == (name == "E") and all(case[k]["matchesArchive"] is (diff is None)
                 for k in ("primary", "replay")), f"{name}: misleading publication comparison")
@@ -198,6 +291,8 @@ def verify(archive, pairs, fixed):
         results[name] = dict(primary=first, replay=second, firstArchiveDifference=diff)
     require(results["A"]["primary"]["traceSha256"] == results["B"]["primary"]["traceSha256"],
             "Omitting a redundant assignment changed the numbers")
+    check_contrast(traces, "A", "C", 800)
+    check_contrast(traces, "D", "E", 2400)
     return dict(version=1, status="passed", rows=COUNT, columns=COLUMNS, hz=HZ, timeUnit="ms",
                 segments_ms=["[0,100)", "[100,300)", "[300,400]"], archive=source, fixed=standard, cases=results)
 
