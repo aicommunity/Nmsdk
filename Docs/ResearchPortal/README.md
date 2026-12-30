@@ -1,0 +1,54 @@
+# NeuroModeler Research Portal
+
+## RU
+
+Исходную версию, работу над курсом, проверку статей и управление расчётами объединяет [реестр](plan.json). Он содержит 17 этапов. Для каждого этапа указаны ответственное направление, обязательные предшественники, условия приёмки и отдельные проверки. Состояние этапа меняют только после проверки результатов. [Исходные версии](baseline.json) фиксируют вершины develop2 и master до начала работ.
+
+[Отчёт исходной проверки](Baseline.md) и [результаты по сборкам](BaselineChecks.json) описывают первый этап.
+
+### Порядок разработки
+
+В Nmsdk, Bin, Rdk и Nmsdk-PulseLib используется ветка `feature/neuromodeler-research-portal`. Основанием служит свой коммит develop2 в каждом репозитории. Четыре другие библиотеки остаются на закреплённых ревизиях. Если потребуется их менять, сначала создайте такие же ветки от проверенных develop2.
+
+Ветки задач создавайте от соответствующей рабочей ветки. Выполняйте `git merge --no-ff` сначала в затронутых подмодулях, затем в Nmsdk с обновлением ссылок. В файле `.gitmodules` указана master. Для проверяемой сборки используются конкретные коммиты. В чистой копии выполните `git submodule update --init --recursive` без флага `--remote`.
+
+После приёмки всех работ на этапе 15 следует слияние в develop2. После проверки совместной сборки develop2 на этапе 16 следует слияние в master и повторная проверка на этапе 17. На каждом переходе обязателен отдельный коммит слияния в каждом изменённом репозитории. Публикация комплектов выполняется отдельно.
+
+### Контроль выполнения
+
+Команды выполняются из корня Nmsdk. Для сценариев сопровождения нужен Python 3.10 или новее. В приложение, диспетчер и веб-сервер эти сценарии не входят.
+
+```sh
+python -B Scripts/ResearchPortal/progress.py --sources
+python -B -m unittest discover -s Scripts/ResearchPortal
+python -B Scripts/ResearchPortal/progress.py --quiet --require 15
+```
+
+Первая команда проверяет реестр, происхождение веток и соответствие рабочих копий подмодулей коммиту Nmsdk. Вторая запускает тесты контроля выполнения и численной сверки. Третья возвращает ошибку, пока этап 15 не принят. Для проверки конкретного слияния используйте `--repo ПУТЬ --merge ИТОГ ПРЕЖНЯЯ_ЦЕЛЬ ИСТОЧНИК` с полными идентификаторами коммитов.
+
+Для каждой проверки используйте одно из состояний `planned`, `running`, `review`, `passed`, `failed`, `skipped`, `missing`, `blocked`. Для ошибки, пропуска, отсутствия данных или блокировки нужно указать причину в поле `reason`. В состояниях review, passed и failed укажите в `evidence` путь к файлу JSON в поле `file` относительно этой папки, коммит проверяемой версии в `revision` и `sha256` файла после преобразования CRLF в LF. Проверяются состояние, список покрытых проверок, коммит, путь к отчёту и его контрольная сумма. Отчёт должен называть версию, среду, способ проверки, ожидание, результат и ограничения.
+
+Только после всех успешных обязательных проверок и приёмки зависимостей добавьте этапу `"accepted": true`. Изменившийся отчёт требует сверки. При изменении модели, кода проверяющей программы или условий эксперимента сохраните прежний протокол, снимите приёмку затронутых этапов и повторите их проверки.
+
+### Проверка исходной сборки
+
+[Инструкция сборки](../Build-Windows.md) описывает подготовку Windows и Linux. Для изолированной проверки можно выгрузить из Git выбранные файлы согласованной исходной версии. В экспорт включены только необходимые для этой проверки исходники, ресурсы и данные. Это внутренний архив. Он не предназначен для распространения. В сборке из архива без Git встроенная строка версии может иметь значение `unknown`. Сохраняйте контрольную сумму архива и его `Docs/ResearchPortal/baseline.json`.
+
+```sh
+python -B Scripts/ResearchPortal/export_baseline.py ../baseline.tar.gz
+python -B Scripts/ResearchPortal/smoke.py --runtime ../build/runtime/Release --out ../fig5-check
+```
+
+Обёртка `Scripts/ResearchPortal/build_linux.py` выполняет сборку обеих программ и численную проверку в новом каталоге Linux. Она принимает `--source` с путём чистого репозитория либо `--archive` с путём внутреннего архива и `--archive-sha256` с его контрольной суммой. Задайте `--qt 5` или `--qt 6`, число параллельных задач через `--jobs` и новый каталог через `--out`. При отсутствии Ninja используется Make.
+
+Для второй команды укажите каталог со штатными исполняемыми файлами и новый каталог отчёта. Нужны доступные библиотеки Qt и модуль платформы offscreen. Сценарий запускает консоль и Проектировщик на разных копиях проекта Fig5. Он проверяет все 3 200 тактов входного воздействия и выходов двух моделей, а также неизменность исходного проекта. Номера тактов, стимул и признаки разряда должны совпадать точно. Для текстового представления времени и непрерывных сигналов применяется абсолютный допуск 10⁻¹² в единицах записи, чтобы учесть округление при выводе. Логи и результат сохраняются в каталоге отчёта. Визуальная приёмка и интерактивный эксперимент с изменением стимуляции выполняются отдельно.
+
+---
+
+## EN
+
+The [ledger](plan.json) tracks 17 stages, their prerequisites, acceptance criteria and checks. The [baseline](baseline.json) records the original Git commits. Use a task branch from the common feature branch in every affected repository. Merge with `--no-ff` in submodules first, then update the root pointers. Promote the accepted feature to develop2, verify it, then merge develop2 into master and verify again.
+
+Run the commands above from the SDK root with Python 3.10 or later. A valid ledger may still contain unfinished work. Use `--require 15` to enforce acceptance before integration. Completed, failed and reviewed checks need a relative evidence path and an LF-normalized SHA-256 digest. Skipped and unsuccessful checks cannot satisfy acceptance.
+
+The internal baseline source export excludes Git history. Record its digest and original commits with each build. The smoke check runs the console and offscreen Designer on separate copies of Fig5 and compares all seven signals against the reference. It does not assess interactive controls or visible layout.
