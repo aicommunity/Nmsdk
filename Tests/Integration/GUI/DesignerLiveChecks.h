@@ -13,6 +13,7 @@
 #include "NativeQueueChecks.h"
 #include "DesignerExperimentChecks.h"
 #include "ApplicationRunChecks.h"
+#include "RunHelpChecks.h"
 #include "DesignerReopenChecks.h"
 #include "DesignerDocumentChecks.h"
 #include "TrainingExitChecks.h"
@@ -80,6 +81,8 @@ inline void liveEditor(UGEngineControlWidget& w,RDK::UApplication& app,const QSt
     };
     cell(1);
     waitFor("01-input","queue.flag");
+    if(folder.exists("run-help.flag"))
+        return runHelp(w,folder,check,announce);
     if(folder.exists("training.flag"))
         return trainingExit(w,app,folder,check,waitFor,announce);
     if(folder.exists("documents.flag"))

@@ -22,7 +22,7 @@ target_compile_features(NeuroModelerPortalCore PUBLIC cxx_std_17)
 target_include_directories(NeuroModelerPortalCore PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(NeuroModelerPortalCore PUBLIC Nmsdk::Qt::Core Nmsdk::Qt::Network NeuroModelerExperimentContract PRIVATE ZLIB::ZLIB)
 
-add_executable(NeuroModelerPortal main.cpp Portal.qrc)
+add_executable(NeuroModelerPortal main.cpp Portal.qrc Guide.qrc)
 target_link_libraries(NeuroModelerPortal PRIVATE NeuroModelerPortalCore)
 set(_portal_dir "${CMAKE_BINARY_DIR}/portal/$<CONFIG>")
 set_target_properties(NeuroModelerPortal PROPERTIES AUTORCC ON RUNTIME_OUTPUT_DIRECTORY "${_portal_dir}")

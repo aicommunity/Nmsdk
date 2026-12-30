@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Восстановление потенциала · NeuroModeler</title>
   <link rel="stylesheet" href="/portal.css">
+  <link rel="stylesheet" href="/guide.css">
   <script type="module" src="/portal.js"></script>
 </head>
 <body>
@@ -408,9 +409,33 @@
       <p><a id="courseControl" href="#control">Перейти к управлению →</a></p>
     </article>
   </section>
-  <section id="help" class="page prose" hidden>
-    <div class="trail">Справка <span>Fig5</span></div>
-    <h1>Чтение архивной записи</h1>
+  <section id="help" class="page" hidden>
+    <div class="trail" id="guideTrail"><a href="#help">Справка</a><span id="guideBranch">Руководство</span></div>
+    <div class="guideHead">
+      <h1 id="guideTitle" tabindex="-1">Справка NeuroModeler</h1>
+      <form id="guideForm" role="search">
+        <label for="guideSearch">Поиск по руководству</label>
+        <div class="guideField">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/>
+          </svg>
+          <input type="search" id="guideSearch" placeholder="PGenerator.Delay" maxlength="96" autocomplete="off">
+          <button type="submit" class="primary">Найти</button>
+        </div>
+      </form>
+    </div>
+    <p id="guideStatus" class="note" role="status">Загружаем справку…</p>
+    <div id="guideContents" hidden></div>
+    <div id="guideResults" hidden></div>
+    <div id="guideReader" hidden>
+      <aside class="guideSidebar" aria-label="Разделы страницы">
+        <a id="guideBack" href="#help">← Все разделы</a>
+        <div id="guideOutline"></div>
+      </aside>
+      <article id="guideArticle" class="panel"></article>
+    </div>
+    <div id="guideFig5" hidden>
+      <a href="#help">← Все разделы</a>
     <article class="panel"><h2>Как выбрать такт</h2>
       <p>Откройте всю запись, чтобы увидеть оба ответа на стимулы. Для первого упражнения выберите 105–200 мс. Кнопка «Крупно» показывает участок 108–125 мс. Выбор сохраняется, пока он находится в новом интервале. Используйте ползунок, стрелки или кнопки «−» и «+».</p>
       <p>При повторном выборе модели её отметка заменяется текущей. Снятие отметок позволяет повторить упражнение. Уже подтверждённый навык сохраняется.</p>
@@ -419,6 +444,11 @@
       <p>В упражнении <a href="#fig5-signals">«Разряд и максимум потенциала»</a> каждому такту соответствуют две метки времени. Для такта с номером n начало t₀ равно n / 8 мс, конец t₁ равен (n + 1) / 8 мс. Момент разряда определяется внутри этого такта. Нулевой маркер и смещение −1 означают, что в этом такте разряда нет.</p>
       <a href="#fig5">Вернуться к Fig5 →</a>
     </article>
+    </div>
+    <dialog id="guideFigure" aria-labelledby="guideCaption">
+      <div><h2 id="guideCaption"></h2><button class="quiet" type="button" id="guideDismiss">Закрыть</button></div>
+      <img id="guideBig" alt="">
+    </dialog>
   </section>
   <section id="control" class="page prose" hidden>
     <div class="trail">Управление <span>Локальный сеанс</span></div>

@@ -272,7 +272,7 @@ def check_browser(engine, url, output):
             other.close()
         browser.close()
     check(not errors, str(errors))
-    check(requests == {"/", "/portal.js", "/portal.css", "/plot.js", "/archive/Fig5.json"},
+    check(requests == {"/", "/portal.js", "/portal.css", "/guide.css", "/plot.js", "/archive/Fig5.json"},
           f"Unexpected requests {requests}")
     return dict(status="passed", browser=engine, pulses=pulses, skills=list(skills), viewports=sizes,
                 requests=sorted(requests), screenshots=screenshots)

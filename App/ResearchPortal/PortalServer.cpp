@@ -58,7 +58,7 @@ QByteArray contentType(QByteArray mime)
     mime = mime.toLower();
     const QByteArray suffix = "; charset=utf-8";
     if (mime.endsWith(suffix)) mime.chop(suffix.size());
-    if (mime == "application/json") return mime;
+    if (mime == "application/json" || mime == "image/png") return mime;
     if (mime == "text/html" || mime == "text/css" ||
         mime == "text/javascript" || mime == "application/javascript")
         return mime + suffix;

@@ -3,10 +3,41 @@
 #include <QCommandLineParser>
 #include <QCoreApplication>
 #include <QFile>
+#include <QCryptographicHash>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QRegularExpression>
 #include <cstdio>
 #include <utility>
 
 using namespace NMSDK::portal;
+
+namespace {
+bool addGuide(QHash<QByteArray, Resource>& resources)
+{
+    QFile book(":/portal/guide.json");
+    if (!book.open(QIODevice::ReadOnly)) return false;
+    const auto data = book.readAll();
+    const auto manual = QJsonDocument::fromJson(data).object();
+    const auto images = manual.value("figures").toObject();
+    if (manual.value("version") != 1 || manual.value("language") != "ru" ||
+        manual.value("pages").toObject().isEmpty() || images.isEmpty()) return false;
+    const QRegularExpression name("\\A[a-zA-Z0-9_-]{1,60}\\z");
+    for (auto it = images.constBegin(); it != images.constEnd(); ++it) {
+        if (!name.match(it.key()).hasMatch()) return false;
+        const auto key = "/guide/" + it.key().toLatin1() + ".png";
+        QFile source(QStringLiteral(":") + QString::fromLatin1(key));
+        if (!source.open(QIODevice::ReadOnly) || source.size() > 1024*1024) return false;
+        const auto body = source.readAll();
+        const auto actual = QCryptographicHash::hash(body,QCryptographicHash::Sha256).toHex();
+        if (!body.startsWith("\x89PNG\r\n\x1a\n") ||
+            it.value().toObject().value("sha256").toString() != QString::fromLatin1(actual)) return false;
+        resources.insert(key,Resource{"image/png", body});
+    }
+    resources.insert("/guide.json", Resource{"application/json", data});
+    return true;
+}
+} // namespace
 
 int main(int argc, char **argv)
 {
@@ -39,6 +70,7 @@ int main(int argc, char **argv)
         {"/index.html", "text/html"}, {"/portal.css", "text/css"},
         {"/portal.js", "text/javascript"}, {"/plot.js", "text/javascript"},
         {"/network.js", "text/javascript"}, {"/network.css", "text/css"},
+        {"/guide.js", "text/javascript"}, {"/guide.css", "text/css"},
         {"/iris.js", "text/javascript"}, {"/iris.css", "text/css"}};
     if (!workspace.isEmpty()) types.insert("/dispatch.js", "text/javascript");
     for (auto it = types.cbegin(); it != types.cend(); ++it) {
@@ -59,6 +91,10 @@ int main(int argc, char **argv)
     }
     resources.insert("/archive/Fig5.json", Resource{"application/json", archives.fig5});
     resources.insert("/archive/Iris2022.json", Resource{"application/json", archives.iris2022});
+    if (!addGuide(resources)) {
+        std::fprintf(stderr, "Invalid embedded manual\n");
+        return 4;
+    }
     PortalServer server(std::move(resources));
     if (!server.listen(port, workspace)) {
         std::fprintf(stderr, "Local portal failed: %s\n", qPrintable(server.errorString()));
