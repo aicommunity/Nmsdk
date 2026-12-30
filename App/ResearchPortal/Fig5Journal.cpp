@@ -15,6 +15,7 @@ Fig5Journal::Fig5Journal(const ExperimentRecord& initial, double amplitude)
     : record_(initial), expected_(amplitude)
 {
     record_.changes.reserve(capacity);
+    received_.reserve(capacity);
 }
 
 std::optional<Fig5Journal> Fig5Journal::begin(
@@ -49,7 +50,13 @@ Fig5Decision Fig5Journal::submit(const Fig5Command& c)
         commands_.erase(inserted.first);
         throw;
     }
+    received_.push_back(c.commandId);
     return Decision::Queued;
+}
+
+const Fig5Command* Fig5Journal::submitted(std::size_t order) const
+{
+    return order < received_.size() ? &commands_.at(received_[order]).command : nullptr;
 }
 
 const AppliedChange* Fig5Journal::receipt(Id id) const

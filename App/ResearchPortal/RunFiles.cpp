@@ -11,6 +11,7 @@
 #include <QThread>
 #include <QUuid>
 #include <QtEndian>
+#include <algorithm>
 #include <cmath>
 #include <cstring>
 #include <iterator>
@@ -109,9 +110,33 @@ QByteArray requestBytes(const ExperimentRecord& record)
     return bytes;
 }
 
-QByteArray resultManifest(const ExperimentRecord& job, const QByteArray& trace)
+QByteArray scheduleBytes(const Fig5Schedule& schedule)
+{
+    return QJsonDocument(encodeSchedule(schedule)).toJson(QJsonDocument::Compact);
+}
+
+Fig5Schedule submissions(const Fig5Journal& journal)
+{
+    Fig5Schedule schedule;
+    for (std::size_t n = 0; n < journal.commandCount(); ++n)
+        schedule.push_back(*journal.submitted(n));
+    return schedule;
+}
+
+QByteArray resultManifest(const ExperimentRecord& job, const QByteArray& trace,
+                          const ExperimentRecord& applied, const Fig5Schedule& schedule, Id uncertain,
+                          Outcome outcome, const QString& diagnostic)
 {
     auto m = identity(job);
+    if (job.run.mode == ExperimentMode::Interactive) {
+        m.insert("version", 2);
+        m.insert("scheduleSha256", digest(scheduleBytes(schedule)));
+        m.insert("journalSha256", digest(requestBytes(applied)));
+        m.insert("outcome", outcome == Outcome::Completed ? "completed" :
+                            outcome == Outcome::Cancelled ? "cancelled" : "failed");
+        m.insert("diagnosticSha256", digest(diagnostic.toUtf8()));
+        if (uncertain) m.insert("unconfirmed", QString::number(uncertain));
+    }
     m.insert("requestSha256", digest(requestBytes(job)));
     m.insert("encoding", "binary64-le");
     m.insert("columns", columns());
@@ -124,7 +149,8 @@ QByteArray resultManifest(const ExperimentRecord& job, const QByteArray& trace)
     return compact(m);
 }
 
-bool traceRows(const QByteArray& trace, QString& error, FixedFig5Stimulus stimulus, QJsonArray* samples = nullptr)
+template<class Stimulus>
+bool traceRows(const QByteArray& trace, QString& error, const Stimulus& stimulus, QJsonArray* samples = nullptr)
 {
     if (trace.size() % rowBytes || trace.size() > tickCount * rowBytes)
         return fail(error, "Unexpected trace size");
@@ -150,11 +176,49 @@ bool pilot(const ExperimentRecord& job)
     const bool archive = in.experiment == "neuron:variant:Fig5" && in.source.isEmpty();
     const bool variant = in.experiment == "project:variant:Fig5" && in.publication.isEmpty() &&
                          designer::validSource(in.source);
-    return !job.result && job.changes.empty() && (archive || variant) &&
-           job.run.execution == Execution::Background && job.run.mode == ExperimentMode::Fixed &&
-           !job.run.replayOf && !job.initial.seed && job.channels.size() == 1 &&
-           job.channels[0].frequencyHz == 8000 && job.channels[0].targetTicks == tickCount &&
-           job.channels[0].controls.empty();
+    if (job.result || !job.changes.empty() || !(archive || variant) ||
+        job.run.execution != Execution::Background || job.run.replayOf || job.initial.seed ||
+        job.channels.size() != 1 || job.channels[0].frequencyHz != 8000 || job.channels[0].targetTicks != tickCount)
+        return false;
+    const auto& targets = job.channels.front().controls;
+    if (job.run.mode == ExperimentMode::Fixed) return targets.empty();
+    return job.run.mode == ExperimentMode::Interactive &&
+           targets.size() == 1 && fig5AmplitudeControl(targets.front());
+}
+
+bool sameInitial(const ExperimentRecord& job, ExperimentRecord actual)
+{
+    actual.result.reset();
+    actual.changes.clear();
+    const auto bytes = requestBytes(job);
+    return !bytes.isEmpty() && bytes == requestBytes(actual);
+}
+
+bool verifyOutput(const ExperimentRecord& job, const ExperimentRecord& record,
+                  const QByteArray& trace, const Fig5Schedule& schedule, Id uncertain, QString& error)
+{
+    if (!sameInitial(job, record) || !record.result)
+        return fail(error, "Result belongs to another request");
+    if (job.run.mode == ExperimentMode::Fixed) {
+        if (!record.changes.empty() || !schedule.empty() || uncertain)
+            return fail(error, "Unexpected commands in fixed run");
+        return traceRows(trace, error, stimulusFor(job));
+    }
+    if (record.result->outcome == Outcome::Cancelled &&
+        record.result->channels.front().completedTicks == tickCount)
+        return fail(error, "Cannot cancel an already completed Fig5 experiment");
+    if (!matchSchedule(record, schedule, error)) return false;
+    if (uncertain) {
+        // Only the first outstanding write on a failed boundary can be ambiguous.
+        auto ordered = schedule;
+        std::stable_sort(ordered.begin(), ordered.end(), [](const auto& a, const auto& b) { return a.tick < b.tick; });
+        const auto n = record.changes.size();
+        if (record.result->outcome != Outcome::Failed || ordered.size() <= n ||
+            ordered[n].tick != record.result->channels.front().completedTicks || ordered[n].commandId != uncertain)
+            return fail(error, "Unconfirmed command is outside the failed boundary");
+    }
+    const auto stimulus = Fig5PulseTrace::from(stimulusFor(job).amplitude, record, error);
+    return stimulus && traceRows(trace, error, *stimulus);
 }
 } // namespace
 
@@ -254,6 +318,7 @@ bool createJob(const QString& dir, const QString& source, const QString& engine,
     QByteArray manifest;
     if (!copyInputs(source, dir + "/snapshot", manifest, error, false, job.initial.source)) return false;
     job.initial.snapshotSha256 = digest(manifest);
+    if (!validFig5Conditions(job, stimulusFor(job).amplitude, error)) return false;
     const auto request = requestBytes(job);
     if (request.isEmpty()) return fail(error, "Invalid experiment request");
     return atomicWrite(dir + "/inputs.json", manifest, error) &&
@@ -297,33 +362,64 @@ bool readJob(const QString& dir, ExperimentRecord& job, QString& error)
 }
 
 bool saveControl(const QString& dir, const ExperimentRecord& job, const QString& action,
-                 const QString& command, QString& error)
+                 const QString& command, QString& error, const Fig5Schedule* schedule)
 {
     auto obj = identity(job);
+    if (job.run.mode == ExperimentMode::Interactive) {
+        if (!schedule || schedule->size() > Fig5Journal::capacity || command.isEmpty() || (action != "run" && action != "pause" && action != "cancel"))
+            return fail(error, "Missing interactive control");
+        const auto array = encodeSchedule(*schedule);
+        Fig5Schedule checked;
+        if (!decodeSchedule(job, array, checked, error)) return false;
+        obj.insert("version", 2);
+        obj.insert("requestSha256", digest(requestBytes(job)));
+        obj.insert("schedule", array);
+    } else if (schedule) return fail(error, "Fixed run cannot take scheduled commands");
     obj.insert("action", action);
     obj.insert("command", command);
-    return atomicWrite(dir + "/control.json", compact(obj), error);
+    const auto bytes = compact(obj);
+    if (bytes.size() > 65536) return fail(error, "Control exceeds worker limit");
+    return atomicWrite(dir + "/control.json", bytes, error);
 }
 
-QString requestedAction(const QString& dir, const ExperimentRecord& job, QString& error)
+QString requestedAction(const QString& dir, const ExperimentRecord& job, QString& error, Fig5Schedule* schedule)
 {
-    auto obj = readObject(dir + "/control.json");
-    const auto command = obj.take("command").toString();
-    const auto action = obj.take("action").toString();
-    if (obj != identity(job) || command.isEmpty() ||
-        (action != "run" && action != "pause" && action != "cancel")) {
+    const auto bytes = readLimited(dir + "/control.json", 65536);
+    auto obj = QJsonDocument::fromJson(bytes).object();
+    const auto invalid = [&]() -> QString {
         error = "Missing or invalid control record";
         return {};
-    }
+    };
+    QJsonArray rows;
+    auto expected = identity(job);
+    if (job.run.mode == ExperimentMode::Interactive) {
+        if (!schedule || bytes != compact(obj) || !obj.value("schedule").isArray()) return invalid();
+        expected.insert("version", 2);
+        expected.insert("requestSha256", digest(requestBytes(job)));
+        rows = obj.take("schedule").toArray();
+    } else if (schedule) return invalid();
+    const auto command = obj.take("command").toString();
+    const auto action = obj.take("action").toString();
+    if (obj != expected || command.isEmpty() ||
+        (action != "run" && action != "pause" && action != "cancel")) return invalid();
+    if (schedule && !decodeSchedule(job, rows, *schedule, error)) return {};
     return action;
 }
 
 bool saveProgress(const QString& dir, const ExperimentRecord& job, quint64 ticks,
-                  const QString& state, QString& error)
+                  const QString& state, QString& error, const Fig5Journal* journal)
 {
     if (ticks > tickCount || (state != "running" && state != "paused"))
         return fail(error, "Invalid worker progress");
     auto obj = identity(job);
+    if (job.run.mode == ExperimentMode::Interactive) {
+        if (!journal || !sameInitial(job, journal->record()) || ticks != journal->completedTicks())
+            return fail(error, "Worker progress differs from journal");
+        obj.insert("scheduled", int(journal->commandCount()));
+        obj.insert("applied", int(journal->record().changes.size()));
+        obj.insert("journalSha256", digest(requestBytes(journal->record())));
+        obj.insert("scheduleSha256", digest(scheduleBytes(submissions(*journal))));
+    } else if (journal) return fail(error, "Fixed run cannot take a journal");
     obj.insert("ticks", int(ticks));
     obj.insert("state", state);
     obj.insert("seconds", ticks / 8000.0);
@@ -331,48 +427,68 @@ bool saveProgress(const QString& dir, const ExperimentRecord& job, quint64 ticks
 }
 
 bool saveResult(const QString& dir, const ExperimentRecord& job, Outcome outcome,
-                const QByteArray& trace, const QString& diagnostic, QString& error)
+                const QByteArray& trace, const QString& diagnostic, QString& error, const Fig5Journal* journal)
 {
     if (QFileInfo::exists(dir + "/receipt.json") || !directory(dir + "/output"))
         return fail(error, "Cannot replace a terminal result or use missing output folder");
-    if (!pilot(job)) return fail(error, "Unsupported job definition");
-    if (!traceRows(trace, error, stimulusFor(job))) return false;
+    if (!pilot(job) || (job.run.mode == ExperimentMode::Interactive) != (journal != nullptr))
+        return fail(error, "Unsupported job definition or missing journal");
     const quint64 count = quint64(trace.size()/rowBytes);
-    const auto manifest = resultManifest(job, trace);
-    ExperimentRecord completed = job;
+    if (journal && (journal->completedTicks() != count ||
+                    (journal->failed() && outcome != Outcome::Failed) ||
+                    (!journal->closed() && outcome != Outcome::Failed)))
+        return fail(error, "Journal outcome or length differs from trace");
+    const auto schedule = journal ? submissions(*journal) : Fig5Schedule{};
+    const auto uncertain = journal ? journal->unconfirmed() : Id{0};
+    ExperimentRecord completed = journal ? journal->record() : job;
+    const auto manifest = resultManifest(job, trace, completed, schedule, uncertain, outcome, diagnostic);
     completed.result = RunResult{job.run.runId, outcome, {{job.channels.at(0).channelId, count}},
                                  digest(manifest), diagnostic};
+    if (!verifyOutput(job, completed, trace, schedule, uncertain, error)) return false;
     const auto receipt = requestBytes(completed);
-    if (receipt.isEmpty()) return fail(error, "Invalid terminal result");
+    if (receipt.isEmpty() || receipt.size() > 65536) return fail(error, "Invalid terminal result");
+    if (journal && !atomicWrite(dir + "/output/schedule.json", scheduleBytes(schedule), error)) return false;
     return atomicWrite(dir + "/output/trace.bin", trace, error) &&
            atomicWrite(dir + "/output/manifest.json", manifest, error) &&
            atomicWrite(dir + "/receipt.json", receipt, error);
 }
 
 bool loadResult(const QString& dir, const ExperimentRecord& job, RunResult& result,
-                QByteArray& trace, QString& error)
+                QByteArray& trace, QString& error, const Fig5Schedule* expected,
+                ExperimentRecord* verified, Id* unconfirmed)
 {
-    if (!pilot(job)) return fail(error, "Unsupported job definition");
+    // Do not infer the approved schedule from the worker's own output.
+    if (!pilot(job) || (job.run.mode == ExperimentMode::Interactive) != (expected != nullptr))
+        return fail(error, "Unsupported job definition or missing approved schedule");
     const auto bytes = readLimited(dir + "/receipt.json", 65536);
     ExperimentRecord record;
     if (readRecord(bytes, record) != RecordError::None || !record.result ||
         requestBytes(record) != bytes || !directory(dir + "/output"))
         return fail(error, "Invalid worker receipt");
     const auto end = *record.result;
-    record.result.reset();
-    if (requestBytes(record) != requestBytes(job)) return fail(error, "Result belongs to another request");
     const auto path = dir + "/output/trace.bin";
     const auto rows = readLimited(path, tickCount * rowBytes);
     const auto count = end.channels.at(0).completedTicks;
     if (!QFileInfo(path).isFile() || link(QFileInfo(path)) || QFileInfo(path).size() != rows.size()
         || quint64(rows.size()) != count * rowBytes)
         return fail(error, "Invalid or incomplete trace");
-    if (!traceRows(rows, error, stimulusFor(job))) return false;
     const auto manifest = readLimited(dir + "/output/manifest.json", 65536);
-    if (digest(manifest) != end.artifactSha256 || manifest != resultManifest(job, rows))
+    const auto uncertain = QJsonDocument::fromJson(manifest).object().value("unconfirmed").toString().toULongLong();
+    if (expected && expected->size() > Fig5Journal::capacity)
+        return fail(error, "Approved command count exceeds pilot limit");
+    const auto schedule = expected ? *expected : Fig5Schedule{};
+    if (expected && readLimited(dir + "/output/schedule.json", 65536) != scheduleBytes(schedule))
+        return fail(error, "Worker schedule differs from approved commands");
+    if (!verifyOutput(job, record, rows, schedule, uncertain, error)) return false;
+    auto applied = record;
+    applied.result.reset();
+    if (digest(manifest) != end.artifactSha256 ||
+        manifest != resultManifest(job, rows, applied, schedule, uncertain, end.outcome, end.diagnostic))
         return fail(error, "Result manifest mismatch");
     result = end;
     trace = rows;
+    if (verified) *verified = std::move(record);
+    if (unconfirmed) *unconfirmed = uncertain;
     return true;
 }
 

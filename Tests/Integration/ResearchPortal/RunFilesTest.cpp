@@ -515,6 +515,118 @@ void failures(const QTemporaryDir& workspace, const QString& source)
     CHECK(bytes(incomplete.dir + "/output/trace.bin") == trace);
     incomplete.rejectResult();
 }
+
+void interactive(const QTemporaryDir& workspace, const QString& source)
+{
+    QString error;
+    const auto exe = QCoreApplication::applicationFilePath();
+    const auto amp = Control{"PGenerator", "Amplitude", "1"};
+    const auto channel = firstRun + 300;
+    for (const int fault : {0, 1, 2, 3}) {
+        const auto id = firstRun + 1000 + fault;
+        const auto dir = workspace.filePath(QString::number(id));
+        ExperimentRecord job;
+        job.run = {id, 12, {13, 1}, {14, 15}, Interface::Browser, Execution::Background,
+                   ExperimentMode::Interactive, {}};
+        job.initial.experiment = "neuron:variant:Fig5";
+        job.channels = {{channel, 8000, {amp}, rows}};
+        OK(createJob(dir, source, exe, job, error));
+        OK(makeWorkingCopy(dir, job, "work", error));
+        OK(readJob(dir, job, error));
+        auto journal = Fig5Journal::begin(job, 1., error);
+        CHECK(journal);
+        Fig5Schedule commands{{94, id, channel, Actor::Window, amp, 800, .25},
+                              {91, id, channel, Actor::Browser, amp, 800, .75},
+                              {92, id, channel, Actor::Window, amp, 801, .5},
+                              {93, id, channel, Actor::Browser, amp, 802, .5}};
+        Fig5Schedule actual, accepted;
+        const auto command = QUuid::createUuid().toString(QUuid::WithoutBraces);
+        REJECT(saveControl(dir, job, "pause", command, error));
+        OK(saveControl(dir, job, "pause", command, error, &commands));
+        CHECK(requestedAction(dir, job, error).isEmpty());
+        CHECK(requestedAction(dir, job, error, &actual) == "pause");
+        OK(updateSchedule(*journal, accepted, actual, error));
+        OK(saveProgress(dir, job, 0, "paused", error, &*journal));
+        const auto progress = readObject(dir + "/progress.json");
+        CHECK(progress["scheduled"].toInt(-1) == 4 && progress["applied"].toInt(-1) == 0);
+        const auto control = dir + "/control.json";
+        auto bad = readObject(control);
+        bad["requestSha256"] = QString(64, '0');
+        replace(control, compact(bad));
+        CHECK(requestedAction(dir, job, error, &actual).isEmpty());
+        CHECK(actual.size() == 4 && actual.front().commandId == 94);
+        OK(saveControl(dir, job, "run", command, error, &commands));
+
+        double level = 1.;
+        for (quint64 tick = 0; tick < rows; ++tick) {
+            if (tick == 800 && fault == 1) { journal->cancel(); break; }
+            const auto write = [&](double value) { level = value; return !(fault == 2 && value == .75); };
+            const auto step = [&] { return !(fault == 3 && tick == 800); };
+            if (!journal->advance(tick, [&] { return level; }, write, step, error)) {
+                CHECK(fault >= 2 && tick == 800 && journal->failed());
+                break;
+            }
+        }
+        auto trace = sampleTrace(nullptr, .5);
+        for (int i = 800; i <= 807; ++i) trace.replace(i * rowBytes + 64, 8, encoded(.75));
+        if (fault) trace.truncate(800 * rowBytes);
+        const auto outcome = !fault ? Outcome::Completed : fault == 1 ? Outcome::Cancelled : Outcome::Failed;
+        const auto message = journal->failed() ? QStringLiteral("failed at 800") : QString{};
+        REJECT(saveResult(dir, job, outcome, trace, message, error));
+        if (!fault) REJECT(saveResult(dir, job, Outcome::Cancelled, trace, {}, error, &*journal));
+        OK(saveResult(dir, job, outcome, trace, message, error, &*journal));
+        RunResult end;
+        QByteArray reread;
+        ExperimentRecord verified;
+        REJECT(loadResult(dir, job, end, reread, error));
+        Id unconfirmed = 123;
+        OK(loadResult(dir, job, end, reread, error, &commands, &verified, &unconfirmed));
+        CHECK(unconfirmed == (fault == 2 ? 91u : 0u));
+        const auto receiptPath = dir + "/receipt.json";
+        const auto original = bytes(receiptPath);
+        auto changed = verified;
+        changed.result->diagnostic = QStringLiteral("different diagnostic");
+        QByteArray edited;
+        CHECK(writeRecord(changed, edited) == RecordError::None);
+        replace(receiptPath, edited);
+        REJECT(loadResult(dir, job, end, reread, error, &commands, nullptr, &unconfirmed));
+        CHECK(unconfirmed == (fault == 2 ? 91u : 0u));
+        if (!fault) {
+            changed = verified;
+            changed.result->outcome = Outcome::Cancelled;
+            CHECK(writeRecord(changed, edited) == RecordError::None);
+            replace(receiptPath, edited);
+            REJECT(loadResult(dir, job, end, reread, error, &commands));
+            CHECK(error.contains("already completed"));
+        }
+        replace(receiptPath, original);
+        CHECK(end.outcome == outcome && reread == trace && verified.result);
+        CHECK(verified.changes.size() == (fault == 0 ? 4u : static_cast<unsigned>(fault - 1)));
+        CHECK(end.channels.front().completedTicks == journal->completedTicks());
+        auto manifest = readObject(dir + "/output/manifest.json");
+        CHECK(manifest.value("unconfirmed").toString() == (fault == 2 ? "91" : ""));
+        auto shortList = commands;
+        shortList.pop_back();
+        REJECT(loadResult(dir, job, end, reread, error, &shortList));
+        if (fault) continue;
+        // Forget the invisible fourth event, recompute both nested hashes,
+        // and preserve the original schedule and every sample.
+        verified.changes.pop_back();
+        const auto result = verified.result;
+        verified.result.reset();
+        QByteArray bytes;
+        CHECK(writeRecord(verified, bytes) == RecordError::None);
+        manifest.insert("journalSha256", digest(bytes));
+        replace(dir + "/output/manifest.json", compact(manifest));
+        verified.result = result;
+        verified.result->artifactSha256 = digest(compact(manifest));
+        CHECK(writeRecord(verified, bytes) == RecordError::None);
+        replace(dir + "/receipt.json", bytes);
+        REJECT(loadResult(dir, job, end, reread, error, &commands));
+        CHECK(error.contains("Missing applied"));
+        CHECK(reread == trace && end.outcome == Outcome::Completed);
+    }
+}
 } // namespace
 
 int main(int argc, char** argv)
@@ -531,6 +643,7 @@ int main(int argc, char** argv)
         else if (args.at(2) == "Stimulus") stimulus(workspace, source);
         else if (args.at(2) == "Designer") designerInputs(workspace, source);
         else if (args.at(2) == "Failures") failures(workspace, source);
+        else if (args.at(2) == "Interactive") interactive(workspace, source);
         else return 2;
     } catch (const std::exception& e) {
         std::fprintf(stderr, "%s\n", e.what());

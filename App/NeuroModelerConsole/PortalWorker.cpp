@@ -3,11 +3,13 @@
 #include "ExperimentRecord.h"
 #include "RunFiles.h"
 #include "rdk_cpp_initdll.h"
-#include "../ResearchPortal/Fig5Model.h"
+#include "../ResearchPortal/CanonicalFig5.h"
+#include "../ResearchPortal/Fig5Amplitude.h"
 #include "Application/UAppCore.h"
 #include "Application/UEngineControl.h"
 #include "Application/UServerTransportTcp.h"
 #include "Application/UProjectDeployer.h"
+#include "Engine/UController.h"
 #include "../../Libraries/Nmsdk-PulseLib/Core/NeuronExperimentSession.h"
 
 #include <QCoreApplication>
@@ -15,6 +17,7 @@
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFile>
+#include <QFileInfo>
 #include <QLockFile>
 #include <QThread>
 #include <QtEndian>
@@ -22,7 +25,9 @@
 #include <array>
 #include <cmath>
 #include <cstring>
+#include <exception>
 #include <limits>
+#include <optional>
 #include <stdexcept>
 
 namespace NMSDK::portal {
@@ -50,7 +55,7 @@ Columns selectColumns(const lab::NeuronExperimentResult& result)
 }
 
 void appendRow(QByteArray& trace, const lab::NeuronExperimentResult& result,
-               const Columns& columns, quint64 tick, FixedFig5Stimulus stimulus)
+               const Columns& columns, quint64 tick, const Fig5PulseTrace& stimulus)
 {
     static_assert(sizeof(double) == 8 && std::numeric_limits<double>::is_iec559);
     if (result.ticks != static_cast<long long>(tick + 1) || result.row.size() != result.names.size())
@@ -92,7 +97,34 @@ void checkCalculation()
         throw std::runtime_error(model->LastOperationFailure().Reason);
 }
 
-Outcome calculate(const QString& dir, const ExperimentRecord& job, QByteArray& trace)
+// A model clock can advance even if the container skipped its children.
+// The worker owns these four controllers from reset to the end of this run.
+class StepObserver final : public RDK::UController {
+    RDK::UModuleLifecycleObservation life_;
+    quint64 completed_ = 0;
+    bool AUpdate() override { ++completed_; return true; }
+public:
+    bool observe(RDK::UContainer* node)
+    {
+        if (!node || !node->IsInit()) return false;
+        life_ = node->ObserveLifecycle();
+        return Link(node) && IsEnabled(true);
+    }
+
+    bool valid(quint64 ticks) const
+    {
+        return Component && life_.IsCurrent() && Component->IsInit() && completed_ == ticks;
+    }
+
+    ~StepObserver() override
+    {
+        // The base destructor unlinks from the component if still present.
+        if (Component && !life_.IsAlive()) Component = nullptr;
+    }
+};
+
+Outcome calculate(const QString& dir, const ExperimentRecord& job, QByteArray& trace,
+                  Fig5Journal* journal)
 {
     using Core = RDK::UAppCore<RDK::UApplication, RDK::UEngineControl, RDK::UProject,
         RDK::UServerControl, RDK::UTestManager, RDK::URpcDispatcher, RDK::URpcDecoderInternal,
@@ -113,33 +145,69 @@ Outcome calculate(const QString& dir, const ExperimentRecord& job, QByteArray& t
     if (core.PostInit() != 0 || !core.application.GetProjectOpenFlag() ||
         core.application.GetProjectConfig().NumChannels != 1)
         throw std::runtime_error("Cannot open a single-channel Fig5 project");
+    if (journal) {
+        const auto active = QString::fromLocal8Bit(
+            (core.application.GetProjectPath() + core.application.GetProjectFileName()).c_str());
+        if (core.application.GetNumChannels() != 1 || Core_GetSelectedChannelIndex() != 0 ||
+            core.application.GetProjectConfig().ProjectAutoSaveFlag || QFileInfo(active) != QFileInfo(project))
+            throw std::runtime_error("Expected a private Fig5 project on channel zero with autosave disabled");
+    }
 
     const auto stimulus = stimulusFor(job);
     if (!job.initial.source.isEmpty() &&
         fig5ModelDigest() != job.initial.source.value("modelSha256").toString())
         throw std::runtime_error("Fig5 model differs from the selected Designer revision");
 
+    QString error;
+    if (journal && !canonicalFig5(stimulus, error))
+        throw std::runtime_error(error.toStdString());
     lab::NeuronExperimentSession session(lab::NeuronExperimentDefinition{});
     session.reset();
     checkCalculation();
     if (session.hz != frequency)
         throw std::runtime_error("Fig5 requires 8000 Hz");
-    QString error;
     if (!checkFig5Model(stimulus,error)) throw std::runtime_error(error.toStdString());
+    std::array<StepObserver, 4> components;
+    if (journal) {
+        if (!fig5ClockAt(0) || !canonical_fig5::bindings())
+            throw std::runtime_error("Unexpected Fig5 clock or connections after reset");
+        const auto model = RDK::GetModelLock(0);
+        constexpr std::array<const char*, 4> names = {"PGenerator", "CSNM", "IaF", "Recorder"};
+        for (std::size_t i = 0; i < names.size(); ++i)
+            if (!model || !components[i].observe(model->GetComponentL(names[i], true).Get()))
+                throw std::runtime_error(std::string("Cannot observe Fig5 component: ") + names[i]);
+    }
+    auto pulse = Fig5PulseTrace::from(stimulus.amplitude, job, error);
+    if (!pulse) throw std::runtime_error(error.toStdString());
+    Fig5Schedule accepted;
     Columns columns{};
     quint64 ticks = 0;
     QString lastState;
     QElapsedTimer sinceProgress;
     while (true) {
         // A request received after the final tick cannot change a completed experiment.
-        const auto action = ticks == target ? QStringLiteral("run") : requestedAction(dir, job, error);
+        Fig5Schedule incoming;
+        const auto action = ticks == target ? QStringLiteral("run")
+            : requestedAction(dir, job, error, journal ? &incoming : nullptr);
         if (action.isEmpty())
             throw std::runtime_error(error.isEmpty() ? "Invalid job control" : error.toUtf8().constData());
+        bool extended = false;
+        if (journal && ticks < target) {
+            // Only a previously published pause admits new commands. An
+            // extension may arrive with resume, never with a new pause request.
+            extended = incoming.size() > accepted.size();
+            if (extended && action == "cancel")
+                throw std::runtime_error("Cannot add Fig5 commands while cancelling");
+            if (extended && lastState != "paused")
+                throw std::runtime_error("New Fig5 commands require a confirmed pause");
+            if (!updateSchedule(*journal, accepted, incoming, error))
+                throw std::runtime_error(error.toStdString());
+        }
         if (action == "cancel" && lastState == "paused") return Outcome::Cancelled;
         const auto state = action == "pause" ? QStringLiteral("paused") : QStringLiteral("running");
         // A paused worker remains available even though its model clock is stationary.
-        if (state != lastState || (state == "paused" && sinceProgress.elapsed() >= 2000)) {
-            if (!saveProgress(dir, job, ticks, state, error))
+        if (state != lastState || extended || (state == "paused" && sinceProgress.elapsed() >= 2000)) {
+            if (!saveProgress(dir, job, ticks, state, error, journal))
                 throw std::runtime_error(error.toUtf8().constData());
             lastState = state;
             sinceProgress.start();
@@ -153,10 +221,42 @@ Outcome calculate(const QString& dir, const ExperimentRecord& job, QByteArray& t
 
         const auto stop = std::min(target, ticks + block);
         while (ticks < stop) {
-            session.step();
-            checkCalculation();
-            if (ticks == 0) columns = selectColumns(session.result);
-            appendRow(trace, session.result, columns, ticks, stimulus);
+            const auto prior = journal ? journal->record().changes.size() : 0;
+            const auto step = [&] {
+                if (journal && journal->record().changes.size() != prior) {
+                    // A change during a pulse takes effect at the next rising
+                    // edge. Validate the output using all confirmed writes.
+                    pulse = Fig5PulseTrace::from(stimulus.amplitude, journal->record(), error);
+                    if (!pulse) throw std::runtime_error(error.toStdString());
+                }
+                session.step();
+                checkCalculation();
+                if (journal) {
+                    const auto& events = journal->record().changes;
+                    const auto expected = events.empty() ? stimulus.amplitude : events.back().accepted;
+                    if (!fig5ClockAt(ticks + 1) || readFig5Amplitude() != expected)
+                        throw std::runtime_error("Unexpected Fig5 clock or amplitude after step");
+                    for (const auto& component : components)
+                        if (!component.valid(ticks + 1))
+                            throw std::runtime_error("Fig5 component did not advance exactly once");
+                }
+                if (ticks == 0) columns = selectColumns(session.result);
+                appendRow(trace, session.result, columns, ticks, *pulse);
+            };
+            if (journal) {
+                if (!fig5ClockAt(ticks)) throw std::runtime_error("Discontinuous Fig5 clock before step");
+                std::exception_ptr failure;
+                const auto advance = [&] {
+                    try { step(); return true; }
+                    catch (...) { failure = std::current_exception(); return false; }
+                };
+                if (!journal->advance(ticks, readFig5Amplitude, writeFig5Amplitude, advance, error)) {
+                    if (failure) std::rethrow_exception(failure);
+                    throw std::runtime_error(error.toStdString());
+                }
+            } else {
+                step();
+            }
             ++ticks;
         }
         lastState.clear(); // Publish the next boundary even when the state has not changed.
@@ -196,10 +296,17 @@ int runPortalWorker(const QString& directory)
     marker.close();
 
     QByteArray trace;
+    // Keep confirmed boundary events even if the following sample fails.
+    std::optional<Fig5Journal> journal;
     Outcome outcome = Outcome::Failed;
     QString diagnostic;
     try {
-        outcome = calculate(directory, job, trace);
+        if (job.run.mode == ExperimentMode::Interactive) {
+            journal = Fig5Journal::begin(job, stimulusFor(job).amplitude, error);
+            if (!journal) throw std::runtime_error(error.toStdString());
+        }
+        outcome = calculate(directory, job, trace, journal ? &*journal : nullptr);
+        if (journal && outcome == Outcome::Cancelled) journal->cancel();
     } catch (const std::exception& ex) {
         diagnostic = QString::fromUtf8(ex.what());
         if (diagnostic.trimmed().isEmpty()) diagnostic = QStringLiteral("Fig5 calculation failed");
@@ -207,7 +314,7 @@ int runPortalWorker(const QString& directory)
         diagnostic = QStringLiteral("Unexpected Fig5 worker failure");
     }
 
-    if (!saveResult(directory, job, outcome, trace, diagnostic, error)) {
+    if (!saveResult(directory, job, outcome, trace, diagnostic, error, journal ? &*journal : nullptr)) {
         qCritical().noquote() << "Cannot commit portal result:" << error;
         return 65;
     }
