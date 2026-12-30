@@ -46,7 +46,10 @@ class Order(unittest.TestCase):
                 counts = "\t".join(map(str, row["graph"]))+"\t"
                 text = "\n".join([measurement.HEADER, counts, measurement.RESPONSES, *row["bits"], ""])
                 (folder/name).write_bytes(text.encode())
-            self.assertEqual(len(order.verify(folder)["outputs"]), 14)
+            result = order.verify(folder)
+            self.assertEqual(len(result["outputs"]), 14)
+            self.assertTrue(result["outputsVerified"])
+            self.assertFalse(result["newRun"])
             file = folder / "output_data14.txt"
             data = file.read_bytes().splitlines()
             data[3+61], data[3+95] = data[3+95], data[3+61]
