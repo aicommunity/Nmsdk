@@ -237,6 +237,11 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
             --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}"
             --project "${_portal_fig5}" --archive "$<TARGET_FILE_DIR:NeuroModelerPortal>/data/Fig5.dat")
     set(_live_tests ResearchPortal.Live.Http ResearchPortal.Native.Http ResearchPortal.Designer.Steps)
+    add_test(NAME ResearchPortal.Designer.Reopen
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/reopen_designer.py"
+            ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>"
+            --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}")
+    list(APPEND _live_tests ResearchPortal.Designer.Reopen)
     if(NMSDK_PORTAL_BROWSER_PYTHON)
         foreach(browser IN ITEMS chromium firefox)
             add_test(NAME ResearchPortal.Live.${browser}
