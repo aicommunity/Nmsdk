@@ -18,6 +18,7 @@
 #include <QElapsedTimer>
 #include <QFile>
 #include <QFileInfo>
+#include <QJsonDocument>
 #include <QLockFile>
 #include <QThread>
 #include <QtEndian>
@@ -187,12 +188,14 @@ Outcome calculate(const QString& dir, const ExperimentRecord& job, QByteArray& t
     while (true) {
         // A request received after the final tick cannot change a completed experiment.
         Fig5Schedule incoming;
-        const auto action = ticks == target ? QStringLiteral("run")
+        // A replay's read-only schedule was checked against the original
+        // receipt before the first tick. It never consults live control files.
+        const auto action = (job.run.replayOf || ticks == target) ? QStringLiteral("run")
             : requestedAction(dir, job, error, journal ? &incoming : nullptr);
         if (action.isEmpty())
             throw std::runtime_error(error.isEmpty() ? "Invalid job control" : error.toUtf8().constData());
         bool extended = false;
-        if (journal && ticks < target) {
+        if (journal && !job.run.replayOf && ticks < target) {
             // Only a previously published pause admits new commands. An
             // extension may arrive with resume, never with a new pause request.
             extended = incoming.size() > accepted.size();
@@ -206,7 +209,8 @@ Outcome calculate(const QString& dir, const ExperimentRecord& job, QByteArray& t
         if (action == "cancel" && lastState == "paused") return Outcome::Cancelled;
         const auto state = action == "pause" ? QStringLiteral("paused") : QStringLiteral("running");
         // A paused worker remains available even though its model clock is stationary.
-        if (state != lastState || extended || (state == "paused" && sinceProgress.elapsed() >= 2000)) {
+        if (!job.run.replayOf &&
+            (state != lastState || extended || (state == "paused" && sinceProgress.elapsed() >= 2000))) {
             if (!saveProgress(dir, job, ticks, state, error, journal))
                 throw std::runtime_error(error.toUtf8().constData());
             lastState = state;
@@ -262,9 +266,8 @@ Outcome calculate(const QString& dir, const ExperimentRecord& job, QByteArray& t
         lastState.clear(); // Publish the next boundary even when the state has not changed.
     }
 }
-} // namespace
 
-int runPortalWorker(const QString& directory)
+int execute(const QString& directory, const QJsonObject* approval)
 {
     const QDir root(directory);
     if (!root.isAbsolute() || !root.exists()) return 2;
@@ -276,8 +279,21 @@ int runPortalWorker(const QString& directory)
     }
 
     ExperimentRecord job;
+    BackgroundReplay replay;
+    std::optional<Fig5Journal> journal;
     QString error;
-    if (!readJob(directory, job, error)) {
+    if (approval) {
+        if (!readReplay(directory, *approval, replay, error)) {
+            qCritical().noquote() << error;
+            return 64;
+        }
+        job = replay.job;
+        journal = Fig5Journal::beginReplay(replay.original, job, stimulusFor(job).amplitude, error);
+        if (!journal) {
+            qCritical().noquote() << error;
+            return 64;
+        }
+    } else if (!readJob(directory, job, error)) {
         qCritical().noquote() << error;
         return 64;
     }
@@ -297,11 +313,10 @@ int runPortalWorker(const QString& directory)
 
     QByteArray trace;
     // Keep confirmed boundary events even if the following sample fails.
-    std::optional<Fig5Journal> journal;
     Outcome outcome = Outcome::Failed;
     QString diagnostic;
     try {
-        if (job.run.mode == ExperimentMode::Interactive) {
+        if (!approval && job.run.mode == ExperimentMode::Interactive) {
             journal = Fig5Journal::begin(job, stimulusFor(job).amplitude, error);
             if (!journal) throw std::runtime_error(error.toStdString());
         }
@@ -314,7 +329,18 @@ int runPortalWorker(const QString& directory)
         diagnostic = QStringLiteral("Unexpected Fig5 worker failure");
     }
 
-    if (!saveResult(directory, job, outcome, trace, diagnostic, error, journal ? &*journal : nullptr)) {
+    if (approval) {
+        BackgroundReplayResult result;
+        if (!saveReplayResult(directory, replay, outcome, trace, diagnostic, *journal, result, error) ||
+            !loadReplayResult(directory, *approval, result, error)) {
+            qCritical().noquote() << "Cannot verify the replay result:" << error;
+            return 65;
+        }
+        if (outcome == Outcome::Completed && !result.matches) {
+            qCritical().noquote() << result.firstDifference.message();
+            return 67;
+        }
+    } else if (!saveResult(directory, job, outcome, trace, diagnostic, error, journal ? &*journal : nullptr)) {
         qCritical().noquote() << "Cannot commit portal result:" << error;
         return 65;
     }
@@ -323,6 +349,36 @@ int runPortalWorker(const QString& directory)
         return 66;
     }
     return 0;
+}
+
+} // namespace
+
+int runPortalWorker(const QString& directory)
+{
+    return execute(directory, nullptr);
+}
+
+int replayPortalWorker(const QString& approvalFile)
+{
+    const QFileInfo file(approvalFile);
+    if (!file.isAbsolute()) return 2;
+    const auto bytes = readLimited(approvalFile, 65536);
+    const auto approval = QJsonDocument::fromJson(bytes).object();
+    const auto key = approval.value("runId").toString();
+    bool valid = false;
+    const auto id = key.toULongLong(&valid);
+    if (!valid || !id || key != QString::number(id) || compact(approval) != bytes) {
+        qCritical() << "Expected a canonical Fig5 replay approval with a new run ID.";
+        return 64;
+    }
+    const auto directory = file.dir().filePath(key);
+    BackgroundReplay prepared;
+    QString error;
+    if (!createReplay(directory, approval, prepared, error)) {
+        qCritical().noquote() << error;
+        return 64;
+    }
+    return execute(directory, &approval);
 }
 
 } // namespace NMSDK::portal

@@ -360,6 +360,20 @@ QJsonObject ApplicationRunDialog::stimulate(const QJsonObject& request,bool wind
         publish();
         return failed(run_.value("error").toString());
     }
+    // A scheduled command must be recoverable independently of the final
+    // output before either client sees a positive acknowledgement.
+    const auto* journal=engine_->journal();
+    if (!journal || !files_->saveSchedule(*journal,command,error)) {
+        qWarning() << "Cannot record Designer schedule" << error;
+        engine_->cancel();
+        batch_.stop();
+        run_["control"]=uuid();
+        run_["phase"]="failed";
+        run_["error"]="storage_failed";
+        setGuarded(false);
+        render();
+        return failed("storage_failed");
+    }
     run_["stimuli"]=list;
     recordAction(command,window);
     if (window) clearStimulus();

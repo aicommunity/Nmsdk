@@ -1,4 +1,5 @@
 #include "Fig5Journal.h"
+#include "Fig5Schedule.h"
 #include "Fig5Stimulus.h"
 #include <QScopedValueRollback>
 
@@ -29,14 +30,38 @@ std::optional<Fig5Journal> Fig5Journal::begin(
     return Fig5Journal(initial, initialAmplitude);
 }
 
+std::optional<Fig5Journal> Fig5Journal::beginReplay(
+    const ExperimentRecord& original, const ExperimentRecord& replay,
+    double initialAmplitude, QString& error)
+{
+    Fig5Schedule commands;
+    if (!replaySchedule(original, replay, commands, error) ||
+        !validFig5Conditions(replay, initialAmplitude, error)) return std::nullopt;
+    std::optional<Fig5Journal> journal = Fig5Journal(replay, initialAmplitude);
+    for (const auto& c : commands) {
+        if (journal->enqueue(c) != Fig5Decision::Queued) {
+            error = QStringLiteral("Cannot replay Fig5 command %1").arg(c.commandId);
+            return std::nullopt;
+        }
+    }
+    return journal;
+}
+
 Fig5Decision Fig5Journal::submit(const Fig5Command& c)
+{
+    if (record_.run.replayOf) return Fig5Decision::Forbidden;
+    return enqueue(c);
+}
+
+Fig5Decision Fig5Journal::enqueue(const Fig5Command& c)
 {
     using Decision = Fig5Decision;
     if (const auto it = commands_.find(c.commandId); it != commands_.end())
         return sameCommand(it->second.command, c) ? Decision::Duplicate : Decision::Conflict;
     if (busy_ || closed()) return Decision::Stopped;
-    if (record_.run.mode != ExperimentMode::Interactive ||
-        (c.actor != Actor::Browser && c.actor != Actor::Window) || !fig5AmplitudeControl(c.target))
+    const bool actorAllowed = record_.run.replayOf ? c.actor == Actor::Replay
+        : c.actor == Actor::Browser || c.actor == Actor::Window;
+    if (record_.run.mode != ExperimentMode::Interactive || !actorAllowed || !fig5AmplitudeControl(c.target))
         return Decision::Forbidden;
     if (!c.commandId || c.runId != record_.run.runId || c.channelId != record_.channels.front().channelId ||
         c.tick >= record_.channels.front().targetTicks || !std::isfinite(c.value) || c.value < 0 || c.value > 1)

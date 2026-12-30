@@ -31,6 +31,11 @@ public:
 
     [[nodiscard]] static std::optional<Fig5Journal> begin(
         const ExperimentRecord& initial, double initialAmplitude, QString& error);
+    // Load only confirmed changes from the completed original. The replay
+    // request itself is empty and never accepts additional commands.
+    [[nodiscard]] static std::optional<Fig5Journal> beginReplay(
+        const ExperimentRecord& original, const ExperimentRecord& replay,
+        double initialAmplitude, QString& error);
     [[nodiscard]] Fig5Decision submit(const Fig5Command& command);
     [[nodiscard]] bool advance(quint64 completedTicks, const Read& read, const Write& write,
                                const Step& step, QString& error);
@@ -56,6 +61,7 @@ private:
         std::optional<std::size_t> applied;
     };
     explicit Fig5Journal(const ExperimentRecord& initial, double amplitude);
+    [[nodiscard]] Fig5Decision enqueue(const Fig5Command& command);
     ExperimentRecord record_;
     double expected_;
     quint64 next_ = 0;

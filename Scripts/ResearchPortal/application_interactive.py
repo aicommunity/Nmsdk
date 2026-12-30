@@ -22,7 +22,29 @@ def added(before, after, actor, tick, amplitude):
     require(after["ticks"] == after["applied"] == 0, "A scheduled change advanced the paused model")
 
 
+def approved(root, run):
+    key, source = run["runId"], run["source"]
+    home = root / key
+    channel = source_id(source["channel"])
+    commands = run["stimuli"]
+    schedule = [dict(commandId=str(i), runId=key, channelId=channel, actor=event["actor"],
+                     target=dict(object="PGenerator", parameter="Amplitude", unit="1"),
+                     tick=str(event["tick"]), value=event["amplitude"])
+                for i, event in enumerate(commands, 1)]
+    request = sha(home / "request.json")
+    proof = dict(version=1, runId=key, requestSha256=request, schedule=schedule,
+                 commands=[event["command"] for event in commands])
+    worker.same("approved before acknowledgement", proof, read(home / "approved.json"))
+    if run["phase"] in ("completed", "cancelled"):
+        worker.same("final binding", dict(version=1, runId=key, requestSha256=request,
+                    receiptSha256=sha(home / "receipt.json"), approvedSha256=sha(home / "approved.json")),
+                    read(home / "binding.json"))
+    else:
+        require(not (home / "binding.json").exists(), "Premature terminal binding")
+
+
 def archive(root, run, binding):
+    approved(root, run)
     require(all(sha(path) == digest for path, digest in binding.items()), "Frozen Designer inputs changed")
     key, source = run["runId"], run["source"]
     home = root / key
@@ -54,6 +76,7 @@ def exercise(api, args, browser, original, other, roots, steps):
         info = read(steps / f"{number}.json")
         observed = current(api, original)
         worker.same("Qt vs HTTP", dict(run=observed, errorCode=""), info)
+        approved(first, observed)
         return observed
 
     def independent():
@@ -70,6 +93,7 @@ def exercise(api, args, browser, original, other, roots, steps):
                 "Unexpected stimulus request")
         updated = checked(reply, run["source"], body)
         added(run, updated, "browser", tick, value)
+        approved(first, updated)
         require(api.post(body) == dict(reply, replayed=True), "Duplicate lost its original receipt")
         api.conflict(dict(body, amplitude=math.nextafter(value, 1.)), "command_conflict")
         api.conflict(stimulus(run, tick, value), "run_changed")
@@ -164,4 +188,25 @@ def exercise(api, args, browser, original, other, roots, steps):
             "An old artifact changed or a duplicate directory appeared")
     api.online()
     independent()
-    return dict(completed=result, cancelled=cancelled)
+    # The next command must not be acknowledged if its independent
+    # approval cannot be committed. Only corrupt the fixture we just made.
+    intact = snapshot(first)
+    state = api.inspect(original["id"])
+    body = start(state, interactive=True)
+    third = checked(api.post(body), state, body)
+    prepared(first, third, state, "browser", args.driver, interactive=True)
+    approved(first, third)
+    home = first / third["runId"]
+    (home / "approved.json").write_bytes(b"{}")
+    rejected = stimulus(third, 800, .25)
+    api.conflict(rejected, "storage_failed")
+    failed = api.post(dict(action="application", id=state["id"], pid=state["pid"]))["run"]
+    require(failed == dict(third, phase="failed", error="storage_failed", control=failed["control"])
+            and failed["control"] != third["control"] and not (home / "receipt.json").exists()
+            and not (home / "binding.json").exists() and (home / "approved.json").read_bytes() == b"{}",
+            "A lost schedule was silently rebuilt, acknowledged or executed")
+    api.conflict(control(third, "applicationResume"), "run_changed")
+    verify_state(api.inspect(original["id"]), .5, True, state)
+    require(intact.items() <= snapshot(first).items(), "A failed approval rewrote a previous archive")
+    independent()
+    return dict(completed=result, cancelled=cancelled, rejected=failed)

@@ -237,6 +237,90 @@ void independent()
     }
 }
 
+void automaticReplay()
+{
+    const auto request = [](ExperimentRecord r) {
+        r.run.replayOf = run;
+        r.run.runId = run + 7;
+        return r;
+    };
+    const RunResult complete{run, Outcome::Completed, {{channel, 3200}}, QString(64, 'c'), {}};
+    QString error;
+    for (const auto mode : {ExperimentMode::Fixed, ExperimentMode::Interactive}) {
+        auto original = sample(mode);
+        const auto replay = request(original);
+        original.result = complete;
+        auto otherEngine = replay;
+        otherEngine.run.execution = Execution::Background;
+        CHECK(!Fig5Journal::beginReplay(original, otherEngine, 1., error) && !error.isEmpty());
+        auto j = Fig5Journal::beginReplay(original, replay, 1., error);
+        CHECK(j && error.isEmpty() && !j->commandCount());
+        auto added = command(59, 0, 0.125);
+        added.runId = replay.run.runId;
+        CHECK(j->submit(added) == Decision::Forbidden);
+        for (quint64 tick = 0; tick < 3200; ++tick)
+            CHECK(j->advance(tick, [] { return 1.; }, {}, [] { return true; }, error));
+        CHECK(j->closed() && !j->failed() && j->record().changes.empty());
+    }
+
+    // The submission order and the ID order both differ from the order
+    // of application. An unchanged value and a post-pulse write still count.
+    auto live = start();
+    for (const auto& c : {command(7, 3199, 0.), command(93, 800, .25, Actor::Browser),
+                          command(21, 801, .5), command(11, 800, .75), command(4, 802, .5)})
+        CHECK(live.submit(c) == Decision::Queued);
+    Model model;
+    for (quint64 tick = 0; tick < 3200; ++tick) CHECK(model.step(live, tick));
+    auto original = live.record();
+    original.result = complete;
+    const auto replay = request(sample());
+    CHECK(!Fig5Journal::beginReplay(original, replay, .5, error) && !error.isEmpty());
+    auto j = Fig5Journal::beginReplay(original, replay, 1., error);
+    CHECK(j && j->record().changes.empty() && j->commandCount() == 5 && !j->record().result);
+    for (std::size_t i = 0; i < original.changes.size(); ++i) {
+        const auto* c = j->submitted(i);
+        CHECK(c && c->commandId == original.changes[i].commandId && c->actor == Actor::Replay);
+        CHECK(j->delivery(c->commandId) == Fig5Delivery::Pending && j->submit(*c) == Decision::Forbidden);
+    }
+    double level = 1.;
+    std::size_t writes = 0;
+    for (quint64 tick = 0; tick < 3200; ++tick) {
+        const auto write = [&](double value) {
+            CHECK(writes < original.changes.size());
+            const auto& e = original.changes[writes++];
+            CHECK(e.completedTicks == tick && e.previous == level && e.accepted == value);
+            CHECK(!j->receipt(e.commandId));
+            level = value;
+            return true;
+        };
+        CHECK(j->advance(tick, [&] { return level; }, write, [&] {
+            CHECK(j->record().changes.size() == writes);
+            return true;
+        }, error));
+    }
+    CHECK(writes == 5 && j->closed() && !j->failed() && j->completedTicks() == 3200);
+    for (std::size_t i = 0; i < writes; ++i) {
+        const auto& e = original.changes[i];
+        auto c = command(e.commandId, e.completedTicks, e.accepted, Actor::Replay);
+        c.runId = replay.run.runId;
+        verify(*j, i, c, e.previous, e.order);
+    }
+    const auto pulse = Fig5PulseTrace::from(1., j->record(), error);
+    CHECK(pulse);
+    for (quint64 t = 0; t < 3200; ++t)
+        CHECK(pulse->check(t, t >= 800 && t < 808 ? .75 : t >= 2400 && t < 2408 ? .5 : 0., error));
+
+    // Loading an archived event is never a substitute for readback.
+    auto failed = Fig5Journal::beginReplay(original, replay, 1., error);
+    CHECK(failed);
+    model.level = 1.;
+    for (quint64 t = 0; t < 800; ++t) CHECK(model.step(*failed, t));
+    CHECK(!failed->advance(800, [] { return 1.; }, [](double) { return true; },
+                           [] { CHECK(false); return false; }, error));
+    CHECK(failed->failed() && failed->unconfirmed() == 93 && failed->record().changes.empty() &&
+          failed->delivery(11) == Fig5Delivery::NotExecuted && failed->completedTicks() == 800);
+}
+
 void capacity()
 {
     static_assert(Fig5Journal::capacity == 128);
@@ -438,10 +522,11 @@ int main()
     designerInputs();
     timeline();
     independent();
+    automaticReplay();
     capacity();
     failures();
     closeRun();
     nestedStep();
-    std::printf("Fig5JournalTest passed: 8 groups (Qt %s)\n", qVersion());
+    std::printf("Fig5JournalTest passed: 9 groups (Qt %s)\n", qVersion());
     return 0;
 }

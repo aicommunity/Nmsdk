@@ -1,6 +1,8 @@
 #include "Fig5Schedule.h"
+#include "Fig5Compare.h"
 #include "Fig5Stimulus.h"
 
+#include <QJsonDocument>
 #include <QJsonObject>
 #include <algorithm>
 
@@ -57,6 +59,15 @@ bool decimal(const QJsonValue& value, quint64& number)
     number = text.toULongLong(&ok);
     return ok && text == QString::number(number);
 }
+
+QJsonObject row(const Fig5Command& c, const QString& actor)
+{
+    const QJsonObject target{{"object", c.target.object}, {"parameter", c.target.parameter},
+                             {"unit", c.target.unit}};
+    return {{"commandId", QString::number(c.commandId)}, {"runId", QString::number(c.runId)},
+            {"channelId", QString::number(c.channelId)}, {"actor", actor}, {"target", target},
+            {"tick", QString::number(c.tick)}, {"value", c.value}};
+}
 } // namespace
 
 QJsonArray encodeSchedule(const Fig5Schedule& schedule)
@@ -64,13 +75,7 @@ QJsonArray encodeSchedule(const Fig5Schedule& schedule)
     QJsonArray rows;
     for (const auto& c : schedule) {
         if (c.actor != Actor::Browser && c.actor != Actor::Window) return {QJsonValue::Null};
-        const QJsonObject target{{"object", c.target.object}, {"parameter", c.target.parameter},
-                                 {"unit", c.target.unit}};
-        rows.append(QJsonObject{{"commandId", QString::number(c.commandId)},
-                                {"runId", QString::number(c.runId)},
-                                {"channelId", QString::number(c.channelId)},
-                                {"actor", c.actor == Actor::Window ? "window" : "browser"},
-                                {"target", target}, {"tick", QString::number(c.tick)}, {"value", c.value}});
+        rows.append(row(c, c.actor == Actor::Window ? "window" : "browser"));
     }
     return rows;
 }
@@ -104,6 +109,7 @@ bool decodeSchedule(const ExperimentRecord& initial, const QJsonArray& rows,
 bool updateSchedule(Fig5Journal& journal, Fig5Schedule& accepted,
                     const Fig5Schedule& incoming, QString& error)
 {
+    if (journal.record().run.replayOf) return fail(error, "Fig5 replay schedule is read-only");
     if (journal.closed()) return fail(error, "Fig5 journal already closed");
     const auto count = journal.commandCount();
     if (accepted.size() != count || incoming.size() < count)
@@ -127,13 +133,37 @@ bool updateSchedule(Fig5Journal& journal, Fig5Schedule& accepted,
     return true;
 }
 
-bool matchSchedule(const ExperimentRecord& record, const Fig5Schedule& accepted, QString& error)
+bool replaySchedule(const ExperimentRecord& original, const ExperimentRecord& replay,
+                    Fig5Schedule& schedule, QString& error, QByteArray* canonical)
 {
-    if (record.changes.size() > accepted.size() || validateRecord(record) != RecordError::None)
+    if (original.run.replayOf || original.changes.size() > Fig5Journal::capacity)
+        return fail(error, "Expected a bounded original Fig5 experiment");
+    Fig5Difference difference;
+    if (!checkFig5ReplayInputs(original, replay, difference)) return fail(error, difference.message());
+
+    Fig5Schedule plan;
+    plan.reserve(original.changes.size());
+    QJsonArray rows;
+    for (const auto& event : original.changes) {
+        // The general record format tolerates clock rounding. The Fig5
+        // journal and its schedule must agree at the exact model boundary.
+        if (event.modelTimeSeconds != event.completedTicks / original.channels.front().frequencyHz)
+            return fail(error, QStringLiteral("Inexact Fig5 time at tick %1").arg(event.completedTicks));
+        plan.push_back({event.commandId, replay.run.runId, event.channelId, Actor::Replay,
+                        event.target, event.completedTicks, event.accepted});
+        if (canonical) rows.append(row(plan.back(), QStringLiteral("replay")));
+    }
+    if (canonical) *canonical = QJsonDocument(rows).toJson(QJsonDocument::Compact);
+    schedule.swap(plan);
+    error.clear();
+    return true;
+}
+
+namespace {
+bool matchEvents(const ExperimentRecord& record, const Fig5Schedule& ordered, QString& error)
+{
+    if (record.changes.size() > ordered.size() || validateRecord(record) != RecordError::None)
         return fail(error, "Invalid Fig5 event record");
-    if (!validate(request(record), accepted, error)) return false;
-    auto ordered = accepted;
-    std::stable_sort(ordered.begin(), ordered.end(), [](const auto& a, const auto& b) { return a.tick < b.tick; });
     const auto ticks = record.result ? record.result->channels.front().completedTicks
                                      : record.channels.front().targetTicks;
     const bool failed = record.result && record.result->outcome == Outcome::Failed;
@@ -142,7 +172,12 @@ bool matchSchedule(const ExperimentRecord& record, const Fig5Schedule& accepted,
     for (std::size_t i = 0; i < ordered.size(); ++i) {
         const auto& c = ordered[i];
         if (i == record.changes.size()) {
-            if (c.tick < ticks) return fail(error, "Missing applied Fig5 command");
+            if (c.tick < ticks) {
+                if (record.run.replayOf)
+                    return fail(error, QStringLiteral("PGenerator.Amplitude at tick %1, commandId=%2: missing")
+                                       .arg(c.tick).arg(c.commandId));
+                return fail(error, "Missing applied Fig5 command");
+            }
             break;
         }
         // A failed step may have performed a prefix of writes at its own
@@ -154,10 +189,38 @@ bool matchSchedule(const ExperimentRecord& record, const Fig5Schedule& accepted,
         const auto& e = record.changes[i];
         const Fig5Command actual{e.commandId, e.runId, e.channelId, e.actor, e.target, e.completedTicks, e.accepted};
         if (!same(c, actual) || e.order != order || e.previous != previous ||
-            e.modelTimeSeconds != c.tick / record.channels.front().frequencyHz)
+            e.modelTimeSeconds != c.tick / record.channels.front().frequencyHz) {
+            if (record.run.replayOf)
+                return fail(error, QStringLiteral("PGenerator.Amplitude at tick %1, commandId=%2: mismatch")
+                                   .arg(c.tick).arg(c.commandId));
             return fail(error, QStringLiteral("Mismatched Fig5 command %1 at tick %2").arg(c.commandId).arg(c.tick));
+        }
         previous = c.value;
     }
+    return true;
+}
+} // namespace
+
+bool matchSchedule(const ExperimentRecord& record, const Fig5Schedule& accepted, QString& error)
+{
+    if (!validate(request(record), accepted, error)) return false;
+    auto ordered = accepted;
+    std::stable_sort(ordered.begin(), ordered.end(), [](const auto& a, const auto& b) { return a.tick < b.tick; });
+    return matchEvents(record, ordered, error);
+}
+
+bool matchReplaySchedule(const ExperimentRecord& original, const ExperimentRecord& record,
+                         const QByteArray& scheduleJson, QString& error)
+{
+    if (!record.result) return fail(error, "Missing Fig5 replay outcome");
+    Fig5Schedule plan;
+    QByteArray canonical;
+    if (!replaySchedule(original, request(record), plan, error, &canonical)) return false;
+    if (scheduleJson != canonical) return fail(error, "Fig5 replay schedule differs from the original");
+    if (!matchEvents(record, plan, error)) return false;
+    if (record.result->outcome == Outcome::Cancelled &&
+        record.result->channels.front().completedTicks == record.channels.front().targetTicks)
+        return fail(error, "Cannot cancel an already completed Fig5 replay");
     return true;
 }
 

@@ -54,13 +54,18 @@ struct Job {
     QString dir;
     ExperimentRecord record;
 
-    Job(const QTemporaryDir& workspace, const QString& source, Id id, const QJsonObject& captured = {})
+    Job(const QTemporaryDir& workspace, const QString& source, Id id, const QJsonObject& captured = {},
+        bool interactive = false)
         : dir(workspace.filePath(QString::number(id)))
     {
         record.run = {id, 12, {34, 0}, {56, id + 100}, Interface::Browser,
                       Execution::Background, ExperimentMode::Fixed, {}};
         record.initial.experiment = "neuron:variant:Fig5";
         record.channels = {{firstRun + 300, 8000, {}, rows}};
+        if (interactive) {
+            record.run.mode = ExperimentMode::Interactive;
+            record.channels.front().controls = {{"PGenerator", "Amplitude", "1"}};
+        }
         if (!captured.isEmpty()) {
             record.initial.experiment = "project:variant:Fig5";
             record.initial.source = captured;
@@ -627,6 +632,227 @@ void interactive(const QTemporaryDir& workspace, const QString& source)
         CHECK(reread == trace && end.outcome == Outcome::Completed);
     }
 }
+void replayFiles(const QTemporaryDir& workspace, const QString& source)
+{
+    const auto uuid = [] { return QUuid::createUuid().toString(QUuid::WithoutBraces); };
+    const QJsonObject captured{{"id","9007199254740993"},{"pid","98"},{"channel",uuid()},
+        {"project",uuid()},{"revision",uuid()},{"command",uuid()},{"dirty",true},
+        {"amplitude",.5},{"modelSha256",digest("model")}};
+    const auto execute = [](Fig5Journal& journal, double level, bool failSecond = false) {
+        QString error;
+        const auto write = [&](double value) { level = value; return !failSecond || value != .75; };
+        for (quint64 tick = 0; tick < rows; ++tick) {
+            if (!journal.advance(tick, [&] { return level; }, write, [] { return true; }, error)) {
+                CHECK(failSecond && tick == 800 && journal.failed() && journal.unconfirmed() == 91);
+                return;
+            }
+        }
+        CHECK(!failSecond && journal.closed() && !journal.failed());
+    };
+    const auto pin = [](const Job& job, Id next) {
+        return QJsonObject{{"version",1},{"runId",QString::number(next)},
+            {"replayOf",QString::number(job.record.run.runId)},{"instanceId",QString::number(next+500)},
+            {"initiatedBy","window"},{"requestSha256",fileDigest(job.dir+"/request.json")},
+            {"receiptSha256",fileDigest(job.dir+"/receipt.json")}};
+    };
+    QString error;
+    Id id = firstRun;
+    enum class Case { Fixed, ChangedSignal, Interactive, Empty, Failed };
+    for (const auto kind : {Case::Fixed, Case::ChangedSignal, Case::Interactive, Case::Empty, Case::Failed}) {
+        const bool changed = kind == Case::ChangedSignal;
+        const bool failing = kind == Case::Failed;
+        const bool scheduled = kind == Case::Interactive || failing;
+        const bool interactiveMode = scheduled || kind == Case::Empty;
+        const bool variant = changed || kind == Case::Interactive;
+        const auto initial = variant ? .5 : 1.;
+        const auto input = workspace.filePath("local-" + QString::number(++id));
+        OK(copyOriginalFig5(source, input, error));
+        const Job job(workspace, input, id, variant ? captured : QJsonObject{}, interactiveMode);
+        const auto channel = job.record.channels.front().channelId;
+        const Control control{"PGenerator","Amplitude","1"};
+        // The last tick was requested first. Neither submission order nor
+        // numeric command order is the order of application.
+        Fig5Schedule accepted;
+        if (scheduled)
+            accepted = {{93,id,channel,Actor::Browser,control,802,.5},
+                        {94,id,channel,Actor::Window,control,800,.25},
+                        {91,id,channel,Actor::Browser,control,800,.75},
+                        {92,id,channel,Actor::Window,control,801,.5}};
+        auto trace = sampleTrace(nullptr, scheduled ? .5 : initial);
+        if (scheduled)
+            for (int i = 800; i <= 807; ++i) trace.replace(i * rowBytes + 64, 8, encoded(.75));
+        if (interactiveMode) {
+            auto journal = Fig5Journal::begin(job.record, initial, error);
+            CHECK(journal);
+            for (const auto& event : accepted) CHECK(journal->submit(event) == Fig5Decision::Queued);
+            execute(*journal, initial);
+            OK(saveResult(job.dir, job.record, Outcome::Completed, trace, {}, error, &*journal));
+        } else OK(saveResult(job.dir, job.record, Outcome::Completed, trace, {}, error));
+        CHECK(QDir().rename(input, input + "-offline"));
+        CHECK(QDir().rename(job.dir + "/work", job.dir + "/spent"));
+
+        const auto dir = workspace.filePath(QString::number(++id));
+        auto approval = pin(job, id);
+        if (interactiveMode) approval.insert("schedule", encodeSchedule(accepted));
+        BackgroundReplay replay;
+        const auto refused = [&](QJsonObject bad) {
+            REJECT(createReplay(dir, bad, replay, error));
+            CHECK(!QFileInfo::exists(dir));
+        };
+        for (const auto* key : {"requestSha256", "receiptSha256", "runId", "replayOf", "instanceId",
+                                 "version", "initiatedBy"}) {
+            auto bad = approval;
+            bad.remove(key);
+            refused(bad);
+        }
+        for (const auto* key : {"requestSha256", "receiptSha256", "unexpected"}) {
+            auto bad = approval;
+            bad.insert(key, digest("another"));
+            refused(bad);
+        }
+        auto bad = approval;
+        bad.insert("instanceId", QString::number(job.record.run.instance.instanceId));
+        refused(bad);
+        bad = approval;
+        bad.insert("replayOf", approval.value("runId"));
+        refused(bad);
+        bad = approval;
+        if (interactiveMode) bad.remove("schedule");
+        else bad.insert("schedule", QJsonArray{});
+        refused(bad);
+        if (scheduled) {
+            auto foreign = accepted;
+            foreign.front().actor = Actor::Window;
+            bad = approval;
+            bad.insert("schedule", encodeSchedule(foreign));
+            refused(bad);
+            CHECK(error.contains("PGenerator.Amplitude at tick 802, commandId=93"));
+            foreign.erase(foreign.begin());
+            bad.insert("schedule", encodeSchedule(foreign));
+            refused(bad);
+            CHECK(error.contains("PGenerator.Amplitude at tick 802, commandId=93"));
+        }
+
+        OK(createReplay(dir, approval, replay, error));
+        REJECT(createReplay(dir, approval, replay, error));
+        CHECK(bytes(dir+"/approval.json") == compact(approval));
+        CHECK(bytes(dir+"/inputs.json") == bytes(job.dir+"/inputs.json"));
+        CHECK(bytes(dir+"/work/Model_00.xml") == bytes(job.dir+"/snapshot/Model_00.xml"));
+        CHECK(!QFileInfo::exists(dir+"/control.json") && !QFileInfo::exists(dir+"/receipt.json"));
+        CHECK(replay.job.run.replayOf == job.record.run.runId && replay.job.run.runId == id &&
+              replay.job.run.initiatedBy == Interface::Window && replay.job.run.execution == Execution::Background &&
+              replay.job.initial.engineSha256 == job.record.initial.engineSha256 &&
+              replay.job.initial.snapshotSha256 == job.record.initial.snapshotSha256 &&
+              designer::sameSource(replay.job.initial.source, job.record.initial.source));
+        ExperimentRecord ordinary;
+        REJECT(loadJob(dir, ordinary, error));
+        REJECT(saveControl(dir, replay.job, "run", uuid(), error));
+        CHECK(requestedAction(dir, replay.job, error).isEmpty() && !error.isEmpty());
+        REJECT(saveProgress(dir, replay.job, 0, "running", error));
+        for (const auto* name : {"/approval.json", "/request.json", "/inputs.json",
+                                 "/snapshot/Parameters_00.xml", "/work/Model_00.xml"}) {
+            const auto path = dir + name;
+            const auto saved = bytes(path);
+            replace(path, saved+" ");
+            REJECT(readReplay(dir, approval, replay, error));
+            replace(path, saved);
+        }
+        bad = approval;
+        bad.insert("initiatedBy", "browser");
+        REJECT(readReplay(dir, bad, replay, error));
+        replace(dir+"/control.json", "{}");
+        REJECT(readReplay(dir, approval, replay, error));
+        CHECK(QFile::remove(dir+"/control.json"));
+        OK(readReplay(dir, approval, replay, error));
+        replace(dir+"/started", QByteArray::number(QCoreApplication::applicationPid())+'\n');
+        REJECT(readReplay(dir, approval, replay, error));
+        auto journal = Fig5Journal::beginReplay(replay.original, replay.job, initial, error);
+        CHECK(journal && journal->commandCount() == accepted.size());
+        execute(*journal, initial, failing);
+        if (failing) trace.truncate(800*rowBytes);
+        if (changed) trace.replace(23*rowBytes + 2*8, 8, encoded(.75));
+        // Working state may change during execution. Frozen inputs must not.
+        replace(dir+"/work/Parameters_00.xml", "worker scratch");
+        const auto output = failing ? Outcome::Failed : Outcome::Completed;
+        const auto diagnostic = failing ? QStringLiteral("unconfirmed write") : QString{};
+        BackgroundReplayResult result;
+        replace(dir+"/approval.json", compact(bad));
+        REJECT(saveReplayResult(dir, replay, output, trace, diagnostic, *journal, result, error));
+        CHECK(!QFileInfo::exists(dir+"/receipt.json"));
+        replace(dir+"/approval.json", compact(approval));
+        OK(saveReplayResult(dir, replay, output, trace, diagnostic, *journal, result, error));
+        CHECK(result.record.result && result.record.result->outcome == output && result.trace == trace);
+        CHECK(result.matches == (!changed && !failing));
+        CHECK(result.firstDifference.message().isEmpty() == !changed);
+        if (changed) CHECK(result.firstDifference.tick == 23 && result.firstDifference.signal == "CSNM.Output[0]");
+        const auto manifest = readObject(dir+"/output/manifest.json");
+        CHECK(manifest.value("version").toInt() == 3 && manifest.value("matches") == result.matches &&
+              manifest.value("firstDifference") == result.firstDifference.message());
+        if (failing) CHECK(manifest.value("unconfirmed") == "91" && result.record.changes.size() == 1);
+        const auto plan = QJsonDocument::fromJson(bytes(dir+"/output/schedule.json"));
+        CHECK(plan.isArray() && plan.array().size() == int(accepted.size()));
+        if (scheduled) {
+            CHECK(plan.array().first().toObject().value("commandId") == "94");
+            CHECK(plan.array().last().toObject().value("commandId") == "93");
+            for (const auto& event : plan.array()) CHECK(event.toObject().value("actor") == "replay");
+        }
+        REJECT(saveReplayResult(dir, replay, output, trace, diagnostic, *journal, result, error));
+        BackgroundReplayResult reopened;
+        REJECT(loadReplayResult(dir, bad, reopened, error));
+        OK(loadReplayResult(dir, approval, reopened, error));
+        CHECK(reopened.trace == result.trace && reopened.matches == result.matches &&
+              reopened.firstDifference.message() == result.firstDifference.message());
+        if (changed) {
+            // Make the result look like a perfect match, even updating
+            // the manifest and receipt. The issued binding must disagree.
+            const auto savedReceipt = bytes(dir+"/receipt.json");
+            auto forged = manifest;
+            forged.insert("traceSha256", digest(replay.originalTrace));
+            forged.insert("matches", true);
+            forged.insert("firstDifference", "");
+            auto altered = readObject(dir+"/receipt.json");
+            auto end = altered.value("result").toObject();
+            end.insert("artifactSha256", digest(compact(forged)));
+            altered.insert("result", end);
+            replace(dir+"/output/trace.bin", replay.originalTrace);
+            replace(dir+"/output/manifest.json", compact(forged));
+            replace(dir+"/receipt.json", compact(altered));
+            REJECT(loadReplayResult(dir, approval, reopened, error));
+            CHECK(error.contains("issued result") && !reopened.matches);
+            replace(dir+"/output/trace.bin", trace);
+            replace(dir+"/output/manifest.json", compact(manifest));
+            replace(dir+"/receipt.json", savedReceipt);
+        }
+        for (const auto& path : {dir+"/output/manifest.json", dir+"/output/trace.bin",
+                                 dir+"/output/schedule.json", dir+"/receipt.json", dir+"/binding.json",
+                                 job.dir+"/receipt.json", job.dir+"/snapshot/Model_00.xml"}) {
+            const auto saved = bytes(path);
+            replace(path, saved+" ");
+            REJECT(loadReplayResult(dir, approval, reopened, error));
+            CHECK(reopened.trace == trace);
+            replace(path, saved);
+        }
+        OK(loadReplayResult(dir, approval, reopened, error));
+    }
+    // Both originals have valid, self-consistent inputs, receipts and pins.
+    // Neither is a completed experiment from this executable.
+    for (const bool otherEngine : {false, true}) {
+        Job primary(workspace, source, ++id);
+        if (otherEngine) {
+            primary.dir = workspace.filePath(QString::number(++id));
+            primary.record.run.runId = id;
+            OK(createJob(primary.dir, source, source + "/README.md", primary.record, error));
+            OK(saveResult(primary.dir, primary.record, Outcome::Completed, sampleTrace(), {}, error));
+        } else {
+            OK(saveResult(primary.dir, primary.record, Outcome::Cancelled, {}, {}, error));
+        }
+        const auto next = ++id;
+        const auto destination = workspace.filePath(QString::number(next));
+        BackgroundReplay rejected;
+        REJECT(createReplay(destination, pin(primary, next), rejected, error));
+        CHECK(!QFileInfo::exists(destination));
+    }
+}
 } // namespace
 
 int main(int argc, char** argv)
@@ -644,6 +870,7 @@ int main(int argc, char** argv)
         else if (args.at(2) == "Designer") designerInputs(workspace, source);
         else if (args.at(2) == "Failures") failures(workspace, source);
         else if (args.at(2) == "Interactive") interactive(workspace, source);
+        else if (args.at(2) == "Replay") replayFiles(workspace, source);
         else return 2;
     } catch (const std::exception& e) {
         std::fprintf(stderr, "%s\n", e.what());

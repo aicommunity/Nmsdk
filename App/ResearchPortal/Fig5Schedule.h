@@ -19,4 +19,14 @@ using Fig5Schedule = std::vector<Fig5Command>;
 [[nodiscard]] bool matchSchedule(const ExperimentRecord& record, const Fig5Schedule& accepted,
                                  QString& error);
 
+// Unlike a live schedule, a replay plan is derived in application order
+// from an authenticated original. On failure neither output is changed.
+// The optional canonical schedule.json is [] for a fixed replay.
+[[nodiscard]] bool replaySchedule(const ExperimentRecord& original, const ExperimentRecord& replay,
+                                  Fig5Schedule& schedule, QString& error, QByteArray* canonical = nullptr);
+// Verify the exact saved plan and the receipts of a terminal replay,
+// including the confirmed prefix on cancellation or failure.
+[[nodiscard]] bool matchReplaySchedule(const ExperimentRecord& original, const ExperimentRecord& record,
+                                       const QByteArray& scheduleJson, QString& error);
+
 } // namespace NMSDK::portal

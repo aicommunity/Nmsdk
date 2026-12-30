@@ -9,6 +9,7 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
 endif()
 
 add_library(NeuroModelerExperimentContract STATIC ExperimentRecord.cpp ExperimentRecord.h
+    Fig5Compare.cpp Fig5Compare.h
     Fig5Journal.cpp Fig5Journal.h Fig5Stimulus.h Fig5Schedule.cpp Fig5Schedule.h
     RunFiles.cpp RunFiles.h ApplicationFiles.cpp ApplicationFiles.h)
 target_compile_features(NeuroModelerExperimentContract PUBLIC cxx_std_17)

@@ -87,6 +87,30 @@ void unpublished(const QString& dir, const Fig5Schedule* expected = nullptr)
     CHECK(item.run.runId == 99 && data == "unchanged" && uncertain == 42);
 }
 
+QString engineDigest()
+{
+    static const QString sha = fileDigest(QCoreApplication::applicationFilePath());
+    CHECK(!sha.isEmpty());
+    return sha;
+}
+
+void refuseArchive(const QString& dir, const QString& engine = engineDigest())
+{
+    ExperimentRecord item;
+    item.run.runId = 99;
+    QByteArray data("unchanged");
+    Fig5Schedule list(1);
+    list.front().commandId = 42;
+    QString error;
+    REJECT(ApplicationFiles::verifyArchive(dir,engine,item,data,list,error));
+    CHECK(item.run.runId == 99 && data == "unchanged" && list.size() == 1 && list.front().commandId == 42);
+}
+
+QString newCommand()
+{
+    return QUuid::createUuid().toString(QUuid::WithoutBraces);
+}
+
 void invalidInputs(const QString& root, const QString& project)
 {
     QString error;
@@ -147,6 +171,7 @@ ExperimentRecord completed(const QString& root, const QString& project, const QB
     CHECK(initial.channels.front().controls.empty());
     auto other = Fig5Journal::begin(initial,.5,error);
     CHECK(other);
+    REJECT(files.saveSchedule(*other,newCommand(),error));
     other->cancel();
     REJECT(files.finish(Outcome::Cancelled,{},{},error,&*other));
     CHECK(initial.initial.engineSha256 == fileDigest(QCoreApplication::applicationFilePath()));
@@ -241,6 +266,120 @@ QByteArray encoded(const ExperimentRecord& item)
     return bytes;
 }
 
+void approve(ApplicationFiles& files, Fig5Journal& journal, const Fig5Schedule& list)
+{
+    QString error;
+    const auto path = files.directory()+"/approved.json";
+    QJsonArray ids;
+    Fig5Schedule prefix;
+    const auto stored = [&] {
+        const QJsonObject expected{{"version",1},{"runId",files.runId()},
+           {"requestSha256",fileDigest(files.directory()+"/request.json")},
+           {"commands",ids},{"schedule",encodeSchedule(prefix)}};
+        CHECK(readLimited(path,65536) == compact(expected));
+        CHECK(!QFileInfo::exists(files.directory()+"/output") &&
+              !QFileInfo::exists(files.directory()+"/binding.json") &&
+              !QFileInfo::exists(files.directory()+"/receipt.json"));
+    };
+    stored();
+    REJECT(files.saveSchedule(journal,newCommand(),error));
+    for (const auto& c : list) {
+        CHECK(journal.submit(c) == Fig5Decision::Queued);
+        const auto uuid = newCommand();
+        REJECT(files.saveSchedule(journal,"bad",error));
+        REJECT(files.saveSchedule(journal,files.initial().initial.source.value("command").toString(),error));
+        if (!ids.isEmpty()) REJECT(files.saveSchedule(journal,ids.first().toString(),error));
+        stored();
+        OK(files.saveSchedule(journal,uuid,error));
+        ids.append(uuid);
+        prefix.push_back(c);
+        stored();
+        OK(files.saveSchedule(journal,uuid,error));
+        REJECT(files.saveSchedule(journal,newCommand(),error));
+        stored();
+    }
+}
+
+// Neither the owner object nor the journal is alive when this reader opens the archive.
+void reopened(const QString& dir, const ExperimentRecord& original, const QByteArray& trace)
+{
+    const bool interactive = original.run.mode == ExperimentMode::Interactive;
+    const auto expected = interactive ? commands(original) : Fig5Schedule{};
+    const auto path = dir+"/approved.json";
+    const auto anchor = dir+"/binding.json";
+    const auto bound = readLimited(anchor,1024);
+    QJsonObject binding{{"version",1},{"runId",QString::number(original.run.runId)},
+                        {"requestSha256",fileDigest(dir+"/request.json")},
+                        {"receiptSha256",fileDigest(dir+"/receipt.json")}};
+    if (interactive) binding.insert("approvedSha256",fileDigest(path));
+    CHECK(bound == compact(binding));
+    const auto accept = [&] {
+        ExperimentRecord item;
+        QByteArray data;
+        Fig5Schedule list(1);
+        QString error;
+        OK(ApplicationFiles::verifyArchive(dir,engineDigest(),item,data,list,error));
+        CHECK(encoded(item) == encoded(original) && data == trace);
+        CHECK(QJsonDocument(encodeSchedule(list)).toJson() == QJsonDocument(encodeSchedule(expected)).toJson());
+    };
+    accept();
+    refuseArchive(dir,digest("different executable"));
+    refuseArchive(dir,{});
+    CHECK(QFile::remove(anchor));
+    refuseArchive(dir);
+    // Earlier runs can still be checked with the original trusted list.
+    QString error;
+    QByteArray data;
+    ExperimentRecord item;
+    OK(ApplicationFiles::verify(dir,item,data,error,interactive ? &expected : nullptr));
+    replace(anchor,bound);
+    if (interactive) {
+        const auto approval = readObject(path);
+        CHECK(QFile::remove(path));
+        refuseArchive(dir);
+        const auto ids = approval.value("commands").toArray();
+        CHECK(ids.size() == 4);
+        const auto tamper = [&](QJsonArray changed, bool rehash) {
+            auto doc = approval;
+            doc.insert("commands",changed);
+            replace(path,compact(doc));
+            if (rehash) {
+                auto modified = binding;
+                modified.insert("approvedSha256",fileDigest(path));
+                replace(anchor,compact(modified));
+            }
+            refuseArchive(dir);
+            replace(anchor,bound);
+        };
+        auto modified = ids;
+        modified.removeLast();
+        tamper(modified,true);
+        modified = ids;
+        modified.replace(0,ids.at(1));
+        tamper(modified,true);
+        modified.replace(1,ids.at(0));
+        tamper(modified,false); // Distinct valid UUIDs, reordered after publication.
+        modified = ids;
+        modified.replace(0,original.initial.source.value("command"));
+        tamper(modified,true);
+        replace(path,compact(approval));
+    } else {
+        CHECK(!QFileInfo::exists(path));
+        replace(path,"{}");
+        refuseArchive(dir);
+        CHECK(QFile::remove(path));
+        // A v1 fixed manifest does not cover this field. The independent
+        // binding must still identify the exact receipt that was issued.
+        auto fake = original;
+        fake.result->diagnostic = "other receipt";
+        replace(dir+"/receipt.json",encoded(fake));
+        OK(ApplicationFiles::verify(dir,item,data,error));
+        refuseArchive(dir);
+        replace(dir+"/receipt.json",encoded(original));
+    }
+    accept();
+}
+
 void tampering(const QString& dir, const Fig5Schedule& approved, const ExperimentRecord& original,
                const QByteArray& trace)
 {
@@ -268,15 +407,22 @@ void tampering(const QString& dir, const Fig5Schedule& approved, const Experimen
     list.pop_back();
     rewrite(fake,list,trace);
     unpublished(dir,&approved);
+    refuseArchive(dir);
     fake = original;
     list = approved;
     fake.changes.front().actor = list.front().actor = Actor::Browser;
     rewrite(fake,list,trace);
     unpublished(dir,&approved);
+    refuseArchive(dir);
     auto wrong = trace;
     put(wrong,801,8,.5);
     rewrite(original,approved,wrong);
     unpublished(dir,&approved);
+    refuseArchive(dir);
+    wrong = trace;
+    put(wrong,131,2,-0.75); // Plausible output, all downstream hashes recomputed.
+    rewrite(original,approved,wrong);
+    refuseArchive(dir);
     rewrite(original,approved,trace);
     QString error;
     ExperimentRecord restored;
@@ -287,7 +433,7 @@ void tampering(const QString& dir, const Fig5Schedule& approved, const Experimen
     unpublished(dir,&approved);
 }
 
-void interactive(const QString& project, const QByteArray& data)
+ExperimentRecord interactive(const QString& project, const QByteArray& trace)
 {
     QString error;
     {
@@ -299,6 +445,7 @@ void interactive(const QString& project, const QByteArray& data)
         QByteArray stored;
         const Fig5Schedule empty;
         OK(ApplicationFiles::verify(pending.directory(),reread,stored,error,&empty));
+        refuseArchive(pending.directory());
         CHECK(reread.result && reread.result->outcome == Outcome::Failed &&
               reread.result->diagnostic == "calculation_failed" && reread.changes.empty() && stored.isEmpty());
         REJECT(pending.preparationFailed(error));
@@ -313,7 +460,7 @@ void interactive(const QString& project, const QByteArray& data)
     const auto expected = commands(initial);
     auto journal = Fig5Journal::begin(initial,.5,error);
     CHECK(journal);
-    for (const auto& c : expected) CHECK(journal->submit(c) == Fig5Decision::Queued);
+    approve(files,*journal,expected);
     REJECT(files.finish(Outcome::Cancelled,{},{},error));
     REJECT(files.finish(Outcome::Cancelled,{},{},error,&*journal));
     auto foreign = initial;
@@ -326,9 +473,7 @@ void interactive(const QString& project, const QByteArray& data)
     for (quint64 tick=0; tick<3200; ++tick)
         OK(journal->advance(tick,[&]{return amplitude;},[&](double v){amplitude=v; return true;},
                             []{return true;},error));
-    auto trace = data;
-    for (int tick=800; tick<808; ++tick) put(trace,tick,8,.75);
-    REJECT(files.finish(Outcome::Completed,data,{},error,&*journal));
+    REJECT(files.finish(Outcome::Completed,sample(),{},error,&*journal));
     CHECK(error.contains("PGenerator.Output at tick 800"));
     REJECT(files.finish(Outcome::Cancelled,trace.left(801*row),{},error,&*journal));
     CHECK(!QFileInfo::exists(dir+"/output") && !QFileInfo::exists(dir+"/receipt.json"));
@@ -348,7 +493,7 @@ void interactive(const QString& project, const QByteArray& data)
     CHECK(verified.changes.size() == 4 && verified.changes[0].commandId == 94 &&
           verified.changes[1].commandId == 91 && verified.changes[3].previous == verified.changes[3].accepted);
     REJECT(files.finish(Outcome::Completed,trace,{},error,&*journal));
-    tampering(dir,expected,verified,trace);
+    return verified;
 }
 
 void boundaries(const QString& project, const QByteArray& data)
@@ -362,7 +507,7 @@ void boundaries(const QString& project, const QByteArray& data)
         const auto list = stop == Empty ? Fig5Schedule{} : commands(initial);
         auto journal = Fig5Journal::begin(initial,.5,error);
         CHECK(journal);
-        for (const auto& c : list) CHECK(journal->submit(c) == Fig5Decision::Queued);
+        approve(files,*journal,list);
         double amplitude = .5;
         const auto advance = [&] {
             const auto tick = journal->completedTicks();
@@ -388,6 +533,7 @@ void boundaries(const QString& project, const QByteArray& data)
         Id uncertain = 42;
         const auto dir = files.directory();
         OK(ApplicationFiles::verify(dir,reread,bytes,error,&list,&uncertain));
+        refuseArchive(dir);
         CHECK(bytes == trace && reread.result->channels.front().completedTicks == quint64(count));
         CHECK(reread.result->outcome == outcome && reread.result->diagnostic == diagnostic);
         CHECK(uncertain == (stop == Readback ? 91u : 0u));
@@ -404,6 +550,54 @@ void boundaries(const QString& project, const QByteArray& data)
             replace(dir+"/receipt.json",encoded(reread));
             unpublished(dir,&list);
         }
+    }
+}
+
+void interruptedApproval(const QString& project)
+{
+    QString error;
+    for (bool lost : {false,true}) {
+        ApplicationFiles files(model,parameters);
+        OK(files.begin(descriptor(),Interface::Browser,project,error,ExperimentMode::Interactive));
+        const auto dir = files.directory();
+        const auto path = dir+"/approved.json";
+        const auto list = commands(files.initial());
+        auto journal = Fig5Journal::begin(files.initial(),.5,error);
+        CHECK(journal);
+        const auto first = newCommand();
+        CHECK(journal->submit(list[0]) == Fig5Decision::Queued);
+        OK(files.saveSchedule(*journal,first,error));
+        const auto before = readLimited(path,65536);
+
+        auto changed = Fig5Journal::begin(files.initial(),.5,error);
+        CHECK(changed);
+        auto wrong = list.front();
+        wrong.actor = Actor::Browser;
+        CHECK(changed->submit(wrong) == Fig5Decision::Queued);
+        REJECT(files.saveSchedule(*changed,first,error));
+        CHECK(changed->submit(list[1]) == Fig5Decision::Queued);
+        REJECT(files.saveSchedule(*changed,newCommand(),error));
+        CHECK(readLimited(path,65536) == before);
+
+        CHECK(journal->submit(list[1]) == Fig5Decision::Queued);
+        if (lost) {
+            const auto uuid = newCommand();
+            CHECK(QFile::remove(path) && QDir().mkdir(path));
+            REJECT(files.saveSchedule(*journal,uuid,error));
+            CHECK(QDir().rmdir(path));
+            replace(path,before);
+            REJECT(files.saveSchedule(*journal,uuid,error)); // A restored file cannot undo the failed write.
+        } else {
+            CHECK(journal->submit(list[2]) == Fig5Decision::Queued);
+            REJECT(files.saveSchedule(*journal,newCommand(),error)); // Skipped an acknowledgement.
+        }
+        journal->cancel();
+        REJECT(files.finish(Outcome::Cancelled,{},{},error,&*journal));
+        REJECT(files.finish(Outcome::Failed,{},"storage_failed",error,&*journal));
+        CHECK(readLimited(path,65536) == before && files.artifactSha256().isEmpty() &&
+              !QFileInfo::exists(dir+"/receipt.json") && !QFileInfo::exists(dir+"/binding.json") &&
+              !QFileInfo::exists(dir+"/output"));
+        refuseArchive(dir);
     }
 }
 
@@ -426,7 +620,7 @@ void interruption(const QString& project, const QByteArray& data, const Experime
         CHECK(QFile::remove(files.directory()+"/output/trace.bin"));
         unpublished(files.directory());
     }
-    for (const QString name : {"inputs.json","snapshot/Model_00.xml","request.json","receipt.json"}) {
+    for (const QString name : {"inputs.json","snapshot/Model_00.xml","request.json","receipt.json","binding.json"}) {
         ApplicationFiles files(model,parameters);
         OK(files.begin(source,Interface::Window,project,error));
         const auto file = files.directory()+"/"+name;
@@ -466,8 +660,15 @@ int main(int argc, char** argv)
         invalidInputs(root,project);
         const auto data = sample();
         const auto first = completed(root,project,data);
-        interactive(project,data);
+        reopened(root+"/"+QString::number(first.run.runId),first,data);
+        auto trace = data;
+        for (int tick=800; tick<808; ++tick) put(trace,tick,8,.75);
+        const auto second = interactive(project,trace);
+        const auto dir = root+"/"+QString::number(second.run.runId);
+        reopened(dir,second,trace);
+        tampering(dir,commands(second),second,trace);
         boundaries(project,data);
+        interruptedApproval(project);
         interruption(project,data,first);
         CHECK(QDir(project).entryList(QDir::AllEntries|QDir::NoDotAndDotDot) == QStringList{"Model_00.xml"});
         CHECK(readLimited(project + "/Model_00.xml",256) == "unsaved changes are only in memory");

@@ -105,21 +105,26 @@ parser.addOption(checkConfigOption);
  parser.addOption(QCommandLineOption("neuron-lab","Read isolated lab commands from stdin."));
 #ifdef NMSDK_PORTAL_WORKER
  const QCommandLineOption portalRun("portal-run", "Run one local Fig5 job in an absolute directory.", "directory");
+ const QCommandLineOption portalReplay("portal-replay", "Replay a verified local Fig5 run from an absolute approval file.", "file");
  parser.addOption(portalRun);
+ parser.addOption(portalReplay);
  // Isolate this entry point before Qt handles --help/--version or forwards any RDK flags.
  const auto arguments = QCoreApplication::arguments();
  for (int i = 1; i < arguments.size(); ++i)
  {
-  const bool separate = arguments.at(i) == "--portal-run";
-  if (!separate && !arguments.at(i).startsWith("--portal-run="))
+  const auto& argument = arguments.at(i);
+  const bool replay = argument == "--portal-replay" || argument.startsWith("--portal-replay=");
+  if (!replay && argument != "--portal-run" && !argument.startsWith("--portal-run="))
    continue;
-  if (i != 1 || arguments.size() != (separate ? 3 : 2) ||
-      !parser.parse(arguments) || !QDir::isAbsolutePath(parser.value(portalRun)))
+  const auto& option = replay ? portalReplay : portalRun;
+  if (i != 1 || arguments.size() != (argument.contains('=') ? 2 : 3) ||
+      !parser.parse(arguments) || !QDir::isAbsolutePath(parser.value(option)))
   {
-   qCritical() << "Expected --portal-run <absolute job directory> without other options.";
+   qCritical() << "Expected --portal-run <absolute job directory> or --portal-replay <absolute approval file> alone.";
    return 2;
   }
-  return NMSDK::portal::runPortalWorker(QDir::cleanPath(parser.value(portalRun)));
+  const auto path = QDir::cleanPath(parser.value(option));
+  return replay ? NMSDK::portal::replayPortalWorker(path) : NMSDK::portal::runPortalWorker(path);
  }
 #endif
  parser.process(a);
