@@ -1,6 +1,7 @@
 """Read a stopped run in a fresh native laboratory, with no inherited in-memory recording."""
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
+import shutil
 
 from designer_integration import valid_uuid
 from desktop_integration import DesktopTemp
@@ -73,6 +74,14 @@ def series_exit(args, files):
             raw = path / "trace.bin"
             require(doc["runId"] == point["runId"] and doc["state"] == "Complete" and
                     doc["hz"] == 8000 and raw.stat().st_size == 48 * 30 * 8, "Unexpected point archive")
+            # Output column order can vary between platforms. Retain the
+            # original headers and samples to permit a comparison by name.
+            if args.out:
+                target = args.out / "series" / f"{len(traces)+1:02d}"
+                target.mkdir(parents=True, exist_ok=False)
+                for name in ("trace.bin", "trace.json", "experiment.json"):
+                    shutil.copyfile(path / name, target / name)
+                    require(sha(target / name) == sha(path / name), "Series export changed")
             traces.append(dict(run=point["runId"], delay=point["x"], ticks=point["samples"], trace_sha256=sha(raw)))
         require(traces[0]["run"] != traces[1]["run"], "Overwritten series point")
         return dict(points=traces, qt_checks=len(log)-1)
