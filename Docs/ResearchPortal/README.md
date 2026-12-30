@@ -18,6 +18,8 @@
 
 [Диспетчер и независимый расчёт Fig5](Dispatcher.md) описывают запуск, повторное подключение и численную проверку.
 
+[Список открытых окон](Desktop.md) показывает, как различать процессы NeuroModeler и рабочие области внутри одного приложения.
+
 ### Порядок разработки
 
 В Nmsdk, Bin, Rdk и Nmsdk-PulseLib используется ветка `feature/neuromodeler-research-portal`. Основанием служит свой коммит develop2 в каждом репозитории. Четыре другие библиотеки остаются на закреплённых ревизиях. Если потребуется их менять, сначала создайте такие же ветки от проверенных develop2.
@@ -64,5 +66,7 @@ The [ledger](plan.json) tracks 17 stages, their prerequisites, acceptance criter
 Run the commands above from the SDK root with Python 3.10 or later. A valid ledger may still contain unfinished work. Use `--require 15` to enforce acceptance before integration. Completed, failed and reviewed checks need a relative evidence path and an LF-normalized SHA-256 digest. Skipped and unsuccessful checks cannot satisfy acceptance.
 
 The [background Fig5 guide](Dispatcher.md) covers the dispatcher, console, portal and recovery tests.
+
+The [desktop guide](Desktop.md) explains how to distinguish processes from windows and verify the read-only local connection.
 
 The internal baseline source export excludes Git history. Record its digest and original commits with each build. The smoke check runs the console and offscreen Designer on separate copies of Fig5 and compares all seven signals against the reference. It does not assess interactive controls or visible layout.

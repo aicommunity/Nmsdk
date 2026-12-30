@@ -35,8 +35,14 @@ add_custom_target(NeuroModelerPortalData
     VERBATIM)
 add_dependencies(NeuroModelerPortal NeuroModelerPortalData)
 
-add_executable(NeuroModelerDispatcher DispatcherMain.cpp RunQueue.h RunQueue.cpp)
-target_link_libraries(NeuroModelerDispatcher PRIVATE NeuroModelerPortalCore)
+add_library(NeuroModelerDesktop STATIC DesktopPresence.h DesktopPresence.cpp)
+target_compile_features(NeuroModelerDesktop PUBLIC cxx_std_17)
+target_include_directories(NeuroModelerDesktop PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(NeuroModelerDesktop PUBLIC Nmsdk::Qt::Core Nmsdk::Qt::Network)
+
+add_executable(NeuroModelerDispatcher DispatcherMain.cpp RunQueue.h RunQueue.cpp
+    DesktopDirectory.h DesktopDirectory.cpp)
+target_link_libraries(NeuroModelerDispatcher PRIVATE NeuroModelerPortalCore NeuroModelerDesktop)
 set_target_properties(NeuroModelerDispatcher PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${_portal_dir}")
 # Both tools run from the same directory and share one verified data and DLL set.
 add_dependencies(NeuroModelerDispatcher NeuroModelerPortal)

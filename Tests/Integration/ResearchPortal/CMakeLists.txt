@@ -105,3 +105,55 @@ if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL
         endforeach()
     endif()
 endif()
+
+add_executable(DesktopDirectoryTest DesktopDirectoryTest.cpp
+    "${CMAKE_SOURCE_DIR}/App/ResearchPortal/DesktopDirectory.cpp")
+target_link_libraries(DesktopDirectoryTest PRIVATE NeuroModelerDesktop NeuroModelerPortalCore)
+set_target_properties(DesktopDirectoryTest PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+foreach(group IN ITEMS Schema Lifecycle)
+    add_test(NAME ResearchPortal.Desktop.${group} COMMAND DesktopDirectoryTest "${group}")
+    set_tests_properties(ResearchPortal.Desktop.${group} PROPERTIES TIMEOUT 45)
+    if(WIN32)
+        set_tests_properties(ResearchPortal.Desktop.${group} PROPERTIES
+            ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>")
+    endif()
+endforeach()
+
+if(TARGET NeuroModeler AND TEST ResearchPortal.Dispatch)
+    add_test(NAME ResearchPortal.Desktop.Instances
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/desktop_integration.py"
+                ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>")
+    set(_desktop_tests ResearchPortal.Desktop.Instances)
+    if(NMSDK_PORTAL_BROWSER_PYTHON)
+        foreach(browser IN ITEMS chromium firefox)
+            add_test(NAME ResearchPortal.Desktop.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/desktop_integration.py"
+                        ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>" --browser "${browser}")
+            list(APPEND _desktop_tests ResearchPortal.Desktop.${browser})
+        endforeach()
+    endif()
+    set_tests_properties(${_desktop_tests} PROPERTIES TIMEOUT 210)
+    if(WIN32)
+        set_tests_properties(${_desktop_tests} PROPERTIES ENVIRONMENT
+            "QT_QPA_PLATFORM_PLUGIN_PATH=$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>/../plugins/platforms")
+    endif()
+endif()
+
+add_executable(ScenarioPresenceTest ScenarioPresenceTest.cpp
+    "${CMAKE_SOURCE_DIR}/App/NeuroModeler/ScenarioLauncher.cpp"
+    "${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UStyleManager.cpp"
+    "${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UStyleManager.h")
+target_include_directories(ScenarioPresenceTest PRIVATE
+    "${CMAKE_SOURCE_DIR}/App/NeuroModeler" "${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt")
+target_compile_definitions(ScenarioPresenceTest PRIVATE NMSDK_GUI_PRESENCE)
+target_compile_features(ScenarioPresenceTest PRIVATE cxx_std_17)
+target_link_libraries(ScenarioPresenceTest PRIVATE Nmsdk::Qt::Widgets)
+set_target_properties(ScenarioPresenceTest PROPERTIES AUTOMOC ON
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+add_test(NAME ResearchPortal.Desktop.Windows COMMAND ScenarioPresenceTest)
+set_tests_properties(ResearchPortal.Desktop.Windows PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+if(WIN32)
+    set_tests_properties(ResearchPortal.Desktop.Windows PROPERTIES ENVIRONMENT_MODIFICATION
+        "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>;QT_QPA_PLATFORM_PLUGIN_PATH=set:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>/../plugins/platforms")
+endif()

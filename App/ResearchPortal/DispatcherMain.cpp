@@ -1,4 +1,5 @@
 #include "RunQueue.h"
+#include "DesktopDirectory.h"
 #include "PilotDataReader.h"
 
 #include <QCommandLineParser>
@@ -21,12 +22,12 @@ int fail(const QString& message)
 
 // A local connection represents exactly one command. Only the dispatcher can
 // choose the executable and source project. Neither path travels through IPC.
-void serve(QLocalSocket* client, RunQueue& queue)
+void serve(QLocalSocket* client, RunQueue& queue, DesktopDirectory& desktops)
 {
     client->setReadBufferSize(4097);
     QObject::connect(client,&QLocalSocket::disconnected,client,&QObject::deleteLater);
     QTimer::singleShot(5000,client,[client] {client->abort();});
-    const auto receive = [&queue,client] {
+    const auto receive = [&queue,&desktops,client] {
         if (client->state() != QLocalSocket::ConnectedState) return;
         if (client->bytesAvailable() > 4096) {
             client->abort();
@@ -40,7 +41,8 @@ void serve(QLocalSocket* client, RunQueue& queue)
             return;
         }
         QObject::disconnect(client, &QLocalSocket::readyRead, client, nullptr);
-        const auto result = compact(queue.handle(command));
+        const auto result = compact(command.size() == 1 && command.value("action") == "instances"
+                                  ? desktops.list() : queue.handle(command));
         // Let the reader close after consuming LF. On Windows closing a named
         // pipe at write completion can discard an unread reply.
         if (client->write(result + '\n') != result.size() + 1) client->abort();
@@ -87,6 +89,7 @@ int main(int argc, char** argv)
     RunQueue queue(workspace,executable.canonicalFilePath(),project,reference);
     if (!queue.open(error)) return fail(error);
 
+    DesktopDirectory desktops;
     QLocalServer server;
     server.setSocketOptions(QLocalServer::UserAccessOption);
     const auto name = dispatcherName(workspace);
@@ -94,7 +97,7 @@ int main(int argc, char** argv)
     QLocalServer::removeServer(name);
     if (!server.listen(name)) return fail(server.errorString());
     QObject::connect(&server,&QLocalServer::newConnection,&app,[&] {
-        while (auto* connection = server.nextPendingConnection()) serve(connection,queue);
+        while (auto* connection = server.nextPendingConnection()) serve(connection,queue,desktops);
     });
     std::printf("READY\n");
     std::fflush(stdout);

@@ -147,6 +147,22 @@ dialog a{display:block;margin:8px 0}
 #runResult details p{font-size:14px;margin-bottom:0}
 #reference{background:white;padding:9px 0 0}
 #runHint{margin-top:12px}
+#instancePanel{margin-top:20px}
+#instancePanel .panelHead{flex-wrap:wrap;gap:8px}
+#instanceNote{margin-top:6px}
+#instancePanel[data-state=offline] #instanceNote,#instances [data-current=false] .instanceStatus{color:var(--rust)}
+#instances,.instanceWindows{list-style:none;padding:0;margin:0}
+#instances>li{
+  display:grid;grid-template-columns:1fr 1.65fr 1fr;align-items:start;gap:12px 20px;
+  margin-top:14px;padding-top:14px;border-top:1px solid var(--stroke);font-size:14px
+}
+.instanceIdentity,.instanceProject,.instanceWindows{display:grid;gap:3px}
+.instanceIdentity,.instanceProject,.instanceWindows li span+span{font-size:13px;color:var(--muted)}
+.instanceIdentity{font-variant-numeric:tabular-nums}
+.instanceStatus,.projectLabel{font-size:14px;color:var(--ink)}
+.instanceStatus,#instances [data-current=true] [data-active=true] span:first-child{color:var(--green);font-weight:600}
+.instanceWindows li{display:flex;justify-content:space-between;align-items:baseline;gap:0 12px;flex-wrap:wrap}
+#instances [data-current=false] :is(.instanceWindows,.projectLabel){color:var(--muted)}
 @media(max-width:1050px){
   .wrap{width:94%}.bar{gap:26px}nav{gap:21px}
   .lab{gap:15px;grid-template-columns:minmax(0,1fr) 310px}
@@ -154,6 +170,8 @@ dialog a{display:block;margin:8px 0}
   .legend{gap:12px}.readings div{padding:0 8%}
 }
 @media(max-width:910px){
+  #instances>li{grid-template-columns:1fr 1.55fr}
+  .instanceProject{grid-column:1/-1;display:flex;align-items:baseline;gap:3px 12px;flex-wrap:wrap}
   #runs li{grid-template-columns:1fr 1.5fr}
   .runActions{grid-column:1/-1;justify-content:flex-start}
   .runActions:not(:has(button:not([hidden]))){display:none}
@@ -163,6 +181,11 @@ dialog a{display:block;margin:8px 0}
   .heading .quiet{margin:0}.under{flex-wrap:wrap}
 }
 @media(max-width:700px){
+  #instances>li{grid-template-columns:minmax(0,1fr)}
+  .instanceIdentity{display:flex;gap:3px 12px;flex-wrap:wrap}
+  .instanceStatus{width:100%}
+  .instanceWindows{gap:7px}
+  .instanceWindows li{column-gap:8px}
   #runs li{grid-template-columns:minmax(0,1fr)}
   .dispatchBar,.setup{gap:6px}
   .runName{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}

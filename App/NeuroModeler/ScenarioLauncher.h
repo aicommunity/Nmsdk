@@ -28,9 +28,14 @@ private:
     void select(int i,bool focus);
 };
 class ScenarioController : public QObject {
-    QSettings settings{"NeuroModeler",QCoreApplication::applicationName()};
+    QSettings settings{qApp->property("uiTestIni").toString().isEmpty()
+                           ? QSettings::NativeFormat : QSettings::IniFormat,
+                       QSettings::UserScope,"NeuroModeler",QCoreApplication::applicationName()};
     std::map<QString,std::unique_ptr<IScenario>> instances;
     std::map<QString,QPointer<QWidget>> lastFocus;
+#ifdef NMSDK_GUI_PRESENCE
+    std::map<QString,QPointer<QMainWindow>> activatedWindows;
+#endif
     QString current;
     bool switching=false;
     void installMenu(IScenario*,QString id);
@@ -40,6 +45,10 @@ public:
     void change(QString id={});
     bool canExit();
     QMainWindow* activeWindow();
+#ifdef NMSDK_GUI_PRESENCE
+    bool isSwitching() const {return switching;}
+    QJsonObject windowSnapshot() const;
+#endif
 };
 QString local(const char* ru,const char* en);
 void designerArt(QPainter&,QRectF);

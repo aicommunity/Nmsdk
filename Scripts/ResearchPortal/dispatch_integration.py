@@ -83,7 +83,8 @@ class Session:
         self.http = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         self.env = dict(os.environ, HOME=str(base), USERPROFILE=str(base),
                         APPDATA=str(base / "app"), LOCALAPPDATA=str(base / "local"),
-                        QT_QPA_PLATFORM="offscreen", NMSDK_LAB_HOME=str(base / "lab"))
+                        QT_QPA_PLATFORM="offscreen", NMSDK_LAB_HOME=str(base / "lab"),
+                        NMSDK_PORTAL_INSTANCES=str(base / "instances"))
         for key in ("NMSDK_LAB_KEYS", "NMSDK_LAB_OUTPUT", "NMSDK_EDUCATION_PROBE",
                     "NMSDK_EDUCATION_TRACE", "DISPLAY", "WAYLAND_DISPLAY"):
             self.env.pop(key, None)
