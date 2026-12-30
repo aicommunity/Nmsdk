@@ -11,3 +11,18 @@ target_link_libraries(PortalComponentInventory PRIVATE
     "$<TARGET_PROPERTY:NeuroModelerConsole,LINK_LIBRARIES>")
 set_target_properties(PortalComponentInventory PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+
+add_executable(NeuroModelerArchiveCheck ArchiveCheck.cpp)
+target_link_libraries(NeuroModelerArchiveCheck PRIVATE Nmsdk::Qt::Core)
+set_target_properties(NeuroModelerArchiveCheck PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+add_test(NAME ResearchPortal.ArchiveData
+    COMMAND NeuroModelerArchiveCheck "${CMAKE_SOURCE_DIR}")
+add_test(NAME ResearchPortal.ArchiveMutations
+    COMMAND NeuroModelerArchiveCheck "${CMAKE_SOURCE_DIR}" --self-test)
+
+if(WIN32)
+    set_tests_properties(ResearchPortal.ArchiveData ResearchPortal.ArchiveMutations
+        PROPERTIES ENVIRONMENT_MODIFICATION
+        "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>")
+endif()
