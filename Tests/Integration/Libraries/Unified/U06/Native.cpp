@@ -359,7 +359,7 @@ class Experiment {
         }
     }
 
-    void present(int r,std::ostream& trace) {
+    void present(int r,std::ostream& trace,std::ostream* arrivals) {
         const auto& trial=task.rows.at(r);
         std::vector<std::array<unsigned char,ticks>> expected(task.ids.size());
         for (size_t j=0;j<task.ids.size();++j) {
@@ -372,6 +372,8 @@ class Experiment {
         zone->Threshold=trial.threshold;
         check(model->Reset() && zone->Threshold.GetData()==trial.threshold,"cold reset");
         const auto marker=model->OperationFailureSequence();
+        // verifyContact appends one cable per contact in design order, then the added contact.
+        std::vector<unsigned char> previous(arrivals?cables.size():0,0);
         bool high=false;
         for (int t=0;t<ticks;++t) {
             model->Calculate();
@@ -385,12 +387,19 @@ class Experiment {
             }
             if (trunk && trunk->Output(0,0)!=(t<task.prefix?0.:expected[donor][t-task.prefix]))
                 throw std::runtime_error(trial.name+" trunk tick "+std::to_string(t));
-            for (auto& cable:cables) {
+            for (size_t i=0;i<cables.size();++i) {
+                auto& cable=cables[i];
                 const double level=t<cable.delay?0.:expected[cable.column][t-cable.delay];
                 for (auto& syn:cable.contacts) {
-                    if (syn->Input(0,0)!=level || syn->OutInCopy(0,0)!=level)
+                    const double observed=syn->OutInCopy(0,0);
+                    if (syn->Input(0,0)!=level || observed!=level)
                         throw std::runtime_error(trial.name+" delivery "+std::to_string(task.ids[cable.column])+
                             " delay "+std::to_string(cable.delay)+" tick "+std::to_string(t));
+                    if (arrivals) {
+                        if (observed>0. && !previous[i])
+                            *arrivals<<trial.name<<'\t'<<i<<'\t'<<t<<'\n';
+                        previous[i]=observed>0.;
+                    }
                 }
             }
             const double v=zone->Potential.GetData(),out=neuron->Output(0,0);
@@ -459,7 +468,7 @@ public:
         env->DestroyModel();
     }
 
-    void run(const fs::path& out) {
+    void run(const fs::path& out,bool recordArrivals) {
         std::ofstream steps(out/"steps.txt");
         check(steps.good(),"open steps.txt");
         steps.close();
@@ -468,10 +477,20 @@ public:
         std::ofstream trace(out/"trace.tsv");
         check(trace.good(),"open trace.tsv");
         trace<<std::setprecision(std::numeric_limits<double>::max_digits10)<<"name\ttick\tv\tout\n";
+        std::ofstream arrivals;
+        if (recordArrivals) {
+            arrivals.open(out/"arrivals.tsv");
+            check(arrivals.good(),"open arrivals.tsv");
+            arrivals<<"name\tcontact\ttick\n";
+        }
         const int n=int(task.rows.size());
         for (int r=0;r<n;++r) {
-            present(r,trace);
+            present(r,trace,recordArrivals?&arrivals:nullptr);
             check(trace.good() && learner->Design.GetData()==frozen,"recording frozen design");
+        }
+        if (recordArrivals) {
+            arrivals.close();
+            check(arrivals.good(),"close arrivals.tsv");
         }
         trace.close();
         check(trace.good(),"close trace.tsv");
@@ -488,11 +507,12 @@ int main(int argc,char** argv) {
     std::locale::global(std::locale::classic());
     NmsdkTests::SetPulseLibTestExecutable(argv[0]);
     try {
-        check(argc==3,"usage: Test_PulseLib_Topology INPUT OUTPUTDIR");
+        const bool recordArrivals=argc==4 && std::string(argv[3])=="--arrivals";
+        check(argc==3 || recordArrivals,"usage: Test_PulseLib_Topology INPUT OUTPUTDIR [--arrivals]");
         const auto task=readTask(argv[1]);
         const auto output=fs::absolute(argv[2]);
         fs::create_directories(output);
-        Experiment(task).run(output);
+        Experiment(task).run(output,recordArrivals);
         NmsdkTests::ShutdownEngineForPulseLibTests();
         return 0;
     } catch (const std::exception& e) {
