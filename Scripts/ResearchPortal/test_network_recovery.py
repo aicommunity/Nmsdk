@@ -183,3 +183,48 @@ class RecoveryEvidence(unittest.TestCase):
                 if fault == "control":
                     data["transitions"][0]["second"]["resume"]["id"] = "11"
                 validate(data)
+
+    def test_queue_observation_regressions(self):
+        data = json.loads((DOC/"ConnectionRecoveryChecks.json").read_bytes())
+        for item, digest_hex in data["attachments"].items():
+            self.assertEqual(sha256((DOC/item).read_bytes().replace(b"\r\n", b"\n")).hexdigest(), digest_hex)
+        old, new, stale = data["before"], data["after"], data["reproduced"]
+        for suite, total, tests in ((old, 144, 307), (new, 145, 309)):
+            self.assertEqual(len(suite["tests"]), total)
+            self.assertEqual(len(set(suite["tests"])), total)
+            self.assertEqual(suite["python"], tests)
+            fingerprint(suite["logSha256"])
+        self.assertEqual(old["failed"], ["ResearchPortal.Schedule.firefox"])
+        self.assertIn(old["failed"][0], old["tests"])
+        self.assertEqual(new["failed"], [])
+        self.assertEqual(set(new["tests"]), set(old["tests"]) | {"ResearchPortal.Network.LostReply"})
+        fingerprint(stale["logSha256"])
+        self.assertTrue(stale["failed"])
+        ids = {stale["observed"], old["originErrorRun"]}
+        common = set()
+        self.assertEqual(set(data["trials"]), {"chromium", "firefox"})
+        for browser, cases in data["trials"].items():
+            self.assertEqual(set(cases), {"schedule", "delayed", "native"})
+            for mode, trial in cases.items():
+                fingerprint(trial["logSha256"])
+                result = trial["result"]
+                self.assertEqual((result["browser"], result["status"]), (browser, "passed"))
+                common.add((result["gui_sha256"], result["driver_sha256"]))
+                if mode == "native":
+                    self.assertIn("window origin", result["checks"])
+                    self.assertEqual(result["native"]["ticks"], 3200)
+                    self.assertEqual(result["native"]["amplitude"], 0.5)
+                    self.assertFalse(result["native"]["matchesArchive"])
+                    self.assertEqual(result["published"]["peak_ticks"], [913, 924])
+                    continue
+                self.assertEqual((result["ticks"], result["scheduled"], result["cancelled_ticks"]), ("3200", 4, 0))
+                self.assertEqual(result["signalSha256"], "f8c47bbcc404878c30a53dabf9019f3f532c59e15289b47754cb192d01d13300")
+                self.assertEqual(result["traceSha256"], "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f")
+                self.assertEqual([(int(e["completedTicks"]), e["actor"], e["accepted"]) for e in result["changes"]],
+                                 [(800, "window", .25), (800, "browser", .75), (801, "browser", .5), (802, "window", .5)])
+                run, = {e["runId"] for e in result["changes"]}
+                if mode == "delayed":
+                    self.assertEqual(trial["observed"], run)
+                ids.add(run)
+        self.assertEqual(len(common), 1)
+        self.assertEqual(len(ids), 6)

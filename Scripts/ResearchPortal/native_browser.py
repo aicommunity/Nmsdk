@@ -99,12 +99,32 @@ class NativeBrowser:
         # A row displayed before a dispatcher restart can have the same state.
         # Wait for a fresh successful list response in this very tab.
         url = self.session.url + "api/runs"
-        with self.page.expect_response(lambda r: r.request.method == "GET" and r.url == url
-                                       and r.status == 200) as listing:
-            self.page.locator("#refreshRuns").click()
-        rows = [r for r in listing.value.json()["runs"] if r["id"] == key]
-        require(len(rows) == 1 and rows[0].get("initiatedBy") == "window" and rows[0]["source"] == source,
-                f"Unexpected queue origin for run {key}")
+        # The previous poll can finish between installing the listener and
+        # clicking Refresh. Its snapshot may predate the native submission.
+        # Drain pending request events and follow only newly started reads.
+        button = self.page.locator("#refreshRuns")
+        button.focus()
+        started = set()
+
+        def remember(request):
+            if request.method == "GET" and request.url == url:
+                started.add(request)
+
+        self.page.on("request", remember)
+        try:
+            with self.page.expect_event("requestfinished", predicate=lambda req: req in started) as listing:
+                button.click()
+            response = listing.value.response()
+        finally:
+            self.page.remove_listener("request", remember)
+        require(response is not None and response.status == 200, f"Queue refresh failed for run {key}")
+        body = response.json()
+        rows = [r for r in body["runs"] if r["id"] == key]
+        require(body["ok"] and len(rows) == 1 and rows[0].get("initiatedBy") == "window" and
+                rows[0].get("source") == source and rows[0].get("state") == state,
+                f"Unexpected queue origin or state for run {key}: {len(rows)} matches, "
+                f"initiator, state and matching source: "
+                f"{[(r.get('initiatedBy'), r.get('state'), r.get('source') == source) for r in rows]}")
         row = self._row(key)
         self.expect(row).to_have_attribute("data-state", state, timeout=30000)
         self._origin(row, source, ".runSource")
