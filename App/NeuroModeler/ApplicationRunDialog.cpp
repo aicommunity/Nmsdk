@@ -195,7 +195,6 @@ ApplicationRunDialog::ApplicationRunDialog(UGEngineControlWidget& host,Command c
         auto* b=new QPushButton(text,this);
         b->setObjectName(name);
         b->setAutoDefault(false);
-        b->setMinimumWidth(b->fontMetrics().horizontalAdvance(text)+28);
         row->addWidget(b);
         return b;
     };
@@ -730,6 +729,14 @@ void ApplicationRunDialog::report(const QString& error)
     else if (!run_.isEmpty()) text=local("Квитанция и запись проверены. Для нового расчёта обновите данные проекта.",
         "The receipt and trace have been verified. Refresh the project before another run.");
     note_->setText(text);
+    // A style sheet may replace the constructor font when the button is
+    // polished. Size the visible actions from the actual displayed font.
+    for (auto* button:findChildren<QPushButton*>(QString(),Qt::FindDirectChildrenOnly)) {
+        if (button->isHidden()) continue;
+        button->ensurePolished();
+        const int content=button->fontMetrics().horizontalAdvance(button->text());
+        button->setMinimumWidth(qMax(button->sizeHint().width(),content+28));
+    }
     const auto margins=layout()->contentsMargins();
     const int rowWidth=qMax(controls_->minimumSize().width(),links_->minimumSize().width());
     setMinimumWidth(qMax(550,rowWidth+margins.left()+margins.right()));

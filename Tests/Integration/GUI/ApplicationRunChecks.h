@@ -185,14 +185,22 @@ inline void applicationRun(UGEngineControlWidget& window, const QDir& steps, Che
                 restored();
                 if (interactive) counters(4,4);
                 check(replay->isVisible() && !replay->isEnabled(),"refresh required before replay");
-                const auto fits=[&](const QString& name){
+                record(id(0));
+                QString details;
+                for (const QString name:{"Folder","Reference","Close","Refresh","Replay","Start"}) {
                     const auto* button=dialog->findChild<QPushButton*>("nmApplication"+name);
-                    return button && button->isVisible() && button->width()>=button->minimumWidth() &&
-                           button->width()>=button->fontMetrics().horizontalAdvance(button->text())+20 &&
-                           dialog->rect().contains(button->geometry());
-                };
-                check(fits("Folder") && fits("Reference") && fits("Close") &&
-                      fits("Refresh") && fits("Replay") && fits("Start"),"action labels fit the result window");
+                    if (!button || !button->isVisible()) {
+                        details+=" missing "+name;
+                        continue;
+                    }
+                    const int text=button->fontMetrics().horizontalAdvance(button->text());
+                    if (button->width()<qMax(button->minimumWidth(),text+20) ||
+                        !dialog->rect().contains(button->geometry()))
+                        details+=QString(" %1 width=%2 glyphs=%3 minimum=%4 x=%5 dialog=%6")
+                            .arg(name).arg(button->width()).arg(text).arg(button->minimumWidth())
+                            .arg(button->x()).arg(dialog->width());
+                }
+                check(details.isEmpty(),"action labels fit the result window"+details);
                 if (QGuiApplication::platformName()=="offscreen") {
                     click("Reference");
                     const auto reference=QJsonDocument::fromJson(QGuiApplication::clipboard()->text().toUtf8()).object();
@@ -200,7 +208,6 @@ inline void applicationRun(UGEngineControlWidget& window, const QDir& steps, Che
                           reference.value("originalReceiptSha256")==original.value("receiptSha256"),
                           "private reference pins the full receipt");
                 }
-                record(id(0));
                 click("Refresh");
                 const auto again=[&]{click("Replay");};
                 answer(again,QMessageBox::Cancel);
