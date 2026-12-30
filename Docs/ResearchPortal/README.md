@@ -54,6 +54,8 @@
 
 [Черновик структурного обучения](TrainingSave.md) помогает различить внешнюю правку файла и повторное открытие проекта при сохранении из скрытого окна.
 
+[Два способа запуска Fig5](Integration.md) сопоставляют запись в Проектировщике с расчётом по снимку и сводят результаты проверок этапа 06.
+
 ### Порядок разработки
 
 В Nmsdk, Bin, Rdk и Nmsdk-PulseLib используется ветка `feature/neuromodeler-research-portal`. Основанием служит свой коммит develop2 в каждом репозитории. Четыре другие библиотеки остаются на закреплённых ревизиях. Если потребуется их менять, сначала создайте такие же ветки от проверенных develop2.
@@ -132,6 +134,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Exit and recovery](LabExit.md) covers a hidden laboratory, recovery after a failed write and a fresh reading of the stopped trace.
 
 [Structural Training drafts](TrainingSave.md) covers external file edits and reopening the same project while a training editor is hidden.
+
+[Stage 06 acceptance](Integration.md) compares execution in Designer with an independent run from the same unsaved input.
 
 The [in-app exercise](ApplicationRun.md) covers two simultaneous Designer processes, pause and resume across interfaces, partial cancellation and exit before the first step.
 
