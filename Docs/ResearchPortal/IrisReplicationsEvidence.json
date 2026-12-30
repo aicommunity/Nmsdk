@@ -1,0 +1,475 @@
+{
+  "status": "passed",
+  "additionalTo": "09.03",
+  "checkpoints": [
+    {
+      "checks": 0,
+      "history": 1,
+      "name": "primary",
+      "primaryIterations": 1,
+      "stage": 0,
+      "state": "paused"
+    },
+    {
+      "checks": 1,
+      "firstBit": 0,
+      "history": 27,
+      "name": "first-answer",
+      "primaryIterations": 22,
+      "stage": 0,
+      "state": "paused"
+    },
+    {
+      "checks": 150,
+      "errors": 28,
+      "fn": 23,
+      "fp": 5,
+      "history": 27,
+      "name": "stage01",
+      "primaryIterations": 22,
+      "response51": 1,
+      "response61": 0,
+      "stage": 1,
+      "state": "paused"
+    },
+    {
+      "checks": 300,
+      "errors": 20,
+      "fn": 15,
+      "fp": 5,
+      "history": 32,
+      "name": "stage02",
+      "primaryIterations": 22,
+      "response51": 1,
+      "response61": 0,
+      "stage": 2,
+      "state": "paused"
+    },
+    {
+      "checks": 450,
+      "errors": 13,
+      "fn": 10,
+      "fp": 3,
+      "history": 37,
+      "name": "stage03",
+      "primaryIterations": 22,
+      "response51": 1,
+      "response61": 0,
+      "stage": 3,
+      "state": "paused"
+    },
+    {
+      "checks": 600,
+      "errors": 12,
+      "fn": 9,
+      "fp": 3,
+      "history": 42,
+      "name": "stage04",
+      "primaryIterations": 22,
+      "response51": 1,
+      "response61": 0,
+      "stage": 4,
+      "state": "paused"
+    },
+    {
+      "checks": 750,
+      "errors": 12,
+      "fn": 10,
+      "fp": 2,
+      "history": 47,
+      "name": "stage05",
+      "primaryIterations": 22,
+      "response51": 1,
+      "response61": 0,
+      "stage": 5,
+      "state": "paused"
+    },
+    {
+      "checks": 900,
+      "errors": 8,
+      "fn": 5,
+      "fp": 3,
+      "history": 52,
+      "name": "stage06",
+      "primaryIterations": 22,
+      "response51": 1,
+      "response61": 1,
+      "stage": 6,
+      "state": "paused"
+    },
+    {
+      "checks": 1050,
+      "errors": 10,
+      "fn": 5,
+      "fp": 5,
+      "history": 57,
+      "name": "stage07",
+      "primaryIterations": 22,
+      "response51": 1,
+      "response61": 1,
+      "stage": 7,
+      "state": "paused"
+    },
+    {
+      "checks": 1200,
+      "errors": 18,
+      "fn": 4,
+      "fp": 14,
+      "history": 62,
+      "name": "stage08",
+      "primaryIterations": 22,
+      "response51": 1,
+      "response61": 1,
+      "stage": 8,
+      "state": "paused"
+    },
+    {
+      "checks": 1350,
+      "errors": 26,
+      "fn": 5,
+      "fp": 21,
+      "history": 67,
+      "name": "stage09",
+      "primaryIterations": 22,
+      "response51": 0,
+      "response61": 1,
+      "stage": 9,
+      "state": "paused"
+    },
+    {
+      "checks": 1500,
+      "errors": 37,
+      "fn": 8,
+      "fp": 29,
+      "history": 72,
+      "name": "stage10",
+      "primaryIterations": 22,
+      "response51": 0,
+      "response61": 1,
+      "stage": 10,
+      "state": "paused"
+    },
+    {
+      "checks": 1650,
+      "errors": 43,
+      "fn": 14,
+      "fp": 29,
+      "history": 77,
+      "name": "stage11",
+      "primaryIterations": 22,
+      "response51": 0,
+      "response61": 1,
+      "stage": 11,
+      "state": "paused"
+    },
+    {
+      "checks": 1800,
+      "errors": 49,
+      "fn": 22,
+      "fp": 27,
+      "history": 82,
+      "name": "stage12",
+      "primaryIterations": 22,
+      "response51": 0,
+      "response61": 1,
+      "stage": 12,
+      "state": "paused"
+    },
+    {
+      "checks": 1950,
+      "errors": 50,
+      "fn": 23,
+      "fp": 27,
+      "history": 87,
+      "name": "stage13",
+      "primaryIterations": 22,
+      "response51": 0,
+      "response61": 1,
+      "stage": 13,
+      "state": "paused"
+    },
+    {
+      "checks": 2100,
+      "errors": 43,
+      "fn": 15,
+      "fp": 28,
+      "history": 92,
+      "modelSeconds": 1460.975,
+      "name": "stage14",
+      "primaryIterations": 22,
+      "response51": 0,
+      "response61": 1,
+      "stage": 14,
+      "state": "complete",
+      "trainingSeconds": 61.31800000000026
+    }
+  ],
+  "acceptedPilot": "93a7141f0af115b19cc1b4b27074bb5236f0404c01ebbb97951cbedd69767ab3",
+  "scope": "Three supplementary runs outside the ten-series cutoff",
+  "L12": {
+    "actor": "console",
+    "profileSha256": "a31cdd026679f297deb594cadb10557544fca56b6063154b4b7d7efcb44814ab",
+    "inputs": {
+      "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+      "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+      "Model_00.xml": "757a76cd5046ee301a11df3c95535dee95f5e94fba411890e0cd6cb6c0064816",
+      "Parameters_00.xml": "2cdeb87b1909c9e31614e082b1ad1f318ec00733014ca79b051e82ee2f5b48f4",
+      "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+      "README.md": "02a9efbfe0e741a72b461e6fb7f5a9bf1ec04df3c15f7667a260fe79894731e3"
+    },
+    "outputs": {
+      "output_data1.txt": "206c4889c676a8e06ee918fc9d8b8dd68a14a2c9a4bfebe175445b0e4df0e21f",
+      "output_data2.txt": "bf95375f0a14bc94cd2b6fb0f6d187e9a04f3ccb39065ad17625276e5de003ab",
+      "output_data3.txt": "1ab1e1f5994e4147358da329c28cd4679df93297a2ef2fffc9bd83536b179a7d",
+      "output_data4.txt": "2f4d27715f5e477ac84f2b8f7f302120ae20038de227bb8ed728791a4bf8367c",
+      "output_data5.txt": "99b3e4c7a9e6ae62196ef04518bcca17ca6091f6df2608412ce2a0204de8b542",
+      "output_data6.txt": "802e21d6819407ac9a9058378f3a44560ccae2c4e7ee26da326fcf32e6131382",
+      "output_data7.txt": "62955883437c1fcdb67652fc53370d8b7dc3e1c44d797f8c02880b226f5794b5",
+      "output_data8.txt": "f4356b0915e8ed62eb031d7fd34e9c2b220a5262e1eb07c720802074602c25b7",
+      "output_data9.txt": "a51ab7e316bfbb8160ab33356589b21ccbb0ed400098d1d543cea464b6a62c8e",
+      "output_data10.txt": "9072343c7329af5fe74d00b5a32b39e284ce7d5f3eebc4951707506b28310e86",
+      "output_data11.txt": "94469ed3fdda67beb4acb3aca66cef0efc06a0ab09d56e3657f9a3b4e736a589",
+      "output_data12.txt": "cce95d7e2b6a0bbfba709d700d06339b3242340cfb4bc068d55374824558e021",
+      "output_data13.txt": "7e84627241114419b90a3674423a4fbed207767eeae0ea3fd1bb25148ff7cc15",
+      "output_data14.txt": "1a72c5efa95490724499c5c73dfb7cd7173cfebb70888665d79b7c740161d4c8"
+    },
+    "recordsSha256": "79d93a191938afe9701306d75a9bb81fcd8c520249f149037dd83c675d310b31",
+    "decisions": 2100,
+    "structures": 140,
+    "publishedErrors": [
+      28,
+      20,
+      13,
+      12,
+      12,
+      8,
+      10,
+      18,
+      26,
+      37,
+      43,
+      49,
+      50,
+      43
+    ],
+    "first61": 6,
+    "lost51": 9,
+    "equalTotals": {
+      "stages": [
+        4,
+        5
+      ],
+      "errors": 12,
+      "changed": [
+        54,
+        57,
+        73,
+        78,
+        94,
+        134
+      ]
+    },
+    "exitCode": 0,
+    "elapsed": 6555.475118227303,
+    "engine": "33db7e671951e88225706c5cd5cba9a421b5fd6c38efdae24772cf9c398dcc78",
+    "summarySha256": "8f5310d8eae42c9f53783e86d782b18d060bf90c93613f799049e4a9a6dc833b",
+    "archiveSha256": "d6ed8ab2b5afe2e329997e5ffe165e20bde976f3c3491b7b21a0815b6607bb77"
+  },
+  "W08": {
+    "status": "passed",
+    "native": {
+      "status": "passed",
+      "gui": {
+        "actor": "gui",
+        "runId": "20261231-011906-218",
+        "trainingSteps": 92,
+        "pauses": 15,
+        "files": {
+          "progress.json": "b08e180e54ac1575e061eb386a54bc5f1d6fcc89554e2bd9cbc743ad0734509c",
+          "observed.json": "4d5e6fcec9f108dd9852520e8a203288bf0da73f0868566581819dfa42c24f52",
+          "training.json": "0d4f198af0014413168e1c4984623a19f9ce7c8c957907e3a4086adb6a7d89fc"
+        },
+        "modelSeconds": 1460.975,
+        "trainingSeconds": 61.31800000000026,
+        "recordsSha256": "79d93a191938afe9701306d75a9bb81fcd8c520249f149037dd83c675d310b31",
+        "decisions": 2100,
+        "structures": 140,
+        "publishedErrors": [
+          28,
+          20,
+          13,
+          12,
+          12,
+          8,
+          10,
+          18,
+          26,
+          37,
+          43,
+          49,
+          50,
+          43
+        ],
+        "first61": 6,
+        "lost51": 9,
+        "equalTotals": {
+          "stages": [
+            4,
+            5
+          ],
+          "errors": 12,
+          "changed": [
+            54,
+            57,
+            73,
+            78,
+            94,
+            134
+          ]
+        }
+      },
+      "signals": {
+        "version": 1,
+        "profile": "Iris2022",
+        "runId": "20261231-011906-218",
+        "roundtrips": 3,
+        "sha256": {
+          "experiment.json": "3eb85addbfab992500ab4d9d1234424fa038af3e64d8b5e036dbf688870ee193",
+          "traces.bin": "7867dfcd41b3f99cce21464fe42e222f81470afa6e3e55311a5bbc319687e6d0",
+          "iris-traces.bin": "4c6b128b182e4650d9280a6198dd8f3709445fdf5f86c973866a92266898ee53"
+        },
+        "trainingSteps": 92,
+        "decisions": 2100,
+        "positive": 733,
+        "ticks": 2921950,
+        "trainingTicks": 122636,
+        "trainingSeconds": 61.318,
+        "modelSeconds": 1460.975,
+        "frequencyHz": 2000,
+        "trainingWindowTicks": 1333,
+        "firstResponseTicks": 1334,
+        "otherResponseTicks": 1333,
+        "readoutThreshold": 0.001,
+        "inputPulses": 10960
+      },
+      "checks": 936,
+      "discardAfterPass": false
+    },
+    "independent": {
+      "actor": "browser",
+      "profileSha256": "a31cdd026679f297deb594cadb10557544fca56b6063154b4b7d7efcb44814ab",
+      "inputs": {
+        "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+        "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+        "Model_00.xml": "757a76cd5046ee301a11df3c95535dee95f5e94fba411890e0cd6cb6c0064816",
+        "Parameters_00.xml": "2cdeb87b1909c9e31614e082b1ad1f318ec00733014ca79b051e82ee2f5b48f4",
+        "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+        "README.md": "02a9efbfe0e741a72b461e6fb7f5a9bf1ec04df3c15f7667a260fe79894731e3"
+      },
+      "outputs": {
+        "output_data1.txt": "7836c6982a5b8c248c73b1ed171aae46b1a3b7502050cf05fad53a46c361f321",
+        "output_data2.txt": "8c0086afef97d5fe0579c1a8c6b0cc5f5cd7d58f300cbe5807cbe70c1f5cd5e7",
+        "output_data3.txt": "6c063857766ec3b2a28022a5c2e749f9a157a160370609297422979ecf5b6e26",
+        "output_data4.txt": "0105d85a2e14cfc4817f5fe7ba02c40c1b6a276622a0c578fedf20b4f718229e",
+        "output_data5.txt": "607a7485f8a261a28b530851b53b82bd13efc4283b698788a64b6107d78baa36",
+        "output_data6.txt": "9ae3e22ef3956fa699be3b8880bbce70542f94aeb527ca667a9322da84077026",
+        "output_data7.txt": "5de288480dca6b5bcd924afb3510bb1a6db39b0f0ee48b2c95d4d6e35ad481b1",
+        "output_data8.txt": "49e3f0ed5901c3bcb26aa5527e2296516602a1d89c3f40e2e239bf1c36989d6a",
+        "output_data9.txt": "9f17908ccd1901ac088a3923e0736085eda9c4f260c583ffbea8ca0cd2a285f4",
+        "output_data10.txt": "c036073531979e360542eeec5e7c88ad531e7e201d8458e236bac3b4e4cc8cbe",
+        "output_data11.txt": "c6acc80f0bc2bd4dc8f7f55f3dd35ccc0758e3989684a7fa49631aab844ec06b",
+        "output_data12.txt": "c5c1afa2d59923b9f1f4747bcf74315fca519a406ff975c6f5de47e2a8e3ca15",
+        "output_data13.txt": "303336acb1f34309f0379358e209598fda0a53651299bd48dd276d8c2a6f87ef",
+        "output_data14.txt": "047272a5c8240a4286ef5189ab82f4acc536b263a1eedbd53462bddcdebab505"
+      },
+      "recordsSha256": "79d93a191938afe9701306d75a9bb81fcd8c520249f149037dd83c675d310b31",
+      "decisions": 2100,
+      "structures": 140,
+      "publishedErrors": [
+        28,
+        20,
+        13,
+        12,
+        12,
+        8,
+        10,
+        18,
+        26,
+        37,
+        43,
+        49,
+        50,
+        43
+      ],
+      "first61": 6,
+      "lost51": 9,
+      "equalTotals": {
+        "stages": [
+          4,
+          5
+        ],
+        "errors": 12,
+        "changed": [
+          54,
+          57,
+          73,
+          78,
+          94,
+          134
+        ]
+      },
+      "runId": "041e1f91-7447-4501-b00c-4a36b3f527d2",
+      "engineSha256": "b68d8dae62b3ba61fa64e01d338730e73402967c70c4f063c5a40ec994b83229",
+      "requestSha256": "c692bf6677ad34f354c9d69961a6ecf73ff622d626ff11d75148c018644c715e",
+      "receiptSha256": "6ef7ebd1f53effcea5e64c281a9e51e37607c55ae5ad499ffbdea2e555d7de58",
+      "screenshots": {
+        "consent-320.png": "cf9fe98f1da2794f80a2de6c3c1b6c836dd45408991216f6d504565eee4a0319",
+        "live-320.png": "c4ef94bb05cecc0e64308b772ae110f7e2d8217b2456263404e0befffcb6c38f",
+        "live-1360.png": "48d9487b62252850bec027003641c5e43cb7908b632de914daaddf13672a8731",
+        "result-320.png": "7c2f36e926f8794eaaf77ee85b23da031f74294a20afb0e1b140c298ae450614",
+        "result-1360.png": "8fc90ab995f82e99bcf359de434ed7cbe3ef7babe0d7fe3bc95a4215e9c91c9d"
+      },
+      "channel": "chromium",
+      "after": "",
+      "queue": "cca6f10fb93e9a5797d83a0227d35a8193a20d1475823fc5929db78f38c26a7b",
+      "createdMs": "1798669969908",
+      "portal": "6fa648a79cd82d82bb5495203e2a50e2933c87f160d1fcb3f1d3ebc73ac3694d",
+      "dispatcher": "1eaba4634c5c60e9a6a96587673c4e803dd1bb96e5853b83098504a850d500cb",
+      "elapsed": 1798.424886800014,
+      "reportSha256": "68d2737efa638c5bf09a402a8776cc8b3872bf1569b1ed2c225435259609a604"
+    }
+  },
+  "windowsEvidence": {
+    "archiveSha256": "f825e0a59344b93fdec03e6ab5cc74a7483d01e979272088d86b82d72b6de130",
+    "reportSha256": "7f9cc46905e3c20819822ccf316af21f8a09ccaa260d58f7868d5961398e8754",
+    "summarySha256": "3851050a06143d3ff759b3dc936ff1b4e5e96b6a89292784ee7d2bc23d0b8c2e",
+    "seconds": 2632.24,
+    "browser": {
+      "chromium": "161.0.8219.4",
+      "playwright": "1.66.1"
+    },
+    "programs": {
+      "portal": "6fa648a79cd82d82bb5495203e2a50e2933c87f160d1fcb3f1d3ebc73ac3694d",
+      "dispatcher": "1eaba4634c5c60e9a6a96587673c4e803dd1bb96e5853b83098504a850d500cb",
+      "console": "b68d8dae62b3ba61fa64e01d338730e73402967c70c4f063c5a40ec994b83229",
+      "driver": "6bf561dee22599f0e097e9b89a1fa0b65b84f2d31d98cfe97976374bb2b56f9b"
+    },
+    "checks": 936,
+    "screenshots": {
+      "consent-320.png": "cf9fe98f1da2794f80a2de6c3c1b6c836dd45408991216f6d504565eee4a0319",
+      "live-1360.png": "48d9487b62252850bec027003641c5e43cb7908b632de914daaddf13672a8731",
+      "live-320.png": "c4ef94bb05cecc0e64308b772ae110f7e2d8217b2456263404e0befffcb6c38f",
+      "result-1360.png": "8fc90ab995f82e99bcf359de434ed7cbe3ef7babe0d7fe3bc95a4215e9c91c9d",
+      "result-320.png": "7c2f36e926f8794eaaf77ee85b23da031f74294a20afb0e1b140c298ae450614",
+      "first-answer.png": "eca8bf8db72e3570c563dff948f9fc8aa8dfc818b724c2b6c586284ed6a6db85",
+      "primary.png": "cb37195771da410bcd44317aa76e769e990f7f6eea9fc98be36e1549b0db6636",
+      "stage01.png": "4b157333c8e83b9d4373878189754319080acb384126d8bc9ad082308ad68ffa",
+      "stage06.png": "211daeeda06b76e33efb0f68fd0dbb7d175d74eb617a3793909e2a48d5a88b25",
+      "stage09.png": "fac3bbec4ba16515b387d5ab66dfa4a900f0d1c5a3b1b10cde118fbc5094986b",
+      "stage14.png": "8338d089c7d0a1533722afe8746be74e66e25cfc63bc42e8081ce745f036f9a1",
+      "work.png": "8f73ee02589622a249529965d17492e6226a2139193f3fba117fe6e6ce744b45"
+    },
+    "sources": 82,
+    "files": 190
+  }
+}
