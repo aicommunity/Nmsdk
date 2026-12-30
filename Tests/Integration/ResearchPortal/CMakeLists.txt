@@ -26,3 +26,15 @@ if(WIN32)
         PROPERTIES ENVIRONMENT_MODIFICATION
         "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>")
 endif()
+
+add_executable(ExperimentRecordTest ExperimentRecordTest.cpp)
+target_link_libraries(ExperimentRecordTest PRIVATE NeuroModelerExperimentContract)
+set_target_properties(ExperimentRecordTest PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+foreach(group IN ITEMS RoundTrip Schema Addresses Timeline Replay Conditions Outcome)
+    add_test(NAME ResearchPortal.Record${group} COMMAND ExperimentRecordTest "${group}")
+    if(WIN32)
+        set_tests_properties(ResearchPortal.Record${group} PROPERTIES
+            ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>")
+    endif()
+endforeach()
