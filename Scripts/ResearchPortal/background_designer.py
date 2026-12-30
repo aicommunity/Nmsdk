@@ -265,7 +265,7 @@ class Browser:
             self.page.locator("#designerRunPaused").check()
             start.click()
             token = self.panel.get_attribute("data-command")
-            self.allowed = dict(request(state), command=token)
+            self.allowed = dict(request(state), command=token, queue=self.s.api()["queue"])
             self.page.locator("#designerRunCommit").click()
             self.expect(self.panel).to_have_attribute("data-state", "rejected", timeout=15000)
             self.expect(self.retry).to_be_hidden()
@@ -283,7 +283,7 @@ class Browser:
         token = self.panel.get_attribute("data-command")
         require(valid_uuid(token) and self.page.locator("#startPaused").is_checked() == original,
                 "Missing command identifier or shared pause control")
-        self.allowed = dict(request(state), command=token)
+        self.allowed = dict(request(state), command=token, queue=self.s.api()["queue"])
         self.check("01-confirm")
         self.page.locator("#designerRunCommit").click()
         self.expect(self.panel).to_have_attribute("data-state", "unknown", timeout=15000)

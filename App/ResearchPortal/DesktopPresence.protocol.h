@@ -74,9 +74,18 @@ inline bool validCaptureFields(const QJsonObject& request)
            validNumber(request.value("amplitude"));
 }
 
+// Version 1 submissions omit mode. A live schedule must start at a
+// confirmed pause, including when the initial state comes from Designer.
+inline bool validSubmissionMode(const QJsonObject& request, int fixedSize)
+{
+    if (!request.contains("mode")) return request.size() == fixedSize;
+    return request.size() == fixedSize + 1 && request.value("mode") == "interactive" &&
+           request.value("paused") == true;
+}
+
 inline bool validSubmission(const QJsonObject& request)
 {
-    return request.size() == 10 && request.value("action") == "submit" &&
+    return validSubmissionMode(request, 10) && request.value("action") == "submit" &&
            request.value("experiment") == "project:variant:Fig5" && request.value("paused").isBool() &&
            validCaptureFields(request);
 }
@@ -89,6 +98,7 @@ inline QJsonObject captureRequest(const QJsonObject& submission)
     auto request = submission;
     request.remove("experiment");
     request.remove("paused");
+    request.remove("mode");
     request.insert("action","capture");
     return request;
 }

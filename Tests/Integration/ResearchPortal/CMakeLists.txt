@@ -116,6 +116,16 @@ if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/dispatch_integration.py"
                     ${_dispatch_args})
         set_tests_properties(ResearchPortal.Dispatch PROPERTIES TIMEOUT 150)
+        add_test(NAME ResearchPortal.Schedule.Delivery
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/schedule_delivery.py"
+                    ${_dispatch_args})
+        set_tests_properties(ResearchPortal.Schedule.Delivery PROPERTIES TIMEOUT 180)
+        if(WIN32)
+            add_test(NAME ResearchPortal.Schedule.WindowsLock
+                COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/windows_control.py"
+                        ${_dispatch_args})
+            set_tests_properties(ResearchPortal.Schedule.WindowsLock PROPERTIES TIMEOUT 90)
+        endif()
     endif()
     if(NMSDK_PORTAL_BROWSER_PYTHON)
         foreach(browser IN ITEMS chromium firefox)
@@ -247,7 +257,9 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/designer_steps.py"
             --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}"
             --project "${_portal_fig5}" --archive "$<TARGET_FILE_DIR:NeuroModelerPortal>/data/Fig5.dat")
-    set(_live_tests ResearchPortal.Live.Http ResearchPortal.Native.Http ResearchPortal.Designer.Steps)
+    add_test(NAME ResearchPortal.Schedule.Http COMMAND "${Python3_EXECUTABLE}" ${_native_args} --schedule)
+    set(_live_tests ResearchPortal.Live.Http ResearchPortal.Native.Http ResearchPortal.Designer.Steps
+        ResearchPortal.Schedule.Http)
     add_test(NAME ResearchPortal.Designer.Reopen
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/reopen_designer.py"
             ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>"
@@ -268,6 +280,9 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_live_args} --browser "${browser}")
             add_test(NAME ResearchPortal.Native.${browser}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_native_args} --browser "${browser}")
+            add_test(NAME ResearchPortal.Schedule.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_native_args} --schedule --browser "${browser}")
+            list(APPEND _live_tests ResearchPortal.Schedule.${browser})
             add_test(NAME ResearchPortal.Application.${browser}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_application_args} --browser "${browser}")
             add_test(NAME ResearchPortal.Lab.${browser}

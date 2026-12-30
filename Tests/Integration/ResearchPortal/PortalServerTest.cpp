@@ -190,7 +190,8 @@ void bridge(PortalServer& server)
     CHECK(dispatcher.listen(dispatcherName(workspace.path())));
     QList<QByteArray> received;
     int tailDelayMs = 10;
-    QByteArray reply = R"({"ok":true,"runs":[]})";
+    const auto queueField = QByteArray("\"queue\":\"") + QByteArray(64,'a') + "\",";
+    QByteArray reply = "{" + queueField + R"("ok":true,"runs":[]})";
     QObject::connect(&dispatcher, &QLocalServer::newConnection, &dispatcher, [&] {
         auto* peer = dispatcher.nextPendingConnection();
         CHECK(peer);
@@ -781,14 +782,19 @@ void bridge(PortalServer& server)
     const QByteArray record = "{\"diagnostic\":\"" + QByteArray(250,'x') + "\",\"source\":\"" +
                               QByteArray(306,'y') + "\"}";
     reply = "{\"ok\":true,\"runs\":[" + (record + ",").repeated(1999) + record + "]}";
+    status(exchange(server,list),502); // missing browser queue identity
+    reply.insert(1,queueField);
     status(exchange(server,list), 200);
     native(windowList,"502 Bad Gateway"); // no workspace identity
+    reply.remove(1,queueField.size());
     const auto identity = QByteArray(R"("machine":"18446744073709551615","owner":"17",)");
     reply.insert(1,identity);
     native(windowList,"200 OK");
     status(exchange(server,list),502);
     reply = "{\"ok\":true,\"runs\":[" + QByteArray("{},").repeated(2000) + "{}]}";
+    reply.insert(1,queueField);
     status(exchange(server,list), 502);
+    reply.remove(1,queueField.size());
     reply.insert(1,identity);
     native(windowList,"502 Bad Gateway");
     reply = "{\"ok\":true,\"runs\":[\"" + QByteArray(5 * 1024 * 1024,'x') + "\"]}";

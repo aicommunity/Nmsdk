@@ -148,7 +148,7 @@ def verify(folder, identity, request, outcome, schedule, changes, report):
     report.update(outcome=result["outcome"], ticks=result["channels"][0]["completedTicks"],
                   changes=receipt["changes"])
     expected = dict(runId=folder.name, outcome=outcome,
-                    channels=[dict(channelId="1", completedTicks=str(ticks))])
+                    channels=[dict(channelId=identity["channelId"], completedTicks=str(ticks))])
     if outcome == "failed":
         diagnostic = result.get("diagnostic", "")
         if not isinstance(diagnostic, str) or not diagnostic.strip():

@@ -50,6 +50,8 @@ class NativeBrowser:
 
     def _click(self, button, expected):
         url = self.session.url + ("api/designer" if expected["action"] == "edit" else "api/runs")
+        if url.endswith("/api/runs"):
+            expected = dict(expected, queue=self.session.api()["queue"])
         self.allowed = (url, expected)
         with self.page.expect_response(lambda r: r.request.method == "POST" and r.url == url
                                        and r.request.post_data_json["action"] == expected["action"]) as result:

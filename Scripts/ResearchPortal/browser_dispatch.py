@@ -10,6 +10,7 @@ def exercise(s, options):
         browser = getattr(pw, options.browser).launch(headless=True)
         context = browser.new_context(locale="ru-RU", viewport={"width": 1360, "height": 850})
         failures, submitted = [], []
+        queue = s.api()["queue"]
 
         def intercept(route):
             request = route.request
@@ -19,6 +20,10 @@ def exercise(s, options):
                 return
             if request.method == "POST":
                 body = request.post_data_json
+                if body.get("queue") != queue:
+                    failures.append("Unbound browser command")
+                    route.abort()
+                    return
                 if body["action"] == "submit":
                     submitted.append(body)
                     if len(submitted) == 1:
@@ -52,6 +57,21 @@ def exercise(s, options):
         expect(first).to_have_attribute("data-state", "paused", timeout=30000)
         run_id = first.get_attribute("data-run-id")
         require(submitted[0] == submitted[1] and len(s.api()["runs"]) == 1, "Ambiguous delivery duplicated run")
+        # A retry recorded for another workspace or a pre-upgrade tab must
+        # never be rebound to the current queue, even with a valid command.
+        legacy = dict(submitted[0])
+        del legacy["queue"]
+        foreign = ("0" if queue[0] != "0" else "1") + queue[1:]
+        for pending in (legacy, dict(legacy, queue=foreign)):
+            page.evaluate("data => sessionStorage.setItem('NeuroModeler.dispatch.pending.v1', JSON.stringify(data))",
+                          pending)
+            page.reload()
+            expect(page.locator("#runs")).to_have_attribute("data-queue", queue)
+            expect(page.locator("#retryCommand")).to_be_disabled()
+            expect(page.locator("#submitRun")).to_be_disabled()
+            page.locator("#discardCommand").click()
+            expect(page.locator("#submitRun")).to_be_enabled()
+            require(len(submitted) == 2 and len(s.api()["runs"]) == 1, "Discard sent a command")
         marker = s.run_dir(run_id) / "started"
         worker = marker.read_bytes()
         page.close()

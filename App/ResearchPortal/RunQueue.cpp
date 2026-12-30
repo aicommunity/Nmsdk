@@ -4,6 +4,9 @@
 
 #include <QDateTime>
 #include <QDir>
+#include <QJsonDocument>
+#include <algorithm>
+#include <cstdlib>
 #include <QRandomGenerator>
 #include <QSet>
 #include <QUuid>
@@ -63,6 +66,117 @@ bool fail(QString& error, const QString& reason)
 {
     error = reason;
     return false;
+}
+
+// The durable queue retains the full client UUID. A compact, per-run
+// ordinal is enough for the native journal. Neither is a tick number.
+bool interactive(const QJsonObject& row)
+{
+    return row.value("mode") == "interactive";
+}
+
+bool schedulePending(const QJsonObject& row)
+{
+    return interactive(row) && row.value("confirmed").toInt() != row.value("scheduled").toInt();
+}
+
+bool readSchedule(const QJsonObject& row, const QJsonObject& commands, Id channel,
+                  Fig5Schedule& schedule, QString& error)
+{
+    const auto ids = row.value("events").toArray();
+    const int confirmed = row.value("confirmed").toInt(-1);
+    const int applied = row.value("applied").toInt(-1);
+    if (!interactive(row)) {
+        if (row.contains("mode") || row.contains("events") || row.contains("scheduled") ||
+            row.contains("confirmed") || row.contains("applied") || row.contains("unconfirmed"))
+            return fail(error, "Unexpected interactive controls in fixed request");
+        return true;
+    }
+    if (!row.value("events").isArray() || ids.size() > int(Fig5Journal::capacity) ||
+        ids.size() != row.value("scheduled").toInt(-1) || applied < 0 || applied > confirmed ||
+        confirmed > ids.size() || ids.size() - confirmed > 1)
+        return fail(error, "Inconsistent scheduled event counts");
+    if (row.contains("unconfirmed")) {
+        const auto key = row.value("unconfirmed").toString();
+        if (row.value("state") != "failed" || !validId(key) || key.toULongLong() > quint64(ids.size()))
+            return fail(error, "Invalid uncertain stimulus");
+    }
+    const auto id = row.value("id").toString();
+    for (const auto& key : ids) {
+        const auto entry = commands.value(key.toString()).toObject();
+        const auto request = entry.value("request").toObject();
+        const auto ordinal = schedule.size() + 1;
+        if (entry.value("id") != id || request.value("action") != "stimulate" ||
+            request.value("command") != key || request.value("id") != id ||
+            entry.value("ordinal").toInt(-1) != int(ordinal))
+            return fail(error, "Schedule does not match command history");
+        schedule.push_back({Id(ordinal), id.toULongLong(), channel,
+                            originOf(entry) == Interface::Window ? Actor::Window : Actor::Browser,
+                            {"PGenerator", "Amplitude", "1"}, quint64(request.value("tick").toInt()),
+                            request.value("amplitude").toDouble()});
+    }
+    return true;
+}
+
+bool control(const QString& dir, const QJsonObject& row, const QJsonObject& commands,
+             const ExperimentRecord& job, QString& error)
+{
+    Fig5Schedule schedule;
+    if (!readSchedule(row, commands, job.channels.front().channelId, schedule, error)) return false;
+    return saveControl(dir, job, row.value("desired").toString(), row.value("command").toString(),
+                       error, interactive(row) ? &schedule : nullptr);
+}
+
+// Reconstruct the expected receipt prefix independently of the console.
+// A previous progress report may still be visible while the next immutable
+// command is in transit. Acknowledgement requires the exact schedule digest.
+bool validProgress(QJsonObject& row, const QJsonObject& commands, const ExperimentRecord& job,
+                   const QJsonObject& progress, int ticks)
+{
+    if (!interactive(row)) return true;
+    Fig5Schedule scheduled;
+    QString error;
+    if (!readSchedule(row, commands, job.channels.front().channelId, scheduled, error)) return false;
+    const auto count = progress.value("scheduled").toInt(-1);
+    if (count < row.value("confirmed").toInt() || count > int(scheduled.size())) return false;
+    scheduled.resize(count);
+    const auto bytes = QJsonDocument(encodeSchedule(scheduled)).toJson(QJsonDocument::Compact);
+    if (progress.value("scheduleSha256") != digest(bytes)) return false;
+    std::stable_sort(scheduled.begin(), scheduled.end(), [](const auto& a, const auto& b) { return a.tick < b.tick; });
+    auto applied = job;
+    auto previous = stimulusFor(job).amplitude;
+    for (const auto& c : scheduled) {
+        if (c.tick >= quint64(ticks)) break;
+        const auto& changes = applied.changes;
+        const auto order = changes.empty() || changes.back().completedTicks != c.tick ? 0 : changes.back().order + 1;
+        applied.changes.push_back({c.commandId, c.runId, c.channelId, c.actor, c.target, previous, c.value,
+                                   c.tick, order, c.tick / 8000.});
+        previous = c.value;
+    }
+    QByteArray journal;
+    const auto size = int(applied.changes.size());
+    if (size < row.value("applied").toInt() || progress.value("applied").toInt(-1) != size ||
+        writeRecord(applied, journal) != RecordError::None || progress.value("journalSha256") != digest(journal))
+        return false;
+    row.insert("confirmed", count);
+    row.insert("applied", size);
+    return true;
+}
+
+bool confirmedProgress(QJsonObject& row, const QJsonObject& commands, const ExperimentRecord& job,
+                       const QString& progressPath, const QJsonObject& progress, const QDateTime& current)
+{
+    const int ticks = progress.value("ticks").toInt(-1);
+    const auto actual = progress.value("state").toString();
+    if (progress.value("version") != 1 || progress.value("runId") != row.value("id") ||
+        progress.value("instanceId") != QString::number(job.run.instance.instanceId) ||
+        progress.value("channelId") != QString::number(job.channels[0].channelId) ||
+        ticks < row.value("ticks").toInt() || ticks > 3200 ||
+        progress.value("seconds").toDouble(-1) != ticks/8000.0 ||
+        (actual != "running" && actual != "paused") ||
+        std::abs(QFileInfo(progressPath).lastModified().msecsTo(current)) > heartbeatTimeout ||
+        !validProgress(row,commands,job,progress,ticks)) return false;
+    return true;
 }
 
 void failed(QJsonObject& row, const QString& reason)
@@ -132,7 +246,7 @@ bool RunQueue::open(QString& error)
             rows_.size() > maxRuns)
             return fail(error, "Cannot read queue index");
         QSet<QString> ids;
-        QSet<QString> submissions;
+        QSet<QString> submissions, stimuli;
         int active = 0;
         for (const auto& value : std::as_const(rows_)) {
             const auto row = value.toObject();
@@ -152,7 +266,16 @@ bool RunQueue::open(QString& error)
                                      .toObject().value("request").toObject();
             const auto action = current.value("action").toString();
             const auto expected = action == "submit" ? (current.value("paused").toBool() ? "pause" : "run") :
+                                  action == "stimulate" ? QStringLiteral("pause") :
                                   (action == "resume" ? QStringLiteral("run") : action);
+            Fig5Schedule events;
+            if (submitted.value("mode") != row.value("mode") || !readSchedule(row, commands_, 1, events, error))
+                return fail(error, "Inconsistent experiment mode or schedule");
+            const auto keys = row.value("events").toArray();
+            if ((schedulePending(row) && (action != "stimulate" || desired != "pause")) ||
+                (action == "stimulate" && (keys.isEmpty() || keys.last() != row.value("command"))))
+                return fail(error, "Incorrect last stimulus");
+            for (const auto& key : keys) stimuli.insert(key.toString());
             if (submitted.value("action") != "submit" || submitted.value("experiment") != row.value("experiment") ||
                 desired != expected || row.value("targetTicks") != 3200 ||
                 (state == "completed" && ticks != 3200) ||
@@ -186,6 +309,7 @@ bool RunQueue::open(QString& error)
             if (!ids.contains(id) || request.value("command") != it.key() ||
                 (request.value("action") == "submit" ? !submissions.contains(it.key()) : request.value("id") != id) ||
                 (event.contains("initiatedBy") && event.value("initiatedBy") != "window") ||
+                (request.value("action") == "stimulate") != stimuli.contains(it.key()) ||
                 !validRequest(request,originOf(event)))
                 return fail(error, "Invalid command history");
         }
@@ -218,13 +342,25 @@ bool RunQueue::readRequest(const QJsonObject& row, ExperimentRecord& job, QStrin
 {
     const auto dir = folder(row);
     if (!loadJob(dir, job, error)) return false;
-    if (row.value("requestSha256").toString() != fileDigest(dir + "/request.json") ||
-        QString::number(job.run.runId) != row.value("id").toString() || job.initial.experiment != row.value("experiment").toString() ||
-        job.run.initiatedBy != originOf(row) ||
-        !designer::sameSource(job.initial.source,row.value("source").toObject()) ||
-        job.run.ownerId != owner_.toULongLong() || job.run.instance.machineId != machine_.toULongLong())
-        return fail(error, "Request identity changed");
-    return true;
+    return sameRequest(row, job, fileDigest(dir + "/request.json")) || fail(error, "Request identity changed");
+}
+
+bool RunQueue::sameRequest(const QJsonObject& row, const ExperimentRecord& job, const QString& sha) const
+{
+    return !sha.isEmpty() && row.value("requestSha256").toString() == sha &&
+           QString::number(job.run.runId) == row.value("id").toString() &&
+           job.initial.experiment == row.value("experiment").toString() &&
+           job.run.initiatedBy == originOf(row) &&
+           (job.run.mode == ExperimentMode::Interactive) == interactive(row) &&
+           designer::sameSource(job.initial.source,row.value("source").toObject()) &&
+           job.run.ownerId == owner_.toULongLong() && job.run.instance.machineId == machine_.toULongLong();
+}
+
+QString RunQueue::queueId() const
+{
+    // An identity for optimistic concurrency, not a credential. A copied
+    // workspace at a new path is a distinct destination for pending retries.
+    return digest(compact({{"owner",owner_},{"machine",machine_},{"workspace",workspace_}}));
 }
 
 QJsonObject RunQueue::list() const
@@ -233,7 +369,8 @@ QJsonObject RunQueue::list() const
     for (const auto& value : rows_) {
         const auto row = value.toObject();
         QJsonObject item;
-        for (const auto* key : {"id","experiment","state","created","ticks","targetTicks","diagnostic","initiatedBy"})
+        for (const auto* key : {"id","experiment","state","created","ticks","targetTicks","diagnostic","initiatedBy",
+                                "mode","scheduled","confirmed","applied","unconfirmed"})
             item.insert(key, row.value(key));
         if (row.contains("source"))
             item.insert("source",designer::publicSource(row.value("source").toObject()));
@@ -251,6 +388,8 @@ void RunQueue::handle(DesktopDirectory& desktops, const QJsonObject& command, De
         if (action == "windowList") {
             response.insert("owner",owner_);
             response.insert("machine",machine_);
+        } else {
+            response.insert("queue",queueId());
         }
         return reply(response);
     }
@@ -261,7 +400,11 @@ void RunQueue::handle(DesktopDirectory& desktops, const QJsonObject& command, De
         return reply(reject("unknown_run"));
     }
     const auto origin = action == "window" ? Interface::Window : Interface::Browser;
-    const auto request = origin == Interface::Window ? command.value("request").toObject() : command;
+    auto request = origin == Interface::Window ? command.value("request").toObject() : command;
+    if (request.contains("queue")) {
+        if (origin != Interface::Browser) return reply(reject("invalid_command"));
+        if (request.take("queue") != queueId()) return reply(reject("workspace_changed"));
+    }
     if (!validRequest(request,origin)) return reply(reject("invalid_command"));
     if (origin == Interface::Window) {
         if (command.size() != 4 || !validId(command.value("owner").toString()) ||
@@ -323,6 +466,7 @@ QJsonObject RunQueue::change(const QJsonObject& request, Interface origin, const
     QString error;
     auto next = rows_;
     auto id = request.value("id").toString();
+    int ordinal = 0;
     if (action == "submit") {
         if (next.size() >= maxRuns) return reject("queue_full");
         id = newId();
@@ -343,6 +487,15 @@ QJsonObject RunQueue::change(const QJsonObject& request, Interface origin, const
                         {"submission",command}, {"command",command}, {"state","queued"},
                         {"desired",request.value("paused").toBool() ? "pause" : "run"},
                         {"ticks",0}, {"targetTicks",3200}, {"diagnostic",QString()}};
+        if (request.value("mode") == "interactive") {
+            job.run.mode = ExperimentMode::Interactive;
+            job.channels.front().controls = {{"PGenerator", "Amplitude", "1"}};
+            row.insert("mode","interactive");
+            row.insert("events", QJsonArray{});
+            row.insert("scheduled",0);
+            row.insert("confirmed",0);
+            row.insert("applied",0);
+        }
         if (!source.isEmpty()) row.insert("source",source);
         if (origin == Interface::Window) row.insert("initiatedBy","window");
         const auto dir = folder(row);
@@ -361,9 +514,22 @@ QJsonObject RunQueue::change(const QJsonObject& request, Interface origin, const
                 return reject(finalState(state) ? "run_already_finished" : "cancellation_pending");
             // A late cancellation is a no-op, but still consumes its command ID.
         } else {
-            if ((action == "pause" && state != "running") || (action == "resume" && state != "paused"))
-                return reject("invalid_transition");
-            row.insert("desired", action == "resume" ? "run" : action);
+            if (schedulePending(row)) return reject("schedule_pending");
+            if (action == "stimulate") {
+                if (!interactive(row)) return reject("interactive_only");
+                if (state != "paused" || row.value("desired") != "pause") return reject("invalid_transition");
+                if (request.value("tick").toInt() < row.value("ticks").toInt()) return reject("schedule_late");
+                auto events = row.value("events").toArray();
+                if (events.size() >= int(Fig5Journal::capacity)) return reject("schedule_full");
+                events.append(command);
+                ordinal = int(events.size());
+                row.insert("events", events);
+                row.insert("scheduled", ordinal);
+            } else {
+                if ((action == "pause" && state != "running") || (action == "resume" && state != "paused"))
+                    return reject("invalid_transition");
+                row.insert("desired", action == "resume" ? "run" : action);
+            }
             row.insert("command",command);
             next.replace(i,row);
         }
@@ -371,6 +537,7 @@ QJsonObject RunQueue::change(const QJsonObject& request, Interface origin, const
     auto commands = commands_;
     QJsonObject event{{"request",request},{"id",id}};
     if (origin == Interface::Window) event.insert("initiatedBy","window");
+    if (ordinal) event.insert("ordinal",ordinal);
     commands.insert(command,event);
     // A confirmed command and its run are one durable change. Recovery never issues
     // a second job for a delivered command, even when the response was lost.
@@ -380,17 +547,30 @@ QJsonObject RunQueue::change(const QJsonObject& request, Interface origin, const
     return acknowledged(id);
 }
 
-bool RunQueue::acceptReceipt(QJsonObject& row, const ExperimentRecord& job, QByteArray& trace, QString& error)
+bool RunQueue::acceptReceipt(QJsonObject& row, const ExperimentRecord& job, QByteArray& trace, QString& error,
+                             ExperimentRecord* verified)
 {
     RunResult end;
     const auto dir = folder(row);
-    if (!loadResult(dir, job, end, trace, error)) return false;
+    Fig5Schedule schedule;
+    ExperimentRecord record;
+    Id uncertain = 0;
+    if (!readSchedule(row, commands_, job.channels.front().channelId, schedule, error) ||
+        !loadResult(dir, job, end, trace, error, interactive(row) ? &schedule : nullptr, &record, &uncertain))
+        return false;
     if (end.outcome == Outcome::Cancelled && row.value("desired") != "cancel")
         return fail(error, "Unexpected cancellation");
     const auto receipt = fileDigest(dir + "/receipt.json");
     if (receipt.isEmpty() || (row.contains("receiptSha256") && row.value("receiptSha256") != receipt))
         return fail(error, "Changed terminal receipt");
     if (!ended(row,end,error)) return false;
+    if (interactive(row)) {
+        row.insert("confirmed", int(schedule.size()));
+        row.insert("applied", int(record.changes.size()));
+        if (uncertain) row.insert("unconfirmed", QString::number(uncertain));
+        else row.remove("unconfirmed");
+    }
+    if (verified) *verified = std::move(record);
     row.insert("receiptSha256", receipt);
     return true;
 }
@@ -404,14 +584,22 @@ QJsonObject RunQueue::result(int index)
     QByteArray trace;
     QJsonObject data;
     bool matches = false;
-    if (!readRequest(row,job,error) || !acceptReceipt(row,job,trace,error) ||
-        !browserResult(trace, reference_, data, matches, error, stimulusFor(job))) {
+    ExperimentRecord verified;
+    if (!readRequest(row,job,error) || !acceptReceipt(row,job,trace,error,&verified) ||
+        !browserResult(trace, reference_, data, matches, error, stimulusFor(job),
+                       interactive(row) ? &verified : nullptr)) {
         failed(row,error);
         replace(index,row,storageError_);
         return reject(error);
     }
     QJsonObject response{{"ok",true},{"id",row.value("id")},{"experiment",job.initial.experiment},
                          {"data",data},{"matchesArchive",matches}};
+    if (interactive(row)) {
+        QByteArray encoded;
+        if (writeRecord(verified,encoded) != RecordError::None) return reject("result_unavailable");
+        response.insert("mode","interactive");
+        response.insert("changes", QJsonDocument::fromJson(encoded).object().value("changes"));
+    }
     if (!job.initial.source.isEmpty()) response.insert("source",designer::publicSource(job.initial.source));
     if (job.run.initiatedBy == Interface::Window) response.insert("initiatedBy","window");
     return response;
@@ -464,7 +652,7 @@ void RunQueue::launch(QJsonObject& row, const ExperimentRecord& job, QString& er
         return;
     }
     if (!makeWorkingCopy(dir,job,"work",error) ||
-        !saveControl(dir,job,row.value("desired").toString(),row.value("command").toString(),error)) return;
+        !control(dir,row,commands_,job,error)) return;
     row.insert("delivered",row.value("command"));
     row.insert("validationSha256",digest(log));
     row.insert("state","starting");
@@ -492,8 +680,15 @@ void RunQueue::inspect(QJsonObject& row, QString& error)
     }
     if (state == "queued") {
         if (action == "cancel") {
-            if (!QFileInfo::exists(dir + "/receipt.json") &&
-                !saveResult(dir,job,Outcome::Cancelled,{},QString(),error)) return;
+            if (!QFileInfo::exists(dir + "/receipt.json")) {
+                std::optional<Fig5Journal> journal;
+                if (interactive(row)) {
+                    journal = Fig5Journal::begin(job,stimulusFor(job).amplitude,error);
+                    if (!journal) return;
+                    journal->cancel();
+                }
+                if (!saveResult(dir,job,Outcome::Cancelled,{},QString(),error,journal ? &*journal : nullptr)) return;
+            }
             acceptReceipt(row,job,trace,error);
         } else {
             validate(row,job,error);
@@ -508,8 +703,10 @@ void RunQueue::inspect(QJsonObject& row, QString& error)
         error = "Missing terminal receipt";
         return;
     }
-    if (row.value("delivered") != command) {
-        if (!saveControl(dir,job,action,command,error)) {
+    // A restart may occur after a durable acceptance but before the worker
+    // has seen the pause. Reissuing the same schedule is idempotent.
+    if (row.value("delivered") != command || (recheck_ && schedulePending(row))) {
+        if (!control(dir,row,commands_,job,error)) {
             // Keep the slot occupied: a failed control write does not stop the console.
             row.insert("diagnostic",error.left(250));
             row.insert("state","disconnected");
@@ -546,13 +743,7 @@ void RunQueue::inspect(QJsonObject& row, QString& error)
     const int ticks = progress.value("ticks").toInt(-1);
     const auto actual = progress.value("state").toString();
     if (progress.isEmpty() && !overdue && !QFileInfo::exists(progressPath)) return;
-    if (progress.value("version") != 1 || progress.value("runId") != row.value("id") ||
-        progress.value("instanceId") != QString::number(job.run.instance.instanceId) ||
-        progress.value("channelId") != QString::number(job.channels[0].channelId) ||
-        ticks < row.value("ticks").toInt() || ticks > 3200 ||
-        progress.value("seconds").toDouble(-1) != ticks/8000.0 ||
-        (actual != "running" && actual != "paused") ||
-        QFileInfo(progressPath).lastModified().msecsTo(current) > heartbeatTimeout) {
+    if (!confirmedProgress(row,commands_,job,progressPath,progress,current)) {
         row.insert("state","disconnected");
         row.insert("diagnostic","Waiting for confirmed worker progress");
         return;
@@ -588,18 +779,25 @@ void RunQueue::recordError(QJsonObject& row, const QString& error)
     }
     row.insert("state","disconnected");
     row.insert("diagnostic",error.left(250));
-    // A cancellation remains possible when only the frozen input files are
-    // unavailable. Never run or resume with an unverified snapshot.
-    if (row.value("desired") == "cancel" && row.value("delivered") != row.value("command")) {
-        const auto bytes = readLimited(dir + "/request.json",65536);
-        ExperimentRecord job;
-        QString writeError;
-        if (digest(bytes) == row.value("requestSha256").toString() &&
-            readRecord(bytes,job) == RecordError::None && !job.channels.empty() &&
-            job.run.initiatedBy == originOf(row) &&
-            QString::number(job.run.runId) == row.value("id").toString() &&
-            saveControl(dir,job,"cancel",row.value("command").toString(),writeError))
-            row.insert("delivered",row.value("command"));
+    // Missing input files must not leave the console paused forever. The
+    // original request must still be intact. Only re-deliver an already
+    // accepted pause or cancellation. Never resume or accept a new schedule.
+    const bool pending = row.value("desired") == "pause" && schedulePending(row);
+    if (!pending && row.value("desired") != "cancel") return;
+    const auto bytes = readLimited(dir + "/request.json",65536);
+    ExperimentRecord job;
+    QString ignored;
+    if (readRecord(bytes,job) != RecordError::None || !sameRequest(row,job,digest(bytes)) ||
+        !validFig5Conditions(job,stimulusFor(job).amplitude,ignored)) return;
+    if (row.value("delivered") != row.value("command") || (pending && recheck_)) {
+        if (!control(dir,row,commands_,job,ignored)) return;
+        row.insert("delivered",row.value("command"));
+    }
+    if (pending) {
+        const auto path = dir + "/progress.json";
+        const auto progress = readObject(path);
+        if (progress.value("state") == "paused" && progress.value("ticks") == row.value("ticks"))
+            confirmedProgress(row,commands_,job,path,progress,QDateTime::currentDateTimeUtc());
     }
 }
 

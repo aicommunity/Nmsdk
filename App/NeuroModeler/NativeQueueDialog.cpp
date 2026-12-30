@@ -12,6 +12,7 @@
 #include <QJsonDocument>
 #include <QSignalBlocker>
 #include <QTableWidget>
+#include <cmath>
 #include <utility>
 
 namespace NMSDK::portal {
@@ -39,11 +40,30 @@ bool canCancel(const QString& state)
            state!="completed" && state!="cancelled";
 }
 
+constexpr int scheduleLimit=128;
+
+bool interactive(const QJsonObject& row)
+{
+    return row.value("mode")=="interactive";
+}
+
+bool awaitingSchedule(const QJsonObject& row)
+{
+    return interactive(row) && row.value("scheduled")!=row.value("confirmed");
+}
+
 QString describe(const QJsonObject& pending)
 {
     const auto action=pending.value("action").toString();
+    if (action=="stimulate")
+        return local("Расчёт №%1 · такт %2 · амплитуда %3","Run %1 · tick %2 · amplitude %3")
+            .arg(pending.value("id").toString()).arg(pending.value("tick").toInt())
+            .arg(QString::number(pending.value("amplitude").toDouble(),'g',17));
     if (action=="submit")
-        return local("Запуск Fig5 · амплитуда %1 · редакция %2","Submit Fig5 · amplitude %1 · revision %2")
+        return (interactive(pending) ? local("Интерактивный запуск Fig5 · амплитуда %1 · редакция %2",
+                                              "Interactive Fig5 run · amplitude %1 · revision %2")
+                                     : local("Запуск Fig5 · амплитуда %1 · редакция %2",
+                                             "Submit Fig5 · amplitude %1 · revision %2"))
             .arg(QString::number(pending.value("amplitude").toDouble(),'g',17),
                  pending.value("revision").toString());
     const auto title=action=="cancel" ? local("Отмена","Cancel") :
@@ -62,6 +82,8 @@ QString reason(const QString& code)
                      "Stop the in-app calculation and finish editing.");
     if (code=="invalid_amplitude")
         return local("Для Fig5 нужна амплитуда от 0 до 1.","Fig5 requires an amplitude between 0 and 1.");
+    if (code=="invalid_stimulus")
+        return local("Проверьте номер такта и амплитуду.","Check the tick and amplitude.");
     if (code=="unsupported_model" || code=="property_unavailable" ||
         code=="Fig5 model differs from the selected Designer revision")
         return local("Нужен одноканальный Fig5. Можно изменить только амплитуду генератора.",
@@ -75,6 +97,16 @@ QString reason(const QString& code)
     if (code=="workspace_changed")
         return local("По этому адресу другая очередь. Проверьте папку и подключитесь заново.",
                      "The queue at this address changed. Check the folder and reconnect.");
+    if (code=="schedule_pending")
+        return local("Дождитесь подтверждения команд исполнителем.","Wait for the worker to confirm the commands.");
+    if (code=="schedule_full")
+        return local("Для этого расчёта уже запланировано 128 команд.","This run already has 128 scheduled commands.");
+    if (code=="schedule_late")
+        return local("Указанный такт уже рассчитан. Проверьте число выполненных тактов.",
+                     "This tick has already been calculated. Check the completed tick count.");
+    if (code=="interactive_only")
+        return local("Изменить амплитуду можно только в интерактивном расчёте.",
+                     "Only an interactive run accepts amplitude changes.");
     if (code=="invalid_transition" || code=="run_already_finished" || code=="cancellation_pending")
         return local("Состояние расчёта изменилось. Сверьте очередь.","The run state changed. Check the queue.");
     return code.left(300);
@@ -100,6 +132,17 @@ bool validList(const QJsonObject& response)
             row.value("diagnostic").toString().size()>250 ||
             !QDateTime::fromString(row.value("created").toString(),Qt::ISODateWithMs).isValid()) return false;
         ids.insert(id);
+        if (interactive(row)) {
+            const int scheduled=row.value("scheduled").toInt(-1);
+            const int confirmed=row.value("confirmed").toInt(-1);
+            const int applied=row.value("applied").toInt(-1);
+            if (scheduled>scheduleLimit || confirmed>scheduled || applied>confirmed || applied<0) return false;
+            if (row.contains("unconfirmed")) {
+                const auto ordinal=row.value("unconfirmed").toString();
+                if (!designer::validId(ordinal) || ordinal.toULongLong()>quint64(scheduled)) return false;
+            }
+        } else if (row.contains("mode") || row.contains("scheduled") ||
+                   row.contains("confirmed") || row.contains("applied") || row.contains("unconfirmed")) return false;
         if (row.value("experiment")=="neuron:variant:Fig5") {
             if (row.contains("source") || row.contains("initiatedBy")) return false;
         } else {
@@ -126,6 +169,8 @@ private:
     void online(bool connected,const QString& message);
     void updateRows(const QJsonArray& rows);
     QJsonObject selection() const;
+    bool stimulusValues(const QJsonObject& row,int& tick,double& amplitude) const;
+    void stimulusControls(const QJsonObject& row,bool ready);
     void controls();
     void prepare();
     void control(const QString& action);
@@ -139,14 +184,19 @@ private:
     QLineEdit* path_;
     QPushButton *browse_, *connect_, *prepare_, *pause_, *resume_, *cancel_, *confirm_, *reject_,
                 *confirmCancel_, *retry_, *forget_;
-    QCheckBox* paused_;
+    QCheckBox *paused_, *interactive_;
+    QWidget* stimulus_;
+    QLineEdit *tick_, *amplitude_;
+    QPushButton* stimulate_;
+    QLabel *scheduled_, *confirmed_, *applied_, *hint_;
     QLabel *link_, *notice_, *details_;
     QTableWidget* table_;
-    QString workspace_, endpoint_, owner_, machine_, focusId_, phase_;
+    QString workspace_, endpoint_, owner_, machine_, focusId_, phase_, stimulusId_;
     QJsonObject pending_;
     QJsonArray rows_;
     quint64 generation_=0;
     bool connected_=false, polling_=false;
+    bool fixedPaused_=false, refreshing_=false;
 };
 
 NativeQueueDialog::NativeQueueDialog(QMainWindow& host,DesktopPresence& presence,Inspect inspect)
@@ -197,12 +247,17 @@ NativeQueueDialog::NativeQueueDialog(QMainWindow& host,DesktopPresence& presence
         "Один канал · 8 кГц · 3 200 тактов. Изменять можно только амплитуду. После передачи в очередь окна можно закрыть.",
         "One channel · 8 kHz · 3,200 ticks. Only the amplitude may change. After submission you can close the windows.")));
     auto* start=new QHBoxLayout;
-    prepare_=button("nmPrepare",local("Проверить параметры","Review parameters"));
+    interactive_=new QCheckBox(local("Интерактивный расчёт","Interactive run"),this);
+    interactive_->setObjectName("nmInteractive");
+    interactive_->setToolTip(local("Запуск на паузе. Команды изменения амплитуды задаются по тактам.",
+                                   "Start paused. Schedule amplitude changes by tick."));
     paused_=new QCheckBox(local("Начать с паузы","Start paused"),this);
     paused_->setObjectName("nmPaused");
-    start->addWidget(prepare_);
+    start->addWidget(interactive_);
     start->addWidget(paused_);
     start->addStretch();
+    prepare_=button("nmPrepare",local("Проверить параметры","Review parameters"));
+    start->addWidget(prepare_);
     confirm_=button("nmConfirm",local("Запустить в фоне","Start in background"));
     start->addWidget(confirm_);
     options->addLayout(start);
@@ -222,7 +277,7 @@ NativeQueueDialog::NativeQueueDialog(QMainWindow& host,DesktopPresence& presence
     table_->setObjectName("nmRuns");
     table_->setAccessibleName(local("Очередь и история","Queue and history"));
     table_->setHorizontalHeaderLabels({local("Номер расчёта","Run ID"),local("Инициатор","Initiator"),
-        local("Амплитуда","Amplitude"),local("Состояние","State"),local("Такты","Ticks")});
+        local("Начальная амплитуда","Initial amplitude"),local("Состояние","State"),local("Такты","Ticks")});
     table_->setSelectionMode(QAbstractItemView::SingleSelection);
     table_->setSelectionBehavior(QAbstractItemView::SelectRows);
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -235,6 +290,45 @@ NativeQueueDialog::NativeQueueDialog(QMainWindow& host,DesktopPresence& presence
     details_=label({});
     details_->setObjectName("nmRunDetails");
     layout->addWidget(details_);
+    stimulus_=new QWidget(this);
+    stimulus_->setObjectName("nmStimulus");
+    auto* panel=new QVBoxLayout(stimulus_);
+    panel->setContentsMargins(0,0,0,0);
+    panel->setSpacing(4);
+    auto* counts=new QHBoxLayout;
+    scheduled_=label({});
+    confirmed_=label({});
+    applied_=label({});
+    scheduled_->setObjectName("nmScheduled");
+    confirmed_->setObjectName("nmConfirmed");
+    applied_->setObjectName("nmApplied");
+    for (auto* item:{scheduled_,confirmed_,applied_}) {
+        item->setWordWrap(false);
+        counts->addWidget(item);
+    }
+    panel->addLayout(counts);
+    auto* values=new QHBoxLayout;
+    const auto editor=[&](const char* name,const QString& fieldName) {
+        auto* caption=label(fieldName);
+        auto* field=new QLineEdit(stimulus_);
+        field->setObjectName(name);
+        field->setAccessibleName(fieldName);
+        caption->setBuddy(field);
+        values->addWidget(caption);
+        values->addWidget(field,1);
+        connect(field,&QLineEdit::textChanged,this,[this] {controls();});
+        return field;
+    };
+    tick_=editor("nmStimulusTick",local("Такт","Tick"));
+    amplitude_=editor("nmStimulusAmplitude",local("Амплитуда","Amplitude"));
+    amplitude_->setPlaceholderText(local("от 0 до 1","0 to 1"));
+    stimulate_=button("nmStimulate",local("Запланировать","Schedule"));
+    values->addWidget(stimulate_);
+    panel->addLayout(values);
+    hint_=label({});
+    hint_->setObjectName("nmStimulusHint");
+    panel->addWidget(hint_);
+    layout->addWidget(stimulus_);
     auto* commands=new QHBoxLayout;
     pause_=button("nmPause",local("Пауза","Pause"));
     resume_=button("nmResume",local("Продолжить","Resume"));
@@ -254,11 +348,16 @@ NativeQueueDialog::NativeQueueDialog(QMainWindow& host,DesktopPresence& presence
     });
     timer_.setInterval(500);
     connect(&timer_,&QTimer::timeout,this,[this] {poll();});
+    connect(interactive_,&QCheckBox::toggled,this,[this](bool on) {
+        if (on) fixedPaused_=paused_->isChecked();
+        paused_->setChecked(on || fixedPaused_);
+        controls();
+    });
     connect(prepare_,&QPushButton::clicked,this,[this] {prepare();});
     connect(table_,&QTableWidget::itemSelectionChanged,this,[this] {controls();});
     connect(confirm_,&QPushButton::clicked,this,[this] {
         if (phase_!="confirm") return;
-        pending_.insert("paused",paused_->isChecked());
+        pending_.insert("paused",interactive(pending_) || paused_->isChecked());
         send();
     });
     connect(retry_,&QPushButton::clicked,this,[this] {if (phase_=="unknown") send();});
@@ -270,6 +369,7 @@ NativeQueueDialog::NativeQueueDialog(QMainWindow& host,DesktopPresence& presence
     connect(pause_,&QPushButton::clicked,this,[this] {control("pause");});
     connect(resume_,&QPushButton::clicked,this,[this] {control("resume");});
     connect(cancel_,&QPushButton::clicked,this,[this] {control("cancel");});
+    connect(stimulate_,&QPushButton::clicked,this,[this] {control("stimulate");});
     connect(confirmCancel_,&QPushButton::clicked,this,[this] {if (phase_=="cancel") send();});
     connect(close,&QPushButton::clicked,this,&QDialog::hide);
     setProperty("online",false);
@@ -303,6 +403,7 @@ void NativeQueueDialog::resetConnection()
     ++generation_;
     polling_=false;
     workspace_.clear();
+    refreshing_=false;
     endpoint_.clear();
     owner_.clear();
     machine_.clear();
@@ -368,6 +469,7 @@ void NativeQueueDialog::poll()
         }
         owner_=owner;
         machine_=machine;
+        refreshing_=false;
         updateRows(response.value("runs").toArray());
         online(true,local("Диспетчер на связи. Заданий в рабочей папке — %1.",
                           "Dispatcher connected. Runs in this workspace — %1.").arg(rows_.size()));
@@ -398,9 +500,11 @@ void NativeQueueDialog::updateRows(const QJsonArray& rows)
         const auto state=row.value("state").toString();
         const auto origin=row.value("initiatedBy")=="window" ? local("Проектировщик","Designer")
                                                             : local("Браузер","Browser");
+        const auto status=interactive(row) ? stateText(state)+local(" · интерактивный"," · interactive")
+                                           : stateText(state);
         const QStringList values{id, origin,
             QString::number(source.value("amplitude").toDouble(1),'g',17),
-            stateText(state),QStringLiteral("%1 / 3200").arg(row.value("ticks").toInt())};
+            status,QStringLiteral("%1 / 3200").arg(row.value("ticks").toInt())};
         for (int j=0;j<values.size();++j) {
             auto* item=table_->item(i,j);
             if (!item) {
@@ -411,6 +515,11 @@ void NativeQueueDialog::updateRows(const QJsonArray& rows)
         }
         table_->item(i,0)->setData(Qt::UserRole,id);
         table_->item(i,0)->setData(Qt::UserRole+1,state);
+        table_->item(i,0)->setData(Qt::UserRole+2,row.value("mode").toString("fixed"));
+        table_->item(i,0)->setData(Qt::UserRole+3,row.value("scheduled").toVariant());
+        table_->item(i,0)->setData(Qt::UserRole+4,row.value("confirmed").toVariant());
+        table_->item(i,0)->setData(Qt::UserRole+5,row.value("applied").toVariant());
+        table_->item(i,3)->setToolTip(status);
         if (id==selected) target=i;
     }
     if (target>=0) {
@@ -423,7 +532,8 @@ void NativeQueueDialog::updateRows(const QJsonArray& rows)
     table_->setUpdatesEnabled(true);
     if (phase_=="cancel") {
         const auto row=selection();
-        if (row.value("id")!=pending_.value("id") || !canCancel(row.value("state").toString()))
+        if (row.value("id")!=pending_.value("id") || !canCancel(row.value("state").toString()) ||
+            awaitingSchedule(row))
             state("idle",local("Состояние изменилось. Команда отмены не отправлена.",
                                "The state changed. No cancellation was sent."));
     }
@@ -434,21 +544,85 @@ QString NativeQueueDialog::runPath(const QString& id) const
     return QDir::toNativeSeparators(QDir(workspace_).filePath("runs/"+id));
 }
 
+bool NativeQueueDialog::stimulusValues(const QJsonObject& row,int& tick,double& amplitude) const
+{
+    bool integer=false, number=false;
+    const auto text=tick_->text().trimmed();
+    if (text.isEmpty() || text.size()>4 || amplitude_->text().size()>32) return false;
+    tick=text.toInt(&integer);
+    amplitude=amplitude_->text().trimmed().replace(',', '.').toDouble(&number);
+    return integer && QString::number(tick)==text && tick>=row.value("ticks").toInt() && tick<3200 &&
+           number && std::isfinite(amplitude) && amplitude>=0 && amplitude<=1;
+}
+
+void NativeQueueDialog::stimulusControls(const QJsonObject& row,bool ready)
+{
+    const auto id=interactive(row) ? row.value("id").toString() : QString{};
+    if (stimulusId_!=id) {
+        // Never carry an edited draft over to a different run.
+        stimulusId_=id;
+        const QSignalBlocker blockTick(tick_), blockAmplitude(amplitude_);
+        tick_->clear();
+        amplitude_->clear();
+    }
+    stimulus_->setEnabled(!id.isEmpty());
+    stimulus_->setVisible(!id.isEmpty());
+    if (id.isEmpty()) return;
+
+    const int scheduled=row.value("scheduled").toInt();
+    const int completed=row.value("ticks").toInt();
+    const auto count=[](QLabel* field,const QString& message,int value) {
+        field->setProperty("value",value);
+        field->setText(message.arg(value));
+    };
+    count(scheduled_,local("Запланировано %1 из 128","Scheduled %1 of 128"),scheduled);
+    count(confirmed_,local("Подтверждено исполнителем %1","Confirmed by worker %1"),row.value("confirmed").toInt());
+    count(applied_,local("Исполнено %1","Applied %1"),row.value("applied").toInt());
+
+    const auto status=row.value("state").toString();
+    const bool paused=status=="paused" && completed<3200;
+    const bool editable=ready && paused && !awaitingSchedule(row) && scheduled<scheduleLimit;
+    tick_->setPlaceholderText(paused ? QStringLiteral("%1…3199").arg(completed) : QString{});
+    tick_->setEnabled(editable);
+    amplitude_->setEnabled(editable);
+    int tick;
+    double amplitude;
+    const bool valid=stimulusValues(row,tick,amplitude);
+    stimulate_->setEnabled(editable && valid);
+    QString hint;
+    if (!connected_) hint=local("Показаны последние полученные данные.","Showing the last known counts.");
+    else if (row.contains("unconfirmed"))
+        hint=local("Исполнение команды №%1 не подтверждено.","The application of command %1 is unconfirmed.")
+            .arg(row.value("unconfirmed").toString());
+    else if (!canCancel(status)) hint=local("Новые команды не принимаются.","No more commands can be scheduled.");
+    else if (refreshing_) hint=local("Обновляем состояние расчёта…","Refreshing run state…");
+    else if (awaitingSchedule(row)) hint=reason("schedule_pending");
+    else if (scheduled>=scheduleLimit) hint=reason("schedule_full");
+    else if (!paused) hint=local("Для изменения амплитуды дождитесь паузы.","Wait for a pause to change the amplitude.");
+    else if (!valid && (!tick_->text().isEmpty() || !amplitude_->text().isEmpty()))
+        hint=local("Укажите целый номер такта от %1 до 3199 и амплитуду от 0 до 1.",
+                   "Enter an integer tick from %1 to 3199 and an amplitude from 0 to 1.").arg(completed);
+    else
+        hint=local("Команда действует перед указанным тактом. Генератор считывает амплитуду в начале импульсов на тактах 800 и 2400.",
+                   "The command runs before the chosen tick. The generator samples amplitude at pulse starts on ticks 800 and 2400.");
+    hint_->setText(hint);
+}
+
 void NativeQueueDialog::controls()
 {
     const bool sending=phase_=="sending", unknown=phase_=="unknown";
     const bool confirm=phase_=="confirm", cancelling=phase_=="cancel";
     const bool locked=sending || unknown || confirm || cancelling;
-    const bool ready=connected_ && !locked;
+    const bool ready=connected_ && !locked && !refreshing_;
     path_->setReadOnly(locked);
     browse_->setEnabled(!locked);
     connect_->setEnabled(!locked && !path_->text().isEmpty());
     prepare_->setEnabled(ready && !presence_.id().isEmpty());
-    paused_->setEnabled(ready || confirm);
+    interactive_->setEnabled(ready);
+    paused_->setEnabled((ready || confirm) && !interactive_->isChecked());
     confirm_->setVisible(confirm);
     confirm_->setEnabled(connected_ && confirm);
     confirmCancel_->setVisible(cancelling);
-    confirmCancel_->setEnabled(connected_ && cancelling);
     reject_->setVisible(confirm || cancelling);
     retry_->setVisible(unknown);
     retry_->setEnabled(connected_ && unknown);
@@ -456,9 +630,13 @@ void NativeQueueDialog::controls()
     table_->setEnabled(!cancelling && !sending && !unknown);
     const auto selected=selection();
     const auto status=selected.value("state").toString();
-    pause_->setEnabled(ready && status=="running");
-    resume_->setEnabled(ready && status=="paused");
-    cancel_->setEnabled(ready && canCancel(status));
+    const bool pending=awaitingSchedule(selected);
+    confirmCancel_->setEnabled(connected_ && cancelling && !pending &&
+                               selected.value("id")==pending_.value("id") && canCancel(status));
+    pause_->setEnabled(ready && !pending && status=="running");
+    resume_->setEnabled(ready && !pending && status=="paused");
+    cancel_->setEnabled(ready && !pending && canCancel(status));
+    stimulusControls(selected,ready);
     if (selected.isEmpty()) {
         details_->setText(local("Выберите расчёт, чтобы увидеть его источник и папку результатов.",
                                 "Select a run to see its source and results folder."));
@@ -506,10 +684,11 @@ void NativeQueueDialog::prepare()
     QString error;
     if (!FixedFig5Stimulus{amplitude.toDouble()}.valid(error)) return rejectCommand("invalid_amplitude");
     pending_={{"action","submit"},{"experiment","project:variant:Fig5"},{"command",uuid()},
-              {"paused",paused_->isChecked()},{"id",presence_.id()},
+              {"paused",interactive_->isChecked() || paused_->isChecked()},{"id",presence_.id()},
               {"pid",QString::number(QCoreApplication::applicationPid())},
               {"project",snapshot.value("project")},{"revision",snapshot.value("revision")},
               {"channel",first.value("channel")},{"amplitude",amplitude}};
+    if (interactive_->isChecked()) pending_.insert("mode","interactive");
     if (!designer::validSubmission(pending_)) return rejectCommand("instance_unavailable");
     const auto dirty=snapshot.value("dirty").toBool() ? local("есть несохранённые правки","unsaved changes")
                                                         : local("без правок","no unsaved changes");
@@ -522,10 +701,22 @@ void NativeQueueDialog::prepare()
 
 void NativeQueueDialog::control(const QString& action)
 {
-    if (!connected_ || !pending_.isEmpty()) return;
-    const auto id=selection().value("id").toString();
+    if (!connected_ || refreshing_ || !pending_.isEmpty()) return;
+    const auto row=selection();
+    const auto id=row.value("id").toString();
     if (!designer::validId(id)) return;
+    if (awaitingSchedule(row)) return rejectCommand("schedule_pending");
     pending_={{"action",action},{"command",uuid()},{"id",id}};
+    if (action=="stimulate") {
+        int tick;
+        double amplitude;
+        if (!interactive(row)) return rejectCommand("interactive_only");
+        if (row.value("state")!="paused" || stimulusId_!=id) return rejectCommand("invalid_transition");
+        if (row.value("scheduled").toInt()>=scheduleLimit) return rejectCommand("schedule_full");
+        if (!stimulusValues(row,tick,amplitude)) return rejectCommand("invalid_stimulus");
+        pending_.insert("tick",tick);
+        pending_.insert("amplitude",amplitude);
+    }
     if (action=="cancel") {
         state("cancel",local("Отменить расчёт №%1? Будут сохранены только полученные отсчёты.",
                              "Cancel run %1? Only samples already produced will be kept.").arg(id));
@@ -550,14 +741,24 @@ void NativeQueueDialog::send()
             (action=="submit" || pending_.value("id")==id)) {
             focusId_=id;
             setProperty("acceptedId",id);
-            state("accepted",action=="submit"
-                ? local("Диспетчер принял расчёт №%1. Следите за состоянием в очереди.",
-                        "Run %1 was accepted. Check its state in the queue.").arg(id)
-                : local("Команда для расчёта №%1 принята. Проверьте текущее состояние в очереди.",
-                        "Command accepted for run %1. Check the current state in the queue.").arg(id));
+            // The acknowledgement contains no counters. Wait for a fresh list
+            // before acting on the selected run, even if it was paused before.
+            refreshing_=true;
+            if (action=="stimulate") {
+                stimulusId_.clear();
+                state("accepted",describe(pending_)+local(" · принято диспетчером"," · accepted by dispatcher"));
+            } else {
+                state("accepted",action=="submit"
+                    ? local("Диспетчер принял расчёт №%1. Следите за состоянием в очереди.",
+                            "Run %1 was accepted. Check its state in the queue.").arg(id)
+                    : local("Команда для расчёта №%1 принята. Проверьте текущее состояние в очереди.",
+                            "Command accepted for run %1. Check the current state in the queue.").arg(id));
+            }
         } else if (status=="409 Conflict" && reply.size()==2 && reply.value("ok")==false &&
-                   !error.isEmpty() && error!="submission_pending") {
+                   !error.isEmpty() && error!="submission_pending" && error!="outcome_unknown") {
             if (error=="workspace_changed") online(false,reason(error));
+            if (error=="schedule_pending" || error=="schedule_late" || error=="schedule_full" ||
+                error=="invalid_transition") refreshing_=true;
             rejectCommand(error);
         } else {
             online(false,local("Проверка соединения…","Checking connection…"));
