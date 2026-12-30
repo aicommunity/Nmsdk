@@ -6,23 +6,22 @@ import json
 from pathlib import Path
 import re
 import shutil
-import tempfile
 from xml.etree import ElementTree
 import zlib
 
 from background_designer import ADDRESS, VARIANT, refused, request, source, source_id
 from designer_integration import Designer, edit, project_files, valid_uuid, verify_state
 from designer_steps import verify
-from desktop_integration import environment, fig5, launch, uint64
+from desktop_integration import DesktopTemp, environment, fig5, launch, uint64
 from dispatch_integration import Session, command, read, require, sha, stop, until
 from live_designer import step
 from save_designer import operation, snapshot
 
 
-def start(state):
+def start(state, interactive=False):
     row, = state["channels"]
     return command("applicationStart", reset=True, channel=row["channel"], amplitude=row["amplitude"],
-                   **{key: state[key] for key in ADDRESS})
+                   **{key: state[key] for key in ADDRESS}, **({"mode": "interactive"} if interactive else {}))
 
 
 def control(run, action):
@@ -39,7 +38,8 @@ def checked(reply, state, message=None):
     run = reply["run"]
     if run is None and not message:
         return None
-    require(set(run) == {"runId", "source", "phase", "ticks", "initiatedBy", "actor", "command",
+    extras = {"mode", "stimuli", "applied", "unconfirmed"} if "mode" in run else set()
+    require(set(run) == {*extras, "runId", "source", "phase", "ticks", "initiatedBy", "actor", "command",
                          "control", "artifactSha256", "error"} and uint64(run["runId"])
             and valid_uuid(run["control"]) and valid_uuid(run["command"]) and run["error"] == ""
             and run["actor"] in ("window", "browser") and run["initiatedBy"] in ("window", "browser"),
@@ -54,6 +54,24 @@ def checked(reply, state, message=None):
             and 0 <= ticks <= 3200 and (ticks == 3200) == (phase == "completed")
             and (re.fullmatch("[0-9a-f]{64}", run["artifactSha256"]) if phase in ("completed", "cancelled")
                  else run["artifactSha256"] == ""), f"Invalid application boundary {run}")
+    if extras:
+        rows = run["stimuli"]
+        require(run["mode"] == "interactive" and isinstance(rows, list) and len(rows) <= 128 and
+                type(run["applied"]) is int and type(run["unconfirmed"]) is int and run["unconfirmed"] == 0,
+                f"Invalid interactive counts: {run}")
+        seen = {origin["command"]}
+        for event in rows:
+            require(set(event) == {"actor", "command", "tick", "amplitude"} and
+                    valid_uuid(event["command"]) and event["command"] not in seen and
+                    event["actor"] in ("window", "browser") and type(event["tick"]) is int and
+                    0 <= event["tick"] < 3200 and type(event["amplitude"]) in (int, float) and
+                    0 <= event["amplitude"] <= 1, f"Invalid interactive command: {event}")
+            if event["command"] == run["command"]:
+                require(event is rows[-1] and event["actor"] == run["actor"],
+                        "Last application command disagrees with the stimulus list")
+            seen.add(event["command"])
+        require(run["applied"] == sum(event["tick"] < ticks for event in rows),
+                f"Wrong number of changes before tick {ticks}")
     if message:
         require(run["actor"] == "browser" and run["command"] == message["command"],
                 "Application command was not attributed to the portal")
@@ -71,9 +89,14 @@ def advance(previous, run, actor, phase):
             f"Unexpected transition to {phase}: {run}")
 
 
-def prepared(folder, run, state, actor, exe):
+def prepared(folder, run, state, actor, exe, interactive=False):
     """Reconstruct the request using the live address and the actual bytes in both XML files."""
     origin = run["source"]
+    mode = "interactive" if interactive else "fixed"
+    controls = [dict(object="PGenerator", parameter="Amplitude", unit="1")] if interactive else []
+    require((run.get("mode") == "interactive" and run["stimuli"] == [] and
+             run["applied"] == run["unconfirmed"] == 0) if interactive else "mode" not in run,
+            "Reset in the wrong mode or with stale commands")
     expected = source(dict(start(state), command=run["command"]), state["dirty"])
     require(run["phase"] == "paused" and run["ticks"] == 0 and run["initiatedBy"] == run["actor"] == actor
             and origin == dict(expected, modelSha256=origin["modelSha256"]), "Wrong application at reset")
@@ -108,9 +131,9 @@ def prepared(folder, run, state, actor, exe):
             and record["run"] == dict(runId=run["runId"], ownerId=ids["owner"], machineId=ids["machine"],
                                       instanceId=state["id"], projectId=source_id(state["project"]),
                                       revision=source_id(state["revision"]), execution="application",
-                                      mode="fixed", initiatedBy=actor)
+                                      mode=mode, initiatedBy=actor)
             and record["channels"] == [dict(channelId=source_id(origin["channel"]), frequencyHz=8000,
-                                             targetTicks="3200", controls=[])], "Invalid live request")
+                                             targetTicks="3200", controls=controls)], "Invalid live request")
     return {p: sha(p) for p in (folder / "identity.json", home / "request.json", home / "inputs.json",
                                *(frozen / name for name in names))}
 
@@ -186,6 +209,7 @@ def wait_completed(api, state, initial):
         nonlocal last_tick
         run = current(api, state)
         require(run["ticks"] >= last_tick and run["phase"] in ("running", "completed")
+                and run.get("mode") == initial.get("mode") and run.get("stimuli") == initial.get("stimuli")
                 and run["command"] == initial["command"] and run["actor"] == initial["actor"]
                 and run["runId"] == initial["runId"] and run["source"] == initial["source"]
                 and run["initiatedBy"] == initial["initiatedBy"], f"Wrong live generation: {run}")
@@ -379,13 +403,13 @@ def exercise(api, args, browser, original, other, roots, steps):
     return dict(edited=edited, original=original_result, cancelled=cancelled, exit=exit_result)
 
 
-def captures(steps, out, roots):
+def captures(steps, out, roots, schedule=False):
     log = steps / "live.txt"
     events = log.read_text(encoding="utf-8").splitlines()
     require(events[-1:] == ["OK PASS"] and all(line.startswith("OK ") for line in events),
             "Incomplete Qt evidence")
     images = []
-    for i in range(1, 11):
+    for i in (range(11, 17) if schedule else range(1, 11)):
         image = steps / f"{i:02}.png"
         require(image.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), f"Invalid capture {image.name}")
         images.append(sha(image))
@@ -395,7 +419,8 @@ def captures(steps, out, roots):
     require(len(set(images)) == len(images), "Indistinguishable Qt states, verify offscreen fonts")
     if out:
         shutil.copyfile(log, out / log.name)
-        shutil.copyfile(steps / "exit.json", out / "qt-exit.json")
+        if not schedule:
+            shutil.copyfile(steps / "exit.json", out / "qt-exit.json")
         for i, folder in enumerate(roots, 1):
             shutil.copytree(folder, out / f"desktop-{i:02}")
     return len(events)
@@ -407,13 +432,14 @@ def main():
     for name in paths:
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--browser", choices=("chromium", "firefox"))
+    parser.add_argument("--schedule", action="store_true", help="Drive the interactive Fig5 schedule in Designer")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     for name in paths:
         setattr(args, name, getattr(args, name).resolve(strict=True))
     require(not args.driver.samefile(args.gui), "Separate Qt driver and regular GUI required")
     files = fig5(args.project)
-    with tempfile.TemporaryDirectory(prefix="nm-a-") as root, ExitStack() as stack:
+    with DesktopTemp(prefix="nm-a-") as root, ExitStack() as stack:
         base = Path(root).resolve()
         instances, copies = base / "instances", base / "copies"
         for path in (instances, copies, base / "ipc"):
@@ -446,8 +472,12 @@ def main():
             browser = ApplicationBrowser(stack, args, session)
         elif args.out:
             args.out.mkdir(parents=True, exist_ok=False)
-        report = exercise(api, args, browser, original, other, roots, steps)
-        report["qt_checks"] = captures(steps, args.out, roots)
+        if args.schedule:
+            from application_interactive import exercise as drive
+        else:
+            drive = exercise
+        report = drive(api, args, browser, original, other, roots, steps)
+        report["qt_checks"] = captures(steps, args.out, roots, args.schedule)
         require(project_files(base, files) == before and not any(copies.iterdir()),
                 "Application run modified an open project or saved a copy")
         require({p.name: sha(p) for p in session.project.iterdir()} == session.before
@@ -462,6 +492,14 @@ def main():
               "exact cancelled prefix", "immutable artifacts", "no implicit save", "empty queue",
               "confirmed hidden exit", "zero-tick cancellation receipt", "second GUI survived"]
     checks += ["browser lost reply", "lost start recovered after reload"] if args.browser else ["dispatcher restart"]
+    if args.schedule:
+        checks = ["two private GUI processes", "window interactive reset", "Qt and portal schedule",
+                  "receipt replay", "stale control refused", "command conflict", "portal resume",
+                  "four verified writes", "nine columns match standalone worker", "initial amplitude restored",
+                  "portal interactive reset", "declined and confirmed Qt cancellation", "unsaved edit preserved",
+                  "first archive unchanged", "independent second window", "empty queue"]
+        if args.browser:
+            checks.append("lost stimulus reply")
     print(json.dumps(dict(report, status="passed", checks=checks, browser=args.browser, language=language,
                           gui_sha256=sha(args.gui), driver_sha256=sha(args.driver)), indent=2))
 

@@ -4,11 +4,10 @@ from contextlib import ExitStack
 import json
 from pathlib import Path
 import shutil
-import tempfile
 
 from background_designer import check_origin, check_snapshot, measure, refused, request, source
 from designer_integration import Designer, edit, project_files, valid_uuid, verify_state
-from desktop_integration import environment, fig5, instances_reply, launch, uint64
+from desktop_integration import DesktopTemp, environment, fig5, instances_reply, launch, uint64
 from dispatch_integration import Session, command, read, require, sha, stop, submit, until
 from live_designer import step
 
@@ -185,7 +184,7 @@ def main():
         setattr(args, name, getattr(args, name).resolve(strict=True))
     require(not args.driver.samefile(args.gui), "A separate live GuiLayoutAudit executable is required")
     files = fig5(args.project)
-    with tempfile.TemporaryDirectory(prefix="nm-q-") as root, ExitStack() as stack:
+    with DesktopTemp(prefix="nm-q-") as root, ExitStack() as stack:
         base = Path(root).resolve()
         instances, copies = base / "instances", base / "copies"
         for folder in (instances, copies, base / "ipc"):

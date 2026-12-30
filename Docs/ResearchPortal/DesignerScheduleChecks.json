@@ -1,0 +1,4420 @@
+{
+  "status": "passed",
+  "checks": [
+    "07.02"
+  ],
+  "revision": "1bed435439301b8e8d8e7a428c8a8190e08adedb",
+  "date": "2026-12-30",
+  "report": "DesignerSchedule.md",
+  "report_sha256": "c66bde7e4d75904cdd6a5c4b46f0eb96f0346feaecd8f259371cb9437fa73035",
+  "attachments": {
+    "IntegrationChecks.json": "05eb8b0e5a93f03968b610697fb08df9cab716e6a82772adb465fa28fb33f6c0",
+    "TickJournalChecks.json": "31a358cb2682da9e5382952149577404e41374928af5ae4f349e02c345b30fd7",
+    "WorkerScheduleChecks.json": "f921f7c41b3d36c73b0df7f6c7c27523cb8cc4fa26d95f491960934a6b151b08",
+    "ScheduleDeliveryChecks.json": "0a68588b04996452ce0683404774bb4bb5fa03f3d982fe25a9badee748965811"
+  },
+  "scope": "Fig5 on channel 0, fixed or interactive, local application or independent worker",
+  "export_patch_sha256": "1614d44d917ecdd44a7b87275a47064fbdb745be088d14be094a1096c8f2d676",
+  "source_sha256_lf": {
+    "App/NeuroModeler/ApplicationRunDialog.cpp": "53bef33440053dc1d1f8ff6833bc4b9b656707cbfeb99e1da14441a75aea3527",
+    "App/NeuroModeler/ApplicationRunDialog.h": "d026ce24b445f5ff3e071a58389276b83e3894a1cbf2388a989ea3473edea9d6",
+    "App/NeuroModeler/DesignerCommands.cpp": "ce3ca3515aac3d5b95abe5bf5298b585859b4e0f485f73227b9a039b494a0b49",
+    "App/NeuroModeler/DesignerExperiment.cpp": "e4303c7b8100469c011b9a72549785b5657e4a531710bd4576cc48582350fae8",
+    "App/NeuroModeler/DesignerExperiment.h": "70a90f4a27a598403c1e7cbe50bea216bcd3f8105ae2c348274aac54118cbde2",
+    "App/NeuroModeler/Fig5Recording.h": "13057d414b31c9009c1e11e45ef8b5aebfd3736c62f6e2ed1efb2727d0e5530f",
+    "App/NeuroModeler/Fig5Sample.h": "d13b298411331a700beda2a15e39bc4b11cf5e882da92cde82dffc039c1a39a5",
+    "App/NeuroModeler/NativeQueueDialog.cpp": "6d1099ef7ff4f53e846de9dd4463d423a36de1d5076ee0a9b611169538a90d92",
+    "App/NeuroModelerConsole/PortalWorker.cpp": "085e25619ab08e4bd1d21fc3376b859049c90ecea16a71d0245570fe81c5e420",
+    "App/ResearchPortal/ApplicationFiles.cpp": "c417724ebe7cd9dea33128a68a0d973f533e7e23226b191ccc22fed546cfa7fe",
+    "App/ResearchPortal/ApplicationFiles.h": "be1cb0f9c45e0b61825647c9056c49f0ac7abb31e8580aba63e77808c878b25d",
+    "App/ResearchPortal/CMakeLists.txt": "a706fa3796dc7dc2dbef66464ce4be42c776aa182c19861e47d37a41d5f3e854",
+    "App/ResearchPortal/CanonicalFig5.h": "c41fa8c218882d08567fc5f871aea99e63f22ee639aad3d9725b5a8eb6989366",
+    "App/ResearchPortal/DesignerSource.h": "28935fa079ec203023d32ae8be8b6ab775bb4c6cef039f6270d9b4eca10c7424",
+    "App/ResearchPortal/DesktopPresence.protocol.h": "29ffb3751b5ad8a5b56db1442799adf0ad1400f6f57a01b02570a7cf704e8738",
+    "App/ResearchPortal/ExperimentRecord.cpp": "00b397c00a5a8fc5fa34b94bc00dbd5bbcfc370a161548e24ecab835ccb851d4",
+    "App/ResearchPortal/ExperimentRecord.h": "1c1d22ea005904a1a563fcfcd444e98eb4d62a2916df8d423aaf4ec587c2d3e5",
+    "App/ResearchPortal/Fig5Amplitude.h": "cbeb2db27fc1fb0cfe6b51c49531bd0235b9b8719916e2d06e6bf4062bfe0342",
+    "App/ResearchPortal/Fig5Journal.cpp": "b6135cb7e20be3d3661525312cf6920be5a692a97568cb8561f864cfbe4184f3",
+    "App/ResearchPortal/Fig5Journal.h": "4ca08b199f51640f6f0c35f4c847802d0327bb1d28baba9b3e01dc83e858f6ac",
+    "App/ResearchPortal/Fig5Model.h": "d477932c8c60450fac1b161b69c58f944952b1e6e84411accbda04aa81b1570f",
+    "App/ResearchPortal/Fig5Schedule.cpp": "2ae829934ae7ac9cf2377a4c9f417fc20757f4f2ebc6cd34629c1e3c03f184fd",
+    "App/ResearchPortal/Fig5Schedule.h": "d17c44825fcfeeedbad98c615fd48e29b23ee32bf1c4435be0947c350de6d158",
+    "App/ResearchPortal/Fig5Stimulus.h": "0590c719aea64815f43864314f04126d18720e44d02969a4a6124ae4539ee19e",
+    "App/ResearchPortal/PortalBridge.cpp": "13f1e86f81ef6df66be35a6a2228dca839ba427df03cba85d5d48551bb85ee66",
+    "App/ResearchPortal/RunFiles.cpp": "1202f762e756ebd26255b1a9e105d136a0626e501c267711e443c61ad65e04f7",
+    "App/ResearchPortal/RunFiles.h": "f7e6d1cdcf2f3322ee02dc8dbfe37e2ee591deccc59880cdb92d87611ce2b334",
+    "App/ResearchPortal/RunQueue.cpp": "ae549c98584a0e1a1d46bcc57c14341535480fb88b0ab600f88acee1dd7b9b08",
+    "App/ResearchPortal/RunQueue.h": "4d15ca5c7b8a4d5e72e3da3f441a6bf91ba77aff926ad2a33db94504556509a9",
+    "App/ResearchPortal/web/dispatch.js": "9d3b6deedaafdaf58d87042f0cb8d08137fc14313109075b094f5b89bee0954a",
+    "App/ResearchPortal/web/index.html": "7bbcf3c9e0a765cd0731112d7d747023a2831e5a0c448cdd7a07bfc4d40d73cd",
+    "App/ResearchPortal/web/portal.css": "00f12c3128551ff1e52e206ada08b46e18a7bc9613410932b9da3f5adc0b2213",
+    "Scripts/ResearchPortal/application_browser.py": "794a2598ba078c47c6ab6fd54e431592d582601b6c5e6895b475fbc5af53e7ae",
+    "Scripts/ResearchPortal/application_interactive.py": "7a03b0240ef56c331a74c3fb576bb48d881f3477c38e97ba1dad4681ae88a18c",
+    "Scripts/ResearchPortal/application_run.py": "271d5808e1c5b3ca89b005d420b60f4900be0c4c4d0f21c9e82d1f85aeb37965",
+    "Scripts/ResearchPortal/background_designer.py": "1532d698694263e3eb6d587724362b0ca04e821fc1c1883929b93338ac15db5c",
+    "Scripts/ResearchPortal/browser_dispatch.py": "f0716420062b234a7c8b66071cc0583ee0bd461e6bca0e7a59153eae12ea0df7",
+    "Scripts/ResearchPortal/browser_instances.py": "800a3b5c024054afdb48569a5f24f7db57d5ad27c8a601315302abb9f70b4c10",
+    "Scripts/ResearchPortal/designer_integration.py": "001cddcfbdaccdb7cedc4a06134758c619d05aa10eef99ce956e7cfd746d069e",
+    "Scripts/ResearchPortal/designer_steps.py": "f10d3f166719aa5328d6d4500e30bab8a1c0e3872f6360300d19984095fab154",
+    "Scripts/ResearchPortal/desktop_integration.py": "4f11def6ae4f97558dad6a0f7c0bd51201206ea5361fe593ed4f7d79debe57b2",
+    "Scripts/ResearchPortal/dispatch_integration.py": "c153c9208ee20b79bcd093febc1d10b31b8024e65c379bf708dec1f8484eb363",
+    "Scripts/ResearchPortal/live_designer.py": "67a94aa158684fa249ec3a303f08c8eb6447a6cf3a3e8d46aba57ed6d4bcf2d4",
+    "Scripts/ResearchPortal/native_browser.py": "7ea6db36192e030d18a5b2af4f4b1c9dcf5eff710078b28f1e4bf8042fa21c05",
+    "Scripts/ResearchPortal/native_queue.py": "5f3db3793482001f08250d3d02ece62ae3d70b7d86d159df1db48c0159701f5b",
+    "Scripts/ResearchPortal/save_designer.py": "6dbaae26ae168cdecba90244b7f47c909227f4ef7482a424b0e3169353464627",
+    "Scripts/ResearchPortal/schedule_clients.py": "5802e470dc2e654b946b540ab1cedf2884cdc4edff356eb990af20a1560fb76d",
+    "Scripts/ResearchPortal/schedule_delivery.py": "a2adea608b9f982b99181c1c8bd73be9761ca5687c08c70265b7d0c0c211b072",
+    "Scripts/ResearchPortal/test_schedule_delivery_lesson.py": "e62de7f2a6a4da12399878d1f4821c4bd27b04eaf8b6018d666f249fbb3f2574",
+    "Scripts/ResearchPortal/windows_control.py": "4b08b21465249e9c93065eecc2b013fb664bc7a5490f9f34e6c112e9b780fef6",
+    "Scripts/ResearchPortal/worker_interactive.py": "cbb71586cf67ee5dba3383c4705f59faa86d5a342c9d42cf1937b73b093907e8",
+    "Scripts/StructuralTraining/probe.py": "c090ca170f90721191d5c1828caf87400c50a4a5f31ca18d96ba85e01e7f78c6",
+    "Tests/Integration/GUI/ApplicationRunChecks.h": "5fa3bc1460ea535cb4c5f1aeab3aa80fb67f364ed690946f8a3d0c60e7c33e7a",
+    "Tests/Integration/GUI/DesignerExperimentChecks.h": "759defcd3f011fbfe0b3c497a970b930a8f0214d73798aebe34a604d6928ebd2",
+    "Tests/Integration/GUI/NativeQueueChecks.h": "4a00a11e05923484a3698d13029335b5a6b5eb0217c116f20d1dcc56d7abd9ad",
+    "Tests/Integration/ResearchPortal/ApplicationFilesTest.cpp": "34d33f19c9de1a8fc7b48cb443be2c33a05ac4055bf92a9b0384af2319ff97b7",
+    "Tests/Integration/ResearchPortal/CMakeLists.txt": "153cf4ac32fd0013505411cd9a5a511bf1e9a18a764b2878dd07de10125712a5",
+    "Tests/Integration/ResearchPortal/CanonicalFig5Test.cpp": "5565ed2e51ee46186e580ff5ce925daa5a92aba7b54343b4227bf9110c478373",
+    "Tests/Integration/ResearchPortal/ExperimentRecordTest.cpp": "1f50effb7d1ac399067363adbfeb38e33e70ee043c56d65f9065d0e8cfb48bb8",
+    "Tests/Integration/ResearchPortal/Fig5JournalTest.cpp": "da808eb30b8c50bc1b1166bd89c7c1c0adf47a0034a66e54993439dc4b96b914",
+    "Tests/Integration/ResearchPortal/Fig5NativePulseTest.cpp": "52b23b00779f6b0ae6317d407c2695d01207296f587e1ef4e1a671c8a0ca9add",
+    "Tests/Integration/ResearchPortal/Fig5PulseTraceTest.cpp": "20d20d22f8cf8730538acc77867df77b188c29648c63255a36765af656ce5132",
+    "Tests/Integration/ResearchPortal/Fig5ScheduleTest.cpp": "3990b4877dd93be132f2c9612b3b7ce3432e44b74d96b1f4c27e3a8e0ccb185f",
+    "Tests/Integration/ResearchPortal/NativeQueueTest.cpp": "c220b6382713b9c58492fe09235b1c68825ec9e7802b9ddb30cf957e2ce0555e",
+    "Tests/Integration/ResearchPortal/PortalServerTest.cpp": "fcb3c81026062b4ede923eecde38b500853c16f498c8870a194fa9107e002729",
+    "Tests/Integration/ResearchPortal/RunFilesTest.cpp": "91b715eb2d61d1b3148d9c1cd87dfc3f9b1b9ffea718b6d87eba41a7094eafbf"
+  },
+  "technical": {
+    "interim": {
+      "passed": 106,
+      "total": 106,
+      "log_sha256": "daa037bc89377187177347ce1e6b9425eac61596af62bccf191b65e0599d9481"
+    },
+    "before_cleanup_change": {
+      "passed": 105,
+      "total": 106,
+      "log_sha256": "498a8e4bbe15ca110fc245820d1af779f355a320d9da64c206c30b9c14024c49"
+    },
+    "failure": "ResearchPortal.Native.chromium WinError 5 during temporary executable cleanup",
+    "queue_at_failure": [
+      {
+        "state": "completed",
+        "ticks": 3200
+      },
+      {
+        "state": "completed",
+        "ticks": 3200
+      },
+      {
+        "state": "cancelled",
+        "ticks": 0
+      }
+    ],
+    "cleanup_change": "d709bb2b5965285eb4ae251e831a46e08a8c2c38",
+    "after_cleanup_change": {
+      "passed": 106,
+      "total": 106,
+      "log_sha256": "eddb5850b34c2848fb0cf133d347b184299f9c4c1ff84fb242daa86c83e8c195"
+    }
+  },
+  "platforms": {
+    "10.245.1.11": {
+      "binaries": {
+        "GuiLayoutAudit": "6b0bf8a0f8aea11eec93aec4aab07a810fc2ae4c93a5a3b1f8fbec3315148ebf",
+        "NeuroModeler": "885c7432971f01ff6ac267d40749fa92877342455635425756a5ad42ab64b4b0",
+        "NeuroModelerConsole": "8369f8b4b85b92907716a72e3595ba3cedfb819048016f960c04d817b57761eb",
+        "NeuroModelerPortal": "c0c007bb3c28fce7df0f67328c4db6188201c5e98c19c2a3e152fbbfef241fce",
+        "NeuroModelerDispatcher": "101e70ef9d10da6ec3fcdfdc190e38092ef83aefbae2e07860faa7e7c85b70b5",
+        "ApplicationFilesTest": "25a11f682b9e5c074ab3eca9b56e45a9026e4669972daa348ba7b13f3f1e4f09",
+        "PortalServerTest": "3dc5010dea1c8b537b1c63ae916cf53e811b4e90688afff4781b576ca486fc87"
+      },
+      "qt": "5.15.3",
+      "clients": {
+        "http": {
+          "report": {
+            "completed": {
+              "runId": "15075200865967315337",
+              "initiatedBy": "window",
+              "actor": "browser",
+              "stimuli": [
+                {
+                  "actor": "window",
+                  "amplitude": 0.25,
+                  "command": "35539086-bdab-449c-a7e2-39742534789e",
+                  "tick": 800
+                },
+                {
+                  "actor": "browser",
+                  "amplitude": 0.75,
+                  "command": "d9ed0c32-b020-47ce-989f-a882f346d1bb",
+                  "tick": 800
+                },
+                {
+                  "actor": "browser",
+                  "amplitude": 0.5,
+                  "command": "6221df74-eea2-444c-9647-23cde043f080",
+                  "tick": 801
+                },
+                {
+                  "actor": "window",
+                  "amplitude": 0.5,
+                  "command": "60cb0aff-4a51-4dfb-a986-73e270e583e8",
+                  "tick": 802
+                }
+              ],
+              "applied": 4,
+              "receiptSha256": "c248452348ed91625c401521f486e339a09280151ea948f66ab36f54a62c59cd",
+              "outcome": "completed",
+              "ticks": "3200",
+              "changes": [
+                {
+                  "accepted": 0.25,
+                  "actor": "window",
+                  "channelId": "16414895435802496339",
+                  "commandId": "1",
+                  "completedTicks": "800",
+                  "modelTimeSeconds": 0.1,
+                  "order": "0",
+                  "previous": 1,
+                  "runId": "15075200865967315337",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.75,
+                  "actor": "browser",
+                  "channelId": "16414895435802496339",
+                  "commandId": "2",
+                  "completedTicks": "800",
+                  "modelTimeSeconds": 0.1,
+                  "order": "1",
+                  "previous": 0.25,
+                  "runId": "15075200865967315337",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.5,
+                  "actor": "browser",
+                  "channelId": "16414895435802496339",
+                  "commandId": "3",
+                  "completedTicks": "801",
+                  "modelTimeSeconds": 0.100125,
+                  "order": "0",
+                  "previous": 0.75,
+                  "runId": "15075200865967315337",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.5,
+                  "actor": "window",
+                  "channelId": "16414895435802496339",
+                  "commandId": "4",
+                  "completedTicks": "802",
+                  "modelTimeSeconds": 0.10025,
+                  "order": "0",
+                  "previous": 0.5,
+                  "runId": "15075200865967315337",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                }
+              ],
+              "signalSha256": "f8c47bbcc404878c30a53dabf9019f3f532c59e15289b47754cb192d01d13300",
+              "traceSha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+              "artifactSha256": "289750604a0c2670f9f49fe85278283c2ffb4c02e5f22068a3dfd50f585ba4e5",
+              "scheduled": 4
+            },
+            "cancelled": {
+              "runId": "4474851690810645614",
+              "initiatedBy": "browser",
+              "actor": "window",
+              "stimuli": [
+                {
+                  "actor": "browser",
+                  "amplitude": 0.25,
+                  "command": "b5be1ba3-384e-4e1a-89e8-c776add0397b",
+                  "tick": 800
+                }
+              ],
+              "applied": 0,
+              "receiptSha256": "93e529b83e9372d2ab2bb5feacbdd765e47afb9a09aa417345b3980e15fc8146",
+              "outcome": "cancelled",
+              "ticks": "0",
+              "changes": [],
+              "signalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "artifactSha256": "f57f70ebc4a3fa6b93369c105dc2c03795ba323d8d02e4bf7d5de7c91eaa8622",
+              "scheduled": 1
+            },
+            "qt_checks": 128,
+            "status": "passed",
+            "checks": [
+              "two private GUI processes",
+              "window interactive reset",
+              "Qt and portal schedule",
+              "receipt replay",
+              "stale control refused",
+              "command conflict",
+              "portal resume",
+              "four verified writes",
+              "nine columns match standalone worker",
+              "initial amplitude restored",
+              "portal interactive reset",
+              "declined and confirmed Qt cancellation",
+              "unsaved edit preserved",
+              "first archive unchanged",
+              "independent second window",
+              "empty queue"
+            ],
+            "browser": null,
+            "language": "ru",
+            "gui_sha256": "885c7432971f01ff6ac267d40749fa92877342455635425756a5ad42ab64b4b0",
+            "driver_sha256": "6b0bf8a0f8aea11eec93aec4aab07a810fc2ae4c93a5a3b1f8fbec3315148ebf"
+          },
+          "states": [
+            {
+              "control": "2302cb28-49ad-43bb-9b2d-10f36392364c",
+              "command": "a1289a82-9f7d-4316-8d7e-46fdc8c86748",
+              "runId": "15075200865967315337",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "control": "26084203-c8ab-4c1d-9cef-9a8e9df42607",
+              "command": "35539086-bdab-449c-a7e2-39742534789e",
+              "runId": "15075200865967315337",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "b0f9d94798ade5e3bfda5df9bdd2bca9a85f1b9c9950609c1d34e8f2e2d251b2"
+            },
+            {
+              "control": "bd26f4b4-1c50-4460-a46a-cf4f06992da1",
+              "command": "60cb0aff-4a51-4dfb-a986-73e270e583e8",
+              "runId": "15075200865967315337",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "6f5a89f7eb928b54e9d46bccc7b5f59d72e7a7af693f49d83e9fc73bea614c83"
+            },
+            {
+              "control": "9031f9db-2089-4f9c-8202-8890eece3ab6",
+              "command": "cfb94d65-8c6c-4340-88c6-a12d6baa1659",
+              "runId": "15075200865967315337",
+              "actor": "browser",
+              "phase": "completed",
+              "ticks": 3200,
+              "applied": 4,
+              "stimuli_sha256": "6f5a89f7eb928b54e9d46bccc7b5f59d72e7a7af693f49d83e9fc73bea614c83"
+            },
+            {
+              "control": "c6a7efb9-0f2c-47dd-9a95-bba15aa8f163",
+              "command": "b5be1ba3-384e-4e1a-89e8-c776add0397b",
+              "runId": "4474851690810645614",
+              "actor": "browser",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "a55e463450f270a9c9826ff2461a803eafdebc301d5b26d20c6685ce3b4da277"
+            },
+            {
+              "control": "310f4f32-9a2b-475b-8420-3bebff5c47ff",
+              "command": "fbe852d8-f165-471c-a457-162e65198fd4",
+              "runId": "4474851690810645614",
+              "actor": "window",
+              "phase": "cancelled",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "a55e463450f270a9c9826ff2461a803eafdebc301d5b26d20c6685ce3b4da277"
+            }
+          ],
+          "captures": {
+            "qt-11.png": "e26d052d63815e91f0fb7768ff575780a4c8282ed5d326efc5467b205a3e91fb",
+            "qt-12.png": "ec04d2b009597064fd1e78ab740cd96c80dbfa7efe57ed1d2da13b3e6a2c754d",
+            "qt-13.png": "e6fa101fa283369a10cb8827d1c711d20321b231f4c149eea9d1ff4941c8ffaf",
+            "qt-14.png": "56f08dd7da4513726b3ec411071573568d3563a350bc0e4df3aefc8b102ceff2",
+            "qt-15.png": "4468d12b4ba73223114e5d7cd3d239b390b5d7e05d471d4bb361045cee9aa391",
+            "qt-16.png": "e963dcba43bc79dd2b3ad7d1ffebf49dbd1a2fb05b51d603ef48f3ccf3d1fca0"
+          },
+          "log_sha256": "4d7f76801a577ff5f6278eb18960bf3774519ffd6a5ad8db3b528910e5636cfd",
+          "completed": {
+            "request": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "16414895435802496339",
+                  "controls": [
+                    {
+                      "object": "PGenerator",
+                      "parameter": "Amplitude",
+                      "unit": "1"
+                    }
+                  ],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "6b0bf8a0f8aea11eec93aec4aab07a810fc2ae4c93a5a3b1f8fbec3315148ebf",
+                "experiment": "project:variant:Fig5",
+                "snapshotSha256": "1f10df79e78f05c78a47a84302862b4223193160bb9ed4691a1e514da99b76a5",
+                "source": {
+                  "amplitude": 1,
+                  "channel": "68265c33-23ad-4aad-992c-bf070dd42e96",
+                  "command": "a1289a82-9f7d-4316-8d7e-46fdc8c86748",
+                  "dirty": false,
+                  "id": "11829197737971944828",
+                  "modelSha256": "76b2caae16bf849fa9c0016200b09ec10cd83f928ee66d221adf050f724a32a0",
+                  "pid": "4101086",
+                  "project": "f1039db3-fdae-47db-a809-28f55f212c39",
+                  "revision": "07eca056-9f24-409a-b4a5-35877441cc81"
+                }
+              },
+              "run": {
+                "execution": "application",
+                "initiatedBy": "window",
+                "instanceId": "11829197737971944828",
+                "machineId": "7615941375097678604",
+                "mode": "interactive",
+                "ownerId": "3668969954535143723",
+                "projectId": "14647552641856535034",
+                "revision": "12753724159165250358",
+                "runId": "15075200865967315337"
+              }
+            },
+            "inputs": {
+              "applicationVersion": "0.0.0.0 (unknown:unknown)",
+              "channelIndex": 0,
+              "experiment": "project:variant:Fig5",
+              "files": [
+                {
+                  "bytes": 13244,
+                  "path": "Model_00.xml",
+                  "sha256": "ba0a2502a1e02ec4500067cee095fdd1fce00b64cb96b62ba34a3d181e1a13c4"
+                },
+                {
+                  "bytes": 12511,
+                  "path": "Parameters_00.xml",
+                  "sha256": "8bd6525dd723c0d9b8b92c08090162f2a8a3c3dcd8b7d235617a059a0fc3cb27"
+                }
+              ],
+              "frequencyHz": 8000,
+              "generator": {
+                "amplitude": 1,
+                "delaySeconds": 0.1,
+                "frequencyHz": 5,
+                "pulseSeconds": 0.001
+              },
+              "reset": true,
+              "source": {
+                "amplitude": 1,
+                "channel": "68265c33-23ad-4aad-992c-bf070dd42e96",
+                "command": "a1289a82-9f7d-4316-8d7e-46fdc8c86748",
+                "dirty": false,
+                "id": "11829197737971944828",
+                "modelSha256": "76b2caae16bf849fa9c0016200b09ec10cd83f928ee66d221adf050f724a32a0",
+                "pid": "4101086",
+                "project": "f1039db3-fdae-47db-a809-28f55f212c39",
+                "revision": "07eca056-9f24-409a-b4a5-35877441cc81"
+              },
+              "startTimeSeconds": 0,
+              "targetTicks": 3200,
+              "version": 1
+            }
+          },
+          "cancelled": {
+            "request": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "16414895435802496339",
+                  "controls": [
+                    {
+                      "object": "PGenerator",
+                      "parameter": "Amplitude",
+                      "unit": "1"
+                    }
+                  ],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "6b0bf8a0f8aea11eec93aec4aab07a810fc2ae4c93a5a3b1f8fbec3315148ebf",
+                "experiment": "project:variant:Fig5",
+                "snapshotSha256": "79d2b7d4af8b86f448a4fbe71344809106cd5094dc871c2670fc0779d44277b1",
+                "source": {
+                  "amplitude": 0.5,
+                  "channel": "68265c33-23ad-4aad-992c-bf070dd42e96",
+                  "command": "1c352104-df92-4de6-b951-9ed836809814",
+                  "dirty": true,
+                  "id": "11829197737971944828",
+                  "modelSha256": "66d1ec30d940ba275a7b881e7efb3bb6f77fe8d024abd05e225086f5d5caa8fd",
+                  "pid": "4101086",
+                  "project": "f1039db3-fdae-47db-a809-28f55f212c39",
+                  "revision": "f547a2db-e1a2-4150-99e7-47837e131fe5"
+                }
+              },
+              "run": {
+                "execution": "application",
+                "initiatedBy": "browser",
+                "instanceId": "11829197737971944828",
+                "machineId": "7615941375097678604",
+                "mode": "interactive",
+                "ownerId": "3668969954535143723",
+                "projectId": "14647552641856535034",
+                "revision": "14453707293575035851",
+                "runId": "4474851690810645614"
+              }
+            },
+            "inputs": {
+              "applicationVersion": "0.0.0.0 (unknown:unknown)",
+              "channelIndex": 0,
+              "experiment": "project:variant:Fig5",
+              "files": [
+                {
+                  "bytes": 13246,
+                  "path": "Model_00.xml",
+                  "sha256": "8b89dada8950500025362f322ca1a37a0d009bdf69588ff46313492ca9d09745"
+                },
+                {
+                  "bytes": 12513,
+                  "path": "Parameters_00.xml",
+                  "sha256": "37b0c30bc30c2a8b0336ed84b6ceefa786629e1ba5df4c10f9f8923a5ab95d70"
+                }
+              ],
+              "frequencyHz": 8000,
+              "generator": {
+                "amplitude": 0.5,
+                "delaySeconds": 0.1,
+                "frequencyHz": 5,
+                "pulseSeconds": 0.001
+              },
+              "reset": true,
+              "source": {
+                "amplitude": 0.5,
+                "channel": "68265c33-23ad-4aad-992c-bf070dd42e96",
+                "command": "1c352104-df92-4de6-b951-9ed836809814",
+                "dirty": true,
+                "id": "11829197737971944828",
+                "modelSha256": "66d1ec30d940ba275a7b881e7efb3bb6f77fe8d024abd05e225086f5d5caa8fd",
+                "pid": "4101086",
+                "project": "f1039db3-fdae-47db-a809-28f55f212c39",
+                "revision": "f547a2db-e1a2-4150-99e7-47837e131fe5"
+              },
+              "startTimeSeconds": 0,
+              "targetTicks": 3200,
+              "version": 1
+            }
+          }
+        }
+      },
+      "fixed": {
+        "edited": {
+          "ticks": 3200,
+          "sha256": "c05dff4d80f923ba12199ade27468426022374912a997eaf6439893dc3b4d692",
+          "responses_sha256": "bf274e41f31163cf9c2dae42a43330c70ad7c168dd2456a53758c53c76d3feaf",
+          "amplitude": 0.5,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.03695468303815211,
+            1.0,
+            1.0000555937127211,
+            0.03678747212109569,
+            1.0,
+            1.0000224700684193,
+            0.5
+          ],
+          "runId": "123865287798297794",
+          "initiatedBy": "window",
+          "actor": "window",
+          "receipt_sha256": "9a1b7ad76b54ed4f2c37a04cce8d80444913a5a5a898b3174cfe0d28b7aa6694",
+          "artifact_sha256": "80b9baee39768c78845b96ed40227da919357e349593ba0bae1872e58c52f7e2"
+        },
+        "original": {
+          "ticks": 3200,
+          "sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+          "responses_sha256": "99be813b1e1f2196358ed5ec9b7eff6fd6ed9b6cb0b42c6d3deaeb4b93c4b8a5",
+          "amplitude": 1,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "runId": "16368349095956797800",
+          "initiatedBy": "browser",
+          "actor": "browser",
+          "receipt_sha256": "7d134d2ec614755b79797e546f145d192a01e5e519d53bb5886c9dbf24dca2c8",
+          "artifact_sha256": "e5a13f6b0d3851af38e4d198f4f84943bf61df7fed6fbbd8de4bc49e25e01cf3"
+        },
+        "cancelled": {
+          "ticks": 813,
+          "sha256": "c71c30daa8997b42d8295720491af0a7324dfa12e76c0a0e2b67ef98c863697a",
+          "runId": "11004112009095939101",
+          "initiatedBy": "browser",
+          "actor": "browser",
+          "receipt_sha256": "c2fbe50c458e0c307ee2d070fa4dfaf592733d66d84f566df23c03cbf43a65b2",
+          "artifact_sha256": "72e44691b3cee19c1eabb66e9c7697ed2bf13fe5ef692812a59c44f03d320eb9"
+        },
+        "exit": {
+          "ticks": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "runId": "6292937835424576317",
+          "initiatedBy": "browser",
+          "actor": "window",
+          "receipt_sha256": "b6d7161bbcb263369d221dc72f9438531bfc41ee1df5600924f5030a44dd5b72",
+          "artifact_sha256": "189affcc726f8ae4bc1f190e9850ae77f7ab99707faf2e59ccbd0089da5e8c3f"
+        },
+        "qt_checks": 143,
+        "status": "passed",
+        "checks": [
+          "two private GUI processes",
+          "explicit reset",
+          "stale window refused",
+          "window start at zero",
+          "close declined",
+          "exit declined with hidden designer",
+          "active project protected",
+          "independent second start",
+          "control isolation",
+          "receipt replay",
+          "command conflict",
+          "portal pause",
+          "stale resume refused",
+          "window resume",
+          "two completed traces",
+          "clean archive agreement",
+          "independent half-amplitude response",
+          "portal start",
+          "automatic dialog",
+          "window pause",
+          "declined cancellation",
+          "portal cancellation",
+          "exact cancelled prefix",
+          "immutable artifacts",
+          "no implicit save",
+          "empty queue",
+          "confirmed hidden exit",
+          "zero-tick cancellation receipt",
+          "second GUI survived",
+          "dispatcher restart"
+        ],
+        "browser": null,
+        "language": "ru",
+        "gui_sha256": "885c7432971f01ff6ac267d40749fa92877342455635425756a5ad42ab64b4b0",
+        "driver_sha256": "6b0bf8a0f8aea11eec93aec4aab07a810fc2ae4c93a5a3b1f8fbec3315148ebf"
+      },
+      "queue": {
+        "outcome": "completed",
+        "ticks": "3200",
+        "changes": [
+          {
+            "accepted": 0.25,
+            "actor": "window",
+            "channelId": "2080065294041632968",
+            "commandId": "1",
+            "completedTicks": "800",
+            "modelTimeSeconds": 0.1,
+            "order": "0",
+            "previous": 1,
+            "runId": "7293794472416630083",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.75,
+            "actor": "browser",
+            "channelId": "2080065294041632968",
+            "commandId": "2",
+            "completedTicks": "800",
+            "modelTimeSeconds": 0.1,
+            "order": "1",
+            "previous": 0.25,
+            "runId": "7293794472416630083",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.5,
+            "actor": "browser",
+            "channelId": "2080065294041632968",
+            "commandId": "3",
+            "completedTicks": "801",
+            "modelTimeSeconds": 0.100125,
+            "order": "0",
+            "previous": 0.75,
+            "runId": "7293794472416630083",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.5,
+            "actor": "window",
+            "channelId": "2080065294041632968",
+            "commandId": "4",
+            "completedTicks": "802",
+            "modelTimeSeconds": 0.10025,
+            "order": "0",
+            "previous": 0.5,
+            "runId": "7293794472416630083",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          }
+        ],
+        "signalSha256": "f8c47bbcc404878c30a53dabf9019f3f532c59e15289b47754cb192d01d13300",
+        "traceSha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+        "artifactSha256": "658d19a53dd7e117c771181478553bb98bfaa8cfb1e371b194e75c65545130e9",
+        "scheduled": 4,
+        "commands": 8,
+        "runs": 2,
+        "cancelled_ticks": 0,
+        "status": "passed",
+        "browser": null,
+        "checks": [
+          "Qt interactive run",
+          "worker acknowledgement on pause",
+          "four mixed commands",
+          "same signal and trace as worker",
+          "portal resume",
+          "Qt cancellation of second run",
+          "no implicit save",
+          "unchanged projects"
+        ],
+        "gui_sha256": "885c7432971f01ff6ac267d40749fa92877342455635425756a5ad42ab64b4b0",
+        "driver_sha256": "6b0bf8a0f8aea11eec93aec4aab07a810fc2ae4c93a5a3b1f8fbec3315148ebf"
+      },
+      "steps": {
+        "checks": 145,
+        "pid": 4101787,
+        "unchanged_files": [
+          "Interface.xml",
+          "Model_00.xml",
+          "Parameters_00.xml",
+          "README.md",
+          "StatisticLog/CSNM.Output.txt",
+          "StatisticLog/IaF.Output.txt",
+          "StatisticLog/PGenerator.Output.txt",
+          "project.ini"
+        ],
+        "event_files": 1,
+        "prior_events_intact": true,
+        "original": {
+          "ticks": 3200,
+          "sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+          "responses_sha256": "99be813b1e1f2196358ed5ec9b7eff6fd6ed9b6cb0b42c6d3deaeb4b93c4b8a5",
+          "amplitude": 1.0,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "edited": {
+          "ticks": 3200,
+          "sha256": "c05dff4d80f923ba12199ade27468426022374912a997eaf6439893dc3b4d692",
+          "responses_sha256": "bf274e41f31163cf9c2dae42a43330c70ad7c168dd2456a53758c53c76d3feaf",
+          "amplitude": 0.5,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.03695468303815211,
+            1.0,
+            1.0000555937127211,
+            0.03678747212109569,
+            1.0,
+            1.0000224700684193,
+            0.5
+          ]
+        },
+        "interactive": {
+          "ticks": 3200,
+          "sha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+          "responses_sha256": "23868702787482f74897df98ed16b5a5aaf5b299983071b5f4cb3f58448ad1f6",
+          "first_difference_from_fixed": {
+            "tick": 800,
+            "column": 2,
+            "expected": -0.06988803859107938,
+            "observed": -0.06991661276105107
+          }
+        }
+      },
+      "queue_capture": "c1a2d4d8060883dc60cce51c04903a6fd429b5ec666baec5344be82c1c1a56a2",
+      "guards": [
+        "external edit was not rolled back",
+        "restore generator after concurrent gain edit",
+        "keep independent gain edit",
+        "reset test gain after independent edit"
+      ],
+      "step_log_sha256": "716e4575849cb28122215ab1f9703a6e0cfd24a1a561b815652e961561892135",
+      "checksum": "c28c9a7bdc4de76a2bff88e4770ddc5495d5283765541780360912d144bffbe8"
+    },
+    "10.245.1.12": {
+      "binaries": {
+        "GuiLayoutAudit": "8b492379275299f4a21111677327f65d38a43aeff3be0b28acfa059d05fefbf7",
+        "NeuroModeler": "b014642ad40cd39d287d8acf0139d9dcb9a3a44ce0020923470d6f141d59e304",
+        "NeuroModelerConsole": "83693c913680ddf735de59abeaaf4c33fc0218ef9dabc1f9699dc664d903eee8",
+        "NeuroModelerPortal": "10d89c4e70b11100c82b27687954ff606cfe22943f245f7576fa00d8b25fbddb",
+        "NeuroModelerDispatcher": "73e556450207e537e2d8c1ed5eb8ab49deea2e863cbe8db1fd02f521881dfbbe",
+        "ApplicationFilesTest": "6c40f046c76d7aae75a591d800813e26e5025b457cbd1e852ff2c30fb8287b1b",
+        "PortalServerTest": "9f809d7380fc5dbd51eb2f3c28eb15b798aaceb7258eb37dc43864052fd0b637"
+      },
+      "qt": "6.2.4",
+      "clients": {
+        "http": {
+          "report": {
+            "completed": {
+              "runId": "15711087839776915742",
+              "initiatedBy": "window",
+              "actor": "browser",
+              "stimuli": [
+                {
+                  "actor": "window",
+                  "amplitude": 0.25,
+                  "command": "8f38a116-796a-418a-a3c8-b42cdbf14c47",
+                  "tick": 800
+                },
+                {
+                  "actor": "browser",
+                  "amplitude": 0.75,
+                  "command": "bdac692d-c675-4451-95b6-3058cd16684d",
+                  "tick": 800
+                },
+                {
+                  "actor": "browser",
+                  "amplitude": 0.5,
+                  "command": "08934ac9-c64b-4092-9661-a034b9f7f72e",
+                  "tick": 801
+                },
+                {
+                  "actor": "window",
+                  "amplitude": 0.5,
+                  "command": "698fd868-5a58-4db6-8413-33e6c4b4b8cf",
+                  "tick": 802
+                }
+              ],
+              "applied": 4,
+              "receiptSha256": "8647d6d861076aeabbfcee091f125989913e23552251b9696e3514adf5335a16",
+              "outcome": "completed",
+              "ticks": "3200",
+              "changes": [
+                {
+                  "accepted": 0.25,
+                  "actor": "window",
+                  "channelId": "4357782076414610476",
+                  "commandId": "1",
+                  "completedTicks": "800",
+                  "modelTimeSeconds": 0.1,
+                  "order": "0",
+                  "previous": 1,
+                  "runId": "15711087839776915742",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.75,
+                  "actor": "browser",
+                  "channelId": "4357782076414610476",
+                  "commandId": "2",
+                  "completedTicks": "800",
+                  "modelTimeSeconds": 0.1,
+                  "order": "1",
+                  "previous": 0.25,
+                  "runId": "15711087839776915742",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.5,
+                  "actor": "browser",
+                  "channelId": "4357782076414610476",
+                  "commandId": "3",
+                  "completedTicks": "801",
+                  "modelTimeSeconds": 0.100125,
+                  "order": "0",
+                  "previous": 0.75,
+                  "runId": "15711087839776915742",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.5,
+                  "actor": "window",
+                  "channelId": "4357782076414610476",
+                  "commandId": "4",
+                  "completedTicks": "802",
+                  "modelTimeSeconds": 0.10025,
+                  "order": "0",
+                  "previous": 0.5,
+                  "runId": "15711087839776915742",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                }
+              ],
+              "signalSha256": "f8c47bbcc404878c30a53dabf9019f3f532c59e15289b47754cb192d01d13300",
+              "traceSha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+              "artifactSha256": "9bbb67e54cbb9117bd46e69ca180dd255f0377d838b45b47d78f8418dc67fa05",
+              "scheduled": 4
+            },
+            "cancelled": {
+              "runId": "7566943285287947843",
+              "initiatedBy": "browser",
+              "actor": "window",
+              "stimuli": [
+                {
+                  "actor": "browser",
+                  "amplitude": 0.25,
+                  "command": "cb2ce50c-d945-408c-81cf-b6b981b0ef06",
+                  "tick": 800
+                }
+              ],
+              "applied": 0,
+              "receiptSha256": "ed7fb4df8d5791b3992b6ca46be0ce39f201f442745b789ac8ff0ece2090a9f5",
+              "outcome": "cancelled",
+              "ticks": "0",
+              "changes": [],
+              "signalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "artifactSha256": "07cab8a3bffb8894ef3249654f787b33bb16a4c35b15dacee2473a98014147a4",
+              "scheduled": 1
+            },
+            "qt_checks": 128,
+            "status": "passed",
+            "checks": [
+              "two private GUI processes",
+              "window interactive reset",
+              "Qt and portal schedule",
+              "receipt replay",
+              "stale control refused",
+              "command conflict",
+              "portal resume",
+              "four verified writes",
+              "nine columns match standalone worker",
+              "initial amplitude restored",
+              "portal interactive reset",
+              "declined and confirmed Qt cancellation",
+              "unsaved edit preserved",
+              "first archive unchanged",
+              "independent second window",
+              "empty queue"
+            ],
+            "browser": null,
+            "language": "ru",
+            "gui_sha256": "b014642ad40cd39d287d8acf0139d9dcb9a3a44ce0020923470d6f141d59e304",
+            "driver_sha256": "8b492379275299f4a21111677327f65d38a43aeff3be0b28acfa059d05fefbf7"
+          },
+          "states": [
+            {
+              "control": "3857046c-43bd-4777-81b1-82b04ecd2146",
+              "command": "7a5d53fd-4463-4df6-b9c0-4715abc52d3c",
+              "runId": "15711087839776915742",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "control": "6af27bcc-b756-4537-ae90-01835cd1d9ec",
+              "command": "8f38a116-796a-418a-a3c8-b42cdbf14c47",
+              "runId": "15711087839776915742",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "630d6824137d951368d49d1be521eabc6260afd8f3c9ac57e2d57e4dfaf2b0d0"
+            },
+            {
+              "control": "622410db-3174-4174-a0e5-f3ef9502f38f",
+              "command": "698fd868-5a58-4db6-8413-33e6c4b4b8cf",
+              "runId": "15711087839776915742",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "99f0b129d094749f69b2bfe9571486639621e541549b403e5a63bf25c58c1fa0"
+            },
+            {
+              "control": "64bf491d-6b4a-456b-b216-ec3eb90520c5",
+              "command": "ac5a96ab-0fab-4fc3-99c0-316bbf010646",
+              "runId": "15711087839776915742",
+              "actor": "browser",
+              "phase": "completed",
+              "ticks": 3200,
+              "applied": 4,
+              "stimuli_sha256": "99f0b129d094749f69b2bfe9571486639621e541549b403e5a63bf25c58c1fa0"
+            },
+            {
+              "control": "8da65338-3805-4c47-b825-4b5d8bb86519",
+              "command": "cb2ce50c-d945-408c-81cf-b6b981b0ef06",
+              "runId": "7566943285287947843",
+              "actor": "browser",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "f6e76189013ca938569404a84809883c8f225f7cd5fafd4479848e7cbc6367d9"
+            },
+            {
+              "control": "3ffc090a-6933-48c6-b109-f9a948eb291b",
+              "command": "9b625640-36ca-4dca-b8e3-30cb7c0afa29",
+              "runId": "7566943285287947843",
+              "actor": "window",
+              "phase": "cancelled",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "f6e76189013ca938569404a84809883c8f225f7cd5fafd4479848e7cbc6367d9"
+            }
+          ],
+          "captures": {
+            "qt-11.png": "2f2ced4c7eaf476690d4ecb171e31ee1978dc03efc823be15513b495eb15ed50",
+            "qt-12.png": "f3215aac71904bd59e1c03e8316f773639417f9870319d718503df44816a0f9e",
+            "qt-13.png": "84d05810a780099e271ace63ecd77cec395768cd2d03b8578352158bbf122503",
+            "qt-14.png": "e4b60e44180b6af80794cf2e610167f6bd7ee04f232afa90b8cae8a7c0d01d3d",
+            "qt-15.png": "2d86bdfa4b726bb64584322907bf01869a5c8b74a3333cee118741480dcdb795",
+            "qt-16.png": "5808ea5d45e2559bf9b794366555bf05f20514239858fbf86c1837643ece8d7a"
+          },
+          "log_sha256": "4d7f76801a577ff5f6278eb18960bf3774519ffd6a5ad8db3b528910e5636cfd",
+          "completed": {
+            "request": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "4357782076414610476",
+                  "controls": [
+                    {
+                      "object": "PGenerator",
+                      "parameter": "Amplitude",
+                      "unit": "1"
+                    }
+                  ],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "8b492379275299f4a21111677327f65d38a43aeff3be0b28acfa059d05fefbf7",
+                "experiment": "project:variant:Fig5",
+                "snapshotSha256": "f3891aec5bc94c8387ebae13d2b5a1ef7de9205194cce977201b33defa0b96bd",
+                "source": {
+                  "amplitude": 1,
+                  "channel": "721ff826-a950-4a3b-a320-e1b552276714",
+                  "command": "7a5d53fd-4463-4df6-b9c0-4715abc52d3c",
+                  "dirty": false,
+                  "id": "1949668298649821807",
+                  "modelSha256": "76b2caae16bf849fa9c0016200b09ec10cd83f928ee66d221adf050f724a32a0",
+                  "pid": "3373700",
+                  "project": "a7793612-ec34-41f1-b8f8-ccd8fd8b9eee",
+                  "revision": "ea467fde-2c6d-4d78-9b62-f7f140eccf2e"
+                }
+              },
+              "run": {
+                "execution": "application",
+                "initiatedBy": "window",
+                "instanceId": "1949668298649821807",
+                "machineId": "6746086527839056463",
+                "mode": "interactive",
+                "ownerId": "7156082441340214175",
+                "projectId": "3527526551836620099",
+                "revision": "150901682672642233",
+                "runId": "15711087839776915742"
+              }
+            },
+            "inputs": {
+              "applicationVersion": "0.0.0.0 (unknown:unknown)",
+              "channelIndex": 0,
+              "experiment": "project:variant:Fig5",
+              "files": [
+                {
+                  "bytes": 13244,
+                  "path": "Model_00.xml",
+                  "sha256": "ba0a2502a1e02ec4500067cee095fdd1fce00b64cb96b62ba34a3d181e1a13c4"
+                },
+                {
+                  "bytes": 12511,
+                  "path": "Parameters_00.xml",
+                  "sha256": "8bd6525dd723c0d9b8b92c08090162f2a8a3c3dcd8b7d235617a059a0fc3cb27"
+                }
+              ],
+              "frequencyHz": 8000,
+              "generator": {
+                "amplitude": 1,
+                "delaySeconds": 0.1,
+                "frequencyHz": 5,
+                "pulseSeconds": 0.001
+              },
+              "reset": true,
+              "source": {
+                "amplitude": 1,
+                "channel": "721ff826-a950-4a3b-a320-e1b552276714",
+                "command": "7a5d53fd-4463-4df6-b9c0-4715abc52d3c",
+                "dirty": false,
+                "id": "1949668298649821807",
+                "modelSha256": "76b2caae16bf849fa9c0016200b09ec10cd83f928ee66d221adf050f724a32a0",
+                "pid": "3373700",
+                "project": "a7793612-ec34-41f1-b8f8-ccd8fd8b9eee",
+                "revision": "ea467fde-2c6d-4d78-9b62-f7f140eccf2e"
+              },
+              "startTimeSeconds": 0,
+              "targetTicks": 3200,
+              "version": 1
+            }
+          },
+          "cancelled": {
+            "request": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "4357782076414610476",
+                  "controls": [
+                    {
+                      "object": "PGenerator",
+                      "parameter": "Amplitude",
+                      "unit": "1"
+                    }
+                  ],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "8b492379275299f4a21111677327f65d38a43aeff3be0b28acfa059d05fefbf7",
+                "experiment": "project:variant:Fig5",
+                "snapshotSha256": "0ecc676a419c91472cd1da131bec83d9cda0e9a39ccbb58312a0f61d5c7348b4",
+                "source": {
+                  "amplitude": 0.5,
+                  "channel": "721ff826-a950-4a3b-a320-e1b552276714",
+                  "command": "c884826a-bc5a-46de-b175-057c144a2dd2",
+                  "dirty": true,
+                  "id": "1949668298649821807",
+                  "modelSha256": "66d1ec30d940ba275a7b881e7efb3bb6f77fe8d024abd05e225086f5d5caa8fd",
+                  "pid": "3373700",
+                  "project": "a7793612-ec34-41f1-b8f8-ccd8fd8b9eee",
+                  "revision": "4d0906f1-523e-4596-ac07-612eab689018"
+                }
+              },
+              "run": {
+                "execution": "application",
+                "initiatedBy": "browser",
+                "instanceId": "1949668298649821807",
+                "machineId": "6746086527839056463",
+                "mode": "interactive",
+                "ownerId": "7156082441340214175",
+                "projectId": "3527526551836620099",
+                "revision": "5104085336939389809",
+                "runId": "7566943285287947843"
+              }
+            },
+            "inputs": {
+              "applicationVersion": "0.0.0.0 (unknown:unknown)",
+              "channelIndex": 0,
+              "experiment": "project:variant:Fig5",
+              "files": [
+                {
+                  "bytes": 13246,
+                  "path": "Model_00.xml",
+                  "sha256": "8b89dada8950500025362f322ca1a37a0d009bdf69588ff46313492ca9d09745"
+                },
+                {
+                  "bytes": 12513,
+                  "path": "Parameters_00.xml",
+                  "sha256": "37b0c30bc30c2a8b0336ed84b6ceefa786629e1ba5df4c10f9f8923a5ab95d70"
+                }
+              ],
+              "frequencyHz": 8000,
+              "generator": {
+                "amplitude": 0.5,
+                "delaySeconds": 0.1,
+                "frequencyHz": 5,
+                "pulseSeconds": 0.001
+              },
+              "reset": true,
+              "source": {
+                "amplitude": 0.5,
+                "channel": "721ff826-a950-4a3b-a320-e1b552276714",
+                "command": "c884826a-bc5a-46de-b175-057c144a2dd2",
+                "dirty": true,
+                "id": "1949668298649821807",
+                "modelSha256": "66d1ec30d940ba275a7b881e7efb3bb6f77fe8d024abd05e225086f5d5caa8fd",
+                "pid": "3373700",
+                "project": "a7793612-ec34-41f1-b8f8-ccd8fd8b9eee",
+                "revision": "4d0906f1-523e-4596-ac07-612eab689018"
+              },
+              "startTimeSeconds": 0,
+              "targetTicks": 3200,
+              "version": 1
+            }
+          }
+        }
+      },
+      "fixed": {
+        "edited": {
+          "ticks": 3200,
+          "sha256": "c05dff4d80f923ba12199ade27468426022374912a997eaf6439893dc3b4d692",
+          "responses_sha256": "bf274e41f31163cf9c2dae42a43330c70ad7c168dd2456a53758c53c76d3feaf",
+          "amplitude": 0.5,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.03695468303815211,
+            1.0,
+            1.0000555937127211,
+            0.03678747212109569,
+            1.0,
+            1.0000224700684193,
+            0.5
+          ],
+          "runId": "1859308958653434874",
+          "initiatedBy": "window",
+          "actor": "window",
+          "receipt_sha256": "49c97d4f08edac0d384c5cea04058430fcbc659a78cf3d257e0b8a9f20ed9ef4",
+          "artifact_sha256": "3b06494ac2603221294f80d9873bf86234f7a31e3eef5b3fbbeea57dd4c430e7"
+        },
+        "original": {
+          "ticks": 3200,
+          "sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+          "responses_sha256": "99be813b1e1f2196358ed5ec9b7eff6fd6ed9b6cb0b42c6d3deaeb4b93c4b8a5",
+          "amplitude": 1,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "runId": "17122961986423739201",
+          "initiatedBy": "browser",
+          "actor": "browser",
+          "receipt_sha256": "9f5f12caa645b3586041354f8771d80b2938facda16f1e29ef824411379253a6",
+          "artifact_sha256": "914bd8182a5fb3f19767748e99fc92d5911aa3adaafdd4ef0a22da5e8d3be9b6"
+        },
+        "cancelled": {
+          "ticks": 810,
+          "sha256": "267d4f7260725984fb866808d03c620c863d7cff9d5940ee0a8fc6f39f431263",
+          "runId": "17598908751610206973",
+          "initiatedBy": "browser",
+          "actor": "browser",
+          "receipt_sha256": "8e1dd07a3912d27fa21fcac96fc7d374c176ec9549e4cdd2145443675da4becf",
+          "artifact_sha256": "6f9f1a941bc2790f19daaf4ddd8ec3785530ad1ddc3a701e6a360ebf9aa3212d"
+        },
+        "exit": {
+          "ticks": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "runId": "16664053051006921912",
+          "initiatedBy": "browser",
+          "actor": "window",
+          "receipt_sha256": "bdac832d95b27b111ab8783651bb0d9f69003e67ad72e005d083ec3a3edb6d11",
+          "artifact_sha256": "f2b8216128949d0bb5b1666e33be4078e0ce99a2d95566a7aa8dd47e1989bc00"
+        },
+        "qt_checks": 143,
+        "status": "passed",
+        "checks": [
+          "two private GUI processes",
+          "explicit reset",
+          "stale window refused",
+          "window start at zero",
+          "close declined",
+          "exit declined with hidden designer",
+          "active project protected",
+          "independent second start",
+          "control isolation",
+          "receipt replay",
+          "command conflict",
+          "portal pause",
+          "stale resume refused",
+          "window resume",
+          "two completed traces",
+          "clean archive agreement",
+          "independent half-amplitude response",
+          "portal start",
+          "automatic dialog",
+          "window pause",
+          "declined cancellation",
+          "portal cancellation",
+          "exact cancelled prefix",
+          "immutable artifacts",
+          "no implicit save",
+          "empty queue",
+          "confirmed hidden exit",
+          "zero-tick cancellation receipt",
+          "second GUI survived",
+          "dispatcher restart"
+        ],
+        "browser": null,
+        "language": "ru",
+        "gui_sha256": "b014642ad40cd39d287d8acf0139d9dcb9a3a44ce0020923470d6f141d59e304",
+        "driver_sha256": "8b492379275299f4a21111677327f65d38a43aeff3be0b28acfa059d05fefbf7"
+      },
+      "queue": {
+        "outcome": "completed",
+        "ticks": "3200",
+        "changes": [
+          {
+            "accepted": 0.25,
+            "actor": "window",
+            "channelId": "17327992045861651399",
+            "commandId": "1",
+            "completedTicks": "800",
+            "modelTimeSeconds": 0.1,
+            "order": "0",
+            "previous": 1,
+            "runId": "17531697812374906485",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.75,
+            "actor": "browser",
+            "channelId": "17327992045861651399",
+            "commandId": "2",
+            "completedTicks": "800",
+            "modelTimeSeconds": 0.1,
+            "order": "1",
+            "previous": 0.25,
+            "runId": "17531697812374906485",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.5,
+            "actor": "browser",
+            "channelId": "17327992045861651399",
+            "commandId": "3",
+            "completedTicks": "801",
+            "modelTimeSeconds": 0.100125,
+            "order": "0",
+            "previous": 0.75,
+            "runId": "17531697812374906485",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.5,
+            "actor": "window",
+            "channelId": "17327992045861651399",
+            "commandId": "4",
+            "completedTicks": "802",
+            "modelTimeSeconds": 0.10025,
+            "order": "0",
+            "previous": 0.5,
+            "runId": "17531697812374906485",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          }
+        ],
+        "signalSha256": "f8c47bbcc404878c30a53dabf9019f3f532c59e15289b47754cb192d01d13300",
+        "traceSha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+        "artifactSha256": "2d6cebb311bce04d1848edea5613e8610d25f4f224611062a09e80daa6058983",
+        "scheduled": 4,
+        "commands": 8,
+        "runs": 2,
+        "cancelled_ticks": 0,
+        "status": "passed",
+        "browser": null,
+        "checks": [
+          "Qt interactive run",
+          "worker acknowledgement on pause",
+          "four mixed commands",
+          "same signal and trace as worker",
+          "portal resume",
+          "Qt cancellation of second run",
+          "no implicit save",
+          "unchanged projects"
+        ],
+        "gui_sha256": "b014642ad40cd39d287d8acf0139d9dcb9a3a44ce0020923470d6f141d59e304",
+        "driver_sha256": "8b492379275299f4a21111677327f65d38a43aeff3be0b28acfa059d05fefbf7"
+      },
+      "steps": {
+        "checks": 145,
+        "pid": 3376088,
+        "unchanged_files": [
+          "Interface.xml",
+          "Model_00.xml",
+          "Parameters_00.xml",
+          "README.md",
+          "StatisticLog/CSNM.Output.txt",
+          "StatisticLog/IaF.Output.txt",
+          "StatisticLog/PGenerator.Output.txt",
+          "project.ini"
+        ],
+        "event_files": 1,
+        "prior_events_intact": true,
+        "original": {
+          "ticks": 3200,
+          "sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+          "responses_sha256": "99be813b1e1f2196358ed5ec9b7eff6fd6ed9b6cb0b42c6d3deaeb4b93c4b8a5",
+          "amplitude": 1.0,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "edited": {
+          "ticks": 3200,
+          "sha256": "c05dff4d80f923ba12199ade27468426022374912a997eaf6439893dc3b4d692",
+          "responses_sha256": "bf274e41f31163cf9c2dae42a43330c70ad7c168dd2456a53758c53c76d3feaf",
+          "amplitude": 0.5,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.03695468303815211,
+            1.0,
+            1.0000555937127211,
+            0.03678747212109569,
+            1.0,
+            1.0000224700684193,
+            0.5
+          ]
+        },
+        "interactive": {
+          "ticks": 3200,
+          "sha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+          "responses_sha256": "23868702787482f74897df98ed16b5a5aaf5b299983071b5f4cb3f58448ad1f6",
+          "first_difference_from_fixed": {
+            "tick": 800,
+            "column": 2,
+            "expected": -0.06988803859107938,
+            "observed": -0.06991661276105107
+          }
+        }
+      },
+      "queue_capture": "efc39b8b04357f70571316f2d4c26fb5175ae53ba9267c0627201abbf9212eca",
+      "guards": [
+        "external edit was not rolled back",
+        "restore generator after concurrent gain edit",
+        "keep independent gain edit",
+        "reset test gain after independent edit"
+      ],
+      "step_log_sha256": "716e4575849cb28122215ab1f9703a6e0cfd24a1a561b815652e961561892135",
+      "checksum": "61c215c77a44818f7dfffccbd97de9e6a3a01ea5ccd48eb6ff30205e9a8e2c7e"
+    },
+    "10.245.1.8": {
+      "binaries": {
+        "NeuroModeler": "314890fdb978016d5183c47df913e02bfc4667aadb1854397003cedb886ebc6a",
+        "NeuroModelerConsole": "ef9fa1b61a1d8ac41b71f4f3a034e49f2d7d551abcd52020286c65277834c33e",
+        "GuiLayoutAudit": "2bc93a86d04a4d59da2f95111eaffba124d30f5f648b38f1e423fae8a7a3ccc4",
+        "NeuroModelerPortal": "872ac94abbb7443d6f361225dfa21f7e7bc8071d666693003bb54e7f146d3fee",
+        "NeuroModelerDispatcher": "a517f6c1cb2444b09a05b78f726b1d09752d342ef8afced9d476994e0c389827",
+        "ApplicationFilesTest": "6f6589fcf63de1b4ac52b1566eb055890fdf7f6eb4c11efa8aa1dc5572e134ee",
+        "PortalServerTest": "d6443863b92957c38d628a5cb0410c2f787799b5bce7ff23e7264360cfa2a890"
+      },
+      "qt": "5.15.2",
+      "clients": {
+        "http": {
+          "report": {
+            "completed": {
+              "runId": "15834011014992808814",
+              "initiatedBy": "window",
+              "actor": "browser",
+              "stimuli": [
+                {
+                  "actor": "window",
+                  "amplitude": 0.25,
+                  "command": "b807b805-6095-434c-81f3-5f0317bf82da",
+                  "tick": 800
+                },
+                {
+                  "actor": "browser",
+                  "amplitude": 0.75,
+                  "command": "dbb2c00b-caf1-4a03-908f-0a021b400a2f",
+                  "tick": 800
+                },
+                {
+                  "actor": "browser",
+                  "amplitude": 0.5,
+                  "command": "ea58071a-418b-4938-a1fb-62b25ba86784",
+                  "tick": 801
+                },
+                {
+                  "actor": "window",
+                  "amplitude": 0.5,
+                  "command": "d98d579b-3870-498c-993f-dadea8aba917",
+                  "tick": 802
+                }
+              ],
+              "applied": 4,
+              "receiptSha256": "f0222c50ed2b15c861b533bc978925f5cf1bc1f1487f9f1e6cc4d4d5f825c525",
+              "outcome": "completed",
+              "ticks": "3200",
+              "changes": [
+                {
+                  "accepted": 0.25,
+                  "actor": "window",
+                  "channelId": "11248999911039818602",
+                  "commandId": "1",
+                  "completedTicks": "800",
+                  "modelTimeSeconds": 0.1,
+                  "order": "0",
+                  "previous": 1,
+                  "runId": "15834011014992808814",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.75,
+                  "actor": "browser",
+                  "channelId": "11248999911039818602",
+                  "commandId": "2",
+                  "completedTicks": "800",
+                  "modelTimeSeconds": 0.1,
+                  "order": "1",
+                  "previous": 0.25,
+                  "runId": "15834011014992808814",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.5,
+                  "actor": "browser",
+                  "channelId": "11248999911039818602",
+                  "commandId": "3",
+                  "completedTicks": "801",
+                  "modelTimeSeconds": 0.100125,
+                  "order": "0",
+                  "previous": 0.75,
+                  "runId": "15834011014992808814",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.5,
+                  "actor": "window",
+                  "channelId": "11248999911039818602",
+                  "commandId": "4",
+                  "completedTicks": "802",
+                  "modelTimeSeconds": 0.10025,
+                  "order": "0",
+                  "previous": 0.5,
+                  "runId": "15834011014992808814",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                }
+              ],
+              "signalSha256": "f8c47bbcc404878c30a53dabf9019f3f532c59e15289b47754cb192d01d13300",
+              "traceSha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+              "artifactSha256": "93cfacde2ec5f128cdf01e83b5725582355c35dc085318499c06825b7509db2e",
+              "scheduled": 4
+            },
+            "cancelled": {
+              "runId": "18032301579579943171",
+              "initiatedBy": "browser",
+              "actor": "window",
+              "stimuli": [
+                {
+                  "actor": "browser",
+                  "amplitude": 0.25,
+                  "command": "9fd31dfd-dcac-4c47-86b3-6f03c7acb25f",
+                  "tick": 800
+                }
+              ],
+              "applied": 0,
+              "receiptSha256": "b946433c6c7b58eede2d78b0bc8eb9a2d543148e4a3b09103731eb7106200968",
+              "outcome": "cancelled",
+              "ticks": "0",
+              "changes": [],
+              "signalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "artifactSha256": "7e7c07a315118a2f2546118fa65f9fa09723e11071ca7dfa9d16c174bc907ab4",
+              "scheduled": 1
+            },
+            "qt_checks": 128,
+            "status": "passed",
+            "checks": [
+              "two private GUI processes",
+              "window interactive reset",
+              "Qt and portal schedule",
+              "receipt replay",
+              "stale control refused",
+              "command conflict",
+              "portal resume",
+              "four verified writes",
+              "nine columns match standalone worker",
+              "initial amplitude restored",
+              "portal interactive reset",
+              "declined and confirmed Qt cancellation",
+              "unsaved edit preserved",
+              "first archive unchanged",
+              "independent second window",
+              "empty queue"
+            ],
+            "browser": null,
+            "language": "ru",
+            "gui_sha256": "314890fdb978016d5183c47df913e02bfc4667aadb1854397003cedb886ebc6a",
+            "driver_sha256": "2bc93a86d04a4d59da2f95111eaffba124d30f5f648b38f1e423fae8a7a3ccc4"
+          },
+          "states": [
+            {
+              "control": "36f96fb7-fc81-4e9f-aa69-36000587ccb2",
+              "command": "ee581bdb-c42a-41a6-b743-75f624780a5c",
+              "runId": "15834011014992808814",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "control": "eee3b6a7-ec34-495f-99f1-2dda11d26099",
+              "command": "b807b805-6095-434c-81f3-5f0317bf82da",
+              "runId": "15834011014992808814",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "0bfa8ca8e67690ee5a2b58382d83be9d69790ca9d3207cc0d53d3ab438195825"
+            },
+            {
+              "control": "6bb379ca-6093-49e6-bf2e-d663dc285b4a",
+              "command": "d98d579b-3870-498c-993f-dadea8aba917",
+              "runId": "15834011014992808814",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "d328dc7de389d98ff4619ac99826fa902478f0a5f34f67f936f402c6d7f2c8db"
+            },
+            {
+              "control": "66f01fbc-9389-43bc-be23-ee5e166d1058",
+              "command": "c1ad9418-0f62-4b9d-b9d7-2dd9c1d1c88a",
+              "runId": "15834011014992808814",
+              "actor": "browser",
+              "phase": "completed",
+              "ticks": 3200,
+              "applied": 4,
+              "stimuli_sha256": "d328dc7de389d98ff4619ac99826fa902478f0a5f34f67f936f402c6d7f2c8db"
+            },
+            {
+              "control": "9735455b-310d-471e-b432-9f16d162265b",
+              "command": "9fd31dfd-dcac-4c47-86b3-6f03c7acb25f",
+              "runId": "18032301579579943171",
+              "actor": "browser",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "5b88e5bf5cfe191dbcd2cf6f10fe52efe5909b0a85466f40ff3a7de1407c6b35"
+            },
+            {
+              "control": "088af11a-befa-473e-ae93-c8426819e9b9",
+              "command": "1da6097d-6f2e-44f5-89f5-c601ad6ea396",
+              "runId": "18032301579579943171",
+              "actor": "window",
+              "phase": "cancelled",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "5b88e5bf5cfe191dbcd2cf6f10fe52efe5909b0a85466f40ff3a7de1407c6b35"
+            }
+          ],
+          "captures": {
+            "qt-11.png": "95a7aae812cbb808f28b45ad9b79fbbb2df1b380239206773589de969a6865aa",
+            "qt-12.png": "5f0d9720a46127e752977d25d7553ed78258c8f791c2358b525cc9ba738569d0",
+            "qt-13.png": "3f1b1cfdfa31cd677939f87357459fe56dacba1dae1d118cde2ab870e44f733c",
+            "qt-14.png": "01a65cdc818a04e565ff9458f19413ca683512ebd8ffebdc72bf996191bf54db",
+            "qt-15.png": "7b58c322dc4f7902f8c8fb803f87bc81f2e3727126d35e35d1dd2c753af580a7",
+            "qt-16.png": "87da331cebf75abe26fcd7892a56733e3d7e540462592184c33e0e9b9729ad04"
+          },
+          "log_sha256": "4d7f76801a577ff5f6278eb18960bf3774519ffd6a5ad8db3b528910e5636cfd",
+          "completed": {
+            "request": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "11248999911039818602",
+                  "controls": [
+                    {
+                      "object": "PGenerator",
+                      "parameter": "Amplitude",
+                      "unit": "1"
+                    }
+                  ],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "2bc93a86d04a4d59da2f95111eaffba124d30f5f648b38f1e423fae8a7a3ccc4",
+                "experiment": "project:variant:Fig5",
+                "snapshotSha256": "a0d1a7c5b4e9b28d413bb1d1953b9905161375c8f10689953236e81189991137",
+                "source": {
+                  "amplitude": 1,
+                  "channel": "623506c2-8b48-45d1-85be-c981101a8b2d",
+                  "command": "ee581bdb-c42a-41a6-b743-75f624780a5c",
+                  "dirty": false,
+                  "id": "8137699278081379512",
+                  "modelSha256": "7d5182453142fb791a069d36fde8f9e72120859a86363bfe808390e9810e07b0",
+                  "pid": "364",
+                  "project": "83d71c8d-0ef2-42ac-9aaf-df9f55dcba7f",
+                  "revision": "d1b1dcdc-a2b9-41df-86f8-ba696cadb06c"
+                }
+              },
+              "run": {
+                "execution": "application",
+                "initiatedBy": "window",
+                "instanceId": "8137699278081379512",
+                "machineId": "1044953818221614597",
+                "mode": "interactive",
+                "ownerId": "4117276365277100211",
+                "projectId": "10946891214324818921",
+                "revision": "2735033358554152228",
+                "runId": "15834011014992808814"
+              }
+            },
+            "inputs": {
+              "applicationVersion": "0.0.0.0 (unknown:unknown)",
+              "channelIndex": 0,
+              "experiment": "project:variant:Fig5",
+              "files": [
+                {
+                  "bytes": 13870,
+                  "path": "Model_00.xml",
+                  "sha256": "c5594ff0e4e597d2ec7421bf02a74dab9aba0a85c72cfed7046eb28c645a7e6a"
+                },
+                {
+                  "bytes": 13137,
+                  "path": "Parameters_00.xml",
+                  "sha256": "9044c2908ed4e59f1e5ba9f953ecf08d27f87183f4ddbd5cc533bfc1b03634be"
+                }
+              ],
+              "frequencyHz": 8000,
+              "generator": {
+                "amplitude": 1,
+                "delaySeconds": 0.1,
+                "frequencyHz": 5,
+                "pulseSeconds": 0.001
+              },
+              "reset": true,
+              "source": {
+                "amplitude": 1,
+                "channel": "623506c2-8b48-45d1-85be-c981101a8b2d",
+                "command": "ee581bdb-c42a-41a6-b743-75f624780a5c",
+                "dirty": false,
+                "id": "8137699278081379512",
+                "modelSha256": "7d5182453142fb791a069d36fde8f9e72120859a86363bfe808390e9810e07b0",
+                "pid": "364",
+                "project": "83d71c8d-0ef2-42ac-9aaf-df9f55dcba7f",
+                "revision": "d1b1dcdc-a2b9-41df-86f8-ba696cadb06c"
+              },
+              "startTimeSeconds": 0,
+              "targetTicks": 3200,
+              "version": 1
+            }
+          },
+          "cancelled": {
+            "request": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "11248999911039818602",
+                  "controls": [
+                    {
+                      "object": "PGenerator",
+                      "parameter": "Amplitude",
+                      "unit": "1"
+                    }
+                  ],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "2bc93a86d04a4d59da2f95111eaffba124d30f5f648b38f1e423fae8a7a3ccc4",
+                "experiment": "project:variant:Fig5",
+                "snapshotSha256": "93dac0e9c9c7f9e798978f23a55d6c4a05fcbbb8d054a3136f3c5a004373bc39",
+                "source": {
+                  "amplitude": 0.5,
+                  "channel": "623506c2-8b48-45d1-85be-c981101a8b2d",
+                  "command": "ae6777f6-8769-44bc-b847-24d0f996acb1",
+                  "dirty": true,
+                  "id": "8137699278081379512",
+                  "modelSha256": "8e6414b044a3d52a983fda1369ccd065abdf1cea8a6197d22ab9f7c38a0aa1b9",
+                  "pid": "364",
+                  "project": "83d71c8d-0ef2-42ac-9aaf-df9f55dcba7f",
+                  "revision": "80ed0d3a-1073-4eeb-a101-1a28f3f8ffc6"
+                }
+              },
+              "run": {
+                "execution": "application",
+                "initiatedBy": "browser",
+                "instanceId": "8137699278081379512",
+                "machineId": "1044953818221614597",
+                "mode": "interactive",
+                "ownerId": "4117276365277100211",
+                "projectId": "10946891214324818921",
+                "revision": "16364172555559965696",
+                "runId": "18032301579579943171"
+              }
+            },
+            "inputs": {
+              "applicationVersion": "0.0.0.0 (unknown:unknown)",
+              "channelIndex": 0,
+              "experiment": "project:variant:Fig5",
+              "files": [
+                {
+                  "bytes": 13872,
+                  "path": "Model_00.xml",
+                  "sha256": "33b529c74058dc584d6053ed6491d6164b3b2911b35af1998937a0d59e70f9f9"
+                },
+                {
+                  "bytes": 13139,
+                  "path": "Parameters_00.xml",
+                  "sha256": "e44abece0625a978dc9967f7d03348232cc16dadf94e1c653e0fac26a4605eaf"
+                }
+              ],
+              "frequencyHz": 8000,
+              "generator": {
+                "amplitude": 0.5,
+                "delaySeconds": 0.1,
+                "frequencyHz": 5,
+                "pulseSeconds": 0.001
+              },
+              "reset": true,
+              "source": {
+                "amplitude": 0.5,
+                "channel": "623506c2-8b48-45d1-85be-c981101a8b2d",
+                "command": "ae6777f6-8769-44bc-b847-24d0f996acb1",
+                "dirty": true,
+                "id": "8137699278081379512",
+                "modelSha256": "8e6414b044a3d52a983fda1369ccd065abdf1cea8a6197d22ab9f7c38a0aa1b9",
+                "pid": "364",
+                "project": "83d71c8d-0ef2-42ac-9aaf-df9f55dcba7f",
+                "revision": "80ed0d3a-1073-4eeb-a101-1a28f3f8ffc6"
+              },
+              "startTimeSeconds": 0,
+              "targetTicks": 3200,
+              "version": 1
+            }
+          }
+        }
+      },
+      "fixed": {
+        "edited": {
+          "ticks": 3200,
+          "sha256": "c05dff4d80f923ba12199ade27468426022374912a997eaf6439893dc3b4d692",
+          "responses_sha256": "bf274e41f31163cf9c2dae42a43330c70ad7c168dd2456a53758c53c76d3feaf",
+          "amplitude": 0.5,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.03695468303815211,
+            1.0,
+            1.0000555937127211,
+            0.03678747212109569,
+            1.0,
+            1.0000224700684193,
+            0.5
+          ],
+          "runId": "791520861259891243",
+          "initiatedBy": "window",
+          "actor": "window",
+          "receipt_sha256": "c8665a568bd47af71ce0986da26e5421e096b96f477f66a9e250d718503d68bd",
+          "artifact_sha256": "e5dd4af8323946d33551ca51300b33bfd0fbc1279fe1feea3ee29b074ab57716"
+        },
+        "original": {
+          "ticks": 3200,
+          "sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+          "responses_sha256": "99be813b1e1f2196358ed5ec9b7eff6fd6ed9b6cb0b42c6d3deaeb4b93c4b8a5",
+          "amplitude": 1,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "runId": "6367491439108021967",
+          "initiatedBy": "browser",
+          "actor": "browser",
+          "receipt_sha256": "c78a9f27be8ed2436ed32c123c295213ec3d572ebd55d99274c8d28ea72a89ad",
+          "artifact_sha256": "c8dad524b06f6a112c4c72d7821360909d04aaff767aca09e9a6650271fd987e"
+        },
+        "cancelled": {
+          "ticks": 809,
+          "sha256": "dce4a21170db4b01b57494b284e275ab042bff1c414829a29c14e549eee52b6d",
+          "runId": "6345754349098060490",
+          "initiatedBy": "browser",
+          "actor": "browser",
+          "receipt_sha256": "b2b74b98afc8a8ba78b727f7ed9848ced7001ea34475dc9d57673e06a056eacb",
+          "artifact_sha256": "818e33d5c69a2d385f7624184d230c94b4e08c8262fea64f0e52d78bb79b0db9"
+        },
+        "exit": {
+          "ticks": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "runId": "16963168733636223245",
+          "initiatedBy": "browser",
+          "actor": "window",
+          "receipt_sha256": "72604643d1d7de1c05b3fa762b7693456f1e4a98853df2cd596d4b7dd1316ec3",
+          "artifact_sha256": "0ca4fdf84ae54682a7a19ed52e83deedcc8c4229c33446a8a877f2f000292ea7"
+        },
+        "qt_checks": 143,
+        "status": "passed",
+        "checks": [
+          "two private GUI processes",
+          "explicit reset",
+          "stale window refused",
+          "window start at zero",
+          "close declined",
+          "exit declined with hidden designer",
+          "active project protected",
+          "independent second start",
+          "control isolation",
+          "receipt replay",
+          "command conflict",
+          "portal pause",
+          "stale resume refused",
+          "window resume",
+          "two completed traces",
+          "clean archive agreement",
+          "independent half-amplitude response",
+          "portal start",
+          "automatic dialog",
+          "window pause",
+          "declined cancellation",
+          "portal cancellation",
+          "exact cancelled prefix",
+          "immutable artifacts",
+          "no implicit save",
+          "empty queue",
+          "confirmed hidden exit",
+          "zero-tick cancellation receipt",
+          "second GUI survived",
+          "dispatcher restart"
+        ],
+        "browser": null,
+        "language": "ru",
+        "gui_sha256": "314890fdb978016d5183c47df913e02bfc4667aadb1854397003cedb886ebc6a",
+        "driver_sha256": "2bc93a86d04a4d59da2f95111eaffba124d30f5f648b38f1e423fae8a7a3ccc4"
+      },
+      "queue": {
+        "outcome": "completed",
+        "ticks": "3200",
+        "changes": [
+          {
+            "accepted": 0.25,
+            "actor": "window",
+            "channelId": "16788097660690252911",
+            "commandId": "1",
+            "completedTicks": "800",
+            "modelTimeSeconds": 0.1,
+            "order": "0",
+            "previous": 1,
+            "runId": "3030301036124144365",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.75,
+            "actor": "browser",
+            "channelId": "16788097660690252911",
+            "commandId": "2",
+            "completedTicks": "800",
+            "modelTimeSeconds": 0.1,
+            "order": "1",
+            "previous": 0.25,
+            "runId": "3030301036124144365",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.5,
+            "actor": "browser",
+            "channelId": "16788097660690252911",
+            "commandId": "3",
+            "completedTicks": "801",
+            "modelTimeSeconds": 0.100125,
+            "order": "0",
+            "previous": 0.75,
+            "runId": "3030301036124144365",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.5,
+            "actor": "window",
+            "channelId": "16788097660690252911",
+            "commandId": "4",
+            "completedTicks": "802",
+            "modelTimeSeconds": 0.10025,
+            "order": "0",
+            "previous": 0.5,
+            "runId": "3030301036124144365",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          }
+        ],
+        "signalSha256": "f8c47bbcc404878c30a53dabf9019f3f532c59e15289b47754cb192d01d13300",
+        "traceSha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+        "artifactSha256": "8b7f15296f7dafa727da18a12ef59fe869cef801d5f8ce73862abcf5368ded5e",
+        "scheduled": 4,
+        "commands": 8,
+        "runs": 2,
+        "cancelled_ticks": 0,
+        "status": "passed",
+        "browser": null,
+        "checks": [
+          "Qt interactive run",
+          "worker acknowledgement on pause",
+          "four mixed commands",
+          "same signal and trace as worker",
+          "portal resume",
+          "Qt cancellation of second run",
+          "no implicit save",
+          "unchanged projects"
+        ],
+        "gui_sha256": "314890fdb978016d5183c47df913e02bfc4667aadb1854397003cedb886ebc6a",
+        "driver_sha256": "2bc93a86d04a4d59da2f95111eaffba124d30f5f648b38f1e423fae8a7a3ccc4"
+      },
+      "steps": {
+        "checks": 145,
+        "pid": 15828,
+        "unchanged_files": [
+          "Interface.xml",
+          "Model_00.xml",
+          "Parameters_00.xml",
+          "README.md",
+          "StatisticLog/CSNM.Output.txt",
+          "StatisticLog/IaF.Output.txt",
+          "StatisticLog/PGenerator.Output.txt",
+          "project.ini"
+        ],
+        "event_files": 1,
+        "prior_events_intact": true,
+        "original": {
+          "ticks": 3200,
+          "sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+          "responses_sha256": "99be813b1e1f2196358ed5ec9b7eff6fd6ed9b6cb0b42c6d3deaeb4b93c4b8a5",
+          "amplitude": 1.0,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "edited": {
+          "ticks": 3200,
+          "sha256": "c05dff4d80f923ba12199ade27468426022374912a997eaf6439893dc3b4d692",
+          "responses_sha256": "bf274e41f31163cf9c2dae42a43330c70ad7c168dd2456a53758c53c76d3feaf",
+          "amplitude": 0.5,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.03695468303815211,
+            1.0,
+            1.0000555937127211,
+            0.03678747212109569,
+            1.0,
+            1.0000224700684193,
+            0.5
+          ]
+        },
+        "interactive": {
+          "ticks": 3200,
+          "sha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+          "responses_sha256": "23868702787482f74897df98ed16b5a5aaf5b299983071b5f4cb3f58448ad1f6",
+          "first_difference_from_fixed": {
+            "tick": 800,
+            "column": 2,
+            "expected": -0.06988803859107938,
+            "observed": -0.06991661276105107
+          }
+        }
+      },
+      "queue_capture": "766b11917f3cbd5913fc123469487a46c83b25c871a8cbaa64295ec43248be25",
+      "guards": [
+        "external edit was not rolled back",
+        "restore generator after concurrent gain edit",
+        "keep independent gain edit",
+        "reset test gain after independent edit"
+      ],
+      "step_log_sha256": "716e4575849cb28122215ab1f9703a6e0cfd24a1a561b815652e961561892135",
+      "checksum": "afc57bca8db3073399c0b3d6b02e9a7aa919b4d49b1d944ced08a1a513d726bd"
+    },
+    "10.245.1.15": {
+      "binaries": {
+        "GuiLayoutAudit": "7fd234041eccb1b978953ff64c1594c41cb02a1a5cf8cb56567f9345939e049a",
+        "NeuroModeler": "ffcc667d9989daba8555408829775d28ee572fb5a379b52cdce7c5c8b954d090",
+        "NeuroModelerConsole": "4a0e51dc167b0b8b5a8f6ffdeb9cfda0828ae188a97f643c563266d715d5b57e",
+        "NeuroModelerDispatcher": "ae1bada3bd8a89e20472767edceb5efcca82abc1fd9c80fffb25862e91cccf0d",
+        "NeuroModelerPortal": "5506352a41e556913b3472e9905ce28027ea1a51ded70a28aa5f82b0cfab0af0",
+        "ApplicationFilesTest": "56865ab0d5836857d53d468c1119bd8272796acbcf22ba8c0c39494766055e49",
+        "PortalServerTest": "7392349ab62fe47495556df45dd039119ad0cd70f9c3b02866060e72367a1487"
+      },
+      "qt": "5.15.2",
+      "clients": {
+        "http": {
+          "report": {
+            "completed": {
+              "runId": "10636903894500789712",
+              "initiatedBy": "window",
+              "actor": "browser",
+              "stimuli": [
+                {
+                  "actor": "window",
+                  "amplitude": 0.25,
+                  "command": "aa6dd65c-4bd1-4de7-adab-2320f1c71e4d",
+                  "tick": 800
+                },
+                {
+                  "actor": "browser",
+                  "amplitude": 0.75,
+                  "command": "6512cc47-b91e-4d1f-9255-85d664847f32",
+                  "tick": 800
+                },
+                {
+                  "actor": "browser",
+                  "amplitude": 0.5,
+                  "command": "25ce2664-2a07-4e7a-9d55-fab547c56151",
+                  "tick": 801
+                },
+                {
+                  "actor": "window",
+                  "amplitude": 0.5,
+                  "command": "8ce289dc-23a1-44ce-81d7-e90063831a7b",
+                  "tick": 802
+                }
+              ],
+              "applied": 4,
+              "receiptSha256": "f9b3db5c55518a69e8a0bb0cac032744a5fb58e005c6ffd29ee5ed9cf854156c",
+              "outcome": "completed",
+              "ticks": "3200",
+              "changes": [
+                {
+                  "accepted": 0.25,
+                  "actor": "window",
+                  "channelId": "2211041518822747594",
+                  "commandId": "1",
+                  "completedTicks": "800",
+                  "modelTimeSeconds": 0.1,
+                  "order": "0",
+                  "previous": 1,
+                  "runId": "10636903894500789712",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.75,
+                  "actor": "browser",
+                  "channelId": "2211041518822747594",
+                  "commandId": "2",
+                  "completedTicks": "800",
+                  "modelTimeSeconds": 0.1,
+                  "order": "1",
+                  "previous": 0.25,
+                  "runId": "10636903894500789712",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.5,
+                  "actor": "browser",
+                  "channelId": "2211041518822747594",
+                  "commandId": "3",
+                  "completedTicks": "801",
+                  "modelTimeSeconds": 0.100125,
+                  "order": "0",
+                  "previous": 0.75,
+                  "runId": "10636903894500789712",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.5,
+                  "actor": "window",
+                  "channelId": "2211041518822747594",
+                  "commandId": "4",
+                  "completedTicks": "802",
+                  "modelTimeSeconds": 0.10025,
+                  "order": "0",
+                  "previous": 0.5,
+                  "runId": "10636903894500789712",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                }
+              ],
+              "signalSha256": "f8c47bbcc404878c30a53dabf9019f3f532c59e15289b47754cb192d01d13300",
+              "traceSha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+              "artifactSha256": "fa38cc4d29231b614cf0612d4468de4aed05be7b8015a6074c3bfb3ee4ab228a",
+              "scheduled": 4
+            },
+            "cancelled": {
+              "runId": "8902277495622320697",
+              "initiatedBy": "browser",
+              "actor": "window",
+              "stimuli": [
+                {
+                  "actor": "browser",
+                  "amplitude": 0.25,
+                  "command": "ae6a02d5-d63c-4406-a447-2b1e0e78b120",
+                  "tick": 800
+                }
+              ],
+              "applied": 0,
+              "receiptSha256": "38e579f5ab17583cc885d8e8f98d813917669b2c0fe68908563302fa9a3ee4ed",
+              "outcome": "cancelled",
+              "ticks": "0",
+              "changes": [],
+              "signalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "artifactSha256": "d76629d5b6f6c461767e483f295a423f1b1b27e1dcf4760e131e71661c466c13",
+              "scheduled": 1
+            },
+            "qt_checks": 128,
+            "status": "passed",
+            "checks": [
+              "two private GUI processes",
+              "window interactive reset",
+              "Qt and portal schedule",
+              "receipt replay",
+              "stale control refused",
+              "command conflict",
+              "portal resume",
+              "four verified writes",
+              "nine columns match standalone worker",
+              "initial amplitude restored",
+              "portal interactive reset",
+              "declined and confirmed Qt cancellation",
+              "unsaved edit preserved",
+              "first archive unchanged",
+              "independent second window",
+              "empty queue"
+            ],
+            "browser": null,
+            "language": "ru",
+            "gui_sha256": "ffcc667d9989daba8555408829775d28ee572fb5a379b52cdce7c5c8b954d090",
+            "driver_sha256": "7fd234041eccb1b978953ff64c1594c41cb02a1a5cf8cb56567f9345939e049a"
+          },
+          "states": [
+            {
+              "control": "2d12c88a-4533-49e9-ba54-e14d6c473be7",
+              "command": "be2d83ba-e38b-4a50-a84a-3e503fc84a76",
+              "runId": "10636903894500789712",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "control": "2a563df0-9ad3-474e-a924-fdac2587531a",
+              "command": "aa6dd65c-4bd1-4de7-adab-2320f1c71e4d",
+              "runId": "10636903894500789712",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "8ed2db305ad5c702f04afe17333401d022f01802a6e5a77dec83e5285ca6d884"
+            },
+            {
+              "control": "2f95a733-2b1b-4d68-8ae0-f0dcd9bba921",
+              "command": "8ce289dc-23a1-44ce-81d7-e90063831a7b",
+              "runId": "10636903894500789712",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "c2eb7d363ec2d52ef90122d2e4bc5ae01cf1d4333bfa4ca225e071d78290a639"
+            },
+            {
+              "control": "06c76a7a-6fa0-48e3-93d1-fbb3de941e0d",
+              "command": "e3a5d4e5-42f4-4a10-8e5d-07d6b0f88066",
+              "runId": "10636903894500789712",
+              "actor": "browser",
+              "phase": "completed",
+              "ticks": 3200,
+              "applied": 4,
+              "stimuli_sha256": "c2eb7d363ec2d52ef90122d2e4bc5ae01cf1d4333bfa4ca225e071d78290a639"
+            },
+            {
+              "control": "c729bdaf-61f8-42e2-a0da-78306fe99a0c",
+              "command": "ae6a02d5-d63c-4406-a447-2b1e0e78b120",
+              "runId": "8902277495622320697",
+              "actor": "browser",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "51bbdc50151375a5e88595cf72e5121a37aaf0d5bd651f74df23cf89d2c5098f"
+            },
+            {
+              "control": "6b0cf231-dece-4cfb-882c-bd2a1ee7611e",
+              "command": "62e191ca-322b-448a-a666-171b2e24541a",
+              "runId": "8902277495622320697",
+              "actor": "window",
+              "phase": "cancelled",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "51bbdc50151375a5e88595cf72e5121a37aaf0d5bd651f74df23cf89d2c5098f"
+            }
+          ],
+          "captures": {
+            "qt-11.png": "57f318344b210a80f2d61d6cc5725f7f29c21819bfbb2da5b229654a816f36da",
+            "qt-12.png": "3af92dde98a7b40925a3677215d1c60532939333e71057be04044341f440b1e9",
+            "qt-13.png": "e829e28a79f498be0c101b8b8db02bc6c7e66201d175fc9e6ad37757d063d154",
+            "qt-14.png": "5e347f1690a5f3b1aaa880acd2231b17a89a39640ea109f94284b080732679dd",
+            "qt-15.png": "d0b1af6dae3387e62cb4cc1cad00ed6a4ad4c3ca95691493a86d14d96e967add",
+            "qt-16.png": "b78743096424fb32bef37a8d4b742f334b109a5037d6d3837d4c00a506ce1f2c"
+          },
+          "log_sha256": "4d7f76801a577ff5f6278eb18960bf3774519ffd6a5ad8db3b528910e5636cfd",
+          "completed": {
+            "request": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "2211041518822747594",
+                  "controls": [
+                    {
+                      "object": "PGenerator",
+                      "parameter": "Amplitude",
+                      "unit": "1"
+                    }
+                  ],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "7fd234041eccb1b978953ff64c1594c41cb02a1a5cf8cb56567f9345939e049a",
+                "experiment": "project:variant:Fig5",
+                "snapshotSha256": "b324adeee6a55ca095d00d11db0c8d05f94ec77295d2dbfa94f0d8a8219c4cb0",
+                "source": {
+                  "amplitude": 1,
+                  "channel": "4b8390b4-f6d2-491c-86d4-3f635d197f16",
+                  "command": "be2d83ba-e38b-4a50-a84a-3e503fc84a76",
+                  "dirty": false,
+                  "id": "8312871920790589241",
+                  "modelSha256": "7d5182453142fb791a069d36fde8f9e72120859a86363bfe808390e9810e07b0",
+                  "pid": "5880",
+                  "project": "28c1a3c5-25d5-40c6-869b-bb0f74474ce9",
+                  "revision": "dd3dc1e1-cdfa-443f-b838-2d149770c8c6"
+                }
+              },
+              "run": {
+                "execution": "application",
+                "initiatedBy": "window",
+                "instanceId": "8312871920790589241",
+                "machineId": "14937901493644995412",
+                "mode": "interactive",
+                "ownerId": "11508838526702796862",
+                "projectId": "13179247405964894068",
+                "revision": "12719702750388839498",
+                "runId": "10636903894500789712"
+              }
+            },
+            "inputs": {
+              "applicationVersion": "0.0.0.0 (unknown:unknown)",
+              "channelIndex": 0,
+              "experiment": "project:variant:Fig5",
+              "files": [
+                {
+                  "bytes": 13870,
+                  "path": "Model_00.xml",
+                  "sha256": "c5594ff0e4e597d2ec7421bf02a74dab9aba0a85c72cfed7046eb28c645a7e6a"
+                },
+                {
+                  "bytes": 13137,
+                  "path": "Parameters_00.xml",
+                  "sha256": "9044c2908ed4e59f1e5ba9f953ecf08d27f87183f4ddbd5cc533bfc1b03634be"
+                }
+              ],
+              "frequencyHz": 8000,
+              "generator": {
+                "amplitude": 1,
+                "delaySeconds": 0.1,
+                "frequencyHz": 5,
+                "pulseSeconds": 0.001
+              },
+              "reset": true,
+              "source": {
+                "amplitude": 1,
+                "channel": "4b8390b4-f6d2-491c-86d4-3f635d197f16",
+                "command": "be2d83ba-e38b-4a50-a84a-3e503fc84a76",
+                "dirty": false,
+                "id": "8312871920790589241",
+                "modelSha256": "7d5182453142fb791a069d36fde8f9e72120859a86363bfe808390e9810e07b0",
+                "pid": "5880",
+                "project": "28c1a3c5-25d5-40c6-869b-bb0f74474ce9",
+                "revision": "dd3dc1e1-cdfa-443f-b838-2d149770c8c6"
+              },
+              "startTimeSeconds": 0,
+              "targetTicks": 3200,
+              "version": 1
+            }
+          },
+          "cancelled": {
+            "request": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "2211041518822747594",
+                  "controls": [
+                    {
+                      "object": "PGenerator",
+                      "parameter": "Amplitude",
+                      "unit": "1"
+                    }
+                  ],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "7fd234041eccb1b978953ff64c1594c41cb02a1a5cf8cb56567f9345939e049a",
+                "experiment": "project:variant:Fig5",
+                "snapshotSha256": "66829478eaa61ba031a6b44f8c2d4c96a5f443576b840de2a1b1b91dbda9cea9",
+                "source": {
+                  "amplitude": 0.5,
+                  "channel": "4b8390b4-f6d2-491c-86d4-3f635d197f16",
+                  "command": "0e5aa506-8a59-4aba-b13d-5411dc27eb17",
+                  "dirty": true,
+                  "id": "8312871920790589241",
+                  "modelSha256": "8e6414b044a3d52a983fda1369ccd065abdf1cea8a6197d22ab9f7c38a0aa1b9",
+                  "pid": "5880",
+                  "project": "28c1a3c5-25d5-40c6-869b-bb0f74474ce9",
+                  "revision": "0c7d1655-2652-469b-a43c-b68bacd7f560"
+                }
+              },
+              "run": {
+                "execution": "application",
+                "initiatedBy": "browser",
+                "instanceId": "8312871920790589241",
+                "machineId": "14937901493644995412",
+                "mode": "interactive",
+                "ownerId": "11508838526702796862",
+                "projectId": "13179247405964894068",
+                "revision": "4908555323035459786",
+                "runId": "8902277495622320697"
+              }
+            },
+            "inputs": {
+              "applicationVersion": "0.0.0.0 (unknown:unknown)",
+              "channelIndex": 0,
+              "experiment": "project:variant:Fig5",
+              "files": [
+                {
+                  "bytes": 13872,
+                  "path": "Model_00.xml",
+                  "sha256": "33b529c74058dc584d6053ed6491d6164b3b2911b35af1998937a0d59e70f9f9"
+                },
+                {
+                  "bytes": 13139,
+                  "path": "Parameters_00.xml",
+                  "sha256": "e44abece0625a978dc9967f7d03348232cc16dadf94e1c653e0fac26a4605eaf"
+                }
+              ],
+              "frequencyHz": 8000,
+              "generator": {
+                "amplitude": 0.5,
+                "delaySeconds": 0.1,
+                "frequencyHz": 5,
+                "pulseSeconds": 0.001
+              },
+              "reset": true,
+              "source": {
+                "amplitude": 0.5,
+                "channel": "4b8390b4-f6d2-491c-86d4-3f635d197f16",
+                "command": "0e5aa506-8a59-4aba-b13d-5411dc27eb17",
+                "dirty": true,
+                "id": "8312871920790589241",
+                "modelSha256": "8e6414b044a3d52a983fda1369ccd065abdf1cea8a6197d22ab9f7c38a0aa1b9",
+                "pid": "5880",
+                "project": "28c1a3c5-25d5-40c6-869b-bb0f74474ce9",
+                "revision": "0c7d1655-2652-469b-a43c-b68bacd7f560"
+              },
+              "startTimeSeconds": 0,
+              "targetTicks": 3200,
+              "version": 1
+            }
+          }
+        }
+      },
+      "fixed": {
+        "edited": {
+          "ticks": 3200,
+          "sha256": "c05dff4d80f923ba12199ade27468426022374912a997eaf6439893dc3b4d692",
+          "responses_sha256": "bf274e41f31163cf9c2dae42a43330c70ad7c168dd2456a53758c53c76d3feaf",
+          "amplitude": 0.5,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.03695468303815211,
+            1.0,
+            1.0000555937127211,
+            0.03678747212109569,
+            1.0,
+            1.0000224700684193,
+            0.5
+          ],
+          "runId": "15389383920643280907",
+          "initiatedBy": "window",
+          "actor": "window",
+          "receipt_sha256": "83a0928650de3e6175a5f9192f23edff906e9ba8f32bb22746db24da68552c12",
+          "artifact_sha256": "832691d738219b9804f97c3be2dc2288856ab97f252138c6aa9817704f0d9a44"
+        },
+        "original": {
+          "ticks": 3200,
+          "sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+          "responses_sha256": "99be813b1e1f2196358ed5ec9b7eff6fd6ed9b6cb0b42c6d3deaeb4b93c4b8a5",
+          "amplitude": 1,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "runId": "2872702911233719170",
+          "initiatedBy": "browser",
+          "actor": "browser",
+          "receipt_sha256": "33948f0db34d666cb3b419eee372846d644731bd48a8b297864718c0f97109a8",
+          "artifact_sha256": "5383932948805616fc4953de151e26ebe739eda1431372f2ef910a927788c08f"
+        },
+        "cancelled": {
+          "ticks": 813,
+          "sha256": "c71c30daa8997b42d8295720491af0a7324dfa12e76c0a0e2b67ef98c863697a",
+          "runId": "6643981729678088789",
+          "initiatedBy": "browser",
+          "actor": "browser",
+          "receipt_sha256": "b28f3be95532c43cb5c64dc1fafea7ef0399e2ec09a48619c1dfcfae673b3946",
+          "artifact_sha256": "810d0ac7f625052d6fffe2451d36726592617ea476d3f7d6070d1d6426643a7a"
+        },
+        "exit": {
+          "ticks": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "runId": "8419176385384461761",
+          "initiatedBy": "browser",
+          "actor": "window",
+          "receipt_sha256": "d0024e13d54d23444d85afe06664fd512bfcd0bc600ddd57083d1dbad14cf379",
+          "artifact_sha256": "604e0a1c8538adc9d75067c71f298b798149800b1562c0d80363c28a38f1ba41"
+        },
+        "qt_checks": 143,
+        "status": "passed",
+        "checks": [
+          "two private GUI processes",
+          "explicit reset",
+          "stale window refused",
+          "window start at zero",
+          "close declined",
+          "exit declined with hidden designer",
+          "active project protected",
+          "independent second start",
+          "control isolation",
+          "receipt replay",
+          "command conflict",
+          "portal pause",
+          "stale resume refused",
+          "window resume",
+          "two completed traces",
+          "clean archive agreement",
+          "independent half-amplitude response",
+          "portal start",
+          "automatic dialog",
+          "window pause",
+          "declined cancellation",
+          "portal cancellation",
+          "exact cancelled prefix",
+          "immutable artifacts",
+          "no implicit save",
+          "empty queue",
+          "confirmed hidden exit",
+          "zero-tick cancellation receipt",
+          "second GUI survived",
+          "dispatcher restart"
+        ],
+        "browser": null,
+        "language": "ru",
+        "gui_sha256": "ffcc667d9989daba8555408829775d28ee572fb5a379b52cdce7c5c8b954d090",
+        "driver_sha256": "7fd234041eccb1b978953ff64c1594c41cb02a1a5cf8cb56567f9345939e049a"
+      },
+      "queue": {
+        "outcome": "completed",
+        "ticks": "3200",
+        "changes": [
+          {
+            "accepted": 0.25,
+            "actor": "window",
+            "channelId": "5548914170230179630",
+            "commandId": "1",
+            "completedTicks": "800",
+            "modelTimeSeconds": 0.1,
+            "order": "0",
+            "previous": 1,
+            "runId": "12109267901025456354",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.75,
+            "actor": "browser",
+            "channelId": "5548914170230179630",
+            "commandId": "2",
+            "completedTicks": "800",
+            "modelTimeSeconds": 0.1,
+            "order": "1",
+            "previous": 0.25,
+            "runId": "12109267901025456354",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.5,
+            "actor": "browser",
+            "channelId": "5548914170230179630",
+            "commandId": "3",
+            "completedTicks": "801",
+            "modelTimeSeconds": 0.100125,
+            "order": "0",
+            "previous": 0.75,
+            "runId": "12109267901025456354",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.5,
+            "actor": "window",
+            "channelId": "5548914170230179630",
+            "commandId": "4",
+            "completedTicks": "802",
+            "modelTimeSeconds": 0.10025,
+            "order": "0",
+            "previous": 0.5,
+            "runId": "12109267901025456354",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          }
+        ],
+        "signalSha256": "f8c47bbcc404878c30a53dabf9019f3f532c59e15289b47754cb192d01d13300",
+        "traceSha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+        "artifactSha256": "e6aeb9a64322165e5ddc3a86729e528bdac07fa8821297f5fcf6d93fd4e43427",
+        "scheduled": 4,
+        "commands": 8,
+        "runs": 2,
+        "cancelled_ticks": 0,
+        "status": "passed",
+        "browser": null,
+        "checks": [
+          "Qt interactive run",
+          "worker acknowledgement on pause",
+          "four mixed commands",
+          "same signal and trace as worker",
+          "portal resume",
+          "Qt cancellation of second run",
+          "no implicit save",
+          "unchanged projects"
+        ],
+        "gui_sha256": "ffcc667d9989daba8555408829775d28ee572fb5a379b52cdce7c5c8b954d090",
+        "driver_sha256": "7fd234041eccb1b978953ff64c1594c41cb02a1a5cf8cb56567f9345939e049a"
+      },
+      "steps": {
+        "checks": 145,
+        "pid": 15564,
+        "unchanged_files": [
+          "Interface.xml",
+          "Model_00.xml",
+          "Parameters_00.xml",
+          "README.md",
+          "StatisticLog/CSNM.Output.txt",
+          "StatisticLog/IaF.Output.txt",
+          "StatisticLog/PGenerator.Output.txt",
+          "project.ini"
+        ],
+        "event_files": 1,
+        "prior_events_intact": true,
+        "original": {
+          "ticks": 3200,
+          "sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+          "responses_sha256": "99be813b1e1f2196358ed5ec9b7eff6fd6ed9b6cb0b42c6d3deaeb4b93c4b8a5",
+          "amplitude": 1.0,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "edited": {
+          "ticks": 3200,
+          "sha256": "c05dff4d80f923ba12199ade27468426022374912a997eaf6439893dc3b4d692",
+          "responses_sha256": "bf274e41f31163cf9c2dae42a43330c70ad7c168dd2456a53758c53c76d3feaf",
+          "amplitude": 0.5,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.03695468303815211,
+            1.0,
+            1.0000555937127211,
+            0.03678747212109569,
+            1.0,
+            1.0000224700684193,
+            0.5
+          ]
+        },
+        "interactive": {
+          "ticks": 3200,
+          "sha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+          "responses_sha256": "23868702787482f74897df98ed16b5a5aaf5b299983071b5f4cb3f58448ad1f6",
+          "first_difference_from_fixed": {
+            "tick": 800,
+            "column": 2,
+            "expected": -0.06988803859107938,
+            "observed": -0.06991661276105107
+          }
+        }
+      },
+      "queue_capture": "517e3a14e7ad72b085474c226c8b7d736df3a69fd14c2c699e6ab6e8e55f3923",
+      "guards": [
+        "external edit was not rolled back",
+        "restore generator after concurrent gain edit",
+        "keep independent gain edit",
+        "reset test gain after independent edit"
+      ],
+      "step_log_sha256": "716e4575849cb28122215ab1f9703a6e0cfd24a1a561b815652e961561892135",
+      "checksum": "a4fc8d1bc91f3f9cc599c0c061134d0287bd5759ba6163e00fee1a625124b5c2"
+    },
+    "local": {
+      "binaries": {
+        "GuiLayoutAudit": "f2352c055a3ab20ff63bb0481c8f3c913361e1a44276d7797377e0f2ca7754c8",
+        "NeuroModeler": "b8e7547123c1a06d26e56d03e1973cdbe4b68847c7743d08016f3294c7dc834e",
+        "NeuroModelerConsole": "24094fed264e7327007cfbef007958a8e14171e9c2499fdc8c1a9a7ae5206ef7",
+        "NeuroModelerPortal": "52e63405534a0740d0a41e255a8319443fa5f07813ea061547d075221b740eee",
+        "NeuroModelerDispatcher": "5e0db5b3e89b76543b34f03fe2269b01b286cafb03e28b9fb7ff425645ba2135",
+        "ApplicationFilesTest": "972d6fd5d63213f1f43a0f23a3866f39d7d6997638d04f55dfd3baec4d66cb5a",
+        "PortalServerTest": "e73a5c35382ae505753988e7cbd63907115d5ed83819f924ba3e05a03c9b088d"
+      },
+      "qt": "5.15.2",
+      "clients": {
+        "http": {
+          "report": {
+            "completed": {
+              "runId": "317566705635829712",
+              "initiatedBy": "window",
+              "actor": "browser",
+              "stimuli": [
+                {
+                  "actor": "window",
+                  "amplitude": 0.25,
+                  "command": "0b236e4c-c1f8-4b64-8322-0da426f2081a",
+                  "tick": 800
+                },
+                {
+                  "actor": "browser",
+                  "amplitude": 0.75,
+                  "command": "ee619cb6-a994-4b04-baaf-12e379b38a5e",
+                  "tick": 800
+                },
+                {
+                  "actor": "browser",
+                  "amplitude": 0.5,
+                  "command": "7bf97f91-163c-41ff-b33d-f7a852872255",
+                  "tick": 801
+                },
+                {
+                  "actor": "window",
+                  "amplitude": 0.5,
+                  "command": "8ad44ef1-01ef-4fda-92d2-94384016c037",
+                  "tick": 802
+                }
+              ],
+              "applied": 4,
+              "receiptSha256": "09113fdb45aa7a4872507724453535a7d5283fe9f6004c7295cfce55f53406ab",
+              "outcome": "completed",
+              "ticks": "3200",
+              "changes": [
+                {
+                  "accepted": 0.25,
+                  "actor": "window",
+                  "channelId": "835098367905201959",
+                  "commandId": "1",
+                  "completedTicks": "800",
+                  "modelTimeSeconds": 0.1,
+                  "order": "0",
+                  "previous": 1,
+                  "runId": "317566705635829712",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.75,
+                  "actor": "browser",
+                  "channelId": "835098367905201959",
+                  "commandId": "2",
+                  "completedTicks": "800",
+                  "modelTimeSeconds": 0.1,
+                  "order": "1",
+                  "previous": 0.25,
+                  "runId": "317566705635829712",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.5,
+                  "actor": "browser",
+                  "channelId": "835098367905201959",
+                  "commandId": "3",
+                  "completedTicks": "801",
+                  "modelTimeSeconds": 0.100125,
+                  "order": "0",
+                  "previous": 0.75,
+                  "runId": "317566705635829712",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.5,
+                  "actor": "window",
+                  "channelId": "835098367905201959",
+                  "commandId": "4",
+                  "completedTicks": "802",
+                  "modelTimeSeconds": 0.10025,
+                  "order": "0",
+                  "previous": 0.5,
+                  "runId": "317566705635829712",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                }
+              ],
+              "signalSha256": "f8c47bbcc404878c30a53dabf9019f3f532c59e15289b47754cb192d01d13300",
+              "traceSha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+              "artifactSha256": "e155f508b6b8b736a023827fe15851e00bd84efc74b715974e835a1dc1841b17",
+              "scheduled": 4
+            },
+            "cancelled": {
+              "runId": "10774480064498907264",
+              "initiatedBy": "browser",
+              "actor": "window",
+              "stimuli": [
+                {
+                  "actor": "browser",
+                  "amplitude": 0.25,
+                  "command": "00b2b066-7ecd-4952-9ff3-3f51d757afab",
+                  "tick": 800
+                }
+              ],
+              "applied": 0,
+              "receiptSha256": "a74bc39f30e965094c5f5d7e73cd8a08c7e4813de234d6e04eb4bf73129ff6f1",
+              "outcome": "cancelled",
+              "ticks": "0",
+              "changes": [],
+              "signalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "artifactSha256": "d586e90440219dfa0e199233032713cee6b1c1da849ea6baaa889d1a4722c43a",
+              "scheduled": 1
+            },
+            "qt_checks": 128,
+            "status": "passed",
+            "checks": [
+              "two private GUI processes",
+              "window interactive reset",
+              "Qt and portal schedule",
+              "receipt replay",
+              "stale control refused",
+              "command conflict",
+              "portal resume",
+              "four verified writes",
+              "nine columns match standalone worker",
+              "initial amplitude restored",
+              "portal interactive reset",
+              "declined and confirmed Qt cancellation",
+              "unsaved edit preserved",
+              "first archive unchanged",
+              "independent second window",
+              "empty queue"
+            ],
+            "browser": null,
+            "language": "ru",
+            "gui_sha256": "b8e7547123c1a06d26e56d03e1973cdbe4b68847c7743d08016f3294c7dc834e",
+            "driver_sha256": "f2352c055a3ab20ff63bb0481c8f3c913361e1a44276d7797377e0f2ca7754c8"
+          },
+          "states": [
+            {
+              "control": "d2a7c468-ec94-4ac5-9196-b0a55196ef95",
+              "command": "1596ac1b-1e8e-4f31-b4b9-4145643f2453",
+              "runId": "317566705635829712",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "control": "c6c2f184-50d1-46c1-8c34-de1071efa6b8",
+              "command": "0b236e4c-c1f8-4b64-8322-0da426f2081a",
+              "runId": "317566705635829712",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "3de3b54bc2993cb7a1dceeb1f8b84bbee2e7c0672de4a19eb82520b58ff0be50"
+            },
+            {
+              "control": "38bb5a59-2804-4409-9cd6-a3125232e704",
+              "command": "8ad44ef1-01ef-4fda-92d2-94384016c037",
+              "runId": "317566705635829712",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "1efb82063f6c7cac0977264e35034fe19fa794b71f3d462c7a1e8bbd90540888"
+            },
+            {
+              "control": "775f0b88-a162-4cea-a252-097946eb7157",
+              "command": "f5913cc9-36be-458b-88e1-6de8d5823765",
+              "runId": "317566705635829712",
+              "actor": "browser",
+              "phase": "completed",
+              "ticks": 3200,
+              "applied": 4,
+              "stimuli_sha256": "1efb82063f6c7cac0977264e35034fe19fa794b71f3d462c7a1e8bbd90540888"
+            },
+            {
+              "control": "7fc67867-b346-45e1-920d-68fb2630a843",
+              "command": "00b2b066-7ecd-4952-9ff3-3f51d757afab",
+              "runId": "10774480064498907264",
+              "actor": "browser",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "0b15d7645e597c9fcc29c8df6d3a46b9ca9e0e121d9b4aa5d19160c9a3e7913b"
+            },
+            {
+              "control": "08551df8-dc58-48e0-858d-58c0003a0f24",
+              "command": "a497f853-8968-4f9e-8b78-13ed1445938b",
+              "runId": "10774480064498907264",
+              "actor": "window",
+              "phase": "cancelled",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "0b15d7645e597c9fcc29c8df6d3a46b9ca9e0e121d9b4aa5d19160c9a3e7913b"
+            }
+          ],
+          "captures": {
+            "qt-11.png": "f0d0892717da02494fd23d79270163b4b9e94ec7b97aa537b05cb95a1fb43e20",
+            "qt-12.png": "ccc348f5be55cbac5e5ab1b8babd0a2f2510a6524af37a555701c4649753a0e8",
+            "qt-13.png": "29a6c5afefc180376ae7f22e85345121098e90cd63cc3557a24b33a083155def",
+            "qt-14.png": "47deb5641ba8f1e0fcc8a749334264ba1ecb9e9851b8f377bc45d35c253ef243",
+            "qt-15.png": "0a37f6c73cebea4b15936a8ad0555a542fc4be427bdb3952bd19eae798ac6f3a",
+            "qt-16.png": "58c1b5dddfd80705cab8f1be4ecf0c6f1e0e91207087567e777b3824bdc47275"
+          },
+          "log_sha256": "4d7f76801a577ff5f6278eb18960bf3774519ffd6a5ad8db3b528910e5636cfd",
+          "completed": {
+            "request": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "835098367905201959",
+                  "controls": [
+                    {
+                      "object": "PGenerator",
+                      "parameter": "Amplitude",
+                      "unit": "1"
+                    }
+                  ],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "f2352c055a3ab20ff63bb0481c8f3c913361e1a44276d7797377e0f2ca7754c8",
+                "experiment": "project:variant:Fig5",
+                "snapshotSha256": "b94dd2440176489c5805c82af2d80f3820a684703a5646ebaadf19b7b0f161f1",
+                "source": {
+                  "amplitude": 1,
+                  "channel": "7284a48f-0f02-4eab-a968-fa54c1421d2d",
+                  "command": "1596ac1b-1e8e-4f31-b4b9-4145643f2453",
+                  "dirty": false,
+                  "id": "9219671475855314714",
+                  "modelSha256": "7d5182453142fb791a069d36fde8f9e72120859a86363bfe808390e9810e07b0",
+                  "pid": "16420",
+                  "project": "df34d44d-7e7b-4d5e-b4f2-759f9d6b26ec",
+                  "revision": "958c503f-cf68-45fd-acc2-01f3c8b88b79"
+                }
+              },
+              "run": {
+                "execution": "application",
+                "initiatedBy": "window",
+                "instanceId": "9219671475855314714",
+                "machineId": "5626958875546942507",
+                "mode": "interactive",
+                "ownerId": "9353560364535181284",
+                "projectId": "2714840652513535974",
+                "revision": "6222214833950049183",
+                "runId": "317566705635829712"
+              }
+            },
+            "inputs": {
+              "applicationVersion": "1.2.4.2-94-g846831032c",
+              "channelIndex": 0,
+              "experiment": "project:variant:Fig5",
+              "files": [
+                {
+                  "bytes": 13870,
+                  "path": "Model_00.xml",
+                  "sha256": "c5594ff0e4e597d2ec7421bf02a74dab9aba0a85c72cfed7046eb28c645a7e6a"
+                },
+                {
+                  "bytes": 13137,
+                  "path": "Parameters_00.xml",
+                  "sha256": "9044c2908ed4e59f1e5ba9f953ecf08d27f87183f4ddbd5cc533bfc1b03634be"
+                }
+              ],
+              "frequencyHz": 8000,
+              "generator": {
+                "amplitude": 1,
+                "delaySeconds": 0.1,
+                "frequencyHz": 5,
+                "pulseSeconds": 0.001
+              },
+              "reset": true,
+              "source": {
+                "amplitude": 1,
+                "channel": "7284a48f-0f02-4eab-a968-fa54c1421d2d",
+                "command": "1596ac1b-1e8e-4f31-b4b9-4145643f2453",
+                "dirty": false,
+                "id": "9219671475855314714",
+                "modelSha256": "7d5182453142fb791a069d36fde8f9e72120859a86363bfe808390e9810e07b0",
+                "pid": "16420",
+                "project": "df34d44d-7e7b-4d5e-b4f2-759f9d6b26ec",
+                "revision": "958c503f-cf68-45fd-acc2-01f3c8b88b79"
+              },
+              "startTimeSeconds": 0,
+              "targetTicks": 3200,
+              "version": 1
+            }
+          },
+          "cancelled": {
+            "request": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "835098367905201959",
+                  "controls": [
+                    {
+                      "object": "PGenerator",
+                      "parameter": "Amplitude",
+                      "unit": "1"
+                    }
+                  ],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "f2352c055a3ab20ff63bb0481c8f3c913361e1a44276d7797377e0f2ca7754c8",
+                "experiment": "project:variant:Fig5",
+                "snapshotSha256": "6c03b74fa814a799536b25e99fe9ca76ac8357ade4d3cb10da2412b06d3053f4",
+                "source": {
+                  "amplitude": 0.5,
+                  "channel": "7284a48f-0f02-4eab-a968-fa54c1421d2d",
+                  "command": "d9ef1812-075c-4389-b34a-2e5183befe65",
+                  "dirty": true,
+                  "id": "9219671475855314714",
+                  "modelSha256": "8e6414b044a3d52a983fda1369ccd065abdf1cea8a6197d22ab9f7c38a0aa1b9",
+                  "pid": "16420",
+                  "project": "df34d44d-7e7b-4d5e-b4f2-759f9d6b26ec",
+                  "revision": "6b83e9f7-fc77-4d86-911e-66953efce372"
+                }
+              },
+              "run": {
+                "execution": "application",
+                "initiatedBy": "browser",
+                "instanceId": "9219671475855314714",
+                "machineId": "5626958875546942507",
+                "mode": "interactive",
+                "ownerId": "9353560364535181284",
+                "projectId": "2714840652513535974",
+                "revision": "12038813968376335695",
+                "runId": "10774480064498907264"
+              }
+            },
+            "inputs": {
+              "applicationVersion": "1.2.4.2-94-g846831032c",
+              "channelIndex": 0,
+              "experiment": "project:variant:Fig5",
+              "files": [
+                {
+                  "bytes": 13872,
+                  "path": "Model_00.xml",
+                  "sha256": "33b529c74058dc584d6053ed6491d6164b3b2911b35af1998937a0d59e70f9f9"
+                },
+                {
+                  "bytes": 13139,
+                  "path": "Parameters_00.xml",
+                  "sha256": "e44abece0625a978dc9967f7d03348232cc16dadf94e1c653e0fac26a4605eaf"
+                }
+              ],
+              "frequencyHz": 8000,
+              "generator": {
+                "amplitude": 0.5,
+                "delaySeconds": 0.1,
+                "frequencyHz": 5,
+                "pulseSeconds": 0.001
+              },
+              "reset": true,
+              "source": {
+                "amplitude": 0.5,
+                "channel": "7284a48f-0f02-4eab-a968-fa54c1421d2d",
+                "command": "d9ef1812-075c-4389-b34a-2e5183befe65",
+                "dirty": true,
+                "id": "9219671475855314714",
+                "modelSha256": "8e6414b044a3d52a983fda1369ccd065abdf1cea8a6197d22ab9f7c38a0aa1b9",
+                "pid": "16420",
+                "project": "df34d44d-7e7b-4d5e-b4f2-759f9d6b26ec",
+                "revision": "6b83e9f7-fc77-4d86-911e-66953efce372"
+              },
+              "startTimeSeconds": 0,
+              "targetTicks": 3200,
+              "version": 1
+            }
+          }
+        },
+        "chromium": {
+          "report": {
+            "completed": {
+              "runId": "4249520313585267690",
+              "initiatedBy": "window",
+              "actor": "browser",
+              "stimuli": [
+                {
+                  "actor": "window",
+                  "amplitude": 0.25,
+                  "command": "3b3f0d0d-7506-4f8a-96d5-be0ad86b4e57",
+                  "tick": 800
+                },
+                {
+                  "actor": "browser",
+                  "amplitude": 0.75,
+                  "command": "57361a10-5690-4c1d-b268-b14a89cacf93",
+                  "tick": 800
+                },
+                {
+                  "actor": "browser",
+                  "amplitude": 0.5,
+                  "command": "439232f8-e8d4-406a-a36a-7a26715a4201",
+                  "tick": 801
+                },
+                {
+                  "actor": "window",
+                  "amplitude": 0.5,
+                  "command": "55f8add6-d331-4405-9a56-2f12e56a09f0",
+                  "tick": 802
+                }
+              ],
+              "applied": 4,
+              "receiptSha256": "6620edfb97e13268e61789e6760e6c589946dff2b000f8474e54a8bb56d1741e",
+              "outcome": "completed",
+              "ticks": "3200",
+              "changes": [
+                {
+                  "accepted": 0.25,
+                  "actor": "window",
+                  "channelId": "2599196048623257816",
+                  "commandId": "1",
+                  "completedTicks": "800",
+                  "modelTimeSeconds": 0.1,
+                  "order": "0",
+                  "previous": 1,
+                  "runId": "4249520313585267690",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.75,
+                  "actor": "browser",
+                  "channelId": "2599196048623257816",
+                  "commandId": "2",
+                  "completedTicks": "800",
+                  "modelTimeSeconds": 0.1,
+                  "order": "1",
+                  "previous": 0.25,
+                  "runId": "4249520313585267690",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.5,
+                  "actor": "browser",
+                  "channelId": "2599196048623257816",
+                  "commandId": "3",
+                  "completedTicks": "801",
+                  "modelTimeSeconds": 0.100125,
+                  "order": "0",
+                  "previous": 0.75,
+                  "runId": "4249520313585267690",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.5,
+                  "actor": "window",
+                  "channelId": "2599196048623257816",
+                  "commandId": "4",
+                  "completedTicks": "802",
+                  "modelTimeSeconds": 0.10025,
+                  "order": "0",
+                  "previous": 0.5,
+                  "runId": "4249520313585267690",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                }
+              ],
+              "signalSha256": "f8c47bbcc404878c30a53dabf9019f3f532c59e15289b47754cb192d01d13300",
+              "traceSha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+              "artifactSha256": "0044566c8d87e8164654c488d2c2e3014fde401116415aa1fbf096473d04e4e6",
+              "scheduled": 4
+            },
+            "cancelled": {
+              "runId": "127618025335217195",
+              "initiatedBy": "browser",
+              "actor": "window",
+              "stimuli": [
+                {
+                  "actor": "browser",
+                  "amplitude": 0.25,
+                  "command": "c25ae5d2-50e8-4562-9345-7eca3562f1f0",
+                  "tick": 800
+                }
+              ],
+              "applied": 0,
+              "receiptSha256": "2f854e8e4ce12b9dd91e73e01ece53c3ef30ceacdfb851d6914b7ff3497f27e2",
+              "outcome": "cancelled",
+              "ticks": "0",
+              "changes": [],
+              "signalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "artifactSha256": "bb5d3ff21d230c2cc8ab79081d7c8f8c425ab0834f837fa0e5c9d4b98aad52ec",
+              "scheduled": 1
+            },
+            "qt_checks": 128,
+            "status": "passed",
+            "checks": [
+              "two private GUI processes",
+              "window interactive reset",
+              "Qt and portal schedule",
+              "receipt replay",
+              "stale control refused",
+              "command conflict",
+              "portal resume",
+              "four verified writes",
+              "nine columns match standalone worker",
+              "initial amplitude restored",
+              "portal interactive reset",
+              "declined and confirmed Qt cancellation",
+              "unsaved edit preserved",
+              "first archive unchanged",
+              "independent second window",
+              "empty queue",
+              "lost stimulus reply"
+            ],
+            "browser": "chromium",
+            "language": "ru",
+            "gui_sha256": "b8e7547123c1a06d26e56d03e1973cdbe4b68847c7743d08016f3294c7dc834e",
+            "driver_sha256": "f2352c055a3ab20ff63bb0481c8f3c913361e1a44276d7797377e0f2ca7754c8"
+          },
+          "states": [
+            {
+              "control": "03f60e04-49f3-4345-b095-dc2df1461978",
+              "command": "7b26c8c3-4a7b-413d-af68-dd2bd4a8cf4f",
+              "runId": "4249520313585267690",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "control": "70fc9017-9644-4333-a894-c7b6e4e4a73d",
+              "command": "3b3f0d0d-7506-4f8a-96d5-be0ad86b4e57",
+              "runId": "4249520313585267690",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "be9c7a615dc8e545793bdcd95153a2a6e6a59a017bf18ac58746f12d2cc0fe36"
+            },
+            {
+              "control": "62cc2209-6bd6-4594-b231-d94f65bf2621",
+              "command": "55f8add6-d331-4405-9a56-2f12e56a09f0",
+              "runId": "4249520313585267690",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "01d491316ce7a34009bb92f2a02f372691aa6603eff8d55e32e7c5c0b25e43f7"
+            },
+            {
+              "control": "17852382-3bcc-4dea-b577-871264a53ea1",
+              "command": "2edd82cf-a467-4136-aa97-72e9bba0ef1e",
+              "runId": "4249520313585267690",
+              "actor": "browser",
+              "phase": "completed",
+              "ticks": 3200,
+              "applied": 4,
+              "stimuli_sha256": "01d491316ce7a34009bb92f2a02f372691aa6603eff8d55e32e7c5c0b25e43f7"
+            },
+            {
+              "control": "b6ecac37-9507-4cc8-b628-234917aedc0c",
+              "command": "c25ae5d2-50e8-4562-9345-7eca3562f1f0",
+              "runId": "127618025335217195",
+              "actor": "browser",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "61729a3fb1103effce9ed21fc3578216f711195bd159965322a610416721189a"
+            },
+            {
+              "control": "179004b3-d951-42e3-bcd0-95b502b83d6a",
+              "command": "74b8ec99-958c-42eb-9313-c11893ba7c06",
+              "runId": "127618025335217195",
+              "actor": "window",
+              "phase": "cancelled",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "61729a3fb1103effce9ed21fc3578216f711195bd159965322a610416721189a"
+            }
+          ],
+          "captures": {
+            "browser-01-paused.png": "0a60fca94736426fd092b3c425172c4391368bba0768350724d7b42ae7e8745b",
+            "browser-02-mobile-paused.png": "4bfb81aa5b9819b5373265e7f43216439449e7b86cf0916533b7ad54cda54cf5",
+            "browser-03-stimulus-pending-after-reload.png": "31e4baad50124066bbee4b0f0423b5dfe1806f810b5ed5c3581c0bc324aa747a",
+            "browser-04-paused.png": "2ca34340ce3e02d62a18b9e3968de0ff934aacaaf2e6c80c3e644de1965681ff",
+            "browser-05-mobile-paused.png": "72ca07a82f55f1388fffe28b8683ff88b22fd4ab2f241898483a6896df980fbf",
+            "browser-06-paused.png": "ba6042492fd478e094bdf74d3eea940aa063b5a8652b36576238bb710fd86ccb",
+            "browser-07-mobile-paused.png": "62e40f9897a006b4921332ecebef99bc813a7886de224005d87c959b54ce8189",
+            "browser-08-paused.png": "3346baeadba3c5a1713dfb3a89d3d4a5aa694a04743b983e82561d8a22da22c6",
+            "browser-09-mobile-paused.png": "354e527f6202262de30324c24862996be5d2eb5956fda4ce185ddb723dfe9a49",
+            "browser-10-completed.png": "85286c47a62d57c993f6d43594963a16063fd332dbb15528c3fa8bea68e3ade2",
+            "browser-11-mobile-completed.png": "f76306156757243151122a3d340f05b8bd377f7a9975237d3f5f325cb7310c27",
+            "browser-12-edit.png": "fba39b3c2217886669eebd153e65742b6112fedefe895afbca610920f73584b6",
+            "browser-13-confirm-applicationStart.png": "3e7e6e65c0bc1ddcdb0c17301c05bea5a0d53fa3c242a1489efae0085a235f69",
+            "browser-14-paused.png": "cbec67f194946c2141e53e37f25c229ee9826042b86a064606115b333e7a4a53",
+            "browser-15-mobile-paused.png": "91412c6784331519afef2a199b0a5c5b02e63695a49baadc08eabf7965e19a4f",
+            "browser-16-paused.png": "392be220068eb5b19134cc664a697f291fbc72b9a57b9369a8868e44a1ff34d1",
+            "browser-17-mobile-paused.png": "b215b718af2be06de89bb5f4de6b9c3dcac16bdf79d43dbc2232c937808a2d05",
+            "browser-18-cancelled.png": "1ab4df11ea8fc3cd9eb410534dd878900e40f995001c80ffd7b1e1fd0e747386",
+            "browser-19-mobile-cancelled.png": "806b347b7003965d543997254b7f03408f75fe1d2b8ac2688145764d1f0fd103",
+            "qt-11.png": "2ba4c2057bea39a0e70218afb28a4cacf690f18ab5c82ebc1873de1142771d54",
+            "qt-12.png": "21e3da2dd71482a21060ce52d0ee8d5e16eb2d1c14dc069ba5e8c5f465ca739b",
+            "qt-13.png": "3613ab7b7824c6caeec071934fe84f966942eb2445a95039a99152d4d848b434",
+            "qt-14.png": "f6edadb1e8441b62931116b45b9be675d12715119b9a124b955deea09281bc61",
+            "qt-15.png": "9f83c23f2b54eb6969e93235c7749c4d8b7ef84642ec1e8843acc96d77bb6c54",
+            "qt-16.png": "10ee9df0eaf6bd9285a788deedaa3f264d620db5e861f3513a954b0f298c24d6"
+          },
+          "log_sha256": "4d7f76801a577ff5f6278eb18960bf3774519ffd6a5ad8db3b528910e5636cfd",
+          "completed": {
+            "request": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "2599196048623257816",
+                  "controls": [
+                    {
+                      "object": "PGenerator",
+                      "parameter": "Amplitude",
+                      "unit": "1"
+                    }
+                  ],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "f2352c055a3ab20ff63bb0481c8f3c913361e1a44276d7797377e0f2ca7754c8",
+                "experiment": "project:variant:Fig5",
+                "snapshotSha256": "5a2ff5609e570ae0912b6a37883a10029324e4297f9f29f4a288677c2171e883",
+                "source": {
+                  "amplitude": 1,
+                  "channel": "d00ced1f-0789-4497-9e66-b43c35b56059",
+                  "command": "7b26c8c3-4a7b-413d-af68-dd2bd4a8cf4f",
+                  "dirty": false,
+                  "id": "4889592466444369370",
+                  "modelSha256": "7d5182453142fb791a069d36fde8f9e72120859a86363bfe808390e9810e07b0",
+                  "pid": "50416",
+                  "project": "d62493de-4963-49eb-849f-3e1d6deb234b",
+                  "revision": "706753ed-3ffc-413f-b92a-1b3afdc81981"
+                }
+              },
+              "run": {
+                "execution": "application",
+                "initiatedBy": "window",
+                "instanceId": "4889592466444369370",
+                "machineId": "3555732641158932093",
+                "mode": "interactive",
+                "ownerId": "2758660239557790012",
+                "projectId": "3400831481217806281",
+                "revision": "13047729803052780439",
+                "runId": "4249520313585267690"
+              }
+            },
+            "inputs": {
+              "applicationVersion": "1.2.4.2-94-g846831032c",
+              "channelIndex": 0,
+              "experiment": "project:variant:Fig5",
+              "files": [
+                {
+                  "bytes": 13870,
+                  "path": "Model_00.xml",
+                  "sha256": "c5594ff0e4e597d2ec7421bf02a74dab9aba0a85c72cfed7046eb28c645a7e6a"
+                },
+                {
+                  "bytes": 13137,
+                  "path": "Parameters_00.xml",
+                  "sha256": "9044c2908ed4e59f1e5ba9f953ecf08d27f87183f4ddbd5cc533bfc1b03634be"
+                }
+              ],
+              "frequencyHz": 8000,
+              "generator": {
+                "amplitude": 1,
+                "delaySeconds": 0.1,
+                "frequencyHz": 5,
+                "pulseSeconds": 0.001
+              },
+              "reset": true,
+              "source": {
+                "amplitude": 1,
+                "channel": "d00ced1f-0789-4497-9e66-b43c35b56059",
+                "command": "7b26c8c3-4a7b-413d-af68-dd2bd4a8cf4f",
+                "dirty": false,
+                "id": "4889592466444369370",
+                "modelSha256": "7d5182453142fb791a069d36fde8f9e72120859a86363bfe808390e9810e07b0",
+                "pid": "50416",
+                "project": "d62493de-4963-49eb-849f-3e1d6deb234b",
+                "revision": "706753ed-3ffc-413f-b92a-1b3afdc81981"
+              },
+              "startTimeSeconds": 0,
+              "targetTicks": 3200,
+              "version": 1
+            }
+          },
+          "cancelled": {
+            "request": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "2599196048623257816",
+                  "controls": [
+                    {
+                      "object": "PGenerator",
+                      "parameter": "Amplitude",
+                      "unit": "1"
+                    }
+                  ],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "f2352c055a3ab20ff63bb0481c8f3c913361e1a44276d7797377e0f2ca7754c8",
+                "experiment": "project:variant:Fig5",
+                "snapshotSha256": "f1ad5c58a88ed04ec2b7b4038e38216e27f98a4ad3744c142fa14a8e392ef26f",
+                "source": {
+                  "amplitude": 0.5,
+                  "channel": "d00ced1f-0789-4497-9e66-b43c35b56059",
+                  "command": "e1d067b6-2c5a-4ebe-b600-77e63a06c89d",
+                  "dirty": true,
+                  "id": "4889592466444369370",
+                  "modelSha256": "8e6414b044a3d52a983fda1369ccd065abdf1cea8a6197d22ab9f7c38a0aa1b9",
+                  "pid": "50416",
+                  "project": "d62493de-4963-49eb-849f-3e1d6deb234b",
+                  "revision": "d9fb04df-7dbf-4561-8178-26856bf8f5e5"
+                }
+              },
+              "run": {
+                "execution": "application",
+                "initiatedBy": "browser",
+                "instanceId": "4889592466444369370",
+                "machineId": "3555732641158932093",
+                "mode": "interactive",
+                "ownerId": "2758660239557790012",
+                "projectId": "3400831481217806281",
+                "revision": "14857803018729317443",
+                "runId": "127618025335217195"
+              }
+            },
+            "inputs": {
+              "applicationVersion": "1.2.4.2-94-g846831032c",
+              "channelIndex": 0,
+              "experiment": "project:variant:Fig5",
+              "files": [
+                {
+                  "bytes": 13872,
+                  "path": "Model_00.xml",
+                  "sha256": "33b529c74058dc584d6053ed6491d6164b3b2911b35af1998937a0d59e70f9f9"
+                },
+                {
+                  "bytes": 13139,
+                  "path": "Parameters_00.xml",
+                  "sha256": "e44abece0625a978dc9967f7d03348232cc16dadf94e1c653e0fac26a4605eaf"
+                }
+              ],
+              "frequencyHz": 8000,
+              "generator": {
+                "amplitude": 0.5,
+                "delaySeconds": 0.1,
+                "frequencyHz": 5,
+                "pulseSeconds": 0.001
+              },
+              "reset": true,
+              "source": {
+                "amplitude": 0.5,
+                "channel": "d00ced1f-0789-4497-9e66-b43c35b56059",
+                "command": "e1d067b6-2c5a-4ebe-b600-77e63a06c89d",
+                "dirty": true,
+                "id": "4889592466444369370",
+                "modelSha256": "8e6414b044a3d52a983fda1369ccd065abdf1cea8a6197d22ab9f7c38a0aa1b9",
+                "pid": "50416",
+                "project": "d62493de-4963-49eb-849f-3e1d6deb234b",
+                "revision": "d9fb04df-7dbf-4561-8178-26856bf8f5e5"
+              },
+              "startTimeSeconds": 0,
+              "targetTicks": 3200,
+              "version": 1
+            }
+          }
+        },
+        "firefox": {
+          "report": {
+            "completed": {
+              "runId": "13807814109625692149",
+              "initiatedBy": "window",
+              "actor": "browser",
+              "stimuli": [
+                {
+                  "actor": "window",
+                  "amplitude": 0.25,
+                  "command": "45692324-f5fc-40c2-b661-5a81bffe3d30",
+                  "tick": 800
+                },
+                {
+                  "actor": "browser",
+                  "amplitude": 0.75,
+                  "command": "6a20e8c1-5e0a-443d-a187-d2d30084ac83",
+                  "tick": 800
+                },
+                {
+                  "actor": "browser",
+                  "amplitude": 0.5,
+                  "command": "15f03b3e-f70c-4a89-92fa-0a73888092bf",
+                  "tick": 801
+                },
+                {
+                  "actor": "window",
+                  "amplitude": 0.5,
+                  "command": "afbfa840-41a2-4982-81b0-44ac4538b835",
+                  "tick": 802
+                }
+              ],
+              "applied": 4,
+              "receiptSha256": "4693660296b9ecad2f25f642f57fc801936d074ff7e6a823e9c1ef39d72d9a68",
+              "outcome": "completed",
+              "ticks": "3200",
+              "changes": [
+                {
+                  "accepted": 0.25,
+                  "actor": "window",
+                  "channelId": "9124990806112651271",
+                  "commandId": "1",
+                  "completedTicks": "800",
+                  "modelTimeSeconds": 0.1,
+                  "order": "0",
+                  "previous": 1,
+                  "runId": "13807814109625692149",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.75,
+                  "actor": "browser",
+                  "channelId": "9124990806112651271",
+                  "commandId": "2",
+                  "completedTicks": "800",
+                  "modelTimeSeconds": 0.1,
+                  "order": "1",
+                  "previous": 0.25,
+                  "runId": "13807814109625692149",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.5,
+                  "actor": "browser",
+                  "channelId": "9124990806112651271",
+                  "commandId": "3",
+                  "completedTicks": "801",
+                  "modelTimeSeconds": 0.100125,
+                  "order": "0",
+                  "previous": 0.75,
+                  "runId": "13807814109625692149",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                },
+                {
+                  "accepted": 0.5,
+                  "actor": "window",
+                  "channelId": "9124990806112651271",
+                  "commandId": "4",
+                  "completedTicks": "802",
+                  "modelTimeSeconds": 0.10025,
+                  "order": "0",
+                  "previous": 0.5,
+                  "runId": "13807814109625692149",
+                  "target": {
+                    "object": "PGenerator",
+                    "parameter": "Amplitude",
+                    "unit": "1"
+                  }
+                }
+              ],
+              "signalSha256": "f8c47bbcc404878c30a53dabf9019f3f532c59e15289b47754cb192d01d13300",
+              "traceSha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+              "artifactSha256": "de5cf6498dcb138ffec1b157b7c446624488a2dc2fd7da58e7fb2446c20ed912",
+              "scheduled": 4
+            },
+            "cancelled": {
+              "runId": "6660631601231146644",
+              "initiatedBy": "browser",
+              "actor": "window",
+              "stimuli": [
+                {
+                  "actor": "browser",
+                  "amplitude": 0.25,
+                  "command": "48c9a7c3-1479-49a1-a883-f80b6b6ee6d3",
+                  "tick": 800
+                }
+              ],
+              "applied": 0,
+              "receiptSha256": "2e66620f28349cb99a6608d30b70dec247285391c255592f25d586f826a4d663",
+              "outcome": "cancelled",
+              "ticks": "0",
+              "changes": [],
+              "signalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "artifactSha256": "2aa6bdb3f4b92c7c0e30f0bc764dbd5e027593c9143f89df7613f1fd1fdb7d34",
+              "scheduled": 1
+            },
+            "qt_checks": 128,
+            "status": "passed",
+            "checks": [
+              "two private GUI processes",
+              "window interactive reset",
+              "Qt and portal schedule",
+              "receipt replay",
+              "stale control refused",
+              "command conflict",
+              "portal resume",
+              "four verified writes",
+              "nine columns match standalone worker",
+              "initial amplitude restored",
+              "portal interactive reset",
+              "declined and confirmed Qt cancellation",
+              "unsaved edit preserved",
+              "first archive unchanged",
+              "independent second window",
+              "empty queue",
+              "lost stimulus reply"
+            ],
+            "browser": "firefox",
+            "language": "en",
+            "gui_sha256": "b8e7547123c1a06d26e56d03e1973cdbe4b68847c7743d08016f3294c7dc834e",
+            "driver_sha256": "f2352c055a3ab20ff63bb0481c8f3c913361e1a44276d7797377e0f2ca7754c8"
+          },
+          "states": [
+            {
+              "control": "04d0691a-5dca-4eef-99c5-1a5026035a15",
+              "command": "746ffe34-edec-418c-896e-32edd3a1ac72",
+              "runId": "13807814109625692149",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "control": "b7c17505-00e8-4c6c-91bd-bd9d89bd7b2c",
+              "command": "45692324-f5fc-40c2-b661-5a81bffe3d30",
+              "runId": "13807814109625692149",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "50d9be08f71dfd7a49bdded72e6c115f1288524e62ad951ab16d3a0c493b16d3"
+            },
+            {
+              "control": "d9e1b669-c4ae-44af-a40a-04e3b5a6e16f",
+              "command": "afbfa840-41a2-4982-81b0-44ac4538b835",
+              "runId": "13807814109625692149",
+              "actor": "window",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "cf0de9014ff1f35afa4d30c8d944413d2e439f459fbd800f2243b1f152adda70"
+            },
+            {
+              "control": "2f157a11-bbd4-4770-bbeb-7a491a00d6e2",
+              "command": "f77623d8-6e98-4e69-b2ea-4beeb85b4fc1",
+              "runId": "13807814109625692149",
+              "actor": "browser",
+              "phase": "completed",
+              "ticks": 3200,
+              "applied": 4,
+              "stimuli_sha256": "cf0de9014ff1f35afa4d30c8d944413d2e439f459fbd800f2243b1f152adda70"
+            },
+            {
+              "control": "a8ca1b62-fee1-46f8-bc0b-6a9aa9be4b21",
+              "command": "48c9a7c3-1479-49a1-a883-f80b6b6ee6d3",
+              "runId": "6660631601231146644",
+              "actor": "browser",
+              "phase": "paused",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "e7f037f84f23d67e07108fe888dabd97a7bce681f1d7caf998c7aa1288ba14ea"
+            },
+            {
+              "control": "5579c3a6-e47c-4c4a-adb9-8438b3f02945",
+              "command": "d61c7855-b111-4bb7-8f34-4d0f9e03c4e7",
+              "runId": "6660631601231146644",
+              "actor": "window",
+              "phase": "cancelled",
+              "ticks": 0,
+              "applied": 0,
+              "stimuli_sha256": "e7f037f84f23d67e07108fe888dabd97a7bce681f1d7caf998c7aa1288ba14ea"
+            }
+          ],
+          "captures": {
+            "browser-01-paused.png": "90f9c6721ec9531499d51e91198bf136e2e6452dc4dfb4e2e7431b935610a0a1",
+            "browser-02-mobile-paused.png": "076273388c004e3625ba044f52bcda331062e89c6448e9501beb58f7cf8d38a2",
+            "browser-03-stimulus-pending-after-reload.png": "ebf6cf4c01f75c0160db929ef916c70ee905d638ec26cbd657d569a3570ee273",
+            "browser-04-paused.png": "439fd1fcc1173c2bf7a6fb19843334fbbf890c02d24cdbab048d6ed2d15ee43d",
+            "browser-05-mobile-paused.png": "51d7bfe40695271a6713ad747d853eac5ea23bb19cdd99bf4c66b7f36ca370c9",
+            "browser-06-paused.png": "0277869bf016b375aca4517d5e38d89d349d4fc1973d3202ca3bc66e5ebb4c31",
+            "browser-07-mobile-paused.png": "af450723cba8710a65d3c3ff5eca87ef81c145162df0a40e2371ecb6350f8afc",
+            "browser-08-paused.png": "91063eee89bccac69fa74d1aa3c61c654a848df88e3e6439f53ba063bba84861",
+            "browser-09-mobile-paused.png": "aa75090b68810fb3b83720319c825627e9746596c0bcb08218fa0f36044e177e",
+            "browser-10-completed.png": "b6613fc3970d73cc94e7f014b6ad0739f19ed60d2fd42608e9f97cba9293bde0",
+            "browser-11-mobile-completed.png": "f52eca8d5d733684a83c9454e12ec11f8f2b97d9fe4cdfcff6335b28a7bf7fc0",
+            "browser-12-edit.png": "d59007ea546b41d445e6c891e3bd8c3f3bd611bf4bac3511c9f0740d1ae41613",
+            "browser-13-confirm-applicationStart.png": "5c52cec7ec64a40af9b4c3515def6061a96fd232c7387d2109d87fd3e34c37a6",
+            "browser-14-paused.png": "6e75e705e1fc967b9153a99b4d97f31ae33c09babb5fb7dd5df6a8c5521cb9b9",
+            "browser-15-mobile-paused.png": "f451dc20aeabf9df6bf22ab42dd1f2dd96c81507e0cb135cfe55d2ffbdabde59",
+            "browser-16-paused.png": "ece1d79beb14255984ab49ccf691e53c74a4ee18e9104235ca76381519e4e744",
+            "browser-17-mobile-paused.png": "a6f516c1474aeecd1caeeabd534448c88ac94b296712b41aa183cd43c110206e",
+            "browser-18-cancelled.png": "0ffd9d952121f94ea891f5bc4f52cfdaaf2a74daf971a99f4d003c1a2dbfcc8a",
+            "browser-19-mobile-cancelled.png": "c5bdb01cc915a1516509027da6879bdcdeddc6c6792e891f7bab99e32ebe9869",
+            "qt-11.png": "87222aaceb17a5b68bef9cf88e279e942194e9fa6641690c1bc782cb45159912",
+            "qt-12.png": "3e96be11e61a58d296ba9beab8ba31f8840935d3e6ca509714345a4f5128fa40",
+            "qt-13.png": "c412a3b8afd6739076c6416b30fddd677f2aa438bc77da19f27a73ebc17086f5",
+            "qt-14.png": "4b85f780acff67ce4737c8b99b40082f1ead76d7c17c7f3590acd4b1335d0b09",
+            "qt-15.png": "177d33ce7cc4a9bc7c66140143c5b07ef249e52154cb8830361784da91baca06",
+            "qt-16.png": "153de360997a52fdca459013282f850453c302b12db9f5fbe651756c4db45ed5"
+          },
+          "log_sha256": "4d7f76801a577ff5f6278eb18960bf3774519ffd6a5ad8db3b528910e5636cfd",
+          "completed": {
+            "request": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "9124990806112651271",
+                  "controls": [
+                    {
+                      "object": "PGenerator",
+                      "parameter": "Amplitude",
+                      "unit": "1"
+                    }
+                  ],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "f2352c055a3ab20ff63bb0481c8f3c913361e1a44276d7797377e0f2ca7754c8",
+                "experiment": "project:variant:Fig5",
+                "snapshotSha256": "1f4ff35dd9aa9c8d87e1fddbeed9f6cdfa108d6bccdf48632026c40d607735fa",
+                "source": {
+                  "amplitude": 1,
+                  "channel": "82e4f697-aa04-4983-bb2f-777d4d6458b9",
+                  "command": "746ffe34-edec-418c-896e-32edd3a1ac72",
+                  "dirty": false,
+                  "id": "6558259733015461196",
+                  "modelSha256": "7d5182453142fb791a069d36fde8f9e72120859a86363bfe808390e9810e07b0",
+                  "pid": "36648",
+                  "project": "3d9fdbd6-67da-4883-a035-016eef56ab17",
+                  "revision": "c861f31d-ac3b-4986-9c73-ded02431333a"
+                }
+              },
+              "run": {
+                "execution": "application",
+                "initiatedBy": "window",
+                "instanceId": "6558259733015461196",
+                "machineId": "5440627398562712358",
+                "mode": "interactive",
+                "ownerId": "1026372854593371052",
+                "projectId": "16363029171536564184",
+                "revision": "17392081119587302375",
+                "runId": "13807814109625692149"
+              }
+            },
+            "inputs": {
+              "applicationVersion": "1.2.4.2-94-g846831032c",
+              "channelIndex": 0,
+              "experiment": "project:variant:Fig5",
+              "files": [
+                {
+                  "bytes": 13870,
+                  "path": "Model_00.xml",
+                  "sha256": "c5594ff0e4e597d2ec7421bf02a74dab9aba0a85c72cfed7046eb28c645a7e6a"
+                },
+                {
+                  "bytes": 13137,
+                  "path": "Parameters_00.xml",
+                  "sha256": "9044c2908ed4e59f1e5ba9f953ecf08d27f87183f4ddbd5cc533bfc1b03634be"
+                }
+              ],
+              "frequencyHz": 8000,
+              "generator": {
+                "amplitude": 1,
+                "delaySeconds": 0.1,
+                "frequencyHz": 5,
+                "pulseSeconds": 0.001
+              },
+              "reset": true,
+              "source": {
+                "amplitude": 1,
+                "channel": "82e4f697-aa04-4983-bb2f-777d4d6458b9",
+                "command": "746ffe34-edec-418c-896e-32edd3a1ac72",
+                "dirty": false,
+                "id": "6558259733015461196",
+                "modelSha256": "7d5182453142fb791a069d36fde8f9e72120859a86363bfe808390e9810e07b0",
+                "pid": "36648",
+                "project": "3d9fdbd6-67da-4883-a035-016eef56ab17",
+                "revision": "c861f31d-ac3b-4986-9c73-ded02431333a"
+              },
+              "startTimeSeconds": 0,
+              "targetTicks": 3200,
+              "version": 1
+            }
+          },
+          "cancelled": {
+            "request": {
+              "changeCount": "0",
+              "changes": [],
+              "channels": [
+                {
+                  "channelId": "9124990806112651271",
+                  "controls": [
+                    {
+                      "object": "PGenerator",
+                      "parameter": "Amplitude",
+                      "unit": "1"
+                    }
+                  ],
+                  "frequencyHz": 8000,
+                  "targetTicks": "3200"
+                }
+              ],
+              "format": "NeuroModeler.Experiment/1",
+              "initial": {
+                "engineSha256": "f2352c055a3ab20ff63bb0481c8f3c913361e1a44276d7797377e0f2ca7754c8",
+                "experiment": "project:variant:Fig5",
+                "snapshotSha256": "9d3dbdcb69d10eddb97fdd4e859ef14f0de2717565343fc04a9495e560ff7dd9",
+                "source": {
+                  "amplitude": 0.5,
+                  "channel": "82e4f697-aa04-4983-bb2f-777d4d6458b9",
+                  "command": "f89af66e-fe26-46ba-9bb4-8b7d4b3b6eb5",
+                  "dirty": true,
+                  "id": "6558259733015461196",
+                  "modelSha256": "8e6414b044a3d52a983fda1369ccd065abdf1cea8a6197d22ab9f7c38a0aa1b9",
+                  "pid": "36648",
+                  "project": "3d9fdbd6-67da-4883-a035-016eef56ab17",
+                  "revision": "728e7c43-7e64-4f7b-8445-566dcd0262ca"
+                }
+              },
+              "run": {
+                "execution": "application",
+                "initiatedBy": "browser",
+                "instanceId": "6558259733015461196",
+                "machineId": "5440627398562712358",
+                "mode": "interactive",
+                "ownerId": "1026372854593371052",
+                "projectId": "16363029171536564184",
+                "revision": "1814082185657450175",
+                "runId": "6660631601231146644"
+              }
+            },
+            "inputs": {
+              "applicationVersion": "1.2.4.2-94-g846831032c",
+              "channelIndex": 0,
+              "experiment": "project:variant:Fig5",
+              "files": [
+                {
+                  "bytes": 13872,
+                  "path": "Model_00.xml",
+                  "sha256": "33b529c74058dc584d6053ed6491d6164b3b2911b35af1998937a0d59e70f9f9"
+                },
+                {
+                  "bytes": 13139,
+                  "path": "Parameters_00.xml",
+                  "sha256": "e44abece0625a978dc9967f7d03348232cc16dadf94e1c653e0fac26a4605eaf"
+                }
+              ],
+              "frequencyHz": 8000,
+              "generator": {
+                "amplitude": 0.5,
+                "delaySeconds": 0.1,
+                "frequencyHz": 5,
+                "pulseSeconds": 0.001
+              },
+              "reset": true,
+              "source": {
+                "amplitude": 0.5,
+                "channel": "82e4f697-aa04-4983-bb2f-777d4d6458b9",
+                "command": "f89af66e-fe26-46ba-9bb4-8b7d4b3b6eb5",
+                "dirty": true,
+                "id": "6558259733015461196",
+                "modelSha256": "8e6414b044a3d52a983fda1369ccd065abdf1cea8a6197d22ab9f7c38a0aa1b9",
+                "pid": "36648",
+                "project": "3d9fdbd6-67da-4883-a035-016eef56ab17",
+                "revision": "728e7c43-7e64-4f7b-8445-566dcd0262ca"
+              },
+              "startTimeSeconds": 0,
+              "targetTicks": 3200,
+              "version": 1
+            }
+          }
+        }
+      },
+      "fixed": {
+        "edited": {
+          "ticks": 3200,
+          "sha256": "c05dff4d80f923ba12199ade27468426022374912a997eaf6439893dc3b4d692",
+          "responses_sha256": "bf274e41f31163cf9c2dae42a43330c70ad7c168dd2456a53758c53c76d3feaf",
+          "amplitude": 0.5,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.03695468303815211,
+            1.0,
+            1.0000555937127211,
+            0.03678747212109569,
+            1.0,
+            1.0000224700684193,
+            0.5
+          ],
+          "runId": "8908803538360866795",
+          "initiatedBy": "window",
+          "actor": "window",
+          "receipt_sha256": "a65ca061979f5cf1af680323738fb25e8fe6b2b3161450f489431bba297651d3",
+          "artifact_sha256": "b93494458a39fd20d96e8c11d043fd2c89b0a8ef89514bf3355dd9f54ef5da59"
+        },
+        "original": {
+          "ticks": 3200,
+          "sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+          "responses_sha256": "99be813b1e1f2196358ed5ec9b7eff6fd6ed9b6cb0b42c6d3deaeb4b93c4b8a5",
+          "amplitude": 1,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "runId": "18009795100834423404",
+          "initiatedBy": "browser",
+          "actor": "browser",
+          "receipt_sha256": "d3216fa70e317236df99797a622a5bb9ea98020eb96220e76a59581085a01fcd",
+          "artifact_sha256": "d76ee73ea43913632d7ab92bc6dbdcaa21390bae70977355c39ef552d30a09ad"
+        },
+        "cancelled": {
+          "ticks": 808,
+          "sha256": "3c8942c5b1298fc55d76f08c255f1a691cec21a1a399e8b1ad605cb77ed5587a",
+          "runId": "8514238404130697070",
+          "initiatedBy": "browser",
+          "actor": "browser",
+          "receipt_sha256": "ccdbccad451c153d85563dbd7630841355afe80120d6d23aa28467ad85ec4a0f",
+          "artifact_sha256": "04e31d103f41ca83bf6452169a1807d6c3f3b9d3f337ddba1174e611601f1aaf"
+        },
+        "exit": {
+          "ticks": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "runId": "14857685460215472070",
+          "initiatedBy": "browser",
+          "actor": "window",
+          "receipt_sha256": "423e164045162b44a85f3e55c177b6df01424c60042f4b28c337fb18549f5c6c",
+          "artifact_sha256": "bf94588ac506caec3321aaa7d361b1cd13e4d2e052141638529d0b612fc0546f"
+        },
+        "qt_checks": 143,
+        "status": "passed",
+        "checks": [
+          "two private GUI processes",
+          "explicit reset",
+          "stale window refused",
+          "window start at zero",
+          "close declined",
+          "exit declined with hidden designer",
+          "active project protected",
+          "independent second start",
+          "control isolation",
+          "receipt replay",
+          "command conflict",
+          "portal pause",
+          "stale resume refused",
+          "window resume",
+          "two completed traces",
+          "clean archive agreement",
+          "independent half-amplitude response",
+          "portal start",
+          "automatic dialog",
+          "window pause",
+          "declined cancellation",
+          "portal cancellation",
+          "exact cancelled prefix",
+          "immutable artifacts",
+          "no implicit save",
+          "empty queue",
+          "confirmed hidden exit",
+          "zero-tick cancellation receipt",
+          "second GUI survived",
+          "dispatcher restart"
+        ],
+        "browser": null,
+        "language": "ru",
+        "gui_sha256": "b8e7547123c1a06d26e56d03e1973cdbe4b68847c7743d08016f3294c7dc834e",
+        "driver_sha256": "f2352c055a3ab20ff63bb0481c8f3c913361e1a44276d7797377e0f2ca7754c8"
+      },
+      "queue": {
+        "outcome": "completed",
+        "ticks": "3200",
+        "changes": [
+          {
+            "accepted": 0.25,
+            "actor": "window",
+            "channelId": "14154933552199948939",
+            "commandId": "1",
+            "completedTicks": "800",
+            "modelTimeSeconds": 0.1,
+            "order": "0",
+            "previous": 1,
+            "runId": "14760519034673439889",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.75,
+            "actor": "browser",
+            "channelId": "14154933552199948939",
+            "commandId": "2",
+            "completedTicks": "800",
+            "modelTimeSeconds": 0.1,
+            "order": "1",
+            "previous": 0.25,
+            "runId": "14760519034673439889",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.5,
+            "actor": "browser",
+            "channelId": "14154933552199948939",
+            "commandId": "3",
+            "completedTicks": "801",
+            "modelTimeSeconds": 0.100125,
+            "order": "0",
+            "previous": 0.75,
+            "runId": "14760519034673439889",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.5,
+            "actor": "window",
+            "channelId": "14154933552199948939",
+            "commandId": "4",
+            "completedTicks": "802",
+            "modelTimeSeconds": 0.10025,
+            "order": "0",
+            "previous": 0.5,
+            "runId": "14760519034673439889",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          }
+        ],
+        "signalSha256": "f8c47bbcc404878c30a53dabf9019f3f532c59e15289b47754cb192d01d13300",
+        "traceSha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+        "artifactSha256": "fab94751815e7e1f23b9927a75d6c4cdecf76a5a78b4013c0553c2a57f3fa64f",
+        "scheduled": 4,
+        "commands": 8,
+        "runs": 2,
+        "cancelled_ticks": 0,
+        "status": "passed",
+        "browser": null,
+        "checks": [
+          "Qt interactive run",
+          "worker acknowledgement on pause",
+          "four mixed commands",
+          "same signal and trace as worker",
+          "portal resume",
+          "Qt cancellation of second run",
+          "no implicit save",
+          "unchanged projects"
+        ],
+        "gui_sha256": "b8e7547123c1a06d26e56d03e1973cdbe4b68847c7743d08016f3294c7dc834e",
+        "driver_sha256": "f2352c055a3ab20ff63bb0481c8f3c913361e1a44276d7797377e0f2ca7754c8"
+      },
+      "steps": {
+        "checks": 145,
+        "pid": 53120,
+        "unchanged_files": [
+          "Interface.xml",
+          "Model_00.xml",
+          "Parameters_00.xml",
+          "README.md",
+          "StatisticLog/CSNM.Output.txt",
+          "StatisticLog/IaF.Output.txt",
+          "StatisticLog/PGenerator.Output.txt",
+          "project.ini"
+        ],
+        "event_files": 1,
+        "prior_events_intact": true,
+        "original": {
+          "ticks": 3200,
+          "sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+          "responses_sha256": "99be813b1e1f2196358ed5ec9b7eff6fd6ed9b6cb0b42c6d3deaeb4b93c4b8a5",
+          "amplitude": 1.0,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "edited": {
+          "ticks": 3200,
+          "sha256": "c05dff4d80f923ba12199ade27468426022374912a997eaf6439893dc3b4d692",
+          "responses_sha256": "bf274e41f31163cf9c2dae42a43330c70ad7c168dd2456a53758c53c76d3feaf",
+          "amplitude": 0.5,
+          "max_abs_errors": [
+            0.0,
+            5.551115123125783e-17,
+            0.03695468303815211,
+            1.0,
+            1.0000555937127211,
+            0.03678747212109569,
+            1.0,
+            1.0000224700684193,
+            0.5
+          ]
+        },
+        "interactive": {
+          "ticks": 3200,
+          "sha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+          "responses_sha256": "23868702787482f74897df98ed16b5a5aaf5b299983071b5f4cb3f58448ad1f6",
+          "first_difference_from_fixed": {
+            "tick": 800,
+            "column": 2,
+            "expected": -0.06988803859107938,
+            "observed": -0.06991661276105107
+          }
+        }
+      },
+      "queue_capture": "2d64c4909d622300c6fe0fd7ebdd90673064fa09db7891118812d92135b9469b",
+      "guards": [
+        "external edit was not rolled back",
+        "restore generator after concurrent gain edit",
+        "keep independent gain edit",
+        "reset test gain after independent edit"
+      ],
+      "step_log_sha256": "716e4575849cb28122215ab1f9703a6e0cfd24a1a561b815652e961561892135",
+      "checksum": "1ddd72702fa5662675220d970952be2676fd02519caf0ae2c4ab0c0ce078fcb7"
+    }
+  },
+  "queue_timeouts": {
+    "node": "10.245.1.11",
+    "cause": "undetermined",
+    "failures": {
+      "queue": {
+        "reason": "dispatcher_timeout",
+        "log_sha256": "f135067c3a6a83b097a531df03011b946fd6f1022a34a311e50a8e50019bd6ea"
+      },
+      "retry01": {
+        "reason": "interactive run accepted (unknown )",
+        "log_sha256": "6f1d13396c8ed075b4c785e3054f57a04517dcbb3691539bace64a3e20fd4b9e"
+      }
+    },
+    "repeats": [
+      {
+        "medium": "tmpfs",
+        "fsync_ms": [
+          0.1,
+          0.07,
+          0.13,
+          0.04,
+          0.04
+        ],
+        "runId": "15448970546435042030",
+        "trace": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+        "report": "b2ff64a4b9ecaca904d6b587d4ec54b083b34013c07db3c398394b326d71bab3"
+      },
+      {
+        "medium": "disk",
+        "fsync_ms": [
+          267.81,
+          270.4,
+          268.22,
+          268.18,
+          270.88
+        ],
+        "runId": "7293794472416630083",
+        "trace": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+        "report": "03c761cc7255ff35cb8cbcc185dc2fc2d2c217f03b5b603c57f987c77594f7f4"
+      },
+      {
+        "medium": "disk",
+        "fsync_ms": [
+          2.77,
+          1.79,
+          2.64,
+          1.77,
+          1.79
+        ],
+        "runId": "1702036435306778333",
+        "trace": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+        "report": "69ac1d13a32722773c2d7f49eea6b8043462c4586477a829839976faaec28af9"
+      },
+      {
+        "medium": "disk",
+        "fsync_ms": [
+          2.63,
+          2.03,
+          2.8,
+          1.64,
+          1.68
+        ],
+        "runId": "5681201287014928331",
+        "trace": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f",
+        "report": "051e644de99020c0e9bda2219b77f3bfa42b0806ab6657fd1ab895d261adc02b"
+      }
+    ]
+  },
+  "limits": [
+    "Offscreen Qt",
+    "Chromium and Firefox on the workstation only",
+    "No independent researcher trial",
+    "Automatic journal replay is outside this check"
+  ]
+}

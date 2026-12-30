@@ -1341,6 +1341,9 @@ const applicationActive=s=>inProgress(s.app?.run);
 const applicationBusy=s=>applicationActive(s) || !!(s.app?.writing || s.app?.pending);
 const applicationErrors=new Map([
   ...designerErrors,
+  ['interactive_only','Для изменения амплитуды нужен интерактивный запуск.'],
+  ['schedule_late',messages.get('schedule_late')],
+  ['schedule_full',messages.get('schedule_full')],
   ['unsupported_model','Нужен исходный Fig5. Можно изменить только амплитуду генератора.'],
   ['revision_conflict',messages.get('revision_conflict')],
   ['invalid_amplitude',messages.get('invalid_amplitude')],
@@ -1352,15 +1355,46 @@ const applicationErrors=new Map([
 ]);
 const appActions={
   applicationStart:'Подготовка', applicationResume:'Продолжение',
-  applicationPause:'Пауза', applicationCancel:'Остановка'
+  applicationPause:'Пауза', applicationCancel:'Остановка',
+  applicationStimulate:'Команда изменения амплитуды'
 };
 const isDigest=h=>typeof h==='string' && /^[a-f0-9]{64}$/.test(h);
 const validSource=(s,t)=>validTarget(t) && t.id===s.id && t.pid===s.pid && Object.keys(t).length===9 &&
   typeof t.dirty==='boolean' && isDigest(t.modelSha256);
 const sameSource=(a,b)=>Object.entries(a).every(([key,value])=>value===b[key]);
 
+function validStimuli(items,start) {
+  if(!Array.isArray(items) || items.length>128) return false;
+  const seen=new Set([start]);
+  for(const item of items) {
+    if(!uuid(item?.command) || seen.has(item.command) || Object.keys(item).length!==4 ||
+       !['window','browser'].includes(item.actor) || !validTick(item.tick) || !validAmplitude(item.amplitude)) return false;
+    seen.add(item.command);
+  }
+  return true;
+}
+
+function validApplicationSchedule(r) {
+  if(!Object.hasOwn(r,'mode')) return Object.keys(r).length===10;
+  const {stimuli,applied,unconfirmed,ticks}=r;
+  if(r.mode!=='interactive' || Object.keys(r).length!==14 || !validStimuli(stimuli,r.source.command) ||
+     !Number.isInteger(applied) || !Number.isInteger(unconfirmed) || unconfirmed<0 || unconfirmed>stimuli.length)
+    return false;
+  const past=stimuli.filter(item=>item.tick<ticks).length;
+  const last=stimuli.find(item=>item.command===r.command);
+  if(last && (last!==stimuli[stimuli.length-1] || last.actor!==r.actor)) return false;
+  if(r.phase!=='failed') return applied===past && !unconfirmed;
+  // Reads and writes at the boundary can precede a failed model step.
+  const boundary=stimuli.filter(item=>item.tick===ticks);
+  return applied>=past && applied<=past+boundary.length &&
+    (!unconfirmed || boundary[applied-past]===stimuli[unconfirmed-1]);
+}
+
+const sameStimuli=(before,after)=>before.length<=after.length &&
+  before.every((item,i)=>sameSource(item,after[i]));
+
 function validApplication(s,r) {
-  if(!isId(r?.runId) || Object.keys(r).length!==10 || !validSource(s,r.source) ||
+  if(!isId(r?.runId) || !validSource(s,r.source) || !validApplicationSchedule(r) ||
      !uuid(r.command) || !uuid(r.control) || !['browser','window'].includes(r.actor) ||
      !['browser','window'].includes(r.initiatedBy) || !Number.isInteger(r.ticks) ||
      r.ticks<0 || r.ticks>3200) return false;
@@ -1412,12 +1446,17 @@ function restoreApplication(s) {
   try {
     const p=unresolved.get(key) || JSON.parse(sessionStorage.getItem(key));
     const b=p?.body;
-    if(!b || b.id!==s.id || b.pid!==s.pid || !uuid(b.command) || !Object.hasOwn(appActions,b.action) ||
-       Object.keys(b).length!==9) return null;
+    if(!b || b.id!==s.id || b.pid!==s.pid || !uuid(b.command) || !Object.hasOwn(appActions,b.action)) return null;
+    const count=Object.keys(b).length;
     if(b.action==='applicationStart') {
-      if(validTarget(b) && b.reset===true && typeof p.dirty==='boolean') return p;
+      if(validTarget(b) && b.reset===true && typeof p.dirty==='boolean' &&
+         (count===9 || (count===10 && b.mode==='interactive'))) return p;
     } else if(validSource(s,p.source) && controlMatches(b,p.source) && isId(b.runId) && uuid(b.control) &&
-              Number.isInteger(p.ticks) && p.ticks>=0 && p.ticks<3200) return p;
+              validTick(p.ticks) && (!Object.hasOwn(p,'stimuli') || validStimuli(p.stimuli,p.source.command))) {
+      if(b.action!=='applicationStimulate') return count===9 ? p : null;
+      if(count===11 && validTick(b.tick) && b.tick>=p.ticks && validAmplitude(b.amplitude) &&
+         p.stimuli?.length<128 && !p.stimuli.some(item=>item.command===b.command)) return p;
+    }
   } catch { /* Never recover a malformed address. */ }
   return null;
 }
@@ -1427,11 +1466,19 @@ function matchesApplication(p,r,ack=false) {
   const b=p.body;
   if(!r || !controlMatches(b,r.source)) return false;
   if(b.action==='applicationStart') {
-    return r.source.command===b.command && r.source.amplitude===b.amplitude && r.source.dirty===p.dirty &&
+    return r.mode===b.mode && r.source.command===b.command && r.source.amplitude===b.amplitude && r.source.dirty===p.dirty &&
+      (!ack || !r.stimuli?.length) &&
       r.initiatedBy==='browser' && (!ack || (r.phase==='paused' && !r.ticks && r.command===b.command && r.actor==='browser'));
   }
-  if(r.runId!==b.runId || !sameSource(p.source,r.source) || r.command!==b.command ||
-     r.actor!=='browser' || r.control===b.control || r.ticks<p.ticks) return false;
+  if(r.runId!==b.runId || !sameSource(p.source,r.source) || r.control===b.control || r.ticks<p.ticks ||
+     !!p.stimuli!==!!r.stimuli || (p.stimuli && !sameStimuli(p.stimuli,r.stimuli))) return false;
+  if(b.action==='applicationStimulate') {
+    const entry=r.stimuli[p.stimuli.length];
+    return entry?.command===b.command && entry.actor==='browser' && entry.tick===b.tick && entry.amplitude===b.amplitude &&
+      (!ack || (r.phase==='paused' && r.ticks===p.ticks && r.command===b.command && r.actor==='browser' &&
+                r.stimuli.length===p.stimuli.length+1));
+  }
+  if(r.command!==b.command || r.actor!=='browser' || (p.stimuli && p.stimuli.length!==r.stimuli.length)) return false;
   if(b.action==='applicationResume') return r.phase==='running' || (!ack && ['completed','failed'].includes(r.phase));
   return r.phase===(b.action==='applicationPause' ? 'paused' : 'cancelled');
 }
@@ -1439,16 +1486,20 @@ function matchesApplication(p,r,ack=false) {
 function acceptApplication(s,r) {
   const a=s.app, old=a.run;
   if(old && r?.runId===old.runId) {
-    if(!sameSource(old.source,r.source) || r.initiatedBy!==old.initiatedBy || r.ticks<old.ticks)
+    if(!sameSource(old.source,r.source) || r.initiatedBy!==old.initiatedBy || r.ticks<old.ticks || old.mode!==r.mode ||
+       (old.stimuli && (!sameStimuli(old.stimuli,r.stimuli) || old.applied>r.applied ||
+        r.stimuli.slice(old.stimuli.length).some(item=>item.tick<old.ticks))))
       throw Error();
     // At one control revision only a running clock can move. A published
     // receipt is final, even while we poll for the next window launch.
     if(r.control===old.control) {
       if(r.actor!==old.actor || r.command!==old.command || r.phase!==old.phase ||
+         r.stimuli?.length!==old.stimuli?.length || r.unconfirmed!==old.unconfirmed ||
          r.error!==old.error || r.artifactSha256!==old.artifactSha256 ||
          (r.phase!=='running' && r.ticks!==old.ticks)) throw Error();
     } else if(!inProgress(old)) throw Error();
   } else if(old && !r) throw Error();
+  else clearApplicationDraft(a);
   if(old && r.command!==old.command && !a.pending) {
     a.rejected=false;
     a.note='';
@@ -1481,6 +1532,7 @@ async function readApplication(s) {
     if(a.pending) {
       a.checked=true;
       if(matchesApplication(a.pending,r)) {
+        if(a.pending.body.action==='applicationStimulate') clearApplicationDraft(a);
         a.note=appActions[a.pending.body.action]+' — команда подтверждена при сверке состояния.';
         pendingApplication(s,null);
       }
@@ -1512,7 +1564,11 @@ function stillAddressed(s,p) {
   if(!a.current || row?.dataset.current!=='true' || row.dataset.active!=='designer' ||
      row.querySelector('.instanceProject').dataset.open!=='true') return false;
   if(b.action==='applicationStart') return matchesStart(s,p);
-  return inProgress(r) && (!s.view || s.view.project===r.source.project) &&
+  if(!inProgress(r) || !!p.stimuli!==!!r.stimuli || (p.stimuli &&
+     (p.stimuli.length!==r.stimuli.length || !sameStimuli(p.stimuli,r.stimuli)))) return false;
+  if(b.action==='applicationStimulate' && (r.phase!=='paused' || r.ticks!==p.ticks || r.stimuli.length>=128 ||
+     !validTick(b.tick) || b.tick<r.ticks || !validAmplitude(b.amplitude))) return false;
+  return (!s.view || s.view.project===r.source.project) &&
     r.runId===b.runId && r.control===b.control &&
     sameSource(p.source,r.source) && (b.action==='applicationCancel' ||
       (b.action==='applicationPause' ? r.phase==='running' : r.phase==='paused'));
@@ -1535,6 +1591,7 @@ async function sendApplication(s,p) {
     if(!matchesApplication(p,r,true)) throw Error();
     // A replay contains the original receipt, not necessarily today's state.
     if(!reply.replayed) acceptApplication(s,r);
+    if(p.body.action==='applicationStimulate') clearApplicationDraft(a);
     pendingApplication(s,null);
     a.note=reply.replayed ? 'Получена прежняя квитанция. Сверяем текущее состояние.' : '';
   } catch(error) {
@@ -1554,6 +1611,86 @@ async function sendApplication(s,p) {
   }
 }
 
+function clearApplicationDraft(a) {
+  if(a) a.stimulusControl='';
+  $('applicationTick').value=$('applicationAmplitude').value='';
+}
+
+function applicationInput(a,blocked) {
+  const r=a.run, tickField=$('applicationTick'), valueField=$('applicationAmplitude');
+  const text=tickField.value.trim();
+  const tick=/^\d{1,4}$/.test(text) ? Number(text) : null;
+  const amplitude=decimalInput(valueField);
+  const badTick=!validTick(tick) || tick<r.ticks, badValue=!validAmplitude(amplitude);
+  const stale=!!a.stimulusControl && a.stimulusControl!==r.control;
+  const locked=blocked || r.phase!=='paused' || r.stimuli.length>=128;
+  tickField.placeholder=r.ticks+'–3199';
+  tickField.disabled=valueField.disabled=locked;
+  tickField.setAttribute('aria-invalid',String(!!text && badTick));
+  valueField.setAttribute('aria-invalid',String(!!valueField.value && badValue));
+  $('applicationDraft').hidden=!a.stimulusControl;
+  $('applicationReview').hidden=!stale;
+  $('applicationClear').disabled=$('applicationReview').disabled=locked;
+  const issue=stale ? 'Состояние изменилось. Сверьте номер такта и журнал перед отправкой.' :
+    text && badTick ? 'Укажите целый номер такта от '+r.ticks+' до 3199.' :
+    valueField.value && badValue ? 'Укажите амплитуду от 0 до 1.' : '';
+  setText($('applicationInputIssue'),issue);
+  $('applicationStimulate').disabled=locked || stale || badTick || badValue || !a.stimulusControl;
+  return $('applicationStimulate').disabled ? null : {tick,amplitude};
+}
+
+function renderApplicationSchedule(a,blocked) {
+  const r=a.run, box=$('applicationSchedule'), list=$('applicationChanges');
+  box.hidden=!r?.stimuli;
+  if(box.hidden) {
+    if(a.shown) list.replaceChildren();
+    a.shown=null;
+    return;
+  }
+  const items=r.stimuli, full=items.length===128;
+  const form=$('applicationStimulusForm');
+  form.hidden=r.phase!=='paused' || full || !!a.confirm;
+  applicationInput(a,blocked);
+  const old=a.shown;
+  if(old && old.runId===r.runId && old.phase===r.phase && old.stimuli.length===items.length &&
+     old.applied===r.applied && old.unconfirmed===r.unconfirmed) return;
+  a.shown=r;
+  const status='Интерактивный режим · принято команд — '+items.length+' · применено — '+r.applied;
+  setText($('applicationCounts'),status+(full && inProgress(r) ? '. '+messages.get('schedule_full') : ''));
+  $('applicationUnconfirmed').hidden=!r.unconfirmed;
+  if(r.unconfirmed) setText($('applicationUnconfirmed'),'Команда №'+r.unconfirmed+
+    '. Запись не подтверждена. Амплитуда могла измениться.');
+  const journal=$('applicationJournal');
+  journal.hidden=!items.length;
+  if(!old?.stimuli.length || old.runId!==r.runId) journal.open=true;
+  // Receipt order can differ from tick order. At a failed step, some
+  // writes at the current boundary may already have been read back.
+  let boundary=r.applied-items.filter(item=>item.tick<r.ticks).length;
+  const labels={applied:'Применена',pending:'Ожидает такта',skipped:'Не выполнена',unconfirmed:'Запись не подтверждена'};
+  if(!old || old.runId!==r.runId) list.replaceChildren();
+  items.forEach((item,i)=>{
+    const {command,actor,tick,amplitude}=item;
+    const written=tick===r.ticks && boundary>0;
+    if(written) --boundary;
+    const state=i+1===r.unconfirmed ? 'unconfirmed' :
+      tick<r.ticks || written ? 'applied' : inProgress(r) ? 'pending' : 'skipped';
+    let node=list.children[i];
+    if(!node) {
+      node=document.createElement('li');
+      Object.assign(node.dataset,{command,actor,tick,amplitude,number:i+1});
+      const description=document.createElement('span');
+      description.textContent='№'+(i+1)+' · '+(actor==='browser' ? 'браузер' : 'окно')+
+        ' · такт '+tick+' · '+fmt(tick/8)+' мс · амплитуда '+decimal(amplitude);
+      node.append(description,document.createElement('strong'));
+      list.append(node);
+    }
+    if(node.dataset.state!==state) {
+      node.dataset.state=state;
+      setText(node.lastElementChild,labels[state]);
+    }
+  });
+}
+
 function renderApplication(s) {
   const a=s.app, node=$('applicationRun');
   $('designerBackground').checked=!a;
@@ -1564,6 +1701,9 @@ function renderApplication(s) {
   if(!a) {
     // Drop the former process address as well as hiding its controls.
     if(node.dataset.instanceId) {
+      clearApplicationDraft();
+      $('applicationInteractive').checked=false;
+      $('applicationChanges').replaceChildren();
       for(const field of Object.keys(node.dataset)) delete node.dataset[field];
       node.dataset.state='loading';
       $('applicationProof').open=false;
@@ -1575,6 +1715,7 @@ function renderApplication(s) {
   const online=a.current && row?.dataset.current==='true' && row.dataset.active==='designer' &&
     row.querySelector('.instanceProject').dataset.open==='true';
   const other=!!(s.view && t && (t.project!==s.view.project || s.lost));
+  if(!ongoing || (s.view && t.project!==s.view.project)) clearApplicationDraft(a);
   if(a.confirm && !stillAddressed(s,a.confirm)) {
     a.confirm=null;
     a.rejected=true;
@@ -1585,14 +1726,17 @@ function renderApplication(s) {
   Object.assign(node.dataset,{state,phase:r?.phase||'idle',instanceId:s.id,pid:s.pid,runId:r?.runId||'',
     project:t?.project||'',channel:t?.channel||'',revision:t?.revision||'',amplitude:t?.amplitude??'',
     initiatedBy:r?.initiatedBy||'',actor:r?.actor||'',ticks:r?.ticks??'',command:r?.command||'',
-    control:r?.control||'',artifact:r?.artifactSha256||''});
+    control:r?.control||'',artifact:r?.artifactSha256||'',mode:r?.mode||'fixed',
+    scheduled:r?.stimuli?.length??'',applied:r?.applied??'',unconfirmed:r?.unconfirmed??''});
   setText($('applicationAddress'),'ID '+s.id+' · PID '+s.pid+(r ? ' · запуск №'+r.runId : ''));
   $('applicationView').hidden=!r;
   $('applicationActions').hidden=!ongoing || !!a.confirm;
   $('applicationChoices').hidden=ongoing || !!a.confirm;
   $('applicationRefresh').disabled=a.writing;
   $('applicationStart').disabled=!online || !!projectIssue(s) || !!a.pending || a.writing || !!a.confirm;
+  $('applicationInteractive').disabled=ongoing || $('applicationStart').disabled;
   const blocked=!online || other || a.writing || !!a.pending || !!a.confirm;
+  renderApplicationSchedule(a,blocked);
   for(const name of ['Resume','Pause','Cancel']) $('application'+name).disabled=blocked;
   $('applicationPause').hidden=r?.phase!=='running';
   $('applicationResume').hidden=r?.phase!=='paused';
@@ -1603,7 +1747,7 @@ function renderApplication(s) {
     $('applicationProgress').value=r.ticks;
     const origin=r.initiatedBy==='window' ? 'Запуск из окна Проектировщика' : 'Запуск из браузера';
     const actor=r.actor==='window' ? 'из окна' : 'из браузера';
-    setText($('applicationOrigin'),origin+' · канал 0 · амплитуда '+decimal(t.amplitude)+
+    setText($('applicationOrigin'),origin+' · канал 0 · '+(r.stimuli ? 'начальная ' : '')+'амплитуда '+decimal(t.amplitude)+
       (t.dirty ? ' · с несохранёнными изменениями' : '')+'. Последняя команда '+actor+'.');
     const proof=$('applicationProof');
     if(proof.dataset.runId!==r.runId) proof.open=false;
@@ -1624,7 +1768,7 @@ function renderApplication(s) {
     const {body:b,label,dirty}=a.confirm;
     const start=b.action==='applicationStart';
     setText($('applicationConfirmTitle'),start ?
-      'Подготовить Fig5 в проекте «'+(label.trim() || 'Без названия')+'»?' :
+      'Подготовить Fig5 '+(b.mode==='interactive' ? 'в интерактивном режиме ' : '')+'в проекте «'+(label.trim() || 'Без названия')+'»?' :
       'Остановить расчёт №'+b.runId+'?');
     setText($('applicationScope'),'PID '+s.pid+' · канал 0 · амплитуда '+decimal(start ? b.amplitude : t.amplitude)+
       (dirty ? ' · есть несохранённые изменения' : '')+'. Редакция '+b.revision);
@@ -1638,7 +1782,8 @@ function renderApplication(s) {
   if(unknown) {
     const b=a.pending.body;
     setText($('applicationPending'),b.command+' · '+appActions[b.action]+
-      (b.runId ? ' №'+b.runId : ' · редакция '+b.revision));
+      (b.runId ? ' №'+b.runId : ' · редакция '+b.revision)+
+      (b.action==='applicationStimulate' ? ' · такт '+b.tick+' · амплитуда '+decimal(b.amplitude) : ''));
     $('applicationRetry').hidden=!a.checked || !stillAddressed(s,a.pending);
     $('applicationRelease').hidden=!a.checked;
   }
@@ -1670,15 +1815,23 @@ function bindApplication() {
       if(applicationActive(s) || projectIssue(s)) return;
       const {id,pid,project,revision,channels,label,dirty}=s.view;
       const body={action,id,pid,project,revision,channel:s.channel,amplitude:channels[0].amplitude,command,reset:true};
+      if($('applicationInteractive').checked) body.mode='interactive';
       p={body,label,dirty};
     } else {
       if(!applicationActive(s)) return;
       const {runId,source,control,ticks}=a.run;
       const {id,pid,project,revision,channel}=source;
       p={body:{action,id,pid,project,revision,channel,runId,control,command},source,ticks,dirty:source.dirty};
+      if(a.run.stimuli) p.stimuli=a.run.stimuli;
+      if(action==='applicationStimulate') {
+        if(!a.run.stimuli || a.stimulusControl!==control) return;
+        const values=applicationInput(a,false);
+        if(!values) return;
+        Object.assign(p.body,values);
+      }
     }
     if(!stillAddressed(s,p)) return;
-    if(action==='applicationResume' || action==='applicationPause') return sendApplication(s,p);
+    if(action!=='applicationStart' && action!=='applicationCancel') return sendApplication(s,p);
     a.confirm=p;
     a.rejected=false;
     a.note='';
@@ -1686,7 +1839,32 @@ function bindApplication() {
     $('applicationConfirmTitle').focus({preventScroll:true});
     $('applicationConfirmation').scrollIntoView({block:'nearest'});
   };
-  for(const action of Object.keys(appActions)) $(action).onclick=()=>prepare(action);
+  for(const action of Object.keys(appActions)) {
+    if(action!=='applicationStimulate') $(action).onclick=()=>prepare(action);
+  }
+  $('applicationStimulusForm').onsubmit=event=>{
+    event.preventDefault();
+    prepare('applicationStimulate');
+  };
+  $('applicationStimulusForm').oninput=()=>{
+    const a=designer.app;
+    if(!a?.run?.stimuli) return;
+    if(!$('applicationTick').value && !$('applicationAmplitude').value) a.stimulusControl='';
+    else if(!a.stimulusControl) a.stimulusControl=a.run.control;
+    renderDesigner();
+  };
+  $('applicationReview').onclick=()=>{
+    const a=designer.app;
+    if(!a?.current || a.run.phase!=='paused') return;
+    a.stimulusControl=a.run.control;
+    renderDesigner();
+    $('applicationTick').focus();
+  };
+  $('applicationClear').onclick=()=>{
+    clearApplicationDraft(designer.app);
+    renderDesigner();
+    $('applicationTick').focus();
+  };
   $('applicationCommit').onclick=()=>{
     renderDesigner();
     if(designer.app?.confirm) sendApplication(designer,designer.app.confirm);

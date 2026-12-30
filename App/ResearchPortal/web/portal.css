@@ -294,7 +294,17 @@ dialog a{display:block;margin:8px 0}
 #applicationPhase,#applicationConfirmTitle{display:block;font-size:16px;color:var(--strong)}
 #applicationProgress{width:100%;display:block;height:12px;accent-color:var(--green);margin:10px 0}
 #applicationProof{margin-top:8px}
-#applicationProof summary{cursor:pointer;color:var(--green);font-weight:600}
+#applicationProof summary,#applicationJournal summary{cursor:pointer;color:var(--green);font-weight:600}
+#applicationSchedule{margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}
+#applicationCounts{color:var(--strong)}
+#applicationUnconfirmed,#applicationChanges [data-state=unconfirmed]{color:var(--rust)}
+#applicationStimulusForm,#applicationJournal{margin-top:10px}
+#applicationDraft{grid-column:1/-1}
+#applicationChanges{list-style:none;padding:0 6px;margin:6px 0 0;max-height:14rem;overflow:auto}
+#applicationChanges li{display:flex;align-items:baseline;gap:2px 14px;flex-wrap:wrap;padding:6px 0}
+#applicationChanges li+li{border-top:1px solid var(--stroke)}
+#applicationChanges [data-state=applied] strong{color:var(--strong)}
+#applicationChanges [data-state=skipped]{color:var(--muted)}
 #applicationProof dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:10px 0 0}
 #applicationProof dt{color:var(--muted)}
 #applicationProof dd{margin:0;font:13px/1.5 monospace}

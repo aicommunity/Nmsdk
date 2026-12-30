@@ -28,7 +28,7 @@ class ApplicationBrowser(NativeBrowser):
                     # have accepted the command. No second write is permitted.
                     response = route.fetch(max_redirects=0)
                     self.lost = body, response.status, response.json()
-                    if body["action"] == "applicationStart":
+                    if body["action"] in ("applicationStart", "applicationStimulate"):
                         # The automatic status poll must not settle the command
                         # until we have observed its recovery after navigation.
                         self.block_status = True
@@ -69,6 +69,7 @@ class ApplicationBrowser(NativeBrowser):
                   "amplitude": f"{source['amplitude']:g}"}
         for field, value in fields.items():
             self.expect(self.live).to_have_attribute("data-" + field, value)
+        self._schedule(run)
         self.expect(self.live.locator("#applicationAddress")).to_contain_text("PID " + source["pid"])
         self.expect(self.live.locator("#applicationOrigin")).to_contain_text(
             "из окна" if run["initiatedBy"] == "window" else "из браузера")
@@ -96,10 +97,47 @@ class ApplicationBrowser(NativeBrowser):
                 self._capture("mobile-" + run["phase"])
         self.check()
 
-    def _recover_start(self, body, run):
+    def _schedule(self, run):
+        interactive = run.get("mode") == "interactive"
+        self.expect(self.live).to_have_attribute("data-mode", "interactive" if interactive else "fixed")
+        if not interactive:
+            self.expect(self.live.locator("#applicationSchedule")).to_be_hidden()
+            return
+        stimuli = run["stimuli"]
+        counts = dict(scheduled=len(stimuli), applied=run["applied"], unconfirmed=run["unconfirmed"])
+        for field, value in counts.items():
+            self.expect(self.live).to_have_attribute("data-" + field, str(value))
+        form = self.live.locator("#applicationStimulusForm")
+        if run["phase"] == "paused" and len(stimuli) < 128:
+            self.expect(form).to_be_visible()
+        else:
+            self.expect(form).to_be_hidden()
+        items = self.live.locator("#applicationChanges > li")
+        self.expect(items).to_have_count(len(stimuli))
+        applied = set(sorted(range(len(stimuli)), key=lambda i: stimuli[i]["tick"])[:run["applied"]])
+        for i, item in enumerate(stimuli):
+            state = "pending" if run["phase"] in ("running", "paused") else "skipped"
+            if run["unconfirmed"] == i + 1:
+                state = "unconfirmed"
+            elif i in applied:
+                state = "applied"
+            node = items.nth(i)
+            for name in ("command", "actor", "tick"):
+                self.expect(node).to_have_attribute("data-" + name, str(item[name]))
+            self.expect(node).to_have_attribute("data-number", str(i+1))
+            self.expect(node).to_have_attribute("data-state", state)
+            require(float(node.get_attribute("data-amplitude")) == item["amplitude"], "Changed scheduled amplitude")
+
+    def _recover_write(self, body, run):
         token = body["command"]
-        require(run["source"]["command"] == token and run["phase"] == "paused" and run["ticks"] == 0,
-                "The lost response did not confirm the requested reset")
+        start_action = body["action"] == "applicationStart"
+        if start_action:
+            require(run["source"]["command"] == token and run["phase"] == "paused" and run["ticks"] == 0,
+                    "The lost response did not confirm the requested reset")
+        else:
+            item = dict(command=token, actor="browser", tick=body["tick"], amplitude=body["amplitude"])
+            require(run["stimuli"][-1] == item and run["control"] != body["control"],
+                    "The lost response did not confirm the scheduled command")
 
         def pending():
             self.expect(self.live).to_have_attribute("data-state", "unknown")
@@ -121,16 +159,19 @@ class ApplicationBrowser(NativeBrowser):
             self._select(body)
         require(unavailable.value.status == 503, "Unconfirmed start was reconciled before selection")
         pending()
-        self._capture("start-pending-after-reload")
+        self._capture(("start" if start_action else "stimulus") + "-pending-after-reload")
         # NativeBrowser permits each write once. Only an addressed read can
         # now account for the original command, even in a freshly loaded tab.
         with self.page.expect_response(lambda r: status(r) and r.status == 200) as recovered:
             self.block_status = False
             self.live.locator("#applicationRefresh").click()
-        require(checked(recovered.value.json(), body) == run, "Status did not identify the accepted start")
+        require(checked(recovered.value.json(), body) == run, "Status did not identify the accepted command")
         self.expect(self.live).to_have_attribute("data-state", "ready")
         self.expect(self.live).to_have_attribute("data-run-id", run["runId"])
-        self.expect(self.live.locator("#applicationSource")).to_have_text(token)
+        if start_action:
+            self.expect(self.live.locator("#applicationSource")).to_have_text(token)
+        else:
+            self._schedule(run)
         self.expect(self.live.locator("#applicationRecovery")).to_be_hidden()
 
     def _command(self, expected, lose_reply=False):
@@ -164,7 +205,7 @@ class ApplicationBrowser(NativeBrowser):
             body, status, reply = response.request.post_data_json, response.status, response.json()
             if lose_reply:
                 require(status == 503 and reply == dict(ok=False, error="outcome_unknown"),
-                        "The browser received the start acknowledgement")
+                        "The browser received the command acknowledgement")
         if lose_reply:
             require(self.lost is not None, "Did not intercept the actual GUI response")
             body, status, reply = self.lost
@@ -173,16 +214,33 @@ class ApplicationBrowser(NativeBrowser):
         require(status == 200 and reply["ok"] is True and reply["replayed"] is False,
                 f"Unexpected GUI response to {action}: {status} {reply}")
         if lose_reply:
-            if action == "applicationStart":
-                self._recover_start(body, checked(reply, expected, body))
+            if action in ("applicationStart", "applicationStimulate"):
+                self._recover_write(body, checked(reply, expected, body))
             self.expect(self.live).to_have_attribute("data-command", body["command"])
             self.expect(self.live.locator("#applicationNote")).to_contain_text("подтверждена при сверке")
             self.check()
         return body, reply
 
-    def start(self, state, lose_reply=False):
+    def start(self, state, lose_reply=False, interactive=False):
         self._select(state)
-        return self._command(start(state), lose_reply)
+        self.live.locator("#applicationInteractive").set_checked(interactive)
+        return self._command(start(state, interactive=True) if interactive else start(state), lose_reply)
+
+    def stimulate(self, run, tick, amplitude, lose_reply=False):
+        self.expect(self.live).to_have_attribute("data-control", run["control"])
+        field = self.live.locator("#applicationTick")
+        level = self.live.locator("#applicationAmplitude")
+        button = self.live.locator("#applicationStimulate")
+        field.fill("3200")
+        level.fill("0,25")
+        self.expect(button).to_be_disabled()
+        field.fill(str(tick))
+        level.fill("1,2")
+        self.expect(button).to_be_disabled()
+        level.fill(str(amplitude).replace(".", ","))
+        self.expect(button).to_be_enabled()
+        expected = dict(control(run, "applicationStimulate"), tick=tick, amplitude=amplitude)
+        return self._command(expected, lose_reply)
 
     def resume(self, run, lose_reply=False):
         return self._command(control(run, "applicationResume"), lose_reply)

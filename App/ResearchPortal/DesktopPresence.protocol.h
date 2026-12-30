@@ -44,7 +44,8 @@ inline bool saveOperation(const QJsonValue& operation)
 
 inline bool applicationControl(const QJsonValue& action)
 {
-    return action=="applicationResume" || action=="applicationPause" || action=="applicationCancel";
+    return action=="applicationResume" || action=="applicationPause" || action=="applicationCancel" ||
+           action=="applicationStimulate";
 }
 
 inline bool applicationCommand(const QJsonValue& action)
@@ -103,6 +104,13 @@ inline QJsonObject captureRequest(const QJsonObject& submission)
     return request;
 }
 
+inline bool validStimulus(const QJsonObject& event)
+{
+    const int tick=event.value("tick").toInt(-1);
+    const auto value=event.value("amplitude");
+    return tick>=0 && tick<3200 && validNumber(value) && value.toDouble()>=0. && value.toDouble()<=1.;
+}
+
 inline bool validCommand(const QJsonObject& request)
 {
     const auto action = request.value("action");
@@ -112,7 +120,9 @@ inline bool validCommand(const QJsonObject& request)
     if (action=="application")
         return request.size()==3 && validId(request.value("pid").toString());
     if (action=="applicationStart")
-        return request.size()==9 && validCaptureFields(request) && request.value("reset")==true;
+        return validCaptureFields(request) && request.value("reset")==true &&
+               (request.contains("mode") ? request.size()==10 && request.value("mode")=="interactive"
+                                         : request.size()==9);
     if (!validUuid(request.value("command")) || !validUuid(request.value("project")) ||
         !validUuid(request.value("revision"))) return false;
     if (action == "edit")
@@ -121,8 +131,9 @@ inline bool validCommand(const QJsonObject& request)
                validNumber(request.value("value"));
     if (!validId(request.value("pid").toString())) return false;
     if (applicationControl(action))
-        return request.size()==9 && validUuid(request.value("channel")) &&
-               validId(request.value("runId").toString()) && validUuid(request.value("control"));
+        return validUuid(request.value("channel")) && validId(request.value("runId").toString()) &&
+               validUuid(request.value("control")) && (action=="applicationStimulate"
+                  ? request.size()==11 && validStimulus(request) : request.size()==9);
     if (action == "receipt")
         return request.size() == 7 && saveOperation(request.value("operation"));
     return request.size() == 6 && saveOperation(action);
@@ -143,6 +154,42 @@ inline bool verifiedSource(const QJsonObject& source)
            validDigest(source.value("modelSha256").toString()) && amplitude>=0. && amplitude<=1.;
 }
 
+// The array retains submission order. A failure during a step can leave
+// a verified prefix at that exact tick, followed by one uncertain write.
+// Its 1-based position in the array is the numerical journal command ID.
+inline bool applicationSchedule(const QJsonObject& run, int ticks)
+{
+    if (!run.contains("mode"))
+        return run.size()==10 && !run.contains("stimuli") && !run.contains("applied") &&
+               !run.contains("unconfirmed");
+    if (run.size()!=14 || run.value("mode")!="interactive" || !run.value("stimuli").isArray()) return false;
+    const auto stimuli=run.value("stimuli").toArray();
+    const int applied=run.value("applied").toInt(-1);
+    const int uncertain=run.value("unconfirmed").toInt(-1);
+    const bool failed=run.value("phase")=="failed";
+    if (stimuli.size()>128 || applied<0 || applied>stimuli.size() ||
+        uncertain<0 || uncertain>stimuli.size() || (!failed && uncertain)) return false;
+    QSet<QString> ids{run.value("source").toObject().value("command").toString()};
+    int before=0, boundary=0, pendingIndex=-1;
+    for (int i=0; i<stimuli.size(); ++i) {
+        const auto item=stimuli.at(i).toObject();
+        const auto uuid=item.value("command").toString();
+        if (item.size()!=4 || !validStimulus(item) || !validUuid(uuid) || ids.contains(uuid) ||
+            (item.value("actor")!="browser" && item.value("actor")!="window")) return false;
+        ids.insert(uuid);
+        if (item.value("command")==run.value("command") &&
+            (i+1!=stimuli.size() || item.value("actor")!=run.value("actor"))) return false;
+        const auto tick=item.value("tick").toInt();
+        if (tick<ticks) ++before;
+        if (tick==ticks) {
+            if (i+1==uncertain) pendingIndex=boundary;
+            ++boundary;
+        }
+    }
+    return before<=applied && applied<=before+(failed?boundary:0) &&
+           (!uncertain || pendingIndex==applied-before);
+}
+
 // Only the process owner emits this state. Validate it on both IPC hops.
 // A command receipt describes its own boundary, even after the clock moved.
 inline bool applicationReply(const QJsonObject& request,const QJsonObject& reply)
@@ -158,7 +205,7 @@ inline bool applicationReply(const QJsonObject& request,const QJsonObject& reply
     const auto error=run.value("error");
     const auto artifact=run.value("artifactSha256");
     const auto origin=[](const QJsonValue& v){return v=="browser" || v=="window";};
-    if (run.size()!=10 || !verifiedSource(source) || source.value("id")!=reply.value("id") ||
+    if (!applicationSchedule(run,ticks) || !verifiedSource(source) || source.value("id")!=reply.value("id") ||
         source.value("pid")!=reply.value("pid") || !validId(run.value("runId").toString()) ||
         !validUuid(run.value("control")) || !validUuid(run.value("command")) ||
         !origin(run.value("actor")) || !origin(run.value("initiatedBy")) ||
@@ -179,10 +226,19 @@ inline bool applicationReply(const QJsonObject& request,const QJsonObject& reply
         if (source.value(key)!=request.value(key)) return false;
     if (action=="applicationStart")
         return phase=="paused" && !ticks && run.value("initiatedBy")=="browser" &&
+               run.value("mode")==request.value("mode") && run.value("stimuli").toArray().isEmpty() &&
                source.value("command")==request.value("command") &&
                source.value("amplitude").toDouble()==request.value("amplitude").toDouble();
     if (request.value("runId")!=run.value("runId") || run.value("control")==request.value("control"))
         return false;
+    if (action=="applicationStimulate") {
+        const auto list=run.value("stimuli").toArray();
+        if (list.isEmpty() || phase!="paused" || request.value("tick").toInt()<ticks) return false;
+        const auto last=list.last().toObject();
+        return last.value("command")==request.value("command") && last.value("actor")=="browser" &&
+               last.value("tick")==request.value("tick") &&
+               last.value("amplitude").toDouble()==request.value("amplitude").toDouble();
+    }
     return action=="applicationResume" ? phase=="running" :
            action=="applicationPause" ? phase=="paused" : phase=="cancelled";
 }
@@ -211,7 +267,7 @@ inline bool validReply(const QJsonObject& request, const QJsonObject& reply, con
         const auto error = reply.value("error").toString();
         static const QSet<QString> runErrors{
             "run_changed","storage_failed","calculation_failed","invalid_transition",
-            "unsupported_model","invalid_amplitude"
+            "unsupported_model","invalid_amplitude","interactive_only","schedule_late","schedule_full"
         };
         return reply.size() == 5 && (errors.contains(error) || (disk && diskErrors.contains(error)) ||
                 (applicationCommand(action) && runErrors.contains(error)) ||

@@ -10,6 +10,7 @@
 #include <QRandomGenerator>
 #include <QStandardPaths>
 #include <QtEndian>
+#include <algorithm>
 #include <cmath>
 #include <cstring>
 #include <limits>
@@ -138,18 +139,21 @@ QByteArray inputs(const QJsonObject& source, const QString& version,
 }
 
 ExperimentRecord request(const QJsonObject& source, Interface origin, const QJsonObject& ids,
-                         const QString& id, const QString& engine, const QByteArray& snapshot)
+                         const QString& id, const QString& engine, const QByteArray& snapshot,
+                         ExperimentMode mode)
 {
     ExperimentRecord item;
     item.run = {id.toULongLong(),ids.value("owner").toString().toULongLong(),
                 {designer::sourceId(source,"project"),designer::sourceId(source,"revision")},
                 {ids.value("machine").toString().toULongLong(),source.value("id").toString().toULongLong()},
-                origin,Execution::Application,ExperimentMode::Fixed,{}};
+                origin,Execution::Application,mode,{}};
     item.initial.experiment = "project:variant:Fig5";
     item.initial.engineSha256 = engine;
     item.initial.snapshotSha256 = digest(snapshot);
     item.initial.source = source;
     item.channels = {{designer::sourceId(source,"channel"),8000,{},ticks}};
+    if (mode == ExperimentMode::Interactive)
+        item.channels.front().controls = {{"PGenerator","Amplitude","1"}};
     return item;
 }
 
@@ -176,18 +180,43 @@ bool checkRequest(const QString& dir, const ExperimentRecord& item, QString& err
     if (descriptor.isEmpty() || descriptor != inputs(source,version,
             readLimited(snapshot + "/Model_00.xml",maxXml),readLimited(snapshot + "/Parameters_00.xml",maxXml)))
         return fail(error,"Application inputs changed");
-    const auto bytes = encode(request(source,item.run.initiatedBy,ids,id,item.initial.engineSha256,descriptor));
+    const auto bytes = encode(request(source,item.run.initiatedBy,ids,id,item.initial.engineSha256,descriptor,
+                                      item.run.mode));
     return (!bytes.isEmpty() && bytes == encode(item) && matches(dir + "/request.json",bytes)) ||
            fail(error,"Application request changed");
 }
 
-bool checkTrace(const QByteArray& trace, Outcome outcome, FixedFig5Stimulus stimulus, QString& error)
+QByteArray scheduleBytes(const Fig5Schedule& schedule)
 {
+    return QJsonDocument(encodeSchedule(schedule)).toJson(QJsonDocument::Compact);
+}
+
+bool checkOutput(const ExperimentRecord& item, const QByteArray& trace, const Fig5Schedule* expected,
+                 Id uncertain, QString& error)
+{
+    if (!item.result || (item.run.mode == ExperimentMode::Interactive) != (expected != nullptr))
+        return fail(error,"Application mode or approved schedule mismatch");
     const int count = int(trace.size()/rowBytes);
+    const auto outcome = item.result->outcome;
     if (trace.size() % rowBytes || trace.size() > rowBytes*ticks ||
+        item.result->channels.front().completedTicks != quint64(count) ||
         (outcome == Outcome::Completed && count != ticks) ||
         (outcome == Outcome::Cancelled && count == ticks))
         return fail(error,"Invalid application trace length");
+    if (expected && !matchSchedule(item,*expected,error)) return false;
+    if (uncertain) {
+        // A failed boundary may have applied a prefix of the writes at this
+        // tick. Only the next write, in stable execution order, can be in doubt.
+        if (!expected || outcome != Outcome::Failed || item.changes.size() >= expected->size())
+            return fail(error,"Unexpected unconfirmed application command");
+        auto ordered = *expected;
+        std::stable_sort(ordered.begin(),ordered.end(),[](const auto& a, const auto& b){ return a.tick < b.tick; });
+        const auto& next = ordered[item.changes.size()];
+        if (next.tick != quint64(count) || next.commandId != uncertain)
+            return fail(error,"Unconfirmed application command outside failed boundary");
+    }
+    const auto pulse = Fig5PulseTrace::from(stimulusFor(item).amplitude,item,error);
+    if (!pulse) return false;
     double previous = 0;
     for (int i = 0; i < count; ++i) {
         double spike = 0;
@@ -204,23 +233,34 @@ bool checkTrace(const QByteArray& trace, Outcome outcome, FixedFig5Stimulus stim
             if (col == 3 || col == 6) spike = value;
             if ((col == 4 || col == 7) && spike != (value >= 0. ? 1. : 0.))
                 return fail(error,"Inconsistent neuron output at tick " + QString::number(i));
-            if (col == 8 && !stimulus.check(i,value,error)) return false;
+            if (col == 8 && !pulse->check(i,value,error)) return false;
         }
     }
     return true;
 }
 
-QByteArray manifest(const ExperimentRecord& item, const QByteArray& trace)
+QByteArray manifest(const ExperimentRecord& item, const QByteArray& trace, const ExperimentRecord& applied,
+                    const QByteArray& schedule, Id uncertain, Outcome outcome, const QString& diagnostic)
 {
     const QJsonArray columns{"t0","t1","CSNM.Output[0]","CSNM.Output[1]","CSNM.Output[2]",
                              "IaF.Output[0]","IaF.Output[1]","IaF.Output[2]","PGenerator.Output"};
-    return compact({{"version",1},{"runId",QString::number(item.run.runId)},
+    QJsonObject metadata{{"version",1},{"runId",QString::number(item.run.runId)},
                     {"instanceId",QString::number(item.run.instance.instanceId)},
                     {"channelId",QString::number(item.channels.at(0).channelId)},
                     {"requestSha256",digest(encode(item))},{"encoding","binary64-le"},
                     {"columns",columns},{"timeUnit","s"},{"potentialUnit","1"},{"frequencyHz",8000},
                     {"ticks",int(trace.size()/rowBytes)},{"bytes",int(trace.size())},
-                    {"traceSha256",digest(trace)}});
+                    {"traceSha256",digest(trace)}};
+    if (item.run.mode == ExperimentMode::Interactive) {
+        metadata.insert("version",2);
+        metadata.insert("scheduleSha256",digest(schedule));
+        metadata.insert("journalSha256",digest(encode(applied)));
+        metadata.insert("outcome",outcome == Outcome::Completed ? "completed" :
+                                  outcome == Outcome::Cancelled ? "cancelled" : "failed");
+        metadata.insert("diagnosticSha256",digest(diagnostic.toUtf8()));
+        if (uncertain) metadata.insert("unconfirmed",QString::number(uncertain));
+    }
+    return compact(metadata);
 }
 } // namespace
 
@@ -233,7 +273,7 @@ QString ApplicationFiles::runId() const
 }
 
 bool ApplicationFiles::begin(const QJsonObject& source, Interface initiatedBy,
-                             const QString& projectDir, QString& error)
+                             const QString& projectDir, QString& error, ExperimentMode mode)
 {
     error.clear();
     if (!directory_.isEmpty() || source.value("pid") != QString::number(QCoreApplication::applicationPid()))
@@ -250,7 +290,7 @@ bool ApplicationFiles::begin(const QJsonObject& source, Interface initiatedBy,
     // A single immutable executable runs all sessions in this process.
     static const QString engine = fileDigest(QCoreApplication::applicationFilePath());
     const auto id = newId();
-    const auto item = request(source,initiatedBy,ids,id,engine,descriptor);
+    const auto item = request(source,initiatedBy,ids,id,engine,descriptor,mode);
     const auto bytes = encode(item);
     ExperimentRecord reread;
     if (bytes.isEmpty() || readRecord(bytes,reread) != RecordError::None ||
@@ -270,19 +310,48 @@ bool ApplicationFiles::begin(const QJsonObject& source, Interface initiatedBy,
     return true;
 }
 
+bool ApplicationFiles::preparationFailed(QString& error)
+{
+    if (request_.run.mode != ExperimentMode::Interactive || directory_.isEmpty())
+        return fail(error,"No interactive preparation in progress");
+    auto empty = Fig5Journal::begin(request_,stimulusFor(request_).amplitude,error);
+    if (!empty) return false;
+    empty->cancel();
+    return finish(Outcome::Failed,{},QStringLiteral("calculation_failed"),error,&*empty);
+}
+
 bool ApplicationFiles::finish(Outcome outcome, const QByteArray& trace, const QString& diagnostic,
-                              QString& error)
+                              QString& error, const Fig5Journal* journal)
 {
     error.clear();
     if (directory_.isEmpty() || !artifact_.isEmpty() || !plainPath(directory_,project_))
         return fail(error,"No active application run");
-    if (!checkTrace(trace,outcome,stimulusFor(request_),error)) return false;
-    const auto metadata = manifest(request_,trace);
+    if ((request_.run.mode == ExperimentMode::Interactive) != (journal != nullptr))
+        return fail(error,"Application mode or journal mismatch");
+    const auto count = quint64(trace.size()/rowBytes);
     auto completed = request_;
+    Fig5Schedule accepted;
+    if (journal) {
+        if (journal->completedTicks() != count ||
+            (outcome != Outcome::Failed && (journal->failed() || !journal->closed())))
+            return fail(error,"Application journal outcome or length differs from trace");
+        auto initial = journal->record();
+        initial.changes.clear();
+        if (encode(initial) != encode(request_))
+            return fail(error,"Application journal belongs to another request");
+        completed.changes = journal->record().changes;
+        for (std::size_t n = 0; n < journal->commandCount(); ++n)
+            accepted.push_back(*journal->submitted(n));
+    }
+    const auto* expected = journal ? &accepted : nullptr;
+    const auto schedule = journal ? scheduleBytes(accepted) : QByteArray{};
+    const auto uncertain = journal ? journal->unconfirmed() : Id{0};
+    const auto metadata = manifest(request_,trace,completed,schedule,uncertain,outcome,diagnostic);
     completed.result = RunResult{request_.run.runId,outcome,
-        {{request_.channels.front().channelId,quint64(trace.size()/rowBytes)}},digest(metadata),diagnostic};
+        {{request_.channels.front().channelId,count}},digest(metadata),diagnostic};
     const auto receipt = encode(completed);
     if (receipt.isEmpty()) return fail(error,"Invalid application outcome or diagnostic");
+    if (!checkOutput(completed,trace,expected,uncertain,error)) return false;
     if (!checkRequest(directory_,request_,error)) return false;
     const auto output = directory_ + "/output";
     const auto terminal = directory_ + "/receipt.json";
@@ -290,12 +359,13 @@ bool ApplicationFiles::finish(Outcome outcome, const QByteArray& trace, const QS
         return fail(error,"Application result already reserved or unavailable");
     // The receipt is the only commit point. If interrupted before then,
     // partial output can never be accepted as a completed run.
-    if (!publish(output + "/trace.bin",trace,error) ||
+    if ((journal && !publish(output + "/schedule.json",schedule,error)) ||
+        !publish(output + "/trace.bin",trace,error) ||
         !publish(output + "/manifest.json",metadata,error) ||
         !checkRequest(directory_,request_,error) || !publish(terminal,receipt,error)) return false;
     ExperimentRecord verified;
     QByteArray stored;
-    if (!verify(directory_,verified,stored,error)) return false;
+    if (!verify(directory_,verified,stored,error,expected)) return false;
     if (encode(verified) != receipt || trace != stored)
         return fail(error,"Application result changed during publication");
     artifact_ = completed.result->artifactSha256;
@@ -303,30 +373,38 @@ bool ApplicationFiles::finish(Outcome outcome, const QByteArray& trace, const QS
 }
 
 bool ApplicationFiles::verify(const QString& directory, ExperimentRecord& record,
-                              QByteArray& trace, QString& error)
+                              QByteArray& trace, QString& error, const Fig5Schedule* expected,
+                              Id* unconfirmed)
 {
     error.clear();
     const auto dir = QDir::cleanPath(QDir::fromNativeSeparators(directory));
     const auto output = dir + "/output";
     if (!plainPath(output) || QDir(output).entryList(QDir::AllEntries | QDir::Hidden |
-                                                   QDir::System | QDir::NoDotAndDotDot).size() != 2)
+                                                   QDir::System | QDir::NoDotAndDotDot).size() != (expected ? 3 : 2))
         return fail(error,"Invalid application output directory");
     const auto bytes = readLimited(dir + "/receipt.json",65536);
     ExperimentRecord item;
     if (readRecord(bytes,item) != RecordError::None || !item.result || encode(item) != bytes)
         return fail(error,"Missing or invalid application receipt");
-    const auto result = *item.result;
-    item.result.reset();
-    if (!checkRequest(dir,item,error)) return false;
+    auto applied = item;
+    applied.result.reset();
+    auto initial = applied;
+    initial.changes.clear();
+    if (!checkRequest(dir,initial,error)) return false;
     const auto file = output + "/trace.bin";
     const auto data = readLimited(file,ticks*rowBytes);
-    if (!matches(file,data) || result.channels.front().completedTicks != quint64(data.size()/rowBytes))
-        return fail(error,"Incomplete application trace");
-    if (!checkTrace(data,result.outcome,stimulusFor(item),error)) return false;
-    const auto expected = manifest(item,data);
-    if (!matches(output + "/manifest.json",expected) || result.artifactSha256 != digest(expected))
+    if (!matches(file,data)) return fail(error,"Incomplete application trace");
+    const auto manifestFile = output + "/manifest.json";
+    const auto uncertain = readObject(manifestFile).value("unconfirmed").toString().toULongLong();
+    if (!checkOutput(item,data,expected,uncertain,error)) return false;
+    const auto schedule = expected ? scheduleBytes(*expected) : QByteArray{};
+    if (expected && !matches(output + "/schedule.json",schedule))
+        return fail(error,"Application schedule differs from approved commands");
+    const auto metadata = manifest(initial,data,applied,schedule,uncertain,item.result->outcome,
+                                   item.result->diagnostic);
+    if (!matches(manifestFile,metadata) || item.result->artifactSha256 != digest(metadata))
         return fail(error,"Application result manifest mismatch");
-    item.result = result;
+    if (unconfirmed) *unconfirmed = uncertain;
     record = std::move(item);
     trace = data;
     return true;
