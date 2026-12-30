@@ -1,0 +1,240 @@
+{
+  "status": "passed",
+  "revision": "c65adfc91eb6cea246a203538b0fcb9b4035f724",
+  "checks": [
+    "06.01"
+  ],
+  "report": "Desktop.md",
+  "report_sha256": "c0e99ce6474d924ba7e0566df43462952e25f01d63bc11b9bcc146cd416e26f5",
+  "source_delta_sha256": "53513d9fd0e98827750a35c0a6e668edd60bc09c7c1a6d1a0c5387b2dbabde00",
+  "hosts": {
+    "W1": {
+      "platform": "Windows",
+      "qt": "5.15.2",
+      "sha256": "204fb65caa91051c8122145fa5097334aa39ca667137ed38a157833add58705c",
+      "gui_sha256": "bbf8eb3d81e24804b79e81fd0543997efdff2c745a9ede26976a87607aa68a25",
+      "instances": 3,
+      "late_scenario": "neuron-lab",
+      "checks": 10
+    },
+    "W2": {
+      "platform": "Windows",
+      "qt": "5.15.2",
+      "sha256": "e7c13a6f2a8d0cc76ad76d4ca667d897d485c0a2d30dba8cfdeebde8e389820a",
+      "gui_sha256": "2368d3bcd52e044b874baf57189bd2f339d90014525ab0a89d026290ab27e9b9",
+      "instances": 3,
+      "late_scenario": "neuron-lab",
+      "checks": 10
+    },
+    "L1": {
+      "platform": "Linux",
+      "qt": "5.15.3",
+      "sha256": "e0dc3d4dc9a93f77d4c5d2650b8f3f69a253e1bb4be14425ce8ba6445035d8be",
+      "gui_sha256": "ca0fb8fcd986f3b67d2367fa10e68b5a3417ee07d83c77f15ad9657120889222",
+      "instances": 3,
+      "late_scenario": "neuron-lab",
+      "checks": 10
+    },
+    "L2": {
+      "platform": "Linux",
+      "qt": "6.2.4",
+      "sha256": "5f29726dab651c1fbdc638ab4502165772ec10cbb4592aecda426f687d245df1",
+      "gui_sha256": "14ab7c6c5d24a1a0c3e035993a465eb08f4b9e5943f1d106db1f70391f779172",
+      "instances": 3,
+      "late_scenario": "neuron-lab",
+      "checks": 10
+    }
+  },
+  "checks_per_host": [
+    "two pre-existing designers",
+    "independent IDs and PIDs",
+    "same project names",
+    "RDK channels",
+    "private snapshots",
+    "stable IDs after restart",
+    "one GUI lost",
+    "surviving designer",
+    "late GUI",
+    "empty queue"
+  ],
+  "windows_preview": {
+    "status": "passed",
+    "checks": [
+      "two pre-existing designers",
+      "independent IDs and PIDs",
+      "same project names",
+      "RDK channels",
+      "private snapshots",
+      "stable IDs after restart",
+      "one GUI lost",
+      "surviving designer",
+      "late GUI",
+      "empty queue"
+    ],
+    "late_scenario": "neuron-lab",
+    "instances": 3,
+    "gui_sha256": "fcedb2f30d8007986b4ccd9320b1f465424fb33de726634f51fbd19c237eb0df"
+  },
+  "browsers": [
+    {
+      "status": "passed",
+      "checks": [
+        "two pre-existing designers",
+        "independent IDs and PIDs",
+        "same project names",
+        "RDK channels",
+        "private snapshots",
+        "stable IDs after restart",
+        "one GUI lost",
+        "surviving designer",
+        "late GUI",
+        "empty queue"
+      ],
+      "late_scenario": "neuron-lab",
+      "instances": 3,
+      "gui_sha256": "fcedb2f30d8007986b4ccd9320b1f465424fb33de726634f51fbd19c237eb0df",
+      "browser": "chromium",
+      "phases": 4,
+      "widths": [
+        1360,
+        390,
+        320
+      ],
+      "screenshot_sha256": {
+        "01-1360": "37b2a99eea8083239142eb03724008857db6b79af47d7826d2a08d92fbd8a0b1",
+        "04-1360": "0442409e130876c0aa7d090ad1729f0578faf698b153071483dae765ead55f67",
+        "01-390": "1cd6423cf2409de093059c2f40d0e0dced1ac894e9a648b253d0ea6d24f836f3",
+        "04-390": "fa57a4ad4a4607219027a889f5e1adb25aac2ff896503dd06e4fdf0b8d97148a"
+      }
+    },
+    {
+      "status": "passed",
+      "checks": [
+        "two pre-existing designers",
+        "independent IDs and PIDs",
+        "same project names",
+        "RDK channels",
+        "private snapshots",
+        "stable IDs after restart",
+        "one GUI lost",
+        "surviving designer",
+        "late GUI",
+        "empty queue"
+      ],
+      "late_scenario": "neuron-lab",
+      "instances": 3,
+      "gui_sha256": "fcedb2f30d8007986b4ccd9320b1f465424fb33de726634f51fbd19c237eb0df",
+      "browser": "firefox",
+      "phases": 4,
+      "widths": [
+        1360,
+        390,
+        320
+      ],
+      "screenshot_sha256": {
+        "01-1360": "f54e1123f61575edf71b35ed36a2bbcb5da69807a10b8d545a66238f7dd05a0a",
+        "04-1360": "5c6c954807b738e53471336ba73e8422f02db5c610fde1b7560614ed3a968bbf",
+        "01-390": "b2babbf3a5c2fa97482debc85ddc12e978e10a73866803385862e436538c00b8",
+        "04-390": "d0f19e37da1b75bb86fe7dfdc28463ec66e36b898ed65a046a80cc5681284e0d"
+      }
+    }
+  ],
+  "fig5_trace_sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+  "additional_combined_preview": {
+    "status": "passed",
+    "browser": "chromium",
+    "live": {
+      "sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+      "ticks": 3200,
+      "max_abs_errors": [
+        0.0,
+        5.551115123125783e-17,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peak_ticks": [
+        913,
+        924
+      ],
+      "engine_sha256": "3e75b35ae367e396a0ceacabec5be7cb3a3b8ee48e0fc3bd8a3d8cbec7b8fd6e"
+    },
+    "same_command": true,
+    "runs": 2,
+    "viewports": [
+      1360,
+      390,
+      320,
+      960
+    ],
+    "preexisting_desktop_processes": 2,
+    "preserved_after_restart_and_run": true,
+    "screenshot_sha256": {
+      "1360": "9f2544026c9ecf7df1ff8da6840b62103feef480e6b8700aaa511f70d9d29a00",
+      "390": "f55e06db486d4fff74cf8479ff7813f3e2f44ddc879fa9ccb6d8e7d875185211"
+    }
+  },
+  "linux_checks": [
+    "Schema",
+    "Lifecycle",
+    "ScenarioPresenceTest"
+  ],
+  "cases": [
+    "ProjectFileSet",
+    "ResearchPortal.Ledger",
+    "ResearchPortal.Verifiers",
+    "ResearchPortal.Fig5Method",
+    "ResearchPortal.PilotData",
+    "ResearchPortal.Manual",
+    "ResearchPortal.GuiCommands",
+    "ResearchPortal.Studies",
+    "ResearchPortal.Inventory",
+    "Rdk.FeedbackLinks.Pool",
+    "Rdk.FeedbackLinks.Reconnect",
+    "Rdk.FeedbackLinks.Errors",
+    "Rdk.FeedbackLinks.PeerError",
+    "PulseLib_IntervalScale",
+    "WatchReliabilityTest",
+    "ResearchPortal.ArchiveData",
+    "ResearchPortal.ArchiveMutations",
+    "ResearchPortal.RecordRoundTrip",
+    "ResearchPortal.RecordSchema",
+    "ResearchPortal.RecordAddresses",
+    "ResearchPortal.RecordTimeline",
+    "ResearchPortal.RecordReplay",
+    "ResearchPortal.RecordConditions",
+    "ResearchPortal.RecordOutcome",
+    "ResearchPortal.DataReader",
+    "ResearchPortal.Server.Resources",
+    "ResearchPortal.Server.Boundaries",
+    "ResearchPortal.Server.Lifecycle",
+    "ResearchPortal.Server.Timeout",
+    "ResearchPortal.Server.Bridge",
+    "ResearchPortal.Browser.chromium",
+    "ResearchPortal.Browser.firefox",
+    "ResearchPortal.RunFiles.Inputs",
+    "ResearchPortal.RunFiles.Receipts",
+    "ResearchPortal.RunFiles.Failures",
+    "ResearchPortal.Dispatch",
+    "ResearchPortal.DispatchBrowser.chromium",
+    "ResearchPortal.DispatchBrowser.firefox",
+    "ResearchPortal.Desktop.Schema",
+    "ResearchPortal.Desktop.Lifecycle",
+    "ResearchPortal.Desktop.Instances",
+    "ResearchPortal.Desktop.chromium",
+    "ResearchPortal.Desktop.firefox",
+    "ResearchPortal.Desktop.Windows"
+  ],
+  "unit_tests": 88,
+  "ctest_sha256": "861d5eb6dce875e9cd76f96064e2d2087d4b3dcc4967bb6f71ee53c81c2855e8",
+  "limits": [
+    "local read-only discovery",
+    "offscreen profiles, no independent desktop acceptance",
+    "window transitions tested with real controller and fixture scenarios",
+    "no change, save or launch commands for attached windows"
+  ]
+}
