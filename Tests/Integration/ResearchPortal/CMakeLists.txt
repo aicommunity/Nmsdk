@@ -80,6 +80,11 @@ if(NMSDK_PORTAL_BROWSER_PYTHON)
                     "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_fig5.py"
                     --exe "$<TARGET_FILE:NeuroModelerPortal>" --browser "${browser}")
         set_tests_properties(ResearchPortal.Browser.${browser} PROPERTIES TIMEOUT 90)
+        add_test(NAME ResearchPortal.Fig5.Signals.${browser}
+            COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                    "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_fig5_signals.py"
+                    --exe "$<TARGET_FILE:NeuroModelerPortal>" --browser "${browser}")
+        set_tests_properties(ResearchPortal.Fig5.Signals.${browser} PROPERTIES TIMEOUT 150)
     endforeach()
 endif()
 
@@ -142,6 +147,11 @@ if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL
                         "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_dispatch.py"
                         ${_dispatch_args} --browser "${browser}")
             set_tests_properties(ResearchPortal.DispatchBrowser.${browser} PROPERTIES TIMEOUT 150)
+            add_test(NAME ResearchPortal.Fig5.Practice.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                        "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_fig5_practice.py"
+                        ${_dispatch_args} --browser "${browser}")
+            set_tests_properties(ResearchPortal.Fig5.Practice.${browser} PROPERTIES TIMEOUT 210)
             add_test(NAME ResearchPortal.Queue.Replay.${browser}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
                         "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/queue_replay_browser.py"
@@ -270,6 +280,10 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
     add_test(NAME ResearchPortal.LabExit.Http
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/lab_exit.py" ${_lab_runtime})
     set(_lab_tests ResearchPortal.Lab.Http ResearchPortal.LabControl.Http ResearchPortal.LabExit.Http)
+    add_test(NAME ResearchPortal.Fig5.Pilot
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/fig5_pilot.py"
+            ${_lab_runtime} --archive "$<TARGET_FILE_DIR:NeuroModelerPortal>/data/Fig5.dat")
+    list(APPEND _lab_tests ResearchPortal.Fig5.Pilot)
     add_test(NAME ResearchPortal.Application.Interactive.Http
         COMMAND "${Python3_EXECUTABLE}" ${_application_args} --schedule)
     add_test(NAME ResearchPortal.Application.Replay.Http
@@ -336,6 +350,7 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
     # Eight complete experiments and a ninth cancelled during execution.
     set_tests_properties(ResearchPortal.Application.Replay.Http PROPERTIES TIMEOUT 600)
     set_tests_properties(${_lab_tests} PROPERTIES FIXTURES_REQUIRED LabSession TIMEOUT 360)
+    set_tests_properties(ResearchPortal.Fig5.Pilot PROPERTIES TIMEOUT 630)
     add_test(NAME ResearchPortal.Training.Build
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/StructuralTraining/probe.py"
             "${CMAKE_BINARY_DIR}" --scenarios --tag Live01)
