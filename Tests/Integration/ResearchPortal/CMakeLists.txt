@@ -27,6 +27,17 @@ if(WIN32)
         "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>")
 endif()
 
+foreach(name IN ITEMS Fig5PulseTrace Fig5Journal)
+    add_executable(${name}Test ${name}Test.cpp)
+    target_link_libraries(${name}Test PRIVATE NeuroModelerExperimentContract)
+    set_target_properties(${name}Test PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+    add_test(NAME ResearchPortal.${name} COMMAND ${name}Test)
+    if(WIN32)
+        set_tests_properties(ResearchPortal.${name} PROPERTIES
+            ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>")
+    endif()
+endforeach()
+
 add_executable(ExperimentRecordTest ExperimentRecordTest.cpp)
 target_link_libraries(ExperimentRecordTest PRIVATE NeuroModelerExperimentContract)
 set_target_properties(ExperimentRecordTest PROPERTIES
@@ -328,23 +339,25 @@ foreach(group IN ITEMS Copy Refusals Reopen)
 endforeach()
 
 # Verify the in-process model against the RDK and component set of this build.
-add_executable(CanonicalFig5Test CanonicalFig5Test.cpp
-    "${CMAKE_SOURCE_DIR}/Libraries/Libraries.cpp"
-    "${CMAKE_SOURCE_DIR}/Rdk/Core/Application/UEngineControl.cpp"
-    "${CMAKE_SOURCE_DIR}/Rdk/Core/Application/UServerTransportTcp.cpp"
-    "${CMAKE_SOURCE_DIR}/Rdk/Core/Application/UProjectDeployer.cpp")
-target_include_directories(CanonicalFig5Test PRIVATE
-    "$<TARGET_PROPERTY:NeuroModelerConsole,INCLUDE_DIRECTORIES>")
-target_link_libraries(CanonicalFig5Test PRIVATE
-    "$<TARGET_PROPERTY:NeuroModelerConsole,LINK_LIBRARIES>")
-set_target_properties(CanonicalFig5Test PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
-add_test(NAME ResearchPortal.Project.CanonicalFig5 COMMAND CanonicalFig5Test "${_portal_fig5}")
-set_tests_properties(ResearchPortal.Project.CanonicalFig5 PROPERTIES TIMEOUT 90)
-if(WIN32)
-    set_tests_properties(ResearchPortal.Project.CanonicalFig5 PROPERTIES
-        ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:NeuroModelerConsole>")
-endif()
+foreach(name IN ITEMS CanonicalFig5 Fig5NativePulse)
+    add_executable(${name}Test ${name}Test.cpp
+        "${CMAKE_SOURCE_DIR}/Libraries/Libraries.cpp"
+        "${CMAKE_SOURCE_DIR}/Rdk/Core/Application/UEngineControl.cpp"
+        "${CMAKE_SOURCE_DIR}/Rdk/Core/Application/UServerTransportTcp.cpp"
+        "${CMAKE_SOURCE_DIR}/Rdk/Core/Application/UProjectDeployer.cpp")
+    target_include_directories(${name}Test PRIVATE
+        "$<TARGET_PROPERTY:NeuroModelerConsole,INCLUDE_DIRECTORIES>")
+    target_link_libraries(${name}Test PRIVATE
+        "$<TARGET_PROPERTY:NeuroModelerConsole,LINK_LIBRARIES>")
+    set_target_properties(${name}Test PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+    add_test(NAME ResearchPortal.Project.${name} COMMAND ${name}Test "${_portal_fig5}")
+    set_tests_properties(ResearchPortal.Project.${name} PROPERTIES TIMEOUT 90)
+    if(WIN32)
+        set_tests_properties(ResearchPortal.Project.${name} PROPERTIES
+            ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:NeuroModelerConsole>")
+    endif()
+endforeach()
 
 find_package(Python3 3.10 QUIET COMPONENTS Interpreter)
 if(Python3_Interpreter_FOUND)
