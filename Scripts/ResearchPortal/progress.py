@@ -142,6 +142,14 @@ def validate(plan, doc=DOC):
                 notes = report_path.read_bytes().replace(b"\r\n", b"\n")
                 require(notes.strip() and hashlib.sha256(notes).hexdigest() == result["report_sha256"],
                         f"{key}: changed report")
+                attachments = result.get("attachments", {})
+                require(isinstance(attachments, dict), f"{key}: bad attachments")
+                for name, digest in attachments.items():
+                    path = (doc / name).resolve()
+                    require(path.is_relative_to(doc.resolve()) and path.is_file(), f"{key}: missing attachment")
+                    payload = path.read_bytes().replace(b"\r\n", b"\n")
+                    require(payload.strip() and hashlib.sha256(payload).hexdigest() == digest,
+                            f"{key}: changed attachment {name}")
         require(type(stage.get("accepted", False)) is bool, f"invalid acceptance: {sid}")
         if stage.get("accepted"):
             require(all(c["status"] == "passed" for c in stage["checks"]),

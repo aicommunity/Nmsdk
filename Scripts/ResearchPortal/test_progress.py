@@ -38,6 +38,24 @@ class LedgerTest(unittest.TestCase):
                 "file": "checks.json", "sha256": hashlib.sha256(content).hexdigest(), "revision": "a"*40
             })
 
+    def test_changed_attachment(self):
+        self.complete_checks(self.first)
+        data = self.doc / "table.json"
+        data.write_bytes(b"{}\r\n")
+        path = self.doc / "checks.json"
+        result = json.loads(path.read_bytes())
+        result["attachments"] = {data.name: hashlib.sha256(b"{}\n").hexdigest()}
+        path.write_bytes(json.dumps(result).encode())
+        for check in self.first["checks"]:
+            check["evidence"]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+        self.validate()
+        data.write_bytes(b"[]\n")
+        with self.assertRaisesRegex(ValueError, "changed attachment"):
+            self.validate()
+        data.unlink()
+        with self.assertRaisesRegex(ValueError, "missing attachment"):
+            self.validate()
+
     def test_removed_check(self):
         self.first["checks"].pop(2)
         with self.assertRaisesRegex(ValueError, "mandatory check list"):

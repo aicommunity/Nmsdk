@@ -14,7 +14,7 @@
           "status": "passed",
           "evidence": {
             "file": "BaselineChecks.json",
-            "sha256": "d108f6a8c704453eaa7f9422b99dbc23f842fc51d76e7f2866afc1c95c4e9f43",
+            "sha256": "fca8f73461c8032aacfc3f3490e5e929411e5020855c7b531725fe9d3f235580",
             "revision": "82e3b681dfa4e1d2bab7af6d856df8d33d6b8011"
           }
         },
@@ -24,7 +24,7 @@
           "status": "passed",
           "evidence": {
             "file": "BaselineChecks.json",
-            "sha256": "d108f6a8c704453eaa7f9422b99dbc23f842fc51d76e7f2866afc1c95c4e9f43",
+            "sha256": "fca8f73461c8032aacfc3f3490e5e929411e5020855c7b531725fe9d3f235580",
             "revision": "82e3b681dfa4e1d2bab7af6d856df8d33d6b8011"
           }
         },
@@ -34,7 +34,7 @@
           "status": "passed",
           "evidence": {
             "file": "BaselineChecks.json",
-            "sha256": "d108f6a8c704453eaa7f9422b99dbc23f842fc51d76e7f2866afc1c95c4e9f43",
+            "sha256": "fca8f73461c8032aacfc3f3490e5e929411e5020855c7b531725fe9d3f235580",
             "revision": "82e3b681dfa4e1d2bab7af6d856df8d33d6b8011"
           }
         },
@@ -44,7 +44,7 @@
           "status": "passed",
           "evidence": {
             "file": "BaselineChecks.json",
-            "sha256": "d108f6a8c704453eaa7f9422b99dbc23f842fc51d76e7f2866afc1c95c4e9f43",
+            "sha256": "fca8f73461c8032aacfc3f3490e5e929411e5020855c7b531725fe9d3f235580",
             "revision": "82e3b681dfa4e1d2bab7af6d856df8d33d6b8011"
           }
         }
@@ -66,8 +66,8 @@
           "status": "passed",
           "evidence": {
             "file": "InventoryChecks.json",
-            "sha256": "c68de6045155fd1e5af4ed1aa7dea648fe56228611a2131de94d0b2d2d76e04b",
-            "revision": "6275053f8eef00039b1919ad627df2eafb023f34"
+            "sha256": "6c0131ff6dbb335d6904d27f74fcd844fd5745880b000fcaead0de852387c13f",
+            "revision": "b73ba71f4353bfd6535f0cb52451a3b99d103ad7"
           }
         },
         {
@@ -76,21 +76,32 @@
           "status": "passed",
           "evidence": {
             "file": "InventoryChecks.json",
-            "sha256": "c68de6045155fd1e5af4ed1aa7dea648fe56228611a2131de94d0b2d2d76e04b",
-            "revision": "6275053f8eef00039b1919ad627df2eafb023f34"
+            "sha256": "6c0131ff6dbb335d6904d27f74fcd844fd5745880b000fcaead0de852387c13f",
+            "revision": "b73ba71f4353bfd6535f0cb52451a3b99d103ad7"
           }
         },
         {
           "id": "02.03",
           "name": "Первоисточники и самостоятельные исследования",
-          "status": "running"
+          "status": "passed",
+          "evidence": {
+            "file": "StudyChecks.json",
+            "sha256": "0388ead59ed3f977ffddb6c29b706aad8a7208ac7407ae2652378793af8d922c",
+            "revision": "c12a27e27cab783e20e2c8060eebc4b2dcd01c69"
+          }
         },
         {
           "id": "02.04",
           "name": "Проверка состава открытых материалов",
-          "status": "running"
+          "status": "passed",
+          "evidence": {
+            "file": "StudyChecks.json",
+            "sha256": "0388ead59ed3f977ffddb6c29b706aad8a7208ac7407ae2652378793af8d922c",
+            "revision": "c12a27e27cab783e20e2c8060eebc4b2dcd01c69"
+          }
         }
-      ]
+      ],
+      "accepted": true
     },
     {
       "id": "03",
@@ -107,21 +118,32 @@
           "status": "passed",
           "evidence": {
             "file": "ArchiveChecks.json",
-            "sha256": "850333525104deffea0263ed3fd98a87067444fc08ae201c949f063c13a84b98",
+            "sha256": "d112e2d35afe0070b347e2a8975f369ac3a7786a54555f5ea387915650611c15",
             "revision": "7c41062cac424413abc98ee31236e58974f41b01"
           }
         },
         {
           "id": "03.02",
           "name": "Идентификаторы и версии",
-          "status": "running"
+          "status": "passed",
+          "evidence": {
+            "file": "ExperimentChecks.json",
+            "sha256": "4a812112f9fdbd3a98a6b49491736184d03f6c6424328c6a7334de485033a97f",
+            "revision": "19e02330390410e7c0d5b245611308fbd273202a"
+          }
         },
         {
           "id": "03.03",
           "name": "Исходные условия, команды и результаты",
-          "status": "running"
+          "status": "passed",
+          "evidence": {
+            "file": "ExperimentChecks.json",
+            "sha256": "4a812112f9fdbd3a98a6b49491736184d03f6c6424328c6a7334de485033a97f",
+            "revision": "19e02330390410e7c0d5b245611308fbd273202a"
+          }
         }
-      ]
+      ],
+      "accepted": true
     },
     {
       "id": "04",
@@ -136,17 +158,17 @@
         {
           "id": "04.01",
           "name": "Автономный просмотр Fig5",
-          "status": "planned"
+          "status": "running"
         },
         {
           "id": "04.02",
           "name": "Измерения и навигация",
-          "status": "planned"
+          "status": "running"
         },
         {
           "id": "04.03",
           "name": "Личные результаты",
-          "status": "planned"
+          "status": "running"
         }
       ]
     },
