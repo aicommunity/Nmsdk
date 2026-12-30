@@ -40,6 +40,10 @@ if(EXISTS "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/progress.py")
         add_test(NAME ResearchPortal.Manual
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/StructuralTraining/check_manual.py")
         if(EXISTS "${CMAKE_SOURCE_DIR}/.git" AND EXISTS "${CMAKE_SOURCE_DIR}/Bin/.git")
+            add_test(NAME ResearchPortal.GuiCommands
+                COMMAND "${Python3_EXECUTABLE}" -B "${_portal_qa}/gui_commands.py"
+                        --root "${CMAKE_SOURCE_DIR}"
+                        --check "${CMAKE_SOURCE_DIR}/Docs/ResearchPortal/GuiCommandChecks.json")
             add_test(NAME ResearchPortal.Studies
                 COMMAND "${Python3_EXECUTABLE}" -B "${_portal_qa}/studies.py" --root "${CMAKE_SOURCE_DIR}")
             add_test(NAME ResearchPortal.Inventory
