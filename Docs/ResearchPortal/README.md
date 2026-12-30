@@ -28,6 +28,8 @@
 
 [Совместная проверка](Live.md) прослеживает обе правки одной ячейки в одном сеансе и после перезапуска диспетчера.
 
+[Повторное открытие и смена номера канала](Reopen.md) показывает, как отличить смену проекта от изменения редакции и избежать правки соседнего канала.
+
 [Проверка сохранения](Saving.md) помогает различить текущее значение, записанную редакцию проекта и независимую копию, а также восстановить квитанцию после потери ответа.
 
 [Входной сигнал Fig5](FixedInput.md) показывает, какие амплитуды допустимы для расчёта и как обнаружить первое расхождение с заданием.
@@ -106,6 +108,8 @@ The [project copy guide](ProjectCopy.md) explains how to preserve live model and
 The [live Designer exercise](Designer.md) covers a bidirectional parameter edit and conflict handling.
 
 The [shared session check](Live.md) follows both edits in one real Qt editor through a dispatcher restart.
+
+[Reopening and channel order](Reopen.md) tracks delayed commands across identical projects and a change of channel index.
 
 The [save exercise](Saving.md) separates live edits, saved revisions and independent copies, including receipt recovery after a lost reply.
 
