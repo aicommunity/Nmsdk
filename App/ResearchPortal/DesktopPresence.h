@@ -1,5 +1,7 @@
 #pragma once
 
+#include "DesktopState.protocol.h"
+
 #include <QJsonObject>
 #include <QLocalServer>
 #include <QLockFile>
@@ -14,7 +16,6 @@ namespace NMSDK::portal {
 QString presenceFolder();
 QString presenceName(const QString& folder, const QString& id);
 QByteArray snapshotRequest(const QString& id);
-bool validDesktopState(const QJsonObject& state);
 
 class DesktopPresence final : public QObject {
 public:

@@ -2,6 +2,7 @@
 #include <QTest>
 #include <QCryptographicHash>
 #include <QDirIterator>
+#include <QSaveFile>
 #include "UModernDiagramNodeItem.h"
 #include "../../../Rdk/Deploy/Include/rdk_cpp_init.h"
 #include "UiDensity.h"
@@ -17,6 +18,110 @@ inline void log(QString s){
     QFile f(home()+"/tests.log");f.open(QIODevice::WriteOnly|QIODevice::Append);f.write(s.toUtf8()+"\n");
 }
 inline void ensure(bool ok,QString info){log((ok?"OK ":"FAIL ")+info);if(!ok)std::_Exit(42);}
+#ifdef NMSDK_GUI_PRESENCE
+// Keep pumping Qt while the independent HTTP observer inspects the same
+// child, switches the dispatcher off and starts a separate queue worker.
+inline void portalSession(scenarios::ScenarioController& controller,NeuronLabMainWindow& main,
+                          NeuronLabWorkspace& w){
+    const auto steps=home()+"/portal/";
+    ensure(QFile::exists(steps+"fixture.flag") && qApp->platformName()=="offscreen","private fixture");
+    auto wait=[&](const QString& name,std::function<bool()> done){
+        QElapsedTimer timer;
+        timer.start();
+        while(!done() && timer.elapsed()<120000)QTest::qWait(15);
+        ensure(done(),name);
+    };
+    auto gate=[&](const QString& name){
+        wait(name,[&]{return QFile::exists(steps+name);});
+    };
+    auto publish=[&](const QString& name){
+        const auto snapshot=w.portalState();
+        ensure(snapshot==main.portalState(),"window and workspace agree "+name);
+        const auto child=w.process ? QString::number(w.process->processId()) : QString();
+        const QJsonObject data{{"lab",snapshot},{"parent",QString::number(qApp->applicationPid())},
+            {"child",child},{"ticks",w.record.count()},{"visible",main.isVisible()},
+            {"directory",w.directory.isEmpty()?QString():QFileInfo(w.directory).fileName()}};
+        const auto bytes=QJsonDocument(data).toJson(QJsonDocument::Compact);
+        QSaveFile file(steps+name+".json");
+        ensure(file.open(QIODevice::WriteOnly) && file.write(bytes)==bytes.size() && file.commit(),name);
+    };
+    auto switchTo=[&](const QString& target){
+        auto* action=controller.activeWindow()->findChild<QAction*>("switch-"+target);
+        ensure(action && action->isEnabled(),"available switch to "+target);
+        action->trigger();
+        wait("switched to "+target,[&]{
+            return !controller.isSwitching() && controller.activeWindow() && controller.activeWindow()->isVisible()
+                && (controller.activeWindow()==&main)==(target=="neuron-lab")
+                && main.isVisible()==(target=="neuron-lab");
+        });
+    };
+
+    w.duration->setValue(400);
+    w.speed->setCurrentIndex(0);
+    ensure(w.model.hz==8000 && w.reference.count()==3200 && w.duration->value()==400 &&
+           main.isVisible() && !w.process && !w.record.count() && w.series.index==-1,"idle Fig5");
+    publish("00-ready");
+    QString previous;
+    for(int index=0;index<2;++index){
+        gate(index ? "07-step" : "01-step");
+        ensure(w.step->isEnabled(),"step enabled");
+        QTest::mouseClick(w.step,Qt::LeftButton);
+        wait("step acknowledged",[&]{return !w.process || (w.paused && !w.busy);});
+        auto* worker=w.process;
+        ensure(worker && worker->state()==QProcess::Running && worker->processId()>0 &&
+               worker->arguments().contains("--neuron-lab") && w.record.count()==1 &&
+               w.record.hz==8000 && w.directory!=previous,"new laboratory console at tick one");
+        const auto pid=worker->processId();
+        const auto directory=w.directory;
+        const auto paused=w.portalState();
+        const auto first=load(directory+"/trace.bin");
+        ensure(first.size()==8*w.record.names.size(),"one flushed sample");
+        previous=directory;
+        int exitCode=-1;
+        QObject observer;
+        QObject::connect(worker,qOverload<int,QProcess::ExitStatus>(&QProcess::finished),&observer,
+                         [&](int code,QProcess::ExitStatus state){
+            exitCode=state==QProcess::NormalExit ? code : -1;
+        });
+        auto held=[&](const QString& name){
+            ensure(w.process==worker && worker->state()==QProcess::Running && worker->processId()==pid &&
+                   w.paused && !w.busy && !w.requestedStop && w.record.count()==1 && w.directory==directory &&
+                   w.portalState()==paused && load(directory+"/trace.bin")==first,"same paused worker "+name);
+            publish(name);
+        };
+        if(!index){
+            held("01-paused");
+            gate("02-hide");
+            switchTo("designer");
+            held("02-hidden");
+            for(const auto* phase:{"03-offline","04-online"}){
+                gate(phase);
+                held(phase);
+            }
+            gate("05-show");
+            switchTo("neuron-lab");
+            held("05-returned");
+            gate("06-resume");
+        }else{
+            held("07-paused");
+            gate("08-cancel");
+        }
+        auto* button=index ? w.stop : w.play;
+        ensure(button->isEnabled() && w.process==worker && worker->processId()==pid,"same console before action");
+        QTest::mouseClick(button,Qt::LeftButton);
+        wait("worker finished",[&]{return !w.process;});
+        const auto bytes=QByteArray::fromRawData(reinterpret_cast<const char*>(w.record.data.constData()),
+                                                 int(w.record.data.size()*8));
+        ensure(exitCode==0 && w.directory==directory && w.record.count()==(index ? 1 : 3200) &&
+               QFile::exists(directory+"/experiment.json") && bytes.startsWith(first) &&
+               load(directory+"/trace.bin")==bytes,"normal exit and exact laboratory archive");
+        publish(index ? "08-cancelled" : "06-completed");
+    }
+    gate("09-exit");
+    log("DONE portal");
+    qApp->quit();
+}
+#endif
 // Time the OS exit, the Qt state transition and the end of archiving separately.
 // A signalled handle may be observed later than the kernel exit timestamp.
 // This observer never pumps QProcess itself.
@@ -164,6 +269,13 @@ inline void after(scenarios::ScenarioController& controller){
             else NMSDK::Gui::UiDensityController::instance()->setMode(NMSDK::Gui::UiDensity::Normal);
             if(qEnvironmentVariableIsSet("LAB_FONT")){auto f=qApp->font();f.setPointSize(13);qApp->setFont(f);}
             main->showNormal();main->resize(qEnvironmentVariableIntValue("LAB_WIDTH"),qEnvironmentVariableIntValue("LAB_HEIGHT"));
+#ifdef NMSDK_GUI_PRESENCE
+            if(mode=="portal"){
+                pick("Fig5");
+                portalSession(controller,*main,w);
+                return;
+            }
+#endif
             if(mode=="names"){
                 checkPalette();
                 checkOdeProfiles(w);

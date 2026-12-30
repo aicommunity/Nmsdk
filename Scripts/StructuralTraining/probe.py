@@ -83,8 +83,8 @@ if args.layout:
         'if(!qEnvironmentVariableIsSet("LAYOUT_FIXED_SCALE")) QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);')
     text=text.replace('QApplication a(argc, argv);','QApplication a(argc, argv); a.setApplicationName("GuiLayoutAudit"); a.setProperty("uiTestIni",qEnvironmentVariable("LAYOUT_INI",qEnvironmentVariable("LAYOUT_OUT")+"/user.ini"));')
 (build/(target+".cpp")).write_text(text,encoding="utf-8")
-if sys.platform.startswith("linux") and args.layout and (build / "Makefile").is_file():
-    # Use the configured Qt 5/6 Designer objects. Replace only main, and never
+if sys.platform.startswith("linux") and (args.layout or args.lab) and (build / "Makefile").is_file():
+    # Use the configured Qt 5/6 GUI objects. Replace only main, and never
     # run the deployment commands or link over the production executable.
     app = build / "App/NeuroModeler"
     objects = Path("CMakeFiles/NeuroModeler.dir")
@@ -106,7 +106,7 @@ if sys.platform.startswith("linux") and args.layout and (build / "Makefile").is_
     subprocess.run(link, cwd=app, check=True)
     raise SystemExit
 ninja=(build/"build.ninja").read_text(encoding="utf-8")
-if sys.platform.startswith("linux") and args.scenarios:
+if sys.platform.startswith("linux") and (args.scenarios or args.lab):
     # Single-configuration Ninja. Use the same objects, flags, Qt and Rdk libraries.
     # Do not execute the deployment rule from the production link.
     edges=[]

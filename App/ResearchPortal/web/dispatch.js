@@ -89,7 +89,81 @@ const scenarios={
   designer:'Проектировщик', 'neuron-lab':'Нейронные эксперименты',
   'structural-training':'Структурное обучение'
 };
-let instanceTimer, instanceRequest;
+let instanceTimer, instanceRequest, lastInstances=[];
+
+const labPhases={
+  starting:'Запуск', running:'Выполняется', pausing:'Переход к паузе', paused:'Пауза',
+  stopping:'Остановка', completed:'Расчёт завершён', cancelled:'Расчёт остановлен', failed:'Ошибка расчёта'
+};
+const milliseconds=new Intl.NumberFormat('ru-RU',{useGrouping:false,maximumFractionDigits:9});
+const count32=n=>Number.isInteger(n) && n>=0 && n<=2147483647;
+
+function validLab(lab,parentPid) {
+  if(!lab || Object.keys(lab).length!==4) return false;
+  const {view,project,label,run}=lab;
+  if(!['catalog','project','record'].includes(view) || (view==='catalog' ? project!=='' : !uuid(project)) ||
+     typeof label!=='string' || !/^[A-Za-z0-9_-]{0,64}$/.test(label)) return false;
+  if(view!=='project') return label==='' && run===null;
+  if(run===null) return true;
+  if(!run || Object.keys(run).length!==7) return false;
+  const {id,pid,phase,ticks,hz,point,points}=run;
+  const live=['running','pausing','paused'].includes(phase);
+  return uuid(id) && id!==project && typeof phase==='string' && Object.hasOwn(labPhases,phase) &&
+    (live ? isId(pid) && pid!==parentPid : pid==='') &&
+    count32(ticks) && (phase!=='starting' || ticks===0) && (phase!=='completed' || ticks>0) &&
+    count32(hz) && hz>0 &&
+    count32(point) && count32(points) && (points===0 ? point===0 : point>0 && point<=points);
+}
+
+function windowVisibility({visible,minimized}) {
+  if(minimized) return visible ? 'свёрнуто' : 'скрыто и свёрнуто';
+  return visible ? 'видно' : 'скрыто';
+}
+
+function renderLab(row,item,current) {
+  const {id,pid,lab,windows}=item;
+  const win=windows.find(w=>w.scenario==='neuron-lab');
+  if(Object.hasOwn(item,'lab') && (!win || !validLab(lab,pid))) throw Error();
+  if(!win) return;
+  const panel=row.querySelector('.instanceLab');
+  const field=name=>panel.querySelector('.lab'+name);
+  const run=lab?.run;
+  panel.hidden=false;
+  panel.setAttribute('aria-label','Нейронная лаборатория, экземпляр '+id+', PID '+pid);
+  Object.assign(panel.dataset,{parentId:id,parentPid:pid,current,visible:win.visible,minimized:win.minimized,
+    view:lab?.view||'unavailable',project:lab?.project||'',phase:run?.phase||'idle',
+    runId:run?.id||'',childPid:run?.pid||''});
+  field('Window').textContent='Окно '+windowVisibility(win);
+  if(!current) {
+    field('Warning').hidden=false;
+    field('Warning').textContent='Последние данные. Текущее состояние лаборатории не подтверждено.';
+  }
+  const project=lab?.view==='project' ? 'Отдельный проект'+(lab.label ? ' · '+lab.label : '') :
+    lab?.view==='catalog' ? 'Каталог проектов' : lab?.view==='record' ? 'Просмотр записи' :
+    'Сведения о лаборатории недоступны';
+  field('Project').textContent=project;
+  field('Owner').textContent='Родительский процесс · PID '+pid+
+    (run?.pid ? ' · Дочерняя консоль · PID '+run.pid : '');
+  if(lab?.project) {
+    field('Keys').hidden=false;
+    field('Opening').textContent=lab.project;
+  }
+  if(lab?.view!=='project') return;
+  field('Phase').hidden=false;
+  field('Phase').textContent=run ? labPhases[run.phase] : 'Нет текущего расчёта';
+  if(!run) return;
+  field('Run').parentElement.hidden=false;
+  field('Run').textContent=run.id;
+  field('Metrics').hidden=false;
+  if(run.points) {
+    field('Series').hidden=false;
+    field('Point').textContent=run.point+' из '+run.points;
+    field('Clock').textContent='Модельное время точки';
+  }
+  field('Ticks').textContent=run.ticks;
+  field('Time').textContent=milliseconds.format(run.ticks*1000/run.hz)+' мс';
+  field('Hz').textContent=run.hz+' Гц';
+}
 
 function designerButton(row) {
   const {instanceId,pid,active,current}=row.dataset;
@@ -103,12 +177,14 @@ function designerButton(row) {
 
 function instanceRow(item) {
   const {id,pid,connection,active,switching,windows,project}=item;
-  if(!isId(id) || !isId(pid) || !['online','checking','disconnected'].includes(connection) ||
-     !Object.hasOwn(scenarios,active) || typeof switching!=='boolean' ||
+  if(Object.keys(item).length!==(Object.hasOwn(item,'lab') ? 8 : 7) ||
+     !isId(id) || !isId(pid) || !['online','checking','disconnected'].includes(connection) ||
+     typeof active!=='string' || !Object.hasOwn(scenarios,active) || typeof switching!=='boolean' ||
      !Array.isArray(windows) || !windows.some(w=>w.scenario===active) ||
      new Set(windows.map(w=>w.scenario)).size!==windows.length ||
-     typeof project.open!=='boolean' || typeof project.label!=='string' || /[\\/]/.test(project.label) ||
-     !Number.isInteger(project.channels) || project.channels<0) throw Error();
+     Object.keys(project).length!==3 || typeof project.open!=='boolean' || typeof project.label!=='string' ||
+     project.label.length>100 || /[\\/:\p{Cc}\p{Cf}]/u.test(project.label) || ['.','..'].includes(project.label) ||
+     !count32(project.channels) || (!project.open && (project.label || project.channels))) throw Error();
   const row=$('instanceRow').content.firstElementChild.cloneNode(true);
   const current=connection==='online' && !switching;
   Object.assign(row.dataset,{instanceId:id,pid,connection,active,switching,current});
@@ -119,8 +195,10 @@ function instanceRow(item) {
   row.querySelector('.instancePid').textContent='PID '+pid;
 
   const list=row.querySelector('.instanceWindows');
-  for(const {scenario,visible,minimized} of windows) {
-    if(!Object.hasOwn(scenarios,scenario) || typeof visible!=='boolean' || typeof minimized!=='boolean')
+  for(const win of windows) {
+    const {scenario,visible,minimized}=win;
+    if(Object.keys(win).length!==3 || typeof scenario!=='string' ||
+       !Object.hasOwn(scenarios,scenario) || typeof visible!=='boolean' || typeof minimized!=='boolean')
       throw Error();
     const entry=document.createElement('li');
     const selected=scenario===active;
@@ -128,9 +206,7 @@ function instanceRow(item) {
     const name=document.createElement('span');
     name.textContent=scenarios[scenario];
     const state=document.createElement('span');
-    const visibility=visible ? 'видно' : 'скрыто';
-    const detail=minimized ? (visible ? 'свёрнуто' : 'скрыто и свёрнуто') : visibility;
-    state.textContent=(selected ? 'режим выбран · ' : '')+'окно '+detail;
+    state.textContent=(selected ? 'режим выбран · ' : '')+'окно '+windowVisibility(win);
     entry.append(name,state);
     if(selected) list.prepend(entry);
     else list.append(entry);
@@ -139,6 +215,7 @@ function instanceRow(item) {
   row.querySelector('.projectLabel').textContent=project.open ? (project.label.trim() || 'Без названия') : 'Не открыт';
   if(project.open) row.querySelector('.projectChannels').textContent='Число каналов — '+project.channels;
   row.querySelector('button').setAttribute('aria-label','Параметры Проектировщика, PID '+pid);
+  renderLab(row,item,current);
   designerButton(row);
   return row;
 }
@@ -165,17 +242,24 @@ async function pollInstances() {
   if(!active()) return;
   const controller=instanceRequest=new AbortController();
   try {
-    const {instances}=await request('/api/instances',null,controller);
+    const reply=await request('/api/instances',null,controller);
     if(controller!==instanceRequest) return;
-    if(!Array.isArray(instances) || new Set(instances.map(item=>item.id)).size!==instances.length) throw Error();
+    const {instances}=reply;
+    if(Object.keys(reply).length!==2 || !Array.isArray(instances) || instances.length>128 ||
+       new Set(instances.map(item=>item.id)).size!==instances.length) throw Error();
+    const rows=instances.map(instanceRow);
+    lastInstances=instances;
     if(instances.length) {
-      showInstances('ready','Общий проект используют Проектировщик и «Структурное обучение». К режиму «Нейронные эксперименты» эти данные не относятся.',instances.map(instanceRow));
+      showInstances('ready','Проектировщик и «Структурное обучение» используют общий проект. В режиме «Нейронные эксперименты» лаборатория открывает отдельный проект.',rows);
     } else {
       showInstances('empty','Зарегистрированных экземпляров с графическим интерфейсом пока нет.');
     }
   } catch {
-    if(controller===instanceRequest)
-      showInstances('offline','Сведения об окнах недоступны. Повторяем запрос автоматически.');
+    if(controller===instanceRequest) {
+      // Retain only validated rows and disable all controls until a fresh list arrives.
+      const stale=lastInstances.map(item=>instanceRow({...item,connection:'disconnected'}));
+      showInstances('offline','Сведения об окнах недоступны. Повторяем запрос автоматически.',stale);
+    }
   } finally {
     if(controller===instanceRequest) {
       instanceRequest=null;

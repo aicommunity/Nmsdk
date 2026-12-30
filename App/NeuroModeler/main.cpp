@@ -534,6 +534,7 @@ int main(int argc, char *argv[])
     // The local client and the IPC handler share a single revision history.
     NMSDK::portal::DesignerCommands designerCommands;
     NMSDK::portal::DesktopPresence presence;
+    QPointer<NMSDK::lab::NeuronLabMainWindow> labHost;
 #endif
     scenarios::ScenarioController controller;
     using scenarios::local;
@@ -620,7 +621,13 @@ int main(int argc, char *argv[])
     controller.registry.add(NMSDK::structural::ui::trainingScenario(),[&]{
         return std::make_unique<NMSDK::structural::ui::StructuralTrainingMainWindow>(application);
     });
-    controller.registry.add(NMSDK::lab::labScenario(),[]{return std::make_unique<NMSDK::lab::NeuronLabMainWindow>();});
+    controller.registry.add(NMSDK::lab::labScenario(),[&]{
+        auto window=std::make_unique<NMSDK::lab::NeuronLabMainWindow>();
+#ifdef NMSDK_GUI_PRESENCE
+        labHost=window.get();
+#endif
+        return window;
+    });
     auto scenario=parser.value("scenario");
     bool choose=parser.isSet("select-scenario");
     const bool automation=cliStartCalc || cliExitAfterCalc || parser.isSet(calcTimeOption) ||
@@ -698,6 +705,17 @@ int main(int argc, char *argv[])
     }
     const auto readDesktop=[&]{
         auto state=controller.windowSnapshot();
+        // Keep the worker attached to its owning workspace while the user
+        // visits another scenario. A failed activation has no public row.
+        if(labHost){
+            const auto windows=state.value("windows").toArray();
+            for(const auto& item:windows){
+                if(item.toObject().value("scenario")=="neuron-lab"){
+                    state["lab"]=labHost->portalState();
+                    break;
+                }
+            }
+        }
         const bool open=application.GetProjectOpenFlag();
         state["project"]=QJsonObject{{"open",open},{"label",open?projectLabel(application):QStringLiteral("")},
                                      {"channels",open?application.GetNumChannels():0}};

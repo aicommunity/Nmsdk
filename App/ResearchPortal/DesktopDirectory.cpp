@@ -13,14 +13,13 @@ namespace NMSDK::portal {
 namespace {
 constexpr int scanInterval = 750;
 constexpr int connectionDeadline = 4000;
-constexpr int maxEndpoints = 128;
 
 bool validSnapshot(const QJsonObject& message, const QString& id, const QString& pid)
 {
     if (message.contains("opening") && !designer::validUuid(message.value("opening"))) return false;
     return message.size()==(message.contains("opening") ? 6 : 5) && message.value("ok")==true &&
            message.value("version")==1 && message.value("id")==id && message.value("pid")==pid &&
-           validDesktopState(message.value("state").toObject());
+           validDesktopState(message.value("state").toObject(),pid);
 }
 
 bool ready(const QJsonObject& state)
@@ -83,7 +82,7 @@ void DesktopDirectory::discover()
         qint64 pid = 0;
         QString host,app;
         if (!marker.getLockInfo(&pid,&host,&app) || pid <= 0) continue;
-        if (!entries_.contains(id) && entries_.size() >= maxEndpoints) continue;
+        if (!entries_.contains(id) && entries_.size() >= desktopLimit) continue;
         auto& entry = entries_[id];
         const auto process = QString::number(pid);
         if (!entry.pid.isEmpty() && entry.pid != process) continue;
@@ -123,7 +122,7 @@ void DesktopDirectory::request(QObject* client, const QJsonObject& command, Repl
 
 bool DesktopDirectory::full(int pending) const
 {
-    return entries_.size()+pending>=maxEndpoints;
+    return entries_.size()+pending>=desktopLimit;
 }
 
 void DesktopDirectory::confirmOpening(QObject* client, const QString& pid, const QString& opening, Confirm reply) const

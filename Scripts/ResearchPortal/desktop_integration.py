@@ -9,10 +9,26 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 import urllib.request
+import uuid
 
 from dispatch_integration import Session, require, sha, stop, until
 from smoke import INPUTS
+
+
+class DesktopTemp(tempfile.TemporaryDirectory):
+    """Wait briefly for Windows to release the private executable after process exit."""
+
+    def cleanup(self):
+        for attempt in range(7):
+            try:
+                super().cleanup()
+                return
+            except OSError as error:
+                if attempt == 6 or getattr(error, "winerror", None) not in (5, 32, 33, 145):
+                    raise
+                time.sleep(0.05 * (2 ** attempt))
 
 
 def fig5(project):
@@ -167,7 +183,16 @@ def instances_reply(session, known):
     for row in data["instances"]:
         # Exact keys and values exclude paths, configuration data and other
         # free text, even when a disconnected process has a cached snapshot.
-        require(set(row) == {"id", "pid", "connection", "active", "switching", "windows", "project"},
+        fields = {"id", "pid", "connection", "active", "switching", "windows", "project"}
+        if row.get("active") == "neuron-lab":
+            fields.add("lab")
+            lab = row["lab"]
+            # --config opens an independent, non-catalogue project with no worker.
+            doc = lab["project"]
+            require(str(uuid.UUID(doc)) == doc and uuid.UUID(doc).int
+                    and lab == dict(view="project", project=doc, label="", run=None),
+                    "Unexpected laboratory project or console")
+        require(set(row) == fields,
                 "Unexpected instance fields")
         key = row["id"]
         require(uint64(key) and key in known and key not in result, "Unknown or duplicate instance")
@@ -243,7 +268,7 @@ def main():
     configs.append(Path(__file__).resolve().parents[2] / "Bin/Configs")
     catalog = next((p / "NeuronLab/catalog.json" for p in configs
                     if (p / "NeuronLab/catalog.json").is_file()), None)
-    with tempfile.TemporaryDirectory(prefix="nm-gui-") as root, ExitStack() as stack:
+    with DesktopTemp(prefix="nm-gui-") as root, ExitStack() as stack:
         base = Path(root).resolve()
         instances = base / "instances"
         instances.mkdir(mode=0o700)

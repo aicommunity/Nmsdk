@@ -49,29 +49,6 @@ QByteArray snapshotRequest(const QString& id)
     return QJsonDocument(QJsonObject{{"action","snapshot"},{"id",id}}).toJson(QJsonDocument::Compact);
 }
 
-bool validDesktopState(const QJsonObject& state)
-{
-    static const QSet<QString> modes = {"designer","neuron-lab","structural-training"};
-    const auto active = state.value("active").toString();
-    const auto windows = state.value("windows").toArray();
-    const auto project = state.value("project").toObject();
-    if (state.size() != 4 || !modes.contains(active) || !state.value("switching").isBool()
-        || windows.isEmpty() || windows.size() > modes.size() || project.size() != 3 ||
-        !project.value("open").isBool() || !designer::validLabel(project.value("label"))) return false;
-    QSet<QString> seen;
-    for (const auto& value : windows) {
-        const auto w = value.toObject();
-        const auto key = w.value("scenario").toString();
-        if (w.size() != 3 || !modes.contains(key) || seen.contains(key)
-            || !w.value("visible").isBool() || !w.value("minimized").isBool()) return false;
-        seen.insert(key);
-    }
-    const auto label = project.value("label").toString();
-    const auto channels = project.value("channels").toInt(-1);
-    return seen.contains(active) && channels >= 0 &&
-           (project.value("open").toBool() || (label.isEmpty() && channels == 0));
-}
-
 bool DesktopPresence::start(Snapshot read, Handler handler, Opening opening)
 {
     if (!read || marker_) return false;
@@ -185,7 +162,7 @@ void DesktopPresence::accept()
             reply.insert("id",id);
             reply.insert("pid",pid);
             reply.insert("version",1);
-            if (snapshot ? !validDesktopState(reply.value("state").toObject())
+            if (snapshot ? !validDesktopState(reply.value("state").toObject(),pid)
                          : !designer::validReply(request,reply,pid)) {
                 peer->abort();
                 return;

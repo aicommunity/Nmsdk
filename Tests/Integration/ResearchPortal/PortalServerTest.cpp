@@ -322,8 +322,37 @@ void bridge(PortalServer& server)
     CHECK(response.endsWith("\r\n\r\n" + reply));
     CHECK(received.takeFirst() == "{\"action\":\"list\"}\n");
     status(exchange(server, request(server, "/api/instances")), 403);
+    const auto previousReply = reply;
+    reply=R"({"instances":[],"ok":true})";
     status(exchange(server, get("/api/instances")), 200);
     CHECK(received.takeFirst() == "{\"action\":\"instances\"}\n");
+    const QByteArray lab = R"({"view":"project","project":"a1234567-89ab-4cde-8fed-0123456789ab","label":"Fig5","run":{"id":"b1234567-89ab-4cde-8fed-0123456789ab","pid":"97","phase":"paused","ticks":1,"hz":8000,"point":0,"points":0}})";
+    const auto labListing = QByteArray(R"({"ok":true,"instances":[{"id":"72","pid":"51","connection":"online","active":"neuron-lab","switching":false,"windows":[{"scenario":"neuron-lab","visible":true,"minimized":false}],"project":{"open":false,"label":"","channels":0},"lab":)") + lab + "}]}";
+    reply=labListing;
+    const auto listed=exchange(server, get("/api/instances"));
+    status(listed,200);
+    const auto bodyOffset=listed.indexOf("\r\n\r\n");
+    CHECK(bodyOffset>0);
+    const auto bodyJson=listed.mid(bodyOffset+4);
+    if(QJsonDocument::fromJson(bodyJson)!=QJsonDocument::fromJson(reply))
+        std::fprintf(stderr,"Unexpected public list %s\n",bodyJson.constData());
+    CHECK(QJsonDocument::fromJson(bodyJson)==QJsonDocument::fromJson(reply));
+    CHECK(received.takeFirst()=="{\"action\":\"instances\"}\n");
+    for (const auto& corrupt : {QByteArray(labListing).replace("Fig5","private/path"),
+                                QByteArray(labListing).replace("97","51"),
+                                QByteArray(labListing).replace("paused","completed"),
+                                QByteArray(labListing).replace("\"hz\":8000","\"hz\":0"),
+                                QByteArray(labListing).replace("\"ticks\":1","\"ticks\":-1"),
+                                QByteArray(labListing).replace("\"points\":0","\"notes\":\"private\""),
+                                QByteArray(labListing).replace("neuron-lab","designer"),
+                                QByteArray(R"({"ok":true,"runs":[]})")}) {
+        reply=corrupt;
+        const auto invalid=exchange(server, get("/api/instances"));
+        status(invalid,502);
+        CHECK(!invalid.contains("private") && !invalid.contains("Fig5"));
+        CHECK(received.takeFirst()=="{\"action\":\"instances\"}\n");
+    }
+    reply=previousReply;
     status(exchange(server, get("/api/runs/17/result")), 200);
     CHECK(received.takeFirst() == "{\"action\":\"result\",\"id\":\"17\"}\n");
     for (const auto& body : {submit, QByteArray(submit).replace("false", "true"), pause,
