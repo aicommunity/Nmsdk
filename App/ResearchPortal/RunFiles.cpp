@@ -1,4 +1,5 @@
 #include "RunFiles.h"
+#include "LocalEndpoint.h"
 
 #include <QCoreApplication>
 #include <QCryptographicHash>
@@ -140,7 +141,7 @@ QString dispatcherName(const QString& workspace)
 #ifdef Q_OS_WIN
     path = path.toCaseFolded();
 #endif
-    return "NeuroModeler-" + digest(path.toUtf8()).left(32);
+    return localEndpoint("NeuroModeler-" + digest(path.toUtf8()).left(32));
 }
 
 QString digest(const QByteArray& bytes)

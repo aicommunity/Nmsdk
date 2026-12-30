@@ -1,0 +1,339 @@
+{
+  "status": "passed",
+  "checks": [
+    "06.02"
+  ],
+  "revision": "447b3d264d7ddeb6566492e3c473c1882295387b",
+  "rdk": "43684995734c46bc1b00dcb8122c42caec454681",
+  "date": "2026-12-30",
+  "report": "Saving.md",
+  "report_sha256": "896ffd590404138910a4fc0640a696287e537dacdb6b2c529ec80b50b96a8058",
+  "attachments": {
+    "Designer.md": "dd1a0b2b3df7a043763473f80379caeb6c1b21b8bec64b17ddd2774d527d7c28",
+    "DesignerChecks.json": "0c10a63587237e6ac1d74cbef5ef5b939011c622b14c24705935af86ac5c41f2",
+    "ProjectCopy.md": "f878493258a0ae2028092e6634e0c7a29d631537473b4f676d6d21da45f0f711",
+    "ProjectCopyChecks.json": "bb996854aec5fd7a3f306df0bc20c0d072a4a899928d266daf2e37cc5146b111",
+    "Live.md": "acbaaf1e7852965b7880c7092f5a0f642e1235c47e180f618cf5a4d3e84bf134",
+    "LiveChecks.json": "c2549bc44b8b72b49645594e2485a8cf6efda532e85215d128006c6874b54e31",
+    "Disk.md": "ff731eebc44408e6db834825e9dce6041955c0b7aa3fdaa33d62b0e42ae86011",
+    "DiskChecks.json": "ddbb172d0bab3b5aa5c9aff30dcdb7dc592ed609f4d6681600b7a8086e7429f8"
+  },
+  "scope": "Local C++ Designer project revisions, disk conflicts, independent copy and confirmed storage. Earlier attachments describe intermediate runs.",
+  "export_patch_sha256": "d4a4522feed15a9ba53b1ccce28f3aa2593ec72cf27237ff48299eeb5d660b64",
+  "export_sha256_lf": {
+    "App/NeuroModeler/DesignerCommands.cpp": "cc08d5aa9a1fdb454be00f47e6f121fc7d4842ac77571ff586e4b93b892a8acf",
+    "App/NeuroModeler/SavedProjectReview.h": "d02eaa2e0d0ab54990c7fb7fd292ae2cfd19f27f4b3313d522c3690a8a132729",
+    "App/NeuroModeler/main.cpp": "2441e7582f9f1335f9a50f72d91e5447dd9d007fedeb96c580d5caab6943ffe3",
+    "App/ResearchPortal/DesktopDirectory.cpp": "b5af857998981201bd5514ed2a0531df414108639695a0dfbd641bc0ca91da95",
+    "App/ResearchPortal/DesktopPresence.cpp": "9be922a68dcc88e9a0be8f34c843e6cc9f8af7b6190503d708556087ed76f6ab",
+    "App/ResearchPortal/DesktopPresence.protocol.h": "c672bad987900b702deab5d055527e6c50ccc72832ce93b17cf715bddabee8bf",
+    "App/ResearchPortal/LocalEndpoint.h": "5aadf327bd6cc55d5c55fc773a128d3267f8135578bd743bbc6eb15d888f99d7",
+    "App/ResearchPortal/PortalBridge.cpp": "5f2a132217a935deb9eeedd05936b6cd21acde90c0c25bdfd8ddd954647092b3",
+    "App/ResearchPortal/RunFiles.cpp": "49fbd87724a56790da039482dc370e6657e3238b4929df1d1789cdb5be93359b",
+    "App/ResearchPortal/web/dispatch.js": "cde28840a4b58648a94be40562653f0fda80f8cf76d6f8c3314c147d0a370df1",
+    "App/ResearchPortal/web/index.html": "7089e8545bcee1602dfbdf341a4d5bf1ee32de2e50e8064902050e32f9386941",
+    "App/ResearchPortal/web/portal.css": "098b6dd9527724925c8e1f44b9df9694cdaf9951c33a62bb7e0f76fd2b9431a1",
+    "Rdk/Core/Application/ProjectDiskState.h": "dcb694f532ed2e58cdc3fa06fb50371fa6fd1ba5f471c177628b80e25d5828f6",
+    "Rdk/Core/Application/ProjectSnapshot.h": "ff01683914b9ab11117beec66d40f36c17ea01e02bc5a1c488e98de253935114",
+    "Rdk/Core/Application/UApplication.cpp": "fb707aa0b2af9e2786aad2a5885fbafde1cb9ca949ce3e2520dc489ddd638af7",
+    "Rdk/Core/Application/VerifiedSave.h": "4084fb187a62ef222325f84e2e4f0ded1b04354b0b69da80aa7704bf600487a6",
+    "Scripts/ResearchPortal/designer_integration.py": "001cddcfbdaccdb7cedc4a06134758c619d05aa10eef99ce956e7cfd746d069e",
+    "Scripts/ResearchPortal/desktop_integration.py": "b683e57a698b4fd1236a05d16e47079838c2027f4ae45ef59d0a894bc06f77d7",
+    "Scripts/ResearchPortal/disk_integration.py": "ee532a9e7a684380216edfc8c1b9df6c69a60d362dbe3ab977591a2f53abb33b",
+    "Scripts/ResearchPortal/dispatch_integration.py": "c153c9208ee20b79bcd093febc1d10b31b8024e65c379bf708dec1f8484eb363",
+    "Scripts/ResearchPortal/save_designer.py": "a9773da2e77c6f35c3bf424d61d6715cbb0307359d876ff5d47f4ba1438599e4",
+    "Scripts/ResearchPortal/smoke.py": "16b41d0a0482ca1d4c84635b7a2efeadfeb55abafab6943dd55d5aed5f993a36",
+    "Scripts/StructuralTraining/design_checks.py": "eecb83d4471cbed2064e7f3374de6a7890936b6c8f6d45676474cd4fab60d26c",
+    "Tests/Integration/GUI/DesignerAddressChecks.h": "b2d69b85b0b2f65e450f94816da2ae4da0ea05f595727d6993ab676a3fbfc4ac",
+    "Tests/Integration/GUI/DesignerProtectionChecks.h": "819b5a3c696807cf028ef1ba152e16fca88a19776b77978aa6e9e6d931ff5547",
+    "Tests/Integration/GUI/GuiLayoutAudit.h": "2832181db22655bd4117dcf1d140a4f34d8a140c31131318b1f54829e6327ead",
+    "Tests/Integration/ResearchPortal/CMakeLists.txt": "cde74e2da2156b96b81bd6589ad0a4bf10bc576f8ae58d0b8c4070d41a389330",
+    "Tests/Integration/ResearchPortal/DesktopDirectoryTest.cpp": "fd329100fc7933bfb1a3fbc51d387cfe0b824fc4d016a2512c86e972f3650e83",
+    "Tests/Integration/ResearchPortal/PortalServerTest.cpp": "a4a0947589bdb372acc239658b7caa81ce554cde6222c21996be452e429d9de9",
+    "Tests/Integration/ResearchPortal/ProjectCopyTest.cpp": "248643715c25f97b7498b00186f169e77ce2b40cc446a472feb88687d61e2504"
+  },
+  "common_suite": {
+    "http": [
+      "wrong PID",
+      "missing receipt",
+      "stale revisions",
+      "save and readback",
+      "seven-file digest",
+      "lost reply",
+      "late receipt",
+      "dispatcher restart",
+      "idempotent save and copy",
+      "no duplicate history",
+      "newer edits preserved",
+      "disk conflict",
+      "independent recovery copy",
+      "reopen without original",
+      "empty queue"
+    ],
+    "project": [
+      "Copy",
+      "Refusals",
+      "Reopen"
+    ],
+    "disk": [
+      "same-project",
+      "shared-parameters",
+      "same-size-and-time",
+      "removed",
+      "new-history",
+      "empty-settings",
+      "readme"
+    ],
+    "independent_reopens": 2,
+    "ticks_each": 3200,
+    "designer_address": "79 steps and PASS including zero, negative and fractional amplitudes after channel reordering"
+  },
+  "isolated_offscreen_runs": {
+    "W1": {
+      "system": "Windows x64",
+      "qt": "5.15.2",
+      "common_suite": "passed",
+      "additional_passes": [],
+      "program_sha256": {
+        "NeuroModeler": "b972e6a1c1623bb82fea1a2c5d83b84bcaf7fafeb9e22427f2ce81a744c3b414",
+        "NeuroModelerConsole": "7e47f0dac3faeacc8c18d5230606a4b0a5fb5fd77caced13d5d93fd94cd1bd16",
+        "NeuroModelerPortal": "07d51b769af105ec465b80a94369818ac92c23f4b5b9bafd4d0a69d97f306c7f",
+        "NeuroModelerDispatcher": "94866c099517d394b92ea80518551ac6c9828f05d959f32ad0ecac4a328c0524",
+        "ProjectCopyTest": "b183fe54fea160588e12fb2f6850e2f66aa21151c446bfe1cbd56937bb7ec76c",
+        "GuiLayoutAuditSave02": "9ce4682874d932a1d4a97ab74e6e6f2eac56e6851698cabedf6ea3288efa82fd"
+      },
+      "reports_sha256": {
+        "summary": "3bc2fc7c2389f4ad74bfed7831bd7c2e0b01591cf9c273a59b5e2b380100db92"
+      },
+      "address_sha256": "3902ff12d601525c9d7609820864dcb44aec5a5d6b3305bcff0cf50ee143da1a"
+    },
+    "W2": {
+      "system": "Windows x64",
+      "qt": "5.15.2",
+      "common_suite": "passed",
+      "additional_passes": [
+        "ProjectFileSet (22)",
+        "Desktop.Schema",
+        "Desktop.Lifecycle",
+        "Server.Bridge"
+      ],
+      "program_sha256": {
+        "NeuroModeler": "178e8560d3a896f573bdcd83c2ef6924fb8b6b2904077a5630211c2baca04470",
+        "NeuroModelerConsole": "da9aad54d1df3bf7691c7a4947dd6ce268fab2da920f02d278a52f98312485b2",
+        "Test_ProjectFileSet": "6987870d277d0b088c641e10f2dba972e9b8910a778bcb6366a523b6b4348eda",
+        "ProjectCopyTest": "9be76429edef1c61bf573ab12d09e85761819fb57a8234432d73427dfd0f2ea3",
+        "DesktopDirectoryTest": "c25aaea1d3691d6f839c1a74f3263ffd096017873dc53eeda54f245fc485abf2",
+        "PortalServerTest": "bd9b713a9e4937df2e8aaf69d2edf2c20f5811de0732710b2685e773614cd200",
+        "NeuroModelerDispatcher": "bff9d8595a6038eceb43068c1ebe8b40e20337a22c406f0442fe2b30b31fe830",
+        "NeuroModelerPortal": "751677f70a6f2318f93c1f141a6afcf420c57ce6e6440584d0384c13fe7a3ce0",
+        "GuiLayoutAuditSave02": "a0ffe83d3326385326e303251eb1790134b013eae74005d9b5ecfa47beea84bc"
+      },
+      "reports_sha256": {
+        "summary": "8f64ae948f2ff3cab732ba7cca9a90b3b92a8d3af565af8067c3e21d8c8a5282"
+      },
+      "address_sha256": "3902ff12d601525c9d7609820864dcb44aec5a5d6b3305bcff0cf50ee143da1a"
+    },
+    "L1": {
+      "system": "Linux x64",
+      "qt": "5.15.3",
+      "common_suite": "passed",
+      "additional_passes": [
+        "Desktop.Schema",
+        "Desktop.Lifecycle with long UNIX socket paths",
+        "three more HTTP runs with Cyrillic TMPDIR",
+        "description",
+        "snapshot",
+        "copy-reopen"
+      ],
+      "program_sha256": {
+        "ProjectCopyTest": "34e7a38f981f066b61b37ef5476225438439c9450ecb8a8aafc57f7894ef7e18",
+        "NeuroModeler": "d142c11c35fe8b7e3d0b1967876f002a0c3c9287d7e48dd68c385293bf5261e2",
+        "NeuroModelerConsole": "d51470f9c60c9f65e81c5b4ecd8080364bcbd3be85d7537ce66460265d25a162",
+        "NeuroModelerPortal": "c9a0df744ce4b737086da804955ecc24c338df13a6cb3e9593ae64fea09f9f16",
+        "NeuroModelerDispatcher": "f13a8594f98d0c2b33a6d7005a009482fed64be8d067c1e9b737e02fefc7839a",
+        "GuiLayoutAudit": "ecf6869a6aac0229eab773609286193d38d4816b95ec473d27fd5ee62dbb7222"
+      },
+      "reports_sha256": {
+        "save02-address.log": "44119a834c4dcc1dbaa4e44d6133facd982418f8ce167ae525f5658200a355ac",
+        "save02-Copy.log": "0af2c767c12b84ecb78c50207694eadacb523c2d3487969bd4ebc23d4db5e1ac",
+        "save02-description.log": "c2a20f477cb8ba8091f66fd5ed0b2f2121acf9eb18b8ad92d58612c417c6af59",
+        "save02-digests.log": "a2c1db44c64aca9485513f5e2cd7c17e4c7d65526ae1ce98ceec609d5fdfd2f1",
+        "save02-Disk.log": "ae3f12cda09413d67999c01112f80b8ded5ba9725d8661c023d399f28d18a8d1",
+        "save02-HTTP.log": "84af19926ba157ef9203ab69edf985fe095a980e9255cd61f9cb2603bbedd3c6",
+        "save02-Lifecycle.log": "2d12232f2edc393e2565ad62d51f0aa93d8f48e0b71c99a112950d6acc932751",
+        "save02-long-01.log": "84af19926ba157ef9203ab69edf985fe095a980e9255cd61f9cb2603bbedd3c6",
+        "save02-long-02.log": "84af19926ba157ef9203ab69edf985fe095a980e9255cd61f9cb2603bbedd3c6",
+        "save02-long-03.log": "84af19926ba157ef9203ab69edf985fe095a980e9255cd61f9cb2603bbedd3c6",
+        "save02-native-copy.log": "8dc0bb73218fa1118986ccad0d5a615305a4dc5ca1a03e8919b5dfc67ec7b7aa",
+        "save02-Refusals.log": "5335deef6e0beb7efc880d99234a664c3870f0d0f3bb4a51697503b5e7515798",
+        "save02-Reopen.log": "2b62f947683eb73b9e726b0552c923a9140b112ad0518bab9da613b376e9403e",
+        "save02-Schema.log": "903d42965bfd2262c4657602ab7f733968996cc54af0b3792096a993115479ec"
+      },
+      "address_sha256": "3902ff12d601525c9d7609820864dcb44aec5a5d6b3305bcff0cf50ee143da1a"
+    },
+    "L2": {
+      "system": "Linux x64",
+      "qt": "6.2.4",
+      "common_suite": "passed",
+      "additional_passes": [
+        "Desktop.Schema",
+        "Desktop.Lifecycle with long UNIX socket paths",
+        "three more HTTP runs with Cyrillic TMPDIR",
+        "description",
+        "snapshot",
+        "copy-reopen"
+      ],
+      "program_sha256": {
+        "ProjectCopyTest": "d50296f2e2f92280f2e416b3fc8b74648c9adef28c074e93247f62a5c6e3c71f",
+        "NeuroModeler": "cf4f15e9ca19930c8af9fe728ba288b462e18fc494ace4f0a332a51a9f85dfcc",
+        "NeuroModelerConsole": "89ec8311761077776afd7d241fd1aa144201895265f7c08facc49bd4e97a2843",
+        "NeuroModelerPortal": "9b49967537527631229f796aeb47aab4528d9042c74f5041064d311378e31b40",
+        "NeuroModelerDispatcher": "07faf9dc3ee69f767a174a18c8ab56b90d2ed595276de1ffa986ee640b985e80",
+        "GuiLayoutAudit": "745a6e002c2903ee09bf08a9759e548ee6c0341e043394433744a61f0c13d20b"
+      },
+      "reports_sha256": {
+        "save02-address.log": "44119a834c4dcc1dbaa4e44d6133facd982418f8ce167ae525f5658200a355ac",
+        "save02-Copy.log": "0af2c767c12b84ecb78c50207694eadacb523c2d3487969bd4ebc23d4db5e1ac",
+        "save02-description.log": "c2a20f477cb8ba8091f66fd5ed0b2f2121acf9eb18b8ad92d58612c417c6af59",
+        "save02-digests.log": "93be1ca343c098cf23693941a416c3a4fd6a249f10754bc6e4f188cef3ded0fb",
+        "save02-Disk.log": "fb041a9d9e2c4544eac84480ffd216b41f70e952d27c2b3cd0543431ff85242d",
+        "save02-HTTP.log": "5f7076c1b180bb93a1922ea138592ff71d0f21fd687ccfce828fd4b187a25251",
+        "save02-Lifecycle.log": "0c0709db824b3bee8d2628ed758067eb45b29a90f591fa06e2df2fb7a7db842d",
+        "save02-long-01.log": "5f7076c1b180bb93a1922ea138592ff71d0f21fd687ccfce828fd4b187a25251",
+        "save02-long-02.log": "5f7076c1b180bb93a1922ea138592ff71d0f21fd687ccfce828fd4b187a25251",
+        "save02-long-03.log": "5f7076c1b180bb93a1922ea138592ff71d0f21fd687ccfce828fd4b187a25251",
+        "save02-native-copy.log": "8dc0bb73218fa1118986ccad0d5a615305a4dc5ca1a03e8919b5dfc67ec7b7aa",
+        "save02-Refusals.log": "5335deef6e0beb7efc880d99234a664c3870f0d0f3bb4a51697503b5e7515798",
+        "save02-Reopen.log": "2b62f947683eb73b9e726b0552c923a9140b112ad0518bab9da613b376e9403e",
+        "save02-Schema.log": "e3414645ff42da8a295f88f0d72527c9bfbf0cd33d144c05c3137740686b3054"
+      },
+      "address_sha256": "3902ff12d601525c9d7609820864dcb44aec5a5d6b3305bcff0cf50ee143da1a"
+    }
+  },
+  "windows_local": {
+    "qt": "5.15.2",
+    "build": "Release",
+    "program_sha256": {
+      "NeuroModeler": "b290e09ecf24b8f3cc319f8f087c6525d63b8e845be0cd0b23298a6796031f80",
+      "NeuroModelerConsole": "20915944156227b739e9534d1cc6ac43e6b41f32156bb4b3cb3b7d8101b34574",
+      "GuiLayoutAudit": "28e5aa28e80482b2ccba2f2e584e4e207cafdf48767cbfda36009eda61c3d9b6",
+      "NeuroModelerPortal": "09796d753570395ee5ea2d474d69c4a8a9317579de1eb43343d164588bd011c4",
+      "NeuroModelerDispatcher": "6b605d3353b4d4a6fb294c68c993667cf213b08489ab82eab27059fa95ba1474",
+      "ProjectCopyTest": "f66a2ad8fc44b75387ddf81413616a9693e51c394a1391a529fa8ca2e1678234"
+    },
+    "ctest_sha256": "7ca56c7e07fbe95c67c4b84fbfe056fc8cb1147ecf58ca821c8e49c3f4c9e88b",
+    "passed_groups": [
+      "ProjectFileSet",
+      "ResearchPortal.Ledger",
+      "ResearchPortal.Verifiers",
+      "ResearchPortal.Fig5Method",
+      "ResearchPortal.PilotData",
+      "ResearchPortal.Manual",
+      "ResearchPortal.GuiCommands",
+      "ResearchPortal.Studies",
+      "ResearchPortal.Inventory",
+      "Rdk.FeedbackLinks.Pool",
+      "Rdk.FeedbackLinks.Reconnect",
+      "Rdk.FeedbackLinks.Errors",
+      "Rdk.FeedbackLinks.PeerError",
+      "PulseLib_IntervalScale",
+      "WatchReliabilityTest",
+      "ResearchPortal.ArchiveData",
+      "ResearchPortal.ArchiveMutations",
+      "ResearchPortal.RecordRoundTrip",
+      "ResearchPortal.RecordSchema",
+      "ResearchPortal.RecordAddresses",
+      "ResearchPortal.RecordTimeline",
+      "ResearchPortal.RecordReplay",
+      "ResearchPortal.RecordConditions",
+      "ResearchPortal.RecordOutcome",
+      "ResearchPortal.DataReader",
+      "ResearchPortal.Server.Resources",
+      "ResearchPortal.Server.Boundaries",
+      "ResearchPortal.Server.Lifecycle",
+      "ResearchPortal.Server.Timeout",
+      "ResearchPortal.Server.Bridge",
+      "ResearchPortal.Browser.chromium",
+      "ResearchPortal.Browser.firefox",
+      "ResearchPortal.RunFiles.Inputs",
+      "ResearchPortal.RunFiles.Receipts",
+      "ResearchPortal.RunFiles.Failures",
+      "ResearchPortal.Dispatch",
+      "ResearchPortal.DispatchBrowser.chromium",
+      "ResearchPortal.DispatchBrowser.firefox",
+      "ResearchPortal.Desktop.Schema",
+      "ResearchPortal.Desktop.Lifecycle",
+      "ResearchPortal.Desktop.Instances",
+      "ResearchPortal.Designer.Instances",
+      "ResearchPortal.Save.Http",
+      "ResearchPortal.Desktop.chromium",
+      "ResearchPortal.Designer.chromium",
+      "ResearchPortal.Save.chromium",
+      "ResearchPortal.Desktop.firefox",
+      "ResearchPortal.Designer.firefox",
+      "ResearchPortal.Save.firefox",
+      "ResearchPortal.Live.Build",
+      "ResearchPortal.Live.Http",
+      "ResearchPortal.Live.chromium",
+      "ResearchPortal.Live.firefox",
+      "ResearchPortal.Desktop.Windows",
+      "ResearchPortal.Project.Copy",
+      "ResearchPortal.Project.Refusals",
+      "ResearchPortal.Project.Reopen",
+      "ResearchPortal.Project.Disk"
+    ],
+    "verifier_cases": 89,
+    "file_set_cases": 22,
+    "browser_additions": {
+      "chromium": [
+        "explicit confirmation",
+        "stale confirmation cancelled",
+        "invalid receipt refused",
+        "explicit receipt recovery"
+      ],
+      "firefox": [
+        "explicit confirmation",
+        "stale confirmation cancelled",
+        "invalid receipt refused",
+        "explicit receipt recovery"
+      ]
+    },
+    "private_desktop_log_sha256": {
+      "all": "24201e7df4d23281f86cf5772376462faf4d63f4dc5468be10ffcfc02de81a7d",
+      "copy": "be9001c88750d733561558cc5d4d5df221da617ba2fbe067763762ba42453c48",
+      "recovery": "0bc1a1cbdb48cda3144bac887c4bf2317508eb666d7f8995f9691e1d1745422d"
+    },
+    "native_cases": [
+      "cancel",
+      "keys",
+      "failed",
+      "description",
+      "save",
+      "reopen",
+      "discard",
+      "rename",
+      "interrupt",
+      "recovered",
+      "snapshot",
+      "copy-reopen"
+    ]
+  },
+  "method": {
+    "saved": 0.5,
+    "copy": 0.75,
+    "later_edit": 0.875,
+    "expected_receipt_after_lost_reply": 0.75,
+    "assertion": "Both browsers display the old receipt separately from the live value. A reopened seven-document copy reads 0.75 without the original."
+  },
+  "resolved_failures": [
+    "Qt 5 receipt request mutation during JSON extraction. Explicit removal and insertion verified with an unchanged request.",
+    "Inconsistent test roots included nested runtime caches on one side only. Now compare the same roots, excluding only the new independent output.",
+    "Linux Qt 6.2.4 refused 107-byte local socket paths. Reproduced at the boundary, shortened derived names in the same directory and repeated the full scenario."
+  ],
+  "limits": [
+    "The four build hosts ran independent local tests without browser automation. Browser checks ran on a separate Windows workstation.",
+    "Fig5 and disposable variants only. No scientific acceptance, independent learner assessment or network scheduling.",
+    "Receipt history is bounded to 128 edits and writes per running Designer. Very long temporary paths may still exceed the local socket limit.",
+    "Digest excludes attachments, later changes and the scientific output. Optional states are not a validated continuation point."
+  ]
+}

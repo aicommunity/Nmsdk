@@ -2,6 +2,7 @@
 #ifdef NMSDK_GUI_PRESENCE
 
 #include "../../../App/NeuroModeler/DesignerCommands.h"
+#include "../../../App/NeuroModeler/SavedProjectReview.h"
 #include "../../../Rdk/Core/Application/UChannelProfiler.h"
 #include "UComponentPropertyChanger.h"
 #include <QUuid>
@@ -170,6 +171,50 @@ void checkAddresses(UGEngineControlWidget& w,RDK::UApplication& app,const QStrin
     check(row(saved,0).value("amplitude")==1 && row(saved,1).value("amplitude")==0.125 &&
           row(saved,2).value("amplitude")==1 && bytes("Model_02.xml")=="reserved",
           "reloaded amplitudes and unrelated file preserved");
+
+    // A numeric fallback for a missing XML field would falsely confirm
+    // experiments using zeros or negative amplitudes.
+    const auto verified=[](const std::string& field,double expected){
+        using namespace NMSDK::portal::stored;
+        Xml xml;
+        std::pair<std::string,std::string> id;
+        const auto text="<Save ModelName=\"M\"><M Class=\"C\"><Components><PGenerator Class=\"NPGenerator\">"
+                        "<Parameters>"+field+"</Parameters></PGenerator></Components></M></Save>";
+        return xml.Load(text,"") && channelDocument(xml,"Save",expected,id);
+    };
+    check(verified("<Amplitude>0</Amplitude>",0) && verified("<Amplitude>-1</Amplitude>",-1) &&
+          !verified("",0) && !verified("",-1) && !verified("<Amplitude/>",0) &&
+          !verified("<Amplitude>nan</Amplitude>",0) && !verified("<Amplitude>0.5</Amplitude>",0) &&
+          !verified("<Amplitude>0</Amplitude><Amplitude>0</Amplitude>",0),
+          "readback distinguishes valid zero and negative stimuli from invalid XML fields");
+    check(Core_SelectChannel(1)==RDK_SUCCESS && request(edit(inspect(),0,0.)).value("applied")==0 &&
+          request(edit(inspect(),1,-1.)).value("applied")==-1 &&
+          request(edit(inspect(),2,0.5)).value("applied")==0.5,"prepare three different stimuli");
+    const auto draft=inspect();
+    QJsonObject write{{"action","save"},{"id","17"},{"pid",QString::number(QCoreApplication::applicationPid())},
+                      {"command",QUuid::createUuid().toString(QUuid::WithoutBraces)},
+                      {"project",draft.value("project")},{"revision",draft.value("revision")}};
+    const auto receipt=request(write);
+    const int count=app.GetProjectConfig().ProjectAutoSaveStatesFlag?14:11;
+    check(receipt.value("ok").toBool() && receipt.value("files").toInt()==count &&
+          receipt.value("channels")==draft.value("channels") && receipt.value("sha256").toString().size()==64 &&
+          Core_GetSelectedChannelIndex()==1 && !inspect().value("dirty").toBool(true),
+          QString("verified save of three reordered channels %1").arg(receipt.value("error").toString()));
+    write.insert("action","receipt");
+    write.insert("operation","save");
+    auto replay=receipt;
+    replay.insert("replayed",true);
+    check(request(write)==replay && write.value("operation")=="save" && write.value("action")=="receipt",
+          "read-only receipt preserves the original message and all three identities");
+    check(app.OpenProject(configPath.constData()),"reopen verified three-channel project");
+    const auto reloaded=inspect();
+    check(row(reloaded,0).value("amplitude")==0 && row(reloaded,1).value("amplitude")==-1 &&
+          row(reloaded,2).value("amplitude")==0.5 && bytes("Model_02.xml")=="reserved",
+          "reloaded signed, zero and fractional amplitudes in the addressed order");
+    check(request(edit(reloaded,0,1.)).value("applied")==1 &&
+          request(edit(inspect(),1,0.125)).value("applied")==0.125 &&
+          request(edit(inspect(),2,1.)).value("applied")==1 && app.SaveProject() &&
+          app.OpenProject(configPath.constData()),"restore fixture before file damage checks");
 
     const auto input=folder.filePath("Model_00.xml");
     check(QFile::rename(input,input+".missing"),"simulate missing source model");

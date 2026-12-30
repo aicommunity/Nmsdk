@@ -634,7 +634,8 @@ int main(int argc, char *argv[])
         lastStable=readDesktop();
         return lastStable;
     },[&](const QJsonObject& command) -> QJsonObject {
-        if(controller.isSwitching() || !designerHost || controller.activeWindow()!=designerHost.data())
+        if(!designerHost || (command.value("action")!="receipt" &&
+            (controller.isSwitching() || controller.activeWindow()!=designerHost.data())))
             return {{"ok",false},{"error","designer_unavailable"}};
         return designerCommands.handle(*designerHost,projectLabel(application),command);
     });

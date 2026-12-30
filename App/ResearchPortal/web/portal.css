@@ -188,6 +188,26 @@ dialog a{display:block;margin:8px 0}
 #designerNote:not(:empty){margin-top:14px;padding:10px 12px;border-radius:8px;background:#fff2df;color:#754613}
 #designerPanel:is([data-state=applied],[data-state=ready],[data-state=editing],[data-state=loading]):not(:has(input[aria-invalid=true])) #designerNote{background:var(--mint);color:var(--strong)}
 .designerActions{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-top:14px}
+#designerStorage{border-top:1px solid var(--stroke);margin-top:16px;padding-top:16px}
+.storageHead,.storageButtons{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.storageHead{justify-content:space-between}
+.storageHead>div:first-child{flex:1 1 270px}
+#designerStorageTitle{font-size:16px}
+#designerStorageHint,.storagePath,#designerRecovery{color:var(--muted)}
+.storageButtons button{min-height:44px}
+#designerConfirmation,#designerProof{background:white;border:1px solid #bdd5cf;border-radius:10px;padding:13px 15px;margin-top:12px}
+#designerConfirmTitle{display:block;font-size:16px}
+#designerScope,#designerLocation,#designerPendingLocation{margin-top:5px}
+#designerConfirmation .storageButtons,#designerRecovery .storageButtons{margin-top:12px}
+#designerStorageNote:not(:empty){margin-top:12px;border-radius:8px;padding:10px 12px;color:var(--strong);background:var(--mint)}
+#designerStorage:is([data-state=rejected],[data-state=unknown]) #designerStorageNote{background:#fff2df;color:#754613}
+#designerRecovery{margin-top:10px}
+#designerProof summary{color:var(--green);font-weight:600;cursor:pointer}
+#designerProof dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;margin:12px 0 0}
+#designerProof dt{color:var(--muted)}
+#designerProof dd{margin:0}
+#designerProof code,#designerPendingId{font-size:13px;overflow-wrap:anywhere}
+#designerProofChannels{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px;max-height:8rem;overflow:auto;font-variant-numeric:tabular-nums}
 @media(max-width:1050px){
   .wrap{width:94%}.bar{gap:26px}nav{gap:21px}
   .lab{gap:15px;grid-template-columns:minmax(0,1fr) 310px}
@@ -216,6 +236,12 @@ dialog a{display:block;margin:8px 0}
   .designerFields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
   #designerApply{width:100%;margin-top:0;align-self:end}
   #designerCurrent{font-size:18px}
+  #designerStorage{margin-top:12px;padding-top:12px}
+  .storageButtons{width:100%;gap:8px}
+  .storageButtons button{flex:1 1 auto;padding:9px 10px;font-size:14px}
+  #designerConfirmation,#designerProof{padding:10px}
+  #designerProof dl{grid-template-columns:minmax(0,1fr);gap:1px}
+  #designerProof dt:not(:first-child){margin-top:7px}
   #runs li{grid-template-columns:minmax(0,1fr)}
   .dispatchBar,.setup{gap:6px}
   .runName{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
@@ -248,6 +274,8 @@ dialog a{display:block;margin:8px 0}
   .designerReading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   #designerCurrent{width:auto;min-height:26px}
   .designerActions{gap:6px 10px;justify-content:space-between}
+  .storageButtons button{flex-basis:100%}
+  #designerStorage .link{white-space:normal}
   #designerRefresh{padding:8px 10px;font-size:14px}
   #reference{font-size:11px}
   .launch .primary{width:100%}

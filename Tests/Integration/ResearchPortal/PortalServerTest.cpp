@@ -175,6 +175,9 @@ void bridge(PortalServer& server)
     };
     const QByteArray inspect = R"({"action":"inspect","id":"18446744073709551615"})";
     const QByteArray edit = R"({"action":"edit","id":"18446744073709551615","command":"a1234567-89ab-4cde-8fed-0123456789ab","project":"b1234567-89ab-4cde-8fed-0123456789ab","revision":"c1234567-89ab-4cde-8fed-0123456789ab","channel":"d1234567-89ab-4cde-8fed-0123456789ab","component":"PGenerator","property":"Amplitude","value":-0.5})";
+    const QByteArray save = R"({"action":"save","id":"18446744073709551615","pid":"51","command":"a1234567-89ab-4cde-8fed-0123456789ab","project":"b1234567-89ab-4cde-8fed-0123456789ab","revision":"c1234567-89ab-4cde-8fed-0123456789ab"})";
+    const QByteArray copy = QByteArray(save).replace("save","copy");
+    const QByteArray lookup = QByteArray(copy).replace("\"action\":\"copy\"","\"action\":\"receipt\",\"operation\":\"copy\"");
     status(exchange(server, designerPost(edit)), 503);
     const QByteArray list = get("/api/runs");
     const auto unavailable = exchange(server, list);
@@ -238,7 +241,25 @@ void bridge(PortalServer& server)
     status(exchange(server, designerPost(inspect).replace(tag, "")), 403);
     status(exchange(server, designerPost(edit).replace(type, "Content-Type: text/plain\r\n")), 415);
     status(exchange(server, post(inspect)), 400);
+    status(exchange(server, designerPost(save).replace(origin, "")), 403);
+    status(exchange(server, designerPost(copy).replace(tag, "")), 403);
+    status(exchange(server, designerPost(lookup).replace(origin, "Origin: null\r\n")), 403);
+    status(exchange(server, post(save)), 400);
     for (const auto& invalid : {pause, submit,
+            QByteArray(save).replace("\"51\"","51"),
+            QByteArray(save).replace("\"51\"","\"051\""),
+            QByteArray(save).replace("\"51\"","\"0\""),
+            QByteArray(save).replace("\"51\"","\"18446744073709551616\""),
+            QByteArray(save).replace("}",",\"pid\":\"51\"}"),
+            QByteArray(save).replace("}",",\"operation\":\"save\"}"),
+            QByteArray(copy).replace("}",",\"path\":\"private\"}"),
+            QByteArray(copy).replace("}",",\"destination\":\"original\"}"),
+            QByteArray(copy).replace("a123","A123"),
+            QByteArray(save).replace("b123","B123"),
+            QByteArray(lookup).replace("c123","C123"),
+            QByteArray(lookup).replace("copy","edit"),
+            QByteArray(lookup).replace("}",",\"replayed\":true}"),
+            QByteArray(save).replace("save","receipt"),
             QByteArray(inspect).replace("18446744073709551615","18446744073709551616"),
             QByteArray(inspect).replace("18446744073709551615","01"),
             QByteArray(inspect).replace("18446744073709551615","0"),
@@ -301,6 +322,45 @@ void bridge(PortalServer& server)
         CHECK(applied.endsWith("\r\n\r\n" + reply));
         CHECK(received.takeFirst() == encode(editObject) + '\n');
     }
+    QJsonObject receipt{{"ok",true},{"id",id},{"pid","51"},{"version",1},{"operation","save"},
+                        {"command",editObject.value("command")},{"project",editObject.value("project")},
+                        {"revision",editObject.value("revision")},{"destination","original"},
+                        {"sha256",QString(64,'f')},{"files",5},{"channels",view.value("channels")},
+                        {"replayed",false}};
+    for (const auto& body : {save,copy,lookup}) {
+        if (body == copy) {
+            receipt.insert("operation","copy");
+            receipt.insert("destination","NM-" + editObject.value("command").toString());
+        }
+        receipt.insert("replayed",body == lookup);
+        reply = encode(receipt);
+        const auto answer = exchange(server, designerPost(body));
+        status(answer, 200);
+        CHECK(answer.endsWith("\r\n\r\n" + reply));
+        CHECK(received.size() == 1);
+        CHECK(received.takeFirst() == QJsonDocument::fromJson(body).toJson(QJsonDocument::Compact) + '\n');
+    }
+    // A reply to a write can be lost or unrelated. Neither condition permits another write.
+    for (const auto& bad : {QByteArray(encode(receipt)).replace("\"51\"","\"52\""),
+                            QByteArray(encode(receipt)).replace("c123","d123"),
+                            QByteArray(encode(receipt)).replace("NM-a123","NM-f123"),
+                            QByteArray(encode(receipt)).replace("}",",\"path\":\"private\"}")}) {
+        reply = bad;
+        const auto uncertain = exchange(server, designerPost(copy));
+        status(uncertain, 503);
+        CHECK(uncertain.contains("outcome_unknown") && !uncertain.contains("private"));
+    }
+    receipt.insert("replayed",false);
+    reply = encode(receipt);
+    const auto notReplayed = exchange(server, designerPost(lookup));
+    status(notReplayed, 502);
+    CHECK(!notReplayed.contains("outcome_unknown") && !notReplayed.contains("destination"));
+    for (const auto* error : {"disk_conflict","busy","save_failed","receipt_missing","copy_unavailable"}) {
+        reply = encode({{"ok",false},{"id",id},{"pid","51"},{"version",1},{"error",error}});
+        const auto failure = exchange(server, designerPost(QByteArray(error) == "receipt_missing" ? lookup : copy));
+        status(failure, 409);
+        CHECK(failure.endsWith("\r\n\r\n" + reply));
+    }
     const QJsonObject refused{{"ok",false},{"id",id},{"pid","51"},{"version",1},{"error","revision_conflict"}};
     reply = encode(refused);
     const auto rejected = exchange(server, designerPost(edit));
@@ -325,10 +385,12 @@ void bridge(PortalServer& server)
     status(hidden, 502);
     CHECK(!hidden.contains("private"));
     reply.clear();
-    received.clear();
-    const auto lost = exchange(server, designerPost(edit), {}, 4500);
-    status(lost, 503);
-    CHECK(lost.contains("outcome_unknown") && received.size() == 1);
+    for (const auto& body : {edit,save}) {
+        received.clear();
+        const auto lost = exchange(server, designerPost(body), {}, 4500);
+        status(lost, 503);
+        CHECK(lost.contains("outcome_unknown") && received.size() == 1);
+    }
 
     reply = R"({"ok":false,"error":"wrong_state"})";
     const auto conflict = exchange(server, post(pause));

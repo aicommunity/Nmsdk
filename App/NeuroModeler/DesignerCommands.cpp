@@ -6,6 +6,13 @@
 #include "../../Rdk/Core/Engine/ProjectRevision.h"
 #include "../../Rdk/Deploy/Include/rdk_cpp_initdll.h"
 
+#include "SavedProjectReview.h"
+#include "../../Rdk/Core/Application/ProjectDisk.h"
+#include <QCoreApplication>
+#include <QDir>
+#include <QFileInfo>
+#include <QScopedValueRollback>
+#include <QStandardPaths>
 #include <QThread>
 #include <algorithm>
 #include <cstdint>
@@ -78,6 +85,38 @@ struct Target {
     }
 };
 
+// The browser supplies a command UUID, never a path. Create the parent
+// only after checking that it is outside the source project. ProjectSnapshot
+// reserves the leaf under its directory lock and refuses existing contents.
+QByteArray copyPath(const RDK::UApplication& app,const QString& name)
+{
+    auto root=QDir::fromNativeSeparators(qEnvironmentVariable("NMSDK_PORTAL_COPIES"));
+    if (root.isEmpty()) {
+        root=QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
+        if (root.isEmpty()) return {};
+        root+="/NeuroModeler/Copies";
+    }
+    if (!QDir::isAbsolutePath(root) || root.startsWith("//")) return {};
+    root=QDir::cleanPath(root);
+    if (QDir(root).isRoot()) return {};
+    const auto source=QFileInfo(QString::fromLocal8Bit(app.GetProjectPath().c_str())).canonicalFilePath();
+    if (source.isEmpty()) return {};
+    for (QString path=root;;) {
+        const QFileInfo dir(path);
+        if (dir.isSymLink() || dir.isJunction() ||
+            (dir.exists() && (!dir.isDir() || dir==QFileInfo(source)))) return {};
+        if (QDir(path).isRoot()) break;
+        const auto parent=dir.absolutePath();
+        if (parent==path) return {};
+        path=parent;
+    }
+    const auto folder=QDir(root).filePath(name);
+    if (QFileInfo::exists(folder) || !QDir().mkpath(root)) return {};
+    const auto path=folder+"/project.ini";
+    const auto encoded=path.toLocal8Bit();
+    return QString::fromLocal8Bit(encoded)==path?encoded:QByteArray();
+}
+
 struct Receipt {
     QJsonObject request, reply;
 };
@@ -98,6 +137,7 @@ struct DesignerCommands::State {
     bool dirty = false;
     std::vector<Channel> channels;
     std::deque<Receipt> recent;
+    bool active=false;
 
     QString inspect(UGEngineControlWidget& host, RDK::UApplication& app)
     {
@@ -162,6 +202,62 @@ struct DesignerCommands::State {
                 {"dirty",dirty},{"channels",rows}};
     }
 
+    QJsonObject store(UGEngineControlWidget& host,RDK::UApplication& app,
+                      const QString& label,const QJsonObject& request)
+    {
+        namespace files=RDK::project_files;
+        namespace rev=RDK::ProjectRevision;
+        if (request.value("revision")!=revision) return failure("revision_conflict");
+        const auto operation=request.value("action");
+        const auto command=request.value("command").toString();
+        const bool copy=operation=="copy";
+        const auto destination=copy?QStringLiteral("NM-")+command:QStringLiteral("original");
+        const auto rows=snapshot(label).value("channels").toArray();
+        const auto selected=Core_GetSelectedChannelIndex();
+        if (selected<0 || selected>=rows.size()) return failure("unavailable");
+        const auto destinationPath=copy?copyPath(app,destination):QByteArray();
+        if (copy && destinationPath.isEmpty()) return failure("copy_unavailable");
+
+        // No event loop or user confirmation under a project lock. Capture
+        // all channel IDs, then verify the same live objects and the actual
+        // files before RDK retires the recovery journal.
+        const auto live=[&] {
+            if (opening!=rev::opening() || edits!=rev::edits() || !app.GetProjectOpenFlag() ||
+                app.GetProjectPath()!=folder || app.GetProjectFileName()!=file ||
+                app.GetNumChannels()!=int(channels.size()) || host.hasPendingEditor() ||
+                host.calculationScheduled() || selected!=Core_GetSelectedChannelIndex()) return false;
+            for (int i=0;i<app.GetNumChannels();++i) {
+                if (!stopped(app,i)) return false;
+                const auto engine=RDK::GetEngineLock(i);
+                if (!engine || !channels[i].engine.owns(engine.Get()) ||
+                    !channels[i].unchanged(Target(engine.Get()).row)) return false;
+            }
+            return host.projectSignature()==signature && opening==rev::opening() && edits==rev::edits();
+        };
+        bool checked=false;
+        stored::Proof proof;
+        const files::SaveReview review=[&](const RDK::TProjectConfig& config,const auto& paths) {
+            checked=true;
+            return stored::Reader(paths,copy).verify(config,rows,selected,proof) && live();
+        };
+        if (!live()) return failure("revision_conflict");
+        const bool saved=copy ? files::copyVerified(app,destinationPath.toStdString(),review)
+                              : files::saveVerified(app,review);
+        if (!saved) {
+            const auto code=files::lastSaveStatus(app);
+            if (code=="disk_conflict" || code=="busy") return failure(QString::fromStdString(code));
+            return failure(checked?"verification_failed":"save_failed");
+        }
+
+        // Even a copy consumes the old revision. Once a receipt ages out,
+        // re-sending the original request cannot write a second time.
+        revision=uuid();
+        if (!copy && live()) host.setProperty("savedProjectSignature",signature);
+        return {{"ok",true},{"operation",operation},{"command",command},{"project",project},
+                {"revision",request.value("revision")},{"destination",destination},
+                {"sha256",proof.digest},{"files",proof.files},{"channels",rows},{"replayed",false}};
+    }
+
     QJsonObject apply(UGEngineControlWidget& host, RDK::UApplication& app,
                       const QString& label, const QJsonObject& request)
     {
@@ -170,6 +266,7 @@ struct DesignerCommands::State {
         if (!error.isEmpty()) return failure(error);
         if (request.value("action")=="inspect") return snapshot(label);
         if (request.value("project")!=project) return failure("project_changed");
+        if (designer::saveOperation(request.value("action"))) return store(host,app,label,request);
         const auto found = std::find_if(channels.begin(),channels.end(),[&](const Channel& row) {
             return row.id == request.value("channel").toString();
         });
@@ -212,18 +309,29 @@ QJsonObject DesignerCommands::handle(UGEngineControlWidget& host, const QString&
                                      const QJsonObject& request)
 {
     if (QThread::currentThread()!=host.thread() || !host.engineApplication() ||
-        !designer::validLabel(label) || !designer::validCommand(request))
+        !designer::validLabel(label) || !designer::validCommand(request) ||
+        !designer::matchesPid(request,QString::number(QCoreApplication::applicationPid())))
         return failure("unavailable");
+    if (state_->active) return failure("editor_busy");
+    QScopedValueRollback<bool> guard(state_->active,true);
     const auto command = request.value("command").toString();
+    const bool lookup=request.value("action")=="receipt";
+    auto original=request;
+    if (lookup) {
+        const auto operation=request.value("operation");
+        original.remove("operation");
+        original.insert("action",operation);
+    }
     if (!command.isEmpty()) {
         for (const auto& prior:state_->recent) {
             if (prior.request.value("command")!=command) continue;
-            if (prior.request!=request) return failure("command_conflict");
+            if (prior.request!=original) return failure("command_conflict");
             auto reply = prior.reply;
             if (reply.value("ok").toBool()) reply.insert("replayed",true);
             return reply;
         }
     }
+    if (lookup) return failure("receipt_missing");
     QJsonObject result;
     try {
         result = state_->apply(host,*host.engineApplication(),label,request);

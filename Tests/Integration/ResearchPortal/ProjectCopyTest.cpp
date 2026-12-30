@@ -6,6 +6,7 @@
 #include "Application/ProjectDisk.h"
 #include "Application/ProjectFileSet.h"
 #include "Application/ProjectSettingsOutput.h"
+#include "Application/VerifiedSave.h"
 #include "Engine/ProjectRevision.h"
 #include "Engine/TProjectLoadDiagnostics.h"
 #include "Engine/UGlogMirrorSink.h"
@@ -195,6 +196,109 @@ void initialize(Core& core, const QTemporaryDir& work)
     check(core.PostInit() == 0 && !app.GetProjectOpenFlag(), "Unexpected startup project");
 }
 
+// Reopen the private copy so that rollback has to restore an existing history.
+// The console has no live Designer controller. Only copy regenerates Interface.xml.
+void verifiedWrites(RDK::UApplication& app, const QString& projects, const QString& source)
+{
+    namespace files = RDK::project_files;
+    namespace fs = std::filesystem;
+    const auto copy = projects + "/verified";
+    const auto nested = projects + "/nested";
+    openFig5(app, source + "/project.ini");
+    checkDiagram(0.5);
+    auto config = app.GetProjectConfig();
+    config.MTUpdateInterfaceInterval = 79;
+    config.ProjectDescription = "Verified Fig5\n";
+    check(app.SetProjectConfig(config) &&
+          MModel_SetComponentPropertyValue(0, "PGenerator", "Amplitude", "0.25") == RDK_SUCCESS,
+          "Cannot prepare pending changes for review");
+    RDK::UGlogMirrorSink::Instance().Disable();
+    const auto liveXml = [&] {
+        std::string bytes;
+        check(app.GetProjectXml().Save(bytes, false) && !bytes.empty(), "Missing project XML");
+        return bytes;
+    };
+    const auto project = liveXml(), layout = interfaceXml(app), path = app.GetProjectPath();
+    const auto opening = RDK::ProjectRevision::opening(), edits = RDK::ProjectRevision::edits();
+    const auto pending = [&] {
+        check(app.GetProjectOpenFlag() && app.GetProjectPath() == path &&
+              app.GetProjectFileName() == "project.ini" && app.GetProjectConfig() == config &&
+              Core_GetSelectedChannelIndex() == 0 && liveXml() == project && interfaceXml(app) == layout &&
+              RDK::ProjectRevision::opening() == opening && RDK::ProjectRevision::edits() == edits,
+              "Unaccepted project XML or revision leaked into the active session");
+        checkDiagram(0.25);
+    };
+    const auto before = tree(projects), original = tree(source);
+    enum class Review { Reject, Throw, Unexpected, Accept };
+    const auto attempt = [&](bool copying, Review review) {
+        const auto folder = copying ? copy : source;
+        int calls = 0;
+        bool inspected = false, enteredNested = false;
+        const files::SaveReview verify = [&](const RDK::TProjectConfig& actual,
+                                            const std::vector<fs::path>& paths) {
+            ++calls;
+            pending();
+            const auto root = fs::canonical(encoded(folder));
+            check(actual.MTUpdateInterfaceInterval == 79 && actual.ProjectDescription == config.ProjectDescription &&
+                  !paths.empty() && paths.front() == root / "project.ini" &&
+                  fs::is_regular_file(root / ".rdk-save.pending"), "Review outside the transaction");
+            std::set<std::string> expected{"project.ini", "README.md", "Model_00.xml", "Parameters_00.xml", "History.xml"};
+            if (copying) expected.insert("Interface.xml");
+            for (const auto& file : paths)
+                check(file.is_absolute() && file.parent_path() == root && fs::is_regular_file(file) &&
+                      expected.erase(file.filename().string()) == 1, "Unexpected or repeated document in review");
+            check(expected.empty(), "Missing reviewed document");
+            checkSavedAmplitude(folder + "/Model_00.xml", "Save", 0.25);
+            checkSavedAmplitude(folder + "/Parameters_00.xml", "SaveProperties", 0.25);
+            RDK::USerStorageXML xml, history;
+            check(xml.LoadFromFile(encoded(folder + "/project.ini"), "Project") && xml.SelectNode("General") &&
+                  xml.ReadInteger("MTUpdateInterfaceInterval", -1) == 79 &&
+                  history.LoadFromFile(encoded(folder + "/History.xml"), "History") &&
+                  history.GetNodeAttribute("Size") == "2" && history.GetNumNodes() == 2,
+                  "Review did not see the complete new generation");
+            const files::SaveReview inner = [&](const auto&, const auto&) { enteredNested = true; return true; };
+            check(!files::saveVerified(app, inner) &&
+                  !files::copyVerified(app, encoded(nested + "/project.ini"), inner),
+                  "Nested verified save accepted");
+            inspected = true;
+            if (review == Review::Throw) throw std::runtime_error("Simulated verification exception");
+            if (review == Review::Unexpected) throw Review::Unexpected;
+            return review == Review::Accept;
+        };
+        const bool ok = copying ? files::copyVerified(app, encoded(copy + "/project.ini"), verify)
+                                : files::saveVerified(app, verify);
+        check(calls == 1 && inspected && !enteredNested && !QFileInfo::exists(nested) &&
+              !files::SettingsOutput::active, "Review skipped, interrupted, repeated or reentered");
+        check(ok == (review == Review::Accept) && files::lastSaveStatus(app) == (ok ? "saved" : "failed"),
+              "Verified operation reported the wrong outcome");
+        if (!ok) {
+            pending();
+            check(!QFileInfo::exists(copy), "Rejected independent copy still present");
+            unchanged(projects, before);
+        }
+    };
+    for (bool copying : {false,true}) {
+        attempt(copying, Review::Reject);
+        attempt(copying, Review::Throw);
+        attempt(copying, Review::Unexpected);
+    }
+    attempt(true, Review::Accept);
+    pending();
+    unchanged(source, original);
+    const auto independent = tree(copy);
+    check(independent.value(attachment) == original.value(attachment), "Copy lost its binary attachment");
+    attempt(false, Review::Accept);
+    unchanged(copy, independent);
+    check(liveXml() != project && interfaceXml(app) == layout, "Accepted XML did not replace the old project");
+    for (const auto& folder : {source,copy}) {
+        checkSavedAmplitude(folder + "/Model_00.xml", "Save", 0.25);
+        checkSavedAmplitude(folder + "/Parameters_00.xml", "SaveProperties", 0.25);
+        check(tree(folder).value("README.md") == QByteArray::fromStdString(config.ProjectDescription) &&
+              !QFileInfo::exists(folder + "/.rdk-save.pending"), "Retry did not commit cleanly");
+    }
+    check(app.CloseProject(), "Cannot close verified project");
+}
+
 void exercise(const QString& input, const QString& group, const QTemporaryDir& work)
 {
     const QString projects = work.filePath("projects");
@@ -290,6 +394,10 @@ void exercise(const QString& input, const QString& group, const QTemporaryDir& w
     }
     check(app.CloseProject() && !app.GetProjectOpenFlag(), "Cannot close original Fig5");
     unchanged(source, before);
+    if (group == "Refusals") {
+        verifiedWrites(app, projects, output);
+        unchanged(source, before);
+    }
     if (group != "Reopen") return;
 
     // Break references to either original location before loading the saved copy.
