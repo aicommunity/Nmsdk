@@ -152,8 +152,19 @@ QJsonObject ScenarioController::windowSnapshot() const
 }
 #endif
 bool ScenarioController::canExit(){
-    for(auto& pair:instances)if(pair.second && !pair.second->canExit())return false;
-    return true;
+    // Exit prompts run nested event loops. Keep IPC on the last stable snapshot
+    // and reject another exit or scenario activation during the whole review.
+    if(switching)return false;
+    QScopedValueRollback<bool> lock(switching,true);
+    // The laboratory may stop an independent worker and commit its trace.
+    // Give the other scenarios a chance to veto before that irreversible step.
+    IScenario* lab=nullptr;
+    for(const auto& item:instances){
+        if(!item.second)continue;
+        if(item.first=="neuron-lab")lab=item.second.get();
+        else if(!item.second->canExit())return false;
+    }
+    return !lab || lab->canExit();
 }
 void ScenarioController::installMenu(IScenario* scenario,QString id){
     auto* window=scenario->mainWindow();

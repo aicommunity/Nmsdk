@@ -2,10 +2,12 @@
 #include <QTest>
 #include <QCryptographicHash>
 #include <QDirIterator>
+#include <QDialogButtonBox>
 #include <QSaveFile>
 #include "UModernDiagramNodeItem.h"
 #include "../../../Rdk/Deploy/Include/rdk_cpp_init.h"
 #include "UiDensity.h"
+#include "UGuiShellController.h"
 #include "GUI/Qt/NeuronLab/NeuronLabWorkspace.h"
 #include "ComponentNames.h"
 #ifdef Q_OS_WIN
@@ -56,11 +58,95 @@ inline void portalSession(scenarios::ScenarioController& controller,NeuronLabMai
         });
     };
 
+    if(qEnvironmentVariable("LAB_MODE")=="exit-read"){
+        // A fresh profile has no recording, selected card or running process.
+        // exercise openFile itself, not just a JSON decoder in the observer.
+        ensure(!w.process && !w.record.count(),"empty reader");
+        publish("00-ready");
+        gate("01-open");
+        const QString root=home()+"/stopped/";
+        const auto meta=json(root+"experiment.json");
+        w.openFile(root+"experiment.json");
+        const auto bytes=[](const Trace& trace){
+            return QByteArray(reinterpret_cast<const char*>(trace.data.constData()),int(trace.data.size()*8));
+        };
+        ensure(!w.process && w.portalState()["run"].isNull() && w.model.hz==8000 &&
+               QFileInfo(w.model.file)==QFileInfo(root+"model/project.ini"),"saved model without a worker");
+        ensure(w.record.count()==1 && w.record.names.size()==30 && w.record.hz==8000 &&
+               w.record.id==meta["runId"].toString() && bytes(w.record)==load(root+"trace.bin"),
+               "restored all 30 fields of the stopped run");
+        ensure(w.reference.count()==3200 && w.reference.names.size()==9 && w.reference.hz==8000 &&
+               w.reference.id==meta["referenceId"].toString() && bytes(w.reference)==load(root+"reference.bin"),
+               "restored complete reference separately");
+        publish("01-opened");
+        gate("02-exit");
+        log("DONE exit-read");
+        qApp->quit();
+        return;
+    }
     w.duration->setValue(400);
     w.speed->setCurrentIndex(0);
     ensure(w.model.hz==8000 && w.reference.count()==3200 && w.duration->value()==400 &&
            main.isVisible() && !w.process && !w.record.count() && w.series.index==-1,"idle Fig5");
     publish("00-ready");
+    if(qEnvironmentVariable("LAB_MODE")=="exit-series"){
+        // Place the boundary between the final LAB DATA and QProcess::finished
+        // inside the question. This is a timing fixture, not a user gesture.
+        gate("01-series");
+        w.view->setCurrentIndex(3);
+        auto& series=w.series;
+        series.y->setCurrentIndex(0);
+        series.x->setCurrentText("PGenerator.Delay");
+        series.xs->setText(".002 .003");
+        series.metric->setCurrentIndex(0);
+        w.duration->setValue(6);
+        w.cmp.left->setValue(0);
+        w.cmp.right->setValue(6);
+        w.startSeries();
+        w.single=true;
+        wait("series paused on first sample",[&]{return w.process && w.paused && !w.busy;});
+        ensure(w.record.count()==1 && series.index==0 && series.plan["points"].toArray().size()==2,
+               "two point series");
+        auto* child=w.process;
+        const QString root=series.folder;
+        QTimer::singleShot(0,&main,[&]{
+            auto* dialog=QApplication::activeModalWidget();
+            ensure(dialog && dialog->objectName()=="labExitQuestion","confirm exit from visible laboratory");
+            auto* controls=dialog->findChild<QDialogButtonBox*>();
+            ensure(controls && controls->button(QDialogButtonBox::Yes),"series question");
+            w.packet=256;
+            w.launch();
+            QElapsedTimer waitForBlock;waitForBlock.start();
+            while(w.process==child && w.busy && waitForBlock.elapsed()<5000)child->waitForReadyRead(100);
+            ensure(w.process==child && w.record.count()==48 && !w.requestedStop &&
+                   w.portalState()["run"].toObject()["phase"]=="stopping","last series block in flight");
+            controls->button(QDialogButtonBox::Yes)->click();
+        });
+        ensure(controller.canExit() && !w.process && series.index<0 && !controller.isSwitching(),
+               "no successor after confirmation");
+        const auto manifest=root+"/experiment.json";
+        const auto points=[&]{return json(manifest)["series"].toObject()["points"].toArray();};
+        const auto first=points().first().toObject();
+        ensure(first["done"].toBool() && first["samples"].toInt()==48 && !points().last().toObject()["done"].toBool(),
+               "only completed point committed");
+        const auto path=root+"/"+first["folder"].toString()+"/trace.bin";
+        const auto original=load(path);
+        ensure(!original.isEmpty(),"first trace saved");
+        // Exercise Continue on the actual manifest. No application shutdown
+        // was requested by this fixture, only the complete exit review.
+        w.openFile(manifest);
+        w.runPoint();
+        ensure(w.process && series.index==1,"resume second point");
+        wait("second point finished",[&]{return !w.process;});
+        const auto last=points().last().toObject();
+        ensure(first==points().first().toObject() && original==load(path) && last["done"].toBool() &&
+               last["samples"].toInt()==48 && last["runId"]!=first["runId"],"both points retained");
+        publish("01-resumed");
+        gate("02-exit");
+        log("DONE exit-series");
+        qApp->quit();
+        return;
+    }
     QString previous;
     for(int index=0;index<2;++index){
         gate(index ? (control ? "11-step" : "07-step") : "01-step");
@@ -89,6 +175,90 @@ inline void portalSession(scenarios::ScenarioController& controller,NeuronLabMai
                    w.portalState()==paused && load(directory+"/trace.bin")==first,"same paused worker "+name);
             publish(name);
         };
+        if(!index && qEnvironmentVariable("LAB_MODE")=="exit"){
+            held("01-paused");
+            gate("02-hide");
+            switchTo("designer");
+            held("02-hidden");
+            auto* host=dynamic_cast<UGEngineControlWidget*>(controller.activeWindow());
+            ensure(host && host->isVisible() && !main.isVisible() && host->shellController(),
+                   "visible Designer and hidden lab");
+            auto* action=host->findChild<QAction*>("actionExit");
+            ensure(action && action->isEnabled(),"Designer Exit action");
+            const bool blocked=QFileInfo(steps+"fault.flag").isFile();
+            auto attempt=[&](QDialogButtonBox::StandardButton answer,bool warning){
+                int questions=0,warnings=0;
+                QTimer timer;
+                QObject::connect(&timer,&QTimer::timeout,&main,[&]{
+                    auto* modal=QApplication::activeModalWidget();
+                    if(!modal || !modal->isVisible())return;
+                    auto* box=qobject_cast<QDialog*>(modal);
+                    ensure(box && box->parentWidget()==host && host->isVisible() && controller.isSwitching(),
+                           "modal belongs to visible Designer during exit");
+                    auto* controls=box->findChild<QDialogButtonBox*>();
+                    bool plain=false;
+                    for(auto* label:box->findChildren<QLabel*>())
+                        if(label->isVisible() && !label->text().isEmpty() && label->textFormat()==Qt::PlainText)
+                            plain=true;
+                    ensure(controls && plain,"plain text and standard buttons");
+                    auto choice=answer;
+                    if(box->objectName()=="labExitQuestion"){
+                        auto* no=controls->button(QDialogButtonBox::No);
+                        ensure(++questions==1 && answer!=QDialogButtonBox::NoButton && no && no->isDefault() &&
+                               controls->button(QDialogButtonBox::Yes),
+                               "stop question defaults to No");
+                        if(answer==QDialogButtonBox::No){
+                            timer.stop();
+                            held("03-question");
+                            gate("03-no");
+                            timer.start();
+                        }
+                    }else{
+                        ensure(box->objectName()=="labExitWarning" && warning &&
+                               questions==int(answer!=QDialogButtonBox::NoButton) &&
+                               ++warnings==1,"storage warning");
+                        choice=QDialogButtonBox::Ok;
+                    }
+                    auto* button=controls->button(choice);
+                    ensure(button && button->isVisible() && button->isEnabled(),"answer visible dialog");
+                    button->click();
+                });
+                timer.start(25);
+                action->trigger();
+                timer.stop();
+                ensure(questions==int(answer!=QDialogButtonBox::NoButton) && warnings==int(warning),
+                       "expected exit dialogs");
+            };
+            gate("03-ask");
+            attempt(QDialogButtonBox::No,false);
+            QTest::qWait(150);
+            ensure(!controller.isSwitching() && !host->shellController()->isExiting() &&
+                   host->isVisible() && !main.isVisible(),"declined exit retained both windows");
+            held("03-declined");
+            gate("04-yes");
+            attempt(QDialogButtonBox::Yes,blocked);
+            ensure(!w.process && exitCode==0 && w.directory==directory && w.record.count()==1 &&
+                   load(directory+"/trace.bin")==first,"normal stop preserved acknowledged sample");
+            if(blocked){
+                QTest::qWait(150);
+                ensure(!controller.isSwitching() && !host->shellController()->isExiting() &&
+                       host->isVisible() && !main.isVisible() && QFileInfo(directory+"/experiment.json").isDir(),
+                       "failed archive blocks application exit");
+                publish("04-blocked");
+                gate("04-conflict");
+                attempt(QDialogButtonBox::NoButton,true);
+                ensure(!controller.isSwitching() && !host->shellController()->isExiting() && !w.process &&
+                       !QFileInfo::exists(directory+"/experiment.json"),"changed trace blocks archive retry");
+                publish("04-conflict");
+                gate("05-retry");
+                attempt(QDialogButtonBox::NoButton,false);
+            }
+            ensure(host->shellController()->isExiting() && !w.process &&
+                   QFileInfo(directory+"/experiment.json").isFile(),"archive before application exit");
+            publish("05-exit");
+            log("DONE exit");
+            return;
+        }
         if(control && !index){
             // Only native gestures belong here. The other actions must reach
             // this very QProcess through the portal, including after a switch.
@@ -322,8 +492,8 @@ inline void after(scenarios::ScenarioController& controller){
             if(qEnvironmentVariableIsSet("LAB_FONT")){auto f=qApp->font();f.setPointSize(13);qApp->setFont(f);}
             main->showNormal();main->resize(qEnvironmentVariableIntValue("LAB_WIDTH"),qEnvironmentVariableIntValue("LAB_HEIGHT"));
 #ifdef NMSDK_GUI_PRESENCE
-            if(mode=="portal" || mode=="control"){
-                pick("Fig5");
+            if(mode=="portal" || mode=="control" || mode=="exit" || mode=="exit-read" || mode=="exit-series"){
+                if(mode!="exit-read")pick("Fig5");
                 portalSession(controller,*main,w,mode=="control");
                 return;
             }

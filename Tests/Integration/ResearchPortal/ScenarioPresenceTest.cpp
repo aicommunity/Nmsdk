@@ -22,6 +22,7 @@ struct Probe {
     QPointer<QMainWindow> window;
     int created = 0, attempts = 0, suspensions = 0, exitChecks = 0;
     bool rejectNext = false, allowExit = true, switchingObserved = true;
+    bool tryNestedExit = false, lockedDuringReview = false, nestedRejected = false;
     const qint64 pid = QCoreApplication::applicationPid();
 };
 
@@ -51,7 +52,17 @@ public:
     }
 
     void suspend() override { ++probe_.suspensions; window_.hide(); }
-    bool canExit() override { ++probe_.exitChecks; return probe_.allowExit; }
+    bool canExit() override
+    {
+        ++probe_.exitChecks;
+        probe_.lockedDuringReview = controller_.isSwitching() &&
+            controller_.windowSnapshot().value("switching").toBool();
+        if (probe_.tryNestedExit) {
+            probe_.tryNestedExit = false;
+            probe_.nestedRejected = !controller_.canExit() && !controller_.start("neuron-lab");
+        }
+        return probe_.allowExit;
+    }
 
 private:
     ScenarioController& controller_;
@@ -139,10 +150,19 @@ void exercise()
     checkWindows(controller, designer, {&designer, &lab, &training});
     training.allowExit = false;
     VERIFY(!training.window->isVisible() && !controller.canExit());
-    VERIFY(training.exitChecks == 1);
+    VERIFY(training.exitChecks == 1 && training.lockedDuringReview && lab.exitChecks == 0);
     checkWindows(controller, designer, {&designer, &lab, &training});
     training.allowExit = true;
-    VERIFY(controller.canExit() && training.exitChecks == 2);
+    designer.allowExit = false;
+    VERIFY(!controller.canExit() && designer.lockedDuringReview && lab.exitChecks == 0);
+    designer.allowExit = true;
+    lab.tryNestedExit = true;
+    lab.allowExit = false;
+    VERIFY(!controller.canExit() && lab.exitChecks == 1 && lab.nestedRejected && lab.lockedDuringReview);
+    checkWindows(controller, designer, {&designer, &lab, &training});
+    lab.allowExit = true;
+    VERIFY(controller.canExit() && lab.exitChecks == 2 && training.exitChecks == 3);
+    checkWindows(controller, designer, {&designer, &lab, &training});
 }
 } // namespace
 
