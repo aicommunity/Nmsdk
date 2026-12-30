@@ -37,7 +37,8 @@ int main(int argc, char **argv)
     QHash<QByteArray, Resource> resources;
     QHash<QByteArray, QByteArray> types = {
         {"/index.html", "text/html"}, {"/portal.css", "text/css"},
-        {"/portal.js", "text/javascript"}, {"/plot.js", "text/javascript"}};
+        {"/portal.js", "text/javascript"}, {"/plot.js", "text/javascript"},
+        {"/iris.js", "text/javascript"}, {"/iris.css", "text/css"}};
     if (!workspace.isEmpty()) types.insert("/dispatch.js", "text/javascript");
     for (auto it = types.cbegin(); it != types.cend(); ++it) {
         QFile file(QStringLiteral(":/portal") + QString::fromLatin1(it.key()));
@@ -55,8 +56,8 @@ int main(int argc, char **argv)
         }
         resources.insert(it.key(), Resource{it.value(), body});
     }
-    // Iris is validated as part of the pilot bundle, but has no public route until the second pilot.
     resources.insert("/archive/Fig5.json", Resource{"application/json", archives.fig5});
+    resources.insert("/archive/Iris2022.json", Resource{"application/json", archives.iris2022});
     PortalServer server(std::move(resources));
     if (!server.listen(port, workspace)) {
         std::fprintf(stderr, "Local portal failed: %s\n", qPrintable(server.errorString()));

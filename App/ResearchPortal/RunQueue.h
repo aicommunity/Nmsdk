@@ -20,6 +20,7 @@ class RunQueue final : public QObject {
 public:
     RunQueue(QString workspace, QString executable, QString fig5, QJsonArray reference);
     bool open(QString& error);
+    QString fingerprint() const { return queueId(); }
     void handle(DesktopDirectory& desktops, const QJsonObject& command, DesktopDirectory::Reply reply);
 
 private:

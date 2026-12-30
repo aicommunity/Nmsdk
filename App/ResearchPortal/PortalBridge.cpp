@@ -1,4 +1,5 @@
 #include "PortalBridge.h"
+#include "IrisProtocol.h"
 #include "LabCommand.protocol.h"
 #include "DesignerOpening.protocol.h"
 
@@ -31,6 +32,7 @@ public:
     void start(const QString& name, const QByteArray& command, const QString& expectedPid)
     {
         auto request = QJsonDocument::fromJson(command).object();
+        if (iris::request(request)) irisRequest_=request;
         request.remove("queue"); // Transport binding, forwarded unchanged in command.
         snapshot_ = request.value("action")=="snapshot";
         instances_ = request.value("action")=="instances";
@@ -55,14 +57,16 @@ public:
         socket_.setReadBufferSize(limit_ + 2);
         connect(&socket_, &QLocalSocket::connected, this, [this, command] {
             const auto line = command + '\n';
-            sentMutation_ = desktop::mutates(designerRequest_) || openingRequest_.value("action")=="openFig5";
+            sentMutation_ = desktop::mutates(designerRequest_) || openingRequest_.value("action")=="openFig5" ||
+                            (!irisRequest_.isEmpty() && irisRequest_.value("action")!="irisStatus");
             if (socket_.write(line) != line.size()) unavailable();
         });
         connect(&socket_, &QLocalSocket::readyRead, this, &Exchange::readReply);
         connect(&socket_, &QLocalSocket::errorOccurred, this, &Exchange::unavailable);
         connect(&socket_, &QLocalSocket::disconnected, this, &Exchange::unavailable);
         const auto action = designerRequest_.value("action");
-        const bool durable = designer::saveOperation(action) || action=="applicationStart" ||
+        const bool durable = (!irisRequest_.isEmpty() && irisRequest_.value("action")!="irisStatus") ||
+                             designer::saveOperation(action) || action=="applicationStart" ||
                              action=="applicationCancel";
         const int timeout = pid_.isEmpty() ? (durable ? dispatcherWriteMs : replyTimeoutMs)
                                            : (durable ? desktopWriteMs : desktopTimeoutMs);
@@ -122,6 +126,11 @@ private:
         if (end >= 0 && end <= limit_ && end + 1 == bytes_.size()) {
             bytes_.chop(1);
             const auto object = QJsonDocument::fromJson(bytes_).object();
+            if (!irisRequest_.isEmpty()) {
+                const auto json=QJsonDocument(object).toJson(QJsonDocument::Compact);
+                if (json!=bytes_ || !iris::validReply(irisRequest_,object)) return invalidReply();
+                return finish(object.value("ok")==true ? "200 OK" : "409 Conflict",json);
+            }
             if (instances_) {
                 if (!validDesktopList(object)) return invalidReply();
                 // Re-encode validated fields rather than passing opaque IPC bytes.
@@ -167,6 +176,7 @@ private:
     QByteArray bytes_;
     QJsonObject designerRequest_;
     QJsonObject openingRequest_;
+    QJsonObject irisRequest_;
     bool snapshot_ = false;
     bool instances_ = false;
     QString pid_;
@@ -182,6 +192,7 @@ QByteArray runCommand(bool post, const QByteArray& path, const QByteArray& body)
 {
     if (!post) {
         if (!body.isEmpty()) return {};
+        if (path == "/api/iris2022") return R"({"action":"irisStatus"})";
         if (path == "/api/runs") return R"({"action":"list"})";
         if (path == "/api/instances") return R"({"action":"instances"})";
         const auto parts = path.split('/');
@@ -191,11 +202,15 @@ QByteArray runCommand(bool post, const QByteArray& path, const QByteArray& body)
         if (!designer::validId(id)) return {};
         return QJsonDocument(QJsonObject{{"action", "result"}, {"id", id}}).toJson(QJsonDocument::Compact);
     }
-    if (path != "/api/runs" && path != "/api/designer" && path != "/api/instances" && path != "/api/lab") return {};
+    if (path != "/api/iris2022" && path != "/api/runs" && path != "/api/designer" && path != "/api/instances" && path != "/api/lab") return {};
     auto object = QJsonDocument::fromJson(body).object();
     // No permitted string contains a comma. Duplicate keys that Qt would
     // collapse must not pass as a valid flat command.
     if (object.size() != body.count(',') + 1) return {};
+    if (path == "/api/iris2022") {
+        if (object.value("action")=="irisStatus" || !iris::request(object)) return {};
+        return QJsonDocument(object).toJson(QJsonDocument::Compact);
+    }
     if (path == "/api/instances") {
         if (!opening::request(object)) return {};
         return QJsonDocument(object).toJson(QJsonDocument::Compact);

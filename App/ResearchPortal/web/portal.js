@@ -101,18 +101,56 @@ function check() {
     ' мс раньше. Это разность времён максимумов восстановления после разряда.',true);
   save();
 }
+const irisKey='NeuroModeler.lesson.iris2022.v1';
+let irisModule, irisStyles;
+function loadIris() {
+  return import('./iris.js').then(module=>{
+    irisModule=module;
+    return module;
+  });
+}
+function openIris() {
+  if(!irisStyles) {
+    irisStyles=new Promise((resolve,reject)=>{
+      const link=document.createElement('link');
+      link.rel='stylesheet';
+      link.href='/iris.css';
+      link.onload=resolve;
+      link.onerror=()=>{link.remove();irisStyles=null;reject(Error());};
+      document.head.append(link);
+    });
+  }
+  Promise.all([loadIris(),irisStyles]).then(([module])=>module.start()).catch(()=>{
+    warn('Не удалось открыть разбор Iris2022. Проверьте локальный сервис и обновите страницу.');
+  });
+}
+function restoreIrisSkills() {
+  try {
+    if(localStorage.getItem(irisKey)!==null)
+      loadIris().then(module=>module.summary()).catch(()=>warn('Не удалось прочитать результаты Iris2022.'));
+  } catch { warn('Личные результаты Iris2022 недоступны для этого адреса.'); }
+}
+
 function page(moveFocus=false) {
   const hash=location.hash.slice(1);
-  const name=['course','fig5','fig5-signals','help','control'].includes(hash)?hash:'fig5';
+  const name=['course','fig5','fig5-signals','iris2022','help','control'].includes(hash)?hash:'fig5';
   document.querySelectorAll('.page').forEach(section=>{section.hidden=section.id!==name;});
+  const paper=['fig5','fig5-signals','iris2022'].includes(name);
+  $('papers').hidden=!paper;
+  document.querySelectorAll('#papers a').forEach(link=>{
+    if(paper && link.hash===(name==='iris2022'?'#iris2022':'#fig5'))link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
   document.querySelectorAll('nav a').forEach(link=>{
-    if(link.hash===(name==='fig5-signals'?'#fig5':'#'+name))link.setAttribute('aria-current','page');
+    if(link.hash===(paper?'#fig5':'#'+name))link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   });
   document.title=$(name).querySelector('h1').textContent+' · NeuroModeler';
   if(moveFocus){$('main').focus({preventScroll:true});window.scrollTo(0,0);}
   if(name==='fig5'&&draw)draw(state.view,state.index,state.marks);
   if(name==='fig5-signals') signals?.redraw();
+  if(name==='iris2022') openIris();
+  if(name==='course') restoreIrisSkills();
 }
 
 // A sample reports the potential at t1. The event offset is relative to t0,
@@ -445,10 +483,12 @@ $('reset').onclick=()=>$('confirm').showModal();
 $('cancel').onclick=()=>$('confirm').close();
 $('forget').onclick=()=>{
   state=initial();
-  for(const item of [key,signalsKey]) {
+  for(const item of [key,signalsKey,irisKey]) {
     try {localStorage.removeItem(item);} catch {warn('Не удалось удалить данные из хранилища браузера.');}
   }
   signals?.reset();
+  irisModule?.reset();
+  $('skillIris').textContent='0 из 4';
   $('question').reset();$('answer').textContent='';feedback('');
   skills();marks();zoom(state.view,false);$('confirm').close();
 };

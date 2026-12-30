@@ -72,11 +72,15 @@
 
 [Два импульса в эксперименте Fig5](Fig5Pilot.md) связывают измерения по архиву и в лаборатории с пятью вариантами интерактивного расчёта.
 
+[Последовательное обучение Iris2022](IrisSources.md) сопоставляет опубликованные итоги с ответами на отдельные объекты и изменениями структуры нейрона.
+
 ### Порядок разработки
 
 В Nmsdk, Bin, Rdk и Nmsdk-PulseLib используется ветка `feature/neuromodeler-research-portal`. Основанием служит свой коммит develop2 в каждом репозитории. Четыре другие библиотеки остаются на закреплённых ревизиях. Если потребуется их менять, сначала создайте такие же ветки от проверенных develop2.
 
 Ветки задач создавайте от соответствующей рабочей ветки. Выполняйте `git merge --no-ff` сначала в затронутых подмодулях, затем в Nmsdk с обновлением ссылок. В файле `.gitmodules` указана master. Для проверяемой сборки используются конкретные коммиты. В чистой копии выполните `git submodule update --init --recursive` без флага `--remote`.
+
+После каждого проверенного слияния в рабочую ветку выполните `python -B Scripts/ResearchPortal/progress.py --quiet --sources`, затем `python -B Scripts/ResearchPortal/sync_feature.py --push`. Сценарий сверяет с `origin` ветку `feature/neuromodeler-research-portal` и закреплённые версии подмодулей. Он отправляет подмодули первыми и подтверждает удалённые коммиты до отправки Nmsdk. При расхождении истории разберите изменения и повторите проверку. Для одной только сверки опустите `--push`. Код возврата 2 означает, что есть изменения для отправки.
 
 После приёмки всех работ на этапе 15 следует слияние в develop2. После проверки совместной сборки develop2 на этапе 16 следует слияние в master и повторная проверка на этапе 17. На каждом переходе обязателен отдельный коммит слияния в каждом изменённом репозитории. Публикация комплектов выполняется отдельно.
 
@@ -114,6 +118,8 @@ python -B Scripts/ResearchPortal/smoke.py --runtime ../build/runtime/Release --o
 ## EN
 
 The [ledger](plan.json) tracks 17 stages, their prerequisites, acceptance criteria and checks. The [baseline](baseline.json) records the original Git commits. Use a task branch from the common feature branch in every affected repository. Merge with `--no-ff` in submodules first, then update the root pointers. Promote the accepted feature to develop2, verify it, then merge develop2 into master and verify again.
+
+After each verified integration merge, run `python -B Scripts/ResearchPortal/progress.py --quiet --sources` and `python -B Scripts/ResearchPortal/sync_feature.py --push`. The latter checks the branch `feature/neuromodeler-research-portal` against `origin`, pushes the pinned submodules first and verifies their remote tips before pushing Nmsdk. Resolve any divergence before retrying. Omit `--push` for a read-only comparison. Exit code 2 indicates pending updates.
 
 Run the commands above from the SDK root with Python 3.10 or later. A valid ledger may still contain unfinished work. Use `--require 15` to enforce acceptance before integration. Completed, failed and reviewed checks need a relative evidence path and an LF-normalized SHA-256 digest. Skipped and unsuccessful checks cannot satisfy acceptance.
 
@@ -168,6 +174,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Replaying a background run](QueueReplay.md) distinguishes comparison with the primary from comparison with the published archive.
 
 [Two pulses in Fig5](Fig5Pilot.md) connects archive and laboratory measurements with five interactive experiments.
+
+[Sequential training in Iris2022](IrisSources.md) compares published totals with individual responses and structural changes.
 
 The [in-app exercise](ApplicationRun.md) covers two simultaneous Designer processes, pause and resume across interfaces, partial cancellation and exit before the first step.
 
