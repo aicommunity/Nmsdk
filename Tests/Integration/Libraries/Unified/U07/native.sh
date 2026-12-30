@@ -2,7 +2,7 @@
 set -euo pipefail
 test "$(hostname)" = M40
 test "$(df -BG --output=avail . | tail -1 | tr -dc 0-9)" -gt 50
-[[ "$1" =~ ^(dev|loss01|probes02|prior0[23]|part0[1-4])$ && "$2" =~ ^([1-9]|10|11|12)$ ]]
+[[ "$1" =~ ^(dev|loss01|probes02|prior0[234]|part0[1-4])$ && "$2" =~ ^([1-9]|10|11|12)$ ]]
 ulimit -c 0
 export QT_QPA_PLATFORM=offscreen LC_ALL=C.UTF-8 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 export exe="$PWD/runtime/Release/Test_PulseLib_Topology"
