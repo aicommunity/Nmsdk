@@ -243,12 +243,17 @@
         {
           "id": "06.01",
           "name": "Связь с запущенными экземплярами",
-          "status": "running"
+          "status": "passed",
+          "evidence": {
+            "file": "DesktopChecks.json",
+            "sha256": "c283999f10de4166b23eb89afd3e6c92697548020e39d45035c18b407be77ef7",
+            "revision": "c65adfc91eb6cea246a203538b0fcb9b4035f724"
+          }
         },
         {
           "id": "06.02",
           "name": "Конфликты версий и сохранение",
-          "status": "planned"
+          "status": "running"
         },
         {
           "id": "06.03",
