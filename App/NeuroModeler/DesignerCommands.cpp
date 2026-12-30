@@ -1,7 +1,7 @@
 #include "DesignerCommands.h"
 
 #include "DesktopPresence.protocol.h"
-#include "../ResearchPortal/Fig5Model.h"
+#include "DesignerFig5.h"
 #include "UGEngineControlWidget.h"
 #include "../../Rdk/Core/Application/UEngineControlThread.h"
 #include "../../Rdk/Core/Engine/ProjectRevision.h"
@@ -280,26 +280,7 @@ struct DesignerCommands::State {
             QString reason;
             if (!stimulus.valid(reason)) return failure("invalid_amplitude");
             if (*found->amplitude!=stimulus.amplitude) return failure("revision_conflict");
-            const auto& config=app.GetProjectConfig();
-            const auto& channel=config.ChannelsConfig[0];
-            if (config.CalcSourceTimeMode!=0 || channel.DefaultTimeStep!=8000 ||
-                channel.GlobalTimeStep!=8000 || !channel.InitAfterLoad || !channel.ResetAfterLoad ||
-                channel.CalculationMode!=1 || channel.MinInterstepsInterval!=0 ||
-                channel.MaxCalculationModelTime!=0 || !channel.StatesFileName.empty() ||
-                channel.UseIndTimeStepFlag || channel.FractionalModelTime ||
-                !checkFig5Model(stimulus,reason)) return failure("unsupported_model");
-            // Timing belongs to the environment, outside the serialized model.
-            // Verify live settings as well as the project values before reset.
-            {
-                const auto environment=RDK::GetEnvironmentLock(0);
-                if (!environment || !environment->IsInit() || environment->GetMaxCalcTime()!=0 ||
-                    environment->GetUseIndTimeStepFlag() || environment->GetTime().GetFractionalModelTime())
-                    return failure("unsupported_model");
-            }
-            {
-                const auto model=RDK::GetModelLock(0);
-                if (!model || model->GetTimeStep()!=8000) return failure("unsupported_model");
-            }
+            if (!designerFig5(app,stimulus)) return failure("unsupported_model");
             const auto fingerprint=fig5ModelDigest();
             if (fingerprint.isEmpty()) return failure("verification_failed");
             if (!inspect(host,app).isEmpty() || request.value("project")!=project ||

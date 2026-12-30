@@ -11,6 +11,7 @@
 #include <QTreeWidgetItemIterator>
 #include "UComponentPropertyChanger.h"
 #include "NativeQueueChecks.h"
+#include "DesignerExperimentChecks.h"
 
 namespace designer_test {
 
@@ -75,6 +76,8 @@ inline void liveEditor(UGEngineControlWidget& w,RDK::UApplication& app,const QSt
     };
     cell(1);
     waitFor("01-input","queue.flag");
+    if(folder.exists("experiment.flag"))
+        return experiment(w,app,folder,check,announce);
     if(folder.exists("queue.flag"))
         return nativeQueue(w,folder,check,waitFor,announce);
     cell(1);

@@ -196,7 +196,11 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
         --gui "$<TARGET_FILE:NeuroModeler>"
         --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}")
     add_test(NAME ResearchPortal.Native.Http COMMAND "${Python3_EXECUTABLE}" ${_native_args})
-    set(_live_tests ResearchPortal.Live.Http ResearchPortal.Native.Http)
+    add_test(NAME ResearchPortal.Designer.Steps
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/designer_steps.py"
+            --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}"
+            --project "${_portal_fig5}" --archive "$<TARGET_FILE_DIR:NeuroModelerPortal>/data/Fig5.dat")
+    set(_live_tests ResearchPortal.Live.Http ResearchPortal.Native.Http ResearchPortal.Designer.Steps)
     if(NMSDK_PORTAL_BROWSER_PYTHON)
         foreach(browser IN ITEMS chromium firefox)
             add_test(NAME ResearchPortal.Live.${browser}
@@ -251,6 +255,25 @@ foreach(group IN ITEMS Copy Refusals Reopen)
             ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:NeuroModelerConsole>")
     endif()
 endforeach()
+
+# Verify the in-process model against the RDK and component set of this build.
+add_executable(CanonicalFig5Test CanonicalFig5Test.cpp
+    "${CMAKE_SOURCE_DIR}/Libraries/Libraries.cpp"
+    "${CMAKE_SOURCE_DIR}/Rdk/Core/Application/UEngineControl.cpp"
+    "${CMAKE_SOURCE_DIR}/Rdk/Core/Application/UServerTransportTcp.cpp"
+    "${CMAKE_SOURCE_DIR}/Rdk/Core/Application/UProjectDeployer.cpp")
+target_include_directories(CanonicalFig5Test PRIVATE
+    "$<TARGET_PROPERTY:NeuroModelerConsole,INCLUDE_DIRECTORIES>")
+target_link_libraries(CanonicalFig5Test PRIVATE
+    "$<TARGET_PROPERTY:NeuroModelerConsole,LINK_LIBRARIES>")
+set_target_properties(CanonicalFig5Test PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+add_test(NAME ResearchPortal.Project.CanonicalFig5 COMMAND CanonicalFig5Test "${_portal_fig5}")
+set_tests_properties(ResearchPortal.Project.CanonicalFig5 PROPERTIES TIMEOUT 90)
+if(WIN32)
+    set_tests_properties(ResearchPortal.Project.CanonicalFig5 PROPERTIES
+        ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:NeuroModelerConsole>")
+endif()
 
 find_package(Python3 3.10 QUIET COMPONENTS Interpreter)
 if(Python3_Interpreter_FOUND)
