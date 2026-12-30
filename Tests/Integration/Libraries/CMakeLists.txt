@@ -556,6 +556,21 @@ set_target_properties(Test_PulseLib_RelayProbe PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY_RELEASE "${PULSELIB_TEST_OUTPUT_DIR}")
 
 # Opt-in research runner, never executed by the default local build.
+add_executable(Test_PulseLib_ProbeInterval EXCLUDE_FROM_ALL
+    Unified/U05/Interval/test.cpp
+    "${CMAKE_SOURCE_DIR}/Libraries/Libraries.cpp"
+    "${CMAKE_SOURCE_DIR}/Tests/Integration/Support/ConsoleLikeInit.cpp")
+target_link_libraries(Test_PulseLib_ProbeInterval PRIVATE rdk.static.qt Rdk-HardwareLib.qt
+    Nmsdk-MotionControlLib.qt Nmsdk-PulseLib.qt GTest::gtest)
+target_include_directories(Test_PulseLib_ProbeInterval PRIVATE
+    "${CMAKE_SOURCE_DIR}/Rdk/Deploy/Include" "${CMAKE_SOURCE_DIR}/Rdk/Core"
+    "${CMAKE_SOURCE_DIR}/Libraries" "${CMAKE_SOURCE_DIR}/Tests/Integration/Support"
+    "${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/Core")
+set_target_properties(Test_PulseLib_ProbeInterval PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${PULSELIB_TEST_OUTPUT_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_RELEASE "${PULSELIB_TEST_OUTPUT_DIR}")
+
+# Opt-in research runner, never executed by the default local build.
 add_executable(Test_PulseLib_ProbeReserve EXCLUDE_FROM_ALL
     Unified/U05/Reserve/test.cpp
     "${CMAKE_SOURCE_DIR}/Libraries/Libraries.cpp"
