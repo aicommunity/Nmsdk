@@ -411,7 +411,12 @@
         {
           "id": "10.01",
           "name": "Выбор сервера и проверка совместимости",
-          "status": "running"
+          "status": "passed",
+          "evidence": {
+            "file": "ServerSelectionChecks.json",
+            "sha256": "5b61dab158f6c88c0d66ca51f300469870ba70696ee89dbec063deb67020e069",
+            "revision": "28e6daff94f882e7f9774ad80f3a927474ceec03"
+          }
         },
         {
           "id": "10.02",
