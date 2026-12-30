@@ -39,7 +39,7 @@ def validate(proof):
             item = selection[key]
             require(item["qt"] == qt and item["platform"] == ("Linux" if host.startswith("L") else "Windows"),
                     "Wrong server build")
-            check(item, key, tools[engine], project, machine=machine, missing=missing)
+            check(item, key, tools[engine], project, machine=machine, missing=missing, archived=True)
         require(selection["absent"] == "server_unavailable" and selection["other"] == "unknown_server" and
                 selection["unlisted"] in ("server_unavailable", "server_identity", "invalid_server_reply"),
                 "Unavailable or unauthorized server")
@@ -72,7 +72,7 @@ def validate(proof):
             record = run["servers"][machine]
             prior = hosts["L"+machine]["selection"]
             require(record["compute"] == prior["binaries"]["compute"], "Wrong service")
-            check(record["report"], "l"+machine, prior["binaries"]["console"], project, machine=machine)
+            check(record["report"], "l"+machine, prior["binaries"]["console"], project, machine=machine, archived=True)
             require(record["report"]["profileSha256"] == prior["win"]["profileSha256"], "Profile changed")
             fingerprint(record["serverCertificate"])
         fingerprint(run["sha256"])

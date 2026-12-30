@@ -59,7 +59,7 @@ def verify(proof):
             if remote:
                 require(len(case["profiles"]) == 2, "Two inspections expected")
                 for report, member in zip(case["profiles"], ("151", "152")):
-                    check(report, "win", binaries["console"], project, member=member, machine=machine)
+                    check(report, "win", binaries["console"], project, member=member, machine=machine, archived=True)
                     require(report["profileSha256"] == profile, "Wrong registry")
             rows = {r["id"]: r for r in case["runs"]}
             require(len(rows) == len(case["runs"]) == 4 and set(rows) == set(case["files"]), "Missing history")
