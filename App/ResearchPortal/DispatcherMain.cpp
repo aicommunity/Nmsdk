@@ -50,16 +50,13 @@ void serve(QLocalSocket* client, RunQueue& queue, DesktopDirectory& desktops)
             const auto response = compact(result) + '\n';
             if (client->write(response) != response.size()) client->abort();
         };
-        if (designer::validSubmission(command)) {
-            queue.submitDesigner(desktops,command,reply);
-            return;
-        }
         if (command.value("action") != "capture" && designer::validCommand(command)) {
             desktops.request(client,command,reply);
             return;
         }
-        reply(command.size() == 1 && command.value("action") == "instances"
-              ? desktops.list() : queue.handle(command));
+        if (command.size() == 1 && command.value("action") == "instances")
+            return reply(desktops.list());
+        queue.handle(desktops,command,reply);
     };
     QObject::connect(client,&QLocalSocket::readyRead,client,receive);
     receive();

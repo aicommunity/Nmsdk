@@ -775,21 +775,25 @@ function connection(state,note='') {
 }
 
 function validExperiment(r) {
+  // Only a submission from a Designer window carries this field. Earlier
+  // browser submissions omit it even when the project came from a live GUI.
+  if(Object.hasOwn(r,'initiatedBy') && (r.experiment!==snapshot || r.initiatedBy!=='window')) return false;
   if(r.experiment===experiment) return !Object.hasOwn(r,'source');
   const s=r.source;
   return r.experiment===snapshot && validTarget(s) && typeof s.dirty==='boolean' && Object.keys(s).length===8;
 }
 
 function sameExperiment(a,b) {
-  return a.experiment===b.experiment && (a.experiment===experiment ||
+  return a.experiment===b.experiment && a.initiatedBy===b.initiatedBy && (a.experiment===experiment ||
     Object.entries(a.source).every(([key,value])=>value===b.source[key]));
 }
 
 function showSource(node,run,description) {
   const s=run.source;
+  const origin=run.initiatedBy==='window' ? 'Запуск из окна Проектировщика' : 'Запуск из браузера';
   Object.assign(node.dataset,{runId:run.id,experiment:run.experiment,command:s?.command||'',
-    revision:s?.revision||'',amplitude:s?.amplitude??1});
-  setText(description,s ? 'Снимок Fig5 · Проектировщик PID '+s.pid+' · амплитуда '+decimal(s.amplitude)+
+    revision:s?.revision||'',amplitude:s?.amplitude??1,initiatedBy:run.initiatedBy??'browser'});
+  setText(description,s ? origin+' · снимок Fig5 · PID '+s.pid+' · амплитуда '+decimal(s.amplitude)+
     (s.dirty ? ' · с несохранёнными изменениями' : ' · без несохранённых изменений')+' · редакция '+s.revision :
     'Исходный Fig5 · амплитуда 1');
 }
@@ -1013,6 +1017,7 @@ function showResult(reply) {
     source && source.amplitude!==1 ? 'Значения отличаются от архива. В архиве амплитуда равна 1, в снимке — '+
       decimal(source.amplitude)+'.' : 'Значения отличаются от архива.';
   $('runScope').hidden=!source;
+  if(source) setText($('runScope'),'Сравниваются только числа. Расчёт по снимку не подтверждает воспроизведение статьи и не меняет отметки в упражнении.');
   peakButtons.forEach((b,k)=>{b.querySelector('strong').textContent=time(peaks[k]);});
   $('runDelay').textContent=fmt((peaks[1]-peaks[0])/8)+' мс';
   $('runResult').hidden=false;

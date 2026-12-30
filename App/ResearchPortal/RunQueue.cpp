@@ -33,6 +33,22 @@ bool validId(const QString& id)
     return id.toULongLong() && id == QString::number(id.toULongLong());
 }
 
+// Version 1 queues predate the window client. An absent marker denotes a
+// browser command. The marker is part of the journal, never a request field.
+Interface originOf(const QJsonObject& entry)
+{
+    return entry.value("initiatedBy") == "window" ? Interface::Window : Interface::Browser;
+}
+
+bool validRequest(const QJsonObject& request, Interface origin)
+{
+    // Both clients use the same flat schema. Only the browser can request
+    // the publication directly, without capturing a Designer revision.
+    if (origin == Interface::Window && request.value("action") == "submit")
+        return designer::validSubmission(request);
+    return !runCommand(true,"/api/runs",compact(request)).isEmpty();
+}
+
 QJsonObject reject(const QString& reason)
 {
     return {{"ok", false}, {"error", reason.left(300)}};
@@ -130,8 +146,8 @@ bool RunQueue::open(QString& error)
                 commands_.value(row.value("command").toString()).toObject().value("id") != id ||
                 commands_.value(row.value("submission").toString()).toObject().value("id") != id)
                 return fail(error, "Inconsistent run index");
-            const auto submitted = commands_.value(row.value("submission").toString())
-                                       .toObject().value("request").toObject();
+            const auto submission = commands_.value(row.value("submission").toString()).toObject();
+            const auto submitted = submission.value("request").toObject();
             const auto current = commands_.value(row.value("command").toString())
                                      .toObject().value("request").toObject();
             const auto action = current.value("action").toString();
@@ -147,6 +163,17 @@ bool RunQueue::open(QString& error)
                     ? !designer::matchesSource(submitted,row.value("source").toObject())
                     : row.contains("source"))
                 return fail(error,"Inconsistent Designer source");
+            if (row.value("initiatedBy") != submission.value("initiatedBy"))
+                return fail(error,"Inconsistent submission origin");
+            if (row.contains("source")) {
+                // Failed and waiting runs may be skipped by tick(). Check the
+                // origin of their frozen request too. A missing file still
+                // follows the usual per-run recovery path for an active worker.
+                const auto frozen = readObject(folder(row) + "/request.json");
+                const auto expectedOrigin = originOf(row) == Interface::Window ? "window" : "browser";
+                if (!frozen.isEmpty() && frozen.value("run").toObject().value("initiatedBy") != expectedOrigin)
+                    return fail(error,"Request origin changed");
+            }
             submissions.insert(row.value("submission").toString());
             ids.insert(id);
             if (activeState(state)) ++active;
@@ -158,7 +185,8 @@ bool RunQueue::open(QString& error)
             const auto id = event.value("id").toString();
             if (!ids.contains(id) || request.value("command") != it.key() ||
                 (request.value("action") == "submit" ? !submissions.contains(it.key()) : request.value("id") != id) ||
-                runCommand(true, "/api/runs", compact(request)).isEmpty())
+                (event.contains("initiatedBy") && event.value("initiatedBy") != "window") ||
+                !validRequest(request,originOf(event)))
                 return fail(error, "Invalid command history");
         }
     }
@@ -192,6 +220,7 @@ bool RunQueue::readRequest(const QJsonObject& row, ExperimentRecord& job, QStrin
     if (!loadJob(dir, job, error)) return false;
     if (row.value("requestSha256").toString() != fileDigest(dir + "/request.json") ||
         QString::number(job.run.runId) != row.value("id").toString() || job.initial.experiment != row.value("experiment").toString() ||
+        job.run.initiatedBy != originOf(row) ||
         !designer::sameSource(job.initial.source,row.value("source").toObject()) ||
         job.run.ownerId != owner_.toULongLong() || job.run.instance.machineId != machine_.toULongLong())
         return fail(error, "Request identity changed");
@@ -204,7 +233,7 @@ QJsonObject RunQueue::list() const
     for (const auto& value : rows_) {
         const auto row = value.toObject();
         QJsonObject item;
-        for (const auto* key : {"id","experiment","state","created","ticks","targetTicks","diagnostic"})
+        for (const auto* key : {"id","experiment","state","created","ticks","targetTicks","diagnostic","initiatedBy"})
             item.insert(key, row.value(key));
         if (row.contains("source"))
             item.insert("source",designer::publicSource(row.value("source").toObject()));
@@ -213,30 +242,50 @@ QJsonObject RunQueue::list() const
     return {{"ok",true},{"runs",runs}};
 }
 
-QJsonObject RunQueue::handle(const QJsonObject& request)
+void RunQueue::handle(DesktopDirectory& desktops, const QJsonObject& command, DesktopDirectory::Reply reply)
 {
-    const auto action = request.value("action").toString();
-    if (!storageError_.isEmpty() && (action == "list" || action == "result")) return reject(storageError_);
-    if (action == "list" && request.size() == 1) return list();
-    if (action == "result" && request.size() == 2) {
-        for (int i = 0; i < rows_.size(); ++i)
-            if (rows_.at(i).toObject().value("id") == request.value("id")) return result(i);
-        return reject("unknown_run");
+    const auto action = command.value("action").toString();
+    if ((action == "list" || action == "windowList") && command.size() == 1) {
+        if (!storageError_.isEmpty()) return reply(reject(storageError_));
+        auto response = list();
+        if (action == "windowList") {
+            response.insert("owner",owner_);
+            response.insert("machine",machine_);
+        }
+        return reply(response);
     }
-    if (runCommand(true, "/api/runs", compact(request)).isEmpty()) return reject("invalid_command");
-    return change(request);
+    if (action == "result" && command.size() == 2) {
+        if (!storageError_.isEmpty()) return reply(reject(storageError_));
+        for (int i = 0; i < rows_.size(); ++i)
+            if (rows_.at(i).toObject().value("id") == command.value("id")) return reply(result(i));
+        return reply(reject("unknown_run"));
+    }
+    const auto origin = action == "window" ? Interface::Window : Interface::Browser;
+    const auto request = origin == Interface::Window ? command.value("request").toObject() : command;
+    if (!validRequest(request,origin)) return reply(reject("invalid_command"));
+    if (origin == Interface::Window) {
+        if (command.size() != 4 || !validId(command.value("owner").toString()) ||
+            !validId(command.value("machine").toString())) return reply(reject("invalid_command"));
+        // Check before looking up an existing command or contacting the GUI.
+        if (command.value("owner") != owner_ || command.value("machine") != machine_)
+            return reply(reject("workspace_changed"));
+    }
+    if (designer::validSubmission(request))
+        return submitDesigner(desktops,request,origin,std::move(reply));
+    reply(change(request,origin));
 }
 
-void RunQueue::submitDesigner(DesktopDirectory& desktops, const QJsonObject& request, DesktopDirectory::Reply reply)
+void RunQueue::submitDesigner(DesktopDirectory& desktops, const QJsonObject& request, Interface origin,
+                              DesktopDirectory::Reply reply)
 {
-    if (!designer::validSubmission(request)) return reply(reject("invalid_command"));
     const auto command = request.value("command").toString();
     // A retry can recover a durable acknowledgement even after the GUI has
     // closed, without consulting the current revision or exporting it again.
-    if (commands_.contains(command)) return reply(change(request));
+    if (commands_.contains(command)) return reply(change(request,origin));
     auto pending = captures_.find(command);
     if (pending != captures_.end()) {
-        if (!designer::sameSource(pending->request,request)) return reply(reject("command_conflict"));
+        if (pending->origin != origin || !designer::sameSource(pending->request,request))
+            return reply(reject("command_conflict"));
         if (pending->replies.size() >= 16) return reply(reject("submission_pending"));
         pending->replies.push_back(std::move(reply));
         return;
@@ -245,25 +294,26 @@ void RunQueue::submitDesigner(DesktopDirectory& desktops, const QJsonObject& req
     if (!FixedFig5Stimulus{request.value("amplitude").toDouble()}.valid(error))
         return reply(reject("invalid_amplitude"));
     if (captures_.size() >= 32) return reply(reject("busy"));
-    captures_.insert(command,Pending{request,{std::move(reply)}});
+    captures_.insert(command,Pending{request,origin,{std::move(reply)}});
     // The operation belongs to the queue. Closing a tab only loses its reply.
     desktops.request(this,designer::captureRequest(request),[this,command](QJsonObject source) {
         const auto pending = captures_.take(command);
         const auto ok = source.take("ok").toBool();
         source.remove("version");
-        const auto result = ok ? change(pending.request,source)
+        const auto result = ok ? change(pending.request,pending.origin,source)
                                : reject(source.value("error").toString("instance_unavailable"));
         for (const auto& respond : pending.replies) respond(result);
     });
 }
 
-QJsonObject RunQueue::change(const QJsonObject& request, const QJsonObject& source)
+QJsonObject RunQueue::change(const QJsonObject& request, Interface origin, const QJsonObject& source)
 {
     const auto action = request.value("action").toString();
     const auto command = request.value("command").toString();
     if (commands_.contains(command)) {
         const auto prior = commands_.value(command).toObject();
-        if (!designer::sameSource(prior.value("request").toObject(),request)) return reject("command_conflict");
+        if (originOf(prior) != origin || !designer::sameSource(prior.value("request").toObject(),request))
+            return reject("command_conflict");
         return acknowledged(prior.value("id").toString());
     }
     if (captures_.contains(command)) return reject("command_conflict");
@@ -279,7 +329,7 @@ QJsonObject RunQueue::change(const QJsonObject& request, const QJsonObject& sour
         ExperimentRecord job;
         job.run = {id.toULongLong(), owner_.toULongLong(), {5, 1},
                    {machine_.toULongLong(), newId().toULongLong()},
-                   Interface::Browser, Execution::Background, ExperimentMode::Fixed, {}};
+                   origin, Execution::Background, ExperimentMode::Fixed, {}};
         job.initial.experiment = request.value("experiment").toString();
         job.channels = {{1,8000.0,{},3200}};
         if (source.isEmpty()) {
@@ -294,6 +344,7 @@ QJsonObject RunQueue::change(const QJsonObject& request, const QJsonObject& sour
                         {"desired",request.value("paused").toBool() ? "pause" : "run"},
                         {"ticks",0}, {"targetTicks",3200}, {"diagnostic",QString()}};
         if (!source.isEmpty()) row.insert("source",source);
+        if (origin == Interface::Window) row.insert("initiatedBy","window");
         const auto dir = folder(row);
         if (!createJob(dir, fig5_, executable_, job, error))
             return reject(source.isEmpty() ? error : QStringLiteral("snapshot_failed"));
@@ -318,7 +369,9 @@ QJsonObject RunQueue::change(const QJsonObject& request, const QJsonObject& sour
         }
     }
     auto commands = commands_;
-    commands.insert(command,QJsonObject{{"request",request},{"id",id}});
+    QJsonObject event{{"request",request},{"id",id}};
+    if (origin == Interface::Window) event.insert("initiatedBy","window");
+    commands.insert(command,event);
     // A confirmed command and its run are one durable change. Recovery never issues
     // a second job for a delivered command, even when the response was lost.
     if (!persist(next,commands,error))
@@ -360,6 +413,7 @@ QJsonObject RunQueue::result(int index)
     QJsonObject response{{"ok",true},{"id",row.value("id")},{"experiment",job.initial.experiment},
                          {"data",data},{"matchesArchive",matches}};
     if (!job.initial.source.isEmpty()) response.insert("source",designer::publicSource(job.initial.source));
+    if (job.run.initiatedBy == Interface::Window) response.insert("initiatedBy","window");
     return response;
 }
 
@@ -542,6 +596,7 @@ void RunQueue::recordError(QJsonObject& row, const QString& error)
         QString writeError;
         if (digest(bytes) == row.value("requestSha256").toString() &&
             readRecord(bytes,job) == RecordError::None && !job.channels.empty() &&
+            job.run.initiatedBy == originOf(row) &&
             QString::number(job.run.runId) == row.value("id").toString() &&
             saveControl(dir,job,"cancel",row.value("command").toString(),writeError))
             row.insert("delivered",row.value("command"));

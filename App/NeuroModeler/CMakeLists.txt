@@ -11,7 +11,7 @@ endif()
 
 nmsdk_add_build_version(NeuroModeler)
 target_compile_definitions(NeuroModeler PRIVATE NMSDK_GUI_PRESENCE)
-target_link_libraries(NeuroModeler PRIVATE NeuroModelerDesktop)
+target_link_libraries(NeuroModeler PRIVATE NeuroModelerDesktop NeuroModelerPortalCore)
 
 # Set DLL runtime library for compatibility with vcpkg
 # Enable AUTOUIC at the target level to avoid conflicts with global settings
@@ -54,6 +54,7 @@ target_sources(NeuroModeler PRIVATE
   ${CMAKE_SOURCE_DIR}/App/NeuroModeler/main.cpp
   ${CMAKE_SOURCE_DIR}/App/NeuroModeler/ScenarioLauncher.cpp
   ${CMAKE_SOURCE_DIR}/App/NeuroModeler/DesignerCommands.cpp
+  ${CMAKE_SOURCE_DIR}/App/NeuroModeler/NativeQueueDialog.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/ExperimentCatalog/ExperimentCatalog.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/ExperimentCatalog/ExperimentComparison.cpp
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UAboutDialog.cpp

@@ -26,13 +26,14 @@ public:
     void start(const QString& name, const QByteArray& command, const QString& expectedPid)
     {
         const auto request = QJsonDocument::fromJson(command).object();
-        if (request.size() == 1 && request.value("action") == "list") {
+        windowList_ = request.size() == 1 && request.value("action") == "windowList";
+        if (windowList_ || (request.size() == 1 && request.value("action") == "list")) {
             // Up to 2000 rows, each with a Designer descriptor and up to
             // 250 diagnostic characters (six bytes each when JSON-escaped).
             runList_ = true;
             limit_ = 5 * maxReplyBytes;
-        } else if (designer::validSubmission(request)) {
-            projectSubmission_ = true;
+        } else if (designer::validSubmission(request) || request.value("action") == "window") {
+            queueAck_ = true;
             limit_ = maxDesignerBytes;
         } else if (designer::validCommand(request)) {
             designerRequest_ = request;
@@ -106,15 +107,22 @@ private:
             const auto object = QJsonDocument::fromJson(bytes_).object();
             if (!designerRequest_.isEmpty()) return designerReply(object);
             const auto ok = object.value("ok");
-            if (runList_ && ok.toBool() &&
-                (!object.value("runs").isArray() || object.value("runs").toArray().size() > 2000))
+            // The queue identity belongs to windowList alone. It never
+            // crosses the HTTP bridge, even in a mismatched IPC reply.
+            if (!windowList_ && (object.contains("owner") || object.contains("machine")))
                 return invalidReply();
-            if (projectSubmission_) {
-                // Only a queue acknowledgement crosses the HTTP boundary.
+            if (runList_ && ok.toBool()) {
+                if (!object.value("runs").isArray() || object.value("runs").toArray().size() > 2000 ||
+                    object.size() != (windowList_ ? 4 : 2)) return invalidReply();
+                if (windowList_ && (!designer::validId(object.value("owner").toString()) ||
+                                    !designer::validId(object.value("machine").toString()))) return invalidReply();
+            }
+            if (queueAck_ || (runList_ && !ok.toBool())) {
+                // Accept only a queue acknowledgement or a two-field refusal.
                 // A GUI capture also has ok and id, but its id is an instance.
                 if (!ok.isBool() || object.size() != 2 ||
                     (ok.toBool() ? !designer::validId(object.value("id").toString())
-                                 : !object.value("error").isString())) return invalidReply();
+                                 : object.value("error").toString().isEmpty())) return invalidReply();
                 return finish(ok.toBool() ? "200 OK" : "409 Conflict",
                               QJsonDocument(object).toJson(QJsonDocument::Compact));
             }
@@ -132,7 +140,8 @@ private:
     int limit_ = maxReplyBytes;
     bool sentMutation_ = false;
     bool runList_ = false;
-    bool projectSubmission_ = false;
+    bool windowList_ = false;
+    bool queueAck_ = false;
 };
 } // namespace
 

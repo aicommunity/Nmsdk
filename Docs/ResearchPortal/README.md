@@ -34,6 +34,8 @@
 
 [Фоновый расчёт по снимку Fig5](Background.md) позволяет изменить амплитуду, передать несохранённую редакцию в очередь и проверить, какой сигнал поступал на входы нейронов.
 
+[Очередь в Проектировщике и браузере](NativeQueue.md) связывает три задания с окнами, из которых исследователь запускает, продолжает и отменяет расчёты.
+
 ### Порядок разработки
 
 В Nmsdk, Bin, Rdk и Nmsdk-PulseLib используется ветка `feature/neuromodeler-research-portal`. Основанием служит свой коммит develop2 в каждом репозитории. Четыре другие библиотеки остаются на закреплённых ревизиях. Если потребуется их менять, сначала создайте такие же ветки от проверенных develop2.
@@ -96,5 +98,7 @@ The [save exercise](Saving.md) separates live edits, saved revisions and indepen
 The [fixed Fig5 exercise](FixedInput.md) checks the active input limits and the first unexpected stimulus sample.
 
 The [Designer snapshot exercise](Background.md) sends an unsaved Fig5 revision to the background queue and checks the actual signals after a later edit.
+
+The [shared queue exercise](NativeQueue.md) covers submission, resume and cancellation from the Designer and browser.
 
 The internal baseline source export excludes Git history. Record its digest and original commits with each build. The smoke check runs the console and offscreen Designer on separate copies of Fig5 and compares all seven signals against the reference. It does not assess interactive controls or visible layout.
