@@ -14,6 +14,8 @@ QByteArray runCommand(bool post, const QByteArray& path, const QByteArray& body)
 // Each request gets a separate connection. Destruction of the HTTP client
 // cancels the exchange, never the independent experiment.
 using PortalReply = std::function<void(const QByteArray& status, const QByteArray& json)>;
-void dispatch(QObject* client, const QString& name, const QByteArray& command, PortalReply reply);
+// For the dispatcher-to-Designer leg, also require the discovered process ID.
+void dispatch(QObject* client, const QString& name, const QByteArray& command, PortalReply reply,
+              const QString& expectedPid = {});
 
 } // namespace NMSDK::portal

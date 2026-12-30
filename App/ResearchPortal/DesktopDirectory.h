@@ -5,6 +5,7 @@
 #include <QMap>
 #include <QObject>
 #include <QTimer>
+#include <functional>
 
 namespace NMSDK::portal {
 
@@ -14,6 +15,8 @@ class DesktopDirectory final : public QObject {
 public:
     DesktopDirectory();
     QJsonObject list() const;
+    using Reply = std::function<void(const QJsonObject&)>;
+    void request(QObject* client, const QJsonObject& command, Reply reply) const;
 
 private:
     struct Entry {

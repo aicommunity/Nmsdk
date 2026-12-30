@@ -1,4 +1,5 @@
 #include "DesktopPresence.h"
+#include "DesktopPresence.protocol.h"
 
 #include <QCoreApplication>
 #include <QCryptographicHash>
@@ -7,7 +8,9 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QLocalSocket>
+#include <QPointer>
 #include <QRandomGenerator>
+#include <QScopedValueRollback>
 #include <QSet>
 #include <QStandardPaths>
 #include <QTimer>
@@ -53,7 +56,7 @@ bool validDesktopState(const QJsonObject& state)
     const auto project = state.value("project").toObject();
     if (state.size() != 4 || !modes.contains(active) || !state.value("switching").isBool()
         || windows.isEmpty() || windows.size() > modes.size() || project.size() != 3 ||
-        !project.value("open").isBool() || !project.value("label").isString()) return false;
+        !project.value("open").isBool() || !designer::validLabel(project.value("label"))) return false;
     QSet<QString> seen;
     for (const auto& value : windows) {
         const auto w = value.toObject();
@@ -64,14 +67,11 @@ bool validDesktopState(const QJsonObject& state)
     }
     const auto label = project.value("label").toString();
     const auto channels = project.value("channels").toInt(-1);
-    if (!seen.contains(active) || label.size() > 100 || label.contains('/') || label.contains('\\') ||
-        channels < 0 || (!project.value("open").toBool() && (!label.isEmpty() || channels != 0))) return false;
-    for (const auto ch : label)
-        if (ch.category() == QChar::Other_Control || ch.category() == QChar::Other_Format) return false;
-    return true;
+    return seen.contains(active) && channels >= 0 &&
+           (project.value("open").toBool() || (label.isEmpty() && channels == 0));
 }
 
-bool DesktopPresence::start(Snapshot read)
+bool DesktopPresence::start(Snapshot read, Handler handler)
 {
     if (!read || marker_) return false;
     const auto root = presenceFolder();
@@ -86,7 +86,7 @@ bool DesktopPresence::start(Snapshot read)
     if (!server_.listen(presenceName(root,id))) return false;
     marker_ = std::move(marker);
     id_ = id;
-    read_ = std::move(read);
+    callbacks_ = std::make_shared<Callbacks>(Callbacks{std::move(read),std::move(handler)});
     connect(&server_, &QLocalServer::newConnection, this, &DesktopPresence::accept, Qt::UniqueConnection);
     connect(QCoreApplication::instance(), &QCoreApplication::aboutToQuit, this,
             &DesktopPresence::stop, Qt::UniqueConnection);
@@ -108,7 +108,7 @@ void DesktopPresence::stop()
         delete peer;
     }
     clients_ = 0;
-    read_ = {};
+    callbacks_.reset();
     marker_.reset();
     id_.clear();
 }
@@ -125,18 +125,55 @@ void DesktopPresence::accept()
         connect(peer,&QObject::destroyed,this,[this] { --clients_; });
         connect(peer,&QLocalSocket::disconnected,peer,&QObject::deleteLater);
         QTimer::singleShot(3000,peer,[peer]{peer->abort(); peer->deleteLater();});
-        peer->setReadBufferSize(256);
+        peer->setReadBufferSize(1025);
         const auto receive = [this,peer] {
-            if (peer->state() != QLocalSocket::ConnectedState || !read_) return;
-            if (peer->bytesAvailable() >= 256) {peer->abort();return;}
+            if (peer->state() != QLocalSocket::ConnectedState || !callbacks_) return;
+            if (peer->bytesAvailable() > 1024) {peer->abort();return;}
             if (!peer->canReadLine()) return;
             QObject::disconnect(peer,&QLocalSocket::readyRead,this,nullptr);
-            if (peer->readAll() != snapshotRequest(id_) + '\n') {peer->abort();return;}
-            const auto snapshot = read_();
-            if (!validDesktopState(snapshot)) {peer->abort();return;}
-            const QJsonObject reply{{"ok",true},{"version",1},{"id",id_},
-                                    {"pid",QString::number(QCoreApplication::applicationPid())},
-                                    {"state",snapshot}};
+            const auto bytes = peer->readAll();
+            const auto request = QJsonDocument::fromJson(bytes).object();
+            const auto id = id_;
+            const auto pid = QString::number(QCoreApplication::applicationPid());
+            const bool snapshot = bytes == snapshotRequest(id) + '\n';
+            if (!snapshot && (request.value("id") != id || !designer::validCommand(request) ||
+                              bytes != QJsonDocument(request).toJson(QJsonDocument::Compact) + '\n')) {
+                peer->abort();
+                return;
+            }
+            // A GUI callback may enter a nested event loop, even during shutdown.
+            const QPointer<QLocalSocket> connected(peer);
+            const auto callbacks = callbacks_;
+            QJsonObject reply;
+            try {
+                if (callbacks->busy) {
+                    if (snapshot) {peer->abort();return;}
+                    reply = {{"ok",false},{"error","editor_busy"}};
+                } else {
+                    QScopedValueRollback<bool> guard(callbacks->busy,true);
+                    if (snapshot) reply = {{"ok",true},{"state",callbacks->read()}};
+                    else if (callbacks->handle) reply = callbacks->handle(request);
+                    else reply = {{"ok",false},{"error","unavailable"}};
+                }
+            } catch (...) {
+                // An edit may already have reached the engine. A lost reply is
+                // safer than reporting a rejection or exposing exception text.
+                if (connected) connected->abort();
+                return;
+            }
+            if (!connected || connected->state() != QLocalSocket::ConnectedState) return;
+            if (reply.contains("id") || reply.contains("pid") || reply.contains("version")) {
+                peer->abort();
+                return;
+            }
+            reply.insert("id",id);
+            reply.insert("pid",pid);
+            reply.insert("version",1);
+            if (snapshot ? !validDesktopState(reply.value("state").toObject())
+                         : !designer::validReply(request,reply,pid)) {
+                peer->abort();
+                return;
+            }
             const auto line = QJsonDocument(reply).toJson(QJsonDocument::Compact) + '\n';
             if (peer->write(line) != line.size()) peer->abort();
         };

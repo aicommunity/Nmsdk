@@ -163,6 +163,31 @@ dialog a{display:block;margin:8px 0}
 .instanceStatus,#instances [data-current=true] [data-active=true] span:first-child{color:var(--green);font-weight:600}
 .instanceWindows li{display:flex;justify-content:space-between;align-items:baseline;gap:0 12px;flex-wrap:wrap}
 #instances [data-current=false] :is(.instanceWindows,.projectLabel){color:var(--muted)}
+#instances [data-action=inspect]{margin-top:5px;padding:8px 14px;font-size:14px}
+#instances [data-action=inspect][aria-expanded=true]{background:var(--mint);border-color:#86b9aa;color:var(--strong)}
+#designerPanel{margin-top:20px;padding:14px 20px 20px;background:var(--paper);border:1px solid var(--stroke);border-radius:13px;font-size:14px}
+#designerTitle{scroll-margin-top:26px}
+#designerPanel .link{min-height:42px;white-space:nowrap}
+.designerOwner,#designerHint,.designerFields{color:var(--muted)}
+.designerOwner strong{color:var(--ink)}
+#designerInstance{display:inline-block;max-width:100%;margin-left:8px;font-variant-numeric:tabular-nums}
+#designerDirty{margin-top:3px;color:var(--strong)}
+#designerPanel[data-dirty=true] #designerDirty{color:#85490e;font-weight:600}
+.designerFields{display:grid;grid-template-columns:1fr 1fr 1.15fr auto;align-items:start;gap:12px 20px;margin-top:18px}
+.designerFields>*{min-width:0}
+.designerFields label,.designerReading{display:grid;gap:4px}
+.designerFields input,.designerFields select,#designerCurrent{
+  width:100%;min-width:0;min-height:44px;font:inherit;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums
+}
+.designerFields input,.designerFields select{border-radius:8px;border:1px solid #849f9a;background:white;padding:8px 10px}
+.designerFields input[aria-invalid=true]{border-color:var(--rust)}
+.designerFields input:read-only,.designerFields select:disabled{background:#edf1ef}
+#designerCurrent{display:flex;align-items:center;color:var(--strong);font-size:21px;font-weight:600}
+#designerApply{min-height:44px;margin-top:25px}
+#designerHint{margin-top:12px}
+#designerNote:not(:empty){margin-top:14px;padding:10px 12px;border-radius:8px;background:#fff2df;color:#754613}
+#designerPanel:is([data-state=applied],[data-state=ready],[data-state=editing],[data-state=loading]):not(:has(input[aria-invalid=true])) #designerNote{background:var(--mint);color:var(--strong)}
+.designerActions{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-top:14px}
 @media(max-width:1050px){
   .wrap{width:94%}.bar{gap:26px}nav{gap:21px}
   .lab{gap:15px;grid-template-columns:minmax(0,1fr) 310px}
@@ -186,6 +211,11 @@ dialog a{display:block;margin:8px 0}
   .instanceStatus{width:100%}
   .instanceWindows{gap:7px}
   .instanceWindows li{column-gap:8px}
+  #designerPanel{padding:9px 13px 15px}
+  #designerInstance{display:block;margin-left:0}
+  .designerFields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+  #designerApply{width:100%;margin-top:0;align-self:end}
+  #designerCurrent{font-size:18px}
   #runs li{grid-template-columns:minmax(0,1fr)}
   .dispatchBar,.setup{gap:6px}
   .runName{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
@@ -212,6 +242,13 @@ dialog a{display:block;margin:8px 0}
   .prose .skills{grid-template-columns:1fr;gap:4px}.skills dd{margin-bottom:10px}
 }
 @media(max-width:395px){
+  #designerTitle{font-size:16px}
+  #designerPanel .panelHead{gap:0 10px;flex-wrap:nowrap}
+  .designerFields{grid-template-columns:minmax(0,1fr)}
+  .designerReading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  #designerCurrent{width:auto;min-height:26px}
+  .designerActions{gap:6px 10px;justify-content:space-between}
+  #designerRefresh{padding:8px 10px;font-size:14px}
   #reference{font-size:11px}
   .launch .primary{width:100%}
   nav a{font-size:12px}.panel{padding:13px}.panelHead{gap:7px}

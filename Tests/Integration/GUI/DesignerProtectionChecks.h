@@ -14,6 +14,7 @@
 #include <QDropEvent>
 #include <QSignalBlocker>
 #include <QTreeWidgetItemIterator>
+#include "DesignerAddressChecks.h"
 
 // Run only on a fresh Fig5 fixture. Do not exercise the failure path on a user project.
 namespace designer_test {
@@ -169,6 +170,13 @@ inline void checkProject(UGEngineControlWidget& w,RDK::UApplication& app,const Q
           QFileInfo::exists(out+"fixture.flag"),"isolated Fig5");
     w.showNormal();w.resize(1366,728);QTest::qWait(150);
     check(contains("CSNM") && contains("IaF"),"original cells");
+#ifdef NMSDK_GUI_PRESENCE
+    if(mode=="address"){
+        checkAddresses(w,app,project,check);
+        check(true,"PASS");
+        std::_Exit(0);
+    }
+#endif
     if(mode=="snapshot" || mode=="copy-reopen"){
         auto* watch=w.findChild<UWatch*>();
         check(watch && watch->watchTabCount()==2,"two Watch tabs");

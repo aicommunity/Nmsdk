@@ -124,13 +124,19 @@ if(TARGET NeuroModeler AND TEST ResearchPortal.Dispatch)
     add_test(NAME ResearchPortal.Desktop.Instances
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/desktop_integration.py"
                 ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>")
-    set(_desktop_tests ResearchPortal.Desktop.Instances)
+    add_test(NAME ResearchPortal.Designer.Instances
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/designer_integration.py"
+                ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>")
+    set(_desktop_tests ResearchPortal.Desktop.Instances ResearchPortal.Designer.Instances)
     if(NMSDK_PORTAL_BROWSER_PYTHON)
         foreach(browser IN ITEMS chromium firefox)
             add_test(NAME ResearchPortal.Desktop.${browser}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/desktop_integration.py"
                         ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>" --browser "${browser}")
-            list(APPEND _desktop_tests ResearchPortal.Desktop.${browser})
+            add_test(NAME ResearchPortal.Designer.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/designer_integration.py"
+                        ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>" --browser "${browser}")
+            list(APPEND _desktop_tests ResearchPortal.Desktop.${browser} ResearchPortal.Designer.${browser})
         endforeach()
     endif()
     set_tests_properties(${_desktop_tests} PROPERTIES TIMEOUT 210)

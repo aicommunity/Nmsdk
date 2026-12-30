@@ -1,10 +1,10 @@
 #include "PortalBridge.h"
+#include "DesktopPresence.protocol.h"
 
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLocalSocket>
 #include <QTimer>
-#include <QUuid>
 #include <utility>
 
 namespace NMSDK::portal {
@@ -12,12 +12,9 @@ namespace {
 constexpr int maxReplyBytes = 1024 * 1024;
 constexpr int replyTimeoutMs = 2500;
 
-bool validId(const QString& text)
-{
-    bool ok = false;
-    const auto id = text.toULongLong(&ok);
-    return ok && id > 0 && text == QString::number(id);
-}
+// Leave time for the dispatcher to report a GUI failure to the HTTP bridge.
+constexpr int desktopTimeoutMs = 1500;
+constexpr int maxDesignerBytes = 32 * 1024;
 
 class Exchange final : public QObject {
 public:
@@ -25,17 +22,25 @@ public:
         : QObject(client), reply_(std::move(reply)) {}
     ~Exchange() override { socket_.disconnect(this); }
 
-    void start(const QString& name, const QByteArray& command)
+    void start(const QString& name, const QByteArray& command, const QString& expectedPid)
     {
-        socket_.setReadBufferSize(maxReplyBytes + 2);
+        const auto request = QJsonDocument::fromJson(command).object();
+        if (designer::validCommand(request)) {
+            designerRequest_ = request;
+            pid_ = expectedPid;
+            limit_ = maxDesignerBytes;
+        }
+        socket_.setReadBufferSize(limit_ + 2);
         connect(&socket_, &QLocalSocket::connected, this, [this, command] {
             const auto line = command + '\n';
+            sentEdit_ = designerRequest_.value("action") == "edit";
             if (socket_.write(line) != line.size()) unavailable();
         });
         connect(&socket_, &QLocalSocket::readyRead, this, &Exchange::readReply);
         connect(&socket_, &QLocalSocket::errorOccurred, this, &Exchange::unavailable);
         connect(&socket_, &QLocalSocket::disconnected, this, &Exchange::unavailable);
-        QTimer::singleShot(replyTimeoutMs, this, [this] {
+        QTimer::singleShot(pid_.isEmpty() ? replyTimeoutMs : desktopTimeoutMs, this, [this] {
+            if (sentEdit_ || !pid_.isEmpty()) return unavailable();
             finish("504 Gateway Timeout", R"({"ok":false,"error":"dispatcher_timeout"})");
         });
         socket_.connectToServer(name);
@@ -48,34 +53,63 @@ private:
         auto reply = std::exchange(reply_, {});
         socket_.disconnect(this);
         socket_.abort();
-        reply(status, body);
         deleteLater();
+        reply(status, body);
     }
 
     void unavailable()
     {
+        if (sentEdit_)
+            return finish("503 Service Unavailable", R"({"ok":false,"error":"outcome_unknown"})");
+        if (!pid_.isEmpty())
+            return finish("503 Service Unavailable", R"({"ok":false,"error":"instance_unavailable"})");
         finish("503 Service Unavailable", R"({"ok":false,"error":"dispatcher_unavailable"})");
+    }
+
+    void invalidReply()
+    {
+        if (sentEdit_ || !pid_.isEmpty()) return unavailable();
+        finish("502 Bad Gateway", R"({"ok":false,"error":"invalid_dispatcher_reply"})");
+    }
+
+    void designerReply(const QJsonObject& object)
+    {
+        // Never forward unchecked bytes from either IPC hop. Re-encoding
+        // also prevents hidden fields shadowed by duplicate JSON keys.
+        const auto body = QJsonDocument(object).toJson(QJsonDocument::Compact);
+        if (body != bytes_) return invalidReply();
+        const auto error = object.value("error").toString();
+        if (pid_.isEmpty() && object.size() == 2 && object.value("ok") == false &&
+            (error == "instance_unavailable" || (sentEdit_ && error == "outcome_unknown")))
+            return finish("503 Service Unavailable",body);
+        if (!designer::validReply(designerRequest_,object,pid_)) return invalidReply();
+        finish(object.value("ok").toBool() ? "200 OK" : "409 Conflict",body);
     }
 
     void readReply()
     {
         const auto offset = bytes_.size();
-        bytes_ += socket_.read(maxReplyBytes + 2 - offset);
+        bytes_ += socket_.read(limit_ + 2 - offset);
         const auto end = bytes_.indexOf('\n', offset);
-        if (end < 0 && bytes_.size() <= maxReplyBytes) return;
-        if (end >= 0 && end <= maxReplyBytes && end + 1 == bytes_.size()) {
+        if (end < 0 && bytes_.size() <= limit_) return;
+        if (end >= 0 && end <= limit_ && end + 1 == bytes_.size()) {
             bytes_.chop(1);
             const auto object = QJsonDocument::fromJson(bytes_).object();
+            if (!designerRequest_.isEmpty()) return designerReply(object);
             const auto ok = object.value("ok");
             if (ok.isBool() && (ok.toBool() || object.value("error").isString()))
                 return finish(ok.toBool() ? "200 OK" : "409 Conflict", bytes_);
         }
-        finish("502 Bad Gateway", R"({"ok":false,"error":"invalid_dispatcher_reply"})");
+        invalidReply();
     }
 
     QLocalSocket socket_;
     PortalReply reply_;
     QByteArray bytes_;
+    QJsonObject designerRequest_;
+    QString pid_;
+    int limit_ = maxReplyBytes;
+    bool sentEdit_ = false;
 };
 } // namespace
 
@@ -89,33 +123,36 @@ QByteArray runCommand(bool post, const QByteArray& path, const QByteArray& body)
         if (parts.size() != 5 || !parts.at(0).isEmpty() || parts.at(1) != "api" ||
             parts.at(2) != "runs" || parts.at(4) != "result") return {};
         const auto id = QString::fromLatin1(parts.at(3));
-        if (!validId(id)) return {};
+        if (!designer::validId(id)) return {};
         return QJsonDocument(QJsonObject{{"action", "result"}, {"id", id}}).toJson(QJsonDocument::Compact);
     }
-    if (path != "/api/runs") return {};
+    if (path != "/api/runs" && path != "/api/designer") return {};
     const auto object = QJsonDocument::fromJson(body).object();
     // No permitted string contains a comma. Duplicate keys that Qt would
     // collapse must not pass as a valid flat command.
     if (object.size() != body.count(',') + 1) return {};
-    const auto command = object.value("command").toString();
-    const QUuid uuid(command);
-    if (uuid.isNull() || command != uuid.toString(QUuid::WithoutBraces)) return {};
+    if (path == "/api/designer") {
+        if (!designer::validCommand(object)) return {};
+        return QJsonDocument(object).toJson(QJsonDocument::Compact);
+    }
+    if (!designer::validUuid(object.value("command"))) return {};
     const auto action = object.value("action").toString();
     if (action == "submit") {
         if (object.size() != 4 || object.value("experiment").toString() != "neuron:variant:Fig5" ||
             !object.value("paused").isBool()) return {};
     } else if (action == "pause" || action == "resume" || action == "cancel") {
-        if (object.size() != 3 || !validId(object.value("id").toString())) return {};
+        if (object.size() != 3 || !designer::validId(object.value("id").toString())) return {};
     } else {
         return {};
     }
     return QJsonDocument(object).toJson(QJsonDocument::Compact);
 }
 
-void dispatch(QObject* client, const QString& name, const QByteArray& command, PortalReply reply)
+void dispatch(QObject* client, const QString& name, const QByteArray& command, PortalReply reply,
+              const QString& expectedPid)
 {
     auto* exchange = new Exchange(client, std::move(reply));
-    exchange->start(name, command);
+    exchange->start(name, command, expectedPid);
 }
 
 } // namespace NMSDK::portal
