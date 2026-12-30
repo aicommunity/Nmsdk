@@ -31,6 +31,9 @@ const messages=new Map([
   ['schedule_full','Для этого запуска уже задано 128 команд.'],
   ['schedule_late','Указанный такт уже выполнен. Выберите более поздний такт.'],
   ['interactive_only','Изменять амплитуду можно только в интерактивном режиме.'],
+  ['replay_unavailable','Для повтора нужна проверенная первичная запись и та же версия вычислителя.'],
+  ['replay_changed','Данные первичного расчёта изменились. Проверьте его квитанцию.'],
+  ['replay_read_only','При повторе используется исходное расписание. Добавить команду нельзя.'],
   ['workspace_changed','Рабочая область диспетчера изменилась. Команду нельзя передать в другую очередь.'],
   ['result_unavailable','Для этого запуска пока нет полного результата.'],
   ['Waiting for confirmed worker progress','Ожидаем от вычислителя подтверждения числа тактов.'],
@@ -85,7 +88,8 @@ async function request(path,command,controller=new AbortController()) {
         throw new Rejection(openErrors.get(value.error),value.error);
       }
       const reason=messages.get(value.error) || designerErrors.get(value.error);
-      if((command?.experiment===snapshot || command?.mode==='interactive' || command?.action==='stimulate') &&
+      if((command?.experiment===snapshot || command?.mode==='interactive' ||
+          command?.action==='stimulate' || command?.action==='replay') &&
          (!reason || Object.keys(value).length!==2)) throw Error();
       throw new Rejection(reason || value.error,value.error);
     }
@@ -1401,18 +1405,21 @@ const hasReplayLink=r=>Object.hasOwn(r,'replayOf') || Object.hasOwn(r,'originalR
 const sameReplayLink=(a,b)=>a.replayOf===b.replayOf && a.originalReceiptSha256===b.originalReceiptSha256;
 const samePlan=(a,b)=>a.stimuli?.length===b.stimuli?.length && (!a.stimuli || sameStimuli(a.stimuli,b.stimuli));
 const primaryResult=r=>r?.phase==='completed' && !r.replayOf;
-function validReplayFields(r) {
-  const completed=r.phase==='completed', replay=Object.hasOwn(r,'replayOf');
-  const count=10+(Object.hasOwn(r,'mode') ? 4 : 0)+(completed ? 1 : 0)+(replay ? 4 : 0);
-  if(Object.keys(r).length!==count || (completed ? !isDigest(r.receiptSha256) :
-     Object.hasOwn(r,'receiptSha256'))) return false;
-  if(!replay) return true;
-  if(!validReplayLink(r) || r.replayOf===r.runId || r.receiptSha256===r.originalReceiptSha256 ||
+function validComparison(r,id,state) {
+  const completed=state==='completed';
+  if(completed ? !isDigest(r.receiptSha256) : Object.hasOwn(r,'receiptSha256')) return false;
+  if(!hasReplayLink(r)) return !Object.hasOwn(r,'comparison') && !Object.hasOwn(r,'firstDifference');
+  if(!validReplayLink(r) || r.replayOf===id || r.receiptSha256===r.originalReceiptSha256 ||
      typeof r.firstDifference!=='string' ||
      r.firstDifference.length>512) return false;
   if(r.comparison==='different')
     return completed && !!r.firstDifference.trim() && !/[\p{Cc}\p{Cf}]/u.test(r.firstDifference);
-  return r.firstDifference==='' && r.comparison===(completed ? 'match' : inProgress(r) ? 'pending' : 'unavailable');
+  return r.firstDifference==='' && r.comparison===(completed ? 'match' :
+    ['failed','cancelled'].includes(state) ? 'unavailable' : 'pending');
+}
+function validReplayFields(r) {
+  const count=10+(Object.hasOwn(r,'mode') ? 4 : 0)+(r.phase==='completed' ? 1 : 0)+(hasReplayLink(r) ? 4 : 0);
+  return Object.keys(r).length===count && validComparison(r,r.runId,r.phase);
 }
 
 function validApplication(s,r) {
@@ -2070,6 +2077,7 @@ function bindDesigner() {
 function enableControls() {
   const offline=$('connection').dataset.state!=='online' || !queueId;
   const locked=offline || !!pending || sending;
+  if(locked && replayChoice) dismissReplay();
   $('submitRun').disabled=$('startInteractive').disabled=locked;
   $('startPaused').disabled=locked || $('startInteractive').checked;
   $('retryCommand').hidden=!pending || sending;
@@ -2107,28 +2115,34 @@ function connection(state,note='') {
 
 function validExperiment(r) {
   if(Object.hasOwn(r,'mode') && r.mode!=='interactive') return false;
-  // Only a submission from a Designer window carries this field. Earlier
-  // browser submissions omit it even when the project came from a live GUI.
-  if(Object.hasOwn(r,'initiatedBy') && (r.experiment!==snapshot || r.initiatedBy!=='window')) return false;
+  // The replay operator can differ from the author of the snapshot.
+  if(Object.hasOwn(r,'initiatedBy') && (r.initiatedBy!=='window' ||
+     (r.experiment!==snapshot && !r.replayOf))) return false;
   if(r.experiment===experiment) return !Object.hasOwn(r,'source');
   const s=r.source;
   return r.experiment===snapshot && validTarget(s) && typeof s.dirty==='boolean' && Object.keys(s).length===8;
 }
 
+function sameInputs(a,b) {
+  return a.mode===b.mode && a.experiment===b.experiment &&
+    (a.experiment===experiment || sameSource(a.source,b.source));
+}
+
 function sameExperiment(a,b) {
-  return a.mode===b.mode && a.experiment===b.experiment && a.initiatedBy===b.initiatedBy && (a.experiment===experiment ||
-    Object.entries(a.source).every(([key,value])=>value===b.source[key]));
+  return sameInputs(a,b) && a.initiatedBy===b.initiatedBy && sameReplayLink(a,b) &&
+    a.receiptSha256===b.receiptSha256 && a.comparison===b.comparison && a.firstDifference===b.firstDifference;
 }
 
 function showSource(node,run,description) {
   const s=run.source;
   const origin=run.initiatedBy==='window' ? 'Запуск из окна Проектировщика' : 'Запуск из браузера';
   Object.assign(node.dataset,{runId:run.id,experiment:run.experiment,command:s?.command||'',
-    revision:s?.revision||'',amplitude:s?.amplitude??1,initiatedBy:run.initiatedBy??'browser',mode:run.mode||'fixed'});
+    revision:s?.revision||'',amplitude:s?.amplitude??1,initiatedBy:run.initiatedBy??'browser',mode:run.mode||'fixed',
+    receipt:run.receiptSha256||'',originalReceipt:run.originalReceiptSha256||'',replayOf:run.replayOf||''});
   const prefix=run.mode==='interactive' ? 'Интерактивный режим · ' : '';
   setText(description,prefix+(s ? origin+' · снимок Fig5 · PID '+s.pid+' · амплитуда '+decimal(s.amplitude)+
     (s.dirty ? ' · с несохранёнными изменениями' : ' · без несохранённых изменений')+' · редакция '+s.revision :
-    'Исходный Fig5 · амплитуда 1'));
+    (run.replayOf ? origin+' · ' : '')+'Исходный Fig5 · амплитуда 1'));
 }
 
 function validSchedule(r) {
@@ -2137,26 +2151,27 @@ function validSchedule(r) {
      !isId(r.unconfirmed) || Number(r.unconfirmed)>r.scheduled)) return false;
   if(r.mode!=='interactive') return keys.every(key=>!Object.hasOwn(r,key));
   return keys.every(key=>Number.isInteger(r[key]) && r[key]>=0 && r[key]<=128) &&
-    r.applied<=r.confirmed && r.confirmed<=r.scheduled &&
+    r.applied<=r.confirmed && r.confirmed<=r.scheduled && (!r.replayOf || r.confirmed===r.scheduled) &&
     (r.state!=='completed' || r.applied===r.scheduled);
 }
 
 function validRun(r) {
   return isId(r?.id) && validExperiment(r) && validSchedule(r) && Object.hasOwn(states,r.state) &&
+    validComparison(r,r.id,r.state) && (r.state!=='completed' || r.ticks===3200) &&
     Number.isInteger(r.ticks) && r.ticks>=0 && r.targetTicks===3200 && r.ticks<=r.targetTicks &&
     typeof r.created==='string' && Number.isFinite(Date.parse(r.created)) &&
     typeof r.diagnostic==='string';
 }
 
 const validTick=tick=>Number.isInteger(tick) && tick>=0 && tick<3200;
-const canStimulate=r=>r.mode==='interactive' && r.state==='paused' && r.scheduled===r.confirmed &&
+const canStimulate=r=>!r.replayOf && r.mode==='interactive' && r.state==='paused' && r.scheduled===r.confirmed &&
   r.scheduled<128 && validTick(r.ticks);
 
 function renderSchedule(row,run) {
   const status=row.querySelector('.scheduleStatus');
   status.hidden=run.mode!=='interactive';
   const terminal=['completed','failed','cancelled'].includes(run.state);
-  if(row.stimulusForm && (status.hidden || terminal)) {
+  if(row.stimulusForm && (status.hidden || terminal || run.replayOf)) {
     row.stimulusForm.remove();
     row.stimulusForm=null;
   }
@@ -2167,6 +2182,7 @@ function renderSchedule(row,run) {
   else delete row.dataset.unconfirmed;
   const waiting=scheduled!==confirmed && !terminal;
   const note=run.unconfirmed ? 'Для команды №'+run.unconfirmed+' нет подтверждения записи. Амплитуда могла измениться.' :
+    run.replayOf && !terminal ? 'Расписание первичного расчёта нельзя изменить.' :
     waiting ? messages.get('schedule_pending') :
     scheduled===128 && run.state==='paused' ? messages.get('schedule_full') : '';
   setText(status,'Команд в расписании — '+scheduled+' · подтверждено — '+confirmed+
@@ -2208,20 +2224,96 @@ function validateStimulus(row,locked=awaitingQueue || !!pending || sending || $(
   return button.disabled ? null : {tick,amplitude};
 }
 
+let replayChoice, displayedRun;
+const primaryRun=r=>r?.state==='completed' && !r.replayOf && isDigest(r.receiptSha256);
+
+function originalVerified(run,items) {
+  if(!run.replayOf) return true;
+  const original=items.get(run.replayOf);
+  return primaryRun(original) && original.receiptSha256===run.originalReceiptSha256 &&
+    original.scheduled===run.scheduled && sameInputs(original,run);
+}
+
+function displayComparison(node,description,run,verified=true) {
+  const status=verified ? run.comparison : 'unavailable';
+  node.dataset.comparison=status || '';
+  description.hidden=!run.replayOf;
+  if(!run.replayOf) {setText(description,'');return;}
+  const verdict=!verified ? 'Первичная квитанция не подтверждена. Сравнение недоступно.' :
+    status==='match' ? 'Журнал и все девять полей совпали с первичным расчётом.' :
+    status==='different' ? 'Первое отличие от первичного расчёта — '+run.firstDifference :
+    status==='pending' ? 'Сравнение с первичным расчётом после завершения.' :
+    'Сравнение с первичным расчётом недоступно.';
+  setText(description,'Запуск №'+run.id+' · повтор №'+run.replayOf+'. '+verdict);
+}
+
+function dismissReplay(focus=false) {
+  if(!replayChoice) return;
+  const {panel,button}=replayChoice;
+  panel.remove();
+  button.setAttribute('aria-expanded','false');
+  button.removeAttribute('aria-controls');
+  replayChoice=null;
+  if(focus && !button.hidden) button.focus();
+}
+
+function chooseReplay(row,button) {
+  const run=row.lastRun, queue=queueId;
+  if(!primaryRun(run) || sending || pending || !queue || $('connection').dataset.state!=='online') return;
+  if(replayChoice?.button===button) {dismissReplay(true);return;}
+  dismissReplay();
+  const panel=$('queueReplayTemplate').content.firstElementChild.cloneNode(true);
+  const choice=replayChoice={panel,button,run,queue};
+  row.append(panel);
+  button.setAttribute('aria-controls',panel.id);
+  button.setAttribute('aria-expanded','true');
+  setText($('queueReplayTitle'),'Повторить запуск №'+run.id+' в этой очереди?');
+  setText($('queueReplayPlan'),'Новый расчёт использует тот же снимок и параметры. '+
+    (run.mode==='interactive' ? 'Команд в расписании — '+run.scheduled+'. Изменять их нельзя.' :
+      'Амплитуда остаётся постоянной.'));
+  setText($('queueReplayReceipt'),run.receiptSha256);
+  const pause=$('queueReplayPaused');
+  $('queueReplayCancel').onclick=()=>dismissReplay(true);
+  panel.onkeydown=event=>{if(event.key==='Escape') dismissReplay(true);};
+  $('queueReplayCommit').onclick=()=>{
+    if(replayChoice!==choice || queueId!==queue || !primaryRun(row.lastRun) || !sameExperiment(row.lastRun,run)) return;
+    dismissReplay();
+    send({action:'replay',queue,command:crypto.randomUUID(),replayOf:run.id,
+      originalReceiptSha256:run.receiptSha256,paused:pause.checked});
+    $('commandNote').focus();
+  };
+  pause.focus();
+}
+
+function currentResult(run,items) {
+  const fresh=items.get(run.id);
+  return fresh?.state==='completed' && sameExperiment(fresh,run) && fresh.applied===run.applied &&
+    originalVerified(fresh,items);
+}
+
 function renderRuns(runs,queue) {
   if(!isDigest(queue) || !Array.isArray(runs) || !runs.every(validRun) ||
      new Set(runs.map(r=>r.id)).size!==runs.length)
     throw Error();
   // Update existing controls in place so polling does not steal keyboard focus.
   const list=$('runs');
+  const items=new Map(runs.map(r=>[r.id,r]));
+  if(replayChoice && (queue!==replayChoice.queue || !currentResult(replayChoice.run,items))) {
+    dismissReplay();
+    setText($('commandNote'),'Квитанция изменилась. Выберите первичный расчёт заново.');
+  }
+  if(displayedRun && (queue!==queueId || !currentResult(displayedRun,items))) {
+    displayedRun=null;
+    pointers?.abort();
+    result=draw=null;
+    $('runResult').hidden=true;
+    setText($('resultNote'),'Файлы результата больше не подтверждены. Проверьте очередь.');
+  }
   if(queueId && queueId!==queue) {
     // IDs can occur in several workspaces. Never transfer an editor,
     // selection or result to a same-numbered run after a reconnect.
     list.replaceChildren();
     followId=null;
-    pointers?.abort();
-    result=draw=null;
-    $('runResult').hidden=true;
     setText($('resultNote'),'');
     setText($('commandNote'),'Открыта другая очередь. Проверьте задание перед отправкой команды.');
     if(designer?.run?.state==='accepted')
@@ -2238,14 +2330,17 @@ function renderRuns(runs,queue) {
     if(run.id===followId) follow=row;
     if(list.children[i]!==row) list.insertBefore(row,list.children[i]||null);
     // History can be long. Do not rewrite unchanged rows at every poll.
-    const previous=row.lastRun;
-    if(previous && sameExperiment(previous,run) && previous.state===run.state && previous.ticks===run.ticks &&
+    const previous=row.lastRun, verified=originalVerified(run,items);
+    if(previous && row.originalVerified===verified && sameExperiment(previous,run) &&
+        previous.state===run.state && previous.ticks===run.ticks &&
         previous.created===run.created && previous.diagnostic===run.diagnostic &&
         previous.scheduled===run.scheduled && previous.confirmed===run.confirmed && previous.applied===run.applied &&
         previous.unconfirmed===run.unconfirmed) continue;
     row.lastRun=run;
+    row.originalVerified=verified;
     row.controlLocks=null;
     showSource(row,run,row.querySelector('.runSource'));
+    displayComparison(row,row.querySelector('.runReplayStatus'),run,verified);
     renderSchedule(row,run);
     row.dataset.state=run.state;
     const name='Запуск №'+run.id;
@@ -2264,7 +2359,7 @@ function renderRuns(runs,queue) {
     diagnostic.hidden=!run.diagnostic;
     const allowed={
       pause:run.state==='running', resume:run.state==='paused',
-      cancel:cancellable.includes(run.state), result:run.state==='completed'
+      cancel:cancellable.includes(run.state), result:run.state==='completed' && verified, replay:primaryRun(run)
     };
     row.querySelector('.runActions').setAttribute('aria-label',name);
     for(const button of row.querySelectorAll('.runActions button')) button.hidden=!allowed[button.dataset.action];
@@ -2342,7 +2437,8 @@ function bindDiscard() {
   $('retryCommand').after(discard);
 }
 
-function describe({action,id,paused,experiment:kind,pid,revision,amplitude,tick,mode}) {
+function describe({action,id,paused,experiment:kind,pid,revision,amplitude,tick,mode,replayOf}) {
+  if(action==='replay') return 'повтор запуска №'+replayOf+(paused ? ' с паузы' : '');
   if(action==='submit') {
     const label=kind===snapshot ? 'запуск по снимку Fig5 · PID '+pid+' · амплитуда '+decimal(amplitude)+
       ' · редакция '+revision : 'запуск исходного Fig5';
@@ -2379,6 +2475,8 @@ function restorePending() {
       const size=count-(saved.mode==='interactive' ? 1 : 0);
       if((saved.experiment===experiment && size===4) ||
          (saved.experiment===snapshot && size===10 && validTarget(saved))) pending=saved;
+    } else if(action==='replay' && count===5 && validReplayLink(saved) && typeof paused==='boolean') {
+      pending=saved;
     } else if(action==='stimulate' && count===5 && isId(id) && validTick(saved.tick) && validAmplitude(saved.amplitude)) {
       pending=saved;
     } else if(['pause','resume','cancel'].includes(action) && isId(id) && count===3) pending=saved;
@@ -2402,11 +2500,17 @@ async function send(command) {
   $('commandNote').textContent='Отправляем команду «'+describe(command)+'»…';
   try {
     const reply=await request('/api/runs',command);
-    // On submit, the source process and the newly allocated run have different identities.
+    const replay=command.action==='replay', launch=command.action==='submit' || replay;
+    // Both submit and replay allocate a new identity. A retransmission
+    // may identify an already visible replay of this same receipt.
     if(!isId(reply.id) || Object.keys(reply).length!==2 ||
-       (command.action!=='submit' && reply.id!==command.id)) throw Error();
+       (!launch && reply.id!==command.id)) throw Error();
+    if(replay) {
+      const known=[...$('runs').children].find(row=>row.dataset.runId===reply.id)?.lastRun;
+      if(reply.id===command.replayOf || (known && !sameReplayLink(known,command))) throw Error();
+    }
     remember(null);
-    if(command.action==='submit') followId=reply.id;
+    if(launch) followId=reply.id;
     if(command.action==='stimulate') {
       const row=[...$('runs').children].find(item=>item.dataset.runId===reply.id);
       if(row?.stimulusForm) row.stimulusForm.querySelector('.stimulusAmplitude').value='';
@@ -2414,7 +2518,9 @@ async function send(command) {
     const accepted='Диспетчер принял запуск №'+reply.id+
       (fromDesigner ? ' по снимку Fig5 с амплитудой '+decimal(command.amplitude)+'. Окна можно закрыть.' : '.');
     updateRun('accepted',accepted,reply.id);
-    $('commandNote').textContent=command.action==='submit'
+    $('commandNote').textContent=replay ? 'Диспетчер принял повтор запуска №'+command.replayOf+
+      '. Новый запуск №'+reply.id+'.'+(command.paused ? ' Запрошена пауза перед первым тактом.' : '') :
+      command.action==='submit'
       ? accepted+(command.mode==='interactive' ? ' Дождитесь паузы в очереди.' : '')
       : command.action==='stimulate' ? 'Команда «'+describe(command)+'» передана диспетчеру. Сверьте число подтверждённых команд в очереди.'
       : 'Принята команда «'+describe(command)+'».';
@@ -2505,7 +2611,8 @@ function showJournal(changes) {
     const change=document.createElement('strong');
     change.textContent=decimal(previous)+' → '+decimal(accepted);
     const origin=document.createElement('span');
-    origin.textContent=(actor==='window' ? 'Окно' : 'Браузер')+' · команда №'+commandId+' · порядок '+order;
+    origin.textContent=(actor==='replay' ? 'Повтор' : actor==='window' ? 'Окно' : 'Браузер')+
+      ' · команда №'+commandId+' · порядок '+order;
     item.append(jump,change,origin);
     list.append(item);
   }
@@ -2519,14 +2626,21 @@ function showResult(reply) {
   peaks=maxima(result);
   draw=createPlot($('runPlot'),result,select,pointers.signal);
   showSource($('runResult'),reply,$('runSource'));
+  displayComparison($('runResult'),$('runComparison'),reply);
+  setText($('runReceipt'),reply.receiptSha256);
+  setText($('runOriginalReceipt'),reply.originalReceiptSha256 || '');
+  $('runOriginalReceipt').parentElement.hidden=!reply.replayOf;
+  $('runReceipts').open=false;
   showJournal(reply.changes);
   $('runTitle').textContent='Результат запуска №'+id+' · Fig5';
   $('runMatch').dataset.match=String(matchesArchive);
   $('runMatch').textContent=matchesArchive ? 'Значения совпадают с архивом в пределах допуска.' :
     !reply.mode && source && source.amplitude!==1 ? 'Значения отличаются от архива. В архиве амплитуда равна 1, в снимке — '+
       decimal(source.amplitude)+'.' : 'Значения отличаются от архива.';
-  $('runScope').hidden=!source && !reply.mode;
-  if(reply.mode==='interactive') setText($('runScope'),'С исходным Fig5 сравниваются только числа. Интерактивный расчёт не подтверждает воспроизведение статьи и не меняет отметки в упражнении.');
+  $('runScope').hidden=!source && !reply.mode && !reply.replayOf;
+  if(reply.replayOf) setText($('runScope'),'Здесь числа сравниваются с архивом статьи. Сопоставление с запуском №'+
+    reply.replayOf+' приведено над графиком. Повтор не меняет отметки в упражнении.');
+  else if(reply.mode==='interactive') setText($('runScope'),'С исходным Fig5 сравниваются только числа. Интерактивный расчёт не подтверждает воспроизведение статьи и не меняет отметки в упражнении.');
   else if(source) setText($('runScope'),'Сравниваются только числа. Расчёт по снимку не подтверждает воспроизведение статьи и не меняет отметки в упражнении.');
   peakButtons.forEach((b,k)=>{b.querySelector('strong').textContent=time(peaks[k]);});
   $('runDelay').textContent=fmt((peaks[1]-peaks[0])/8)+' мс';
@@ -2547,7 +2661,8 @@ function pulses(run,changes) {
     if(!entry || Object.keys(entry).length!==10 || entry.runId!==run.id ||
        !isId(entry.commandId) || Number(entry.commandId)>changes.length || seen.has(entry.commandId) ||
        !isId(entry.channelId) || entry.channelId!==channel ||
-       !['browser','window'].includes(entry.actor) || entry.target?.object!=='PGenerator' ||
+       (run.replayOf ? entry.actor!=='replay' : !['browser','window'].includes(entry.actor)) ||
+       entry.target?.object!=='PGenerator' ||
        entry.target.parameter!=='Amplitude' || entry.target.unit!=='1' || Object.keys(entry.target).length!==3 ||
        entry.previous!==value || !validAmplitude(entry.accepted)) return null;
     const n=Number(entry.completedTicks);
@@ -2566,7 +2681,8 @@ function pulses(run,changes) {
 }
 
 function validResult(reply,run) {
-  if(reply.id!==run.id || !validExperiment(reply) || !sameExperiment(reply,run) ||
+  if(reply.id!==run.id || !validExperiment(reply) || !validComparison(reply,reply.id,'completed') ||
+     !sameExperiment(reply,run) ||
      typeof reply.matchesArchive!=='boolean' || !validFig5(reply.data,'run')) return false;
   const amplitude=run.source?.amplitude??1;
   if(!run.mode && Object.hasOwn(reply,'changes')) return false;
@@ -2585,10 +2701,14 @@ async function openResult(run) {
   enableControls();
   $('resultNote').textContent='Читаем результат запуска №'+id+'…';
   $('runResult').hidden=true;
+  displayedRun=null;
   try {
     const reply=await request('/api/runs/'+id+'/result');
     if(queue!==queueId) return;
-    if(!validResult(reply,run)) throw new Rejection('Проверьте источник и запись сигнала. Данные не прошли сверку.');
+    const items=new Map([...$('runs').children].map(row=>[row.dataset.runId,row.lastRun]));
+    if(!currentResult(run,items) || !validResult(reply,run))
+      throw new Rejection('Проверьте источник, квитанцию и запись сигнала. Данные не прошли сверку.');
+    displayedRun=run;
     showResult(reply);
     $('resultNote').textContent='';
   } catch(error) {
@@ -2617,8 +2737,9 @@ export function start(archiveReady) {
   $('runs').onclick=e=>{
     const button=e.target.closest('.runActions button');
     if(!button || button.disabled || button.hidden) return;
-    const {action}=button.dataset, run=button.closest('li').lastRun;
-    if(action==='result') openResult(run);
+    const {action}=button.dataset, row=button.closest('li'), run=row.lastRun;
+    if(action==='replay') chooseReplay(row,button);
+    else if(action==='result') openResult(run);
     else send({action,command:crypto.randomUUID(),id:run.id,queue:queueId});
   };
   $('runs').oninput=e=>{

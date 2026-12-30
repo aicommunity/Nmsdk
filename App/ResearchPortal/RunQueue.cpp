@@ -75,6 +75,30 @@ bool interactive(const QJsonObject& row)
     return row.value("mode") == "interactive";
 }
 
+bool replaying(const QJsonObject& row)
+{
+    return row.contains("replayOf");
+}
+
+bool submissionAction(const QJsonValue& value)
+{
+    return value == "submit" || value == "replay";
+}
+
+void addComparison(const QJsonObject& row, QJsonObject& out)
+{
+    const auto state = row.value("state");
+    if (state=="completed") out.insert("receiptSha256",row.value("receiptSha256"));
+    if (!replaying(row)) return;
+    out.insert("replayOf",row.value("replayOf"));
+    out.insert("originalReceiptSha256",row.value("originalReceiptSha256"));
+    const auto completed=state=="completed";
+    const auto terminal=state=="failed" || state=="cancelled";
+    out.insert("comparison",completed ? row.value("comparison").toString() :
+               terminal ? QStringLiteral("unavailable") : QStringLiteral("pending"));
+    out.insert("firstDifference",completed ? row.value("firstDifference").toString() : QString());
+}
+
 bool schedulePending(const QJsonObject& row)
 {
     return interactive(row) && row.value("confirmed").toInt() != row.value("scheduled").toInt();
@@ -121,6 +145,8 @@ bool readSchedule(const QJsonObject& row, const QJsonObject& commands, Id channe
 bool control(const QString& dir, const QJsonObject& row, const QJsonObject& commands,
              const ExperimentRecord& job, QString& error)
 {
+    if (replaying(row))
+        return saveReplayControl(dir,job,row.value("desired").toString(),row.value("command").toString(),error);
     Fig5Schedule schedule;
     if (!readSchedule(row, commands, job.channels.front().channelId, schedule, error)) return false;
     return saveControl(dir, job, row.value("desired").toString(), row.value("command").toString(),
@@ -164,7 +190,8 @@ bool validProgress(QJsonObject& row, const QJsonObject& commands, const Experime
 }
 
 bool confirmedProgress(QJsonObject& row, const QJsonObject& commands, const ExperimentRecord& job,
-                       const QString& progressPath, const QJsonObject& progress, const QDateTime& current)
+                       const QString& progressPath, const QJsonObject& progress, const QDateTime& current,
+                       const BackgroundReplay* replay = nullptr)
 {
     const int ticks = progress.value("ticks").toInt(-1);
     const auto actual = progress.value("state").toString();
@@ -175,7 +202,16 @@ bool confirmedProgress(QJsonObject& row, const QJsonObject& commands, const Expe
         progress.value("seconds").toDouble(-1) != ticks/8000.0 ||
         (actual != "running" && actual != "paused") ||
         std::abs(QFileInfo(progressPath).lastModified().msecsTo(current)) > heartbeatTimeout ||
-        !validProgress(row,commands,job,progress,ticks)) return false;
+        (!replay && !validProgress(row,commands,job,progress,ticks))) return false;
+    if (replay) {
+        QString error;
+        if (!validReplayProgress(*replay,progress,error)) return false;
+        if (interactive(row)) {
+            if (progress.value("scheduled")!=row.value("scheduled") ||
+                progress.value("applied").toInt()<row.value("applied").toInt()) return false;
+            row.insert("applied",progress.value("applied"));
+        }
+    }
     return true;
 }
 
@@ -247,6 +283,7 @@ bool RunQueue::open(QString& error)
             return fail(error, "Cannot read queue index");
         QSet<QString> ids;
         QSet<QString> submissions, stimuli;
+        QMap<QString,QJsonObject> originals;
         int active = 0;
         for (const auto& value : std::as_const(rows_)) {
             const auto row = value.toObject();
@@ -265,26 +302,54 @@ bool RunQueue::open(QString& error)
             const auto current = commands_.value(row.value("command").toString())
                                      .toObject().value("request").toObject();
             const auto action = current.value("action").toString();
-            const auto expected = action == "submit" ? (current.value("paused").toBool() ? "pause" : "run") :
+            const auto expected = submissionAction(action) ? (current.value("paused").toBool() ? "pause" : "run") :
                                   action == "stimulate" ? QStringLiteral("pause") :
                                   (action == "resume" ? QStringLiteral("run") : action);
-            Fig5Schedule events;
-            if (submitted.value("mode") != row.value("mode") || !readSchedule(row, commands_, 1, events, error))
-                return fail(error, "Inconsistent experiment mode or schedule");
+            if (replaying(row)) {
+                const auto primary = originals.value(row.value("replayOf").toString());
+                const auto token = row.value("originalReceiptSha256");
+                if (primary.isEmpty() || submitted.value("action")!="replay" ||
+                    submitted.value("replayOf")!=row.value("replayOf") ||
+                    submitted.value("originalReceiptSha256")!=token || primary.value("receiptSha256")!=token ||
+                    primary.value("experiment")!=row.value("experiment") ||
+                    primary.value("mode")!=row.value("mode") || primary.value("source")!=row.value("source") ||
+                    !validId(row.value("instanceId").toString()) ||
+                    !designer::validDigest(row.value("approvalSha256").toString()) ||
+                    action=="stimulate" || row.contains("events"))
+                    return fail(error, "Inconsistent replay reference");
+                if (interactive(row)) {
+                    const auto applied=row.value("applied").toInt(-1);
+                    const auto total=primary.value("scheduled").toInt(-1);
+                    if (total<0 || row.value("scheduled")!=total || row.value("confirmed")!=total ||
+                        applied<0 || applied>total || (state=="completed" && applied!=total) ||
+                        (row.contains("unconfirmed") && (state!="failed" ||
+                         !validId(row.value("unconfirmed").toString()) ||
+                         row.value("unconfirmed").toString().toULongLong()>quint64(total))))
+                        return fail(error,"Invalid replay counts");
+                } else if (row.contains("scheduled") || row.contains("applied") ||
+                           row.contains("confirmed") || row.contains("unconfirmed"))
+                    return fail(error,"Unexpected replay counts");
+            } else {
+                Fig5Schedule events;
+                if (submitted.value("action")!="submit" ||
+                    submitted.value("experiment")!=row.value("experiment") ||
+                    submitted.value("mode")!=row.value("mode") || !readSchedule(row,commands_,1,events,error))
+                    return fail(error, "Inconsistent experiment mode or schedule");
+                originals.insert(id,row);
+            }
             const auto keys = row.value("events").toArray();
             if ((schedulePending(row) && (action != "stimulate" || desired != "pause")) ||
                 (action == "stimulate" && (keys.isEmpty() || keys.last() != row.value("command"))))
                 return fail(error, "Incorrect last stimulus");
             for (const auto& key : keys) stimuli.insert(key.toString());
-            if (submitted.value("action") != "submit" || submitted.value("experiment") != row.value("experiment") ||
-                desired != expected || row.value("targetTicks") != 3200 ||
+            if (desired != expected || row.value("targetTicks") != 3200 ||
                 (state == "completed" && ticks != 3200) ||
                 (state == "cancelled" && desired != "cancel") ||
                 (activeState(state) && state != "checking" && !row.contains("issued")))
                 return fail(error, "Command does not match run");
-            if (designer::validSubmission(submitted)
+            if (!replaying(row) && (designer::validSubmission(submitted)
                     ? !designer::matchesSource(submitted,row.value("source").toObject())
-                    : row.contains("source"))
+                    : row.contains("source")))
                 return fail(error,"Inconsistent Designer source");
             if (row.value("initiatedBy") != submission.value("initiatedBy"))
                 return fail(error,"Inconsistent submission origin");
@@ -307,7 +372,7 @@ bool RunQueue::open(QString& error)
             const auto request = event.value("request").toObject();
             const auto id = event.value("id").toString();
             if (!ids.contains(id) || request.value("command") != it.key() ||
-                (request.value("action") == "submit" ? !submissions.contains(it.key()) : request.value("id") != id) ||
+                (submissionAction(request.value("action")) ? !submissions.contains(it.key()) : request.value("id") != id) ||
                 (event.contains("initiatedBy") && event.value("initiatedBy") != "window") ||
                 (request.value("action") == "stimulate") != stimuli.contains(it.key()) ||
                 !validRequest(request,originOf(event)))
@@ -338,16 +403,64 @@ bool RunQueue::replace(int index, const QJsonObject& row, QString& error)
     return persist(next, commands_, error);
 }
 
-bool RunQueue::readRequest(const QJsonObject& row, ExperimentRecord& job, QString& error) const
+// Rebuild the approval from the original queue, including the UUID-to-ordinal
+// mapping. Never use a worker's output schedule to approve that worker.
+bool RunQueue::approvalFor(const QJsonObject& row, QJsonObject& approval, QString& error) const
+{
+    QJsonObject primary;
+    for (const auto& entry : rows_) {
+        if (entry.toObject().value("id")==row.value("replayOf")) {
+            primary=entry.toObject();
+            break;
+        }
+    }
+    if (primary.isEmpty() || replaying(primary) || primary.value("state")!="completed" ||
+        row.value("originalReceiptSha256")!=primary.value("receiptSha256") ||
+        !designer::sameSource(primary.value("source").toObject(),row.value("source").toObject()) ||
+        primary.value("mode")!=row.value("mode") || row.value("experiment")!=primary.value("experiment"))
+        return fail(error,"Primary replay reference changed");
+    const auto origin=originOf(row)==Interface::Window ? "window":"browser";
+    approval={{"version",2},{"runId",row.value("id")},{"instanceId",row.value("instanceId")},
+              {"replayOf",row.value("replayOf")},{"initiatedBy",origin},
+              {"requestSha256",primary.value("requestSha256")},{"receiptSha256",primary.value("receiptSha256")}};
+    if (interactive(row)) {
+        const auto source=primary.value("source").toObject();
+        const auto channel=source.isEmpty() ? Id(1) : designer::sourceId(source,"channel");
+        Fig5Schedule events;
+        if (!readSchedule(primary,commands_,channel,events,error) ||
+            primary.value("scheduled")!=row.value("scheduled") ||
+            primary.value("confirmed")!=row.value("scheduled") ||
+            primary.value("applied")!=row.value("scheduled"))
+            return fail(error,"Primary schedule is incomplete");
+        approval.insert("schedule",encodeSchedule(events));
+    }
+    return !row.contains("approvalSha256") || row.value("approvalSha256")==digest(compact(approval)) ||
+           fail(error,"Replay approval changed");
+}
+
+bool RunQueue::readRequest(const QJsonObject& row, ExperimentRecord& job, QString& error,
+                           BackgroundReplay* replay) const
 {
     const auto dir = folder(row);
-    if (!loadJob(dir, job, error)) return false;
+    if (replaying(row)) {
+        QJsonObject approval;
+        BackgroundReplay other;
+        auto& context=replay ? *replay : other;
+        if (!approvalFor(row,approval,error) ||
+            !loadQueuedReplay(dir,approval,row.value("engineSha256").toString(),context,error)) return false;
+        job=context.job;
+    } else if (!loadJob(dir, job, error)) return false;
     return sameRequest(row, job, fileDigest(dir + "/request.json")) || fail(error, "Request identity changed");
 }
 
 bool RunQueue::sameRequest(const QJsonObject& row, const ExperimentRecord& job, const QString& sha) const
 {
-    return !sha.isEmpty() && row.value("requestSha256").toString() == sha &&
+    const auto prior=job.run.replayOf;
+    return bool(prior)==replaying(row) &&
+           (!prior || (row.value("replayOf")==QString::number(*prior) &&
+                       row.value("instanceId")==QString::number(job.run.instance.instanceId) &&
+                       row.value("engineSha256")==job.initial.engineSha256)) &&
+           !sha.isEmpty() && row.value("requestSha256").toString() == sha &&
            QString::number(job.run.runId) == row.value("id").toString() &&
            job.initial.experiment == row.value("experiment").toString() &&
            job.run.initiatedBy == originOf(row) &&
@@ -374,6 +487,7 @@ QJsonObject RunQueue::list() const
             item.insert(key, row.value(key));
         if (row.contains("source"))
             item.insert("source",designer::publicSource(row.value("source").toObject()));
+        addComparison(row,item);
         runs.append(item);
     }
     return {{"ok",true},{"runs",runs}};
@@ -401,6 +515,8 @@ void RunQueue::handle(DesktopDirectory& desktops, const QJsonObject& command, De
     }
     const auto origin = action == "window" ? Interface::Window : Interface::Browser;
     auto request = origin == Interface::Window ? command.value("request").toObject() : command;
+    if (origin==Interface::Browser && action=="replay" && !request.contains("queue"))
+        return reply(reject("workspace_changed"));
     if (request.contains("queue")) {
         if (origin != Interface::Browser) return reply(reject("invalid_command"));
         if (request.take("queue") != queueId()) return reply(reject("workspace_changed"));
@@ -449,6 +565,45 @@ void RunQueue::submitDesigner(DesktopDirectory& desktops, const QJsonObject& req
     });
 }
 
+QJsonObject RunQueue::prepareReplay(const QJsonObject& request, Interface origin, QJsonObject& row) const
+{
+    QJsonObject primary;
+    for (const auto& item:rows_) {
+        if (item.toObject().value("id")==request.value("replayOf")) {
+            primary=item.toObject();
+            break;
+        }
+    }
+    if (primary.value("state")!="completed" || replaying(primary)) return reject("replay_unavailable");
+    if (primary.value("receiptSha256")!=request.value("originalReceiptSha256")) return reject("replay_changed");
+    const auto command=request.value("command");
+    row={{"id",newId()},{"instanceId",newId()},{"created",now()},{"experiment",primary.value("experiment")},
+         {"submission",command},{"command",command},{"state","queued"},{"ticks",0},{"targetTicks",3200},
+         {"diagnostic",QString()},{"desired",request.value("paused").toBool()?"pause":"run"},
+         {"replayOf",primary.value("id")},{"originalReceiptSha256",primary.value("receiptSha256")}};
+    if (origin==Interface::Window) row.insert("initiatedBy","window");
+    if (primary.contains("source")) row.insert("source",primary.value("source"));
+    if (interactive(primary)) {
+        row.insert("mode","interactive");
+        row.insert("scheduled",primary.value("scheduled"));
+        row.insert("confirmed",primary.value("scheduled"));
+        row.insert("applied",0);
+    }
+    QString error;
+    ExperimentRecord first;
+    QJsonObject approval;
+    if (!readRequest(primary,first,error) || !approvalFor(row,approval,error)) return reject("replay_unavailable");
+    const auto engine=fileDigest(executable_);
+    if (first.initial.engineSha256!=engine) return reject("replay_changed");
+    BackgroundReplay replay;
+    if (!createQueuedReplay(folder(row),approval,engine,replay,error)) return reject("replay_unavailable");
+    row.insert("engineSha256",engine);
+    row.insert("requestSha256",fileDigest(folder(row)+"/request.json"));
+    row.insert("approvalSha256",digest(compact(approval)));
+    if (!sameRequest(row,replay.job,row.value("requestSha256").toString())) return reject("replay_unavailable");
+    return {};
+}
+
 QJsonObject RunQueue::change(const QJsonObject& request, Interface origin, const QJsonObject& source)
 {
     const auto action = request.value("action").toString();
@@ -467,8 +622,14 @@ QJsonObject RunQueue::change(const QJsonObject& request, Interface origin, const
     auto next = rows_;
     auto id = request.value("id").toString();
     int ordinal = 0;
-    if (action == "submit") {
-        if (next.size() >= maxRuns) return reject("queue_full");
+    if (submissionAction(action) && next.size() >= maxRuns) return reject("queue_full");
+    if (action=="replay") {
+        QJsonObject row;
+        const auto failure=prepareReplay(request,origin,row);
+        if (!failure.isEmpty()) return failure;
+        id=row.value("id").toString();
+        next.append(row);
+    } else if (action == "submit") {
         id = newId();
         ExperimentRecord job;
         job.run = {id.toULongLong(), owner_.toULongLong(), {5, 1},
@@ -516,6 +677,7 @@ QJsonObject RunQueue::change(const QJsonObject& request, Interface origin, const
         } else {
             if (schedulePending(row)) return reject("schedule_pending");
             if (action == "stimulate") {
+                if (replaying(row)) return reject("replay_read_only");
                 if (!interactive(row)) return reject("interactive_only");
                 if (state != "paused" || row.value("desired") != "pause") return reject("invalid_transition");
                 if (request.value("tick").toInt() < row.value("ticks").toInt()) return reject("schedule_late");
@@ -555,8 +717,22 @@ bool RunQueue::acceptReceipt(QJsonObject& row, const ExperimentRecord& job, QByt
     Fig5Schedule schedule;
     ExperimentRecord record;
     Id uncertain = 0;
-    if (!readSchedule(row, commands_, job.channels.front().channelId, schedule, error) ||
-        !loadResult(dir, job, end, trace, error, interactive(row) ? &schedule : nullptr, &record, &uncertain))
+    if (replaying(row)) {
+        QJsonObject approval;
+        BackgroundReplayResult result;
+        if (!approvalFor(row,approval,error) ||
+            !loadQueuedReplayResult(dir,approval,job.initial.engineSha256,result,error)) return false;
+        trace=std::move(result.trace);
+        record=std::move(result.record);
+        uncertain=result.unconfirmed;
+        if (!record.result) return fail(error,"Missing replay result");
+        end=*record.result;
+        if (end.outcome==Outcome::Completed) {
+            row.insert("comparison",result.matches?"match":"different");
+            row.insert("firstDifference",result.matches ? QString() : result.firstDifference.message());
+        }
+    } else if (!readSchedule(row, commands_, job.channels.front().channelId, schedule, error) ||
+               !loadResult(dir, job, end, trace, error, interactive(row) ? &schedule : nullptr, &record, &uncertain))
         return false;
     if (end.outcome == Outcome::Cancelled && row.value("desired") != "cancel")
         return fail(error, "Unexpected cancellation");
@@ -565,7 +741,7 @@ bool RunQueue::acceptReceipt(QJsonObject& row, const ExperimentRecord& job, QByt
         return fail(error, "Changed terminal receipt");
     if (!ended(row,end,error)) return false;
     if (interactive(row)) {
-        row.insert("confirmed", int(schedule.size()));
+        row.insert("confirmed", replaying(row)?row.value("scheduled").toInt():int(schedule.size()));
         row.insert("applied", int(record.changes.size()));
         if (uncertain) row.insert("unconfirmed", QString::number(uncertain));
         else row.remove("unconfirmed");
@@ -602,6 +778,7 @@ QJsonObject RunQueue::result(int index)
     }
     if (!job.initial.source.isEmpty()) response.insert("source",designer::publicSource(job.initial.source));
     if (job.run.initiatedBy == Interface::Window) response.insert("initiatedBy","window");
+    addComparison(row,response);
     return response;
 }
 
@@ -651,7 +828,7 @@ void RunQueue::launch(QJsonObject& row, const ExperimentRecord& job, QString& er
         error = "Console changed during validation";
         return;
     }
-    if (!makeWorkingCopy(dir,job,"work",error) ||
+    if ((!replaying(row) && !makeWorkingCopy(dir,job,"work",error)) ||
         !control(dir,row,commands_,job,error)) return;
     row.insert("delivered",row.value("command"));
     row.insert("validationSha256",digest(log));
@@ -662,7 +839,8 @@ void RunQueue::launch(QJsonObject& row, const ExperimentRecord& job, QString& er
 void RunQueue::inspect(QJsonObject& row, QString& error)
 {
     ExperimentRecord job;
-    if (!readRequest(row,job,error)) return;
+    BackgroundReplay replay;
+    if (!readRequest(row,job,error,&replay)) return;
     const auto dir = folder(row);
     const auto state = row.value("state").toString();
     const auto action = row.value("desired").toString();
@@ -680,7 +858,10 @@ void RunQueue::inspect(QJsonObject& row, QString& error)
     }
     if (state == "queued") {
         if (action == "cancel") {
-            if (!QFileInfo::exists(dir + "/receipt.json")) {
+            if (replaying(row)) {
+                if (!QFileInfo::exists(dir+"/receipt.json") &&
+                    !cancelQueuedReplay(dir,replay.approval,job.initial.engineSha256,error)) return;
+            } else if (!QFileInfo::exists(dir + "/receipt.json")) {
                 std::optional<Fig5Journal> journal;
                 if (interactive(row)) {
                     journal = Fig5Journal::begin(job,stimulusFor(job).amplitude,error);
@@ -743,7 +924,7 @@ void RunQueue::inspect(QJsonObject& row, QString& error)
     const int ticks = progress.value("ticks").toInt(-1);
     const auto actual = progress.value("state").toString();
     if (progress.isEmpty() && !overdue && !QFileInfo::exists(progressPath)) return;
-    if (!confirmedProgress(row,commands_,job,progressPath,progress,current)) {
+    if (!confirmedProgress(row,commands_,job,progressPath,progress,current,replaying(row)?&replay:nullptr)) {
         row.insert("state","disconnected");
         row.insert("diagnostic","Waiting for confirmed worker progress");
         return;
@@ -824,7 +1005,9 @@ void RunQueue::tick()
             const auto dir = folder(row);
             QProcess worker;
             worker.setProgram(executable_);
-            worker.setArguments({"--portal-run",dir});
+            if (replaying(row))
+                worker.setArguments({"--portal-replay-ready",dir,row.value("approvalSha256").toString()});
+            else worker.setArguments({"--portal-run",dir});
             worker.setWorkingDirectory(dir);
             worker.setStandardInputFile(QProcess::nullDevice());
             worker.setStandardOutputFile(dir + "/worker.log");

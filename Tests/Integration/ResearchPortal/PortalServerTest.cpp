@@ -216,6 +216,8 @@ void bridge(PortalServer& server)
     const auto projectSubmit = QByteArray(capture).replace("\"capture\"",
         R"("submit","experiment":"project:variant:Fig5","paused":false)");
     const QByteArray pause = R"({"action":"pause","command":"a1234567-89ab-4cde-8fed-0123456789ab","id":"17"})";
+    const auto replayQueue = compact({{"action","replay"},{"command","a1234567-89ab-4cde-8fed-0123456789ab"},
+        {"replayOf","17"},{"originalReceiptSha256",QString(64,'b')},{"paused",true},{"queue",QString(64,'a')}});
     const QByteArray windowList = R"({"action":"windowList"})";
     const auto window = [](const QByteArray& inner) {
         return compact({{"action","window"},{"owner","1"},{"machine","2"},
@@ -261,6 +263,13 @@ void bridge(PortalServer& server)
             QByteArray(projectSubmit).replace("}",",\"path\":\"private\"}"),
             QByteArray(projectSubmit).replace("}",",\"dirty\":false}")})
         status(exchange(server, post(invalid)), 400);
+    for (const auto& invalid : {QByteArray(replayQueue).replace("\"17\"","17"),
+            QByteArray(replayQueue).replace("\"17\"","\"017\""),QByteArray(replayQueue).replace("true","0"),
+            QByteArray(replayQueue).replace(QByteArray(64,'b'),QByteArray(64,'B')),
+            QByteArray(replayQueue).replace("}",",\"mode\":\"interactive\"}"),
+            QByteArray(replayQueue).replace("}",",\"replayOf\":\"17\"}"),
+            QByteArray(replayQueue).replace("originalReceiptSha256","receiptSha256")})
+        status(exchange(server,post(invalid)),400);
     for (const auto* path : {"/api/runs/0/result", "/api/runs/01/result", "/api/runs/-1/result",
                              "/api/runs/18446744073709551616/result", "/api/runs/17/file"})
         status(exchange(server, get(path)), 404);
@@ -364,6 +373,16 @@ void bridge(PortalServer& server)
         CHECK(received.takeFirst() == QJsonDocument::fromJson(body).toJson(QJsonDocument::Compact) + '\n');
     }
 
+    reply=R"({"ok":true,"id":"18"})";
+    status(exchange(server,post(replayQueue)),200);
+    CHECK(received.takeFirst()==replayQueue+'\n');
+    reply=R"({"ok":false,"error":"replay_changed"})";
+    status(exchange(server,post(replayQueue)),409);
+    CHECK(received.takeFirst()==replayQueue+'\n');
+    reply=R"({"ok":true,"id":"19","private":true})";
+    status(exchange(server,post(replayQueue)),502);
+    CHECK(received.takeFirst()==replayQueue+'\n');
+    reply=previousReply;
     const auto editObject = QJsonDocument::fromJson(edit).object();
     const auto id = editObject.value("id");
     const auto encode = [](const QJsonObject& value) {
@@ -917,6 +936,9 @@ void bridge(PortalServer& server)
         QTimer::singleShot(4000,&loop,&QEventLoop::quit);
         if (statusLine.isEmpty()) loop.exec();
         CHECK(received.size() == 1 && received.takeFirst() == command + '\n');
+        if (statusLine != expected)
+            std::fprintf(stderr,"Unexpected status %s (expected %s, %d bytes)\n",
+                         statusLine.constData(),expected.constData(),int(reply.size()));
         CHECK(statusLine == expected);
         if (expected == "502 Bad Gateway") CHECK(body.contains("invalid_dispatcher_reply"));
         else CHECK(body == reply);
@@ -948,8 +970,11 @@ void bridge(PortalServer& server)
     reply.remove(1,queueField.size());
     reply.insert(1,identity);
     native(windowList,"502 Bad Gateway");
-    reply = "{\"ok\":true,\"runs\":[\"" + QByteArray(5 * 1024 * 1024,'x') + "\"]}";
+    // Include a valid identity so only the transport limit can reject this response.
+    reply = "{\"ok\":true,\"runs\":[\"" + QByteArray(7 * 1024 * 1024,'x') + "\"]}";
+    reply.insert(1,queueField);
     status(exchange(server,list), 502);
+    reply.remove(1,queueField.size());
     reply.insert(1,identity);
     native(windowList,"502 Bad Gateway");
     for (const auto& invalid : {QJsonValue(1),QJsonValue(""),QJsonValue("00"),QJsonValue("18446744073709551616")}) {

@@ -164,11 +164,25 @@
               <button type="button" class="quiet" data-action="resume">Продолжить</button>
               <button type="button" class="quiet" data-action="cancel">Отменить</button>
               <button type="button" class="quiet" data-action="result" aria-controls="runResult">Открыть результат</button>
+              <button type="button" class="quiet" data-action="replay" aria-expanded="false" hidden>Повторить расчёт…</button>
             </div>
             <p class="runSource"></p>
+            <p class="runReplayStatus" hidden></p>
             <p class="scheduleStatus" role="status" aria-atomic="true" hidden></p>
             <p class="diagnostic" hidden></p>
           </li>
+        </template>
+        <template id="queueReplayTemplate">
+          <div id="queueReplay" role="group" aria-labelledby="queueReplayTitle">
+            <strong id="queueReplayTitle"></strong>
+            <p id="queueReplayPlan"></p>
+            <p>SHA-256 первичной квитанции <code id="queueReplayReceipt"></code></p>
+            <div class="launch">
+              <label><input id="queueReplayPaused" type="checkbox" checked> Начать с паузы</label>
+              <button type="button" class="primary" id="queueReplayCommit">Запустить повтор</button>
+              <button type="button" class="quiet" id="queueReplayCancel">Вернуться</button>
+            </div>
+          </div>
         </template>
         <template id="stimulusTemplate">
           <form class="stimulusForm" autocomplete="off">
@@ -187,6 +201,12 @@
           <button class="link" id="backToQueue">К очереди ↑</button>
         </div>
         <p id="runSource"></p>
+        <p id="runComparison" hidden></p>
+        <details id="runReceipts">
+          <summary>Контрольные суммы квитанций</summary>
+          <p>SHA-256 этого расчёта <code id="runReceipt"></code></p>
+          <p hidden>SHA-256 первичного расчёта <code id="runOriginalReceipt"></code></p>
+        </details>
         <details id="runJournal" class="panel" hidden>
           <summary>Журнал изменений амплитуды <span id="runChangeCount"></span></summary>
           <p id="runJournalHint"></p>

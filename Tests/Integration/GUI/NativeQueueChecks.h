@@ -1,6 +1,7 @@
 #pragma once
 
 #include "NativeRecoveryChecks.h"
+#include "NativeReplayChecks.h"
 #include <QAction>
 #include <QCheckBox>
 #include <QDialog>
@@ -108,6 +109,10 @@ inline void nativeQueue(QWidget& window, const QDir& steps, Check check, Wait wa
     path->setText(QDir::toNativeSeparators(workspace));
     click("nmConnect");
     await("queue connected", [&] { return online() && button("nmPrepare")->isEnabled(); });
+    if (steps.exists("replay.flag")) {
+        nativeReplay(dialog.data(),steps,workspace,check,waitFor,announce,click,await,record,row);
+        return;
+    }
     if (steps.exists("schedule.flag")) {
         auto* interactive = dialog->findChild<QCheckBox*>("nmInteractive");
         auto* tick = dialog->findChild<QLineEdit*>("nmStimulusTick");

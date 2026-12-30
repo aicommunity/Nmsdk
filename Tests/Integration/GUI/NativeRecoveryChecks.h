@@ -37,10 +37,12 @@ inline void nativeRecovery(QDialog* dialog,const QDir& steps,QLineEdit* path,QTa
                 const auto bytes=socket->readLine();
                 const auto command=QJsonDocument::fromJson(bytes).object();
                 const auto run=[](const QString& id,bool complete) {
-                    return QJsonObject{{"id",id},{"created","2026-01-03T12:00:00.000Z"},
+                    QJsonObject row{{"id",id},{"created","2026-01-03T12:00:00.000Z"},
                                        {"experiment","neuron:variant:Fig5"},{"diagnostic",""},
                                        {"ticks",complete?3200:0},{"targetTicks",3200},
                                        {"state",complete?"completed":"paused"}};
+                    if (complete) row.insert("receiptSha256",QString(64,QLatin1Char('a')));
+                    return row;
                 };
                 if (command.value("action")=="windowList") {
                     socket->write(compact({{"ok",true},{"owner","72"},{"machine",machine},

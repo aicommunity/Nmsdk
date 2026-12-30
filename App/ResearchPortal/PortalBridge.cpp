@@ -39,8 +39,9 @@ public:
             // Up to 2000 rows, each with a Designer descriptor and up to
             // 250 diagnostic characters (six bytes each when JSON-escaped).
             runList_ = true;
-            limit_ = 5 * maxReplyBytes;
-        } else if (designer::validSubmission(request) || request.value("action") == "window") {
+            limit_ = 7 * maxReplyBytes; // Include replay IDs, receipt digests and comparison text.
+        } else if (designer::validSubmission(request) || request.value("action") == "window" ||
+                   request.value("action") == "replay") {
             queueAck_ = true;
             limit_ = maxDesignerBytes;
         } else if (opening::request(request)) {
@@ -217,6 +218,9 @@ QByteArray runCommand(bool post, const QByteArray& path, const QByteArray& body)
         const bool archive = designer::validSubmissionMode(object, 4) && object.value("experiment") == "neuron:variant:Fig5" &&
                              object.value("paused").isBool();
         if (!archive && !designer::validSubmission(object)) return {};
+    } else if (action == "replay") {
+        if (object.size()!=5 || !object.value("paused").isBool() ||
+            !designer::validReplayReference(object)) return {};
     } else if (action == "stimulate") {
         const auto tick = object.value("tick").toInt(-1);
         const auto amplitude = object.value("amplitude");
