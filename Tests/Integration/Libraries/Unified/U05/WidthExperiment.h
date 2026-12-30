@@ -263,6 +263,18 @@ public:
         env->DestroyModel();
     }
 
+    // Only the two shared regenerative stages change operating point.
+    // The following record() resets dynamical state, retaining paths.
+    void switchSharedGain(double next) {
+        check(gain && separate.empty() && (next==1.2 || next==1.6),"shared gain transition");
+        for (const auto& node:stems) {
+            NActiveStemLearner::Verify(node,gain);
+            node->Soma->FeedbackGain=next;
+            NActiveStemLearner::Verify(node,next);
+        }
+        gain=next;
+    }
+
     Response record(int r,double threshold,std::ostream& f,const std::string& prefix="",const std::string& label="") {
         const auto& trial=rows.at(r);
         const bool probe=trial.name=="pulse";
