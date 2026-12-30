@@ -20,6 +20,7 @@ inline FixedFig5Stimulus stimulusFor(const ExperimentRecord& job)
 // The console owns the output and receipt after start. Both verify the immutable input.
 QString dispatcherName(const QString& workspace);
 bool verifyOriginalFig5(const QString& folder);
+QJsonObject portableFig5(const QString& folder);
 bool copyOriginalFig5(const QString& source, const QString& destination, QString& error);
 QString digest(const QByteArray& bytes);
 QString fileDigest(const QString& path);

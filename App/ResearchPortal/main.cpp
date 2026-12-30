@@ -38,6 +38,7 @@ int main(int argc, char **argv)
     QHash<QByteArray, QByteArray> types = {
         {"/index.html", "text/html"}, {"/portal.css", "text/css"},
         {"/portal.js", "text/javascript"}, {"/plot.js", "text/javascript"},
+        {"/network.js", "text/javascript"}, {"/network.css", "text/css"},
         {"/iris.js", "text/javascript"}, {"/iris.css", "text/css"}};
     if (!workspace.isEmpty()) types.insert("/dispatch.js", "text/javascript");
     for (auto it = types.cbegin(); it != types.cend(); ++it) {

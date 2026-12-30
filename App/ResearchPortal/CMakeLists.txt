@@ -81,10 +81,39 @@ if(NMSDK_PORTAL_NETWORK)
     target_link_libraries(NeuroModelerComputeTransport PUBLIC Nmsdk::Qt::Core Nmsdk::Qt::Network
         PRIVATE OpenSSL::SSL OpenSSL::Crypto)
 
+    add_library(NeuroModelerComputeConfig STATIC ComputeConfig.cpp ComputeConfig.h ComputeProtocol.h)
+    target_link_libraries(NeuroModelerComputeConfig PUBLIC NeuroModelerComputeTransport NeuroModelerExperimentContract)
+    add_executable(NeuroModelerCompute ComputeMain.cpp)
+    target_link_libraries(NeuroModelerCompute PRIVATE NeuroModelerComputeConfig)
+    set_target_properties(NeuroModelerCompute PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${_portal_dir}")
+    target_sources(NeuroModelerDispatcher PRIVATE ComputeClient.cpp ComputeClient.h)
+    target_compile_definitions(NeuroModelerDispatcher PRIVATE NMSDK_PORTAL_NETWORK)
+    target_link_libraries(NeuroModelerDispatcher PRIVATE NeuroModelerComputeConfig)
+    if(WIN32)
+        # FindOpenSSL may expose only the import libraries. Limit automatic
+        # staging to the matching SDK prefix, never an arbitrary PATH entry.
+        get_filename_component(_ssl_prefix "${OPENSSL_INCLUDE_DIR}" DIRECTORY)
+        set(_ssl_bin "${_ssl_prefix}/bin" CACHE PATH "OpenSSL 3 runtime directory for the portal")
+        if(EXISTS "${_ssl_bin}/libcrypto-3-x64.dll" AND EXISTS "${_ssl_bin}/libssl-3-x64.dll")
+            add_custom_target(NeuroModelerComputeRuntime
+                COMMAND "${CMAKE_COMMAND}" -E make_directory "${_portal_dir}"
+                COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+                    "${_ssl_bin}/libcrypto-3-x64.dll" "${_ssl_bin}/libssl-3-x64.dll" "${_portal_dir}"
+                VERBATIM)
+            add_dependencies(NeuroModelerCompute NeuroModelerComputeRuntime)
+            add_dependencies(NeuroModelerDispatcher NeuroModelerComputeRuntime)
+        endif()
+        if(NOT QT_FEATURE_static)
+            add_dependencies(NeuroModelerCompute NeuroModelerPortal)
+        endif()
+    endif()
     if(BUILD_TESTING)
         add_executable(ComputeTransportTest EXCLUDE_FROM_ALL
             "../../Tests/Integration/ResearchPortal/ComputeTransportTest.cpp")
         target_link_libraries(ComputeTransportTest PRIVATE NeuroModelerComputeTransport)
+        if(TARGET NeuroModelerComputeRuntime)
+            add_dependencies(ComputeTransportTest NeuroModelerComputeRuntime)
+        endif()
         set_target_properties(ComputeTransportTest PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${_portal_dir}")
         if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
             enable_testing()

@@ -422,7 +422,13 @@
   </section>
   <section id="control" class="page prose" hidden>
     <div class="trail">Управление <span>Локальный сеанс</span></div>
-    <h1 id="sessionTitle">Состояние сеанса</h1>
+    <div class="sessionHeading">
+      <h1 id="sessionTitle">Состояние сеанса</h1>
+      <a id="openServers" class="quiet" href="#servers">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M6 6.5h2m-2 11h2M12 10v4"/></svg>
+        Серверы локальной сети <span aria-hidden="true">→</span>
+      </a>
+    </div>
     <article class="panel" id="archiveOnly"><h2>Автономный просмотр</h2>
       <dl class="skills"><dt>Источник данных</dt><dd id="archiveState">Проверка…</dd><dt>Сервис</dt><dd id="address"></dd><dt>Связь с вычислителем</dt><dd>Не подключён</dd></dl>
       <p>Для чтения записи расчёт не запускается. В этой версии нет диспетчера. Состояние других экземпляров NeuroModeler не запрашивается.</p>
@@ -884,6 +890,65 @@
         <p>Запуски и просмотр результатов не меняют ваши отметки в упражнении.</p>
         <a href="#fig5">К архивному упражнению →</a>
       </div>
+    </div>
+  </section>
+  <section id="servers" class="page" hidden aria-labelledby="serversTitle">
+    <div class="trail"><a href="#control">Управление</a><strong>Локальная сеть</strong></div>
+    <div class="heading">
+      <div>
+        <h1 id="serversTitle">Серверы локальной сети</h1>
+        <p>Проверьте, сможет ли выбранный сервер выполнить эксперимент Fig5.</p>
+      </div>
+    </div>
+    <div class="serverGrid">
+      <section class="panel" aria-labelledby="serverCheckTitle">
+        <h2 id="serverCheckTitle">Проверка совместимости</h2>
+        <div id="serverPicker" hidden>
+          <label for="serverSelect">Вычислительный сервер</label>
+          <select id="serverSelect" aria-describedby="serverHint" autocomplete="off"></select>
+          <p id="serverHint">Список хранится на этом компьютере. Подключение произойдёт только по нажатию кнопки.</p>
+          <button type="button" class="primary" id="inspectServer" disabled>Проверить совместимость</button>
+        </div>
+        <p id="serverStatus" role="status" aria-atomic="true" data-state="loading">Читаем список серверов…</p>
+        <button type="button" class="quiet" id="reloadServers" hidden>Обновить список</button>
+        <section id="serverResult" hidden aria-labelledby="serverName">
+          <h3 id="serverName"></h3>
+          <p id="serverComponents"></p>
+          <ul id="serverMissing" hidden></ul>
+          <dl class="serverFacts">
+            <dt>Система</dt><dd id="serverPlatform"></dd>
+            <dt>Номер машины</dt><dd id="serverMachine"></dd>
+            <dt>Мой номер участника</dt><dd id="serverMember"></dd>
+          </dl>
+          <details id="serverDetails">
+            <summary>Идентификаторы и контрольные суммы</summary>
+            <dl class="serverHashes">
+              <dt>Сервер в списке</dt><dd id="serverId"></dd>
+              <dt>Профиль сервера · SHA-256</dt><dd id="serverProfile"></dd>
+              <dt>Программа расчёта · SHA-256</dt><dd id="serverEngine"></dd>
+              <dt>Проект Fig5 · SHA-256</dt><dd id="serverProject"></dd>
+              <dt>Идентификатор привязки</dt><dd id="serverBinding"></dd>
+            </dl>
+          </details>
+        </section>
+      </section>
+      <aside class="panel" aria-labelledby="serverProjectTitle">
+        <div class="panelHead"><h2 id="serverProjectTitle">Общий проект</h2><span class="tag">Fig5</span></div>
+        <p>Каждый исследователь работает со своей копией. В ней можно изменить число сегментов тела нейрона CSNM с одного на два или три. У модели IaF остаётся один сегмент.</p>
+        <h3>Какие данные передаются</h3>
+        <p>При обмене проектом передаются пять файлов Fig5. Личные результаты обучения остаются на вашем компьютере.</p>
+        <details>
+          <summary>Состав копии</summary>
+          <ul>
+            <li>Настройки · <code>project.ini</code></li>
+            <li>Модель · <code>Model_00.xml</code></li>
+            <li>Параметры · <code>Parameters_00.xml</code></li>
+            <li>Интерфейс · <code>Interface.xml</code></li>
+            <li>Описание · <code>README.md</code></li>
+          </ul>
+        </details>
+        <p class="serverScope">Здесь доступна только проверка. Она не запускает расчёт и не изменяет проект.</p>
+      </aside>
     </div>
   </section>
 </main>

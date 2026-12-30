@@ -178,6 +178,10 @@ dialog a{display:block;margin:8px 0}
 }
 .dispatchBar,.setup,.commandBar{justify-content:space-between}
 .dispatchBar{margin:8px 0 18px;font-size:15px}
+.sessionHeading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#openServers{font-weight:600;text-decoration:none;max-width:100%}
+#openServers svg{flex-shrink:0}
+#openServers:hover{text-decoration:underline}
 #connection{color:var(--muted);gap:8px}
 #connection::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
 #connection[data-state=online],#runs [data-state=completed] .runState,#runs [data-state=running] .runState{color:var(--green)}

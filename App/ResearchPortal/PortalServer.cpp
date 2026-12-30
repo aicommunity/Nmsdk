@@ -1,4 +1,5 @@
 #include "PortalServer.h"
+#include "ComputeProtocol.h"
 #include "PortalBridge.h"
 #include "IrisProtocol.h"
 #include "RunFiles.h"
@@ -255,7 +256,7 @@ void PortalServer::readRequest(QTcpSocket* client, QTimer* expiry)
     if (!validPath(path)) return respond(client, head, "400 Bad Request");
     if (api) {
         const bool postOnly = path == "/api/designer" || path == "/api/lab";
-        const bool writable = path == "/api/runs" || path == "/api/instances" || path == "/api/iris2022";
+        const bool writable = path == "/api/servers" || path == "/api/runs" || path == "/api/instances" || path == "/api/iris2022";
         if (!post && (postOnly || parts.front() != "GET"))
             return respond(client, head, "405 Method Not Allowed", nullptr,
                            postOnly ? "POST" : writable ? "GET, POST" : "GET");
@@ -272,6 +273,7 @@ void PortalServer::readRequest(QTcpSocket* client, QTimer* expiry)
         // Never start a second command on the same connection while waiting for IPC.
         disconnect(client, &QTcpSocket::readyRead, this, nullptr);
         client->readAll();
+        if (path == "/api/servers") expiry->start(network::socketTimeoutMs);
         if (path == "/api/iris2022") expiry->start(iris::socketLifetimeMs);
         dispatch(client, dispatcher_, command, [client](const QByteArray& status, const QByteArray& json) {
             if (client->state() != QAbstractSocket::ConnectedState) return;

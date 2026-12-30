@@ -1,0 +1,40 @@
+#servers{overflow-wrap:anywhere}
+.serverGrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:21px}
+.serverGrid>.panel{min-width:0}
+.serverGrid p{margin-top:12px}
+.serverGrid aside h3{margin-top:20px;font-size:16px}
+.serverGrid aside h3+p{margin-top:5px}
+.serverGrid details{margin:12px 0 0}
+.serverGrid summary{display:list-item;padding:8px 0;cursor:pointer;color:var(--green);font-weight:600}
+.serverGrid ul{margin:8px 0 0;padding-left:22px}
+.serverGrid li+li{margin-top:4px}
+.serverGrid code,.serverHashes dd{font:14px/1.5 Consolas,monospace}
+#serverPicker label{display:block;font-weight:600;margin:18px 0 6px}
+#serverSelect{width:100%;min-width:0;min-height:44px;background:white;color:var(--ink);font:inherit;
+  border:1px solid #849f9a;border-radius:8px;padding:8px}
+#serverHint,.serverScope{color:var(--muted);font-size:15px}
+#serverHint{margin-top:7px}
+.serverScope{padding-top:15px;border-top:1px solid var(--stroke)}
+#reloadServers,#inspectServer{margin-top:16px;max-width:100%;min-height:44px}
+#inspectServer[aria-disabled=true]{cursor:wait;background:var(--muted);border-color:var(--muted)}
+#serverStatus{margin-top:18px;padding:12px 15px;border-radius:9px;color:var(--strong);background:var(--paper)}
+#serverStatus[data-state=compatible]{background:var(--mint);font-weight:600}
+#serverStatus:is([data-state=error],[data-state=incompatible]){background:#fff2df;color:#754613}
+#serverMissing{color:#754613}
+#serverResult{margin-top:20px}
+#serverComponents{margin-top:6px}
+.serverFacts,.serverHashes{display:grid;margin:14px 0 0;gap:7px 12px;font-size:15px}
+.serverFacts{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border-bottom:1px solid var(--stroke);padding-bottom:14px}
+.serverGrid dt{color:var(--muted)}
+.serverGrid dd{min-width:0;margin:0;font-weight:600}
+.serverHashes{gap:2px;margin-top:8px}
+.serverHashes dd+dt{margin-top:10px}
+.serverHashes dd{user-select:all;overflow-wrap:anywhere}
+@media(max-width:820px){
+  .serverGrid{grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media(max-width:480px){
+  #inspectServer,#reloadServers{width:100%;padding:10px}
+  .serverFacts{grid-template-columns:minmax(0,1fr);gap:2px}
+  .serverFacts dd+dt{margin-top:6px}
+}
