@@ -5,7 +5,9 @@
 #include <QElapsedTimer>
 #include <QEventLoop>
 #include <QHostAddress>
+#include <QJsonArray>
 #include <QJsonDocument>
+#include <QJsonObject>
 #include <QLocalServer>
 #include <QLocalSocket>
 #include <QNetworkProxy>
@@ -152,6 +154,7 @@ void bridge(PortalServer& server)
     CHECK(workspace.isValid());
     status(exchange(server, request(server, "/api/runs")), 404);
     status(exchange(server, request(server, "/api/instances")), 404);
+    status(exchange(server, request(server, "/api/designer")), 404);
     server.close();
     CHECK(!server.listen(0, "."));
     CHECK(!server.listen(0, workspace.filePath("missing")));
@@ -167,6 +170,12 @@ void bridge(PortalServer& server)
         return "POST /api/runs HTTP/1.1\r\nHost: " + host(server) + "\r\n" + tag + origin + type +
                "Content-Length: " + QByteArray::number(body.size()) + "\r\n\r\n" + body;
     };
+    const auto designerPost = [&](const QByteArray& body) {
+        return post(body).replace("POST /api/runs ", "POST /api/designer ");
+    };
+    const QByteArray inspect = R"({"action":"inspect","id":"18446744073709551615"})";
+    const QByteArray edit = R"({"action":"edit","id":"18446744073709551615","command":"a1234567-89ab-4cde-8fed-0123456789ab","project":"b1234567-89ab-4cde-8fed-0123456789ab","revision":"c1234567-89ab-4cde-8fed-0123456789ab","channel":"d1234567-89ab-4cde-8fed-0123456789ab","component":"PGenerator","property":"Amplitude","value":-0.5})";
+    status(exchange(server, designerPost(edit)), 503);
     const QByteArray list = get("/api/runs");
     const auto unavailable = exchange(server, list);
     status(unavailable, 503);
@@ -221,6 +230,33 @@ void bridge(PortalServer& server)
             QByteArray(pause).replace("pause", "list"), QByteArray(pause).replace("pause", "run"),
             QByteArray(pause).replace("\"17\"", "17"), QByteArray(pause).replace("17", "00")})
         status(exchange(server, post(invalid)), 400);
+    const auto noGet = exchange(server, get("/api/designer"));
+    status(noGet, 405);
+    CHECK(noGet.contains("\r\nAllow: POST\r\n"));
+    status(exchange(server, designerPost(inspect).replace(origin, "")), 403);
+    status(exchange(server, designerPost(edit).replace(origin, "Origin: null\r\n")), 403);
+    status(exchange(server, designerPost(inspect).replace(tag, "")), 403);
+    status(exchange(server, designerPost(edit).replace(type, "Content-Type: text/plain\r\n")), 415);
+    status(exchange(server, post(inspect)), 400);
+    for (const auto& invalid : {pause, submit,
+            QByteArray(inspect).replace("18446744073709551615","18446744073709551616"),
+            QByteArray(inspect).replace("18446744073709551615","01"),
+            QByteArray(inspect).replace("18446744073709551615","0"),
+            QByteArray(inspect).replace("\"18446744073709551615\"","1"),
+            QByteArray(inspect).replace("}",",\"id\":\"17\"}"),
+            QByteArray(inspect).replace("}",",\"path\":\"private\"}"),
+            QByteArray(edit).replace("PGenerator","Generator"),
+            QByteArray(edit).replace("Amplitude","Gain"),
+            QByteArray(edit).replace("a123","A123"),
+            QByteArray(edit).replace("b1234567-89ab-4cde-8fed-0123456789ab","00000000-0000-0000-0000-000000000000"),
+            QByteArray(edit).replace("c1234567-89ab-4cde-8fed-0123456789ab","{c1234567-89ab-4cde-8fed-0123456789ab}"),
+            QByteArray(edit).replace("d123","d"),
+            QByteArray(edit).replace("-0.5","false"),
+            QByteArray(edit).replace("-0.5","null"),
+            QByteArray(edit).replace("-0.5","1e9999"),
+            QByteArray(edit).replace("-0.5","\"0.5\""),
+            QByteArray(edit).replace("-0.5","0,\"value\":1")})
+        status(exchange(server, designerPost(invalid)), 400);
     CHECK(received.isEmpty());
 
     const auto response = exchange(server, list);
@@ -239,6 +275,60 @@ void bridge(PortalServer& server)
         CHECK(received.size() == 1);
         CHECK(received.takeFirst() == QJsonDocument::fromJson(body).toJson(QJsonDocument::Compact) + '\n');
     }
+
+    const auto editObject = QJsonDocument::fromJson(edit).object();
+    const auto id = editObject.value("id");
+    const auto encode = [](const QJsonObject& value) {
+        return QJsonDocument(value).toJson(QJsonDocument::Compact);
+    };
+    QJsonObject view{{"ok",true},{"id",id},{"pid","51"},{"version",1},{"label","Fig5"},
+                     {"project",editObject.value("project")},{"revision",editObject.value("revision")},
+                     {"dirty",true},{"channels",QJsonArray{QJsonObject{{"channel",editObject.value("channel")},
+                           {"index",0},{"amplitude",-0.5}}}}};
+    reply = encode(view);
+    const auto raw = designerPost(inspect);
+    const auto inspected = exchange(server, raw.left(raw.size()-2), raw.right(2));
+    status(inspected, 200);
+    CHECK(inspected.endsWith("\r\n\r\n" + reply));
+    CHECK(received.takeFirst() == inspect + '\n');
+    view.insert("command",editObject.value("command"));
+    view.insert("applied",-0.5);
+    for (bool replayed : {false,true}) {
+        view.insert("replayed",replayed);
+        reply = encode(view);
+        const auto applied = exchange(server, designerPost(edit));
+        status(applied, 200);
+        CHECK(applied.endsWith("\r\n\r\n" + reply));
+        CHECK(received.takeFirst() == encode(editObject) + '\n');
+    }
+    const QJsonObject refused{{"ok",false},{"id",id},{"pid","51"},{"version",1},{"error","revision_conflict"}};
+    reply = encode(refused);
+    const auto rejected = exchange(server, designerPost(edit));
+    status(rejected, 409);
+    CHECK(rejected.endsWith("\r\n\r\n" + reply));
+    reply = encode({{"ok",false},{"error","instance_unavailable"}});
+    status(exchange(server, designerPost(edit)), 503);
+    reply = encode({{"ok",false},{"error","outcome_unknown"}});
+    status(exchange(server, designerPost(edit)), 503);
+    // Neither a forged identity nor unchecked diagnostics may escape to the browser.
+    for (const auto& bad : {QByteArray(encode(refused)).replace("18446744073709551615","17"),
+                             QByteArray(encode(refused)).replace("revision_conflict","private"),
+                             QByteArray(encode(refused)).replace("}",",\"path\":\"private\"}"),
+                             QByteArray(encode(view)).replace("a123","e123")}) {
+        reply = bad;
+        const auto unknown = exchange(server, designerPost(edit));
+        status(unknown, 503);
+        CHECK(unknown.contains("outcome_unknown") && !unknown.contains("private"));
+    }
+    reply = encode({{"ok",true},{"label","private"}});
+    const auto hidden = exchange(server, designerPost(inspect));
+    status(hidden, 502);
+    CHECK(!hidden.contains("private"));
+    reply.clear();
+    received.clear();
+    const auto lost = exchange(server, designerPost(edit), {}, 4500);
+    status(lost, 503);
+    CHECK(lost.contains("outcome_unknown") && received.size() == 1);
 
     reply = R"({"ok":false,"error":"wrong_state"})";
     const auto conflict = exchange(server, post(pause));

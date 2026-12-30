@@ -23,6 +23,7 @@
 #include "ScenarioLauncher.h"
 #ifdef NMSDK_GUI_PRESENCE
 #include "DesktopPresence.h"
+#include "DesignerCommands.h"
 #endif
 #include "../../Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/StructuralTrainingMainWindow.h"
 #include "../../Libraries/Nmsdk-PulseLib/GUI/Qt/NeuronLab/NeuronLabMainWindow.h"
@@ -492,7 +493,7 @@ int main(int argc, char *argv[])
     d->hide();delete d;d=nullptr;
     scenarios::ScenarioController controller;
     using scenarios::local;
-    UGEngineControlWidget* designerHost=nullptr;
+    QPointer<UGEngineControlWidget> designerHost;
     bool startup=true;
     controller.registry.add({"designer",local("Общий (Проектирование)","General (Design)"),
        local("Собирайте модели из компонентов, настраивайте связи и параметры. Запускайте расчёты и наблюдайте сигналы на графиках.",
@@ -613,6 +614,7 @@ int main(int argc, char *argv[])
         return state;
     };
     auto lastStable=readDesktop();
+    NMSDK::portal::DesignerCommands designerCommands;
     NMSDK::portal::DesktopPresence presence;
     presence.start([&]() -> QJsonObject {
         // A modal dialog can run a nested event loop between suspend() and activate().
@@ -623,9 +625,16 @@ int main(int argc, char *argv[])
         }
         lastStable=readDesktop();
         return lastStable;
+    },[&](const QJsonObject& command) -> QJsonObject {
+        if(controller.isSwitching() || !designerHost || controller.activeWindow()!=designerHost.data())
+            return {{"ok",false},{"error","designer_unavailable"}};
+        return designerCommands.handle(*designerHost,projectLabel(application),command);
     });
 #endif
     const int result=a.exec();
+#ifdef NMSDK_GUI_PRESENCE
+    presence.stop();
+#endif
     if(application.GetProjectOpenFlag() && !application.CloseProject())
     {
         qCritical() << "Failed to close the project on exit. Check the project log for autosave errors.";

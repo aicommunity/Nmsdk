@@ -1,5 +1,6 @@
 #include "RunQueue.h"
 #include "DesktopDirectory.h"
+#include "DesktopPresence.protocol.h"
 #include "PilotDataReader.h"
 
 #include <QCommandLineParser>
@@ -41,11 +42,19 @@ void serve(QLocalSocket* client, RunQueue& queue, DesktopDirectory& desktops)
             return;
         }
         QObject::disconnect(client, &QLocalSocket::readyRead, client, nullptr);
-        const auto result = compact(command.size() == 1 && command.value("action") == "instances"
-                                  ? desktops.list() : queue.handle(command));
         // Let the reader close after consuming LF. On Windows closing a named
         // pipe at write completion can discard an unread reply.
-        if (client->write(result + '\n') != result.size() + 1) client->abort();
+        const auto reply = [client](const QJsonObject& result) {
+            if (client->state() != QLocalSocket::ConnectedState) return;
+            const auto response = compact(result) + '\n';
+            if (client->write(response) != response.size()) client->abort();
+        };
+        if (designer::validCommand(command)) {
+            desktops.request(client,command,reply);
+            return;
+        }
+        reply(command.size() == 1 && command.value("action") == "instances"
+              ? desktops.list() : queue.handle(command));
     };
     QObject::connect(client,&QLocalSocket::readyRead,client,receive);
     receive();

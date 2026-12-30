@@ -26,7 +26,8 @@ const messages=new Map([
   ['Failed to start console','Не удалось запустить консольную программу.'],
   ['Console rejected the configuration; see validation.log','Консольная программа отклонила конфигурацию. Подробности в validation.log.']
 ]);
-const isId=id=>typeof id==='string' && /^[1-9]\d*$/.test(id);
+const isId=id=>typeof id==='string' && /^[1-9]\d{0,19}$/.test(id) &&
+  (id.length<20 || id<='18446744073709551615');
 const active=()=>!$('control').hidden && !document.hidden;
 const dates=new Intl.DateTimeFormat('ru-RU',{dateStyle:'short',timeStyle:'medium'});
 let timer, polling, pending, sending=false, loading=false;
@@ -51,6 +52,9 @@ async function request(path,command,controller=new AbortController()) {
   try {
     const reply=await fetch(path,options);
     const value=await reply.json();
+    // Keep the GUI identity on a refusal. A lost edit reply has a different outcome.
+    if(path==='/api/designer' && value?.ok===false && (reply.status===409 ||
+       (reply.status===503 && value.error==='instance_unavailable'))) return value;
     if(reply.status===409 && value?.ok===false && typeof value.error==='string')
       throw new Rejection(messages.get(value.error) || value.error);
     if(!reply.ok || value?.ok!==true) throw Error();
@@ -64,6 +68,16 @@ const scenarios={
   'structural-training':'Структурное обучение'
 };
 let instanceTimer, instanceRequest;
+
+function designerButton(row) {
+  const {instanceId,pid,active,current}=row.dataset;
+  const button=row.querySelector('button[data-action="inspect"]');
+  const selected=designer?.id===instanceId && designer.pid===pid;
+  button.hidden=active!=='designer';
+  button.disabled=button.hidden || current!=='true' || row.querySelector('.instanceProject').dataset.open!=='true' ||
+    !!(designer && !selected && (designer.draft || designer.writing));
+  button.setAttribute('aria-expanded',String(selected));
+}
 
 function instanceRow(item) {
   const {id,pid,connection,active,switching,windows,project}=item;
@@ -102,6 +116,8 @@ function instanceRow(item) {
   row.querySelector('.instanceProject').dataset.open=project.open;
   row.querySelector('.projectLabel').textContent=project.open ? (project.label.trim() || 'Без названия') : 'Не открыт';
   if(project.open) row.querySelector('.projectChannels').textContent='Число каналов — '+project.channels;
+  row.querySelector('button').setAttribute('aria-label','Параметры Проектировщика, PID '+pid);
+  designerButton(row);
   return row;
 }
 
@@ -111,8 +127,12 @@ function showInstances(state,note,rows=[]) {
   const list=$('instances');
   // Keep the text selection and accessibility tree stable between unchanged polls.
   list.hidden=!rows.length;
-  if(rows.length!==list.children.length || rows.some((row,i)=>!row.isEqualNode(list.children[i])))
+  if(rows.length!==list.children.length || rows.some((row,i)=>!row.isEqualNode(list.children[i]))) {
+    const focused=document.activeElement.closest('#instances > li')?.dataset;
     list.replaceChildren(...rows);
+    if(focused) rows.find(row=>row.dataset.instanceId===focused.instanceId && row.dataset.pid===focused.pid)
+      ?.querySelector('button').focus({preventScroll:true});
+  }
 }
 
 async function pollInstances() {
@@ -136,9 +156,252 @@ async function pollInstances() {
   } finally {
     if(controller===instanceRequest) {
       instanceRequest=null;
-      if(active()) instanceTimer=setTimeout(pollInstances,2000);
+      if(active()) {
+        instanceTimer=setTimeout(pollInstances,2000);
+        if(designer) inspectDesigner(designer);
+      }
     }
   }
+}
+
+// The list is replaced during discovery. Keep the edit target and the unsent
+// input outside it, bound to process, project and channel identities.
+let designer;
+const uuid=value=>typeof value==='string' && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(value) &&
+  value!=='00000000-0000-0000-0000-000000000000';
+const decimal=value=>String(value).replace('.',',');
+const designerErrors=new Map([
+  ['project_changed','В Проектировщике сменился проект.'],
+  ['channel_changed','Выбранный канал больше недоступен.'],
+  ['editor_busy','Завершите ввод в Проектировщике.'],
+  ['calculation_active','Идёт расчёт. Дождитесь его окончания.'],
+  ['no_project','Откройте проект в Проектировщике.'],
+  ['designer_unavailable','Перейдите в режим «Проектировщик».'],
+  ['property_unavailable','В этом канале амплитуда генератора недоступна.'],
+  ['command_conflict','Проектировщик отклонил повторный идентификатор команды.'],
+  ['instance_unavailable','Нет связи с выбранным экземпляром.'],
+  ['too_many_channels','Редактор поддерживает проекты до 128 каналов.'],
+  ['unavailable','Не удалось получить параметры Проектировщика.']
+]);
+
+function designerValue() {
+  const text=$('designerValue').value.trim().replace(',','.');
+  if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(text)) return null;
+  const number=Number(text);
+  if(!Number.isFinite(number) || (number===0 && /[1-9]/.test(text.split(/[eE]/)[0]))) return null;
+  return number;
+}
+
+function designerRow(s) {
+  return [...$('instances').children].find(row=>row.dataset.instanceId===s.id && row.dataset.pid===s.pid);
+}
+
+function designerMessage(s,current,value) {
+  if(s.writing) return 'Ждём подтверждения от Проектировщика…';
+  if(s.checking) return 'Получаем параметры выбранного проекта…';
+  if(s.lost) return designerErrors.get(s.error)+(s.draft ?
+    ' Скопируйте нужное значение и сбросьте ввод перед выбором проекта.' :
+    ' Закройте параметры и выберите проект заново.');
+  if(s.gate==='unknown') return s.replayed ?
+    'Получено прежнее подтверждение. Обновите данные и проверьте текущее значение.' :
+    'Результат изменения неизвестен. Обновите данные и сравните значения. Автоматического повтора не будет.';
+  if(s.error) return designerErrors.get(s.error)+' Обновите данные для проверки.';
+  if(s.gate==='conflict') return 'Проект изменился. Нажмите «Обновить» и сверьте значения перед применением. Введённый текст останется в поле.';
+  if(!s.view) return 'Получаем параметры выбранного проекта…';
+  if(!current) return 'В проекте нет каналов.';
+  if(current.amplitude===null) return designerErrors.get('property_unavailable');
+  if(s.draft && value===null) return 'Введите конечное число. Дробную часть можно отделить запятой или точкой.';
+  if(s.draft && value===current.amplitude) return 'В этом канале уже установлено такое значение.';
+  if(s.notice) return s.notice;
+  if(s.draft) return 'Для смены канала или проекта примените правку или сбросьте ввод.';
+  return '';
+}
+
+function renderDesigner() {
+  const s=designer, panel=$('designerPanel');
+  const current=s.view?.channels.find(c=>c.channel===s.channel);
+  const amplitude=current?.amplitude, value=designerValue();
+  const unavailable=!!s.error || amplitude==null;
+  const state=s.writing ? 'editing' : s.lost ? 'unavailable' : s.gate ||
+    (s.error ? 'unavailable' : !s.view ? 'loading' : unavailable ? 'unavailable' :
+      s.draft ? 'editing' : s.applied ? 'applied' : 'ready');
+  Object.assign(panel.dataset,{state,instanceId:s.id,pid:s.pid,project:s.view?.project||'',
+    revision:s.view?.revision||'',channel:s.channel||'',dirty:s.view?.dirty??''});
+  setText($('designerProject'),s.view ? (s.view.label.trim() || 'Без названия') : 'Проект');
+  setText($('designerInstance'),'ID '+s.id+' · PID '+s.pid);
+  setText($('designerDirty'),s.error || s.stale || !s.view ? '' : s.view.dirty ?
+    'В проекте есть несохранённые изменения' : 'Несохранённых изменений нет');
+  setText($('designerReadingLabel'),s.error || s.stale ? 'Последнее значение' : 'Текущее значение');
+  setText($('designerCurrent'),amplitude==null ? '—' : decimal(amplitude));
+  $('designerCurrent').dataset.value=amplitude??'';
+
+  const select=$('designerChannel'), input=$('designerValue'), channels=s.view?.channels||[];
+  if(select.length!==channels.length || channels.some((c,i)=>select.options[i].value!==c.channel))
+    select.replaceChildren(...channels.map(c=>new Option('Канал '+c.index,c.channel)));
+  if(select.value!==s.channel) select.value=s.channel||'';
+  const busy=s.writing || s.checking;
+  select.disabled=busy || s.draft || !!s.error || !current;
+  input.disabled=!s.view || (unavailable && !s.draft);
+  input.readOnly=busy || unavailable;
+  input.setAttribute('aria-invalid',String(s.draft && value===null));
+  $('designerApply').disabled=busy || unavailable || !!s.gate || value===null || value===amplitude;
+  $('designerClose').disabled=s.writing || s.draft;
+  $('designerReset').disabled=busy || !s.draft;
+  $('designerRefresh').disabled=busy || s.lost;
+  setText($('designerNote'),designerMessage(s,current,value));
+  for(const row of $('instances').children) designerButton(row);
+}
+
+function checkDesignerReply(s,reply,edit) {
+  if(reply.ok===false && reply.error==='instance_unavailable') return 'instance_unavailable';
+  if(reply.id!==s.id || reply.pid!==s.pid || reply.version!==1) throw Error();
+  if(!reply.ok) {
+    if(reply.error==='revision_conflict' || designerErrors.has(reply.error)) return reply.error;
+    throw Error();
+  }
+  const {channels,project,revision,label,dirty}=reply;
+  if(!uuid(project) || !uuid(revision) || typeof label!=='string' || label.length>100 ||
+     /[\\/:]/.test(label) || typeof dirty!=='boolean' || !Array.isArray(channels) || channels.length>128 ||
+     channels.some((c,i)=>!uuid(c.channel) || c.index!==i || !(c.amplitude===null || Number.isFinite(c.amplitude))) ||
+     new Set(channels.map(c=>c.channel)).size!==channels.length) throw Error();
+  const selected=channels.find(c=>c.channel===s.channel);
+  if(edit && (reply.command!==edit.command || typeof reply.replayed!=='boolean' ||
+      reply.project!==edit.project || reply.applied!==edit.value || reply.applied!==selected?.amplitude)) throw Error();
+  if(s.view && project!==s.view.project) return 'project_changed';
+  if(s.channel && !selected) return 'channel_changed';
+}
+
+function designerFailure(s,error) {
+  if(error==='revision_conflict') {
+    s.gate='conflict';
+  } else {
+    s.error=error;
+    s.lost=error==='project_changed' || error==='channel_changed';
+  }
+  s.notice='';
+  s.applied=false;
+}
+
+async function inspectDesigner(s,manual=false) {
+  if(s.writing || s.lost || (!manual && s.read)) return;
+  s.read?.abort();
+  const controller=s.read=new AbortController();
+  s.checking=manual;
+  if(manual) renderDesigner();
+  try {
+    const row=designerRow(s);
+    if(row?.dataset.current!=='true') return designerFailure(s,'instance_unavailable');
+    if(row.dataset.active!=='designer') return designerFailure(s,'designer_unavailable');
+    if(row.querySelector('.instanceProject').dataset.open!=='true') return designerFailure(s,'no_project');
+    const reply=await request('/api/designer',{action:'inspect',id:s.id},controller);
+    if(s!==designer || s.read!==controller) return;
+    const failure=checkDesignerReply(s,reply);
+    if(failure) return designerFailure(s,failure);
+    const changed=s.view && reply.revision!==s.view.revision;
+    if(manual) {
+      s.gate='';
+      s.replayed=false;
+      s.notice=s.draft ? 'Ввод сохранён. Сверьте его с текущим значением перед применением.' : '';
+    } else if(changed) {
+      if(s.draft && !s.gate) s.gate='conflict';
+      s.notice='';
+    }
+    if(changed) s.applied=false;
+    if(!s.channel) s.channel=reply.channels[0]?.channel;
+    s.view=reply;
+    s.stale=false;
+    s.error='';
+  } catch {
+    if(s===designer && s.read===controller) designerFailure(s,'unavailable');
+  } finally {
+    if(s===designer && s.read===controller) {
+      s.read=null;
+      s.checking=false;
+      renderDesigner();
+    }
+  }
+}
+
+async function applyDesigner() {
+  const s=designer, value=designerValue();
+  if(!s || !s.draft || value===null || $('designerApply').disabled) return;
+  const command={action:'edit',id:s.id,command:crypto.randomUUID(),project:s.view.project,
+    revision:s.view.revision,channel:s.channel,component:'PGenerator',property:'Amplitude',value};
+  s.read?.abort();
+  s.read=null;
+  s.writing=true;
+  renderDesigner();
+  try {
+    const reply=await request('/api/designer',command);
+    const failure=checkDesignerReply(s,reply,command);
+    if(failure) return designerFailure(s,failure);
+    if(reply.replayed) {
+      // A receipt for an earlier application does not establish the current value.
+      s.gate='unknown';
+      s.replayed=true;
+      return;
+    }
+    s.view=reply;
+    s.applied=true;
+    s.draft=false;
+    $('designerValue').value='';
+    s.notice='Проектировщик подтвердил значение '+decimal(reply.applied)+'.';
+  } catch {
+    s.gate='unknown';
+  } finally {
+    s.writing=false;
+    s.stale=!!s.gate;
+    renderDesigner();
+    if(active() && document.activeElement===document.body) $('designerNote').focus({preventScroll:true});
+    if(s.gate && active()) inspectDesigner(s);
+  }
+}
+
+function bindDesigner() {
+  $('instances').onclick=event=>{
+    const button=event.target.closest('button[data-action="inspect"]');
+    if(!button || button.disabled || button.hidden) return;
+    const {instanceId:id,pid}=button.closest('li').dataset;
+    if(designer?.id!==id || designer.pid!==pid) {
+      designer?.read?.abort();
+      designer={id,pid,draft:false,lost:false,writing:false};
+      $('designerValue').value='';
+      $('designerPanel').hidden=false;
+      inspectDesigner(designer,true);
+    }
+    $('designerTitle').focus({preventScroll:true});
+    $('designerPanel').scrollIntoView({block:'nearest'});
+  };
+  $('designerClose').onclick=()=>{
+    const row=designerRow(designer);
+    designer.read?.abort();
+    designer=null;
+    $('designerPanel').hidden=true;
+    if(row) designerButton(row);
+    const button=row?.querySelector('button');
+    (button && !button.hidden && !button.disabled ? button : $('instanceTitle')).focus();
+  };
+  $('designerChannel').onchange=event=>{
+    designer.channel=event.target.value;
+    designer.notice='';
+    designer.applied=false;
+    renderDesigner();
+  };
+  $('designerValue').oninput=event=>{
+    designer.draft=event.target.value!=='';
+    designer.notice='';
+    designer.applied=false;
+    renderDesigner();
+  };
+  $('designerApply').onclick=applyDesigner;
+  $('designerRefresh').onclick=()=>inspectDesigner(designer,true);
+  $('designerReset').onclick=()=>{
+    $('designerValue').value='';
+    designer.draft=false;
+    designer.notice='';
+    renderDesigner();
+    $('designerTitle').focus();
+  };
 }
 
 function enableControls() {
@@ -392,6 +655,7 @@ async function openResult(id) {
 
 export function start(archiveReady) {
   $('dispatch').hidden=false;
+  bindDesigner();
   restorePending();
   $('submitRun').onclick=()=>send({action:'submit',command:crypto.randomUUID(),experiment,paused:$('startPaused').checked});
   $('retryCommand').onclick=()=>{if(pending) send(pending);};

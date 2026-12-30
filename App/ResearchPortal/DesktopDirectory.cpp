@@ -1,11 +1,13 @@
 #include "DesktopDirectory.h"
 #include "DesktopPresence.h"
+#include "DesktopPresence.protocol.h"
 #include "PortalBridge.h"
 
 #include <QDirIterator>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QLockFile>
+#include <utility>
 
 namespace NMSDK::portal {
 namespace {
@@ -36,7 +38,7 @@ void DesktopDirectory::query(const QString& id, const QString& pid)
         current.pending = false;
         const auto message = QJsonDocument::fromJson(bytes).object();
         const auto state = message.value("state").toObject();
-        if (status != "200 OK" || message.value("ok") != true || message.value("version") != 1
+        if (status != "200 OK" || message.size() != 5 || message.value("ok") != true || message.value("version") != 1
             || message.value("id") != id || message.value("pid") != pid || !validDesktopState(state)) {
             ++current.missed;
             return;
@@ -55,8 +57,7 @@ void DesktopDirectory::discover()
         files.next();
         const auto info = files.fileInfo();
         const auto id = info.completeBaseName();
-        if (info.size() > 4096 || info.isShortcut() || !id.toULongLong()
-            || QString::number(id.toULongLong()) != id) continue;
+        if (info.size() > 4096 || info.isShortcut() || !designer::validId(id)) continue;
         QLockFile marker(info.absoluteFilePath());
         marker.setStaleLockTime(0);
         qint64 pid = 0;
@@ -78,6 +79,25 @@ void DesktopDirectory::discover()
         if (!it->listed && !it->pending) it = entries_.erase(it);
         else ++it;
     }
+}
+
+void DesktopDirectory::request(QObject* client, const QJsonObject& command, Reply reply) const
+{
+    const auto id = command.value("id").toString();
+    const auto it = entries_.constFind(id);
+    // Never use a lock file alone, an unconfirmed endpoint or a cached
+    // disconnected row. There is no fallback to another instance.
+    if (!designer::validCommand(command) || it == entries_.cend() || !it->listed ||
+        it->confirmed < 0 || it->missed || clock_.elapsed() - it->confirmed > connectionDeadline) {
+        reply({{"ok",false},{"error","instance_unavailable"}});
+        return;
+    }
+    // Presence is only a routing hint. The addressed GUI checks the live
+    // project, revision and channel. No second attempt follows a lost reply.
+    dispatch(client,presenceName(folder_,id),QJsonDocument(command).toJson(QJsonDocument::Compact),
+             [reply = std::move(reply)](const QByteArray&,const QByteArray& bytes) {
+        reply(QJsonDocument::fromJson(bytes).object());
+    },it->pid);
 }
 
 QJsonObject DesktopDirectory::list() const

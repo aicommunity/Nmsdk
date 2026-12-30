@@ -1,0 +1,163 @@
+{
+  "stage": "06.02",
+  "scope": "Live Designer PGenerator.Amplitude and channel identity",
+  "stage_status": "running",
+  "rdk": "f7c6e3f133ff8f0abf26b36eb605358cb6ddf4bb",
+  "report": "Designer.md",
+  "report_sha256_lf": "dd1a0b2b3df7a043763473f80379caeb6c1b21b8bec64b17ddd2774d527d7c28",
+  "fig5_sha256_lf": {
+    "Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+    "Model_00.xml": "a41e9ee5f19b0098d21891133a9e58e51ff6ed29882f2c07fd512c39a93afbf0",
+    "Parameters_00.xml": "6a864bd44bb11fc09742d236416d34c43aacd3950765088ca1b55cc5ece1fbc1",
+    "project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7",
+    "README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"
+  },
+  "http_checks": [
+    "two private designers",
+    "same labels and distinct addresses",
+    "origin and marker",
+    "strict command fields",
+    "foreign project",
+    "foreign channel",
+    "edit readback",
+    "duplicate receipt",
+    "command conflict",
+    "stale revision",
+    "concurrent edits",
+    "dispatcher restart",
+    "late replay",
+    "no silent save",
+    "unchanged originals",
+    "empty queue"
+  ],
+  "native_checks": 61,
+  "native_transcript_sha256_lf": "4b9f6ad1b3bde7b486741fd856ee0ee87aabda04be53f5796a1c888a4935bd0e",
+  "hosts": {
+    "W1": {
+      "platform": "Windows",
+      "qt": "5.15.2",
+      "http_result_sha256": "44485af54a99f7ff40c7fa050f03abd0a8767d3364fc4f4ffd4df1b233453387",
+      "gui_sha256": "aaa517d3c521b78cc48a7d8bbe7452111a39c00e6cde8ea10d4fea6fb4111ba9",
+      "manifest_sha256": "19c75326680e593fe35b42614599857ab4ba853cc4e8c58aa89686b767c4d53f",
+      "native": "offscreen"
+    },
+    "W2": {
+      "platform": "Windows",
+      "qt": "5.15.2",
+      "http_result_sha256": "641f961a73ab45149ce6652cedfcaecae9f77f28d507d1f92f26d5f64cfa31df",
+      "gui_sha256": "9b660223599630687993d92de75c3870253c140ed16e50394add9a0be711f127",
+      "manifest_sha256": "d19a97b1dec5ca8050c9a2cb4f57df9fa99b5a2b9cd1485a0306f8473a8c2a02",
+      "native": "offscreen"
+    },
+    "L1": {
+      "platform": "Linux",
+      "qt": "5.15.3",
+      "report_sha256": "115fc5d5bd3250c9436816c6e44334f9a0f125ba128a5d06f2ec2dcb64472302",
+      "gui_sha256": "3aca4132a232a4432a942782b77bde3e10449323a6fa464569a05468ae9ec5c1",
+      "native": "offscreen",
+      "driver_sha256": "e14905c4d8b1ddcd02d87144afcc114fbcaa5eaed3f44f3fdff0438126fe2a4f",
+      "copy_and_reopen": true
+    },
+    "L2": {
+      "platform": "Linux",
+      "qt": "6.2.4",
+      "report_sha256": "c1683d243c8514a57c9f7e81c8b3316f2ad2269ffa9f6d2ad2c8ff95c31d39a4",
+      "gui_sha256": "e1f047c5f95304f961b8dbd69f82559198d784f93ca2391bdb06f51636b4d005",
+      "native": "offscreen",
+      "driver_sha256": "78d89c4a9c64e56a5e85d3d19c06dfac0f44234198fcf4d2076284a5d417452d",
+      "copy_and_reopen": true
+    }
+  },
+  "source_sha256_lf": {
+    "App/NeuroModeler/CMakeLists.txt": "316edd2d6feab07d291e81d3494a559a4191671d7dae8444fecf5e30af9b8544",
+    "App/NeuroModeler/DesignerCommands.cpp": "b1adffdafa46145d22a618c7349ad768676958ec18ba3b6a3faefd4082e7ef49",
+    "App/NeuroModeler/DesignerCommands.h": "15e59f97dbaa6a6544b1a11a196ae25a2ea5788c998255d36fa9aa844274ae56",
+    "App/NeuroModeler/main.cpp": "7b473fe29539f686c6a9a40fca1bfed407203438190a2943543e469fb4f0a207",
+    "App/ResearchPortal/DesktopDirectory.cpp": "e7ec134d42569a0d3f238a27237c0ec8bfe4879dd599ad766374156c4c0d0315",
+    "App/ResearchPortal/DesktopDirectory.h": "c75b9e36d7902d3d99f776944b4a9b44c3322cc2261ee6ea8fb43ba978379fb0",
+    "App/ResearchPortal/DesktopPresence.cpp": "4eebececa2e9bd6b4ad01ad83da295c1a25f21e0fc90846f6224fb57c61f8967",
+    "App/ResearchPortal/DesktopPresence.h": "1947616b9672fd07d97602cb8bb1c9c910141e7fe933b498e38557f4cda930ac",
+    "App/ResearchPortal/DesktopPresence.protocol.h": "b74aa100b4f88fb2011cebbbd970676312361cc8ca08f232203608c3fc00bb6c",
+    "App/ResearchPortal/DispatcherMain.cpp": "f0e1d7acdee68faa54ace0476067f7e0746585349f159f9ef2c422a7d856739b",
+    "App/ResearchPortal/PortalBridge.cpp": "9ce8d6bd80b5be59b98638a3f5028a92a6f63205376b15a138809151c4e2b2ee",
+    "App/ResearchPortal/PortalBridge.h": "fabe129a8724ee4a4ce137b57f72d1c8b974ce43c08168ddac514542d37befd0",
+    "App/ResearchPortal/PortalServer.cpp": "c8629b6e8cedf57e0a47b0b0104a0e274b9710ece49f8e7e623b94c2085c6133",
+    "App/ResearchPortal/web/dispatch.js": "827870afd44261bc2eece09b3261b0a5080aa3de1b05c900bb26fd7f5095a860",
+    "App/ResearchPortal/web/index.html": "1cc202203efe09114d380d2cb34b9ff76f78a065c57b8e2b6cdc7f2dbff7ce91",
+    "App/ResearchPortal/web/portal.css": "3d2f75a93c6162ca6cea1eb64fb3adbf4c83ad9a1adaa78df2de0b25bb6bb3d8",
+    "Rdk/Core/Application/UApplication.cpp": "d9d9b5a72eba4f2ef656b73d7e7a7e38c91c7fb1a0bbbf8d7d479e7d1ba26dc4",
+    "Rdk/Core/Application/UEngineControl.cpp": "0279d8c52f40dd03ce951109b6e927cd5b97afc73469233a90dcbeb52570bf85",
+    "Rdk/Core/Application/UEngineControlThread.cpp": "2ee85e080257c66c4f8ecbb250cebc77db778be26543b9c67257e0194861f6e2",
+    "Rdk/Core/Application/UEngineControlThread.h": "fc8f4f1a823bb6ed79718e1642ca283708af3305e0b71bc7e0c3382120e64f61",
+    "Rdk/Core/Application/UProject.cpp": "8bce7ce0cd4a4f3a5d568ffe66ee661fc05b941b2d4f56108d2c1f5b3a114733",
+    "Rdk/Core/Engine/ProjectRevision.h": "566cd1e0193d01e96886de8d5378f0fe8a32821448e499ece93298348ee3e11d",
+    "Rdk/Core/Engine/UEngine.cpp": "4084b9faddc43c6fc6b857c7b5cda1eefb23873baa5ed09a6bddfd4195e844be",
+    "Rdk/Deploy/Include/rdk_engine_support.cpp": "b2c7ae8c3f1a0ef3f47ac1e281f6f5bd7e914e07198367aa6b78dcadbbf3736b",
+    "Rdk/GUI/Qt/UCalculationChannelsWidget.cpp": "f05291af3b48d98c0bb60c4aacc5c72d0df6a9cff3b4a41de36d2ea0c07b3fd3",
+    "Rdk/GUI/Qt/UGEngineControlWidget.cpp": "5bf0955eb09675243d80752bf1e388328abbb6663ab48991072e089c7965fe6c",
+    "Rdk/GUI/Qt/UGEngineControlWidget.h": "0c5c94083938aa3d5eb2af5902f104550513cc389c9c3ccbef08d8836bbbb54a",
+    "Scripts/ResearchPortal/browser_instances.py": "800a3b5c024054afdb48569a5f24f7db57d5ad27c8a601315302abb9f70b4c10",
+    "Scripts/ResearchPortal/designer_integration.py": "001cddcfbdaccdb7cedc4a06134758c619d05aa10eef99ce956e7cfd746d069e",
+    "Scripts/ResearchPortal/desktop_integration.py": "3053c28f9a4c3c84cce31e6dad8c2aad53f647ecdf532b103ce80d94c3653df6",
+    "Scripts/ResearchPortal/dispatch_integration.py": "c153c9208ee20b79bcd093febc1d10b31b8024e65c379bf708dec1f8484eb363",
+    "Scripts/ResearchPortal/smoke.py": "16b41d0a0482ca1d4c84635b7a2efeadfeb55abafab6943dd55d5aed5f993a36",
+    "Scripts/StructuralTraining/design_checks.py": "8179d8aa184b6d8f29c529995ce802497450ae22db8c5b20a2ad09864d7f43e1",
+    "Scripts/StructuralTraining/probe.py": "4306e3fcc718ef60cd6e58a4921edf992170948cbb9fe173f838736cf7babd00",
+    "Tests/Integration/GUI/DesignerAddressChecks.h": "d3a0356a945ea1e9c778040b6d52488ffb3417cd79556f21c4da046b296c3678",
+    "Tests/Integration/GUI/DesignerProtectionChecks.h": "188fda68386ef28e07c84c17474a25404260edf6cea6842422a473a75df8719d",
+    "Tests/Integration/ResearchPortal/CMakeLists.txt": "e8e9b0d47c59929ab08bb0f4b9f167e032d0ff6e64ae54392f7cfcffb3e97556",
+    "Tests/Integration/ResearchPortal/DesktopDirectoryTest.cpp": "e59c1134d7cce266d1e87e553f79c4ec5cc82f73638f1fc4068eacd1367970d0",
+    "Tests/Integration/ResearchPortal/PortalServerTest.cpp": "280dc01f9e8dc149c41b7c7f1ceeae0e838d71920adbc1108c56be30076fb7f9"
+  },
+  "local": {
+    "platform": "Windows",
+    "qt": "5.15.2",
+    "ctest_passed": 50,
+    "ctest_sha256": "aa471a0dd9c6d40fb94ff19d679b0a959f6914122c727089e428c0a279a5b4bc",
+    "file_tests": 12,
+    "ledger_and_data_tests": 88,
+    "gui_sha256": "4ae4b1a3ff5208297d68dd66399274e77ce2866a9a54ce98f92bd2b89b8b0473",
+    "driver_sha256": "2ad21c87c20e2390e90a791abc983b3427ae1d1d1565c08d14cbc36e47b4191a",
+    "native": "offscreen",
+    "browsers": {
+      "chromium": {
+        "checks": 22,
+        "widths": [
+          1360,
+          390,
+          320
+        ],
+        "additional": [
+          "browser draft retained",
+          "explicit refresh",
+          "browser edit readback",
+          "lost acknowledgement",
+          "no automatic retry",
+          "responsive form"
+        ]
+      },
+      "firefox": {
+        "checks": 22,
+        "widths": [
+          1360,
+          390,
+          320
+        ],
+        "additional": [
+          "browser draft retained",
+          "explicit refresh",
+          "browser edit readback",
+          "lost acknowledgement",
+          "no automatic retry",
+          "responsive form"
+        ]
+      }
+    },
+    "copy_and_reopen": true
+  },
+  "limitations": [
+    "The native Qt driver and browser tests used separate sessions. Native driver checks were offscreen. Browser checks ran on local Windows only.",
+    "Control covers one public generator parameter in an idle Designer. Browser save, other properties and workspaces, queued snapshots, large projects and independent user review remain open.",
+    "Channel cloning reads disk. The damaged-file test covers rollback on caught errors, not an interrupted publication."
+  ]
+}
