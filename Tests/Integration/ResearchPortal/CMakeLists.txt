@@ -270,6 +270,10 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
     add_test(NAME ResearchPortal.LabExit.Http
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/lab_exit.py" ${_lab_runtime})
     set(_lab_tests ResearchPortal.Lab.Http ResearchPortal.LabControl.Http ResearchPortal.LabExit.Http)
+    add_test(NAME ResearchPortal.Fig5.Pilot
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/fig5_pilot.py"
+            ${_lab_runtime} --archive "$<TARGET_FILE_DIR:NeuroModelerPortal>/data/Fig5.dat")
+    list(APPEND _lab_tests ResearchPortal.Fig5.Pilot)
     add_test(NAME ResearchPortal.Application.Interactive.Http
         COMMAND "${Python3_EXECUTABLE}" ${_application_args} --schedule)
     add_test(NAME ResearchPortal.Application.Replay.Http
@@ -336,6 +340,7 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
     # Eight complete experiments and a ninth cancelled during execution.
     set_tests_properties(ResearchPortal.Application.Replay.Http PROPERTIES TIMEOUT 600)
     set_tests_properties(${_lab_tests} PROPERTIES FIXTURES_REQUIRED LabSession TIMEOUT 360)
+    set_tests_properties(ResearchPortal.Fig5.Pilot PROPERTIES TIMEOUT 630)
     add_test(NAME ResearchPortal.Training.Build
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/StructuralTraining/probe.py"
             "${CMAKE_BINARY_DIR}" --scenarios --tag Live01)
