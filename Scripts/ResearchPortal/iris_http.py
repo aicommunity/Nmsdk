@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 import time
 import urllib.error
@@ -10,6 +11,27 @@ import urllib.request
 
 from dispatch_integration import Session, command, read, require, sha, stop, until
 from iris_protocol import PROFILE, FILES, ARCHIVE
+
+
+class IrisSession(Session):
+    """Own only the private jobs submitted by this test, even after a lost response."""
+    def __init__(self, *args):
+        super().__init__(*args)
+        self.submitted = set()
+
+    def close(self):
+        super().close()
+        for key in self.submitted:
+            folder = self.home / "iris2022" / key
+            if not (folder / "request.json").is_file():
+                continue
+            request = read(folder / "request.json")["command"]
+            require(request["command"] == key and request["action"] == "irisStart", "Unknown job owner")
+            if not (folder / "receipt.json").exists() and not (folder / "cancel.json").exists():
+                temp = folder / "test-stop.json"
+                temp.write_text(json.dumps(command("irisCancel", id=key, queue=request["queue"])), encoding="utf-8")
+                temp.replace(folder / "cancel.json")
+            until(lambda: (folder / "receipt.json").exists() and not (folder / "supervisor.lock").exists(), 20)
 
 
 def api(s, message=None, expected=200):
@@ -34,6 +56,7 @@ def api(s, message=None, expected=200):
 
 
 def launch(s, msg):
+    s.submitted.add(msg["command"])
     reply = api(s, msg)
     require(reply == dict(ok=True, queue=msg["queue"], id=msg["command"]), "Wrong acceptance")
     require(reply == api(s, msg), "Duplicate was not acknowledged")
@@ -54,6 +77,13 @@ def check_run(s, args):
     for name in FILES:
         shutil.copyfile(args.profile / name, profile / name)
     before = {name: sha(profile / name) for name in FILES}
+    for workspace in (profile, profile / "missing" / "workspace", profile.parent):
+        args_bad = s.manager_args.copy()
+        args_bad[2] = workspace
+        check = subprocess.run([*args_bad, "--iris2022", profile], cwd=s.home.parent, env=s.env,
+                               capture_output=True, timeout=10)
+        require(check.returncode == 1 and b"Workspace must be separate" in check.stderr, "Overlapping workspace")
+        require(set(p.name for p in profile.iterdir()) == set(FILES), "Dispatcher wrote to the source")
     s.start_manager()
     s.start_web()
     initial = api(s)
@@ -83,6 +113,8 @@ def check_run(s, args):
     require(row["engineSha256"] == sha(s.console) and
             {n: sha(folder / "Iris2022" / n) for n in FILES} == before, "Wrong snapshot or console")
     require(api(s, command("irisStart", queue=queue, after=key), 409)["error"] == "iris_busy", "Overlap")
+    api(s, dict(action="irisCancel", command=key, queue=queue, id=key), 400)
+    until(lambda: (folder / "console.lock").exists() and (folder / "EventsLog").is_dir(), 20)
     stop(s.manager)
     s.start_manager()
     require(api(s, req)["id"] == key and api(s)["run"]["id"] == key, "Lost control after restart")
@@ -91,6 +123,15 @@ def check_run(s, args):
     cancelled = wait(s, key, {"cancelled"})
     require(cancelled["receiptSha256"] is None and not cancelled["stages"], "Cancelled run credited")
     until(lambda: not (folder / "supervisor.lock").exists(), 10)
+    anchor = folder.parent / "latest.json"
+    backup = anchor.with_suffix(".missing")
+    anchor.replace(backup)
+    try:
+        require(api(s, None, 409)["error"] == "iris_storage", "Missing anchor treated as empty history")
+        require(api(s, req, 409)["error"] == "iris_storage", "Lost history allowed new job")
+    finally:
+        backup.replace(anchor)
+    require(api(s)["run"] == cancelled, "Cannot recover the anchor")
     report = dict(status="passed", queue=queue, cancelled=cancelled, source=before, engine=sha(s.console),
                   dispatcher=sha(s.dispatcher), portal=sha(s.portal))
     if args.full:
@@ -142,7 +183,7 @@ def main():
             base = args.out.resolve()
             require(all(p.resolve() not in base.parents for p in (args.profile, args.project)), "Select a separate folder")
             base.mkdir(parents=True, exist_ok=False)
-        s = Session(base, args.portal.resolve(), args.dispatcher.resolve(), args.console.resolve(), args.project.resolve())
+        s = IrisSession(base, args.portal.resolve(), args.dispatcher.resolve(), args.console.resolve(), args.project.resolve())
         try:
             report = check_run(s, args)
         finally:

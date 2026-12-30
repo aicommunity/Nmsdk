@@ -85,6 +85,11 @@ if(NMSDK_PORTAL_BROWSER_PYTHON)
                     "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_fig5_signals.py"
                     --exe "$<TARGET_FILE:NeuroModelerPortal>" --browser "${browser}")
         set_tests_properties(ResearchPortal.Fig5.Signals.${browser} PROPERTIES TIMEOUT 150)
+        add_test(NAME ResearchPortal.Iris2022.Archive.${browser}
+            COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                    "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_iris.py"
+                    --exe "$<TARGET_FILE:NeuroModelerPortal>" --browser "${browser}")
+        set_tests_properties(ResearchPortal.Iris2022.Archive.${browser} PROPERTIES TIMEOUT 150)
     endforeach()
 endif()
 
@@ -121,6 +126,12 @@ if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/dispatch_integration.py"
                     ${_dispatch_args})
         set_tests_properties(ResearchPortal.Dispatch PROPERTIES TIMEOUT 150)
+        add_test(NAME ResearchPortal.Iris2022.Protocol
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/iris_protocol.py")
+        add_test(NAME ResearchPortal.Iris2022.Http
+            COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/iris_http.py"
+                    ${_dispatch_args})
+        set_tests_properties(ResearchPortal.Iris2022.Http PROPERTIES TIMEOUT 120)
         add_test(NAME ResearchPortal.Schedule.Delivery
             COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/schedule_delivery.py"
                     ${_dispatch_args})
@@ -152,6 +163,11 @@ if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL
                         "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_fig5_practice.py"
                         ${_dispatch_args} --browser "${browser}")
             set_tests_properties(ResearchPortal.Fig5.Practice.${browser} PROPERTIES TIMEOUT 210)
+            add_test(NAME ResearchPortal.Iris2022.Run.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                        "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_iris_run.py"
+                        ${_dispatch_args} --browser "${browser}")
+            set_tests_properties(ResearchPortal.Iris2022.Run.${browser} PROPERTIES TIMEOUT 180)
             add_test(NAME ResearchPortal.Queue.Replay.${browser}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
                         "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/queue_replay_browser.py"

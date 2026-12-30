@@ -9,6 +9,7 @@
 #include <QLockFile>
 #include <QProcess>
 #include <QProcessEnvironment>
+#include <QThread>
 
 namespace NMSDK::portal {
 namespace {
@@ -76,9 +77,18 @@ bool observe(const QString& folder,bool complete,Observation& out)
     for (int n=1;n<=files.size();++n) {
         const auto name=QString("output_data%1.txt").arg(n);
         if (!files.contains(name)) return false;
-        const auto bytes=readLimited(folder+"/"+name,4096);
+        const auto path=folder+"/"+name;
         const bool last=!complete && n==files.size();
-        if (bytes.isEmpty()) return last;
+        auto bytes=readLimited(path,4096);
+        // A writer may have appended a response between size() and read().
+        // Never translate a failed read of a nonempty file into zero progress.
+        for (int attempt=0; last && bytes.isEmpty() && attempt<4; ++attempt) {
+            if (QFileInfo(path).size()==0) break;
+            QThread::msleep(3);
+            bytes=readLimited(path,4096);
+        }
+        if (bytes.isEmpty()) return last && QFileInfo(path).isFile() &&
+                                    !QFileInfo(path).isSymLink() && QFileInfo(path).size()==0;
         if (!last && !bytes.endsWith('\n')) return false;
         auto raw=bytes.left(bytes.lastIndexOf('\n')+1);
         auto lines=raw.replace("\r\n","\n").split('\n');
@@ -146,7 +156,10 @@ QJsonObject IrisSeries::latest() const
     const auto path=root_+"/latest.json";
     if (QFileInfo::exists(root_) && !regularDirectory(root_)) return reject("iris_storage");
     QJsonObject status{{"ok",true},{"queue",queue_},{"enabled",!profile_.isEmpty()},{"run",QJsonValue::Null}};
-    if (!QFileInfo::exists(path)) return status;
+    if (!QFileInfo::exists(path)) {
+        const auto entries=QDir(root_).entryList(QDir::AllEntries|QDir::NoDotAndDotDot|QDir::Hidden|QDir::System);
+        return entries.isEmpty() && !QFileInfo(path).isSymLink() ? status : reject("iris_storage");
+    }
     const auto handle=readObject(path,1024);
     if (handle.size()!=2 || !designer::validUuid(handle.value("id"))) return reject("iris_storage");
     const auto id=handle.value("id").toString();
@@ -175,7 +188,7 @@ QJsonObject IrisSeries::latest() const
     } else {
         const bool started=QFileInfo::exists(dir+"/started.json");
         state=QFileInfo::exists(dir+"/cancel.json") ? "cancelling" : started ? "running" : "starting";
-        if (!observe(project,false,observed)) observed={};
+        if (!observe(project,false,observed)) return reject("iris_storage");
         const auto age=QDateTime::currentMSecsSinceEpoch()-job.value("createdMs").toString().toLongLong();
         if (age>60000 && !QFileInfo::exists(receiptPath)) {
             QLockFile lock(dir+"/supervisor.lock");
@@ -203,6 +216,13 @@ QJsonObject IrisSeries::submit(const QJsonObject& request)
     }
     if (request.value("after")!=previous.value("id").toString()) return reject("iris_changed");
     if (iris::active(previous.value("state").toString())) return reject("iris_busy");
+    if (previous.value("state")=="interrupted") {
+        // A detached console can outlive a crashed supervisor. Do not start a
+        // second series until its process-owned lock is demonstrably free.
+        QLockFile console(root_+"/"+previous.value("id").toString()+"/console.lock");
+        console.setStaleLockTime(0);
+        if (!console.tryLock(0)) return reject("iris_busy");
+    }
     if (profile_.isEmpty()) return reject("iris_disabled");
     const auto hashes=readProfile(profile_,true);
     if (hashes.isEmpty()) return reject("iris_source");
@@ -286,8 +306,8 @@ int IrisSeries::supervise(const QString& dir,const QString& executable,const QSt
     // Own only this child. Never locate a process by a PID from persisted data.
     QProcess console;
     console.setProgram(executable);
-    console.setArguments({"--config",project+"/project.ini","--start-calc","--calc-time","1462","--exit-after-calc"});
-    console.setWorkingDirectory(QFileInfo(executable).absolutePath());
+    console.setArguments({"--portal-iris2022","--config",project+"/project.ini","--start-calc","--calc-time","1462","--exit-after-calc"});
+    console.setWorkingDirectory(dir);
     console.setStandardInputFile(QProcess::nullDevice());
     console.setStandardOutputFile(dir+"/console.log");
     console.setProcessChannelMode(QProcess::MergedChannels);

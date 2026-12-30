@@ -14,7 +14,7 @@ inline bool request(const QJsonObject& o)
         !designer::validUuid(o.value("command"))) return false;
     if (action=="irisStart")
         return o.value("after") == "" || designer::validUuid(o.value("after"));
-    return action=="irisCancel" && designer::validUuid(o.value("id"));
+    return action=="irisCancel" && designer::validUuid(o.value("id")) && o.value("id")!=o.value("command");
 }
 
 inline bool validStage(const QJsonObject& stage)

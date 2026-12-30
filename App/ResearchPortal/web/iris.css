@@ -96,3 +96,16 @@
   #iris2022 .irisPair{gap:6px}
   #iris2022 .irisPair strong{font-size:13px;padding:5px}
 }
+
+#iris2022 #irisReproduce{margin-block:20px}
+#irisLive{border-top:1px solid var(--stroke);margin-top:20px;padding-top:20px}
+#irisLive progress{height:15px;width:100%;accent-color:var(--green)}
+#irisLive code{overflow-wrap:anywhere}
+#irisLive .irisActions{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0}
+#irisConfirm,#irisRunIssue{background:#fff2df;color:#743e15;border-radius:10px;padding:4px 16px 10px}
+#irisRows{margin:16px 0}
+#irisRows details{padding:10px 0;border-top:1px solid var(--stroke)}
+#irisRows summary{font-variant-numeric:tabular-nums}
+#irisRows details[data-match=false] summary{color:#96430c}
+#irisRunState{font-weight:600}
+#irisLive button{white-space:normal;height:auto;min-height:42px}

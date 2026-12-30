@@ -312,6 +312,47 @@
           <p class="note">Каждый навык проверяется отдельно. Подтверждённые результаты хранятся в этом браузере. Удалить их можно в разделе «Курс».</p>
         </section>
       </div>
+      <details class="panel irisSources" id="irisReproduce">
+        <summary>Повторить обучение на № 51 и № 61</summary>
+        <p>Откройте в штатной программе раздел структурного обучения и выберите профиль Iris2022. На вкладке «Сравнение» проверьте режим исторической совместимости 2. Сначала выполните одну итерацию, затем получите ответ для первого проверочного объекта. Проследите изменение структуры по этапам, останавливаясь после каждого. На этапах 6 и 9 отдельно проверьте ответы на № 51 и № 61.</p>
+        <p>Для самостоятельной сверки начните отдельную серию. Штатная программа и фоновый расчёт используют свои копии исходного профиля. Переход на другую страницу не отменяет расчёт. Его выполнение может занять несколько часов. Оценки за работу с архивом от этого не зависят.</p>
+        <p class="note" id="irisNoControl">Для запуска из браузера нужен локальный диспетчер с профилем Iris2022. В штатной программе можно выбрать «Контроль в консоли».</p>
+        <section id="irisLive" hidden aria-labelledby="irisLiveTitle">
+          <h2 id="irisLiveTitle">Независимая контрольная серия</h2>
+          <p>Начальные условия включают 150 объектов в исходном порядке, обучение на № 51 и 14 этапов дообучения на № 61. Протокол 4, частота 2 кГц, предел 1 462 с модельного времени.</p>
+          <p id="irisRunState" role="status">Ожидание диспетчера…</p>
+          <div id="irisRunData" hidden>
+            <p class="note">Последний запуск из браузера <code id="irisRunId"></code></p>
+            <progress id="irisProgress" max="2100" value="0" aria-label="Получено ответов в новой серии"></progress>
+            <p id="irisProgressLabel"></p>
+          </div>
+          <div class="irisActions">
+            <button type="button" class="primary" id="irisStart" hidden>Новая серия…</button>
+            <button type="button" class="quiet" id="irisStop" hidden>Остановить серию…</button>
+            <button type="button" class="quiet" id="irisRefresh">Обновить</button>
+            <button type="button" class="quiet" id="irisRetry" hidden>Повторить отправку</button>
+          </div>
+          <div id="irisConfirm" hidden>
+            <p id="irisPlan" tabindex="-1"></p>
+            <div class="irisActions">
+              <button type="button" class="quiet" id="irisDismiss">Вернуться</button>
+              <button type="button" class="primary" id="irisCommit" aria-describedby="irisPlan">Подтвердить</button>
+            </div>
+          </div>
+          <p id="irisRunIssue" role="alert" hidden></p>
+          <section id="irisRunComparison" hidden aria-labelledby="irisCompareTitle">
+            <h3 id="irisCompareTitle">Новая серия и дополнительные протоколы</h3>
+            <p id="irisVerdict"></p>
+            <div id="irisRows"></div>
+            <details>
+              <summary>Контрольные суммы SHA-256</summary>
+              <p>Профиль с единым окончанием строк <code id="irisProfileHash"></code></p>
+              <p>Вычислительная программа <code id="irisEngineHash"></code></p>
+              <p>Квитанция <code id="irisReceiptHash"></code></p>
+            </details>
+          </section>
+        </section>
+      </details>
     </div>
     <div class="under">
       <a href="#fig5">← К разбору Fig5</a>

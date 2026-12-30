@@ -20,6 +20,16 @@
 using namespace NMSDK::portal;
 
 namespace {
+bool inside(const QString& path,const QString& parent)
+{
+#ifdef Q_OS_WIN
+    constexpr auto compare=Qt::CaseInsensitive;
+#else
+    constexpr auto compare=Qt::CaseSensitive;
+#endif
+    return path.compare(parent,compare)==0 || path.startsWith(parent+"/",compare);
+}
+
 int fail(const QString& message)
 {
     std::fprintf(stderr, "%s\n", qPrintable(message));
@@ -112,20 +122,30 @@ int main(int argc, char** argv)
     const auto project = QDir(parser.value("fig5")).canonicalPath();
     if (project.isEmpty() || !QFileInfo::exists(project + "/project.ini")) return fail("Missing Fig5 project");
     const QDir folder(parser.value("workspace"));
-    if (!folder.mkpath(".") || folder.isRoot()) return fail("Cannot open workspace");
-    const auto workspace = folder.canonicalPath();
-    if (workspace.isEmpty() || workspace == project || workspace.startsWith(project + "/"))
-        return fail("Workspace must be separate from the source project");
-
     QString irisProfile;
     if (parser.isSet("iris2022")) {
         const auto path=QDir::fromNativeSeparators(parser.value("iris2022"));
         irisProfile=QDir(path).canonicalPath();
         if (parser.values("iris2022").size()!=1 || !QDir::isAbsolutePath(path) ||
             irisProfile.isEmpty() || path.startsWith("//") || irisProfile.startsWith("//") ||
-            !QFileInfo(irisProfile).isDir() || workspace==irisProfile || workspace.startsWith(irisProfile+"/"))
+            !QFileInfo(irisProfile).isDir() || QDir(irisProfile).isRoot())
             return fail("Invalid Iris2022 source");
     }
+    // Validate the first existing ancestor before creating any directories.
+    auto parent=QDir::cleanPath(folder.absolutePath());
+    while (!QFileInfo::exists(parent)) {
+        const auto next=QFileInfo(parent).absolutePath();
+        if (next==parent) return fail("Cannot resolve workspace");
+        parent=next;
+    }
+    parent=QDir(parent).canonicalPath();
+    if (parent.isEmpty() || inside(parent,project) || (!irisProfile.isEmpty() && inside(parent,irisProfile)))
+        return fail("Workspace must be separate from the source project");
+    if (!folder.mkpath(".") || folder.isRoot()) return fail("Cannot open workspace");
+    const auto workspace = folder.canonicalPath();
+    if (workspace.isEmpty() || inside(workspace,project) ||
+        (!irisProfile.isEmpty() && (inside(workspace,irisProfile) || inside(irisProfile,workspace))))
+        return fail("Workspace must be separate from the source project");
     PilotArchiveData archives;
     QString error;
     if (!PilotDataReader::readAll(parser.value("data-dir"), archives, error)) return fail(error);

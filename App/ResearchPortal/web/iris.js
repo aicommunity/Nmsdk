@@ -279,6 +279,177 @@ export function reset() {
   resetLesson?.();
 }
 
+const states={
+  starting:'Диспетчер готовит отдельную копию проекта.',
+  running:'Расчёт выполняется.',
+  cancelling:'Остановка запрошена. Дождитесь подтверждения.',
+  cancelled:'Серия остановлена. Итоговое сравнение не выполнено.',
+  interrupted:'Связь с процессом наблюдения потеряна. Завершение расчёта не подтверждено.',
+  failed:'Расчёт или проверка результата завершились с ошибкой.',
+  completed:'Расчёт завершён. Целостность протокола проверена.'
+};
+
+function compareSeries(run,archive) {
+  const box=$('irisRows');
+  if(box.dataset.receipt===run.receiptSha256) return;
+  let responses=0,structure=0,errors=0;
+  const rows=run.stages.map((row,i)=>{
+    const reference=archive[i], objects=differences(reference,row);
+    const changed=[];
+    for(const k of ['D','S']) row[k].forEach((v,j)=>{
+      if(v!==reference[k][j]) changed.push(k+(j+1)+' ('+reference[k][j]+' → '+v+')');
+    });
+    let total=0;
+    for(let id=1;id<=150;id++) if(value(row,id)!==target(id)) total++;
+    const match=total===reference.published;
+    errors+=Number(!match);
+    responses+=objects.length;
+    structure+=changed.length;
+    const details=document.createElement('details');
+    details.dataset.match=String(match && !objects.length && !changed.length);
+    const title=document.createElement('summary');
+    title.textContent='Этап '+(i+1)+'. Ошибок '+total+', в статье '+reference.published+
+      '. Различий в ответах '+objects.length+', в структуре '+changed.length+'.';
+    details.append(title);
+    for(const line of [
+      'Ответ на № 51 — '+value(row,51)+', на № 61 — '+value(row,61)+'.',
+      objects.length?'Изменились ответы на объекты № '+objects.join(', ')+'.':'Все 150 ответов совпали с протоколом.',
+      'Длины дендритов D — '+row.D.join(', ')+'. Числа синапсов S — '+row.S.join(', ')+'.',
+      changed.length?'Изменения относительно протокола — '+changed.join(', ')+'.':'Все десять значений структуры совпали.'
+    ]) {
+      const p=document.createElement('p');
+      p.textContent=line;
+      details.append(p);
+    }
+    return details;
+  });
+  box.replaceChildren(...rows);
+  box.dataset.receipt=run.receiptSha256;
+  $('irisVerdict').textContent=(!responses && !structure && !errors
+    ?'Совпали все 14 итогов из таблицы 1, 2 100 ответов и 140 значений структуры из дополнительных протоколов.'
+    :'Итоги отличаются на '+errors+' из 14 этапов. Различий в ответах '+responses+' из 2 100, в структуре '+structure+' из 140.')+
+    ' Это проверка реконструкции на тех же данных. Для оценки обобщения нужна независимая выборка.';
+  $('irisProfileHash').textContent=run.profileSha256;
+  $('irisEngineHash').textContent=run.engineSha256;
+  $('irisReceiptHash').textContent=run.receiptSha256;
+}
+
+function control(archive) {
+  const panel=$('irisReproduce');
+  let current=null,pending=null,plan=null,busy=false,timer;
+  const visible=()=>panel.open && !$('iris2022').hidden && !document.hidden;
+  function show() {
+    const run=current?.run, state=run?.state;
+    const active=['starting','running','cancelling'].includes(state);
+    $('irisNoControl').hidden=Boolean(current?.enabled);
+    $('irisLive').hidden=Boolean(current && !current.enabled && !run && !pending);
+    $('irisConfirm').hidden=!plan;
+    $('irisStart').hidden=!current?.enabled || active || !!pending || !!plan;
+    $('irisStop').hidden=!active || state==='cancelling' || !!pending || !!plan;
+    $('irisRetry').hidden=!pending;
+    for(const key of ['Start','Stop','Commit','Dismiss','Refresh','Retry']) $('iris'+key).disabled=busy;
+    $('irisRunState').textContent=!current?'Состояние не подтверждено.':run?states[state]:'Контрольную серию ещё не запускали.';
+    $('irisRunData').hidden=!run;
+    $('irisRunComparison').hidden=state!=='completed';
+    if(run) {
+      $('irisRunId').textContent=run.id;
+      const count=run.stages.length*150+run.partial;
+      $('irisProgress').value=count;
+      $('irisProgressLabel').textContent='Полных этапов '+run.stages.length+' из 14. Получено '+count+' из 2 100 ответов.';
+      if(state==='completed') compareSeries(run,archive);
+    }
+  }
+  function issue(message) {
+    $('irisRunIssue').textContent=message;
+    $('irisRunIssue').hidden=!message;
+  }
+  function confirm(start) {
+    const queue=current.queue;
+    plan=start?{action:'irisStart',queue,after:current.run?.id??''}
+      :{action:'irisCancel',queue,id:current.run.id};
+    $('irisPlan').textContent=start?
+      'Начать новую серию на этом компьютере? На странице будет показан последний запуск. Ранее сохранённые результаты останутся в папке диспетчера.':
+      'Остановить серию '+plan.id+'? Для полного сравнения потребуется новый запуск.';
+    show();
+    $('irisPlan').focus();
+  }
+  async function exchange(send=false) {
+    if(busy) return;
+    clearTimeout(timer);
+    busy=true;
+    issue('');
+    show();
+    try {
+      if(send) {
+        const response=await fetch('/api/iris2022',{method:'POST',
+          headers:{'Content-Type':'application/json','X-NeuroModeler':'portal'},body:JSON.stringify(pending)});
+        const answer=await response.json();
+        if(response.status===409 && answer.ok===false) {
+          const messages={
+            iris_source:'Не удалось подтвердить исходный профиль и программу.',
+            iris_busy:'Предыдущий расчёт ещё занят.',
+            iris_storage:'Не удалось проверить сохранённые данные.',
+            iris_disabled:'Запуск отключён в диспетчере.'
+          };
+          issue(messages[answer.error]??'Диспетчер отклонил запрос. Проверьте текущее состояние серии.');
+          pending=null;
+        } else if(!response.ok || answer.ok!==true || answer.queue!==pending.queue ||
+                  answer.id!==(pending.id??pending.command)) throw Error();
+        else pending=null;
+      }
+      const response=await fetch('/api/iris2022',{headers:{'X-NeuroModeler':'portal'},cache:'no-store'});
+      const status=await response.json();
+      if(!response.ok || status.ok!==true || (status.run && !Object.hasOwn(states,status.run.state))) throw Error();
+      const last=status.run;
+      if(pending && status.queue===pending.queue && pending.action==='irisStart' && last?.id===pending.command)
+        pending=null;
+      if(pending && status.queue===pending.queue && pending.action==='irisCancel' &&
+         last?.id===pending.id && ['cancelling','cancelled','completed','failed'].includes(last.state))
+        pending=null;
+      if(pending) {
+        if(status.queue!==pending.queue || (last?.id??'')!==(pending.id??pending.after)) {
+          issue('Серия или диспетчер изменились. Прежняя команда больше не отправляется.');
+          pending=null;
+        } else issue('Команда не подтверждена. При повторе сохранится её исходный номер.');
+      }
+      if(plan && (plan.queue!==status.queue || (last?.id??'')!==(plan.id??plan.after) ||
+          (plan.id && !['starting','running'].includes(last.state)) || (!plan.id && !status.enabled))) plan=null;
+      current=status;
+    } catch {
+      current=plan=null;
+      issue(pending?'Исход команды неизвестен. Обновите состояние или повторите ту же отправку.':
+        'Не удалось получить подтверждённые данные. Проверьте локальный диспетчер и обновите состояние.');
+    } finally {
+      busy=false;
+      show();
+      if(visible()) timer=setTimeout(()=>exchange(),current?.run?.state==='running'?3000:6000);
+    }
+  }
+  $('irisStart').onclick=()=>confirm(true);
+  $('irisStop').onclick=()=>confirm(false);
+  $('irisRefresh').onclick=()=>exchange();
+  $('irisDismiss').onclick=()=>{
+    const button=plan.id?'irisStop':'irisStart';
+    plan=null;
+    show();
+    $(button).focus();
+  };
+  $('irisCommit').onclick=()=>{
+    pending={...plan,command:crypto.randomUUID()};
+    plan=null;
+    exchange(true);
+  };
+  $('irisRetry').onclick=()=>exchange(true);
+  function toggle() {
+    clearTimeout(timer);
+    if(visible()) exchange();
+    else { plan=null; show(); }
+  }
+  panel.ontoggle=toggle;
+  window.addEventListener('hashchange',toggle);
+  document.addEventListener('visibilitychange',toggle);
+}
+
 async function initialize() {
   try {
     const stages=await readArchive();
@@ -287,6 +458,7 @@ async function initialize() {
     resetLesson();
     $('irisLoading').hidden=true;
     $('irisLesson').hidden=false;
+    if(document.documentElement.dataset.dispatch==='on') control(stages);
   } catch {
     $('irisLoading').textContent='Не удалось проверить архив Iris2022. Обновите страницу после проверки локальных данных.';
   }
