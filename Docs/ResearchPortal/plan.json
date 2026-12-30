@@ -158,19 +158,35 @@
         {
           "id": "04.01",
           "name": "Автономный просмотр Fig5",
-          "status": "running"
+          "status": "passed",
+          "evidence": {
+            "file": "PortalChecks.json",
+            "sha256": "6c1bcc39927b1acbe09626ae946d971532a5475f6ee595c2b39f7d6ed166c711",
+            "revision": "db8098bad3519df3cb6d2485edd4200a853b84c0"
+          }
         },
         {
           "id": "04.02",
           "name": "Измерения и навигация",
-          "status": "running"
+          "status": "passed",
+          "evidence": {
+            "file": "PortalChecks.json",
+            "sha256": "6c1bcc39927b1acbe09626ae946d971532a5475f6ee595c2b39f7d6ed166c711",
+            "revision": "db8098bad3519df3cb6d2485edd4200a853b84c0"
+          }
         },
         {
           "id": "04.03",
           "name": "Личные результаты",
-          "status": "running"
+          "status": "passed",
+          "evidence": {
+            "file": "PortalChecks.json",
+            "sha256": "6c1bcc39927b1acbe09626ae946d971532a5475f6ee595c2b39f7d6ed166c711",
+            "revision": "db8098bad3519df3cb6d2485edd4200a853b84c0"
+          }
         }
-      ]
+      ],
+      "accepted": true
     },
     {
       "id": "05",
@@ -185,7 +201,7 @@
         {
           "id": "05.01",
           "name": "Локальная очередь и снимки",
-          "status": "planned"
+          "status": "running"
         },
         {
           "id": "05.02",
