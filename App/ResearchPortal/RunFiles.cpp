@@ -1,5 +1,6 @@
 #include "RunFiles.h"
 #include "DesignerSource.h"
+#include "Fig5Segments.h"
 #include "LocalEndpoint.h"
 
 #include <QCoreApplication>
@@ -68,15 +69,26 @@ bool copyInputs(const QString& src, const QString& dest, QByteArray& manifest, Q
                                        QDir::NoDotAndDotDot).size() != int(std::size(inputs)))
         return fail(error, "Unexpected input set");
     if (!dest.isEmpty() && !QDir().mkdir(dest)) return fail(error, "Cannot create isolated directory");
+    const bool segments = source.contains("ns");
     QJsonArray files;
     for (const auto& input : inputs) {
         const auto name = QString::fromLatin1(input.name);
         auto bytes = readLimited(src + "/" + name, 1024 * 1024);
+        // The portable snapshot has LF on both systems. Do not silently
+        // normalize a changed snapshot or working copy on subsequent reads.
+        if (segments) {
+            if (!strict) bytes.replace("\r\n","\n");
+            if (bytes.contains('\r')) return fail(error,"Noncanonical line ending in " + name);
+        }
         auto base = bytes;
-        // Only this one value may differ in the two verified XML files.
-        // On every read, reverse that exact substitution before checking
-        // the complete original bytes. Never accept XML from the desktop.
-        if (!source.isEmpty() && (name == "Model_00.xml" || name == "Parameters_00.xml")) {
+        // The two profiles are disjoint. Undo the single permitted change in
+        // each XML on every read, then check the full original file digest.
+        const bool model = name == "Model_00.xml" || name == "Parameters_00.xml";
+        if (segments && model) {
+            const auto ns = source.value("ns").toInt();
+            if (!(strict ? replaceFig5SomaCount(base,ns,1) : replaceFig5SomaCount(bytes,1,ns)))
+                return fail(error,"Incorrect Fig5 CSNM.Ns in " + name);
+        } else if (!source.isEmpty() && model) {
             const QByteArray prefix = "<Amplitude Type=\"d\" PType=\"257\" IoType=\"17\">";
             const auto original = prefix + "1</Amplitude>";
             const auto value = QByteArray::number(source.value("amplitude").toDouble(),'g',17);
@@ -91,7 +103,7 @@ bool copyInputs(const QString& src, const QString& dest, QByteArray& manifest, Q
         files.append(QJsonObject{{"path", input.name}, {"bytes", int(bytes.size())}, {"sha256", digest(bytes)}});
         if (!dest.isEmpty() && !atomicWrite(dest + "/" + input.name, bytes, error)) return false;
     }
-    QJsonObject descriptor{{"version", source.isEmpty() ? 1 : 2}, {"files", files}};
+    QJsonObject descriptor{{"version", segments ? 3 : source.isEmpty() ? 1 : 2}, {"files", files}};
     if (!source.isEmpty()) descriptor.insert("source",source);
     manifest = compact(descriptor);
     return true;
@@ -184,7 +196,7 @@ bool pilot(const ExperimentRecord& job)
     const bool archive = in.experiment == "neuron:variant:Fig5" && in.source.isEmpty();
     const bool variant = in.experiment == "project:variant:Fig5" && in.publication.isEmpty() &&
                          designer::validSource(in.source);
-    if (job.result || !job.changes.empty() || !(archive || variant) ||
+    if (job.result || !job.changes.empty() || !(archive || variant || validFig5Segments(job)) ||
         job.run.execution != Execution::Background || job.run.replayOf || job.initial.seed ||
         job.channels.size() != 1 || job.channels[0].frequencyHz != 8000 || job.channels[0].targetTicks != tickCount)
         return false;
@@ -589,6 +601,8 @@ bool originalForReplay(const QString& dir, const QJsonObject& approval, const Re
     const auto from = originalDir(dir, approval);
     ExperimentRecord primary;
     if (!loadJob(from, primary, error)) return false;
+    if (primary.initial.experiment == "project:variant:Fig5Segments")
+        return fail(error, "A shared Fig5 version requires an independent new run");
     if (digest(requestBytes(primary)) != approval.value("requestSha256").toString() ||
         primary.initial.engineSha256 != engine.sha)
         return fail(error, "Original request or console binary changed");

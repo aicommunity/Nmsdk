@@ -99,6 +99,42 @@ if(NMSDK_PORTAL_BROWSER_PYTHON)
 endif()
 
 set(_portal_fig5 "${CMAKE_SOURCE_DIR}/Bin/Configs/SpikeSamples/NM-Neurons/Article2022/Fig5")
+
+# The negative fixture links an independent copy of the console with the same
+# descriptors but one fewer live registration. Never package either test binary.
+if(NMSDK_PORTAL_NETWORK)
+    add_executable(Fig5SegmentsTest EXCLUDE_FROM_ALL Fig5SegmentsTest.cpp)
+    target_link_libraries(Fig5SegmentsTest PRIVATE NeuroModelerExperimentContract)
+    set_target_properties(Fig5SegmentsTest PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+    add_test(NAME ResearchPortal.Network.Segments
+        COMMAND Fig5SegmentsTest "${_portal_fig5}" "$<TARGET_FILE:NeuroModelerConsole>")
+
+    set(_pulse_source "${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/Core/NPulseLibrary.cpp")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_pulse_source}")
+    file(READ "${_pulse_source}" _pulse)
+    set(_prototype "cont=new NArticleNeuron;\n cont->SetName(\"ArticleNeuron\");\n cont->Default();\n UploadClass(\"NArticleNeuron\",cont);")
+    string(REPLACE "${_prototype}" "" _partial "${_pulse}")
+    if(_pulse STREQUAL _partial)
+        message(FATAL_ERROR "Cannot build the test console without NArticleNeuron")
+    endif()
+    file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/PartialPulseLibrary.cpp" CONTENT "${_partial}" @ONLY)
+    get_target_property(_console_sources NeuroModelerConsole SOURCES)
+    add_executable(PortalPartialConsole EXCLUDE_FROM_ALL
+        "${CMAKE_CURRENT_BINARY_DIR}/PartialPulseLibrary.cpp" ${_console_sources})
+    target_compile_definitions(PortalPartialConsole PRIVATE QT_DLL NMSDK_PORTAL_WORKER)
+    target_include_directories(PortalPartialConsole PRIVATE
+        "${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/Core"
+        "$<TARGET_PROPERTY:NeuroModelerConsole,INCLUDE_DIRECTORIES>")
+    target_link_libraries(PortalPartialConsole PRIVATE "$<TARGET_PROPERTY:NeuroModelerConsole,LINK_LIBRARIES>")
+    set_target_properties(PortalPartialConsole PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+    add_test(NAME ResearchPortal.Network.MissingClass
+        COMMAND Fig5SegmentsTest "${_portal_fig5}" "$<TARGET_FILE:PortalPartialConsole>" --missing-article)
+    if(WIN32)
+        set_tests_properties(ResearchPortal.Network.Segments ResearchPortal.Network.MissingClass
+            PROPERTIES ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:NeuroModelerConsole>")
+    endif()
+endif()
+
 add_executable(RunFilesTest RunFilesTest.cpp)
 target_link_libraries(RunFilesTest PRIVATE NeuroModelerExperimentContract)
 set_target_properties(RunFilesTest PROPERTIES

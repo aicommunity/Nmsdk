@@ -112,6 +112,7 @@ parser.addOption(checkConfigOption);
  parser.addOption(portalRun);
  parser.addOption(portalReplay);
  parser.addOption(portalReady);
+ parser.addOption(QCommandLineOption("portal-capabilities","Report registered Fig5 classes in an empty absolute directory.","directory"));
  parser.addOption(QCommandLineOption("portal-iris2022","Run the private Iris2022 series prepared by the dispatcher."));
  std::unique_ptr<QLockFile> irisLock;
  QString irisDirectory;
@@ -120,6 +121,12 @@ parser.addOption(checkConfigOption);
  for (int i = 1; i < arguments.size(); ++i)
  {
   const auto& argument = arguments.at(i);
+  if (argument == "--portal-capabilities" || argument.startsWith("--portal-capabilities="))
+  {
+   if (i != 1 || argument != "--portal-capabilities" || arguments.size() != 3 ||
+       !QDir::isAbsolutePath(arguments.at(2))) return 2;
+   return NMSDK::portal::portalCapabilities(QDir::cleanPath(arguments.at(2)));
+  }
   if (argument == "--portal-iris2022" || argument.startsWith("--portal-iris2022="))
   {
    irisDirectory = QDir::current().canonicalPath();
