@@ -108,6 +108,9 @@ else:
         return result
 
     base, fit, live, maps, pairs = map(read, ("baseline", "train", "test", "maps15", "transfer15"))
+    diagnostic = read("diagnostics15")
+    require(set(diagnostic["models"]) == ids and diagnostic["max_error"] <= 1.e-10,
+            "threshold interval coverage")
     require(set(base["models"]) == d | w | ids, "preparation coverage")
     require(set(fit["models"]) == set(live["models"]) == set(maps["models"]) == ids, "model IDs")
     require(fit["matched_K2"] == 48 and fit["records"] == 4320 and fit["matched_previous_candidates"] == 48
