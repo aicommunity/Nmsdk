@@ -201,19 +201,35 @@
         {
           "id": "05.01",
           "name": "Локальная очередь и снимки",
-          "status": "running"
+          "status": "passed",
+          "evidence": {
+            "file": "DispatchChecks.json",
+            "sha256": "23d1b4335ae7d0712e8226c6d97afcbb40428181ab2746c0f994c6075246c21a",
+            "revision": "0614fff8519a007c603d12d77d25ca707d362c45"
+          }
         },
         {
           "id": "05.02",
           "name": "Отмена, сбои и повторное подключение",
-          "status": "planned"
+          "status": "passed",
+          "evidence": {
+            "file": "DispatchChecks.json",
+            "sha256": "23d1b4335ae7d0712e8226c6d97afcbb40428181ab2746c0f994c6075246c21a",
+            "revision": "0614fff8519a007c603d12d77d25ca707d362c45"
+          }
         },
         {
           "id": "05.03",
           "name": "Контрольный расчёт Fig5",
-          "status": "planned"
+          "status": "passed",
+          "evidence": {
+            "file": "DispatchChecks.json",
+            "sha256": "23d1b4335ae7d0712e8226c6d97afcbb40428181ab2746c0f994c6075246c21a",
+            "revision": "0614fff8519a007c603d12d77d25ca707d362c45"
+          }
         }
-      ]
+      ],
+      "accepted": true
     },
     {
       "id": "06",
@@ -227,7 +243,7 @@
         {
           "id": "06.01",
           "name": "Связь с запущенными экземплярами",
-          "status": "planned"
+          "status": "running"
         },
         {
           "id": "06.02",
