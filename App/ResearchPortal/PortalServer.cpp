@@ -251,7 +251,7 @@ void PortalServer::readRequest(QTcpSocket* client)
     if (!validPath(path)) return respond(client, head, "400 Bad Request");
     if (api) {
         const bool postOnly = path == "/api/designer" || path == "/api/lab";
-        const bool writable = path == "/api/runs" || path == "/api/instances";
+        const bool writable = path == "/api/runs" || path == "/api/instances" || path == "/api/iris2022";
         if (!post && (postOnly || parts.front() != "GET"))
             return respond(client, head, "405 Method Not Allowed", nullptr,
                            postOnly ? "POST" : writable ? "GET, POST" : "GET");

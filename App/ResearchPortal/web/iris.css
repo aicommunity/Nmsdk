@@ -1,0 +1,98 @@
+/* Keep the archived Iris lesson independent of the live control panel. */
+#iris2022{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#iris2022 .heading p{max-width:980px}
+#iris2022 .panelHead{flex-wrap:wrap;gap:8px}
+#iris2022 .panel,#iris2022 .irisData,#iris2022 fieldset{min-width:0}
+#iris2022 .panel p{font-size:15px;margin-top:12px}
+#iris2022 .panel .note{font-size:13px;color:var(--muted)}
+#iris2022 .irisSources{padding-block:14px;margin-bottom:20px}
+#iris2022 summary{font-weight:600;cursor:pointer;color:var(--green)}
+#iris2022 .irisSources p{max-width:960px}
+#iris2022 .irisSources a{display:block;width:fit-content;padding:4px 0}
+#iris2022 #irisWarning,#iris2022 #irisFeedback:not(:empty){
+  background:#fff2df;color:#7a4918;border-radius:9px;padding:12px;font-size:15px
+}
+#iris2022 #irisWarning{margin-bottom:15px}
+#iris2022 #irisFeedback[data-ok=true]{background:var(--mint);color:var(--strong)}
+#iris2022 .irisLayout{
+  display:grid;grid-template-columns:minmax(0,1.8fr) minmax(340px,1fr);align-items:start;gap:20px
+}
+#iris2022 .irisData{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+#iris2022 .irisLegend,#iris2022 .irisPair,#iris2022 .irisControls{
+  display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;margin-top:15px
+}
+#iris2022 .irisLegend{font-size:14px;font-weight:600}
+#iris2022 .irisLegend span::before{
+  content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;background:var(--a)
+}
+#iris2022 .irisLegend span+span::before{background:var(--b)}
+#iris2022 #irisStages,#iris2022 #irisObjects{
+  display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;margin:12px 0 0
+}
+#iris2022 #irisStages button,#iris2022 #irisObjects button{
+  display:grid;justify-items:center;gap:3px;min-width:0;border:1px solid transparent;
+  background:#f6f8f7;font-size:14px;padding:5px 0;border-radius:7px;color:var(--ink)
+}
+#iris2022 #irisStages button:hover,#iris2022 #irisObjects button:hover{background:#e8f4ef}
+#iris2022 #irisStages svg{width:63%;height:100px;border-bottom:1px solid #849f9a;fill:var(--b)}
+#iris2022 #irisStages rect+rect{fill:var(--a)}
+#iris2022 #irisStages span,#iris2022 #irisObjects span{color:var(--muted);font-size:13px}
+#iris2022 #irisStages button[aria-pressed=true],#iris2022 #irisObjects button[aria-pressed=true]{
+  border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:var(--mint)
+}
+#iris2022 #irisState{border-top:1px solid var(--stroke);margin-top:16px;padding-top:12px}
+#iris2022 .irisTotals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+#iris2022 .irisTotals dt{color:var(--muted);font-size:14px}
+#iris2022 .irisTotals dd{font-size:23px;font-weight:650;margin:0;line-height:1.28}
+#iris2022 .irisPair strong{font-size:14px;border-radius:7px;padding:6px 10px;color:var(--green);background:var(--mint)}
+#iris2022 .irisPair [data-response="0"]{color:#7a4918;background:#fff2df}
+#iris2022 table{border-collapse:collapse;table-layout:fixed;width:100%;margin-top:18px}
+#iris2022 caption{text-align:left;font-weight:650;margin-bottom:8px}
+#iris2022 th,#iris2022 td{border-block:1px solid var(--stroke);text-align:center;padding:5px 0}
+#iris2022 thead th{color:var(--muted);font-size:14px;background:var(--paper)}
+#iris2022 .irisControls{align-items:end}
+#iris2022 .irisControls label{flex:1 1 112px}
+#iris2022 .irisControls button{flex:1 1 155px}
+#iris2022 .irisRange{max-width:330px;margin-top:16px}
+#iris2022 label{display:grid;gap:6px;font-size:14px;min-width:0}
+#iris2022 select,#iris2022 input:not([type=radio]){
+  width:100%;min-width:0;min-height:42px;border:1px solid #849f9a;border-radius:8px;
+  color:var(--ink);background:white;font:16px/1.35 "Segoe UI",Arial,sans-serif;padding:7px 10px
+}
+#iris2022 select{font-size:15px}
+#iris2022 input[aria-invalid=true]:not([type=radio]){border-color:var(--rust);background:#fff7ef}
+#iris2022 #irisComparison{margin-top:14px;padding:12px;border-radius:10px;background:var(--paper)}
+#iris2022 #irisComparison p{margin:0}
+#iris2022 #irisChanges{font-weight:600}
+#iris2022 #irisObjects{grid-template-columns:repeat(10,minmax(0,1fr));gap:7px}
+#iris2022 #irisObjects button{gap:0;min-height:48px}
+#iris2022 #irisObjects [data-changed=true] strong{
+  border-bottom:2px solid var(--rust);color:var(--rust);font-weight:700
+}
+#iris2022 #irisObjects button[data-changed=true]:not([aria-pressed=true]){border:1px dashed var(--rust)}
+#iris2022 #irisObject{color:var(--strong);font-weight:600}
+#iris2022 .irisPractice>label{margin-top:16px}
+#iris2022 fieldset{margin:16px 0;padding:0;border:0}
+#iris2022 legend{padding:0;font-weight:650;font-size:17px}
+#iris2022 fieldset label{margin-top:13px;grid-template-columns:minmax(0,1fr) 70px;align-items:center;gap:10px}
+#iris2022 #irisSampleTask label{display:flex;align-items:flex-start;font-size:15px;cursor:pointer}
+#iris2022 input[type=radio]{flex:none;margin:5px 0 0;accent-color:var(--green)}
+#iris2022 #irisCheck{width:100%}
+#iris2022 #irisNextTask{margin-top:10px}
+#iris2022 .under{flex-wrap:wrap}
+@media(max-width:1050px){
+  #iris2022 .irisLayout{grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+}
+@media(max-width:930px){
+  #iris2022 .irisLayout{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:610px){
+  #iris2022 #irisStages{grid-template-columns:repeat(7,minmax(0,1fr))}
+  #iris2022 #irisStages svg{height:65px}
+  #iris2022 #irisObjects{grid-template-columns:repeat(5,minmax(0,1fr))}
+  #iris2022 .irisTotals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #iris2022 select{font-size:14px;padding-inline:5px}
+  #iris2022 .irisLegend{gap:5px 12px;font-size:13px}
+  #iris2022 .irisPair{gap:6px}
+  #iris2022 .irisPair strong{font-size:13px;padding:5px}
+}

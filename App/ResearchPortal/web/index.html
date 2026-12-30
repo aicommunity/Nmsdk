@@ -24,6 +24,10 @@
 </div></header>
 <main id="main" class="wrap" tabindex="-1">
   <p id="warning" role="alert" hidden></p>
+  <div id="papers" role="navigation" aria-label="Выбор публикации">
+    <a href="#fig5">Fig5 · Разряд нейрона</a>
+    <a href="#iris2022">Iris2022 · Дообучение</a>
+  </div>
   <section id="fig5" class="page">
     <div class="trail"><span>Публикации</span><span>Бахшиев, Демчева · 2022</span><strong>Рис. 5</strong></div>
     <div class="heading">
@@ -192,15 +196,142 @@
       <a href="#course" id="signalsCourse">Мои результаты →</a>
     </div>
   </section>
+  <section id="iris2022" class="page" hidden>
+    <div class="trail"><span>Публикации</span><span>Ерёменко, Корсаков, Бахшиев · 2022</span><strong>Iris2022</strong></div>
+    <div class="heading">
+      <div><h1>Что меняется при дообучении нейрона?</h1>
+        <p>Сначала нейрон обучили на объекте № 51, затем стали предъявлять № 61 того же класса. Проследим, когда появляется ответ на второй образ и как долго сохраняется ответ на первый.</p></div>
+    </div>
+    <details class="panel irisSources" id="irisSources">
+      <summary>Условия эксперимента, источники и ограничения</summary>
+      <p>Четыре признака цветка Iris представлены задержками входных импульсов. Пятый вход задаёт калибровочный импульс. В начале на каждой ветви один сегмент и один возбуждающий синапс. После обучения на № 51 каждый этап включает пять предъявлений № 61. В первом допускается изменение длин ветвей, в следующих четырёх длины закреплены.</p>
+      <p>В конце каждого этапа проверяли одни и те же 150 объектов, включая № 51 и № 61. В таблице 1 на с. 5 статьи приведено число ошибок для каждого из 14 этапов. Отдельный результат для среднего паттерна, 20 ошибок, относится к другому эксперименту. Он не продолжает эту последовательность.</p>
+      <p>Индивидуальные решения и структура в конце этапов взяты из дополнительных авторских протоколов. Здесь мы читаем сохранённые данные. Новый расчёт и обучение не запускаются.</p>
+      <p>Профиль Iris2022 соответствует протоколу 4, режиму исторической совместимости 2. При реконструкции сначала вычисляют сомы, затем ветви от сомы к входу. Шаг равен 0,5 мс, задержки при предъявлении округляют до 0,1 мс, окно содержит 1 333 такта. Эти условия подобраны по архиву. Совпадение результатов само по себе не доказывает единственности реконструкции.</p>
+      <p lang="en">Eremenko E. A., Korsakov A. M., Bakhshiev A. V. The incremental learning algorithm for compartmental spiking neuron model. Journal of Physics: Conference Series. 2022. Vol. 2388. 012036.</p>
+      <p><a href="https://doi.org/10.1088/1742-6596/2388/1/012036" rel="noopener noreferrer" target="_blank">Статья и таблица 1 ↗</a>
+        <a href="https://neuromodeler.ru/index.php?option=com_content&amp;view=article&amp;id=113&amp;lang=ru&amp;Itemid=974#iris-question" rel="noopener noreferrer" target="_blank">Разбор и протоколы на сайте NeuroModeler ↗</a></p>
+      <p class="note">Для внешних ссылок нужен доступ к сети. Упражнение работает локально.</p>
+    </details>
+    <p id="irisLoading" role="status">Читаем архив Iris2022…</p>
+    <p id="irisWarning" role="alert" hidden></p>
+    <div id="irisLesson" hidden>
+      <div class="irisLayout">
+        <div class="irisData">
+          <section class="panel" aria-labelledby="irisOverview">
+            <div class="panelHead"><h2 id="irisOverview">Ошибки по этапам</h2><span class="tag">Архив Iris2022</span></div>
+            <p>Нейрон должен отвечать единицей на объекты № 51–100 и нулём на остальные. Единица вне этого класса означает ложный отклик, ноль внутри класса — пропуск.</p>
+            <div class="irisLegend"><span>Ложные отклики</span><span>Пропуски</span></div>
+            <div id="irisStages" role="group" aria-label="Этапы дообучения" aria-describedby="irisChartHint"></div>
+            <p class="note" id="irisChartHint">Сверху указано число ошибок из 150, снизу — номер этапа. Выберите столбец мышью или клавишами ← и →. Home и End переходят к краям ряда.</p>
+            <div id="irisState" aria-live="polite" aria-atomic="true">
+              <h3 id="irisStage"></h3>
+              <dl class="irisTotals">
+                <div><dt>Таблица 1</dt><dd id="irisPublished"></dd></div>
+                <div><dt>По ответам</dt><dd id="irisTotal"></dd></div>
+                <div><dt>Ложные отклики</dt><dd id="irisFalse"></dd></div>
+                <div><dt>Пропуски</dt><dd id="irisMiss"></dd></div>
+              </dl>
+              <p class="irisPair"><strong id="iris51"></strong><strong id="iris61"></strong></p>
+            </div>
+            <table id="irisStructure">
+              <caption>Структура нейрона в конце этапа</caption>
+              <thead><tr><th scope="col">Вход</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+              <tbody><tr id="irisD"><th scope="row">D</th></tr><tr id="irisS"><th scope="row">S</th></tr></tbody>
+            </table>
+            <p class="note">D — длина дендритной ветви в сегментах. S — число возбуждающих синапсов. Вход 5 служит для калибровки.</p>
+          </section>
+          <section class="panel" aria-labelledby="irisIndividual">
+            <h2 id="irisIndividual">Как изменились отдельные ответы?</h2>
+            <div class="irisControls">
+              <label>Исходный этап<select id="irisBefore"></select></label>
+              <label>Выбранный этап<select id="irisAfter"></select></label>
+              <button id="irisCompare45" type="button" class="quiet">Сравнить 4 и 5</button>
+            </div>
+            <div id="irisComparison" role="status" aria-atomic="true">
+              <p id="irisCompareTotals"></p>
+              <p id="irisChanges"></p>
+            </div>
+            <label class="irisRange">Номера объектов
+              <select id="irisRange">
+                <option value="1">1–50 · ожидается 0</option>
+                <option value="51" selected>51–100 · ожидается 1</option>
+                <option value="101">101–150 · ожидается 0</option>
+              </select>
+            </label>
+            <p class="note" id="irisObjectHint">Под номером объекта показаны два ответа в порядке сравнения. Рамкой отмечены изменения. Выберите объект, чтобы проверить тип решения. Стрелки перемещают выбор, Home и End ведут к границам группы.</p>
+            <div id="irisObjects" role="group" aria-label="Ответы на 50 объектов" aria-describedby="irisObjectHint"></div>
+            <p id="irisObject" role="status" aria-atomic="true"></p>
+          </section>
+        </div>
+        <section class="panel irisPractice" aria-labelledby="irisTasks">
+          <div class="panelHead"><h2 id="irisTasks">Проверка по архиву</h2><span class="tag" id="irisCount">0 из 4</span></div>
+          <label>Задание
+            <select id="irisTask">
+              <option value="minimum">1. Минимум и два образа</option>
+              <option value="errors">2. Состав ошибок</option>
+              <option value="changes">3. Изменения решений</option>
+              <option value="sample">4. Вывод о выборке</option>
+            </select>
+          </label>
+          <form id="irisForm" novalidate autocomplete="off">
+            <fieldset id="irisMinimumTask">
+              <legend>Когда ошибок меньше всего?</legend>
+              <p>Сопоставьте все 14 этапов. Проверьте ответы на оба обучающих примера перед минимумом и после него.</p>
+              <label>Этап с минимумом ошибок<input name="best" inputmode="numeric"></label>
+              <label>Число ошибок на нём<input name="total" inputmode="numeric"></label>
+              <label>Первый этап с ответом на № 61<input name="learned" inputmode="numeric"></label>
+              <label>Первый этап без ответа на № 51<input name="lost" inputmode="numeric"></label>
+            </fieldset>
+            <fieldset id="irisErrorsTask" hidden>
+              <legend>Какие ошибки участились?</legend>
+              <p>Сравните состав ошибок на шестом и последнем этапах. Проверьте, как изменилась каждая составляющая суммы.</p>
+              <label>Этап 6 · ложные отклики<input name="false06" inputmode="numeric"></label>
+              <label>Этап 6 · пропуски<input name="miss06" inputmode="numeric"></label>
+              <label>Этап 14 · ложные отклики<input name="false14" inputmode="numeric"></label>
+              <label>Этап 14 · пропуски<input name="miss14" inputmode="numeric"></label>
+            </fieldset>
+            <fieldset id="irisChangesTask" hidden>
+              <legend>Одинаковая сумма, одинаковые решения?</legend>
+              <p>Сравните этапы 4 и 5. Проверьте ответы № 54 и № 57. Отдельно укажите число изменившихся ответов среди всех 150 объектов.</p>
+              <label>Ошибок на каждом из двух этапов<input name="equal" inputmode="numeric"></label>
+              <label>Изменилось ответов<input name="changed" inputmode="numeric"></label>
+              <label>№ 54 на этапе 5<input name="object54" inputmode="numeric"></label>
+              <label>№ 57 на этапе 5<input name="object57" inputmode="numeric"></label>
+            </fieldset>
+            <fieldset id="irisSampleTask" hidden>
+              <legend>Что позволяют оценить 2 100 ответов?</legend>
+              <label><input type="radio" name="scope" value="independent">Точность на 2 100 независимых объектах, не использованных при обучении.</label>
+              <label><input type="radio" name="scope" value="sequence">Изменение решений на одних и тех же 150 объектах, включая обучающие примеры.</label>
+              <label><input type="radio" name="scope" value="optimal">Наилучший этап для любых новых объектов этого класса.</label>
+            </fieldset>
+            <button type="submit" class="primary" id="irisCheck">Проверить ответ</button>
+            <p id="irisFeedback" role="status" aria-atomic="true"></p>
+            <button type="button" class="link" id="irisNextTask" hidden>Следующее задание →</button>
+          </form>
+          <p class="note">Каждый навык проверяется отдельно. Подтверждённые результаты хранятся в этом браузере. Удалить их можно в разделе «Курс».</p>
+        </section>
+      </div>
+    </div>
+    <div class="under">
+      <a href="#fig5">← К разбору Fig5</a>
+      <a href="#course" id="irisCourse">Мои результаты →</a>
+    </div>
+  </section>
   <section id="course" class="page prose" hidden>
-    <div class="trail">Курс <span>Работа с записью</span></div>
-    <h1>Сравнение двух моделей нейрона</h1>
-    <p>Научимся выбирать временной интервал, измерять потенциал в конце такта и отделять максимум восстановления от момента разряда.</p>
-    <article class="panel"><h2>Что видит исследователь</h2>
+    <div class="trail">Курс <span>Работа с результатами</span></div>
+    <h1>Как исследовать поведение нейрона</h1>
+    <p>Выберите любое задание. Для работы с архивом достаточно браузера. Каждый навык проверяется отдельно.</p>
+    <article class="panel"><h2>Fig5. Сравнение двух моделей нейрона</h2>
       <p>После возбуждения потенциал падает, затем возрастает и постепенно приближается к уровню покоя. На участке между стимулами определим, в какой модели максимум этой фазы наступает раньше. Для сравнения нужны два выхода одной записи и общая шкала времени.</p>
       <p>На частоте 8 000 Гц один такт занимает 0,125 мс. Если такты нумеруются с нуля, время конца такта <i>n</i> в миллисекундах равно <span class="formula">1000 · (<i>n</i> + 1) / 8000</span>.</p>
       <a class="primary" href="#fig5">Открыть упражнение Fig5 →</a>
       <p><a id="courseSignals" href="#fig5-signals">Исследовать оба импульса и маркеры разряда →</a></p>
+    </article>
+    <article class="panel">
+      <h2>Iris2022. Дообучение нейрона</h2>
+      <p>Изучим, как меняются структура нейрона и его ответы на 150 объектов. Установим, когда он распознаёт оба обучающих примера и почему по одному числу ошибок нельзя восстановить все решения.</p>
+      <a id="courseIris" href="#iris2022">Сопоставить 14 этапов дообучения →</a>
     </article>
     <article class="panel"><h2>Мои результаты</h2>
       <dl class="skills"><dt>Измерение в браузере</dt><dd id="skillMeasure">Ещё не проверено</dd>
@@ -209,6 +340,7 @@
         <dt>Разряды и смещения</dt><dd id="skillEvent">Ещё не проверено</dd>
         <dt>Максимумы в двух интервалах</dt><dd id="skillPeak">Ещё не проверено</dd>
         <dt>Различение разряда и максимума</dt><dd id="skillClaim">Ещё не проверено</dd>
+        <dt>Разбор дообучения Iris2022</dt><dd id="skillIris">0 из 4</dd>
         <dt>Запуск в штатной программе</dt><dd>Проверка пока недоступна</dd></dl>
       <p id="storeNote">Отметки и результаты хранятся в этом браузере для текущего локального адреса и порта.</p>
       <button class="link" id="reset">Удалить мои результаты</button>
@@ -721,7 +853,7 @@
   <p class="note">Внешние ссылки требуют подключения к сети. График и упражнение работают локально.</p>
 </dialog>
 <dialog id="confirm" aria-labelledby="confirmTitle"><h2 id="confirmTitle">Удалить личные результаты?</h2>
-<p>Будут удалены отметки и результаты обоих упражнений Fig5 в этом браузере.</p>
+<p>Будут удалены отметки и результаты упражнений Fig5 и Iris2022 для этого адреса в текущем браузере. Сохранённые расчёты останутся в очереди.</p>
 <div class="secondary"><button class="quiet" id="cancel">Отмена</button><button class="primary" id="forget">Удалить</button></div></dialog>
 </body>
 </html>

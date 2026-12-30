@@ -45,6 +45,7 @@ target_include_directories(NeuroModelerDesktop PUBLIC "${CMAKE_CURRENT_SOURCE_DI
 target_link_libraries(NeuroModelerDesktop PUBLIC Nmsdk::Qt::Core Nmsdk::Qt::Network)
 
 add_executable(NeuroModelerDispatcher DispatcherMain.cpp RunQueue.h RunQueue.cpp
+    IrisProtocol.h IrisSeries.cpp IrisSeries.h
     DesktopDirectory.h DesktopDirectory.cpp DesignerOpening.h DesignerOpening.cpp DesignerOpening.protocol.h)
 target_link_libraries(NeuroModelerDispatcher PRIVATE NeuroModelerPortalCore NeuroModelerDesktop)
 set_target_properties(NeuroModelerDispatcher PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${_portal_dir}")
