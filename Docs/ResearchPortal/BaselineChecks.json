@@ -1,0 +1,149 @@
+{
+  "status": "passed",
+  "revision": "82e3b681dfa4e1d2bab7af6d856df8d33d6b8011",
+  "checks": [
+    "01.01",
+    "01.02",
+    "01.03",
+    "01.04"
+  ],
+  "report": "Baseline.md",
+  "report_sha256": "ca3fa70d568b4bbe2169fdc507d05e864650d681c46550ff53622c8806524cfc",
+  "pins": "baseline.json",
+  "pins_lf_sha256": "18e8ec263ec6c2d451cf2222946a5128a5f3d91766bb262ea42390dfd32c8366",
+  "qt6_fix": "32e983109b75910c7f1d51bc0c5f605c3c56e260",
+  "runs": [
+    {
+      "platform": "Windows-10-10.0.19045-SP0",
+      "status": "passed",
+      "step": "complete",
+      "control_sha256": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+      "inputs": {
+        "project.ini": "52729f841372408a25035091dd750d4004fa935d05cb6e0a17f208de9ae9af07",
+        "Interface.xml": "4cbf819b911873abccac6b97479581ee80c78c082e5ea913991d5a1fb6a4444b",
+        "Model_00.xml": "df2b03528247b837de5e90f0e7b65599b12355835e3e5697fa4a3b0b9bfa37f8",
+        "Parameters_00.xml": "5ae9b085519222f6fe99cf182f5b1effefca88fb42489d92c08b942b454c6590",
+        "README.md": "2a9834a7eb5feb4c06fd6e9c96cba3c5bed07537bf4c139668c6c9b11c7c0d44"
+      },
+      "console": {
+        "executable_sha256": "4adeb2cb6d55cd5bba0baad7e617a578fa6626b35212b073a4d7f4d2c46893c3",
+        "exit_code": 0,
+        "ticks": {
+          "PGenerator": 3200,
+          "CSNM": 3200,
+          "IaF": 3200
+        }
+      },
+      "gui": {
+        "executable_sha256": "3f04d7abac3df497df5fd3f48a10e2f3b3e3787c41629621642cd9bfee2d2a51",
+        "exit_code": 0,
+        "ticks": {
+          "PGenerator": 3200,
+          "CSNM": 3200,
+          "IaF": 3200
+        }
+      },
+      "environment": "Windows MSVC 19.52 Qt 5.15.2",
+      "with_selector_fix": false
+    },
+    {
+      "platform": "Windows-10-10.0.19045-SP0",
+      "status": "passed",
+      "step": "complete",
+      "control_sha256": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+      "inputs": {
+        "project.ini": "52729f841372408a25035091dd750d4004fa935d05cb6e0a17f208de9ae9af07",
+        "Interface.xml": "4cbf819b911873abccac6b97479581ee80c78c082e5ea913991d5a1fb6a4444b",
+        "Model_00.xml": "df2b03528247b837de5e90f0e7b65599b12355835e3e5697fa4a3b0b9bfa37f8",
+        "Parameters_00.xml": "5ae9b085519222f6fe99cf182f5b1effefca88fb42489d92c08b942b454c6590",
+        "README.md": "2a9834a7eb5feb4c06fd6e9c96cba3c5bed07537bf4c139668c6c9b11c7c0d44"
+      },
+      "console": {
+        "executable_sha256": "4adeb2cb6d55cd5bba0baad7e617a578fa6626b35212b073a4d7f4d2c46893c3",
+        "exit_code": 0,
+        "ticks": {
+          "PGenerator": 3200,
+          "CSNM": 3200,
+          "IaF": 3200
+        }
+      },
+      "gui": {
+        "executable_sha256": "675e961320644f53ec4a66f6f629e3d80eb78edb30eb1aa0c5e4261d8c0aef69",
+        "exit_code": 0,
+        "ticks": {
+          "PGenerator": 3200,
+          "CSNM": 3200,
+          "IaF": 3200
+        }
+      },
+      "environment": "Windows MSVC 19.52 Qt 5.15.2",
+      "with_selector_fix": true
+    },
+    {
+      "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+      "status": "passed",
+      "step": "complete",
+      "control_sha256": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+      "inputs": {
+        "project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7",
+        "Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+        "Model_00.xml": "a41e9ee5f19b0098d21891133a9e58e51ff6ed29882f2c07fd512c39a93afbf0",
+        "Parameters_00.xml": "6a864bd44bb11fc09742d236416d34c43aacd3950765088ca1b55cc5ece1fbc1",
+        "README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"
+      },
+      "console": {
+        "executable_sha256": "e3a23e3b7986d131d14432c7647b97acda74825eb4ce42a51ee4d52c361f170e",
+        "exit_code": 0,
+        "ticks": {
+          "PGenerator": 3200,
+          "CSNM": 3200,
+          "IaF": 3200
+        }
+      },
+      "gui": {
+        "executable_sha256": "ffcfc4d2e425aa1e585e46320bf1780ef7a43c2e459412da985cd7f25e330409",
+        "exit_code": 0,
+        "ticks": {
+          "PGenerator": 3200,
+          "CSNM": 3200,
+          "IaF": 3200
+        }
+      },
+      "environment": "Ubuntu GCC 11.4 Qt 6.2.4",
+      "with_selector_fix": true
+    },
+    {
+      "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+      "status": "passed",
+      "step": "complete",
+      "control_sha256": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+      "inputs": {
+        "project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7",
+        "Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+        "Model_00.xml": "a41e9ee5f19b0098d21891133a9e58e51ff6ed29882f2c07fd512c39a93afbf0",
+        "Parameters_00.xml": "6a864bd44bb11fc09742d236416d34c43aacd3950765088ca1b55cc5ece1fbc1",
+        "README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"
+      },
+      "console": {
+        "executable_sha256": "e7882693263dc1dc5945537670509ad978eb8ced00794c9e9c3677eb41cdc40f",
+        "exit_code": 0,
+        "ticks": {
+          "PGenerator": 3200,
+          "CSNM": 3200,
+          "IaF": 3200
+        }
+      },
+      "gui": {
+        "executable_sha256": "5fbcf27652671d439eeba69e54eb2b5451f88df8ca6cd2f73033dec7d20f63cb",
+        "exit_code": 0,
+        "ticks": {
+          "PGenerator": 3200,
+          "CSNM": 3200,
+          "IaF": 3200
+        }
+      },
+      "environment": "Ubuntu GCC 11.4 Qt 5.15.3",
+      "with_selector_fix": false
+    }
+  ]
+}

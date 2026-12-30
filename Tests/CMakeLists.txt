@@ -26,3 +26,14 @@ enable_testing()
 add_subdirectory(Unit)
 add_subdirectory(Integration)
 
+# Developer checks only. The applications do not depend on Python.
+if(EXISTS "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/progress.py")
+    find_package(Python3 3.10 QUIET COMPONENTS Interpreter)
+    if(Python3_Interpreter_FOUND)
+        set(_portal_qa "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal")
+        add_test(NAME ResearchPortal.Ledger
+            COMMAND "${Python3_EXECUTABLE}" -B "${_portal_qa}/progress.py" --quiet)
+        add_test(NAME ResearchPortal.Verifiers
+            COMMAND "${Python3_EXECUTABLE}" -B -m unittest discover -s "${_portal_qa}")
+    endif()
+endif()
