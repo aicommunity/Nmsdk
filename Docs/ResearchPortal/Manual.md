@@ -37,7 +37,7 @@ cmake --build build --config Release --target NeuroModeler NeuroModelerPortal Ne
 ctest --test-dir build -C Release -R '^ResearchPortal[.]Guide[.]' --no-tests=error -V
 ```
 
-Команды предполагают подготовленную сборку с `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех семи сценариев — Source, Console, Designer, DesignActions, NeuronLab, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
+Команды предполагают подготовленную сборку с `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех восьми сценариев — Source, Console, Designer, DesignActions, NeuronLab, Training, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
 
 ### Исходная проверка этапа 11.01 в редакции 44860bd083
 
@@ -73,6 +73,22 @@ ctest --test-dir build -C Release -R '^ResearchPortal[.]Guide[.]' --no-tests=err
 
 На рабочей станции Windows и двух машинах Linux с Qt 5.15.3 и 6.2.4 получено по 130 подтверждений на локализацию. В Chromium и Firefox проверены 34 страницы с 384 заголовками, 122 адресами перехода и 10 изображениями. В каждой языковой версии штатной справки 124 именованных якоря. Проверка работы с реальным оконным менеджером в эти результаты не входит.
 
+### Структурное обучение
+
+В [каталоге](../../Bin/Help/ru/training.html#catalog) выберите пример Iris. На панели управления задайте протокол «Один паттерн» и выделите первую строку с идентификатором 22. Установите фокус на кнопку «Итерация» и нажмите F1. Закройте справку. После явного нажатия кнопки дождитесь паузы и откройте [справку об управлении](../../Bin/Help/ru/training-controls.html#keys) ещё раз. Одна итерация может включать много тактов. Для сравнения двух запусков запишите отдельно число итераций и прошедшее модельное время.
+
+В редакторе отметьте две первые строки и выберите [совпадающие импульсы](../../Bin/Help/ru/training-data.html#spikes) калибровочного входа. Выделите в меню второй импульс и нажмите F1. После возврата сравните номер выбранной строки, вход и задержку с исходными значениями. Чтобы изменить выбор, повторно откройте меню и выполните команду.
+
+[Словарь](../../Tests/Integration/GUI/TrainingHelpTopics.json) связывает 78 команд из шести исходных файлов с разделами руководства. Ещё 25 из 103 команд относятся к общим окнам. Проверка сопоставила адреса с действующим перечнем элементов и отклонила 20 замен на другие существующие адреса. Уточнены шесть страниц в каждой локализации.
+
+В [проверке на шаблоне Learner](TrainingHelpEvidence.json) F1 не вызвала создание проекта, сохранение, обучение, выбор другого импульса, продолжение или остановку. После явного запуска итерации проверили модельное время, структуру и сохранение паузы. Только явная остановка завершила работу. Шесть файлов исходного проекта остались неизменными. Архив не создавался. Здесь проверяется работа интерфейса. Для исторического эксперимента с другой последовательностью предъявлений см. [разбор Iris2022](IrisPilot.md).
+
+В первом запуске Windows после закрытия модального редактора проверка не обнаружила фокус на кнопке обучения. В тесте явно активировали основное окно и проверили возврат фокуса. Во время проверки обнаружена также ошибка обозначения единицы в тестовом протоколе. Значение `StructuralTrainingSession::modelTick()` поступает через `MModel_GetTime` из [счётчика времени](../../Rdk/Core/Engine/UTime.h) в микросекундах. Первая итерация на этой копии завершилась при 667 000 мкс, то есть 667 мс. Теперь в протоколе записывается `MODEL_US`, а в файле результатов — `model_time_us`. На Linux отдельно пересобрали проверочную программу и повторили сценарий на тех же сборках. На машине с Qt 6.2.4 в первой серии протокол уже содержал отметку об успешных проверках, но процесс не завершился за 165 с. Этот запуск не засчитан. Точная причина ожидания в нём не установлена. Повторный запуск, который зависел от получения его полного отчёта, не начался. В окончательной проверке закрываем штатное окно, в первый раз отменяем закрытие и проверяем доступность проекта, во второй раз явно отказываемся от сохранения временной копии. Проверяем ответ в каждом диалоге и успешное завершение процесса. В счётчике решений разделены увеличение и чтение значения, чтобы нумерация не зависела от порядка вычисления аргументов.
+
+В отдельном каталоге повторной сборки Linux был скопирован исполняемый файл портала без папки `data`. В обоих браузерах служба не запустилась. После копирования каталога из той же сборки проверены контрольные суммы `Fig5.dat`, `Fig5.json` и `Iris2022.json`. Обе проверки браузеров выполнены повторно. В протоколе сохранены начальные ошибки и результаты повторов.
+
+Для каждой локализации на рабочей станции Windows и двух машинах Linux подтверждены 15 переходов по F1, из них четыре из меню. В каждом протоколе по 136 успешных проверок. Использовалась платформа Qt `offscreen`. На рабочей станции прошли 19 выбранных проверок с 328 тестами Python, в том числе проверка архива и выхода. На каждой машине Chromium и Firefox проверили 34 страницы, 384 заголовка, 123 адреса перехода и 10 изображений.
+
 ## EN
 
 Open **Справка** in the local portal to search the Russian guide. The native manuals are available in [English](../../Bin/Help/en/index.html) and Russian. On the Calculate menu select a Fig5 action and press F1 without activating it. The [run guide](../../Bin/Help/en/portal-runs.html) explains confirmation, scheduled changes, recovery and replay. The [console guide](../../Bin/Help/en/console.html) includes Windows and Linux examples. Preserve case when looking up switches.
@@ -90,3 +106,9 @@ The [action checks](DesignActionsEvidence.json) verified 38 available commands a
 Open Fig5 in [Neuron Experiments](../../Bin/Help/en/neuron-lab.html). Step once, select the input edge command in the event menu and press F1. Closing help should leave the run paused at one sample. Open the menu again to execute the command. The [series example](../../Bin/Help/en/neuron-lab.html#series) and [plan](../../Bin/Help/en/neuron-lab.html#series-plan) explain how to choose comparable measurements.
 
 The [source map](../../Tests/Integration/GUI/LabHelpTopics.json) covers 91 laboratory commands and one Designer command. Shared controls are tracked separately. The [offscreen checks](LabHelpEvidence.json) exercised 14 F1 requests per language on the workstation and two Linux hosts, including the channel dialog, rebuilt menus, a paused process and a running process. Only explicit commands stopped the run. Both browsers checked 384 headings and 122 destinations. All 24 selected workstation checks passed.
+
+### Structural training
+
+Select Iris pattern 22 and the single pattern protocol. Use F1 on the iteration control before running it and after it pauses. The [training chapter](../../Bin/Help/en/training-controls.html#keys) distinguishes one iteration from a model step. The first iteration in this Learner fixture reached 667 ms. The corrected test records model time in microseconds.
+
+The [source map](../../Tests/Integration/GUI/TrainingHelpTopics.json) covers 78 commands. The [offscreen checks](TrainingHelpEvidence.json) cover 15 F1 requests per language, including coincident calibration spikes, the modal editor and a paused training session. The first Qt 6 run timed out during exit. The final test cancels the first close request and explicitly discards the private draft on the second request. Both hosts repeated the checks with the corrected time field. The first browser attempt in the separate Linux runtime lacked the pilot data directory. Both browsers passed after the three files were restored and verified. All 19 selected Windows workstation checks passed. The [historical study](IrisPilot.md) has its own protocol and evidence.
