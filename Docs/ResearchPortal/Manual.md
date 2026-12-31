@@ -37,7 +37,7 @@ cmake --build build --config Release --target NeuroModeler NeuroModelerPortal Ne
 ctest --test-dir build -C Release -R '^ResearchPortal[.]Guide[.]' --no-tests=error -V
 ```
 
-Команды предполагают подготовленную сборку с `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех девяти сценариев — Source, Console, Designer, DesignActions, NeuronLab, Training, Shared, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
+Команды предполагают подготовленную сборку с `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех десяти сценариев — Source, Console, Designer, DesignActions, NeuronLab, Training, Shared, Diagram, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
 
 ### Исходная проверка этапа 11.01 в редакции 44860bd083
 
@@ -97,6 +97,16 @@ ctest --test-dir build -C Release -R '^ResearchPortal[.]Guide[.]' --no-tests=err
 
 В [протоколе](SharedHelpEvidence.json) разделены проверки общих элементов и всей программы. На рабочей станции Windows и двух машинах Linux общие элементы Qt проверялись в небольших тестовых окнах с контрольным каталогом. В каждой локализации проверены 138 нажатий F1, в том числе повторных, шесть модальных диалогов и 12 открытий рисунков. Chromium и Firefox проверили 384 заголовка и 123 адреса перехода. На рабочей станции также прошли все 23 выбранных сценария, включая работу с тремя основными окнами. В эту серию вошли 333 теста Python.
 
+### Схема и описание проекта
+
+В [схеме](../../Bin/Help/ru/modern-diagram.html) раскройте дерево портов и выберите строку. Нажмите F1. Откроется пояснение к выбору порта. Строка останется выделенной. Если перевести фокус на холст, F1 покажет управление видом. Миниатюра схемы использует ту же сцену. При поиске получателя нажатия учитывается только основное интерактивное представление. В [описании проекта](../../Bin/Help/ru/designer.html#description) разъяснены просмотр черновика и сохранение файла отдельно от модели.
+
+[Таблица соответствий](../../Tests/Integration/GUI/DiagramHelpTopics.json) связывает 33 команды схемы и пять команд описания проекта с разделами справки. Для каждой привязки проверяется реакция на подмену адреса. Ещё два теста различают завершение переключения и завершение создания связи в русской и английской редакциях.
+
+[Протокол](DiagramHelpEvidence.json) охватывает рабочую станцию Windows и две машины Linux. В первой передаче на Linux отсутствовало семь файлов предыдущего изменения. Сборка остановилась из-за прежнего объявления конструктора окна справки. После сверки с перечнем предыдущей поставки переданы 445 файлов. На каждой машине Linux в составе программы заново скомпилированы 39 единиц, использованы 112 неизменённых объектных файлов. Дополнительно собрана проверка схемы. Портал собран отдельно.
+
+В каждой локализации проверены 27 нажатий F1 на штатном виджете схемы с контрольным узлом без расчёта. Из 24 команд меню были доступны 17. Для остальных семи проверена привязка. Тест не проверял запись описания, переходы между документами в Qt WebEngine, системный захват клавиатуры и вывод окна поверх других окон рабочего стола. Chromium и Firefox проверили 384 заголовка и 126 адресов перехода.
+
 ## EN
 
 Open **Справка** in the local portal to search the Russian guide. The native manuals are available in [English](../../Bin/Help/en/index.html) and Russian. On the Calculate menu select a Fig5 action and press F1 without activating it. The [run guide](../../Bin/Help/en/portal-runs.html) explains confirmation, scheduled changes, recovery and replay. The [console guide](../../Bin/Help/en/console.html) includes Windows and Linux examples. Preserve case when looking up switches.
@@ -126,3 +136,9 @@ The [source map](../../Tests/Integration/GUI/TrainingHelpTopics.json) covers 78 
 Press F1 on a mode selector, catalogue command or comparison control. Help uses the calling window to select the topic. F1 on the Home button explains navigation, while pressing Home opens the starting page. F1 in the text preserves the current section.
 
 The [mapping](../../Tests/Integration/GUI/SharedHelpTopics.json) counts 66 bindings across three windows for 25 creation sites. The [checks](SharedHelpEvidence.json) used small Qt hosts with actual controls and a test catalogue. Each language on Windows and both Linux machines covered 138 F1 requests including repeats, six modal dialogs and 12 figure openings. Chromium and Firefox checked 384 headings and 123 destinations. The separate workstation regression suite passed all 23 selected scenarios including the three application windows and 333 Python tests.
+
+### Diagram and project description
+
+Select a port in the [diagram](../../Bin/Help/en/modern-diagram.html) and press F1. Help explains the port selection without activating it. Move focus to the canvas to read about the view. The [project description](../../Bin/Help/en/designer.html#description) explains how to preview a draft and save it separately from the model.
+
+The [mapping](../../Tests/Integration/GUI/DiagramHelpTopics.json) covers 33 diagram commands and five description commands. The [results](DiagramHelpEvidence.json) include a corrected Linux export after the first compile encountered an old constructor declaration. Both Linux hosts rebuilt 39 translation units, reusing 112 unmodified objects. On Windows and both Linux machines the actual diagram widget with a sample node passed 27 F1 checks per language, including the 17 active menu entries. The seven inactive entries had binding checks only. This test did not edit a project description, exercise WebEngine history, check desktop stacking or run a calculation. Chromium and Firefox checked 384 headings and 126 destinations.

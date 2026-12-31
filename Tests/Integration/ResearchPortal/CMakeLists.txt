@@ -383,6 +383,19 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
             "QT_QPA_PLATFORM_PLUGIN_PATH=$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>/../plugins/platforms;QT_QPA_FONTDIR=$ENV{SystemRoot}/Fonts")
     endif()
 
+    add_test(NAME ResearchPortal.Diagram.Build
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/StructuralTraining/probe.py"
+            "${CMAKE_BINARY_DIR}" --diagram --tag Live01)
+    set_tests_properties(ResearchPortal.Diagram.Build PROPERTIES
+        FIXTURES_SETUP DiagramHelp RUN_SERIAL TRUE TIMEOUT 300)
+    add_test(NAME ResearchPortal.Guide.Diagram
+        COMMAND "${CMAKE_BINARY_DIR}/runtime/Release/ProxyHelpTestLive01${CMAKE_EXECUTABLE_SUFFIX}" "${CMAKE_SOURCE_DIR}/Bin/Help")
+    set_tests_properties(ResearchPortal.Guide.Diagram PROPERTIES FIXTURES_REQUIRED DiagramHelp TIMEOUT 120)
+    if(WIN32)
+        set_tests_properties(ResearchPortal.Guide.Diagram PROPERTIES ENVIRONMENT
+            "QT_QPA_PLATFORM_PLUGIN_PATH=$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>/../plugins/platforms;QT_QPA_FONTDIR=$ENV{SystemRoot}/Fonts")
+    endif()
+
     set(_live_args -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/live_designer.py" ${_dispatch_args}
         --gui "$<TARGET_FILE:NeuroModeler>"
         --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}")
