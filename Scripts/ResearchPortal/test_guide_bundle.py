@@ -65,7 +65,7 @@ class CompiledGuide(unittest.TestCase):
                     entries = Targets(path).names
                     self.assertEqual(len(set(entries)), len(entries))
                     localized[path.name] = set(entries)
-            self.assertEqual(sum(map(len, localized.values())), 262)
+            self.assertEqual(sum(map(len, localized.values())), 292)
             locales.append(localized)
             for url in set(mapping.values()) | set(expected.values()):
                 filename, anchor = url.split("#")

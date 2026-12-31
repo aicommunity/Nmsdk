@@ -19,10 +19,12 @@ parser.add_argument("--layout", action="store_true")
 forms = parser.add_mutually_exclusive_group()
 forms.add_argument("--diagram", action="store_true")
 forms.add_argument("--tools-help", action="store_true")
+forms.add_argument("--other-tools-help", action="store_true")
 parser.add_argument("--watch",action="store_true")
 parser.add_argument("--lab",action="store_true")
 parser.add_argument("--labbench",action="store_true")
 args=parser.parse_args()
+if args.other_tools_help: args.tools_help=True
 if args.lab:args.gui=True
 if args.watch: args.layout=True
 if args.layout or args.diagram or args.tools_help: args.gui=True
@@ -33,7 +35,7 @@ target="StructuralGuiProbe" if args.gui else "StructuralSessionProbe"
 if args.scenarios: target="ScenarioProbe"
 if args.layout: target="GuiLayoutAudit"
 if args.diagram: target="ProxyHelpTest"
-if args.tools_help: target="ToolsHelpTest"
+if args.tools_help: target="OtherToolsHelpTest" if args.other_tools_help else "ToolsHelpTest"
 if args.watch: target="WatchChannelChecks"
 if args.lab:target="NeuronLabProbe"
 if args.labbench:target="NeuronLabBench"
@@ -48,6 +50,7 @@ if args.tag:
     target+=args.tag
 if args.diagram or args.tools_help:
     name = 'ProxyHelpTest.cpp' if args.diagram else 'ToolsHelpTest.cpp'
+    if args.other_tools_help: name='OtherToolsHelpTest.cpp'
     text=(root / 'Tests/Integration/ResearchPortal' / name).read_text(encoding='utf-8')
 elif args.lab:
     text=text.replace("QProgressDialog* d(NULL);",f'#include "{header.as_posix()}"\nQProgressDialog* d(NULL);')

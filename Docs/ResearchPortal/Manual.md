@@ -55,7 +55,7 @@ cmake --build build --config Release --target NeuroModeler NeuroModelerPortal Ne
 ctest --test-dir build -C Release -R '^ResearchPortal[.]Guide[.]' --no-tests=error -V
 ```
 
-Команды предполагают подготовленную сборку с `NMSDK_PORTAL_NETWORK=ON`, `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех семнадцати сценариев — Source, Console, ProjectTexts, DesktopStart, ServiceStart, Startup, Designer, DesignActions, ComponentActions, WindowActions, NeuronLab, Training, Shared, Diagram, Tools, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
+Команды предполагают подготовленную сборку с `NMSDK_PORTAL_NETWORK=ON`, `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех восемнадцати сценариев — Source, Console, ProjectTexts, DesktopStart, ServiceStart, Startup, Designer, DesignActions, ComponentActions, WindowActions, NeuronLab, Training, Shared, Diagram, Tools, OtherTools, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
 
 ### Исходная проверка этапа 11.01 в редакции 44860bd083
 
@@ -213,6 +213,18 @@ ctest --test-dir build -C Release --no-tests=error -R "^ResearchPortal[.](Guide|
 
 [Проверки дополнительных окон](ToolsHelpEvidence.json) охватывают 243 назначения тем в 12 файлах. Одна тема может относиться к группе полей. В отдельном запуске Qt без проекта проверяются подсказки, отмена диалогов, отсутствие изменений в реестре классов и освобождение временных меню графика. В загруженном Fig5 проверяются меню свойств и окно XML. Изменение библиотек, подключение оборудования, измерение производительности реального расчёта и работа с физической клавиатурой требуют отдельных проверок.
 
+### Связи, описание класса и создание теста
+
+Выделите порт в [редакторе связей](../../Bin/Help/ru/component-links-widget.html) и нажмите F1. При переключении выходов те же деревья служат для выбора двух выходов. Вернувшись к соединению, проверьте, что сравниваете выход со входом. В окне быстрого соединения проверьте оба фильтра и доступность кнопки создания.
+
+В [окне создания теста](../../Bin/Help/ru/test-creator.html) выберите свойство, единицы длительности и допуск. Например, при 8 000 Гц один такт длится 0,125 мс. Сохранение условий в XML не запускает проверку. Для матрицы двойной точности штатный тест может проверять только число элементов. Для вывода о совпадении сигналов сравните сами ряды.
+
+В [описании класса](../../Bin/Help/ru/class-editor.html) проверьте список свойств и избранное. Откройте **Create New**, заполните поля и нажмите F1. Черновик должен остаться на месте. При закрытии окна вопрос о записи относится к файлу описания класса. По умолчанию выбран отказ. Отдельно проверяйте состояние общих данных в памяти.
+
+[Таблица восьми дополнительных форм](../../Tests/Integration/GUI/AdditionalFormActions.csv) содержит 104 объявления. Для 62 определены размещение, обработчик и тема. Два действия отключены, для 40 в этих формах не найдено размещения. [Проверка окон](OtherToolsEvidence.json) создаёт временную модель с одной связью и не выполняет тактов. Для каждого языка проверяются пять модальных редакторов, смена режима связи, избранное и отказ от записи описания. Две отключённые команды проверяются по состоянию. Если оформление не позволяет их выделить, им не приписывается вызов F1.
+
+Первая проба ошибочно ожидала одно свойство вместо штатного списка. При выходе из-за этой ошибки окно предлагало сохранить описание. В Windows Qt 5 завершила работу при показе вопроса, в Linux два запуска достигли ограничения в 150 секунд. Проверка теперь выбирает Amplitude по имени и освобождает редактор до уничтожения владельца при ошибке. В Windows сбой повторился и при явном закрытии. После замены вопроса отдельным диалогом проверены отказ и закрытие. Запись файла по ответу «Да» в эту пробу не входит.
+
 ## EN
 
 Open **Справка** in the local portal to search the Russian guide. The native manuals are available in [English](../../Bin/Help/en/index.html) and Russian. On the Calculate menu select a Fig5 action and press F1 without activating it. The [run guide](../../Bin/Help/en/portal-runs.html) explains confirmation, scheduled changes, recovery and replay. The [console guide](../../Bin/Help/en/console.html) includes Windows and Linux examples. Preserve case when looking up switches.
@@ -286,3 +298,7 @@ Open **Справка → Справочник компонентов и сво�
 Use F1 on a selected row to look up its definition. In the context menu, F1 explains the highlighted action and leaves it unexecuted. In the configuration wizard, Global and Default are frequencies in hertz. At 8,000 Hz the Fig5 period is 125 microseconds. The model time limit uses seconds and the minimum interval uses milliseconds. The status panel setting saves the project on close. Log export respects the active filters.
 
 [Checks for the additional windows](ToolsHelpEvidence.json) distinguish declared bindings from live visits. The separate Qt application uses an empty profile, no project, and the Modern wizard style offscreen. The Designer test with Fig5 covers editor menus and XML. Neither test represents an independent user trial or a successful write to a class library.
+
+### Links, class descriptions and Test Creator
+
+F1 in the [link editor](../../Bin/Help/en/component-links-widget.html) distinguishes an output-to-input connection from switching two outputs. In [Test Creator](../../Bin/Help/en/test-creator.html), saving XML does not execute the test. For a double matrix compare the actual samples separately. When closing a [class description](../../Bin/Help/en/class-editor.html), declining the write leaves the file alone. In-memory edits may already be visible. The [dialog test](OtherToolsEvidence.json) covers the negative response, actions, drafts and link state in a temporary project. A positive write and a physical keyboard trial are outside that test.
