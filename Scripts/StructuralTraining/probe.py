@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 
 
-def designer_case(binary, case):
+def private_process(binary, arguments, timeout=60):
     """Keep the application's runtime files and settings out of the installation."""
     with tempfile.TemporaryDirectory(prefix="nm-designer-") as directory:
         profile = Path(directory).resolve()
@@ -23,20 +23,26 @@ def designer_case(binary, case):
                     "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_RUNTIME_DIR",
                     "NMSDK_PORTAL_TEST_HOME"):
             env[key] = str(profile)
+        env.pop("RDK_LOG_JSON_PATH", None)
         path = "PATH" if os.name == "nt" else "LD_LIBRARY_PATH"
         env[path] = os.pathsep.join(filter(None, (str(binary.parent), env.get(path))))
-        result = subprocess.run([exe, case], cwd=exe.parent, env=env, stdin=subprocess.DEVNULL,
-                                stdout=subprocess.PIPE, timeout=60,
+        result = subprocess.run([exe, *arguments], cwd=exe.parent, env=env, stdin=subprocess.DEVNULL,
+                                stdout=subprocess.PIPE, timeout=timeout,
                                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        lines = result.stdout.splitlines()
-        if result.returncode or not lines:
-            raise SystemExit(f"DesignerPracticeTest {case} exited {result.returncode}: {result.stdout[-1200:]!r}")
-        report = json.loads(lines[-1])
-        rows = report["evidence"]
-        if (report["test"] != case or not isinstance(rows, list) or len(rows) != int(case == "pass")
-                or any(not re.fullmatch("[a-f0-9]{64}", row[k]) for row in rows for k in ("runKey", "proofKey"))):
-            raise SystemExit(f"Unexpected Designer practice result for {case}: {report}")
-        print(json.dumps(report, separators=(",", ":")))
+        return result
+
+
+def designer_case(binary, case):
+    result = private_process(binary, [case])
+    lines = result.stdout.splitlines()
+    if result.returncode or not lines:
+        raise SystemExit(f"DesignerPracticeTest {case} exited {result.returncode}: {result.stdout[-1200:]!r}")
+    report = json.loads(lines[-1])
+    rows = report["evidence"]
+    if (report["test"] != case or not isinstance(rows, list) or len(rows) != int(case == "pass")
+            or any(not re.fullmatch("[a-f0-9]{64}", row[k]) for row in rows for k in ("runKey", "proofKey"))):
+        raise SystemExit(f"Unexpected Designer practice result for {case}: {report}")
+    print(json.dumps(report, separators=(",", ":")))
 
 
 root=Path(__file__).resolve().parents[2]
@@ -54,6 +60,9 @@ forms.add_argument("--diagram", action="store_true")
 forms.add_argument("--tools-help", action="store_true")
 forms.add_argument("--other-tools-help", action="store_true")
 forms.add_argument("--course-designer", action="store_true")
+forms.add_argument("--course-palette", action="store_true")
+parser.add_argument("--palette-run", action="store_true", help="Run the previously linked course palette test")
+parser.add_argument("--palette-image", type=Path, help="Optional new PNG for --palette-run")
 parser.add_argument("--designer-case", help="Run one case of an already built --course-designer probe")
 parser.add_argument("--watch",action="store_true")
 parser.add_argument("--lab",action="store_true")
@@ -61,10 +70,12 @@ parser.add_argument("--labbench",action="store_true")
 args=parser.parse_args()
 if args.designer_case is not None and not args.course_designer:
     parser.error("--designer-case requires --course-designer")
-if args.course_designer and any((args.layout, args.watch, args.scenarios, args.lab, args.labbench,
+if (args.palette_run and not args.course_palette) or (args.palette_image and not args.palette_run):
+    parser.error("--palette-image requires --course-palette --palette-run")
+if (args.course_designer or args.course_palette) and any((args.layout, args.watch, args.scenarios, args.lab, args.labbench,
                                  args.historical, args.holdout, args.diagnostic)):
-    parser.error("--course-designer requires its own test entry point")
-standalone = args.diagram or args.tools_help or args.other_tools_help or args.course_designer
+    parser.error("Course probes require their own test entry point")
+standalone = args.diagram or args.tools_help or args.other_tools_help or args.course_designer or args.course_palette
 if args.other_tools_help: args.tools_help=True
 if args.lab:args.gui=True
 if args.watch: args.layout=True
@@ -77,6 +88,7 @@ if args.scenarios: target="ScenarioProbe"
 if args.layout: target="GuiLayoutAudit"
 if args.diagram: target="ProxyHelpTest"
 if args.course_designer: target="DesignerPracticeTest"
+if args.course_palette: target="CoursePulsePalette"
 if args.tools_help: target="OtherToolsHelpTest" if args.other_tools_help else "ToolsHelpTest"
 if args.watch: target="WatchChannelChecks"
 if args.lab:target="NeuronLabProbe"
@@ -90,7 +102,23 @@ if args.holdout: target+="Holdout"
 if args.tag:
     assert args.tag.isalnum()
     target+=args.tag
-if args.course_designer:
+if args.course_palette:
+    if args.palette_run:
+        binary = build / "runtime/Release" / (target + (".exe" if os.name == "nt" else ""))
+        image = args.palette_image.resolve() if args.palette_image else None
+        if image and (image.exists() or image.suffix.lower() != ".png"):
+            parser.error("--palette-image must name a new PNG")
+        result = private_process(binary, [str(image)] if image else [], timeout=120)
+        if result.returncode or b"Palette: NCoursePulse.Output -> UStatisticDoubleMatrix.InputMatrixData" not in result.stdout:
+            raise SystemExit(f"CoursePulsePalette exited {result.returncode}: {result.stdout[-1200:]!r}")
+        if image and not image.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
+            raise SystemExit("Missing palette screenshot")
+        sys.stdout.buffer.write(result.stdout)
+        raise SystemExit
+    entry = root / "Developer/PulseExample/tests/Registry.cpp"
+    text = ('#ifndef NMSDK_DEVELOPER_EXAMPLE\n#error Enable NMSDK_DEVELOPER_EXAMPLE in the GUI build\n#endif\n'
+            '#define NMSDK_COURSE_PALETTE_TEST\n' + f'#include "{entry.as_posix()}"\n')
+elif args.course_designer:
     if args.designer_case is not None:
         designer_case(build / "runtime/Release" / (target + (".exe" if os.name == "nt" else "")),
                       args.designer_case)
@@ -198,7 +226,7 @@ assert len(edges)==2,len(edges)
 e="\n\n".join("build "+z.split("\nbuild ")[-1].removeprefix("build ") for z in edges)
 e=re.sub(r" \|\| [^\n]+","",e)
 e=re.sub(r"  POST_BUILD = .*","  POST_BUILD = cd .",e)
-if args.course_designer:
+if args.course_designer or args.course_palette:
     e=re.sub(r"/subsystem:windows\b", "/subsystem:console", e, flags=re.IGNORECASE)
 e=e.replace("  INCLUDES = ",f'  INCLUDES = -I"{source.parent}" -I"{root}/Libraries/Nmsdk-PulseLib" ')
 # Custom deployment roots must not mix test executables into the release kit.
