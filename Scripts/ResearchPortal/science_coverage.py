@@ -23,7 +23,7 @@ PUBLIC = {2,3,5,8,15,23,28,29,30,31,34,41}
 PRACTICE = {"28.01":"#fig5", "30.01":"#iris2022"}
 STATUS = {"records":31, "context":4, "configuration":3, "disputed":3, "reconstructed":2, "contrast":6}
 ALLOW = ("index.html portal.css portal.js dispatch.js plot.js "
-       "course.js course-model.js course.css course.json course-starter.json course-proof.js "
+       "course.js course-model.js course.css course.json course-starter.json course-proof.js course-developer.js "
        "iris.js iris.css network.js network.css "
          "guide.js guide.css guide.json components.js components.css components/ComponentGuide.json "
          "components/properties.json").split()

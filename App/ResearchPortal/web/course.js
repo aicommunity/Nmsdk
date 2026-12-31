@@ -316,7 +316,10 @@ function overview(course,state) {
     p('Начните с любой темы или сразу со своего исследования. В каждой теме есть пример и вторая задача с изменёнными условиями.'),
     p('При изучении записи отделяйте архивные данные от результатов собственного расчёта. Для заданий с программой нужна установленная копия NeuroModeler.'),
     link('Открыть справку →','#help'));
-  return el('div','cr-layout',main,el('aside','cr-side',side,tools));
+  const extra=article(heading(2,'Для разработчика'),
+    attr(link('10. Периодический источник на C++ →','#course/10'),'courseDeveloper'),
+    muted('Отдельный практикум. Вход свободный, тетрадь 01–09 остаётся без изменений.'));
+  return el('div','cr-layout',main,el('aside','cr-side',side,extra,tools));
 }
 function aside(topic,state) {
   const links=topic.links.map(x=>link(x.label,destination(x)));
@@ -593,6 +596,18 @@ export async function show(hash,moveFocus,archive) {
   if(location.hash!=='#'+hash || $('course').hidden) return;
   const token=++generation;
   const area=$('courseBody'), trail=$('courseTrail'), title=$('courseTitle');
+  if(hash==='course/10') {
+    active=null;
+    area.replaceChildren(status('Открываем практикум…'));
+    const {developer}=await import('./course-developer.js');
+    if(token!==generation || location.hash!=='#'+hash || $('course').hidden) return;
+    title.textContent='Периодический источник на C++';
+    document.title=title.textContent+' · NeuroModeler';
+    trail.replaceChildren(link('Курс','#course'),el('span','','Раздел 10 · Для разработчика'));
+    area.replaceChildren(developer({el,attr,p,article,button,link,heading,fold,status,muted}));
+    if(moveFocus && [document.body,$('main')].includes(document.activeElement)) title.focus({preventScroll:true});
+    return;
+  }
   const request=route(hash);
   area.replaceChildren(status('Открываем темы…'));
   pages??=validate(await load('/course.json'));
@@ -622,7 +637,7 @@ window.addEventListener('storage',event=>{
   if((event.key===storageKey || event.key===null) && event.newValue===null) {
     window.dispatchEvent(new Event('nm-course-clear'));
   }
-  if(pages && event.key===storageKey && !$('course').hidden) {
+  if(pages && location.hash!=='#course/10' && event.key===storageKey && !$('course').hidden) {
     if(!active) $('courseBody').replaceChildren(overview(pages,book.load()));
     else updatePractice();
   }

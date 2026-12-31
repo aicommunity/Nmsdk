@@ -61,6 +61,7 @@ add_dependencies(PilotDataReaderTests NeuroModelerPortalData)
 add_test(NAME ResearchPortal.DataReader COMMAND PilotDataReaderTests
     "${CMAKE_BINARY_DIR}/portal/$<CONFIG>/data" "${CMAKE_SOURCE_DIR}/Docs/ResearchPortal/PilotData.json")
 set(_portal_cases ResearchPortal.DataReader)
+find_package(Python3 3.10 QUIET COMPONENTS Interpreter)
 find_program(NMSDK_PORTAL_NODE NAMES node)
 if(NMSDK_PORTAL_NODE)
     execute_process(COMMAND "${NMSDK_PORTAL_NODE}" -p "process.versions.node"
@@ -68,6 +69,11 @@ if(NMSDK_PORTAL_NODE)
     if(_course_node_version VERSION_GREATER_EQUAL "22.7")
         add_test(NAME ResearchPortal.Course.Model COMMAND "${NMSDK_PORTAL_NODE}" --test
             "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/course.test.mjs")
+        if(Python3_Interpreter_FOUND)
+            add_test(NAME ResearchPortal.Course.DeveloperModel
+                COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/test_course_developer.py"
+                    --node "${NMSDK_PORTAL_NODE}")
+        endif()
     endif()
 endif()
 foreach(group IN ITEMS Resources Boundaries Lifecycle Timeout Bridge IrisBridge)
@@ -99,6 +105,11 @@ if(NMSDK_PORTAL_BROWSER_PYTHON)
                     "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_course.py"
                     --exe "$<TARGET_FILE:NeuroModelerPortal>" --browser "${browser}")
         set_tests_properties(ResearchPortal.Course.${browser} PROPERTIES TIMEOUT 180)
+        add_test(NAME ResearchPortal.Course.Developer.${browser}
+            COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_course_developer.py"
+                --exe "$<TARGET_FILE:NeuroModelerPortal>" --browser "${browser}")
+        set_tests_properties(ResearchPortal.Course.Developer.${browser} PROPERTIES TIMEOUT 180)
         add_test(NAME ResearchPortal.Research.${browser}
             COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
                     "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_research.py"
@@ -129,7 +140,6 @@ endif()
 
 set(_portal_fig5 "${CMAKE_SOURCE_DIR}/Bin/Configs/SpikeSamples/NM-Neurons/Article2022/Fig5")
 
-find_package(Python3 3.10 QUIET COMPONENTS Interpreter)
 if(Python3_Interpreter_FOUND)
     add_test(NAME ResearchPortal.Guide.DesktopStart
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/test_gui_start.py")
@@ -171,8 +181,12 @@ if(NMSDK_PORTAL_NETWORK)
     endif()
     file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/PartialPulseLibrary.cpp" CONTENT "${_partial}" @ONLY)
     get_target_property(_console_sources NeuroModelerConsole SOURCES)
+    # GENERATED is directory-scoped in older CMake projects. Attach the
+    # producer to this test target too, including on an empty build tree.
+    list(REMOVE_ITEM _console_sources "${CMAKE_BINARY_DIR}/generated/nmsdk_build_version/NmsdkBuildVersion.cpp")
     add_executable(PortalPartialConsole EXCLUDE_FROM_ALL
         "${CMAKE_CURRENT_BINARY_DIR}/PartialPulseLibrary.cpp" ${_console_sources})
+    nmsdk_add_build_version(PortalPartialConsole)
     target_compile_definitions(PortalPartialConsole PRIVATE QT_DLL NMSDK_PORTAL_WORKER)
     target_include_directories(PortalPartialConsole PRIVATE
         "${CMAKE_SOURCE_DIR}/Libraries/Nmsdk-PulseLib/Core"
@@ -786,7 +800,6 @@ foreach(name IN ITEMS CanonicalFig5 Fig5NativePulse)
     endif()
 endforeach()
 
-find_package(Python3 3.10 QUIET COMPONENTS Interpreter)
 if(Python3_Interpreter_FOUND)
     add_test(NAME ResearchPortal.Worker.Interactive
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/worker_interactive.py"
