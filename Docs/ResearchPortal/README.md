@@ -74,6 +74,8 @@
 
 [Практикум исследователя](Course.md) открывает девять независимых тем и отдельно учитывает числовые ответы и практические действия.
 
+[Протокол проверки переноса навыка](Transfer.md) разделяет прогноз исследователя, выполнение незнакомого эксперимента и объяснение результата. Наблюдатель выдаёт участнику только один лист задания.
+
 [Чистые сборки справки для Windows](GuideWindows.md) проверяют обе локализации штатного окна и запуск Fig5.
 
 [Разбор публикаций](Science.md) объединяет задания по данным 12 работ, измерение N02Size и самостоятельную тему о кабельной модели. [Проверка научных заданий и состава портала](ScienceReview.md) показывает границы сделанных выводов и перечень доступных материалов.
@@ -186,6 +188,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Two pulses in Fig5](Fig5Pilot.md) connects archive and laboratory measurements with five interactive experiments.
 
 [The research course](Course.md) offers nine independent topics and tracks answers separately from practical actions.
+
+The [transfer study protocol](Transfer.md) separates prediction, a new experiment and interpretation. The observer hands the participant just one task sheet.
 
 [Clean Windows help builds](GuideWindows.md) verify both desktop languages and Fig5 startup.
 
