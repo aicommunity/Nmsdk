@@ -411,7 +411,13 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
     add_test(NAME ResearchPortal.LabControl.Http COMMAND "${Python3_EXECUTABLE}" ${_lab_control_args})
     add_test(NAME ResearchPortal.LabExit.Http
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/lab_exit.py" ${_lab_runtime})
-    set(_lab_tests ResearchPortal.Lab.Http ResearchPortal.LabControl.Http ResearchPortal.LabExit.Http)
+    add_test(NAME ResearchPortal.Guide.NeuronLab
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/lab_help.py"
+                --gui "$<TARGET_FILE:NeuroModeler>" --console "$<TARGET_FILE:NeuroModelerConsole>"
+                --driver "${CMAKE_BINARY_DIR}/runtime/Release/NeuronLabProbeLive01${CMAKE_EXECUTABLE_SUFFIX}"
+                --project "${_portal_fig5}" --manual "${CMAKE_SOURCE_DIR}/Bin/Help")
+    set(_lab_tests ResearchPortal.Lab.Http ResearchPortal.LabControl.Http ResearchPortal.LabExit.Http
+        ResearchPortal.Guide.NeuronLab)
     add_test(NAME ResearchPortal.Fig5.Pilot
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/fig5_pilot.py"
             ${_lab_runtime} --archive "$<TARGET_FILE_DIR:NeuroModelerPortal>/data/Fig5.dat")

@@ -12,6 +12,7 @@
 #include "ComponentNames.h"
 #ifdef NMSDK_GUI_PRESENCE
 #include "Fig5LabChecks.h"
+#include "LabHelpChecks.h"
 #endif
 #ifdef Q_OS_WIN
 #include <qt_windows.h>
@@ -92,6 +93,15 @@ inline void portalSession(scenarios::ScenarioController& controller,NeuronLabMai
     ensure(w.model.hz==8000 && w.reference.count()==3200 && w.duration->value()==400 &&
            main.isVisible() && !w.process && !w.record.count() && w.series.index==-1,"idle Fig5");
     publish("00-ready");
+    if(qEnvironmentVariable("LAB_MODE")=="help"){
+        gate("01-help");
+        labHelpChecks(main,w,steps,ensure,wait);
+        publish("01-checked");
+        gate("02-exit");
+        log("DONE help");
+        qApp->quit();
+        return;
+    }
     if(qEnvironmentVariable("LAB_MODE")=="exit-series"){
         // Place the boundary between the final LAB DATA and QProcess::finished
         // inside the question. This is a timing fixture, not a user gesture.
@@ -501,7 +511,7 @@ inline void after(scenarios::ScenarioController& controller){
                 main->close();
                 return;
             }
-            if(mode=="portal" || mode=="control" || mode=="exit" || mode=="exit-read" || mode=="exit-series"){
+            if(mode=="help" || mode=="portal" || mode=="control" || mode=="exit" || mode=="exit-read" || mode=="exit-series"){
                 if(mode!="exit-read")pick("Fig5");
                 portalSession(controller,*main,w,mode=="control");
                 return;
