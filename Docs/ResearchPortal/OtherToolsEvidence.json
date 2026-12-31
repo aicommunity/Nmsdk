@@ -1,0 +1,866 @@
+{
+  "scope": "11.01",
+  "coverage": "partial",
+  "status": "passed",
+  "regression": {
+    "logSha256": "c376b3fb20367146437650f5f8e3c747a3c5b1a53964b7a4eda5eb3651ea6e88",
+    "tests": [
+      "ResearchPortal.Application.Http",
+      "ResearchPortal.Browser.chromium",
+      "ResearchPortal.Browser.firefox",
+      "ResearchPortal.Components.chromium",
+      "ResearchPortal.Components.firefox",
+      "ResearchPortal.Desktop.Windows",
+      "ResearchPortal.Diagram.Build",
+      "ResearchPortal.Guide.ComponentActions",
+      "ResearchPortal.Guide.Console",
+      "ResearchPortal.Guide.DesignActions",
+      "ResearchPortal.Guide.Designer",
+      "ResearchPortal.Guide.DesktopStart",
+      "ResearchPortal.Guide.Diagram",
+      "ResearchPortal.Guide.NeuronLab",
+      "ResearchPortal.Guide.OtherTools",
+      "ResearchPortal.Guide.ProjectTexts",
+      "ResearchPortal.Guide.ServiceStart",
+      "ResearchPortal.Guide.Shared",
+      "ResearchPortal.Guide.Source",
+      "ResearchPortal.Guide.Startup",
+      "ResearchPortal.Guide.Tools",
+      "ResearchPortal.Guide.Training",
+      "ResearchPortal.Guide.WindowActions",
+      "ResearchPortal.Guide.chromium",
+      "ResearchPortal.Guide.firefox",
+      "ResearchPortal.Lab.Build",
+      "ResearchPortal.Lab.Http",
+      "ResearchPortal.Ledger",
+      "ResearchPortal.Live.Build",
+      "ResearchPortal.Live.Http",
+      "ResearchPortal.Native.Http",
+      "ResearchPortal.OtherTools.Build",
+      "ResearchPortal.Tools.Build",
+      "ResearchPortal.Training.Archive",
+      "ResearchPortal.Training.Build",
+      "ResearchPortal.Training.Exit",
+      "ResearchPortal.Verifiers"
+    ],
+    "python": 419
+  },
+  "guideSha256": "c4ad45928e68c045c6aca0b0c06ca4e85d53f177d118ebf3bd8a9a914fad72ab",
+  "testSha256": "669b98b9c1654cd51ca8de999cc830b0642665cba055b6df2418092cec21d70c",
+  "hosts": {
+    "local": {
+      "qt": "5.15.2",
+      "startup": {
+        "conflicts": 2,
+        "control": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+        "desktop": {
+          "en": {
+            "files": {
+              "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+              "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+              "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+            },
+            "keys": 15,
+            "queries": 4,
+            "ticks": {
+              "CSNM": 3200,
+              "IaF": 3200,
+              "PGenerator": 3200
+            }
+          },
+          "ru": {
+            "files": {
+              "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+              "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+              "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+            },
+            "keys": 15,
+            "queries": 4,
+            "ticks": {
+              "CSNM": 3200,
+              "IaF": 3200,
+              "PGenerator": 3200
+            }
+          }
+        },
+        "exe": "80f282552f264bf49dc48ee2d240da6c2509d185cc93ad425e9e04062ac4d549",
+        "services": {
+          "Compute": {
+            "exe": "5f8275393f54a71c407591676518aad4f45e9cb68b3a6ee8a1441a7e9db5954a",
+            "keys": 8,
+            "queries": 4
+          },
+          "Dispatcher": {
+            "exe": "80f847278633f2eea1d9c345aff211ae605b185de72f02b1e75a92133807fcf5",
+            "keys": 11,
+            "queries": 4
+          },
+          "Portal": {
+            "exe": "b10c7341ad9db387027d853424e1c7f8f055393f1e24d19173c9db46b6ca8810",
+            "keys": 7,
+            "queries": 4
+          }
+        }
+      },
+      "browsers": {
+        "chromium": {
+          "browser": "chromium",
+          "status": "passed",
+          "pages": 36,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 395,
+          "keys": 34,
+          "guiKeys": 15,
+          "serviceKeys": 13,
+          "uniqueKeys": 45,
+          "optionTargets": 67,
+          "links": 163,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "ff5d536a8da49e35feccc63e8d2fbe23c860db87a71d9b1fbc81c1a44e3cb58d",
+            "compact": "0c9ef47885a1325a9a832b4aad0cf3fca69782b68b290406c5103463668a8108",
+            "console": "c7f522397a47ccb35dd1ec61ac89a10cef6e412224663772019017d80013a4a6",
+            "search": "eb8534ee3ef2ca16871aef42beac3012b0229955124d77254952fef1c3071212"
+          },
+          "guideSha256": "c4ad45928e68c045c6aca0b0c06ca4e85d53f177d118ebf3bd8a9a914fad72ab"
+        },
+        "firefox": {
+          "browser": "firefox",
+          "status": "passed",
+          "pages": 36,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 395,
+          "keys": 34,
+          "guiKeys": 15,
+          "serviceKeys": 13,
+          "uniqueKeys": 45,
+          "optionTargets": 67,
+          "links": 163,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "9fa43d157fcdf5b1fc09edb82bb19b7b84d877a80d14f5f4d037fe9a768e7d71",
+            "compact": "fdd682097ea6613b9ebdd8a9428bcb8d3480018a24af7a5244447834aa55c816",
+            "console": "cb4f2ce885db137674f8dfb6a7938c988f44f07cd331193bf0b26931eb9715aa",
+            "search": "ba9e2a1e382a6e72544d4eccb4fd13d224a7b8a39371cb78c0982092f1952619"
+          },
+          "guideSha256": "c4ad45928e68c045c6aca0b0c06ca4e85d53f177d118ebf3bd8a9a914fad72ab"
+        }
+      },
+      "other": {
+        "classFilesWritten": false,
+        "en": {
+          "disabled": 2,
+          "disabledHighlighted": 0,
+          "f1": 58,
+          "favoritesReleased": true,
+          "menus": 4,
+          "modalEditors": 5,
+          "releasedManuals": 6,
+          "unchangedLinks": true
+        },
+        "qt": "5.15.2",
+        "ru": {
+          "disabled": 2,
+          "disabledHighlighted": 0,
+          "f1": 58,
+          "favoritesReleased": true,
+          "menus": 4,
+          "modalEditors": 5,
+          "releasedManuals": 6,
+          "unchangedLinks": true
+        },
+        "unchangedProjectDuringF1": true
+      },
+      "testExe": "da3f079fe091d2413ae9e467be3ee9443be28b0f5b254aaa8de9537ff3514648",
+      "log": "c376b3fb20367146437650f5f8e3c747a3c5b1a53964b7a4eda5eb3651ea6e88"
+    },
+    "L11": {
+      "qt": "5.15.3",
+      "firstTimeout": "fbea633dffd150d3d060c5d5c9f9b9fdba267e49645d73a70d8d6cd221eb2e84",
+      "other": {
+        "classFilesWritten": false,
+        "en": {
+          "disabled": 2,
+          "disabledHighlighted": 0,
+          "f1": 58,
+          "favoritesReleased": true,
+          "menus": 4,
+          "modalEditors": 5,
+          "releasedManuals": 6,
+          "unchangedLinks": true
+        },
+        "qt": "5.15.3",
+        "ru": {
+          "disabled": 2,
+          "disabledHighlighted": 0,
+          "f1": 58,
+          "favoritesReleased": true,
+          "menus": 4,
+          "modalEditors": 5,
+          "releasedManuals": 6,
+          "unchangedLinks": true
+        },
+        "unchangedProjectDuringF1": true
+      },
+      "testExe": "978ee5bea79fc1712b0c638beb040a05bc6207e4f9a3d7a32ddd6936221a0115",
+      "log": "78bec6eabd733fb6628b43f96809e6a74ee2cc854ccd7d532f0965a28c7ae037",
+      "startup": {
+        "conflicts": 2,
+        "control": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+        "desktop": {
+          "en": {
+            "files": {
+              "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+              "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+              "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4"
+            },
+            "keys": 14,
+            "queries": 3,
+            "ticks": {
+              "CSNM": 3200,
+              "IaF": 3200,
+              "PGenerator": 3200
+            }
+          },
+          "ru": {
+            "files": {
+              "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+              "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+              "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4"
+            },
+            "keys": 14,
+            "queries": 3,
+            "ticks": {
+              "CSNM": 3200,
+              "IaF": 3200,
+              "PGenerator": 3200
+            }
+          }
+        },
+        "exe": "72b420fc7172282abfda5b2ad2421e5c56b24ba3228b84c5008619efe82b4c53",
+        "services": {
+          "Compute": {
+            "exe": "151d0cfb10a94ec5e7eb879695a4767b60013f5eeb77b41f5dc285246da14f83",
+            "keys": 7,
+            "queries": 3
+          },
+          "Dispatcher": {
+            "exe": "1db9f31a9dd2edc68b4307088af84c075b64e1e7bb7fc16e6edf11532b91a19c",
+            "keys": 10,
+            "queries": 3
+          },
+          "Portal": {
+            "exe": "79ad2ba335b902fe878bd775e68f0e0c3cf134a45e0521bc3e717c1f79990487",
+            "keys": 6,
+            "queries": 3
+          }
+        }
+      },
+      "browsers": {
+        "chromium": {
+          "browser": "chromium",
+          "status": "passed",
+          "pages": 36,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 395,
+          "keys": 34,
+          "guiKeys": 15,
+          "serviceKeys": 13,
+          "uniqueKeys": 45,
+          "optionTargets": 67,
+          "links": 163,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "4bf4d2a03ab63b864c24bf34192628b9fb816ded8bb9e8df2b015355af62d952",
+            "compact": "58b7a981e5fc6e5700e45936497dd6c6de4d1d1f09e05fc7344e8239f8556178",
+            "console": "b8627f389665db2691f5bbb3ddaf9fdd75bd15ee56f097c887c351137a18ab42",
+            "search": "f209d8cd3d05f4c3e67725db773a35d7056c9f6f72884c5ac5457e6975fdfbf2"
+          },
+          "guideSha256": "c4ad45928e68c045c6aca0b0c06ca4e85d53f177d118ebf3bd8a9a914fad72ab"
+        },
+        "firefox": {
+          "browser": "firefox",
+          "status": "passed",
+          "pages": 36,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 395,
+          "keys": 34,
+          "guiKeys": 15,
+          "serviceKeys": 13,
+          "uniqueKeys": 45,
+          "optionTargets": 67,
+          "links": 163,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "6a55d97a4e48de540497460fa1ab4b5f70ff759cbf34903976e00e68b09328bc",
+            "compact": "c3876176442d4257899c0246245245cf5cb8c090c641941c51794eed5d430d06",
+            "console": "ec4812cd322ddcd279c137992f2ce69a4c6dfb7d55ac692075a694d3813ce9b0",
+            "search": "5fea6199d1ad6b40e7c5fb4a58ac865ec3defa8048ca61af5d129c166b9e7df5"
+          },
+          "guideSha256": "c4ad45928e68c045c6aca0b0c06ca4e85d53f177d118ebf3bd8a9a914fad72ab"
+        }
+      },
+      "reportsSha256": "056fe2819e0695201f09dd7668ced5c1f231af34b02c6204b1cb46e365571bf5",
+      "inputsSha256": "dddd1977e30eb44cebcb2678270ecabae305aa988796a9b9e5c8316cb26d73d5",
+      "compilerSha256": "b619c21ddb5b814534d0754ea7c28b1d36b148b8e95f5fd8d2bd1ed9db2a5329",
+      "reused": 93,
+      "recompiled": 58,
+      "inputs": 494,
+      "mocsSha256": "5acc901e26fad3eeaf99601c74f671fffa5aee183bafb079d646d75cdefc068b",
+      "donorsSha256": "c55f45a7b3c5d08b9bc717cd27e26ef4b0a113cf6a03b3586c2326d935779717",
+      "builtSha256": "974ee370d722a8981ceb7741d1c7a1b12d00454d2b74801917a6639bfaed91c5"
+    },
+    "L12": {
+      "qt": "6.2.4",
+      "firstTimeout": "fd87b7229106760dcdcc36d01a2392f0458a5b1477fda90d6fa6af3fd9f219bc",
+      "other": {
+        "classFilesWritten": false,
+        "en": {
+          "disabled": 2,
+          "disabledHighlighted": 0,
+          "f1": 58,
+          "favoritesReleased": true,
+          "menus": 4,
+          "modalEditors": 5,
+          "releasedManuals": 6,
+          "unchangedLinks": true
+        },
+        "qt": "6.2.4",
+        "ru": {
+          "disabled": 2,
+          "disabledHighlighted": 0,
+          "f1": 58,
+          "favoritesReleased": true,
+          "menus": 4,
+          "modalEditors": 5,
+          "releasedManuals": 6,
+          "unchangedLinks": true
+        },
+        "unchangedProjectDuringF1": true
+      },
+      "testExe": "0062292a801c2c86df8a061492f87ced11c2a5879369eda444f3dbbb13dc554c",
+      "log": "e021bfae497e3192e549715ed113a41da70ebf1b1444acd73321a95b4d4726be",
+      "startup": {
+        "conflicts": 2,
+        "control": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+        "desktop": {
+          "en": {
+            "files": {
+              "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+              "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+              "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4"
+            },
+            "keys": 14,
+            "queries": 3,
+            "ticks": {
+              "CSNM": 3200,
+              "IaF": 3200,
+              "PGenerator": 3200
+            }
+          },
+          "ru": {
+            "files": {
+              "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+              "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+              "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4"
+            },
+            "keys": 14,
+            "queries": 3,
+            "ticks": {
+              "CSNM": 3200,
+              "IaF": 3200,
+              "PGenerator": 3200
+            }
+          }
+        },
+        "exe": "5ac5cd32a79d69d1232754bd53a62c4af3e3a5e4af10d50b6ab8e0db12e9480a",
+        "services": {
+          "Compute": {
+            "exe": "1f32b97ba974286fb7fe5e01d90ae93f805167734f4ba7592644be1c1ad9b747",
+            "keys": 7,
+            "queries": 3
+          },
+          "Dispatcher": {
+            "exe": "4204ba83c7ef7dfb20e7feff0091d6893465773b9997c55660a2de7e9d215b16",
+            "keys": 10,
+            "queries": 3
+          },
+          "Portal": {
+            "exe": "b5dd5b91ed0668d694bdcccffbcfabf5f931670657edb3a539b7596f66295560",
+            "keys": 6,
+            "queries": 3
+          }
+        }
+      },
+      "browsers": {
+        "chromium": {
+          "browser": "chromium",
+          "status": "passed",
+          "pages": 36,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 395,
+          "keys": 34,
+          "guiKeys": 15,
+          "serviceKeys": 13,
+          "uniqueKeys": 45,
+          "optionTargets": 67,
+          "links": 163,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "4bf4d2a03ab63b864c24bf34192628b9fb816ded8bb9e8df2b015355af62d952",
+            "compact": "58b7a981e5fc6e5700e45936497dd6c6de4d1d1f09e05fc7344e8239f8556178",
+            "console": "b8627f389665db2691f5bbb3ddaf9fdd75bd15ee56f097c887c351137a18ab42",
+            "search": "f209d8cd3d05f4c3e67725db773a35d7056c9f6f72884c5ac5457e6975fdfbf2"
+          },
+          "guideSha256": "c4ad45928e68c045c6aca0b0c06ca4e85d53f177d118ebf3bd8a9a914fad72ab"
+        },
+        "firefox": {
+          "browser": "firefox",
+          "status": "passed",
+          "pages": 36,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 395,
+          "keys": 34,
+          "guiKeys": 15,
+          "serviceKeys": 13,
+          "uniqueKeys": 45,
+          "optionTargets": 67,
+          "links": 163,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "6a55d97a4e48de540497460fa1ab4b5f70ff759cbf34903976e00e68b09328bc",
+            "compact": "c3876176442d4257899c0246245245cf5cb8c090c641941c51794eed5d430d06",
+            "console": "ec4812cd322ddcd279c137992f2ce69a4c6dfb7d55ac692075a694d3813ce9b0",
+            "search": "5fea6199d1ad6b40e7c5fb4a58ac865ec3defa8048ca61af5d129c166b9e7df5"
+          },
+          "guideSha256": "c4ad45928e68c045c6aca0b0c06ca4e85d53f177d118ebf3bd8a9a914fad72ab"
+        }
+      },
+      "reportsSha256": "1831fd73cf24dd9985cd5845515b3846db48fa62f2839126c18c4bc8f048004c",
+      "inputsSha256": "dddd1977e30eb44cebcb2678270ecabae305aa988796a9b9e5c8316cb26d73d5",
+      "compilerSha256": "b619c21ddb5b814534d0754ea7c28b1d36b148b8e95f5fd8d2bd1ed9db2a5329",
+      "reused": 93,
+      "recompiled": 58,
+      "inputs": 494,
+      "mocsSha256": "88e5cbd5f7cd9c3695eb8dc7f9e10e3e3f75b415007e61e6f4a905f21830eec5",
+      "donorsSha256": "b9b4d5d1bfadde29078a5b4935aed5dc9e4d41b1d48f434de9223a62921f0f59",
+      "builtSha256": "861cbcacaf3a4436e550aad527719dc0408d0fe0fcad35938b81dfaa179f0a41"
+    }
+  },
+  "additional": {
+    "declared": 104,
+    "byForm": {
+      "UClassesListWidget": {
+        "mapped": 4
+      },
+      "UComponentPropertyChanger": {
+        "mapped": 4
+      },
+      "UComponentsListWidget": {
+        "unplaced": 19,
+        "mapped": 16,
+        "disabled": 1
+      },
+      "UComponentsListWidgetModern": {
+        "unplaced": 19,
+        "mapped": 16,
+        "disabled": 1
+      },
+      "UCreateConfigurationWizardWidget": {
+        "unplaced": 2
+      },
+      "UImagesWidget": {
+        "mapped": 9
+      },
+      "UTableInfo": {
+        "mapped": 4
+      },
+      "UWatch": {
+        "mapped": 9
+      }
+    },
+    "byStatus": {
+      "mapped": 62,
+      "unplaced": 40,
+      "disabled": 2
+    },
+    "sha256": "1c4d6cb8740b9c21207b6de14aa8b4b450649f002765e91c913fed9fc292caf4"
+  },
+  "trials": [
+    {
+      "id": "otg01",
+      "logSha256": "6959854876bd63631d8c0ef9ea4111861eb5d9714af65faefaadd7641f370b8e",
+      "diagnostic": "QMessageBox show on teardown"
+    },
+    {
+      "id": "otgpr01",
+      "logSha256": "3bef86fcadfecb200c9ac2319f57b25d4184d8fe672722cb67954c8f9551a3ce",
+      "diagnostic": "Amplitude must be selected by name"
+    },
+    {
+      "id": "otgpr02",
+      "logSha256": "95f2dddf8cb3a31b946b36b9c721d55768a5a402d1f7769f3e864129f170a8b9",
+      "diagnostic": "QMessageBox show on explicit close"
+    }
+  ]
+}
