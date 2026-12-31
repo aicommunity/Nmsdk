@@ -74,7 +74,11 @@ def exercise(engine, url, output):
                 "ee=>ee.map(e=>[e.id,e.tagName,e.textContent.trim().replace(/\\s+/g,' ')])")
             expected = [["guide-"+e["id"], "H"+str(e["level"]), e["title"]] for e in source["entries"][1:]]
             check(actual == expected, "Missing section "+key)
-            links.update(find("#guideArticle a:not([data-zoom])").evaluate_all("aa => aa.map(a=>a.hash)"))
+            manual_links = find("#guideArticle a:not([data-zoom])").evaluate_all("aa => aa.map(a=>a.hash)")
+            if key == "component-property-editor":
+                expect(find("#guideArticle #guideEditorComponents")).to_have_attribute("href", "#components")
+                manual_links.remove("#components")
+            links.update(manual_links)
             page.wait_for_function("() => [...document.querySelectorAll('#guideArticle img')].every(i=>i.complete)")
             figures = find("#guideArticle img").evaluate_all(
                 "ee=>ee.map(e=>[e.getAttribute('src'),e.naturalWidth,e.naturalHeight,e.alt])")

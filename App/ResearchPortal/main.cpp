@@ -71,6 +71,10 @@ int main(int argc, char **argv)
         {"/portal.js", "text/javascript"}, {"/plot.js", "text/javascript"},
         {"/network.js", "text/javascript"}, {"/network.css", "text/css"},
         {"/guide.js", "text/javascript"}, {"/guide.css", "text/css"},
+        {"/components.js", "text/javascript"},
+        {"/components.css", "text/css"},
+        {"/components/ComponentGuide.json", "application/json"},
+        {"/components/properties.json", "application/json"},
         {"/iris.js", "text/javascript"}, {"/iris.css", "text/css"}};
     if (!workspace.isEmpty()) types.insert("/dispatch.js", "text/javascript");
     for (auto it = types.cbegin(); it != types.cend(); ++it) {

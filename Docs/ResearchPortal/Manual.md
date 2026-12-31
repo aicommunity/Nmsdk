@@ -159,6 +159,20 @@ python -B Scripts/ResearchPortal/test_component_guide.py -v
 
 Проверка сопоставляет регистрации в исходном коде и адреса свойств, проверяет единицы и ограничения на выбранных примерах. В двух вариантах записи каждого проекта сопоставлены 56 назначений параметров Fig5 и 36 назначений Iris2022. Из них получено 78 различных описанных пар типа и свойства. Дополнительно в проектах встречается служебный параметр `MemoryMonitor` у `Model`, `Recorder` и `Subject`. При задании неверной библиотеки и при отсутствии файла словаря проверяется отказ от подстановки. Живая проверка в штатном окне охватывает пять примеров, включая `NNeuronLearner.HistoricalCompatibility`. Смысл остальных описаний требует предметной оценки.
 
+### Поиск компонентов в браузере
+
+В разделе **Справка** откройте **Справочник компонентов и свойств**. Если в обычном поиске уже задан запрос, выберите **Искать в компонентах и свойствах**. По ссылке из статьи о редакторе свойств можно сразу открыть список. Словари загружаются с локального сервера при первом переходе к справочнику.
+
+Рассмотрим задержку начала импульса. Введите `PGenerator.Delay`, в карточке `NPGenerator` выберите `Delay`. Откроется определение задержки в секундах. Вернуться к результатам можно клавишами навигации браузера. Поиск `NArticleNeuron.Mode` даёт четыре варианта регистрации одного класса. Перед переносом значения в модель сопоставьте библиотеку и зарегистрированное имя. Для отдельного свойства можно сохранить адрес вида `#components/PulseLibrary/NPGenerator/Delay`.
+
+Фильтры позволяют выбрать платформу, библиотеку и группу компонентов. Например, в исходном коде для Linux предусмотрены 322 регистрации, для Windows 325. Если указать `BasicLib`, записи `CvBasicLib` из результатов исключаются. Поиск и просмотр не запускают расчёт и не изменяют учебный прогресс.
+
+[Проверка в браузерах](ComponentWebEvidence.json) сопоставляет текст 325 карточек и 9 680 описаний свойств с двумя словарями. Для каждой привязки проверяются адрес, назначение, единица, ограничения и область применимости. Проверяются также навигация с клавиатуры, возврат к выборке, ширина 320 пикселей и отказ при подмене каждого словаря. Автоматическая сверка подтверждает соответствие выбранной редакции. Научную оценку текста проводят отдельно.
+
+```powershell
+ctest --test-dir ../b -C Release --no-tests=error -R "^ResearchPortal[.](Guide|Components)[.](chromium|firefox)$" --output-on-failure
+```
+
 ## EN
 
 Open **Справка** in the local portal to search the Russian guide. The native manuals are available in [English](../../Bin/Help/en/index.html) and Russian. On the Calculate menu select a Fig5 action and press F1 without activating it. The [run guide](../../Bin/Help/en/portal-runs.html) explains confirmation, scheduled changes, recovery and replay. The [console guide](../../Bin/Help/en/console.html) includes Windows and Linux examples. Preserve case when looking up switches.
@@ -212,3 +226,7 @@ The [form review](FormDeclarationEvidence.json) found 15 unplaced, 13 hidden and
 Press **F1** in the component tree for a registered type or on a selected property for its definition. Use the inspector toolbar button to search by library, registered type and field. Descriptions are in Russian. During input, F1 shows a preview next to the field and retains the draft. Esc discards it. See the [regression record](ComponentHelpEvidence.json) for the initial unintended edit and the corrected Fig5 check.
 
 The catalogue contains 325 registrations in four libraries, representing 166 implementations. Of 9,680 bindings, 668 have type-specific text, 6,087 use family descriptions and 2,925 share inherited definitions. Registration depends on the platform and installed build. The five live cases cover two Fig5 instances, the different time units of two properties named `TimeInterval` and the Iris2022 compatibility setting. The source checks above cannot establish every definition or availability on every machine. Full expert review is pending.
+
+### Browser reference
+
+Open **Справка → Справочник компонентов и свойств** to load the two local dictionaries. Search for `PGenerator.Delay` and select `Delay`, or open `#components/PulseLibrary/NPGenerator/Delay`. Compare the four registrations found by `NArticleNeuron.Mode` before applying a setting. Filter by platform, library or family. A library name such as `BasicLib` excludes `CvBasicLib`. The [browser checks](ComponentWebEvidence.json) verify all definitions against the reviewed edition on Windows and Linux, including invalid addresses and rejection of changed copies. Browsing leaves calculations and course progress unchanged.

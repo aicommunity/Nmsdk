@@ -1,0 +1,245 @@
+{
+  "scope": "11.01",
+  "coverage": "partial",
+  "status": "passed",
+  "regression": {
+    "logSha256": "c87bbcfb78f853de5e619c3dd7ac3a685469cd3a7529224a23d874dc1085dd88",
+    "tests": [
+      "ResearchPortal.Browser.chromium",
+      "ResearchPortal.Browser.firefox",
+      "ResearchPortal.Components.chromium",
+      "ResearchPortal.Components.firefox",
+      "ResearchPortal.Guide.Source",
+      "ResearchPortal.Guide.chromium",
+      "ResearchPortal.Guide.firefox",
+      "ResearchPortal.Ledger",
+      "ResearchPortal.Verifiers"
+    ],
+    "python": 369
+  },
+  "componentEdition": "effcb4c9aaca834a58ed2353b5c07f12d872e11ee615a3ba82b5a1f1ef495db6",
+  "hosts": {
+    "local": {
+      "qt": "5.15.2",
+      "portal": "96f2075c9c93e7c37aa350bf372c7af32c3c736248ed08a0500bddeaff9edcc7",
+      "browsers": {
+        "chromium": {
+          "browser": "chromium",
+          "status": "passed",
+          "components": 325,
+          "properties": 9680,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/components.css",
+            "/components.js",
+            "/components/ComponentGuide.json",
+            "/components/properties.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "deniedCopies": 2,
+          "sha256": {
+            "ComponentGuide.json": "a8b0626b43eced2dfe4e41f639cd26deb71bac7cc41e3a8778570a0c4c3cea86",
+            "properties.json": "6f634d21106a090683821ed7d4cb67e090ebc91dd131a5f1ff317159294c1822"
+          },
+          "screens": {
+            "editor": "c9c563a5acfacf083288ad84ac1cab41a8a176a48394e44c7add6ea62bfd71e7",
+            "manual-search": "2a68381afb555745f48e819ce3a8eddb7cf161ded7e8a2268307e561943d8849",
+            "delay": "ef8101547bd9f5f0c8b72aa85ff2123a22669cd772fd0fa7476c458d132dbe6b",
+            "directory": "6c856ae25f40f17b959a4d94b870cfc4aef7fa7e26dc05c08737c23b4aa3ccc8",
+            "mobile": "b267f9c14378e1af297ff425657e0e8a41509eefda285bd5402c82568ea6e168",
+            "mode": "698e412060ec24763044735ac5ec9dcc5c93da614b7f84a15a3114b54d459f3d"
+          }
+        },
+        "firefox": {
+          "browser": "firefox",
+          "status": "passed",
+          "components": 325,
+          "properties": 9680,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/components.css",
+            "/components.js",
+            "/components/ComponentGuide.json",
+            "/components/properties.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "deniedCopies": 2,
+          "sha256": {
+            "ComponentGuide.json": "a8b0626b43eced2dfe4e41f639cd26deb71bac7cc41e3a8778570a0c4c3cea86",
+            "properties.json": "6f634d21106a090683821ed7d4cb67e090ebc91dd131a5f1ff317159294c1822"
+          },
+          "screens": {
+            "editor": "d51996cfb3221b6f16f9124bf5418f2543a8d525f497d00742cbe07b7cde4999",
+            "manual-search": "65b961d0c9ef41b3d81d8b1b0c4c4e1e8267720ed97e4b8483102a6f077d425a",
+            "delay": "5922132d674e8fceec633a92b72ac80caaf67bd6b74d59ae564fdadc30bfe965",
+            "directory": "d2efbc3a5cffb0b7ff31a9fba02851a740db0bfebe1dcac544397252f3ae8bd9",
+            "mobile": "e7af6158e2c7bc8a3c462e6de6e2407b1c58d4fbaf0c987a22371989e267b573",
+            "mode": "2ef6015cb74d709e1bc97b733ff265f42573d80a25e326b411a4d20f9ea37c1c"
+          }
+        }
+      }
+    },
+    "L11": {
+      "qt": "5.15.3",
+      "inputs": 461,
+      "manifest": "665a7ca256999f634f4d9016579b2940c8a92555a99517b0ba20dface3fd91e7",
+      "reports": "4b7c18519a382d985023835d8b60cc6d825fc16d105eaa82638328c8d1862b4c",
+      "portal": "b3d84351d977e78341098b15543a78f20eef236412a9f4cd9c71e190aede5466",
+      "browsers": {
+        "chromium": {
+          "browser": "chromium",
+          "status": "passed",
+          "components": 325,
+          "properties": 9680,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/components.css",
+            "/components.js",
+            "/components/ComponentGuide.json",
+            "/components/properties.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "deniedCopies": 2,
+          "sha256": {
+            "ComponentGuide.json": "a8b0626b43eced2dfe4e41f639cd26deb71bac7cc41e3a8778570a0c4c3cea86",
+            "properties.json": "6f634d21106a090683821ed7d4cb67e090ebc91dd131a5f1ff317159294c1822"
+          },
+          "screens": {
+            "editor": "5f210cd134942fddded376e25f11b3b4726940816a931c4cb41d1504af32a761",
+            "manual-search": "41b959015971dd8a8f564ace87f7bcafc3d749f7385a42f22716b2357305d1dc",
+            "delay": "457d389dc373d080641b185738e7760668bcd53a05e9ef26c21c18a4f1791c66",
+            "directory": "51b0960d413e6c4cdfee70f5590b984584c17cab9e70c0b443672ff0323e48e4",
+            "mobile": "64da6630e0fda0533a0aac7e6b76a461074e5169a40728abca1c33b7c85bd588",
+            "mode": "0313f5e881067b477754837fb0d3094cdcc8b91c425f90af6bc5cd0d4391de54"
+          }
+        },
+        "firefox": {
+          "browser": "firefox",
+          "status": "passed",
+          "components": 325,
+          "properties": 9680,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/components.css",
+            "/components.js",
+            "/components/ComponentGuide.json",
+            "/components/properties.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "deniedCopies": 2,
+          "sha256": {
+            "ComponentGuide.json": "a8b0626b43eced2dfe4e41f639cd26deb71bac7cc41e3a8778570a0c4c3cea86",
+            "properties.json": "6f634d21106a090683821ed7d4cb67e090ebc91dd131a5f1ff317159294c1822"
+          },
+          "screens": {
+            "editor": "a2cba7a0c8efd1615c67f91bdd70a9c186c0f0c6901c8d390844c78969afa4e6",
+            "manual-search": "6ee7abcd537bcad319e6d7cc36fc4ca84ba43f4e63fd63ef289f560a43b100f5",
+            "delay": "94b8a65124967d0738ae75821d738d36bfe2472974c87534e16810cfea216551",
+            "directory": "5ed4170519fa91d16f67d95624620d75f3547eb08f06bb24e12bc1219961efb4",
+            "mobile": "e4bb808bda02d2fa3274db9ea71c052399285b4ef9a935104fd3696710a8a5ef",
+            "mode": "5149bcdcc8ad16df0829cddda08207c579fa86b2e1e073c24273b7965c153710"
+          }
+        }
+      }
+    },
+    "L12": {
+      "qt": "6.2.4",
+      "inputs": 461,
+      "manifest": "665a7ca256999f634f4d9016579b2940c8a92555a99517b0ba20dface3fd91e7",
+      "reports": "75639b718fbde8f69ae5f658619c8e999a696feb684f2b929509255c979d7050",
+      "portal": "3f6fa8f8179c86937a840f53f263849e5edcc81f0c1b9009ac6cfc45bd174943",
+      "browsers": {
+        "chromium": {
+          "browser": "chromium",
+          "status": "passed",
+          "components": 325,
+          "properties": 9680,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/components.css",
+            "/components.js",
+            "/components/ComponentGuide.json",
+            "/components/properties.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "deniedCopies": 2,
+          "sha256": {
+            "ComponentGuide.json": "a8b0626b43eced2dfe4e41f639cd26deb71bac7cc41e3a8778570a0c4c3cea86",
+            "properties.json": "6f634d21106a090683821ed7d4cb67e090ebc91dd131a5f1ff317159294c1822"
+          },
+          "screens": {
+            "editor": "5f210cd134942fddded376e25f11b3b4726940816a931c4cb41d1504af32a761",
+            "manual-search": "41b959015971dd8a8f564ace87f7bcafc3d749f7385a42f22716b2357305d1dc",
+            "delay": "457d389dc373d080641b185738e7760668bcd53a05e9ef26c21c18a4f1791c66",
+            "directory": "51b0960d413e6c4cdfee70f5590b984584c17cab9e70c0b443672ff0323e48e4",
+            "mobile": "64da6630e0fda0533a0aac7e6b76a461074e5169a40728abca1c33b7c85bd588",
+            "mode": "0313f5e881067b477754837fb0d3094cdcc8b91c425f90af6bc5cd0d4391de54"
+          }
+        },
+        "firefox": {
+          "browser": "firefox",
+          "status": "passed",
+          "components": 325,
+          "properties": 9680,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/components.css",
+            "/components.js",
+            "/components/ComponentGuide.json",
+            "/components/properties.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "deniedCopies": 2,
+          "sha256": {
+            "ComponentGuide.json": "a8b0626b43eced2dfe4e41f639cd26deb71bac7cc41e3a8778570a0c4c3cea86",
+            "properties.json": "6f634d21106a090683821ed7d4cb67e090ebc91dd131a5f1ff317159294c1822"
+          },
+          "screens": {
+            "editor": "a2cba7a0c8efd1615c67f91bdd70a9c186c0f0c6901c8d390844c78969afa4e6",
+            "manual-search": "6ee7abcd537bcad319e6d7cc36fc4ca84ba43f4e63fd63ef289f560a43b100f5",
+            "delay": "94b8a65124967d0738ae75821d738d36bfe2472974c87534e16810cfea216551",
+            "directory": "5ed4170519fa91d16f67d95624620d75f3547eb08f06bb24e12bc1219961efb4",
+            "mobile": "e4bb808bda02d2fa3274db9ea71c052399285b4ef9a935104fd3696710a8a5ef",
+            "mode": "5149bcdcc8ad16df0829cddda08207c579fa86b2e1e073c24273b7965c153710"
+          }
+        }
+      }
+    }
+  }
+}

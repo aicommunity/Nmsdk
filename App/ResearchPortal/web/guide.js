@@ -15,7 +15,15 @@ function link(path, label) {
   a.href='#help/'+path;
   return a;
 }
+function componentEntry(){
+  const q=input.value.trim(), entry=$('guideComponents');
+  entry.href=q?'#components?query='+encodeURIComponent(q):'#components';
+  entry.textContent=q?'Искать в компонентах и свойствах':'Справочник компонентов и свойств';
+}
+input.addEventListener('input',componentEntry);
 function view(section, title, group, status=''){
+  $('guideComponentEntry').hidden=section!=='Contents' && section!=='Results';
+  componentEntry();
   for(const name of sections)$('guide'+name).hidden=name!==section;
   $('guideBranch').textContent=group;
   $('guideTitle').textContent=title;
@@ -164,6 +172,12 @@ function reader(book,name,id){
     const start=items.findIndex(n=>n.tagName==='H1');
     // The title and breadcrumb live in the enclosing portal header.
     article.replaceChildren(...items.slice(start+1));
+    if(name==='component-property-editor'){
+      const note=el('p'), a=el('a','справочник компонентов и свойств');
+      a.href='#components';a.id='guideEditorComponents';
+      note.append('Чтобы уточнить назначение свойства, единицы измерения и ограничения, откройте ',a,'.');
+      article.querySelector('p').after(note);
+    }
     menu.replaceChildren();
     for(const e of page.entries.slice(1)){
       const a=link(name+'/'+e.id,e.title);
@@ -230,6 +244,7 @@ input.addEventListener('keydown',event=>{
   if(event.key==='Escape'){
     event.preventDefault();
     input.value='';
+    componentEntry();
     location.hash='help';
   }
 });
