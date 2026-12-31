@@ -37,7 +37,7 @@ cmake --build build --config Release --target NeuroModeler NeuroModelerPortal Ne
 ctest --test-dir build -C Release -R '^ResearchPortal[.]Guide[.]' --no-tests=error -V
 ```
 
-Команды предполагают подготовленную сборку с `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех десяти сценариев — Source, Console, Designer, DesignActions, NeuronLab, Training, Shared, Diagram, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
+Команды предполагают подготовленную сборку с `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех одиннадцати сценариев — Source, Console, Designer, DesignActions, WindowActions, NeuronLab, Training, Shared, Diagram, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
 
 ### Исходная проверка этапа 11.01 в редакции 44860bd083
 
@@ -107,6 +107,16 @@ ctest --test-dir build -C Release -R '^ResearchPortal[.]Guide[.]' --no-tests=err
 
 В каждой локализации проверены 27 нажатий F1 на штатном виджете схемы с контрольным узлом без расчёта. Из 24 команд меню были доступны 17. Для остальных семи проверена привязка. Тест не проверял запись описания, переходы между документами в Qt WebEngine, системный захват клавиатуры и вывод окна поверх других окон рабочего стола. Chromium и Firefox проверили 384 заголовка и 126 адресов перехода.
 
+### Окна Проектировщика
+
+Выделите пункт **Window → Workspace layout → Monitoring** и нажмите F1. Здесь сохраняют и возвращают [расположение панелей](../../Bin/Help/ru/designer.html#preset). Одноимённая настройка в меню **View** изменяет плотность графика. Если основное окно скрыто, выделите на отдельной панели **Window → Layout → Show Workspace** и нажмите F1. Справка откроется у панели, рабочее окно останется скрытым.
+
+У формы компонента появилась возможность открыть [меню размещения](../../Bin/Help/ru/designer.html#hosts) правой кнопкой мыши на краю панели быстрых команд. Этот путь доступен и в закреплённой, и в отделённой форме. Для перемещения выберите команду явно. Тест использует зарегистрированную только на время проверки форму, меню пользовательского расширения и изолированную копию Fig5.
+
+[Карта команд](../../Tests/Integration/GUI/WindowHelpTopics.json) содержит 26 записей. Две из них описывают применение и сохранение каждого из трёх расположений. Ещё два повторных вызова проверяют разные окна одной команды. Всего проверены 32 нажатия F1 и три снимка на язык. Программа отделяет и возвращает форму только после явных действий. В конце сценария амплитуда равна исходной единице, у модели один канал, несохранённых изменений и запусков нет.
+
+[Протокол](WindowHelpEvidence.json) сохраняет и предварительные прогоны на рабочей станции. При первом запуске из оболочки отсутствовал полный путь к библиотекам. Затем пришлось различить два пункта Monitoring по родительскому меню, заполнить историю в действующем изолированном профиле и дождаться активации отдельного окна перед следующим вызовом меню. В итоговых проверках на Windows и двух машинах Linux выполнено по 220 проверок на язык. В каждом браузере проверены 388 заголовков и 128 адресов перехода. Проверки Qt выполнялись без вывода окон на рабочий стол. Сохранение пользовательских расположений и перестановка реальных окон средствами операционной системы в этот тест не входят.
+
 ## EN
 
 Open **Справка** in the local portal to search the Russian guide. The native manuals are available in [English](../../Bin/Help/en/index.html) and Russian. On the Calculate menu select a Fig5 action and press F1 without activating it. The [run guide](../../Bin/Help/en/portal-runs.html) explains confirmation, scheduled changes, recovery and replay. The [console guide](../../Bin/Help/en/console.html) includes Windows and Linux examples. Preserve case when looking up switches.
@@ -142,3 +152,9 @@ The [mapping](../../Tests/Integration/GUI/SharedHelpTopics.json) counts 66 bindi
 Select a port in the [diagram](../../Bin/Help/en/modern-diagram.html) and press F1. Help explains the port selection without activating it. Move focus to the canvas to read about the view. The [project description](../../Bin/Help/en/designer.html#description) explains how to preview a draft and save it separately from the model.
 
 The [mapping](../../Tests/Integration/GUI/DiagramHelpTopics.json) covers 33 diagram commands and five description commands. The [results](DiagramHelpEvidence.json) include a corrected Linux export after the first compile encountered an old constructor declaration. Both Linux hosts rebuilt 39 translation units, reusing 112 unmodified objects. On Windows and both Linux machines the actual diagram widget with a sample node passed 27 F1 checks per language, including the 17 active menu entries. The seven inactive entries had binding checks only. This test did not edit a project description, exercise WebEngine history, check desktop stacking or run a calculation. Chromium and Firefox checked 384 headings and 126 destinations.
+
+### Designer windows
+
+Highlight **Window → Workspace layout → Monitoring** and press F1. It explains [workspace layouts](../../Bin/Help/en/designer.html#preset). The Monitoring option under View concerns plot density. Open the placement menu by right-clicking the edge of a component form's [quick controls](../../Bin/Help/en/designer.html#hosts). F1 on Attach to MDI keeps a detached form floating.
+
+The [26 entries](../../Tests/Integration/GUI/WindowHelpTopics.json) include two commands shared across three named layouts. The [checks](WindowHelpEvidence.json) covered 32 visits and 220 assertions per language on Windows and both Linux machines, using a private Fig5 project and a test form. Explicit commands detached and reattached it. The model remained unchanged. Earlier trials document the runtime path, duplicate labels, initial history and window activation. Chromium and Firefox checked 388 headings and 128 destinations. This offscreen test did not save user layouts or verify desktop window stacking.
