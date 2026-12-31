@@ -399,6 +399,18 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
             (CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_GENERATOR STREQUAL "Unix Makefiles")))
         message(FATAL_ERROR "The Qt test driver uses MSVC Ninja on Windows or Unix Makefiles on Linux")
     endif()
+    include("${CMAKE_CURRENT_LIST_DIR}/DesignerPractice.cmake")
+    add_executable(IrisPracticeTest IrisPracticeTest.cpp)
+    target_compile_features(IrisPracticeTest PRIVATE cxx_std_17)
+    target_link_libraries(IrisPracticeTest PRIVATE Nmsdk::Qt::Widgets Nmsdk::Qt::Test)
+    set_target_properties(IrisPracticeTest PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+    add_test(NAME ResearchPortal.Course.IrisTable COMMAND IrisPracticeTest
+        "${CMAKE_SOURCE_DIR}/Bin/Configs/StructuralTraining/Catalog/catalog.json")
+    set_tests_properties(ResearchPortal.Course.IrisTable PROPERTIES TIMEOUT 60)
+    if(WIN32)
+        set_tests_properties(ResearchPortal.Course.IrisTable PROPERTIES ENVIRONMENT_MODIFICATION
+            "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>;QT_QPA_PLATFORM_PLUGIN_PATH=set:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>/../plugins/platforms;QT_QPA_FONTDIR=set:$ENV{SystemRoot}/Fonts")
+    endif()
     set(_guide_qt "${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt")
     set(_guide_app "${CMAKE_SOURCE_DIR}/App/NeuroModeler")
     add_executable(SharedHelpTest SharedHelpTest.cpp
@@ -558,6 +570,13 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
                 --project "${_portal_fig5}" --manual "${CMAKE_SOURCE_DIR}/Bin/Help")
     set(_lab_tests ResearchPortal.Lab.Http ResearchPortal.LabControl.Http ResearchPortal.LabExit.Http
         ResearchPortal.Guide.NeuronLab)
+    set(_practice_lab --gui "$<TARGET_FILE:NeuroModeler>" --console "$<TARGET_FILE:NeuroModelerConsole>"
+        --driver "${CMAKE_BINARY_DIR}/runtime/Release/NeuronLabProbeLive01${CMAKE_EXECUTABLE_SUFFIX}" --project "${_portal_fig5}")
+    foreach(case IN ITEMS course series)
+        add_test(NAME ResearchPortal.Course.Lab.${case} COMMAND "${Python3_EXECUTABLE}" -B
+            "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/native_${case}.py" ${_practice_lab})
+        list(APPEND _lab_tests ResearchPortal.Course.Lab.${case})
+    endforeach()
     add_test(NAME ResearchPortal.Fig5.Pilot
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/fig5_pilot.py"
             ${_lab_runtime} --archive "$<TARGET_FILE_DIR:NeuroModelerPortal>/data/Fig5.dat")
@@ -595,6 +614,17 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
         foreach(browser IN ITEMS chromium firefox)
             add_test(NAME ResearchPortal.Live.${browser}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_live_args} --browser "${browser}")
+            foreach(practice IN ITEMS Lab Series)
+                set(_series_flag)
+                if(practice STREQUAL "Series")
+                    set(_series_flag --series)
+                endif()
+                add_test(NAME ResearchPortal.Course.Import${practice}.${browser}
+                    COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                        "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/native_import.py"
+                        ${_lab_runtime} --browser "${browser}" ${_series_flag})
+                list(APPEND _lab_tests ResearchPortal.Course.Import${practice}.${browser})
+            endforeach()
             add_test(NAME ResearchPortal.Course.Actions.${browser}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
                     "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_course_actions.py"
@@ -654,6 +684,15 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
         PROPERTIES FIXTURES_REQUIRED TrainingSession TIMEOUT 210)
     if(NMSDK_PORTAL_IRIS_FULL_TESTS)
         foreach(browser IN ITEMS chromium firefox)
+            set(_iris_practice ResearchPortal.Course.IrisStage.${browser})
+            add_test(NAME ${_iris_practice}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/native_training_import.py"
+                    ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>" --browser "${browser}"
+                    --driver "${CMAKE_BINARY_DIR}/runtime/Release/ScenarioProbeLive01${CMAKE_EXECUTABLE_SUFFIX}"
+                    --evidence-dir "${CMAKE_BINARY_DIR}/iris-evidence")
+            set_tests_properties(${_iris_practice} PROPERTIES FIXTURES_REQUIRED TrainingSession
+                TIMEOUT 23000 RUN_SERIAL TRUE LABELS "Iris2022;Long")
+            list(APPEND _live_tests ${_iris_practice})
             set(_iris_test ResearchPortal.Iris2022.Full.${browser})
             add_test(NAME ${_iris_test}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/iris_pilot.py"

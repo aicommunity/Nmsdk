@@ -15,7 +15,7 @@ import iris_protocol as iris
 ROOT = Path(__file__).resolve().parents[2]
 WEB = ROOT / 'App/ResearchPortal/web'
 # Canonical JSON of the reviewed teaching material only. Source measurements are checked separately.
-COURSE = '2b76df70919bca401bc6de2fca753240c87b91576b0b8873abd29e862d7b23b0'
+COURSE = '1d84fc24100a003935b040963363a5b0a840d9c51d02cc3ddbe512811f51feeb'
 STARTER = 'ef3bb8760e8f89081c27e545f157e196ad25bf256715f49eddf84c57f43624de'
 
 

@@ -2,6 +2,7 @@
 
 // Shared by the GUI, the dispatcher and the HTTP bridge. No GUI dependencies.
 #include <QJsonArray>
+#include <QDateTime>
 #include <QJsonObject>
 #include <QSet>
 #include <QUuid>
@@ -119,6 +120,42 @@ inline bool validDigest(const QString& text)
     return true;
 }
 
+// An explicit local read. The nonce correlates the reply with this request.
+// It is neither authentication of the operator nor a signature on the records.
+inline bool validPractice(const QJsonValue& value, const QJsonValue& source)
+{
+    if (!value.isArray()) return false;
+    const auto rows=value.toArray();
+    if (source!="designerEvidence" && source!="labEvidence" && source!="trainingEvidence") return false;
+    if (rows.size()>(source=="labEvidence"?32:1)) return false;
+    const double limit=double(QDateTime::currentMSecsSinceEpoch())+300000.;
+    double previous=0;
+    QSet<QString> proofs, actions;
+    for (const auto& item:rows) {
+        const auto row=item.toObject();
+        const auto topic=row.value("topic").toString();
+        const auto action=row.value("action").toString();
+        const auto run=row.value("runKey").toString();
+        const auto proof=row.value("proofKey").toString();
+        const auto ms=row.value("completedAt");
+        if (row.size()!=7 || row.value("skill")!="desktop" || row.value("interface")!="window" ||
+            !(source=="designerEvidence" ? (topic=="03" && action=="reopen-diagram") :
+              source=="trainingEvidence" ? (topic=="05" && action=="iris-stage") :
+              (topic=="01" && action=="first-step") || (topic=="02" && action=="compare-tempo") ||
+              (topic=="04" && action=="amplitude") || (topic=="06" && action=="readback") ||
+              (topic=="07" && action=="resume-series")) ||
+            !designer::validDigest(run) || !designer::validDigest(proof) ||
+            run==QString(64,'0') || proof==QString(64,'0') || run==proof ||
+            proofs.contains(proof) || actions.contains(topic+run) ||
+            !designer::validNumber(ms) || ms.toDouble()!=std::floor(ms.toDouble()) ||
+            ms.toDouble()<=0 || ms.toDouble()>limit || ms.toDouble()<previous) return false;
+        previous=ms.toDouble();
+        proofs.insert(proof);
+        actions.insert(topic+run);
+    }
+    return true;
+}
+
 inline bool validReplayReference(const QJsonObject& object)
 {
     return validId(object.value("replayOf").toString()) &&
@@ -131,6 +168,8 @@ inline bool validCommand(const QJsonObject& request)
     if (action == "capture") return request.size() == 8 && validCaptureFields(request);
     if (!validId(request.value("id").toString())) return false;
     if (action == "inspect") return request.size() == 2;
+    if (action == "designerEvidence")
+        return request.size()==4 && validId(request.value("pid").toString()) && validUuid(request.value("nonce"));
     if (action=="application")
         return request.size()==3 && validId(request.value("pid").toString());
     if (action=="applicationStart") {
@@ -294,6 +333,14 @@ inline bool validReply(const QJsonObject& request, const QJsonObject& reply, con
         reply.value("id") != request.value("id") || reply.value("version").toInt() != 1 ||
         !reply.value("ok").isBool()) return false;
     const auto action = request.value("action");
+    if (action=="designerEvidence") {
+        if (reply.value("ok")==false) {
+            const auto code=reply.value("error");
+            return reply.size()==5 && (code=="designer_unavailable" || code=="unavailable" || code=="editor_busy");
+        }
+        return reply.size()==7 && reply.value("operation")==action &&
+               reply.value("nonce")==request.value("nonce") && validPractice(reply.value("evidence"),action);
+    }
     const bool capture = action == "capture";
     const bool disk = saveOperation(action) || action == "receipt";
     if (!reply.value("ok").toBool()) {

@@ -14,8 +14,10 @@ inline bool validCommand(const QJsonObject& request)
 {
     const auto action = request.value("action");
     if (!designer::validId(request.value("id").toString()) ||
-        !designer::validId(request.value("pid").toString()) ||
-        !designer::validUuid(request.value("project")) || !designer::validUuid(request.value("runId")) ||
+        !designer::validId(request.value("pid").toString())) return false;
+    if (action=="labEvidence" || action=="trainingEvidence")
+        return request.size()==4 && designer::validUuid(request.value("nonce"));
+    if (!designer::validUuid(request.value("project")) || !designer::validUuid(request.value("runId")) ||
         request.value("project")==request.value("runId")) return false;
     if (action=="labStatus") return request.size()==5;
     if (!designer::validUuid(request.value("control")) || !designer::validUuid(request.value("command")))
@@ -31,6 +33,14 @@ inline bool validReply(const QJsonObject& request, const QJsonObject& reply, con
     if (!validCommand(request) || reply.value("version")!=1 || !reply.value("ok").isBool() ||
         reply.value("id")!=request.value("id") || !designer::matchesPid(request,process) ||
         (!pid.isEmpty() && pid!=process)) return false;
+    if (action=="labEvidence" || action=="trainingEvidence") {
+        if (reply.value("ok")==false) {
+            const auto code=reply.value("error");
+            return reply.size()==5 && (code=="lab_unavailable" || code=="unavailable" || code=="editor_busy");
+        }
+        return reply.size()==7 && reply.value("operation")==action &&
+               reply.value("nonce")==request.value("nonce") && designer::validPractice(reply.value("evidence"),action);
+    }
     const bool receipt = action=="labReceipt";
     const bool reading = action=="labStatus";
     if (reply.value("ok")==false) {

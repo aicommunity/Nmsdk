@@ -745,6 +745,77 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         work=host->findChild<StructuralTrainingWorkspace*>();
         check(work && work->findChild<QComboBox*>("HistoricalCompatibility")->currentIndex()==1,"open order-only variant");
         shot("order");
+    }else if(mode=="course-iris"){
+        check(qApp->platformName()=="offscreen" && !qEnvironmentVariableIsEmpty("NMSDK_PORTAL_TEST_HOME") &&
+              key=="Iris2022" && work->results().empty(),"private Iris course workspace");
+        auto* panel=work->findChild<QWidget*>("studyComparison");
+        auto* views=work->findChild<QTabWidget*>("archiveViews");
+        auto* table=panel?panel->findChild<QTableWidget*>("comparisonRows"):nullptr;
+        auto* columns=panel?panel->findChild<QCheckBox*>("allComparisonColumns"):nullptr;
+        check(tabs && views && table && columns && table->rowCount()==14 && table->columnCount()>=17,
+              "practice comparison table");
+        check(host->courseEvidence().isEmpty(),"empty on opening");
+        QString id;
+        for(int i=1;i<=6;++i){
+            button("stepStage")->click();
+            check(status->property("state")=="running","stage started");
+            wait("paused",3600000);
+            check(work->results().size()==1,"single experiment");
+            const auto& run=work->results().front();
+            if(i==1)id=QString::fromStdString(run.result.id);
+            check(!id.isEmpty() && QString::fromStdString(run.result.id)==id &&
+                  !run.result.complete && run.result.config.compatibility==2 && run.console.isEmpty() &&
+                  run.study["name"]==key && run.study["fromUnit"].toBool() &&
+                  run.study["protocol"]==4 && run.study["primaryIterations"]==22 &&
+                  run.stages.size()==i && run.checks.size()==150*i &&
+                  int(run.result.history.size())==22+5*i,"historical accounting");
+            const auto actual=run.stages.at(i-1).toObject();
+            const auto reference=run.study["recorded"].toArray().at(i-1).toObject();
+            const auto bits=actual["bits"].toArray();
+            const auto expected=reference["bits"].toString();
+            check(actual["D"]==reference["D"] && actual["S"]==reference["S"] &&
+                  bits.size()==150 && expected.size()==150,"stage structure");
+            for(int j=0;j<150;++j)if(bits.at(j).toInt(-1)!=expected.at(j).digitValue() ||
+                                      run.checks.at((i-1)*150+j).isEmpty())check(false,"missing observed response");
+            check(host->courseEvidence().isEmpty(),"no credit from calculation alone");
+            writeFile(path()+"/observed.json",QJsonDocument(run.stages).toJson());
+            record("published stage"+QString::number(i));
+        }
+        tabs->setCurrentIndex(5);
+        views->setCurrentWidget(panel);
+        QTest::qWait(100);
+        check(columns->isVisible() && columns->isEnabled() && table->isVisible(),"comparison available");
+        if(!columns->isChecked())columns->click();
+        auto select=[&](int column,bool keyboard){
+            auto* item=table->item(5,column);
+            check(item && !table->isColumnHidden(column),"visible column "+QString::number(column));
+            table->setFocus();
+            table->setCurrentItem(item);
+            table->scrollToItem(item,QAbstractItemView::PositionAtCenter);
+            QTest::qWait(65);
+            if(keyboard) QTest::keyClick(table,Qt::Key_Return);
+            else QTest::mouseClick(table->viewport(),Qt::LeftButton,Qt::NoModifier,table->visualItemRect(item).center());
+        };
+        select(12,false);select(13,true);select(15,false);select(16,true);
+        check(host->courseEvidence().isEmpty(),"archive columns give no credit");
+        select(11,true);select(8,false);select(10,true);select(8,false);
+        check(host->courseEvidence().isEmpty(),"three distinct cells only");
+        select(9,false);
+        const auto evidence=host->courseEvidence();
+        check(evidence.size()==1 && evidence==work->courseEvidence() && evidence.at(0).toObject()["topic"]=="05",
+              "one stable Iris course observation");
+        shot("practice");
+        writeFile(path()+"/practice.json",QJsonDocument(evidence).toJson());
+        if(qEnvironmentVariable("NMSDK_COURSE_GATE")=="1"){
+            QElapsedTimer clock;
+            clock.start();
+            while(clock.elapsed()<120000 && !QFileInfo::exists(path()+"/verified"))QTest::qWait(25);
+            check(clock.elapsed()<120000,"explicit import confirmed");
+        }
+        button("stop")->click();wait("stopped",15000);
+        check(host->courseEvidence().isEmpty() && work->results().front().checks.size()==900 &&
+              !work->results().front().result.complete,"stopped before the seventh stage");
+        record("PASS");qApp->quit();return;
     }else if(mode=="eremenko-portal"){
         check(key=="Iris2022" && work->results().empty(),"fresh Iris2022 workspace");
         auto* panel=work->findChild<QWidget*>("studyComparison");
