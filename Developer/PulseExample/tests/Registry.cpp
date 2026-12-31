@@ -76,27 +76,10 @@ void exercise() {
     check(pulse->Build() && pulse->Reset() && pulse->Calculate() &&
           pulse->Output(0, 0) == .75, "valid correction must start at zero");
 }
-#ifdef NMSDK_COURSE_PALETTE_TEST
-void palette(UApplication& application) {
-    UClassesListWidget list(nullptr, &application);
-    auto* tabs = list.findChild<QTabWidget*>("tabWidget");
-    auto* search = list.findChild<QLineEdit*>("lineEditSearch");
-    auto* names = list.findChild<QListWidget*>("listWidgetStorageByName");
-    check(tabs && search && names, "class selector widgets");
-    tabs->setCurrentIndex(0);
-    list.resize(440, 300);
-    list.show();
-    search->setText("NCoursePulse");
-    QApplication::processEvents();
-    check(names->isVisible() && names->count() == 1, "class search");
-    names->setCurrentRow(0);
-    check(list.selctedClass() == "NCoursePulse", "selected class");
-    std::cout << "Designer class selection: NCoursePulse\n";
-    if (QCoreApplication::arguments().size() == 2)
-        check(list.grab().save(QCoreApplication::arguments().at(1)), "cannot save image");
-}
-#endif
 } // namespace
+#ifdef NMSDK_COURSE_PALETTE_TEST
+#include "Palette.h"
+#endif
 
 int main(int argc, char** argv) try {
     QTemporaryDir run;
@@ -105,7 +88,9 @@ int main(int argc, char** argv) try {
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, run.filePath("user"));
     QSettings::setPath(QSettings::IniFormat, QSettings::SystemScope, run.filePath("system"));
+    QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
     QApplication app(argc, argv);
+    app.setQuitOnLastWindowClosed(false);
     app.setProperty("uiTestIni", run.filePath("settings.ini"));
     check(app.platformName() == "offscreen", "requires QT_QPA_PLATFORM=offscreen");
 #else
@@ -140,7 +125,7 @@ int main(int argc, char** argv) try {
     check(core.PostInit() == 0 && !core.application.GetProjectOpenFlag(), "unwanted startup project");
     exercise();
 #ifdef NMSDK_COURSE_PALETTE_TEST
-    palette(core.application);
+    palette(core.application, run.filePath("projects/Example01"));
 #endif
     std::cout << "DeveloperLibrary / NCoursePulse: registration, insertion, properties, reset, invalid width and recovery passed\n";
     return 0;

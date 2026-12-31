@@ -38,6 +38,7 @@ endif()
 
 find_package(Python3 3.10 QUIET COMPONENTS Interpreter)
 if(Python3_Interpreter_FOUND)
+    include("${CMAKE_CURRENT_LIST_DIR}/Palette.cmake")
     set(NMSDK_DEVELOPER_STANDARD_CONSOLE "" CACHE FILEPATH
         "Optional unmodified console executable for the missing-class check")
     set(_standard)
