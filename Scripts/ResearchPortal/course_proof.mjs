@@ -37,7 +37,7 @@ const fixed=(native=false)=>({ok:true,id:native?'12':'11',
   experiment:native?'project:variant:Fig5':published,...(native?{initiatedBy:'window',source}:{}),
   receiptSha256:(native?'b':'a').repeat(64),matchesArchive:true,data:samples.Eprimary.data});
 const summary=reply=>{
-  const {ok,matchesArchive,data,changes,...r}=reply;
+  const {ok,matchesArchive,data,changes,windowResume,...r}=reply;
   return {...r,created:'2026-01-01T00:00:00Z',state:'completed',ticks:3200,targetTicks:3200,
     diagnostic:'',...(changes ? {scheduled:changes.length,confirmed:changes.length,applied:changes.length}:{})};
 };
@@ -141,6 +141,27 @@ async function absent(ctx,note) {
   assert.deepEqual(await ctx.proof.gather(),[],note);
   rejected++;
 }
+// The single native resume is independent of the second, browser-side action.
+for(const flag of ['correct','unseen','bad','zero','notPaused','noSubmit','late','ordinary']) {
+  const ctx=session(), r=fixed();
+  if(flag!=='noSubmit') ctx.give({...submit(),paused:flag!=='notPaused'},r.id);
+  if(flag!=='unseen') ctx.paused(r);
+  if(flag==='late') ctx.opened(r);
+  if(flag!=='ordinary') r.windowResume=flag==='bad' ? uid() : (flag==='zero'?'0':'5').repeat(64);
+  ctx.opened(r);
+  if(flag!=='correct') await absent(ctx,'window action '+flag);
+  else {
+    const [windowMark]=await ctx.proof.gather();
+    assert(validProof(windowMark));
+    assert.deepEqual([windowMark.topic,windowMark.skill,windowMark.interface,windowMark.action],
+                     ['08','desktop','window','resume']);
+    native(ctx);
+    const marks=await ctx.proof.gather();
+    assert.deepEqual(marks.map(p=>p.skill),['desktop','browser']);
+    assert.deepEqual(marks[0],windowMark);
+    assert.notEqual(marks[0].runKey,marks[1].runKey);
+  }
+}
 const state=empty();
 for(const topic of ['08','09']) {
   const ctx=session();
@@ -214,5 +235,5 @@ for(const flag of ['oneReplay','noControl']) {
   delete globalThis.addEventListener;
   await absent(ctx,'cleared progress must not return from tab memory');
 }
-console.log(JSON.stringify({tests:'course-proof',positive:['08:browser','09:browser','retry'],
+console.log(JSON.stringify({tests:'course-proof',positive:['08:browser','08:desktop','09:browser','retry'],
   rejected, deduplicated:true, actualDispatchValidators:true}));

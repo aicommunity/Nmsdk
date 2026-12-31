@@ -595,6 +595,13 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
         foreach(browser IN ITEMS chromium firefox)
             add_test(NAME ResearchPortal.Live.${browser}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_live_args} --browser "${browser}")
+            add_test(NAME ResearchPortal.Course.Actions.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                    "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_course_actions.py"
+                    ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>"
+                    --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}"
+                    --browser "${browser}")
+            list(APPEND _live_tests ResearchPortal.Course.Actions.${browser})
             add_test(NAME ResearchPortal.Native.${browser}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" ${_native_args} --browser "${browser}")
             add_test(NAME ResearchPortal.Schedule.${browser}

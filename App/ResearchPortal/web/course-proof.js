@@ -149,6 +149,10 @@ export function createCourseProofs({validRun,validResult,currentResult}) {
       if(!native(run) || !Object.keys(t.source).every(k=>t.source[k]===run.source[k])) return false;
     } else if(t.kind==='control') {
       if(!original(run) || run.mode || first!==-1 || (t.paused && !t.zero)) return false;
+      if(Object.hasOwn(reply,'windowResume')) {
+        if(!t.paused || !t.zero || !digest(reply.windowResume)) return false;
+        if(!t.receipt) t.windowResume=reply.windowResume;
+      }
     } else if(t.kind==='primary') {
       if(!original(run) || !t.resume || !variant(reply,t.tick,'browser',first)) return false;
       t.samples=JSON.stringify(reply.data.samples);
@@ -166,17 +170,18 @@ export function createCourseProofs({validRun,validResult,currentResult}) {
 
   // Keep the first completed set per topic in this tab. The key denotes the complete
   // set in role order, not a count of individual calculations or an interface owner.
-  function evidence(topic,action,group) {
-    if(earned.has(topic) || group.some(x=>!x?.receipt) ||
+  function evidence(topic,action,group,desktop=false) {
+    const skill=desktop?'desktop':'browser', keyForSkill=topic+':'+skill;
+    if(earned.has(keyForSkill) || group.some(x=>!x?.receipt) ||
        !distinct(group.map(x=>x.row.id)) || !distinct(group.map(x=>x.receipt))) return;
     const ids=group.map(x=>[x.row.id,x.receipt]);
-    const commands=group.map(x=>[x.submit||'',x.stimulus||'',x.resume||'']);
+    const commands=group.map(x=>[x.submit||'',x.stimulus||'',desktop?x.windowResume:x.resume||'']);
     const completedAt=Math.max(...group.map(x=>x.at));
     const key=queue;
-    earned.set(topic,(async()=>{
+    earned.set(keyForSkill,(async()=>{
       const runKey=await hash(['course-evidence/1',key,ids]);
       const proofKey=await hash(['course-practice/1',topic,action,runKey,commands]);
-      return Object.freeze({topic,skill:'browser',action,interface:'browser',runKey,proofKey,completedAt});
+      return Object.freeze({topic,skill,action,interface:desktop?'window':'browser',runKey,proofKey,completedAt});
     })());
   }
 
@@ -184,6 +189,7 @@ export function createCourseProofs({validRun,validResult,currentResult}) {
     const ticket=epoch;
     const done=[...tracked.values()].filter(x=>x.receipt);
     const fixed=done.filter(x=>x.kind==='control');
+    evidence('08','resume',[fixed.find(x=>x.windowResume)],true);
     evidence('08','submit',[fixed.find(x=>x.paused && x.zero),done.find(x=>x.kind==='native')]);
     const pair=tick=>{
       const replay=done.find(x=>x.kind==='replay' && tracked.get(x.parent)?.tick===tick &&

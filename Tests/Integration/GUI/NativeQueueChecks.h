@@ -109,6 +109,47 @@ inline void nativeQueue(QWidget& window, const QDir& steps, Check check, Wait wa
     path->setText(QDir::toNativeSeparators(workspace));
     click("nmConnect");
     await("queue connected", [&] { return online() && button("nmPrepare")->isEnabled(); });
+    if (steps.exists("course08.flag")) {
+        auto* interactive = dialog->findChild<QCheckBox*>("nmInteractive");
+        check(interactive && !interactive->isChecked(), "fixed mode");
+        const auto verify = [&](const QString& id, const QString& origin, int ticks) {
+            const auto* item = row(id);
+            check(item && item->text() == id && item->data(Qt::UserRole+2).toString() == "fixed" &&
+                  table->item(item->row(),1)->text() == origin &&
+                  table->item(item->row(),2)->text() == "1" &&
+                  table->item(item->row(),4)->text() == QString::number(ticks), "fixed row " + id);
+        };
+        // Same order as lesson 08: start in browser, resume in Qt, then reverse.
+        const auto browser = QString::fromUtf8("Браузер");
+        const auto desktop = QString::fromUtf8("Окно");
+        const auto first = selectPaused("01");
+        verify(first,browser,0);
+        record("01");
+        click("nmResume");
+        await("resume accepted", [&] { return state() == "accepted"; });
+        announce("01-resumed");
+        waitFor("02-submit");
+        await("browser run completed", [&] { return status(first) == "completed"; });
+        verify(first,browser,3200);
+        prepare("02",1.);
+        click("nmConfirm");
+        await("Qt submission accepted", [&] { return state() == "accepted"; });
+        const auto second = text("acceptedId");
+        check(!second.isEmpty() && second != first, "independent Qt run");
+        await("Qt run paused", [&] { return status(second) == "paused"; });
+        verify(second,desktop,0);
+        record("03");
+        announce("03-paused");
+        waitFor("04-finished");
+        await("browser resumed Qt run", [&] { return status(second) == "completed"; });
+        check(status(first) == "completed" && table->rowCount() == 2, "two completed runs");
+        verify(first,browser,3200);
+        verify(second,desktop,3200);
+        record("04");
+        check(true,"PASS");
+        announce("04-verified");
+        return;
+    }
     if (steps.exists("replay.flag")) {
         nativeReplay(dialog.data(),steps,workspace,check,waitFor,announce,click,await,record,row);
         return;
