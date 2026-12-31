@@ -37,7 +37,7 @@ cmake --build build --config Release --target NeuroModeler NeuroModelerPortal Ne
 ctest --test-dir build -C Release -R '^ResearchPortal[.]Guide[.]' --no-tests=error -V
 ```
 
-Команды предполагают подготовленную сборку с `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех восьми сценариев — Source, Console, Designer, DesignActions, NeuronLab, Training, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
+Команды предполагают подготовленную сборку с `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех девяти сценариев — Source, Console, Designer, DesignActions, NeuronLab, Training, Shared, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
 
 ### Исходная проверка этапа 11.01 в редакции 44860bd083
 
@@ -89,6 +89,14 @@ ctest --test-dir build -C Release -R '^ResearchPortal[.]Guide[.]' --no-tests=err
 
 Для каждой локализации на рабочей станции Windows и двух машинах Linux подтверждены 15 переходов по F1, из них четыре из меню. В каждом протоколе по 136 успешных проверок. Использовалась платформа Qt `offscreen`. На рабочей станции прошли 19 выбранных проверок с 328 тестами Python, в том числе проверка архива и выхода. На каждой машине Chromium и Firefox проверили 34 страницы, 384 заголовка, 123 адреса перехода и 10 изображений.
 
+### Общие элементы трёх окон
+
+В окне выбора режима, каталоге и диалоге сравнения выделите интересующую команду и нажмите F1. Окно справки учитывает, из какого режима поступил запрос. Например, кнопка «Домой» в самой справке открывает начальную страницу, а F1 на этой кнопке объясняет навигацию в текущем режиме. Для возврата к предыдущему разделу используйте историю. При чтении текста повторное нажатие F1 сохраняет текущий раздел.
+
+В [таблице соответствий](../../Tests/Integration/GUI/SharedHelpTopics.json) описано 25 мест создания элементов. С учётом повторного использования зарегистрированы 18 обращений из Проектировщика, 23 из нейронных экспериментов и 25 из структурного обучения. Число привязок не равно числу отдельных команд.
+
+В [протоколе](SharedHelpEvidence.json) разделены проверки общих элементов и всей программы. На рабочей станции Windows и двух машинах Linux общие элементы Qt проверялись в небольших тестовых окнах с контрольным каталогом. В каждой локализации проверены 138 нажатий F1, в том числе повторных, шесть модальных диалогов и 12 открытий рисунков. Chromium и Firefox проверили 384 заголовка и 123 адреса перехода. На рабочей станции также прошли все 23 выбранных сценария, включая работу с тремя основными окнами. В эту серию вошли 333 теста Python.
+
 ## EN
 
 Open **Справка** in the local portal to search the Russian guide. The native manuals are available in [English](../../Bin/Help/en/index.html) and Russian. On the Calculate menu select a Fig5 action and press F1 without activating it. The [run guide](../../Bin/Help/en/portal-runs.html) explains confirmation, scheduled changes, recovery and replay. The [console guide](../../Bin/Help/en/console.html) includes Windows and Linux examples. Preserve case when looking up switches.
@@ -112,3 +120,9 @@ The [source map](../../Tests/Integration/GUI/LabHelpTopics.json) covers 91 labor
 Select Iris pattern 22 and the single pattern protocol. Use F1 on the iteration control before running it and after it pauses. The [training chapter](../../Bin/Help/en/training-controls.html#keys) distinguishes one iteration from a model step. The first iteration in this Learner fixture reached 667 ms. The corrected test records model time in microseconds.
 
 The [source map](../../Tests/Integration/GUI/TrainingHelpTopics.json) covers 78 commands. The [offscreen checks](TrainingHelpEvidence.json) cover 15 F1 requests per language, including coincident calibration spikes, the modal editor and a paused training session. The first Qt 6 run timed out during exit. The final test cancels the first close request and explicitly discards the private draft on the second request. Both hosts repeated the checks with the corrected time field. The first browser attempt in the separate Linux runtime lacked the pilot data directory. Both browsers passed after the three files were restored and verified. All 19 selected Windows workstation checks passed. The [historical study](IrisPilot.md) has its own protocol and evidence.
+
+### Shared controls
+
+Press F1 on a mode selector, catalogue command or comparison control. Help uses the calling window to select the topic. F1 on the Home button explains navigation, while pressing Home opens the starting page. F1 in the text preserves the current section.
+
+The [mapping](../../Tests/Integration/GUI/SharedHelpTopics.json) counts 66 bindings across three windows for 25 creation sites. The [checks](SharedHelpEvidence.json) used small Qt hosts with actual controls and a test catalogue. Each language on Windows and both Linux machines covered 138 F1 requests including repeats, six modal dialogs and 12 figure openings. Chromium and Firefox checked 384 headings and 123 destinations. The separate workstation regression suite passed all 23 selected scenarios including the three application windows and 333 Python tests.
