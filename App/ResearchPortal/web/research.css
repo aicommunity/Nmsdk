@@ -70,6 +70,12 @@
 .rsMarks .quiet[aria-pressed=true]{color:white;background:var(--strong)}
 .rsReadout{font-weight:600}
 .rsMeasure{background:var(--paper);border-radius:11px;padding:15px}
+.rsDecision{grid-template-columns:minmax(0,1fr)}
+.rsDecision .rsSmall{font-size:13px}
+.rsDecision .rsTools{gap:8px}
+.rsDecision legend{max-width:100%;padding:0}
+.rsDecision label:has(input:checked){color:var(--strong)}
+.rsDecision label:has(input:checked) span{font-weight:600}
 .rsReasons{border:0;padding:0;min-width:0;margin:0}
 .rsReasons legend{font-weight:600;margin-bottom:5px}
 #research .rsReasons label{display:flex;align-items:flex-start;font-weight:400;font-size:15px;gap:10px;padding:8px 0;cursor:pointer}

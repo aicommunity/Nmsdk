@@ -18,11 +18,14 @@ def check(ok, message):
 def exercise(engine, url, output, *, preview=None):
     raw = CATALOG.read_bytes()
     book = json.loads(raw)
+    decisions = CATALOG.with_name("ScienceDecisions.json").read_bytes()
+    quiz = json.loads(decisions)["items"]
+    answers = {}
     cases = {item["id"]: (work, item) for work in book["works"] for item in work["experiments"]}
     check(len(cases) == 49, "Review the new edition before adjusting this control")
     errors, requests, screens = [], set(), {}
     common = {"/", "/portal.css", "/guide.css", "/portal.js", "/plot.js", "/archive/Fig5.json"}
-    science = {"/research.js", "/research.css", "/ScienceCatalog.json"}
+    science = {"/research.js", "/research.css", "/ScienceCatalog.json", "/ScienceDecisions.json"}
     with sync_playwright() as pw:
         browser = getattr(pw, engine).launch(headless=True)
         context = browser.new_context(locale="ru-RU", viewport={"width": 1280, "height": 900})
@@ -66,9 +69,10 @@ def exercise(engine, url, output, *, preview=None):
         expect(find("#loading")).to_be_hidden()
         check(requests == common, "Unexpected requests before navigation " + str(requests ^ common))
         before = state()
-        with page.expect_response(url + "ScienceCatalog.json") as receipt:
+        with page.expect_response(url + "ScienceCatalog.json") as receipt, \
+                page.expect_response(url + "ScienceDecisions.json") as key_file:
             find('#papers [href="#research"]').press("Enter")
-        check(receipt.value.body() == raw, "Wrong edition")
+        check(receipt.value.body() == raw and key_file.value.body() == decisions, "Wrong edition")
         expect(find(".rsWork")).to_have_count(len(book["works"]))
         expect(find(".rsQuestion")).to_have_count(len(cases))
         shot("catalog")
@@ -145,6 +149,7 @@ def exercise(engine, url, output, *, preview=None):
             page.set_viewport_size({"width": width, "height": 900})
             fit("filtered " + str(width))
             visited[width] = []
+            answers[width] = {"ok": 0, "retry": 0}
             for key, (work, item) in cases.items():
                 go(key)
                 details = find("#research").evaluate("""root=>{
@@ -162,6 +167,54 @@ def exercise(engine, url, output, *, preview=None):
                       hrefs == list(filter(None, (work["sourceUrl"], work["bibliography"], item["url"]))),
                       "Missing source " + key)
                 check(links == ([item["lesson"]] if "lesson" in item else []), "Practice " + key)
+                task = quiz[key]
+                check(task["question"] in text, "Missing decision " + key)
+                test = find("#researchDecision")
+                expect(test.locator("legend")).to_have_text(task["question"])
+                expect(test.locator("label span")).to_have_text([o["text"] for o in task["options"]])
+                choices = test.locator('input[name="conclusion"]')
+                feedback = find("#researchReasoning")
+                expect(feedback).to_be_empty()
+                if task["basis"]:
+                    if key == "02.01":
+                        test.evaluate("form=>form.closest('article').querySelectorAll('details').forEach(d=>d.open=false)")
+                        find("#researchBasis").press("Enter")
+                        expect(find(".rsCase details[open]")).to_have_count(len(task["basis"]))
+                        expect(find(".rsCase details summary").first).to_be_focused()
+                else:
+                    expect(find("#researchBasis")).to_have_count(0)
+                outcomes = test.evaluate("""form=>{
+                    const radios=[...form.querySelectorAll('input[name=conclusion]')];
+                    const result=form.querySelector('#researchReasoning');
+                    const apply=form.querySelector('#researchDecide');
+                    const states=[];
+                    const read=()=>[result.dataset.state||'',result.textContent];
+                    apply.click(); states.push(read());
+                    for(const r of radios){
+                        r.click(); states.push(read());
+                        apply.click(); states.push(read());
+                    }
+                    return states;
+                }""")
+                check(outcomes[0][0] == "empty", "Empty answer " + key)
+                for i, option in enumerate(task["options"]):
+                    right = i == task["answer"]
+                    outcome, message = outcomes[2*i+2]
+                    check(outcomes[2*i+1] == ["", ""] and outcome == ("ok" if right else "retry")
+                          and message.endswith(option["feedback"]), "Reasoning " + key)
+                    answers[width][outcome] += 1
+                check(not find("#researchSolution").is_visible(), "Answer was automatically revealed")
+                if key == "02.01":
+                    choices.nth(task["answer"]).press("Space")
+                    find("#researchDecide").press("Enter")
+                    expect(feedback).to_have_attribute("data-state", "ok")
+                    test.evaluate("form=>form.scrollIntoView({block:'center'})")
+                    shot("reason-" + str(width))
+                fit("decision " + key)
+                find("#researchAgain").press("Enter")
+                expect(choices.first).to_be_focused()
+                expect(feedback).to_be_empty()
+                expect(test.locator(":checked")).to_have_count(0)
                 find("#researchReveal").press("Enter")
                 expect(find("#researchSolution")).to_be_visible()
                 explanation = find("#researchSolution").text_content()
@@ -210,14 +263,50 @@ def exercise(engine, url, output, *, preview=None):
         expect(find(".rsCase")).to_have_count(0)
         for key, target in [("28.01", "#fig5"), ("30.01", "#irisLesson")]:
             go(key)
+            choice = quiz[key]["answer"]
+            radio = find('#researchDecision input[name="conclusion"]').nth(choice)
+            radio.press("Space")
+            find("#researchDecide").press("Enter")
+            expect(find("#researchReasoning")).to_have_attribute("data-state", "ok")
             find(".rsPractice a").click()
             expect(find(target)).to_be_visible()
+            page.go_back()
+            expect(radio).to_be_checked()
+            expect(find("#researchReasoning")).to_have_attribute("data-state", "ok")
+            page.reload()
+            expect(find("#researchDecide")).to_be_visible()
+            expect(find("#researchReasoning")).to_be_empty()
+            expect(radio).not_to_be_checked()
         expect(find("#warning")).to_be_hidden()
+        # A mismatched exercise must never be shown with a different measurement table.
+        corruption = ("source", "duplicate", "range", "missing")
+        for reason in corruption:
+            altered = json.loads(decisions)
+            rows = altered["items"]
+            row = rows["02.01"]
+            if reason == "source":
+                row["basis"] = ["Fig5"]
+            elif reason == "duplicate":
+                row["options"][0]["text"] = row["options"][1]["text"]
+            elif reason == "range":
+                row["answer"] = 3
+            else:
+                del rows["02.01"]
+            page.route("**/ScienceDecisions.json", lambda route: route.fulfill(json=altered), times=1)
+            page.goto(url + "#research/02.01")
+            page.reload()
+            expect(find("#researchBody")).to_contain_text("Не удалось прочитать каталог")
+            expect(find("#researchDecision")).to_have_count(0)
+            expect(find("#researchSolution")).to_have_count(0)
+        page.reload()
+        expect(find("#researchDecision")).to_be_visible()
+        expect(find("#researchReasoning")).to_be_empty()
         browser.close()
     expected = common | science | {"/iris.js", "/iris.css", "/archive/Iris2022.json"}
     check(requests == expected, str(requests ^ expected))
     check(not errors, str(errors))
     return dict(browser=engine, status="passed", preview=bool(preview), visited=visited, cable=geometry,
+                rejected=corruption, answers=answers, decisionsSha256=sha256(decisions).hexdigest(),
                 requests=sorted(requests), screens=screens, catalogSha256=sha256(raw).hexdigest())
 
 

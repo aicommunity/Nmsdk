@@ -60,5 +60,40 @@ class ScienceEvidence(unittest.TestCase):
                     check_sha(digest)
 
 
+    def test_interpretations(self):
+        item = c.read(c.ROOT/"Docs/ResearchPortal/ScienceDecisionEvidence.json")
+        self.assertEqual((item["scope"], item["status"], item["progress"], item["simulation"]),
+                         ("11.02", "passed", "tab only", False))
+        self.assertEqual(item["catalogSha256"], self.data["catalogSha256"])
+        self.assertEqual(item["content"], dict(tables=44, conditionsOnly=["15.01", "23.01", "30.05", "31.01", "31.02"],
+                                               options=147, uniqueFeedback=147, positions=[16,16,17]))
+        self.assertEqual(item["control"], dict(wrongKeys=98, damagedItems=7, changedSources=2))
+        suite = item["regression"]
+        self.assertEqual((len(set(suite["tests"])), suite["python"]), (17, 446))
+        for key in ("decisionsSha256", "testSha256", "browserSha256", "decisionReview"):
+            check_sha(item[key])
+        check_sha(suite["logSha256"])
+        for label, qt in (("local", "5.15.2"), ("L11", "5.15.3"), ("L12", "6.2.4")):
+            host = item["hosts"][label]
+            self.assertEqual(host["qt"], qt)
+            check_sha(host["exe"])
+            if label != "local":
+                self.assertEqual(host["inputs"], 499)
+                check_sha(host["packet"])
+                check_sha(host["reports"])
+            for name in ("chromium", "firefox"):
+                row = host["browsers"][name]
+                self.assertEqual(row["requests"], sorted(REQUESTS | {"/ScienceDecisions.json"}))
+                self.assertEqual(row["catalog"], item["catalogSha256"])
+                self.assertEqual(row["answers"], {width: {"ok":49, "retry":98} for width in ("320","1280")})
+                self.assertEqual(row["rejected"], ["source", "duplicate", "range", "missing"])
+                self.assertEqual(row["visits"], {"320":49, "1280":49})
+                self.assertEqual(set(row["shots"]), {"catalog", "cable-320", "cable-1360", "measurement-320",
+                                                     "measurement-1280", "solution-320", "solution-1280",
+                                                     "reason-320", "reason-1280"})
+                for digest in (row["report"], *row["shots"].values()):
+                    check_sha(digest)
+
+
 if __name__ == "__main__":
     unittest.main()

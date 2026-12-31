@@ -7,7 +7,7 @@ const number=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:9});
 const fmt=v=>typeof v==='number'?number.format(v):String(v);
 const lower=s=>s.toLowerCase().replaceAll('ё','е');
 const route=id=>'#research/'+id;
-let book, loading, all, lastId;
+let book, questions, loading, all, lastId;
 
 function el(tag,cls='',text){
   const n=document.createElement(tag);
@@ -344,6 +344,71 @@ function rules(item){
   } else if(item.id.startsWith('30.')||item.id==='34.02')texts.push(rules[5].split(' В серии рисунков')[0]);
   return details('Как читать данные',...texts.map(para));
 }
+// A checked answer survives a visit to a pilot within this tab. It carries no course credit.
+const selections=new Map();
+
+function decision(id,blocks){
+  const task=questions[id];
+  const form=el('form','rsMeasure rsDecision');
+  form.id='researchDecision';
+  const options=wrap('fieldset','rsReasons',el('legend','',task.question));
+  const result=el('p','rsFeedback');
+  result.id='researchReasoning';
+  result.setAttribute('role','status');
+  const controls=task.options.map((option,i)=>{
+    const radio=el('input');
+    radio.type='radio';radio.name='conclusion';radio.value=String(i);
+    options.append(wrap('label','',radio,el('span','',option.text)));
+    return radio;
+  });
+  const check=el('button','primary','Проверить вывод');
+  check.type='submit';check.id='researchDecide';
+  check.setAttribute('aria-controls',result.id);
+  const reconsider=button('Начать заново',()=>{
+    form.reset();clear();controls[0].focus();
+  });
+  reconsider.id='researchAgain';
+  const toolbar=wrap('div','rsTools',check,reconsider);
+  if(task.basis.length){
+    const showData=button('К данным',()=>{
+      for(const block of blocks)block.open=true;
+      blocks[0].querySelector('summary').focus();
+      blocks[0].scrollIntoView({block:'start'});
+    });
+    showData.id='researchBasis';
+    toolbar.append(showData);
+  }
+  function clear(){
+    selections.delete(id);
+    result.textContent='';
+    delete result.dataset.state;
+  }
+  function explain(i){
+    const valid=i===task.answer;
+    const prefix=valid?'Верно. ':'Проверьте ещё раз. ';
+    result.textContent=prefix+task.options[i].feedback;
+    result.dataset.state=valid?'ok':'retry';
+    selections.set(id,i);
+  }
+  form.oninput=clear;
+  form.onsubmit=event=>{
+    event.preventDefault();
+    const i=controls.findIndex(r=>r.checked);
+    if(i===-1){
+      result.textContent='Выберите один из трёх вариантов.';
+      result.dataset.state='empty';controls[0].focus();
+    }else explain(i);
+  };
+  form.append(el('h3','','Проверьте свой вывод'),options,toolbar,result,
+    el('p','rsSmall','Проверенный ответ сохраняется до обновления страницы. В курс он не переносится.'));
+  if(selections.has(id)){
+    const index=selections.get(id);
+    controls[index].checked=true;
+    explain(index);
+  }
+  return form;
+}
+
 function detail({work:w,item:x}){
   changedTitle(x.topicTitle);
   const trail=wrap('div','trail',link('#research','Все задания'),el('span','','Работа ['+w.ref+']'),
@@ -355,8 +420,8 @@ function detail({work:w,item:x}){
   card.append(meta,el('h2','',x.question),el('h3','','Условия сравнения'),
     para(size?'В таблице 1 заданы две пары значений. Размеру L = 1 соответствует коэффициент перезаряда 1,7, размеру L = 4 соответствует 0,9. Число разрядов на рисунке 5 указано над диаграммой. Подсчитайте фронты после одного стимула в двух архивных рядах и сопоставьте все три значения.':x.conditions));
   if(size)card.append(measurement(book.evidence.N02Size));
-  for(const key of x.evidence)card.append(details(book.evidenceLabels[key],dataBlock(key)));
-  card.append(rules(x));
+  const blocks=x.evidence.map(key=>details(book.evidenceLabels[key],dataBlock(key)));
+  card.append(...blocks,rules(x),decision(x.id,blocks));
   const result=wrap('div','rsAnswer',el('h3','','Наблюдение'),para(x.observation),
     el('h3','','Вывод'),para(x.interpretation),el('h3','','Границы вывода'),para(x.limit));
   result.id='researchSolution';result.hidden=true;
@@ -463,19 +528,27 @@ function cable110Page(){
 }
 
 async function load(){
-  const response=await fetch('/ScienceCatalog.json');
-  if(!response.ok)throw Error();
-  const data=await response.json();
+  const [response,exercises]=await Promise.all([fetch('/ScienceCatalog.json'),fetch('/ScienceDecisions.json')]);
+  if(!response.ok||!exercises.ok)throw Error();
+  const [data,quiz]=await Promise.all([response.json(),exercises.json()]);
+  if(quiz.schema!==1||quiz.locale!=='ru'||!quiz.items||Array.isArray(quiz.items))throw Error();
   if(data.schema!==1||data.locale!=='ru'||data.scope!=='published')throw Error();
   const list=data.works.flatMap(work=>work.experiments.map(item=>{
     if((item.lesson||'')!==(lesson.get(item.id)||''))throw Error();
+    const q=quiz.items[item.id];
+    const nonempty=s=>typeof s==='string' && s.trim().length>0;
+    if(!q||!nonempty(q.question)||!Array.isArray(q.basis)||q.basis.length!==item.evidence.length||
+        q.basis.some((key,i)=>key!==item.evidence[i])||!Number.isInteger(q.answer)||q.answer<0||q.answer>2||
+        !Array.isArray(q.options)||q.options.length!==3||q.options.some(o=>!nonempty(o.text)||!nonempty(o.feedback))||
+        new Set(q.options.map(o=>o.text)).size!==3)throw Error();
     const search=lower([work.ref,work.title,work.authors,work.doi,work.year,item.id,item.topicTitle,
       item.question,item.conditions,item.page,...item.variants,...item.evidence,
       ...item.evidence.flatMap(k=>Object.keys(data.evidence[k].fronts||{}))].join(' '));
     return {work,item,search};
   }));
   if(!list.length||new Set(list.map(r=>r.item.id)).size!==list.length)throw Error();
-  all=list;book=data;
+  if(Object.keys(quiz.items).length!==list.length)throw Error();
+  all=list;book=data;questions=quiz.items;
 }
 export async function show(hash,moveFocus){
   if(!book)await (loading??=load().catch(error=>{loading=null;throw error;}));

@@ -74,6 +74,7 @@ int main(int argc, char **argv)
         {"/research.js", "text/javascript"},
         {"/research.css", "text/css"},
         {"/ScienceCatalog.json", "application/json"},
+        {"/ScienceDecisions.json", "application/json"},
         {"/components.js", "text/javascript"},
         {"/components.css", "text/css"},
         {"/components/ComponentGuide.json", "application/json"},
