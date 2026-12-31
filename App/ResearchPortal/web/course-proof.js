@@ -345,3 +345,44 @@ export function createArchiveProofs(record) {
   window.addEventListener('hashchange',()=>{if(live && location.hash!=='#'+live.route) reset();});
   return {begin,reset,sample,source,identify,peak,stages,object,changes};
 }
+
+// A new request belongs only to this page. The two lines are never stored,
+// sent over HTTP or accepted separately. Digests catch mix-ups, not forgery.
+export function createConsoleProof() {
+  let issued=null;
+  const reset=()=>{issued=null;};
+  globalThis.addEventListener?.('nm-course-clear',reset);
+  function begin() {
+    const bytes=crypto.getRandomValues(new Uint8Array(16));
+    const code=[...bytes].map(b=>b.toString(16).padStart(2,'0')).join('');
+    issued={code,at:Date.now()};
+    return code;
+  }
+  async function check(validation,execution) {
+    const ticket=issued;
+    if(!ticket || Date.now()-ticket.at>3600000)
+      throw new Error('Получите новый код и повторите обе команды в чистой копии.');
+    const first=validation.trim(), second=execution.trim();
+    const a=/^NM08-C1\.(\d{13})\.([a-f0-9]{64})\.([a-f0-9]{64})$/.exec(first);
+    const b=/^NM08-R1\.(\d{13})\.(\d{13})\.([a-f0-9]{64})\.([a-f0-9]{64})$/.exec(second);
+    if(!a || !b || !digest(a[2]) || !digest(b[3]))
+      throw new Error('Скопируйте полностью одну строку NM08-C1 и одну NM08-R1, без остального вывода.');
+    const checked=Number(a[1]), started=Number(b[1]), ended=Number(b[2]);
+    if(!(ticket.at<=checked && checked<=started && started<ended && ended<=Date.now()))
+      throw new Error('Проверьте порядок команд и время. Сначала получите код, затем проверьте проект и запустите расчёт.');
+    const seal=async line=>{
+      const text=[ticket.code,a[2],line.slice(0,-65)].join('\n');
+      const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+      return [...new Uint8Array(buf)].map(v=>v.toString(16).padStart(2,'0')).join('');
+    };
+    if(await seal(first)!==a[3] || await seal(second)!==b[4])
+      throw new Error('Строки не согласуются. Используйте один код, одну программу и ту же копию Fig5.');
+    const runKey=await hash(['course-console/1',a[2],b[3],started,ended]);
+    const proofKey=await hash(['course-practice/1','08','direct',runKey,a[3],b[4]]);
+    if(ticket!==issued || Date.now()-ticket.at>3600000)
+      throw new Error('Код проверки больше не действует.');
+    reset();
+    return {topic:'08',skill:'console',action:'direct',interface:'console',runKey,proofKey,completedAt:ended};
+  }
+  return {begin,check,current:()=>issued?.code};
+}

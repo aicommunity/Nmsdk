@@ -1,7 +1,7 @@
 import {accept, actions, addAttempt, assess, destination, draftValues, latest, localRecord,
         passed, readState, revision, route, skills, storageKey, validProof, validate} from './course-model.js';
 
-import {createArchiveProofs} from './course-proof.js';
+import {createArchiveProofs, createConsoleProof} from './course-proof.js';
 
 const $=id=>document.getElementById(id);
 function el(tag,css,...children) {
@@ -160,6 +160,66 @@ function updatePractice() {
   if($('courseProofCount')) $('courseProofCount').textContent=proofCount(state);
   if(active && $('coursePractice')) $('coursePractice').replaceWith(practice(active,state));
 }
+const direct=createConsoleProof();
+function consoleField() {
+  const box=el('div','cr-field');
+  const message=status('');
+  const input=(key,title,lines)=>{
+    const label=el('label','',title);
+    label.htmlFor=key;
+    const field=attr(el('textarea',''),key);
+    field.spellcheck=false;
+    field.autocomplete='off';
+    field.rows=lines;
+    field.maxLength=220;
+    box.append(label,field);
+    return field;
+  };
+  const make=attr(button('Получить код','quiet',e=>{
+    if(!e.isTrusted || document.hidden) return;
+    show(direct.begin());
+    ps.focus();
+    ps.select();
+  }),'courseConsoleIssue');
+  const ps=input('courseConsoleWin','PowerShell в Windows',2);
+  const sh=input('courseConsoleLinux','Оболочка Linux',2);
+  ps.readOnly=sh.readOnly=true;
+  box.append(p('Выполните только строку для своей системы. В том же терминале пройдите пример ',
+    link('«Рассчитать Fig5»','#help/console/example'),' в справке. Оба кода завершения должны быть нулевыми. Сверьте 3 200 строк каждого из трёх новых файлов.'),
+    p('Затем уберите переменную, в том числе при отказе. В PowerShell выполните ',
+      el('code','','Remove-Item Env:\\NMSDK_COURSE_REQUEST'),', в Linux — ',
+      el('code','','unset NMSDK_COURSE_REQUEST'),'.'));
+  const check=input('courseConsoleCheck','Строка NM08-C1 после проверки проекта',3);
+  const run=input('courseConsoleRun','Строка NM08-R1 после расчёта',3);
+  const apply=attr(button('Сверить строки','primary',async e=>{
+    if(!e.isTrusted || document.hidden || !box.isConnected) return;
+    apply.disabled=true;
+    try {
+      const proof=await direct.check(check.value,run.value);
+      if(!box.isConnected || $('course').hidden) return;
+      check.value=run.value='';
+      recordPractice(proof);
+      const mark=document.querySelector('#coursePractice [data-skill=console] .cr-good');
+      if(mark) { mark.tabIndex=-1; mark.focus(); }
+    } catch(error) {
+      message.textContent=error.message;
+    } finally { apply.disabled=false; }
+  }),'courseConsoleAccept');
+  box.append(apply,message);
+  function show(code) {
+    make.textContent='Сменить код';
+    ps.value="$env:NMSDK_COURSE_REQUEST='"+code+"'";
+    sh.value="export NMSDK_COURSE_REQUEST='"+code+"'";
+    check.value=run.value=message.textContent='';
+    box.hidden=false;
+  }
+  box.hidden=true;
+  if(direct.current()) show(direct.current());
+  return el('div','',
+    muted('Для добровольной проверки подготовьте отдельную чистую копию Fig5. Код действует час в этой вкладке до перезагрузки. Смена кода отменит прежний. Обе строки проверяются локально. Сохраняется только отметка с временем и контрольными суммами.'),
+    make,box);
+}
+
 function practice(topic,state) {
   const box=attr(article(heading(2,'Практика и самопроверка')),'coursePractice');
   box.append(p('Ответ в тетради, просмотр архива и открытие окна сами по себе не подтверждают действие в программе.'));
@@ -185,6 +245,7 @@ function practice(topic,state) {
     } else entry.append(el('strong','cr-muted','Для самостоятельной сверки'));
     if(reading && !record.length) entry.append(attr(button('Начать проверку по архиву','quiet',
       e=>startReading(e,topic.id)),'courseReadArchive'));
+    if(topic.id==='08' && item.skill==='console' && !record.length) entry.append(consoleField());
     box.append(entry);
   }
   box.append(fold('Что означает локальное подтверждение',

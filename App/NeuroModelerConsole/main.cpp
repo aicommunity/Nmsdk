@@ -17,6 +17,7 @@
 #include <boost/program_options/parsers.hpp>
 #include "ClDescGenerator.h"
 #include "ConsoleHelp.h"
+#include "ConsolePractice.h"
 #include "ModelTimeSaveSchedule.h"
 #include "../../../Rdk/Deploy/Include/rdk_cpp_initdll.h"
 #include "../../../Rdk/Core/Application/UAppCore.h"
@@ -247,6 +248,7 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
   }
  }
 
+ console_practice::DirectFig5 courseProof;
  RDK::UAppCore<RDK::UApplication, ConsoleControl, RDK::UProject, RDK::UServerControl, RDK::UTestManager, RDK::URpcDispatcher, RDK::URpcDecoderInternal, RDK::URpcDecoderCommon, RDK::UServerTransportTcp, RDK::UProjectDeployer> AppCore;
 
  std::string default_user_name;
@@ -359,6 +361,7 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
   }
   else
   {
+   courseProof.validated();
    return 0; // Всё в порядке
   }
  }
@@ -599,7 +602,14 @@ options.forceOverride = true;
  return 0;
 }
 
- return a.exec();
+ const auto result=a.exec();
+ if (result==0 && courseProof.running() && AppCore.application.GetProjectOpenFlag() &&
+     AppCore.application.GetNumChannels()==1 &&
+     QFileInfo(QString::fromLocal8Bit((AppCore.application.GetProjectPath()+
+         AppCore.application.GetProjectFileName()).c_str()))==QFileInfo(cliConfigPath) &&
+     std::abs(MModel_GetDoubleTime(0)-0.4)<=1e-12)
+  courseProof.calculated();
+ return result;
 
  /*
  RDK::UAppCore<RDK::UApplication, UEngineControlQt, RDK::UProject, RDK::UServerControl, RDK::UTestManager, RDK::URpcDispatcher, RDK::URpcDecoderInternal, RDK::URpcDecoderCommon, UServerTransportTcpQt, RDK::UProjectDeployerQt> AppCore;
