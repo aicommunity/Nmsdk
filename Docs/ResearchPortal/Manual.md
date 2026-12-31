@@ -37,7 +37,7 @@ cmake --build build --config Release --target NeuroModeler NeuroModelerPortal Ne
 ctest --test-dir build -C Release -R '^ResearchPortal[.]Guide[.]' --no-tests=error -V
 ```
 
-Команды предполагают подготовленную сборку с `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех шести сценариев — Source, Console, Designer, DesignActions, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
+Команды предполагают подготовленную сборку с `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех семи сценариев — Source, Console, Designer, DesignActions, NeuronLab, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
 
 ### Исходная проверка этапа 11.01 в редакции 44860bd083
 
@@ -59,6 +59,20 @@ ctest --test-dir build -C Release -R '^ResearchPortal[.]Guide[.]' --no-tests=err
 
 В этой редакции на всех трёх машинах Chromium и Firefox проверили 34 страницы с 364 заголовками, 113 адресами перехода и 10 изображениями. В двух языковых версиях совпадает 101 явно заданный якорь. Повторявшиеся инструкции о каналах объединены. На рабочей станции прошли 15 выбранных проверок, включая шесть сценариев справки и 319 тестов Python. Отчёты W08 и W15 выше относятся к предыдущей редакции.
 
+### Нейронные эксперименты
+
+В [лаборатории](../../Bin/Help/ru/neuron-lab.html) откройте Fig5. Задайте темп 0,01× и сделайте один шаг. Когда расчёт перейдёт на паузу, выделите в меню «До…» команду «Фронт входа» и нажмите F1. Прочтите, как определяется событие. После закрытия справки должен по-прежнему отображаться один отсчёт. Чтобы продолжить расчёт до выбранного события, откройте меню ещё раз и выполните команду. При наличии записи в меню «Дорожки» прочтите раздел о настройке канала. Выбор подписи единицы измерения не изменяет числовой ряд.
+
+В [справке о серии](../../Bin/Help/ru/neuron-lab.html#series) сохранён пример с тремя значениями `PGenerator.Delay`. Через F1 из поля значений X откроется [план серии](../../Bin/Help/ru/neuron-lab.html#series-plan). При одинаковой длине списков X и Y сравните число расчётов для всех сочетаний и для согласованных пар. Укажите, при каких условиях каждый результат допускает сравнение с исходной записью.
+
+[Словарь](../../Tests/Integration/GUI/LabHelpTopics.json) связывает 91 команду, объявленную в исходниках лаборатории, и одну команду передачи копии из Проектировщика с разделами руководства. Из 114 команд окна ещё 23 создаются в общих частях интерфейса. Они проверяются отдельно. Автоматическая сверка исходников обеих локализаций сопоставила 24 именованных раздела и отклонила девять замен адреса другим существующим адресом.
+
+[Протокол живой проверки](LabHelpEvidence.json) охватывает подмножество переходов. Для каждой локализации проверены 14 нажатий F1, из них пять в меню. В число проверок входят повторная сборка меню дорожек, модальное окно настройки канала, смена языка и возврат к тому же разделу. Вызов справки на паузе не изменил процесс, состояние и первый отсчёт в файле. Во время расчёта F1 на кнопке «Пауза» оставила расчёт работающим. Явные нажатия «Пауза» и «Стоп» сохранили одну неполную запись. Число полученных тактов зависит от скорости машины. Проверка не требует строго одинаковой длительности такой записи.
+
+Первая проверка на Windows ожидала фокус во вложенном поле ввода единицы. В этой форме Qt передаёт фокус редактируемому списку. Проверяем фокус на списке или его дочернем элементе и отправляем F1 фактическому получателю. В отдельном запуске из командной строки недоставало пути к модулю Qt `offscreen`. После указания пути из сборки прошли все сценарии. В общей серии на рабочей станции успешно выполнены 24 проверки с 323 тестами Python, включая повтор Fig5 и управление из браузера.
+
+На рабочей станции Windows и двух машинах Linux с Qt 5.15.3 и 6.2.4 получено по 130 подтверждений на локализацию. В Chromium и Firefox проверены 34 страницы с 384 заголовками, 122 адресами перехода и 10 изображениями. В каждой языковой версии штатной справки 124 именованных якоря. Проверка работы с реальным оконным менеджером в эти результаты не входит.
+
 ## EN
 
 Open **Справка** in the local portal to search the Russian guide. The native manuals are available in [English](../../Bin/Help/en/index.html) and Russian. On the Calculate menu select a Fig5 action and press F1 without activating it. The [run guide](../../Bin/Help/en/portal-runs.html) explains confirmation, scheduled changes, recovery and replay. The [console guide](../../Bin/Help/en/console.html) includes Windows and Linux examples. Preserve case when looking up switches.
@@ -70,3 +84,9 @@ Run the commands above after reviewing both editions. The portable web guide is 
 Highlight a [Designer command](../../Bin/Help/en/designer.html), focus a [channel button](../../Bin/Help/en/channels-widget.html) or select a hidden button in the overflow menu. Press F1 to read its topic before changing the project. Detaching the panel now allows it to expand beyond its docked limit.
 
 The [action checks](DesignActionsEvidence.json) verified 38 available commands and seven buttons without triggering them. Each offscreen session on the workstation and two Linux hosts checked 49 destinations in each language, including the compact menu. Other windows and actions unavailable in this state require separate checks. Both browsers read the updated 34 pages with 364 headings and 113 destinations. All 15 selected workstation checks passed.
+
+### Neuron experiments
+
+Open Fig5 in [Neuron Experiments](../../Bin/Help/en/neuron-lab.html). Step once, select the input edge command in the event menu and press F1. Closing help should leave the run paused at one sample. Open the menu again to execute the command. The [series example](../../Bin/Help/en/neuron-lab.html#series) and [plan](../../Bin/Help/en/neuron-lab.html#series-plan) explain how to choose comparable measurements.
+
+The [source map](../../Tests/Integration/GUI/LabHelpTopics.json) covers 91 laboratory commands and one Designer command. Shared controls are tracked separately. The [offscreen checks](LabHelpEvidence.json) exercised 14 F1 requests per language on the workstation and two Linux hosts, including the channel dialog, rebuilt menus, a paused process and a running process. Only explicit commands stopped the run. Both browsers checked 384 headings and 122 destinations. All 24 selected workstation checks passed.

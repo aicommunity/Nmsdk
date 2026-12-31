@@ -18,9 +18,10 @@ from desktop_integration import DesktopTemp, environment, fig5, launch, private_
 from dispatch_integration import Session, command, read, require, sha, stop, submit, until
 
 
-def start_lab(stack, args, instances, files, known, *, mode="portal"):
+def start_lab(stack, args, instances, files, known, *, mode="portal", language="en"):
     home = instances.parent / "lab"
     env = environment(home, instances)
+    env["NMSDK_TRAINING_LANGUAGE"] = language
     steps = home / "lab" / "portal"
     steps.mkdir(parents=True, mode=0o700)
     (steps / "fixture.flag").touch(exist_ok=False)
