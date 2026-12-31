@@ -1,0 +1,374 @@
+{
+  "scope": "11.01",
+  "coverage": "partial",
+  "status": "passed",
+  "hosts": {
+    "W08": {
+      "qt": "5.15.2",
+      "msvc": "19.44.35230",
+      "cmake": "3.31.6-msvc6",
+      "networkOption": false,
+      "nmsdkVersion": "0.0.0.0 (unknown:unknown)",
+      "gui": "offscreen",
+      "python": "3.13.5",
+      "executables": {
+        "GuiLayoutAuditGuide01.exe": "f119145696205d05d11a0ea6c3521681637a187f8e00d81be81ed1553d934873",
+        "NeuroModeler.exe": "7da7333ca7f5322c03e1901e7490331652ad8ce6ca08bacfe4862bc613f5c0d3",
+        "NeuroModelerConsole.exe": "48c9489605fc48b212dea7c8d97420c00ed551d576aaaa366976349c880fe11e",
+        "NeuroModelerPortal.exe": "2d20d12e4d96262cea89b1f61ec85aef3334e485fde19f74e87f82e19ac826a3",
+        "ProxyHelpTestGuide01.exe": "25f76c9d9f53575bc64f9fe5a03c280a7dec080c40aa708a83cc15dad0626c73"
+      },
+      "priorBinaries": [],
+      "archive": "46246afde9afc3fe74085ee755895c6d14fd0473ebc54eeb3f87450a7caf778a",
+      "table": "6b9adcd356f352b44526a916318f4f3c68ea61aee0f4d8ca9f46017a8a492ce2",
+      "summary": "087df64970a55458c8c008886a6eb9892a9736725701ef963a91e2fe8f21c869",
+      "artifacts": 100,
+      "images": 38,
+      "checks": {
+        "chromium": {
+          "browser": "chromium",
+          "figures": {
+            "archive": [
+              2732,
+              1450
+            ],
+            "catalog": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ]
+          },
+          "guideSha256": "52b528888af24d0f863274cb7338a7d5a6442d6c61de96dba15bebb45a5c67e7",
+          "headings": 389,
+          "keys": 34,
+          "links": 128,
+          "pages": 34,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "compact": "3499d465498ff8d7076bc341fa778b35a24d96059888ba275fb66a1942949dbd",
+            "console": "b86a5c2d3f4555244ea31dfa734176665c8c3e09f94411779e6dd3df1d561b35",
+            "contents": "59e5845e2ac0ea5364a4317259d14d1f93ee191b681f51bb8f876f910b5c7384",
+            "search": "4842b17f41dd4ceb53ea485df5aa9dca921b0a39cfa7d39403afa4b5fe5e1ee4"
+          },
+          "status": "passed"
+        },
+        "component": {
+          "ru": {
+            "checks": 39,
+            "screens": 5,
+            "logSha256": "f522f8e546c651fc9d121318c7c6aef5c74cc3b9ce39870b2e3079a2cdd2edc8"
+          },
+          "en": {
+            "checks": 39,
+            "screens": 5,
+            "logSha256": "ce9e8a96efea482ddcdc63b9b26acc11797ee8118f98e167091e3de972e665e8"
+          }
+        },
+        "console": {
+          "en": {
+            "events": {
+              "CSNM": [
+                817,
+                2417
+              ],
+              "IaF": [
+                820,
+                2420
+              ],
+              "PGenerator": []
+            },
+            "files": {
+              "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+              "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+              "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+            },
+            "options": 34,
+            "ticks": 3200
+          },
+          "keys": 34,
+          "ru": {
+            "events": {
+              "CSNM": [
+                817,
+                2417
+              ],
+              "IaF": [
+                820,
+                2420
+              ],
+              "PGenerator": []
+            },
+            "files": {
+              "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+              "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+              "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+            },
+            "options": 34,
+            "ticks": 3200
+          }
+        },
+        "design": {
+          "ru": {
+            "checks": 390,
+            "screens": 2,
+            "logSha256": "a51321d09f967c052d1c464adf8683f503d6af2118318a7f808584f01063404c"
+          },
+          "en": {
+            "checks": 390,
+            "screens": 2,
+            "logSha256": "e33b702828630eabae32e688244f87ce351a6f6242457a83048624432655ac3a"
+          }
+        },
+        "diagram": {
+          "en": 27,
+          "qt": "5.15.2",
+          "ru": 27
+        },
+        "gui": {
+          "ru": {
+            "checks": 158,
+            "screens": 7,
+            "logSha256": "3434a8addbc19ee47e87586d284005ee48a65b32ac4ffe0fba572d0baf4552c0"
+          },
+          "en": {
+            "checks": 158,
+            "screens": 7,
+            "logSha256": "708e99a92f9176b22ece8aa44eadfd6077b7251138cfeb9f7c4224b706e5fd87"
+          }
+        },
+        "window": {
+          "ru": {
+            "checks": 220,
+            "screens": 3,
+            "logSha256": "f2c56ec6c60bd26d8e7e5f04e833307647a8e9e4e105fec5979293f7cc5bc6a5"
+          },
+          "en": {
+            "checks": 220,
+            "screens": 3,
+            "logSha256": "be123d169182803bdbcc35da9745195462b4d897bbba2736c60a157b3a05fec1"
+          }
+        }
+      }
+    },
+    "W15": {
+      "qt": "5.15.2",
+      "msvc": "19.40.33813",
+      "cmake": "3.28.3-msvc11",
+      "networkOption": false,
+      "nmsdkVersion": "0.0.0.0 (unknown:unknown)",
+      "gui": "offscreen",
+      "python": "3.13.17",
+      "executables": {
+        "GuiLayoutAuditGuide01.exe": "3cc2dbf1b98361fd5a4fbd3642c126411da83b0b5ac40396dd24aa6096e7e753",
+        "NeuroModeler.exe": "6294c121dad9aacaa5ce812174301326f65ccdf95aa9966c2ac5e4fc20ea3fdd",
+        "NeuroModelerConsole.exe": "efcb13246bfc1bc19d699cf2418dc0ebc87a22d003c6588b677b939cda5da299",
+        "NeuroModelerPortal.exe": "88ff64293fd64379ae1916999970e49fb884621104c3efb34a2a271d82ed6a08",
+        "ProxyHelpTestGuide01.exe": "d8e88304a93183a903abeb65443d7bb5632ebee0061b6ece395f1ba845ca679f"
+      },
+      "priorBinaries": [],
+      "archive": "9cba677ca9dd17bb3bec4870b3c1fa52244c8dd5535c56d869cc91c9ab977038",
+      "table": "bdc777bd04f9ff7e18d45333b076bd9e8c458e6a4e5462742dd64287f8b401cd",
+      "summary": "288d2d6fea91c3aaeae1addfaa82014e3ecaf08616e68ef1540e593b3e1a6b25",
+      "artifacts": 90,
+      "images": 34,
+      "checks": {
+        "component": {
+          "ru": {
+            "checks": 39,
+            "screens": 5,
+            "logSha256": "f522f8e546c651fc9d121318c7c6aef5c74cc3b9ce39870b2e3079a2cdd2edc8"
+          },
+          "en": {
+            "checks": 39,
+            "screens": 5,
+            "logSha256": "ce9e8a96efea482ddcdc63b9b26acc11797ee8118f98e167091e3de972e665e8"
+          }
+        },
+        "console": {
+          "en": {
+            "events": {
+              "CSNM": [
+                817,
+                2417
+              ],
+              "IaF": [
+                820,
+                2420
+              ],
+              "PGenerator": []
+            },
+            "files": {
+              "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+              "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+              "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+            },
+            "options": 34,
+            "ticks": 3200
+          },
+          "keys": 34,
+          "ru": {
+            "events": {
+              "CSNM": [
+                817,
+                2417
+              ],
+              "IaF": [
+                820,
+                2420
+              ],
+              "PGenerator": []
+            },
+            "files": {
+              "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+              "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+              "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+            },
+            "options": 34,
+            "ticks": 3200
+          }
+        },
+        "design": {
+          "ru": {
+            "checks": 390,
+            "screens": 2,
+            "logSha256": "a51321d09f967c052d1c464adf8683f503d6af2118318a7f808584f01063404c"
+          },
+          "en": {
+            "checks": 390,
+            "screens": 2,
+            "logSha256": "e33b702828630eabae32e688244f87ce351a6f6242457a83048624432655ac3a"
+          }
+        },
+        "diagram": {
+          "en": 27,
+          "qt": "5.15.2",
+          "ru": 27
+        },
+        "gui": {
+          "ru": {
+            "checks": 158,
+            "screens": 7,
+            "logSha256": "3434a8addbc19ee47e87586d284005ee48a65b32ac4ffe0fba572d0baf4552c0"
+          },
+          "en": {
+            "checks": 158,
+            "screens": 7,
+            "logSha256": "708e99a92f9176b22ece8aa44eadfd6077b7251138cfeb9f7c4224b706e5fd87"
+          }
+        },
+        "window": {
+          "ru": {
+            "checks": 220,
+            "screens": 3,
+            "logSha256": "f2c56ec6c60bd26d8e7e5f04e833307647a8e9e4e105fec5979293f7cc5bc6a5"
+          },
+          "en": {
+            "checks": 220,
+            "screens": 3,
+            "logSha256": "be123d169182803bdbcc35da9745195462b4d897bbba2736c60a157b3a05fec1"
+          }
+        }
+      }
+    }
+  },
+  "sources": {
+    "archive": "d463c6548c8f2d2638455f4e05360920e2bb5fd3c2b9291377bdb2b9e04496fd",
+    "bindings": {
+      ".": {
+        "LF": 221,
+        "commit": "313b5fabdbf89200815d5f4cb25114bfc87bd0b0",
+        "exact": 74
+      },
+      "Bin": {
+        "LF": 441,
+        "commit": "a4574b3fd2803cb2b61bf626516620dd2a2536ba",
+        "exact": 95
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "LF": 86,
+        "commit": "6e822bcd16481a172a300dd24b9635e1eec90984",
+        "exact": 6
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "LF": 246,
+        "commit": "27be3ce6537c67722c50816b9623081619a488be",
+        "exact": 2
+      },
+      "Libraries/Rdk-BasicLib": {
+        "LF": 38,
+        "commit": "4b1d5c5010dec6e9f716a650c55aee743d7b2cf4",
+        "exact": 4
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "LF": 124,
+        "commit": "1bdfbb499d06a6c849d62d2fc8ea761735be8f2f",
+        "exact": 7
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "LF": 307,
+        "commit": "4561d18d508f833dadbd6a6df6c2eb508a743de0",
+        "exact": 4
+      },
+      "Rdk": {
+        "commit": "3a4d379a2eaffe01234c45abca14db09e00f8d48",
+        "exact": 1772
+      }
+    },
+    "checked": 3427,
+    "endings": 1463,
+    "exact": 1964,
+    "inputs": 3427,
+    "reference": "313b5fabdbf89200815d5f4cb25114bfc87bd0b0",
+    "unmatched": []
+  }
+}

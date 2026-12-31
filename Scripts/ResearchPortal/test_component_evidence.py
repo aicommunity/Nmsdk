@@ -70,6 +70,36 @@ class ComponentHelpEvidence(unittest.TestCase):
     def setUp(self):
         self.data = json.loads((DOC/"ComponentHelpEvidence.json").read_bytes(), object_pairs_hook=json_object)
 
+    def test_windows_rebuilds(self):
+        data = json.loads((DOC/"ComponentWindowsEvidence.json").read_bytes(), object_pairs_hook=json_object)
+        sources = data["sources"]
+        self.assertEqual(sources["reference"], "313b5fabdbf89200815d5f4cb25114bfc87bd0b0")
+        self.assertEqual((sources["checked"], sources["inputs"], sources["exact"], sources["endings"],
+                          sources["unmatched"]), (3427, 3427, 1964, 1463, []))
+        check_sha(sources["archive"])
+        hosts = data["hosts"]
+        self.assertEqual(set(hosts), {"W08", "W15"})
+        for key, host in hosts.items():
+            self.assertEqual((host["gui"], host["qt"], host["networkOption"], host["priorBinaries"]),
+                             ("offscreen", "5.15.2", False, []))
+            self.assertEqual(len(host["executables"]), 5)
+            for value in [host["summary"], host["archive"], host["table"], *host["executables"].values()]:
+                check_sha(value)
+            checks = host["checks"]
+            self.assertEqual(checks["diagram"], {"en": 27, "ru": 27, "qt": host["qt"]})
+            for lang in ("ru", "en"):
+                for name, count, shots in [("design", 390, 2), ("gui", 158, 7), ("window", 220, 3), ("component", 39, 5)]:
+                    result = checks[name][lang]
+                    self.assertEqual((result["checks"], result["screens"]), (count, shots))
+                    check_sha(result["logSha256"])
+                run = checks["console"][lang]
+                self.assertEqual(run, hosts["W08"]["checks"]["console"]["ru"])
+                self.assertEqual((run["ticks"], run["events"]),
+                                 (3200, {"CSNM": [817, 2417], "IaF": [820, 2420], "PGenerator": []}))
+            self.assertEqual("chromium" in checks, key == "W08")
+        browser = hosts["W08"]["checks"]["chromium"]
+        self.assertEqual((browser["status"], browser["guideSha256"]), ("passed", self.data["guideSha256"]))
+
     def test_artifacts(self):
         validate(self.data)
 
