@@ -122,7 +122,27 @@ def exercise(page, url, output):
         shot("unavailable", 960)
         require(len(posts) == 3, "Unexpected number of remote checks")
 
-        # Negative controls are confined to this page. No fourth request reaches the server.
+        # A regular inspection does not award a skill. The second request is
+        # explicit, and the same computer must not qualify even with consent.
+        ready = inspect("win", "compatible")
+        find("#courseServer summary").click()
+        find("#courseSeparate").check()
+        find("#courseMachine").fill(ready["machine"]+"0")
+        find("#courseInspect").click()
+        expect(find("#courseServerNote")).to_contain_text("Сверьте номер")
+        require(len(posts) == 4, "Wrong machine triggered a request")
+        find("#courseMachine").fill(ready["machine"])
+        find("#courseInspect").click()
+        expect(find("#courseServerNote")).to_contain_text("Отдельный сетевой адрес не подтверждён")
+        shot("same-machine", 320)
+        require(posts[4:] == [dict(action="courseServer",server="win")], "Unexpected preflight")
+        require(not page.evaluate("localStorage.getItem('NeuroModeler.course.v1')"), "Local session received credit")
+        choose("partial")
+        expect(find("#courseServer")).to_be_hidden()
+        expect(find("#courseMachine")).to_have_value("")
+        expect(find("#courseSeparate")).not_to_be_checked()
+
+        # Negative controls are confined to this page. No additional request reaches the server.
         def substitute(route):
             route.fulfill(json=ready)
 
@@ -141,10 +161,63 @@ def exercise(page, url, output):
         expect(picker).to_have_value("")
         expect(button).to_be_disabled()
         expect(result).to_be_hidden()
-        require(gets == ["GET", "GET"] and len(posts) == 4 and not errors, (gets, posts, errors))
+        require(gets == ["GET", "GET"] and len(posts) == 6 and not errors, (gets, posts, errors))
         return {"status": "passed", "browser": browser, "compatible": ready, "partial": partial,
-                "absent": absent, "inspections": posts[:3], "syntheticWrongServerRejected": True,
+                "absent": absent, "inspections": posts[:3], "syntheticWrongServerRejected": True, "localCourseRejected": True,
                 "screenshots": shots}
     finally:
         page.remove_listener("pageerror", failure)
         page.remove_listener("request", monitor)
+
+
+def exercise_course_lan(page, url, machines, output=None):
+    """Use a fresh profile and a preconfigured, independent pair of test computers."""
+    import hashlib
+    import json
+
+    errors, posts, keys = [], [], []
+    def monitor(request):
+        if request.method == 'POST':
+            posts.append(request.post_data_json)
+            if request.url != url+'api/servers':
+                errors.append('Unexpected command')
+    page.on('pageerror', lambda exc: errors.append(str(exc)))
+    page.on('request', monitor)
+    page.set_viewport_size({'width': 320, 'height': 850})
+    page.goto(url+'#servers')
+    q = page.locator
+    storage = "JSON.parse(localStorage.getItem('NeuroModeler.course.v1'))?.evidence||[]"
+    require(not page.evaluate(storage), 'Expected a clean profile')
+    for count, (name, report) in enumerate(machines.items(), 1):
+        q('#serverSelect').select_option(name)
+        q('#inspectServer').click()
+        expect(q('#serverStatus')).to_have_attribute('data-state','compatible')
+        expect(q('#serverMachine')).to_have_text(report['machine'])
+        q('#courseServer summary').click()
+        q('#courseSeparate').check()
+        q('#courseMachine').fill(report['machine'])
+        require(len(page.evaluate(storage)) == count-1, 'Implicit award')
+        q('#courseInspect').click()
+        expect(q('#courseServerNote')).to_contain_text('Отметка добавлена')
+        records = page.evaluate(storage)
+        entry = records[0]
+        raw = json.dumps(['course-server/1',name,report['binding'],report['workspaceId']],separators=(',',':'))
+        identifier = hashlib.sha256(raw.encode()).hexdigest()
+        require(identifier not in keys and entry['runKey'] == identifier, 'Stale server or project')
+        keys.append(identifier)
+        require(len(records) == count and set(entry) == set('topic skill action interface completedAt runKey proofKey'.split())
+                and [entry[k] for k in ('topic','skill','action','interface')] == ['08','network','compatibility','browser'],
+                'Wrong evidence context')
+        require(page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Horizontal overflow')
+        q('#courseInspect').click()
+        expect(q('#courseServerNote')).to_contain_text('уже записана')
+        require(page.evaluate(storage) == records, 'Repeated check duplicated the mark')
+        require(posts[-3:] == [dict(action='inspectServer',server=name),dict(action='courseServer',server=name),
+                               dict(action='courseServer',server=name)], 'Unexpected query order')
+        if output:
+            q('#courseServer').screenshot(path=output / f'server-{count:02d}.png')
+    page.goto(url+'#course/08')
+    expect(q('#coursePractice [data-skill=network]')).to_have_attribute('data-status','verified')
+    expect(q('#coursePractice [data-skill=browser]')).to_have_attribute('data-status','pending')
+    require(len(posts)==3*len(machines) and not errors,(posts,errors))
+    return dict(records=len(keys),requests=len(posts),sessions=keys,errors=errors)

@@ -33,7 +33,7 @@ public:
     void start(const QString& name, const QByteArray& command, const QString& expectedPid)
     {
         auto request = QJsonDocument::fromJson(command).object();
-        if (network::request(request)) serverRequest_=request;
+        if (network::portalRequest(request)) serverRequest_=request;
         if (iris::request(request)) irisRequest_=request;
         request.remove("queue"); // Transport binding, forwarded unchanged in command.
         snapshot_ = request.value("action")=="snapshot";
@@ -131,7 +131,7 @@ private:
             const auto object = QJsonDocument::fromJson(bytes_).object();
             if (!serverRequest_.isEmpty()) {
                 const auto json=QJsonDocument(object).toJson(QJsonDocument::Compact);
-                if (json!=bytes_ || !network::validReply(serverRequest_,object)) return invalidReply();
+                if (json!=bytes_ || !network::portalReply(serverRequest_,object)) return invalidReply();
                 return finish(object.value("ok")==true ? "200 OK" : "409 Conflict",json);
             }
             if (!irisRequest_.isEmpty()) {
@@ -218,7 +218,7 @@ QByteArray runCommand(bool post, const QByteArray& path, const QByteArray& body)
     // collapse must not pass as a valid flat command.
     if (object.size() != body.count(',') + 1) return {};
     if (path == "/api/servers") {
-        if (object.value("action")=="listServers" || !network::request(object)) return {};
+        if (object.value("action")=="listServers" || !network::portalRequest(object)) return {};
         return QJsonDocument(object).toJson(QJsonDocument::Compact);
     }
     if (path == "/api/iris2022") {
