@@ -61,6 +61,15 @@ add_dependencies(PilotDataReaderTests NeuroModelerPortalData)
 add_test(NAME ResearchPortal.DataReader COMMAND PilotDataReaderTests
     "${CMAKE_BINARY_DIR}/portal/$<CONFIG>/data" "${CMAKE_SOURCE_DIR}/Docs/ResearchPortal/PilotData.json")
 set(_portal_cases ResearchPortal.DataReader)
+find_program(NMSDK_PORTAL_NODE NAMES node)
+if(NMSDK_PORTAL_NODE)
+    execute_process(COMMAND "${NMSDK_PORTAL_NODE}" -p "process.versions.node"
+        OUTPUT_VARIABLE _course_node_version OUTPUT_STRIP_TRAILING_WHITESPACE)
+    if(_course_node_version VERSION_GREATER_EQUAL "22.7")
+        add_test(NAME ResearchPortal.Course.Model COMMAND "${NMSDK_PORTAL_NODE}" --test
+            "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/course.test.mjs")
+    endif()
+endif()
 foreach(group IN ITEMS Resources Boundaries Lifecycle Timeout Bridge IrisBridge)
     add_test(NAME ResearchPortal.Server.${group} COMMAND PortalServerTest "${group}")
     list(APPEND _portal_cases ResearchPortal.Server.${group})
@@ -85,6 +94,11 @@ if(NMSDK_PORTAL_BROWSER_PYTHON)
                     "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_components.py"
                     --exe "$<TARGET_FILE:NeuroModelerPortal>" --browser "${browser}")
         set_tests_properties(ResearchPortal.Components.${browser} PROPERTIES TIMEOUT 240)
+        add_test(NAME ResearchPortal.Course.${browser}
+            COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                    "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_course.py"
+                    --exe "$<TARGET_FILE:NeuroModelerPortal>" --browser "${browser}")
+        set_tests_properties(ResearchPortal.Course.${browser} PROPERTIES TIMEOUT 180)
         add_test(NAME ResearchPortal.Research.${browser}
             COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
                     "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_research.py"

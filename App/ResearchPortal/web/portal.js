@@ -102,7 +102,7 @@ function check() {
   save();
 }
 const irisKey='NeuroModeler.lesson.iris2022.v1';
-let irisModule, serverModule;
+let irisModule, serverModule, archivePractice;
 const pageStyles=new Map();
 function loadStyle(path) {
   if(!pageStyles.has(path)) {
@@ -120,6 +120,7 @@ function loadStyle(path) {
 function loadIris() {
   return import('./iris.js').then(module=>{
     irisModule=module;
+    module.observeArchive(archivePractice);
     return module;
   });
 }
@@ -145,7 +146,8 @@ function restoreIrisSkills() {
 
 let guide;
 function page(moveFocus=false) {
-  const hash=location.hash.slice(1);
+  const requested=location.hash.slice(1);
+  const hash=requested.startsWith('course/')?'course':requested;
   const name=hash==='components'||hash.startsWith('components/')||hash.startsWith('components?') ? 'components' :
     hash==='research'||hash.startsWith('research/') ? 'research' :
     hash.startsWith('help/') ? 'help' : ['course','fig5','fig5-signals','iris2022','help','control','servers'].includes(hash)?hash:'fig5';
@@ -175,7 +177,20 @@ function page(moveFocus=false) {
   }
   if(name==='servers') openServers();
   else serverModule?.close();
-  if(name==='course') restoreIrisSkills();
+  if(name==='course') {
+    restoreIrisSkills();
+    $('courseArchive').hidden=requested!=='course';
+    Promise.all([import('./course.js'),loadStyle('/course.css')])
+      .then(([module])=>{
+        archivePractice=module.archivePractice;
+        irisModule?.observeArchive(archivePractice);
+        return module.show(requested,moveFocus,archiveReady);
+      })
+      .catch(()=>{
+        if(location.hash.slice(1)===requested && !$('course').hidden)
+          $('courseBody').textContent='Не удалось открыть курс. Проверьте комплект портала и обновите страницу.';
+      });
+  }
   if(name==='components') {
     Promise.all([import('./components.js'),loadStyle('/components.css')])
       .then(([module])=>module.show(hash,moveFocus))
@@ -322,6 +337,7 @@ function signalReader(archive,pulses) {
     const [a,b]=spans[view.value];
     setView(view.value,tick<a*8-1 || tick>b*8-1 ? a*8-1 : tick);
   };
+  const reading=e=>archivePractice?.sample(e,archive,pulses,tick,view.value);
   slider.oninput=()=>selectTick(Number(slider.value));
   $('signalBack').onclick=()=>selectTick(tick-1);
   $('signalNext').onclick=()=>selectTick(tick+1);
@@ -331,6 +347,8 @@ function signalReader(archive,pulses) {
     if(marker) selectTick(Number(marker.dataset.tick));
     else if(fromX) selectTick(fromX(e.clientX-svg.getBoundingClientRect().left));
   };
+  for(const [node,event] of [[slider,'input'],[$('signalBack'),'click'],[$('signalNext'),'click'],[svg,'click']])
+    node.addEventListener(event,reading);
   $('signalSeek').onsubmit=e=>{
     e.preventDefault();
     const text=field.value.trim(), value=Number(text);
@@ -341,6 +359,7 @@ function signalReader(archive,pulses) {
     }
     if(value>=Number(slider.min) && value<=Number(slider.max)) selectTick(value);
     else setView(Object.keys(spans).find(key=>key!=='all' && value>=spans[key][0]*8-1 && value<spans[key][1]*8)||'all',value);
+    reading(e);
   };
   new ResizeObserver(redraw).observe(svg);
   function reset() {
@@ -474,6 +493,7 @@ function signalExercise(archive) {
         return;
       }
     }
+    if(name==='peak') archivePractice?.peak(e,items.map(f=>f.field),archive,pulses);
     credit[name]=values;
     skills();
     feedback(success[name],true);
@@ -509,7 +529,10 @@ $('question').addEventListener('submit',e=>{
   $('answer').dataset.ok=String(choice==='record');
   if(choice==='record'){state.interpret=true;save();}
 });
-$('signalAbout').onclick=$('about').onclick=()=>$('source').showModal();
+$('signalAbout').onclick=$('about').onclick=e=>{
+  $('source').showModal();
+  archivePractice?.source(e);
+};
 $('dismiss').onclick=()=>$('source').close();
 $('tips').onclick=()=>{
   $('tip').hidden=!$('tip').hidden;
@@ -524,6 +547,7 @@ $('forget').onclick=()=>{
   for(const item of [key,signalsKey,irisKey]) {
     try {localStorage.removeItem(item);} catch {warn('Не удалось удалить данные из хранилища браузера.');}
   }
+  archivePractice?.reset();
   signals?.reset();
   irisModule?.reset();
   $('skillIris').textContent='0 из 4';

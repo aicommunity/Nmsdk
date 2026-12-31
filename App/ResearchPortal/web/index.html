@@ -371,10 +371,13 @@
       <a href="#course" id="irisCourse">Мои результаты →</a>
     </div>
   </section>
-  <section id="course" class="page prose" hidden>
-    <div class="trail">Курс <span>Работа с результатами</span></div>
-    <h1>Как исследовать поведение нейрона</h1>
-    <p>Выберите любое задание. Для работы с архивом достаточно браузера. Каждый навык проверяется отдельно.</p>
+  <section id="course" class="page" hidden aria-labelledby="courseTitle">
+    <div class="trail" id="courseTrail"><span>Курс</span><span>Все темы</span></div>
+    <h1 id="courseTitle" tabindex="-1">Практикум исследователя</h1>
+    <p id="courseNotice" role="alert" hidden></p>
+    <div id="courseBody"><p role="status">Открываем темы…</p></div>
+    <div class="prose" id="courseArchive">
+    <h2>Работа с архивами</h2>
     <article class="panel"><h2>Fig5. Сравнение двух моделей нейрона</h2>
       <p>После возбуждения потенциал падает, затем возрастает и постепенно приближается к уровню покоя. На участке между стимулами определим, в какой модели максимум этой фазы наступает раньше. Для сравнения нужны два выхода одной записи и общая шкала времени.</p>
       <p>На частоте 8 000 Гц один такт занимает 0,125 мс. Если такты нумеруются с нуля, время конца такта <i>n</i> в миллисекундах равно <span class="formula">1000 · (<i>n</i> + 1) / 8000</span>.</p>
@@ -386,7 +389,7 @@
       <p>Изучим, как меняются структура нейрона и его ответы на 150 объектов. Установим, когда он распознаёт оба обучающих примера и почему по одному числу ошибок нельзя восстановить все решения.</p>
       <a id="courseIris" href="#iris2022">Сопоставить 14 этапов дообучения →</a>
     </article>
-    <article class="panel"><h2>Мои результаты</h2>
+    <article class="panel"><h2>Мои результаты по архивам</h2>
       <dl class="skills"><dt>Измерение в браузере</dt><dd id="skillMeasure">Ещё не проверено</dd>
         <dt>Интерпретация</dt><dd id="skillInterpret">Ещё не проверено</dd>
         <dt>Импульсы и длительность</dt><dd id="skillPulse">Ещё не проверено</dd>
@@ -394,9 +397,9 @@
         <dt>Максимумы в двух интервалах</dt><dd id="skillPeak">Ещё не проверено</dd>
         <dt>Различение разряда и максимума</dt><dd id="skillClaim">Ещё не проверено</dd>
         <dt>Разбор дообучения Iris2022</dt><dd id="skillIris">0 из 4</dd>
-        <dt>Запуск в штатной программе</dt><dd>Проверка пока недоступна</dd></dl>
+        <dt>Запуск в штатной программе</dt><dd><a href="#course/08">Сверить практику в теме 08</a></dd></dl>
       <p id="storeNote">Отметки и результаты хранятся в этом браузере для текущего локального адреса и порта.</p>
-      <button class="link" id="reset">Удалить мои результаты</button>
+      <button class="link" id="reset">Удалить результаты по архивам</button>
     </article>
     <article class="panel" id="signalPractice">
       <h2>Как время команды влияет на второй импульс?</h2>
@@ -413,6 +416,7 @@
       </details>
       <p><a id="courseControl" href="#control">Перейти к управлению →</a></p>
     </article>
+    </div>
   </section>
   <section id="components" class="page" hidden aria-labelledby="componentsTitle">
     <div class="trail"><a href="#help">Справка</a><a href="#components">Справочник компонентов</a></div>

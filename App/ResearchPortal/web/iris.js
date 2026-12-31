@@ -62,10 +62,13 @@ async function readArchive() {
   return {stages,order};
 }
 
+let archivePractice;
+export function observeArchive(observer) {archivePractice=observer;}
+
 function choiceGroup(node,select) {
   node.onclick=e=>{
     const button=e.target.closest('button');
-    if(button) select(Number(button.value));
+    if(button) select(Number(button.value),e);
   };
   node.onkeydown=e=>{
     const buttons=[...node.children], index=buttons.indexOf(e.target);
@@ -77,7 +80,7 @@ function choiceGroup(node,select) {
     e.preventDefault();
     const next=buttons[positions[e.key]];
     if(next) {
-      select(Number(next.value));
+      select(Number(next.value),e);
       next.focus();
     }
   };
@@ -145,8 +148,9 @@ function explorer(stages,order) {
     }
     showObject(id);
   }
-  function selectStage(stage) {
+  function selectStage(stage,e) {
     after.value=stage;
+    archivePractice?.stages(e,before.value,after.value);
     const [a,b]=pair();
     const variants=before.value==='order';
     $('irisOrderConditions').hidden=!variants;
@@ -171,17 +175,20 @@ function explorer(stages,order) {
       (changed.length && changed.length<=10?' Объекты № '+changed.join(', ')+'.':'');
     showRange(selected);
   }
-  function compare(first,last,id) {
+  function compare(first,last,id,e) {
     before.value=first;
     range.value=51;
     selected=id;
-    selectStage(last);
+    selectStage(last,e);
   }
   choiceGroup(graph,selectStage);
-  choiceGroup(objects,showObject);
-  before.onchange=after.onchange=()=>selectStage(Number(after.value));
+  choiceGroup(objects,(id,e)=>{
+    showObject(id);
+    archivePractice?.object(e,before.value,after.value,id);
+  });
+  before.onchange=after.onchange=e=>selectStage(Number(after.value),e);
   range.onchange=()=>showRange(Number(range.value));
-  $('irisCompare45').onclick=()=>compare(4,5,54);
+  $('irisCompare45').onclick=e=>compare(4,5,54,e);
   $('irisCompareOrder').onclick=()=>compare('order',14,62);
   return ()=>compare(1,2,51);
 }
@@ -276,6 +283,7 @@ function exercise(stages) {
       message(answers.includes(null)?'Введите целые неотрицательные числа во все поля.':hints[name]);
       return;
     }
+    if(name==='changes') archivePractice?.changes(e,fields,answers,digest);
     credit[name]=answers;
     update();
     message(explanations[name],true);

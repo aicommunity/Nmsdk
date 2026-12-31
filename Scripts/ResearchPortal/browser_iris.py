@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
-from browser_fig5 import check, serve
+from browser_fig5 import COURSE_INDEX, check, serve
 
 
 TABLE = [28, 20, 13, 12, 12, 8, 10, 18, 26, 37, 43, 49, 50, 43]
@@ -230,6 +230,7 @@ def check_browser(engine, url, output):
         press("#irisCourse")
         page.reload()
         expect(find("#skillIris")).to_have_text("4 из 4")
+        expect(find("#courseIndex")).to_be_visible()
         check(requests.count(ARCHIVE) == 1, "The course overview reread the archive")
         press("#courseIris")
         expect(find("#irisLesson")).to_be_visible()
@@ -249,7 +250,7 @@ def check_browser(engine, url, output):
         rejected = negative_controls(context, url, archive)
         browser.close()
     check(not failures, str(failures))
-    check(set(requests) == {"/", "/portal.js", "/portal.css", "/guide.css", "/plot.js", "/archive/Fig5.json",
+    check(set(requests) == COURSE_INDEX | {"/", "/portal.js", "/portal.css", "/guide.css", "/plot.js", "/archive/Fig5.json",
                             "/iris.js", "/iris.css", ARCHIVE}, f"Unexpected requests: {set(requests)}")
     return dict(status="passed", browser=engine, canonical=CANONICAL, stages=stages,
                 responses=150*len(stages), structure=10*len(stages), rejected=rejected,

@@ -9,6 +9,9 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 
+COURSE_INDEX = {"/course.js", "/course-model.js", "/course-proof.js", "/course.json", "/course.css"}
+
+
 @contextmanager
 def serve(exe):
     with subprocess.Popen([str(exe), "--port", "0"], stdout=subprocess.PIPE, text=True) as server:
@@ -111,9 +114,22 @@ def check_browser(engine, url, output=None):
         expect(find("#feedback")).to_have_attribute("data-ok", "false")
         expect(find("#feedback")).to_contain_text("CSNM — сдвиньте отметку на один такт правее.")
         expect(find("#feedback")).to_contain_text("IaF — сдвиньте отметку на один такт правее.")
-        key("#goCourse")
+        # A late course response must not steal an archive link's keyboard focus.
+        waiting = []
+        def hold(route):
+            waiting.append(route)
+        page.route("**/course.json", hold, times=1)
+        with page.expect_request("**/course.json"):
+            key("#goCourse")
         expect(find("#skillMeasure")).to_have_text("Ещё не проверено")
-        key("#course a[href='#fig5']")
+        archive = find("#courseArchive a[href='#fig5']")
+        archive.focus()
+        expect(archive).to_be_focused()
+        check(len(waiting) == 1, "The page must request course data exactly once")
+        waiting.pop().continue_()
+        expect(find("#courseIndex")).to_be_visible()
+        expect(archive).to_be_focused()
+        page.keyboard.press("Enter")
         expect(find("#count")).to_have_text("2 из 2")
         for k, (offset, t) in enumerate(((50, "114,250 мс"), (61, "115,625 мс"))):
             seek(offset)
@@ -184,11 +200,12 @@ def check_browser(engine, url, output=None):
         isolated.route("**/*", local_only)
         other = isolated.new_page()
         other.goto(url + "#course")
+        expect(other.locator("#courseIndex")).to_be_visible()
         expect(other.locator("#skillInterpret")).to_have_text("Ещё не проверено")
         isolated.close()
         browser.close()
     check(not errors, str(errors))
-    check(requests == {"/", "/portal.js", "/portal.css", "/guide.css", "/guide.js", "/guide.json", "/plot.js", "/archive/Fig5.json"},
+    check(requests == COURSE_INDEX | {"/", "/portal.js", "/portal.css", "/guide.css", "/guide.js", "/guide.json", "/plot.js", "/archive/Fig5.json"},
           f"Unexpected request list {requests}")
     return {"browser": engine, "viewports": sizes, "requests": sorted(requests), "screenshots": screenshots}
 
