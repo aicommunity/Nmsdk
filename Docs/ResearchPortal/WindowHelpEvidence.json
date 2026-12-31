@@ -1,0 +1,871 @@
+{
+  "trials": [
+    {
+      "id": "01",
+      "result": "startup 3221225781"
+    },
+    {
+      "id": "02",
+      "result": "FAIL topic UGEngineControlWidget::apply designer.html#preset",
+      "logSha256": "ce1b47fc1363af5a1f3d618441ad46649d2811c08746c1ba5439bac93b57152c"
+    },
+    {
+      "id": "03",
+      "result": "FAIL recent project",
+      "logSha256": "18c4a8b82c9d2e83b5d7bccfbf1362582c54a42a8fc67f52a91e7053ec53e47b"
+    },
+    {
+      "id": "04",
+      "result": "FAIL recent project",
+      "logSha256": "18c4a8b82c9d2e83b5d7bccfbf1362582c54a42a8fc67f52a91e7053ec53e47b"
+    },
+    {
+      "id": "05",
+      "result": "FAIL visited Attach to MDI",
+      "logSha256": "d3030e3a01e1da2a5600261d051544c544f9ff985be15debd7e4b2ff15e44912"
+    }
+  ],
+  "scope": "11.01",
+  "coverage": "partial",
+  "status": "passed",
+  "regression": {
+    "logSha256": "1e0aad5d86fdc77375725895db4c6a4cf14cedcb7d5d17ab719f06a099be7c61",
+    "tests": [
+      "ResearchPortal.Application.Http",
+      "ResearchPortal.Browser.chromium",
+      "ResearchPortal.Browser.firefox",
+      "ResearchPortal.Desktop.Windows",
+      "ResearchPortal.Diagram.Build",
+      "ResearchPortal.Guide.Console",
+      "ResearchPortal.Guide.DesignActions",
+      "ResearchPortal.Guide.Designer",
+      "ResearchPortal.Guide.Diagram",
+      "ResearchPortal.Guide.NeuronLab",
+      "ResearchPortal.Guide.Shared",
+      "ResearchPortal.Guide.Source",
+      "ResearchPortal.Guide.Training",
+      "ResearchPortal.Guide.WindowActions",
+      "ResearchPortal.Guide.chromium",
+      "ResearchPortal.Guide.firefox",
+      "ResearchPortal.Lab.Build",
+      "ResearchPortal.Lab.Http",
+      "ResearchPortal.Ledger",
+      "ResearchPortal.Live.Build",
+      "ResearchPortal.Live.Http",
+      "ResearchPortal.Native.Http",
+      "ResearchPortal.Training.Archive",
+      "ResearchPortal.Training.Build",
+      "ResearchPortal.Training.Exit",
+      "ResearchPortal.Verifiers"
+    ],
+    "python": 343
+  },
+  "guideSha256": "3c085a6333250565d3c23c63f38c5363e474ba0185649d31b26f7e0180a304b1",
+  "assignments": {
+    "UGEngineControlWidget::floatBtn": "designer.html#layout",
+    "UGEngineControlWidget::closeBtn": "designer.html#layout",
+    "UGEngineControlWidget::addAction/Restore window layout": "designer.html#layout",
+    "resetUi": "designer.html#layout",
+    "UGEngineControlWidget::componentGuiHostAction": "designer.html#hosts",
+    "UGEngineControlWidget::componentGuiSecondaryHostAction": "designer.html#hosts",
+    "UGEngineControlWidget::addAction/custom-widget": "designer.html#hosts",
+    "UGEngineControlWidget::detachAction": "designer.html#hosts",
+    "UGEngineControlWidget::attachAction": "designer.html#hosts",
+    "UGEngineControlWidget::moveToTabHostAction": "designer.html#hosts",
+    "UGEngineControlWidget::moveToSecondaryDockAction": "designer.html#hosts",
+    "UGEngineControlWidget::toMdi": "designer.html#hosts",
+    "UGEngineControlWidget::toTab": "designer.html#hosts",
+    "UGEngineControlWidget::toSecondary": "designer.html#hosts",
+    "UGEngineControlWidget::m_lightThemeAction": "designer.html#theme",
+    "UGEngineControlWidget::m_darkThemeAction": "designer.html#theme",
+    "UGEngineControlWidget::apply": "designer.html#preset",
+    "UGEngineControlWidget::save": "designer.html#preset",
+    "UGEngineControlWidget::reset": "designer.html#preset",
+    "UGEngineControlWidget::captureFactory": "designer.html#preset",
+    "UGEngineControlWidget::addAction/recent-project": "designer.html#open",
+    "UGuiShellController::m_actionStudio": "designer.html#layout",
+    "UGuiShellController::m_actionControlBar": "designer.html#layout",
+    "UGuiShellController::m_actionShowControlBar": "designer.html#layout",
+    "UGuiShellController::m_actionShowWorkspace": "designer.html#layout",
+    "UGuiShellController::m_actionAlwaysOnTop": "designer.html#layout"
+  },
+  "local": {
+    "windows": true,
+    "qt": "5.15.2",
+    "programs": {
+      "portal": "f8062a40da322b52a0b8e14644e8862e344f1d0c8d7a4bc73db8f6578725dfc8",
+      "driver": "351fead00d080e4fcd2102bf478011ea7389309a7db1200c1ee54a2f546b63d5",
+      "gui": "5463f3fc8780ef71366d8d341d4e7565cfe04e2dcd116d681691fe9cc68a4b2f"
+    },
+    "dialogs": {
+      "ru": {
+        "checks": 220,
+        "logSha256": "f2c56ec6c60bd26d8e7e5f04e833307647a8e9e4e105fec5979293f7cc5bc6a5",
+        "visits": [
+          "UGEngineControlWidget::addAction/custom-widget",
+          "UGEngineControlWidget::addAction/Restore window layout",
+          "resetUi",
+          "UGEngineControlWidget::componentGuiHostAction",
+          "UGEngineControlWidget::componentGuiSecondaryHostAction",
+          "UGEngineControlWidget::m_lightThemeAction",
+          "UGEngineControlWidget::m_darkThemeAction",
+          "UGEngineControlWidget::apply",
+          "UGEngineControlWidget::save",
+          "UGEngineControlWidget::apply",
+          "UGEngineControlWidget::save",
+          "UGEngineControlWidget::apply",
+          "UGEngineControlWidget::save",
+          "UGEngineControlWidget::reset",
+          "UGEngineControlWidget::captureFactory",
+          "UGEngineControlWidget::addAction/recent-project",
+          "UGEngineControlWidget::addAction/custom-widget",
+          "UGuiShellController::m_actionStudio",
+          "UGuiShellController::m_actionControlBar",
+          "UGuiShellController::m_actionShowControlBar",
+          "UGuiShellController::m_actionAlwaysOnTop",
+          "UGuiShellController::m_actionShowWorkspace",
+          "UGEngineControlWidget::floatBtn",
+          "UGEngineControlWidget::closeBtn",
+          "UGEngineControlWidget::toMdi",
+          "UGEngineControlWidget::toTab",
+          "UGEngineControlWidget::toSecondary",
+          "UGEngineControlWidget::detachAction",
+          "UGEngineControlWidget::moveToTabHostAction",
+          "UGEngineControlWidget::moveToSecondaryDockAction",
+          "UGEngineControlWidget::attachAction",
+          "UGEngineControlWidget::toMdi"
+        ],
+        "screens": {
+          "floating": "ff6c04ea2396fff6d56e397cd628988f53fa48b85a3ebf88ec2bd9acf43fb729",
+          "strip": "e7470f962624137fc73b96e5e41fb918fd781ae4da2c64d7d58494c8bc969a43",
+          "factory": "f15297041c5a256223424403f8d47596e19109e29da42a0fdbf711a436090de9"
+        }
+      },
+      "en": {
+        "checks": 220,
+        "logSha256": "be123d169182803bdbcc35da9745195462b4d897bbba2736c60a157b3a05fec1",
+        "visits": [
+          "UGEngineControlWidget::addAction/custom-widget",
+          "UGEngineControlWidget::addAction/Restore window layout",
+          "resetUi",
+          "UGEngineControlWidget::componentGuiHostAction",
+          "UGEngineControlWidget::componentGuiSecondaryHostAction",
+          "UGEngineControlWidget::m_lightThemeAction",
+          "UGEngineControlWidget::m_darkThemeAction",
+          "UGEngineControlWidget::apply",
+          "UGEngineControlWidget::save",
+          "UGEngineControlWidget::apply",
+          "UGEngineControlWidget::save",
+          "UGEngineControlWidget::apply",
+          "UGEngineControlWidget::save",
+          "UGEngineControlWidget::reset",
+          "UGEngineControlWidget::captureFactory",
+          "UGEngineControlWidget::addAction/recent-project",
+          "UGEngineControlWidget::addAction/custom-widget",
+          "UGuiShellController::m_actionStudio",
+          "UGuiShellController::m_actionControlBar",
+          "UGuiShellController::m_actionShowControlBar",
+          "UGuiShellController::m_actionAlwaysOnTop",
+          "UGuiShellController::m_actionShowWorkspace",
+          "UGEngineControlWidget::floatBtn",
+          "UGEngineControlWidget::closeBtn",
+          "UGEngineControlWidget::toMdi",
+          "UGEngineControlWidget::toTab",
+          "UGEngineControlWidget::toSecondary",
+          "UGEngineControlWidget::detachAction",
+          "UGEngineControlWidget::moveToTabHostAction",
+          "UGEngineControlWidget::moveToSecondaryDockAction",
+          "UGEngineControlWidget::attachAction",
+          "UGEngineControlWidget::toMdi"
+        ],
+        "screens": {
+          "floating": "020344d21f5be6fba8294ffd55a990ac02764f68be9a30d434df4edaa3b00402",
+          "strip": "91ad4dbb56b5ac8f5db2bdcc2b64ca30317ed9519c0aad58d77da6266ca65d61",
+          "factory": "648b08aac4ef0397fbd0e175f788d17390e40dbb95b96a23cbb492f2cb28105c"
+        }
+      }
+    },
+    "browsers": {
+      "chromium": {
+        "browser": "chromium",
+        "status": "passed",
+        "pages": 34,
+        "figures": {
+          "catalog": [
+            2732,
+            1450
+          ],
+          "spikes": [
+            2732,
+            1450
+          ],
+          "initialStructure": [
+            2732,
+            1450
+          ],
+          "scale": [
+            2732,
+            1450
+          ],
+          "structure": [
+            2732,
+            1450
+          ],
+          "iterations": [
+            2732,
+            1450
+          ],
+          "recognition": [
+            2732,
+            1450
+          ],
+          "threshold": [
+            2732,
+            1450
+          ],
+          "archive": [
+            2732,
+            1450
+          ],
+          "steps": [
+            2732,
+            1450
+          ]
+        },
+        "headings": 388,
+        "keys": 34,
+        "links": 128,
+        "requests": [
+          "/",
+          "/archive/Fig5.json",
+          "/guide.css",
+          "/guide.js",
+          "/guide.json",
+          "/guide/archive.png",
+          "/guide/catalog.png",
+          "/guide/initialStructure.png",
+          "/guide/iterations.png",
+          "/guide/recognition.png",
+          "/guide/scale.png",
+          "/guide/spikes.png",
+          "/guide/steps.png",
+          "/guide/structure.png",
+          "/guide/threshold.png",
+          "/plot.js",
+          "/portal.css",
+          "/portal.js"
+        ],
+        "screens": {
+          "contents": "59e5845e2ac0ea5364a4317259d14d1f93ee191b681f51bb8f876f910b5c7384",
+          "compact": "3499d465498ff8d7076bc341fa778b35a24d96059888ba275fb66a1942949dbd",
+          "console": "c7f522397a47ccb35dd1ec61ac89a10cef6e412224663772019017d80013a4a6",
+          "search": "4842b17f41dd4ceb53ea485df5aa9dca921b0a39cfa7d39403afa4b5fe5e1ee4"
+        },
+        "guideSha256": "3c085a6333250565d3c23c63f38c5363e474ba0185649d31b26f7e0180a304b1"
+      },
+      "firefox": {
+        "browser": "firefox",
+        "status": "passed",
+        "pages": 34,
+        "figures": {
+          "catalog": [
+            2732,
+            1450
+          ],
+          "spikes": [
+            2732,
+            1450
+          ],
+          "initialStructure": [
+            2732,
+            1450
+          ],
+          "scale": [
+            2732,
+            1450
+          ],
+          "structure": [
+            2732,
+            1450
+          ],
+          "iterations": [
+            2732,
+            1450
+          ],
+          "recognition": [
+            2732,
+            1450
+          ],
+          "threshold": [
+            2732,
+            1450
+          ],
+          "archive": [
+            2732,
+            1450
+          ],
+          "steps": [
+            2732,
+            1450
+          ]
+        },
+        "headings": 388,
+        "keys": 34,
+        "links": 128,
+        "requests": [
+          "/",
+          "/archive/Fig5.json",
+          "/guide.css",
+          "/guide.js",
+          "/guide.json",
+          "/guide/archive.png",
+          "/guide/catalog.png",
+          "/guide/initialStructure.png",
+          "/guide/iterations.png",
+          "/guide/recognition.png",
+          "/guide/scale.png",
+          "/guide/spikes.png",
+          "/guide/steps.png",
+          "/guide/structure.png",
+          "/guide/threshold.png",
+          "/plot.js",
+          "/portal.css",
+          "/portal.js"
+        ],
+        "screens": {
+          "contents": "40acc25a0937911715b98f1dd8f4bf12c0ab3217c4a64b904fd6158a727cde68",
+          "compact": "532185795be6482b50699f0f05b704dc0b30505d34e491e11cf79dc9c14b1a1c",
+          "console": "cb4f2ce885db137674f8dfb6a7938c988f44f07cd331193bf0b26931eb9715aa",
+          "search": "618fb59466ba3c489a77f88e6a8fc4c3a164e1659e4b53e87be9c35a2436e9f9"
+        },
+        "guideSha256": "3c085a6333250565d3c23c63f38c5363e474ba0185649d31b26f7e0180a304b1"
+      }
+    }
+  },
+  "hosts": {
+    "L11": {
+      "windows": false,
+      "qt": "5.15.3",
+      "programs": {
+        "driver": "3c00577809cd4b1884427fe33463c2dde4fde7ef03545e8f8529c03438fba863",
+        "gui": "c5a284109e548c1911312c86fb20b902afb99ec0e811a12d0b45b83f320b136b",
+        "portal": "54af53d194a124ea1a1b26fcc91379e07d95c2f93c31f2de19af6eb28dbd564d"
+      },
+      "dialogs": {
+        "ru": {
+          "checks": 220,
+          "logSha256": "f2c56ec6c60bd26d8e7e5f04e833307647a8e9e4e105fec5979293f7cc5bc6a5",
+          "visits": [
+            "UGEngineControlWidget::addAction/custom-widget",
+            "UGEngineControlWidget::addAction/Restore window layout",
+            "resetUi",
+            "UGEngineControlWidget::componentGuiHostAction",
+            "UGEngineControlWidget::componentGuiSecondaryHostAction",
+            "UGEngineControlWidget::m_lightThemeAction",
+            "UGEngineControlWidget::m_darkThemeAction",
+            "UGEngineControlWidget::apply",
+            "UGEngineControlWidget::save",
+            "UGEngineControlWidget::apply",
+            "UGEngineControlWidget::save",
+            "UGEngineControlWidget::apply",
+            "UGEngineControlWidget::save",
+            "UGEngineControlWidget::reset",
+            "UGEngineControlWidget::captureFactory",
+            "UGEngineControlWidget::addAction/recent-project",
+            "UGEngineControlWidget::addAction/custom-widget",
+            "UGuiShellController::m_actionStudio",
+            "UGuiShellController::m_actionControlBar",
+            "UGuiShellController::m_actionShowControlBar",
+            "UGuiShellController::m_actionAlwaysOnTop",
+            "UGuiShellController::m_actionShowWorkspace",
+            "UGEngineControlWidget::floatBtn",
+            "UGEngineControlWidget::closeBtn",
+            "UGEngineControlWidget::toMdi",
+            "UGEngineControlWidget::toTab",
+            "UGEngineControlWidget::toSecondary",
+            "UGEngineControlWidget::detachAction",
+            "UGEngineControlWidget::moveToTabHostAction",
+            "UGEngineControlWidget::moveToSecondaryDockAction",
+            "UGEngineControlWidget::attachAction",
+            "UGEngineControlWidget::toMdi"
+          ],
+          "screens": {
+            "floating": "89dcf3d76b0db1e08a03b62718c2bbfdaa93a6012aa1c20c9352c475975ef8a1",
+            "strip": "84ae36796f3397e23829747660d8c18dfa0a83948ef89ed08e441965a5835dc7",
+            "factory": "55417fea55b4c2fbb791cda98bec04bb7b91f6f7a23e87a4c7aee16f0fcb48d8"
+          }
+        },
+        "en": {
+          "checks": 220,
+          "logSha256": "be123d169182803bdbcc35da9745195462b4d897bbba2736c60a157b3a05fec1",
+          "visits": [
+            "UGEngineControlWidget::addAction/custom-widget",
+            "UGEngineControlWidget::addAction/Restore window layout",
+            "resetUi",
+            "UGEngineControlWidget::componentGuiHostAction",
+            "UGEngineControlWidget::componentGuiSecondaryHostAction",
+            "UGEngineControlWidget::m_lightThemeAction",
+            "UGEngineControlWidget::m_darkThemeAction",
+            "UGEngineControlWidget::apply",
+            "UGEngineControlWidget::save",
+            "UGEngineControlWidget::apply",
+            "UGEngineControlWidget::save",
+            "UGEngineControlWidget::apply",
+            "UGEngineControlWidget::save",
+            "UGEngineControlWidget::reset",
+            "UGEngineControlWidget::captureFactory",
+            "UGEngineControlWidget::addAction/recent-project",
+            "UGEngineControlWidget::addAction/custom-widget",
+            "UGuiShellController::m_actionStudio",
+            "UGuiShellController::m_actionControlBar",
+            "UGuiShellController::m_actionShowControlBar",
+            "UGuiShellController::m_actionAlwaysOnTop",
+            "UGuiShellController::m_actionShowWorkspace",
+            "UGEngineControlWidget::floatBtn",
+            "UGEngineControlWidget::closeBtn",
+            "UGEngineControlWidget::toMdi",
+            "UGEngineControlWidget::toTab",
+            "UGEngineControlWidget::toSecondary",
+            "UGEngineControlWidget::detachAction",
+            "UGEngineControlWidget::moveToTabHostAction",
+            "UGEngineControlWidget::moveToSecondaryDockAction",
+            "UGEngineControlWidget::attachAction",
+            "UGEngineControlWidget::toMdi"
+          ],
+          "screens": {
+            "floating": "0ed5d75efa002a485f8070996f9004c33d6424f987865ede9f8720b925d6a6fe",
+            "strip": "4d5150f74f9e89c82a027df766f462cec2f5c623896a57895edff9841a80c774",
+            "factory": "6e56b5e3a64b1a66a8ef0dbebcb982f92b3adf00ead1ad9ebf10e2625f4a3c50"
+          }
+        }
+      },
+      "browsers": {
+        "chromium": {
+          "browser": "chromium",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 388,
+          "keys": 34,
+          "links": 128,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "d808b58a4414bac86c151e3918da56abab5f002d65257af7d558ab014040a908",
+            "compact": "bb93b351a2a59202b4f61eee2434b5f210cec6c8a0f4c40ca16f36c44da6c49d",
+            "console": "b8627f389665db2691f5bbb3ddaf9fdd75bd15ee56f097c887c351137a18ab42",
+            "search": "609955ec549ffcaf3299ca75e1783c0d37219e2c653437381b52a5a7a25f79d3"
+          },
+          "guideSha256": "3c085a6333250565d3c23c63f38c5363e474ba0185649d31b26f7e0180a304b1"
+        },
+        "firefox": {
+          "browser": "firefox",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 388,
+          "keys": 34,
+          "links": 128,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "e1d9f210eba8b111e9b250bc9f92004f67a477917c32d90e9bbd98fe81cbd94a",
+            "compact": "31875449eb28eb9f785e1f5501494edc6e55eec92a943e4204c33ec17e69ed98",
+            "console": "ec4812cd322ddcd279c137992f2ce69a4c6dfb7d55ac692075a694d3813ce9b0",
+            "search": "0699eb029d1ee05632a42938b34ad4f135ee516daa5f4edb63db3e3cf102c42e"
+          },
+          "guideSha256": "3c085a6333250565d3c23c63f38c5363e474ba0185649d31b26f7e0180a304b1"
+        }
+      },
+      "reportsSha256": "a39439ab675b3b20fe15abb6975df1558404f76e62c7f96920b7058c3b84cdeb",
+      "inputsSha256": "1b105a5c3490578afcd12646e70e5bb6e6838244fbcffab554d17914afd9b2cf",
+      "compilerSha256": "dcf48a91e141425ef4a21dd7f3c4f2555f789be43bc976c54a86657215b43568",
+      "reused": 112,
+      "recompiled": 39,
+      "inputs": 449,
+      "mocsSha256": "8db07754b2b3d24ddb03e83dd54083a776c2e7eb577d68f6b425fc24a9e20a40",
+      "donorsSha256": "c55f45a7b3c5d08b9bc717cd27e26ef4b0a113cf6a03b3586c2326d935779717",
+      "builtSha256": "d08d6fee9854928c184097647c7d3cf51733f63c84cef8f0dee133a875c63054"
+    },
+    "L12": {
+      "windows": false,
+      "qt": "6.2.4",
+      "programs": {
+        "driver": "2dc3db6e775ffe70e6fa41bb42db56e8d0b3be966d7f690037831dffd91be202",
+        "gui": "00d3da33f6218750114918ae0a8c93684881643299e31e9513a4b825fe3bc2c0",
+        "portal": "a9f2fc9c9c6f2fcb621f9496f91f3d9c31a2710001eeefac96447c39ff0b78aa"
+      },
+      "dialogs": {
+        "ru": {
+          "checks": 220,
+          "logSha256": "f2c56ec6c60bd26d8e7e5f04e833307647a8e9e4e105fec5979293f7cc5bc6a5",
+          "visits": [
+            "UGEngineControlWidget::addAction/custom-widget",
+            "UGEngineControlWidget::addAction/Restore window layout",
+            "resetUi",
+            "UGEngineControlWidget::componentGuiHostAction",
+            "UGEngineControlWidget::componentGuiSecondaryHostAction",
+            "UGEngineControlWidget::m_lightThemeAction",
+            "UGEngineControlWidget::m_darkThemeAction",
+            "UGEngineControlWidget::apply",
+            "UGEngineControlWidget::save",
+            "UGEngineControlWidget::apply",
+            "UGEngineControlWidget::save",
+            "UGEngineControlWidget::apply",
+            "UGEngineControlWidget::save",
+            "UGEngineControlWidget::reset",
+            "UGEngineControlWidget::captureFactory",
+            "UGEngineControlWidget::addAction/recent-project",
+            "UGEngineControlWidget::addAction/custom-widget",
+            "UGuiShellController::m_actionStudio",
+            "UGuiShellController::m_actionControlBar",
+            "UGuiShellController::m_actionShowControlBar",
+            "UGuiShellController::m_actionAlwaysOnTop",
+            "UGuiShellController::m_actionShowWorkspace",
+            "UGEngineControlWidget::floatBtn",
+            "UGEngineControlWidget::closeBtn",
+            "UGEngineControlWidget::toMdi",
+            "UGEngineControlWidget::toTab",
+            "UGEngineControlWidget::toSecondary",
+            "UGEngineControlWidget::detachAction",
+            "UGEngineControlWidget::moveToTabHostAction",
+            "UGEngineControlWidget::moveToSecondaryDockAction",
+            "UGEngineControlWidget::attachAction",
+            "UGEngineControlWidget::toMdi"
+          ],
+          "screens": {
+            "floating": "b69839a391b56944aba3bc43070813c0758dbb3459714116cab9cce7c9f782df",
+            "strip": "3eb82effa4a494057185bad9085878b7016c334ef4a007d48d38c9d2dbd5f729",
+            "factory": "ca0ace8b4a50f4b5cb36bda2a4059c5270983cd4a912499aecad22d20d957fe5"
+          }
+        },
+        "en": {
+          "checks": 220,
+          "logSha256": "be123d169182803bdbcc35da9745195462b4d897bbba2736c60a157b3a05fec1",
+          "visits": [
+            "UGEngineControlWidget::addAction/custom-widget",
+            "UGEngineControlWidget::addAction/Restore window layout",
+            "resetUi",
+            "UGEngineControlWidget::componentGuiHostAction",
+            "UGEngineControlWidget::componentGuiSecondaryHostAction",
+            "UGEngineControlWidget::m_lightThemeAction",
+            "UGEngineControlWidget::m_darkThemeAction",
+            "UGEngineControlWidget::apply",
+            "UGEngineControlWidget::save",
+            "UGEngineControlWidget::apply",
+            "UGEngineControlWidget::save",
+            "UGEngineControlWidget::apply",
+            "UGEngineControlWidget::save",
+            "UGEngineControlWidget::reset",
+            "UGEngineControlWidget::captureFactory",
+            "UGEngineControlWidget::addAction/recent-project",
+            "UGEngineControlWidget::addAction/custom-widget",
+            "UGuiShellController::m_actionStudio",
+            "UGuiShellController::m_actionControlBar",
+            "UGuiShellController::m_actionShowControlBar",
+            "UGuiShellController::m_actionAlwaysOnTop",
+            "UGuiShellController::m_actionShowWorkspace",
+            "UGEngineControlWidget::floatBtn",
+            "UGEngineControlWidget::closeBtn",
+            "UGEngineControlWidget::toMdi",
+            "UGEngineControlWidget::toTab",
+            "UGEngineControlWidget::toSecondary",
+            "UGEngineControlWidget::detachAction",
+            "UGEngineControlWidget::moveToTabHostAction",
+            "UGEngineControlWidget::moveToSecondaryDockAction",
+            "UGEngineControlWidget::attachAction",
+            "UGEngineControlWidget::toMdi"
+          ],
+          "screens": {
+            "floating": "e3237b52b2bc913fece0352da7d32c501e04339657fb487d0b0982a5dc698b64",
+            "strip": "f813c8ca73f59f28e1ed95ec45b9295d064ef8cdc0a071d4f672055a807e4842",
+            "factory": "7d3eb91d25c72e251b0d897a41543ea1edfd519d6e7d60231a635867735b4a7d"
+          }
+        }
+      },
+      "browsers": {
+        "chromium": {
+          "browser": "chromium",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 388,
+          "keys": 34,
+          "links": 128,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "d808b58a4414bac86c151e3918da56abab5f002d65257af7d558ab014040a908",
+            "compact": "bb93b351a2a59202b4f61eee2434b5f210cec6c8a0f4c40ca16f36c44da6c49d",
+            "console": "b8627f389665db2691f5bbb3ddaf9fdd75bd15ee56f097c887c351137a18ab42",
+            "search": "609955ec549ffcaf3299ca75e1783c0d37219e2c653437381b52a5a7a25f79d3"
+          },
+          "guideSha256": "3c085a6333250565d3c23c63f38c5363e474ba0185649d31b26f7e0180a304b1"
+        },
+        "firefox": {
+          "browser": "firefox",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 388,
+          "keys": 34,
+          "links": 128,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "e1d9f210eba8b111e9b250bc9f92004f67a477917c32d90e9bbd98fe81cbd94a",
+            "compact": "31875449eb28eb9f785e1f5501494edc6e55eec92a943e4204c33ec17e69ed98",
+            "console": "ec4812cd322ddcd279c137992f2ce69a4c6dfb7d55ac692075a694d3813ce9b0",
+            "search": "0699eb029d1ee05632a42938b34ad4f135ee516daa5f4edb63db3e3cf102c42e"
+          },
+          "guideSha256": "3c085a6333250565d3c23c63f38c5363e474ba0185649d31b26f7e0180a304b1"
+        }
+      },
+      "reportsSha256": "31728be5a537efd947a51b999249d479ab5aaf3d24263e28a5f9f70d4fcd584e",
+      "inputsSha256": "1b105a5c3490578afcd12646e70e5bb6e6838244fbcffab554d17914afd9b2cf",
+      "compilerSha256": "dcf48a91e141425ef4a21dd7f3c4f2555f789be43bc976c54a86657215b43568",
+      "reused": 112,
+      "recompiled": 39,
+      "inputs": 449,
+      "mocsSha256": "207c88ccc10d6a9c4c6d959214a5f43598c8d11bf4f8455ee7fac7bb2ed81472",
+      "donorsSha256": "b9b4d5d1bfadde29078a5b4935aed5dc9e4d41b1d48f434de9223a62921f0f59",
+      "builtSha256": "b0832c03a27f374414b5db1f492c5bf9dfe503901b3e4c7d708a16fd48cabba2"
+    }
+  }
+}

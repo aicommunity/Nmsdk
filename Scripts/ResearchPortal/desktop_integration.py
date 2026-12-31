@@ -102,7 +102,7 @@ def uint64(value):
 
 
 def launch(stack, gui, instances, files, known, catalog=None, *, live=False, copies=None,
-           application_runs=None, language="en"):
+           application_runs=None, language="en", recent_project=False):
     home = instances.parent / f"desktop-{len(known) + 1:02}"
     env = environment(home, instances)
     env.update(NMSDK_PORTAL_TEST_HOME=str(home), NMSDK_LAB_TEST="1", NMSDK_TRAINING_LANGUAGE=language)
@@ -126,6 +126,10 @@ def launch(stack, gui, instances, files, known, catalog=None, *, live=False, cop
         steps = home / "steps"
         steps.mkdir(mode=0o700)
         (steps / "fixture.flag").touch(exist_ok=False)
+        if recent_project:
+            # Populate only the offscreen driver's private profile. Opening via
+            # --config does not add an entry to the interactive Recent menu.
+            (home / "ui-test.ini").write_text('[General]\nRecentConfigs="' + (home / "Fig5/project.ini").as_posix() + '"\n', encoding="utf-8")
         env.update(NMSDK_DESIGN_CHECK="live", LAYOUT_OUT=str(steps), LAYOUT_FIXED_SCALE="1",
                    QT_SCALE_FACTOR="1")
     exe = private_runtime(gui, home)
