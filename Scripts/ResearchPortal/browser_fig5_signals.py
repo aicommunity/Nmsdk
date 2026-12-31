@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
-from browser_fig5 import check, serve
+from browser_fig5 import COURSE_INDEX, check, serve
 
 
 def measurements(archive):
@@ -227,6 +227,7 @@ def check_browser(engine, url, output):
             answer(option == "marker", 4 if option == "marker" else 3)
         screen("claim", 1360)
         press("signalsCourse")
+        expect(find("#courseIndex")).to_be_visible()
         expect(find("#skillMeasure")).to_have_text("Подтверждено")
         expect(find("#skillInterpret")).to_have_text("Ещё не проверено")
         page.reload()
@@ -272,7 +273,7 @@ def check_browser(engine, url, output):
             other.close()
         browser.close()
     check(not errors, str(errors))
-    check(requests == {"/", "/portal.js", "/portal.css", "/guide.css", "/plot.js", "/archive/Fig5.json"},
+    check(requests == COURSE_INDEX | {"/", "/portal.js", "/portal.css", "/guide.css", "/plot.js", "/archive/Fig5.json"},
           f"Unexpected requests {requests}")
     return dict(status="passed", browser=engine, pulses=pulses, skills=list(skills), viewports=sizes,
                 requests=sorted(requests), screenshots=screenshots)

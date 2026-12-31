@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
-from browser_fig5 import check, serve
+from browser_fig5 import COURSE_INDEX, check, serve
 from guide_bundle import compile_guide
 
 
@@ -155,10 +155,11 @@ def exercise(engine, url, output):
         find("#guideFig5 a[href='#fig5']").click()
         expect(find("#plot .signal")).to_have_count(2)
         find("nav a[href='#course']").click()
+        expect(find("#courseIndex")).to_be_visible()
         for skill in ("Measure", "Interpret"):
             expect(find("#skill"+skill)).to_have_text("Ещё не проверено")
         browser.close()
-    expected = {"/", "/portal.js", "/portal.css", "/plot.js", "/archive/Fig5.json",
+    expected = COURSE_INDEX | {"/", "/portal.js", "/portal.css", "/plot.js", "/archive/Fig5.json",
                 "/guide.css", "/guide.js", "/guide.json"}
     expected.update("/guide/"+name+".png" for name in book["figures"])
     check(requests == expected, "Request set changed "+str(requests ^ expected))

@@ -1,4 +1,18 @@
 import {createPlot, fmt, limit, maxima, potential, time, validFig5, views} from './plot.js';
+import {createCourseProofs} from './course-proof.js';
+import {recordPractice} from './course.js';
+
+const practice=createCourseProofs({validRun,validResult,currentResult});
+function practiceError() {
+  $('courseNotice').hidden=false;
+  $('courseNotice').textContent='Не удалось сохранить подтверждение практики на этом устройстве.';
+}
+// The course observes validated results only. Its errors must never change
+// the status of an acknowledged command or provoke a second submission.
+async function observeResult(queue,run,reply) {
+  if(practice.result(queue,run,reply,reference))
+    for(const entry of await practice.gather()) recordPractice(entry);
+}
 
 const $ = id => document.getElementById(id);
 const experiment='neuron:variant:Fig5';
@@ -2400,6 +2414,7 @@ async function refresh() {
     const response=await request('/api/runs',null,controller);
     if(controller!==polling) return;
     renderRuns(response.runs,response.queue);
+    practice.observe(response.queue,response.runs);
     awaitingQueue=false;
     connection('online');
     if(response.runs.some(run=>cancellable.includes(run.state) || run.state==='cancelling')) interval=750;
@@ -2506,6 +2521,7 @@ async function send(command) {
   };
   updateRun('sending');
   sending=true;
+  const acknowledge=practice.issued(command,!!pending);
   remember(command);
   enableControls();
   $('commandNote').textContent='Отправляем команду «'+describe(command)+'»…';
@@ -2520,6 +2536,7 @@ async function send(command) {
       const known=[...$('runs').children].find(row=>row.dataset.runId===reply.id)?.lastRun;
       if(reply.id===command.replayOf || (known && !sameReplayLink(known,command))) throw Error();
     }
+    acknowledge?.(reply);
     remember(null);
     if(launch) followId=reply.id;
     if(command.action==='stimulate') {
@@ -2755,6 +2772,7 @@ async function openResult(run) {
       throw new Rejection('Проверьте источник, квитанцию и запись сигнала. Данные не прошли сверку.');
     displayedRun=run;
     showResult(reply);
+    observeResult(queue,run,reply).catch(practiceError);
     $('resultNote').textContent='';
   } catch(error) {
     if(queue!==queueId) return;

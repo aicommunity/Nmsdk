@@ -69,6 +69,12 @@ int main(int argc, char **argv)
     QHash<QByteArray, QByteArray> types = {
         {"/index.html", "text/html"}, {"/portal.css", "text/css"},
         {"/portal.js", "text/javascript"}, {"/plot.js", "text/javascript"},
+        {"/course.js", "text/javascript"},
+        {"/course-model.js", "text/javascript"},
+        {"/course.css", "text/css"},
+        {"/course.json", "application/json"},
+        {"/course-starter.json", "application/json"},
+        {"/course-proof.js", "text/javascript"},
         {"/network.js", "text/javascript"}, {"/network.css", "text/css"},
         {"/guide.js", "text/javascript"}, {"/guide.css", "text/css"},
         {"/research.js", "text/javascript"},
