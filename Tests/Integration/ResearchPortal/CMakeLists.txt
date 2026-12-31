@@ -210,6 +210,21 @@ if(WIN32)
 endif()
 
 if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL_TEST)
+    set(_direct_fig5 --console "$<TARGET_FILE:NeuroModelerConsole>" --project "${_portal_fig5}"
+        --archive "$<TARGET_FILE_DIR:NeuroModelerPortal>/data/Fig5.dat")
+    add_test(NAME ResearchPortal.Course.Console
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/course_console.py"
+            ${_direct_fig5})
+    set_tests_properties(ResearchPortal.Course.Console PROPERTIES TIMEOUT 180)
+    if(NMSDK_PORTAL_BROWSER_PYTHON)
+        foreach(browser IN ITEMS chromium firefox)
+            add_test(NAME ResearchPortal.Course.Console.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                    "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_course_console.py"
+                    --portal "$<TARGET_FILE:NeuroModelerPortal>" ${_direct_fig5} --browser "${browser}")
+            set_tests_properties(ResearchPortal.Course.Console.${browser} PROPERTIES TIMEOUT 210)
+        endforeach()
+    endif()
     set(_dispatch_args --portal "$<TARGET_FILE:NeuroModelerPortal>"
         --console "$<TARGET_FILE:NeuroModelerConsole>"
         --dispatcher "$<TARGET_FILE:NeuroModelerDispatcher>" --project "${_portal_fig5}")

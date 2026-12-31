@@ -33,6 +33,11 @@ test('series lists use dots, individual answers also support decimal commas',()=
   assert.deepEqual(series('0,015 0,060 0,090'),[0,15,0,60,0,90]);
   assert.ok(topic.steps[0].includes('запятая разделяет значения'));
   assert.ok(topic.steps[1].includes('«max»'));
+  const actions=topic.steps.join(' ');
+  const repeat=actions.indexOf('«Повтор точки»');
+  assert.ok(repeat>actions.indexOf('«Продолжить»') && repeat>=0);
+  assert.ok(actions.indexOf('«Показать подтверждения»')>repeat);
+  assert.ok(actions.indexOf('«Добавить в личный журнал»')>actions.indexOf('«Показать подтверждения»'));
   assert.ok(topic.tasks[1].hint.includes('0.25 0.5 1'));
   const answer=tasks.find(t=>t.id==='04a').fields[0];
   for(const s of ['2.181','2,181']) assert.equal(evaluate(answer,s),'correct');
