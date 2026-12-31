@@ -24,6 +24,7 @@ inline void capture(QWidget* widget,QString file){
 }
 }
 #include "ExperimentCatalogChecks.h"
+#include "TrainingHelpChecks.h"
 namespace scenario_test {
 inline void archiveRetry(QMainWindow* window,RDK::UApplication& app,StructuralTrainingWorkspace* work)
 {
@@ -170,6 +171,10 @@ inline void after(scenarios::ScenarioController& controller,RDK::UApplication& a
         if(mode()!="cli"){
             check(home && home->isVisible() && !app.GetProjectOpenFlag(),"empty home");
             capture(window,"home");
+            if(mode()=="training-help"){
+                trainingHelp(window,app);
+                record("PASS");return;
+            }
             if(mode()=="wizard"){
                 QTimer::singleShot(150,qApp,[]{
                     auto* prompt=QApplication::activeModalWidget();

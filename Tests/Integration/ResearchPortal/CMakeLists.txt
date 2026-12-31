@@ -498,7 +498,13 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/training_archive.py"
             --driver "${CMAKE_BINARY_DIR}/runtime/Release/ScenarioProbeLive01${CMAKE_EXECUTABLE_SUFFIX}"
             --project "${CMAKE_SOURCE_DIR}/Bin/Configs/StructuralTraining/Learner")
-    set_tests_properties(ResearchPortal.Training.Archive PROPERTIES FIXTURES_REQUIRED TrainingSession TIMEOUT 210)
+    add_test(NAME ResearchPortal.Guide.Training
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/training_help.py"
+            --driver "${CMAKE_BINARY_DIR}/runtime/Release/ScenarioProbeLive01${CMAKE_EXECUTABLE_SUFFIX}"
+            --project "${CMAKE_SOURCE_DIR}/Bin/Configs/StructuralTraining/Learner"
+            --manual "${CMAKE_SOURCE_DIR}/Bin/Help")
+    set_tests_properties(ResearchPortal.Training.Archive ResearchPortal.Guide.Training
+        PROPERTIES FIXTURES_REQUIRED TrainingSession TIMEOUT 210)
     if(NMSDK_PORTAL_IRIS_FULL_TESTS)
         foreach(browser IN ITEMS chromium firefox)
             set(_iris_test ResearchPortal.Iris2022.Full.${browser})
@@ -512,7 +518,7 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
             list(APPEND _live_tests ${_iris_test})
         endforeach()
     endif()
-    list(APPEND _live_tests ${_application_tests} ${_lab_tests} ResearchPortal.Training.Archive)
+    list(APPEND _live_tests ${_application_tests} ${_lab_tests} ResearchPortal.Training.Archive ResearchPortal.Guide.Training)
     if(WIN32)
         set_tests_properties(${_live_tests} PROPERTIES ENVIRONMENT
             "QT_QPA_PLATFORM_PLUGIN_PATH=$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>/../plugins/platforms")
