@@ -173,6 +173,8 @@ python -B Scripts/ResearchPortal/test_component_guide.py -v
 ctest --test-dir build -C Release --no-tests=error -R "^ResearchPortal[.](Guide|Components)[.](chromium|firefox)$" --output-on-failure
 ```
 
+[Отдельная проверка в Windows](ComponentWindowsEvidence.json) относится к редакции `313b5fabdb`. Для W08 и W15 взяты одни и те же 3427 файлов, сверенные с Git. У 1463 различались только окончания строк. Обе сборки выполнены заново с Qt 5.15.2 без сетевой опции и без каталога Git. Поэтому в них записана версия 0.0.0.0. В каждой локализации проверены 39 условий для свойств, 390 для команд Проектировщика, 220 для окон и 158 для диалогов расчёта. В отдельной программе проверено 27 обращений к справке схемы. Консольный пример Fig5 дал одинаковые выходные файлы на обеих машинах. На W08 также пройдено руководство в Chromium. Эти проверки предшествуют добавлению веб-справочника и расширению контекстной справки инспектора.
+
 ### Инспектор и дополнительные окна
 
 В инспекторе свойств учитывайте, где находится указатель ввода. В строке параметра **F1** показывает описание свойства, а в открытом контекстном меню объясняет выделенную команду. Если снять выделение, открывается общее [описание редактора](../../Bin/Help/ru/component-property-editor.html). Чтобы изменить значение, выберите строку и нажмите **F2**. В многострочном редакторе **Ctrl+Return** передаёт текст на проверку. После правки перечитайте значение в модели. Для сохранения в файлах проекта требуется отдельная команда.
@@ -250,6 +252,8 @@ The catalogue contains 325 registrations in four libraries, representing 166 imp
 ### Browser reference
 
 Open **Справка → Справочник компонентов и свойств** to load the two local dictionaries. Search for `PGenerator.Delay` and select `Delay`, or open `#components/PulseLibrary/NPGenerator/Delay`. Compare the four registrations found by `NArticleNeuron.Mode` before applying a setting. Filter by platform, library or family. A library name such as `BasicLib` excludes `CvBasicLib`. The [browser checks](ComponentWebEvidence.json) verify all definitions against the reviewed edition on Windows and Linux, including invalid addresses and rejection of changed copies. Browsing leaves calculations and course progress unchanged.
+
+[Two independent Windows builds](ComponentWindowsEvidence.json) cover revision `313b5fabdb`. The builds used the same 3,427 source files, Qt 5.15.2, no network option and no Git metadata. The reported version is therefore 0.0.0.0. Both machines passed the offscreen Designer, window, property, diagram and dialog checks in both languages and produced identical Fig5 output files. W08 also passed the Chromium manual test. These results predate the browser component catalogue and subsequent inspector changes.
 
 ### Property editor and auxiliary windows
 
