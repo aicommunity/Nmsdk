@@ -16,14 +16,16 @@ parser.add_argument("--gui",action="store_true")
 parser.add_argument("--holdout",action="store_true")
 parser.add_argument("--scenarios",action="store_true")
 parser.add_argument("--layout", action="store_true")
-parser.add_argument("--diagram", action="store_true")
+forms = parser.add_mutually_exclusive_group()
+forms.add_argument("--diagram", action="store_true")
+forms.add_argument("--tools-help", action="store_true")
 parser.add_argument("--watch",action="store_true")
 parser.add_argument("--lab",action="store_true")
 parser.add_argument("--labbench",action="store_true")
 args=parser.parse_args()
 if args.lab:args.gui=True
 if args.watch: args.layout=True
-if args.layout or args.diagram: args.gui=True
+if args.layout or args.diagram or args.tools_help: args.gui=True
 if args.scenarios: args.gui=True
 build=args.build.resolve()
 exe="NeuroModeler" if args.gui else "NeuroModelerConsole"
@@ -31,6 +33,7 @@ target="StructuralGuiProbe" if args.gui else "StructuralSessionProbe"
 if args.scenarios: target="ScenarioProbe"
 if args.layout: target="GuiLayoutAudit"
 if args.diagram: target="ProxyHelpTest"
+if args.tools_help: target="ToolsHelpTest"
 if args.watch: target="WatchChannelChecks"
 if args.lab:target="NeuronLabProbe"
 if args.labbench:target="NeuronLabBench"
@@ -43,8 +46,9 @@ if args.holdout: target+="Holdout"
 if args.tag:
     assert args.tag.isalnum()
     target+=args.tag
-if args.diagram:
-    text=(root / 'Tests/Integration/ResearchPortal/ProxyHelpTest.cpp').read_text(encoding='utf-8')
+if args.diagram or args.tools_help:
+    name = 'ProxyHelpTest.cpp' if args.diagram else 'ToolsHelpTest.cpp'
+    text=(root / 'Tests/Integration/ResearchPortal' / name).read_text(encoding='utf-8')
 elif args.lab:
     text=text.replace("QProgressDialog* d(NULL);",f'#include "{header.as_posix()}"\nQProgressDialog* d(NULL);')
     text=text.replace("    const int result=a.exec();","    lab_test::after(controller);\n    const int result=a.exec();")
@@ -76,7 +80,7 @@ else:
     std::_Exit(status);
  }
 ''')
-if args.gui and not args.diagram and not args.scenarios and not args.layout and not args.lab:
+if args.gui and not args.diagram and not args.tools_help and not args.scenarios and not args.layout and not args.lab:
     text=text.replace('QApplication a(argc, argv);','QApplication a(argc, argv); a.setApplicationName("StructuralGuiProbe"); a.setProperty("uiTestIni",qEnvironmentVariable("NMSDK_GUI_OUT")+"/user.ini");')
 if args.layout:
     text=text.replace("    scenarios::ScenarioController controller;",
@@ -87,7 +91,7 @@ if args.layout:
         'if(!qEnvironmentVariableIsSet("LAYOUT_FIXED_SCALE")) QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);')
     text=text.replace('QApplication a(argc, argv);','QApplication a(argc, argv); a.setApplicationName("GuiLayoutAudit"); a.setProperty("uiTestIni",qEnvironmentVariable("LAYOUT_INI",qEnvironmentVariable("LAYOUT_OUT")+"/user.ini"));')
 (build/(target+".cpp")).write_text(text,encoding="utf-8")
-if sys.platform.startswith("linux") and (args.layout or args.lab or args.scenarios or args.diagram) and (build / "Makefile").is_file():
+if sys.platform.startswith("linux") and (args.layout or args.lab or args.scenarios or args.diagram or args.tools_help) and (build / "Makefile").is_file():
     # Use the configured Qt 5/6 GUI objects. Replace only main, and never
     # run the deployment commands or link over the production executable.
     app = build / "App/NeuroModeler"
@@ -110,7 +114,7 @@ if sys.platform.startswith("linux") and (args.layout or args.lab or args.scenari
     subprocess.run(link, cwd=app, check=True)
     raise SystemExit
 ninja=(build/"build.ninja").read_text(encoding="utf-8")
-if sys.platform.startswith("linux") and (args.scenarios or args.lab):
+if sys.platform.startswith("linux") and (args.scenarios or args.lab or args.diagram or args.tools_help):
     # Single-configuration Ninja. Use the same objects, flags, Qt and Rdk libraries.
     # Do not execute the deployment rule from the production link.
     edges=[]

@@ -1,0 +1,813 @@
+{
+  "trials": [
+    {
+      "id": "xtg01",
+      "result": "C2065 restoreAxesAction",
+      "logSha256": "a6fb734bf52cdfb1892f759b0630d4f33c35206c35b5d93570e1d74dfa5b1ff6"
+    },
+    {
+      "id": "xtgpr01",
+      "result": "QMessageBox show aborted",
+      "logSha256": "968ce296e0f0990625ea9773f280af5098ebe974d7c93bfce2be90eb547d4c23"
+    },
+    {
+      "id": "xtgpr02",
+      "result": "QWizard show aborted",
+      "logSha256": "6b264cf012f60a712916ebbfd136916b63fdc359f283714180f4879dd0a725f5"
+    },
+    {
+      "id": "xtgprobe04",
+      "result": "QWizard show aborted with Fusion",
+      "logSha256": "d7008b265ed4d0c8ad420316f4ab74c31ff1267b6670e683b4930af407051c55"
+    }
+  ],
+  "scope": "11.01",
+  "coverage": "partial",
+  "status": "passed",
+  "regression": {
+    "logSha256": "395dabeef20ebfa1242551edc4209a6e1f321822e2f684329bdbc6f4dd82a90b",
+    "tests": [
+      "ResearchPortal.Application.Http",
+      "ResearchPortal.Browser.chromium",
+      "ResearchPortal.Browser.firefox",
+      "ResearchPortal.Components.chromium",
+      "ResearchPortal.Components.firefox",
+      "ResearchPortal.Desktop.Windows",
+      "ResearchPortal.Diagram.Build",
+      "ResearchPortal.Guide.ComponentActions",
+      "ResearchPortal.Guide.Console",
+      "ResearchPortal.Guide.DesignActions",
+      "ResearchPortal.Guide.Designer",
+      "ResearchPortal.Guide.Diagram",
+      "ResearchPortal.Guide.NeuronLab",
+      "ResearchPortal.Guide.Shared",
+      "ResearchPortal.Guide.Source",
+      "ResearchPortal.Guide.Tools",
+      "ResearchPortal.Guide.Training",
+      "ResearchPortal.Guide.WindowActions",
+      "ResearchPortal.Guide.chromium",
+      "ResearchPortal.Guide.firefox",
+      "ResearchPortal.Lab.Build",
+      "ResearchPortal.Lab.Http",
+      "ResearchPortal.Ledger",
+      "ResearchPortal.Live.Build",
+      "ResearchPortal.Live.Http",
+      "ResearchPortal.Native.Http",
+      "ResearchPortal.Tools.Build",
+      "ResearchPortal.Training.Archive",
+      "ResearchPortal.Training.Build",
+      "ResearchPortal.Training.Exit",
+      "ResearchPortal.Verifiers"
+    ],
+    "python": 389
+  },
+  "guideSha256": "5674dc965c083ce8fd40d4026ae20d34e6a4cbd6909c835eb9d604a2563539f0",
+  "assignments": [
+    {
+      "library": "PulseLibrary",
+      "registered": "NPGenerator",
+      "property": "Amplitude",
+      "unit": "",
+      "instance": "PGenerator"
+    },
+    {
+      "library": "PulseLibrary",
+      "registered": "NArticleNeuron",
+      "property": "Gain",
+      "unit": "",
+      "instance": "CSNM"
+    },
+    {
+      "library": "BasicLib",
+      "registered": "UStatisticDoubleMatrix",
+      "property": "TimeInterval",
+      "unit": "с"
+    },
+    {
+      "library": "CvBasicLib",
+      "registered": "BStatisticSimple",
+      "property": "TimeInterval",
+      "unit": "мс"
+    },
+    {
+      "library": "PulseLibrary",
+      "registered": "NNeuronLearner",
+      "property": "HistoricalCompatibility",
+      "unit": ""
+    }
+  ],
+  "local": {
+    "windows": true,
+    "qt": "5.15.2",
+    "programs": {
+      "portal": "3a253e461539a64d574f0939354824750139d6cfd6fb5117878f5effccc48d42",
+      "driver": "e47f5f5160bfbeab4eaf9356d7e224f3b1490839d7954e9f23d0247ac8664963",
+      "gui": "136cf4f6cdc377096b919532a49cb5d7efbf3891b4c541a9252beb94a6c0a8b8",
+      "tools": "506d4b6bbe962253bfa48464d8a1cdc4f290f791ee96a8f9ad4a02fe7beaaee3"
+    },
+    "dialogs": {
+      "ru": {
+        "checks": 63,
+        "logSha256": "a90de59cadd9db58b62342385524151878de86e1f6ee7af2ade72c5fa67d2623",
+        "visits": [
+          "NPGenerator.Amplitude",
+          "NArticleNeuron.Gain",
+          "UStatisticDoubleMatrix.TimeInterval",
+          "BStatisticSimple.TimeInterval",
+          "NNeuronLearner.HistoricalCompatibility"
+        ],
+        "textSha256": "f8229a3682eb6afc76155c92f44cd94ebd8c370a11dfc8a344f121d4a7c1038d",
+        "screens": {
+          "component-01": "a2c20271ffe7b2bb3c2ec028d66852d4ab87d2f863b24f952cb0640a9b4d930e",
+          "component-02": "c5d21d7d7cb45e967cc23a8308a7378c702b52075659daf0486334bfcffba69d",
+          "component-03": "914d3c63f1fb15b6f50d5a0a88f56f0e3ec4137d3b9f5e205ffd92495e8a4d0e",
+          "component-04": "17ed5f389fe0cdd595f1727b53e01d030958a0473061097cb6bea8e09966bb0e",
+          "component-05": "fd5be507e2f40d0d5bf885d7db131daee3fe8cd0071719260b548a34f0338226",
+          "inspector-menu-edit": "54ef0116d899eb7e54291e904da4cd4dbbd56f7d9db45d6d88c2a1aa12e966af",
+          "inspector-xml-window": "0706fd189510347f7e4876c364d0c79681e4375f2d5577382c8e8dd71e8424f6"
+        }
+      },
+      "en": {
+        "checks": 63,
+        "logSha256": "3e295905b555e0b5c2da5dd3846a5a3edd128b920d45c18f88bc7d9d136c1886",
+        "visits": [
+          "NPGenerator.Amplitude",
+          "NArticleNeuron.Gain",
+          "UStatisticDoubleMatrix.TimeInterval",
+          "BStatisticSimple.TimeInterval",
+          "NNeuronLearner.HistoricalCompatibility"
+        ],
+        "textSha256": "0ef6cdd428de5ce1b81e8698c683f90ad1b0d4285def927b0c0536b265f5dfa8",
+        "screens": {
+          "component-01": "eac7a3dbadfe03fcadc0460923c9158773bd9559a191cb400c1f3bbfd0c5c2ca",
+          "component-02": "e7a78271569fd46d89e3c55092022268cbf282eb92e3997942e92c2a99a8c12a",
+          "component-03": "0c4d04146a5a0a8c8a47fbd989f319a090dc12a77eab5ef3293806be7d2c01bc",
+          "component-04": "ae05c724962280dd046324d3e261f8c5d811ad529003819ff2f273e2ee66fc75",
+          "component-05": "b3fce17bdac14ee3d80a331bc1501b4f184457c6dc8ca99dffb677a97a34d486",
+          "inspector-menu-edit": "a13424e3db3c3f791f81c28db6225ff33a318f12556448f8e11e137453df5642",
+          "inspector-xml-window": "66a94b1f5bb45b2a8c5e8b527853255e18c6dce9f9aeb6abf57ebec23d375ec8"
+        }
+      }
+    },
+    "browsers": {
+      "chromium": {
+        "browser": "chromium",
+        "status": "passed",
+        "pages": 34,
+        "figures": {
+          "catalog": [
+            2732,
+            1450
+          ],
+          "spikes": [
+            2732,
+            1450
+          ],
+          "initialStructure": [
+            2732,
+            1450
+          ],
+          "scale": [
+            2732,
+            1450
+          ],
+          "structure": [
+            2732,
+            1450
+          ],
+          "iterations": [
+            2732,
+            1450
+          ],
+          "recognition": [
+            2732,
+            1450
+          ],
+          "threshold": [
+            2732,
+            1450
+          ],
+          "archive": [
+            2732,
+            1450
+          ],
+          "steps": [
+            2732,
+            1450
+          ]
+        },
+        "headings": 379,
+        "keys": 34,
+        "links": 149,
+        "requests": [
+          "/",
+          "/archive/Fig5.json",
+          "/guide.css",
+          "/guide.js",
+          "/guide.json",
+          "/guide/archive.png",
+          "/guide/catalog.png",
+          "/guide/initialStructure.png",
+          "/guide/iterations.png",
+          "/guide/recognition.png",
+          "/guide/scale.png",
+          "/guide/spikes.png",
+          "/guide/steps.png",
+          "/guide/structure.png",
+          "/guide/threshold.png",
+          "/plot.js",
+          "/portal.css",
+          "/portal.js"
+        ],
+        "screens": {
+          "contents": "e256ca383e91c2c31714967fd23b0654b5a81cb786729ff1e4057c44684c00fa",
+          "compact": "cd46717c21595024eef7db5b7714ba9aa3155a110eabd3d9a1cf295d9374bf26",
+          "console": "c7f522397a47ccb35dd1ec61ac89a10cef6e412224663772019017d80013a4a6",
+          "search": "eb8534ee3ef2ca16871aef42beac3012b0229955124d77254952fef1c3071212"
+        },
+        "guideSha256": "5674dc965c083ce8fd40d4026ae20d34e6a4cbd6909c835eb9d604a2563539f0"
+      },
+      "firefox": {
+        "browser": "firefox",
+        "status": "passed",
+        "pages": 34,
+        "figures": {
+          "catalog": [
+            2732,
+            1450
+          ],
+          "spikes": [
+            2732,
+            1450
+          ],
+          "initialStructure": [
+            2732,
+            1450
+          ],
+          "scale": [
+            2732,
+            1450
+          ],
+          "structure": [
+            2732,
+            1450
+          ],
+          "iterations": [
+            2732,
+            1450
+          ],
+          "recognition": [
+            2732,
+            1450
+          ],
+          "threshold": [
+            2732,
+            1450
+          ],
+          "archive": [
+            2732,
+            1450
+          ],
+          "steps": [
+            2732,
+            1450
+          ]
+        },
+        "headings": 379,
+        "keys": 34,
+        "links": 149,
+        "requests": [
+          "/",
+          "/archive/Fig5.json",
+          "/guide.css",
+          "/guide.js",
+          "/guide.json",
+          "/guide/archive.png",
+          "/guide/catalog.png",
+          "/guide/initialStructure.png",
+          "/guide/iterations.png",
+          "/guide/recognition.png",
+          "/guide/scale.png",
+          "/guide/spikes.png",
+          "/guide/steps.png",
+          "/guide/structure.png",
+          "/guide/threshold.png",
+          "/plot.js",
+          "/portal.css",
+          "/portal.js"
+        ],
+        "screens": {
+          "contents": "ee6072ecde7640c1d45cddb3be8e2be775da1fc3a3936a2c76d3d156ed1f3fec",
+          "compact": "bca11d3abb829b0e3f459683c80fb1788517f0b327b68fb7f31a1a3e279f4c83",
+          "console": "cb4f2ce885db137674f8dfb6a7938c988f44f07cd331193bf0b26931eb9715aa",
+          "search": "ba9e2a1e382a6e72544d4eccb4fd13d224a7b8a39371cb78c0982092f1952619"
+        },
+        "guideSha256": "5674dc965c083ce8fd40d4026ae20d34e6a4cbd6909c835eb9d604a2563539f0"
+      }
+    },
+    "tools": {
+      "en": {
+        "actions": 39,
+        "f1": 65,
+        "modal": 10,
+        "releasedChartMenus": 11
+      },
+      "projectFiles": 0,
+      "qt": "5.15.2",
+      "ru": {
+        "actions": 39,
+        "f1": 65,
+        "modal": 10,
+        "releasedChartMenus": 11
+      },
+      "unchangedRegistry": true
+    }
+  },
+  "hosts": {
+    "L11": {
+      "windows": false,
+      "qt": "5.15.3",
+      "tools": {
+        "en": {
+          "actions": 39,
+          "f1": 65,
+          "modal": 10,
+          "releasedChartMenus": 11
+        },
+        "projectFiles": 0,
+        "qt": "5.15.3",
+        "ru": {
+          "actions": 39,
+          "f1": 65,
+          "modal": 10,
+          "releasedChartMenus": 11
+        },
+        "unchangedRegistry": true
+      },
+      "originalTools": "07bad13fca324ad45db0e6e9361b21df5c798c50797b5cc2380a41bc3868c434",
+      "rerun": "c119a11e2fc3110414cdac5697a013d0f3cf9568d2018bc19ac04c77e4568901",
+      "wizardInputs": "12682ef915f3b36dfaa05102f05545535ccfdd7b8a187654535afa0e27578cdd",
+      "programs": {
+        "driver": "427614305dc16878e5d0166bdad39c44285eddb8eff92d0b7fd4299b4f51f289",
+        "gui": "3ae50015701c3fea47fd465cd502ed23d749afd14a38957db35e22bfe66c2952",
+        "portal": "051c0143fda5e1f7f034fb0ebaf3a2dd6bffabd290f187e4ec7375e64c7d009d",
+        "tools": "96d983d5c64604beebf5ccb583d95ec3f965f8468b5b9582ab4452f1b0e5c576"
+      },
+      "dialogs": {
+        "ru": {
+          "checks": 63,
+          "logSha256": "a90de59cadd9db58b62342385524151878de86e1f6ee7af2ade72c5fa67d2623",
+          "visits": [
+            "NPGenerator.Amplitude",
+            "NArticleNeuron.Gain",
+            "UStatisticDoubleMatrix.TimeInterval",
+            "BStatisticSimple.TimeInterval",
+            "NNeuronLearner.HistoricalCompatibility"
+          ],
+          "textSha256": "f8229a3682eb6afc76155c92f44cd94ebd8c370a11dfc8a344f121d4a7c1038d",
+          "screens": {
+            "component-01": "5c2475d4e8bab913ed6e69dc6bc5e9b1d816c904a2f641015c911a6c11a4bc44",
+            "component-02": "ec70679f6235f63a1f947c6f1e0efcc138a8c95e7c665fae3b67d9789e1f197c",
+            "component-03": "cbea910c73f1842583ec6bf6ef61a1fe10b7d87f30e7e49442dac920c5f8cc49",
+            "component-04": "199fd85133eafd88dfc8b0497d31fa2af411ca24a0226043a22817692cd19c71",
+            "component-05": "c08fe830d5388747a4cdd1937ddadc0ec60d596581dbe066c647eaa498c3c278",
+            "inspector-menu-edit": "cccf85e89e39d2819a8b093a081b5645f21b93ff054e05151b97c14a10e4a926",
+            "inspector-xml-window": "440b7fddcd5510eedf47e86572b98a67424092639e6a1da538bfe90f3699de07"
+          }
+        },
+        "en": {
+          "checks": 63,
+          "logSha256": "3e295905b555e0b5c2da5dd3846a5a3edd128b920d45c18f88bc7d9d136c1886",
+          "visits": [
+            "NPGenerator.Amplitude",
+            "NArticleNeuron.Gain",
+            "UStatisticDoubleMatrix.TimeInterval",
+            "BStatisticSimple.TimeInterval",
+            "NNeuronLearner.HistoricalCompatibility"
+          ],
+          "textSha256": "0ef6cdd428de5ce1b81e8698c683f90ad1b0d4285def927b0c0536b265f5dfa8",
+          "screens": {
+            "component-01": "88b2781d28a2e210bca0e94d98844cdf93d74e7017c83a67306d93e960945b57",
+            "component-02": "42ee4fd942c9a614e2b5681f97b24c3ac01b8708e77535ee7ecb052b6e8e9561",
+            "component-03": "b00478699d1ced33cc1073a146e98a2bd132bf47607daff74399d95191d3be8d",
+            "component-04": "7eb6369680b2b99a338193388731f6b55f889373a413c6ca93e9f0795ddf1d0b",
+            "component-05": "2f5aa3a737a196d4c091a3b97a81c64b18f34fc159925716840256ba4acd3fe7",
+            "inspector-menu-edit": "c7866bd79b0b5234ca7d62e24dfa65fb9d7ff40a237e59f38c460e4b21a868b2",
+            "inspector-xml-window": "a2544a842798f15138876543dfd52185194c340f42c8ca61724eda4239e64175"
+          }
+        }
+      },
+      "browsers": {
+        "chromium": {
+          "browser": "chromium",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 379,
+          "keys": 34,
+          "links": 149,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "f6da42fe8a5d8e13dc336fb24e3e1dc5ab25d6848ae5a7ca5010f63133875806",
+            "compact": "d426b696ef9881ba77830e451e839cc1d8e37ba2c091dbc61231dca63899c927",
+            "console": "b8627f389665db2691f5bbb3ddaf9fdd75bd15ee56f097c887c351137a18ab42",
+            "search": "f209d8cd3d05f4c3e67725db773a35d7056c9f6f72884c5ac5457e6975fdfbf2"
+          },
+          "guideSha256": "5674dc965c083ce8fd40d4026ae20d34e6a4cbd6909c835eb9d604a2563539f0"
+        },
+        "firefox": {
+          "browser": "firefox",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 379,
+          "keys": 34,
+          "links": 149,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "a6637cafed4f7d586f4ab02ddcef4239a4cc88c08b07fa0dc6548fbccfef038b",
+            "compact": "c6739e4f3258c5258151bd566faf3edb0df7e0738e4822875c9a0d79e58f03ad",
+            "console": "ec4812cd322ddcd279c137992f2ce69a4c6dfb7d55ac692075a694d3813ce9b0",
+            "search": "5fea6199d1ad6b40e7c5fb4a58ac865ec3defa8048ca61af5d129c166b9e7df5"
+          },
+          "guideSha256": "5674dc965c083ce8fd40d4026ae20d34e6a4cbd6909c835eb9d604a2563539f0"
+        }
+      },
+      "reportsSha256": "2c745184cf6c03588a92055b3a5b6b0c81f0b4719028ca8b0215d712b1ad08d5",
+      "inputsSha256": "48aebebe6b0378461ea5948dd5039db17249e7ba799e3f8b3e045956526fc4b0",
+      "compilerSha256": "dcf48a91e141425ef4a21dd7f3c4f2555f789be43bc976c54a86657215b43568",
+      "reused": 98,
+      "recompiled": 53,
+      "inputs": 480,
+      "mocsSha256": "eb6b9d9f04c748a46841a773e5c01ec3f472bf00f37e71303369f45851305418",
+      "donorsSha256": "c55f45a7b3c5d08b9bc717cd27e26ef4b0a113cf6a03b3586c2326d935779717",
+      "builtSha256": "579ccbd1ec2028626558497d5372cf23c7cf43f5ae59b728815afe2dec386224"
+    },
+    "L12": {
+      "windows": false,
+      "qt": "6.2.4",
+      "tools": {
+        "en": {
+          "actions": 39,
+          "f1": 65,
+          "modal": 10,
+          "releasedChartMenus": 11
+        },
+        "projectFiles": 0,
+        "qt": "6.2.4",
+        "ru": {
+          "actions": 39,
+          "f1": 65,
+          "modal": 10,
+          "releasedChartMenus": 11
+        },
+        "unchangedRegistry": true
+      },
+      "originalTools": "4c1096fed5e50bff49248a4d331feaee8b5f6f382d47e9d6f115e9afdbc4d194",
+      "rerun": "fb0e2817f6d06332663469dd7344a91977faad6257cf21cc7677c018cb9e0da2",
+      "wizardInputs": "7b3062467e790f812261f2d979574f7793577a0cbdfdc04f2c36c709284f813b",
+      "programs": {
+        "driver": "18ca491eb69ec71691a6b774aae7e815ffc9e44449cd3b54ad07447e5aa8cb0e",
+        "gui": "ff2e8ed32aeacc06d83f5abbfd03e58cc372f7061861d647b44746b52ee29d4e",
+        "portal": "bfeab08ea5537a4f3e21815f5e66beae663d4c7361ae96c891fe73fb657a6034",
+        "tools": "d8ac662dd1b9a410c2a28acbbb75c9d3aa2e58744d5d83f9acc70fe8f8edcb23"
+      },
+      "dialogs": {
+        "ru": {
+          "checks": 63,
+          "logSha256": "a90de59cadd9db58b62342385524151878de86e1f6ee7af2ade72c5fa67d2623",
+          "visits": [
+            "NPGenerator.Amplitude",
+            "NArticleNeuron.Gain",
+            "UStatisticDoubleMatrix.TimeInterval",
+            "BStatisticSimple.TimeInterval",
+            "NNeuronLearner.HistoricalCompatibility"
+          ],
+          "textSha256": "f8229a3682eb6afc76155c92f44cd94ebd8c370a11dfc8a344f121d4a7c1038d",
+          "screens": {
+            "component-01": "4ceee85683cb9d73268a80ec3ecb36aa49346d53e176a6184783d3dc5582f2ac",
+            "component-02": "691f359ef017632b9627b3dca10a614ea0aba6ac9161a6327418af887e1e8c89",
+            "component-03": "4def10463acc3f307a2b56774da0ed376210e34d4b29e44c81cf66e2ee557bb4",
+            "component-04": "15cd7b84e94335e4ae014095b861a63941ef227aad41808f3c9e4f679ab2bee5",
+            "component-05": "f3863628fcf8cfdf50094b0260d87bcd1f06f9136eb13d91fd56732415cf148b",
+            "inspector-menu-edit": "61d4a80154f22f65759432d9bff0b9c56fcd899a36b68184764c2f070af18dcd",
+            "inspector-xml-window": "977bf05b19cd47b0be43b301235b54f26d70c14204250a0e6a34ae7793c6c8cd"
+          }
+        },
+        "en": {
+          "checks": 63,
+          "logSha256": "3e295905b555e0b5c2da5dd3846a5a3edd128b920d45c18f88bc7d9d136c1886",
+          "visits": [
+            "NPGenerator.Amplitude",
+            "NArticleNeuron.Gain",
+            "UStatisticDoubleMatrix.TimeInterval",
+            "BStatisticSimple.TimeInterval",
+            "NNeuronLearner.HistoricalCompatibility"
+          ],
+          "textSha256": "0ef6cdd428de5ce1b81e8698c683f90ad1b0d4285def927b0c0536b265f5dfa8",
+          "screens": {
+            "component-01": "36a66327cc8b0eafc4f88c3d533b3d30858d1bf6a5bc8ad9b00cf9c0e4604c27",
+            "component-02": "f614c19670018355b15616cf880f2332944ba35bc1cd4f088302afa79322ac92",
+            "component-03": "3395f7aa2a4dd5529ebdab372da8913aac23bf16e5a14668132fab19c4197d4b",
+            "component-04": "b478149078ee5f710c083256158a9f3553be8139430657aebd1bcdb5204053e4",
+            "component-05": "340be8a676a341091dc447c019710f644074ebe9094ea46ecf5e8dea7b5bff11",
+            "inspector-menu-edit": "05e77a70d4a3392c3b16b265da6f3d643b72a8a6dd3f8512499a9eb2dac26163",
+            "inspector-xml-window": "43203925c9c81a4033d806f3f79881b7a75b2cdf48a60926aa295be030e039bd"
+          }
+        }
+      },
+      "browsers": {
+        "chromium": {
+          "browser": "chromium",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 379,
+          "keys": 34,
+          "links": 149,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "f6da42fe8a5d8e13dc336fb24e3e1dc5ab25d6848ae5a7ca5010f63133875806",
+            "compact": "d426b696ef9881ba77830e451e839cc1d8e37ba2c091dbc61231dca63899c927",
+            "console": "b8627f389665db2691f5bbb3ddaf9fdd75bd15ee56f097c887c351137a18ab42",
+            "search": "f209d8cd3d05f4c3e67725db773a35d7056c9f6f72884c5ac5457e6975fdfbf2"
+          },
+          "guideSha256": "5674dc965c083ce8fd40d4026ae20d34e6a4cbd6909c835eb9d604a2563539f0"
+        },
+        "firefox": {
+          "browser": "firefox",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 379,
+          "keys": 34,
+          "links": 149,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "a6637cafed4f7d586f4ab02ddcef4239a4cc88c08b07fa0dc6548fbccfef038b",
+            "compact": "c6739e4f3258c5258151bd566faf3edb0df7e0738e4822875c9a0d79e58f03ad",
+            "console": "ec4812cd322ddcd279c137992f2ce69a4c6dfb7d55ac692075a694d3813ce9b0",
+            "search": "5fea6199d1ad6b40e7c5fb4a58ac865ec3defa8048ca61af5d129c166b9e7df5"
+          },
+          "guideSha256": "5674dc965c083ce8fd40d4026ae20d34e6a4cbd6909c835eb9d604a2563539f0"
+        }
+      },
+      "reportsSha256": "942674ffd2f021008d72f45556fe98c31ee1bb88849be795d00ccea367d0d25c",
+      "inputsSha256": "48aebebe6b0378461ea5948dd5039db17249e7ba799e3f8b3e045956526fc4b0",
+      "compilerSha256": "dcf48a91e141425ef4a21dd7f3c4f2555f789be43bc976c54a86657215b43568",
+      "reused": 98,
+      "recompiled": 53,
+      "inputs": 480,
+      "mocsSha256": "5edd791ba0f0520d60f3b255841f76d1e003da909e027207091c392f5e85a75e",
+      "donorsSha256": "b9b4d5d1bfadde29078a5b4935aed5dc9e4d41b1d48f434de9223a62921f0f59",
+      "builtSha256": "496bcdf70d68f75bf92e53685db01dbf18aaa1fa9d08ee264d96d7010db0a1fb"
+    }
+  },
+  "controls": {
+    "files": 12,
+    "topics": 43,
+    "receivers": 243,
+    "matrix": "968b5c5c17a4389aa701b75604a50ba1877f756201039c76327de6e80727b0ea"
+  },
+  "driver": "ef4a8c2c1e2ca7db07d68e4c9eca8ddb50e8280388301830c15cec260b1828c8"
+}

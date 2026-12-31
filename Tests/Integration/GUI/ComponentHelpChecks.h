@@ -2,7 +2,13 @@
 
 #include "UComponentPropertyChanger.h"
 #include "UGEngineControlWidget.h"
+#include "UHelpWindow.h"
+#include "UPropertyXMLWidget.h"
+#include <QContextMenuEvent>
 #include <QDialog>
+#include <QMenu>
+#include <QSignalSpy>
+#include <QTimer>
 #include <QDir>
 #include <QFile>
 #include <QJsonArray>
@@ -160,6 +166,68 @@ inline void componentHelp(UGEngineControlWidget& w,const QDir& steps,UComponentP
           "incomplete catalogue gives a diagnostic");
     missing->hide();
     check(QFile::rename(file+".held",file),"restore the disposable copy");
+    // The row, menu and XML window have different F1 destinations. Exercise
+    // the real ActionsContextMenu instead of constructing a surrogate menu.
+    w.activateWindow();
+    QTest::qWait(25);
+    const auto article=[&](const QString& anchor,const QString& name){
+        QTest::qWait(25);
+        auto* guide=w.findChild<UHelpWindow*>("contextManual",Qt::FindDirectChildrenOnly);
+        auto* browser=guide ? guide->findChild<QTextBrowser*>() : nullptr;
+        const auto expected=QFileInfo(manual.filePath(language+"/component-property-editor.html"));
+        check(guide && guide->isVisible() && browser && browser->source().isLocalFile() &&
+              expected.isFile() && expected.canonicalFilePath()==QFileInfo(browser->source().toLocalFile()).canonicalFilePath() &&
+              browser->source().fragment()==anchor && !browser->toPlainText().trimmed().isEmpty(),
+              "inspector article "+name+" "+anchor);
+        if(name=="xml-window" || name=="menu-edit")
+            check(guide->grab().save(steps.filePath("inspector-"+name+".png")),"capture "+name);
+        guide->hide();
+        w.activateWindow();
+        QTest::qWait(25);
+    };
+    tree->clearSelection();
+    tree->setFocus();
+    QTest::keyClick(tree,Qt::Key_F1);
+    article({},"no-selection");
+    check(!missing->isVisible(),"no stale component on empty selection");
+    QAction* showXml=nullptr;
+    for(const auto& anchor:QStringList{"edit","xml","clipboard"}){
+        select("Amplitude");
+        auto* item=tree->currentItem();
+        const auto pt=tree->visualItemRect(item).center();
+        QAction* action=nullptr;
+        for(auto* candidate:tree->actions())
+            if(candidate->property("helpTopic")=="component-property-editor.html#"+anchor){
+                action=candidate;
+                break;
+            }
+        check(action && action->isEnabled() && action->isVisible(),"inspector action "+anchor);
+        if(anchor=="xml")showXml=action;
+        QSignalSpy spy(action,&QAction::triggered);
+        bool sent=false;
+        QTimer::singleShot(25,tree,[&]{
+            auto* menu=qobject_cast<QMenu*>(QApplication::activePopupWidget());
+            check(menu && menu->isVisible() && menu->actions().contains(action),"inspector menu "+anchor);
+            menu->setActiveAction(action);
+            check(menu->activeAction()==action,"highlighted "+anchor);
+            sent=true;
+            QTest::keyClick(menu,Qt::Key_F1);
+        });
+        QContextMenuEvent event(QContextMenuEvent::Mouse,pt,tree->viewport()->mapToGlobal(pt));
+        QApplication::sendEvent(tree->viewport(),&event);
+        check(sent && spy.isEmpty() && !QApplication::activePopupWidget(),"menu did not execute "+anchor);
+        article(anchor,"menu-"+anchor);
+    }
+    check(showXml && !list->findChild<UPropertyXMLWidget*>(),"XML was not opened by F1");
+    showXml->trigger();
+    QTest::qWait(25);
+    auto* xml=list->findChild<UPropertyXMLWidget*>();
+    check(xml && xml->isVisible(),"XML opened on explicit request");
+    QTest::keyClick(xml,Qt::Key_F1);
+    article("xml","xml-window");
+    check(xml->isVisible(),"XML stays open");
+    xml->reject();
+    check(!w.hasUnsavedModelChanges(),"inspector commands unchanged");
     QFile output(steps.filePath("component-help.json"));
     const auto text=QJsonDocument(observed).toJson();
     check(output.open(QIODevice::WriteOnly|QIODevice::NewOnly) && output.write(text)==text.size(),
