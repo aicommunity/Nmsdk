@@ -74,6 +74,8 @@
 
 [Практикум исследователя](Course.md) открывает девять независимых тем и отдельно учитывает числовые ответы и практические действия.
 
+[Проверка действий в двух интерфейсах](Practice.md) поясняет, когда можно перенести запись из окна программы и что подтверждают консоль и сервер.
+
 [Протокол проверки переноса навыка](Transfer.md) разделяет прогноз исследователя, выполнение незнакомого эксперимента и объяснение результата. Наблюдатель выдаёт участнику только один лист задания.
 
 [Чистые сборки справки для Windows](GuideWindows.md) проверяют обе локализации штатного окна и запуск Fig5.
@@ -188,6 +190,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Two pulses in Fig5](Fig5Pilot.md) connects archive and laboratory measurements with five interactive experiments.
 
 [The research course](Course.md) offers nine independent topics and tracks answers separately from practical actions.
+
+[Practice evidence](Practice.md) explains separate checks for the browser, desktop, console and remote services.
 
 The [transfer study protocol](Transfer.md) separates prediction, a new experiment and interpretation. The observer hands the participant just one task sheet.
 
