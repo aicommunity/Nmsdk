@@ -454,12 +454,17 @@
         {
           "id": "11.01",
           "name": "Полнота справки",
-          "status": "running"
+          "status": "passed",
+          "evidence": {
+            "file": "ManualCoverageChecks.json",
+            "sha256": "305839c29d33486e4e5bed2f67fad93c727d16b6db8d616ab32c872e414b71b3",
+            "revision": "cd331b805d8d52ca1709cedd9a036bb99c45658d"
+          }
         },
         {
           "id": "11.02",
           "name": "Статьи, эксперименты и расхождения",
-          "status": "planned"
+          "status": "running"
         },
         {
           "id": "11.03",

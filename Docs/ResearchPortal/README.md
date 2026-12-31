@@ -12,7 +12,7 @@
 
 [Запись эксперимента](ExperimentRecord.md) связывает снимок проекта с каналами, воздействиями и результатом.
 
-[Команды трёх окон](GuiCommands.md) и [проверка генерации описаний](ComponentChecks.md) уточняют состав работ по справке. [Справка по расчётам](Manual.md) описывает поиск в портале и вызов из меню, диалогов и консоли.
+[Команды трёх окон](GuiCommands.md) и [проверка генерации описаний](ComponentChecks.md) уточняют состав работ по справке. [Справка по расчётам](Manual.md) описывает поиск в портале и вызов из меню, диалогов и консоли. [Сводка проверки справки](ManualCoverage.md) показывает охват реестра и ограничения.
 
 [Первый разбор Fig5](Portal.md) открывается локально. [Методическая проверка](Fig5Method.md) объясняет критерии измерения и интерпретации. [Отчёт этапа 04](PortalValidation.md) содержит результаты проверок серверов и браузеров.
 
@@ -127,7 +127,7 @@ Run the commands above from the SDK root with Python 3.10 or later. A valid ledg
 
 The [background Fig5 guide](Dispatcher.md) covers the dispatcher, console, portal and recovery tests.
 
-The [calculation guide](Manual.md) describes help in the portal, native dialogs, menus and console.
+The [calculation guide](Manual.md) describes help in the portal, native dialogs, menus and console. See [help coverage](ManualCoverage.md) for the scope of the checks.
 
 The [desktop guide](Desktop.md) explains how to distinguish processes from windows and verify the read-only local connection.
 
