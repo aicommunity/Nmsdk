@@ -22,6 +22,8 @@
 
 #include "ScenarioLauncher.h"
 #include "UContextHelp.h"
+#include "UHelpWindow.h"
+#include <QUrl>
 #ifdef NMSDK_GUI_PRESENCE
 #include "DesktopPresence.h"
 #include "DesignerCommands.h"
@@ -266,7 +268,15 @@ int main(int argc, char *argv[])
         styleManager->applySystemUiFonts(&a);
 
     QCommandLineParser parser;
-    parser.setApplicationDescription("NeuroModeler automation arguments");
+    QString description = QStringLiteral("NeuroModeler automation arguments");
+    const auto args = QCoreApplication::arguments();
+    if (args.contains("--help") || args.contains("--help-all") || args.contains("-h") || args.contains("-?")) {
+        const QFileInfo page(QDir(UHelpWindow::manualRoot(nullptr)),
+                             scenarios::local("ru/gui-start.html", "en/gui-start.html"));
+        if (page.isFile() && page.isReadable())
+            description += "\n" + QUrl::fromLocalFile(page.absoluteFilePath()).toString(QUrl::FullyEncoded);
+    }
+    parser.setApplicationDescription(description);
     parser.addHelpOption();
     const QCommandLineOption configOption(QStringList() << "c" << "config",
                                           "Path to project ini to open.",

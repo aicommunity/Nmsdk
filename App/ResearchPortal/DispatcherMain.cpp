@@ -102,7 +102,7 @@ int main(int argc, char** argv)
     if (args.size()==5 && args.at(1)=="--supervise-iris2022")
         return IrisSeries::supervise(args.at(2),args.at(3),args.at(4));
     QCommandLineParser parser;
-    parser.setApplicationDescription("NeuroModeler single-workspace background dispatcher");
+    parser.setApplicationDescription("NeuroModeler single-workspace background dispatcher\nPortal guide: #help/service-start/dispatcher");
     parser.addHelpOption();
     parser.addOption({"workspace","Local working directory containing queue and snapshots.","folder"});
     parser.addOption({"console","Absolute path to NeuroModelerConsole.","executable"});

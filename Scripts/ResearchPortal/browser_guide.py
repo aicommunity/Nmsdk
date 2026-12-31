@@ -109,13 +109,23 @@ def exercise(engine, url, output):
         expect(find("#guide-example")).to_be_focused()
         expect(find("#guideArticle pre")).to_have_count(2)
         shot("console")
-        for key, target in book["switches"].items():
-            search(key)
-            result = find("#guideResults a")
-            expect(result).to_have_count(1)
-            expect(result).to_have_attribute("href", "#help/console/"+target)
-            result.press("Enter")
-            expect(find("#guide-"+target)).to_be_focused()
+        destinations = {}
+        for group, manual in (("switches", "console"), ("guiSwitches", "gui-start"),
+                              ("serviceSwitches", "service-start")):
+            for key, target in book[group].items():
+                for anchor in target if isinstance(target, list) else [target]:
+                    destinations.setdefault(key, set()).add((manual, anchor))
+        check(len(destinations["--workspace"]) == len(destinations["--config"]) == 3, "Shared switches")
+        check(destinations["-s"] != destinations["-S"], "Option case")
+        for key, targets in destinations.items():
+            for manual, target in sorted(targets):
+                search(key)
+                expect(find("#guideResults a")).to_have_count(len(targets))
+                result = find(f'#guideResults a[href="#help/{manual}/{target}"]')
+                expect(result).to_have_count(1)
+                result.press("Enter")
+                expect(find("#guideTitle")).to_have_text(book["pages"][manual]["title"])
+                expect(find("#guide-"+target)).to_be_focused()
         search("PGenerator.Delay")
         target = find('#guideResults a[href^="#help/neuron-lab/"]').first
         expect(target).to_be_visible()
@@ -155,7 +165,9 @@ def exercise(engine, url, output):
     check(not errors, str(errors))
     return dict(browser=engine, status="passed", pages=len(book["pages"]), figures=seen,
                 headings=sum(len(v["entries"]) for v in book["pages"].values()),
-                keys=len(book["switches"]), links=len(links), requests=sorted(requests),
+                keys=len(book["switches"]), guiKeys=len(book["guiSwitches"]),
+                serviceKeys=len(book["serviceSwitches"]), uniqueKeys=len(destinations),
+                optionTargets=sum(map(len, destinations.values())), links=len(links), requests=sorted(requests),
                 screens=screens, guideSha256=sha256(text.encode("utf-8")).hexdigest())
 
 

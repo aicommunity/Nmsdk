@@ -112,6 +112,10 @@ set(_portal_fig5 "${CMAKE_SOURCE_DIR}/Bin/Configs/SpikeSamples/NM-Neurons/Articl
 
 find_package(Python3 3.10 QUIET COMPONENTS Interpreter)
 if(Python3_Interpreter_FOUND)
+    add_test(NAME ResearchPortal.Guide.DesktopStart
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/test_gui_start.py")
+    add_test(NAME ResearchPortal.Guide.ServiceStart
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/test_service_start.py")
     add_test(NAME ResearchPortal.Guide.Source
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/guide_bundle.py")
     add_test(NAME ResearchPortal.Guide.Console
@@ -422,6 +426,18 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
             "${CMAKE_BINARY_DIR}" --layout --tag Live01)
     set_tests_properties(ResearchPortal.Live.Build PROPERTIES
         FIXTURES_SETUP LiveDesigner RUN_SERIAL TRUE TIMEOUT 300)
+    set(_startup_args -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/startup_help.py"
+        --gui "$<TARGET_FILE:NeuroModeler>" --portal "$<TARGET_FILE:NeuroModelerPortal>"
+        --dispatcher "$<TARGET_FILE:NeuroModelerDispatcher>")
+    if(TARGET NeuroModelerCompute)
+        list(APPEND _startup_args --compute "$<TARGET_FILE:NeuroModelerCompute>")
+    endif()
+    add_test(NAME ResearchPortal.Guide.Startup COMMAND "${Python3_EXECUTABLE}" ${_startup_args})
+    set_tests_properties(ResearchPortal.Guide.Startup PROPERTIES TIMEOUT 300)
+    if(WIN32)
+        set_tests_properties(ResearchPortal.Guide.Startup PROPERTIES ENVIRONMENT_MODIFICATION
+            "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>;QT_QPA_PLATFORM_PLUGIN_PATH=set:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>/../plugins/platforms")
+    endif()
     add_test(NAME ResearchPortal.Guide.Designer
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/run_help.py"
                 --gui "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}"
