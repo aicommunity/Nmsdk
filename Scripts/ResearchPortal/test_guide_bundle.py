@@ -32,8 +32,12 @@ class CompiledGuide(unittest.TestCase):
         self.assertEqual((base/"web/guide.json").read_text(encoding="utf-8"), data)
         self.assertEqual((base/"Guide.qrc").read_text(encoding="utf-8"), resource)
         self.assertEqual(list(book["pages"]), [key for _, group in GROUPS for key in group.split()])
-        self.assertEqual((34, 379, 10), (len(book["pages"]), sum(len(p["entries"]) for p in book["pages"].values()),
+        self.assertEqual((36, 395, 10), (len(book["pages"]), sum(len(p["entries"]) for p in book["pages"].values()),
                                          len(book["figures"])))
+        from test_gui_start import KEYS
+        self.assertEqual(book["guiSwitches"], KEYS)
+        from test_service_start import SWITCHES
+        self.assertEqual(book["serviceSwitches"], SWITCHES)
         self.assertNotIn("<script", data.lower())
 
     def test_console_and_dialog_targets_in_both_languages(self):
@@ -61,7 +65,7 @@ class CompiledGuide(unittest.TestCase):
                     entries = Targets(path).names
                     self.assertEqual(len(set(entries)), len(entries))
                     localized[path.name] = set(entries)
-            self.assertEqual(sum(map(len, localized.values())), 248)
+            self.assertEqual(sum(map(len, localized.values())), 262)
             locales.append(localized)
             for url in set(mapping.values()) | set(expected.values()):
                 filename, anchor = url.split("#")

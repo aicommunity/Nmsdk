@@ -140,7 +140,9 @@ function find(book,q){
   list.replaceChildren();
   const flag=/^--?[\w?-]+$/.test(q);
   const matches=index.filter(row=>flag?
-    Object.hasOwn(book.switches,q)&&row.path==='console/'+book.switches[q]:
+    (Object.hasOwn(book.switches,q)&&row.path==='console/'+book.switches[q])||
+    (Object.hasOwn(book.guiSwitches,q)&&row.path==='gui-start/'+book.guiSwitches[q])||
+    (Object.hasOwn(book.serviceSwitches,q)&&book.serviceSwitches[q].some(id=>row.path==='service-start/'+id)):
     words.every(part=>row.text.includes(part)));
   const rank=row=>row.heading===query?3:row.heading.includes(query)?2:row.text.includes(query)?1:0;
   matches.sort((a,b)=>rank(b)-rank(a));

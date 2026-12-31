@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # Add a page here only after inspecting both localizations. The desktop
 # command inventory and draft research material are never globbed into this file.
 GROUPS = (
-    ("Начало работы", "index getting-started keyboard-shortcuts settings-widget"),
+    ("Начало работы", "index getting-started gui-start service-start keyboard-shortcuts settings-widget"),
     ("Проектирование", "designer configuration-wizard modern-diagram channels-widget class-editor test-creator"),
     ("Компоненты", "components classes-list-widget components-list-widget component-property-editor component-links-widget"),
     ("Наблюдение и диагностика", "watch-window graph-widget images-widget draw-engine-widget status-panel "
@@ -169,6 +169,23 @@ def compile_guide(root=ROOT):
             isinstance(v, str) and v.startswith(prefix) and v.removeprefix(prefix) in {e["id"] for e in pages["console"]["entries"]}
             for k, v in keys.items()), "Invalid console switch")
     result["switches"] = {k: v.removeprefix(prefix) for k, v in keys.items()}
+    result["guiSwitches"] = {key: anchor for anchor, group in (
+        ("info", "--help -h -? --help-all"), ("scenario", "--scenario --select-scenario"),
+        ("project", "--config -c"), ("run", "--calc-time -t --start-calc -s --exit-after-calc -x"),
+        ("watch", "--watch-debug"),
+    ) for key in group.split()}
+    require(set(result["guiSwitches"].values()) <= {e["id"] for e in pages["gui-start"]["entries"]},
+            "Invalid desktop option target")
+    service = {}
+    for anchor, group in (
+        ("info", "--help -h -? --help-all"), ("portal", "--port --data-dir --workspace"),
+        ("dispatcher", "--workspace --console --fig5 --data-dir"), ("optional", "--gui --iris2022"),
+        ("compute", "--config --workspace --console --fig5"), ("servers", "--servers"),
+    ):
+        require(anchor in {e["id"] for e in pages["service-start"]["entries"]}, "Invalid service option target")
+        for key in group.split():
+            service.setdefault(key, []).append(anchor)
+    result["serviceSwitches"] = service
     # Content is text and typed nodes only. Check it again after entity decoding.
     text = json.dumps(result, ensure_ascii=False, separators=(",", ":"))+"\n"
     check_content(text)

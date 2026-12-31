@@ -94,7 +94,7 @@ int main(int argc, char** argv)
     QCoreApplication app(argc, argv);
     app.setApplicationName("NeuroModelerCompute");
     QCommandLineParser parser;
-    parser.setApplicationDescription("NeuroModeler project compute server");
+    parser.setApplicationDescription("NeuroModeler project compute server\nPortal guide: #help/service-start/compute");
     parser.addHelpOption();
     parser.addOption({"config","Absolute path to the service configuration.","file"});
     parser.addOption({"console","Absolute path to the approved console executable.","file"});

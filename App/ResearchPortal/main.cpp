@@ -44,7 +44,7 @@ int main(int argc, char **argv)
     QCoreApplication app(argc, argv);
     QCoreApplication::setApplicationName(QStringLiteral("NeuroModelerPortal"));
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("NeuroModeler local archive and tutorial"));
+    parser.setApplicationDescription(QStringLiteral("NeuroModeler local archive and tutorial\nPortal guide: #help/service-start/portal"));
     parser.addHelpOption();
     parser.addOption({QStringLiteral("port"), QStringLiteral("Local port, 0 to choose a free port."),
                       QStringLiteral("number"), QStringLiteral("18724")});

@@ -22,6 +22,14 @@
 
 [Пример для обеих платформ](../../Bin/Help/ru/console.html) использует отдельную копию Fig5. При частоте 8 000 Гц за 0,4 модельной секунды регистрируются 3 200 тактов. Для проверки первого маркера сопоставьте позиции 817 и 820 в двух выходных файлах. Номер такта начинается с нуля. Момент разряда внутри такта уточняют по смещению. Для проверки максимумов потенциала используйте [разбор Fig5](Fig5Pilot.md).
 
+### Какую программу запускать
+
+Чтобы открыть проект и видеть ход расчёта, выберите [запуск графического приложения](../../Bin/Help/ru/gui-start.html). При вызове `NeuroModeler --help` в установленном окружении проверьте адрес страницы на выбранном языке. В примере Проектировщика передайте `--calc-time 0.4` с точкой. Параметр задаёт предел модельного времени в секундах. Сопоставьте полученные ряды с контрольными. Само завершение процесса ещё не подтверждает результат.
+
+Для чтения курса и архива достаточно [портала](../../Bin/Help/ru/service-start.html#portal). Для управления локальными заданиями укажите порталу папку очереди, которую обслуживает [диспетчер](../../Bin/Help/ru/service-start.html#dispatcher). У [вычислительного сервера](../../Bin/Help/ru/service-start.html#compute) своя папка. Поэтому при поиске `--workspace` видны три адреса. Сначала определите программу, затем выбирайте каталог. У Проектировщика и консоли `--config` указывает файл проекта, у вычислительного сервера — настройки службы. Разбор подключения есть и в [примере совместного проекта](SharedProject.md).
+
+В [протоколе](StartupEvidence.json) вопросы к справке служб отделены от запуска модели. Тест использует отдельный профиль Qt без рабочего стола и две чистые копии Fig5. Для каждой копии он сверяет все отсчёты трёх файлов с контрольными данными. Два отдельных запуска проверяют отказ при несовместимых параметрах. На Windows и обеих машинах Linux пройдены все 3 200 тактов в каждой локализации. Контрольные суммы текстовых файлов между платформами различаются. Критерий сравнения между платформами — численные значения в пределах допуска. Запрос параметров службы не устанавливает соединения. Сетевые расчёты и восстановление связи описаны в [проверках сети](NetworkValidation.md).
+
 ### Обновление и проверка
 
 Исходные страницы находятся в [русском](../../Bin/Help/ru/index.html) и [английском](../../Bin/Help/en/index.html) руководствах. Портал использует русскую редакцию. [Словарь консоли](../../Bin/Help/console-keys.json) указывает разделы для обоих языков. [Словарь элементов окна](../../Tests/Integration/GUI/RunHelpTopics.json) служит независимым образцом для проверки приложения.
@@ -33,11 +41,11 @@ python -B Scripts/StructuralTraining/check_manual.py
 python -B Scripts/ResearchPortal/guide_bundle.py --write
 python -B Scripts/ResearchPortal/guide_bundle.py
 python -B Scripts/ResearchPortal/test_guide_bundle.py
-cmake --build build --config Release --target NeuroModeler NeuroModelerPortal NeuroModelerConsole
+cmake --build build --config Release --target NeuroModeler NeuroModelerPortal NeuroModelerConsole NeuroModelerDispatcher NeuroModelerCompute
 ctest --test-dir build -C Release -R '^ResearchPortal[.]Guide[.]' --no-tests=error -V
 ```
 
-Команды предполагают подготовленную сборку с `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех тринадцати сценариев — Source, Console, Designer, DesignActions, ComponentActions, WindowActions, NeuronLab, Training, Shared, Diagram, Tools, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
+Команды предполагают подготовленную сборку с `NMSDK_PORTAL_NETWORK=ON`, `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех шестнадцати сценариев — Source, Console, DesktopStart, ServiceStart, Startup, Designer, DesignActions, ComponentActions, WindowActions, NeuronLab, Training, Shared, Diagram, Tools, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
 
 ### Исходная проверка этапа 11.01 в редакции 44860bd083
 
@@ -200,6 +208,10 @@ ctest --test-dir build -C Release --no-tests=error -R "^ResearchPortal[.](Guide|
 Open **Справка** in the local portal to search the Russian guide. The native manuals are available in [English](../../Bin/Help/en/index.html) and Russian. On the Calculate menu select a Fig5 action and press F1 without activating it. The [run guide](../../Bin/Help/en/portal-runs.html) explains confirmation, scheduled changes, recovery and replay. The [console guide](../../Bin/Help/en/console.html) includes Windows and Linux examples. Preserve case when looking up switches.
 
 Run the commands above after reviewing both editions. The portable web guide is embedded in the C++ executable. Rebuilding the reviewed data requires Python. Reading it does not. The [verification record](ManualEvidence.json) distinguishes address checks from live interactions. All 57 selected regression cases passed on the Windows workstation. Two Linux builds also passed the console examples, offscreen dialogs and Chromium and Firefox checks. Windows lists the additional alias `-?`. [Additional Windows builds](ManualWindowsEvidence.json) cover revision `44860bd083` on W08 and W15. Both passed console and dialog checks. W08 also ran Chromium. The Git-free build used a placeholder version and was identified by file digests. Coverage of the complete command and component inventories is still in progress.
+
+### Starting a program
+
+See the [desktop examples](../../Bin/Help/en/gui-start.html) and [service examples](../../Bin/Help/en/service-start.html). Search for a complete switch, preserving case. The portal and dispatcher share a queue directory. A compute server uses a separate workspace. The server's `--config` takes service settings while the console and Designer expect a project. With networking disabled, omit the `NeuroModelerCompute` build target. The [startup checks](StartupEvidence.json) compare the installed command options and two independent Fig5 copies in an isolated offscreen environment. Service help queries do not measure network operation.
 
 ### Designer actions and channel toolbar
 
