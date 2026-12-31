@@ -14,6 +14,18 @@
 
 Число разрядов при L = 4 составляет 3 на рисунке и 4 в каждом ряду. При L = 1 получаем соответственно 7, 8 и 7. Рассмотрите также межимпульсные интервалы. Например, при L = 4 первый разряд отмечен через 20,5 мс в обоих рядах, но последние приходятся на 72,25 и 81 мс. Таким образом, совпадение числа разрядов оставляет открытым вопрос о совпадении временно́й структуры ответа. Вместе с размером менялся коэффициент перезаряда. Для выяснения роли каждого параметра нужна отдельная серия.
 
+### Как проверить собственный вывод
+
+В задании 02.01 раскройте обе таблицы передних фронтов. Сначала найдите строку `NSmall1.LTZone.Output`, затем сравните такты первого фронта. Проверьте единицу времени. Разность 636 − 634 равна двум тактам, а каждый такт длится 125 мкс. Поэтому в N01Nonlinear фронт появился на 0,25 мс позже. Если сравнить вместо этого строки `Small1.Signal`, получится нулевой сдвиг.
+
+![Проверка выбранного вывода по тактам и длительности шага](Images/ScienceReason.png)
+
+Во всех 49 заданиях можно выбрать один из трёх выводов и нажать **Проверить вывод**. У каждого варианта своё пояснение. В 44 заданиях кнопка **К данным** открывает таблицы и переводит фокус на первую из них. В пяти остальных достаточно условий. Например, чтобы выбрать способ проверки совпадения двух реализаций, нужно установить, какие данные подавались на вход и как сопоставлялись выходы.
+
+При изменении выбора прежнее пояснение исчезает. Кнопка **Начать заново** сбрасывает выбор в данном задании. **Открыть ответ** показывает весь разбор независимо от попыток. Проверенный вариант сохраняется в памяти открытой страницы при переходе из задания в практикум и обратно. Обновление страницы очищает выбор. История курса при этом не меняется.
+
+[Проверка выводов](ScienceDecisionEvidence.json) охватывает все 147 вариантов при ширине 320 и 1280 пикселей. Проверены пустой ответ, обе ошибки и верный выбор. Подмена набора данных, повтор одного варианта, номер ответа вне диапазона и отсутствие задания приводят к отказу от загрузки несогласованной редакции. Для численных заданий проверка независимо вычисляет величину из данных. Для качественных выводов она сверяет условия и заранее проверенные формулировки.
+
 ### Как читать остальные материалы
 
 В задании указаны условия, страница, рисунок или таблица первоисточника, связь с каталогом программы и доступные данные. Разверните таблицы измерений и сформулируйте наблюдение. Сопоставьте свой вывод с объяснением и проверьте границы применимости. Задания с пометкой «Нужна сверка» рассматривают саму проблему сопоставления.
@@ -58,5 +70,7 @@ ctest --test-dir build -C Release --no-tests=error -R "^ResearchPortal[.]Researc
 Use the [source register](ScienceSources.md) to locate figures and tables. Open **Публикации → Все задания** at `#research`. Search by author, project or task number. The Russian materials cover 12 of 42 bibliography entries and 49 questions. A separate exercise at `#research/topic-110` examines measurement position in a cable model. This covers all 32 catalogue topics and 303 of 340 variants. The other 37 have no assigned topic.
 
 At `#research/05.02`, compare the paper and both stored traces over 200 ms. For L = 4 they give 3, 4 and 4 discharges. For L = 1 they give 7, 8 and 7. Size and recharge coefficient changed together. The example cannot isolate their effects. Tasks 05.04, 08.04 and 15.02 retain explicit reference questions. Only [Fig5](Fig5Pilot.md) and [Iris2022](IrisPilot.md) provide a separate path to a fresh calculation.
+
+The 49 exercises have three choices each with individual explanations. In 44 cases use **К данным** to return to the tables. Five require only the stated conditions. Changes clear the feedback. Returning from a pilot retains a checked choice until the page is reloaded. These [interpretation checks](ScienceDecisionEvidence.json) grant no course credit.
 
 Run the commands above against a complete source checkout and a build with browser tests enabled. The [initial evidence](ScienceEvidence.json) covers the archived editorial snapshot and navigation with Chromium and Firefox on Windows and Linux. It records no new simulation or independent human review.

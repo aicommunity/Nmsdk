@@ -14,8 +14,9 @@ CORE = ("main.cpp","Portal.qrc","web/index.html","web/portal.js")
 # Seal the files that ship, including free text, independently of the internal registry.
 # Review changes to sources, disclosure and wording before updating this allowlist.
 EDITION = {
-    "web/research.js": "720596c9cc62a7870e5de1d5dec44095beed71670d0a4c18db19ab51d819bbc2",
-    "web/research.css": "40c454d011f20599e1da6a72ff2c277d52fcefa23111934b6c0ce952f980a48a",
+    "web/ScienceDecisions.json": "eb27b6ec4599a3eeb8270c8fed251f600abf94712927e056b383ba6f4985b7f7",
+    "web/research.js": "e4a69623fcd14c47cf377d87b4d5744275665bedb466da5af5b97f4c6b4516e6",
+    "web/research.css": "1d7b2aabeaa20b9271cdfb5f18a3393be7c79bb2bf5b4bace40ba04527b4e832",
     "web/ScienceCatalog.json": "921448e5a11c1054f54d0d201f6fb623cd7e158b0f49177d37d0f7bfb44d77fa",
 }
 PUBLIC = {2,3,5,8,15,23,28,29,30,31,34,41}
@@ -114,7 +115,7 @@ def resources(files, complete):
          "x.conditions","x.observation","x.interpretation","x.limit","x.variants","w.sourceUrl",
          "x.citedOnPage","x.listedInIndex","w.limits","w.experiments","if(x.lesson)")),
          "Нет существенного поля карточки")
-    need(re.findall(r"\bfetch\(([^)]*)\)",reader) == ["'/ScienceCatalog.json'"] and "/api/" not in reader,
+    need(re.findall(r"\bfetch\(([^)]*)\)",reader) == ["'/ScienceCatalog.json'", "'/ScienceDecisions.json'"] and "/api/" not in reader,
          "Постороннее действие в режиме чтения")
 
 

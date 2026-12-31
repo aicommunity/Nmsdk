@@ -1,0 +1,424 @@
+{
+  "scope": "11.02",
+  "status": "passed",
+  "regression": {
+    "logSha256": "4912b8fe065964cfded6a0a63a55c100b8501686e59ee8c27ff70759ecaf5066",
+    "tests": [
+      "ResearchPortal.Browser.chromium",
+      "ResearchPortal.Browser.firefox",
+      "ResearchPortal.Components.chromium",
+      "ResearchPortal.Components.firefox",
+      "ResearchPortal.Desktop.Windows",
+      "ResearchPortal.Fig5.Signals.chromium",
+      "ResearchPortal.Fig5.Signals.firefox",
+      "ResearchPortal.Guide.chromium",
+      "ResearchPortal.Guide.firefox",
+      "ResearchPortal.Iris2022.Archive.chromium",
+      "ResearchPortal.Iris2022.Archive.firefox",
+      "ResearchPortal.Iris2022.Order.chromium",
+      "ResearchPortal.Iris2022.Order.firefox",
+      "ResearchPortal.Ledger",
+      "ResearchPortal.Research.chromium",
+      "ResearchPortal.Research.firefox",
+      "ResearchPortal.Verifiers"
+    ],
+    "python": 446
+  },
+  "hosts": {
+    "local": {
+      "qt": "5.15.2",
+      "browsers": {
+        "chromium": {
+          "answers": {
+            "1280": {
+              "ok": 49,
+              "retry": 98
+            },
+            "320": {
+              "ok": 49,
+              "retry": 98
+            }
+          },
+          "rejected": [
+            "source",
+            "duplicate",
+            "range",
+            "missing"
+          ],
+          "shots": {
+            "catalog": "016f2a41df69052c0fc5b8a5f33a0a16eed4e2aba3b3b8a7fc8643b724ebe5d8",
+            "cable-320": "218300450897e8647d8265badbaea5a712d9330f6f484a6f43c13b3ce3f570a7",
+            "cable-1360": "c772caf059725bb970ec2deccfbca0c4b10cf9f11f3218227f10409638390d52",
+            "reason-1280": "8f528bbd756461b8bdba3caa29ec2bfb6ee6bfa8bde1a07c964905b4a1ba239c",
+            "measurement-1280": "9e704dbccd69673470b80ff2b33b85fd0f3b7efe739c94f9f5ad614a5e3f9c83",
+            "solution-1280": "cf4b6516e07c05ca18cc122bcb1fee2dd0763a2d637260bc74f5e6cc7e06c0b2",
+            "reason-320": "93f1097112d3df917346e33c703c43700b10ce5fed6db0c2c3d63a57b1520992",
+            "measurement-320": "582b0538d6633c54180ddb64adbef6d4071232e490ee15f61f0d940c9375b3b4",
+            "solution-320": "fd00ef5f6188936904f76ea3e76104fcbd34edab129f803f18f6feae7e43d446"
+          },
+          "report": "ad30b725d5a2e0c17964b1b03b5928240528f9c41fc08641fd9fe10040721bda",
+          "requests": [
+            "/",
+            "/ScienceCatalog.json",
+            "/ScienceDecisions.json",
+            "/archive/Fig5.json",
+            "/archive/Iris2022.json",
+            "/guide.css",
+            "/iris.css",
+            "/iris.js",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js",
+            "/research.css",
+            "/research.js"
+          ],
+          "catalog": "921448e5a11c1054f54d0d201f6fb623cd7e158b0f49177d37d0f7bfb44d77fa",
+          "widths": [
+            320,
+            390,
+            940,
+            1024,
+            1360
+          ],
+          "visits": {
+            "1280": 49,
+            "320": 49
+          }
+        },
+        "firefox": {
+          "answers": {
+            "1280": {
+              "ok": 49,
+              "retry": 98
+            },
+            "320": {
+              "ok": 49,
+              "retry": 98
+            }
+          },
+          "rejected": [
+            "source",
+            "duplicate",
+            "range",
+            "missing"
+          ],
+          "shots": {
+            "catalog": "7317a4781ba7b3c53bfb1b9033e7f7f0ead16ec0b36f3292ae0e7fb22a027348",
+            "cable-320": "64d72b3e671425f5f630d223ced29ea2da6afecbe2e7e3879ec72f1ff1b5178b",
+            "cable-1360": "c40d3e91447226fae37baf0e82fcda4dc2a2ceb505f631270f64b7a70d8e91ca",
+            "reason-1280": "5f8b3f6360f2c92b9058c94ce145e8ce8f5b14aa18ad228a03732c8294d07900",
+            "measurement-1280": "22ff9d4661a7d5660f6af1e210940ebaedd23612558b2f5104342d80a9a4ddc7",
+            "solution-1280": "468be82161dc31336d33d5f0d881bab9da9bf947d6fc7a2933936b4d626d4ff4",
+            "reason-320": "7cc8e7ed9679658fc8b7f0f844aa0d000268395810850eeac18a6d14e4f749a7",
+            "measurement-320": "365281b8bc4fa5e85b8a23347730dec3dbc1d6fe5e968f3c780223cd65695528",
+            "solution-320": "41fe014e7b4b7b07edc2e9f1f110d477f42baf2688790bdb2b53a30a39615967"
+          },
+          "report": "4e1e6e5e80f5ccb1bd7e784722b09440b18ad1d921af7b3e74426f0014fcfc83",
+          "requests": [
+            "/",
+            "/ScienceCatalog.json",
+            "/ScienceDecisions.json",
+            "/archive/Fig5.json",
+            "/archive/Iris2022.json",
+            "/guide.css",
+            "/iris.css",
+            "/iris.js",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js",
+            "/research.css",
+            "/research.js"
+          ],
+          "catalog": "921448e5a11c1054f54d0d201f6fb623cd7e158b0f49177d37d0f7bfb44d77fa",
+          "widths": [
+            320,
+            390,
+            940,
+            1024,
+            1360
+          ],
+          "visits": {
+            "1280": 49,
+            "320": 49
+          }
+        }
+      },
+      "exe": "bea6da60eea5a5bf607ce3f13df850d403af08877318230c91c85d5fb846c51a"
+    },
+    "L11": {
+      "qt": "5.15.3",
+      "browsers": {
+        "chromium": {
+          "answers": {
+            "1280": {
+              "ok": 49,
+              "retry": 98
+            },
+            "320": {
+              "ok": 49,
+              "retry": 98
+            }
+          },
+          "rejected": [
+            "source",
+            "duplicate",
+            "range",
+            "missing"
+          ],
+          "shots": {
+            "catalog": "4466d15a13d4ac5ca0675835c720c5a5641bbaac1b5e9ca3c445667fb4562ccb",
+            "cable-320": "72ffcd6317bf62e9641c234b2938d8254c49d5251508beb4b84c9c28e2d4df06",
+            "cable-1360": "4336c48958d529fbe5e100343330daf67f6172791a82d96ee42481f5851b7da4",
+            "reason-1280": "014f5dc9b3e02129b9d4f0591e5201292ba456b73ea1b18a7edda23a4de7da3e",
+            "measurement-1280": "5e585eed3dd683dc22e87a2ccf68cbe596d8177cc2e08e722dd5abcf6b81096d",
+            "solution-1280": "26d3a4dc5eac07edb23109dc5176278df22421d56248b1399d32c9178db5c8c6",
+            "reason-320": "014f3eeca245f2bda6b42cc1941da4a2139b1a24022dd3d2a29ddefa13b0e3f2",
+            "measurement-320": "05314403e6c984da470a6a54043ef53f58ba04ff4e131c0335c534e08fbdbcf5",
+            "solution-320": "766900472132ecf65fb668688f433bf8cc57acc682a917a569c8225e5cbfa880"
+          },
+          "report": "70e635c218d0a9cc786bff695c77bc1230ddd96088c8b3f05951104485503e0e",
+          "requests": [
+            "/",
+            "/ScienceCatalog.json",
+            "/ScienceDecisions.json",
+            "/archive/Fig5.json",
+            "/archive/Iris2022.json",
+            "/guide.css",
+            "/iris.css",
+            "/iris.js",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js",
+            "/research.css",
+            "/research.js"
+          ],
+          "catalog": "921448e5a11c1054f54d0d201f6fb623cd7e158b0f49177d37d0f7bfb44d77fa",
+          "widths": [
+            320,
+            390,
+            940,
+            1024,
+            1360
+          ],
+          "visits": {
+            "1280": 49,
+            "320": 49
+          }
+        },
+        "firefox": {
+          "answers": {
+            "1280": {
+              "ok": 49,
+              "retry": 98
+            },
+            "320": {
+              "ok": 49,
+              "retry": 98
+            }
+          },
+          "rejected": [
+            "source",
+            "duplicate",
+            "range",
+            "missing"
+          ],
+          "shots": {
+            "catalog": "9e09f23dcb680b48c45ba450dde2184d58f18a0ce013da67f63fc2179a2ca9d5",
+            "cable-320": "f4e96a0ce8bbfc7459183220bdecc39564ecc74ba9ed7b1f9aa8371adb6d5627",
+            "cable-1360": "0cd17e1fa090ec1329259cee30524b9b1fe4c67b0f37fd927b068550bd326f54",
+            "reason-1280": "f536c21cbef010f072c912a56fca3bef54809fc5f3270f8d3172786adc55a02e",
+            "measurement-1280": "16bfc61ef99259900ee5e8549e70194863aa63938c0101ef8c757496d14aa1f3",
+            "solution-1280": "a48c449177ee9ead01bddd1e139a2652f75b5d178eb4aa161905e3c2cebd3cfc",
+            "reason-320": "d29d17bd09f9d779cdf28d2074de05ba3c732c29ba3bee13052cb7f4d732b2f2",
+            "measurement-320": "d11fa64a58e484de688e8547e56c6673e0c6e40431f1c333f3123ab7138982f6",
+            "solution-320": "e65e37f0d67eab29ffc082ab5f363d6e76c39a1703910f918a69a7e48045699c"
+          },
+          "report": "8924fa610a7a11a72d704e8aed1747e4598db6dcc205f651f134a857821c0195",
+          "requests": [
+            "/",
+            "/ScienceCatalog.json",
+            "/ScienceDecisions.json",
+            "/archive/Fig5.json",
+            "/archive/Iris2022.json",
+            "/guide.css",
+            "/iris.css",
+            "/iris.js",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js",
+            "/research.css",
+            "/research.js"
+          ],
+          "catalog": "921448e5a11c1054f54d0d201f6fb623cd7e158b0f49177d37d0f7bfb44d77fa",
+          "widths": [
+            320,
+            390,
+            940,
+            1024,
+            1360
+          ],
+          "visits": {
+            "1280": 49,
+            "320": 49
+          }
+        }
+      },
+      "exe": "4486d727c7d50aaaaa20a6d4267aeab1990ac1f53ad89b049d9f1b3d085216b9",
+      "inputs": 499,
+      "packet": "7f1f87da8e04eca814c02e5e21e6ffffee694a990b85854c43792e0277d39621",
+      "reports": "1c73efa27b59c17a8bf5a55722f282c4dfdfa84b125b06b8d4c2af14d20c48ae"
+    },
+    "L12": {
+      "qt": "6.2.4",
+      "browsers": {
+        "chromium": {
+          "answers": {
+            "1280": {
+              "ok": 49,
+              "retry": 98
+            },
+            "320": {
+              "ok": 49,
+              "retry": 98
+            }
+          },
+          "rejected": [
+            "source",
+            "duplicate",
+            "range",
+            "missing"
+          ],
+          "shots": {
+            "catalog": "4466d15a13d4ac5ca0675835c720c5a5641bbaac1b5e9ca3c445667fb4562ccb",
+            "cable-320": "72ffcd6317bf62e9641c234b2938d8254c49d5251508beb4b84c9c28e2d4df06",
+            "cable-1360": "4336c48958d529fbe5e100343330daf67f6172791a82d96ee42481f5851b7da4",
+            "reason-1280": "014f5dc9b3e02129b9d4f0591e5201292ba456b73ea1b18a7edda23a4de7da3e",
+            "measurement-1280": "babb61831431c29b660b06b0c523913e67fc66381897a92f48f813c803c2ea7c",
+            "solution-1280": "26d3a4dc5eac07edb23109dc5176278df22421d56248b1399d32c9178db5c8c6",
+            "reason-320": "014f3eeca245f2bda6b42cc1941da4a2139b1a24022dd3d2a29ddefa13b0e3f2",
+            "measurement-320": "05314403e6c984da470a6a54043ef53f58ba04ff4e131c0335c534e08fbdbcf5",
+            "solution-320": "766900472132ecf65fb668688f433bf8cc57acc682a917a569c8225e5cbfa880"
+          },
+          "report": "bfac5dc8eb137a7526c79673fd3dacc1734e0c8502f57d749d7f0e880357bec5",
+          "requests": [
+            "/",
+            "/ScienceCatalog.json",
+            "/ScienceDecisions.json",
+            "/archive/Fig5.json",
+            "/archive/Iris2022.json",
+            "/guide.css",
+            "/iris.css",
+            "/iris.js",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js",
+            "/research.css",
+            "/research.js"
+          ],
+          "catalog": "921448e5a11c1054f54d0d201f6fb623cd7e158b0f49177d37d0f7bfb44d77fa",
+          "widths": [
+            320,
+            390,
+            940,
+            1024,
+            1360
+          ],
+          "visits": {
+            "1280": 49,
+            "320": 49
+          }
+        },
+        "firefox": {
+          "answers": {
+            "1280": {
+              "ok": 49,
+              "retry": 98
+            },
+            "320": {
+              "ok": 49,
+              "retry": 98
+            }
+          },
+          "rejected": [
+            "source",
+            "duplicate",
+            "range",
+            "missing"
+          ],
+          "shots": {
+            "catalog": "9e09f23dcb680b48c45ba450dde2184d58f18a0ce013da67f63fc2179a2ca9d5",
+            "cable-320": "f4e96a0ce8bbfc7459183220bdecc39564ecc74ba9ed7b1f9aa8371adb6d5627",
+            "cable-1360": "0cd17e1fa090ec1329259cee30524b9b1fe4c67b0f37fd927b068550bd326f54",
+            "reason-1280": "f536c21cbef010f072c912a56fca3bef54809fc5f3270f8d3172786adc55a02e",
+            "measurement-1280": "16bfc61ef99259900ee5e8549e70194863aa63938c0101ef8c757496d14aa1f3",
+            "solution-1280": "a48c449177ee9ead01bddd1e139a2652f75b5d178eb4aa161905e3c2cebd3cfc",
+            "reason-320": "d29d17bd09f9d779cdf28d2074de05ba3c732c29ba3bee13052cb7f4d732b2f2",
+            "measurement-320": "d11fa64a58e484de688e8547e56c6673e0c6e40431f1c333f3123ab7138982f6",
+            "solution-320": "e65e37f0d67eab29ffc082ab5f363d6e76c39a1703910f918a69a7e48045699c"
+          },
+          "report": "8924fa610a7a11a72d704e8aed1747e4598db6dcc205f651f134a857821c0195",
+          "requests": [
+            "/",
+            "/ScienceCatalog.json",
+            "/ScienceDecisions.json",
+            "/archive/Fig5.json",
+            "/archive/Iris2022.json",
+            "/guide.css",
+            "/iris.css",
+            "/iris.js",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js",
+            "/research.css",
+            "/research.js"
+          ],
+          "catalog": "921448e5a11c1054f54d0d201f6fb623cd7e158b0f49177d37d0f7bfb44d77fa",
+          "widths": [
+            320,
+            390,
+            940,
+            1024,
+            1360
+          ],
+          "visits": {
+            "1280": 49,
+            "320": 49
+          }
+        }
+      },
+      "exe": "cec1ffcbf5470806111d0525a05f4ee86766ac6fa3fcb700f5093aee4e131ee2",
+      "inputs": 499,
+      "packet": "7f1f87da8e04eca814c02e5e21e6ffffee694a990b85854c43792e0277d39621",
+      "reports": "54bbf4798e711fb7c5faffe250f062b2f3c9f568be9aceb767b630967fabe481"
+    }
+  },
+  "content": {
+    "tables": 44,
+    "conditionsOnly": [
+      "15.01",
+      "23.01",
+      "30.05",
+      "31.01",
+      "31.02"
+    ],
+    "options": 147,
+    "uniqueFeedback": 147,
+    "positions": [
+      16,
+      16,
+      17
+    ]
+  },
+  "catalogSha256": "921448e5a11c1054f54d0d201f6fb623cd7e158b0f49177d37d0f7bfb44d77fa",
+  "decisionsSha256": "eb27b6ec4599a3eeb8270c8fed251f600abf94712927e056b383ba6f4985b7f7",
+  "browserSha256": "588603680dbcb969a9e209edcaccb86d62a3dafd68c117219e1723118b7588fc",
+  "testSha256": "5266674bd84d180fe336b145dceb9cd75b1cc1964d4adfc3bdd94cdaafdefe15",
+  "decisionReview": "28f2deea0c1380985a387a96a04e9c5773bc0dde616eb1d52b5b15430b742c17",
+  "control": {
+    "wrongKeys": 98,
+    "damagedItems": 7,
+    "changedSources": 2
+  },
+  "progress": "tab only",
+  "simulation": false
+}
