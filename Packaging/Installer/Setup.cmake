@@ -1,0 +1,21 @@
+# Include after Lite.cmake. The shared model has no console or Qt dependencies.
+add_library(NeuroModelerSetupModel STATIC SetupModel.h SetupModel.cpp)
+target_link_libraries(NeuroModelerSetupModel PUBLIC NeuroModelerLite)
+add_executable(NeuroModelerSetup SetupMain.cpp)
+target_link_libraries(NeuroModelerSetup PRIVATE NeuroModelerSetupModel)
+
+if(BUILD_TESTING)
+    add_executable(InstallSetupModelTest tests/InstallSetupModelTest.cpp)
+    target_link_libraries(InstallSetupModelTest PRIVATE NeuroModelerSetupModel)
+    # Never link this executable with a shipping application.
+    add_executable(InstallSetupLoopbackTest SetupMain.cpp SetupModel.cpp LiteDownload.cpp)
+    target_compile_definitions(InstallSetupLoopbackTest PRIVATE NMSDK_LITE_LOOPBACK_TEST=1)
+    nmsdk_lite_transport(InstallSetupLoopbackTest)
+    add_test(NAME InstallCore.Setup
+        COMMAND "${Python3_EXECUTABLE}" -I -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/setup.py"
+            --layout "${NMSDK_LAYOUT_DIR}" --work "${CMAKE_CURRENT_BINARY_DIR}"
+            --production "$<TARGET_FILE:NeuroModelerSetup>"
+            --model "$<TARGET_FILE:InstallSetupModelTest>"
+            --local "$<TARGET_FILE:InstallSetupLoopbackTest>")
+    set_tests_properties(InstallCore.Setup PROPERTIES TIMEOUT 150)
+endif()
