@@ -137,7 +137,7 @@ def exercise(args,origin):
             shot('index')
             page.goto(origin+'#course/09/09b')
             expect(q('#task-09b')).to_be_focused()
-            page.goto(origin+'#course/10')
+            page.goto(origin+'#course/99')
             expect(q('#courseIndex')).to_be_visible()
             page.goto(origin+'#course/08')
             expect(q('#coursePractice [data-skill="browser"]')).to_have_attribute('data-status','pending')

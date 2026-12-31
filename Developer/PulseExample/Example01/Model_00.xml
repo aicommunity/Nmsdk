@@ -1,0 +1,42 @@
+<Save ModelName="Model">
+    <Model Class="Model">
+        <Parameters/>
+        <Links Type="ULinksList" Size="1">
+            <elem Type="ULink">
+                <Item Type="ULinkSide" Index="-1" Name="Output">Stimulus</Item>
+                <Connector Type="ULinkSide" Index="-1" Name="InputMatrixData">Recorder</Connector>
+            </elem>
+        </Links>
+        <Components Size="2">
+            <Stimulus Class="NCoursePulse">
+                <Parameters>
+                    <Activity Type="b" PType="257" IoType="17">1</Activity>
+                    <Coord Type="MVector&lt;d&gt;" Size="3" PType="257" IoType="17">5 7 0</Coord>
+                    <StartTick Type="i" PType="257" IoType="17">2</StartTick>
+                    <WidthTicks Type="i" PType="257" IoType="17">3</WidthTicks>
+                    <PeriodTicks Type="i" PType="257" IoType="17">8</PeriodTicks>
+                    <Amplitude Type="d" PType="257" IoType="17">0.75</Amplitude>
+                </Parameters>
+                <Components/>
+            </Stimulus>
+            <Recorder Class="UStatisticDoubleMatrix">
+                <Parameters>
+                    <Activity Type="b" PType="257">1</Activity>
+                    <Coord Type="MVector&lt;d&gt;" Size="3" PType="257">18 7 0</Coord>
+                    <ExcludeModelFileName Type="bool" PType="257">1</ExcludeModelFileName>
+                    <ForceCreateSavePath Type="bool" PType="257">1</ForceCreateSavePath>
+                    <NumSkipSteps Type="int" PType="257">0</NumSkipSteps>
+                    <SaveMode Type="int" PType="257">0</SaveMode>
+                    <SavePath Type="std::string" PType="257">StatisticLog</SavePath>
+                    <SubFolderAfterResetFlag Type="bool" PType="257">0</SubFolderAfterResetFlag>
+                    <TimeToFileNameFlag Type="bool" PType="257">0</TimeToFileNameFlag>
+                    <WriteIndexFlag Type="bool" PType="257">1</WriteIndexFlag>
+                    <WriteModelTimeStampFlag Type="bool" PType="257">1</WriteModelTimeStampFlag>
+                    <WriteSourceTimeStampFlag Type="bool" PType="257">0</WriteSourceTimeStampFlag>
+                    <WriteTimeStampFlag Type="bool" PType="257">0</WriteTimeStampFlag>
+                </Parameters>
+                <Components/>
+            </Recorder>
+        </Components>
+    </Model>
+</Save>
