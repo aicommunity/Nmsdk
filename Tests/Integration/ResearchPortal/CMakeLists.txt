@@ -414,12 +414,18 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
                 --gui "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}"
                 --project "${_portal_fig5}" --manual "${CMAKE_SOURCE_DIR}/Bin/Help" --design-actions
                 --topics "${CMAKE_SOURCE_DIR}/Tests/Integration/GUI/DesignHelpTopics.json")
+    add_test(NAME ResearchPortal.Guide.ComponentActions
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/run_help.py"
+                --gui "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}"
+                --project "${_portal_fig5}" --manual "${CMAKE_SOURCE_DIR}/Bin/Help" --component-actions
+                --topics "${CMAKE_SOURCE_DIR}/Tests/Integration/GUI/ComponentHelpTopics.json")
     add_test(NAME ResearchPortal.Guide.WindowActions
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/run_help.py"
                 --gui "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}"
                 --project "${_portal_fig5}" --manual "${CMAKE_SOURCE_DIR}/Bin/Help" --window-actions
                 --topics "${CMAKE_SOURCE_DIR}/Tests/Integration/GUI/WindowHelpTopics.json")
     set_tests_properties(ResearchPortal.Guide.Designer ResearchPortal.Guide.DesignActions ResearchPortal.Guide.WindowActions
+                         ResearchPortal.Guide.ComponentActions
                          PROPERTIES FIXTURES_REQUIRED LiveDesigner TIMEOUT 150)
     add_test(NAME ResearchPortal.Live.Http COMMAND "${Python3_EXECUTABLE}" ${_live_args})
     set(_native_args -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/native_queue.py" ${_dispatch_args}
