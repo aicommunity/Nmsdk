@@ -37,7 +37,7 @@ cmake --build build --config Release --target NeuroModeler NeuroModelerPortal Ne
 ctest --test-dir build -C Release -R '^ResearchPortal[.]Guide[.]' --no-tests=error -V
 ```
 
-Команды предполагают подготовленную сборку с `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех одиннадцати сценариев — Source, Console, Designer, DesignActions, WindowActions, NeuronLab, Training, Shared, Diagram, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
+Команды предполагают подготовленную сборку с `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех двенадцати сценариев — Source, Console, Designer, DesignActions, ComponentActions, WindowActions, NeuronLab, Training, Shared, Diagram, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
 
 ### Исходная проверка этапа 11.01 в редакции 44860bd083
 
@@ -143,6 +143,22 @@ python -B Scripts/ResearchPortal/test_form_declarations.py -v
 
 Здесь зафиксирована граница исходного реестра. Действия дополнительных окон редактора, профилирования, просмотра сигналов и изображений требуют отдельной проверки.
 
+### Справочник компонентов и свойств
+
+В Проектировщике выберите компонент и нажмите **F1** в дереве компонентов. Откроется описание типа. В таблице свойств эта же клавиша ведёт к описанию выделенной строки. Для поиска можно нажать кнопку **F1** на панели инспектора и ввести, например, `PulseLibrary NArticleNeuron Gain`. В английском интерфейсе названия элементов управления переведены, текст справочника остаётся русским.
+
+Уже при вводе нового значения клавиша **F1** показывает краткую подсказку у поля. Окно справочника при этом не открывается. Если нажать **Esc**, введённое значение отменится. В первой реализации открытие окна приводило к потере фокуса и записи черновика в модель. В [контрольном эксперименте](ComponentHelpEvidence.json) с Fig5 ввели `0.625` для `PGenerator.Amplitude`. После вызова справки курсор оставался в редакторе, в модели сохранилось исходное значение `1`. При отмене проект остался без изменений.
+
+В модели `PGenerator` и `CSNM` обозначают экземпляры. В справочнике ищем зарегистрированные типы `NPGenerator` и `NArticleNeuron` с указанием библиотеки. Если известен только код свойства, возможны ошибки в единицах измерения. Так, интервал `TimeInterval` измеряется в секундах у `BasicLib / UStatisticDoubleMatrix` и в миллисекундах у `CvBasicLib / BStatisticSimple`. При отсутствии точного соответствия выводится предупреждение.
+
+[Справочник](../../Bin/Help/ru/components/ComponentGuide.json) содержит 325 регистраций в четырёх библиотеках. Им соответствуют 166 реализаций на C++ и 36 семейств. Для трёх регистраций файловых источников в проверенной версии предусмотрена только Windows. Присутствие компонента в конкретной сборке проверяют отдельно. В [словаре свойств](../../Bin/Help/ru/components/properties.json) 9 680 привязок. Из них 668 описаны для конкретного типа, 6 087 для семейства и 2 925 относятся к общим унаследованным свойствам.
+
+```powershell
+python -B Scripts/ResearchPortal/test_component_guide.py -v
+```
+
+Проверка сопоставляет регистрации в исходном коде и адреса свойств, проверяет единицы и ограничения на выбранных примерах. В двух вариантах записи каждого проекта сопоставлены 56 назначений параметров Fig5 и 36 назначений Iris2022. Из них получено 78 различных описанных пар типа и свойства. Дополнительно в проектах встречается служебный параметр `MemoryMonitor` у `Model`, `Recorder` и `Subject`. При задании неверной библиотеки и при отсутствии файла словаря проверяется отказ от подстановки. Живая проверка в штатном окне охватывает пять примеров, включая `NNeuronLearner.HistoricalCompatibility`. Смысл остальных описаний требует предметной оценки.
+
 ## EN
 
 Open **Справка** in the local portal to search the Russian guide. The native manuals are available in [English](../../Bin/Help/en/index.html) and Russian. On the Calculate menu select a Fig5 action and press F1 without activating it. The [run guide](../../Bin/Help/en/portal-runs.html) explains confirmation, scheduled changes, recovery and replay. The [console guide](../../Bin/Help/en/console.html) includes Windows and Linux examples. Preserve case when looking up switches.
@@ -190,3 +206,9 @@ The [26 entries](../../Tests/Integration/GUI/WindowHelpTopics.json) include two 
 Run the two commands in the Russian section with a fresh output directory to export the detailed mappings. The [coverage record](CommandHelpEvidence.json) distinguishes 367 source sites from 408 window-specific entries. The guide covers 159 Designer commands, 114 in Neuron Experiments and 103 in Structural Training. Another 35 fields in the calculation dialogs are checked separately.
 
 The [form review](FormDeclarationEvidence.json) found 15 unplaced, 13 hidden and four disabled actions. Three styles and four states were tested on the generated Qt form. In the full offscreen application, two menus were also tested with the Windows style. F1 explained Application Options and Broadcasters without enabling them. Each language recorded 51 visits. The manual corrects access to [component links](../../Bin/Help/en/component-links-widget.html) and the [TCP server settings](../../Bin/Help/en/tcp-server-widget.html). Coverage of the original inventory does not include every auxiliary editor and display action.
+
+### Component and property reference
+
+Press **F1** in the component tree for a registered type or on a selected property for its definition. Use the inspector toolbar button to search by library, registered type and field. Descriptions are in Russian. During input, F1 shows a preview next to the field and retains the draft. Esc discards it. See the [regression record](ComponentHelpEvidence.json) for the initial unintended edit and the corrected Fig5 check.
+
+The catalogue contains 325 registrations in four libraries, representing 166 implementations. Of 9,680 bindings, 668 have type-specific text, 6,087 use family descriptions and 2,925 share inherited definitions. Registration depends on the platform and installed build. The five live cases cover two Fig5 instances, the different time units of two properties named `TimeInterval` and the Iris2022 compatibility setting. The source checks above cannot establish every definition or availability on every machine. Full expert review is pending.
