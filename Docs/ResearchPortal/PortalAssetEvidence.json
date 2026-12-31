@@ -1,0 +1,212 @@
+{
+  "scope": "11.03",
+  "coverage": "partial",
+  "status": "passed",
+  "regression": {
+    "logSha256": "5fa052b8213f5085f2a4c7ab04274adba812100a3764012cdc3ab118c9e8cf20",
+    "tests": [
+      "ResearchPortal.ArchiveData",
+      "ResearchPortal.ArchiveMutations",
+      "ResearchPortal.Browser.chromium",
+      "ResearchPortal.Browser.firefox",
+      "ResearchPortal.Components.chromium",
+      "ResearchPortal.Components.firefox",
+      "ResearchPortal.DataReader",
+      "ResearchPortal.Desktop.Windows",
+      "ResearchPortal.Fig5.Signals.chromium",
+      "ResearchPortal.Fig5.Signals.firefox",
+      "ResearchPortal.Guide.chromium",
+      "ResearchPortal.Guide.firefox",
+      "ResearchPortal.Iris2022.Archive.chromium",
+      "ResearchPortal.Iris2022.Archive.firefox",
+      "ResearchPortal.Iris2022.Order.chromium",
+      "ResearchPortal.Iris2022.Order.firefox",
+      "ResearchPortal.Ledger",
+      "ResearchPortal.PublishedAssets",
+      "ResearchPortal.Research.chromium",
+      "ResearchPortal.Research.firefox",
+      "ResearchPortal.Server.Boundaries",
+      "ResearchPortal.Server.Bridge",
+      "ResearchPortal.Server.IrisBridge",
+      "ResearchPortal.Server.Lifecycle",
+      "ResearchPortal.Server.Resources",
+      "ResearchPortal.Server.Timeout",
+      "ResearchPortal.Verifiers"
+    ],
+    "python": 447
+  },
+  "script": "2608030d2bdab62b8d51a33a56d651f0874563f0e53aacfc2f959654510c726b",
+  "hosts": {
+    "local": {
+      "exe": "98bc4a76d382bd8bda060b85fa03f67a718b45281629a124964d37b3cf34350a",
+      "default": {
+        "found": 32,
+        "checked": 33,
+        "fingerprint": "93530f40b8f919cc65daeefac9db6d2d575be53be6a90080b647dfe7e453cd7e",
+        "fig5": "1c6e798a9a10023123dc4fd7aecff9764edac53dd2fd1d7e8f3c38c8067e90a4"
+      },
+      "workspace": {
+        "found": 33,
+        "checked": 33,
+        "fingerprint": "f180fc3175010f57f3ee96b1d0c8c60afe681b341902d8ef125010323d103465",
+        "fig5": "1c6e798a9a10023123dc4fd7aecff9764edac53dd2fd1d7e8f3c38c8067e90a4"
+      }
+    },
+    "W15": {
+      "files": 103,
+      "manifest": "58e1acadf4d7e7a261f58ce9d1c47568503292c2b8a1cd2f4f069d177ee43872",
+      "python": "3.13.17",
+      "archive": "74b2a4d7ce25d83c0632ccc883225be247b8d4fe4a35e9f4f99eadf28d769dfb",
+      "table": "dc0a17a2674345a881e44f12c0b8a5ebfed018e9ac96aa0b4909c7979741d288",
+      "result": "0d9c1e9edd04d61b2c5e545a7cf3c137b5e7eb97b76f9409f37f617bf6e768a4",
+      "buildLog": "76165d64cbbd6ccc69e42786e6e83fa9f8c96f5d484f543734c0377986819ee4",
+      "exe": "86e617752cc1a0e3ae3512f5ad6a0f3f3ed652031f9613f0f1ffeaaeb30ca9d1",
+      "default": {
+        "found": 32,
+        "checked": 33,
+        "fingerprint": "93530f40b8f919cc65daeefac9db6d2d575be53be6a90080b647dfe7e453cd7e",
+        "fig5": "1c6e798a9a10023123dc4fd7aecff9764edac53dd2fd1d7e8f3c38c8067e90a4"
+      },
+      "workspace": {
+        "found": 33,
+        "checked": 33,
+        "fingerprint": "f180fc3175010f57f3ee96b1d0c8c60afe681b341902d8ef125010323d103465",
+        "fig5": "1c6e798a9a10023123dc4fd7aecff9764edac53dd2fd1d7e8f3c38c8067e90a4"
+      }
+    },
+    "W08": {
+      "files": 103,
+      "manifest": "58e1acadf4d7e7a261f58ce9d1c47568503292c2b8a1cd2f4f069d177ee43872",
+      "python": "3.13.5",
+      "archive": "7216a90d4334eab8b31815eab7cb3e09b8e1cfa8ca240b9940064b72424a90d6",
+      "table": "ad85868612710f4955a1ccbdf62030d9af39b622a0a329f7972d52bcb1444f92",
+      "result": "9d805240fc54e01f63cc209adfca95bcca2836e8014c71dbcb5bea7c80bfb6d3",
+      "buildLog": "67b86e5c6a8ea03568e27c4d82a9fa48f1abff3ac16cbeb690b73b1f466afc15",
+      "chromium": {
+        "answers": {
+          "1280": {
+            "ok": 49,
+            "retry": 98
+          },
+          "320": {
+            "ok": 49,
+            "retry": 98
+          }
+        },
+        "screens": 9,
+        "report": "c2c30e6dde5c53a6dcd4d6b778b8a4745a8a59fb4f4dfeb438058a7b409e56b4",
+        "rejected": [
+          "source",
+          "duplicate",
+          "range",
+          "missing"
+        ]
+      },
+      "exe": "7ee747ba757ca92360c626afda83f43657e2b8947278f7d2f5fb64b83fa90ac4",
+      "default": {
+        "found": 32,
+        "checked": 33,
+        "fingerprint": "93530f40b8f919cc65daeefac9db6d2d575be53be6a90080b647dfe7e453cd7e",
+        "fig5": "1c6e798a9a10023123dc4fd7aecff9764edac53dd2fd1d7e8f3c38c8067e90a4"
+      },
+      "workspace": {
+        "found": 33,
+        "checked": 33,
+        "fingerprint": "f180fc3175010f57f3ee96b1d0c8c60afe681b341902d8ef125010323d103465",
+        "fig5": "1c6e798a9a10023123dc4fd7aecff9764edac53dd2fd1d7e8f3c38c8067e90a4"
+      }
+    },
+    "L11": {
+      "files": 103,
+      "manifest": "58e1acadf4d7e7a261f58ce9d1c47568503292c2b8a1cd2f4f069d177ee43872",
+      "python": "3.10.12",
+      "archive": "defa6edb7ef8b59a1d85c54c39ae187fcc4224a0db0c186ede1bf125605c1197",
+      "table": "44a10869834aae1511461c4507cf280e6d6084528bf5c019b69c229a4dc2e461",
+      "result": "5e0ced7841a1b367f7863b39d9c9d2ee84a91bccfe685bdc656bd28c30311fbf",
+      "exe": "4486d727c7d50aaaaa20a6d4267aeab1990ac1f53ad89b049d9f1b3d085216b9",
+      "default": {
+        "found": 32,
+        "checked": 33,
+        "fingerprint": "93530f40b8f919cc65daeefac9db6d2d575be53be6a90080b647dfe7e453cd7e",
+        "fig5": "1c6e798a9a10023123dc4fd7aecff9764edac53dd2fd1d7e8f3c38c8067e90a4"
+      },
+      "workspace": {
+        "found": 33,
+        "checked": 33,
+        "fingerprint": "f180fc3175010f57f3ee96b1d0c8c60afe681b341902d8ef125010323d103465",
+        "fig5": "1c6e798a9a10023123dc4fd7aecff9764edac53dd2fd1d7e8f3c38c8067e90a4"
+      }
+    },
+    "L12": {
+      "files": 103,
+      "manifest": "58e1acadf4d7e7a261f58ce9d1c47568503292c2b8a1cd2f4f069d177ee43872",
+      "python": "3.10.12",
+      "archive": "ff37450c97629d1964be11d1d1a2c6e9cf9c35e751b0b887b27640ac259a9b9a",
+      "table": "ea718bfaf0dea67ea88f775b73baaf9b96ec3c3d175983976e18cca5900bb86e",
+      "result": "715f759caf5c905286e2cdc7eff4f79cc239d205fe3d2d684d06cfb365a402d6",
+      "exe": "cec1ffcbf5470806111d0525a05f4ee86766ac6fa3fcb700f5093aee4e131ee2",
+      "default": {
+        "found": 32,
+        "checked": 33,
+        "fingerprint": "75b08c991cc3fd8ac2b4182a1a707554b4eb2c14ce70825057dfbc9c1c724481",
+        "fig5": "06de9d528202532f6307088fc1b9650b6dcbe8720d690e8ea2cfe519fa1d00cf"
+      },
+      "workspace": {
+        "found": 33,
+        "checked": 33,
+        "fingerprint": "e1442d5604974b04282ea6301f3f5d0efea67d48912908400d9db050b36bdc64",
+        "fig5": "06de9d528202532f6307088fc1b9650b6dcbe8720d690e8ea2cfe519fa1d00cf"
+      }
+    }
+  },
+  "editorial": {
+    "preIntegration": {
+      "archives": 29,
+      "frontSeries": 65,
+      "curvePoints": 34,
+      "rows": 307695,
+      "sameSamples": {
+        "IaF": 3200,
+        "Small1": 8000,
+        "MotorInput": 8000
+      }
+    },
+    "reviewHash": "f2d726e771ad4902d83f2ebeb5bba3eb910276959f092a8dcbde9d1380123f64",
+    "script": "a3303c5d9fc110d00b740d5b7cdfe74adcd3f52f10c24a3d6c934a9b2e850a63",
+    "items": [
+      "05.02",
+      "28.08",
+      "30.04",
+      "30.06",
+      "30.08"
+    ]
+  },
+  "inputs": {
+    "data": {
+      "Fig5.dat": "e7df9ac4ae9dc050b42a0226b72cf6d489fe98877ef28bfdeae2ee68aaee928f",
+      "Fig5.json": "503f91e82da5d13a3af512d93aa7b77015d6a25a829276c726b01ed00204f6c9",
+      "Iris2022.json": "fd4f6df3e8fceaaf2bc37eb3372c5e001a8d87f0ae4a00b6d84c801e987c383e"
+    },
+    "embedded": 30,
+    "fig5Samples": 28800,
+    "illustrations": 10,
+    "irisStages": 14,
+    "negative": [
+      "Portal-extra",
+      "Portal-renamed",
+      "Guide-extra",
+      "Guide-renamed",
+      "replaced",
+      "draft-non-dispatch",
+      "draft-unreviewed",
+      "escaped",
+      "wrong-mode",
+      "wrong-marker",
+      "wrong-archive",
+      "signal",
+      "bool",
+      "columns"
+    ],
+    "review": "caa9a678690f7c6063b2afccc4dcec2d9642354c464576c4dc3f39fbbdac6f8d"
+  }
+}
