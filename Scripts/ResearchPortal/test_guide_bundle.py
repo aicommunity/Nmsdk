@@ -32,7 +32,7 @@ class CompiledGuide(unittest.TestCase):
         self.assertEqual((base/"web/guide.json").read_text(encoding="utf-8"), data)
         self.assertEqual((base/"Guide.qrc").read_text(encoding="utf-8"), resource)
         self.assertEqual(list(book["pages"]), [key for _, group in GROUPS for key in group.split()])
-        self.assertEqual((34, 388, 10), (len(book["pages"]), sum(len(p["entries"]) for p in book["pages"].values()),
+        self.assertEqual((34, 389, 10), (len(book["pages"]), sum(len(p["entries"]) for p in book["pages"].values()),
                                          len(book["figures"])))
         self.assertNotIn("<script", data.lower())
 
@@ -61,7 +61,7 @@ class CompiledGuide(unittest.TestCase):
                     entries = Targets(path).names
                     self.assertEqual(len(set(entries)), len(entries))
                     localized[path.name] = set(entries)
-            self.assertEqual(sum(map(len, localized.values())), 144)
+            self.assertEqual(sum(map(len, localized.values())), 145)
             locales.append(localized)
             for url in set(mapping.values()) | set(expected.values()):
                 filename, anchor = url.split("#")

@@ -117,6 +117,32 @@ ctest --test-dir build -C Release -R '^ResearchPortal[.]Guide[.]' --no-tests=err
 
 [Протокол](WindowHelpEvidence.json) сохраняет и предварительные прогоны на рабочей станции. При первом запуске из оболочки отсутствовал полный путь к библиотекам. Затем пришлось различить два пункта Monitoring по родительскому меню, заполнить историю в действующем изолированном профиле и дождаться активации отдельного окна перед следующим вызовом меню. В итоговых проверках на Windows и двух машинах Linux выполнено по 220 проверок на язык. В каждом браузере проверены 388 заголовков и 128 адресов перехода. Проверки Qt выполнялись без вывода окон на рабочий стол. Сохранение пользовательских расположений и перестановка реальных окон средствами операционной системы в этот тест не входят.
 
+### Проверка реестра команд
+
+Сравниваем тройки из окна, файла и устойчивого ключа команды. Это позволяет заметить замену одного действия другим даже при неизменном количестве строк. Одно место создания элемента может использоваться в нескольких окнах. Из 367 мест получено 408 строк. На один элемент формы приходится одна строка в каждом применимом окне, даже если на разных этапах работы приложение заново создаёт его много раз.
+
+| Окно | Связь со справкой | Недоступно | Всего |
+|---|---:|---:|---:|
+| Проектировщик | 159 | 32 | 191 |
+| Нейронные эксперименты | 114 | 0 | 114 |
+| Структурное обучение | 103 | 0 | 103 |
+| Итого | 376 | 32 | 408 |
+
+[Сводная проверка](CommandHelpEvidence.json) сопоставляет действия с семью таблицами и обеими языковыми версиями руководства. Из 66 элементов диалогов расчёта 31 отнесён к командам, остальные 35 полей проверяются отдельно. Связь с разделом справки не доказывает, что действие выполнено в каждой сборке и на каждом этапе эксперимента. Для детальной сверки укажите новый каталог вывода.
+
+```powershell
+python -B Scripts/ResearchPortal/test_command_coverage.py --out ../CommandCoverage01
+python -B Scripts/ResearchPortal/test_form_declarations.py -v
+```
+
+В файлах `commands.csv` и `excluded.csv` появятся положения в исходном коде и результаты проверки. В `coverage.json` дополнительно указаны условия сборки, поля диалогов и пояснения к недоступным пунктам. Этот рабочий отчёт не входит в поставку.
+
+В [исходной проверке формы](FormDeclarationEvidence.json) исследованы 70 объявлений. Из 32 исключений 15 не добавлены на панель или в меню, 13 скрыты и четыре выключены, включая три команды отключённого подменю. На изолированной форме Qt 5.15.2 проверены четыре состояния в трёх стилях. В стилях Windows и windowsvista можно выделить недоступные **Application Options** и **Broadcasters**. В Fusion при движении стрелкой эти строки пропускаются.
+
+В полной программе с контрольным проектом Fig5 сначала проверена недоступность обеих команд. Затем для двух меню задан стиль Windows. Для каждого языка зарегистрирован 51 переход по F1, включая два пояснения [недоступности](../../Bin/Help/ru/designer.html#availability). Оба пункта остались отключены. Исправлены инструкции по доступу к [связям компонента](../../Bin/Help/ru/component-links-widget.html) и [настройкам TCP-сервера](../../Bin/Help/ru/tcp-server-widget.html).
+
+Здесь зафиксирована граница исходного реестра. Действия дополнительных окон редактора, профилирования, просмотра сигналов и изображений требуют отдельной проверки.
+
 ## EN
 
 Open **Справка** in the local portal to search the Russian guide. The native manuals are available in [English](../../Bin/Help/en/index.html) and Russian. On the Calculate menu select a Fig5 action and press F1 without activating it. The [run guide](../../Bin/Help/en/portal-runs.html) explains confirmation, scheduled changes, recovery and replay. The [console guide](../../Bin/Help/en/console.html) includes Windows and Linux examples. Preserve case when looking up switches.
@@ -158,3 +184,9 @@ The [mapping](../../Tests/Integration/GUI/DiagramHelpTopics.json) covers 33 diag
 Highlight **Window → Workspace layout → Monitoring** and press F1. It explains [workspace layouts](../../Bin/Help/en/designer.html#preset). The Monitoring option under View concerns plot density. Open the placement menu by right-clicking the edge of a component form's [quick controls](../../Bin/Help/en/designer.html#hosts). F1 on Attach to MDI keeps a detached form floating.
 
 The [26 entries](../../Tests/Integration/GUI/WindowHelpTopics.json) include two commands shared across three named layouts. The [checks](WindowHelpEvidence.json) covered 32 visits and 220 assertions per language on Windows and both Linux machines, using a private Fig5 project and a test form. Explicit commands detached and reattached it. The model remained unchanged. Earlier trials document the runtime path, duplicate labels, initial history and window activation. Chromium and Firefox checked 388 headings and 128 destinations. This offscreen test did not save user layouts or verify desktop window stacking.
+
+### Command inventory
+
+Run the two commands in the Russian section with a fresh output directory to export the detailed mappings. The [coverage record](CommandHelpEvidence.json) distinguishes 367 source sites from 408 window-specific entries. The guide covers 159 Designer commands, 114 in Neuron Experiments and 103 in Structural Training. Another 35 fields in the calculation dialogs are checked separately.
+
+The [form review](FormDeclarationEvidence.json) found 15 unplaced, 13 hidden and four disabled actions. Three styles and four states were tested on the generated Qt form. In the full offscreen application, two menus were also tested with the Windows style. F1 explained Application Options and Broadcasters without enabling them. Each language recorded 51 visits. The manual corrects access to [component links](../../Bin/Help/en/component-links-widget.html) and the [TCP server settings](../../Bin/Help/en/tcp-server-widget.html). Coverage of the original inventory does not include every auxiliary editor and display action.
