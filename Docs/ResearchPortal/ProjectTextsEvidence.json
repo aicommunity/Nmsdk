@@ -1,0 +1,98 @@
+{
+  "scope": "11.01",
+  "coverage": "partial",
+  "status": "passed",
+  "regression": {
+    "logSha256": "0a3253fdd8ead05fa09ab2829c6de82e38850a4cc2618cfd25a7ee8e0350881b",
+    "tests": [
+      "ResearchPortal.Guide.Console",
+      "ResearchPortal.Guide.DesktopStart",
+      "ResearchPortal.Guide.ProjectTexts",
+      "ResearchPortal.Guide.ServiceStart",
+      "ResearchPortal.Guide.Source",
+      "ResearchPortal.Guide.chromium",
+      "ResearchPortal.Guide.firefox",
+      "ResearchPortal.Ledger",
+      "ResearchPortal.Verifiers"
+    ],
+    "python": 411
+  },
+  "summary": {
+    "totals": {
+      "publications": 12,
+      "topics": 32,
+      "variants": 340,
+      "topics_without_publication": 5,
+      "variants_without_topic": 37
+    },
+    "configurations": 849,
+    "reserved": 92,
+    "inBoth": 236,
+    "union": 951,
+    "readme": 951,
+    "identity": "8b992578ad327b026a9ef48010ab15554030f37563a33536608a80962f9e453a",
+    "manualPages": 36
+  },
+  "readmeSha256": "62498f05dab5507d3a7b813a6be6dafd66378d87952778c3ea52ca584ecfe57f",
+  "readerSha256": "8a32efda6732fa4786a2508e3a2496ffbf44cc326d0056aca5a8c1a3c7bf5b67",
+  "preserved": 22,
+  "changedRows": [
+    310,
+    311,
+    924,
+    925
+  ],
+  "incomplete": [
+    310
+  ],
+  "hosts": {
+    "L11": {
+      "qt": "5.15.3",
+      "read": 951,
+      "titles": 4,
+      "exe": "4890f4522e017c33a69b1e99961f76e18337b6b1ecf9406d1fd7e33456180a25",
+      "manifest": "7b1b238ed0f4ffbff7839b52c92db10c40d71e343892f34bd3d6966054af05d7",
+      "build": "192b0b4ce91b634a18ddd507ceb0b5d3e431640365c0c657a46372a104bd037d",
+      "upload": "ca095d53a82525368e1811d2cb7cdd187a948a767f54d6940ecb4054928f08e3",
+      "log": "529471238581fb2bdc0c6a89ef1982dfadc040205d7a960ceb8c1551a22df6f3"
+    },
+    "L12": {
+      "qt": "6.2.4",
+      "read": 951,
+      "titles": 4,
+      "exe": "7104b50d2b9d143ce6f1c9973845d93b2dd549125d3aeec301e45d1b60169913",
+      "manifest": "7b1b238ed0f4ffbff7839b52c92db10c40d71e343892f34bd3d6966054af05d7",
+      "build": "f9b4f7ae2200f17964dfd9288953de87cfd0e605b81253a64fef0663b84e3d09",
+      "upload": "ca095d53a82525368e1811d2cb7cdd187a948a767f54d6940ecb4054928f08e3",
+      "log": "72aeb242619218f22687025f2531ffe81a5a0649be68169f48536e29d9293e9f"
+    },
+    "W08": {
+      "qt": "5.15.2",
+      "read": 951,
+      "titles": 4,
+      "exe": "4560b4ff60c98ce537ce6ab2561c9d3953197b523b4b1620d0da87086145f8cb",
+      "manifest": "d1eca89f72821a8c5621fd4c594969563180469829baf850f6281ee2fc7188e3",
+      "build": "1228e00d65b7bd616aace53e85bde68d6c84181386b2fd6dadb98efa6b43b980",
+      "upload": "e4d34d9992013a4c5a02dfb5060e80a77e7786578b556147470a03c5e90bdae7",
+      "log": "41d50897cf823e950a08bdb7303118a1649e567216647cd17f56991e1c30d293",
+      "isolated": "36ee173bae173685e7a4c64412526a6f3a373a877f0b3ac01b9453ad5c043436"
+    },
+    "W15": {
+      "qt": "5.15.2",
+      "read": 951,
+      "titles": 4,
+      "exe": "1fd4a201f08c5b58e3460066edeec5cf33c3795dd9abf4e206cb7d8f3576492e",
+      "manifest": "d1eca89f72821a8c5621fd4c594969563180469829baf850f6281ee2fc7188e3",
+      "build": "1228e00d65b7bd616aace53e85bde68d6c84181386b2fd6dadb98efa6b43b980",
+      "upload": "e4d34d9992013a4c5a02dfb5060e80a77e7786578b556147470a03c5e90bdae7",
+      "log": "509c06ad94ae903fcff0a3871067dfaa542390c50a1f6123f742d2f9dcaf8cd9"
+    },
+    "local": {
+      "qt": "5.15.2",
+      "read": 951,
+      "titles": 4,
+      "exe": "aab6fd57d81e8ca4f1dfdd2994bb33490e2335b38fdcdef7d6dad6c26f9bc987"
+    }
+  },
+  "guideSha256": "4576d97051670240e8227d038605530d30fd1dc728608a2ce30baeeceb52e2ac"
+}

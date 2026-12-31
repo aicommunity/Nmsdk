@@ -426,6 +426,23 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
             "${CMAKE_BINARY_DIR}" --layout --tag Live01)
     set_tests_properties(ResearchPortal.Live.Build PROPERTIES
         FIXTURES_SETUP LiveDesigner RUN_SERIAL TRUE TIMEOUT 300)
+    # Exercise the Qt text reader used when WebEngine is absent. No project gets opened.
+    add_executable(ProjectTextsTest ProjectTextsTest.cpp
+        "${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UMarkdownViewerWidget.cpp"
+        "${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/UMarkdownViewerWidget.h")
+    target_include_directories(ProjectTextsTest PRIVATE "${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt")
+    target_link_libraries(ProjectTextsTest PRIVATE Nmsdk::Qt::Widgets)
+    set_target_properties(ProjectTextsTest PROPERTIES AUTOMOC ON
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+    add_test(NAME ResearchPortal.Guide.ProjectTexts
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/test_inventory_reach.py"
+            --viewer "$<TARGET_FILE:ProjectTextsTest>")
+    set_tests_properties(ResearchPortal.Guide.ProjectTexts PROPERTIES TIMEOUT 150)
+    if(WIN32)
+        set_tests_properties(ResearchPortal.Guide.ProjectTexts PROPERTIES ENVIRONMENT_MODIFICATION
+            "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>;QT_QPA_PLATFORM_PLUGIN_PATH=set:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>/../plugins/platforms")
+    endif()
+
     set(_startup_args -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/startup_help.py"
         --gui "$<TARGET_FILE:NeuroModeler>" --portal "$<TARGET_FILE:NeuroModelerPortal>"
         --dispatcher "$<TARGET_FILE:NeuroModelerDispatcher>")
