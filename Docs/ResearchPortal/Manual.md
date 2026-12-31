@@ -22,6 +22,16 @@
 
 [Пример для обеих платформ](../../Bin/Help/ru/console.html) использует отдельную копию Fig5. При частоте 8 000 Гц за 0,4 модельной секунды регистрируются 3 200 тактов. Для проверки первого маркера сопоставьте позиции 817 и 820 в двух выходных файлах. Номер такта начинается с нуля. Момент разряда внутри такта уточняют по смещению. Для проверки максимумов потенциала используйте [разбор Fig5](Fig5Pilot.md).
 
+### Как найти описание проекта
+
+В лаборатории снимите фильтры, включите показ всех серий и найдите вариант по имени. Проверьте назначение модели, условия расчёта и предложение для самостоятельного исследования. В Проектировщике воспользуйтесь командой **Window → Project Description**. Для архивного проекта сначала прочтите `README.md` рядом с `project.ini`. Открывайте копию всей папки. При сохранении программа может запомнить новое имя файла описания.
+
+В двух каталогах 340 вариантов указывают на 338 проектов. Из них 236 входят также в 849 проверяемых записей [внутреннего реестра](../GUI/ExperimentCatalog/Inventory.csv). Таким образом, число различных путей равно 338 + 849 − 236 = 951. Для 37 вариантов вне темы проверены отдельные предложения исследования. Ещё 92 записи оставлены в резерве.
+
+Для строк 310, 311, 924 и 925 добавлены описания в UTF-8. Прежние аннотации сохранены. В строке 310 отсутствуют `Model_00.xml` и `Parameters_00.xml`. Прочитайте [ограничения неполного архива](../../Bin/Configs/StructTrainClassic/2_seria_NT/README.md) до работы с ним. В строке 311 при сопоставлении учитывайте состояние девятого классификатора.
+
+[Результат проверки чтения](ProjectTextsEvidence.json) относится к виджету Qt в режиме QTextBrowser. На рабочей станции он прочитал 951 файл из дерева проектов. Для двух Windows и двух Linux отдельно собрали тот же виджет и проверили копии тех же текстов по контрольным суммам. Программа проверила непустой текст, отсутствие символа замены и четыре новых заголовка. На W08 при первом запуске Qt обнаружила несовместимые модули другой версии и непригодный шрифт. Повтор с заданными путями модулей Qt 5 и одним шрифтом дал тот же результат без этих предупреждений. Проверка не открывает модели и не подтверждает полноту файлов расчёта, научную корректность всех описаний, отрисовку в WebEngine или допустимость распространения.
+
 ### Какую программу запускать
 
 Чтобы открыть проект и видеть ход расчёта, выберите [запуск графического приложения](../../Bin/Help/ru/gui-start.html). При вызове `NeuroModeler --help` в установленном окружении проверьте адрес страницы на выбранном языке. В примере Проектировщика передайте `--calc-time 0.4` с точкой. Параметр задаёт предел модельного времени в секундах. Сопоставьте полученные ряды с контрольными. Само завершение процесса ещё не подтверждает результат.
@@ -41,11 +51,11 @@ python -B Scripts/StructuralTraining/check_manual.py
 python -B Scripts/ResearchPortal/guide_bundle.py --write
 python -B Scripts/ResearchPortal/guide_bundle.py
 python -B Scripts/ResearchPortal/test_guide_bundle.py
-cmake --build build --config Release --target NeuroModeler NeuroModelerPortal NeuroModelerConsole NeuroModelerDispatcher NeuroModelerCompute
+cmake --build build --config Release --target NeuroModeler NeuroModelerPortal NeuroModelerConsole NeuroModelerDispatcher NeuroModelerCompute ProjectTextsTest
 ctest --test-dir build -C Release -R '^ResearchPortal[.]Guide[.]' --no-tests=error -V
 ```
 
-Команды предполагают подготовленную сборку с `NMSDK_PORTAL_NETWORK=ON`, `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех шестнадцати сценариев — Source, Console, DesktopStart, ServiceStart, Startup, Designer, DesignActions, ComponentActions, WindowActions, NeuronLab, Training, Shared, Diagram, Tools, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
+Команды предполагают подготовленную сборку с `NMSDK_PORTAL_NETWORK=ON`, `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех семнадцати сценариев — Source, Console, ProjectTexts, DesktopStart, ServiceStart, Startup, Designer, DesignActions, ComponentActions, WindowActions, NeuronLab, Training, Shared, Diagram, Tools, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
 
 ### Исходная проверка этапа 11.01 в редакции 44860bd083
 
@@ -208,6 +218,10 @@ ctest --test-dir build -C Release --no-tests=error -R "^ResearchPortal[.](Guide|
 Open **Справка** in the local portal to search the Russian guide. The native manuals are available in [English](../../Bin/Help/en/index.html) and Russian. On the Calculate menu select a Fig5 action and press F1 without activating it. The [run guide](../../Bin/Help/en/portal-runs.html) explains confirmation, scheduled changes, recovery and replay. The [console guide](../../Bin/Help/en/console.html) includes Windows and Linux examples. Preserve case when looking up switches.
 
 Run the commands above after reviewing both editions. The portable web guide is embedded in the C++ executable. Rebuilding the reviewed data requires Python. Reading it does not. The [verification record](ManualEvidence.json) distinguishes address checks from live interactions. All 57 selected regression cases passed on the Windows workstation. Two Linux builds also passed the console examples, offscreen dialogs and Chromium and Firefox checks. Windows lists the additional alias `-?`. [Additional Windows builds](ManualWindowsEvidence.json) cover revision `44860bd083` on W08 and W15. Both passed console and dialog checks. W08 also ran Chromium. The Git-free build used a placeholder version and was identified by file digests. Coverage of the complete command and component inventories is still in progress.
+
+### Finding a project description
+
+Clear the laboratory filters and search all series by name. In Designer open **Window → Project Description**. For archived material, read the adjacent `README.md` first and work on a copy. The archive at inventory row 310 lacks two model files. Four descriptions now have UTF-8 versions. The [Qt text reader test](ProjectTextsEvidence.json) checked 951 distinct documents on three Windows and two Linux machines. This covers the QTextBrowser reader and the four new titles. It does not load the projects, assess their scientific claims or grant redistribution rights.
 
 ### Starting a program
 
