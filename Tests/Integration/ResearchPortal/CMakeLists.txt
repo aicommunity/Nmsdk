@@ -121,6 +121,14 @@ if(Python3_Interpreter_FOUND)
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/test_gui_start.py")
     add_test(NAME ResearchPortal.Guide.ServiceStart
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/test_service_start.py")
+    add_test(NAME ResearchPortal.PublishedAssets
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/portal_assets.py"
+                --exe "$<TARGET_FILE:NeuroModelerPortal>")
+    set_tests_properties(ResearchPortal.PublishedAssets PROPERTIES TIMEOUT 90)
+    if(WIN32)
+        set_tests_properties(ResearchPortal.PublishedAssets PROPERTIES ENVIRONMENT_MODIFICATION
+            "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>")
+    endif()
     add_test(NAME ResearchPortal.Guide.Source
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/guide_bundle.py")
     add_test(NAME ResearchPortal.Guide.Console
