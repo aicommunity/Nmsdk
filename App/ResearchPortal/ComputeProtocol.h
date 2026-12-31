@@ -177,4 +177,21 @@ inline bool validReply(const QJsonObject& query, const QJsonObject& response)
         if (!remaining.remove(item.toString())) return false;
     return response.value("compatible") == (remaining.size() == 3);
 }
+// The portal may ask its own dispatcher to repeat an inspection for the
+// course. The extra command and address classification never cross the LAN.
+inline bool portalRequest(const QJsonObject& value)
+{
+    if (value.value("action") != "courseServer") return request(value);
+    return value.size() == 2 && validServer(value.value("server").toString());
+}
+
+inline bool portalReply(QJsonObject query, QJsonObject response)
+{
+    if (query.value("action") == "courseServer") {
+        if (!portalRequest(query)) return false;
+        query.insert("action","inspectServer");
+        if (response.value("ok") == true && !response.take("externalAddress").isBool()) return false;
+    }
+    return validReply(query,response);
+}
 } // namespace NMSDK::portal::network

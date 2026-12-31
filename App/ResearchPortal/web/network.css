@@ -22,6 +22,10 @@
 #serverStatus:is([data-state=error],[data-state=incompatible]){background:#fff2df;color:#754613}
 #serverMissing{color:#754613}
 #serverResult{margin-top:20px}
+#courseServerForm{display:grid;min-width:0;gap:10px;margin:12px 0}
+#courseMachine{min-width:0;width:100%;padding:9px;font:inherit;border:1px solid #849f9a;border-radius:8px}
+#courseInspect{justify-self:start;white-space:normal;max-width:100%}
+#courseServerNote{color:var(--strong)}
 #serverComponents{margin-top:6px}
 .serverFacts,.serverHashes{display:grid;margin:14px 0 0;gap:7px 12px;font-size:15px}
 .serverFacts{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border-bottom:1px solid var(--stroke);padding-bottom:14px}

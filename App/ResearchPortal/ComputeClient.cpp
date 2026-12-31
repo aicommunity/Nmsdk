@@ -1,6 +1,7 @@
 #include "ComputeClient.h"
 #include "RunFiles.h"
 #include <QJsonDocument>
+#include <QNetworkInterface>
 
 namespace NMSDK::portal::network {
 namespace {
@@ -14,6 +15,21 @@ QString reason(Failure failure)
     case Failure::Unavailable: return "server_unavailable";
     }
     return "server_unavailable";
+}
+
+// Fail closed if there is no usable local interface to compare with.
+// An external address does not establish physical machine identity.
+bool externalAddress(const QHostAddress& address)
+{
+    bool ipv4 = false;
+    const auto mapped = address.toIPv4Address(&ipv4);
+    if (address.isNull() || address.isLoopback() || (ipv4 && (mapped >> 24) == 127)) return false;
+    bool usable = false;
+    for (const auto& local : QNetworkInterface::allAddresses()) {
+        if (address.isEqual(local,QHostAddress::TolerantConversion)) return false;
+        if (!local.isNull() && !local.isLoopback() && local.protocol() == address.protocol()) usable = true;
+    }
+    return usable;
 }
 
 bool matchesInspection(const QJsonObject& command, const QJsonObject& response,
@@ -43,6 +59,15 @@ void Client::handle(const QJsonObject& command, Reply reply)
     const auto target = peers_.constFind(command.value("server").toString());
     if (target == peers_.constEnd()) return reply(refuse("unknown_server"));
     const auto peer = target.value();
+    if (command.value("action") == "courseServer") {
+        const bool remote = externalAddress(peer.destination.address);
+        return handle({{"action","inspectServer"},{"server",command.value("server")}},
+                      [reply,peer,remote](QJsonObject result) {
+            if (result.value("ok") == true)
+                result.insert("externalAddress",remote && externalAddress(peer.destination.address));
+            reply(result);
+        });
+    }
     const auto project = projectBundle(project_);
     if (project.isEmpty()) return reply(refuse("project_changed"));
     const auto projectId = digest(compact(project));

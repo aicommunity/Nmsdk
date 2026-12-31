@@ -69,7 +69,7 @@ void serve(QLocalSocket* client, RunQueue& queue, DesktopDirectory& desktops,
             const auto response = compact(result) + '\n';
             if (client->write(response) != response.size()) client->abort();
         };
-        if (network::request(command)) {
+        if (network::portalRequest(command)) {
             expiry->start(network::socketTimeoutMs);
             return computes.handle(command,reply);
         }

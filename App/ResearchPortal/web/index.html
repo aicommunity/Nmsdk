@@ -976,6 +976,18 @@
             </dl>
           </details>
           <button type="button" class="primary" id="openShared" hidden>Открыть общий проект</button>
+          <details id="courseServer" hidden>
+            <summary>Практика по теме 08</summary>
+            <div>Сверьте номер с настройками второго компьютера. Повторный запрос проверит совместимость без запуска расчёта. Проверка адреса сама по себе не устанавливает, где физически находится сервер.</div>
+            <form id="courseServerForm">
+              <label for="courseMachine">Номер машины из настроек сервера</label>
+              <input id="courseMachine" inputmode="numeric" maxlength="20" required autocomplete="off">
+              <label><input type="checkbox" id="courseSeparate" required> Я проверил, что сервер работает на другом компьютере.</label>
+              <button type="submit" class="quiet" id="courseInspect">Сверить и записать в тетрадь</button>
+              <div id="courseServerNote" role="status"></div>
+            </form>
+            <a href="#course/08">К теме 08</a>
+          </details>
         </section>
       </section>
       <aside class="panel" aria-labelledby="serverProjectTitle">

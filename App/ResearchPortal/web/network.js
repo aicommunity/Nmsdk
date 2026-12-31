@@ -70,6 +70,7 @@ function status(state,text,code='') {
   note.textContent=text;
 }
 function reset() {
+  clearCourseServer();
   leaveShared();
   $('openShared').hidden=true;
   $('openShared').onclick=null;
@@ -109,11 +110,84 @@ function show(value,title) {
     missing.append(item);
   }
   result.dataset.server=value.server;
+  if(value.compatible) {
+    $('courseServer').hidden=false;
+    $('courseServerForm').onsubmit=e=>verifyCourseServer(e,value);
+  }
   result.hidden=false;
   $('openShared').hidden=!value.compatible;
   if(value.compatible) $('openShared').onclick=()=>openShared(value,title);
   status(value.compatible?'compatible':'incompatible',
     'Сервер «'+title+'» '+(value.compatible?'прошёл проверку для Fig5.':'не поддерживает все компоненты Fig5.'));
+}
+
+// This is an opt-in, read-only recheck. Old sessions and hidden or changed
+// selections must not receive credit when the user has left the exercise.
+let courseRequest;
+function clearCourseServer() {
+  courseRequest?.abort();
+  courseRequest=null;
+  $('courseServerForm').reset();
+  $('courseServerForm').onsubmit=null;
+  $('courseServerNote').textContent='';
+  $('courseInspect').disabled=false;
+  $('courseServer').open=false;
+  $('courseServer').hidden=true;
+}
+window.addEventListener('nm-course-clear',clearCourseServer);
+window.addEventListener('storage',event=>{
+  if((event.key===null || event.key==='NeuroModeler.course.v1') && event.newValue===null)
+    clearCourseServer();
+});
+async function verifyCourseServer(event,report) {
+  event.preventDefault();
+  const note=$('courseServerNote');
+  const current=()=>select.value===report.server && !result.hidden && !$('servers').hidden &&
+    $('courseServer').open && $('courseSeparate').checked &&
+    $('courseMachine').value.trim()===report.machine;
+  if(!event.isTrusted || pending || courseRequest || !report.compatible) return;
+  if(!current()) {
+    note.textContent='Сверьте номер с настройками второго компьютера.';
+    return;
+  }
+  const controller=courseRequest=new AbortController();
+  const active=()=>courseRequest===controller && current();
+  const timer=setTimeout(()=>controller.abort(),30000);
+  $('courseInspect').disabled=true;
+  note.textContent='Сверяем сведения о сервере…';
+  try {
+    const reply=await fetch('/api/servers',{method:'POST',cache:'no-store',redirect:'error',
+      headers:{'X-NeuroModeler':'portal','Content-Type':'application/json'},signal:controller.signal,
+      body:JSON.stringify({action:'courseServer',server:report.server})});
+    const {externalAddress,...value}=await reply.json();
+    if(!active()) return;
+    if(reply.status!==200 || !validReport(value,report.server) || !value.compatible ||
+       typeof externalAddress!=='boolean' ||
+       ['machine','member','binding','profileSha256','engineSha256','projectSha256','workspaceId','platform','qt']
+         .some(k=>value[k]!==report[k])) throw Error();
+    if(!externalAddress) {
+      note.textContent='Отдельный сетевой адрес не подтверждён. Для этой проверки выберите другой компьютер.';
+      return;
+    }
+    const hash=async values=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
+      new TextEncoder().encode(JSON.stringify(values)))),b=>b.toString(16).padStart(2,'0')).join('');
+    const runKey=await hash(['course-server/1',value.server,value.binding,value.workspaceId]);
+    const proofKey=await hash(['course-verification/1',runKey,crypto.randomUUID()]);
+    const {recordPractice}=await import('./course.js');
+    if(!active()) return;
+    const added=recordPractice({topic:'08',skill:'network',action:'compatibility',interface:'browser',
+      completedAt:Date.now(),runKey,proofKey});
+    note.textContent=added?'Совместимость проверена. Отметка добавлена.':'Эта проверка уже записана.';
+  } catch {
+    if(active()) note.textContent='Не удалось подтвердить совместимость. Проверьте выбранный сервер заново.';
+  } finally {
+    clearTimeout(timer);
+    if(courseRequest===controller) {
+      if(!current()) note.textContent='Сведения изменены. Повторите проверку.';
+      courseRequest=null;
+      $('courseInspect').disabled=false;
+    }
+  }
 }
 
 async function request(server='') {

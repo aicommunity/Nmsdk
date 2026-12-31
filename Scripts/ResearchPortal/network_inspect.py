@@ -163,6 +163,13 @@ def integrated(args, base, output):
             finally:
                 item.write_bytes(before)
         require(result["win"] == inspect(session, "win"), "Inspection unstable")
+        for name in ("win","partial"):
+            item = call(session, {"action":"courseServer", "server":name})
+            require(item.pop("externalAddress") is False and item == inspect(session,name),
+                    "A local network service cannot establish second-machine use")
+        call(session, {"action":"courseServer", "server":"win", "externalAddress":True}, 400)
+        require(call(session, {"action":"courseServer", "server":"other"}, 409)["error"] == "unknown_server",
+                "Unknown course server accepted")
         for key, value, reason in (("certificateSha256", pins["other"], "server_identity"),
                                    ("engineSha256", sha(args.partial), "server_changed"),
                                    ("machine", "32", "server_changed"), ("member", "152", "access_denied")):
