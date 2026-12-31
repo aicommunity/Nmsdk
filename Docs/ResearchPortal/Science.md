@@ -28,7 +28,7 @@
 
 ### Охват на 31 декабря 2026 года
 
-В [библиографии](Bibliography.json) 42 работы. Из них 12 представлены в двух каталогах программы и в этом разделе. Восемь работ имеют 25 ссылок из указателя сайта. У остальных 30 библиографических записей нет привязки к этим каталогам. Для их включения нужно найти конкретную реализацию и исходные данные, проверить права на распространение, установить соответствие рисунку или таблице. Число публикаций, для которых доступен переход к собственному расчёту из задания, равно 2 из 12.
+Для проверки номеров страниц и рисунков воспользуйтесь [указателем источников](ScienceSources.md). В [библиографии](Bibliography.json) 42 работы. Из них 12 представлены в двух каталогах программы и в этом разделе. Восемь работ имеют 25 ссылок из указателя сайта. У остальных 30 библиографических записей нет привязки к этим каталогам. Для их включения нужно найти конкретную реализацию и исходные данные, проверить права на распространение, установить соответствие рисунку или таблице. Число публикаций, для которых доступен переход к собственному расчёту из задания, равно 2 из 12.
 
 | Проверяемая связь | Объём и ограничения |
 | --- | --- |
@@ -55,7 +55,7 @@ ctest --test-dir build -C Release --no-tests=error -R "^ResearchPortal[.]Researc
 
 ## EN
 
-Open **Публикации → Все задания** at `#research`. Search by author, project or task number. The Russian materials cover 12 of 42 bibliography entries and 49 questions. A separate exercise at `#research/topic-110` examines measurement position in a cable model. This covers all 32 catalogue topics and 303 of 340 variants. The other 37 have no assigned topic.
+Use the [source register](ScienceSources.md) to locate figures and tables. Open **Публикации → Все задания** at `#research`. Search by author, project or task number. The Russian materials cover 12 of 42 bibliography entries and 49 questions. A separate exercise at `#research/topic-110` examines measurement position in a cable model. This covers all 32 catalogue topics and 303 of 340 variants. The other 37 have no assigned topic.
 
 At `#research/05.02`, compare the paper and both stored traces over 200 ms. For L = 4 they give 3, 4 and 4 discharges. For L = 1 they give 7, 8 and 7. Size and recharge coefficient changed together. The example cannot isolate their effects. Tasks 05.04, 08.04 and 15.02 retain explicit reference questions. Only [Fig5](Fig5Pilot.md) and [Iris2022](IrisPilot.md) provide a separate path to a fresh calculation.
 
