@@ -17,6 +17,15 @@ public:
         if (!laboratory::validCommand(request)) return reject("unavailable");
         const auto action = request.value("action");
         if (action=="labStatus") return result(execute(),action);
+        if (action=="labEvidence" || action=="trainingEvidence") {
+            // Never cache snapshots of the personal log as run receipts.
+            auto reply=execute();
+            if (reply.value("ok")==true) {
+                reply.insert("operation",action);
+                reply.insert("nonce",request.value("nonce"));
+            }
+            return reply;
+        }
 
         const bool reading = action=="labReceipt";
         const auto key = request.value("command").toString();

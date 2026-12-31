@@ -1,10 +1,43 @@
-"""Build the acceptance driver from a configured Release Ninja tree (Windows)."""
+"""Build an acceptance driver from a configured Release tree (Windows or Linux)."""
 import argparse
+import json
+import os
+import shutil
 import sys
 from pathlib import Path
 import re
 import shlex
 import subprocess
+import tempfile
+
+
+def designer_case(binary, case):
+    """Keep the application's runtime files and settings out of the installation."""
+    with tempfile.TemporaryDirectory(prefix="nm-designer-") as directory:
+        profile = Path(directory).resolve()
+        exe = profile / "local/runtime/Release" / binary.name
+        exe.parent.mkdir(parents=True)
+        shutil.copy2(binary, exe)
+        env = dict(os.environ, QT_QPA_PLATFORM="offscreen", NMSDK_LLM_ENABLE="0")
+        for key in ("TEMP", "TMP", "TMPDIR", "HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA",
+                    "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_RUNTIME_DIR",
+                    "NMSDK_PORTAL_TEST_HOME"):
+            env[key] = str(profile)
+        path = "PATH" if os.name == "nt" else "LD_LIBRARY_PATH"
+        env[path] = os.pathsep.join(filter(None, (str(binary.parent), env.get(path))))
+        result = subprocess.run([exe, case], cwd=exe.parent, env=env, stdin=subprocess.DEVNULL,
+                                stdout=subprocess.PIPE, timeout=60,
+                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        lines = result.stdout.splitlines()
+        if result.returncode or not lines:
+            raise SystemExit(f"DesignerPracticeTest {case} exited {result.returncode}: {result.stdout[-1200:]!r}")
+        report = json.loads(lines[-1])
+        rows = report["evidence"]
+        if (report["test"] != case or not isinstance(rows, list) or len(rows) != int(case == "pass")
+                or any(not re.fullmatch("[a-f0-9]{64}", row[k]) for row in rows for k in ("runKey", "proofKey"))):
+            raise SystemExit(f"Unexpected Designer practice result for {case}: {report}")
+        print(json.dumps(report, separators=(",", ":")))
+
 
 root=Path(__file__).resolve().parents[2]
 parser=argparse.ArgumentParser()
@@ -20,14 +53,22 @@ forms = parser.add_mutually_exclusive_group()
 forms.add_argument("--diagram", action="store_true")
 forms.add_argument("--tools-help", action="store_true")
 forms.add_argument("--other-tools-help", action="store_true")
+forms.add_argument("--course-designer", action="store_true")
+parser.add_argument("--designer-case", help="Run one case of an already built --course-designer probe")
 parser.add_argument("--watch",action="store_true")
 parser.add_argument("--lab",action="store_true")
 parser.add_argument("--labbench",action="store_true")
 args=parser.parse_args()
+if args.designer_case is not None and not args.course_designer:
+    parser.error("--designer-case requires --course-designer")
+if args.course_designer and any((args.layout, args.watch, args.scenarios, args.lab, args.labbench,
+                                 args.historical, args.holdout, args.diagnostic)):
+    parser.error("--course-designer requires its own test entry point")
+standalone = args.diagram or args.tools_help or args.other_tools_help or args.course_designer
 if args.other_tools_help: args.tools_help=True
 if args.lab:args.gui=True
 if args.watch: args.layout=True
-if args.layout or args.diagram or args.tools_help: args.gui=True
+if args.layout or standalone: args.gui=True
 if args.scenarios: args.gui=True
 build=args.build.resolve()
 exe="NeuroModeler" if args.gui else "NeuroModelerConsole"
@@ -35,6 +76,7 @@ target="StructuralGuiProbe" if args.gui else "StructuralSessionProbe"
 if args.scenarios: target="ScenarioProbe"
 if args.layout: target="GuiLayoutAudit"
 if args.diagram: target="ProxyHelpTest"
+if args.course_designer: target="DesignerPracticeTest"
 if args.tools_help: target="OtherToolsHelpTest" if args.other_tools_help else "ToolsHelpTest"
 if args.watch: target="WatchChannelChecks"
 if args.lab:target="NeuronLabProbe"
@@ -48,7 +90,15 @@ if args.holdout: target+="Holdout"
 if args.tag:
     assert args.tag.isalnum()
     target+=args.tag
-if args.diagram or args.tools_help:
+if args.course_designer:
+    if args.designer_case is not None:
+        designer_case(build / "runtime/Release" / (target + (".exe" if os.name == "nt" else "")),
+                      args.designer_case)
+        raise SystemExit
+    # Keep relative includes in the test anchored to the source directory.
+    entry = root / "Tests/Integration/ResearchPortal/DesignerPracticeTest.cpp"
+    text = f'#include "{entry.as_posix()}"\n'
+elif args.diagram or args.tools_help:
     name = 'ProxyHelpTest.cpp' if args.diagram else 'ToolsHelpTest.cpp'
     if args.other_tools_help: name='OtherToolsHelpTest.cpp'
     text=(root / 'Tests/Integration/ResearchPortal' / name).read_text(encoding='utf-8')
@@ -83,7 +133,7 @@ else:
     std::_Exit(status);
  }
 ''')
-if args.gui and not args.diagram and not args.tools_help and not args.scenarios and not args.layout and not args.lab:
+if args.gui and not standalone and not args.scenarios and not args.layout and not args.lab:
     text=text.replace('QApplication a(argc, argv);','QApplication a(argc, argv); a.setApplicationName("StructuralGuiProbe"); a.setProperty("uiTestIni",qEnvironmentVariable("NMSDK_GUI_OUT")+"/user.ini");')
 if args.layout:
     text=text.replace("    scenarios::ScenarioController controller;",
@@ -94,7 +144,7 @@ if args.layout:
         'if(!qEnvironmentVariableIsSet("LAYOUT_FIXED_SCALE")) QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);')
     text=text.replace('QApplication a(argc, argv);','QApplication a(argc, argv); a.setApplicationName("GuiLayoutAudit"); a.setProperty("uiTestIni",qEnvironmentVariable("LAYOUT_INI",qEnvironmentVariable("LAYOUT_OUT")+"/user.ini"));')
 (build/(target+".cpp")).write_text(text,encoding="utf-8")
-if sys.platform.startswith("linux") and (args.layout or args.lab or args.scenarios or args.diagram or args.tools_help) and (build / "Makefile").is_file():
+if sys.platform.startswith("linux") and (args.layout or args.lab or args.scenarios or standalone) and (build / "Makefile").is_file():
     # Use the configured Qt 5/6 GUI objects. Replace only main, and never
     # run the deployment commands or link over the production executable.
     app = build / "App/NeuroModeler"
@@ -117,7 +167,7 @@ if sys.platform.startswith("linux") and (args.layout or args.lab or args.scenari
     subprocess.run(link, cwd=app, check=True)
     raise SystemExit
 ninja=(build/"build.ninja").read_text(encoding="utf-8")
-if sys.platform.startswith("linux") and (args.scenarios or args.lab or args.diagram or args.tools_help):
+if sys.platform.startswith("linux") and (args.scenarios or args.lab or standalone):
     # Single-configuration Ninja. Use the same objects, flags, Qt and Rdk libraries.
     # Do not execute the deployment rule from the production link.
     edges=[]
@@ -148,6 +198,8 @@ assert len(edges)==2,len(edges)
 e="\n\n".join("build "+z.split("\nbuild ")[-1].removeprefix("build ") for z in edges)
 e=re.sub(r" \|\| [^\n]+","",e)
 e=re.sub(r"  POST_BUILD = .*","  POST_BUILD = cd .",e)
+if args.course_designer:
+    e=re.sub(r"/subsystem:windows\b", "/subsystem:console", e, flags=re.IGNORECASE)
 e=e.replace("  INCLUDES = ",f'  INCLUDES = -I"{source.parent}" -I"{root}/Libraries/Nmsdk-PulseLib" ')
 # Custom deployment roots must not mix test executables into the release kit.
 output = re.search(r"^build (\S*\\" + exe + r"\.exe): ", e, re.M).group(1)

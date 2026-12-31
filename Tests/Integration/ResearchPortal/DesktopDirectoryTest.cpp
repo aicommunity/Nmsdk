@@ -553,6 +553,117 @@ void labControl()
         {"control",fresh()},{"actor","desktop"},{"command",""},{"phase","paused"},{"hz",8000},
         {"ticks",1},{"childPid","408"}};
     LabCommands history;
+    {
+        const QJsonObject view{{"action","labEvidence"},{"id",id},{"pid",pid},{"nonce",fresh()}};
+        VERIFY(!designer::validCommand(view) && desktop::validCommand(view) && !desktop::mutates(view));
+        for (const auto& key:view.keys()) {
+            auto bad=view;
+            bad.remove(key);
+            VERIFY(!desktop::validCommand(bad));
+            bad.insert(key,7);
+            VERIFY(!desktop::validCommand(bad));
+        }
+        for (const auto& key:{"path","project","command","runId","control","actor","evidence"}) {
+            auto bad=view;
+            bad.insert(key,fresh());
+            VERIFY(!desktop::validCommand(bad));
+        }
+        const QJsonObject row{{"topic","01"},{"action","first-step"},{"skill","desktop"},{"interface","window"},
+                              {"runKey",QString(64,'a')},{"proofKey",QString(64,'b')},{"completedAt",10}};
+        int reads=0;
+        const auto response=[&](QJsonArray rows) {
+            return wire(history.handle(view,[&]{
+                ++reads;
+                return QJsonObject{{"ok",true},{"evidence",rows}};
+            }));
+        };
+        const auto empty=response({});
+        const auto first=response({row});
+        VERIFY(reads==2 && desktop::validReply(view,empty,pid) && desktop::validReply(view,first,pid));
+        VERIFY(!desktop::validReply(view,first,"408"));
+        auto another=view;
+        {
+            auto training=view;
+            training.insert("action","trainingEvidence");
+            VERIFY(desktop::validCommand(training) && !desktop::mutates(training));
+            auto proof=row;
+            proof.insert("topic","05");
+            proof.insert("action","iris-stage");
+            const auto loaded=wire(history.handle(training,[&]{
+                return QJsonObject{{"ok",true},{"evidence",QJsonArray{proof}}};
+            }));
+            VERIFY(desktop::validReply(training,loaded,pid));
+            VERIFY(!desktop::validReply(view,loaded,pid));
+            auto wrong=loaded;
+            wrong.insert("nonce",fresh());
+            VERIFY(!desktop::validReply(training,wrong,pid));
+            wrong=loaded;
+            wrong.insert("evidence",QJsonArray{row});
+            VERIFY(!desktop::validReply(training,wrong,pid));
+            auto duplicate=proof;
+            duplicate.insert("runKey",QString(64,'c'));
+            duplicate.insert("proofKey",QString(64,'d'));
+            wrong.insert("evidence",QJsonArray{proof,duplicate});
+            VERIFY(!desktop::validReply(training,wrong,pid));
+        }
+        {
+            auto inspect=view;
+            inspect.insert("action","designerEvidence");
+            VERIFY(designer::validCommand(inspect) && !desktop::mutates(inspect));
+            for (const auto& key:inspect.keys()) {
+                auto bad=inspect;
+                bad.remove(key);
+                VERIFY(!desktop::validCommand(bad));
+            }
+            auto proof=row;
+            proof.insert("topic","03");
+            proof.insert("action","reopen-diagram");
+            auto displayed=empty;
+            displayed.insert("operation","designerEvidence");
+            VERIFY(desktop::validReply(inspect,displayed,pid));
+            displayed.insert("evidence",QJsonArray{proof});
+            VERIFY(desktop::validReply(inspect,displayed,pid));
+            VERIFY(!desktop::validReply(inspect,displayed,"408"));
+            auto second=proof;
+            second.insert("runKey",QString(64,'f'));
+            second.insert("proofKey",QString(64,'e'));
+            displayed.insert("evidence",QJsonArray{proof,second});
+            VERIFY(!desktop::validReply(inspect,displayed,pid));
+            displayed.insert("evidence",QJsonArray{row});
+            VERIFY(!desktop::validReply(inspect,displayed,pid));
+            auto wrongWindow=first;
+            wrongWindow.insert("evidence",QJsonArray{proof});
+            VERIFY(!desktop::validReply(view,wrongWindow,pid));
+        }
+        another.insert("nonce",fresh());
+        VERIFY(!desktop::validReply(another,first,pid));
+        VERIFY(!desktop::validReply(view,response({row,row}),pid));
+        for (const auto& field:{"topic","skill","interface","action","runKey","proofKey","completedAt","cmd"}) {
+            auto bad=row;
+            bad.insert(field,"foreign");
+            VERIFY(!desktop::validReply(view,response({bad}),pid));
+        }
+        auto second=row;
+        second.insert("proofKey",QString(64,'c'));
+        VERIFY(!desktop::validReply(view,response({row,second}),pid));
+        second.insert("runKey",QString(64,'d'));
+        second.insert("completedAt",8);
+        VERIFY(!desktop::validReply(view,response({row,second}),pid));
+        second.insert("completedAt",10);
+        VERIFY(desktop::validReply(view,response({row,second}),pid));
+        for (const auto& time : {0.,1.5,double(QDateTime::currentMSecsSinceEpoch())+600000.}) {
+            second.insert("completedAt",time);
+            VERIFY(!desktop::validReply(view,response({second}),pid));
+        }
+        QJsonArray rows;
+        for (int i=1;i<=33;++i) {
+            auto item=row;
+            item.insert("proofKey",QString::number(i,16).rightJustified(64,'c'));
+            item.insert("runKey",QString::number(i,16).rightJustified(64,'a'));
+            rows.append(item);
+            VERIFY(desktop::validReply(view,response(rows),pid)==(i<=32));
+        }
+    }
     bool unintended=false;
     const auto missing=[&]{ unintended=true; return QJsonObject{{"ok",false},{"error","unavailable"}}; };
     const auto initial=wire(history.handle(read,[&]{return actual;}));

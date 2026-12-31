@@ -12,6 +12,8 @@
 #include "ComponentNames.h"
 #ifdef NMSDK_GUI_PRESENCE
 #include "Fig5LabChecks.h"
+#include "LabPracticeChecks.h"
+#include "SeriesPracticeChecks.h"
 #include "LabHelpChecks.h"
 #endif
 #ifdef Q_OS_WIN
@@ -505,6 +507,18 @@ inline void after(scenarios::ScenarioController& controller){
             if(qEnvironmentVariableIsSet("LAB_FONT")){auto f=qApp->font();f.setPointSize(13);qApp->setFont(f);}
             main->showNormal();main->resize(qEnvironmentVariableIntValue("LAB_WIDTH"),qEnvironmentVariableIntValue("LAB_HEIGHT"));
 #ifdef NMSDK_GUI_PRESENCE
+            if(mode=="course-series"){
+                seriesPracticeChecks(*main,w);
+                log("DONE "+mode);
+                main->close();
+                return;
+            }
+            if(mode=="course-lab"){
+                labPracticeChecks(*main,w);
+                log("DONE "+mode);
+                main->close();
+                return;
+            }
             if(mode=="fig5-measure" || mode=="fig5-read"){
                 fig5LabChecks(*main,w,mode=="fig5-read");
                 log("DONE "+mode);

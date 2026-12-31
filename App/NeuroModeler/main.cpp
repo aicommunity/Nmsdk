@@ -27,6 +27,7 @@
 #ifdef NMSDK_GUI_PRESENCE
 #include "DesktopPresence.h"
 #include "DesignerCommands.h"
+#include "DesignerPractice.h"
 #include "LabCommands.h"
 #include "NativeQueueDialog.h"
 #endif
@@ -545,9 +546,11 @@ int main(int argc, char *argv[])
 #ifdef NMSDK_GUI_PRESENCE
     // The local client and the IPC handler share a single revision history.
     NMSDK::portal::DesignerCommands designerCommands;
+    NMSDK::portal::DesignerPractice designerPractice;
     NMSDK::portal::LabCommands labCommands;
     NMSDK::portal::DesktopPresence presence;
     QPointer<NMSDK::lab::NeuronLabMainWindow> labHost;
+    QPointer<NMSDK::structural::ui::StructuralTrainingMainWindow> trainingHost;
 #endif
     scenarios::ScenarioController controller;
     using scenarios::local;
@@ -579,6 +582,7 @@ int main(int argc, char *argv[])
         strip->bindHost(&w);
         shell->installWindowMenuActions();
 #ifdef NMSDK_GUI_PRESENCE
+        designerPractice.install(w);
         designerCommands.install(w,presence,[&]{return projectLabel(application);},[&]{
             return designerHost && !controller.isSwitching() &&
                    controller.activeWindow()==designerHost.data();
@@ -635,7 +639,11 @@ int main(int argc, char *argv[])
         return designer;
     });
     controller.registry.add(NMSDK::structural::ui::trainingScenario(),[&]{
-        return std::make_unique<NMSDK::structural::ui::StructuralTrainingMainWindow>(application);
+        auto training=std::make_unique<NMSDK::structural::ui::StructuralTrainingMainWindow>(application);
+#ifdef NMSDK_GUI_PRESENCE
+        trainingHost=training.get();
+#endif
+        return training;
     });
     controller.registry.add(NMSDK::lab::labScenario(),[&]{
         auto window=std::make_unique<NMSDK::lab::NeuronLabMainWindow>();
@@ -750,20 +758,38 @@ int main(int argc, char *argv[])
     },[&](const QJsonObject& command) -> QJsonObject {
         if (NMSDK::portal::laboratory::validCommand(command)) {
             return labCommands.handle(command,[&]() -> QJsonObject {
+                if (command.value("action")=="trainingEvidence") {
+                    if (!trainingHost || controller.isSwitching() || controller.activeWindow()!=trainingHost.data() ||
+                        !trainingHost->isVisible() || trainingHost->isMinimized())
+                        return {{"ok",false},{"error","lab_unavailable"}};
+                    if (QApplication::activeModalWidget() || QApplication::activePopupWidget())
+                        return {{"ok",false},{"error","editor_busy"}};
+                    return {{"ok",true},{"evidence",trainingHost->courseEvidence()}};
+                }
                 if (!labHost || controller.isSwitching())
                     return {{"ok",false},{"error","lab_unavailable"}};
-                if (NMSDK::portal::laboratory::changesRun(command.value("action"))) {
+                const bool readingPractice=command.value("action")=="labEvidence";
+                if (readingPractice || NMSDK::portal::laboratory::changesRun(command.value("action"))) {
                     if (controller.activeWindow()!=labHost.data() || !labHost->isVisible() || labHost->isMinimized())
                         return {{"ok",false},{"error","lab_unavailable"}};
                     if (QApplication::activeModalWidget() || QApplication::activePopupWidget())
                         return {{"ok",false},{"error","editor_busy"}};
                 }
+                if (readingPractice) return {{"ok",true},{"evidence",labHost->courseEvidence()}};
                 return labHost->portalCommand(command);
             });
         }
         if(!designerHost || (command.value("action")!="receipt" &&
             (controller.isSwitching() || controller.activeWindow()!=designerHost.data())))
             return {{"ok",false},{"error","designer_unavailable"}};
+        if (command.value("action")=="designerEvidence") {
+            if (!designerHost->isVisible() || designerHost->isMinimized())
+                return {{"ok",false},{"error","designer_unavailable"}};
+            if (QApplication::activeModalWidget() || QApplication::activePopupWidget())
+                return {{"ok",false},{"error","editor_busy"}};
+            return {{"ok",true},{"operation","designerEvidence"},{"nonce",command.value("nonce")},
+                    {"evidence",designerPractice.courseEvidence()}};
+        }
         return designerCommands.handle(*designerHost,projectLabel(application),command);
     },[&]{ return opening.token(application); });
     if (opening.enabled() && !registered) {

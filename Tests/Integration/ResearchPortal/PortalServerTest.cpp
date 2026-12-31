@@ -495,6 +495,110 @@ void bridge(PortalServer& server, bool irisOnly=false)
         missingReceipt.insert("error","receipt_missing");
         labExchange(receipt,missingReceipt,409);
         labExchange(labRead,missingReceipt,502);
+        const QJsonObject view{{"action","labEvidence"},{"id",id},{"pid","51"},{"nonce",labStep.value("command")}};
+        const auto viewBody=encode(view);
+        for (const auto& route : {designerPost(viewBody),instancePost(viewBody),post(viewBody),
+                post(viewBody).replace("POST /api/runs ","POST /api/servers ")})
+            status(exchange(server,route),400);
+        status(exchange(server,labPost(viewBody).replace(origin,"")),403);
+        status(exchange(server,labPost(viewBody).replace(tag,"")),403);
+        for (const auto& bad : {QByteArray(viewBody).replace("}",",\"id\":\"17\"}"),
+                QByteArray(viewBody).replace("}",",\"file\":\"private\"}"),
+                QByteArray(viewBody).replace("\"pid\":\"51\"","\"pid\":51"),
+                QByteArray(viewBody).replace("\"nonce\"","\"command\""),
+                QByteArray(viewBody).replace("labEvidence","labStatus")})
+            status(exchange(server,labPost(bad)),400);
+        CHECK(received.isEmpty());
+        const QJsonObject row{{"topic","01"},{"skill","desktop"},{"action","first-step"},{"interface","window"},
+                              {"runKey",QString(64,'a')},{"proofKey",QString(64,'b')},{"completedAt",1234}};
+        const QJsonObject snapshot{{"ok",true},{"id",id},{"pid","51"},{"version",1},{"operation","labEvidence"},
+                                   {"nonce",view.value("nonce")},{"evidence",QJsonArray{row}}};
+        labExchange(view,snapshot,200);
+        for (const auto& field:{"pid","id","operation","nonce","version","private"}) {
+            auto bad=snapshot;
+            bad.insert(field,"not-public");
+            auto response=labExchange(view,bad,502);
+            CHECK(!response.contains("not-public") && !response.contains("outcome_unknown"));
+        }
+        auto altered=row;
+        altered.insert("path","not-public");
+        auto invalid=snapshot;
+        invalid.insert("evidence",QJsonArray{row,altered});
+        CHECK(!labExchange(view,invalid,502).contains("not-public"));
+        labExchange(labRead,snapshot,502);
+        labExchange(view,sample,502);
+        auto noLab=conflict;
+        noLab.insert("error","lab_unavailable");
+        labExchange(view,noLab,409);
+        labExchange(view,missingReceipt,502);
+        {
+            auto trainingView=view;
+            trainingView.insert("action","trainingEvidence");
+            const auto body=encode(trainingView);
+            for (const auto& route : {designerPost(body),instancePost(body),post(body),
+                    post(body).replace("POST /api/runs ","POST /api/servers ")})
+                status(exchange(server,route),400);
+            status(exchange(server,labPost(body).replace(tag,"")),403);
+            status(exchange(server,labPost(body).replace(origin,"")),403);
+            CHECK(received.isEmpty());
+            auto proof=row;
+            proof.insert("topic","05");
+            proof.insert("action","iris-stage");
+            auto trainingSnapshot=snapshot;
+            trainingSnapshot.insert("operation","trainingEvidence");
+            labExchange(trainingView,trainingSnapshot,502);
+            trainingSnapshot.insert("evidence",QJsonArray{proof});
+            labExchange(trainingView,trainingSnapshot,200);
+            labExchange(view,trainingSnapshot,502);
+            labExchange(trainingView,snapshot,502);
+            auto invalidSource=proof;
+            invalidSource.insert("interface","browser");
+            trainingSnapshot.insert("evidence",QJsonArray{invalidSource});
+            labExchange(trainingView,trainingSnapshot,502);
+        }
+        // Same address, distinct allowed skills and local API routes.
+        {
+            auto designerView=view;
+            designerView.insert("action","designerEvidence");
+            const auto body=encode(designerView);
+            for (const auto& route : {labPost(body),instancePost(body),post(body),
+                    post(body).replace("POST /api/runs ","POST /api/servers ")})
+                status(exchange(server,route),400);
+            status(exchange(server,designerPost(body).replace(origin,"")),403);
+            status(exchange(server,designerPost(body).replace(tag,"")),403);
+            for (const auto& bad : {QByteArray(body).replace("}",",\"id\":\"17\"}"),
+                    QByteArray(body).replace("}",",\"file\":\"private\"}"),
+                    QByteArray(body).replace("\"nonce\"","\"command\"")})
+                status(exchange(server,designerPost(bad)),400);
+            CHECK(received.isEmpty());
+            const auto checkEvidence=[&](QJsonObject response,int expected) {
+                reply=encode(response);
+                const auto http=exchange(server,designerPost(body));
+                status(http,expected);
+                CHECK(received.size()==1 && received.takeFirst()==body+'\n');
+                if (expected==200 || expected==409) CHECK(http.endsWith(reply));
+                else CHECK(!http.contains("not-public") && !http.contains("outcome_unknown"));
+            };
+            auto proof=row;
+            proof.insert("topic","03");
+            proof.insert("action","reopen-diagram");
+            auto designerSnapshot=snapshot;
+            designerSnapshot.insert("operation","designerEvidence");
+            checkEvidence(designerSnapshot,502);
+            designerSnapshot.insert("evidence",QJsonArray{proof});
+            checkEvidence(designerSnapshot,200);
+            checkEvidence(snapshot,502);
+            labExchange(view,designerSnapshot,502);
+            for (const auto& field:{"pid","id","operation","nonce","version","private"}) {
+                auto bad=designerSnapshot;
+                bad.insert(field,"not-public");
+                checkEvidence(bad,502);
+            }
+            auto notActive=conflict;
+            notActive.insert("error","designer_unavailable");
+            checkEvidence(notActive,409);
+            checkEvidence(noLab,502);
+        }
     }
     const QJsonObject newWindow{{"action","openFig5"},{"command",editObject.value("command")}};
     const QJsonObject pollWindow{{"action","openStatus"},{"command",editObject.value("command")}};

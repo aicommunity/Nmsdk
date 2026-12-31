@@ -1,5 +1,5 @@
 import {accept, actions, addAttempt, assess, destination, draftValues, latest, localRecord,
-        passed, revision, route, skills, storageKey, validate} from './course-model.js';
+        passed, readState, revision, route, skills, storageKey, validProof, validate} from './course-model.js';
 
 import {createArchiveProofs} from './course-proof.js';
 
@@ -53,6 +53,58 @@ function proofCount(state) {
 }
 // Only a host adapter which has verified the full action and its provenance should call this.
 // Neither a submitted answer, an archive, the location hash nor a DOM event is such an adapter.
+// A proof describes the observed operation. No claim is made about the
+// operator's identity. This allowlist is narrower than all the course skills.
+const laboratoryTopics=new Set(['01','02','04','06','07']);
+export function previewWindow(rows,source) {
+  const designer=source==='designer';
+  const training=source==='structural-training';
+  if(!designer && !training && source!=='neuron-lab') throw Error();
+  const snapshot=window.localStorage.getItem(storageKey);
+  const original=readState(snapshot);
+  const current=()=>window.localStorage.getItem(storageKey)===snapshot &&
+    $('courseNotice').hidden && JSON.stringify(book.load())===JSON.stringify(original);
+  if(!current()) throw Error();
+  const review=items=>{
+    if(!Array.isArray(items) || items.length>(designer||training?1:32)) throw Error();
+    const candidate=readState(snapshot);
+    const proofs=new Set(), runs=new Set();
+    let previous=0;
+    const signature=[], lines=[];
+    let added=0;
+    for(const row of items) {
+      if(!validProof(row) || row.skill!=='desktop' || row.interface!=='window' ||
+         (designer ? row.topic!=='03' : training ? row.topic!=='05' : !laboratoryTopics.has(row.topic)) || row.runKey===row.proofKey ||
+         row.completedAt<previous || proofs.has(row.proofKey) || runs.has(row.topic+row.runKey)) throw Error();
+      const contract=actions[row.topic+':desktop'];
+      const old=original.evidence.find(r=>r.topic===row.topic && r.action===row.action &&
+        r.interface==='window' && r.runKey===row.runKey);
+      if(old && old.proofKey!==row.proofKey) throw Error();
+      proofs.add(row.proofKey);
+      runs.add(row.topic+row.runKey);
+      previous=row.completedAt;
+      signature.push([row.topic,row.action,row.runKey,row.proofKey,row.completedAt]);
+      const fresh=accept(candidate,row);
+      if(fresh) added++;
+      lines.push({topic:row.topic, fresh, description:contract[2], when:date(row.completedAt)});
+    }
+    return {candidate,lines,added,signature:JSON.stringify(signature)};
+  };
+  const practiceReview=review(rows);
+  return {lines:practiceReview.lines, added:practiceReview.added, save(confirmed){
+    // Validate the entire second response before making a single local write.
+    const verified=review(confirmed);
+    if(verified.signature!==practiceReview.signature || !current()) throw Error();
+    if(!verified.added) return 0;
+    verified.candidate.evidence.sort((a,b)=>b.completedAt-a.completedAt);
+    const serialized=JSON.stringify(verified.candidate);
+    readState(serialized);
+    window.localStorage.setItem(storageKey,serialized);
+    updatePractice();
+    return verified.added;
+  }};
+}
+
 export function recordPractice(proof) {
   const added=book.change(state=>accept(state,proof));
   if(added) updatePractice();
@@ -119,6 +171,12 @@ function practice(topic,state) {
     entry.dataset.status=!contract?'manual':record.length?'verified':'pending';
     const reading=contract?.[0].startsWith('archive-');
     if(reading) entry.append(muted('Архивное задание. Подтверждает работу с готовой записью. Собственный запуск учитывается отдельно.'));
+    if(item.skill==='desktop' && (laboratoryTopics.has(topic.id) || ['03','05'].includes(topic.id)) &&
+       document.documentElement.dataset.dispatch==='on')
+      entry.append(p(topic.id==='03' ? 'Оставьте Проектировщик с повторно открытой схемой активным. В ' :
+        topic.id==='05' ? 'Оставьте «Структурное обучение» на паузе в конце шестого этапа. В ' :
+        'В том же сеансе оставьте окно «Нейронные эксперименты» активным. В ',
+        link('управлении','#control'),' выберите «Показать подтверждения» у нужного окна. Добавление в личный журнал выполняется отдельно.'));
     if(record.length) {
       const timeline=record.map(row=>el('li','',date(row.completedAt)+' · '+contract[2]));
       entry.append(el('strong','cr-good',reading?'Подтверждена работа с архивом':'Подтверждено локально'),el('ul','cr-proof',timeline));

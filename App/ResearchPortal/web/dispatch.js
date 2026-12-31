@@ -516,6 +516,152 @@ function designerButton(row) {
   button.setAttribute('aria-expanded',String(selected));
 }
 
+// Never issue a personal request from discovery, status polling or retries.
+let practiceSession;
+function eligibleForPractice(item,source=item?.active) {
+  return !!item && item.active===source && item.connection==='online' && !item.switching &&
+    (source==='neuron-lab' ? !!item.lab : ['designer','structural-training'].includes(source) && item.project.open) &&
+    item.windows.some(w=>w.scenario===source && w.visible && !w.minimized);
+}
+function practiceButton(row,item) {
+  if(!$('nativePractice') || !['neuron-lab','designer','structural-training'].includes(item.active)) return;
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='quiet';
+  button.dataset.action='practice';
+  button.dataset.source=item.active;
+  button.setAttribute('aria-controls','nativePractice');
+  button.setAttribute('aria-label','Показать подтверждения практики, PID программы '+item.pid);
+  button.textContent='Показать подтверждения';
+  button.disabled=!eligibleForPractice(item);
+  row.append(button);
+}
+function currentPractice(s) {
+  if(!s || s!==practiceSession || !active() || $('instancePanel').dataset.state!=='ready') return false;
+  return eligibleForPractice(lastInstances.find(item=>item.id===s.id && item.pid===s.pid),s.source);
+}
+function hidePractice(returnFocus=false) {
+  const s=practiceSession;
+  if(!s) return;
+  practiceSession=null;
+  s.request?.abort();
+  s.panel.hidden=true;
+  s.list.replaceChildren();
+  s.note.textContent=s.owner.textContent='';
+  s.save.hidden=true;
+  if(returnFocus) [...$('instances').children].find(row=>
+    row.dataset.instanceId===s.id && row.dataset.pid===s.pid)?.querySelector('[data-action="practice"]')?.focus();
+}
+function syncPractice() {
+  if(practiceSession && !currentPractice(practiceSession)) hidePractice();
+}
+async function loadPractice(s,confirm) {
+  if(!currentPractice(s) || s.request) return;
+  const c=s.request=new AbortController();
+  s.save.disabled=true;
+  s.note.textContent=confirm?'Проверяем, что записи не изменились…':'Запрашиваем подтверждения у выбранного окна…';
+  try {
+    // Relates one reply to one request. It cannot prove who used the program.
+    const nonce=crypto.randomUUID();
+    const designer=s.source==='designer';
+    const action=designer?'designerEvidence':s.source==='structural-training'?'trainingEvidence':'labEvidence';
+    const [reply,course]=await Promise.all([
+      request(designer?'/api/designer':'/api/lab',{action,id:s.id,pid:s.pid,nonce},c),
+      import('./course.js')
+    ]);
+    if(!currentPractice(s)) return;
+    if(Object.keys(reply).length!==7 || reply.ok!==true || reply.version!==1 || reply.operation!==action ||
+       reply.id!==s.id || reply.pid!==s.pid || reply.nonce!==nonce || !Array.isArray(reply.evidence)) throw Error();
+    if(confirm) {
+      const count=s.practiceReview.save(reply.evidence);
+      s.practiceReview=null;
+      s.list.replaceChildren();
+      s.save.hidden=true;
+      s.note.textContent='В личный журнал добавлено записей — '+count+'.';
+      s.note.focus({preventScroll:true});
+      return;
+    }
+    const practiceReview=s.practiceReview=course.previewWindow(reply.evidence,s.source);
+    for(const entry of practiceReview.lines) {
+      const li=document.createElement('li');
+      li.dataset.topic=entry.topic;
+      li.dataset.fresh=entry.fresh;
+      const title=document.createElement('strong');
+      title.textContent='Тема '+entry.topic+' · '+entry.when+(entry.fresh?'':' · уже в журнале');
+      li.append(title,document.createElement('br'),entry.description);
+      s.list.append(li);
+    }
+    s.note.textContent=!practiceReview.lines.length ? 'В этом окне пока нет подтверждённых действий.' :
+      practiceReview.added ? 'Можно добавить в личный журнал — '+practiceReview.added+'.' : 'Все записи уже есть в личном журнале.';
+    s.save.hidden=!practiceReview.added;
+    s.save.disabled=!practiceReview.added;
+  } catch(error) {
+    if(s!==practiceSession) return;
+    s.practiceReview=null;
+    s.list.replaceChildren();
+    s.save.hidden=true;
+    s.note.textContent=error instanceof Rejection ? error.message :
+      confirm ? 'Журнал не изменён. Проверьте доступность хранилища и заново запросите записи из окна.' :
+      'Не удалось получить подтверждения. Убедитесь, что окно открыто, программа поддерживает передачу и доступен личный журнал.';
+    s.note.focus({preventScroll:true});
+  } finally {s.request=null;}
+}
+function bindPractice() {
+  if(!$('courseNotice') || !$('labControl')) return;
+  const create=(tag,id,text='')=>{
+    const node=document.createElement(tag);node.id=id;node.textContent=text;return node;
+  };
+  const panel=create('section','nativePractice');
+  panel.className='panel';
+  panel.setAttribute('aria-labelledby','nativePracticeTitle');
+  panel.hidden=true;
+  const title=create('h3','nativePracticeTitle','Подтверждения из окна программы');
+  title.tabIndex=-1;
+  const owner=create('p','nativePracticeOwner');
+  const help=create('p','nativePracticeHint',
+    'Окно передаёт проверенные действия текущего сеанса без имён и путей. Записи появятся только в личном журнале этого браузера для текущего адреса портала. Они не удостоверяют личность.');
+  const note=create('p','nativePracticeNote');
+  note.setAttribute('role','status');
+  note.tabIndex=-1;
+  const list=create('ol','nativeEvidenceRows');
+  const save=create('button','nativeImport','Добавить в личный журнал');
+  const close=create('button','nativeCancel','Закрыть');
+  const course=create('a','nativeCourseLink','Открыть курс');
+  course.href='#course';
+  save.type=close.type='button';
+  save.className='primary';close.className='quiet';
+  const actions=create('div','nativePracticeActions');
+  actions.className='storageButtons';
+  actions.append(save,close,course);
+  panel.append(title,owner,help,note,list,actions);
+  $('labControl').before(panel);
+  $('instances').addEventListener('click',event=>{
+    const button=event.target.closest('button[data-action="practice"]');
+    if(!event.isTrusted || !button || button.hidden || button.disabled) return;
+    hidePractice();
+    const {instanceId:id,pid}=button.closest('li').dataset;
+    const source=button.dataset.source;
+    const s=practiceSession={id,pid,source,panel,owner,note,list,save};
+    if(!currentPractice(s)) return hidePractice();
+    panel.hidden=false;
+    save.hidden=true;
+    owner.textContent='Экземпляр '+id+' · PID '+pid+' · '+scenarios[source];
+    title.focus();
+    loadPractice(s,false);
+  });
+  save.addEventListener('click',event=>{
+    if(event.isTrusted && !save.disabled && !save.hidden && practiceSession?.practiceReview)
+      loadPractice(practiceSession,true);
+  });
+  close.addEventListener('click',()=>hidePractice(true));
+  panel.addEventListener('keydown',event=>{if(event.key==='Escape') hidePractice(true);});
+  window.addEventListener('nm-course-clear',()=>hidePractice());
+  window.addEventListener('storage',event=>{
+    if((event.key===null || event.key==='NeuroModeler.course.v1') && !event.newValue) hidePractice();
+  });
+  window.addEventListener('pagehide',()=>hidePractice());
+}
+
 function instanceRow(item) {
   const {id,pid,connection,active,switching,windows,project}=item;
   if(Object.keys(item).length!==(Object.hasOwn(item,'lab') ? 8 : 7) ||
@@ -557,6 +703,7 @@ function instanceRow(item) {
   if(project.open) row.querySelector('.projectChannels').textContent='Число каналов — '+project.channels;
   row.querySelector('button').setAttribute('aria-label','Параметры Проектировщика, PID '+pid);
   renderLab(row,item,current);
+  practiceButton(row,item);
   designerButton(row);
   return row;
 }
@@ -572,10 +719,12 @@ function showInstances(state,note,rows=[]) {
     const action=document.activeElement.dataset.action;
     list.replaceChildren(...rows);
     if(focused) rows.find(row=>row.dataset.instanceId===focused.instanceId && row.dataset.pid===focused.pid)
-      ?.querySelector(action==='lab' ? '[data-action="lab"]' : '[data-action="inspect"]').focus({preventScroll:true});
+      ?.querySelector(action==='lab' ? '[data-action="lab"]' :
+                      action==='practice' ? '[data-action="practice"]' : '[data-action="inspect"]')?.focus({preventScroll:true});
   }
   renderOpening();
   syncLab();
+  syncPractice();
 }
 
 async function pollInstances() {
@@ -2790,6 +2939,7 @@ export function start(archiveReady) {
   bindDiscard();
   bindDesigner();
   bindLab();
+  bindPractice();
   bindOpening();
   bindInteractive($('startInteractive'),$('startPaused'),$('interactiveHint'));
   restorePending();
@@ -2836,6 +2986,7 @@ export function start(archiveReady) {
     }
   });
   function visibility() {
+    hidePractice();
     if(active()) showInstances('loading','Запрашиваем сведения об окнах…');
     else syncLab();
     pollInstances();
