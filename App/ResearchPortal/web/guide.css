@@ -8,6 +8,8 @@
 .guideField svg{color:var(--muted);flex:none}
 #guideSearch{width:0;flex:1;min-width:0;border:0;background:transparent;padding:6px 0;font-size:15px}
 #guideStatus{margin:8px 0 24px;font-size:15px}
+#guideComponentEntry{margin-top:12px;font-size:15px}
+#guideComponentEntry a{display:inline-block;padding:6px 0}
 #guideContents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 #guideContents h2{display:flex;gap:10px;align-items:baseline}
 #guideContents h2 span{color:var(--green);font-size:14px;letter-spacing:.04em}
