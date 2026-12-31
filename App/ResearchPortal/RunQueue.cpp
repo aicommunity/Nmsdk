@@ -75,6 +75,34 @@ Interface originOf(const QJsonObject& entry)
     return entry.value("initiatedBy") == "window" ? Interface::Window : Interface::Browser;
 }
 
+// A run's initiator alone does not identify who resumed it. Only a
+// single resume from the initial pause has an unambiguous boundary.
+QString initialWindowResume(const QJsonObject& row, const QJsonObject& journal)
+{
+    if (row.value("experiment") != "neuron:variant:Fig5" || row.contains("mode") ||
+        row.contains("replayOf") || originOf(row) != Interface::Browser)
+        return {};
+    const auto submit = row.value("submission").toString();
+    const auto resume = row.value("command").toString();
+    const auto accepted = journal.value(submit).toObject();
+    const auto continued = journal.value(resume).toObject();
+    const auto request = accepted.value("request").toObject();
+    const auto action = continued.value("request").toObject();
+    const auto id = row.value("id");
+    if (submit == resume || accepted.value("id") != id || continued.value("id") != id ||
+        request.value("action") != "submit" || request.value("command") != submit ||
+        request.value("experiment") != row.value("experiment") || request.value("paused") != true ||
+        request.contains("mode") || originOf(accepted) != Interface::Browser ||
+        action.value("action") != "resume" || action.value("command") != resume ||
+        action.value("id") != id || originOf(continued) != Interface::Window)
+        return {};
+    for (auto it = journal.constBegin(); it != journal.constEnd(); ++it) {
+        if (it.key() != submit && it.key() != resume && it.value().toObject().value("id") == id)
+            return {};
+    }
+    return digest(resume.toUtf8());
+}
+
 bool validRequest(const QJsonObject& request, Interface origin)
 {
     // Both clients use the same flat schema. Only the browser can request
@@ -916,6 +944,10 @@ QJsonObject RunQueue::result(int index)
     }
     if (!job.initial.source.isEmpty()) response.insert("source",designer::publicSource(job.initial.source));
     if (job.run.initiatedBy == Interface::Window) response.insert("initiatedBy","window");
+    if (matches) {
+        const auto resume = initialWindowResume(row,commands_);
+        if (!resume.isEmpty()) response.insert("windowResume",resume);
+    }
     addComparison(row,response);
     return response;
 }
