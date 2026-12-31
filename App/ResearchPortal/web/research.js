@@ -1,0 +1,495 @@
+// The reader only loads the embedded edition. Calculation and progress belong to the separate lessons.
+const $=id=>document.getElementById(id);
+const root=$('researchBody');
+const view={query:'',ref:'',type:'',pilot:false};
+const lesson=new Map([['28.01','#fig5'],['30.01','#iris2022']]);
+const number=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:9});
+const fmt=v=>typeof v==='number'?number.format(v):String(v);
+const lower=s=>s.toLowerCase().replaceAll('ё','е');
+const route=id=>'#research/'+id;
+let book, loading, all, lastId;
+
+function el(tag,cls='',text){
+  const n=document.createElement(tag);
+  if(cls)n.className=cls;
+  if(text!==undefined)n.textContent=text;
+  return n;
+}
+function wrap(tag,cls,...kids){const n=el(tag,cls);n.append(...kids);return n;}
+function para(t){return el('p','',t);}
+function link(href,text,cls=''){
+  const n=el('a',cls,text);
+  n.href=href;
+  if(!href.startsWith('#')){
+    const u=new URL(href);
+    if(u.protocol!=='https:' || !['neuromodeler.ru','doi.org','ceur-ws.org','www.elibrary.ru'].includes(u.host))
+      throw Error();
+    n.target='_blank';n.rel='noopener noreferrer';
+    n.append(el('span','rsExt',' ↗'));
+  }
+  return n;
+}
+function button(text,action,cls='quiet'){
+  const b=el('button',cls,text);
+  b.type='button';b.onclick=action;return b;
+}
+function details(label,...content){return wrap('details','rsDetails',el('summary','',label),...content);}
+function table(caption,columns,rows){
+  const t=el('table','rsTable');
+  t.append(el('caption','',caption));
+  const head=t.createTHead().insertRow();
+  for(const col of columns){const th=el('th','',col);th.scope='col';head.append(th);}
+  const body=t.createTBody();
+  for(const row of rows){
+    const tr=body.insertRow();
+    row.forEach((v,i)=>{
+      const cell=el(i?'td':'th','',fmt(v));
+      if(!i)cell.scope='row';
+      cell.dataset.label=columns[i];tr.append(cell);
+    });
+  }
+  return t;
+}
+function tag(text,caution=false){return el('span',caution?'rsTag rsCaution':'rsTag',text);}
+function actionLink(item){
+  return link(item.lesson,item.id==='28.01'?'Измерить в Fig5':'Разобрать этапы в Iris2022','quiet');
+}
+function option(id,text,items){
+  const control=el('select');control.id=id;
+  control.add(new Option(text,''));
+  for(const [k,v] of items)control.add(new Option(v,k));
+  return control;
+}
+function changedTitle(title){
+  $('researchTitle').textContent=title;
+  document.title=title+' · NeuroModeler';
+}
+function matches(row,words){
+  return (!view.ref || view.ref===String(row.work.ref)) && (!view.type || view.type===row.item.relation)
+    && (!view.pilot || row.item.lesson) && words.every(s=>row.search.includes(s));
+}
+function catalog(returning){
+  changedTitle('Разбор публикаций');
+  const search=el('input');search.type='search';search.id='researchSearch';
+  search.placeholder='Тема, автор, вариант или номер';search.value=view.query;
+  const refs=option('researchWork','Все работы',book.works.map(w=>[w.ref,
+    '['+w.ref+'] '+w.authors.split(',')[0]+' · '+w.year]));
+  const type=option('researchType','Все связи',Object.entries(book.relationLabels));
+  const only=el('input');only.type='checkbox';only.id='researchOnly';
+  const reset=button('Сбросить',()=>{search.value=refs.value=type.value='';only.checked=false;update();search.focus();});
+  refs.value=view.ref;type.value=view.type;only.checked=view.pilot;
+  const total=el('p','rsCount');total.id='researchCount';total.setAttribute('role','status');
+  const panel=wrap('div','panel rsFilters',
+    wrap('div','rsInputs',wrap('label','','Поиск',search),wrap('label','','Публикация',refs),
+      wrap('label','','Связь с работой',type)),
+    wrap('div','rsTools',wrap('label','',only,'Только с практикумом'),reset,total));
+  const list=el('div','rsList');list.id='researchList';
+  let previous;
+  function update(){
+    Object.assign(view,{query:search.value,ref:refs.value,type:type.value,pilot:only.checked});
+    const terms=lower(search.value.trim()).split(/\s+/);
+    const rows=all.filter(row=>matches(row,terms));
+    total.textContent='Работ '+new Set(rows.map(r=>r.work)).size+' из '+book.works.length+
+      ' · Заданий '+rows.length+' из '+all.length;
+    previous=undefined;list.replaceChildren();
+    for(const {work,item} of rows){
+      if(previous!==work){
+        previous=work;
+        const info=wrap('div','rsBook',el('p','rsMeta','['+work.ref+'] · '+work.year),
+          el('h2','',work.title),el('p','rsSmall',work.authors));
+        list.append(wrap('article','panel rsWork',info,el('div','rsQuestions')));
+      }
+      const a=link(route(item.id),'','rsQuestion');
+      a.dataset.study=item.id;
+      const meta=wrap('span','rsRow',el('span','rsIndex',item.id),el('span','',item.topicTitle));
+      if(item.lesson)meta.append(tag('Практикум'));
+      if(item.status==='disputed')meta.append(tag('Нужна сверка',true));
+      a.append(meta,el('span','rsAsk',item.question));
+      list.lastElementChild.lastElementChild.append(a);
+    }
+    if(!rows.length)list.append(para('Задания не найдены. Измените запрос или сбросьте фильтры.'));
+  }
+  search.oninput=refs.onchange=type.onchange=only.onchange=update;
+  const topic=link(route('topic-110'),'Кабельная модель · где измерен максимум?');
+  topic.id='cableOpen';
+  root.replaceChildren(el('p','rsLead','Начните с исследовательского вопроса. Изучите сохранённые данные и сверьте свой вывод. В Fig5 и Iris2022 можно отдельно выполнить расчёт.'),
+    wrap('div','rsIntro',el('span','rsSmall','Пример измерения'),link(route('05.02'),'Сколько разрядов в пачке?')),
+    wrap('div','rsIntro',el('span','rsSmall','Самостоятельная тема 110'),topic),panel,list,
+    el('p','rsSmall',book.notice));
+  update();
+  if(returning && lastId){
+    const back=lastId==='topic-110'?topic:list.querySelector('[data-study="'+lastId+'"]');
+    if(back){back.focus({preventScroll:true});back.scrollIntoView({block:'center'});}
+  }
+}
+function marker(work,code){
+  const id=Number(code.slice(1));
+  const spot=work.locators.find(s=>code[0]==='F'?s.figures.includes(id):
+    code[0]==='T'?s.tables.includes(id || null):s.filePage===id);
+  if(!spot)throw Error();
+  const what=code[0]==='F'?'Рис. '+id:code[0]==='T'?(id?'Табл. '+id:'Таблица без номера'):'Текст';
+  let where=spot.printPage?'с. '+spot.printPage:'лист '+spot.filePage;
+  if(spot.volumeFilePage)where+=' · лист выпуска '+spot.volumeFilePage;
+  return what+' · '+where;
+}
+function provenance(w,x){
+  const loc=wrap('ul','rsLoc',...x.markers.map(m=>el('li','',marker(w,m))));
+  const links=el('div','rsLinks');
+  if(w.sourceUrl)links.append(link(w.sourceUrl,w.doi?'DOI '+w.doi:
+    w.sourceUrl.includes('elibrary.ru')?'Карточка в eLIBRARY':'Публикация'));
+  links.append(link(w.bibliography,'Библиография ['+w.ref+']'),link(x.url,'Материалы сайта · '+x.page));
+  const title=el('h2','','Первоисточник');
+  const box=wrap('aside','panel rsSource',title,el('h3','',w.title),para(w.authors),el('p','rsSmall',w.edition),
+    el('h3','','Где искать'),para(w.pageBasis),loc,links);
+  const scope=[x.registered?'Тема связана с работой в каталоге программы.':'Этой связи нет в каталоге программы.',
+    x.citedOnPage?'Страница сайта ссылается на работу.':'На странице сайта нет ссылки на эту работу.',
+    x.listedInIndex?'В библиографии есть обратная ссылка.':'В библиографии нет обратной ссылки на эту страницу.'];
+  box.append(details('Редакция и привязка',para(w.limits),para(scope.join(' '))));
+  const variants=x.variants.map(s=>el('li','',s.split(':').at(-1)));
+  box.append(details('Связанные варианты · '+variants.length,
+    para('Перечень относится к теме. Вывод ограничен условиями данного задания.'),
+    wrap('ul','rsVariants',...variants)));
+  return box;
+}
+function traceBlock(d){
+  const div=el('div','rsData');
+  div.append(el('p','rsSmall',fmt(d.rows)+' тактов · '+fmt(d.nominalHz)+' Гц · шаг '+fmt(d.stepUs)+' мкс'));
+  if(d.mode===1)div.append(para('Генерация разрядов отключена. Участков тела '+d.Ns+', длина дендрита '+d.Nd+'.'));
+  div.append(table('Передние фронты',['Сигнал','Всего','Первые такты'],
+    Object.entries(d.fronts).map(([k,r])=>[k,r.count,r.firstThreeTicks.length?r.firstThreeTicks.join(', '):'Нет фронтов'])));
+  if(d.counts32000)div.append(table('Два окна наблюдения',['Сигнал','Первые 32 000','Вся запись','Последний такт события'],
+    Object.keys(d.counts32000).map(k=>[k,d.counts32000[k],d.fronts[k].count,d.lastTicks[k]])));
+  if(d.range)div.append(table('Диапазоны сигналов',['Сигнал','Минимум','Максимум'],
+    Object.entries(d.range).map(([k,x])=>[k,...x])));
+  if(d.maximum!==undefined)div.append(table('Потенциал в условных единицах',['Перед первым','Перед вторым','Максимум'],
+    [[...d.beforePulses,d.maximum]]));
+  if(d.lastInputTick!==undefined)div.append(para('Последний передний фронт входного сигнала приходится на такт '+d.lastInputTick+'.'));
+  if(d.lastFiveTicks)div.append(para('Пять последних фронтов Multi.Signal приходятся на такты '+d.lastFiveTicks.join(', ')+'.'));
+  if(d.points)div.append(table(d.points[0].unit==='ms'?'Задержка, мс':'Максимум потенциала, условные единицы',
+    ['Точка','Архив','По графику','Контрольный столбец'],d.points.map(x=>[x.case,x.archive,x.graph,x.native])));
+  for(const [cell,events] of Object.entries(d.events||{})){
+    div.append(table('Разряды · '+cell,['Такт','Смещение, мс','Время, мс'],events.map(x=>[x.tick,x.offsetMs,x.timeMs])));
+    if(d.firstPeakMs)div.append(para('Вершина на участке 105–200 мс по концу такта · '+fmt(d.firstPeakMs[cell])+' мс.'));
+  }
+  return div;
+}
+
+// Preserve distinctions between classification by object, paired outputs and aggregate totals.
+function dataBlock(name) {
+  const d=book.evidence[name], rows=Object.entries(d);
+  if(d.fronts)return traceBlock(d);
+  const outcomes=['Верный одиночный','Ошибочный одиночный','Нет ответа','Несколько'];
+  const numbers=x=>[x.correct,x.wrong,x.silent,x.multiple];
+  const errors=series=>table('Ошибки на 150 объектах',['Этап','Число ошибок'],series.map((n,i)=>[i+1,n]));
+  switch(name){
+    case 'figure04':return table('Метки на рисунке 4',['Вход','Mixed','Slow','Первый вход, с'],
+      [[d.input,d.Mixed,d.Slow,d.firstInputS]]);
+    case 'cold22':return table('Обучение на объекте № 22',['Вариант','Итерации','Такты','Время модели, с'],
+      rows.map(([k,r])=>[k,r.iterations,r.ticks,r.seconds]));
+    case 'Mixed':
+    case 'Equal':{
+      const summary=table('Обучение за всю серию',['Режим','Паттерны','Время модели, с'],
+        rows.map(([k,r])=>[k,r.patterns,r.modelSeconds]));
+      if(d.A.steps22===undefined)return summary;
+      return wrap('div','rsData',summary,para('В режиме Equal-22-A для обучения на объекте № 22 потребовалось '+fmt(d.A.steps22)+' итерации.'));
+    }
+    case 'presetIII':return table('Результаты проверки при лимите '+d.C.limitSeconds+' с в режиме C',
+      ['Режим','Проверено структур','Получено ответов','Не завершено'],
+      rows.map(([k,r])=>[k,r.patterns,r.spikes,r.unfinished??0]));
+    case 'fixed22':return table('Число предъявлений',['Режим','Всего','Завершение','Эффективные шаги'],
+      rows.map(([k,r])=>[k,r.total,r.tail,r.effective]));
+    case 'MC01':
+    case 'MC02':
+    case 'Spike':return table('Решения по '+d.n+' объектам',['Прототипы по классам',...outcomes],
+      [[d.counts,...numbers(d)]]);
+    case 'holdout':{
+      const data=rows.map(([key,r])=>[key.split('-')[0]+' · '+fmt(r.threshold*1000),r]);
+      return wrap('div','rsData',
+        table('Оценка пар «объект — выход»',['Вариант · порог, мВ','Сбалансированная точность'],
+          data.map(([label,r])=>[label,r.ba])),
+        table('Решения по объектам',['Вариант · порог, мВ',...outcomes],
+          data.map(([label,r])=>[label,...numbers(r)])));
+    }
+    case 'Iris2022':return wrap('div','rsData',
+      table('Изменённые ответы',['Объект','Этап 4','Этап 5'],d.answers04to05),
+      table('Сохранение ответа',['Этап','Ответ на № 51','Ответ на № 61','Ложные срабатывания','Пропуски'],
+        Object.entries(d.selectivity).map(([k,r])=>[k,r.iris51,r.iris61,r.fp,r.fn])),errors(d.errors));
+    case 'IrisOrder':return wrap('div','rsData',
+      table('Все различия в решениях',['Этап','Объект','Iris2022','IrisOrder'],
+        d.changes.map(x=>[x.stage,x.object,x.Iris2022,x.IrisOrder])),errors(d.errors));
+    case 'epoch-51-61':return errors(d.console);
+    case 'IrisMean2022':return table('Средний паттерн',['В публикации','В реконструкции','Ложные срабатывания','Пропуски'],
+      [[d.paper.errors,d.control.errors,d.control.fp,d.control.fn]]);
+    case 'mean':return wrap('div','rsData',
+      table('Число ошибок',['Столбец исторической таблицы','Ошибки'],
+        [['Архив',d.archive],['Текущая версия в отчёте',d.current],['Совместимый режим',d.compat],['Реконструкция',d.reconstruction]]),
+      table('Сопоставление ответов на одни и те же 150 объектов',['Показатель','Объекты'],
+        [['Расхождения архива и совместимого режима',d.archiveVsCompat],
+         ['Ошибки архива, исправленные в реконструкции',d.corrected],
+         ['Новые ошибки в реконструкции по сравнению с архивом',d.newErrors]]));
+    case 'pairs':return table('Порядок предъявления',['Вариант','Целевой объект','Дополнительный объект','Номер режима'],
+      rows.map(([k,r])=>[k,r.target,r.additional,r.managed]));
+    case 'gain107':return table('Число разрядов',['Торможение',...d.map(r=>'Gain = '+fmt(r.gain))],
+      [['Выключено',...d.map(r=>r.off)],['Включено',...d.map(r=>r.on)]]);
+    default:throw Error();
+  }
+}
+
+function svg(tag,attrs,text){
+  const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+  if(text!==undefined)n.textContent=text;
+  return n;
+}
+function measurement(d){
+  const size=option('researchLength','',[['4','L = 4'],['1','L = 1']]);
+  const span=option('researchWindow','',[200,100,50].map(n=>[n,'0–'+n+' мс']));
+  size.remove(0);span.remove(0);
+  const plot=el('div','rsDiagram');
+  const chosen=el('p','rsReadout');chosen.id='researchEvents';chosen.setAttribute('role','status');
+  const label=el('p','rsSmall'), start=d.fronts['PGenerator.Output'].firstThreeTicks[0];
+  const fields=['По рисунку 5','По ряду Signal','По ряду LTZone.Output'].map((_,i)=>{
+    const a=el('input');a.id=['researchPaper','researchSignal','researchComposite'][i];
+    a.type='text';a.inputMode='numeric';a.maxLength=3;a.autocomplete='off';return a;
+  });
+  const reason=wrap('fieldset','rsReasons',el('legend','','Какой вывод допустим?'));
+  for(const [key,text] of [
+    ['one','Частоту разрядов определяет только размер тела.'],
+    ['joint','Меняются и размер тела, и коэффициент перезаряда. Причину расхождения ещё нужно проверить.'],
+    ['same','Совпадение числа разрядов доказывает совпадение обеих записей.']]){
+    const radio=el('input');radio.type='radio';radio.name='researchReason';radio.value=key;
+    reason.append(wrap('label','',radio,text));
+  }
+  const feedback=el('p','rsFeedback');feedback.id='researchFeedback';feedback.setAttribute('role','status');
+  function reset(){
+    feedback.textContent='';delete feedback.dataset.state;
+  }
+  function draw(){
+    const L='L'+size.value, width=Number(span.value);
+    const channels=[L+'.Signal','N'+L+'.LTZone.Output'];
+    const ms=t=>(t-start)*1000/d.nominalHz;
+    label.textContent='Таблица 1 · коэффициент перезаряда '+fmt(d.feedback[L])+
+      '. По рисунку 5 для L = '+size.value+' число разрядов равно '+d.paperCount[L]+'.';
+    const chart=svg('svg',{viewBox:'0 0 448 178',role:'img','aria-label':'Фронты после входного импульса. Выберите метку под графиком для чтения такта и времени.'});
+    for(let i=0;i<=4;i++){
+      const x=24+i*100;
+      chart.append(svg('line',{x1:x,x2:x,y1:30,y2:142,class:'rsGrid'}),
+        svg('text',{x,y:165,'text-anchor':'middle'},fmt(i*width/4)));
+    }
+    const marks=[];
+    channels.forEach((ch,j)=>{
+      const y=68+69*j;
+      const events=d.eventTicks[ch].filter(t=>ms(t)<width);
+      chart.append(svg('text',{x:24,y:y-43},ch),
+        svg('line',{x1:24,x2:424,y1:y,y2:y,class:'rsBase'}));
+      const buttons=wrap('div','rsMarks',el('span','',ch));
+      for(const tick of events){
+        const x=24+400*ms(tick)/width;
+        const stripe=svg('line',{x1:x,x2:x,y1:y-33,y2:y,class:j?'rsOrange':'rsTeal'});
+        chart.append(stripe);
+        const b=button(fmt(ms(tick)),null);
+        b.setAttribute('aria-label',ch+' · '+fmt(ms(tick))+' мс');
+        b.setAttribute('aria-pressed','false');
+        b.onclick=()=>{
+          plot.querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));
+          chart.querySelectorAll('line').forEach(n=>n.classList.toggle('rsCurrent',n===stripe));
+          chosen.textContent=ch+' · такт '+tick+' · '+fmt(ms(tick))+' мс после стимула.';
+        };
+        buttons.append(b);
+      }
+      marks.push(buttons);
+    });
+    plot.replaceChildren(chart,el('p','rsAxis','Время после стимула, мс'),...marks);
+    chosen.textContent='Выберите время фронта под диаграммой, чтобы увидеть его такт.';
+  }
+  size.onchange=()=>{form.reset();reset();draw();};
+  span.onchange=draw;
+  const form=el('form','rsMeasure');
+  const check=el('button','primary','Проверить измерение');check.type='submit';check.id='researchCheck';
+  form.append(el('h3','','Сколько разрядов за полные 200 мс?'),
+    wrap('div','rsInputs',...fields.map((a,i)=>wrap('label','',['Рисунок 5','Signal','LTZone.Output'][i],a))),
+    reason,check,feedback);
+  form.oninput=reset;
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const L='L'+size.value;
+    const expect=[d.paperCount[L],d.eventTicks[L+'.Signal'].length,d.eventTicks['N'+L+'.LTZone.Output'].length];
+    const wrong=fields.findIndex((a,i)=>!/^\d+$/.test(a.value.trim()) || Number(a.value)!==expect[i]);
+    feedback.dataset.state='retry';
+    if(wrong===0)feedback.textContent='Сверьте число для выбранного L со значением по рисунку 5 над диаграммой.';
+    else if(wrong>0)feedback.textContent='Проверьте ряд '+(wrong===1?L+'.Signal':'N'+L+'.LTZone.Output')+
+      ' на полном участке от 0 до 200 мс. Считайте каждую вертикальную метку один раз.';
+    else if(form.elements.researchReason.value!=='joint')feedback.textContent='Числа верны. Сравните оба параметра в таблице 1 и подумайте, какой вывод следует из этого сопоставления.';
+    else{
+      feedback.dataset.state='ok';
+      feedback.textContent=L==='L4'?'Верно. На рисунке три разряда, в обоих рядах четыре. Причина расхождения не установлена.':
+        'Верно. Число разрядов на рисунке совпало с числом фронтов у составной модели. Для проверки времени отдельных разрядов этого недостаточно.';
+    }
+  };
+  draw();
+  return wrap('div','rsStudy',el('h3','','Фронты разрядов в N02Size'),
+    para('Сопоставьте две реализации при L = 4, затем при L = 1. Время отсчитано от начала такта '+start+
+      '. На один такт приходится '+fmt(d.stepUs)+' мкс. Правая граница окна в подсчёт не входит.'),
+    wrap('div','rsTools',wrap('label','','Размер тела',size),wrap('label','','Участок после стимула',span)),label,plot,chosen,form);
+}
+
+function rules(item){
+  const rules=book.readingRules;
+  const texts=[rules[0].replace(' T0 обозначает таблицу без номера.','')];
+  if(item.topic.startsWith('neuron:')){
+    texts.push(rules[1],rules[2]);
+    if(item.evidence.some(k=>book.evidence[k].nominalHz===32000))texts.push(rules[3]);
+    if(item.evidence.some(k=>book.evidence[k].points))
+      texts.push('У рисунков 6 и 7 работы [28] измерен максимум Output[0], у рисунка 8 — задержка первого разряда с поправкой Output[2]. Архивные величины вычислены по ряду, графические получены оцифровкой рисунка, контрольные взяты из отдельного столбца сводки. Число десятичных знаков не характеризует точность считывания рисунка.');
+  } else if(item.id.startsWith('30.')||item.id==='34.02')texts.push(rules[5].split(' В серии рисунков')[0]);
+  return details('Как читать данные',...texts.map(para));
+}
+function detail({work:w,item:x}){
+  changedTitle(x.topicTitle);
+  const trail=wrap('div','trail',link('#research','Все задания'),el('span','','Работа ['+w.ref+']'),
+    el('strong','','Задание '+x.id));
+  const card=el('article','panel rsCase'); card.dataset.study=x.id;
+  const meta=wrap('div','rsRow',tag(book.relationLabels[x.relation]),
+    tag(book.statusLabels[x.status],['contrast','disputed'].includes(x.status)));
+  const size=x.id==='05.02';
+  card.append(meta,el('h2','',x.question),el('h3','','Условия сравнения'),
+    para(size?'В таблице 1 заданы две пары значений. Размеру L = 1 соответствует коэффициент перезаряда 1,7, размеру L = 4 соответствует 0,9. Число разрядов на рисунке 5 указано над диаграммой. Подсчитайте фронты после одного стимула в двух архивных рядах и сопоставьте все три значения.':x.conditions));
+  if(size)card.append(measurement(book.evidence.N02Size));
+  for(const key of x.evidence)card.append(details(book.evidenceLabels[key],dataBlock(key)));
+  card.append(rules(x));
+  const result=wrap('div','rsAnswer',el('h3','','Наблюдение'),para(x.observation),
+    el('h3','','Вывод'),para(x.interpretation),el('h3','','Границы вывода'),para(x.limit));
+  result.id='researchSolution';result.hidden=true;
+  const reveal=button('Открыть ответ',()=>{
+    result.hidden=!result.hidden;
+    reveal.setAttribute('aria-expanded',String(!result.hidden));
+    reveal.textContent=result.hidden?'Открыть ответ':'Скрыть ответ';
+    if(!result.hidden)reveal.scrollIntoView({block:'start'});
+  },'primary');
+  reveal.id='researchReveal';reveal.setAttribute('aria-controls',result.id);
+  reveal.setAttribute('aria-expanded','false');
+  card.append(reveal,result);
+  if(x.lesson)card.append(wrap('div','rsPractice',el('h3','','Самостоятельный эксперимент'),
+    para('Перейдите в практикум для работы с архивом. Повторный расчёт доступен при подключении к диспетчеру и требует отдельного действия.'),actionLink(x)));
+  else card.append(el('p','rsSmall','Это задание разбирают по сохранённым материалам. Запуск расчёта на этой странице не предусмотрен.'));
+  const links=el('div','rsSiblings');
+  for(const s of w.experiments)if(s!==x)links.append(link(route(s.id),s.id+' · '+s.question));
+  const source=provenance(w,x);
+  if(links.childElementCount)source.append(details('Ещё по этой работе',links));
+  root.replaceChildren(trail,wrap('div','rsLayout',card,source));
+}
+// An independent topic. The two configurations, the parameter sweep and the
+// separate 8 kHz control have different inputs and must remain distinguishable.
+const cable110={"projects":[["CableNeuronMulti",200,10,20,-0.055,0.838837,1.5],["CableNeuronMulti_Lengths",4000,100,200,0,-0.061484,1.5]],"series":[[200,100,100,1.5,12.270849],[200,50,150,1.5,5.086526],[500,100,400,0.5,-0.07],[500,50,450,2,-0.069355],[1000,100,900,0.5,-0.07],[1000,50,950,0.5,-0.07]],"control":[[0,62,-0.056059,48,null],[1,63,1.13165,53,51]]};
+function cable110Page(){
+  changedTitle('Где измерен максимум потенциала?');
+  const trail=wrap('div','trail',link('#research','Все задания'),el('span','','Самостоятельная тема 110'));
+  const box=el('article','panel rsCase');box.id='cable110';
+  const source=el('aside','panel rsSource');source.setAttribute('aria-label','Основания и ограничения');
+  box.append(wrap('div','rsRow',tag('Кабельная модель'),tag('Сохранённые данные')),
+    el('h2','','Что меняется при уменьшении шага сетки?'),
+    para('Потенциал в кабельной модели вычисляется в узлах вдоль волокна. В этой реализации на правой границе поддерживается потенциал покоя. Канал выдаёт значение в последнем внутреннем узле.'),
+    para('Длина кабеля L во всех шести условиях кратна пространственному шагу Δx. Последний внутренний узел расположен на расстоянии x = L − Δx от начала кабеля. Сравните первые две строки, затем найдите строки, в которых максимум зарегистрирован уже при первом отсчёте.'),
+    para('План «Кабель» для CableNeuronMulti. Частота расчёта 2 кГц, один такт длится 0,5 мс. В каждой точке серии сохранён итог 400 тактов. Время первого максимума tₘₐₓ отсчитывается от начала записи по правым границам тактов.'),
+    table('Шесть условий серии при 2 кГц',['L, мкм','Δx, мкм','x, мкм','tₘₐₓ, мс','Максимум, усл. ед.'],cable110.series));
+  const form=el('form','rsMeasure');
+  const count=el('input');count.id='cableFirst';count.inputMode='numeric';count.autocomplete='off';
+  const reasons=el('fieldset','rsReasons');
+  reasons.append(el('legend','','Какой вывод следует из первых двух строк?'));
+  for(const [key,caption] of [
+    ['speed','Равенство времени максимума означает одинаковую скорость распространения возбуждения.'],
+    ['position','При одинаковой длине меняются шаг и положение точки наблюдения. По этой паре нельзя отделить влияние шага от влияния положения узла.'],
+    ['endpoint','В обеих строках измерен потенциал в одной и той же точке на правой границе.']
+  ]){
+    const radio=el('input');radio.type='radio';radio.name='cableReason';radio.value=key;
+    reasons.append(wrap('label','',radio,caption));
+  }
+  const check=el('button','primary','Проверить вывод');check.id='cableCheck';check.type='submit';
+  const note=el('p','rsFeedback');note.id='cableFeedback';note.setAttribute('role','status');
+  count.setAttribute('aria-describedby',note.id);
+  const answer=wrap('div','rsAnswer',
+    el('h3','','Наблюдение'),
+    para('При длине 200 мкм узел измерения сместился со 100 до 150 мкм. Обе метки максимума равны 1,5 мс, но величина максимума изменилась. Чтобы оценить влияние шага, следует сохранять физическое положение точки наблюдения.'),
+    el('h3','','Граница вывода'),
+    para('В трёх строках максимум равен уровню покоя −0,07 усл. ед. и впервые отмечен через 0,5 мс. Это время первого отсчёта. Оно не устанавливает ни факт прихода возбуждения, ни задержку внутри такта.'));
+  answer.hidden=true;answer.id='cableAnswer';check.setAttribute('aria-controls',answer.id);
+  function clear(){
+    note.textContent='';delete note.dataset.state;answer.hidden=true;
+    count.removeAttribute('aria-invalid');
+  }
+  form.oninput=clear;
+  form.onsubmit=event=>{
+    event.preventDefault();clear();
+    const text=count.value.trim(), value=form.elements.namedItem('cableReason').value;
+    if(!/^[0-6]$/.test(text)){
+      count.setAttribute('aria-invalid','true');note.textContent='Введите целое число от 0 до 6.';count.focus();return;
+    }
+    if(Number(text)!==cable110.series.filter(row=>row[3]===0.5).length){
+      count.setAttribute('aria-invalid','true');
+      note.textContent='Сосчитайте все строки с tₘₐₓ = 0,5 мс. Каждую пару длины и шага учитывайте один раз.';return;
+    }
+    if(value!=='position'){
+      note.textContent=value==='speed'?'Число строк верно. По двум меткам максимума нельзя определить скорость фронта. Сравните координаты узлов.':
+        value==='endpoint'?'Число строк верно. Проверьте столбец x, где указано место измерения.':'Число строк верно. Выберите вывод.';return;
+    }
+    note.dataset.state='ok';note.textContent='Верно. Время максимума совпало в разных точках кабеля.';
+    answer.hidden=false;
+  };
+  form.append(wrap('label','','В скольких строках максимум достигнут уже при первом отсчёте?',count),reasons,
+    wrap('div','rsTools',check,button('Сбросить ответ',()=>{form.reset();clear();count.focus();})),note);
+  box.append(form,answer);
+  box.append(details('Чем различаются два исходных проекта при 2 кГц',
+    para('В обоих проектах выбран канал CableNeuron3.Soma1.ExcChannel.Output. Отсчёты взяты из контрольных записей текущих конфигураций, по 200 мс каждая. Единичный импульс подан с начала записи на 1 мс.'),
+    table('Параметры кабеля и порог LTZone',['Проект','L, мкм','Δx, мкм','Диаметр, мкм','Порог, усл. ед.'],
+      cable110.projects.map(r=>r.slice(0,5))),
+    table('Максимум за 200 мс',['Проект','Максимум, усл. ед.','tₘₐₓ, мс'],cable110.projects.map(r=>[r[0],r[5],r[6]])),
+    para('Изменились сразу несколько параметров. Два проекта не образуют пару, пригодную для измерения влияния только длины. План из шести условий выше построен на первом проекте.')));
+  box.append(details('Отдельный контроль при 8 кГц и длине 200 мкм',
+    para('В этом эксперименте задан один возбуждающий синапс. Диаметр равен 20 мкм, шаг вдоль кабеля 10 мкм, порог равен 1 усл. ед. За 30 мс записано 240 тактов. Импульс единичной амплитуды начинается в 5 мс и длится 1 мс. Такты нумеруются с нуля.'),
+    para('При ContinuousCable = 0 внутренние узлы начинают каждый такт с потенциала покоя. При значении 1 переносят распределение потенциала из предыдущего такта.'),
+    table('Контрольный канал CableNeuron3',['Режим','Шагов внутри такта','Максимум, усл. ед.','Такт максимума','Первый фронт, такт'],
+      cable110.control.map(([mode,steps,peak,tick,front])=>[mode,steps,peak,tick,front??'Нет'])),
+    para('В режиме 1 первый переход выхода CableNeuron3.LTZone.Output от 0 к 1 зарегистрирован в такте 51. Максимум канала пришёлся на такт 53. Метки правых границ этих тактов различаются на 2 × 0,125 = 0,25 мс.'),
+    para('Различается и число внутренних шагов интегрирования. Наблюдаемую разницу нельзя приписать исключительно переносу состояния. Сравнение этих двух режимов не устанавливает эквивалентность кабельной и сегментной моделей.')));
+  source.append(el('h3','','Основание задания'),
+    link('https://neuromodeler.ru/index.php?Itemid=676&id=110&lang=ru&option=com_content&view=article','Тема 110 на сайте NeuroModeler'),
+    para('Тема не имеет прямой привязки к публикации в каталоге. Здесь рассмотрена только кабельная часть. Измеряемая величина во всех трёх наборах данных — выход CableNeuron3.Soma1.ExcChannel.Output.'),
+    el('h3','','Где найти данные'),
+    para('В окне «Нейронные эксперименты» откройте вкладку «Темы» и выберите «Распространение возбуждения в кабельной и сегментной моделях». Проекты CableNeuronMulti и CableNeuronMulti_Lengths доступны отдельно.'),
+    para('Для первого проекта план «Кабель» задаёт длину ModelMaxLength и шаг dx. В сводке Sweeps.json сохранено по одному измерению на условие. Два исходных ряда хранятся в контрольных записях лаборатории.'),
+    para('Контроль 8 кГц описан в Cable.json. Два ряда проверены по таблице Comparison.csv для CableNeuron3. Нового расчёта на этой странице нет.'),
+    link('#research','Вернуться к заданиям'));
+  root.replaceChildren(trail,wrap('div','rsLayout',box,source));
+}
+
+async function load(){
+  const response=await fetch('/ScienceCatalog.json');
+  if(!response.ok)throw Error();
+  const data=await response.json();
+  if(data.schema!==1||data.locale!=='ru'||data.scope!=='published')throw Error();
+  const list=data.works.flatMap(work=>work.experiments.map(item=>{
+    if((item.lesson||'')!==(lesson.get(item.id)||''))throw Error();
+    const search=lower([work.ref,work.title,work.authors,work.doi,work.year,item.id,item.topicTitle,
+      item.question,item.conditions,item.page,...item.variants,...item.evidence,
+      ...item.evidence.flatMap(k=>Object.keys(data.evidence[k].fronts||{}))].join(' '));
+    return {work,item,search};
+  }));
+  if(!list.length||new Set(list.map(r=>r.item.id)).size!==list.length)throw Error();
+  all=list;book=data;
+}
+export async function show(hash,moveFocus){
+  if(!book)await (loading??=load().catch(error=>{loading=null;throw error;}));
+  if(location.hash.slice(1)!==hash || $('research').hidden)return;
+  if(hash==='research'){
+    catalog(moveFocus);lastId=undefined;return;
+  }
+  if(hash==='research/topic-110'){
+    lastId='topic-110';cable110Page();return;
+  }
+  const found=all.find(r=>route(r.item.id)==='#'+hash);
+  if(!found){
+    changedTitle('Задание не найдено');lastId=undefined;
+    root.replaceChildren(para('В этой версии каталога такого номера нет.'),link('#research','Все задания'));return;
+  }
+  lastId=found.item.id;detail(found);
+}

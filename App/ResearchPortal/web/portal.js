@@ -147,12 +147,13 @@ let guide;
 function page(moveFocus=false) {
   const hash=location.hash.slice(1);
   const name=hash==='components'||hash.startsWith('components/')||hash.startsWith('components?') ? 'components' :
+    hash==='research'||hash.startsWith('research/') ? 'research' :
     hash.startsWith('help/') ? 'help' : ['course','fig5','fig5-signals','iris2022','help','control','servers'].includes(hash)?hash:'fig5';
   document.querySelectorAll('.page').forEach(section=>{section.hidden=section.id!==name;});
-  const paper=['fig5','fig5-signals','iris2022'].includes(name);
+  const paper=['fig5','fig5-signals','iris2022','research'].includes(name);
   $('papers').hidden=!paper;
   document.querySelectorAll('#papers a').forEach(link=>{
-    if(paper && link.hash===(name==='iris2022'?'#iris2022':'#fig5'))link.setAttribute('aria-current','page');
+    if(paper && link.hash===(name==='research'?'#research':name==='iris2022'?'#iris2022':'#fig5'))link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   });
   document.querySelectorAll('nav a').forEach(link=>{
@@ -164,6 +165,14 @@ function page(moveFocus=false) {
   if(name==='fig5'&&draw)draw(state.view,state.index,state.marks);
   if(name==='fig5-signals') signals?.redraw();
   if(name==='iris2022') openIris();
+  if(name==='research') {
+    Promise.all([import('./research.js'),loadStyle('/research.css')])
+      .then(([module])=>module.show(hash,moveFocus))
+      .catch(()=>{
+        if(location.hash.slice(1)===hash && !$('research').hidden)
+          $('researchBody').textContent='Не удалось прочитать каталог публикаций. Обновите страницу.';
+      });
+  }
   if(name==='servers') openServers();
   else serverModule?.close();
   if(name==='course') restoreIrisSkills();
