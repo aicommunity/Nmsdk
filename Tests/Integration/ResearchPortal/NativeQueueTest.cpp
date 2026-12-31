@@ -3,6 +3,7 @@
 #include "DesktopPresence.protocol.h"
 
 #include <QCoreApplication>
+#include <QDateTime>
 #include <QEventLoop>
 #include <QTemporaryDir>
 #include <QThread>
@@ -156,6 +157,108 @@ QJsonObject duplicate(RunQueue& queue, DesktopDirectory& desktops, const QJsonOb
     });
     return accepted;
 }
+
+// Deterministic dispatcher test. Only the worker boundary is simulated. No
+// event-loop turn, child process or wall-clock race between the two senders.
+void competingControls(DesktopDirectory& desktops, const QString& executable, const QString& fig5,
+                       bool startPaused, bool windowFirst)
+{
+    QTemporaryDir root;
+    CHECK(root.isValid());
+    const auto path = root.filePath("queue.json");
+    const auto initial = startPaused ? QStringLiteral("paused") : QStringLiteral("running");
+    const auto desired = startPaused ? QStringLiteral("pause") : QStringLiteral("run");
+    const auto action = startPaused ? QStringLiteral("resume") : QStringLiteral("pause");
+    const auto inverse = startPaused ? QStringLiteral("pause") : QStringLiteral("resume");
+    const auto pending = startPaused ? QStringLiteral("resuming") : QStringLiteral("pausing");
+    const auto submitId = uuid(), first = uuid(), second = uuid();
+    const QJsonObject query{{"action","windowList"}};
+    QString error;
+    QJsonObject identity, ack;
+    {
+        RunQueue queue(root.path(),executable,fig5,{});
+        CHECK(queue.open(error));
+        identity = immediate(queue,desktops,query);
+        ack = immediate(queue,desktops,{{"action","submit"},{"experiment","neuron:variant:Fig5"},
+                                       {"paused",startPaused},{"command",submitId}});
+        CHECK(ack.value("ok") == true && designer::validId(ack.value("id").toString()));
+    }
+    const auto id = ack.value("id").toString();
+    const auto dir = root.filePath("runs/" + id);
+    const auto request = [&](const QString& op, const QString& key, bool native) {
+        const QJsonObject body{{"id",id},{"action",op},{"command",key}};
+        return native ? window(identity,body) : body;
+    };
+    const auto current = [&](RunQueue& queue) {
+        const auto runs = immediate(queue,desktops,query).value("runs").toArray();
+        CHECK(runs.size() == 1 && runs.first().toObject().value("id") == id);
+        return runs.first().toObject().value("state").toString();
+    };
+    // Persist the launch intent normally written by launch(). The first
+    // open() will reconcile the actual state from the fixture's progress.
+    ExperimentRecord job;
+    CHECK(loadJob(dir,job,error));
+    CHECK(saveControl(dir,job,desired,submitId,error));
+    CHECK(saveProgress(dir,job,startPaused ? 0 : 64,initial,error));
+    auto index = readObject(path);
+    auto row = index.value("runs").toArray().first().toObject();
+    CHECK(row.value("state") == "queued" && row.value("desired") == desired);
+    row.insert("issued",QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs));
+    row.insert("delivered",submitId);
+    row.insert("state","starting");
+    index.insert("runs",QJsonArray{row});
+    CHECK(atomicWrite(path,compact(index),error));
+
+    const auto accepted = request(action,first,windowFirst);
+    const auto competing = request(action,second,!windowFirst);
+    {
+        RunQueue queue(root.path(),executable,fig5,{});
+        CHECK(queue.open(error));
+        CHECK(current(queue) == initial);
+        CHECK(immediate(queue,desktops,accepted) == ack);
+        const auto saved = readLimited(path,65536);
+        CHECK(!saved.isEmpty() && current(queue) == initial);
+        refused(immediate(queue,desktops,competing),"invalid_transition");
+        refused(immediate(queue,desktops,request(action,uuid(),windowFirst)),"invalid_transition");
+        refused(immediate(queue,desktops,request(inverse,uuid(),!windowFirst)),"invalid_transition");
+        CHECK(immediate(queue,desktops,accepted) == ack);
+        refused(immediate(queue,desktops,request(action,first,!windowFirst)),"command_conflict");
+        refused(immediate(queue,desktops,request(inverse,first,windowFirst)),"command_conflict");
+        CHECK(readLimited(path,65536) == saved);
+        const auto persisted = readObject(path);
+        const auto journal = persisted.value("commands").toObject();
+        CHECK(journal.size() == 2 && journal.contains(first) && !journal.contains(second));
+        CHECK((journal.value(first).toObject().value("initiatedBy") == "window") == windowFirst);
+        CHECK(persisted.value("runs").toArray().first().toObject().value("command") == first);
+        CHECK(readObject(dir+"/control.json").value("command") == submitId);
+    }
+    {
+        // Reopening publishes the saved control. Old progress must not yet
+        // count as the worker reaching the requested state.
+        RunQueue queue(root.path(),executable,fig5,{});
+        CHECK(queue.open(error));
+        CHECK(current(queue) == pending);
+        const auto delivery = readObject(dir+"/control.json");
+        CHECK(delivery.value("command") == first);
+        CHECK(delivery.value("action") == (startPaused ? "run" : "pause"));
+        CHECK(immediate(queue,desktops,accepted) == ack);
+        refused(immediate(queue,desktops,competing),"invalid_transition");
+    }
+    CHECK(saveProgress(dir,job,64,startPaused ? "running" : "paused",error));
+    {
+        RunQueue queue(root.path(),executable,fig5,{});
+        CHECK(queue.open(error));
+        CHECK(current(queue) == (startPaused ? "running" : "paused"));
+        CHECK(immediate(queue,desktops,request(inverse,uuid(),!windowFirst)) == ack);
+        const auto saved = readLimited(path,65536);
+        CHECK(immediate(queue,desktops,accepted) == ack);
+        CHECK(!saved.isEmpty() && readLimited(path,65536) == saved);
+        const auto cancel = request("cancel",uuid(),windowFirst);
+        CHECK(immediate(queue,desktops,cancel) == ack);
+        CHECK(immediate(queue,desktops,cancel) == ack);
+        refused(immediate(queue,desktops,request(inverse,uuid(),!windowFirst)),"cancellation_pending");
+    }
+}
 } // namespace
 
 int main(int argc, char** argv)
@@ -226,6 +329,9 @@ int main(int argc, char** argv)
         }
     }
     desktop.stop();
+    for (bool startPaused : {true,false})
+        for (bool windowFirst : {true,false})
+            competingControls(desktops,executable,fig5,startPaused,windowFirst);
     {
         RunQueue queue(base.path(),executable,fig5,{});
         CHECK(queue.open(error));

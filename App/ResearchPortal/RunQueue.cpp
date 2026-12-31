@@ -817,9 +817,10 @@ QJsonObject RunQueue::change(const QJsonObject& request, Interface origin, const
                 row.insert("events", events);
                 row.insert("scheduled", ordinal);
             } else {
-                if ((action == "pause" && state != "running") || (action == "resume" && state != "paused") ||
-                    (shared_ && ((action == "pause" && row.value("desired") != "run") ||
-                                 (action == "resume" && row.value("desired") != "pause"))))
+                // Until the next tick, state still describes the last observed progress.
+                // A different UUID may not replace an already accepted transition.
+                if ((action == "pause" && (state != "running" || row.value("desired") != "run")) ||
+                    (action == "resume" && (state != "paused" || row.value("desired") != "pause")))
                     return reject("invalid_transition");
                 row.insert("desired", action == "resume" ? "run" : action);
             }
