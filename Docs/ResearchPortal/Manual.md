@@ -37,7 +37,7 @@ cmake --build build --config Release --target NeuroModeler NeuroModelerPortal Ne
 ctest --test-dir build -C Release -R '^ResearchPortal[.]Guide[.]' --no-tests=error -V
 ```
 
-Команды предполагают подготовленную сборку с `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех двенадцати сценариев — Source, Console, Designer, DesignActions, ComponentActions, WindowActions, NeuronLab, Training, Shared, Diagram, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
+Команды предполагают подготовленную сборку с `NMSDK_PORTAL_LIVE_QT_TESTS=ON`, интерпретатором `NMSDK_PORTAL_BROWSER_PYTHON` с Playwright и установленными Chromium и Firefox. Проверьте присутствие всех тринадцати сценариев — Source, Console, Designer, DesignActions, ComponentActions, WindowActions, NeuronLab, Training, Shared, Diagram, Tools, chromium, firefox. Проверка Designer собирает также вспомогательную программу Qt. Подробности и границы текущего покрытия приведены в [протоколе](ManualEvidence.json). Перенос руководства ещё не означает, что каждая команда, разновидность компонента и каждое его свойство получили проверенное описание.
 
 ### Исходная проверка этапа 11.01 в редакции 44860bd083
 
@@ -170,8 +170,28 @@ python -B Scripts/ResearchPortal/test_component_guide.py -v
 [Проверка в браузерах](ComponentWebEvidence.json) сопоставляет текст 325 карточек и 9 680 описаний свойств с двумя словарями. Для каждой привязки проверяются адрес, назначение, единица, ограничения и область применимости. Проверяются также навигация с клавиатуры, возврат к выборке, ширина 320 пикселей и отказ при подмене каждого словаря. Автоматическая сверка подтверждает соответствие выбранной редакции. Научную оценку текста проводят отдельно.
 
 ```powershell
-ctest --test-dir ../b -C Release --no-tests=error -R "^ResearchPortal[.](Guide|Components)[.](chromium|firefox)$" --output-on-failure
+ctest --test-dir build -C Release --no-tests=error -R "^ResearchPortal[.](Guide|Components)[.](chromium|firefox)$" --output-on-failure
 ```
+
+### Инспектор и дополнительные окна
+
+В инспекторе свойств учитывайте, где находится указатель ввода. В строке параметра **F1** показывает описание свойства, а в открытом контекстном меню объясняет выделенную команду. Если снять выделение, открывается общее [описание редактора](../../Bin/Help/ru/component-property-editor.html). Чтобы изменить значение, выберите строку и нажмите **F2**. В многострочном редакторе **Ctrl+Return** передаёт текст на проверку. После правки перечитайте значение в модели. Для сохранения в файлах проекта требуется отдельная команда.
+
+В [списке компонентов](../../Bin/Help/ru/components-list-widget.html) различаются действия с узлом и его свойствами. Для редактора и двух вариантов списка сверены 41 команда с переходом к статье и кнопка справочника. Ещё две команды выключены, 38 объявлений не размещены. Эти числа относятся к дополнительным окнам. При подсчёте покрытия исходного реестра 408 их учитывают отдельно.
+
+| Рабочее окно | Что проверить |
+|---|---|
+| [Список классов](../../Bin/Help/ru/classes-list-widget.html) | Имя регистрации, группировка, выбранная библиотека и наличие связи с классической схемой при создании класса |
+| [Мастер конфигурации](../../Bin/Help/ru/configuration-wizard.html#step) | В поля Global и Default вводится частота в герцах. Максимальное модельное время задаётся в секундах, минимальный межшаговый интервал в миллисекундах |
+| [Окно изображений](../../Bin/Help/ru/images-widget.html) | Источник и канал выбранной ячейки. После её удаления повторите выбор |
+| [Профилирование](../../Bin/Help/ru/profiling-widget.html#read) | Длительность вычисления и интервал между вызовами. Для компонентов средний интервал приведён в седьмом столбце |
+| [Наблюдения](../../Bin/Help/ru/watch-window.html) и [график](../../Bin/Help/ru/graph-widget.html) | Адрес источника, ось времени, масштаб, способ сохранения и состав панели |
+
+В старой версии мастера над полями частоты было указано время в миллисекундах. Сопоставим введённое целое значение с ходом модельного времени. Номинальный период в секундах равен обратной величине частоты. Например, при 8 000 Гц в Fig5 он составляет 125 мкс. При частотах, для которых деление миллиона на частоту даёт остаток, фактическое накопление времени зависит от режима учёта долей микросекунды. Подписи исправлены без изменения настроек проектов и алгоритма расчёта.
+
+[Панель состояния](../../Bin/Help/ru/status-panel.html#autosave) позволяет выбрать сохранение проекта при закрытии. Изменение самой настройки может потребовать записи конфигурации. [Журнал](../../Bin/Help/ru/logger-widget.html#export) выгружает текст после фильтрации. На [схеме](../../Bin/Help/ru/draw-engine-widget.html) показано, как проверить получателей сигнала на примере Fig5.
+
+[Проверки дополнительных окон](ToolsHelpEvidence.json) охватывают 243 назначения тем в 12 файлах. Одна тема может относиться к группе полей. В отдельном запуске Qt без проекта проверяются подсказки, отмена диалогов, отсутствие изменений в реестре классов и освобождение временных меню графика. В загруженном Fig5 проверяются меню свойств и окно XML. Изменение библиотек, подключение оборудования, измерение производительности реального расчёта и работа с физической клавиатурой требуют отдельных проверок.
 
 ## EN
 
@@ -230,3 +250,9 @@ The catalogue contains 325 registrations in four libraries, representing 166 imp
 ### Browser reference
 
 Open **Справка → Справочник компонентов и свойств** to load the two local dictionaries. Search for `PGenerator.Delay` and select `Delay`, or open `#components/PulseLibrary/NPGenerator/Delay`. Compare the four registrations found by `NArticleNeuron.Mode` before applying a setting. Filter by platform, library or family. A library name such as `BasicLib` excludes `CvBasicLib`. The [browser checks](ComponentWebEvidence.json) verify all definitions against the reviewed edition on Windows and Linux, including invalid addresses and rejection of changed copies. Browsing leaves calculations and course progress unchanged.
+
+### Property editor and auxiliary windows
+
+Use F1 on a selected row to look up its definition. In the context menu, F1 explains the highlighted action and leaves it unexecuted. In the configuration wizard, Global and Default are frequencies in hertz. At 8,000 Hz the Fig5 period is 125 microseconds. The model time limit uses seconds and the minimum interval uses milliseconds. The status panel setting saves the project on close. Log export respects the active filters.
+
+[Checks for the additional windows](ToolsHelpEvidence.json) distinguish declared bindings from live visits. The separate Qt application uses an empty profile, no project, and the Modern wizard style offscreen. The Designer test with Fig5 covers editor menus and XML. Neither test represents an independent user trial or a successful write to a class library.

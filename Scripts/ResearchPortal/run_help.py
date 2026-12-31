@@ -16,6 +16,9 @@ def check_components(manual, topics, steps, language):
     guide = json.loads((root / "ComponentGuide.json").read_bytes())
     dictionary = json.loads((root / "properties.json").read_bytes())
     cases = json.loads(topics.read_bytes())
+    for name in ("menu-edit", "xml-window"):
+        require((steps / f"inspector-{name}.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n"),
+                f"Missing {language} inspector capture {name}")
     observed = json.loads((steps / "component-help.json").read_bytes())
     require(len(cases) == len(observed) == 5, "Incomplete component help evidence")
     types = {(row["library"], row["registered"]): row for row in guide["components"]}
