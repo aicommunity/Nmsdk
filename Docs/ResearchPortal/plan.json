@@ -474,9 +474,15 @@
         {
           "id": "11.03",
           "name": "Рецензирование и контроль доступа",
-          "status": "running"
+          "status": "passed",
+          "evidence": {
+            "file": "ScienceReviewChecks.json",
+            "sha256": "43d352f6075fee8b8d28e0260680174a11e6ddfd1bef2b9a1e578ff1922e512f",
+            "revision": "7b4d834e5ddeebd46836e5f79b8c055bf038a51d"
+          }
         }
-      ]
+      ],
+      "accepted": true
     },
     {
       "id": "12",
@@ -491,7 +497,7 @@
         {
           "id": "12.01",
           "name": "Разделы 01–09 и независимый вход",
-          "status": "planned"
+          "status": "running"
         },
         {
           "id": "12.02",
