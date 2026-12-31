@@ -58,35 +58,46 @@ def browser_import(stack, args, session, proc, expected):
     received, errors = [], []
     page.on("pageerror", lambda error: errors.append(str(error)))
 
-    def capture(response):
-        if response.url != session.url + "api/lab" or response.request.method != "POST":
-            return
+    def matches(response):
+        return (response.url == session.url + "api/lab" and response.request.method == "POST"
+                and response.request.post_data_json.get("action") == "trainingEvidence")
+
+    # Count events synchronously. Reading a body in the callback can yield to
+    # the UI while the matching response has not yet been counted.
+    responses = []
+    page.on("response", lambda response: responses.append(response) if matches(response) else None)
+
+    def request(button):
+        with page.expect_response(matches) as event:
+            button.click()
+        response = event.value
         command = response.request.post_data_json
-        if command.get("action") == "trainingEvidence":
-            require(response.status == 200 and set(command) == {"id", "pid", "nonce", "action"}
-                    and command["pid"] == str(proc.pid), "Unexpected destination")
-            require(response.json() == dict(id=command["id"], pid=command["pid"], nonce=command["nonce"],
-                                            operation="trainingEvidence", ok=True, version=1, evidence=expected),
-                    "Browser received different records")
-            received.append(command["nonce"])
-    page.on("response", capture)
+        require(response.status == 200 and set(command) == {"id", "pid", "nonce", "action"}
+                and command["pid"] == str(proc.pid), "Unexpected destination")
+        require(response.json() == dict(id=command["id"], pid=command["pid"], nonce=command["nonce"],
+                                        operation="trainingEvidence", ok=True, version=1, evidence=expected),
+                "Browser received different records")
+        received.append(command["nonce"])
+
     page.goto(session.url + "#control")
     button = page.locator('button[data-action="practice"][data-source="structural-training"]')
     expect(button).to_be_enabled()
     diary = lambda: page.evaluate("k => JSON.parse(localStorage.getItem(k))", STORAGE)
-    require(not received and diary() is None, "A background activity read the record")
-    button.click()
+    require(diary() is None and not responses, "A background activity read the record")
+    request(button)
     expect(page.locator('#nativeEvidenceRows li[data-topic="05"]')).to_have_count(1)
-    require(len(received) == 1 and diary() is None, "Preview wrote a record")
+    require(diary() is None, "Preview wrote a record")
+    require(len(responses) == 1, f"Preview received {len(responses)} responses")
     page.locator("#nativePractice").screenshot(path=args.out / "preview.png")
-    page.locator("#nativeImport").click()
+    request(page.locator("#nativeImport"))
     expect(page.locator("#nativePracticeNote")).to_contain_text("добавлено записей")
-    require(len(received) == len(set(received)) == 2 and
+    require(len(responses) == len(received) == len(set(received)) == 2 and
             diary() == dict(version=1, drafts={}, attempts={}, evidence=expected), "Wrong diary entry")
     page.goto(session.url + "#course/05")
     expect(page.locator('#coursePractice [data-skill=desktop][data-status=verified]')).to_be_visible()
     expect(page.locator('#coursePractice [data-skill=browser][data-status=verified]')).to_have_count(0)
     page.locator("#coursePractice").screenshot(path=args.out / "practice.png")
+    require(len(responses) == 2, "Unexpected read after import")
     require(not errors, f"Browser errors {errors}")
     return {"browser": args.browser, "version": browser.version, "requests": len(received), "writes": 1}
 
