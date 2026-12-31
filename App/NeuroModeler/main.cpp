@@ -21,6 +21,7 @@
 #include "../../../Rdk/Deploy/Include/rdk_cpp_initdll.h"
 
 #include "ScenarioLauncher.h"
+#include "UContextHelp.h"
 #ifdef NMSDK_GUI_PRESENCE
 #include "DesktopPresence.h"
 #include "DesignerCommands.h"
@@ -540,6 +541,9 @@ int main(int argc, char *argv[])
 #endif
     scenarios::ScenarioController controller;
     using scenarios::local;
+    controller.installStartupHelp=[&application](QDialog& dialog){
+        new UContextHelp(&dialog,&application,"index.html",scenarios::local("ru","en"));
+    };
     QPointer<UGEngineControlWidget> designerHost;
     // Other scenarios can close while the designer is hidden. Keep the
     // event loop alive if saving that project's files fails.

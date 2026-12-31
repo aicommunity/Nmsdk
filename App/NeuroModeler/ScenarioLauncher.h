@@ -41,6 +41,8 @@ class ScenarioController : public QObject {
     void installMenu(IScenario*,QString id);
 public:
     ScenarioRegistry registry;
+    // A cold-start chooser has no parent window with a help scope.
+    std::function<void(QDialog&)> installStartupHelp;
     std::function<void()> requestExit;
     std::function<bool()> allowSwitch;
     bool start(QString id,QString config={},bool force=false,bool persist=true,UComponentGuiContext component={});

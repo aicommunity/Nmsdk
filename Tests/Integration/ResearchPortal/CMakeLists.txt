@@ -363,6 +363,26 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
             (CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_GENERATOR STREQUAL "Unix Makefiles")))
         message(FATAL_ERROR "The Qt test driver uses MSVC Ninja on Windows or Unix Makefiles on Linux")
     endif()
+    set(_guide_qt "${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt")
+    set(_guide_app "${CMAKE_SOURCE_DIR}/App/NeuroModeler")
+    add_executable(SharedHelpTest SharedHelpTest.cpp
+        "${_guide_app}/ScenarioLauncher.cpp" "${CMAKE_SOURCE_DIR}/Libraries/Libraries.cpp"
+        "${_guide_qt}/UiDensity.cpp" "${_guide_qt}/UStyleManager.cpp" "${_guide_qt}/UStyleManager.h"
+        "${_guide_qt}/UHelpWindow.cpp" "${_guide_qt}/UHelpWindow.h"
+        "${_guide_qt}/ExperimentCatalog/ExperimentCatalog.cpp" "${_guide_qt}/ExperimentCatalog/ExperimentComparison.cpp")
+    target_include_directories(SharedHelpTest PRIVATE "${_guide_app}" "$<TARGET_PROPERTY:NeuroModeler,INCLUDE_DIRECTORIES>")
+    target_compile_definitions(SharedHelpTest PRIVATE "$<TARGET_PROPERTY:NeuroModeler,COMPILE_DEFINITIONS>")
+    target_compile_options(SharedHelpTest PRIVATE "$<TARGET_PROPERTY:NeuroModeler,COMPILE_OPTIONS>")
+    target_link_libraries(SharedHelpTest PRIVATE "$<TARGET_PROPERTY:NeuroModeler,LINK_LIBRARIES>")
+    set_target_properties(SharedHelpTest PROPERTIES AUTOMOC ON
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+    add_test(NAME ResearchPortal.Guide.Shared COMMAND SharedHelpTest "${CMAKE_SOURCE_DIR}/Bin/Help")
+    set_tests_properties(ResearchPortal.Guide.Shared PROPERTIES TIMEOUT 120)
+    if(WIN32)
+        set_tests_properties(ResearchPortal.Guide.Shared PROPERTIES ENVIRONMENT
+            "QT_QPA_PLATFORM_PLUGIN_PATH=$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>/../plugins/platforms;QT_QPA_FONTDIR=$ENV{SystemRoot}/Fonts")
+    endif()
+
     set(_live_args -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/live_designer.py" ${_dispatch_args}
         --gui "$<TARGET_FILE:NeuroModeler>"
         --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}")
