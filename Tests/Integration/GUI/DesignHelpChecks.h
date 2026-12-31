@@ -13,6 +13,7 @@
 #include <QMenu>
 #include <QPointer>
 #include <QSignalSpy>
+#include <QStyleFactory>
 #include <QTest>
 #include <QTextBrowser>
 #include <QToolButton>
@@ -117,6 +118,33 @@ inline void designHelp(UGEngineControlWidget& w, const QDir& steps, QWidget* ins
     visit(inspector,"component-property-editor.html","nested-inspector");
     visit(panel,"channels-widget.html","channel-panel");
     visit(&w,"index.html","home");
+    // Some styles highlight disabled entries. Never enable them in order to test F1.
+    auto* settings=w.findChild<QAction*>("actionApplicationOptions");
+    auto* broadcasts=w.findChild<QMenu*>("menuBroadcasters");
+    check(settings && broadcasts,"unavailable controls exist");
+    for(auto* action:{settings,broadcasts->menuAction()}){
+        const auto label=action==settings?QString("Application Options"):QString("Broadcasters");
+        QMenu* parent=nullptr;
+        for(auto* menu:w.findChildren<QMenu*>())
+            if(menu->actions().contains(action)){parent=menu;break;}
+        check(parent && !action->isEnabled() && action->property("helpTopic")=="designer.html#availability",
+              "disabled "+label);
+        // Exercise the alternate keyboard behaviour locally even when the
+        // host starts in Fusion. Keep the two actions disabled throughout.
+        if(auto* style=QStyleFactory::create("Windows")){
+            style->setParent(parent);
+            parent->setStyle(style);
+        }
+        QSignalSpy never(action,&QAction::triggered);
+        parent->popup(w.mapToGlobal(QPoint(15,15)));
+        parent->setActiveAction(action);
+        const bool available=parent->style()->styleHint(QStyle::SH_Menu_AllowActiveAndDisabled,nullptr,parent);
+        check(!available || parent->activeAction()==action,"style selection "+label);
+        if(parent->activeAction()==action)
+            visit(parent,"designer.html#availability",label);
+        else parent->hide();
+        check(!action->isEnabled() && never.isEmpty(),"remains disabled "+label);
+    }
     QTest::keyClick(inspector,Qt::Key_F1,Qt::ControlModifier);
     check(previous && !previous->isVisible(),"modified F1 ignored");
 }
