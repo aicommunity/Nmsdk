@@ -72,6 +72,8 @@
 
 [Два импульса в эксперименте Fig5](Fig5Pilot.md) связывают измерения по архиву и в лаборатории с пятью вариантами интерактивного расчёта.
 
+[Практикум исследователя](Course.md) открывает девять независимых тем и отдельно учитывает числовые ответы и практические действия.
+
 [Чистые сборки справки для Windows](GuideWindows.md) проверяют обе локализации штатного окна и запуск Fig5.
 
 [Разбор публикаций](Science.md) объединяет задания по данным 12 работ, измерение N02Size и самостоятельную тему о кабельной модели. [Проверка научных заданий и состава портала](ScienceReview.md) показывает границы сделанных выводов и перечень доступных материалов.
@@ -182,6 +184,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Replaying a background run](QueueReplay.md) distinguishes comparison with the primary from comparison with the published archive.
 
 [Two pulses in Fig5](Fig5Pilot.md) connects archive and laboratory measurements with five interactive experiments.
+
+[The research course](Course.md) offers nine independent topics and tracks answers separately from practical actions.
 
 [Clean Windows help builds](GuideWindows.md) verify both desktop languages and Fig5 startup.
 
