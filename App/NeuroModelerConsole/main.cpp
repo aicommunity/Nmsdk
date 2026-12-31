@@ -1,4 +1,5 @@
 #include <QCoreApplication>
+#include "../LauncherProfile.h"
 #include <QCommandLineParser>
 #include <QTimer>
 #include <QDir>
@@ -258,7 +259,7 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
  default_user_name = name.toLocal8Bit().constData();
 
  QString logRoot = QCoreApplication::applicationDirPath();
- const char* iniName = "NeuroModelerConsole.ini";
+ QString iniName = "NeuroModelerConsole.ini";
 #ifdef NMSDK_PORTAL_WORKER
  if (irisLock)
  {
@@ -268,8 +269,13 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
   AppCore.application.SetWorkDirectory((irisDirectory + "/").toLocal8Bit().constData());
  }
 #endif
- int init_res=AppCore.Init(QCoreApplication::applicationFilePath().toLocal8Bit().constData(), iniName,
-               (logRoot+"/EventsLog/").toLocal8Bit().constData(), default_user_name,
+ QString startupLog = logRoot+"/EventsLog/";
+ if (!NMSDK::launcher::apply(AppCore.application,iniName,startupLog)) {
+  qCritical() << "Invalid or inaccessible personal application profile.";
+  return 2;
+ }
+ int init_res=AppCore.Init(QCoreApplication::applicationFilePath().toLocal8Bit().constData(), iniName.toLocal8Bit().constData(),
+               startupLog.toLocal8Bit().constData(), default_user_name,
                forwardedArgc, forwardedArgv);
 
  if(init_res != 0)

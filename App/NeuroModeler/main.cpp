@@ -1,6 +1,7 @@
 #include <QApplication>
 #include "UiDensity.h"
 #include <QCoreApplication>
+#include "../LauncherProfile.h"
 #include <QCommandLineParser>
 #include <QMessageBox>
 #include <QTimer>
@@ -473,6 +474,10 @@ int main(int argc, char *argv[])
         startupLog = opening.profile()+"/EventsLog/";
     }
 #endif
+    if (!NMSDK::launcher::apply(AppCore.application,startupIni,startupLog)) {
+        qCritical() << "Invalid or inaccessible personal application profile.";
+        return 2;
+    }
      int init_res=AppCore.Init(QApplication::applicationFilePath().toLocal8Bit().constData(), startupIni.toLocal8Bit().constData(),
                   startupLog.toLocal8Bit().constData(), default_user_name,
                   forwardedArgc, forwardedArgv);
