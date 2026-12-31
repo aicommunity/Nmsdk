@@ -72,6 +72,8 @@
 
 [Два импульса в эксперименте Fig5](Fig5Pilot.md) связывают измерения по архиву и в лаборатории с пятью вариантами интерактивного расчёта.
 
+[Чистые сборки справки для Windows](GuideWindows.md) проверяют обе локализации штатного окна и запуск Fig5.
+
 [Разбор публикаций](Science.md) объединяет задания по данным 12 работ, измерение N02Size и самостоятельную тему о кабельной модели. [Проверка научных заданий и состава портала](ScienceReview.md) показывает границы сделанных выводов и перечень доступных материалов.
 
 [Последовательное обучение Iris2022](IrisSources.md) сопоставляет опубликованные итоги с ответами на отдельные объекты и изменениями структуры нейрона. [Практикум](IrisPractice.md) показывает сравнение режимов, расчёт с паузами и запуск отдельной контрольной серии. [Порядок проверки](IrisVerification.md) охватывает исходные сигналы, ответы и повторный расчёт. Отдельно проверено [восстановление при прерывании записи](IrisStorage.md). В [итогах второго пилотного эксперимента](IrisPilot.md) сопоставлены десять полных серий и результаты изменения условий расчёта. Отдельно приведены [три дополнительные серии на Windows и Linux](IrisReplications.md).
@@ -180,6 +182,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Replaying a background run](QueueReplay.md) distinguishes comparison with the primary from comparison with the published archive.
 
 [Two pulses in Fig5](Fig5Pilot.md) connects archive and laboratory measurements with five interactive experiments.
+
+[Clean Windows help builds](GuideWindows.md) verify both desktop languages and Fig5 startup.
 
 [Publication exercises](Science.md) cover 12 works, the N02Size measurements and a separate cable model example. See the [exercise and portal review](ScienceReview.md) for the evidence and its limits.
 
