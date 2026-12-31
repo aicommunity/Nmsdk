@@ -1,0 +1,3818 @@
+{
+  "schema": 1,
+  "locale": "ru",
+  "title": "От научной публикации к эксперименту",
+  "notice": "Номера в квадратных скобках соответствуют библиографии NeuroModeler. Задания основаны на открытых публикациях, конфигурациях и сохранённых данных. Выводы относятся к указанным условиям измерения. Перечень связанных вариантов шире набора измерений.",
+  "scope": "published",
+  "newCalculations": 0,
+  "statusLabels": {
+    "records": "Измерение по сохранённым данным",
+    "configuration": "Сопоставление настроек",
+    "context": "Методическая связь",
+    "disputed": "Привязка требует уточнения",
+    "contrast": "Обнаружены расхождения",
+    "reconstructed": "Сверены итоги реконструкции"
+  },
+  "relationLabels": {
+    "digitized": "Сопоставление с графиком",
+    "comparison": "Сравнение условий",
+    "extension": "Дополнительный эксперимент",
+    "mechanism": "Устройство модели",
+    "reconstruction": "Реконструкция",
+    "review": "Спорная ссылка",
+    "candidate": "Возможное соответствие",
+    "site_only": "Связь через статью сайта",
+    "method": "Метод исследования",
+    "history": "Исторический контекст"
+  },
+  "readingRules": [
+    "Номер листа отсчитывается от единицы в указанной редакции. Печатный номер приведён при наличии нумерации на странице. T0 обозначает таблицу без номера. В карточке сначала прочитайте условия, определите показатель и только затем проверьте ответ.",
+    "Такт отсчитывается от нуля. Передний фронт фиксируется при переходе от неположительного значения к положительному. В начале записи за предыдущее значение принят ноль. Выход генератора PGenerator.Output служит входом модели.",
+    "У составной модели PulseLib имя ряда может начинаться с N. Например, NSmall1.LTZone.Output и Small1.Signal принадлежат разным реализациям. Сверяйте полные имена сигналов. У компонента NArticleNeuron при Mode = 1 генерация разрядов отключена.",
+    "При номинальных 32 кГц у пяти двоичных архивов 32 259 тактов с шагом 31 мкс. С выгрузкой сайта можно сравнить сигналы по индексам только на первых 32 000 строках. Время каждой записи проверяют отдельно.",
+    "Для рисунков 6 и 7 работы [28] измерен максимум Output[0], для рисунка 8 — задержка первого разряда с поправкой Output[2]. Показатель archive вычислен по ряду, graph получен оцифровкой графика, native взят из отдельного столбца контрольной сводки. Число десятичных знаков не характеризует точность считывания рисунка.",
+    "В бинарной задаче Iris положительный класс составляют объекты № 51–100. Ложное срабатывание означает ответ вне этого класса, пропуск — отсутствие ответа на объект класса. D обозначает длины дендритов, S — числа синапсов. В серии рисунков 6 и 8 работы [28] S обозначает число участков тела нейрона."
+  ],
+  "works": [
+    {
+      "ref": 2,
+      "id": "neuron:publication:N01",
+      "authors": "Бахшиев А. В., Романов С. П.",
+      "title": "Математическое моделирование процессов преобразования импульсных потоков в биологическом нейроне",
+      "year": 2009,
+      "edition": "Нейрокомпьютеры. Разработка, применение. 2009. № 3. С. 71–80.",
+      "pagesOrArticle": "71–80",
+      "doi": null,
+      "identifiedBy": "title",
+      "sourceUrl": "https://www.elibrary.ru/item.asp?id=13070281",
+      "bibliography": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=44&lang=ru&Itemid=677#ref2",
+      "pageBasis": "Авторская редакция",
+      "sheets": 14,
+      "locators": [
+        {
+          "filePage": 10,
+          "figures": [
+            9,
+            10
+          ],
+          "tables": []
+        },
+        {
+          "filePage": 11,
+          "figures": [
+            11,
+            12,
+            13
+          ],
+          "tables": []
+        },
+        {
+          "filePage": 12,
+          "figures": [
+            14
+          ],
+          "tables": []
+        }
+      ],
+      "limits": "В библиографии первым указан А. В. Бахшиев. В авторской редакции первым указан С. П. Романов, в заглавии употреблено «естественном» вместо «биологическом». Тождество редакций требует проверки.",
+      "experiments": [
+        {
+          "id": "02.01",
+          "topic": "neuron:topic:84",
+          "topicTitle": "Ветвление дендрита и нелинейная динамика мембраны",
+          "page": 84,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=84&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "comparison",
+          "markers": [
+            "F9"
+          ],
+          "variants": [
+            "neuron:variant:N01Branch",
+            "neuron:variant:N01Nonlinear"
+          ],
+          "status": "records",
+          "question": "На каком выходе изменилось число разрядов и насколько сдвинулся первый фронт?",
+          "conditions": "В N01Branch и N01Nonlinear строение Small1 сохранено. При частоте 8 кГц входной импульс начинается на такте 320. В обоих проектах у Small1.Signal по восемь фронтов. У NSmall1.LTZone.Output их девять и восемь, первые на тактах 634 и 636.",
+          "observation": "У составной модели NSmall1 во втором проекте на один разряд меньше. Первый фронт сдвинулся на два такта, или 0,25 мс. Все 8000 отсчётов Small1.Signal в двух записях совпали.",
+          "interpretation": "При сравнении формы ответа существенны и реализация модели, и точка измерения. Совпадение общего контрольного выхода не гарантирует совпадения другого выхода.",
+          "limit": "Вместе изменены уравнение и способ интегрирования. По этим данным нельзя выделить вклад одного ветвления. Рисунок 9 служит ориентиром для формы ответа.",
+          "evidence": [
+            "N01Branch",
+            "N01Nonlinear"
+          ]
+        },
+        {
+          "id": "02.02",
+          "topic": "neuron:topic:87",
+          "topicTitle": "Частотная характеристика нейрона",
+          "page": 87,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=87&lang=ru",
+          "registered": false,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "site_only",
+          "markers": [
+            "F11",
+            "F12",
+            "F13",
+            "F14"
+          ],
+          "variants": [
+            "neuron:variant:N02Rate"
+          ],
+          "status": "records",
+          "question": "Почему десять входных импульсов за секунду могут следовать с частотой 20 Гц?",
+          "conditions": "В N02Rate при 8 кГц первый входной фронт приходится на такт 0, последний на 3600. Между десятью равноотстоящими фронтами девять интервалов. Окно наблюдения равно одной секунде.",
+          "observation": "Один интервал занимает 400 тактов, или 50 мс. Частота внутри пачки равна 20 Гц. За всю секунду зарегистрировано десять входных импульсов.",
+          "interpretation": "Деление числа событий на длительность записи учитывает молчание после пачки. На выходах L1P1.Signal и L4P1.Signal за ту же секунду получено 58 и 32 фронта.",
+          "limit": "Одно значение частоты на входе не задаёт характеристику на рисунке 14. Страница 87 ссылается на работу [2], в каталоге этот вариант связан с работой [5].",
+          "evidence": [
+            "N02Rate"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": 3,
+      "id": "neuron:publication:motor",
+      "authors": "Бахшиев А. В., Романов С. П.",
+      "title": "Моделирование процессов преобразования импульсных потоков в нейронных структурах управления мышечным сокращением",
+      "year": 2009,
+      "edition": "Нейрокомпьютеры. Разработка, применение. 2009. № 11. С. 70–79.",
+      "pagesOrArticle": "70–79",
+      "doi": null,
+      "identifiedBy": "title",
+      "sourceUrl": "https://www.elibrary.ru/item.asp?id=13070251",
+      "bibliography": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=44&lang=ru&Itemid=677#ref3",
+      "pageBasis": "Авторская редакция",
+      "sheets": 13,
+      "locators": [
+        {
+          "filePage": 8,
+          "figures": [
+            10
+          ],
+          "tables": []
+        },
+        {
+          "filePage": 9,
+          "figures": [
+            11,
+            12
+          ],
+          "tables": []
+        },
+        {
+          "filePage": 10,
+          "figures": [
+            13
+          ],
+          "tables": []
+        }
+      ],
+      "limits": "Печатный диапазон относится к работе в целом. Расположение рисунков проверено по авторской редакции. Для вывода о сокращении мышцы понадобился бы отдельный показатель силы.",
+      "experiments": [
+        {
+          "id": "03.01",
+          "topic": "neuron:topic:108",
+          "topicTitle": "Возвратное торможение в системе мотонейрона и клетки Реншоу",
+          "page": 108,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=108&lang=ru",
+          "registered": true,
+          "listedInIndex": false,
+          "citedOnPage": false,
+          "relation": "mechanism",
+          "markers": [
+            "F10",
+            "F11",
+            "F12",
+            "F13"
+          ],
+          "variants": [
+            "neuron:variant:N05Edges",
+            "neuron:variant:N05Profile",
+            "neuron:variant:N05Return"
+          ],
+          "status": "records",
+          "question": "Какую пару выбрать для сравнения при одном входе и что ещё различается в ней?",
+          "conditions": "В течение секунды в N05Edges, N05Profile и N05Return поступает 25, 43 и 43 импульса. У двух последних проектов все отсчёты входа равны, связь замкнута, коэффициент возврата равен соответственно 2 и 1. Различается и реализация передачи.",
+          "observation": "У Profile и Return зарегистрировано 39 и 7 фронтов Motor.Signal, 122 и 42 фронта Renshaw.Signal. На выходе другой реализации NRenshaw.LTZone.Output получены 123 и 35.",
+          "interpretation": "Для сравнения при одинаковом входе подходят Profile и Return. Следует сохранять одно и то же место регистрации в обоих проектах.",
+          "limit": "Одновременно различаются несколько условий. Эффект одного коэффициента следует проверять на копиях одного проекта при прочих равных условиях. Сила сокращения здесь не измерялась.",
+          "evidence": [
+            "N05Edges",
+            "N05Profile",
+            "N05Return"
+          ]
+        },
+        {
+          "id": "03.02",
+          "topic": "neuron:topic:111",
+          "topicTitle": "Временные характеристики импульсной активности",
+          "page": 111,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=111&lang=ru",
+          "registered": true,
+          "listedInIndex": false,
+          "citedOnPage": false,
+          "relation": "method",
+          "markers": [
+            "F11",
+            "F12"
+          ],
+          "variants": [
+            "neuron:variant:N05Edges"
+          ],
+          "status": "records",
+          "question": "Одинаковы ли первые межимпульсные интервалы на входе и выходе?",
+          "conditions": "В разомкнутой цепи N05Edges при 8 кГц первые два фронта PGenerator.Output приходятся на такты 1200 и 1480. У Motor.Signal первые фронты на тактах 1371 и 1577. Рассчитайте по одному интервалу для каждого сигнала.",
+          "observation": "На входе прошло 280 тактов, или 35 мс. На выходе мотонейрона прошло 206 тактов, или 25,75 мс.",
+          "interpretation": "У двух последовательностей разные интервалы. Время от входного воздействия до первого ответа измеряют отдельно.",
+          "limit": "Это расчёт по номерам тактов. Для сопоставления с временами переключения внутри такта нужны метки той же реализации. Один интервал не задаёт среднюю частоту за всю запись.",
+          "evidence": [
+            "N05Edges"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": 5,
+      "id": "neuron:publication:N02",
+      "authors": "Бахшиев А. В., Романов С. П.",
+      "title": "Воспроизведение реакций естественных нейронов как результат моделирования структурно-функциональных свойств мембраны и организации синаптического аппарата",
+      "year": 2012,
+      "edition": "Нейрокомпьютеры. Разработка, применение. 2012. № 7. С. 25–35.",
+      "pagesOrArticle": "25–35",
+      "doi": null,
+      "identifiedBy": "title",
+      "sourceUrl": "https://www.elibrary.ru/item.asp?id=17997711",
+      "bibliography": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=44&lang=ru&Itemid=677#ref5",
+      "pageBasis": "Авторская редакция",
+      "sheets": 13,
+      "locators": [
+        {
+          "filePage": 6,
+          "figures": [],
+          "tables": [
+            1
+          ]
+        },
+        {
+          "filePage": 7,
+          "figures": [
+            5
+          ],
+          "tables": []
+        },
+        {
+          "filePage": 8,
+          "figures": [
+            6,
+            7
+          ],
+          "tables": []
+        },
+        {
+          "filePage": 9,
+          "figures": [
+            8,
+            9
+          ],
+          "tables": []
+        },
+        {
+          "filePage": 10,
+          "figures": [
+            10,
+            11,
+            12
+          ],
+          "tables": []
+        },
+        {
+          "filePage": 11,
+          "figures": [
+            13,
+            14,
+            15
+          ],
+          "tables": []
+        }
+      ],
+      "limits": "Таблица 1 продолжается на листе 7. Схема рисунка 10 на листе 9, подпись на листе 10. У пяти записей с номинальной частотой 32 кГц шкалы времени сайта и архива расходятся.",
+      "experiments": [
+        {
+          "id": "05.01",
+          "topic": "neuron:topic:85",
+          "topicTitle": "Химическая и электрическая передача возбуждения",
+          "page": 85,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=85&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "comparison",
+          "markers": [
+            "F12",
+            "F13"
+          ],
+          "variants": [
+            "neuron:variant:N02Electric",
+            "neuron:variant:N02Inputs"
+          ],
+          "status": "records",
+          "question": "Когда началась подача стимула по двум шкалам времени?",
+          "conditions": "В N02Electric и N02Inputs первый фронт PGenerator.Output имеет индекс 6400. В двоичном архиве шаг равен 31 мкс. В выгрузке с сеткой 32 кГц шаг равен 31,25 мкс. Отсчёт начинается с нуля.",
+          "observation": "Для одного индекса получаем 198,4 мс по архиву и 200 мс по сетке выгрузки. В обоих проектах ещё два входных фронта приходятся на индексы 12800 и 19200.",
+          "interpretation": "В N02Inputs можно сопоставить Chem и Direct, а в N02Electric проследить передачу от Driver к Receiver. Сначала нужно выбрать одну временную шкалу.",
+          "limit": "Это моменты подачи стимула. Момент возбуждения принимающей клетки следует измерять по её собственному сигналу.",
+          "evidence": [
+            "N02Electric",
+            "N02Inputs"
+          ]
+        },
+        {
+          "id": "05.02",
+          "topic": "neuron:topic:86",
+          "topicTitle": "Размер тела и состав пачки разрядов",
+          "page": 86,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=86&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "comparison",
+          "markers": [
+            "T1",
+            "F5"
+          ],
+          "variants": [
+            "neuron:variant:N02Size"
+          ],
+          "status": "records",
+          "question": "Какие два параметра различаются при сопоставлении размеров тела и совпали ли числа разрядов с рисунком 5?",
+          "conditions": "На рисунке 5 справа при размерах тела L = 1 и L = 4 отмечены 7 и 3 разряда. В таблице 1 для этих размеров коэффициент перезаряда равен 1,7 и 0,9. В N02Size после одного стимула на такте 4000 зарегистрированы 8 и 4 фронта L1.Signal и L4.Signal, 7 и 4 фронта NL1.LTZone.Output и NL4.LTZone.Output.",
+          "observation": "Для L = 1 с рисунком совпал счётчик составной модели. Для L = 4 обе реализации дали на один разряд больше. Вместе с размером изменён коэффициент перезаряда.",
+          "interpretation": "В обеих реализациях при L = 4 за 200 мс после стимула зарегистрировано меньше разрядов, чем при L = 1. Частота расчёта составляет 8 кГц.",
+          "limit": "Числа относятся к двум сочетаниям параметров. Изолированное влияние размера тела такой парой не установлено.",
+          "evidence": [
+            "N02Size"
+          ]
+        },
+        {
+          "id": "05.03",
+          "topic": "neuron:topic:88",
+          "topicTitle": "Суммация сигналов в разветвлённом дендрите",
+          "page": 88,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=88&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "comparison",
+          "markers": [
+            "F6",
+            "F7"
+          ],
+          "variants": [
+            "neuron:variant:N02Tree"
+          ],
+          "status": "records",
+          "question": "Какую часть временного разнесения возбуждений задают источники?",
+          "conditions": "В N02Tree начала сигналов Pulse500, Pulse550, Pulse600 и Pulse650 приходятся на такты 4000, 4400, 4800 и 5200. Частота расчёта 8 кГц. Найдите время между соседними входами и между крайними.",
+          "observation": "Каждый интервал составляет 400 тактов, или 50 мс. Между первым и четвёртым стимулами проходит 150 мс.",
+          "interpretation": "Разнесение уже присутствует на входах схемы. Для оценки задержки ветви из времени её ответа вычитают момент соответствующего стимула.",
+          "limit": "По четырём моментам подачи сигнала нельзя определить скорость распространения возбуждения в дендрите.",
+          "evidence": [
+            "N02Tree"
+          ]
+        },
+        {
+          "id": "05.04",
+          "topic": "neuron:topic:87",
+          "topicTitle": "Частотная характеристика нейрона",
+          "page": 87,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=87&lang=ru",
+          "registered": true,
+          "listedInIndex": false,
+          "citedOnPage": false,
+          "relation": "review",
+          "markers": [
+            "F5"
+          ],
+          "variants": [
+            "neuron:variant:N02Rate"
+          ],
+          "status": "disputed",
+          "question": "Какой рисунок соответствует изменению частоты входной последовательности?",
+          "conditions": "В работе [5] на рисунке 5 рассматривают размер сомы и число разрядов в пачке. На рисунке 14 работы [2] по горизонтали отложена частота входной последовательности. В N02Rate вход задан одной пачкой с интервалом 50 мс.",
+          "observation": "Для изменения частоты входа подходит рисунок 14 [2]. В текущем архиве представлен один режим с частотой 20 Гц внутри пачки.",
+          "interpretation": "При выборе источника важно установить независимую переменную. В каталоге есть связь с работой [5], а на странице 87 указан источник [2].",
+          "limit": "Привязка требует уточнения. Один режим входа нельзя засчитывать как воспроизведение частотной зависимости.",
+          "evidence": [
+            "N02Rate"
+          ]
+        },
+        {
+          "id": "05.05",
+          "topic": "neuron:topic:89",
+          "topicTitle": "Пейсмекерная активность нейрона",
+          "page": 89,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=89&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "comparison",
+          "markers": [
+            "F8",
+            "F9"
+          ],
+          "variants": [
+            "neuron:variant:N02Pace"
+          ],
+          "status": "records",
+          "question": "Что меняется при нулевом сигнале внешнего генератора?",
+          "conditions": "В N02Pace за секунду минимум и максимум PGenerator.Output равны нулю. Значения P4.GeneratorTrace лежат примерно между −0,00592 и 0,00100, P14.GeneratorTrace между −0,01433 и 0,00101. Какие сигналы принимают значения обоих знаков?",
+          "observation": "Оба сигнала перед генераторной зоной меняются и принимают значения обоих знаков при нулевом PGenerator.Output.",
+          "interpretation": "В данной схеме внешняя последовательность импульсов не требуется для наблюдения изменений потенциала. Условия постоянного возбуждения и обратной связи нужно рассматривать отдельно.",
+          "limit": "Пересечение нуля аналоговым сигналом само по себе не является маркером разряда. Из двух крайних значений частоту разрядов определить нельзя.",
+          "evidence": [
+            "N02Pace"
+          ]
+        },
+        {
+          "id": "05.06",
+          "topic": "neuron:topic:90",
+          "topicTitle": "Переключение устойчивых состояний мембраны",
+          "page": 90,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=90&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "comparison",
+          "markers": [
+            "F10",
+            "F11"
+          ],
+          "variants": [
+            "neuron:variant:N02Multi"
+          ],
+          "status": "records",
+          "question": "Прекращаются ли разряды сразу после второго стимула?",
+          "conditions": "В N02Multi у PGenerator.Output один фронт на такте 4800, у Second.Output один на такте 8000. Последние пять фронтов Multi.Signal приходятся на такты 7979, 8156, 8351, 8608 и 9080. Сравните их с началом второго стимула.",
+          "observation": "После второго стимула зарегистрированы ещё четыре фронта. Последний приходится на такт 9080, или 281,48 мс при шаге 31 мкс. За всю запись получен 21 фронт.",
+          "interpretation": "По общему числу разрядов нельзя судить о времени переключения. Здесь активность после начала второго стимула сохраняется на части окна.",
+          "limit": "Вывод относится к данной записи. Чтобы исследовать устойчивость, нужно сравнить разные начальные условия и длительности наблюдения.",
+          "evidence": [
+            "N02Multi"
+          ]
+        },
+        {
+          "id": "05.07",
+          "topic": "neuron:topic:91",
+          "topicTitle": "Колебания в кольце из двух нейронов",
+          "page": 91,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=91&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "comparison",
+          "markers": [
+            "F14",
+            "F15"
+          ],
+          "variants": [
+            "neuron:variant:N02Long",
+            "neuron:variant:N02Six"
+          ],
+          "status": "records",
+          "question": "Сохранится ли равенство числа импульсов при сокращении окна наблюдения?",
+          "conditions": "В N02Six по 55 фронтов SixA.Signal и SixB.Signal за 32 259 тактов. Последние фронты на тактах 31934 и 32127. У каждого выхода предпоследний фронт раньше такта 32000. Возьмите только индексы от 0 до 31999.",
+          "observation": "В общей с выгрузкой части остаются 55 и 54 фронта. В N02Long при таком же ограничении счётчики меняются с 38 и 27 на 38 и 26.",
+          "interpretation": "Последовательности надо сопоставлять в одном окне. Равенство числа событий на полном интервале не устанавливает их одновременности.",
+          "limit": "Для вывода о синхронизации нужны правило сопоставления разрядов и измеренные разности времён. У архива и выгрузки разные временные сетки.",
+          "evidence": [
+            "N02Six",
+            "N02Long"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": 8,
+      "id": "neuron:publication:2015",
+      "authors": "Bakhshiev A., Gundelakh F.",
+      "title": "Mathematical Model of the Impulses Transformation Processes in Natural Neurons for Biologically Inspired Control Systems Development",
+      "year": 2015,
+      "edition": "Supplementary Proceedings of AIST 2015. CEUR Workshop Proceedings. 2015. Vol. 1452. P. 1–12.",
+      "pagesOrArticle": "1–12",
+      "doi": null,
+      "identifiedBy": "title",
+      "sourceUrl": "https://ceur-ws.org/Vol-1452/paper1.pdf",
+      "bibliography": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=44&lang=ru&Itemid=677#ref8",
+      "pageBasis": "Экземпляр с нумерацией сборника",
+      "sheets": 12,
+      "locators": [
+        {
+          "filePage": 8,
+          "figures": [
+            5
+          ],
+          "tables": [],
+          "printPage": 8
+        },
+        {
+          "filePage": 10,
+          "figures": [
+            6,
+            7,
+            8
+          ],
+          "tables": [],
+          "printPage": 10
+        },
+        {
+          "filePage": 11,
+          "figures": [
+            9,
+            10
+          ],
+          "tables": [],
+          "printPage": 11
+        }
+      ],
+      "limits": "В доступной редакции рисунок 6 занимает лист 9, подпись расположена на листе 10. Совпадение пагинации с описанием сборника не гарантирует совпадения всех подписей. Количественные расхождения по рисункам 7, 9 и 10 требуют отдельного разбора.",
+      "experiments": [
+        {
+          "id": "08.01",
+          "topic": "neuron:topic:109",
+          "topicTitle": "Переходные процессы в ионных механизмах",
+          "page": 109,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=109&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "method",
+          "markers": [
+            "F5"
+          ],
+          "variants": [
+            "neuron:variant:SingleComparison"
+          ],
+          "status": "records",
+          "question": "Какой сигнал отражает действие синапса при отключённой генерации разрядов?",
+          "conditions": "В SingleComparison у Single задан Mode = 1. Генерация разрядов отключена. Перед первым входным импульсом Single.Output[0] равен −0,07. За 400 мс максимум равен 0,02319 в условных единицах. Фронтов Single.Signal нет.",
+          "observation": "На аналоговом выходе изменение от исходного уровня до максимума составляет примерно 0,09319. Нулевой счётчик разрядов согласуется с выбранным режимом.",
+          "interpretation": "Изменение потенциала доступно для измерения при отключённом механизме генерации импульсов.",
+          "limit": "Для сравнения с эффективностью синапса на рисунке 5 нужны определение измеряемого отношения и параметры проводимости. Пороговую реакцию в этом режиме не проверяли.",
+          "evidence": [
+            "SingleComparison"
+          ]
+        },
+        {
+          "id": "08.02",
+          "topic": "neuron:topic:108",
+          "topicTitle": "Возвратное торможение в системе мотонейрона и клетки Реншоу",
+          "page": 108,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=108&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "comparison",
+          "markers": [
+            "F8",
+            "F9",
+            "F10"
+          ],
+          "variants": [
+            "neuron:variant:N05Edges",
+            "neuron:variant:N05Profile",
+            "neuron:variant:N05Return"
+          ],
+          "status": "records",
+          "question": "Как отличить частоту в подписи рисунка от оценки по шкале времени?",
+          "conditions": "На рисунке 10 в подписи указано 50 Гц. В верхней строке от 13,92 до 14,34 с различимы примерно 12 интервалов. В архивах N05Profile и N05Return первые два входных фронта приходятся на такты 1200 и 1360 при 8 кГц.",
+          "observation": "По шкале изображения получается около 35 мс на интервал. По архивам получается 20 мс, или 50 Гц, что согласуется с подписью.",
+          "interpretation": "Подпись и приблизительное чтение одной шкалы приводят к разным оценкам. Следует указать, откуда взята каждая из них.",
+          "limit": "Подсчёт интервалов на рисунке приближённый. Соответствие исходной временной шкалы подписи требует проверки. Количество импульсов за секунду зависит и от длины пачки.",
+          "evidence": [
+            "N05Profile",
+            "N05Return"
+          ]
+        },
+        {
+          "id": "08.03",
+          "topic": "neuron:topic:111",
+          "topicTitle": "Временные характеристики импульсной активности",
+          "page": 111,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=111&lang=ru",
+          "registered": true,
+          "listedInIndex": false,
+          "citedOnPage": true,
+          "relation": "method",
+          "markers": [
+            "F9",
+            "F10"
+          ],
+          "variants": [
+            "neuron:variant:N05Edges"
+          ],
+          "status": "records",
+          "question": "Какие две последовательности можно сопоставить по порядку разрядов без пропусков?",
+          "conditions": "В N05Edges за одну секунду зарегистрированы 25 входных фронтов, 37 фронтов Motor.Signal и 125 фронтов Renshaw.Signal. Сравните числа и определите, можно ли установить взаимно однозначное соответствие всех событий между двумя из этих рядов.",
+          "observation": "Ни одна пара не имеет одинаковой длины. Например, на выходе мотонейрона на 12 фронтов больше, чем на входе.",
+          "interpretation": "Для измерения задержек нужно задать правило сопоставления и учитывать дополнительные или пропущенные события.",
+          "limit": "Равенства числа событий тоже было бы недостаточно для доказательства причинной связи. Рисунки 9 и 10 относятся к разным способам наблюдения.",
+          "evidence": [
+            "N05Edges"
+          ]
+        },
+        {
+          "id": "08.04",
+          "topic": "neuron:topic:86",
+          "topicTitle": "Размер тела и состав пачки разрядов",
+          "page": 86,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=86&lang=ru",
+          "registered": false,
+          "listedInIndex": false,
+          "citedOnPage": false,
+          "relation": "candidate",
+          "markers": [
+            "F7"
+          ],
+          "variants": [
+            "neuron:variant:N02Size"
+          ],
+          "status": "disputed",
+          "question": "Достаточно ли двух счётчиков для сопоставления с частотой на рисунке 7?",
+          "conditions": "Рисунок 7 показывает частоту разрядов при разных размерах тела. У N02Size за 200 мс после стимула получены 8 и 4 фронта L1.Signal и L4.Signal. Рассчитайте частоты по всему этому окну.",
+          "observation": "При делении числа событий на 0,2 с получаем 40 и 20 Гц. Это средние по выбранному окну, включая периоды молчания.",
+          "interpretation": "Для сопоставления нужны одинаковые условия возбуждения и одинаковое определение частоты. Частота по интервалам внутри пачки может оказаться иной.",
+          "limit": "Непосредственная связь этого проекта с работой [8] в каталоге не установлена. Падение счётчика с ростом размера само по себе её не подтверждает.",
+          "evidence": [
+            "N02Size"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": 15,
+      "id": "structural:publication:history17",
+      "authors": "Bakhshiev A. V., Gundelakh F. V.",
+      "title": "Application the Spiking Neuron Model with Structural Adaptation to Describe Neuromorphic Systems",
+      "year": 2017,
+      "edition": "Procedia Computer Science, 2017, 103, 190–197",
+      "pagesOrArticle": "190–197",
+      "doi": "10.1016/j.procs.2017.01.057",
+      "identifiedBy": "doi",
+      "sourceUrl": "https://doi.org/10.1016/j.procs.2017.01.057",
+      "bibliography": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=44&lang=ru&Itemid=677#ref15",
+      "pageBasis": "Журнальная версия",
+      "sheets": 8,
+      "locators": [
+        {
+          "filePage": 4,
+          "figures": [
+            2
+          ],
+          "tables": [],
+          "printPage": 193
+        },
+        {
+          "filePage": 6,
+          "figures": [
+            3,
+            4
+          ],
+          "tables": [],
+          "printPage": 195
+        },
+        {
+          "filePage": 8,
+          "figures": [
+            5,
+            6
+          ],
+          "tables": [],
+          "printPage": 197
+        }
+      ],
+      "limits": "Две доступные копии текста совпадают побайтно. Это одно свидетельство. Для сопоставления исторической схемы с нынешним проектом требуется отдельное обоснование.",
+      "experiments": [
+        {
+          "id": "15.01",
+          "topic": "structural:topic:principles",
+          "topicTitle": "Выравнивание моментов пиков и амплитуд",
+          "page": 112,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=112&lang=ru",
+          "registered": true,
+          "listedInIndex": false,
+          "citedOnPage": false,
+          "relation": "history",
+          "markers": [
+            "F2"
+          ],
+          "variants": [
+            "structural:variant:Learner",
+            "structural:variant:Trainer"
+          ],
+          "status": "context",
+          "question": "Какие записи показывают, что изменилась структура, а не только потенциал?",
+          "conditions": "На рисунке 2 показано устройство мембраны. Рассмотрите два вида данных. В первом случае сохранена кривая потенциала. Во втором случае для одной ветви до и после обучения записаны число сегментов D и число синапсов S.",
+          "observation": "Структурное изменение можно установить по разности значений D или S на одной и той же ветви. Для этого нужны два состояния.",
+          "interpretation": "Во время работы клетки потенциал меняется и при постоянном строении. Наличие отклика ещё не свидетельствует о структурной адаптации.",
+          "limit": "Learner и Trainer доступны в нынешнем каталоге. Историческая схема не подтверждает, что в статье исследовались обе современные процедуры.",
+          "evidence": []
+        },
+        {
+          "id": "15.02",
+          "topic": "neuron:topic:108",
+          "topicTitle": "Возвратное торможение в системе мотонейрона и клетки Реншоу",
+          "page": 108,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=108&lang=ru",
+          "registered": false,
+          "listedInIndex": false,
+          "citedOnPage": false,
+          "relation": "candidate",
+          "markers": [
+            "F3",
+            "F4",
+            "F5"
+          ],
+          "variants": [
+            "neuron:variant:N05Return"
+          ],
+          "status": "disputed",
+          "question": "Каких данных не хватает для проверки движения по сигналам двух клеток?",
+          "conditions": "На рисунке 5а показаны входная последовательность и разряды мотонейрона и клетки Реншоу. На рисунке 5б изображён элемент управления траекторией. В N05Return за секунду получены 7 фронтов Motor.Signal и 42 фронта Renshaw.Signal.",
+          "observation": "Известны события в двух клетках. Для проверки движения нужны координаты управляемого объекта во времени и заданная траектория.",
+          "interpretation": "Временную связь между двумя импульсными последовательностями можно рассматривать на уровне нейронов. Точность движения определяется на другом уровне наблюдения.",
+          "limit": "Связь проекта с этой работой предложена для проверки. По данным N05Return нельзя оценить ошибку следования по траектории.",
+          "evidence": [
+            "N05Return"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": 23,
+      "id": "structural:publication:adapt21",
+      "authors": "Бахшиев А. В., Корсаков А. М., Астапова Л. А., Станкевич Л. А.",
+      "title": "Структурная адаптация сегментной спайковой модели нейрона",
+      "year": 2021,
+      "edition": "Нелинейная динамика в когнитивных исследованиях — 2021. Труды VII Всероссийской конференции. Нижний Новгород, ИПФ РАН, 2021, с. 30–33",
+      "pagesOrArticle": "30–33",
+      "doi": null,
+      "identifiedBy": "title",
+      "sourceUrl": null,
+      "bibliography": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=44&lang=ru&Itemid=677#ref23",
+      "pageBasis": "Авторская редакция",
+      "sheets": 4,
+      "locators": [
+        {
+          "filePage": 2,
+          "figures": [
+            2,
+            3,
+            4
+          ],
+          "tables": []
+        },
+        {
+          "filePage": 3,
+          "figures": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "tables": []
+        }
+      ],
+      "limits": "Рисунки указаны по четырём листам авторской редакции. Автоматический пересчёт этих листов в номера страниц сборника не обоснован.",
+      "experiments": [
+        {
+          "id": "23.01",
+          "topic": "structural:topic:principles",
+          "topicTitle": "Выравнивание моментов пиков и амплитуд",
+          "page": 112,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=112&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "mechanism",
+          "markers": [
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "variants": [
+            "structural:variant:Learner",
+            "structural:variant:Trainer"
+          ],
+          "status": "context",
+          "question": "Как по кривым различить синхронизацию входных вкладов и их нормализацию?",
+          "conditions": "На рисунках 3 и 5 показаны потенциалы дендритов после первой итерации и после синхронизации. Представим, что вершины кривых приходятся на близкие моменты времени, но различаются по высоте. Какую величину ещё следует согласовать?",
+          "observation": "Время достижения максимумов уже согласовано в пределах выбранного допуска. Остаётся согласовать их амплитуды.",
+          "interpretation": "Изменение длины дендрита влияет на время распространения возбуждения. Изменение числа синапсов позволяет скорректировать величину вклада. Рисунки 6 и 7 поясняют этот этап.",
+          "limit": "Это описание принципа. Из схем не следует, сколько итераций займёт обучение заданному паттерну в Learner или Trainer.",
+          "evidence": []
+        },
+        {
+          "id": "23.02",
+          "topic": "structural:topic:cold",
+          "topicTitle": "Обучение с нуля на одном объекте Iris",
+          "page": 112,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=112&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "method",
+          "markers": [
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "variants": [
+            "structural:variant:Classic-learner",
+            "structural:variant:Classic-trainer",
+            "structural:variant:Legacy-SpikeTrainer",
+            "structural:variant:Spike-learner",
+            "structural:variant:Spike-trainer",
+            "structural:variant:learner-111",
+            "structural:variant:learner-129",
+            "structural:variant:learner-134",
+            "structural:variant:learner-22",
+            "structural:variant:learner-37",
+            "structural:variant:learner-45",
+            "structural:variant:learner-51",
+            "structural:variant:learner-60",
+            "structural:variant:learner-61",
+            "structural:variant:learner-64",
+            "structural:variant:learner-84",
+            "structural:variant:learner-90",
+            "structural:variant:learner-mean",
+            "structural:variant:trainer-111",
+            "structural:variant:trainer-129",
+            "structural:variant:trainer-134",
+            "structural:variant:trainer-22",
+            "structural:variant:trainer-37",
+            "structural:variant:trainer-45",
+            "structural:variant:trainer-51",
+            "structural:variant:trainer-60",
+            "structural:variant:trainer-61",
+            "structural:variant:trainer-64",
+            "structural:variant:trainer-84",
+            "structural:variant:trainer-90",
+            "structural:variant:trainer-mean"
+          ],
+          "status": "records",
+          "question": "Совпало ли число итераций при двух порядках обхода сегментов?",
+          "conditions": "Для объекта Iris № 22 все пять ветвей сначала имеют по одному сегменту и синапсу. В 22-current зарегистрировано 45 356 тактов, в 22-order 44 022 такта. В обоих случаях на полную итерацию приходится 1334 такта.",
+          "observation": "При делении числа тактов на 1334 получаем 34 итерации для 22-current и 33 для 22-order.",
+          "interpretation": "В первом протоколе расчёт идёт от концов дендритов к телу. Во втором сначала обрабатываются участки тела, затем сегменты от тела к концам дендритов.",
+          "limit": "Это отдельная пара записей для одного объекта. По ней нельзя установить преимущество порядка обхода для всего набора Iris.",
+          "evidence": [
+            "cold22"
+          ]
+        },
+        {
+          "id": "23.03",
+          "topic": "structural:topic:equal",
+          "topicTitle": "Начальное приближение с одинаковыми синапсами",
+          "page": 116,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=116&lang=ru",
+          "registered": false,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "site_only",
+          "markers": [
+            "F2",
+            "F4",
+            "F6"
+          ],
+          "variants": [
+            "structural:variant:Equal-111-A",
+            "structural:variant:Equal-111-B",
+            "structural:variant:Equal-111-C",
+            "structural:variant:Equal-129-A",
+            "structural:variant:Equal-129-B",
+            "structural:variant:Equal-129-C",
+            "structural:variant:Equal-134-A",
+            "structural:variant:Equal-134-B",
+            "structural:variant:Equal-134-C",
+            "structural:variant:Equal-22-A",
+            "structural:variant:Equal-22-B",
+            "structural:variant:Equal-22-C",
+            "structural:variant:Equal-37-A",
+            "structural:variant:Equal-37-B",
+            "structural:variant:Equal-37-C",
+            "structural:variant:Equal-45-A",
+            "structural:variant:Equal-45-B",
+            "structural:variant:Equal-45-C",
+            "structural:variant:Equal-51-A",
+            "structural:variant:Equal-51-B",
+            "structural:variant:Equal-51-C",
+            "structural:variant:Equal-60-A",
+            "structural:variant:Equal-60-B",
+            "structural:variant:Equal-60-C",
+            "structural:variant:Equal-61-A",
+            "structural:variant:Equal-61-B",
+            "structural:variant:Equal-61-C",
+            "structural:variant:Equal-64-A",
+            "structural:variant:Equal-64-B",
+            "structural:variant:Equal-64-C",
+            "structural:variant:Equal-84-A",
+            "structural:variant:Equal-84-B",
+            "structural:variant:Equal-84-C",
+            "structural:variant:Equal-90-A",
+            "structural:variant:Equal-90-B",
+            "structural:variant:Equal-90-C",
+            "structural:variant:Equal-mean-A",
+            "structural:variant:Equal-mean-B",
+            "structural:variant:Equal-mean-C"
+          ],
+          "status": "records",
+          "question": "Насколько сократилось суммарное время обучения при равных сопротивлениях синапсов?",
+          "conditions": "Для 13 паттернов во всех ветвях сопротивление каждого синапса равно 86 МОм. В A длины и числа синапсов вначале единичные, в C заданы предварительной оценкой. Суммарное модельное время обучения равно 160,747 с в A и 67,367 с в C.",
+          "observation": "В C затрачено на 93,380 с меньше модельного времени. В B проверяется ответ предварительно построенной структуры без обучения.",
+          "interpretation": "В данной серии предварительная настройка сократила время последующего обучения. Получение самой начальной оценки в эту разность не включено.",
+          "limit": "Модельные секунды не измеряют время работы компьютера. Числа относятся к дополнительной серии страницы 116.",
+          "evidence": [
+            "Equal"
+          ]
+        },
+        {
+          "id": "23.04",
+          "topic": "structural:topic:mixed",
+          "topicTitle": "Начальное приближение с историческим правилом добавления синапсов",
+          "page": 116,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=116&lang=ru",
+          "registered": false,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "site_only",
+          "markers": [
+            "F2",
+            "F4",
+            "F6"
+          ],
+          "variants": [
+            "structural:variant:Mixed-111-A",
+            "structural:variant:Mixed-111-B",
+            "structural:variant:Mixed-111-C",
+            "structural:variant:Mixed-129-A",
+            "structural:variant:Mixed-129-B",
+            "structural:variant:Mixed-129-C",
+            "structural:variant:Mixed-134-A",
+            "structural:variant:Mixed-134-B",
+            "structural:variant:Mixed-134-C",
+            "structural:variant:Mixed-22-A",
+            "structural:variant:Mixed-22-B",
+            "structural:variant:Mixed-22-C",
+            "structural:variant:Mixed-37-A",
+            "structural:variant:Mixed-37-B",
+            "structural:variant:Mixed-37-C",
+            "structural:variant:Mixed-45-A",
+            "structural:variant:Mixed-45-B",
+            "structural:variant:Mixed-45-C",
+            "structural:variant:Mixed-51-A",
+            "structural:variant:Mixed-51-B",
+            "structural:variant:Mixed-51-C",
+            "structural:variant:Mixed-60-A",
+            "structural:variant:Mixed-60-B",
+            "structural:variant:Mixed-60-C",
+            "structural:variant:Mixed-61-A",
+            "structural:variant:Mixed-61-B",
+            "structural:variant:Mixed-61-C",
+            "structural:variant:Mixed-64-A",
+            "structural:variant:Mixed-64-B",
+            "structural:variant:Mixed-64-C",
+            "structural:variant:Mixed-84-A",
+            "structural:variant:Mixed-84-B",
+            "structural:variant:Mixed-84-C",
+            "structural:variant:Mixed-90-A",
+            "structural:variant:Mixed-90-B",
+            "structural:variant:Mixed-90-C",
+            "structural:variant:Mixed-mean-A",
+            "structural:variant:Mixed-mean-B",
+            "structural:variant:Mixed-mean-C"
+          ],
+          "status": "records",
+          "question": "Сохраняется ли выигрыш при изменении сопротивления добавляемых синапсов?",
+          "conditions": "Для тех же 13 паттернов на каждой ветви у первого синапса сопротивление 86 МОм, у последующих 1 ГОм. В A обучение с единичной структуры заняло суммарно 262,131 с, в C с предварительной оценки 542,938 с модельного времени.",
+          "observation": "В C затрачено на 280,807 с больше. В серии с одинаковыми сопротивлениями разность имела противоположный знак.",
+          "interpretation": "С изменением сопротивления меняется и приращение проводимости при добавлении синапса. Начальная оценка требует проверки при конкретном правиле перестройки.",
+          "limit": "Сравниваются модельные длительности двух серий страницы 116. Причину различия нельзя установить по одним суммам.",
+          "evidence": [
+            "Mixed"
+          ]
+        },
+        {
+          "id": "23.05",
+          "topic": "structural:topic:preset",
+          "topicTitle": "Встроенное приближение и его историческая проверка",
+          "page": 117,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=117&lang=ru",
+          "registered": false,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "site_only",
+          "markers": [
+            "F2",
+            "F4",
+            "F6"
+          ],
+          "variants": [
+            "structural:variant:Audit-111-A",
+            "structural:variant:Audit-111-B",
+            "structural:variant:Audit-111-C",
+            "structural:variant:Audit-111-DS",
+            "structural:variant:Audit-129-A",
+            "structural:variant:Audit-129-B",
+            "structural:variant:Audit-129-C",
+            "structural:variant:Audit-129-DS",
+            "structural:variant:Audit-134-A",
+            "structural:variant:Audit-134-B",
+            "structural:variant:Audit-134-C",
+            "structural:variant:Audit-134-DS",
+            "structural:variant:Audit-22-A",
+            "structural:variant:Audit-22-B",
+            "structural:variant:Audit-22-C",
+            "structural:variant:Audit-22-DS",
+            "structural:variant:Audit-37-A",
+            "structural:variant:Audit-37-B",
+            "structural:variant:Audit-37-C",
+            "structural:variant:Audit-37-DS",
+            "structural:variant:Audit-45-A",
+            "structural:variant:Audit-45-B",
+            "structural:variant:Audit-45-C",
+            "structural:variant:Audit-45-DS",
+            "structural:variant:Audit-51-A",
+            "structural:variant:Audit-51-B",
+            "structural:variant:Audit-51-C",
+            "structural:variant:Audit-51-DS",
+            "structural:variant:Audit-60-A",
+            "structural:variant:Audit-60-B",
+            "structural:variant:Audit-60-C",
+            "structural:variant:Audit-60-DS",
+            "structural:variant:Audit-61-A",
+            "structural:variant:Audit-61-B",
+            "structural:variant:Audit-61-C",
+            "structural:variant:Audit-61-DS",
+            "structural:variant:Audit-64-A",
+            "structural:variant:Audit-64-B",
+            "structural:variant:Audit-64-C",
+            "structural:variant:Audit-64-DS",
+            "structural:variant:Audit-84-A",
+            "structural:variant:Audit-84-B",
+            "structural:variant:Audit-84-C",
+            "structural:variant:Audit-84-DS",
+            "structural:variant:Audit-90-A",
+            "structural:variant:Audit-90-B",
+            "structural:variant:Audit-90-C",
+            "structural:variant:Audit-90-DS",
+            "structural:variant:Audit-mean-A",
+            "structural:variant:Audit-mean-B",
+            "structural:variant:Audit-mean-C",
+            "structural:variant:Audit-mean-DS"
+          ],
+          "status": "records",
+          "question": "В скольких проверках разряд отсутствовал и сколько проверок не состоялось?",
+          "conditions": "В версии III взяты 13 паттернов. В A готовы 13 структур и отмечено 13 ответов, в B готовы 13 и нет ответов. В C обучились № 22 и 45, оба дали разряд. В остальных случаях обучение не завершилось за 100 модельных секунд.",
+          "observation": "В A разряд зарегистрирован в 13 проверках из 13, в B в 0 из 13, в C в 2 из 2. В C нет проверенного случая без разряда. Для 11 паттернов контрольное предъявление не состоялось.",
+          "interpretation": "Завершение обучения и ответ готовой структуры учитываются раздельно. Пустое поле при достижении предела не является отрицательным ответом.",
+          "limit": "Для всей группы C число откликов после завершения обучения неизвестно. Вариант DS в эти три итога не входит.",
+          "evidence": [
+            "presetIII"
+          ]
+        },
+        {
+          "id": "23.06",
+          "topic": "structural:topic:fixed",
+          "topicTitle": "Дискретная динамика и число синапсов при фиксированных R и C",
+          "page": 118,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=118&lang=ru",
+          "registered": false,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "site_only",
+          "markers": [
+            "F2",
+            "F4",
+            "F6"
+          ],
+          "variants": [
+            "structural:variant:RC-111-2",
+            "structural:variant:RC-111-3",
+            "structural:variant:RC-111-4",
+            "structural:variant:RC-111-5",
+            "structural:variant:RC-129-2",
+            "structural:variant:RC-129-3",
+            "structural:variant:RC-129-4",
+            "structural:variant:RC-129-5",
+            "structural:variant:RC-134-2",
+            "structural:variant:RC-134-3",
+            "structural:variant:RC-134-4",
+            "structural:variant:RC-134-5",
+            "structural:variant:RC-22-2",
+            "structural:variant:RC-22-3",
+            "structural:variant:RC-22-4",
+            "structural:variant:RC-22-5",
+            "structural:variant:RC-37-2",
+            "structural:variant:RC-37-3",
+            "structural:variant:RC-37-4",
+            "structural:variant:RC-37-5",
+            "structural:variant:RC-45-2",
+            "structural:variant:RC-45-3",
+            "structural:variant:RC-45-4",
+            "structural:variant:RC-45-5",
+            "structural:variant:RC-51-2",
+            "structural:variant:RC-51-3",
+            "structural:variant:RC-51-4",
+            "structural:variant:RC-51-5",
+            "structural:variant:RC-60-2",
+            "structural:variant:RC-60-3",
+            "structural:variant:RC-60-4",
+            "structural:variant:RC-60-5",
+            "structural:variant:RC-61-2",
+            "structural:variant:RC-61-3",
+            "structural:variant:RC-61-4",
+            "structural:variant:RC-61-5",
+            "structural:variant:RC-64-2",
+            "structural:variant:RC-64-3",
+            "structural:variant:RC-64-4",
+            "structural:variant:RC-64-5",
+            "structural:variant:RC-84-2",
+            "structural:variant:RC-84-3",
+            "structural:variant:RC-84-4",
+            "structural:variant:RC-84-5",
+            "structural:variant:RC-90-2",
+            "structural:variant:RC-90-3",
+            "structural:variant:RC-90-4",
+            "structural:variant:RC-90-5",
+            "structural:variant:RC-mean-2",
+            "structural:variant:RC-mean-3",
+            "structural:variant:RC-mean-4",
+            "structural:variant:RC-mean-5"
+          ],
+          "status": "records",
+          "question": "Сколько полных предъявлений отнесено к эффективным шагам коррекции?",
+          "conditions": "Для № 22 в первом испытании параметры мембраны и синапсов фиксированы. В режимах 2, 3, 4 и 5 зарегистрировано соответственно 7, 5, 3 и 3 полных предъявления. На завершающую часть отнесены 1, 3, 2 и 2. Вычтите её из общего числа.",
+          "observation": "В указанном порядке получаем 6, 2, 1 и 1 эффективный шаг. В двух последних режимах из трёх предъявлений только одно отнесено к коррекции.",
+          "interpretation": "Время всего процесса включает подтверждение завершения. Счётчик полных предъявлений и число эффективных шагов отвечают на разные вопросы.",
+          "limit": "Это первое испытание одного паттерна при заданном правиле подсчёта. Для сравнения методов нужны данные по остальным паттернам и ошибки конечных структур.",
+          "evidence": [
+            "fixed22"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": 28,
+      "id": "neuron:publication:2022",
+      "authors": "Бахшиев А. В., Демчева А. А.",
+      "title": "Сегментная спайковая модель нейрона CSNM",
+      "year": 2022,
+      "edition": "Известия вузов. Прикладная нелинейная динамика. 2022. Т. 30, вып. 3. С. 299–310. DOI 10.18500/0869-6632-2022-30-3-299-310.",
+      "pagesOrArticle": "299–310",
+      "doi": "10.18500/0869-6632-2022-30-3-299-310",
+      "identifiedBy": "doi",
+      "sourceUrl": "https://doi.org/10.18500/0869-6632-2022-30-3-299-310",
+      "bibliography": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=44&lang=ru&Itemid=677#ref28",
+      "pageBasis": "Оттиск и выпуск журнала",
+      "sheets": 12,
+      "locators": [
+        {
+          "filePage": 7,
+          "figures": [],
+          "tables": [
+            null
+          ],
+          "printPage": 305,
+          "volumeFilePage": 55
+        },
+        {
+          "filePage": 8,
+          "figures": [
+            5
+          ],
+          "tables": [],
+          "printPage": 306,
+          "volumeFilePage": 56
+        },
+        {
+          "filePage": 9,
+          "figures": [
+            6,
+            7,
+            8
+          ],
+          "tables": [],
+          "printPage": 307,
+          "volumeFilePage": 57
+        }
+      ],
+      "limits": "Таблица в § 1.6 не нумерована. Рисунок 5 относится к § 2.1. На рисунках 6 и 7 ось U подписана в вольтах. В NeuroModeler потенциал CSNM задан в условных единицах. Перевод шкалы в милливольты требует отдельного обоснования. На рисунке 8 задержка выражена в миллисекундах.",
+      "experiments": [
+        {
+          "id": "28.01",
+          "topic": "neuron:topic:72",
+          "topicTitle": "Восстановление потенциала после разряда в моделях IaF и CSNM",
+          "page": 72,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=72&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "digitized",
+          "markers": [
+            "T0",
+            "F5"
+          ],
+          "variants": [
+            "neuron:variant:Fig5"
+          ],
+          "status": "records",
+          "question": "Как восстановить время первого разряда и отличить его от времени максимума потенциала?",
+          "conditions": "В архиве Fig5 при 8 кГц входные импульсы начинаются на тактах 800 и 2400. Первый маркер Output[1] у сегментной модели CSNM стоит на такте 817, у интегратора с утечкой IaF на такте 820. Смещения Output[2] составляют 0,055594 и 0,022470 мс. Прибавьте их ко времени начала такта.",
+          "observation": "Получаем 102,180594 мс у CSNM и 102,522470 мс у IaF. В окне 105–200 мс максимумы Output[0] по времени конца такта достигнуты в 114,250 и 115,625 мс.",
+          "interpretation": "У обеих моделей разряд зарегистрирован раньше максимума на выбранном участке восстановления потенциала. Событие и вершина кривой требуют разных правил измерения.",
+          "limit": "В § 2 статьи указан переменный шаг. Равномерная сетка 8 кГц относится к архиву NeuroModeler. Эти времена справедливы для исходного генератора.",
+          "evidence": [
+            "Fig5"
+          ],
+          "lesson": "#fig5"
+        },
+        {
+          "id": "28.02",
+          "topic": "neuron:topic:72",
+          "topicTitle": "Восстановление потенциала после разряда в моделях IaF и CSNM",
+          "page": 72,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=72&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "extension",
+          "markers": [
+            "F5"
+          ],
+          "variants": [
+            "neuron:variant:IaFComparison",
+            "neuron:variant:IaFMidpoint"
+          ],
+          "status": "records",
+          "question": "У какой реализации зарегистрирован второй разряд при смене способа расчёта?",
+          "conditions": "Для IaFComparison и IaFMidpoint общий вход имеет два фронта за 3200 тактов. На IaF.Signal в обоих случаях зарегистрированы такты 820 и 2420. На NIaF.LTZone.Output у первого варианта отмечен такт 818, у второго 820 и 2420.",
+          "observation": "На NIaF.LTZone.Output второй разряд виден только в IaFMidpoint. Первый фронт сдвинут на два такта, или 0,25 мс. У контрольного выхода IaF.Signal совпадают все отсчёты.",
+          "interpretation": "Изменение видно на выходе составной модели NIaF. Сравнение только двух одинаковых контрольных рядов IaF не выявляет этого различия.",
+          "limit": "Для вывода о влиянии одного метода надо сверить остальные параметры. Два варианта служат дополнительным сравнением к рисунку 5.",
+          "evidence": [
+            "IaFComparison",
+            "IaFMidpoint"
+          ]
+        },
+        {
+          "id": "28.03",
+          "topic": "neuron:topic:106",
+          "topicTitle": "Размер тела нейрона, длина дендрита и амплитуда ответа",
+          "page": 106,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=106&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "digitized",
+          "markers": [
+            "F6"
+          ],
+          "variants": [
+            "neuron:variant:Fig6_S1",
+            "neuron:variant:Fig6_S2",
+            "neuron:variant:Fig6_S3",
+            "neuron:variant:Fig6_S4"
+          ],
+          "status": "contrast",
+          "question": "Как меняется максимум потенциала при удалении синапса от тела?",
+          "conditions": "При одном участке тела S = 1 и длинах дендрита D от 0 до 3 максимумы Output[0] в Fig6_S1 равны 0,02319, −0,01096, −0,02393 и −0,03105 в условных единицах. Генерация разрядов отключена. Сравните края ряда.",
+          "observation": "От D = 0 до D = 3 максимум снизился примерно на 0,05424. Для тех же крайних точек в столбце native указаны 0,02696 и −0,02957.",
+          "interpretation": "Во всех четырёх архивных сериях при постоянном размере тела максимум уменьшается с ростом D. На рисунке 6 длины дендрита обозначены отдельными кривыми.",
+          "limit": "В статье для измерения пика порог повышен, в программе генерация отключена. Расхождение с отдельным рядом native требует проверки. Масштаб потенциала оговорён в описании работы.",
+          "evidence": [
+            "Fig6_S1",
+            "Fig6_S2",
+            "Fig6_S3",
+            "Fig6_S4"
+          ]
+        },
+        {
+          "id": "28.04",
+          "topic": "neuron:topic:106",
+          "topicTitle": "Размер тела нейрона, длина дендрита и амплитуда ответа",
+          "page": 106,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=106&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "extension",
+          "markers": [
+            "F6"
+          ],
+          "variants": [
+            "neuron:variant:SingleComparison"
+          ],
+          "status": "records",
+          "question": "Совпадает ли максимум в одиночном сегменте с точкой S1D0?",
+          "conditions": "В SingleComparison один участок тела, дендрит отсутствует. У Single задан Mode = 1, генерация разрядов отключена. Максимум Single.Output[0] равен 0,02318994. В архиве Fig6_S1 для S1D0 получено 0,02318994 в тех же единицах.",
+          "observation": "Максимумы совпадают до восьми знаков после запятой. Во время записи Single.Signal остаётся нулевым вследствие режима генерации.",
+          "interpretation": "Эта пара позволяет сверить одну точку при нулевой длине дендрита. Изменение потенциала видно на аналоговом выходе.",
+          "limit": "Совпадение максимумов не проверяет работу порога или совпадение всех отсчётов. Для зависимости от D нужны другие длины.",
+          "evidence": [
+            "SingleComparison",
+            "Fig6_S1"
+          ]
+        },
+        {
+          "id": "28.05",
+          "topic": "neuron:topic:74",
+          "topicTitle": "Пространственная суммация синаптических воздействий",
+          "page": 74,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=74&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "digitized",
+          "markers": [
+            "F7"
+          ],
+          "variants": [
+            "neuron:variant:Fig7_K1",
+            "neuron:variant:Fig7_K6"
+          ],
+          "status": "contrast",
+          "question": "Одинакова ли прибавка к максимуму при подключении ещё одного синапса?",
+          "conditions": "В Fig7_K1 и Fig7_K6 тело состоит из одного участка, длина дендрита равна трём. Генерация отключена. Для 1, 2, 9 и 10 одновременно возбуждённых синапсов получены максимумы −0,031052, 0,007441, 0,165036 и 0,175815 в условных единицах.",
+          "observation": "При переходе от одного синапса к двум прибавка равна примерно 0,03849, от девяти к десяти примерно 0,01078. Для десяти синапсов отдельный ряд native даёт 0,17946.",
+          "interpretation": "Во всех девяти переходах архива прибавка остаётся положительной и уменьшается. Здесь меняется число одновременно активных синапсов при постоянных размерах модели.",
+          "limit": "Измеренная зависимость не определяет частоту разрядов. Условия ограничения генерации и шкалу потенциала следует сопоставлять с описанием работы.",
+          "evidence": [
+            "Fig7_K1",
+            "Fig7_K6"
+          ]
+        },
+        {
+          "id": "28.06",
+          "topic": "neuron:topic:73",
+          "topicTitle": "Длина дендрита и задержка первого разряда",
+          "page": 73,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=73&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "digitized",
+          "markers": [
+            "F8"
+          ],
+          "variants": [
+            "neuron:variant:Fig8_S1",
+            "neuron:variant:Fig8_S2"
+          ],
+          "status": "contrast",
+          "question": "Какая из трёх задержек вычисляется непосредственно по временам событий?",
+          "conditions": "В Fig8_S2 для S2D3 входной фронт зарегистрирован в 100 мс. Первый выходной маркер стоит на такте 991 с началом 123,875 мс и смещением 0,021662 мс. В оцифровке графика указано 24,03274 мс, в столбце native 22,75 мс.",
+          "observation": "По разности времён с поправкой внутри такта архив даёт 23,89666 мс. Для обеих серий S = 1 и S = 2 архивная задержка возрастает с длиной дендрита.",
+          "interpretation": "Момент маркера, значение по графику и независимый столбец чисел получены разными способами. Для данной точки оценка по графику ближе к архиву, чем число из native.",
+          "limit": "Погрешность считывания графика отдельно не оценивалась. Число знаков в таблице не определяет точность измерения на рисунке.",
+          "evidence": [
+            "Fig8_S1",
+            "Fig8_S2"
+          ]
+        },
+        {
+          "id": "28.07",
+          "topic": "neuron:topic:73",
+          "topicTitle": "Длина дендрита и задержка первого разряда",
+          "page": 73,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=73&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "extension",
+          "markers": [
+            "F8"
+          ],
+          "variants": [
+            "neuron:variant:CSNMMethods"
+          ],
+          "status": "records",
+          "question": "Какой фронт следует взять для задержки первого разряда после стимула?",
+          "conditions": "В CSNMMethods при 8 кГц стимул подан на такте 7680. На Reference.Signal отмечены такты 0, 89, 7710, 7748, 7792 и 7867. Для маркера такта 7710 поправка внутри такта равна 0,049321 мс.",
+          "observation": "После начала стимула обнаружены четыре фронта. Первый на такте 7710. Разность по сетке составляет 30 тактов, или 3,750 мс. С поправкой получается 3,799321 мс.",
+          "interpretation": "Два события в начале записи предшествуют стимулу. От первого отсчёта всего ряда задержку реакции на этот стимул измерять нельзя.",
+          "limit": "Это дополнительный эксперимент к теме рисунка 8. Для проверки точности метода нужны другие реализации и одинаковые правила отсчёта времени.",
+          "evidence": [
+            "CSNMMethods"
+          ]
+        },
+        {
+          "id": "28.08",
+          "topic": "neuron:topic:107",
+          "topicTitle": "Усиление входа и пресинаптическое торможение",
+          "page": 107,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=107&lang=ru",
+          "registered": true,
+          "listedInIndex": false,
+          "citedOnPage": true,
+          "relation": "extension",
+          "markers": [
+            "F5"
+          ],
+          "variants": [
+            "neuron:variant:Fig5"
+          ],
+          "status": "records",
+          "question": "Какие пары позволяют отделить изменение усиления от действия пресинаптического торможения?",
+          "conditions": "В таблице страницы 107 при усилении Gain = 0,3 получены 1 и 3 разряда, при Gain = 1 получены 4 и 11. В каждой паре механизм сначала выключен, затем включён. Сигнал подан в 100 мс. Учитываются следующие 100 мс на сетке 64 кГц.",
+          "observation": "При постоянном усилении включение механизма сопровождается увеличением числа разрядов на 2 и на 7 соответственно. Если изменить и усиление, и состояние механизма, их вклады разделить нельзя.",
+          "interpretation": "При одном и том же усилении Gain сравните число разрядов при выключенном и включённом торможении. В этом эксперименте задано начальное обнуление каналов и исключены события до воздействия.",
+          "limit": "Отдельная серия страницы 107 отличается от базового Fig5 при 8 кГц и двух стимулах. Эффект торможения по одному архиву Fig5 оценить нельзя.",
+          "evidence": [
+            "gain107"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": 29,
+      "id": "structural:publication:classifier22",
+      "authors": "Корсаков А. М., Астапова Л. А., Бахшиев А. В.",
+      "title": "Применение сегментной спайковой модели нейрона со структурной адаптацией для решения задач классификации",
+      "year": 2022,
+      "edition": "Информатика и автоматизация, 2022, 21(3), 493–520",
+      "pagesOrArticle": "493–520",
+      "doi": "10.15622/ia.21.3.2",
+      "identifiedBy": "doi",
+      "sourceUrl": "https://doi.org/10.15622/ia.21.3.2",
+      "bibliography": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=44&lang=ru&Itemid=677#ref29",
+      "pageBasis": "Журнальная версия",
+      "sheets": 28,
+      "locators": [
+        {
+          "filePage": 7,
+          "figures": [
+            2
+          ],
+          "tables": [],
+          "printPage": 499
+        },
+        {
+          "filePage": 8,
+          "figures": [
+            3
+          ],
+          "tables": [],
+          "printPage": 500
+        },
+        {
+          "filePage": 9,
+          "figures": [
+            4
+          ],
+          "tables": [],
+          "printPage": 501
+        },
+        {
+          "filePage": 10,
+          "figures": [
+            5
+          ],
+          "tables": [],
+          "printPage": 502
+        },
+        {
+          "filePage": 12,
+          "figures": [],
+          "tables": [],
+          "printPage": 504
+        },
+        {
+          "filePage": 13,
+          "figures": [],
+          "tables": [
+            1
+          ],
+          "printPage": 505
+        },
+        {
+          "filePage": 24,
+          "figures": [],
+          "tables": [],
+          "printPage": 516
+        }
+      ],
+      "limits": "Применён DOI библиографической записи и журнала. На с. 504 номер [26] принадлежит библиографии самой статьи. В библиографии портала этой ссылке соответствует работа [25]. Пример в таблице 1 на с. 505 относится к MNIST.",
+      "experiments": [
+        {
+          "id": "29.01",
+          "topic": "structural:topic:multiclass",
+          "topicTitle": "Распознавание несколькими прототипами одного класса",
+          "page": 119,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=119&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "method",
+          "markers": [
+            "F4",
+            "F5",
+            "P12"
+          ],
+          "variants": [
+            "structural:variant:Legacy-XOR",
+            "structural:variant:MC01Learner",
+            "structural:variant:MC01Trainer",
+            "structural:variant:MC02Learner",
+            "structural:variant:MC02Trainer",
+            "structural:variant:MC03Learner",
+            "structural:variant:MC03Trainer",
+            "structural:variant:MC04Learner",
+            "structural:variant:MC04Trainer",
+            "structural:variant:MC05Learner",
+            "structural:variant:MC05Trainer",
+            "structural:variant:MC06Learner",
+            "structural:variant:MC06Trainer"
+          ],
+          "status": "records",
+          "question": "Что происходит с неоднозначными ответами при увеличении числа прототипов?",
+          "conditions": "В эксперименте Learner для каждого из трёх классов взяты сначала один, затем четыре прототипа. На 30 объектах получены 22 и 24 верных одиночных ответа. Неверных одиночных ответов нет. Без ответа остались 5 и 0 объектов. Остальные вызвали несколько ответов.",
+          "observation": "Множественных ответов стало 6 вместо 3. Из уменьшения числа пропусков на пять только два соответствуют приросту числа однозначных верных решений.",
+          "interpretation": "Счётчик пропусков и счётчик неоднозначных ответов характеризуют разные свойства классификатора. Из итогов нельзя восстановить переходы отдельных объектов.",
+          "limit": "Это отдельная проверка схемы. На с. 504 подробности Iris отнесены к другой работе. Таблица 1 на с. 505 относится к MNIST.",
+          "evidence": [
+            "MC01",
+            "MC02"
+          ]
+        },
+        {
+          "id": "29.02",
+          "topic": "structural:topic:spike",
+          "topicTitle": "От временного паттерна к спайковому ответу сети",
+          "page": 120,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=120&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "mechanism",
+          "markers": [
+            "F4",
+            "F5"
+          ],
+          "variants": [
+            "structural:variant:Legacy-SpikeAnsTrainer",
+            "structural:variant:Legacy-SpikeIrisClassifier",
+            "structural:variant:PCAReplay",
+            "structural:variant:SpikeLearner",
+            "structural:variant:SpikeTrainer"
+          ],
+          "status": "records",
+          "question": "Какая доля всех объектов получила однозначный правильный ответ?",
+          "conditions": "В варианте SpikeLearner с одним прототипом каждого класса из 30 объектов пять не вызвали ответа и два вызвали несколько ответов. Все одиночные ответы верны.",
+          "observation": "Верно и однозначно распознаны 23 из 30 объектов, то есть около 76,7 %. Если оставить только одиночные ответы, получится 23 из 23.",
+          "interpretation": "Отбор по наличию единственного ответа исключает из подсчёта семь нерешённых случаев. Знаменатель должен соответствовать поставленной задаче.",
+          "limit": "Расчёт относится к одному варианту сети. Вывод нельзя переносить на все способы кодирования входа.",
+          "evidence": [
+            "Spike"
+          ]
+        },
+        {
+          "id": "29.03",
+          "topic": "structural:topic:calibration",
+          "topicTitle": "Калибровка порога и проверка на независимой выборке",
+          "page": 121,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=121&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "extension",
+          "markers": [
+            "F4",
+            "P12"
+          ],
+          "variants": [
+            "structural:variant:Learner",
+            "structural:variant:MC01Learner",
+            "structural:variant:MC01Trainer",
+            "structural:variant:MC02Learner",
+            "structural:variant:MC02Trainer",
+            "structural:variant:MC03Learner",
+            "structural:variant:MC03Trainer",
+            "structural:variant:MC04Learner",
+            "structural:variant:MC04Trainer",
+            "structural:variant:MC05Learner",
+            "structural:variant:MC05Trainer",
+            "structural:variant:MC06Learner",
+            "structural:variant:MC06Trainer",
+            "structural:variant:SpikeLearner",
+            "structural:variant:SpikeTrainer",
+            "structural:variant:Trainer"
+          ],
+          "status": "records",
+          "question": "Почему выбор порога может улучшить один показатель и ухудшить другой?",
+          "conditions": "Порог выбирался на девяти объектах. На 29 других объектах при переходе от 11,5 к 10 мВ у Trainer сбалансированная точность по парам «объект — выход» выросла с 0,83621 до 0,85345. Верных одиночных ответов было 18 и 16. У Learner при переходе от 11,5 к 12 мВ их было 12 и 17.",
+          "observation": "У Trainer верных одиночных ответов стало на два меньше, у Learner на пять больше. У Trainer число множественных ответов при этом выросло с трёх до девяти.",
+          "interpretation": "Для правильного распознавания объекта все три выхода должны одновременно принять нужные значения. Оценка отдельных двоичных решений не равна доле правильно распознанных объектов.",
+          "limit": "Пороги сопоставлены на одной отложенной выборке. Для оценки переноса на новые данные правило выбора метрики и порога задают заранее.",
+          "evidence": [
+            "holdout"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": 30,
+      "id": "structural:publication:incremental22",
+      "authors": "Eremenko E. A., Korsakov A. M., Bakhshiev A. V.",
+      "title": "The incremental learning algorithm for compartmental spiking neuron model",
+      "year": 2022,
+      "edition": "Journal of Physics: Conference Series, 2022, 2388(1), 012036",
+      "pagesOrArticle": "012036",
+      "doi": "10.1088/1742-6596/2388/1/012036",
+      "identifiedBy": "doi",
+      "sourceUrl": "https://doi.org/10.1088/1742-6596/2388/1/012036",
+      "bibliography": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=44&lang=ru&Itemid=677#ref30",
+      "pageBasis": "Авторская редакция",
+      "sheets": 6,
+      "locators": [
+        {
+          "filePage": 4,
+          "figures": [
+            2
+          ],
+          "tables": []
+        },
+        {
+          "filePage": 5,
+          "figures": [
+            3
+          ],
+          "tables": [
+            1
+          ]
+        }
+      ],
+      "limits": "012036 — номер статьи. Таблица 1 на листе 5 содержит итоги 14 этапов и отдельный контроль среднего паттерна. Индивидуальные ответы восстановлены отдельно.",
+      "experiments": [
+        {
+          "id": "30.01",
+          "topic": "structural:topic:epochs",
+          "topicTitle": "Дообучение нейрона и забывание первого примера",
+          "page": 113,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=113&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "reconstruction",
+          "markers": [
+            "F2",
+            "F3",
+            "T1"
+          ],
+          "variants": [
+            "structural:variant:Iris2022"
+          ],
+          "status": "reconstructed",
+          "question": "Сколько решений изменилось, хотя на четвёртом и пятом этапах по 12 ошибок?",
+          "conditions": "После исходного обучения на № 51 и последовательных предъявлений № 61 проверяются 150 объектов. Для № 54, 57, 73, 78, 94, 134 в указанном порядке получены ответы 0 1 1 1 0 1 на этапе 4 и 1 0 0 0 1 0 на этапе 5. Остальные ответы совпадают. Положительный класс составляют № 51–100.",
+          "observation": "Изменились шесть решений. Исправились ошибки на № 54, 94 и 134. Новые пропуски возникли на № 57, 73 и 78.",
+          "interpretation": "Равенство итогов скрывает изменение откликов. Минимум в восемь ошибок получен на шестом этапе. Здесь впервые появился ответ на № 61. Ответ на № 51 исчез на девятом.",
+          "limit": "В таблице 1 приведены суммы. Ответы по объектам и параметры структуры восстановлены отдельно. В проверку включены исходные объекты обучения.",
+          "evidence": [
+            "Iris2022"
+          ],
+          "lesson": "#iris2022"
+        },
+        {
+          "id": "30.02",
+          "topic": "structural:topic:epochs",
+          "topicTitle": "Дообучение нейрона и забывание первого примера",
+          "page": 113,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=113&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "comparison",
+          "markers": [
+            "T1"
+          ],
+          "variants": [
+            "structural:variant:IrisOrder",
+            "structural:variant:IrisCurrent",
+            "structural:variant:epoch-51-61"
+          ],
+          "status": "contrast",
+          "question": "Какие решения компенсируются при изменении порядка расчёта?",
+          "conditions": "На этапе 14 для № 62 и 96 в Iris2022 получены ответы 1 и 0. В IrisOrder получены 0 и 1. Оба объекта принадлежат положительному классу. Для остальных объектов на этом этапе ответы совпали.",
+          "observation": "Вместо № 96 пропущен № 62. На этапе 14 в обоих случаях 43 ошибки. За все 14 этапов совпали 140 параметров структуры и 2095 из 2100 решений.",
+          "interpretation": "Различия сумм видны только на этапах 2, 6 и 11. Совпадение структуры и даже суммы ошибок не устанавливает тождества всех решений.",
+          "limit": "У отдельной консольной серии epoch-51-61 с таблицей 1 расходятся 12 итогов из 14. Общую базовую запись нескольких профилей нельзя принимать за результат каждого из них.",
+          "evidence": [
+            "Iris2022",
+            "IrisOrder",
+            "epoch-51-61"
+          ]
+        },
+        {
+          "id": "30.03",
+          "topic": "structural:topic:mean",
+          "topicTitle": "Распознавание после обучения среднему паттерну",
+          "page": 114,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=114&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "reconstruction",
+          "markers": [
+            "T1"
+          ],
+          "variants": [
+            "structural:variant:IrisMean2022"
+          ],
+          "status": "reconstructed",
+          "question": "Два раза по 20 ошибок. Как различить средний паттерн и второй этап?",
+          "conditions": "В таблице 1 есть последовательность из 14 этапов и отдельный контроль. У второго этапа 20 ошибок. Для контроля задержки № 51 и 61 усредняют до обучения. На одной полученной структуре в реконструкции зарегистрированы 19 ложных срабатываний и один пропуск.",
+          "observation": "Сумма в контроле также равна 20. Это отдельное обучение одному среднему паттерну. Количество этапов последовательного обучения остаётся равным 14.",
+          "interpretation": "Совпадает число ошибок. Для вывода о совпадении решений нужно сопоставить ответы по объектам в двух разных постановках.",
+          "limit": "Опубликован итог для всего набора из 150 объектов. Распределение ошибок между классами относится к реконструкции.",
+          "evidence": [
+            "IrisMean2022"
+          ]
+        },
+        {
+          "id": "30.04",
+          "topic": "structural:topic:mean",
+          "topicTitle": "Распознавание после обучения среднему паттерну",
+          "page": 114,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=114&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "comparison",
+          "markers": [
+            "T1"
+          ],
+          "variants": [
+            "structural:variant:iris-mean",
+            "structural:variant:replay-mean",
+            "structural:variant:replay-2022-mean"
+          ],
+          "status": "contrast",
+          "question": "Обязательно ли число несовпавших ответов равно разности числа ошибок?",
+          "conditions": "Сравните по 150 объектам четыре столбца исторической таблицы. В archive, current, compat и reconstruction соответственно 9, 26, 9 и 20 ошибок. При переходе от archive к reconstruction шесть ошибочных решений исправлены и 17 правильных стали ошибочными.",
+          "observation": "У archive и reconstruction различаются 23 ответа, а число ошибок изменилось на 11. У archive и compat совпадают все 150 решений.",
+          "interpretation": "Число изменений равно сумме переходов в обе стороны. Разность итогов учитывает их знаки.",
+          "limit": "Это обозначения столбцов исторического отчёта. Для вывода о конкретном проекте необходима сверка его начальной структуры и протокола.",
+          "evidence": [
+            "mean"
+          ]
+        },
+        {
+          "id": "30.05",
+          "topic": "structural:topic:snapshots",
+          "topicTitle": "Проверка 14 структур по архивным данным",
+          "page": 113,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=113&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "extension",
+          "markers": [
+            "T1"
+          ],
+          "variants": [
+            "structural:variant:replay-lag-01",
+            "structural:variant:replay-lag-02",
+            "structural:variant:replay-lag-03",
+            "structural:variant:replay-lag-04",
+            "structural:variant:replay-lag-05",
+            "structural:variant:replay-lag-06",
+            "structural:variant:replay-lag-07",
+            "structural:variant:replay-lag-08",
+            "structural:variant:replay-lag-09",
+            "structural:variant:replay-lag-10",
+            "structural:variant:replay-lag-11",
+            "structural:variant:replay-lag-12",
+            "structural:variant:replay-lag-13",
+            "structural:variant:replay-lag-14",
+            "structural:variant:replay-stage-01",
+            "structural:variant:replay-stage-02",
+            "structural:variant:replay-stage-03",
+            "structural:variant:replay-stage-04",
+            "structural:variant:replay-stage-05",
+            "structural:variant:replay-stage-06",
+            "structural:variant:replay-stage-07",
+            "structural:variant:replay-stage-08",
+            "structural:variant:replay-stage-09",
+            "structural:variant:replay-stage-10",
+            "structural:variant:replay-stage-11",
+            "structural:variant:replay-stage-12",
+            "structural:variant:replay-stage-13",
+            "structural:variant:replay-stage-14"
+          ],
+          "status": "configuration",
+          "question": "Сколько разных этапов обучения представляют 28 конфигураций проверки?",
+          "conditions": "Для номеров от 01 до 14 имеются пары replay-stage и replay-lag. В паре заданы одинаковые длины дендритов и числа синапсов. В replay-lag дополнительно учитываются такт передачи на сегмент, округление задержек до четырёх знаков и окно 1333 такта.",
+          "observation": "Это 14 пар настроек для проверки уже построенных структур. Например, replay-stage-01 и replay-lag-01 относятся к первому этапу.",
+          "interpretation": "По паре можно поставить эксперимент на чувствительность решений к правилам передачи при фиксированной структуре.",
+          "limit": "Список конфигураций не подтверждает 28 независимых обучений. Ссылочные значения нельзя выдавать за результаты нового расчёта.",
+          "evidence": []
+        },
+        {
+          "id": "30.06",
+          "topic": "structural:topic:cold",
+          "topicTitle": "Обучение с нуля на одном объекте Iris",
+          "page": 112,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=112&lang=ru",
+          "registered": true,
+          "listedInIndex": false,
+          "citedOnPage": false,
+          "relation": "method",
+          "markers": [
+            "F2"
+          ],
+          "variants": [
+            "structural:variant:Classic-learner",
+            "structural:variant:Classic-trainer",
+            "structural:variant:Legacy-SpikeTrainer",
+            "structural:variant:Spike-learner",
+            "structural:variant:Spike-trainer",
+            "structural:variant:learner-111",
+            "structural:variant:learner-129",
+            "structural:variant:learner-134",
+            "structural:variant:learner-22",
+            "structural:variant:learner-37",
+            "structural:variant:learner-45",
+            "structural:variant:learner-51",
+            "structural:variant:learner-60",
+            "structural:variant:learner-61",
+            "structural:variant:learner-64",
+            "structural:variant:learner-84",
+            "structural:variant:learner-90",
+            "structural:variant:learner-mean",
+            "structural:variant:trainer-111",
+            "structural:variant:trainer-129",
+            "structural:variant:trainer-134",
+            "structural:variant:trainer-22",
+            "structural:variant:trainer-37",
+            "structural:variant:trainer-45",
+            "structural:variant:trainer-51",
+            "structural:variant:trainer-60",
+            "structural:variant:trainer-61",
+            "structural:variant:trainer-64",
+            "structural:variant:trainer-84",
+            "structural:variant:trainer-90",
+            "structural:variant:trainer-mean"
+          ],
+          "status": "records",
+          "question": "Почему для объекта № 22 при единичной исходной структуре указаны и 23, и 34 итерации?",
+          "conditions": "В Equal-22-A на странице 112 у всех синапсов сопротивление 86 МОм. В 22-current панели первичного обучения первый синапс каждой ветви имеет 86 МОм, добавляемые по 1 ГОм. В начале на каждой ветви один сегмент и один синапс.",
+          "observation": "В Equal-22-A потребовались 23 итерации, в 22-current 34. Одинаковое начальное число сегментов и синапсов не обеспечивает одинаковых условий последующей перестройки.",
+          "interpretation": "При сравнении следует указывать и правило добавления синапсов. По одному номеру объекта идентифицировать протокол нельзя.",
+          "limit": "Это подготовка модели на одном входе. Результаты последовательного обучения на № 51 и 61 здесь не измерялись.",
+          "evidence": [
+            "Equal",
+            "cold22"
+          ]
+        },
+        {
+          "id": "30.07",
+          "topic": "structural:topic:additional",
+          "topicTitle": "Два паттерна в интерактивном режиме",
+          "page": 115,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=115&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "method",
+          "markers": [
+            "F3",
+            "T1"
+          ],
+          "variants": [
+            "structural:variant:native-relearning",
+            "structural:variant:pair-2",
+            "structural:variant:pair-3"
+          ],
+          "status": "configuration",
+          "question": "Можно ли определить протокол предъявления только по имени проекта?",
+          "conditions": "Варианты pair-2 и pair-3 открывают один проект Learner. Сначала обучают на № 51, затем предъявляют № 61 и проверяют оба ответа. В первом случае выбран режим «1 + 4», во втором — инкрементное обучение.",
+          "observation": "Исходный проект и номера объектов совпадают. Для pair-2 задан код управления 2, для pair-3 код 3. В режиме «1 + 4» второй паттерн предъявляется пять раз.",
+          "interpretation": "Для идентификации эксперимента вместе с проектом нужны порядок паттернов и правило коррекции структуры.",
+          "limit": "Варианты для пары не выполняют сами по себе проверку 150 объектов на каждом из 14 этапов. Настройки не предсказывают сохранение первого ответа.",
+          "evidence": [
+            "pairs"
+          ]
+        },
+        {
+          "id": "30.08",
+          "topic": "structural:topic:recognition",
+          "topicTitle": "Избирательность и реакция на отвлекающие паттерны",
+          "page": 115,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=115&lang=ru",
+          "registered": false,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "site_only",
+          "markers": [
+            "T1"
+          ],
+          "variants": [
+            "structural:variant:IrisMean2022",
+            "structural:variant:Learner",
+            "structural:variant:Trainer",
+            "structural:variant:iris-mean",
+            "structural:variant:replay-2022-mean",
+            "structural:variant:replay-mean"
+          ],
+          "status": "records",
+          "question": "Сравните этапы 6, 8 и 9. На каких двух этапах сохраняются ответы на оба исходных образа, хотя избирательность изменилась?",
+          "conditions": "На странице 115 сопоставлены этапы 6, 8 и 9 реконструкции Iris2022. Ответы на № 51 и 61 равны соответственно 1 и 1, 1 и 1, 0 и 1. На этих этапах зарегистрированы 3, 14 и 21 ложное срабатывание при 5, 4 и 5 пропусках.",
+          "observation": "На этапах 6 и 8 нейрон отвечает на оба исходных объекта. За это время число ложных срабатываний выросло на 11. На этапе 9 ответ на № 51 исчез.",
+          "interpretation": "Для оценки избирательности недостаточно проверять только два объекта обучения. Важны и реакции на остальные объекты.",
+          "limit": "Эти пообъектные данные получены при реконструкции последовательной серии. Таблица 1 сообщает суммы. Варианты темы предназначены также для иных проверок избирательности.",
+          "evidence": [
+            "Iris2022"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": 31,
+      "id": "structural:publication:method23",
+      "authors": "Korsakov A., Astapova L., Bakhshiev A.",
+      "title": "The Method of Structural Adaptation of the Compartmental Spiking Neuron Model",
+      "year": 2023,
+      "edition": "Cyber-Physical Systems and Control II. Lecture Notes in Networks and Systems, 2023, vol. 460. Springer",
+      "pagesOrArticle": "545–553",
+      "doi": "10.1007/978-3-031-20875-1_51",
+      "identifiedBy": "doi",
+      "sourceUrl": "https://doi.org/10.1007/978-3-031-20875-1_51",
+      "bibliography": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=44&lang=ru&Itemid=677#ref31",
+      "pageBasis": "Авторская редакция",
+      "sheets": 10,
+      "locators": [
+        {
+          "filePage": 4,
+          "figures": [
+            2
+          ],
+          "tables": []
+        },
+        {
+          "filePage": 5,
+          "figures": [
+            3,
+            4
+          ],
+          "tables": []
+        },
+        {
+          "filePage": 6,
+          "figures": [
+            5,
+            6
+          ],
+          "tables": []
+        },
+        {
+          "filePage": 7,
+          "figures": [
+            7,
+            8
+          ],
+          "tables": []
+        },
+        {
+          "filePage": 8,
+          "figures": [
+            9
+          ],
+          "tables": []
+        }
+      ],
+      "limits": "У авторской редакции десять листов, в издании девять страниц. Нумерацию рисунков в издательской версии требуется проверить.",
+      "experiments": [
+        {
+          "id": "31.01",
+          "topic": "structural:topic:principles",
+          "topicTitle": "Выравнивание моментов пиков и амплитуд",
+          "page": 112,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=112&lang=ru",
+          "registered": true,
+          "listedInIndex": false,
+          "citedOnPage": false,
+          "relation": "mechanism",
+          "markers": [
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "variants": [
+            "structural:variant:Learner",
+            "structural:variant:Trainer"
+          ],
+          "status": "context",
+          "question": "Зачем продолжать настройку после совмещения моментов максимумов?",
+          "conditions": "На рисунке 5 приведены кривые после синхронизации, на рисунке 6 показано добавление синапсов к последнему сегменту, на рисунке 7 — кривые после нормализации. Сравните время достижения вершины и её высоту.",
+          "observation": "При близких моментах максимумов высота вкладов отдельных дендритов может различаться. Нормализация предназначена для согласования амплитуд.",
+          "interpretation": "В описанном методе изменение числа синапсов компенсирует различия вклада ветвей после настройки их длин.",
+          "limit": "Рисунки поясняют назначение двух процедур. Они не определяют число итераций и качество распознавания в конкретной программе.",
+          "evidence": []
+        },
+        {
+          "id": "31.02",
+          "topic": "structural:topic:recognition",
+          "topicTitle": "Избирательность и реакция на отвлекающие паттерны",
+          "page": 115,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=115&lang=ru",
+          "registered": true,
+          "listedInIndex": false,
+          "citedOnPage": false,
+          "relation": "mechanism",
+          "markers": [
+            "F8",
+            "F9"
+          ],
+          "variants": [
+            "structural:variant:IrisMean2022",
+            "structural:variant:Learner",
+            "structural:variant:Trainer",
+            "structural:variant:iris-mean",
+            "structural:variant:replay-2022-mean",
+            "structural:variant:replay-mean"
+          ],
+          "status": "context",
+          "question": "Какую долю суммарной амплитуды даёт один из четырёх равных вкладов?",
+          "conditions": "В § 3.3 рассматривается сдвиг одного сигнала паттерна. Для описанного случая при сдвиге на 50 мс авторы оценивают долю потери как 1/N, где N — число дендритов. Возьмите N = 4.",
+          "observation": "При четырёх равных вкладах потеря одного соответствует 25 % суммарной амплитуды. На рисунках 8 и 9 сопоставляют амплитуды для временных сдвигов и разных паттернов.",
+          "interpretation": "Для перехода от величины потенциала к решению о разряде требуется дополнительное правило, в том числе заданный порог.",
+          "limit": "Эта оценка относится к условиям работы [31]. Она не даёт долю ошибок классификации. Двоичные ответы реконструкции Iris рассмотрены в разборе работы [30].",
+          "evidence": []
+        },
+        {
+          "id": "31.03",
+          "topic": "structural:topic:cold",
+          "topicTitle": "Обучение с нуля на одном объекте Iris",
+          "page": 112,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=112&lang=ru",
+          "registered": true,
+          "listedInIndex": false,
+          "citedOnPage": false,
+          "relation": "method",
+          "markers": [
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "variants": [
+            "structural:variant:Classic-learner",
+            "structural:variant:Classic-trainer",
+            "structural:variant:Legacy-SpikeTrainer",
+            "structural:variant:Spike-learner",
+            "structural:variant:Spike-trainer",
+            "structural:variant:learner-111",
+            "structural:variant:learner-129",
+            "structural:variant:learner-134",
+            "structural:variant:learner-22",
+            "structural:variant:learner-37",
+            "structural:variant:learner-45",
+            "structural:variant:learner-51",
+            "structural:variant:learner-60",
+            "structural:variant:learner-61",
+            "structural:variant:learner-64",
+            "structural:variant:learner-84",
+            "structural:variant:learner-90",
+            "structural:variant:learner-mean",
+            "structural:variant:trainer-111",
+            "structural:variant:trainer-129",
+            "structural:variant:trainer-134",
+            "structural:variant:trainer-22",
+            "structural:variant:trainer-37",
+            "structural:variant:trainer-45",
+            "structural:variant:trainer-51",
+            "structural:variant:trainer-60",
+            "structural:variant:trainer-61",
+            "structural:variant:trainer-64",
+            "structural:variant:trainer-84",
+            "structural:variant:trainer-90",
+            "structural:variant:trainer-mean"
+          ],
+          "status": "records",
+          "question": "Означает ли равное число итераций одинаковую длительность настройки?",
+          "conditions": "В панели первичного обучения № 22 в вариантах 22-order и 22-historical по 33 итерации. В первой записи на итерацию приходится 1334 такта, во второй 1333. Один такт занимает 0,5 мс.",
+          "observation": "Получены 44 022 и 43 989 тактов, или 22,011 и 21,9945 с. Разница составляет 16,5 мс.",
+          "interpretation": "При одинаковом числе итераций длительность зависит от того, сколько тактов содержит предъявление.",
+          "limit": "Это модельное время. В протоколах различается также округление задержек. Из этих длительностей нельзя определить точность распознавания.",
+          "evidence": [
+            "cold22"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": 34,
+      "id": "structural:publication:strategy23",
+      "authors": "Korsakov A. M., Isakov T. T., Bakhshiev A. V.",
+      "title": "Strategy of Incremental Learning on a Compartmental Spiking Neuron Model",
+      "year": 2023,
+      "edition": "Optical Memory and Neural Networks, 2023, 32(S2), S237–S243",
+      "pagesOrArticle": "S237–S243",
+      "doi": "10.3103/S1060992X23060073",
+      "identifiedBy": "doi",
+      "sourceUrl": "https://doi.org/10.3103/S1060992X23060073",
+      "bibliography": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=44&lang=ru&Itemid=677#ref34",
+      "pageBasis": "Авторская редакция",
+      "sheets": 9,
+      "locators": [
+        {
+          "filePage": 4,
+          "figures": [
+            2,
+            3
+          ],
+          "tables": []
+        },
+        {
+          "filePage": 6,
+          "figures": [
+            4,
+            5
+          ],
+          "tables": []
+        },
+        {
+          "filePage": 7,
+          "figures": [
+            6,
+            7
+          ],
+          "tables": []
+        },
+        {
+          "filePage": 8,
+          "figures": [
+            8
+          ],
+          "tables": []
+        }
+      ],
+      "limits": "В заглавии авторской версии есть начальный артикль The. Девять листов этой версии нельзя автоматически сопоставить с семью страницами публикации. На рисунке 8 ось Epoch начинается с нуля.",
+      "experiments": [
+        {
+          "id": "34.01",
+          "topic": "structural:topic:additional",
+          "topicTitle": "Два паттерна в интерактивном режиме",
+          "page": 115,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=115&lang=ru",
+          "registered": true,
+          "listedInIndex": false,
+          "citedOnPage": false,
+          "relation": "method",
+          "markers": [
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "variants": [
+            "structural:variant:native-relearning",
+            "structural:variant:pair-2",
+            "structural:variant:pair-3"
+          ],
+          "status": "configuration",
+          "question": "Когда в режиме «1 + 4» разрешена коррекция длины дендрита?",
+          "conditions": "На одной паре № 51 и 61 в pair-2 первое предъявление второго паттерна допускает коррекцию длины и числа синапсов. Ещё четыре предъявления меняют только число синапсов. В pair-3 действует отдельный алгоритм инкрементного обучения.",
+          "observation": "В pair-2 длина может меняться только при первом предъявлении № 61. При остальных четырёх она сохраняется.",
+          "interpretation": "При сравнении двух стратегий нужно фиксировать момент, когда прекращается изменение длины. Одинаковая пара паттернов этого условия не задаёт.",
+          "limit": "Условия «1 + 4» не переносятся автоматически на pair-3. Для сопоставления с рисунками 3–6 нужны также начальные структуры и критерий смены стратегии.",
+          "evidence": [
+            "pairs"
+          ]
+        },
+        {
+          "id": "34.02",
+          "topic": "structural:topic:epochs",
+          "topicTitle": "Дообучение нейрона и забывание первого примера",
+          "page": 113,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=113&lang=ru",
+          "registered": true,
+          "listedInIndex": false,
+          "citedOnPage": false,
+          "relation": "comparison",
+          "markers": [
+            "F7",
+            "F8"
+          ],
+          "variants": [
+            "structural:variant:Iris2022",
+            "structural:variant:IrisCurrent",
+            "structural:variant:IrisOrder",
+            "structural:variant:epoch-51-61"
+          ],
+          "status": "contrast",
+          "question": "Где искать шестой результат на графике с нулевой нумерацией?",
+          "conditions": "На рисунке 8 ось Epoch размечена от 0 до 13. В таблице 1 работы [30] этапы пронумерованы от 1 до 14. На шестом этапе у Iris2022 восемь ошибок, у IrisOrder девять. На последнем этапе по 43 ошибки.",
+          "observation": "Шестой по порядку результат на графике находится у отметки 5, последний у 13. Разница между двумя контрольными рядами на шестом этапе составляет одну ошибку и не видна по последнему итогу.",
+          "interpretation": "Сначала нужно согласовать нумерацию и условия обучения. Равенство конечных точек не доказывает равенство рядов.",
+          "limit": "Рисунок 8 работы [34] и таблица 1 работы [30] имеют разные источники. Значения Iris2022 и IrisOrder не являются оцифровкой рисунка 8.",
+          "evidence": [
+            "Iris2022",
+            "IrisOrder"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": 41,
+      "id": "neuron:publication:N03",
+      "authors": "Бахшиев А. В.",
+      "title": "Применение эффектов временной суммации сигналов в нейросетевых системах управления движением",
+      "year": 2012,
+      "edition": "Нейроинформатика, её приложения и анализ данных. XX Всероссийский семинар. Красноярск, 2012. С. 27–31.",
+      "pagesOrArticle": "27–31",
+      "doi": null,
+      "identifiedBy": "title",
+      "sourceUrl": "https://www.elibrary.ru/item.asp?id=19504170",
+      "bibliography": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=44&lang=ru&Itemid=677#ref41",
+      "pageBasis": "Авторская рукопись в текстовом редакторе",
+      "sheets": 5,
+      "locators": [
+        {
+          "filePage": 3,
+          "figures": [
+            3
+          ],
+          "tables": []
+        },
+        {
+          "filePage": 4,
+          "figures": [
+            4
+          ],
+          "tables": []
+        }
+      ],
+      "limits": "Расположение рисунков 3 и 4 установлено по вёрстке авторской рукописи. Для печатного сборника известен только общий диапазон страниц.",
+      "experiments": [
+        {
+          "id": "41.01",
+          "topic": "neuron:topic:83",
+          "topicTitle": "Временная суммация возбуждения в дендрите",
+          "page": 83,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=83&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "digitized",
+          "markers": [
+            "F3",
+            "F4"
+          ],
+          "variants": [
+            "neuron:variant:N03Capacity"
+          ],
+          "status": "records",
+          "question": "Как различить такты входной серии и метки, снятые с рисунка?",
+          "conditions": "В N03Capacity при 4 кГц зарегистрированы семь входных событий, первое на такте 20 000, интервал 1200 тактов. На рисунке 4 различимы семь входных меток, 18 меток Mixed и 26 Slow.",
+          "observation": "В архиве первый входной фронт приходится на 5 с, интервал равен 0,3 с. В оцифровке время первой входной метки примерно 4,999 с. У выходов на рисунке число меток различается на восемь.",
+          "interpretation": "Такты относятся к входу расчёта. Метки Mixed и Slow получены при чтении изображения и характеризуют две разные последовательности.",
+          "limit": "Точность чтения зависит от разрешения. Подсчёт меток на изображении нельзя выдавать за измерение выходных разрядов по этому двоичному архиву.",
+          "evidence": [
+            "N03Capacity",
+            "figure04"
+          ]
+        },
+        {
+          "id": "41.02",
+          "topic": "neuron:topic:83",
+          "topicTitle": "Временная суммация возбуждения в дендрите",
+          "page": 83,
+          "url": "https://neuromodeler.ru/index.php?option=com_content&view=article&id=83&lang=ru",
+          "registered": true,
+          "listedInIndex": true,
+          "citedOnPage": true,
+          "relation": "extension",
+          "markers": [
+            "F3",
+            "F4"
+          ],
+          "variants": [
+            "neuron:variant:SlowComparison"
+          ],
+          "status": "records",
+          "question": "Остаётся ли перед вторым импульсом изменение потенциала?",
+          "conditions": "В SlowComparison два участка тела и нет дендрита. При 8 кГц первые два импульса из восьми начинаются на тактах 800 и 1120. На тактах 799 и 1119 у Slow.Output[0] записано 0 и 0,00712121 в условных единицах. У Slow задан Mode = 1.",
+          "observation": "Перед вторым импульсом потенциал отличается от начального уровня. Интервал между началами импульсов равен 40 мс. Максимум за всю запись около 0,02501446.",
+          "interpretation": "Остаточное изменение видно на аналоговом выходе. При отключённой генерации разрядов Slow.Signal остаётся нулевым.",
+          "limit": "По этой записи нельзя судить о пороге возникновения разряда. У N03Capacity и рисунка 4 другие условия и длительность наблюдения.",
+          "evidence": [
+            "SlowComparison"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidenceLabels": {
+    "CSNMMethods": "Нейронная лаборатория, сводка архива CSNMMethods",
+    "Fig5": "Нейронная лаборатория, сводка архива Fig5",
+    "Fig6_S1": "Нейронная лаборатория, сводка архива Fig6_S1",
+    "Fig6_S2": "Нейронная лаборатория, сводка архива Fig6_S2",
+    "Fig6_S3": "Нейронная лаборатория, сводка архива Fig6_S3",
+    "Fig6_S4": "Нейронная лаборатория, сводка архива Fig6_S4",
+    "Fig7_K1": "Нейронная лаборатория, сводка архива Fig7_K1",
+    "Fig7_K6": "Нейронная лаборатория, сводка архива Fig7_K6",
+    "Fig8_S1": "Нейронная лаборатория, сводка архива Fig8_S1",
+    "Fig8_S2": "Нейронная лаборатория, сводка архива Fig8_S2",
+    "IaFComparison": "Нейронная лаборатория, сводка архива IaFComparison",
+    "IaFMidpoint": "Нейронная лаборатория, сводка архива IaFMidpoint",
+    "N01Branch": "Нейронная лаборатория, сводка архива N01Branch",
+    "N01Nonlinear": "Нейронная лаборатория, сводка архива N01Nonlinear",
+    "N02Electric": "Нейронная лаборатория, сводка архива N02Electric",
+    "N02Inputs": "Нейронная лаборатория, сводка архива N02Inputs",
+    "N02Long": "Нейронная лаборатория, сводка архива N02Long",
+    "N02Multi": "Нейронная лаборатория, сводка архива N02Multi",
+    "N02Pace": "Нейронная лаборатория, сводка архива N02Pace",
+    "N02Rate": "Нейронная лаборатория, сводка архива N02Rate",
+    "N02Six": "Нейронная лаборатория, сводка архива N02Six",
+    "N02Size": "Нейронная лаборатория, сводка архива N02Size",
+    "N02Tree": "Нейронная лаборатория, сводка архива N02Tree",
+    "N03Capacity": "Нейронная лаборатория, сводка архива N03Capacity",
+    "N05Edges": "Нейронная лаборатория, сводка архива N05Edges",
+    "N05Profile": "Нейронная лаборатория, сводка архива N05Profile",
+    "N05Return": "Нейронная лаборатория, сводка архива N05Return",
+    "SingleComparison": "Нейронная лаборатория, сводка архива SingleComparison",
+    "SlowComparison": "Нейронная лаборатория, сводка архива SlowComparison",
+    "figure04": "Оцифровка меток на рисунке 4 работы [41], время в секундах",
+    "cold22": "Обучение № 22 с единичной структуры, итерации, такты и модельное время в секундах",
+    "Equal": "Сводка серии с одинаковыми сопротивлениями",
+    "Mixed": "Сводка серии с разными сопротивлениями",
+    "presetIII": "Проверки готовых структур версии III и число незавершённых расчётов",
+    "fixed22": "Первое испытание № 22, полные предъявления, эффективные шаги и завершение",
+    "MC01": "Один прототип в каждом классе, Learner",
+    "MC02": "Четыре прототипа в каждом классе, Learner",
+    "Spike": "Кодирование Spike, Learner",
+    "holdout": "Пороги в вольтах и решения на отложенной выборке из 29 объектов",
+    "Iris2022": "Итоги таблицы 1 работы [30] и пообъектная реконструкция",
+    "IrisOrder": "Контроль порядка вычислений и отличия от реконструкции Iris2022",
+    "IrisMean2022": "Таблица 1 работы [30] и архив среднего паттерна",
+    "mean": "Историческая таблица решений по 150 объектам",
+    "pairs": "Параметры управления двух вариантов дообучения",
+    "epoch-51-61": "Контрольная серия консоли по этапам",
+    "gain107": "Страница 107, число разрядов в течение 100 мс после стимула при 64 кГц"
+  },
+  "evidence": {
+    "CSNMMethods": {
+      "rows": 8000,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "PGenerator.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            7680
+          ]
+        },
+        "Reference.Signal": {
+          "count": 6,
+          "firstThreeTicks": [
+            0,
+            89,
+            7710
+          ]
+        }
+      },
+      "events": {
+        "Reference": [
+          {
+            "tick": 0,
+            "offsetMs": 0,
+            "timeMs": 0
+          },
+          {
+            "tick": 89,
+            "offsetMs": 0.122546639,
+            "timeMs": 11.247546639
+          },
+          {
+            "tick": 7710,
+            "offsetMs": 0.049321229,
+            "timeMs": 963.799321229
+          },
+          {
+            "tick": 7748,
+            "offsetMs": 0.061860105,
+            "timeMs": 968.561860105
+          },
+          {
+            "tick": 7792,
+            "offsetMs": 0.06966073,
+            "timeMs": 974.06966073
+          },
+          {
+            "tick": 7867,
+            "offsetMs": 0.026487835,
+            "timeMs": 983.401487835
+          }
+        ]
+      }
+    },
+    "Fig5": {
+      "rows": 3200,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "CSNM.Output[1]": {
+          "count": 2,
+          "firstThreeTicks": [
+            817,
+            2417
+          ]
+        },
+        "IaF.Output[1]": {
+          "count": 2,
+          "firstThreeTicks": [
+            820,
+            2420
+          ]
+        },
+        "PGenerator.Output": {
+          "count": 2,
+          "firstThreeTicks": [
+            800,
+            2400
+          ]
+        }
+      },
+      "events": {
+        "CSNM": [
+          {
+            "tick": 817,
+            "offsetMs": 0.055593713,
+            "timeMs": 102.180593713
+          },
+          {
+            "tick": 2417,
+            "offsetMs": 0.055425783,
+            "timeMs": 302.180425783
+          }
+        ],
+        "IaF": [
+          {
+            "tick": 820,
+            "offsetMs": 0.022470068,
+            "timeMs": 102.522470068
+          },
+          {
+            "tick": 2420,
+            "offsetMs": 0.022259509,
+            "timeMs": 302.522259509
+          }
+        ]
+      },
+      "firstPeakMs": {
+        "CSNM": 114.25,
+        "IaF": 115.625
+      }
+    },
+    "Fig6_S1": {
+      "rows": 1600,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "PGenerator.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            800
+          ]
+        }
+      },
+      "points": [
+        {
+          "case": "S1D0",
+          "unit": "model_unit",
+          "archive": 0.02318994,
+          "graph": 0.022829433,
+          "native": 0.026964992
+        },
+        {
+          "case": "S1D1",
+          "unit": "model_unit",
+          "archive": -0.010964128,
+          "graph": -0.011114532,
+          "native": -0.008717601
+        },
+        {
+          "case": "S1D2",
+          "unit": "model_unit",
+          "archive": -0.023931257,
+          "graph": -0.024199507,
+          "native": -0.022193094
+        },
+        {
+          "case": "S1D3",
+          "unit": "model_unit",
+          "archive": -0.03105197,
+          "graph": -0.03158867,
+          "native": -0.029565371
+        }
+      ]
+    },
+    "Fig6_S2": {
+      "rows": 1600,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "PGenerator.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            800
+          ]
+        }
+      },
+      "points": [
+        {
+          "case": "S2D0",
+          "unit": "model_unit",
+          "archive": -0.02340503,
+          "graph": -0.023583744,
+          "native": -0.021516718
+        },
+        {
+          "case": "S2D1",
+          "unit": "model_unit",
+          "archive": -0.040482064,
+          "graph": -0.040517241,
+          "native": -0.039358483
+        },
+        {
+          "case": "S2D2",
+          "unit": "model_unit",
+          "archive": -0.046965629,
+          "graph": -0.0471367,
+          "native": -0.046096426
+        },
+        {
+          "case": "S2D3",
+          "unit": "model_unit",
+          "archive": -0.050525985,
+          "graph": -0.051139163,
+          "native": -0.04978264
+        }
+      ]
+    },
+    "Fig6_S3": {
+      "rows": 1600,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "PGenerator.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            800
+          ]
+        }
+      },
+      "points": [
+        {
+          "case": "S3D0",
+          "unit": "model_unit",
+          "archive": -0.038936687,
+          "graph": -0.038977833,
+          "native": -0.037677289
+        },
+        {
+          "case": "S3D1",
+          "unit": "model_unit",
+          "archive": -0.050321376,
+          "graph": -0.050215517,
+          "native": -0.04957211
+        },
+        {
+          "case": "S3D2",
+          "unit": "model_unit",
+          "archive": -0.054643752,
+          "graph": -0.054679803,
+          "native": -0.054064204
+        },
+        {
+          "case": "S3D3",
+          "unit": "model_unit",
+          "archive": -0.057017323,
+          "graph": -0.05760468,
+          "native": -0.056521729
+        }
+      ]
+    },
+    "Fig6_S4": {
+      "rows": 1600,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "PGenerator.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            800
+          ]
+        }
+      },
+      "points": [
+        {
+          "case": "S4D0",
+          "unit": "model_unit",
+          "archive": -0.046702515,
+          "graph": -0.046828818,
+          "native": -0.045757574
+        },
+        {
+          "case": "S4D1",
+          "unit": "model_unit",
+          "archive": -0.055241032,
+          "graph": -0.055141626,
+          "native": -0.054678924
+        },
+        {
+          "case": "S4D2",
+          "unit": "model_unit",
+          "archive": -0.058482814,
+          "graph": -0.058682266,
+          "native": -0.058048093
+        },
+        {
+          "case": "S4D3",
+          "unit": "model_unit",
+          "archive": -0.060262993,
+          "graph": -0.060837438,
+          "native": -0.059891274
+        }
+      ]
+    },
+    "Fig7_K1": {
+      "rows": 1600,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "PGenerator.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            800
+          ]
+        }
+      },
+      "points": [
+        {
+          "case": "Syn1",
+          "unit": "model_unit",
+          "archive": -0.03105197,
+          "graph": -0.030811808,
+          "native": -0.029565371
+        },
+        {
+          "case": "Syn2",
+          "unit": "model_unit",
+          "archive": 0.007441097,
+          "graph": 0.007749077,
+          "native": 0.01033213
+        },
+        {
+          "case": "Syn3",
+          "unit": "model_unit",
+          "archive": 0.04266547,
+          "graph": 0.04298893,
+          "native": 0.046617598
+        },
+        {
+          "case": "Syn4",
+          "unit": "model_unit",
+          "archive": 0.073266026,
+          "graph": 0.073247232,
+          "native": 0.077832018
+        },
+        {
+          "case": "Syn5",
+          "unit": "model_unit",
+          "archive": 0.098998965,
+          "graph": 0.098339483,
+          "native": 0.103770928
+        }
+      ]
+    },
+    "Fig7_K6": {
+      "rows": 1600,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "PGenerator.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            800
+          ]
+        }
+      },
+      "points": [
+        {
+          "case": "Syn6",
+          "unit": "model_unit",
+          "archive": 0.120295146,
+          "graph": 0.119372694,
+          "native": 0.124986496
+        },
+        {
+          "case": "Syn7",
+          "unit": "model_unit",
+          "archive": 0.137894112,
+          "graph": 0.13800738,
+          "native": 0.142345983
+        },
+        {
+          "case": "Syn8",
+          "unit": "model_unit",
+          "archive": 0.152578679,
+          "graph": 0.153321033,
+          "native": 0.156736223
+        },
+        {
+          "case": "Syn9",
+          "unit": "model_unit",
+          "archive": 0.165036265,
+          "graph": 0.165129151,
+          "native": 0.168914987
+        },
+        {
+          "case": "Syn10",
+          "unit": "model_unit",
+          "archive": 0.175815062,
+          "graph": 0.176199262,
+          "native": 0.179455184
+        }
+      ]
+    },
+    "Fig8_S1": {
+      "rows": 1600,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "PGenerator.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            800
+          ]
+        }
+      },
+      "points": [
+        {
+          "case": "S1D0",
+          "unit": "ms",
+          "archive": 0.820634944,
+          "graph": 0.818452381,
+          "native": 0.75
+        },
+        {
+          "case": "S1D1",
+          "unit": "ms",
+          "archive": 3.799321229,
+          "graph": 3.844246032,
+          "native": 3.625
+        },
+        {
+          "case": "S1D2",
+          "unit": "ms",
+          "archive": 9.204008383,
+          "graph": 9.250992063,
+          "native": 8.75
+        },
+        {
+          "case": "S1D3",
+          "unit": "ms",
+          "archive": 16.031457485,
+          "graph": 16.021825397,
+          "native": 15.375
+        }
+      ]
+    },
+    "Fig8_S2": {
+      "rows": 1600,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "PGenerator.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            800
+          ]
+        }
+      },
+      "points": [
+        {
+          "case": "S2D0",
+          "unit": "ms",
+          "archive": 1.238875906,
+          "graph": 1.264880952,
+          "native": 1.25
+        },
+        {
+          "case": "S2D1",
+          "unit": "ms",
+          "archive": 6.064915369,
+          "graph": 6.026785714,
+          "native": 5.75
+        },
+        {
+          "case": "S2D2",
+          "unit": "ms",
+          "archive": 14.025619145,
+          "graph": 14.037698413,
+          "native": 13.375
+        },
+        {
+          "case": "S2D3",
+          "unit": "ms",
+          "archive": 23.896662286,
+          "graph": 24.032738095,
+          "native": 22.75
+        }
+      ]
+    },
+    "IaFComparison": {
+      "rows": 3200,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "IaF.Signal": {
+          "count": 2,
+          "firstThreeTicks": [
+            820,
+            2420
+          ]
+        },
+        "PGenerator.Output": {
+          "count": 2,
+          "firstThreeTicks": [
+            800,
+            2400
+          ]
+        },
+        "NIaF.LTZone.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            818
+          ]
+        }
+      }
+    },
+    "IaFMidpoint": {
+      "rows": 3200,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "IaF.Signal": {
+          "count": 2,
+          "firstThreeTicks": [
+            820,
+            2420
+          ]
+        },
+        "PGenerator.Output": {
+          "count": 2,
+          "firstThreeTicks": [
+            800,
+            2400
+          ]
+        },
+        "NIaF.LTZone.Output": {
+          "count": 2,
+          "firstThreeTicks": [
+            820,
+            2420
+          ]
+        }
+      }
+    },
+    "N01Branch": {
+      "rows": 8000,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "PGenerator.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            320
+          ]
+        },
+        "Small1.Signal": {
+          "count": 8,
+          "firstThreeTicks": [
+            636,
+            835,
+            1015
+          ]
+        },
+        "NSmall1.LTZone.Output": {
+          "count": 9,
+          "firstThreeTicks": [
+            634,
+            829,
+            1004
+          ]
+        }
+      }
+    },
+    "N01Nonlinear": {
+      "rows": 8000,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "PGenerator.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            320
+          ]
+        },
+        "Small1.Signal": {
+          "count": 8,
+          "firstThreeTicks": [
+            636,
+            835,
+            1015
+          ]
+        },
+        "NSmall1.LTZone.Output": {
+          "count": 8,
+          "firstThreeTicks": [
+            636,
+            835,
+            1015
+          ]
+        }
+      }
+    },
+    "N02Electric": {
+      "rows": 32259,
+      "nominalHz": 32000,
+      "stepUs": 31,
+      "fronts": {
+        "PGenerator.Output": {
+          "count": 3,
+          "firstThreeTicks": [
+            6400,
+            12800,
+            19200
+          ]
+        }
+      }
+    },
+    "N02Inputs": {
+      "rows": 32259,
+      "nominalHz": 32000,
+      "stepUs": 31,
+      "fronts": {
+        "PGenerator.Output": {
+          "count": 3,
+          "firstThreeTicks": [
+            6400,
+            12800,
+            19200
+          ]
+        }
+      }
+    },
+    "N02Long": {
+      "rows": 32259,
+      "nominalHz": 32000,
+      "stepUs": 31,
+      "fronts": {
+        "LongA.Signal": {
+          "count": 38,
+          "firstThreeTicks": [
+            5162,
+            5537,
+            5825
+          ]
+        },
+        "LongB.Signal": {
+          "count": 27,
+          "firstThreeTicks": [
+            7228,
+            7585,
+            7993
+          ]
+        },
+        "PGenerator.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            4800
+          ]
+        }
+      },
+      "counts32000": {
+        "LongA.Signal": 38,
+        "LongB.Signal": 26
+      },
+      "lastTicks": {
+        "LongA.Signal": 31397,
+        "LongB.Signal": 32247
+      }
+    },
+    "N02Multi": {
+      "rows": 32259,
+      "nominalHz": 32000,
+      "stepUs": 31,
+      "fronts": {
+        "Multi.Signal": {
+          "count": 21,
+          "firstThreeTicks": [
+            5043,
+            5313,
+            5517
+          ]
+        },
+        "PGenerator.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            4800
+          ]
+        },
+        "Second.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            8000
+          ]
+        }
+      },
+      "lastFiveTicks": [
+        7979,
+        8156,
+        8351,
+        8608,
+        9080
+      ]
+    },
+    "N02Pace": {
+      "rows": 8000,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "PGenerator.Output": {
+          "count": 0,
+          "firstThreeTicks": []
+        }
+      },
+      "range": {
+        "P14.GeneratorTrace": [
+          -0.014329763178553468,
+          0.0010124963500192374
+        ],
+        "P4.GeneratorTrace": [
+          -0.005916798977249549,
+          0.0010028053699427184
+        ],
+        "PGenerator.Output": [
+          0,
+          0
+        ]
+      }
+    },
+    "N02Rate": {
+      "rows": 8000,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "L1P1.Signal": {
+          "count": 58,
+          "firstThreeTicks": [
+            204,
+            310,
+            402
+          ]
+        },
+        "L4P1.Signal": {
+          "count": 32,
+          "firstThreeTicks": [
+            251,
+            418,
+            580
+          ]
+        },
+        "PGenerator.Output": {
+          "count": 10,
+          "firstThreeTicks": [
+            0,
+            400,
+            800
+          ]
+        }
+      },
+      "lastInputTick": 3600
+    },
+    "N02Six": {
+      "rows": 32259,
+      "nominalHz": 32000,
+      "stepUs": 31,
+      "fronts": {
+        "PGenerator.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            4800
+          ]
+        },
+        "SixA.Signal": {
+          "count": 55,
+          "firstThreeTicks": [
+            5334,
+            5853,
+            6425
+          ]
+        },
+        "SixB.Signal": {
+          "count": 55,
+          "firstThreeTicks": [
+            5854,
+            6402,
+            6884
+          ]
+        }
+      },
+      "counts32000": {
+        "SixA.Signal": 55,
+        "SixB.Signal": 54
+      },
+      "lastTicks": {
+        "SixA.Signal": 31934,
+        "SixB.Signal": 32127
+      }
+    },
+    "N02Size": {
+      "rows": 5600,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "L1.Signal": {
+          "count": 8,
+          "firstThreeTicks": [
+            4120,
+            4212,
+            4279
+          ]
+        },
+        "L4.Signal": {
+          "count": 4,
+          "firstThreeTicks": [
+            4164,
+            4293,
+            4415
+          ]
+        },
+        "PGenerator.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            4000
+          ]
+        },
+        "NL1.LTZone.Output": {
+          "count": 7,
+          "firstThreeTicks": [
+            4120,
+            4222,
+            4302
+          ]
+        },
+        "NL4.LTZone.Output": {
+          "count": 4,
+          "firstThreeTicks": [
+            4164,
+            4304,
+            4440
+          ]
+        }
+      },
+      "feedback": {
+        "L1": 1.7,
+        "L4": 0.9
+      },
+      "paperCount": {
+        "L1": 7,
+        "L4": 3
+      },
+      "eventTicks": {
+        "L1.Signal": [
+          4120,
+          4212,
+          4279,
+          4344,
+          4414,
+          4494,
+          4599,
+          4766
+        ],
+        "L4.Signal": [
+          4164,
+          4293,
+          4415,
+          4578
+        ],
+        "NL1.LTZone.Output": [
+          4120,
+          4222,
+          4302,
+          4386,
+          4476,
+          4604,
+          4812
+        ],
+        "NL4.LTZone.Output": [
+          4164,
+          4304,
+          4440,
+          4648
+        ]
+      }
+    },
+    "N02Tree": {
+      "rows": 8000,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "Pulse500.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            4000
+          ]
+        },
+        "Pulse550.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            4400
+          ]
+        },
+        "Pulse600.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            4800
+          ]
+        },
+        "Pulse650.Output": {
+          "count": 1,
+          "firstThreeTicks": [
+            5200
+          ]
+        }
+      }
+    },
+    "N03Capacity": {
+      "rows": 40000,
+      "nominalHz": 4000,
+      "stepUs": 250,
+      "fronts": {
+        "PGenerator.Output": {
+          "count": 7,
+          "firstThreeTicks": [
+            20000,
+            21200,
+            22400
+          ]
+        }
+      },
+      "lastInputTick": 27200
+    },
+    "N05Edges": {
+      "rows": 8000,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "Motor.Signal": {
+          "count": 37,
+          "firstThreeTicks": [
+            1371,
+            1577,
+            1757
+          ]
+        },
+        "PGenerator.Output": {
+          "count": 25,
+          "firstThreeTicks": [
+            1200,
+            1480,
+            1760
+          ]
+        },
+        "Renshaw.Signal": {
+          "count": 125,
+          "firstThreeTicks": [
+            1383,
+            1425,
+            1467
+          ]
+        }
+      },
+      "lastInputTick": 7920
+    },
+    "N05Profile": {
+      "rows": 8000,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "Motor.Signal": {
+          "count": 39,
+          "firstThreeTicks": [
+            1371,
+            1601,
+            1834
+          ]
+        },
+        "PGenerator.Output": {
+          "count": 43,
+          "firstThreeTicks": [
+            1200,
+            1360,
+            1520
+          ]
+        },
+        "Renshaw.Signal": {
+          "count": 122,
+          "firstThreeTicks": [
+            1383,
+            1425,
+            1467
+          ]
+        },
+        "NRenshaw.LTZone.Output": {
+          "count": 123,
+          "firstThreeTicks": [
+            1383,
+            1425,
+            1467
+          ]
+        }
+      },
+      "lastInputTick": 7920
+    },
+    "N05Return": {
+      "rows": 8000,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "Motor.Signal": {
+          "count": 7,
+          "firstThreeTicks": [
+            1371,
+            2333,
+            3287
+          ]
+        },
+        "PGenerator.Output": {
+          "count": 43,
+          "firstThreeTicks": [
+            1200,
+            1360,
+            1520
+          ]
+        },
+        "Renshaw.Signal": {
+          "count": 42,
+          "firstThreeTicks": [
+            1383,
+            1425,
+            1467
+          ]
+        },
+        "NRenshaw.LTZone.Output": {
+          "count": 35,
+          "firstThreeTicks": [
+            1377,
+            1432,
+            1485
+          ]
+        }
+      },
+      "lastInputTick": 7920
+    },
+    "SingleComparison": {
+      "rows": 3200,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "PGenerator.Output": {
+          "count": 2,
+          "firstThreeTicks": [
+            800,
+            2400
+          ]
+        },
+        "Single.Signal": {
+          "count": 0,
+          "firstThreeTicks": []
+        }
+      },
+      "mode": 1,
+      "Ns": 1,
+      "Nd": 0,
+      "maximum": 0.02318994,
+      "beforePulses": [
+        -0.07,
+        -0.069999999
+      ]
+    },
+    "SlowComparison": {
+      "rows": 3200,
+      "nominalHz": 8000,
+      "stepUs": 125,
+      "fronts": {
+        "PGenerator.Output": {
+          "count": 8,
+          "firstThreeTicks": [
+            800,
+            1120,
+            1440
+          ]
+        },
+        "Slow.Signal": {
+          "count": 0,
+          "firstThreeTicks": []
+        }
+      },
+      "mode": 1,
+      "Ns": 2,
+      "Nd": 0,
+      "maximum": 0.025014455,
+      "beforePulses": [
+        0,
+        0.007121208
+      ]
+    },
+    "figure04": {
+      "input": 7,
+      "Mixed": 18,
+      "Slow": 26,
+      "firstInputS": 4.999247
+    },
+    "cold22": {
+      "22-current": {
+        "iterations": 34,
+        "ticks": 45356,
+        "seconds": 22.678
+      },
+      "22-order": {
+        "iterations": 33,
+        "ticks": 44022,
+        "seconds": 22.011
+      },
+      "22-historical": {
+        "iterations": 33,
+        "ticks": 43989,
+        "seconds": 21.9945
+      }
+    },
+    "Equal": {
+      "A": {
+        "patterns": 13,
+        "modelSeconds": 160.747,
+        "steps22": 23
+      },
+      "B": {
+        "patterns": 13,
+        "modelSeconds": 0
+      },
+      "C": {
+        "patterns": 13,
+        "modelSeconds": 67.367
+      }
+    },
+    "Mixed": {
+      "A": {
+        "patterns": 13,
+        "modelSeconds": 262.131
+      },
+      "B": {
+        "patterns": 13,
+        "modelSeconds": 0
+      },
+      "C": {
+        "patterns": 13,
+        "modelSeconds": 542.938
+      }
+    },
+    "presetIII": {
+      "A": {
+        "patterns": 13,
+        "spikes": 13
+      },
+      "B": {
+        "patterns": 13,
+        "spikes": 0
+      },
+      "C": {
+        "patterns": 2,
+        "spikes": 2,
+        "completed": [
+          22,
+          45
+        ],
+        "unfinished": 11,
+        "limitSeconds": 100
+      }
+    },
+    "MC01": {
+      "counts": "1/1/1",
+      "n": 30,
+      "correct": 22,
+      "wrong": 0,
+      "silent": 5,
+      "multiple": 3
+    },
+    "MC02": {
+      "counts": "4/4/4",
+      "n": 30,
+      "correct": 24,
+      "wrong": 0,
+      "silent": 0,
+      "multiple": 6
+    },
+    "Spike": {
+      "counts": "1/1/1",
+      "n": 30,
+      "correct": 23,
+      "wrong": 0,
+      "silent": 5,
+      "multiple": 2
+    },
+    "holdout": {
+      "Learner-fixed": {
+        "threshold": 0.0115,
+        "ba": 0.82759,
+        "n": 29,
+        "correct": 12,
+        "wrong": 0,
+        "silent": 3,
+        "multiple": 14
+      },
+      "Learner-calibrated": {
+        "threshold": 0.012,
+        "ba": 0.85345,
+        "n": 29,
+        "correct": 17,
+        "wrong": 0,
+        "silent": 5,
+        "multiple": 7
+      },
+      "Trainer-fixed": {
+        "threshold": 0.0115,
+        "ba": 0.83621,
+        "n": 29,
+        "correct": 18,
+        "wrong": 0,
+        "silent": 8,
+        "multiple": 3
+      },
+      "Trainer-calibrated": {
+        "threshold": 0.01,
+        "ba": 0.85345,
+        "n": 29,
+        "correct": 16,
+        "wrong": 0,
+        "silent": 4,
+        "multiple": 9
+      }
+    },
+    "Iris2022": {
+      "errors": [
+        28,
+        20,
+        13,
+        12,
+        12,
+        8,
+        10,
+        18,
+        26,
+        37,
+        43,
+        49,
+        50,
+        43
+      ],
+      "differentTotals": [],
+      "changedAnswers": 0,
+      "changedStructures": 0,
+      "changed04to05": [
+        54,
+        57,
+        73,
+        78,
+        94,
+        134
+      ],
+      "first61": 6,
+      "loss51": 9,
+      "answers04to05": [
+        [
+          54,
+          0,
+          1
+        ],
+        [
+          57,
+          1,
+          0
+        ],
+        [
+          73,
+          1,
+          0
+        ],
+        [
+          78,
+          1,
+          0
+        ],
+        [
+          94,
+          0,
+          1
+        ],
+        [
+          134,
+          1,
+          0
+        ]
+      ],
+      "selectivity": {
+        "6": {
+          "fp": 3,
+          "fn": 5,
+          "iris51": 1,
+          "iris61": 1
+        },
+        "8": {
+          "fp": 14,
+          "fn": 4,
+          "iris51": 1,
+          "iris61": 1
+        },
+        "9": {
+          "fp": 21,
+          "fn": 5,
+          "iris51": 0,
+          "iris61": 1
+        }
+      }
+    },
+    "IrisOrder": {
+      "errors": [
+        28,
+        21,
+        13,
+        12,
+        12,
+        9,
+        10,
+        18,
+        26,
+        37,
+        44,
+        49,
+        50,
+        43
+      ],
+      "differentTotals": [
+        2,
+        6,
+        11
+      ],
+      "changedAnswers": 5,
+      "changedStructures": 0,
+      "changes": [
+        {
+          "stage": 2,
+          "object": 60,
+          "IrisOrder": 0,
+          "Iris2022": 1
+        },
+        {
+          "stage": 6,
+          "object": 134,
+          "IrisOrder": 1,
+          "Iris2022": 0
+        },
+        {
+          "stage": 11,
+          "object": 62,
+          "IrisOrder": 0,
+          "Iris2022": 1
+        },
+        {
+          "stage": 14,
+          "object": 62,
+          "IrisOrder": 0,
+          "Iris2022": 1
+        },
+        {
+          "stage": 14,
+          "object": 96,
+          "IrisOrder": 1,
+          "Iris2022": 0
+        }
+      ]
+    },
+    "epoch-51-61": {
+      "console": [
+        29,
+        21,
+        13,
+        13,
+        12,
+        11,
+        15,
+        22,
+        29,
+        39,
+        45,
+        46,
+        51,
+        48
+      ]
+    },
+    "mean": {
+      "archive": 9,
+      "current": 26,
+      "compat": 9,
+      "reconstruction": 20,
+      "archiveVsCompat": 0,
+      "corrected": 6,
+      "newErrors": 17
+    },
+    "IrisMean2022": {
+      "paper": {
+        "errors": 20
+      },
+      "control": {
+        "errors": 20,
+        "fp": 19,
+        "fn": 1
+      }
+    },
+    "pairs": {
+      "pair-2": {
+        "target": "51",
+        "additional": "61",
+        "managed": 2
+      },
+      "pair-3": {
+        "target": "51",
+        "additional": "61",
+        "managed": 3
+      }
+    },
+    "fixed22": {
+      "2": {
+        "total": 7,
+        "effective": 6,
+        "tail": 1
+      },
+      "3": {
+        "total": 5,
+        "effective": 2,
+        "tail": 3
+      },
+      "4": {
+        "total": 3,
+        "effective": 1,
+        "tail": 2
+      },
+      "5": {
+        "total": 3,
+        "effective": 1,
+        "tail": 2
+      }
+    },
+    "gain107": [
+      {
+        "gain": 0.3,
+        "off": 1,
+        "on": 3
+      },
+      {
+        "gain": 1,
+        "off": 4,
+        "on": 11
+      }
+    ]
+  }
+}

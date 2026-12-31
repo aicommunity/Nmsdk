@@ -1,0 +1,897 @@
+{
+  "scope": "11.02",
+  "coverage": "partial",
+  "status": "passed",
+  "regression": {
+    "logSha256": "0c2fbc00c4d353ca402d6f6a5629841611f05438f03dc1351acaca8236417124",
+    "tests": [
+      "ResearchPortal.Browser.chromium",
+      "ResearchPortal.Browser.firefox",
+      "ResearchPortal.Components.chromium",
+      "ResearchPortal.Components.firefox",
+      "ResearchPortal.Desktop.Windows",
+      "ResearchPortal.Fig5.Signals.chromium",
+      "ResearchPortal.Fig5.Signals.firefox",
+      "ResearchPortal.Guide.chromium",
+      "ResearchPortal.Guide.firefox",
+      "ResearchPortal.Iris2022.Archive.chromium",
+      "ResearchPortal.Iris2022.Archive.firefox",
+      "ResearchPortal.Iris2022.Order.chromium",
+      "ResearchPortal.Iris2022.Order.firefox",
+      "ResearchPortal.Ledger",
+      "ResearchPortal.Research.chromium",
+      "ResearchPortal.Research.firefox",
+      "ResearchPortal.Verifiers"
+    ],
+    "python": 434
+  },
+  "hosts": {
+    "local": {
+      "qt": "5.15.2",
+      "browsers": {
+        "chromium": {
+          "shots": {
+            "catalog": "016f2a41df69052c0fc5b8a5f33a0a16eed4e2aba3b3b8a7fc8643b724ebe5d8",
+            "cable-320": "218300450897e8647d8265badbaea5a712d9330f6f484a6f43c13b3ce3f570a7",
+            "cable-1360": "c772caf059725bb970ec2deccfbca0c4b10cf9f11f3218227f10409638390d52",
+            "measurement-1280": "2a624b35163bfa782544f9a94ce0278ba8e90ab02fd58e5eb8bc988c47957c34",
+            "solution-1280": "2ad652874725187b6250bf76f683ca704310fef1ada08de228aae463fadf517f",
+            "measurement-320": "582b0538d6633c54180ddb64adbef6d4071232e490ee15f61f0d940c9375b3b4",
+            "solution-320": "0f18d714d9038daec0b071ffc7ac35ed1f5c17a41200c515bad3d10c09f4e758"
+          },
+          "report": "7b836b106289965a5cfd11deb63a10358fada4f25ca22734e155f036c04c5917",
+          "requests": [
+            "/",
+            "/ScienceCatalog.json",
+            "/archive/Fig5.json",
+            "/archive/Iris2022.json",
+            "/guide.css",
+            "/iris.css",
+            "/iris.js",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js",
+            "/research.css",
+            "/research.js"
+          ],
+          "catalog": "921448e5a11c1054f54d0d201f6fb623cd7e158b0f49177d37d0f7bfb44d77fa",
+          "widths": [
+            320,
+            390,
+            940,
+            1024,
+            1360
+          ],
+          "visits": {
+            "1280": 49,
+            "320": 49
+          }
+        },
+        "firefox": {
+          "shots": {
+            "catalog": "7317a4781ba7b3c53bfb1b9033e7f7f0ead16ec0b36f3292ae0e7fb22a027348",
+            "cable-320": "64d72b3e671425f5f630d223ced29ea2da6afecbe2e7e3879ec72f1ff1b5178b",
+            "cable-1360": "c40d3e91447226fae37baf0e82fcda4dc2a2ceb505f631270f64b7a70d8e91ca",
+            "measurement-1280": "22ff9d4661a7d5660f6af1e210940ebaedd23612558b2f5104342d80a9a4ddc7",
+            "solution-1280": "008833aff5068805ffde508a45fc93ab0b8f5d0d22b69d1060076b52e8fa4f32",
+            "measurement-320": "365281b8bc4fa5e85b8a23347730dec3dbc1d6fe5e968f3c780223cd65695528",
+            "solution-320": "627467bcc11f2503ecab54f0b1ecdde437cf5489344734b2d530993f02f0ec60"
+          },
+          "report": "5fa0565633770dd7c1942168ecd23dde817ba7791328ec68f504c8ae84f19a36",
+          "requests": [
+            "/",
+            "/ScienceCatalog.json",
+            "/archive/Fig5.json",
+            "/archive/Iris2022.json",
+            "/guide.css",
+            "/iris.css",
+            "/iris.js",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js",
+            "/research.css",
+            "/research.js"
+          ],
+          "catalog": "921448e5a11c1054f54d0d201f6fb623cd7e158b0f49177d37d0f7bfb44d77fa",
+          "widths": [
+            320,
+            390,
+            940,
+            1024,
+            1360
+          ],
+          "visits": {
+            "1280": 49,
+            "320": 49
+          }
+        }
+      },
+      "exe": "4cf776fd51dfb7c1a80b58eec749c89e581a538f47398ad41b971dc240c1bf0c"
+    },
+    "L11": {
+      "qt": "5.15.3",
+      "browsers": {
+        "chromium": {
+          "shots": {
+            "catalog": "4466d15a13d4ac5ca0675835c720c5a5641bbaac1b5e9ca3c445667fb4562ccb",
+            "cable-320": "72ffcd6317bf62e9641c234b2938d8254c49d5251508beb4b84c9c28e2d4df06",
+            "cable-1360": "4336c48958d529fbe5e100343330daf67f6172791a82d96ee42481f5851b7da4",
+            "measurement-1280": "babb61831431c29b660b06b0c523913e67fc66381897a92f48f813c803c2ea7c",
+            "solution-1280": "cde7140d8a334904d0e39f8decc5bf9eda4ffb4265966a1f41434d5d2a35f715",
+            "measurement-320": "05314403e6c984da470a6a54043ef53f58ba04ff4e131c0335c534e08fbdbcf5",
+            "solution-320": "beab1a77cd1397a889068af285be7fe2c8a6f57109d2edbd44391c2f71abdbf7"
+          },
+          "report": "9002c1cd180c9f1e7e2df2c39fb0f3c4d01cf004f513ef8a9a736c18d2483079",
+          "requests": [
+            "/",
+            "/ScienceCatalog.json",
+            "/archive/Fig5.json",
+            "/archive/Iris2022.json",
+            "/guide.css",
+            "/iris.css",
+            "/iris.js",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js",
+            "/research.css",
+            "/research.js"
+          ],
+          "catalog": "921448e5a11c1054f54d0d201f6fb623cd7e158b0f49177d37d0f7bfb44d77fa",
+          "widths": [
+            320,
+            390,
+            940,
+            1024,
+            1360
+          ],
+          "visits": {
+            "1280": 49,
+            "320": 49
+          }
+        },
+        "firefox": {
+          "shots": {
+            "catalog": "9e09f23dcb680b48c45ba450dde2184d58f18a0ce013da67f63fc2179a2ca9d5",
+            "cable-320": "f4e96a0ce8bbfc7459183220bdecc39564ecc74ba9ed7b1f9aa8371adb6d5627",
+            "cable-1360": "0cd17e1fa090ec1329259cee30524b9b1fe4c67b0f37fd927b068550bd326f54",
+            "measurement-1280": "16bfc61ef99259900ee5e8549e70194863aa63938c0101ef8c757496d14aa1f3",
+            "solution-1280": "a0549506357a5e278cc9c8fd11363dd659fa538815faa2a89d2b9bbb28941a9a",
+            "measurement-320": "d11fa64a58e484de688e8547e56c6673e0c6e40431f1c333f3123ab7138982f6",
+            "solution-320": "7dc826c4436b96993aa6f9a9da5e4b6b7477aebe3197afc4fad4f3f6e2c1a6d3"
+          },
+          "report": "d12d213633615fa943c1d30bd24ca13ca8ae3a0b4038f84983c532a8efc7bb5d",
+          "requests": [
+            "/",
+            "/ScienceCatalog.json",
+            "/archive/Fig5.json",
+            "/archive/Iris2022.json",
+            "/guide.css",
+            "/iris.css",
+            "/iris.js",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js",
+            "/research.css",
+            "/research.js"
+          ],
+          "catalog": "921448e5a11c1054f54d0d201f6fb623cd7e158b0f49177d37d0f7bfb44d77fa",
+          "widths": [
+            320,
+            390,
+            940,
+            1024,
+            1360
+          ],
+          "visits": {
+            "1280": 49,
+            "320": 49
+          }
+        }
+      },
+      "exe": "2ef0a25d0a00d3f1140e37b876a57a992f37a8f16b40ad9550e22dbdcc9e1855",
+      "inputs": 498,
+      "packet": "93ffcf7eb56af598fea0e20f4790c330a8ea0d50242e75322982dc598d2b33b0",
+      "reports": "c6baa4b6cd5aeea438ece34f40d09036d3d85b611ab19398e1eb3cd184535fcd"
+    },
+    "L12": {
+      "qt": "6.2.4",
+      "browsers": {
+        "chromium": {
+          "shots": {
+            "catalog": "4466d15a13d4ac5ca0675835c720c5a5641bbaac1b5e9ca3c445667fb4562ccb",
+            "cable-320": "72ffcd6317bf62e9641c234b2938d8254c49d5251508beb4b84c9c28e2d4df06",
+            "cable-1360": "4336c48958d529fbe5e100343330daf67f6172791a82d96ee42481f5851b7da4",
+            "measurement-1280": "babb61831431c29b660b06b0c523913e67fc66381897a92f48f813c803c2ea7c",
+            "solution-1280": "cde7140d8a334904d0e39f8decc5bf9eda4ffb4265966a1f41434d5d2a35f715",
+            "measurement-320": "05314403e6c984da470a6a54043ef53f58ba04ff4e131c0335c534e08fbdbcf5",
+            "solution-320": "beab1a77cd1397a889068af285be7fe2c8a6f57109d2edbd44391c2f71abdbf7"
+          },
+          "report": "9002c1cd180c9f1e7e2df2c39fb0f3c4d01cf004f513ef8a9a736c18d2483079",
+          "requests": [
+            "/",
+            "/ScienceCatalog.json",
+            "/archive/Fig5.json",
+            "/archive/Iris2022.json",
+            "/guide.css",
+            "/iris.css",
+            "/iris.js",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js",
+            "/research.css",
+            "/research.js"
+          ],
+          "catalog": "921448e5a11c1054f54d0d201f6fb623cd7e158b0f49177d37d0f7bfb44d77fa",
+          "widths": [
+            320,
+            390,
+            940,
+            1024,
+            1360
+          ],
+          "visits": {
+            "1280": 49,
+            "320": 49
+          }
+        },
+        "firefox": {
+          "shots": {
+            "catalog": "9e09f23dcb680b48c45ba450dde2184d58f18a0ce013da67f63fc2179a2ca9d5",
+            "cable-320": "f4e96a0ce8bbfc7459183220bdecc39564ecc74ba9ed7b1f9aa8371adb6d5627",
+            "cable-1360": "0cd17e1fa090ec1329259cee30524b9b1fe4c67b0f37fd927b068550bd326f54",
+            "measurement-1280": "16bfc61ef99259900ee5e8549e70194863aa63938c0101ef8c757496d14aa1f3",
+            "solution-1280": "a0549506357a5e278cc9c8fd11363dd659fa538815faa2a89d2b9bbb28941a9a",
+            "measurement-320": "d11fa64a58e484de688e8547e56c6673e0c6e40431f1c333f3123ab7138982f6",
+            "solution-320": "7dc826c4436b96993aa6f9a9da5e4b6b7477aebe3197afc4fad4f3f6e2c1a6d3"
+          },
+          "report": "d12d213633615fa943c1d30bd24ca13ca8ae3a0b4038f84983c532a8efc7bb5d",
+          "requests": [
+            "/",
+            "/ScienceCatalog.json",
+            "/archive/Fig5.json",
+            "/archive/Iris2022.json",
+            "/guide.css",
+            "/iris.css",
+            "/iris.js",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js",
+            "/research.css",
+            "/research.js"
+          ],
+          "catalog": "921448e5a11c1054f54d0d201f6fb623cd7e158b0f49177d37d0f7bfb44d77fa",
+          "widths": [
+            320,
+            390,
+            940,
+            1024,
+            1360
+          ],
+          "visits": {
+            "1280": 49,
+            "320": 49
+          }
+        }
+      },
+      "exe": "17d21e80cf2a59a2ce2e874cf96f6e046c21387f9ca66907f474c1840841cdc7",
+      "inputs": 498,
+      "packet": "93ffcf7eb56af598fea0e20f4790c330a8ea0d50242e75322982dc598d2b33b0",
+      "reports": "e0fc627e501c3ce82973ae3bf9ec59987b6b8d192cbc3459ad5df5d19c13eb4b"
+    }
+  },
+  "initialLabelMismatch": "92afde1b8ec964b4ceb676ce50429b0644b1525e8b40b8bf96af2dd5c0211848",
+  "labelCorrection": {
+    "logSha256": "19dd86e2936a30303aa2dd5225ecb8947585c407fe3d1270c3dd0451c1764fb7",
+    "tests": [
+      "ResearchPortal.Research.chromium",
+      "ResearchPortal.Research.firefox"
+    ]
+  },
+  "catalogSha256": "921448e5a11c1054f54d0d201f6fb623cd7e158b0f49177d37d0f7bfb44d77fa",
+  "scripts": {
+    "browser_research.py": "ee811dc817db145baff1f46884bd56ab3a02b97f97f41923053d98138a3ca3cc",
+    "verify_science_sources.py": "a32a8d1b207087d1a5fcad47820aca0874f0e3c38801607e3d7f8140e9d9651e"
+  },
+  "source": {
+    "status": "passed",
+    "scope": "Сверка данных и привязок без запуска моделей и экспертной приёмки",
+    "sitePages": 28,
+    "primaryCopies": 12,
+    "newCalculations": 0,
+    "works": 12,
+    "groups": 49,
+    "topics": 31,
+    "variants": 301,
+    "projectFiles": 299,
+    "associationCount": 412,
+    "registeredGroups": 41,
+    "unregisteredGroups": [
+      "02.02",
+      "08.04",
+      "15.02",
+      "23.03",
+      "23.04",
+      "23.05",
+      "23.06",
+      "30.08"
+    ],
+    "pageIndexMismatch": [
+      "08.03",
+      "28.08"
+    ],
+    "statuses": {
+      "records": 31,
+      "configuration": 3,
+      "context": 4,
+      "disputed": 3,
+      "contrast": 6,
+      "reconstructed": 2
+    },
+    "readings": 46,
+    "binaryArchives": 29,
+    "measuredPoints": 34,
+    "existingLessons": {
+      "28.01": "#fig5",
+      "30.01": "#iris2022"
+    },
+    "negative": [
+      "вне выборки",
+      "чужой вариант",
+      "чужая иллюстрация",
+      "подмена в пределах работы",
+      "переоценка статуса",
+      "несогласованная ссылка",
+      "подмена ссылки сайта",
+      "подмена текста",
+      "перепутаны задержки",
+      "подмена решения",
+      "отключённый генератор",
+      "незавершённое обучение",
+      "подмена начала записи",
+      "подмена окна",
+      "подмена реализации",
+      "подмена ошибок класса",
+      "неподтверждённое обобщение",
+      "чужая страница",
+      "неизвестное поле",
+      "внедрение разметки"
+    ],
+    "inputs": 392,
+    "inputsSha256": "f77d64cc46cee06744d880380bdb52f9e645f09077e35713d92e21c3a9fa2385",
+    "catalogSha256": "c6ff0d1c022c6518f64afd3a7410d52cff33ac7ba4653907ee84382c2cb69eb4",
+    "reviewSha256": "e0277e6a33d1c2d83c3dc9b5e28cd029bde73a6c3f972339193d8c90f103ce99"
+  },
+  "archive": {
+    "catalogSha256": "c6ff0d1c022c6518f64afd3a7410d52cff33ac7ba4653907ee84382c2cb69eb4",
+    "scriptSha256": "3df40dd346ff148506ba64234b64fd55710dc5e165abe03216699ecb3ae7ea65",
+    "works": 12,
+    "exercises": 49,
+    "evidence": 46,
+    "projectIds": 301,
+    "distinctProjects": 299,
+    "structuralFiles": 1427,
+    "trainingInputChecks": 131,
+    "neuron": {
+      "archives": 29,
+      "ticks": 307695,
+      "cells": 2650124,
+      "channels": 65,
+      "points": 34
+    },
+    "numberedLabels": 22,
+    "crossWork": [
+      "02.02",
+      "03.01",
+      "03.02",
+      "08.01",
+      "08.04",
+      "15.02"
+    ],
+    "outsideSelection": {
+      "30.02": [
+        "Iris2022"
+      ],
+      "30.06": [
+        "Equal-22-A"
+      ],
+      "30.08": [
+        "Iris2022"
+      ]
+    },
+    "oneWayLinks": [
+      "08.03",
+      "28.08"
+    ],
+    "iris": {
+      "bothInAll": [
+        6,
+        7,
+        8
+      ],
+      "bothInSelection": [
+        6,
+        8
+      ],
+      "differencesFromSummary": 5,
+      "corrected": 6,
+      "newErrors": 17
+    },
+    "review": [],
+    "site": {
+      "pages": 27,
+      "bibliography": true,
+      "tablePages": [
+        86,
+        107,
+        116
+      ],
+      "citationChecks": 49
+    },
+    "scope": "Сопоставление архивов и сохранённых таблиц. Без запуска моделей и повторного чтения статей из журналов."
+  },
+  "coverageAudit": {
+    "scope": "static",
+    "accepted": false,
+    "newCalculations": 0,
+    "baseline": {
+      "registered": 42,
+      "withCatalog": 12,
+      "noCatalog": 30,
+      "matched": {
+        "title": 6,
+        "doi": 6
+      },
+      "indexLinks": 25,
+      "indexWorks": 8,
+      "internalQuestions": 34,
+      "questionKinds": {
+        "model": 18,
+        "numerical": 8,
+        "historical": 6,
+        "measurement": 2
+      },
+      "internalFiles": 84,
+      "questionsWithWork": 6,
+      "questionsWithTopic": 5,
+      "excludedProjects": 92,
+      "excludedClasses": 2
+    },
+    "catalog": {
+      "works": 12,
+      "topics": 32,
+      "variants": 340,
+      "workTopicPairs": 35,
+      "topicVariantPairs": 328,
+      "workTopicVariants": 221
+    },
+    "pilotRoutes": [
+      "#fig5",
+      "#iris2022"
+    ],
+    "science": {
+      "works": [
+        {
+          "ref": 2,
+          "by": "title",
+          "externalSource": true,
+          "sameExternalAddress": false,
+          "registeredTopics": 1,
+          "variants": 3,
+          "tasks": [
+            {
+              "route": "#research/02.01",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/02.02",
+              "status": "records",
+              "catalog": false
+            }
+          ]
+        },
+        {
+          "ref": 3,
+          "by": "title",
+          "externalSource": true,
+          "sameExternalAddress": false,
+          "registeredTopics": 2,
+          "variants": 3,
+          "tasks": [
+            {
+              "route": "#research/03.01",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/03.02",
+              "status": "records",
+              "catalog": true
+            }
+          ]
+        },
+        {
+          "ref": 5,
+          "by": "title",
+          "externalSource": true,
+          "sameExternalAddress": false,
+          "registeredTopics": 7,
+          "variants": 9,
+          "tasks": [
+            {
+              "route": "#research/05.01",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/05.02",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/05.03",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/05.04",
+              "status": "disputed",
+              "catalog": true
+            },
+            {
+              "route": "#research/05.05",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/05.06",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/05.07",
+              "status": "records",
+              "catalog": true
+            }
+          ]
+        },
+        {
+          "ref": 8,
+          "by": "title",
+          "externalSource": true,
+          "sameExternalAddress": true,
+          "registeredTopics": 3,
+          "variants": 5,
+          "tasks": [
+            {
+              "route": "#research/08.01",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/08.02",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/08.03",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/08.04",
+              "status": "disputed",
+              "catalog": false
+            }
+          ]
+        },
+        {
+          "ref": 15,
+          "by": "doi",
+          "externalSource": true,
+          "sameExternalAddress": true,
+          "registeredTopics": 1,
+          "variants": 3,
+          "tasks": [
+            {
+              "route": "#research/15.01",
+              "status": "context",
+              "catalog": true
+            },
+            {
+              "route": "#research/15.02",
+              "status": "disputed",
+              "catalog": false
+            }
+          ]
+        },
+        {
+          "ref": 23,
+          "by": "title",
+          "externalSource": false,
+          "sameExternalAddress": false,
+          "registeredTopics": 2,
+          "variants": 215,
+          "tasks": [
+            {
+              "route": "#research/23.01",
+              "status": "context",
+              "catalog": true
+            },
+            {
+              "route": "#research/23.02",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/23.03",
+              "status": "records",
+              "catalog": false
+            },
+            {
+              "route": "#research/23.04",
+              "status": "records",
+              "catalog": false
+            },
+            {
+              "route": "#research/23.05",
+              "status": "records",
+              "catalog": false
+            },
+            {
+              "route": "#research/23.06",
+              "status": "records",
+              "catalog": false
+            }
+          ]
+        },
+        {
+          "ref": 28,
+          "by": "doi",
+          "externalSource": true,
+          "sameExternalAddress": true,
+          "registeredTopics": 5,
+          "variants": 13,
+          "tasks": [
+            {
+              "route": "#research/28.01",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/28.02",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/28.03",
+              "status": "contrast",
+              "catalog": true
+            },
+            {
+              "route": "#research/28.04",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/28.05",
+              "status": "contrast",
+              "catalog": true
+            },
+            {
+              "route": "#research/28.06",
+              "status": "contrast",
+              "catalog": true
+            },
+            {
+              "route": "#research/28.07",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/28.08",
+              "status": "records",
+              "catalog": true
+            }
+          ]
+        },
+        {
+          "ref": 29,
+          "by": "doi",
+          "externalSource": true,
+          "sameExternalAddress": true,
+          "registeredTopics": 3,
+          "variants": 20,
+          "tasks": [
+            {
+              "route": "#research/29.01",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/29.02",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/29.03",
+              "status": "records",
+              "catalog": true
+            }
+          ]
+        },
+        {
+          "ref": 30,
+          "by": "doi",
+          "externalSource": true,
+          "sameExternalAddress": true,
+          "registeredTopics": 5,
+          "variants": 72,
+          "tasks": [
+            {
+              "route": "#research/30.01",
+              "status": "reconstructed",
+              "catalog": true
+            },
+            {
+              "route": "#research/30.02",
+              "status": "contrast",
+              "catalog": true
+            },
+            {
+              "route": "#research/30.03",
+              "status": "reconstructed",
+              "catalog": true
+            },
+            {
+              "route": "#research/30.04",
+              "status": "contrast",
+              "catalog": true
+            },
+            {
+              "route": "#research/30.05",
+              "status": "configuration",
+              "catalog": true
+            },
+            {
+              "route": "#research/30.06",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/30.07",
+              "status": "configuration",
+              "catalog": true
+            },
+            {
+              "route": "#research/30.08",
+              "status": "records",
+              "catalog": false
+            }
+          ]
+        },
+        {
+          "ref": 31,
+          "by": "doi",
+          "externalSource": true,
+          "sameExternalAddress": true,
+          "registeredTopics": 3,
+          "variants": 37,
+          "tasks": [
+            {
+              "route": "#research/31.01",
+              "status": "context",
+              "catalog": true
+            },
+            {
+              "route": "#research/31.02",
+              "status": "context",
+              "catalog": true
+            },
+            {
+              "route": "#research/31.03",
+              "status": "records",
+              "catalog": true
+            }
+          ]
+        },
+        {
+          "ref": 34,
+          "by": "doi",
+          "externalSource": true,
+          "sameExternalAddress": true,
+          "registeredTopics": 2,
+          "variants": 7,
+          "tasks": [
+            {
+              "route": "#research/34.01",
+              "status": "configuration",
+              "catalog": true
+            },
+            {
+              "route": "#research/34.02",
+              "status": "contrast",
+              "catalog": true
+            }
+          ]
+        },
+        {
+          "ref": 41,
+          "by": "title",
+          "externalSource": true,
+          "sameExternalAddress": false,
+          "registeredTopics": 1,
+          "variants": 2,
+          "tasks": [
+            {
+              "route": "#research/41.01",
+              "status": "records",
+              "catalog": true
+            },
+            {
+              "route": "#research/41.02",
+              "status": "records",
+              "catalog": true
+            }
+          ]
+        }
+      ],
+      "scienceTasks": 49,
+      "statuses": {
+        "records": 31,
+        "disputed": 3,
+        "context": 4,
+        "contrast": 6,
+        "reconstructed": 2,
+        "configuration": 3
+      },
+      "practice": {
+        "28.01": "#fig5",
+        "30.01": "#iris2022"
+      },
+      "catalogTasks": 41,
+      "topicCount": 31,
+      "topicVariantPairs": 326,
+      "distinctVariants": 301,
+      "distinctProjects": 299,
+      "registeredPaths": 221,
+      "supplementalPaths": 191,
+      "workTopicPairs": 43,
+      "oneWay": 2,
+      "unresolved": [
+        "05.04",
+        "08.04",
+        "15.02"
+      ],
+      "noTopic": 37,
+      "outsideCases": 2,
+      "exactInternalQuestionMatches": 0,
+      "internalQuestionsByTopic": 4,
+      "internalQuestionsByWork": 6
+    },
+    "crossCheck": {
+      "works": 12,
+      "relations": 49,
+      "locations": 43,
+      "questions": {
+        "files": 11,
+        "internal_only": 19,
+        "link_only": 1,
+        "some_files": 3
+      },
+      "directlyLinkedQuestions": 4
+    },
+    "standalone": {
+      "route": "#research/topic-110",
+      "publication": null,
+      "variants": 2,
+      "relatedQuestions": 1
+    },
+    "combined": {
+      "topics": 32,
+      "variants": 303,
+      "projects": 301,
+      "unlinkedVariants": 37
+    }
+  }
+}
