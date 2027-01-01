@@ -3527,5 +3527,215 @@
         "control": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e"
       }
     }
+  },
+  "windowsFull09": {
+    "archive": "689eac5f01522952ae1c11a63dd753266cd89301ea67da2c6712c81a4f12fda5",
+    "cleanSystemProven": false,
+    "data": {
+      "CSNM.Output.txt": {
+        "linuxAndNormalizedWindows": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+        "rows": 3200,
+        "windowsConsoleAndGui": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484"
+      },
+      "IaF.Output.txt": {
+        "linuxAndNormalizedWindows": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+        "rows": 3200,
+        "windowsConsoleAndGui": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d"
+      },
+      "PGenerator.Output.txt": {
+        "linuxAndNormalizedWindows": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4",
+        "rows": 3200,
+        "windowsConsoleAndGui": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+      },
+      "Stimulus.Output.txt": {
+        "linuxAndNormalizedWindows": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+        "rows": 24,
+        "windowsConsoleAndGui": "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa"
+      }
+    },
+    "distributionAuthorized": false,
+    "evidence": "bda42fe042cd00b741871a0ca6b10704e97eba4ba332eb1fc9524dfbedc4f5f1",
+    "evidenceFiles": 61,
+    "filesAndBytes": {
+      "base": [
+        2413,
+        161615418
+      ],
+      "developer": [
+        2492,
+        260481561
+      ]
+    },
+    "fullSteps": 19,
+    "layout": "3960de36a7a016f99fa2dfa499c2e1b37209b6a4fe1cb411a334642cd75fdcee",
+    "linux": "eff4b5d7226e1fca9444c609101a36c38117b4fac26fb5d7616284e60b3a0c8d",
+    "programs": "5f74adfc99a399575f040724559429ea3457d6af168387bf0eeb2a1a3da04a6a",
+    "removed": 4905,
+    "scope": "local-test",
+    "shape": "e83feb3dc2995614587bb1a61f790a4b15d9242b0738a4a1dc58118a1cf1538c",
+    "shapeSteps": {
+      "changed": 8,
+      "changed-build": 0,
+      "configure": 0,
+      "original": 0,
+      "original-build": 0,
+      "restored": 0,
+      "restored-build": 0
+    },
+    "version": "0.0.0.9",
+    "windows": "a552fa8a41cd592953bc1ecbc1c01634fd2b4d163fd456b47f1f83e378e0b7e5",
+    "host": "W08",
+    "offscreen": true,
+    "compare": "5aed999b21a51a12adf3fb0abf81ab51d390479694a530c8823a3e3f00383452",
+    "test": "8659f3eab18f7ab0e9326d16924db202dd4004a5c31cfe27718af5434d9c2ab8",
+    "profilePassed": 6,
+    "pair": {
+      "embedded": true,
+      "layoutSha256": "3960de36a7a016f99fa2dfa499c2e1b37209b6a4fe1cb411a334642cd75fdcee",
+      "schema": 1,
+      "scope": "local-test",
+      "setupSha256": "b79a246b16d31675d2a5548e53682dc6d7cb2a6c9cbff819ee8531a84b018b34",
+      "target": "win-x64-qt5",
+      "version": "0.0.0.9"
+    },
+    "signals": {
+      "CSNM": 3200,
+      "IaF": 3200,
+      "PGenerator": 3200
+    },
+    "exampleTicks": 24,
+    "preserved": {
+      "Profile/Configs/Example01/StatisticLog/Stimulus.Output.txt": "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+      "Profile/Configs/Fig5/StatisticLog/CSNM.Output.txt": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+      "Profile/Configs/Fig5/StatisticLog/IaF.Output.txt": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+      "Profile/Configs/Fig5/StatisticLog/PGenerator.Output.txt": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+    },
+    "control": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+    "commands": [
+      {
+        "code": 0,
+        "name": "verify"
+      },
+      {
+        "code": 0,
+        "name": "install-plan"
+      },
+      {
+        "code": 0,
+        "name": "install-yes"
+      },
+      {
+        "code": 0,
+        "name": "base-check"
+      },
+      {
+        "code": 0,
+        "name": "initial"
+      },
+      {
+        "code": 0,
+        "name": "Fig5"
+      },
+      {
+        "code": 0,
+        "name": "Iris2022"
+      },
+      {
+        "code": 0,
+        "name": "calculate"
+      },
+      {
+        "code": 0,
+        "name": "developer-plan"
+      },
+      {
+        "code": 0,
+        "name": "developer-yes"
+      },
+      {
+        "code": 0,
+        "name": "developer-check"
+      },
+      {
+        "code": 0,
+        "name": "registered"
+      },
+      {
+        "code": 1,
+        "name": "missing"
+      },
+      {
+        "code": 0,
+        "name": "pulse"
+      },
+      {
+        "code": 0,
+        "name": "gui"
+      },
+      {
+        "code": 0,
+        "name": "developer-gui"
+      },
+      {
+        "code": 0,
+        "name": "reopen"
+      },
+      {
+        "code": 0,
+        "name": "remove-plan"
+      },
+      {
+        "code": 0,
+        "name": "remove-yes"
+      }
+    ],
+    "courseRestored": true,
+    "fullComponentBuild": false,
+    "compilerPreinstalled": true,
+    "reopened": true,
+    "lite": {
+      "sha256": "c9c016e64aeb9f383213635a789f7db82d8ee8cb42c99b2218f755ba51a5c90a",
+      "size": 1203423
+    },
+    "liteInstalled": false,
+    "irisCalculated": false,
+    "verified": "0aa41d62c528ebbe8eeae539fba6a3867f9a201c0ac026c6863f07adf2856a75",
+    "snapshot": {
+      "developer": "f1c78733e915d57bd19cf40234dfdabe1f03e403cc20e7dc87f5d096cd5db12e",
+      "files": 4305,
+      "report": "version09",
+      "sha256": "213114c242d17e904a8244681e8e4a638f470af2dca153ce8f53a626e6e790bb",
+      "standard": "4a2e9d37db7db1209a5ae98553dcef7e1060dcbf2a9bb3cda43e8b51c64451b0"
+    },
+    "paths": {
+      "standard": {
+        "sha256": "da023bbf025c65666dffa3e9fae13a8b9156839c6cf6ea576cb888371dece6b4",
+        "counts": {
+          "image": 6,
+          "library": 16,
+          "object": 728
+        }
+      },
+      "developer": {
+        "sha256": "e52a0096794449ecb57309c4a5ba5d2efb740afd851e2ac8d79de583582bbea8",
+        "counts": {
+          "image": 7,
+          "library": 16,
+          "object": 734
+        }
+      }
+    },
+    "applicationPrograms": 8,
+    "closure": "59a63345af1780c9f13a3cac17369b3800a6c32e4144773b5ec9eff9c9fd4414",
+    "files": 2493,
+    "images": 102,
+    "lock": "baf1d0951df227b781edd98073d03676a9acdcf10fa1c81a5a792bcaad1a1eda",
+    "noticeInputs": 66,
+    "plan": "477e9b92d38f76429a8682149da3e58aaf9babb928e9cb44c5cfbcaf7f6d73d1",
+    "runtimeFiles": 101,
+    "sourceCount": 4305,
+    "sourceLock": "edeca4241853eaf3009a1f281b89b23944a1ced5a91dc008834d9d8c9f78fec0",
+    "system": 43,
+    "vc143": "c2843e0384e033fc3de4a675938ce923d0b10551df23da54acf4d989301e76db"
   }
 }
