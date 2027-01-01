@@ -302,8 +302,28 @@ def two_owners(a, b, workspace):
     second = b.wait(b.send(other)["id"], "completed")
     require(second["owner"] == b.id and b.wait(key, "paused") == paused, "Independent work interrupted")
     resume = a.control("Resume", paused)
-    require(a.send(resume)["id"] == key, "No resume")
-    first = a.wait(key, "completed")
+    # Only the disposable workstation copy changes. The worker has already
+    # received a different, immutable revision and must remain controllable.
+    local = a.s.project / "Model_00.xml"
+    original = local.read_bytes()
+    try:
+        local.write_bytes(original + b"\n")
+        require(a.rows() == b.rows(), "Local edit hid the shared history")
+        require(a.send(a.lookup(start))["id"] == key, "Local edit hid a recorded command")
+        require(api.inspect(a.s, "win", 409)["error"] == "project_changed", "Edit passed reinspection")
+        a.send(dict(a.request("Runs", offset=0), binding=b.link["binding"]), "project_changed")
+        for transfer in (None, "files", "nested"):
+            refused = a.start(3, False, transfer=transfer)
+            a.send(refused, "local_project_changed")
+            a.send(a.lookup(refused), "unknown_command")
+        require(a.send(resume)["id"] == key, "No resume after editing client project")
+        first = a.wait(key, "completed")
+        require(a.result(first) == b.result(first), "Local edits changed the completed result")
+        require(a.snapshot(first) == b.snapshot(first), "Local edits changed the stored project")
+        require(local.read_bytes() == original + b"\n", "Local edit overwritten")
+    finally:
+        local.write_bytes(original)
+    require(api.inspect(a.s, "win")["binding"] == a.link["binding"], "Restored model lost binding")
     require(a.send(resume)["id"] == key, "Same command must remain acknowledged")
     require(a.rows() == b.rows() and len(a.rows()) == 2, "Project lists differ")
     originals = [first, second]
@@ -334,7 +354,9 @@ def two_owners(a, b, workspace):
             require(submission["filesSha256"] == SNAPSHOTS[row["ns"]], "Unverified transfer")
     require(not a.send(a.request("Runs", offset=50))["runs"], "Unexpected second page")
     return dict(runs=rows, files={row["id"]: files(workspace, row) for row in rows}, difference=delta,
-                hashes={str(n): TRACES[n] for n in (2, 3)}, rejectedOtherControls=3)
+                hashes={str(n): TRACES[n] for n in (2, 3)}, rejectedOtherControls=3,
+                editedClient=dict(history=True, lookup=True, resume=True, result=True, snapshot=True,
+                                  refusedNewStarts=3, localEditPreserved=True))
 
 def cleanup(a, b):
     # The fixture owns both participants. Drain only these private queues.
@@ -360,7 +382,9 @@ def trial(args, base, browser=None, exercise=None):
         if browser:
             from playwright.sync_api import sync_playwright
             if exercise is None:
+                from functools import partial
                 from browser_shared import exercise
+                exercise = partial(exercise, project=a.s.project)
             with sync_playwright() as pw:
                 proc = getattr(pw, browser).launch()
                 try:

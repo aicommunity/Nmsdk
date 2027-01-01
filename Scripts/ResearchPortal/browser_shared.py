@@ -266,7 +266,66 @@ class Participant:
                 require(r['owner'] == self.owner, "Controlled a colleague's experiment")
 
 
-def exercise(first, second, url1, url2, output):
+def resume_while_edited(one, project, paused, peer):
+    """Refuse a fresh submission, but keep the accepted run usable until the source is restored."""
+    # Only network_shared.Researcher and Session's disposable client fixture.
+    model = project / "Model_00.xml"
+    require(project.name == "Fig5" and project.parent.name == "member-" + one.owner and
+            (project / "stale.Output.txt").read_bytes() == b"not an input\n" and
+            not model.is_symlink() and model.stat().st_nlink == 1, "Expected a private client copy")
+    original = model.read_bytes()
+    marker = b'<CSNM Class="NArticleNeuron">'
+    field = b'<Ns Type="i" PType="257" IoType="17">1</Ns>'
+    head, tail = original.split(marker)
+    neuron, rest = tail.split(b"</CSNM>")
+    require(neuron.count(field) == 1, "Expected the original CSNM.Ns")
+    edited = head + marker + neuron.replace(field, field.replace(b">1<", b">3<")) + b"</CSNM>" + rest
+    initial, = one.writes()
+    try:
+        model.write_bytes(edited)
+        require(model.read_bytes() == edited, "Local model edit failed")
+        # Same controls as the accepted start, but a new UUID. No hidden retransmission.
+        one.find('#sharedStart').press('Enter')
+        expect(one.find('#sharedBack')).to_be_focused()
+        require(one.writes() == [initial], "Submitted before confirmation")
+        with one.page.expect_response(lambda r: r.url == one.endpoint and r.request.method == 'POST'
+                                      and r.request.post_data_json['action'] == 'projectStart', timeout=35000) as event:
+            one.find('#sharedAccept').press('Enter')
+        reply = event.value
+        rejected = reply.request.post_data_json
+        require(rejected['command'] != initial['command'] and rejected == dict(initial, command=rejected['command']),
+                "Wrong new submission after editing")
+        require(reply.status == 409 and reply.json() == dict(ok=False, error='local_project_changed'),
+                "Expected a definite local refusal")
+        status = one.find('#sharedStatus')
+        expect(status).to_have_attribute('data-state', 'error')
+        expect(status).to_contain_text('Локальная копия Fig5')
+        expect(one.find('#sharedRecovery')).to_be_hidden()
+        expect(one.find('#sharedRefresh')).to_be_enabled(timeout=35000)
+        _, listing = one.response('projectRuns', '#sharedRefresh')
+        require(listing['total'] == len(listing['runs']) == 2 and
+                {(r['owner'], r['id'], r['state'], r['ticks']) for r in listing['runs']} ==
+                {(one.owner, paused['id'], 'paused', 0), (peer['owner'], peer['id'], 'completed', 3200)},
+                "Local edit changed the history or created an extra calculation")
+        one.observe(peer, 'completed')
+        row = one.observe(paused, 'paused')
+        resume = row.locator('[data-action="projectResume"]')
+        expect(resume).to_be_enabled(timeout=35000)
+        cmd, result = one.response('projectResume', resume)
+        require(cmd['owner'] == one.owner and cmd['id'] == result['id'] == paused['id'], "Wrong resume target")
+        one.observe(paused, 'completed')
+        require(model.read_bytes() == edited, "Resuming overwrote the local edit")
+    finally:
+        model.write_bytes(original)
+    restored = model.read_bytes()
+    require(restored == original, "Did not restore client model")
+    return dict(rejected=rejected, status=reply.status, error=reply.json()['error'], total=listing['total'],
+                resumed=paused['id'], receiptSha256=paused['receiptSha256'],
+                originalSha256=sha256(original).hexdigest(), editedSha256=sha256(edited).hexdigest(),
+                restoredSha256=sha256(restored).hexdigest())
+
+
+def exercise(first, second, url1, url2, output, *, project):
     """Run on a fresh two-member server and leave all four experiments available."""
     one, two = Participant(first, url1, output), Participant(second, url2, output)
     try:
@@ -280,10 +339,7 @@ def exercise(first, second, url1, url2, output):
         b = two.start(3, transfer='nested')
         two.observe(a, 'paused')
         one.observe(a, 'paused')
-        cmd, reply = one.response('projectResume', '#sharedRuns button[data-action=projectResume]:visible')
-        require(cmd['id'] == reply['id'] == a['id'], 'Wrong resume target')
-        one.observe(a, 'completed')
-        one.observe(b, 'completed')
+        local_edit = resume_while_edited(one, project, a, b)
         two.response('projectRuns', '#sharedRefresh')
         comparison = one.compare(a, b)
         require(comparison == two.compare(a, b), "Participants disagree on this pair")
@@ -302,12 +358,16 @@ def exercise(first, second, url1, url2, output):
             for run in runs:
                 person.download(run, 'files' if run['parentRun'] else 'nested')
         one.shot('reentry', 1280)
-        one.check(['projectStart', 'projectResume', 'projectStart'])
+        one.check(['projectStart', 'projectStart', 'projectResume', 'projectStart'])
         two.check(['projectStart', 'projectStart'])
-        uuids = [r['command'] for r in one.writes() + two.writes()]
-        require(len(set(uuids)) == 5 and all(str(UUID(x)) == x and UUID(x).int for x in uuids), 'Repeated UUID')
+        writes = one.writes() + two.writes()
+        uuids = [r['command'] for r in writes]
+        require(len(set(uuids)) == 6 and all(str(UUID(x)) == x and UUID(x).int for x in uuids), 'Repeated UUID')
+        require(writes[1] == local_edit['rejected'], 'Unexpected rejected submission')
+        # Preserve the accepted five-command transcript. Keep the refusal separately.
+        accepted = writes[:1] + writes[2:]
         return dict(status='passed', browser=one.browser, runs=runs, comparison=comparison,
-                    downloads=one.downloads + two.downloads, commands=one.writes() + two.writes(),
+                    downloads=one.downloads + two.downloads, commands=accepted, localEdit=local_edit,
                     screenshots=one.shots + two.shots)
     finally:
         one.close()
