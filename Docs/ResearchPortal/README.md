@@ -84,6 +84,8 @@
 
 [Практикум C++](Developer.md) связывает прогноз сигнала с регистрацией компонента, отладкой и расчётом на другой машине.
 
+[Независимая проверка публикаций и курса](IndependentReview.md) описывает подготовку материалов научного рецензента, методиста и наблюдателя и раздельную проверку записей.
+
 [Протокол проверки переноса навыка](Transfer.md) разделяет прогноз исследователя, выполнение незнакомого эксперимента и объяснение результата. Наблюдатель выдаёт участнику только один лист задания.
 
 [Чистые сборки справки для Windows](GuideWindows.md) проверяют обе локализации штатного окна и запуск Fig5.
@@ -208,6 +210,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Direct network trials](NetworkTrials.md) cover service restart, reconnection and independent local results.
 
 The [C++ exercise](Developer.md) traces a pulse source from a prediction to registration, debugging and a remote run.
+
+The [independent review procedure](IndependentReview.md) separates scientific review, teaching review and observation of researchers.
 
 The [transfer study protocol](Transfer.md) separates prediction, a new experiment and interpretation. The observer hands the participant just one task sheet.
 
