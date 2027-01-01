@@ -1732,5 +1732,97 @@
       "passed": 60,
       "nonPass": []
     }
+  },
+  "privateBuild": {
+    "hosts": {
+      "L12": {
+        "version": "0.0.0.4",
+        "qt": "6.2.4",
+        "compiler": "GCC 11.4.0",
+        "networkIsolated": true,
+        "classes": 322,
+        "headers": 92,
+        "calls": 11,
+        "changedReportsRejected": 6,
+        "objects": {
+          "bytes": 40162536,
+          "count": 166
+        },
+        "archives": {
+          "bytes": 106107570,
+          "count": 11
+        },
+        "report": "7d30d4832f99d0b0f76835c68363717111a65656beb563be345a1752a5cf6d87",
+        "bundle": "47e2ece266f898af3db4767c50eea90269411bd226902d32ecc5fd1a61c4b7f9",
+        "compilerPreinstalled": true,
+        "standardExit": 1
+      },
+      "Win": {
+        "version": "0.0.0.6",
+        "qt": "5.15.2",
+        "compiler": "MSVC",
+        "networkIsolated": false,
+        "classes": 325,
+        "headers": 98,
+        "calls": 11,
+        "changedReportsRejected": 3,
+        "linkInputs": {
+          "bytes": 2445452863,
+          "count": 213
+        },
+        "report": "ffac3556e74672ff0bdc78b7db1e18274dc5e4212640490b5baf1162a4c38d40",
+        "bundle": "4f36a610c9530d8fbc377451d7ead238a89dd8a46d223f0da4d21a255a5acb6b",
+        "compilerPreinstalled": true,
+        "standardExit": 1
+      }
+    },
+    "variants": {
+      "control": {
+        "level": 0.75,
+        "ticks": 24,
+        "high": [
+          2,
+          3,
+          4,
+          10,
+          11,
+          12,
+          18,
+          19,
+          20
+        ],
+        "windowsSha256": "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+        "linuxSha256": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+        "headerLf": "ff6df5560f63da334c57af809175830559a9f4ef45d29ef3c80818472b826f89"
+      },
+      "half": {
+        "level": 0.375,
+        "ticks": 24,
+        "high": [
+          2,
+          3,
+          4,
+          10,
+          11,
+          12,
+          18,
+          19,
+          20
+        ],
+        "windowsSha256": "fd5f9ffcbe0573bad3055b80693762096ff4d38e5c79d9290b51e4fecd8238b6",
+        "linuxSha256": "66604b468b382593a8859352600afaac4196717fb75abe5b6972ed00f222e550",
+        "headerLf": "7f3bb6adc9a3a88b5f5c0a6ae9f7b4d891b23bbd13458d1090f6a047cd714945"
+      }
+    },
+    "modes": [
+      "save",
+      "console",
+      "gui"
+    ],
+    "amplitude": 0.75,
+    "matchedRows": 144,
+    "mediaOnly": false,
+    "offlineTransfer": false,
+    "userTrial": false
   }
 }
