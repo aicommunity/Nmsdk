@@ -3,7 +3,11 @@ if(NOT NMSDK_DEVELOPER_EXAMPLE OR NOT TARGET NeuroModelerComputeConfig)
     return()
 endif()
 
-add_executable(NeuroModelerCourseCompute CourseCompute.cpp CourseProtocol.h CourseExample.qrc)
+set(_nm_course_resource "${CMAKE_CURRENT_SOURCE_DIR}/CourseExample.qrc")
+if(NMSDK_PUBLIC_PROFILE)
+    set(_nm_course_resource "${NMSDK_PUBLIC_ROOT}/Developer/PulseExample/compat/CourseExample.qrc")
+endif()
+add_executable(NeuroModelerCourseCompute CourseCompute.cpp CourseProtocol.h "${_nm_course_resource}")
 target_link_libraries(NeuroModelerCourseCompute PRIVATE NeuroModelerComputeConfig)
 set_target_properties(NeuroModelerCourseCompute PROPERTIES
     AUTORCC ON RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal/$<CONFIG>")
@@ -18,7 +22,7 @@ if(WIN32)
 endif()
 
 if(BUILD_TESTING OR NMSDK_DEVELOPER_TESTS)
-    add_executable(CourseProtocolTest CourseProtocolTest.cpp CourseExample.qrc)
+    add_executable(CourseProtocolTest CourseProtocolTest.cpp "${_nm_course_resource}")
     target_link_libraries(CourseProtocolTest PRIVATE NeuroModelerComputeConfig)
     set_target_properties(CourseProtocolTest PROPERTIES
         AUTORCC ON RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/developer-tests/$<CONFIG>")
