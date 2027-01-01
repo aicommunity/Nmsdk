@@ -81,6 +81,36 @@ def inspect(folder, refs):
             require(stat.S_ISDIR(mode), "Directory required")
 
 
+def payload_libraries(tree, profile):
+    """Populate only lib/ from approved base bytes in the private staging tree."""
+    media = tree / "Full"
+    for name, expected in profile["media"].items():
+        require(digest(media / name) == expected, "Media SHA-256: " + name)
+    index = json.loads((media / "layout.json").read_bytes())
+    require(index["schema"] == 1 and all(index[k] == profile[k] for k in ("qt", "target", "version")),
+            "Index target")
+    name = "payload/base.zip"
+    payload = media / name
+    require(index["parts"]["base"] == dict(path=name, size=payload.stat().st_size,
+                                           sha256=profile["media"][name]), "Base descriptor")
+    expected = {k: v for k, v in index["files"].items() if v["part"] == "base"}
+    with zipfile.ZipFile(payload) as z:
+        require(z.namelist() == sorted(expected), "Base entries")
+        for library, row in profile["libraries"].items():
+            require(re.fullmatch(r"lib[A-Za-z0-9+._-]+", library), "Library name")
+            member = "Bin/Platform/Linux/lib/" + library
+            require(expected.get(member) == dict(part="base", executable=False, size=row["size"],
+                                                  sha256=row["sha256"]), "Library descriptor: " + library)
+            info = z.getinfo(member)
+            require(info.external_attr >> 16 == 0o100644 and info.compress_type == zipfile.ZIP_STORED
+                    and info.file_size == info.compress_size == row["size"], "Library entry: " + library)
+            target = tree / "lib" / library
+            with z.open(info) as src, target.open("xb") as dst:
+                shutil.copyfileobj(src, dst)
+            require(target.stat().st_size == row["size"] and digest(target) == row["sha256"],
+                    "Library SHA-256: " + library)
+
+
 def create(output, full, sources, p, refs, body):
     require(not output.exists() and not output.is_symlink(), "Use a new private destination")
     parent = output.parent.resolve(strict=True)
@@ -104,9 +134,12 @@ def create(output, full, sources, p, refs, body):
                 require(stat.S_ISREG(info.external_attr >> 16) and info.file_size < 500 * 1024 ** 2, name)
                 with z.open(info) as src, (tree / "Full" / name).open("xb") as dst:
                     shutil.copyfileobj(src, dst)
-        for name, source in sources.items():
-            with source.open("rb") as src, (tree / "lib" / name).open("xb") as dst:
-                shutil.copyfileobj(src, dst)
+        if sources is None:
+            payload_libraries(tree, p)
+        else:
+            for name, source in sources.items():
+                with source.open("rb") as src, (tree / "lib" / name).open("xb") as dst:
+                    shutil.copyfileobj(src, dst)
         (tree / "StartLinux").write_bytes(body)
         for item in refs:
             (tree / item).chmod(0o500 if item in ("StartLinux", "Full/NeuroModelerSetup") else 0o400)
@@ -120,7 +153,7 @@ def create(output, full, sources, p, refs, body):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", type=Path, required=True, help="Local Full.zip")
-    parser.add_argument("--libraries", type=Path, required=True, help="Approved build-side ELF directory")
+    parser.add_argument("--libraries", type=Path, help="Use this approved ELF directory instead of the base payload")
     choice = parser.add_mutually_exclusive_group(required=True)
     choice.add_argument("--out", type=Path)
     choice.add_argument("--check", type=Path)
@@ -129,13 +162,13 @@ def main():
     os.umask(0o077)
     profile, refs, script = recipe()
     require(args.full.is_file() and not args.full.is_symlink() and digest(args.full) == profile["full"], "Full SHA-256")
-    sources = source_files(args.libraries, profile["libraries"])
+    sources = source_files(args.libraries, profile["libraries"]) if args.libraries else None
     if args.out:
         create(args.out, args.full, sources, profile, refs, script)
     inspect(args.out or args.check, refs)
     print(json.dumps({"scope": "local-test", "releaseAuthorized": False, "version": profile["version"],
                       "start": profile["start"], "index": profile["media"]["layout.json"],
-                      "libraries": len(sources), "files": len(refs)}, sort_keys=True))
+                      "libraries": len(profile["libraries"]), "files": len(refs)}, sort_keys=True))
 
 
 if __name__ == "__main__":

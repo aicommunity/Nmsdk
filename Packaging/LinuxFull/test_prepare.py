@@ -1,4 +1,4 @@
-"""Host-only checks of the local test companion using the two explicit inputs."""
+"""Host-only checks of the local Full companion, optionally using an external ELF directory."""
 import argparse
 import json
 from pathlib import Path
@@ -16,7 +16,7 @@ def test(full, directory, scratch):
     p, refs, script = prepare.recipe()
     t.assertTrue(full.is_file() and not full.is_symlink())
     t.assertEqual(prepare.digest(full), p["full"])
-    sources = prepare.source_files(directory, p["libraries"])
+    sources = prepare.source_files(directory, p["libraries"]) if directory else None
     with tempfile.TemporaryDirectory(dir=scratch, prefix="full04-") as work:
         root = Path(work) / "Medium"
         prepare.create(root, full, sources, p, refs, script)
@@ -34,7 +34,7 @@ def test(full, directory, scratch):
                 prepare.inspect(root, refs)
             unwanted.unlink()
             lib.chmod(0o500)
-            item = lib / next(iter(sources))
+            item = lib / next(iter(p["libraries"]))
             item.chmod(0o600)
             with t.assertRaisesRegex(ValueError, "Writable entry"):
                 prepare.inspect(root, refs)
@@ -54,7 +54,7 @@ def test(full, directory, scratch):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", type=Path, required=True)
-    parser.add_argument("--libraries", type=Path, required=True)
+    parser.add_argument("--libraries", type=Path)
     parser.add_argument("--scratch", type=Path, required=True)
     options = parser.parse_args()
     test(options.full, options.libraries, options.scratch)

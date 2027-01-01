@@ -197,6 +197,32 @@ class Delivery(unittest.TestCase):
         self.assertIs(probe["compiled"], False)
         self.assertIs(probe["started"], False)
 
+    def test_single_archive(self):
+        r, prior = self.data["singleArchive"], self.data["portable"]
+        self.assertEqual((r["version"], r["core"], r["host"]), (prior["version"], prior["core"], "L12"))
+        self.assertEqual(r["full"], prior["approved"]["Full.zip"])
+        self.assertEqual(r["layout"], prior["approved"]["layout.json"])
+        self.assertEqual(r["start"], prior["full"]["wrapper"])
+        profile = DOC.parents[1] / "Packaging/LinuxFull/Profile04.json"
+        self.assertEqual(sha256(profile.read_bytes()).hexdigest(), r["profile"])
+        spec = json.loads(profile.read_bytes(), object_pairs_hook=json_object)
+        self.assertEqual(r["libraries"], len(spec["libraries"]))
+        self.assertEqual(r["medium"], len(spec["media"]) + r["libraries"] + 1)
+        self.assertEqual(r["medium"], 36)
+        self.assertEqual(r["rejected"], [4, 4])
+        check_sha(r["trials"])
+        check_sha(r["report"])
+        steps = "isolation pin corrupt direct help verify plan refused install check-base version-base copy-Fig5 " \
+                "run-Fig5 post-base developer check-developer version-developer copy-Example01 run-Example01 " \
+                "post-developer rollback remove"
+        refusals = dict(corrupt=65, direct=127, refused=64)
+        self.assertEqual(r["codes"], {key:refusals.get(key, 0) for key in steps.split()})
+        for key in ("ticks", "outputs", "files", "removed"):
+            self.assertEqual(r[key], prior["full"][key])
+        self.assertEqual(sum(r["files"]), r["removed"])
+        self.assertIs(r["desktopVerified"], False)
+        self.assertIs(r["releaseAuthorized"], False)
+
     def test_trial_media(self):
         d = self.data
         self.assertEqual(d["scope"], ["14.01", "14.02", "14.03"])

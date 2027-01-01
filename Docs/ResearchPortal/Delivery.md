@@ -223,6 +223,12 @@ Full работал без сети. Для Lite запустили сервер
 
 На этом же компьютере предварительная проверка внутреннего набора 0.0.0.7 выявила различие версий компилятора. Совпали все 13 библиотек и два из четырёх инструментов. Контрольные суммы `cl.exe` и `link.exe` отличались от требуемых для MSVC 14.52.37025. Проверка завершилась до компиляции. Сборка приложения из исходников и повторная компоновка учебного компонента с готовыми объектными файлами предъявляют разные требования к среде.
 
+### Подготовка автономного носителя из одного архива
+
+В базовой части проверенного Full 0.0.0.4 для Linux уже есть 31 библиотека, нужная установщику. [Сценарий подготовки](../../Packaging/LinuxFull/README.md) извлекает их из основного архива на сборочной машине и сверяет с индексом и профилем. Результат совпал с прежним носителем по всем 36 файлам. При запуске на минимальной системе по-прежнему нужен `StartLinux`.
+
+На файловой системе Ubuntu Core 22 ревизии 3177 выполнены 22 обращения без сети. Обнаружена подмена библиотеки, прямой запуск без оболочки вернул код 127, попытка установки без подтверждения была отклонена. После подтверждения основной комплект и Developer установлены последовательно. Рабочие копии обоих примеров созданы штатными командами внутри изолированной системы. По завершении расчётов, возврата к основному комплекту и удаления 5 056 файлов сохранились четыре файла результатов Fig5 и Example01. Их контрольные суммы совпали с предыдущим испытанием. В этой серии графический режим не проверялся.
+
 ### Повторная проверка
 
 [Подготовка пакетов](../../Packaging/README.md) описывает команды для испытаний Full и перехода между двумя версиями. Для проверки ведомости запустите в корне проекта следующие команды.
@@ -262,5 +268,7 @@ Two L12 packaging runs for 0.0.0.9 produced identical Full, Lite and layout dige
 The private 0.0.0.7 preflight checked four Windows tools and 13 libraries. Both Linux hosts matched all 369 system headers and produced the same C++20 probe binary. No probe or product was run in this check.
 
 W08 built the 0.0.0.9 Developer profile with MSVC 14.44.35207 and passed six tests. The program images had no PDB references. Absolute PDB paths appeared in 74 of 75 runtime DLLs and all five portal DLLs in the build tree. The 0.0.0.7 relink inventory stopped before compiling because the compiler and linker differed from the pinned 14.52.37025 tools. No installation was attempted in this check.
+
+The 0.0.0.4 companion can now obtain all 31 pinned libraries directly from the approved base archive. Its 36 files matched the previous medium. The Core 22 console trial repeated installation, Developer activation, calculations, rollback and removal in 22 calls with three expected refusals. All four outputs matched. The wrapper is still required.
 
 The clean Windows guest was powered off during GUI startup and testing is deferred. Its earlier checks are partial. On the unmodified Ubuntu Core 22 filesystem, the [Full companion](../../Packaging/LinuxFull/README.md) and a private Lite trial for 0.0.0.4 supplied 31 additional libraries on the medium. Starting Setup directly still returned 127. Both console trials reproduced Fig5 and Example01. Lite used a loopback server and a temporary copy of the certificate bundle. A clean Core 22 desktop and an external delivery server remain untested. Full 0.0.0.6 repeated the console checks on a Windows and a Linux host with preinstalled software. Linux additionally exercised the Designer with an external offscreen plugin. The [test instructions](../../Packaging/README.md) cover reproducing the trials. The consistency checks above neither install software nor authorize publication.
