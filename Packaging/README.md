@@ -173,6 +173,19 @@ python3 -I -B Packaging/standalone_snapshot.py --system linux --version 0.0.0.21
 
 Для Windows укажите `--system windows` и прежний архив `Standalone.zip`. Новый каталог содержит архив, `layout.json` и отчёт `result.json`. Носитель предназначен для локальной проверки. Запись прав Linux в архив проверяется повторным чтением его заголовков. Фактический запуск на системе входит в отдельную [программу проверок](../Docs/ResearchPortal/InstallationChecks.md).
 
+### Общие пакеты Lite и Full
+
+[Подготовка компонентов](component_payloads.py) сопоставляет проверенный Standalone с отчётом 14 программ и архивом исходников. Библиотеки для сетевых служб берутся из проверенного Full 0.0.0.20. Раскладка общих файлов сохраняется. Сборщик сверяет контрольные суммы всех ресурсов модульного портала с таблицей, встроенной в его исполняемый файл. В `--components` нужны подкаталоги `standard` с диспетчером и вычислителем, `modular` с порталом, `PortalContent.inc` и `Content`, а также `developer` с Проектировщиком, консолью и учебным вычислителем.
+
+```sh
+python3 -I -B Packaging/component_payloads.py --runtime Previous/Full.tar.gz \
+    --standalone Standalone21/Standalone.tar.gz --standalone-sha256 "$DESKTOP_SHA" \
+    --snapshot snapshot.zip --components components21 --report builds.json \
+    --report-sha256 "$REPORT_SHA" --output Shared21
+```
+
+В Windows выберите соответствующие ZIP-архивы. Один раз подготовленные 11 пакетов подходят обоим вариантам установки. В `prepared.json` сохраняются их состав и контрольные суммы. Для сборки носителей ещё требуется дополнение Developer с объектными файлами этой же редакции. На промежуточном этапе `layout.json` не создаётся, прежний комплект для повторной компоновки не переносится.
+
 ### Standalone.zip
 
 Это отдельное локальное испытание «Только NeuroModeler». [Сборщик](standalone.py) принимает два точно закреплённых архива Full со схемой 1, Windows 0.0.0.9 и Linux 0.0.0.7. Он проверяет архив целиком, индекс, оба вложенных архива и файлы, не запуская программы. Версия приложений сохраняется. Для схемы 2 нужен заново собранный [установщик](Installer/README.md) соответствующей платформы со встроенным запуском.
@@ -318,6 +331,8 @@ Use [source_snapshot.py](source_snapshot.py) with the full Nmsdk commit ID, a fo
 Use the [installer test selection guide](../Docs/ResearchPortal/InstallationChecks.md) before running package trials.
 
 ### Component trial
+
+[Shared payload preparation](component_payloads.py) verifies the new desktop distribution, validates the matching service and Developer programs, then prepares eleven packages shared by Lite and Full. This step writes a staging inventory only. A matching Developer rebuild kit is still needed for the final media.
 
 The [desktop comparison](accept_components.py) requires a pinned standalone medium, a reviewed schema 3 setup binary and its independent SHA-256. Use the command under [Проверка смены состава](#проверка-смены-состава) with a new working directory and a short, existing private scratch path. Only the original desktop programs are installed. The other components are inert fixtures. The script runs MC-Muscles 01 before and after the switch to console only and after rollback. It is not a release builder.
 
