@@ -2827,5 +2827,165 @@
         "ctest": "e173fb50a44f1c14ce6390b6fb503b5c0a8e0ff4569a5c3e48a5430396757739"
       }
     }
+  },
+  "diagramFit": {
+    "rdkMerge": "8f9735a51b7bb01814d719b754037162056aeacf",
+    "version": "0.0.0.10",
+    "host": "L12",
+    "archive": "f4bbd7506a15983eaf5af40bd552b34c8ed85841d6e4835ab2df4dad5567d840",
+    "report": "076c15a93d38acd28fa205eba8390556a54e85448352c9c82039484ca01f8a66",
+    "gui": "042c8d8dd12221e5bd910eceea745bf6225e1ee8fb5052667bd0d77e1b6ba0c9",
+    "images": "7dc5929a8caee6adebe8730d0b839126c5fe0e5b6d11dd2a665445263622ea3b",
+    "profile": "1af7b738d4660c4826e0f69b79e42106fd04e4e3e523c9459a82947b75a32df2",
+    "profilePassed": 6,
+    "build": "dc26f691c429b41d0197e583d9e9199c5265559e369a60525ac3c31d4e6fa7f0",
+    "matrixWarnings": 0,
+    "installed": false,
+    "nativeWayland": false,
+    "human": false,
+    "tests": {
+      "Win": {
+        "ctest": "271830701a58af09feaa1f62d6736fbca47deac246f215704d70651d8ac38541",
+        "observations": 17,
+        "processes": 2,
+        "files": 5,
+        "viewports": [
+          431,
+          1103,
+          1423,
+          1103
+        ],
+        "scales": [
+          0.3842412451361868,
+          1,
+          1,
+          1
+        ],
+        "manual": [
+          1.7,
+          1.7,
+          1,
+          1
+        ],
+        "drift": [
+          0.9999999999999843,
+          1.0
+        ]
+      },
+      "L12": {
+        "ctest": "29da746d1c4da8829aea0f385d3268cb096990890853f46a9a405ef87b59a4ff",
+        "observations": 17,
+        "processes": 2,
+        "files": 5,
+        "viewports": [
+          372,
+          1103,
+          1423,
+          1103
+        ],
+        "scales": [
+          0.32684824902723736,
+          1,
+          1,
+          1
+        ],
+        "manual": [
+          1.7,
+          1.7,
+          1,
+          1
+        ],
+        "drift": [
+          0.9999999999999843,
+          0.5
+        ]
+      }
+    },
+    "screens": [
+      {
+        "size": [
+          1600,
+          1000
+        ],
+        "window": [
+          1536,
+          940
+        ],
+        "exit": 0,
+        "status": "a3d86c73e7ab11d36ab85c4d6815a48ddf1739a034178c96c7b38172d8f784e6",
+        "measurements": "cd1800ab7d0257cd6f1d439893a028fa7e33087004e59e5d60cff0bfa9e4b29b",
+        "scales": [
+          0.38452380952380955,
+          1.0,
+          0.6488095238095238,
+          1.0
+        ],
+        "borders": [
+          174,
+          174,
+          174,
+          174,
+          174,
+          174,
+          174,
+          174
+        ],
+        "centerX": [
+          594.5,
+          1014.5,
+          1014.5,
+          1434.5
+        ],
+        "frame": "9368ef8189d71e7b58abbbeadedc79f923ad4b41c2e0bbc0a80cd262d53c9c00",
+        "back": "9368ef8189d71e7b58abbbeadedc79f923ad4b41c2e0bbc0a80cd262d53c9c00",
+        "styles": 6,
+        "extraQt": {
+          "libQt6Core5Compat.so.6": "ee50ccc82d70e861cbb5459c4a523b09759ac559a1b64489e1a22fe2a0a1c34a",
+          "libQt6Charts.so.6": "73a4ee6d440982f34db30822a0f56549ce10df38fa00be8efc86e03647063c2e"
+        }
+      },
+      {
+        "size": [
+          1920,
+          1080
+        ],
+        "window": [
+          1856,
+          1020
+        ],
+        "exit": 0,
+        "status": "a5682eb4fa35401cc9ac5b0d957b86a6ec53990bc376e68f47cea09b557be24e",
+        "measurements": "9f7e3e36150a946af4dec18f953128370117f49c07965b754754bc32b74bf4a6",
+        "scales": [
+          0.38452380952380955,
+          1.0,
+          0.6488095238095238,
+          1.0
+        ],
+        "borders": [
+          174,
+          174,
+          174,
+          174,
+          174,
+          174,
+          174,
+          174
+        ],
+        "centerX": [
+          754.5,
+          1174.5,
+          1174.5,
+          1594.5
+        ],
+        "frame": "368c9f78feb06a150ab7e1eff7280efce416bddab080e5d47866eece2c6638d6",
+        "back": "368c9f78feb06a150ab7e1eff7280efce416bddab080e5d47866eece2c6638d6",
+        "styles": 6,
+        "extraQt": {
+          "libQt6Core5Compat.so.6": "ee50ccc82d70e861cbb5459c4a523b09759ac559a1b64489e1a22fe2a0a1c34a",
+          "libQt6Charts.so.6": "73a4ee6d440982f34db30822a0f56549ce10df38fa00be8efc86e03647063c2e"
+        }
+      }
+    ]
   }
 }

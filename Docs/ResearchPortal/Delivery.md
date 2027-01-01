@@ -235,6 +235,16 @@ Full работал без сети. Для Lite запустили сервер
 
 На L11 с Qt 5.15.3 и на L12 с Qt 6.2.4 проверены начальный выбор, переход на другую платформу и возврат. На каждой машине выполнен сценарий `InstallCore.Wizard` с временным комплектом без вывода окна на экран. Готовые пробные архивы при этом не заменялись.
 
+### Как теперь открывается схема Fig5
+
+При первом открытии Проектировщик выбирает масштаб, при котором все элементы корневой схемы видны целиком. Если места достаточно, исходный размер сохраняется. В небольшом окне подписи могут быть мелкими. Для чтения разверните окно. Чтобы после ручной прокрутки снова увидеть всю схему, нажмите `Ctrl+0` в её области. Ручное положение и масштаб сохраняются в личных настройках отдельно для каждого пути к проекту. Файлы проекта для этого не изменяются.
+
+На Windows и Linux [проверка Проектировщика](../../Scripts/ResearchPortal/diagram_fit.py) выполнила по 17 наблюдений с двумя процессами и двумя рабочими копиями. При ширине области схемы 1 103 и 1 423 пикселя масштаб равен единице. У первой копии после перезапуска сохранился выбранный вручную масштаб 1,7, у второй — прокрутка при масштабе 1. Максимальное смещение центра составило один пиксель. Проверены также пустая модель, закрытие в процессе запуска, два представления и отклонение непригодных сохранённых масштабов. Для хранения выбраны границы от 1/256 до 64. Ручное масштабирование внутри текущего сеанса не ограничено этими значениями.
+
+В отдельном сеансе Xwayland на L12 проверено окно сборки 0.0.0.10 с шестью файлами оформления и двумя дополнительными библиотеками Qt 6.2.4. При начальном размере окна 864 × 548 надписи показаны примерно в масштабе 0,385. В окне 1 536 × 940 на экране 1 600 × 1 000 все четыре блока видны при масштабе 1, справа остаётся 41 пиксель. В окне 1 856 × 1 020 на экране 1 920 × 1 080 справа остаётся 201 пиксель. После сужения окна и возврата к прежнему размеру снимки совпали побайтно. В журнале отображается используемый модуль xcb, предупреждения об отсутствии модулей Windows на Linux исключены.
+
+Оба запуска выполнены из сборки. На L12 также прошли шесть проверок открытого профиля. В журнале новой сборки больше нет пяти предупреждений о переносе строк матрицы. Автоматические измерения не подтверждают удобство чтения для человека и работу с собственным модулем Wayland.
+
 ### Повторная проверка
 
 [Подготовка пакетов](../../Packaging/README.md) описывает команды для испытаний Full и перехода между двумя версиями. Для проверки ведомости запустите в корне проекта следующие команды.
@@ -278,5 +288,7 @@ W08 built the 0.0.0.9 Developer profile with MSVC 14.44.35207 and passed six tes
 The 0.0.0.4 companion can now obtain all 31 pinned libraries directly from the approved base archive. Its 36 files matched the previous medium. The Core 22 console trial repeated installation, Developer activation, calculations, rollback and removal in 22 calls with three expected refusals. All four outputs matched. The wrapper is still required.
 
 The new graphical Linux wizard defaults to its own Qt major version. The Qt 5 and Qt 6 offscreen tests verified the initial selection, switching and returning before running the wizard scenario on synthetic media. Earlier archives remain unchanged.
+
+The new Designer fits the root diagram until the user pans or zooms. Windows and Linux each passed 17 viewport observations. Both test copies preserved their manual view in a new process. On L12, version 0.0.0.10 showed the complete Fig5 diagram on the two Xwayland test screens after enlarging the window. Resizing back reproduced the same pixels. The initial 864 × 548 window displays small labels. This was an automated build-tree check with the Qt Charts and Core5Compat libraries supplied separately.
 
 The clean Windows guest was powered off during GUI startup and testing is deferred. Its earlier checks are partial. On the unmodified Ubuntu Core 22 filesystem, the [Full companion](../../Packaging/LinuxFull/README.md) and a private Lite trial for 0.0.0.4 supplied 31 additional libraries on the medium. Starting Setup directly still returned 127. Both console trials reproduced Fig5 and Example01. Lite used a loopback server and a temporary copy of the certificate bundle. A clean Core 22 desktop and an external delivery server remain untested. Full 0.0.0.6 repeated the console checks on a Windows and a Linux host with preinstalled software. Linux additionally exercised the Designer with an external offscreen plugin. The [test instructions](../../Packaging/README.md) cover reproducing the trials. The consistency checks above neither install software nor authorize publication.
