@@ -22,7 +22,14 @@ target_compile_features(NeuroModelerPortalCore PUBLIC cxx_std_17)
 target_include_directories(NeuroModelerPortalCore PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(NeuroModelerPortalCore PUBLIC Nmsdk::Qt::Core Nmsdk::Qt::Network NeuroModelerExperimentContract PRIVATE ZLIB::ZLIB)
 
-add_executable(NeuroModelerPortal main.cpp Portal.qrc Guide.qrc)
+set(_nm_portal_assets "${CMAKE_CURRENT_SOURCE_DIR}")
+if(NMSDK_PUBLIC_PROFILE)
+    if(NOT NMSDK_PUBLIC_ROOT OR CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+        message(FATAL_ERROR "Use the public root configuration")
+    endif()
+    set(_nm_portal_assets "${NMSDK_PUBLIC_ROOT}/App/ResearchPortal")
+endif()
+add_executable(NeuroModelerPortal main.cpp "${_nm_portal_assets}/Portal.qrc" "${_nm_portal_assets}/Guide.qrc")
 target_link_libraries(NeuroModelerPortal PRIVATE NeuroModelerPortalCore)
 set(_portal_dir "${CMAKE_BINARY_DIR}/portal/$<CONFIG>")
 set_target_properties(NeuroModelerPortal PROPERTIES AUTORCC ON RUNTIME_OUTPUT_DIRECTORY "${_portal_dir}")
@@ -31,9 +38,9 @@ set_target_properties(NeuroModelerPortal PROPERTIES AUTORCC ON RUNTIME_OUTPUT_DI
 add_custom_target(NeuroModelerPortalData
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${_portal_dir}/data"
     COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-        "${CMAKE_CURRENT_SOURCE_DIR}/data/Fig5.json"
-        "${CMAKE_CURRENT_SOURCE_DIR}/data/Iris2022.json"
-        "${CMAKE_CURRENT_SOURCE_DIR}/../../Bin/Configs/NeuronLab/References/Fig5.dat"
+        "${_nm_portal_assets}/data/Fig5.json"
+        "${_nm_portal_assets}/data/Iris2022.json"
+        "${_nm_portal_assets}/../../Bin/Configs/NeuronLab/References/Fig5.dat"
         "${_portal_dir}/data"
     VERBATIM)
 add_dependencies(NeuroModelerPortal NeuroModelerPortalData)

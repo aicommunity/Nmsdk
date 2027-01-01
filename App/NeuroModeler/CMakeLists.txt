@@ -46,10 +46,14 @@ set(UI_FILE_NORMALIZED "${CMAKE_CURRENT_SOURCE_DIR}/../../Rdk/GUI/Qt/UComponents
 # Normalize the path for consistency
 get_filename_component(UI_FILE_NORMALIZED "${UI_FILE_NORMALIZED}" ABSOLUTE)
 
+set(_nm_resources "${CMAKE_SOURCE_DIR}")
+if(NMSDK_PUBLIC_PROFILE)
+  set(_nm_resources "${NMSDK_PUBLIC_ROOT}")
+endif()
 target_sources(NeuroModeler PRIVATE
   ${CMAKE_SOURCE_DIR}/Libraries/Libraries.cpp
-  ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/static/res.qrc
-  ${CMAKE_CURRENT_SOURCE_DIR}/ComponentNames.qrc
+  ${_nm_resources}/Rdk/GUI/Qt/static/res.qrc
+  ${_nm_resources}/App/NeuroModeler/ComponentNames.qrc
   ${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/USettingsReaderWidget.h
   ${CMAKE_SOURCE_DIR}/App/NeuroModeler/main.cpp
   ${CMAKE_SOURCE_DIR}/App/NeuroModeler/ScenarioLauncher.cpp
@@ -296,13 +300,13 @@ endif()
 # with isolated runtime/<configuration> output directories.
 add_custom_command(TARGET NeuroModeler POST_BUILD
   COMMAND "${CMAKE_COMMAND}" -E copy_directory
-    "${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt/Styles" "$<TARGET_FILE_DIR:NeuroModeler>/Styles"
+    "${_nm_resources}/Rdk/GUI/Qt/Styles" "$<TARGET_FILE_DIR:NeuroModeler>/Styles"
   COMMAND "${CMAKE_COMMAND}" -E copy_directory
-    "${CMAKE_SOURCE_DIR}/Bin/WatchPresets" "$<TARGET_FILE_DIR:NeuroModeler>/WatchPresets"
+    "${_nm_resources}/Bin/WatchPresets" "$<TARGET_FILE_DIR:NeuroModeler>/WatchPresets"
   COMMAND "${CMAKE_COMMAND}" -E copy_directory
-    "${CMAKE_SOURCE_DIR}/Bin/WatchTemplates" "$<TARGET_FILE_DIR:NeuroModeler>/WatchTemplates"
+    "${_nm_resources}/Bin/WatchTemplates" "$<TARGET_FILE_DIR:NeuroModeler>/WatchTemplates"
   COMMAND "${CMAKE_COMMAND}" -E copy_directory
-    "${CMAKE_SOURCE_DIR}/Bin/Help" "$<TARGET_FILE_DIR:NeuroModeler>/../Help"
+    "${_nm_resources}/Bin/Help" "$<TARGET_FILE_DIR:NeuroModeler>/../Help"
   VERBATIM COMMENT "Deploy application styles and help")
 
 # Include function for deploying DLLs from vcpkg
@@ -325,7 +329,7 @@ endif()
 if(WIN32 AND NMSDK_QT_PROVIDER STREQUAL "local" AND CMAKE_BUILD_TYPE STREQUAL "Release"
    AND NOT CMAKE_CONFIGURATION_TYPES AND NOT NMSDK_EDUCATION_TEST)
   option(NMSDK_DEPLOY_GUI_TO_BIN "Deploy the Release GUI to Bin/Platform/Win" ON)
-  if(NMSDK_DEPLOY_GUI_TO_BIN)
+  if(NMSDK_DEPLOY_GUI_TO_BIN AND NOT NMSDK_PUBLIC_PROFILE)
     set(_desktop "${CMAKE_SOURCE_DIR}/Bin/Platform/Win")
     deploy_vcpkg_dlls(NeuroModeler "${_desktop}")
     add_custom_command(TARGET NeuroModeler POST_BUILD
