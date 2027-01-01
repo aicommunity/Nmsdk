@@ -140,6 +140,37 @@ class Delivery(unittest.TestCase):
             self.assertEqual([row[k] for k in ("files", "signals", "samples", "invalid", "large")],
                              [18, 2720, 97, 14, 7])
 
+    def test_private_course_build(self):
+        r = self.data["privateBuild"]
+        for flag in ("mediaOnly", "offlineTransfer", "userTrial"):
+            self.assertIs(r[flag], False)
+        self.assertEqual(set(r["hosts"]), {"Win", "L12"})
+        for key, counts in [("Win", ("0.0.0.6", 325, 98, 3)), ("L12", ("0.0.0.4", 322, 92, 6))]:
+            h = r["hosts"][key]
+            self.assertEqual(tuple(h[k] for k in ("version", "classes", "headers", "changedReportsRejected")), counts)
+            self.assertEqual((h["calls"], h["standardExit"]), (11, 1))
+            self.assertIs(h["compilerPreinstalled"], True)
+            self.assertIs(h["networkIsolated"], key == "L12")
+            check_sha(h["report"])
+            check_sha(h["bundle"])
+        self.assertEqual(r["hosts"]["Win"]["linkInputs"], dict(bytes=2445452863, count=213))
+        self.assertEqual([r["hosts"]["L12"][k]["count"] for k in ("objects", "archives")], [166, 11])
+        self.assertEqual(r["amplitude"], 0.75)
+        self.assertEqual(r["modes"], ["save", "console", "gui"])
+        self.assertEqual(set(r["variants"]), {"control", "half"})
+        self.assertEqual(r["matchedRows"], len(r["variants"]) * len(r["modes"]) * 24)
+        self.assertEqual(len({v["headerLf"] for v in r["variants"].values()}), 2)
+        for key, gain in (("control", 1), ("half", 0.5)):
+            v = r["variants"][key]
+            check_sha(v["headerLf"])
+            high = [i for i in range(24) if 2 <= i % 8 < 5]
+            level = gain * r["amplitude"]
+            self.assertEqual((v["ticks"], v["high"], v["level"]), (24, high, level))
+            lines = "".join(f"{i:08} {i/1000:.17g} \t{level if i in high else 0:g}\t\t\n"
+                            for i in range(24)).encode("ascii")
+            self.assertEqual(v["linuxSha256"], sha256(lines).hexdigest())
+            self.assertEqual(v["windowsSha256"], sha256(lines.replace(b"\n", b"\r\n")).hexdigest())
+
     def test_open_project_and_course_record(self):
         d = self.data
         self.check_transfer("Win", "openWindows", 93,
