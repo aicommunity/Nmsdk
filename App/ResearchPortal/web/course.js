@@ -1,7 +1,7 @@
 import {accept, actions, addAttempt, assess, destination, draftValues, latest, localRecord,
         passed, readState, revision, route, skills, storageKey, validProof, validate} from './course-model.js';
 
-import {createArchiveProofs, createConsoleProof} from './course-proof.js';
+import {createArchiveProofs, createConsoleProof, sameFig5Samples, sameIrisRecords} from './course-proof.js';
 
 const $=id=>document.getElementById(id);
 function el(tag,css,...children) {
@@ -441,7 +441,10 @@ function exercise(task,state) {
   };
   box.append(hint,form,feedback,review,history(task,entries));
   if(previous&&!unsaved) {
-    showResults(assess(task,values));
+    const states=assess(task,values);
+    showResults(states);
+    if(!previous.ok && states.every(s=>s==='correct'))
+      feedback.textContent='Ответ соответствует уточнённому допуску. Нажмите «Проверить ещё раз», чтобы записать новую проверку.';
     submit.textContent='Проверить ещё раз';
   }
   return box;
@@ -457,8 +460,9 @@ function svg(tag,props,content) {
 function plot(label,width=320,height=134) {
   return svg('svg',{viewBox:'0 0 '+width+' '+height,role:'img','aria-label':label,class:'cr-svg'});
 }
-function fig5Slice(rows,detail) {
-  if(!Array.isArray(rows)||rows.length!==3200) throw Error();
+async function fig5Slice(rows,id) {
+  const detail=id==='06';
+  if(!await sameFig5Samples(rows)) throw Error();
   const window=detail?[105,200]:[99,105];
   const [a,b]=window;
   const subset=rows.slice(a*8-1,b*8);
@@ -489,15 +493,63 @@ function fig5Slice(rows,detail) {
   label(32,123,number(a)+' мс');label(299,123,number(b)+' мс','end');
   const legend=detail?'Сплошная линия — CSNM, штриховая — IaF. Выше расположено большее значение потенциала.':
     'Закрашенный участок — входной импульс. Точки показывают разряды по маркеру и смещению.';
-  return el('figure','cr-figure',figure,el('figcaption','',legend,' ',
+  const view=el('figure','cr-figure',figure,el('figcaption','',legend,' ',
     link('Выбрать точный отсчёт →','#fig5-signals')));
+  if(id==='04' && !$('fig5-signals')) {
+    const events=[];
+    for(const [i,row] of subset.entries()) {
+      for(const [model,marker] of [['CSNM',3],['IaF',6]]) {
+        if(row[marker]===1) events.push([model+' · '+(a*8-1+i),number(row[0]*1000),
+          number((row[marker+1]*1000).toFixed(6))]);
+      }
+    }
+    view.append(attr(fold('Маркеры и смещения',table('Такты с маркером 1 на участке 99–105 мс',
+      ['Модель и такт','t₀, мс','Смещение, мс'],events)),'courseMarkers'));
+  }
+  return view;
 }
-function irisPlot(data) {
+// The course can be installed without the publications reader. Offer the raw
+// observations only. Do not select changed objects or count answers for the learner.
+function irisPairs(records) {
+  const pairs=[[4,5],[11,14]], size=10;
+  const select=(name,choices)=>attr(el('select','',choices.map(text=>el('option','',text))),name);
+  const pair=select('courseStages',pairs.map(([a,b])=>a+' и '+b));
+  const range=select('courseObjects',Array.from({length:150/size},(_,i)=>(i*size+1)+'–'+(i+1)*size));
+  const caption=status('','cr-muted'), target=el('div','');
+  const box=attr(fold('Ответы по этапам',
+    p('Цель равна 1 для объектов № 51–100 и 0 для остальных. D₁ — длина первой ветви в сегментах, S₁ — число синапсов на ней.'),
+    el('div','cr-ranges',el('label','','Этапы',pair),el('label','','Объекты',range)),
+    caption,target),'courseIrisPairs');
+  function render() {
+    const [a,b]=pairs[pair.selectedIndex], lo=size*range.selectedIndex;
+    const values=[a,b].map(n=>{
+      const r=records[n-1];
+      return 'Этап '+n+'. D₁ = '+r.D[0]+', S₁ = '+r.S[0]+'.';
+    });
+    const data=Array.from({length:size},(_,i)=>{
+      const k=lo+i;
+      return [k+1,k>=50 && k<100 ? 1 : 0,records[a-1].bits[k],records[b-1].bits[k]];
+    });
+    caption.textContent=values.join(' ')+' Объекты № '+(lo+1)+'–'+(lo+size)+'.';
+    target.replaceChildren(table('Архив Iris2022. Ответы по номерам объектов',
+      ['№','Цель','Этап '+a,'Этап '+b],data));
+  }
+  pair.addEventListener('change',render);
+  range.addEventListener('change',render);
+  render();
+  return box;
+}
+
+async function irisPlot(data) {
   const errors=data.publishedErrors;
-  if(data.kind!=='archive'||data.authorRecords?.length!==14 || errors?.length!==14) throw Error();
+  if(data.kind!=='archive' || data.version!==1 || data.initial!==51 || data.additional!==61 ||
+     !Array.isArray(data.authorRecords) || data.authorRecords.length!==14 ||
+     !Array.isArray(errors) || errors.length!==14) throw Error();
   const graph=plot('Число ошибок после каждого этапа дообучения. Значения доступны в таблице.',320,151);
   const rows=data.authorRecords.map((record,i)=>{
-    if(!/^[01]{150}$/.test(record.bits)) throw Error();
+    if(typeof record.bits!=='string' || !/^[01]{150}$/.test(record.bits) ||
+       ![record.D,record.S].every(v=>Array.isArray(v) && v.length===5 &&
+         v.every(n=>Number.isSafeInteger(n) && n>=0))) throw Error();
     const wrong=[...record.bits].filter((v,k)=>(v==='1')!==(k>=50&&k<100)).length;
     if(wrong!==errors[i]) throw Error();
     const x=5+i*22, height=wrong*1.85;
@@ -506,8 +558,10 @@ function irisPlot(data) {
       svg('text',{x:x+8,y:134,'text-anchor':'middle'},i+1));
     return [String(i+1),String(wrong),record.bits[50],record.bits[60]];
   });
+  if(!await sameIrisRecords(data.authorRecords)) throw Error();
   return el('figure','cr-figure',graph,el('figcaption','','Сверху — число ошибок из 150. Снизу — этап.'),
-    fold('Таблица этапов',table('Архив Iris2022. Ответы двух объектов',['Этап','Ошибки','№ 51','№ 61'],rows)));
+    fold('Таблица этапов',table('Архив Iris2022. Ответы двух объектов',['Этап','Ошибки','№ 51','№ 61'],rows)),
+    $('iris2022') ? null : irisPairs(data.authorRecords));
 }
 function starterTable(start) {
   if(start.schema!==1 || start.topic!=='09'||start.conditions.hz!==8000 || start.conditions.ticks!==3200 ||
@@ -544,15 +598,17 @@ function illustration(topic,archive) {
   const box=el('div','cr-example');
   let result;
   if(id==='01'||id==='04'||id==='06') {
-    result=archive.then(rows=>fig5Slice(rows,id==='06'));
+    result=archive.then(rows=>fig5Slice(rows,id));
   } else if(id==='02') {
     return table('Пример разметки при 8 000 Гц',['Такт','Начало, мс','Конец, мс'],
       [0,1,2].map(n=>[n,number(n/8),number((n+1)/8)]));
   } else if(id==='03') {
     return table('Две ветви модели Fig5',['Выход','Вход','Gain'],
       [['PGenerator.Output','CSNM.Input','0,3'],['PGenerator.Output','IaF.Input','1']]);
-  } else if(id==='05') result=load('/archive/Iris2022.json').then(irisPlot);
-  else if(id==='07') return el('div','cr-example',
+  } else if(id==='05') {
+    const url='/archive/Iris2022.json';
+    result=load(url).then(irisPlot).catch(error=>{jsonFiles.delete(url);throw error;});
+  } else if(id==='07') return el('div','cr-example',
     p('Список X в секундах для ввода в «Серии»'),
     el('code','cr-values','0.015 0.060 0.090'),
     table('План серии. Номера повторов',['Поле X, с','Задержка, мс','Повторы'],

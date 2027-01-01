@@ -146,7 +146,8 @@ export function createCourseProofs({validRun,validResult,currentResult}) {
     const first=difference(reply.data.samples,reference);
     if(first===undefined || reply.matchesArchive!==(first===-1)) return false;
     if(t.kind==='native') {
-      if(!native(run) || !Object.keys(t.source).every(k=>t.source[k]===run.source[k])) return false;
+      if(!native(run) || run.source.amplitude!==1 || first!==-1 ||
+         !Object.keys(t.source).every(k=>t.source[k]===run.source[k])) return false;
     } else if(t.kind==='control') {
       if(!original(run) || run.mode || first!==-1 || (t.paused && !t.zero)) return false;
       if(Object.hasOwn(reply,'windowResume')) {
@@ -218,14 +219,27 @@ const irisRecords='79d93a191938afe9701306d75a9bb81fcd8c520249f149037dd83c675d310
 async function sameFig5(archive) {
   if(archive?.kind!=='archive' || archive.version!==1 || archive.hz!==8000 ||
      archive.rows!==3200 || archive.samples?.length!==3200) return false;
+  return sameFig5Samples(archive.samples);
+}
+
+export async function sameFig5Samples(samples) {
+  if(!Array.isArray(samples) || samples.length!==3200) return false;
   const bytes=new DataView(new ArrayBuffer(3200*9*8));
   let pos=0;
-  for(const row of archive.samples) {
+  for(const row of samples) {
     if(row.length!==9 || !row.every(Number.isFinite)) return false;
     for(const v of row) { bytes.setFloat64(pos,v,true); pos+=8; }
   }
   const digest=await crypto.subtle.digest('SHA-256',bytes);
   return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('')===fig5Bytes;
+}
+
+// Counts alone cannot identify which objects changed. Use the same
+// canonical record order as the independently installable Iris reader.
+export async function sameIrisRecords(records) {
+  const canonical=records.map(r=>r.D.join(',')+'|'+r.S.join(',')+'|'+r.bits+'\n').join('');
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(canonical));
+  return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('')===irisRecords;
 }
 
 export function createArchiveProofs(record) {

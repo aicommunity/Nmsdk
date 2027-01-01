@@ -15,7 +15,7 @@ import iris_protocol as iris
 ROOT = Path(__file__).resolve().parents[2]
 WEB = ROOT / 'App/ResearchPortal/web'
 # Canonical JSON of the reviewed teaching material only. Source measurements are checked separately.
-COURSE = '0119517866b17293269752543713bbc9e10219c5539fb59436b3bbc00bf07010'
+COURSE = '420a935b6195b91ab887d627fd729303100c80eeae3521365d3453ad3d6c5c3e'
 STARTER = 'ef3bb8760e8f89081c27e545f157e196ad25bf256715f49eddf84c57f43624de'
 
 
@@ -102,7 +102,7 @@ def answers(root, pilot, archive):
     add('03a', ('signals:сигналов', len(rows[0])-2), ('columns:полей', len(rows[0])))
     add('03b', ('index:индекс', 0), ('cs:значение', rows[817][3]), ('ia:значение', rows[817][6]))
     t = control['pulses'][0]['start_ms']
-    add('04a', *((m+':мс', round(control['discharges'][k][0]['time_ms'] - t, 3))
+    add('04a', *((m+':мс', control['discharges'][k][0]['time_ms'] - t)
                  for k, m in (('CSNM','cs'), ('IaF','ia'))))
     add('04b', *((m+':разрядов', sum(row[j] for i, row in enumerate(rows) if 100 <= (i+1)*dt <= 102.5))
                  for j, m in ((3,'cs'), (6,'ia'))))
@@ -257,6 +257,14 @@ class CourseMaterial(unittest.TestCase):
                         with self.subTest(task=task['id'], field=f['id'], key=key), self.assertRaisesRegex(ValueError, task['id']):
                             check_fields(course, self.expected)
                         f[key] = saved
+
+    def test_latency_uses_unrounded_event(self):
+        for index in (0, 1):
+            course = deepcopy(self.course)
+            field = course['topics'][3]['tasks'][0]['fields'][index]
+            field['answer'] = round(field['answer'], 3)
+            with self.assertRaisesRegex(ValueError, '04a'):
+                check_fields(course, self.expected)
 
     def test_not_the_same_measurement(self):
         for sub, edit in (('порядок', lambda r: r['commands'].reverse()),
