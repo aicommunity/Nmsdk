@@ -52,6 +52,21 @@
 
 Отдельно на каждой платформе [проверка целостности](../../Packaging/Installer/tests/parts_integrity.py) подтвердила 19 допустимых действий и 25 ожидаемых отказов на искусственных наборах. Проверены принадлежность программы запуска нужному компоненту, независимость её копий, изменение состава, откат, удаление и сохранение изменённых файлов. На Windows ещё четыре проверки Lite прошли через локальную имитацию сервера. На Linux из 14 проверок установщика CTest прошли 12. В двух проверках штатного HTTPS-клиента отсутствовало изолированное доверие тестовому сертификату, поэтому они пропущены. Отдельный инструментированный клиент проверен. Результаты HTTPS в изолированном окружении следует учитывать отдельно от доступа к внешнему источнику загрузок.
 
+### Проверка штатного клиента Lite
+
+Для [испытаний Lite](LiteHttps.json) использовали один и тот же установщик 0.0.0.20 для трёх выпусков Ubuntu Base. В каждой изолированной среде клиент обращался по HTTPS только к локальному серверу, который отдавал архивы Full. Только специалисту, проводящему испытание, нужны средства подготовки стенда. Установщик на C++ работал без Python. Доверие к временному центру сертификации добавляли внутри среды на время теста.
+
+| Выбранный раздел | Загружено архивов | Получено байт | Установлено файлов |
+|---|---:|---:|---:|
+| Публикации | 4 | 65 679 132 | 77 |
+| Управление | 6 | 150 799 700 | 117 |
+
+При установке публикаций сервер разорвал соединение после передачи 8 388 745 байт архива служб. Клиент подтвердил версию архива через `If-Range` и получил оставшиеся 49 404 560 байт с кодом HTTP 206. При выборе управления автоматически добавилась консоль. В обоих случаях локальная проверка обошлась без загрузок. После штатного удаления папка установки отсутствовала.
+
+На каждом выпуске пройдены 12 действий. В них входят два цикла установки, проверки и удаления, четыре ожидаемых отказа при проверке сертификата или адреса до HTTP-запроса и два отказа при несовпадении длины или контрольной суммы. Всего проверено 36 действий. Предварительный прогон из 11 действий и два пропуска в CTest учтены отдельно. Публичный сервер и подпись издателя не проверялись.
+
+Для повторной сверки сохранённых журналов выполните из корня репозитория `python -B Packaging/check_lite_https.py PATH`. В каталоге PATH нужны `linux.json` и `lite/run02` … `lite/run04` со сценариями и журналами. [Сценарий сверки](../../Packaging/check_lite_https.py) сравнивает описи обоих носителей, установленные деревья файлов, ответы программы и переданные диапазоны байтов. Сетевой доступ и запуск исполняемых файлов из архива ему не требуются.
+
 ### Как повторить
 
 Используйте [сборщик](../../Packaging/detached_media.py) и [сценарий проверки установки](../../Packaging/check_detached.py) с параметром `--help`. Сборщику нужны новые файлы NeuroModelerSetup и NeuroModelerLauncher для выбранной платформы и их независимо проверенные SHA-256. В исходной папке должны быть проверенные каталоги Full, Lite и Standalone. Для Windows это распакованные версии 0.0.0.18 и 0.0.0.9, для Linux — комплекты 0.0.0.19 вместе с внешними библиотеками. Папки вывода должны быть новыми. Сохраните стандартный вывод сборщика в JSON для повторной сверки. Перед испытаниями убедитесь в совпадении контрольных сумм с отчётом.
@@ -67,5 +82,7 @@
 Fresh installations of the private 0.0.0.20 trial place a verified copy of the C++ launcher at the installation root. Use independently approved digests. Maintenance still requires Setup. An upgrade from a previous installation without the root entry provides a version-specific launcher in `versions/ID/program`. A modified root file survives removal.
 
 Eight offline Full and Standalone installations on Windows and three Ubuntu Base filesystems reproduced all 3,200 Fig5 rows after reconstructing the end of each step. Windows media were renamed during execution. Linux runs had no media mount. Six Designer openings in private Xwayland sessions used the installed Qt plugin and font configuration plus two external fonts. The three Ubuntu environments shared one host kernel. Windows wizard drivers ran on a private desktop on the controller after the SSH session failed its visibility check.
+
+The [stock Linux Lite matrix](LiteHttps.json) covers 12 actions on each of the three Ubuntu Base releases. Each run used a separate trust root and an isolated local TLS 1.3 service. Publications resumed the services archive at byte 8,388,745. Control added the console. Both selections passed verification without additional downloads and were removed. Invalid trust, address, length and checksum were rejected. These 36 actions exclude the preliminary trial and the two skipped CTest cases. Run `python -B Packaging/check_lite_https.py PATH` on the retained logs to [recheck the evidence](../../Packaging/check_lite_https.py) offline.
 
 Use [the builder](../../Packaging/detached_media.py) and [the acceptance runner](../../Packaging/check_detached.py) with disposable media copies. See the table above for the layout digests. Clean Windows, native Wayland, independent hardware, live external downloads and human acceptance remain open. No release is authorized.

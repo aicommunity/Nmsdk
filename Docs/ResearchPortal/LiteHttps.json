@@ -1,0 +1,167 @@
+{
+  "CTest": false,
+  "choices": {
+    "control": {
+      "archives": {
+        "payload/common.zip": "cdbae39fe911d3749e86380a247cc9ae28c22bd3fb0224b49fa169580f1f3ceb",
+        "payload/console.zip": "9a5435003cc6070efd5da5d686e45cd5aa3e8306be554ede49ca51348b75287e",
+        "payload/control.zip": "ef4e3f70b84f0427a8227a3392909da8db3d06fcd998b706d02e69701b78dcb0",
+        "payload/portal.zip": "5f4a71e44642ea683dce60a304c9c68c3462f833de9fc918e8f1ae6958541ed7",
+        "payload/profiles.zip": "0ae4c01d0015fd4845c1dd9b4d5e1d68a0810f626fa30c1d1f91ba13046f645a",
+        "payload/services.zip": "9bed7a68392e5b9ac2735f0d7e25d069f2fe0955e9f6c4560bfa74dbc4e1e8ce"
+      },
+      "downloadBytes": 150799700,
+      "requests": 6,
+      "resumed": [],
+      "tree": {
+        "activation": "113eac23b8d7868bcbd445f99e5691f301e11705bcddaf4e8746968d974ea159b",
+        "choices": "00100000",
+        "fileBytes": 150779862,
+        "files": 117,
+        "manifestSha256": "228f100491ae3168d2faeeccb7a5b2be789d46c394409d0450ed04381bd68324"
+      }
+    },
+    "publications": {
+      "archives": {
+        "payload/common.zip": "cdbae39fe911d3749e86380a247cc9ae28c22bd3fb0224b49fa169580f1f3ceb",
+        "payload/portal.zip": "5f4a71e44642ea683dce60a304c9c68c3462f833de9fc918e8f1ae6958541ed7",
+        "payload/publications.zip": "a271b53e2e0f6d402f947bfb30df032a5c70e13e46d042f153a72fa8506e6f48",
+        "payload/services.zip": "9bed7a68392e5b9ac2735f0d7e25d069f2fe0955e9f6c4560bfa74dbc4e1e8ce"
+      },
+      "downloadBytes": 65679132,
+      "requests": 5,
+      "resumed": [
+        {
+          "bytes": 49404560,
+          "offset": 8388745,
+          "range": [
+            "bytes=8388745-"
+          ],
+          "validator": [
+            "\"9bed7a68392e5b9ac2735f0d7e25d069f2fe0955e9f6c4560bfa74dbc4e1e8ce\""
+          ]
+        }
+      ],
+      "tree": {
+        "activation": "755fda6514fbffcdf7fb044e31a31d61b409fb4159c918af5e29c279a1d2ac4eb",
+        "choices": "00010000",
+        "fileBytes": 65666510,
+        "files": 77,
+        "manifestSha256": "58153535866fd05c5044a6d8f1f68da174df775d22cea3654c89f7d28fd7c10f"
+      }
+    }
+  },
+  "client": "unmodified Lite",
+  "externalSite": false,
+  "initialTrial": {
+    "base": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"",
+    "cases": 11,
+    "codes": {
+      "01-no-trust": 69,
+      "02-wrong-address": 69,
+      "03-length": 65,
+      "04-altered-byte": 65,
+      "05-publications": 0,
+      "06-check": 0,
+      "07-remove": 0,
+      "08-control": 0,
+      "09-check": 0,
+      "10-remove": 0,
+      "11-no-trust-again": 69
+    },
+    "logsMatched": 73,
+    "name": "run01",
+    "removed": true,
+    "rosterSha256": "f3f9bfe8d9a598e10116cb1f267d346081548c5011e25241aa84ed929326277f",
+    "summarySha256": "eac933a8c4802ee794a73c8282044841826c3f770032b94e4f994c5763ad6b27",
+    "trialSha256": "796ff5c871aacaad2c7651fb60baf09050c93a8d70212e58511a3b7e92b38fdd",
+    "trustSha256": "00295fff14eb538edc65ff86f3c152900d25ca0a73ce2a8f6318493c6d029a3d"
+  },
+  "layout": "dcd9a0ae46441eefff4e86e39c4f7769393f161dd90897ccc56db0a692661eb6",
+  "matrix": [
+    {
+      "base": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"",
+      "cases": 12,
+      "codes": {
+        "01-no-trust": 69,
+        "01b-unrelated-ca": 69,
+        "02-wrong-address": 69,
+        "03-length": 65,
+        "04-altered-byte": 65,
+        "05-publications": 0,
+        "06-check": 0,
+        "07-remove": 0,
+        "08-control": 0,
+        "09-check": 0,
+        "10-remove": 0,
+        "11-no-trust-again": 69
+      },
+      "logsMatched": 81,
+      "name": "run02",
+      "removed": true,
+      "rosterSha256": "a8d2651bcdf360afc74bb5e95874e130c441d33044edd67d2d5e3eb9cc5a564c",
+      "summarySha256": "0fd1a680d0c10838607641335b59278f5b1c583ea4339869d069e7335eb472d9",
+      "trialSha256": "e41edfadaadde569fcebd1017bf40f589c58722f8a1ca05191d44f32c2622c44",
+      "trustSha256": "b6eb09369a9189714c5cf5b93427b0cec3012365b06ed0368d1e149af36a35b8"
+    },
+    {
+      "base": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"",
+      "cases": 12,
+      "codes": {
+        "01-no-trust": 69,
+        "01b-unrelated-ca": 69,
+        "02-wrong-address": 69,
+        "03-length": 65,
+        "04-altered-byte": 65,
+        "05-publications": 0,
+        "06-check": 0,
+        "07-remove": 0,
+        "08-control": 0,
+        "09-check": 0,
+        "10-remove": 0,
+        "11-no-trust-again": 69
+      },
+      "logsMatched": 81,
+      "name": "run03",
+      "removed": true,
+      "rosterSha256": "06a0d213712c0b73882cf8b43669322c90c7921c1b630382889ab69eb72f2455",
+      "summarySha256": "a7daffb37c6db7a016db17f780ee275e3eed113baba879bfa2940fa5854abdc4",
+      "trialSha256": "6e769f804239b869abaf335e5fdbfdd7a36203bd2be9db676c7b7b743c666b3b",
+      "trustSha256": "bb47d3553fc2abca9c7cf55de1a970187775ba80ae17ec784a539b11da308bef"
+    },
+    {
+      "base": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"",
+      "cases": 12,
+      "codes": {
+        "01-no-trust": 69,
+        "01b-unrelated-ca": 69,
+        "02-wrong-address": 69,
+        "03-length": 65,
+        "04-altered-byte": 65,
+        "05-publications": 0,
+        "06-check": 0,
+        "07-remove": 0,
+        "08-control": 0,
+        "09-check": 0,
+        "10-remove": 0,
+        "11-no-trust-again": 69
+      },
+      "logsMatched": 81,
+      "name": "run04",
+      "removed": true,
+      "rosterSha256": "ed9292f87708d570330fdd3a676480279227d055fe15865cd5376a890c83af0f",
+      "summarySha256": "e6a8b00eb1dae0b44ce69d5965d04a849de999d5ea8910dbb828a5f2787387c4",
+      "trialSha256": "a0d3c4403fc7f5b4e6ee8b5dd31721593c4897708c5fdb657e3c8fff2c7249f4",
+      "trustSha256": "d996db0ba2d7b6332821bc4ee1344be0643385d6a647467e22e7f2f96841cb97"
+    }
+  ],
+  "officialRelease": false,
+  "protocol": "TLSv1.3",
+  "series": "0.0.0.20",
+  "server": "temporary HTTPS loopback",
+  "setup": "db363de46b5f20a05e1aeb5c953ac254be4028bd70c08ca629211d78debe32ad",
+  "signatureVerified": false,
+  "source": "0e6c8b856419a4f8d7be15583156374c1bba1ace87f0fb1d5ad28d61cc85d81f",
+  "target": "linux-x64-qt6",
+  "wrapper": "65edff068143e5e13d5bc22cc638f0c53ee4f6720b36580f8dc1ab56c141584c"
+}
