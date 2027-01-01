@@ -170,6 +170,8 @@ python -B Packaging/accept_course.py --layout INDEX --approved SHA256 --sample S
 
 [Проверка](accept_course.py) сверяет все файлы примера, создаёт копию и трижды собирает её с очисткой результатов предыдущей сборки. Во второй раз правая граница импульса входит в интервал. Это удлиняет импульс на один такт, если ширина меньше периода. Контроль должен обнаружить несовпадение отсчёта. После возврата исходной границы снова должны пройти 2 720 сравнений сигналов. Сверьте журнал `changed.log` и два журнала `original.log`, `restored.log` с отчётом `report.json`. Автоматическая проверка формы сигнала не оценивает объяснение причины ошибки и регистрацию класса в NeuroModeler.
 
+Для проверки регистрации изменённого класса C++20 проведено отдельное [испытание повторной компоновки](Relink/README.md). Его дополнительные файлы остаются во внутреннем архиве.
+
 ### Обновление двух проверенных комплектов Full
 
 Используйте два разных тестовых выпуска в порядке возрастания. Выберите отдельный Launcher, проверенный с обоими выпусками. Подготовьте независимо подтверждённые контрольные суммы двух архивов, двух индексов и клиента. Укажите новую личную папку `TRIAL` за пределами исходного дерева. Проверка не затрагивает прежнюю установку пользователя.
@@ -219,7 +221,7 @@ ZIP создаётся без сжатия, без ZIP64, с фиксирова�
 
 ## EN
 
-With the C++17 compiler and CMake tools on PATH, run the [exercise check](accept_course.py) above on a verified Developer sample. The test introduces a one-tick change in a separate copy and checks that the original and restored versions pass. Application registration and toolchain transfer require separate trials.
+With the C++17 compiler and CMake tools on PATH, run the [exercise check](accept_course.py) above on a verified Developer sample. The test introduces a one-tick change in a separate copy and checks that the original and restored versions pass. The [private C++20 exercise](Relink/README.md) records separate registration and Linux transfer trials with extra linker inputs.
 
 For the optional Core 22 revision 3177 trial, use `linux-x64-qt6`. Add `--core22` to `runtime_inputs.py` for review, notices and staging, and to `packages.py` for template, build, verify and tree with `--local-test`. The runtime check reads the pinned selection from the lock file. The [inventory](Core22.json) adds 46 libraries for the applications and eight for the portal per edition. See the [Full trial companion](LinuxFull/README.md) for bootstrap dependencies. Desktop operation requires a separate check.
 

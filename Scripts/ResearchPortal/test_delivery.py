@@ -241,6 +241,66 @@ class Delivery(unittest.TestCase):
             for name in ("original", "changed"):
                 self.assertEqual(trial[name], r["hosts"]["Win"]["example"][name])
 
+    def test_isolated_relink(self):
+        item = self.data["relink"]
+        factory = self.data["factory"]
+        self.assertEqual(item["version"], factory["version"])
+        for flag in ("installedWithDeveloper", "releaseAuthorized", "independentUser"):
+            self.assertIs(item[flag], False)
+        self.assertIs(item["compilerPreinstalled"], True)
+        self.assertEqual(item["personalHeader"], "NCoursePulse.h")
+        self.assertEqual([item[k] for k in ("trialsPerHost", "signalsPerHost", "rowsPerHost", "standardExit")],
+                         [11, 6, 144, 1])
+        win, linux = item["Win"], item["Linux"]
+        tools = DOC.parents[1] / "Packaging/Relink"
+        for name, row, field in (("Windows/recipe.json", win, "recipe"), ("Windows/rebuild.py", win, "driver"),
+                                 ("Linux/Approval07.json", linux, "approval")):
+            self.assertEqual(sha256((tools / name).read_bytes()).hexdigest(), row[field])
+        for node, row in (("Win", win), ("L12", linux)):
+            self.assertEqual(factory["hosts"][node]["layout"], row["layout"])
+            self.assertEqual(row["objects"], 169)
+        self.assertEqual(win["full"], factory["hosts"]["Win"]["full"])
+        self.assertEqual((win["files"], win["bytes"], win["libraries"]), (373, 2510190633, 34))
+        self.assertEqual(win["pathStrings"], {"buildOrSource": 180, "userPrefix": 2})
+        self.assertEqual([win[k] for k in ("wrapperLaunched", "readIsolation", "secondComputer")], [False]*3)
+        self.assertEqual(set(win["hosts"]), {"W08", "W15"})
+        recipe = json.loads((tools / "Windows/recipe.json").read_bytes(), object_pairs_hook=json_object)
+        for key in ("sdk", "msvc", "layout"):
+            self.assertEqual(recipe[key], win[key])
+        for file, value in factory["source"].items():
+            self.assertEqual(recipe["dependencies"]["course/" + file], value)
+        for node, host in win["hosts"].items():
+            self.assertNotIn(win["msvc"], host["compilers"])
+            self.assertIs(host["compatible"], False)
+            self.assertEqual(host["matches"]["compilerPairs"], 0)
+            self.assertEqual(host["matches"]["systemLibraries"], 13 if node == "W08" else 1)
+        approved = json.loads((tools / "Linux/Approval07.json").read_bytes(), object_pairs_hook=json_object)
+        self.assertEqual((linux["files"], linux["bytes"], linux["libraries"], linux["shared"]),
+                         (361, 234636876, 11, 73))
+        self.assertEqual(linux["layout"], approved["releaseLayout"])
+        self.assertEqual(linux["reference"], approved["reference"])
+        self.assertEqual(linux["dependencyLayout"], self.data["repeat"]["L12"]["pair"]["layoutSha256"])
+        self.assertEqual(linux["dependencyLayout"], approved["layout"])
+        self.assertEqual(linux["offscreen"], factory["hosts"]["L12"]["externalOffscreen"])
+        self.assertEqual(linux["pathStrings"], 17)
+        self.assertIs(linux["systemQt6"], False)
+        self.assertIs(linux["isolatedNetwork"], True)
+        self.assertEqual(linux["imagesMatched"], 6)
+        self.assertEqual(set(linux["variants"]), {"control", "half"})
+        for key, row in linux["variants"].items():
+            ref = self.data["privateBuild"]["variants"][key]
+            self.assertEqual((row["highTicks"], row["level"], row["signalSha256"]),
+                             (ref["high"], ref["level"], ref["linuxSha256"]))
+            self.assertEqual(set(row["binary"]), set(approved["applications"]))
+            for app, value in row["binary"].items():
+                check_sha(value)
+                self.assertEqual(value == approved["applications"][app]["reference"], key == "control")
+        reports = [*win["buildReports"], *win["wrapperReports"], win["runtime"], win["summary"], win["hostSurvey"]]
+        reports += [linux[k] for k in ("producer", "manifest", "controlBuild", "L12", "L11", "cleanup", "summary")]
+        self.assertEqual(len(set(reports)), 14)
+        for digest in reports:
+            check_sha(digest)
+
     def test_open_project_and_course_record(self):
         d = self.data
         self.check_transfer("Win", "openWindows", 93,

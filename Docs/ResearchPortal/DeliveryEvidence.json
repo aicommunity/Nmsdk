@@ -2028,5 +2028,141 @@
       "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4",
       "Stimulus": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e"
     }
+  },
+  "relink": {
+    "version": "0.0.0.7",
+    "releaseAuthorized": false,
+    "installedWithDeveloper": false,
+    "compilerPreinstalled": true,
+    "independentUser": false,
+    "personalHeader": "NCoursePulse.h",
+    "trialsPerHost": 11,
+    "signalsPerHost": 6,
+    "rowsPerHost": 144,
+    "standardExit": 1,
+    "Win": {
+      "layout": "9097b811ac050c11b5d82f27c37cd62fbefe72e34d6605bdb61ad4719a261361",
+      "full": "8ba3a2f77875acb6effd9a15a990890bc7854ff21e4f06e18564eb6babe564f5",
+      "recipe": "624425ac6ad43c8c8ee028f0df6f18c9561d9233081bbee4cc6de6a7f67bb3c2",
+      "driver": "f81ab18d6ddc45384a5ea7561f1373dacb5632e68e92e786886063e3e17e9a6f",
+      "msvc": "14.52.37025",
+      "sdk": "10.0.26100.0",
+      "files": 373,
+      "bytes": 2510190633,
+      "objects": 169,
+      "libraries": 34,
+      "pathStrings": {
+        "buildOrSource": 180,
+        "userPrefix": 2
+      },
+      "summary": "8f7ee45950e78a29124051c7e60a26441ebdded7887d30da743dc6ce7c22fd58",
+      "runtime": "25d258b21ab7cb24995cd9bfcc960e20f27c218865a329d381b86f5513243d6b",
+      "buildReports": [
+        "b2750d00e000f706b40386dec1a82f7e49458ae41ca9b0486f73bfdf7b986004",
+        "cb5b1502933d9a332c70f4d96a3978cbcd2c75cd166b3c3e5afa64beeadb707b"
+      ],
+      "wrapperReports": [
+        "98c05b080a538608bfbb2bce17e42e68ba71e352a47926d0544a11197f2cd7df",
+        "6b857666af66e2be81d0a86f6ba7d8703f0a615575e913154bc4a9cd4ba9f4c6"
+      ],
+      "wrapperLaunched": false,
+      "readIsolation": false,
+      "secondComputer": false,
+      "hostSurvey": "9fe535cca4c1b3d85289c13f18433311615cc8f5d4d7248694f91d7a7dc3f960",
+      "hosts": {
+        "W08": {
+          "compilers": [
+            "14.29.30133",
+            "14.44.35207"
+          ],
+          "sdk": "10.0.26100.0",
+          "matches": {
+            "compilerPairs": 0,
+            "sdkTools": 2,
+            "systemLibraries": 13
+          },
+          "compatible": false
+        },
+        "W15": {
+          "compilers": [
+            "14.16.27023",
+            "14.29.30133",
+            "14.40.33807"
+          ],
+          "sdk": "10.0.22621.0",
+          "matches": {
+            "compilerPairs": 0,
+            "sdkTools": 0,
+            "systemLibraries": 1
+          },
+          "compatible": false
+        }
+      }
+    },
+    "Linux": {
+      "layout": "c271cde7e5278c2ac78d6315cf1efd1c2088387410b21858073664dea0d7c850",
+      "approval": "f68b7caffc436da60924d6ca868850ec825c096e3dc98180923b41c225e579ad",
+      "manifest": "78909082304c40e4de6a9cd6bf616bf2989954881aedc3fa7f6c62c131dd33be",
+      "dependencyLayout": "9802e6fade557050838c632ae437ba726161c3049f3f61d32bb47ce28874ce53",
+      "shared": 73,
+      "files": 361,
+      "bytes": 234636876,
+      "objects": 169,
+      "libraries": 11,
+      "pathStrings": 17,
+      "producer": "c138d46251c12253cfd40d61ab45c3232f3c0eecc2173af44247ab894140f9b0",
+      "controlBuild": "2372b92549b767e8d81da4ea84ce63cedcd685f0cd695126b5a3120d9865c9a2",
+      "L12": "bb629c239306ebe4a4c7f8a00eca7cbd19e330e1dac4242f7901f62150f5c95a",
+      "L11": "d6a9cb04eba17640479ce0eb46ffc777475760849bd51e8f1cfa1eb268767674",
+      "summary": "99c7db7f7112adf2ef98f9f404a8d8d0d7a8f6b8c716365aeeae38ee5b84bf7f",
+      "cleanup": "3db072ef46789b8c49f74e4031c29280d8b0eb8f6620a2859b54054c1cb40d79",
+      "imagesMatched": 6,
+      "isolatedNetwork": true,
+      "systemQt6": false,
+      "offscreen": "2d2db5ec445eeb1fa802b44aa5bb02f628b3977ca27f305e1dad2722f917d0b5",
+      "reference": "d287549b1f2c6a7994d047d411627f100cce84fba76970cbfb2a1f9ed6ba4cfc",
+      "variants": {
+        "control": {
+          "binary": {
+            "NeuroModeler": "bb6f3cc88bfb46c7bacd26cad747e85c5a00bb74fc8e4af65ae62f6b4b51f9a2",
+            "NeuroModelerConsole": "66d3bfb071247e7a1a8452d379c273778f5e53f25de650888850a84e329ba866",
+            "PublicRegistryProbe": "bd31bf6c06a539acd39844bebd732c0c85b932a80b20af6c61eea65719051e0e"
+          },
+          "highTicks": [
+            2,
+            3,
+            4,
+            10,
+            11,
+            12,
+            18,
+            19,
+            20
+          ],
+          "level": 0.75,
+          "signalSha256": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e"
+        },
+        "half": {
+          "binary": {
+            "NeuroModeler": "13ba0c3d79e26745d1dfd92c22215846812d037a910daf7576696ba1e24a65db",
+            "NeuroModelerConsole": "fb5e5a301215113239bd73c0be509890bcfc3df80ce64fa3e8983dbe3aedd366",
+            "PublicRegistryProbe": "fddfea2c87dfb307ff2f2137d8d52b33ed921702dd60512f41c9efc0a5190108"
+          },
+          "highTicks": [
+            2,
+            3,
+            4,
+            10,
+            11,
+            12,
+            18,
+            19,
+            20
+          ],
+          "level": 0.375,
+          "signalSha256": "66604b468b382593a8859352600afaac4196717fb75abe5b6972ed00f222e550"
+        }
+      }
+    }
   }
 }
