@@ -55,13 +55,13 @@
 
 ### Открытая вкладка и несохранённая схема
 
-В отдельной серии Windows испытана базовая установка без Developer при переходе с `0.0.0.2` на `0.0.0.3`. Первую подготовку комплекта остановила проверка состава. В папке носителя оказался лишний файл проверки. Для повторного испытания он вынесен за пределы носителя.
+На Windows и Linux с Qt 6 проверили переход с `0.0.0.2` на `0.0.0.3` для базовой установки Full без Developer. В Windows первую подготовку комплекта остановила проверка состава. В папке носителя оказался лишний файл проверки. Для повторного испытания он вынесен за пределы носителя.
 
 1. В Chromium открыли портал для чтения и сохранили первую попытку задания 04а. При работающем портале и открытой вкладке обновление вернуло код 75. Повторное чтение страницы подтвердило сохранение записи. Блокировку удерживал работающий процесс. Действие вкладки без процесса отдельно не проверялось.
 2. Во втором сеансе Проектировщика изменили амплитуду генератора Fig5 с 1 на 0,375. После отказа обновления с кодом 75 значение в памяти осталось равным 0,375, признак несохранённых изменений сохранился. В обоих исходных файлах на диске по-прежнему стояло 1. Явное сохранение подтвердило запись семи документов.
 3. После закрытия приложений обновили программу и открыли проект заново. Сохранилась амплитуда 0,375, все семь документов совпали побайтно. В прежнем профиле браузера сохранилась единственная попытка с исходной отметкой времени. Изображения задания после отказа и после обновления совпали побайтно.
 
-Это автоматическая проверка. Проектировщик работал с дополнительным модулем Qt без видимого рабочего стола и отдельной управляющей парой процессов. После проверки сохранённых данных испытательные процессы Проектировщика и раннего портала закрыты по подтверждённым дескрипторам с кодом 93. Новый портал завершился штатно с кодом 0. Закрытие окна пользователем и восприятие материалов не оценивались.
+На каждой системе сверяли свой набор документов и свой профиль Chromium. На Linux отдельно проверены все 72 файла протокола. В обоих испытаниях Проектировщик работал с дополнительным модулем Qt без видимого рабочего стола и отдельной управляющей парой процессов. После проверки сохранённых данных испытательные процессы Проектировщика и раннего портала закрыты по подтверждённым дескрипторам. В Windows зафиксирован код 93, в Linux код 143 после сигнала SIGTERM. Оба новых портала завершились штатно с кодом 0. Закрытие окна пользователем и восприятие материалов не оценивались.
 
 ### Перенос проектов из прежней поставки Windows
 
@@ -101,7 +101,7 @@ python -B -m unittest discover -s Packaging -p 'test_*.py'
 python -B Scripts/ResearchPortal/progress.py --sources
 ```
 
-Первая команда сопоставляет уже записанные результаты, в том числе повторно вычисляет контрольные суммы указателя действующей версии. Для новой установки следует отдельно выполнить [проверку программы](../../Packaging/accept_full.py) и [проверку обновления](../../Packaging/accept_upgrade.py) на собранных комплектах. До завершения испытаний на чистых системах, проверки перехода с прежней Windows-установки и повторения сценариев с открытым проектом на Linux этап остаётся открытым.
+Первая команда сопоставляет уже записанные результаты, в том числе повторно вычисляет контрольные суммы указателя действующей версии. Для новой установки следует отдельно выполнить [проверку программы](../../Packaging/accept_full.py) и [проверку обновления](../../Packaging/accept_upgrade.py) на собранных комплектах. До завершения испытаний на чистых системах, проверки относительных ссылок и перехода с прежней Windows-установки этап остаётся открытым.
 
 ## EN
 
@@ -109,6 +109,6 @@ Stage 14 remains open. Versions 0.0.0.1–0.0.0.3 are local test media. The [evi
 
 A browser run on Windows and another on Linux produced identical 230,400-byte traces. Reopening kept the first answer and receipt without submitting new work. Linux used an instrumented offscreen wizard with the original launcher and calculation programs. All three upgrade trials retained 33 personal files after rollback, reactivation and removal. The standalone C++17 signal check used preinstalled compilers. Only the Linux compilation runs had isolated networking.
 
-In a separate Windows trial, both the running portal and a Designer session with an unsaved change blocked an update. After saving and updating, all seven documents and the first answer survived. The trial used an offscreen Qt plugin and controlled test-process exits. [Legacy migration](../../Packaging/Installer/Migration.md) covered copies from the previous installer. A sibling parameter file failed to load in 0.0.0.3. A separately rebound copy produced the expected signal. A live legacy installation was outside this trial.
+In separate Windows and Linux Qt 6 trials, both the running portal and a Designer session with an unsaved change blocked an update. After saving and updating, all seven documents and the first answer survived on each platform. Both trials used an offscreen Qt plugin and controlled test-process exits. [Legacy migration](../../Packaging/Installer/Migration.md) covered copies from the previous installer. A sibling parameter file failed to load in 0.0.0.3. A separately rebound copy produced the expected signal. A live legacy installation was outside this trial.
 
 The clean Windows guest was powered off during GUI startup and testing is deferred. Its earlier checks are partial. The minimal Ubuntu Core 22 image required additional libraries before either installer could run. The [test instructions](../../Packaging/README.md) cover reproducing the trials. The consistency checks above neither install software nor authorize publication.
