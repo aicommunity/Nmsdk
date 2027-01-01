@@ -1,0 +1,197 @@
+{
+  "check": {
+    "probe": {
+      "binarySha256": "bbdbeac6db722eb87a21a7b55e64c8e372820a533de627aba475d09bc31d2b79",
+      "compile": {
+        "exit": 0,
+        "logSha256": "3b1146358b6a3ec6293536943a3ec18fd8b31fd47cf28f68e2de0ea37505df46",
+        "responseSha256": "475eba8c7642f562400d9d4437650f8a877e54e07596b17f644ed01cb6b4bea4"
+      },
+      "executed": false,
+      "includes": 298,
+      "link": {
+        "exit": 0,
+        "logSha256": "485d7cdcb621860041ba3897ef3dde5d7879d5575a1dd06f482a4dbc7903695b",
+        "responseSha256": "2a42f239cc95f6eed772e7e06562a210eb8412ebd99c33adc11829acd4aaa06a"
+      },
+      "msvc": "14.52.37025",
+      "recipe": "c2c458e6d0d01de6bd33d1b31a6ec1151265d6fe5b417547446dac9a11ea2fa8",
+      "sdk": "10.0.26100.0",
+      "searchedLibraries": 18,
+      "system": 13,
+      "tools": 4
+    },
+    "refused": {
+      "08": {
+        "cmake": "cmake version 3.31.6-msvc6",
+        "codes": [
+          1,
+          1
+        ],
+        "log": "dd62f5a10a22e971a48152453b7984420832ba6018b9d95e4d439faf423667dc",
+        "msvc": "14.44.35207",
+        "outputCreated": false
+      },
+      "15": {
+        "cmake": "cmake version 3.28.3-msvc11",
+        "codes": [
+          1,
+          1
+        ],
+        "log": "9430859838fc49bbb7be3b3c685673329491414cc5e9149771d4cd35654adc97",
+        "msvc": "14.40.33807",
+        "outputCreated": false
+      }
+    },
+    "script": "5779720b6fc54bf36e92ee4af5106cdd58b1b279896c5a97a2fa5870ee1810fb"
+  },
+  "cleanWindows": false,
+  "cmake": "cmake version 4.3.1-msvc1",
+  "compilerInstalled": true,
+  "humanObservations": 0,
+  "linuxProject": {
+    "Interface.xml": "fd1638d8ac9076df9b7965f98ac3ac6ce57643340ccb987a93bd582545cb1bf5",
+    "Model_00.xml": "5007ffd34072198904401d17503410fd066f5b5268d51a28dbde9abdd8ca7fd7",
+    "Parameters_00.xml": "9592566d2451c19c78eb2709cc5571a680af73352aa68ddd52349d56961d06f3",
+    "README.md": "019079779e8e1681f15a5e231345c5187c87df925f0e0343e5e631bd723a8984",
+    "project.ini": "d031f6b2c4cf204566fdeeadb52a2a47e83910a5e491c45dae1d5283b378dadf"
+  },
+  "ordinaryExit": 1,
+  "parts": {
+    "activation": "c2ca81979f546c213b65e93dfdbbc898ea428a8cb304463dc0d3ddb978523676d",
+    "afterLaunchUnchanged": true,
+    "automatic": [
+      "designer",
+      "console"
+    ],
+    "comparison": "8413bcc7f77b9e6884a4f9e41ba64ea0c04d8e6df06a13694cf1f10746c214af",
+    "exampleVersion": "NeuroModelerConsole 0.0.0.9",
+    "fullSetup": "88275d343b87890a1fc86c4b4d88cb037bbdd935e15223c81e361cdb929877d6",
+    "identicalFolders": 55,
+    "identicalSha256": "e0b1076a3414409d161f3612c84c335661a396a4793da182b087283871c76383",
+    "installFileCount": 530,
+    "launcher": "fa5c2de6f8c0685b413f1afbac26d6e3e11086d9f456abc54df74c96150d5d48",
+    "layout": "101b4f75dade23f27d7fa0572a9d3c9fd4fe9dcbf3b6f37ad811c01d5ce48047",
+    "liteStockCheck": true,
+    "liteStockHttpDenied": 64,
+    "liteStockHttpsDenied": 69,
+    "liteTestClient": "7e94b8349244d9d67b4d7a20093125b546b144617d6e2fc2ead0e378b31991fd",
+    "programBytes": 473088801,
+    "programFiles": 526,
+    "proof": "fd8964db07ba8bdac45bb50f46fd00ff8fdd06ab8e62508eafcf8addcdcdf2ec",
+    "releaseAuthorized": false,
+    "requested": "developer",
+    "selected": [
+      "common",
+      "console",
+      "designer",
+      "developer"
+    ],
+    "sentBytes": 473183397,
+    "stockHttpsPositive": false,
+    "target": "win-x64-qt5",
+    "trace": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+    "traceByteEqual": true,
+    "version": "0.0.0.20"
+  },
+  "plugin": "54097626faae718a4bc8e436c85b4ded8f8fb7051b2b9563a29aee4ed5c32b7b",
+  "releaseAuthorized": false,
+  "review": "d0e2c423823aab646dd42a4440c06a94242e5db17c6b846215a7121e5b8feab0",
+  "rows": 144,
+  "runs": 11,
+  "runtime": "9f0744eec7cb85447eb07c261096f32b13facf7a169404d319f57d5c7defa5db",
+  "transfer": {
+    "log": "78322872ae897c6b973235a7f83ef3598e48604036b1f59e99d769bce011fd92",
+    "rows": 288,
+    "runs": 12,
+    "systems": [
+      "22.04",
+      "24.04",
+      "26.04"
+    ]
+  },
+  "variants": {
+    "control": {
+      "build": {
+        "builds": {
+          "NeuroModeler": {
+            "binary": "b60895b8cf6f40ca15784e330d08cbff49586e143ff0977d65ea8ccb3c2ac802",
+            "includes": 435,
+            "inputs": 203,
+            "kitIncludes": 109,
+            "object": "9061d8c8b355ca968e82dbd6676f51f243648ce539d0b5e9bf66e4f8c2ba9724",
+            "searchedLibraries": 52
+          },
+          "NeuroModelerConsole": {
+            "binary": "c2508cc3d6c52428ee412faf606e6122bc360f150b5796ca7276fb9b872e0e48",
+            "includes": 434,
+            "inputs": 55,
+            "kitIncludes": 108,
+            "object": "d6e0e68a25d97543cdc6eef4329304c3694c1d1ec862669e445ebf360e7ffea8",
+            "searchedLibraries": 45
+          },
+          "PublicRegistryProbe": {
+            "binary": "cc72b0ac76ec6c7925670ddd8e0f8b4c8c3bf241c2959d46c34b035b6f022b85",
+            "includes": 434,
+            "inputs": 54,
+            "kitIncludes": 108,
+            "object": "8c0f9fa25b3ce0bef5be76569ed8dec2b9d370e9f8bcbd94eecbfa63b2e15190",
+            "searchedLibraries": 45
+          }
+        },
+        "component": "b6feea3588dfee46001523e757e01978243f25581c4afdb2c18384e5841568ab",
+        "kitBytes": 2542609055,
+        "kitFiles": 373,
+        "libraries": 34,
+        "objects": 170,
+        "result": "12e08bb6a1394c0364edf4829a9d5b1cb8e08ca0a3bf488748ed02ff9474ba01"
+      },
+      "trace": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e"
+    },
+    "half": {
+      "build": {
+        "builds": {
+          "NeuroModeler": {
+            "binary": "1560f93f56a7418a8ac8335c00c75e0f8c3889d7c5231467128b0822471a7517",
+            "includes": 435,
+            "inputs": 203,
+            "kitIncludes": 109,
+            "object": "dac5588f72f2ccd0d777c1dffbbaaab97cb1c7ad971ef2f4131bcb793b8f425b",
+            "searchedLibraries": 52
+          },
+          "NeuroModelerConsole": {
+            "binary": "e6f8467f256cdac1b7c91e99836584b70cf6d78542c2fd4ba26b7b546d8fe7a3",
+            "includes": 434,
+            "inputs": 55,
+            "kitIncludes": 108,
+            "object": "4de3dbffe66b90c6fb5b1fb1ce44811ae93a8ff47392364cb5afaaac4ba3a799",
+            "searchedLibraries": 45
+          },
+          "PublicRegistryProbe": {
+            "binary": "79ca2a8c7671c8c011ee7e7c62461bb3214d3be2e32b9cde735c7032bdb66137",
+            "includes": 434,
+            "inputs": 54,
+            "kitIncludes": 108,
+            "object": "68b44df82e9ded77b41a5776faef93e94c57125303308eb333aa6db9520b0399",
+            "searchedLibraries": 45
+          }
+        },
+        "component": "fba60e0530c396a2111f5f4cfb5714285675e0ef8a966b03632c4436b5cd6a43",
+        "kitBytes": 2542609055,
+        "kitFiles": 373,
+        "libraries": 34,
+        "objects": 170,
+        "result": "f5c64abc70ccbe1c61f8ed2b62bbbb02e4ce36131d0503d8cbd5ff522cbd35a3"
+      },
+      "trace": "66604b468b382593a8859352600afaac4196717fb75abe5b6972ed00f222e550"
+    }
+  },
+  "version": "0.0.0.20",
+  "windowsProject": {
+    "Interface.xml": "fd1638d8ac9076df9b7965f98ac3ac6ce57643340ccb987a93bd582545cb1bf5",
+    "Model_00.xml": "f1e6ac61817abb566dcd69b554154d225abac82893a279330568686e83316604",
+    "Parameters_00.xml": "08b35436b6d72575748fd0821410400c3f1890f051840a60b71f649ac2790108",
+    "README.md": "019079779e8e1681f15a5e231345c5187c87df925f0e0343e5e631bd723a8984",
+    "project.ini": "d031f6b2c4cf204566fdeeadb52a2a47e83910a5e491c45dae1d5283b378dadf"
+  }
+}
