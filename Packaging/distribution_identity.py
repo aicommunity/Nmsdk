@@ -23,16 +23,20 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def inspect_image(path, app, profile, version, snapshot):
+def check_bytes(body, app, profile, version, snapshot):
     require(app in PROFILES.get(profile, ()), 'Unexpected application or profile')
     require(re.fullmatch(r'[0-9]+(?:\.[0-9]+){3}', version) and re.fullmatch(r'[a-f0-9]{64}', snapshot),
             'Expected version and SHA-256 of source archive')
+    marker = PREFIX + f'{app}|{profile}|{version}|{snapshot}|'.encode('ascii') + b'\0'
+    require(body.count(PREFIX) == 1 and marker in body, f'Distribution identity mismatch for {profile}/{app}')
+
+
+def inspect_image(path, app, profile, version, snapshot):
     info = path.lstat()
     require(stat.S_ISREG(info.st_mode) and not getattr(info, 'st_file_attributes', 0) & 0x400,
             'Expected regular file')
     body = path.read_bytes()
-    marker = PREFIX + f'{app}|{profile}|{version}|{snapshot}|'.encode('ascii') + b'\0'
-    require(body.count(PREFIX) == 1 and marker in body, f'Distribution identity mismatch for {profile}/{app}')
+    check_bytes(body, app, profile, version, snapshot)
     return dict(bytes=len(body), sha256=sha256(body).hexdigest())
 
 
