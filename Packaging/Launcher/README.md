@@ -26,6 +26,14 @@ $Data = Join-Path $HOME NeuroModelerData
 
 Чтобы проверить консоль, замените `gui -- --scenario designer` на `console -- --version`. Если уже работали из мастера, укажите ту же личную папку, чтобы сохранить доступ к проектам и настройкам. Для Lite или Full с той же платформой замените контрольную сумму и добавьте перед названием программы `--activation ID` с подтверждённым составом. Если установлен Developer, вместо `--edition base` используйте `--edition developer`. Для установки только разделов портала выберите `portal -- --port 0` и откройте напечатанный локальный адрес. Не запускайте диспетчер, пока не проверите очередь.
 
+Для [практикума C++](../../Docs/ResearchPortal/DeveloperTools.md) выберите Developer, а для чтения занятия в браузере добавьте курс. Скопируйте `program/Developer/PulseExample/Example01` активной версии в личную папку. Для обычной роли `gui` учебный класс отсутствует. Чтобы открыть копию с зарегистрированным источником, укажите сумму модульной описи в `PIN`, подтверждённое значение `activation` в `ID` и полный путь к скопированному файлу `project.ini` в `CONFIG`.
+
+```bash
+"$NM/NeuroModelerLauncher" --root "$NM" --data "$DATA" --target linux-x64-qt6 --approved "$PIN" --edition developer --activation "$ID" developer-gui -- --scenario designer --config "$CONFIG"
+```
+
+Для консольной проверки замените окончание с `developer-gui` на `developer-console -- --check-config "$CONFIG"`.
+
 При смене версии запись в корне не заменяется. В каждой версии с новой программой запуска есть также проверяемый экземпляр `versions/ID/program/NeuroModelerLauncher` (в Windows с окончанием `.exe`). При обновлении со старой установки, в которой отсутствует файл в корне, используйте экземпляр соответствующей активной версии после проверки контрольной суммы. Аргумент `--root` по-прежнему указывает на корень установки. Подробнее см. [границы проверки](../../Docs/ResearchPortal/InstalledLauncher.md).
 
 ### Команда
@@ -113,6 +121,8 @@ A fresh installation of the 0.0.0.20 trial puts NeuroModelerLauncher in its root
 For Windows use NeuroModelerLauncher.exe and win-x64-qt5. For components supply the approved activation and correct edition. The root copy is created on initial installation only. A newer release also contains its launcher under `versions/ID/program`. Keep the original root argument when using that copy. See the [trial report](../../Docs/ResearchPortal/InstalledLauncher.md) for limitations.
 
 After [installation](../Installer/README.md), choose one entry from the table. Use `NeuroModelerSetup --launch` or the standalone launcher. Pass `--edition base` or `--edition developer` before the entry to require a specific active edition. In schema 3 also pass `--activation ID` after the edition. Use the `activation` value reported by the confirmed installation or `check --json`. A changed selection aborts startup even within a release. Starting a dispatcher manually can resume pending work immediately. Provide the absolute installation and personal data directories, the target and the independently approved layout hashes. The launcher checks the installation and the separate working copy. Participating processes hold a shared session to prevent switching versions during use. Direct execution outside the launcher omits this protection. Save projects outside the installed and mirrored program directories.
+
+For the [C++ exercise](../../Docs/ResearchPortal/DeveloperTools.md), use the developer edition with the matching activation and the explicit role `developer-gui` or `developer-console`. The standard GUI and console omit the registered exercise class.
 
 The offscreen Qt test home does not override the installed application profile. Logs, history and the diagram cache still use a personal directory. A missing or corrupt marker must stop startup even in a test. Explicit work directories set by the dispatcher retain precedence.
 

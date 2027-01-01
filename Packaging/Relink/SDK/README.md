@@ -4,6 +4,14 @@
 
 В этой серии установщик получает компоненты для повторной компоновки вместе с Developer. В обычной установке остаются база, курс и готовые примеры. Устанавливать средства разработки в основную программу не требуется. [Инструкция для практикума](Exercise.md) входит в дополнение. Для эксперимента с заменой класса в конкретной версии нужны совместимые объектные файлы программы, библиотеки, заголовки и локальная копия исходного примера.
 
+Для модульной поставки 0.0.0.20 доступен отдельный [практикум в Ubuntu Base](../../../Docs/ResearchPortal/DeveloperTools.md). На машине подготовки Ubuntu 22.04 с проверенным набором GCC, заголовками и CMake 3.28.4 выполните из корня репозитория следующую команду. Укажите путь к каталогу, содержащему `bin/cmake`, `bin/ctest` и `share/cmake-3.28/Modules`. Выходной каталог должен быть новым.
+
+```sh
+python3 -B Packaging/Relink/Linux/build_offline.py --local-test --cmake /path/to/cmake --output /path/to/DeveloperTools
+```
+
+Полученный `DeveloperTools.tar.gz` содержит инструменты для внутреннего испытания. Для работы используйте распакованную копию архива с сохранением прав, без записи в каталог инструментов. Системные каталоги пользователя не изменяются. К внешнему распространению этот архив не подготовлен.
+
 ### Исходные данные
 
 [Сборщик](../../sdk.py) обрабатывает две внутренние редакции. Для каждой в `PROFILES` указаны SHA-256 исходного Full, его индекса и реестра файлов компоновки. Для Windows это `recipe.json` серии 0.0.0.9, для Linux — `manifest.json` серии 0.0.0.7. [Прежняя процедура](../README.md) описывает подготовку и перенос этих наборов. Не подставляйте текущие исходники другой версии. Перед подготовкой проверьте доступность [инструментов](../README.md) подходящей версии на целевой машине.
@@ -37,5 +45,7 @@ python -B Packaging/test_sdk.py -v
 Предназначено только для внутренних проверок. В объектных файлах Linux этой серии и в сторонних библиотеках Windows присутствуют строки путей сборки. Технические уведомления в этих носителях не подтверждают право распространения. Нужна отдельная проверка сторонних библиотек, лицензий, происхождения инструментов и готовых версий обеих систем. Проверенные хеши, наличие исходной публикации и решение о распространении учитываются отдельно.
 
 ## EN
+
+For the 0.0.0.20 internal Linux trial, follow the [offline C++ lesson](../../../Docs/ResearchPortal/DeveloperTools.md). The separate [tool builder](../Linux/build_offline.py) runs on the approved preparation machine. Use an extracted archive with original read-only permissions. External distribution has not been approved.
 
 The internal SDK composer accepts two pinned Full archives and matching relink kits only. By default it retains the original setup, base and files, reuses installed dependencies, and adds reviewed compressed inputs plus a CMake driver to Developer. The optional `--linux-setup` selects one of two pinned Ubuntu 22.04 host installers for the same Qt 6 application. Each requires a new index and its own launcher pairing. Run the matching command above and verify all resulting hashes independently. Install the base and Developer from the same new layout. Follow the [exercise](Exercise.md) in a new directory outside the installation. Python is only needed by the producer. The target needs a preinstalled compatible C++20 toolchain and CMake. The historical Linux inputs and third-party Windows libraries contain build path strings. Neither trial grants release approval or redistribution rights.

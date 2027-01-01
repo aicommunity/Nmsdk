@@ -211,7 +211,7 @@ python3 -B Packaging/accept_full.py --target "$TARGET" --full Run01/Full.zip \
 
 ### Проверка задания о форме импульса
 
-В локальном испытательном комплекте 0.0.0.7 или новее установите Developer. Укажите путь к утверждённому индексу `layout.json`, независимо полученную контрольную сумму этого файла, установленную папку `Developer/PulseExample` и полный путь к новой рабочей папке вне примера. Нужны компилятор C++17, CMake и CTest в `PATH`. В Windows запустите команду в среде разработчика Visual C++.
+В локальном испытательном комплекте схемы 1 или в модульной поставке схемы 3 установите Developer. Для схемы 3 укажите исходный `layout.json` носителя Lite или Full. В каталоге установленной версии хранится отдельная запись о выборе компонентов. Укажите путь к утверждённому индексу носителя, независимо полученную контрольную сумму этого файла, установленную папку `Developer/PulseExample` и полный путь к новой рабочей папке вне примера. Нужны компилятор C++17, CMake и CTest в `PATH`. В Windows запустите команду в среде разработчика Visual C++.
 
 ```sh
 python -B Packaging/accept_course.py --layout INDEX --approved SHA256 --sample SAMPLE --out OUT
@@ -219,7 +219,7 @@ python -B Packaging/accept_course.py --layout INDEX --approved SHA256 --sample S
 
 [Проверка](accept_course.py) сверяет все файлы примера, создаёт копию и трижды собирает её с очисткой результатов предыдущей сборки. Во второй раз правая граница импульса входит в интервал. Это удлиняет импульс на один такт, если ширина меньше периода. Контроль должен обнаружить несовпадение отсчёта. После возврата исходной границы снова должны пройти 2 720 сравнений сигналов. Сверьте журнал `changed.log` и два журнала `original.log`, `restored.log` с отчётом `report.json`. Автоматическая проверка формы сигнала не оценивает объяснение причины ошибки и регистрацию класса в NeuroModeler.
 
-Для проверки регистрации изменённого класса C++20 проведено отдельное [испытание повторной компоновки](Relink/README.md). Его дополнительные файлы остаются во внутреннем архиве.
+В модульном комплекте 0.0.0.20 можно проверить готовый класс через `developer-console` и собрать свой вариант с [отдельными инструментами Linux](../Docs/ResearchPortal/DeveloperTools.md). Различайте номер поставки и значение `applicationLabel` в отчёте. Для проверки регистрации изменённого класса C++20 проведено отдельное [испытание повторной компоновки](Relink/README.md). Его дополнительные файлы остаются во внутреннем архиве.
 
 ### Обновление двух проверенных комплектов Full
 
@@ -300,7 +300,7 @@ This test requires the two added examples. It runs the extracted installer with 
 
 After building both public Release profiles and the registry probe, run the full `PublicProfile` test suite. To save a new audit, use the `PublicProfile.Paths` command from verbose CTest discovery with an extra `--report` argument. The scan covers selected roots in project objects, static libraries, programs and the probe. Review third-party binaries, debug records, other absolute strings and packaged media separately.
 
-With the C++17 compiler and CMake tools on PATH, run the [exercise check](accept_course.py) above on a verified Developer sample. The test introduces a one-tick change in a separate copy and checks that the original and restored versions pass. The [private C++20 exercise](Relink/README.md) records separate registration and Linux transfer trials with extra linker inputs.
+For schema 3, use the original media layout and its independent digest. See the [separate Linux C++20 tools](../Docs/ResearchPortal/DeveloperTools.md). With the C++17 compiler and CMake tools on PATH, run the [exercise check](accept_course.py) above on a verified Developer sample. The test introduces a one-tick change in a separate copy and checks that the original and restored versions pass. The [private C++20 exercise](Relink/README.md) records separate registration and Linux transfer trials with extra linker inputs.
 
 For a local Windows MSVC 14.44 trial, use `--vc143` for runtime input review, staging and every local package command. The [pinned inventory](VC143.json) covers Boost 1.92 and CRT 14.44.35211.0. Dependency checks read the selected inventory from the runtime lock. For independent Windows builds use `--local-test --export-version version09 --export-records <folder>` with plans and packages. Keep `license.txt` in the records folder alongside the standard and developer records. Each version folder must pin the whole source export and its own five or six executables. These options confer no release approval.
 

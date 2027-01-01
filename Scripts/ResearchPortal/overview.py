@@ -29,6 +29,7 @@ REPORT_LABELS = {
     "Modular.md": "выборочную установку",
     "LinuxStartup.md": "единый комплект для трёх выпусков Ubuntu",
     "InstalledLauncher.md": "запуск без установочного носителя",
+    "DeveloperTools.md": "сборка учебного класса на трёх Ubuntu",
 }
 
 
