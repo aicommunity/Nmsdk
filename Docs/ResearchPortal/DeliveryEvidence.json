@@ -1,0 +1,949 @@
+{
+  "scope": [
+    "14.01",
+    "14.02",
+    "14.03"
+  ],
+  "status": "in-progress",
+  "releaseAuthorized": false,
+  "stageAccepted": false,
+  "humanObservations": 0,
+  "expertApproval": false,
+  "reference": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+  "revisions": {
+    "profile": "4161390431805dd4a3f31e6d8e8f477e4f6f92c7",
+    "setup": "905afa5a1edec59b174cd8ba4345a63ba06bf546",
+    "tests": "2b477ae274cb0dfc3472e230a2a5cc1343d553c0"
+  },
+  "packages": {
+    "Win": {
+      "0.0.0.1": {
+        "Full": {
+          "sha256": "d92fdb7370f77209a8aa3c0a4fc9cba2f983b1866bddd91120d56820c5cf2fad",
+          "size": 262535946
+        },
+        "Lite": {
+          "sha256": "d8c02053c176a5cafe94d9eadf86184bfeebd27819e71e803ee406eb19f1407e",
+          "size": 1122199
+        },
+        "layoutSha256": "7110b48d7fb07a7bbc66328b0844d50dde41e6e4291b31f1766c25c0ddc3ed9d",
+        "base": "eca310486e2f3ef6bbcff03c413be9484ae84c0e9522009681e3edc41cd3547a",
+        "developer": "935028727d5b3109e67d124e339622e9cc9989e12e3e22b82ac58af6668f753b",
+        "verified": "b5d709a1b6daea0466174e3f622e8d76aa801233b3c67f6fa34b705dd3009810"
+      },
+      "0.0.0.2": {
+        "Full": {
+          "sha256": "dbeee6673fd9ca916ef4a08b29233444a8905cd28a2a08ea75bb966ad0e6169e",
+          "size": 262536970
+        },
+        "Lite": {
+          "sha256": "10e971565eb89830a1b6dcb82ebf038864edef9dc6abe4d4dac9f4d51a6fca85",
+          "size": 1122199
+        },
+        "layoutSha256": "c192538cb86ea1fc3574227d6773b418361be6a9939eccde84e35187c6281b4a",
+        "base": "1a798a38bc9e11db090d15b0706cab15e5ce63aef9e2302e470d8838bc966bac",
+        "developer": "17aa0353abc1a5732766484d7e1ede1c60e57ec525ce1672315c54b1eae8db1c",
+        "verified": "f998898911ab89f1df0567937fc37b1a6172334dad78bf9f5c55bace2a761e8e"
+      },
+      "0.0.0.3": {
+        "Full": {
+          "sha256": "6497ed7ce86c060fc7bdfc3ab70ac1d5f74f83c76521f13ace3dfa0673d0dd54",
+          "size": 262637834
+        },
+        "Lite": {
+          "sha256": "f8a18144664c0bff6e7b6afb6319e23b1b415c1674df8479dcaf47e4badb8441",
+          "size": 1216919
+        },
+        "layoutSha256": "228ef873d7dea3ff406b734325d546bf188fde7bdc35c75c2011f66c8a5cbfb1",
+        "base": "6a3098d05d03b2105722d3745058f2a2cfa6e1f1d2f21a32ed86c21393aa5b7b",
+        "developer": "eb7d6fabf722d8424e8f11379229a008eec55e645b141a9146ce01bce69fffc9",
+        "verified": "ccb2e25b5d567d74457ffea72a31d882c8c6d93466fb86dcfa1e99b3a318e5df"
+      }
+    },
+    "L11": {
+      "0.0.0.1": {
+        "Full": {
+          "sha256": "19ed07cbb0e586db381a8996ab2dc3266a0fdfc76983a195ffc78a20bb215963",
+          "size": 301435914
+        },
+        "Lite": {
+          "sha256": "2f160c1c9f230be1feacde2e922797b02176713feb87daffe6d1fc5cf182b9d9",
+          "size": 882259
+        },
+        "layoutSha256": "182bc10778a61987a6a94d945d48f3289adbb2d0bfe352d5515d9ae697c196a6",
+        "base": "5f60a4e9d463bf891c3cedd1333d43f5b1b9940feb75e6b794451397345e4b65",
+        "developer": "6adf8ddeb78de2464abbd2e39db58f8fb56e307607928adfb6f144d9757317a0",
+        "verified": "4cb57c68008becd1f489da5b94104818f8e79555efa9a082b9aa6f6d1f885cb4"
+      },
+      "0.0.0.2": {
+        "Full": {
+          "sha256": "2ea76c475d5f632479e699600412762fb580a8f0fc16fc04948e3e44f621a022",
+          "size": 301585754
+        },
+        "Lite": {
+          "sha256": "d199dba136de730a378b591ab637b9bb77d450df19c698ff15931e1116161d96",
+          "size": 1032051
+        },
+        "layoutSha256": "6cf64359518624330dd4ee041f852b3bde4cd18683e2466702c9865dc9eacf68",
+        "base": "503cabbecb4057135e098a30583140783a527dfff3f40a077e5e3318310f8c20",
+        "developer": "3d4bca77daa3c368f37bf7d0e7a32949802a36e3919f1cf1d602095bb25db717",
+        "verified": "246a6620a43d944229fb2097505a990a484b2c7343045e35c67d51bae82b4ef9"
+      },
+      "0.0.0.3": {
+        "Full": {
+          "sha256": "8932d9de87458e5465b8c2c8827e7b345a41cce90f0626176bb4e499546dec37",
+          "size": 301746866
+        },
+        "Lite": {
+          "sha256": "937b3df2018cc615cd0cfb2f3348a60d1cd97f47d20714da0042ab652c81213c",
+          "size": 1186475
+        },
+        "layoutSha256": "2a674658725086f696931743b62748d365963ea68e88764c80817ac0d0edff83",
+        "base": "ae8e07be10b8fb480446b15eaedb0de69262e1f826ed4703e28021fbacee3ea8",
+        "developer": "38f245a9df9e4bffcdc4e023a2526830e9c878f4a658b2421a132c88562f474c",
+        "verified": "18c1832b65ce64bd4b2fdd7f58601879927b0fb916390b2a343bc6a0f0b87fe9"
+      }
+    },
+    "L12": {
+      "0.0.0.1": {
+        "Full": {
+          "sha256": "dc55ad3093aee5c235a0c8cca43f3e72181bc3078510eb3bd656a0a2cbecd70a",
+          "size": 308826241
+        },
+        "Lite": {
+          "sha256": "949314fe8bb88aaaf3bd1501a16ca71bdb1ce0d02141293540fc388ab214d1e8",
+          "size": 884428
+        },
+        "layoutSha256": "29e6f35f710172ea9c02baefadeece6e6ebc4801e7151926fd629d05d30f2eb1",
+        "base": "54e3417aa0cd27b66c47ae75781e6506081ae3e3ceb982f9b73c9396ffea4404",
+        "developer": "dd211b589ab81053fb5b5655c854c0e5b17363290e040bd5ca9a590ad6699702",
+        "verified": "cf354254dd26ac4b60355eb5c66ee77e1ce27c1fae721fc39db5ed9817c3b0cf"
+      },
+      "0.0.0.2": {
+        "Full": {
+          "sha256": "db4817196a3a616ae0b548ace7e9cd96b508738448ac16de22c01bd8774a991a",
+          "size": 308975001
+        },
+        "Lite": {
+          "sha256": "2866679d132e74d0617de3bc31ec52730181f1a58e7a07805e0539115c747840",
+          "size": 1029092
+        },
+        "layoutSha256": "655149cd3e714642047b6534e9a5f9aadb900ac042a021df77a65cb6cffe1f02",
+        "base": "9fa937ac2ef55b17f4eca82f9fcd779d678d0edc5b3fb396afae3d873023366e",
+        "developer": "631257b9568a72d21364639e223e5e0442ef201438a8b9cc1da1f6d990dedaa2",
+        "verified": "ef72817fd8d30b50d482f435e03df1c6b7230bed7a32e5219b73b97c80e1d5e7"
+      },
+      "0.0.0.3": {
+        "Full": {
+          "sha256": "21a14ff2bca4bdb6ccbdb2586500ba637105ae7d3462dc4a9791231bc8beaaa0",
+          "size": 309144185
+        },
+        "Lite": {
+          "sha256": "05deccbe105a5b78338d18bbbe65a9ee4b566a7eed4da0d4497829581ef6c102",
+          "size": 1187604
+        },
+        "layoutSha256": "0b14e85be48ea5fbc04fb8fe6ea79bdc71a41fc958903d76c933fe613fa41e1c",
+        "base": "f003fdb8ae5a0ca72e37d2d56795d686a4a13c8545f8913de97ade200e9166cf",
+        "developer": "c6f91aec9827e97d49c1435d7d5b6a3c01e811f5c920cda15581b3fc9aea48f3",
+        "verified": "b46beb54545b5ea0865a8b1d680c617aca7254cb44effec563782ffc7453a7cb"
+      }
+    }
+  },
+  "installed": {
+    "Win": {
+      "report": "971870be2016a4e9108f3f018bdbb9a99858e1b8b595ecc0a6fcfc5b8f9ef12d",
+      "archive": "6497ed7ce86c060fc7bdfc3ab70ac1d5f74f83c76521f13ace3dfa0673d0dd54",
+      "base-check": 2413,
+      "developer-check": 2490,
+      "pair": {
+        "embedded": true,
+        "layoutSha256": "228ef873d7dea3ff406b734325d546bf188fde7bdc35c75c2011f66c8a5cbfb1",
+        "schema": 1,
+        "scope": "local-test",
+        "setupSha256": "0deee82c829fb0f0a47a7c7386df7aa3d9baa8ed53d48cf380499bbd853f1d2c",
+        "target": "win-x64-qt5",
+        "version": "0.0.0.3"
+      },
+      "signals": {
+        "CSNM": 3200,
+        "IaF": 3200,
+        "PGenerator": 3200
+      },
+      "developerTicks": 24,
+      "removed": true,
+      "calls": 16,
+      "outputs": {
+        "Stimulus": "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+        "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+        "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+        "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+      },
+      "designerReopened": false,
+      "externalOffscreen": null
+    },
+    "L11": {
+      "report": "4a8f9fd76ba200897ba01c948268a71aea03c181f6b27f87ebe1549a0975e988",
+      "archive": "8932d9de87458e5465b8c2c8827e7b345a41cce90f0626176bb4e499546dec37",
+      "base-check": 2404,
+      "developer-check": 2472,
+      "pair": {
+        "embedded": true,
+        "layoutSha256": "2a674658725086f696931743b62748d365963ea68e88764c80817ac0d0edff83",
+        "schema": 1,
+        "scope": "local-test",
+        "setupSha256": "0685f36f3e0cdefb29f055a12f510d095265eec713742eafc254c30c408829c3",
+        "target": "linux-x64-qt5",
+        "version": "0.0.0.3"
+      },
+      "signals": {
+        "CSNM": 3200,
+        "IaF": 3200,
+        "PGenerator": 3200
+      },
+      "developerTicks": 24,
+      "removed": true,
+      "calls": 19,
+      "outputs": {
+        "Stimulus": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+        "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+        "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+        "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4"
+      },
+      "designerReopened": true,
+      "externalOffscreen": "b9ceb714002662bc42596f619a610bd31730409617da54696c6b05fd2b52b66b"
+    },
+    "L12": {
+      "report": "9b14a172d82866144de5a14829bb70afa9acb25152bfb57a5e2425d65f8a5f84",
+      "archive": "21a14ff2bca4bdb6ccbdb2586500ba637105ae7d3462dc4a9791231bc8beaaa0",
+      "base-check": 2410,
+      "developer-check": 2484,
+      "pair": {
+        "embedded": true,
+        "layoutSha256": "0b14e85be48ea5fbc04fb8fe6ea79bdc71a41fc958903d76c933fe613fa41e1c",
+        "schema": 1,
+        "scope": "local-test",
+        "setupSha256": "77099d848c97609915a6be8a6dc4aae5f77f7c7ac0185d34d5b704d67498df88",
+        "target": "linux-x64-qt6",
+        "version": "0.0.0.3"
+      },
+      "signals": {
+        "CSNM": 3200,
+        "IaF": 3200,
+        "PGenerator": 3200
+      },
+      "developerTicks": 24,
+      "removed": true,
+      "calls": 19,
+      "outputs": {
+        "Stimulus": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+        "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+        "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+        "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4"
+      },
+      "designerReopened": true,
+      "externalOffscreen": "2d2db5ec445eeb1fa802b44aa5bb02f628b3977ca27f305e1dad2722f917d0b5"
+    },
+    "W08": {
+      "report": "9eb80225281b128c8a8ae67b5799ee3b540050c7f862db01075d50009e0fde76",
+      "archive": "d92fdb7370f77209a8aa3c0a4fc9cba2f983b1866bddd91120d56820c5cf2fad",
+      "base-check": 2413,
+      "developer-check": 2490,
+      "pair": {
+        "launcher": {
+          "name": "NeuroModelerLauncher.exe",
+          "sha256": "8369b21f6cb1fb1702bc344523dde0c00a338964b0cef258a318a6bdd63cc269",
+          "size": 388096
+        },
+        "layoutSha256": "7110b48d7fb07a7bbc66328b0844d50dde41e6e4291b31f1766c25c0ddc3ed9d",
+        "schema": 1,
+        "scope": "local-test",
+        "setupSha256": "9686392cbf4122798a4a3d0b8e586687acf0fa4858f1114e39d7d2d213bdf2b8",
+        "target": "win-x64-qt5",
+        "version": "0.0.0.1"
+      },
+      "signals": {
+        "CSNM": 3200,
+        "IaF": 3200,
+        "PGenerator": 3200
+      },
+      "developerTicks": 24,
+      "removed": true,
+      "calls": 16,
+      "outputs": {
+        "Stimulus": "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+        "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+        "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+        "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+      },
+      "designerReopened": false,
+      "externalOffscreen": null
+    },
+    "W15": {
+      "report": "9eb80225281b128c8a8ae67b5799ee3b540050c7f862db01075d50009e0fde76",
+      "archive": "d92fdb7370f77209a8aa3c0a4fc9cba2f983b1866bddd91120d56820c5cf2fad",
+      "base-check": 2413,
+      "developer-check": 2490,
+      "pair": {
+        "launcher": {
+          "name": "NeuroModelerLauncher.exe",
+          "sha256": "8369b21f6cb1fb1702bc344523dde0c00a338964b0cef258a318a6bdd63cc269",
+          "size": 388096
+        },
+        "layoutSha256": "7110b48d7fb07a7bbc66328b0844d50dde41e6e4291b31f1766c25c0ddc3ed9d",
+        "schema": 1,
+        "scope": "local-test",
+        "setupSha256": "9686392cbf4122798a4a3d0b8e586687acf0fa4858f1114e39d7d2d213bdf2b8",
+        "target": "win-x64-qt5",
+        "version": "0.0.0.1"
+      },
+      "signals": {
+        "CSNM": 3200,
+        "IaF": 3200,
+        "PGenerator": 3200
+      },
+      "developerTicks": 24,
+      "removed": true,
+      "calls": 16,
+      "outputs": {
+        "Stimulus": "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+        "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+        "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+        "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+      },
+      "designerReopened": false,
+      "externalOffscreen": null
+    }
+  },
+  "upgrades": {
+    "W08": {
+      "report": "c6e5d9b4b5470b8267d16b80c083b52a544ffd3a849c82139fb5fb0ebc688e6c",
+      "calls": 41,
+      "refusals": {
+        "truncated": 65,
+        "blocked": 75
+      },
+      "media": [
+        {
+          "version": "0.0.0.1",
+          "mediaSha256": "d92fdb7370f77209a8aa3c0a4fc9cba2f983b1866bddd91120d56820c5cf2fad",
+          "layoutSha256": "7110b48d7fb07a7bbc66328b0844d50dde41e6e4291b31f1766c25c0ddc3ed9d",
+          "setupSha256": "9686392cbf4122798a4a3d0b8e586687acf0fa4858f1114e39d7d2d213bdf2b8"
+        },
+        {
+          "version": "0.0.0.2",
+          "mediaSha256": "dbeee6673fd9ca916ef4a08b29233444a8905cd28a2a08ea75bb966ad0e6169e",
+          "layoutSha256": "c192538cb86ea1fc3574227d6773b418361be6a9939eccde84e35187c6281b4a",
+          "setupSha256": "9686392cbf4122798a4a3d0b8e586687acf0fa4858f1114e39d7d2d213bdf2b8"
+        }
+      ],
+      "states": [
+        {
+          "name": "initial",
+          "version": "0.0.0.1",
+          "developer": false,
+          "files": 2413,
+          "currentSha256": "389f97387b0d1cb5e530f5b5c11266c1b6e09446e905ad119e31e8f08ef30b82"
+        },
+        {
+          "name": "extend",
+          "version": "0.0.0.1",
+          "developer": true,
+          "files": 2490,
+          "currentSha256": "f2a6e9e2063040e479e7c728e987d9023a2f8c2bf804d838b01407283189e03b"
+        },
+        {
+          "name": "rejected",
+          "version": "0.0.0.1",
+          "developer": true,
+          "files": 2490,
+          "currentSha256": "f2a6e9e2063040e479e7c728e987d9023a2f8c2bf804d838b01407283189e03b"
+        },
+        {
+          "name": "upgrade",
+          "version": "0.0.0.2",
+          "developer": true,
+          "files": 2490,
+          "currentSha256": "3cea9279f49301e7f6503de4edc217eb3b37261fb2d48ef715ec71d85c19ae64"
+        },
+        {
+          "name": "back",
+          "version": "0.0.0.1",
+          "developer": true,
+          "files": 2490,
+          "currentSha256": "b817175f2474e4d26c4f46812d9aa84754d4f398cb1fef3269ac141946390d98"
+        },
+        {
+          "name": "again",
+          "version": "0.0.0.2",
+          "developer": true,
+          "files": 2490,
+          "currentSha256": "3cea9279f49301e7f6503de4edc217eb3b37261fb2d48ef715ec71d85c19ae64"
+        }
+      ],
+      "attempts": [
+        {
+          "currentSha256": "f2a6e9e2063040e479e7c728e987d9023a2f8c2bf804d838b01407283189e03b",
+          "error": "changed",
+          "label": "truncated"
+        },
+        {
+          "currentSha256": "f2a6e9e2063040e479e7c728e987d9023a2f8c2bf804d838b01407283189e03b",
+          "error": "busy",
+          "label": "blocked"
+        }
+      ],
+      "series": [
+        "before",
+        "new",
+        "restored",
+        "returned"
+      ],
+      "rows": [
+        3200,
+        3200,
+        3200,
+        3200
+      ],
+      "pulseTicks": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "activeAfterRefusal": true,
+      "cutBytes": 1,
+      "retained": 33,
+      "removed": 7393
+    },
+    "L12": {
+      "report": "d2e255047a89b14cf9671f8cf94de98d09c5fe46e5506163f7ddd38b4593c7c6",
+      "calls": 41,
+      "refusals": {
+        "truncated": 65,
+        "blocked": 75
+      },
+      "media": [
+        {
+          "version": "0.0.0.1",
+          "mediaSha256": "dc55ad3093aee5c235a0c8cca43f3e72181bc3078510eb3bd656a0a2cbecd70a",
+          "layoutSha256": "29e6f35f710172ea9c02baefadeece6e6ebc4801e7151926fd629d05d30f2eb1",
+          "setupSha256": "2746188178e3ac528a408385043b02d04bbf0dd6695852f20b65d4fc691896aa"
+        },
+        {
+          "version": "0.0.0.2",
+          "mediaSha256": "db4817196a3a616ae0b548ace7e9cd96b508738448ac16de22c01bd8774a991a",
+          "layoutSha256": "655149cd3e714642047b6534e9a5f9aadb900ac042a021df77a65cb6cffe1f02",
+          "setupSha256": "b8ea874e866ca1a53d1cca1e4b8ab195b784f5043c9153e37da09c484bbce47c"
+        }
+      ],
+      "states": [
+        {
+          "name": "initial",
+          "version": "0.0.0.1",
+          "developer": false,
+          "files": 2410,
+          "currentSha256": "2e9a91bb29d8f42b613a6606cd4a82fa5f4e4b177401c8cd16e573b7ebaa151d"
+        },
+        {
+          "name": "extend",
+          "version": "0.0.0.1",
+          "developer": true,
+          "files": 2484,
+          "currentSha256": "3201d5e7240024919e5e0bd8402d1d3ef369265ece9910f3cde30c004bc03b63"
+        },
+        {
+          "name": "rejected",
+          "version": "0.0.0.1",
+          "developer": true,
+          "files": 2484,
+          "currentSha256": "3201d5e7240024919e5e0bd8402d1d3ef369265ece9910f3cde30c004bc03b63"
+        },
+        {
+          "name": "upgrade",
+          "version": "0.0.0.2",
+          "developer": true,
+          "files": 2484,
+          "currentSha256": "a95930e2b29a40f9dc3c746e4c413c64828829267d22abd4e3f74afb91fcb7cc"
+        },
+        {
+          "name": "back",
+          "version": "0.0.0.1",
+          "developer": true,
+          "files": 2484,
+          "currentSha256": "5495c1d8dfb34cb7291d9a0bb6c47e42c0df9ddd67300c1e96b2b271b1af151f"
+        },
+        {
+          "name": "again",
+          "version": "0.0.0.2",
+          "developer": true,
+          "files": 2484,
+          "currentSha256": "a95930e2b29a40f9dc3c746e4c413c64828829267d22abd4e3f74afb91fcb7cc"
+        }
+      ],
+      "attempts": [
+        {
+          "currentSha256": "3201d5e7240024919e5e0bd8402d1d3ef369265ece9910f3cde30c004bc03b63",
+          "error": "changed",
+          "label": "truncated"
+        },
+        {
+          "currentSha256": "3201d5e7240024919e5e0bd8402d1d3ef369265ece9910f3cde30c004bc03b63",
+          "error": "busy",
+          "label": "blocked"
+        }
+      ],
+      "series": [
+        "before",
+        "new",
+        "restored",
+        "returned"
+      ],
+      "rows": [
+        3200,
+        3200,
+        3200,
+        3200
+      ],
+      "pulseTicks": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "activeAfterRefusal": true,
+      "cutBytes": 1,
+      "retained": 33,
+      "removed": 7378
+    },
+    "Win": {
+      "report": "a557834e5a40d3016362a689cbf9519ad02a9887eb3bb9612faaa03f5d594a3e",
+      "calls": 41,
+      "refusals": {
+        "truncated": 65,
+        "blocked": 75
+      },
+      "media": [
+        {
+          "version": "0.0.0.2",
+          "mediaSha256": "dbeee6673fd9ca916ef4a08b29233444a8905cd28a2a08ea75bb966ad0e6169e",
+          "layoutSha256": "c192538cb86ea1fc3574227d6773b418361be6a9939eccde84e35187c6281b4a",
+          "setupSha256": "9686392cbf4122798a4a3d0b8e586687acf0fa4858f1114e39d7d2d213bdf2b8"
+        },
+        {
+          "version": "0.0.0.3",
+          "mediaSha256": "6497ed7ce86c060fc7bdfc3ab70ac1d5f74f83c76521f13ace3dfa0673d0dd54",
+          "layoutSha256": "228ef873d7dea3ff406b734325d546bf188fde7bdc35c75c2011f66c8a5cbfb1",
+          "setupSha256": "0deee82c829fb0f0a47a7c7386df7aa3d9baa8ed53d48cf380499bbd853f1d2c"
+        }
+      ],
+      "states": [
+        {
+          "name": "initial",
+          "version": "0.0.0.2",
+          "developer": false,
+          "files": 2413,
+          "currentSha256": "d241d090f411652d75382082a989c7f4f7ba91cd7748f9b0d363bda5f50dd471"
+        },
+        {
+          "name": "extend",
+          "version": "0.0.0.2",
+          "developer": true,
+          "files": 2490,
+          "currentSha256": "1938b5d433d490e45eb56822b9cb489a31bfc23400f745f3e7093eb2e58a1462"
+        },
+        {
+          "name": "rejected",
+          "version": "0.0.0.2",
+          "developer": true,
+          "files": 2490,
+          "currentSha256": "1938b5d433d490e45eb56822b9cb489a31bfc23400f745f3e7093eb2e58a1462"
+        },
+        {
+          "name": "upgrade",
+          "version": "0.0.0.3",
+          "developer": true,
+          "files": 2490,
+          "currentSha256": "de7e7091b68a0b6f0674ce2dc1ca886159b57ee628b032b6e3d18e79294fa7db"
+        },
+        {
+          "name": "back",
+          "version": "0.0.0.2",
+          "developer": true,
+          "files": 2490,
+          "currentSha256": "98016464002ec944ee6fbb352feea6c5fba47b8c0d354714e6dd7edab256f62b"
+        },
+        {
+          "name": "again",
+          "version": "0.0.0.3",
+          "developer": true,
+          "files": 2490,
+          "currentSha256": "de7e7091b68a0b6f0674ce2dc1ca886159b57ee628b032b6e3d18e79294fa7db"
+        }
+      ],
+      "attempts": [
+        {
+          "currentSha256": "1938b5d433d490e45eb56822b9cb489a31bfc23400f745f3e7093eb2e58a1462",
+          "error": "changed",
+          "label": "truncated"
+        },
+        {
+          "currentSha256": "1938b5d433d490e45eb56822b9cb489a31bfc23400f745f3e7093eb2e58a1462",
+          "error": "busy",
+          "label": "blocked"
+        }
+      ],
+      "series": [
+        "before",
+        "new",
+        "restored",
+        "returned"
+      ],
+      "rows": [
+        3200,
+        3200,
+        3200,
+        3200
+      ],
+      "pulseTicks": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "activeAfterRefusal": true,
+      "cutBytes": 1,
+      "retained": 33,
+      "removed": 7393
+    }
+  },
+  "browser": {
+    "Win": {
+      "report": "2fd7903aeea35f1a5f0b8c1c75f23fc3ca2b804954fddf4b96ac225120b12327",
+      "bundle": "daed1e0ff320d367d8023f7b255bcbb795c7887f62978ca869ee931afd948aa6",
+      "version": "0.0.0.3",
+      "pin": "228ef873d7dea3ff406b734325d546bf188fde7bdc35c75c2011f66c8a5cbfb1",
+      "setup": "0deee82c829fb0f0a47a7c7386df7aa3d9baa8ed53d48cf380499bbd853f1d2c",
+      "browser": "161.0.8219.4",
+      "posts": [
+        [
+          "submit",
+          "resume"
+        ],
+        []
+      ],
+      "paused": true,
+      "firstAnswer": "34eee656dbefdbb62a29ef766f3afdb56572f6d53050956c06b8a1f43ecee3c9",
+      "secondAnswer": "34eee656dbefdbb62a29ef766f3afdb56572f6d53050956c06b8a1f43ecee3c9",
+      "finalQueue": "22d7cce4d1798595f695713097f382daa27072ccce9e2c509518386f843923fa",
+      "traceBytes": 230400,
+      "ticks": 3200,
+      "columns": 9,
+      "maxAbs": [
+        0.0,
+        5.551115123125783e-17,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peakTicks": [
+        913,
+        924
+      ],
+      "peakMs": [
+        114.25,
+        115.625
+      ],
+      "trace": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+      "receipt": "0246fe3516f67fa037834d1451154305d855c3c075966e5d568454bd6b7fbd5f",
+      "snapshot": "568b706b6965bfc8d7d86b83b4314248c9af610016976a247df165227e877b33",
+      "workerExit": 0,
+      "stopped": true,
+      "window": "Win32, private desktop"
+    },
+    "L12": {
+      "report": "de8ddcf618e9bb2cf862efe2c1e1efc0fa11611858c3049014f67fc22f76dbea",
+      "bundle": "b920e895a71acc8d77144c5df639d1d01007c33fae3ffb0ec18988eedb2716fa",
+      "version": "0.0.0.3",
+      "pin": "0b14e85be48ea5fbc04fb8fe6ea79bdc71a41fc958903d76c933fe613fa41e1c",
+      "setup": "77099d848c97609915a6be8a6dc4aae5f77f7c7ac0185d34d5b704d67498df88",
+      "browser": "161.0.8219.4",
+      "posts": [
+        [
+          "submit",
+          "resume"
+        ],
+        []
+      ],
+      "paused": true,
+      "firstAnswer": "b054470c4f80650c42940c78db91bb3c522ffc0e83941625906914d370ce6dc1",
+      "secondAnswer": "b054470c4f80650c42940c78db91bb3c522ffc0e83941625906914d370ce6dc1",
+      "finalQueue": "81b949be66d40cd9cfd62c4733a83397e469f11caea5d8e1bc39732c5ae7d0e3",
+      "traceBytes": 230400,
+      "ticks": 3200,
+      "columns": 9,
+      "maxAbs": [
+        0.0,
+        5.551115123125783e-17,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peakTicks": [
+        913,
+        924
+      ],
+      "peakMs": [
+        114.25,
+        115.625
+      ],
+      "trace": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+      "receipt": "52b254bedd1e3936769b591ae01cb07113d9bd09b1862c17118ac5a52392e4d0",
+      "snapshot": "568b706b6965bfc8d7d86b83b4314248c9af610016976a247df165227e877b33",
+      "workerExit": null,
+      "stopped": true,
+      "window": "Qt 6.2.4 offscreen, instrumented driver, official --launch"
+    }
+  },
+  "example": {
+    "Win": {
+      "files": 18,
+      "source": "823200288b748859d5a4c2bca53454b2627cf35d5d761112f743c7f0a04cd956",
+      "log": "28063f51f71d2f85df3c571a270397c0be2c76d1780824868439a6c29047d2a3",
+      "compiler": "MSVC 19.52.37032.0",
+      "networkIsolated": false,
+      "compilerPreinstalled": true,
+      "signals": 2720,
+      "samples": 97,
+      "invalid": 14,
+      "large": 7
+    },
+    "L11": {
+      "files": 18,
+      "source": "823200288b748859d5a4c2bca53454b2627cf35d5d761112f743c7f0a04cd956",
+      "log": "9cffee195da67faf2c37c35d367337e59f9405911d923c3b8acd3d09adf59274",
+      "compiler": "GCC 11.4.0",
+      "networkIsolated": true,
+      "compilerPreinstalled": true,
+      "signals": 2720,
+      "samples": 97,
+      "invalid": 14,
+      "large": 7
+    },
+    "L12": {
+      "files": 18,
+      "source": "823200288b748859d5a4c2bca53454b2627cf35d5d761112f743c7f0a04cd956",
+      "log": "cd8008e229733fe8e1d977b0096474fb87660863e806030df3dc924e3bad1386",
+      "compiler": "GCC 11.4.0",
+      "networkIsolated": true,
+      "compilerPreinstalled": true,
+      "signals": 2720,
+      "samples": 97,
+      "invalid": 14,
+      "large": 7
+    }
+  },
+  "minimal": {
+    "0.0.0.1": {
+      "report": "bf223438857a7a53c136378160f9fc05a19456b9511088782ad5c74a74f22f39",
+      "missing": "libcurl.so.4",
+      "extra": 7,
+      "bytes": 1591568,
+      "trials": {
+        "full": {
+          "issued": 10,
+          "expectedRefusals": 1,
+          "verified": 9,
+          "files": [
+            2410,
+            2484
+          ]
+        },
+        "lite": {
+          "issued": 17,
+          "expectedRefusals": 8,
+          "verified": 9,
+          "files": [
+            2410,
+            2484
+          ]
+        }
+      }
+    },
+    "0.0.0.3": {
+      "preparation": "92fe1c1db5faf75511be9998b82989aab729241d6e78cee5f5bee08ac632c103",
+      "missing": "libQt6Widgets.so.6",
+      "extra": 31,
+      "bytes": 63682280,
+      "packages": 28,
+      "report": "a5a7790104e88e377417d47aadb1b92ad7390c52e5244de98f2a0559a7613152",
+      "sha256": "751343ee5781b6231991692690a39bc536c0ab0ab0981688132e399c37cbf0e2",
+      "approved": {
+        "Full.zip": "21a14ff2bca4bdb6ccbdb2586500ba637105ae7d3462dc4a9791231bc8beaaa0",
+        "Lite.zip": "05deccbe105a5b78338d18bbbe65a9ee4b566a7eed4da0d4497829581ef6c102",
+        "layout.json": "0b14e85be48ea5fbc04fb8fe6ea79bdc71a41fc958903d76c933fe613fa41e1c"
+      },
+      "setup": "77099d848c97609915a6be8a6dc4aae5f77f7c7ac0185d34d5b704d67498df88",
+      "guestCore": "3177",
+      "bareGuestPass": false,
+      "publicationAuthorized": false,
+      "trials": {
+        "full": {
+          "issued": 10,
+          "expectedRefusals": 1,
+          "verified": 9,
+          "files": [
+            2410,
+            2484
+          ],
+          "launches": 5,
+          "outputs": {
+            "Stimulus": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+            "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+            "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+            "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4"
+          },
+          "negativeControls": 4
+        },
+        "lite": {
+          "issued": 17,
+          "expectedRefusals": 8,
+          "verified": 9,
+          "files": [
+            2410,
+            2484
+          ],
+          "launches": 5,
+          "outputs": {
+            "Stimulus": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+            "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+            "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+            "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4"
+          },
+          "negativeControls": 4
+        }
+      }
+    }
+  },
+  "endings": {
+    "CSNM": {
+      "crlf": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+      "raw": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832"
+    },
+    "IaF": {
+      "crlf": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+      "raw": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118"
+    },
+    "PGenerator": {
+      "crlf": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c",
+      "raw": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4"
+    },
+    "Stimulus": {
+      "crlf": "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+      "raw": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e"
+    }
+  },
+  "cleanWindows": {
+    "report": "0b9e2ee7809d4f56f44c7b1d46ab0b47f38019a79143114ef9e028d82223234b",
+    "status": "stopped",
+    "accepted": false,
+    "state": "poweroff",
+    "networkAdapters": 0,
+    "sharedFolders": 0,
+    "version": "0.0.0.2",
+    "archive": "dbeee6673fd9ca916ef4a08b29233444a8905cd28a2a08ea75bb966ad0e6169e",
+    "pin": "c192538cb86ea1fc3574227d6773b418361be6a9939eccde84e35187c6281b4a",
+    "finished": 14,
+    "steps": [
+      {
+        "action": "verify",
+        "exit": 0
+      },
+      {
+        "action": "install-plan",
+        "exit": 0
+      },
+      {
+        "action": "install-yes",
+        "exit": 0
+      },
+      {
+        "action": "base-check",
+        "exit": 0
+      },
+      {
+        "action": "initial",
+        "exit": 0
+      },
+      {
+        "action": "Fig5",
+        "exit": 0
+      },
+      {
+        "action": "Iris2022",
+        "exit": 0
+      },
+      {
+        "action": "calculate",
+        "exit": 0
+      },
+      {
+        "action": "developer-plan",
+        "exit": 0
+      },
+      {
+        "action": "developer-yes",
+        "exit": 0
+      },
+      {
+        "action": "developer-check",
+        "exit": 0
+      },
+      {
+        "action": "registered",
+        "exit": 0
+      },
+      {
+        "action": "missing",
+        "exit": 1
+      },
+      {
+        "action": "pulse",
+        "exit": 0
+      },
+      {
+        "action": "gui"
+      }
+    ],
+    "unverified": [
+      "raw signal values",
+      "GUI outcome",
+      "post-GUI reopen",
+      "rollback",
+      "removal",
+      "data preservation at removal",
+      "Lite"
+    ],
+    "baseline": {
+      "product": "Windows 10 Enterprise LTSC 2021 Evaluation",
+      "build": "19044",
+      "revision": 1288,
+      "arch": "AMD64",
+      "vc": [],
+      "dll": []
+    },
+    "license": {
+      "licenseStatus": 5,
+      "gracePeriodRemaining": 0,
+      "evaluationEndDate": null,
+      "furtherBoots": false
+    }
+  }
+}

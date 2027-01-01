@@ -1,0 +1,183 @@
+"""Cross-check the archived trials. These checks do not install software or grant release approval."""
+from hashlib import sha256
+import json
+import unittest
+
+from inventory import json_object
+from test_manual_evidence import DOC, check_sha
+
+TARGETS = {"Win": ("win-x64-qt5", 2413, 2490), "L11": ("linux-x64-qt5", 2404, 2472),
+           "L12": ("linux-x64-qt6", 2410, 2484)}
+VERSIONS = ("0.0.0.1", "0.0.0.2", "0.0.0.3")
+
+
+def pointer(slots):
+    header = ("NeuroModeler current 1\n" + "\n".join(slots) + "\n").encode()
+    return sha256(header + sha256(header).hexdigest().encode() + b"\n").hexdigest()
+
+
+class Delivery(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads((DOC / "DeliveryEvidence.json").read_bytes(), object_pairs_hook=json_object)
+
+    def test_trial_media(self):
+        d = self.data
+        self.assertEqual(d["scope"], ["14.01", "14.02", "14.03"])
+        self.assertEqual(d["status"], "in-progress")
+        for key in ("stageAccepted", "releaseAuthorized", "expertApproval"):
+            self.assertIs(d[key], False)
+        self.assertEqual(d["humanObservations"], 0)
+        self.assertEqual(d["reference"], "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e")
+        packs = d["packages"]
+        self.assertEqual(set(packs), set(TARGETS))
+        ids = set()
+        for series in packs.values():
+            self.assertEqual(set(series), set(VERSIONS))
+            for m in series.values():
+                for h in (m["verified"], m["layoutSha256"], m["base"], m["developer"],
+                          m["Full"]["sha256"], m["Lite"]["sha256"]):
+                    check_sha(h)
+                    self.assertNotIn(h, ids)
+                    ids.add(h)
+                self.assertGreater(m["Full"]["size"], m["Lite"]["size"])
+                self.assertGreater(m["Lite"]["size"], 0)
+
+    def test_installed_images(self):
+        d = self.data
+        self.assertEqual(set(d["installed"]), {"W08", "W15", *TARGETS})
+        self.assertEqual(set(d["endings"]), {"Stimulus", "PGenerator", "CSNM", "IaF"})
+        for host, r in d["installed"].items():
+            remote = host in ("W08", "W15")
+            platform = "Win" if remote else host
+            version = VERSIONS[0 if remote else 2]
+            target, base, addon = TARGETS[platform]
+            pack = d["packages"][platform][version]
+            p = r["pair"]
+            self.assertEqual((p["version"], p["scope"], p["target"]), (version, "local-test", target))
+            self.assertEqual(p["layoutSha256"], pack["layoutSha256"])
+            self.assertEqual(r["archive"], pack["Full"]["sha256"])
+            self.assertEqual((r["base-check"], r["developer-check"]), (base, addon))
+            self.assertEqual(p.get("embedded", False), not remote)
+            self.assertEqual("launcher" in p, remote)
+            check_sha(p["setupSha256"])
+            check_sha(r["report"])
+            self.assertIs(r["removed"], True)
+            self.assertEqual(r["signals"], dict(PGenerator=3200, CSNM=3200, IaF=3200))
+            self.assertEqual(r["developerTicks"], 24)
+            fmt = "crlf" if platform == "Win" else "raw"
+            self.assertEqual(r["outputs"], {k:v[fmt] for k,v in d["endings"].items()})
+            gui = platform != "Win"
+            self.assertIs(r["designerReopened"], gui)
+            self.assertEqual(r["calls"], 19 if gui else 16)
+            if gui:
+                check_sha(r["externalOffscreen"])
+
+    def test_active_version_after_each_attempt(self):
+        d = self.data
+        self.assertEqual(set(d["upgrades"]), {"W08", "L12", "Win"})
+        for host, r in d["upgrades"].items():
+            check_sha(r["report"])
+            platform = "Win" if host == "W08" else host
+            _, base, addon = TARGETS[platform]
+            old, new = VERSIONS[1:] if host == "Win" else VERSIONS[:2]
+            a, b = r["media"]
+            for media, version in ((a, old), (b, new)):
+                m = d["packages"][platform][version]
+                self.assertEqual(media["version"], version)
+                self.assertEqual(media["mediaSha256"], m["Full"]["sha256"])
+                self.assertEqual(media["layoutSha256"], m["layoutSha256"])
+            original = a["layoutSha256"] + "b"
+            first, second = a["layoutSha256"] + "d", b["layoutSha256"] + "d"
+            current, previous = [second, first, original], [first, second, original]
+            names = ["initial", "extend", "rejected", "upgrade", "back", "again"]
+            self.assertEqual([s["name"] for s in r["states"]], names)
+            states = [[original], [first, original], [first, original], current, previous, current]
+            for state, order in zip(r["states"], states):
+                self.assertEqual(state["currentSha256"], pointer(order))
+                self.assertEqual(state["version"], new if order[0] == second else old)
+                self.assertIs(state["developer"], order[0] != original)
+                self.assertEqual(state["files"], base if order[0] == original else addon)
+            self.assertEqual(r["attempts"], [dict(label=k, error=e, currentSha256=pointer(states[1]))
+                                             for k,e in (("truncated", "changed"), ("blocked", "busy"))])
+            self.assertEqual(r["refusals"], dict(truncated=65, blocked=75))
+            self.assertIs(r["activeAfterRefusal"], True)
+            self.assertEqual([r[k] for k in ("calls", "cutBytes", "retained", "removed")],
+                             [41, 1, 33, base + 2 * addon])
+            self.assertEqual(r["series"], ["before", "new", "restored", "returned"])
+            self.assertEqual(r["rows"], [3200] * 4)
+            self.assertEqual(r["pulseTicks"], [24] * 4)
+
+    def test_reopening_does_not_repeat_experiment(self):
+        d = self.data
+        self.assertEqual(set(d["browser"]), {"Win", "L12"})
+        for platform, r in d["browser"].items():
+            p = d["installed"][platform]["pair"]
+            self.assertEqual([r[k] for k in ("version", "setup", "pin")],
+                             [p[k] for k in ("version", "setupSha256", "layoutSha256")])
+            self.assertEqual(r["posts"], [["submit", "resume"], []])
+            self.assertIs(r["paused"], True)
+            self.assertIs(r["stopped"], True)
+            self.assertEqual(r["workerExit"], 0 if platform == "Win" else None)
+            for k in ("firstAnswer", "receipt", "report", "bundle", "finalQueue", "snapshot"):
+                check_sha(r[k])
+            self.assertEqual(r["firstAnswer"], r["secondAnswer"])
+            self.assertEqual((r["ticks"], r["columns"], r["traceBytes"]), (3200, 9, 3200*9*8))
+            self.assertEqual(r["maxAbs"], [0., 2.0**-54] + [0.] * 7)
+            self.assertEqual(r["peakTicks"], [913, 924])
+            self.assertEqual(r["peakMs"], [(i+1)/8 for i in r["peakTicks"]])
+            self.assertEqual(r["trace"], "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e")
+        self.assertNotEqual(d["browser"]["Win"]["receipt"], d["browser"]["L12"]["receipt"])
+
+    def test_shape_build_scope(self):
+        examples = self.data["example"]
+        self.assertEqual(set(examples), set(TARGETS))
+        for key, row in examples.items():
+            self.assertEqual(row["source"], examples["Win"]["source"])
+            self.assertIs(row["networkIsolated"], key != "Win")
+            self.assertIs(row["compilerPreinstalled"], True)
+            check_sha(row["log"])
+            self.assertEqual([row[k] for k in ("files", "signals", "samples", "invalid", "large")],
+                             [18, 2720, 97, 14, 7])
+
+    def test_record_limitations(self):
+        vm = self.data["cleanWindows"]
+        self.assertIs(vm["accepted"], False)
+        self.assertEqual((vm["status"], vm["state"]), ("stopped", "poweroff"))
+        self.assertEqual(vm["networkAdapters"] + vm["sharedFolders"], 0)
+        self.assertEqual((vm["license"]["licenseStatus"], vm["license"]["gracePeriodRemaining"]), (5, 0))
+        self.assertIs(vm["license"]["furtherBoots"], False)
+        self.assertEqual(vm["version"], VERSIONS[1])
+        self.assertEqual(vm["archive"], self.data["packages"]["Win"][vm["version"]]["Full"]["sha256"])
+        self.assertEqual(vm["finished"], 14)
+        self.assertEqual(vm["steps"][-1], {"action":"gui"})
+        self.assertEqual([v["exit"] for v in vm["steps"][:-1]], [0]*12 + [1,0])
+        self.assertIn("Lite", vm["unverified"])
+        self.assertIn("raw signal values", vm["unverified"])
+        minimal = self.data["minimal"]
+        for version, count, size in [(VERSIONS[0],7,1591568), (VERSIONS[2],31,63682280)]:
+            row = minimal[version]
+            self.assertEqual((row["extra"], row["bytes"]), (count, size))
+            self.assertEqual(set(row["trials"]), {"full", "lite"})
+            for kind, r in row["trials"].items():
+                self.assertEqual(r["files"], [2410, 2484])
+                self.assertEqual(r["verified"], 9)
+                self.assertEqual(r["issued"], r["verified"] + r["expectedRefusals"])
+                self.assertEqual(r["expectedRefusals"], 1 if kind == "full" else 8)
+        row = minimal[VERSIONS[2]]
+        self.assertIs(row["bareGuestPass"], False)
+        self.assertIs(row["publicationAuthorized"], False)
+        self.assertEqual(row["guestCore"], "3177")
+        self.assertEqual(row["packages"], 28)
+        self.assertEqual(row["setup"], self.data["installed"]["L12"]["pair"]["setupSha256"])
+        pack = self.data["packages"]["L12"][VERSIONS[2]]
+        self.assertEqual(row["approved"], {"layout.json":pack["layoutSha256"], "Full.zip":pack["Full"]["sha256"],
+                                            "Lite.zip":pack["Lite"]["sha256"]})
+        for trial in row["trials"].values():
+            self.assertEqual(trial["launches"], 5)
+            self.assertEqual(trial["negativeControls"], 4)
+            self.assertEqual(trial["outputs"], self.data["installed"]["L12"]["outputs"])
+
+
+if __name__ == "__main__":
+    unittest.main()

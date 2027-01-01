@@ -76,6 +76,8 @@
 
 [Проверка действий в двух интерфейсах](Practice.md) поясняет, когда можно перенести запись из окна программы и что подтверждают консоль и сервер.
 
+[Установка и восстановление](Delivery.md) показывает, для каких сборок проверены запуск, обновление и сохранность результатов. [Ведомость](DeliveryEvidence.json) связывает архивы с измерениями и отмечает ограничения чистых систем.
+
 [Практикум C++](Developer.md) связывает прогноз сигнала с регистрацией компонента, отладкой и расчётом на другой машине.
 
 [Протокол проверки переноса навыка](Transfer.md) разделяет прогноз исследователя, выполнение незнакомого эксперимента и объяснение результата. Наблюдатель выдаёт участнику только один лист задания.
@@ -194,6 +196,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [The research course](Course.md) offers nine independent topics and tracks answers separately from practical actions.
 
 [Practice evidence](Practice.md) explains separate checks for the browser, desktop, console and remote services.
+
+[Installation and recovery](Delivery.md) links the [trial evidence](DeliveryEvidence.json) to package versions and describes the clean-system limitations.
 
 The [C++ exercise](Developer.md) traces a pulse source from a prediction to registration, debugging and a remote run.
 
