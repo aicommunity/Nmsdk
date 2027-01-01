@@ -14,11 +14,14 @@ struct Blob {
 struct FileInfo : Blob {
     bool developer = false;
     bool executable = false;
+    std::string part;
 };
 struct Layout {
     std::string bytes, pin, version, setupName;
     std::array<unsigned,4> number{};
     Blob setup, base, developer;
+    bool standalone = false;
+    std::map<std::string, Blob> parts;
     std::map<std::string, FileInfo> files;
 };
 

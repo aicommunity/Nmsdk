@@ -90,6 +90,7 @@ Release reopen(const Store& store, const fs::path& root, const std::string& id) 
     const auto dir = root / "versions" / id;
     folder(dir);
     auto layout = load(store,dir / "layout.json",id.substr(0,64));
+    require(!layout.standalone || id.back() == 'b', "different distribution");
     Version version{layout.version, id.back() == 'd', layout.pin, dir / "program"};
     return {std::move(layout),version};
 }
@@ -253,6 +254,8 @@ Version install(const Store& store, const Source& src, Action action, const Hook
     phase(hooks,"index");
     auto layout = medium(store,src,hooks);
     bool developer = action == Action::addDeveloper || previous.version.developer;
+    require((create || layout.standalone == previous.layout.standalone) &&
+            (!layout.standalone || !developer), "different distribution");
     fs::path base;
     if (!create) {
         if (action == Action::addDeveloper) {

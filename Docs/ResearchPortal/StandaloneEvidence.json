@@ -1,0 +1,601 @@
+{
+  "schema": 1,
+  "localTest": true,
+  "accepted": false,
+  "cleanSystem": false,
+  "releaseAuthorized": false,
+  "packages": {
+    "windows": {
+      "fullSha256": "c2b2f7d4427c82b596a6f1bf199194f717c43a65278f19289cd0885756185c9c",
+      "sourceLayoutSha256": "3d575255aa66abb86ccfcd83a774d9b41ff00cc931d66e7b23607f7dd2ae31c9",
+      "musclesLF": "7fc51a4b1e840af26382bbd345b4ecf0d21ed2564422032292fc2fb571440ae9",
+      "target": "win-x64-qt5",
+      "version": "0.0.0.9",
+      "qt": "5.15.2",
+      "localTest": true,
+      "releaseAuthorized": false,
+      "inspectOnly": false,
+      "partial": true,
+      "examples": {
+        "included": 340,
+        "historical": 379,
+        "missing": [
+          "MC0-RCN"
+        ]
+      },
+      "counts": {
+        "console": 26,
+        "designer": 409,
+        "examples": 1974
+      },
+      "layoutSha256": "1562bb5677b525165dbdf39d193526785d6422a392d6e0cb163e83c0f7be0232",
+      "Standalone": {
+        "size": 143988513,
+        "sha256": "d1e2fc5270ee6fdbc14e1bf3462a278e1c20e598ab2a997fdf303aeaef1ef913"
+      },
+      "parts": {
+        "console": {
+          "path": "payload/console.zip",
+          "size": 20999617,
+          "sha256": "32417fa53fb96a327dd5127e5ab503f9c3315093145bba97a762b6fc0aed5698"
+        },
+        "designer": {
+          "path": "payload/designer.zip",
+          "size": 75557361,
+          "sha256": "d962035b9bd42827147da40f710d97eba76f14fe00c04388122a9d0c439ba305"
+        },
+        "examples": {
+          "path": "payload/examples.zip",
+          "size": 46186571,
+          "sha256": "f55893a97c6a4b3d1330b43f6cf4bf44feefe79b126909b811f084e8e6bc714c"
+        }
+      },
+      "setup": {
+        "name": "NeuroModelerSetup.exe",
+        "size": 778240,
+        "sha256": "a24ed9c3f35c3e3bc3bebf35fc1b9a392319e7c8504e3cd1f1f998761d1ea332"
+      }
+    },
+    "linux": {
+      "fullSha256": "d907af3d45e49673434397fb1dbfc08f9339e709db13bae362c19463d7a47692",
+      "sourceLayoutSha256": "94d9b2669067cbbb234bd67d24417043a4607c971bd812296389710230983cac",
+      "musclesLF": "7fc51a4b1e840af26382bbd345b4ecf0d21ed2564422032292fc2fb571440ae9",
+      "target": "linux-x64-qt6",
+      "version": "0.0.0.7",
+      "qt": "6.2.4",
+      "localTest": true,
+      "releaseAuthorized": false,
+      "inspectOnly": false,
+      "partial": true,
+      "examples": {
+        "included": 340,
+        "historical": 379,
+        "missing": [
+          "MC0-RCN"
+        ]
+      },
+      "counts": {
+        "console": 39,
+        "designer": 440,
+        "examples": 1974
+      },
+      "layoutSha256": "6e73f363d141ee262de497fd408396d3f3e8af301eb13fc190a233c1bc950f09",
+      "Standalone": {
+        "size": 205956647,
+        "sha256": "569b94a9d8942651636244857ae8132329387f1530dc0748ac7d284862a36fb9"
+      },
+      "parts": {
+        "console": {
+          "path": "payload/console.zip",
+          "size": 82113153,
+          "sha256": "2a7058a789548a30c60d8a56bb9d3d6350a9cd0c7b520823a84ff36d8c2883ee"
+        },
+        "designer": {
+          "path": "payload/designer.zip",
+          "size": 76421943,
+          "sha256": "7fb374d85c30280650b46c7228c94862c69fd55e05bc13c2b4e7fcf5fcd4e8ef"
+        },
+        "examples": {
+          "path": "payload/examples.zip",
+          "size": 46186571,
+          "sha256": "f55893a97c6a4b3d1330b43f6cf4bf44feefe79b126909b811f084e8e6bc714c"
+        }
+      },
+      "setup": {
+        "name": "NeuroModelerSetup",
+        "size": 760664,
+        "sha256": "413eda80b6d03bb76653add5035493e590a8f8149fa164bb6962f6683a3ed72c"
+      }
+    }
+  },
+  "trials": {
+    "windows": {
+      "verifiedSha256": "188d2d11e70a45704ea0cc984c70aa8e322ee8cbd4dbd89ed032c0ce89f32084",
+      "report": {
+        "archive": "d1e2fc5270ee6fdbc14e1bf3462a278e1c20e598ab2a997fdf303aeaef1ef913",
+        "calls": [
+          [
+            "verify",
+            0,
+            "487d5258a53b66cf5ff23d47eac39a20d254e699e4bad70cf11dd1fc832bd283",
+            "80cfe22fba1be94f0a284a1e2569e641a9a1080f77a6cd765c0801c7f5de147c"
+          ],
+          [
+            "install",
+            0,
+            "e146718d9ede1452c26de1c717bb031bf94a5a981f392e170f45300d369616ea",
+            "1dcc8bc31eacac83cede408ead11663d1079f6c12f50721aa22b50f803d0d40c"
+          ],
+          [
+            "excluded-portal",
+            65,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "53d2ee28456c8d3f792e47ef4d4cbd7170048a1d053c73ec87e8c254bbc9dc7d"
+          ],
+          [
+            "excluded-dispatcher",
+            65,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "53d2ee28456c8d3f792e47ef4d4cbd7170048a1d053c73ec87e8c254bbc9dc7d"
+          ],
+          [
+            "excluded-compute",
+            65,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "53d2ee28456c8d3f792e47ef4d4cbd7170048a1d053c73ec87e8c254bbc9dc7d"
+          ],
+          [
+            "excluded-developer-gui",
+            65,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "53d2ee28456c8d3f792e47ef4d4cbd7170048a1d053c73ec87e8c254bbc9dc7d"
+          ],
+          [
+            "excluded-developer-console",
+            65,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "53d2ee28456c8d3f792e47ef4d4cbd7170048a1d053c73ec87e8c254bbc9dc7d"
+          ],
+          [
+            "excluded-developer-compute",
+            65,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "53d2ee28456c8d3f792e47ef4d4cbd7170048a1d053c73ec87e8c254bbc9dc7d"
+          ],
+          [
+            "check00",
+            0,
+            "3ffade79decdc1d0ec09b9b40d3846ed46bb8680ea1c3d5b2e9567d2c2c756e4",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "run00",
+            0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "check01",
+            0,
+            "282b2c97dd4181c2463160c51899aefcb716f0152e0bed6227f5107c33d536fc",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "run01",
+            0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "check",
+            0,
+            "126048f5253f96b4420d6f307366dfeff4f67bb41fefad5df4dea1f2506a6121",
+            "e3c40e4e2d5f1e5dd1ebc89ee1260a1deaf6ccae16e028c1279168c1d831c18f"
+          ],
+          [
+            "remove",
+            0,
+            "ea9d87731443262b7b645e01df25ba4bfa245288ea6cb53e357ba8bf30c1aeb0",
+            "7a4cbe6e6952d2eeb74097c9321cd8bd79d1852863664bac02f937a0e3e239f9"
+          ]
+        ],
+        "cleanSystem": false,
+        "files": 2409,
+        "layout": "1562bb5677b525165dbdf39d193526785d6422a392d6e0cb163e83c0f7be0232",
+        "preserved": true,
+        "projects": 340,
+        "releaseAuthorized": false,
+        "removed": 2409,
+        "runs": {
+          "00": {
+            "pause": true,
+            "rows": 0,
+            "start": true
+          },
+          "01": {
+            "lf": "746b19e37ac502bd4b3a10153e5b0a3b888c455e06a4c180e066be5b8af5dd04",
+            "maxError": 0.0,
+            "packed": "ab589ba1f938f4393b8def99c46b6e0f7b78277222372545a49e087562bfc5a0",
+            "rows": 800
+          }
+        },
+        "setup": "a24ed9c3f35c3e3bc3bebf35fc1b9a392319e7c8504e3cd1f1f998761d1ea332",
+        "target": "win-x64-qt5",
+        "version": "0.0.0.9"
+      }
+    },
+    "linux": {
+      "verifiedSha256": "9c827d1a18aa6ef3ab53b867a76eb1e8e30567c3cb3f2230f876304b86cf7499",
+      "report": {
+        "archive": "569b94a9d8942651636244857ae8132329387f1530dc0748ac7d284862a36fb9",
+        "calls": [
+          [
+            "verify",
+            0,
+            "476ad1ba19d36c69a821c1be3f17a803ac0077a75e106616f4a548df940ca27e",
+            "d328314cf2233eda30aae3071c4d5ba7e92b603a07751fdaaec19aefa9a85d49"
+          ],
+          [
+            "install",
+            0,
+            "7809b66fd01881fbef21341a070ed5e8aaab83a2ea37dccf38dfb8b5e7e46b8b",
+            "8d401c0531ca455f1e6ca6e485871d39fe8d64df398bad099e2853175797af66"
+          ],
+          [
+            "excluded-portal",
+            65,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "875f35e1218d5a262299546d38fb9bdc6172faf8b4be05bd2598dc70f5dfba57"
+          ],
+          [
+            "excluded-dispatcher",
+            65,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "875f35e1218d5a262299546d38fb9bdc6172faf8b4be05bd2598dc70f5dfba57"
+          ],
+          [
+            "excluded-compute",
+            65,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "875f35e1218d5a262299546d38fb9bdc6172faf8b4be05bd2598dc70f5dfba57"
+          ],
+          [
+            "excluded-developer-gui",
+            65,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "875f35e1218d5a262299546d38fb9bdc6172faf8b4be05bd2598dc70f5dfba57"
+          ],
+          [
+            "excluded-developer-console",
+            65,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "875f35e1218d5a262299546d38fb9bdc6172faf8b4be05bd2598dc70f5dfba57"
+          ],
+          [
+            "excluded-developer-compute",
+            65,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "875f35e1218d5a262299546d38fb9bdc6172faf8b4be05bd2598dc70f5dfba57"
+          ],
+          [
+            "check00",
+            0,
+            "3aeab8dc878bc80088c52337d273935d8254ebfebad982583ddbef4caa3943f9",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "run00",
+            0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "check01",
+            0,
+            "e308b528673d84c18aeb959372e34656302491b4c7975196d09848332c420c9b",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "run01",
+            0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "check",
+            0,
+            "80177bc68a8e610c8b42e77359efc5e11662ef6ce7ed742b423d26d26283f664",
+            "d177ab388b2eb3d1451a43252b8f6227cd169fd0816cfb71e6769693b97a1c3f"
+          ],
+          [
+            "remove",
+            0,
+            "36d9ebd825dbf8b413989d8092f330a4ace7310ecc964fba651cce92c8ef92af",
+            "51ce8fcdb31363905572a323beadce804e579c8a38d5e739e24e72e68c3a75c0"
+          ]
+        ],
+        "cleanSystem": false,
+        "files": 2453,
+        "layout": "6e73f363d141ee262de497fd408396d3f3e8af301eb13fc190a233c1bc950f09",
+        "preserved": true,
+        "projects": 340,
+        "releaseAuthorized": false,
+        "removed": 2453,
+        "runs": {
+          "00": {
+            "pause": true,
+            "rows": 0,
+            "start": true
+          },
+          "01": {
+            "lf": "746b19e37ac502bd4b3a10153e5b0a3b888c455e06a4c180e066be5b8af5dd04",
+            "maxError": 0.0,
+            "packed": "ab589ba1f938f4393b8def99c46b6e0f7b78277222372545a49e087562bfc5a0",
+            "rows": 800
+          }
+        },
+        "setup": "413eda80b6d03bb76653add5035493e590a8f8149fa164bb6962f6683a3ed72c",
+        "target": "linux-x64-qt6",
+        "version": "0.0.0.7"
+      }
+    }
+  },
+  "muscles": {
+    "windows": {
+      "reviewSha256": "731043b811af0d017d2e6c566ebee16b85f946bfb635dc08757469012cb83b0c",
+      "console": "6d0ce54fc9e77b7ea882113a002cfc1cab37f29037e5c6a6ba9d4958f7f6a3a4",
+      "cases": {
+        "00-check": {
+          "code": 0,
+          "edges": 1,
+          "skipInterface": 0
+        },
+        "00-run": {
+          "code": 0,
+          "edges": 1,
+          "skipInterface": 0
+        },
+        "00-save": {
+          "code": 0,
+          "edges": 1,
+          "skipInterface": 1
+        },
+        "00probe-check": {
+          "code": 0,
+          "edges": 2,
+          "skipInterface": 0
+        },
+        "00probe-run": {
+          "code": 0,
+          "edges": 2,
+          "skipInterface": 0,
+          "series": {
+            "rows": 800,
+            "packed": "dc9d430ffe4dc61d299829a073bb8b5fdf6218d879272cefbcfea228610d750a",
+            "maxError": 0.0
+          }
+        },
+        "01-check": {
+          "code": 0,
+          "edges": 2,
+          "skipInterface": 0
+        },
+        "01-run": {
+          "code": 0,
+          "edges": 2,
+          "skipInterface": 0,
+          "series": {
+            "rows": 800,
+            "packed": "ab589ba1f938f4393b8def99c46b6e0f7b78277222372545a49e087562bfc5a0",
+            "maxError": 0.0
+          }
+        },
+        "01-save": {
+          "code": 0,
+          "edges": 2,
+          "skipInterface": 1,
+          "series": {
+            "rows": 800,
+            "packed": "ab589ba1f938f4393b8def99c46b6e0f7b78277222372545a49e087562bfc5a0",
+            "maxError": 0.0
+          }
+        }
+      }
+    },
+    "linux": {
+      "reviewSha256": "2d29ea98704fdedc7b72a89da30d044128135059cd281407d06f60b6eb770e05",
+      "console": "e102f0261d3d91706a5ff0500367a944fe61d82117dad5bbda8232a291703efe",
+      "cases": {
+        "00-calculate": {
+          "code": 0,
+          "edges": 1,
+          "skipInterface": 0
+        },
+        "00-check": {
+          "code": 0,
+          "edges": 1,
+          "skipInterface": 0
+        },
+        "00-roundtrip": {
+          "code": 0,
+          "edges": 1,
+          "skipInterface": 1
+        },
+        "01-calculate": {
+          "code": 0,
+          "edges": 2,
+          "skipInterface": 0,
+          "series": {
+            "rows": 800,
+            "packed": "ab589ba1f938f4393b8def99c46b6e0f7b78277222372545a49e087562bfc5a0",
+            "maxError": 0.0
+          }
+        },
+        "01-check": {
+          "code": 0,
+          "edges": 2,
+          "skipInterface": 0
+        },
+        "01-roundtrip": {
+          "code": 0,
+          "edges": 2,
+          "skipInterface": 1,
+          "series": {
+            "rows": 800,
+            "packed": "ab589ba1f938f4393b8def99c46b6e0f7b78277222372545a49e087562bfc5a0",
+            "maxError": 0.0
+          }
+        },
+        "diagnostic00-calculate": {
+          "code": 0,
+          "edges": 2,
+          "skipInterface": 0,
+          "series": {
+            "rows": 800,
+            "packed": "dc9d430ffe4dc61d299829a073bb8b5fdf6218d879272cefbcfea228610d750a",
+            "maxError": 0.0
+          }
+        },
+        "diagnostic00-check": {
+          "code": 0,
+          "edges": 2,
+          "skipInterface": 0
+        }
+      }
+    }
+  },
+  "wizard": {
+    "windows": {
+      "report": "03c72fee696ae3886e3a3632ec878625d2f89c35ac58fa212a8989533727ccba",
+      "standalone": {
+        "target": "win-x64-qt5",
+        "fixture": true,
+        "wizard": true,
+        "accepted": 7,
+        "rejected": 15
+      },
+      "passed": 7,
+      "skipped": [
+        "HttpsStock",
+        "ResumeHttpsStock"
+      ]
+    },
+    "linux": {
+      "report": "2e7fe05fcea1cb68cdeefbca3c3b792fa3c411809997e06d94754b5fd89c6485",
+      "standalone": {
+        "target": "linux-x64-qt6",
+        "fixture": true,
+        "wizard": true,
+        "accepted": 7,
+        "rejected": 15,
+        "checks": [
+          "desktop-only actions",
+          "offline desktop preview before confirmation",
+          "only installed actions offered",
+          "desktop verification",
+          "desktop removal"
+        ]
+      },
+      "passed": 4,
+      "skipped": []
+    }
+  },
+  "initial": {
+    "windows": {
+      "report": "0acf9c701a53967df8e7603d58cf1706a6556163fa0e93147012c11264720573",
+      "projects": 338,
+      "ordinaryProfile": false,
+      "addedFiles": [
+        "cache",
+        "events",
+        "history"
+      ],
+      "exits": {
+        "check-after": 0,
+        "check-before": 0,
+        "console": 65,
+        "gui-native": 2,
+        "gui-offscreen": 0,
+        "install-plan": 0,
+        "install-yes": 0,
+        "remove-yes": 0,
+        "verify": 0
+      },
+      "archive": "aa13b25eb8d1a1d43da1d252748b7115c542dfd5f38b4c891920644d315af62e",
+      "layout": "88e25946d68695b0f804c256a126dc02c9391246f29623310f50a57c6f2a8126",
+      "setup": "a24ed9c3f35c3e3bc3bebf35fc1b9a392319e7c8504e3cd1f1f998761d1ea332",
+      "installedFiles": 2396,
+      "consoleCalculated": false,
+      "consoleRefusal": "NeuroModelerLauncher: unexpected directory",
+      "control": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+      "guiDiagnostic": {
+        "CSNM.Output.txt": {
+          "maxError": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rows": 3200,
+          "sha256": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484"
+        },
+        "IaF.Output.txt": {
+          "maxError": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rows": 3200,
+          "sha256": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d"
+        },
+        "PGenerator.Output.txt": {
+          "maxError": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rows": 3200,
+          "sha256": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+        }
+      },
+      "evidence": "5d93abecec665dca52635e8110f68fb059da9b227ad2911c83abb2e438f6ff1d",
+      "externalDiagnosticPlugin": "54097626faae718a4bc8e436c85b4ded8f8fb7051b2b9563a29aee4ed5c32b7b",
+      "installationRemoved": true,
+      "projectsPreserved": true
+    },
+    "linux": {
+      "report": "b03d4bbcaba1e6d710450454f5e8e52e271f55652c6e354493d55784a4c06ae1",
+      "projects": 338,
+      "archive": "65bb61a718e79e2aabf544f84e376b315cc135833c6d98dcfec61d98a37952d5",
+      "layout": "f8cbc981c28632c12bcc69ae58c617e409d7a02d4c66ffa702e57d00322c3e9a",
+      "setup": "413eda80b6d03bb76653add5035493e590a8f8149fa164bb6962f6683a3ed72c",
+      "files": 2440,
+      "privateDataPreserved": true,
+      "signals": {
+        "rows": 3200,
+        "columns": 9,
+        "hz": 8000,
+        "exact": true,
+        "inputsUnchanged": true,
+        "installationUnchanged": true,
+        "reference": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+        "t1": "reconstructed as t0 + 1/8000",
+        "trace": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e"
+      }
+    }
+  },
+  "cliQt5": {
+    "report": "363bdda2230913683d5d89bfaedd334b2f3bfcafc29217ab10439ef9c4395244",
+    "setup": "413eda80b6d03bb76653add5035493e590a8f8149fa164bb6962f6683a3ed72c",
+    "fixture": {
+      "accepted": 7,
+      "fixture": true,
+      "rejected": 15,
+      "target": "linux-x64-qt5",
+      "wizard": false
+    }
+  }
+}

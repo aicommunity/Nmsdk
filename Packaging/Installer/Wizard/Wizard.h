@@ -16,6 +16,7 @@ struct Form {
     std::string text[Count];
     int action = 0, format = 0, platform = 0, mode = 0;
     bool addon = false;
+    bool desktopMedium = false;
 };
 struct Row {
     Field id;
