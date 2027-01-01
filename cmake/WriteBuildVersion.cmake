@@ -2,6 +2,10 @@ if(NOT DEFINED SOURCE_DIR OR NOT DEFINED OUTPUT_HEADER OR NOT DEFINED OUTPUT_SOU
   message(FATAL_ERROR "WriteBuildVersion requires SOURCE_DIR, OUTPUT_HEADER, and OUTPUT_SOURCE")
 endif()
 
+if(NOT "${EXPECTED_VERSION}" STREQUAL "" AND NOT "${EXPECTED_VERSION}" STREQUAL "$ENV{NMSDK_RELEASE_VERSION}")
+  message(FATAL_ERROR "NMSDK_RELEASE_VERSION changed after distribution configuration")
+endif()
+
 set(_version "0.0.0.0 (unknown:unknown)")
 set(_git_executable "${GIT_EXECUTABLE}")
 if(NOT _git_executable OR NOT EXISTS "${_git_executable}")
