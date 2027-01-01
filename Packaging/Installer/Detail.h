@@ -21,6 +21,8 @@ struct Layout {
     std::array<unsigned,4> number{};
     Blob setup, base, developer;
     bool standalone = false;
+    bool components = false;
+    selection::Choices requested{};
     std::map<std::string, Blob> parts;
     std::map<std::string, FileInfo> files;
 };
@@ -81,9 +83,12 @@ struct Activation {
 void prepareCreate(const Store&);
 Activation activeVersions(const Store&, bool allowRemoving);
 Layout load(const Store&, const fs::path&, const std::string& pin);
+Layout installed(const Store&, const fs::path& directory, const std::string& id);
+void selectParts(Layout&, selection::Choices);
+std::string activationId(const Layout&, bool developer);
 Layout medium(const Store&, const Source&, const Hooks&);
 void consume(const Layout&, const Source&, const fs::path& dest, bool developer,
-             const fs::path& previousBase, const Hooks&);
+             const fs::path& previousBase, const Hooks&, const Layout* previous = nullptr);
 enum class TreeKind { installed, executionCopy };
 void verifyTree(const Layout&, const fs::path& dest, bool developer, const Hooks&,
                 TreeKind = TreeKind::installed);

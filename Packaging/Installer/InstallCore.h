@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Selection.h"
 #include <cstdint>
 #include <filesystem>
 #include <functional>
@@ -25,7 +26,7 @@ struct Store {
     std::vector<std::string> approved; // SHA-256 pins from the release authority, including installed versions
 };
 
-enum class Action { create, addDeveloper, update };
+enum class Action { create, addDeveloper, update, change };
 enum class Media { full, lite, standalone };
 struct Source {
     fs::path expanded;  // Exact expanded Full, Lite or standalone media
@@ -34,6 +35,7 @@ struct Source {
     // Lite only. Return a checked local regular file for this release key.
     // The core verifies every byte before publishing anything.
     std::function<fs::path(const std::string& key, std::uint64_t size, const std::string& sha256)> acquire;
+    selection::Choices requested{}; // Explicit selection for a component medium.
 };
 
 struct Hooks {

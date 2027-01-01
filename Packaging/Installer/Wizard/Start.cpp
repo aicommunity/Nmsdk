@@ -297,6 +297,12 @@ Start::Start(const model::Plan& plan,const fs::path& data,DestinationKind choice
     auto& d=*data_;
     d.common={"--launch","--root",(store.parent/store.folder).u8string(),"--data",data.u8string(),
               "--target",store.target,"--approved",p.pin,"--edition",p.developer?"developer":"base"};
+    // A concurrent change can keep the same release pin and Developer flag.
+    // Bind both child launches to the exact component set shown by the wizard.
+    if (p.requested.any()) {
+        check(!p.activation.empty());
+        d.common.insert(d.common.end(),{"--activation",p.activation});
+    }
     d.deadline=Clock::now()+std::chrono::minutes(3);
     auto args=d.common;
     if (choice==DestinationKind::designer) {

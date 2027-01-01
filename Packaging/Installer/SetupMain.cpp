@@ -1,4 +1,5 @@
 #include "SetupModel.h"
+#include "Detail.h"
 #ifdef NMSDK_SETUP_LAUNCH
 #include "LaunchCli.h"
 #endif
@@ -109,14 +110,15 @@ const char* jsonBool(bool flag) { return flag ? "true" : "false"; }
 
 constexpr Operation operations[] = {
     Operation::install, Operation::developer, Operation::update,
-    Operation::rollback, Operation::remove, Operation::check, Operation::verify
+    Operation::rollback, Operation::remove, Operation::check, Operation::verify, Operation::change
 };
 const char* help = R"(NeuroModelerSetup   Мастер установки NeuroModeler в личную папку
 
 Для запуска текстового мастера укажите --interactive. Справка выводится по --help.
 В командной строке первой укажите одну операцию.
   install    установить базовую версию в новую папку
-  developer  добавить средства разработчика к тому же выпуску
+  developer  добавить средства разработчика к тому же выпуску прежней схемы
+  change     изменить состав установки того же выпуска (опись версии 3)
   update     обновить с сохранением прежней версии и набора компонентов
   rollback   обменять текущую и предыдущую версии
   remove     удалить установленные версии, сохранив изменённые файлы
@@ -126,7 +128,12 @@ const char* help = R"(NeuroModelerSetup   Мастер установки NeuroM
   --target ABI      win-x64-qt5 или linux-x64-qt5, linux-x64-qt6
   --approved SHA256 одобренная сумма layout.json, повторите для прежних выпусков
   --root DIR        полный путь установки. Для verify не указывается
-  --mode full|lite|standalone  для install, update, verify (developer только full и lite)
+  --mode full|lite|standalone  для install, update, verify (developer и change только full и lite)
+  --preset NAME     desktop, researcher, reading, server или complete
+  --components LIST вместо набора укажите имена через запятую без пробелов
+                    designer,console,examples,course,publications,control,compute,developer
+  Для описи версии 3 укажите набор или список при install, change или verify.
+  Без выбора verify Full проверяет все архивы. При update прежний состав сохраняется.
   --medium DIR      папка распакованного носителя, по умолчанию рядом с установщиком
   --origin SHA256=HTTPS_ROOT   утверждённые сумма и адрес Lite с завершающей /
   --scratch DIR     личная папка временных файлов Lite, обязательна для verify
@@ -171,7 +178,13 @@ Options parse(const Words& args) {
                 store.folder=root.filename();
             } else if (k=="--target") store.target=v;
             else if (k=="--approved") store.approved.push_back(v);
-            else if (k=="--mode") {
+            else if (k=="--preset" || k=="--components") {
+                require(r.requested.none(),"Укажите либо набор, либо перечень компонентов.");
+                try { r.requested=selection::parse(v,k=="--preset"); }
+                catch (const std::invalid_argument&) {
+                    throw Error(Code::invalid,"Проверьте название набора или список компонентов без повторов.");
+                }
+            } else if (k=="--mode") {
                 require(v=="full" || v=="lite" || v=="standalone","Укажите вариант full, lite или standalone.");
                 r.media = v=="standalone" ? Media::standalone : v=="full" ? Media::full : Media::lite;
             } else if (k=="--medium") r.medium=selectedPath(v);
@@ -205,14 +218,14 @@ Options wizard() {
     write("\nNeuroModeler   Установка в личную папку\n"
           "Сохраните проекты и закройте программы перед изменениями.\n"
           "Только NeuroModeler устанавливает Проектировщик, консоль и примеры без сети.\n"
-          "Full содержит базу и дополнение. Его можно использовать без сети.\n"
+          "Full содержит все части. Его можно использовать без сети.\n"
           "Lite получает нужные архивы по утверждённому адресу HTTPS.\n"
-          "Средства разработчика добавляются отдельно после установки базы.\n"
+          "Для выпуска с выбором компонентов можно изменить состав после установки.\n"
           "Если у вас архив ZIP, сначала распакуйте его целиком в отдельную папку.\n"
           "Знак ! завершает ввод. Во время операции для отмены нажмите Ctrl+C.\n\n");
     unsigned index=0;
     for (auto op : operations) write(std::to_string(++index)+". "+title(op)+"\n");
-    const auto op = operations[choice("Выберите действие [1–7]","1234567")[0]-'1'];
+    const auto op = operations[choice("Выберите действие [1–8]","12345678")[0]-'1'];
     Words args{command(op),"--target"};
 #ifdef _WIN32
     args.push_back("win-x64-qt5");
@@ -237,12 +250,29 @@ Options wizard() {
         const auto format=choice("Какой комплект получен?  1. Full   2. Lite   3. Только NeuroModeler","123");
         const bool lite=format=="2";
         args.insert(args.end(),{"--mode",lite ? "lite" : format=="3" ? "standalone" : "full"});
+        bool selectable=false;
+        if (format!="3" && (op==Operation::install || op==Operation::change || op==Operation::verify)) {
+            const auto directory=path.empty() ? executableFolder() : selectedPath(path);
+            // Presentation hint only. Plan authenticates the complete medium.
+            selectable=detail::readText(directory/"layout.json",16u*1024u*1024u)
+                            .rfind("{\"distribution\":\"components\",",0)==0;
+        }
+        if (selectable) {
+            write("1. Только NeuroModeler   2. Рабочее место исследователя\n"
+                  "3. Курс и публикации    4. Вычислительный узел    5. Все компоненты\n");
+            auto preset=choice("Начальный набор [1–5]","12345")[0]-'1';
+            auto initial=selection::preset(static_cast<selection::Preset>(preset));
+            write("Начальный выбор   "+selection::list(initial)+"\n"
+                  "Доступны designer,console,examples,course,publications,control,compute,developer\n");
+            const auto list=read("Измените список целиком или нажмите Enter, чтобы оставить выбранный набор");
+            args.insert(args.end(),{"--components",list.empty()?selection::list(initial):list});
+        }
         if (lite) {
             write("Используйте только адрес для выбранного выпуска из того же сообщения издателя.\n");
             args.insert(args.end(),{"--origin",read("Сумма и адрес в формате SHA256=https://сервер/папка/")});
             if (op==Operation::verify) {
                 args.insert(args.end(),{"--scratch",read("Личная папка для временных архивов")});
-                if (choice("Что проверить?  1. База   2. База и дополнение","12")=="2")
+                if (!selectable && choice("Что проверить?  1. База   2. База и дополнение","12")=="2")
                     args.push_back("--verify-developer");
             }
         }
@@ -265,6 +295,12 @@ void show(const Plan& plan) {
         write(std::string("Комплект   ")+(r.media==Media::standalone ? "Только NeuroModeler " : r.media==Media::lite ? "Lite " : "Full ")+r.medium.u8string()+"\n");
     if (op!=Operation::check && !p.version.empty()) write("Выбрано   "+edition(p.version,p.developer)+"\n");
     if (p.standalone || p.previousStandalone) write("Отдельная установка NeuroModeler с консолью и примерами.\n");
+    if (p.requested.any()) {
+        const auto choice=selection::resolve(p.requested);
+        write("Явный выбор   "+selection::list(choice.requested)+"\n");
+        if (choice.automatic().any()) write("По зависимостям   "+selection::list(choice.automatic())+"\n");
+        if (choice.portal) write("Для выбранных разделов добавляется общая веб-программа.\n");
+    }
     if (!p.pin.empty()) write("SHA-256 описания   "+p.pin+"\n");
     if (op==Operation::remove) {
         if (p.resumingRemoval) write("Ранее начатое удаление будет продолжено.\n");
@@ -306,6 +342,14 @@ std::string summary(const Plan& plan, bool planned, const Outcome& done) {
       << ",\"candidateBytes\":" << p.candidateBytes << ",\"runtimeBytes\":" << p.runtimeBytes
       << ",\"downloadBytes\":" << p.downloadBytes;
     if (p.standalone || p.previousStandalone) s << ",\"standalone\":true";
+    if (p.requested.any()) {
+        const auto choice=selection::resolve(p.requested);
+        s << ",\"activation\":" << quote(p.activation)
+          << ",\"requested\":" << quote(selection::list(p.requested))
+          << ",\"installed\":" << quote(selection::list(choice.installed))
+          << ",\"automatic\":" << quote(selection::list(choice.automatic()))
+          << ",\"portal\":" << jsonBool(choice.portal);
+    }
     if (!planned && r.action==Operation::remove)
         s << ",\"removed\":" << done.removal.removed << ",\"retained\":" << done.removal.retained
           << ",\"folderRemains\":" << jsonBool(done.removal.folderRemains);

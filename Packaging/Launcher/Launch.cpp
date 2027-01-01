@@ -236,13 +236,14 @@ std::vector<std::string> translate(const Request& req,const Plan& plan) {
 Prepared::Prepared(const Request& request) : session(request.installation) {
     const auto& version = session.version();
     const auto role = program(request.entry);
-    auto source = load(request.installation,version.program.parent_path()/"layout.json",version.pin);
+    const auto slot = version.program.parent_path();
+    const auto id = slot.filename().string();
+    auto source = installed(request.installation,slot,id);
     const auto found = source.files.find(role);
     const bool developer = request.entry.find("developer-")==0;
     require(found!=source.files.end() && found->second.executable && found->second.developer==developer &&
             (!developer || version.developer),"entry unavailable in this edition",Code::unavailable);
     verifyTree(source,version.program,version.developer,{});
-    const auto id = version.pin + (version.developer ? "d" : "b");
     plan_.runtime = request.data/"Runtime"/id;
 #ifdef _WIN32
     const auto fits = [&](const std::string& name){

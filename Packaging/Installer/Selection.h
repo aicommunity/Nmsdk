@@ -1,6 +1,8 @@
 #pragma once
 
+#include <array>
 #include <bitset>
+#include <string>
 #include <cstddef>
 #include <initializer_list>
 #include <stdexcept>
@@ -43,8 +45,7 @@ struct Selection {
     Choices automatic() const { return installed & ~requested; }
 };
 
-// Same resolution for Lite and Full. This describes logical components, not
-// a verified payload. The current schema 1 layout cannot install subsets.
+// Same resolution for Lite and Full. Verified subsets require a schema 3 layout.
 inline Selection resolve(Choices requested)
 {
     if (requested.none()) throw std::invalid_argument("Select at least one component");
@@ -59,5 +60,61 @@ inline Selection resolve(Choices requested)
 
 // Fixed offline medium. A matching choice in Lite or Full remains editable.
 inline Selection standalone() { return resolve(preset(Preset::desktop)); }
+
+// The order of component names defines the persisted mask (bit 0 = Designer).
+inline constexpr std::array<const char*,8> names{{"designer","console","examples","course",
+                                                 "publications","control","compute","developer"}};
+static_assert(names.size()==static_cast<std::size_t>(Component::count));
+inline constexpr std::array<const char*,10> archives{{"common","compute","console","control","course",
+                                                        "designer","developer","examples","portal","publications"}};
+inline constexpr std::array<const char*,5> presets{{"desktop","researcher","reading","server","complete"}};
+
+inline Choices parse(const std::string& list, bool isPreset)
+{
+    if (isPreset) {
+        for (std::size_t i=0; i<presets.size(); ++i)
+            if (list==presets[i]) return preset(static_cast<Preset>(i));
+        throw std::invalid_argument("Unknown preset");
+    }
+    Choices result;
+    std::size_t pos=0;
+    for (;;) {
+        const auto comma=list.find(',',pos);
+        const auto name=list.substr(pos,comma-pos);
+        std::size_t bit=0;
+        while (bit<names.size() && names[bit]!=name) ++bit;
+        if (bit==names.size() || result.test(bit)) throw std::invalid_argument("Unknown or duplicate component");
+        result.set(bit);
+        if (comma==std::string::npos) break;
+        pos=comma+1;
+    }
+    return result;
+}
+
+inline Choices legacy(bool developer)
+{
+    auto all = preset(Preset::complete);
+    all.set(static_cast<std::size_t>(Component::developer),developer);
+    return all;
+}
+
+inline std::string list(Choices set)
+{
+    std::string result;
+    for (std::size_t i=0;i<names.size();++i) if (set.test(i)) {
+        if (!result.empty()) result += ',';
+        result += names[i];
+    }
+    return result;
+}
+
+inline bool needs(const Selection& selected, const std::string& part)
+{
+    if (part=="common") return true;
+    if (part=="portal") return selected.portal;
+    for (std::size_t i=0;i<names.size();++i)
+        if (part==names[i]) return selected.installed.test(i);
+    return false;
+}
 
 } // namespace nm::setup::selection

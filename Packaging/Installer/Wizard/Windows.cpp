@@ -17,6 +17,7 @@
 namespace nm::setup::wizard {
 namespace {
 constexpr int Third=20, Change=21, Exit=22, Confirm=23, Addon=24, First=40, Pick=60, Body=80, Details=81;
+constexpr int Option=90;
 std::wstring wide(const std::string& value) { return fs::u8path(value).native(); }
 std::string value(HWND control) {
     std::wstring s(static_cast<size_t>(GetWindowTextLengthW(control))+1,L'\0');
@@ -42,6 +43,7 @@ class Window {
     int dpi=96, full=0, offset=0;
     struct Line { HWND label=nullptr, box=nullptr, pick=nullptr; };
     std::array<Line,Count> lines_{};
+    std::array<HWND,componentLabels.size()> choices{};
     std::vector<HWND> generated;
     Page page;
     int px(int n) const { return MulDiv(n,dpi,96); }
@@ -100,6 +102,14 @@ class Window {
         }
         if (addon) f.addon=chosen(addon);
     }
+    void updateChoices() {
+        page=wizard.page();
+        for (std::size_t i=0;i<choices.size();++i)
+            SendMessageW(choices[i],BM_SETCHECK,wizard.form.requested.test(i)?BST_CHECKED:BST_UNCHECKED,0);
+        SendMessageW(lines_[PresetId].box,CB_SETCURSEL,wizard.form.preset,0);
+        SetWindowTextW(details,wide(lines(page.details)).c_str());
+        EnableWindow(next,page.canAdvance);
+    }
     void pick(Field field) {
         IFileOpenDialog* dialog=nullptr;
         if (FAILED(CoCreateInstance(CLSID_FileOpenDialog,nullptr,CLSCTX_INPROC_SERVER,IID_PPV_ARGS(&dialog)))) return;
@@ -123,6 +133,7 @@ class Window {
         for (auto h:generated) DestroyWindow(h);
         generated.clear();
         lines_={};
+        choices={};
         details=confirm=addon=status=bar=nullptr;
         offset=0;
         page=wizard.page();
@@ -135,7 +146,7 @@ class Window {
         ShowWindow(close,wizard.stage()==Stage::done || wizard.stage()==Stage::live?SW_HIDE:SW_SHOW);
         SetWindowTextW(close,wizard.busy()?L"Прервать":L"Отмена");
         EnableWindow(close,TRUE);
-        EnableWindow(next,!page.ask);
+        EnableWindow(next,!page.ask && page.canAdvance);
         const auto& f=wizard.form;
         for (const auto& row:page.fields) {
             const auto id=row.id;
@@ -144,7 +155,7 @@ class Window {
             if (!row.options.empty()) {
                 line.box=create(content,L"COMBOBOX","",CBS_DROPDOWNLIST|WS_TABSTOP|WS_VSCROLL,First+id);
                 for (auto& s : row.options) SendMessageW(line.box,CB_ADDSTRING,0,LPARAM(wide(s).c_str()));
-                int index=id==ActionId?f.action:id==Format?f.format:id==StartMode?f.mode:f.platform;
+                int index=id==ActionId?f.action:id==Format?f.format:id==StartMode?f.mode:id==PresetId?f.preset:f.platform;
                 SendMessageW(line.box,CB_SETCURSEL,index,0);
             } else {
                 DWORD style=id==Pins ? ES_MULTILINE|ES_WANTRETURN|ES_AUTOVSCROLL|WS_VSCROLL : ES_AUTOHSCROLL;
@@ -157,6 +168,12 @@ class Window {
             addon=create(content,L"BUTTON","Проверить также дополнение Developer",WS_TABSTOP|BS_AUTOCHECKBOX,Addon);
             SendMessageW(addon,BM_SETCHECK,f.addon?BST_CHECKED:BST_UNCHECKED,0);
         }
+        if (lines_[PresetId].box) {
+            for (std::size_t i=0;i<choices.size();++i) {
+                choices[i]=create(content,L"BUTTON",componentLabels[i],WS_TABSTOP|BS_AUTOCHECKBOX,Option+int(i));
+                SendMessageW(choices[i],BM_SETCHECK,f.requested.test(i)?BST_CHECKED:BST_UNCHECKED,0);
+            }
+        }
         if (!page.details.empty()) details=create(content,L"EDIT",lines(page.details),
               WS_TABSTOP|ES_MULTILINE|ES_READONLY|WS_VSCROLL|ES_AUTOVSCROLL,Details,true);
         if (page.ask) confirm=create(content,L"BUTTON",confirmation(),WS_TABSTOP|BS_AUTOCHECKBOX,Confirm);
@@ -167,6 +184,7 @@ class Window {
         }
         layout();
         auto target=focus?GetDlgItem(content,focus):nullptr;
+        if (!target) target=lines_[PresetId].box;
         if (!target) target=lines_[StartMode].box;
         if (!target && wizard.stage()==Stage::live) target=page.next.empty()?details:next;
         if (!target) target=lines_[ActionId].box ? lines_[ActionId].box : wizard.busy()?close : confirm?confirm:next;
@@ -203,6 +221,15 @@ class Window {
                 y+=h+px(11);
             }
             if (addon) { place(addon,0,inner,px(28)); y+=px(38); }
+            if (lines_[PresetId].box) {
+                const int width=inner/2;
+                for (std::size_t i=0;i<choices.size();i+=2) {
+                    place(choices[i],0,width,px(28));
+                    place(choices[i+1],width,inner-width,px(28));
+                    y+=px(33);
+                }
+                y+=px(6);
+            }
             if (details) {
                 const auto dh=std::max(px(140),area-y-px(confirm?60:17));
                 place(details,0,inner,dh); y+=dh+px(10);
@@ -256,9 +283,18 @@ class Window {
         } else if (id==Change) {
             wizard.back(); rebuild();
         } else if (id==Confirm && event==BN_CLICKED) EnableWindow(next,chosen(confirm));
-        else if (id>=First && id<=First+StartMode &&
+        else if (id>=Option && id<Option+int(choices.size()) && event==BN_CLICKED) {
+            const auto i=std::size_t(id-Option);
+            wizard.form.chooseComponent(i,chosen(choices[i]));
+            updateChoices();
+        } else if (id>=First && id<=First+PresetId &&
                  (event==CBN_SELENDOK || (event==CBN_SELCHANGE &&
                     !SendMessageW(lines_[id-First].box,CB_GETDROPPEDSTATE,0,0)))) {
+            if (id==First+PresetId) {
+                wizard.form.choosePreset(int(SendMessageW(lines_[PresetId].box,CB_GETCURSEL,0,0)));
+                updateChoices();
+                return;
+            }
             read();
             if (id!=First+Platform) PostMessageW(top,WM_APP+1,id,0);
         } else if (id>=Pick && id<Pick+Count && event==BN_CLICKED) pick(Field(id-Pick));
@@ -373,7 +409,7 @@ public:
             const auto focused=GetFocus();
             const auto field=focused?GetDlgCtrlID(focused)-First:-1;
             if (msg.message==WM_KEYDOWN && (msg.wParam==VK_ESCAPE || msg.wParam==VK_RETURN) &&
-                field>=0 && field<=StartMode && SendMessageW(focused,CB_GETDROPPEDSTATE,0,0)) {
+                field>=0 && field<=PresetId && SendMessageW(focused,CB_GETDROPPEDSTATE,0,0)) {
                 DispatchMessageW(&msg); // The combo accepts or restores its own selection.
                 continue;
             }
@@ -382,6 +418,7 @@ public:
                 if (focused==lines_[StartMode].box && focused) { SetFocus(next);continue; }
                 auto focus=GetFocus();
                 if (focus==back || focus==close || focus==confirm || focus==addon ||
+                    (GetDlgCtrlID(focus)>=Option && GetDlgCtrlID(focus)<Option+int(choices.size())) ||
                     (GetDlgCtrlID(focus)>=Pick && GetDlgCtrlID(focus)<Pick+Count)) SendMessageW(focus,BM_CLICK,0,0);
                 else handle(Third,0);
                 continue;

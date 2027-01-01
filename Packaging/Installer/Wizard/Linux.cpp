@@ -6,6 +6,7 @@
 #include <QCheckBox>
 #include <QDialog>
 #include <QFileDialog>
+#include <QGridLayout>
 #include <QLabel>
 #include <QLineEdit>
 #include <QPlainTextEdit>
@@ -51,6 +52,7 @@ class Window final : public QDialog {
     QProgressBar* bar=nullptr;
     QCheckBox* confirm=nullptr;
     QCheckBox* addon=nullptr;
+    std::array<QCheckBox*,componentLabels.size()> choices{};
     std::array<QWidget*,Count> boxes{};
     QTimer timer;
     void read() {
@@ -67,11 +69,20 @@ class Window final : public QDialog {
         }
         if (addon) f.addon=addon->isChecked();
     }
+    void updateChoices() {
+        page=wizard.page();
+        for (std::size_t i=0;i<choices.size();++i)
+            choices[i]->setChecked(wizard.form.requested.test(i));
+        static_cast<QComboBox*>(boxes[PresetId])->setCurrentIndex(wizard.form.preset);
+        details->setPlainText(q(page.details));
+        next->setEnabled(page.canAdvance);
+    }
     void render(Field focus=ActionId) {
         auto old=scroll->takeWidget();
         if (old) {old->hide();old->deleteLater();}
         page=wizard.page();
         boxes={};
+        choices={};
         addon=confirm=nullptr;
         details=nullptr;
         status=nullptr;
@@ -91,8 +102,10 @@ class Window final : public QDialog {
             if (!row.options.empty()) {
                 auto combo=new QComboBox;
                 for (auto& s : row.options) combo->addItem(q(s));
-                combo->setCurrentIndex(id==ActionId?wizard.form.action:id==Format?wizard.form.format:id==StartMode?wizard.form.mode:wizard.form.platform);
-                connect(combo,qOverload<int>(&QComboBox::activated),this,[this,id](int) {
+                combo->setCurrentIndex(id==ActionId?wizard.form.action:id==Format?wizard.form.format:
+                                       id==StartMode?wizard.form.mode:id==PresetId?wizard.form.preset:wizard.form.platform);
+                connect(combo,qOverload<int>(&QComboBox::activated),this,[this,id](int index) {
+                    if (id==PresetId) { wizard.form.choosePreset(index); updateChoices(); return; }
                     read(); if (id!=Platform) render(id);
                 });
                 boxes[id]=combo;
@@ -127,6 +140,20 @@ class Window final : public QDialog {
             addon->setChecked(wizard.form.addon);
             list->addWidget(addon);
         }
+        if (boxes[PresetId]) {
+            auto grid=new QGridLayout;
+            list->addLayout(grid);
+            for (std::size_t i=0;i<choices.size();++i) {
+                auto box=new QCheckBox(q(componentLabels[i]));
+                choices[i]=box;
+                grid->addWidget(box,int(i/2),int(i%2));
+                box->setChecked(wizard.form.requested.test(i));
+                connect(box,&QCheckBox::clicked,this,[this,i](bool on) {
+                    wizard.form.chooseComponent(i,on);
+                    updateChoices();
+                });
+            }
+        }
         if (!page.details.empty()) {
             details=new QPlainTextEdit(q(page.details));
             details->setReadOnly(true);
@@ -149,13 +176,14 @@ class Window final : public QDialog {
         scroll->setWidget(pane);
         next->setText(q(page.next));
         next->setVisible(!page.next.empty());
-        next->setEnabled(!page.ask);
+        next->setEnabled(!page.ask && page.canAdvance);
         back->setText(q(page.back));
         back->setVisible(!page.back.empty());
         closeButton->setText(wizard.busy()?QStringLiteral("Прервать"):QStringLiteral("Отмена"));
         closeButton->setEnabled(true);
         closeButton->setVisible(wizard.stage()!=Stage::done && wizard.stage()!=Stage::live);
         if (boxes[focus]) boxes[focus]->setFocus();
+        else if (boxes[PresetId]) boxes[PresetId]->setFocus();
         else if (boxes[StartMode]) boxes[StartMode]->setFocus();
         else if (wizard.busy()) closeButton->setFocus();
         else if (confirm) confirm->setFocus();
@@ -252,6 +280,13 @@ public:
     void abort(){ closeButton->click(); }
     void approve(){ confirm->click(); }
     void extension(){ addon->click(); }
+    void toggle(std::size_t i){ choices.at(i)->click(); }
+    selection::Choices checked() const {
+        selection::Choices result;
+        for (std::size_t i=0;i<choices.size();++i)
+            result.set(i,choices[i] && choices[i]->isChecked());
+        return result;
+    }
     bool enabled(){return next->isEnabled();}
     std::string pageText(){return details?value(details->toPlainText()):std::string();}
     void capture(const std::string& number){

@@ -617,13 +617,27 @@ class Delivery(unittest.TestCase):
         item = self.data["linuxHostSetup"]
         self.assertFalse(any(item[k] for k in ("releaseAuthorized", "cleanSystem", "physicalScreen", "externalHttps")))
         self.assertEqual(item["invalid"], {"value": 7, "rc": 1})
-        for path, digest in item["sources"].items():
+        # The older host media keep their own source pins. Component selection
+        # changed Linux.cpp, so require a separate replay on the current code.
+        replay = json.loads((DOC / "ComponentEvidence.json").read_bytes(),
+                            object_pairs_hook=json_object)["linuxHostReplay"]
+        self.assertEqual(replay["previousSources"], item["sources"])
+        self.assertEqual(set(replay["sources"]), set(item["sources"]))
+        self.assertEqual(replay["invalid"], item["invalid"])
+        self.assertEqual(set(replay["ui"]), set(item["ui"]))
+        for path, digest in replay["sources"].items():
             self.assertIn(path, ("Packaging/Installer/Wizard.cmake", "Packaging/Installer/Wizard/Linux.cpp"))
             raw = (DOC.parents[1] / path).read_bytes().replace(b"\r\n", b"\n")
             self.assertEqual(sha256(raw).hexdigest(), digest)
         self.assertEqual(len(item["sources"]), 2)
         for label, sequence in (("Default", [5, 6, 5]), ("Qt5", [6, 5, 6]), ("Qt6", [6, 5, 6])):
             trial = item["ui"][label]
+            current = replay["ui"][label]
+            self.assertEqual(current["sequence"], sequence)
+            self.assertEqual((current["checked"], current["test"]), (17, "InstallCore.Wizard"))
+            self.assertEqual(current["hostQt"], 6 if label=="Qt6" else 5)
+            self.assertEqual(current["result"], trial["result"])
+            check_sha(current["log"])
             self.assertEqual(trial["sequence"], sequence)
             self.assertEqual((trial["test"], trial["checked"]), ("InstallCore.Wizard", 17))
             check_sha(trial["log"])

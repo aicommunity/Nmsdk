@@ -6,7 +6,7 @@ namespace nm::launcher {
 int launch(const std::vector<std::string>& words) try {
     if (words.size()==1 && words.front()=="--help") {
         std::cout << "NeuroModelerLauncher --root DIR --data DIR --target ABI --approved INDEX_SHA256 "
-                     "[--approved INDEX_SHA256]... [--edition base|developer] ENTRY -- [ARGUMENTS...]\n"
+                     "[--approved INDEX_SHA256]... [--edition base|developer] [--activation ID] ENTRY -- [ARGUMENTS...]\n"
                      "gui, console, portal, dispatcher, compute, developer-gui, developer-console, developer-compute\n"
                      "Use @default for --console, --gui, --fig5, --iris2022, --workspace.\n";
         return 0;
@@ -30,6 +30,11 @@ int launch(const std::vector<std::string>& words) try {
         edition=option("--edition");
         if (edition!="base" && edition!="developer") throw Error(Code::invalid,"invalid expected edition");
     }
+    std::string activation;
+    if (i<words.size() && word(i)=="--activation") {
+        activation=option("--activation");
+        if (activation.size()!=65) throw Error(Code::invalid,"invalid expected activation");
+    }
     if (i+1>=words.size() || word(i+1)!="--" || request.installation.approved.empty())
         throw Error(Code::invalid,"missing release, role or --");
     request.entry = word(i);
@@ -37,9 +42,11 @@ int launch(const std::vector<std::string>& words) try {
     // A same-pin Developer switch must not prepare a different execution
     // copy. Keep the read lease across the check and Prepared's own lock.
     std::unique_ptr<Session> reviewed;
-    if (!edition.empty()) {
+    if (!edition.empty() || !activation.empty()) {
         reviewed=std::make_unique<Session>(request.installation);
-        if (edition!=(reviewed->version().developer?"developer":"base"))
+        if (!activation.empty() && activation!=reviewed->version().program.parent_path().filename().string())
+            throw Error(Code::changed,"active selection changed");
+        if (!edition.empty() && edition!=(reviewed->version().developer?"developer":"base"))
             throw Error(Code::changed,"active edition changed");
     }
     Prepared run(request);
