@@ -17,6 +17,19 @@
 
 В Windows длительность серии с записью составила 9,960–10,568 с, без неё 7,647–8,222 с. Разность медиан равна 1,938 с. В Linux диапазоны 10,647–10,830 с и 10,378–10,846 с пересекаются. При таком объёме выборки нельзя установить устойчивость малой разницы. Разность размеров файлов составляет ровно один байт на строку. В обеих системах записаны три файла по 3 200 строк.
 
+### Как продолжить серию после паузы
+
+При запуске **Calculate → Run N steps** задаётся число дополнительных тактов. Для повторения Fig5 после **Reset** задайте 3 200. Во время выполнения нажмите **Pause** и запишите число из сообщения **Step run stopped after … model steps.** Сообщение показывается восемь секунд. После остановки выполните один **Step**. Чтобы закончить эксперимент в момент 0,400 с, снова выберите **Run N steps**. Из 3 200 вычтите число уже выполненных тактов, включая одиночный шаг. Если серия началась с другого состояния, учтите и предшествующие такты. Повторный **Reset** вернул бы модель к началу.
+
+В [испытании паузы](PauseResume.json) команда ставилась в очередь при первом сообщении о выполнении не менее 1 000 тактов. Первое сообщение после этой границы появляется в конце очередной группы шагов. Число в нём может отличаться между запусками.
+
+| Система | Выполнено при запросе | Выполнено после остановки | До возврата команды Pause, мс | После Step | Задано для продолжения |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Windows | 1 003 | 1 003 | 8,23 | 1 004 | 2 196 |
+| Ubuntu 22.04.5 | 1 001 | 1 001 | 11,12 | 1 002 | 2 198 |
+
+В каждой системе время модели оставалось неизменным во время паузы. В частности, после чтения графика обработка событий продолжалась ещё 250 мс. Сразу после паузы, после одиночного шага и в конце серии обе кривые совпали с соответствующими участками серверной записи. Из трёх файлов регистратора восстановлены все 3 200 строк с девятью числами в каждой. Их двоичное представление полностью совпало с непрерывным расчётом. Задержка измерена от постановки команды в локальную очередь Qt до возврата из обработчика, по одному запуску на систему. Это не предельное время реакции на нажатие клавиши и не оценка сетевой задержки.
+
 ### Что измерялось
 
 Использована проверочная программа Проектировщика с Qt в режиме offscreen. Во всех процессах открыта вкладка потенциалов, выполнен сброс и задана одна серия из 3 200 шагов. В копиях без записи только у Recorder изменено Activity с 1 на 0 в файлах модели и параметров. Графики продолжали получать данные. Порядок запусков с записью и без неё — В, Б, Б, В, В, Б. Каждый раз создавался новый процесс с личной копией. В Linux использован временный каталог в памяти. В Windows использован системный временный каталог пользователя.
@@ -34,11 +47,14 @@
 ```text
 python -B Scripts/StructuralTraining/probe.py BUILD --course-designer --tag Fig5Cost02
 python -B Scripts/StructuralTraining/probe.py BUILD --course-designer --tag Fig5Cost02 --measure-recorder --fig5-plots ZIP TRACE OUTPUT
+python -B Scripts/StructuralTraining/probe.py BUILD --course-designer --tag Fig5Cost02 --pause-resume --fig5-plots ZIP TRACE PAUSE_OUTPUT
 python -B -m unittest discover -s Scripts/ResearchPortal -p test_recorder_cost.py
 ```
 
-Последняя команда проверяет сохранённые результаты и изменение только флага регистрации. Измерения не задают нормативов быстродействия. Порог приёмки по ним не назначался.
+Для паузы нужен отдельный новый каталог PAUSE_OUTPUT. Последняя команда проверяет сохранённые результаты, изменение только флага регистрации и обнаружение ошибок промежуточного шага. Измерения не задают нормативов быстродействия. Порог приёмки по ним не назначался.
 
 ## EN
+
+The separate [pause trial](PauseResume.json) queued Pause during a 3200-step batch. One manual step and a new batch of the remaining steps reproduced both curves and all nine columns of the uninterrupted reference. Run N steps adds steps to the current state. The measured local event times are single observations.
 
 The two-segment Fig5 Designer trial compared three runs per recording mode on each host. Both Watch voltage traces matched the server bit for bit in all twelve runs. Only Recorder.Activity changed. The elapsed time includes Qt event handling through batch completion. The first status signal and an offscreen widget capture do not measure physical display latency or network response. Peak working set covers the test process. Compare modes within each host only. The Linux timing ranges overlap. These measurements do not set acceptance thresholds.

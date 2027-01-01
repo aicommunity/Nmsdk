@@ -1,5 +1,6 @@
 """Compare both Watch tabs with one approved Fig5 measurement from the portal."""
 import argparse
+import base64
 from hashlib import sha256
 import json
 import os
@@ -12,7 +13,7 @@ from zipfile import ZipFile
 from example_plots import require, trace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ResearchPortal"))
-from network_shared import NESTED_SNAPSHOTS, SNAPSHOTS, TRACES, snapshot_digest, snapshot_layout
+from network_shared import check_signals, NESTED_SNAPSHOTS, SNAPSHOTS, TRACES, snapshot_digest, snapshot_layout
 
 
 def compare(mode, report, rows, measurements=None):
@@ -123,7 +124,32 @@ def measure_recorder(run, binary, files, rows, output, result):
     (output / "measurements.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
 
 
-def check_download(run, binary, archive, reference, output, measure=False):
+def verify_pause(report, rows):
+    require(report["test"] == "watch-fig5-pause", "wrong pause driver")
+    trial, = report["evidence"]
+    count = trial["stopped"]
+    require(1000 <= trial["requested"] <= count < 2400 and trial["remaining"] + count + 1 == 3200
+            and trial["pauseUs"] > 0, "pause boundary")
+    curves = {}
+    for key, n in (("pausedGraph", count), ("stepGraph", count + 1), ("graph", 3200)):
+        graph = trial[key]
+        require(len(graph["series"]) == 2, "wrong Watch series count")
+        for series, (name, col) in zip(graph["series"], (("IaF", 5), ("CSNM", 2))):
+            values = trace(graph, series, (name, "Output", 0), 8000, n, 0)
+            raw = struct.pack(f"<{n}d", *values)
+            require(raw == struct.pack(f"<{n}d", *(r[col] for r in rows[:n])), f"{key}: changed {name}")
+            curves[f"{name}-{n}"] = sha256(raw).hexdigest()
+    with TemporaryDirectory(prefix="nm-paused-") as work:
+        names = {"CSNM.Output.txt", "IaF.Output.txt", "PGenerator.Output.txt"}
+        require(set(trial["logs"]) == names, "paused logs")
+        for name in names:
+            (Path(work) / name).write_bytes(base64.b64decode(trial["logs"][name], validate=True))
+        logs = check_signals(Path(work), b"".join(struct.pack("<9d", *r) for r in rows))
+    return dict(requested=trial["requested"], stopped=count, remaining=trial["remaining"],
+                pauseUs=trial["pauseUs"], curves=curves, logs=logs, platform=sys.platform)
+
+
+def check_download(run, binary, archive, reference, output, measure=False, pause=False):
     ns, fingerprint, rows = read_reference(reference)
     with ZipFile(archive) as package:
         names, approved = snapshot_layout(package.namelist())
@@ -146,6 +172,14 @@ def check_download(run, binary, archive, reference, output, measure=False):
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(content)
         os.environ["NMSDK_WATCH_EXAMPLE"] = str(Path(work).resolve())
+        if pause:
+            proc = run(binary, ["watch-fig5-pause"], timeout=90)
+            require(proc.returncode == 0, f"pause run failed: {proc.returncode}")
+            result.pop("screenshots")
+            result.update(verify_pause(json.loads(proc.stdout.splitlines()[-1]), rows))
+            (output / "pause.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+            print("Pause and continuation passed", result["stopped"], result["remaining"])
+            return
         os.environ["NMSDK_WATCH_SHOTS"] = str(output)
         for mode in ("watch-fig5", "watch-fig5-input"):
             process = run(binary, [mode], timeout=150)
