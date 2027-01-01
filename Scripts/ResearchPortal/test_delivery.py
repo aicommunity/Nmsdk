@@ -305,6 +305,42 @@ class Delivery(unittest.TestCase):
         self.assertEqual(r["trials"][-1]["rejected"], {"argument": 64, "mode": 64, "display": 65,
                                                        "layout": 65, "loader": 65, "plugin": 65})
 
+    def test_initial_size(self):
+        d = self.data["initialSize"]
+        self.assertNotEqual(d["rdkMerge"], self.data["diagramFit"]["rdkMerge"])
+        self.assertRegex(d["rdkMerge"], "^[0-9a-f]{40}$")
+        self.assertEqual(d["watchBounds"], [[110, 80, 1452, 724]] * 2)
+        for val in (d["checks"], d["watch"], d["portable"]["sha256"]):
+            check_sha(val)
+        self.assertEqual((d["conditions"], d["human"]), (12, 0))
+        c = d["cases"]
+        self.assertEqual((len(c), d["portable"]["processes"]), (16, 16))
+        self.assertEqual(sum(len(x["geometry"]) for x in c.values()), 20)
+        for key in ("manualReopened", "savedGeometry", "legacyGeometry", "resetSame",
+                    "smallScreenSame", "unchangedProjects"):
+            self.assertIs(d["portable"][key], True)
+        for key in ("large", "wide", "reserved"):
+            width, height = c[key]["area"]
+            self.assertGreaterEqual(width, 1600)
+            self.assertEqual(c[key]["geometry"][0][2:], [1536, min(940, height - 60)])
+            self.assertEqual(c[key]["scale"], 1)
+        for key in ("small", "border", "dock", "previous", "previous-wide", "previous-small"):
+            self.assertEqual(c[key]["geometry"][0][2:], [864, 548])
+        for key in ("saved", "legacy", "previous-saved"):
+            self.assertEqual(c[key]["geometry"][0], [172, 103, 1037, 656])
+        self.assertEqual(c["manual"]["geometry"][1:] + c["repeat"]["geometry"],
+                         [[127, 81, 1126, 719]] * 3)
+        self.assertEqual(c["reset"]["geometry"][-1], c["previous-reset"]["geometry"][-1])
+        for key, qt in (("Win", "5.15.2"), ("L12", "6.2.4")):
+            h = d["hosts"][key]
+            self.assertEqual((h["qt"], h["observations"], h["processes"]), (qt, 17, 2))
+            check_sha(h["tests"])
+            check_sha(h["build"])
+        b = d["publicBuild"]
+        self.assertEqual((b["version"], b["profilePassed"], b["testsPassed"]), ("0.0.0.11", 6, 3))
+        for key in ("archive", "gui", "build", "profile", "tests"):
+            check_sha(b[key])
+
     def test_trial_media(self):
         d = self.data
         self.assertEqual(d["scope"], ["14.01", "14.02", "14.03"])

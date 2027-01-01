@@ -12,6 +12,17 @@ target_link_libraries(PortalComponentInventory PRIVATE
 set_target_properties(PortalComponentInventory PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
 
+add_executable(DesignerInitialSizeTest DesignerInitialSizeTest.cpp)
+target_include_directories(DesignerInitialSizeTest PRIVATE "${CMAKE_SOURCE_DIR}/Rdk/GUI/Qt")
+target_link_libraries(DesignerInitialSizeTest PRIVATE Nmsdk::Qt::Core)
+set_target_properties(DesignerInitialSizeTest PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+add_test(NAME ResearchPortal.Designer.InitialSize COMMAND DesignerInitialSizeTest)
+if(WIN32)
+    set_tests_properties(ResearchPortal.Designer.InitialSize PROPERTIES ENVIRONMENT_MODIFICATION
+        "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>")
+endif()
+
 add_executable(NeuroModelerArchiveCheck ArchiveCheck.cpp)
 target_link_libraries(NeuroModelerArchiveCheck PRIVATE Nmsdk::Qt::Core)
 set_target_properties(NeuroModelerArchiveCheck PROPERTIES
