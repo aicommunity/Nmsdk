@@ -255,7 +255,7 @@ Full работал без сети. Для Lite запустили сервер
 
 ### Начальный размер окна Проектировщика
 
-При масштабе 0,385 на схеме Fig5 трудно читать надписи. Поэтому увеличили первое окно на широких экранах. Если доступная ширина составляет хотя бы 1 600 логических пикселей, Проектировщик занимает до 1 536 × 940. По ширине оставлено суммарно 64 пикселя, по высоте 60. Исходный размер формы не уменьшается. Выбор производится один раз. Восстановление личной геометрии и прежнего файла настроек проекта сохраняет приоритет.
+При масштабе 0,385 на схеме Fig5 трудно читать надписи. Поэтому увеличили первое окно на широких экранах. В первом варианте при доступной ширине от 1 600 логических пикселей Проектировщик занимал до 1 536 × 940. Ниже описана проверка нового порога 1 280. По ширине оставлено суммарно 64 пикселя, по высоте 60. Исходный размер формы не уменьшается. Выбор производится один раз. Восстановление личной геометрии и прежнего файла настроек проекта сохраняет приоритет.
 
 В Windows с Qt 5.15.2 проверены 16 запусков с виртуальной рабочей областью. При размерах 1 600 × 1 000 и 1 920 × 1 080 схема открылась в натуральном масштабе. При доступной высоте 920 окно заняло по высоте 860. При ширине 1 599 и 1 366 осталось 864 × 548. Сохранённое окно 1 037 × 656 восстановлено из двух форматов настроек. Установленный вручную размер 1 126 × 719 сохранился после нового запуска на другом экране. Сброс по-прежнему даёт 1 200 × 680. Вспомогательный драйвер виртуального экрана использовал служебный заголовок Qt только на испытательном стенде.
 
@@ -306,6 +306,26 @@ Full работал без сети. Для Lite запустили сервер
 
 Протоколы в разделе `watchNavigation` [ведомости](DeliveryEvidence.json) относятся к предварительным проверкам 15.01 и 15.02. Сборку с графическим сеансом проверяли до правки справки. Для обновлённого набора ресурсов использовали отдельные сборки. Эти измерения не подтверждают работу на чистой Windows, в нативном сеансе Wayland и при всех масштабах экрана. Независимое прохождение исследователем остаётся открытым.
 
+### Клавиатура и масштаб в сеансе Wayland
+
+При работе с Fig5 нажмите F6 дважды, откройте справку в окне наблюдения клавишей F1 и закройте её сочетанием Alt+F4. Следующее нажатие F6 должно открыть схему без обращения к мыши. В исходной сборке после закрытия справки клавиатура управляла Проектировщиком, хотя над ним оставались графики. Вернуться к схеме удавалось только после щелчка по заголовку окна наблюдения.
+
+На L12 воспроизвели этот порядок в отдельном сеансе GNOME Shell 42.9 без X11 с Qt 6.2.4. У виртуального экрана 1920 × 1080 оставили системный масштаб 1. Для приложения задали `QT_SCALE_FACTOR` 1 и 1,25. В протоколе сравнили окно, открывшее справку, адресата клавиатурных событий и последовательность кадров. В исходном сеансе при 125% за первым F6 после закрытия справки нового кадра не поступило. Получателя событий установили по журналу Wayland.
+
+Проверили две поправки по отдельности. Сначала связали справку с окном наблюдения. При обоих масштабах клавиатура после закрытия справки вернулась к графикам. Затем отложили первый показ скрытого окна до восстановления его вкладок. Минимальный размер теперь известен до появления окна. Исчезло предупреждение Mutter о неверной геометрии. На 12 парах кадров ниже системной панели не изменился ни один пиксель. Сообщения Qt об ограничении программной активации окон сохранились.
+
+На виртуальном экране при 125% логическая ширина равна 1536 пикселям. В прежней версии она не достигала порога 1600 и площадь схемы оставалась мала. Теперь при первом открытии без сохранённого размера окно увеличивается уже при доступной ширине от 1280 логических пикселей. По-прежнему учитываются доступная высота и исходный размер формы. На L12 графики и справка сохранили свои размеры. При 125% и 150% оконный менеджер развернул Проектировщик до 1920 × 1048 пикселей. Измерили прямоугольник, охватывающий синие контуры четырёх блоков и соединений на снимке Fig5 после F6. Эти числа характеризуют размер изображения. Для оценки удобства чтения требуется участие исследователя.
+
+| Масштаб Qt | Прежний размер схемы, пиксели | Новый размер, пиксели |
+| --- | ---: | ---: |
+| 100% | 1022 × 236 | 1022 × 236 |
+| 125% | 490 × 113 | 1278 × 294 |
+| 150% | 590 × 136 | 1203 × 277 |
+
+В Windows с Qt 5.15.2 сравнили два порога в 36 запусках с виртуальным экраном. При доступной области 1536 × 824 и масштабе 125% размер окна составил 1472 × 764, коэффициент отображения схемы вырос с 0,458 до 1. При доступной области 1280 × 680 и масштабе 150% получили 1216 × 620 и рост с 0,458 до 0,801. Установленный вручную размер 1126 × 719 сохранился после повторного запуска. Восстановление личных и прежних настроек и сброс дали одинаковые результаты в обеих версиях. Проверка начального размера теперь охватывает 20 условий. На основной сборке Windows прошли десять проверок CTest, включая схему, клавиатуру и справку.
+
+Журналы и контрольные суммы записаны в разделе `wayland` [ведомости](DeliveryEvidence.json). Это внутренние сборки с обозначением 0.0.0.12. Для различения сборок использованы суммы исполняемых файлов. Проверка не охватывает установку модуля Wayland из дистрибутива, изменение системного масштаба, физические экраны и самостоятельную работу исследователя.
+
 ### Повторная проверка
 
 [Подготовка пакетов](../../Packaging/README.md) описывает команды для испытаний Full и перехода между двумя версиями. Для проверки ведомости запустите в корне проекта следующие команды.
@@ -354,7 +374,7 @@ The new Designer fits the root diagram until the user pans or zooms. Windows and
 
 A separate [X11 profile](../../Packaging/LinuxFull/Desktop.md) for 0.0.0.4 installed Full, started the Designer and reopened Fig5. The Core 22 filesystem stayed unchanged. The test host provided the kernel and Xwayland. Each of three trials verified 2,464 installed files three times and preserved five project inputs. A private Fontconfig configuration resolved the initial warning. The first child's exit code was unavailable. Native Wayland, a physical display and a human trial remain open.
 
-The initial Designer size now grows to 1536 × 940 logical pixels on work areas at least 1600 pixels wide. Existing and legacy settings retain priority. Sixteen Windows offscreen runs tested resizing and persistence. A portable test covered 12 sizing cases on both platforms. The L12 0.0.0.11 build passed three Designer tests and six public profile tests.
+The earlier layout grew to 1536 × 940 logical pixels on work areas at least 1600 pixels wide. Existing and legacy settings retain priority. Sixteen Windows offscreen runs tested resizing and persistence. A portable test covered 12 sizing cases on both platforms. The L12 0.0.0.11 build passed three Designer tests and six public profile tests.
 
 Both Core 22 Full editions returned 75 while Fig5 was open, then switched from 0.0.0.4 to 0.0.0.6, rolled back and reactivated the update. Removal preserved 37 and 61 personal files. All eight Fig5 runs and four Developer examples matched their controls. Migration from an active 1.2.4.2 installation remains open.
 
@@ -363,5 +383,7 @@ The W08 VS 2022 trial used a pinned VC143 profile and 4,305 source files per bui
 For Windows build 0.0.0.9 the 374-file internal kit moved from W08 with MSVC 14.44 to a second Windows machine with MSVC 14.52. Six linked programs, eleven process outcomes and 144 samples were verified. The component change halved the pulse amplitude from 0.75 to 0.375. The six new intermediate objects contained local build paths and stayed on the build host. This trial used preinstalled tools and offscreen Qt.
 
 With Fig5 open, press **F6** in Watch or choose **View → Back to Designer** to inspect the diagram. F6 in Designer restores the active Watch tab. Linux X11 trials paired English with 1600 × 1000 and Russian with 1920 × 1080. The three captures within each trial matched, including after two returns to Watch. Windows Qt 5 and Linux Qt 6 also exercised both languages offscreen. These are preliminary checks for 15.01 and 15.02. F1 on the highlighted menu action opened the correct section in both languages and returned focus to Watch on close. Clean Windows, native Wayland, additional scaling settings and independent user trials remain open.
+
+On L12, native Wayland tests on an isolated GNOME virtual monitor reproduced loss of keyboard focus after closing help. Making Watch the guide owner restored the F6 round trip. Creating the saved tabs before the first window mapping removed a geometry warning. Twelve paired frames matched below the system panel. Qt still reported limits on programmatic activation. The revised initial size applies from 1280 logical pixels when no saved geometry exists. The scale tests used a Qt factor with unchanged compositor settings. Clean installations, physical displays and human acceptance remain open.
 
 The clean Windows guest was powered off during GUI startup and testing is deferred. Its earlier checks are partial. On the unmodified Ubuntu Core 22 filesystem, the [Full companion](../../Packaging/LinuxFull/README.md) and a private Lite trial for 0.0.0.4 supplied 31 additional libraries on the medium. Starting Setup directly still returned 127. Both console trials reproduced Fig5 and Example01. Lite used a loopback server and a temporary copy of the certificate bundle. A clean Core 22 desktop and an external delivery server remain untested. Full 0.0.0.6 repeated the console checks on a Windows and a Linux host with preinstalled software. Linux additionally exercised the Designer with an external offscreen plugin. The [test instructions](../../Packaging/README.md) cover reproducing the trials. The consistency checks above neither install software nor authorize publication.
