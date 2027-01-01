@@ -1,0 +1,84 @@
+"""Small offline controls for the C++ lesson. No binaries from test packages are run."""
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from Relink.Linux import build_offline as pack
+from Relink.Linux import verify_offline as proof
+
+
+class DeveloperTools(unittest.TestCase):
+    def test_tools_catalog(self):
+        trial = proof.read(proof.DOCS/"DeveloperTools.json")
+        table = trial["tools"]
+        self.assertEqual(proof.TOOLS, table["archive"])
+        script = (proof.HERE/"BuildDeveloper.in").read_text(encoding="utf-8")
+        script = script.replace("@TOOLS@", table["catalog"]).replace("@COUNT@", str(table["files"]))
+        self.assertEqual(pack.sha(script.encode()), table["builder"])
+        self.assertEqual(proof.sha(proof.HERE/"RunDeveloper"), table["launcher"])
+        self.assertEqual(pack.sha(pack.runtime(proof.HERE.parents[1]/"LinuxFull/Base19.json")),
+                         table["runtime"])
+        self.assertEqual(trial["refusals"], proof.REFUSED)
+        self.assertFalse(trial["releaseAuthorized"])
+        self.assertFalse(trial["windows"]["newClassRebuilt"])
+        self.assertEqual(trial["humanObservations"], 0)
+
+    def test_staging_rejects_unexpected_paths(self):
+        with tempfile.TemporaryDirectory() as work:
+            for i, bad in enumerate(("usr/../stray", "/host/file", "bin/cc", "usr/x\ny", "usr/./x", "usr")):
+                with self.subTest(path=bad), self.assertRaises(ValueError):
+                    pack.stage([(bad, b"ignored", False)], Path(work)/str(i))
+            root = Path(work)/"tools"
+            listing = pack.stage([("usr/bin/tool", b"sample", True)], root)
+            self.assertEqual(listing, (pack.sha(b"sample")+"  usr/bin/tool\n").encode())
+            with self.assertRaises(FileExistsError):
+                pack.stage([], root)
+            (root/"usr/bin/tool").chmod(0o600)
+
+    def test_six_variants(self):
+        trial = proof.read(proof.DOCS/"DeveloperTools.json")
+        refs = proof.read(proof.DOCS/"DeliveryEvidence.json")["relink"]["Linux"]["variants"]
+        self.assertEqual([item["system"] for item in trial["linux"]], list(proof.SYSTEMS))
+        self.assertEqual(trial["windows"]["ctest"], [0, 8, 0])
+        for item in trial["linux"]:
+            self.assertEqual(item["ctest"], [0, 8, 0])
+            self.assertEqual(item["files"] + 1, item["removed"])
+            self.assertEqual(set(item["variants"]), {"control", "half"})
+            for mode, build in item["variants"].items():
+                self.assertEqual(build["trace"], refs[mode]["signalSha256"])
+                first = trial["linux"][0]["variants"][mode]
+                self.assertEqual(build["tree"], first["tree"])
+                self.assertEqual(build["source"], first["source"])
+        self.assertNotEqual(refs["control"]["signalSha256"], refs["half"]["signalSha256"])
+
+    def test_pattern_accepts_crlf_but_rejects_extra_tick(self):
+        rows = [f"{i} {i/1000} {0.375 if i in (2, 3, 4, 10, 11, 12, 18, 19, 20) else 0}\n"
+                for i in range(24)]
+        with tempfile.TemporaryDirectory() as work:
+            file = Path(work)/"trace"
+            for bad in (False, True):
+                if bad:
+                    rows[5] = "5 0.005 0.375\n"
+                data = "".join(rows).encode()
+                file.write_bytes(data.replace(b"\n", b"\r\n"))
+                ref = {"level": 0.375, "signalSha256": proof.digest(data)}
+                if bad:
+                    with self.assertRaises(ValueError):
+                        proof.signal(file, ref)
+                else:
+                    self.assertEqual(proof.signal(file, ref), ref["signalSha256"])
+
+    def test_trace_command_drifts(self):
+        with tempfile.TemporaryDirectory() as work:
+            folder = Path(work)
+            (folder/"case.stderr").write_bytes(b"")
+            out = folder/"case.stdout"
+            out.write_bytes(b"ok")
+            result = dict(code=0, cmd=["bwrap", "--unshare-all", "--clearenv"],
+                          out=proof.sha(out), err=proof.digest(b""))
+            (folder/"case.json").write_text(json.dumps(result), encoding="utf-8")
+            self.assertEqual(proof.command(folder, "case"), (b"ok", b""))
+            out.write_bytes(b"edited")
+            with self.assertRaises(ValueError):
+                proof.command(folder, "case")
