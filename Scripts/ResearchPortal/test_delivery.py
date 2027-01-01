@@ -58,6 +58,41 @@ class Delivery(unittest.TestCase):
                     self.assertEqual(row["passed"], 6)
                     self.assertEqual(row["flagged"], {})
 
+    def test_graphical_session_and_shutdown(self):
+        desktop = self.data["desktop"]
+        self.assertEqual(desktop["host"], "L11")
+        self.assertEqual(desktop["version"], VERSIONS[2])
+        self.assertEqual(desktop["archive"], self.data["packages"]["L11"][VERSIONS[2]]["Full"]["sha256"])
+        self.assertEqual(desktop["humanObservations"], 0)
+        for key in ("offscreen", "nativeWayland", "xvfb", "calculationChecked", "cleanSystemProven", "releaseAuthorized"):
+            self.assertIs(desktop[key], False)
+        for key in ("report", "measurements", "abnormalExitEvidence", "diagnosticScreenshot"):
+            check_sha(desktop[key])
+        small, large = desktop["scenarios"]
+        for row in (small, large):
+            self.assertEqual(row["renderer"], "Qt5 xcb via Xwayland")
+            self.assertEqual((row["setupExit"], row["fig5Exit"]), (0, 0))
+            self.assertEqual((row["linkedFiles"], row["projectFiles"], row["screenshots"]), (2404, 5, 11))
+            self.assertEqual((row["outerRightGap"], row["leftMargin"]), (32, 204))
+            for key in ("statusSha256", "hashesSha256", "designer", "fig5"):
+                check_sha(row[key])
+        self.assertEqual((small["screen"], small["cropped"], small["visibleToEdge"]), ([1600, 1000], True, 58))
+        self.assertEqual((large["screen"], large["cropped"]), ([1920, 1080], False))
+        self.assertNotEqual(small["fig5"], large["fig5"])
+        fix = self.data["shutdown"]
+        self.assertEqual(fix["log"], desktop["abnormalExitEvidence"])
+        self.assertNotEqual(fix["source"], fix["prior"])
+        self.assertIs(fix["forcedDisplayLossRetested"], False)
+        self.assertIs(fix["installedInTestMedia"], False)
+        linked = fix["linked"]
+        for value in (fix["source"], fix["prior"], fix["isolated"], linked["linuxTests"], linked["windowsTests"]):
+            check_sha(value)
+        self.assertEqual(linked["modes"], ["shutdown", "detach", "return", "exit"])
+        self.assertEqual(linked["before"], [0, 0, 42, 42])
+        self.assertEqual(linked["after"], [0] * 4)
+        self.assertEqual((linked["linuxFeedback"], linked["windowsFeedback"]), (4, 4))
+        self.assertIs(linked["windowsExitTest"], False)
+
     def test_trial_media(self):
         d = self.data
         self.assertEqual(d["scope"], ["14.01", "14.02", "14.03"])

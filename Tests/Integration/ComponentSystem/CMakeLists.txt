@@ -19,3 +19,23 @@ foreach(case_name IN ITEMS Pool Reconnect Errors PeerError)
             "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>")
     endif()
 endforeach()
+
+# Exercise static teardown with the real glog registry on Linux.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    add_executable(RdkFanoutShutdownTest
+        FanoutShutdownTest.cpp
+        "${CMAKE_SOURCE_DIR}/Rdk/Deploy/Include/RdkDummyLibraries.cpp")
+    target_include_directories(RdkFanoutShutdownTest PRIVATE
+        "${CMAKE_SOURCE_DIR}/Rdk/Deploy/Include"
+        "${CMAKE_SOURCE_DIR}/Rdk/Core")
+    target_link_libraries(RdkFanoutShutdownTest PRIVATE rdk.static.qt)
+    target_link_options(RdkFanoutShutdownTest PRIVATE
+        "LINKER:--wrap=_ZN6google10AddLogSinkEPNS_7LogSinkE"
+        "LINKER:--wrap=_ZN6google13RemoveLogSinkEPNS_7LogSinkE")
+    set_target_properties(RdkFanoutShutdownTest PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+    foreach(mode IN ITEMS shutdown detach return exit)
+        add_test(NAME Rdk.FanoutShutdown.${mode} COMMAND RdkFanoutShutdownTest "${mode}")
+        set_tests_properties(Rdk.FanoutShutdown.${mode} PROPERTIES TIMEOUT 15)
+    endforeach()
+endif()
