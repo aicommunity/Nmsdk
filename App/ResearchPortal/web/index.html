@@ -1020,8 +1020,10 @@
           <label for="sharedNs">Число сегментов</label>
           <select id="sharedNs"><option value="2">2</option><option value="3">3</option></select>
           <label><input id="sharedPaused" type="checkbox"> Начать с паузы</label>
+          <label><input id="sharedTransfer" type="checkbox" aria-describedby="sharedTransferHint"> Передать изменённую модель</label>
           <button type="button" class="primary" id="sharedStart">Подготовить расчёт</button>
         </div>
+        <p id="sharedTransferHint" class="note">Обычно число сегментов меняет сервер. Если выбрать передачу модели, диспетчер изменит оба файла XML на этом компьютере в копии Fig5 и отправит пять файлов проекта. После расчёта модель можно скачать и открыть в Проектировщике.</p>
         <p id="sharedStatus" role="status" aria-atomic="true"></p>
         <div id="sharedRecovery" hidden>
           <p id="sharedCommand"></p>

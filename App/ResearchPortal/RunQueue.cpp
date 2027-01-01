@@ -2,6 +2,7 @@
 #include "PortalBridge.h"
 #include "DesignerSource.h"
 #include "Fig5Segments.h"
+#include "Fig5Portable.h"
 
 #include <QDateTime>
 #include <QDir>
@@ -48,7 +49,10 @@ bool validSharedChange(const QJsonObject& request)
     const auto run = request.value("parentRun");
     const auto receipt = request.value("parentReceiptSha256");
     const auto ns = request.value("ns").toInt();
-    return request.size() == 8 && request.value("experiment") == "project:variant:Fig5Segments" &&
+    const bool transfer = request.contains("filesSha256");
+    return request.size() == (transfer ? 9 : 8) &&
+           (!transfer || request.value("filesSha256") == fig5FileDigest(ns)) &&
+           request.value("experiment") == "project:variant:Fig5Segments" &&
            request.value("paused").isBool() && (ns == 2 || ns == 3) &&
            ((owner == "" && run == "" && receipt == "") ||
             (validId(owner.toString()) && validId(run.toString()) && designer::validDigest(receipt.toString())));
@@ -600,7 +604,7 @@ QString RunQueue::queueId() const
     return digest(compact(identity));
 }
 
-QJsonObject RunQueue::sharedCommand(const QJsonObject& request)
+QJsonObject RunQueue::sharedCommand(const QJsonObject& request, const QJsonObject& files)
 {
     if (!shared_) return reject("access_denied");
     if (!timer_.isActive() || !lock_.isLocked() || !storageError_.isEmpty()) return reject("storage_failed");
@@ -626,13 +630,27 @@ QJsonObject RunQueue::sharedCommand(const QJsonObject& request)
         const auto prior = commands_.value(request.value("command").toString()).toObject();
         return prior.isEmpty() ? reject("unknown_command") : acknowledged(prior.value("id").toString());
     }
-    if (action == "result" && request.size() == 2 && validId(request.value("id").toString())) {
-        for (int i = 0; i < rows_.size(); ++i)
-            if (rows_.at(i).toObject().value("id") == request.value("id")) return result(i);
+    if ((action == "result" || action == "snapshot") && request.size() == 2 &&
+        validId(request.value("id").toString())) {
+        for (int i = 0; i < rows_.size(); ++i) {
+            const auto row = rows_.at(i).toObject();
+            if (row.value("id") != request.value("id")) continue;
+            auto reply = result(i); // Check the saved request and completed receipt first.
+            if (action == "result" || reply.value("ok") != true) return reply;
+            const auto ns = reply.value("ns").toInt();
+            const auto snapshot = readFig5Snapshot(folder(row) + "/snapshot",ns);
+            if (snapshot.isEmpty()) return reject("result_unavailable");
+            reply.remove("trace");
+            reply.remove("traceSha256");
+            reply.insert("files",snapshot);
+            reply.insert("filesSha256",fig5FileDigest(ns));
+            return reply;
+        }
         return reject("unknown_run");
     }
-    if (!validSharedChange(request)) return reject("invalid_command");
-    return change(request,Interface::Browser);
+    if (!validSharedChange(request) || request.contains("filesSha256") != !files.isEmpty() ||
+        (!files.isEmpty() && !approvedFig5Files(files,request.value("ns").toInt()))) return reject("invalid_command");
+    return change(request,Interface::Browser,{},files);
 }
 
 QJsonObject RunQueue::list() const
@@ -765,7 +783,8 @@ QJsonObject RunQueue::prepareReplay(const QJsonObject& request, Interface origin
     return {};
 }
 
-QJsonObject RunQueue::change(const QJsonObject& request, Interface origin, const QJsonObject& source)
+QJsonObject RunQueue::change(const QJsonObject& request, Interface origin, const QJsonObject& source,
+                             const QJsonObject& files)
 {
     const auto action = request.value("action").toString();
     const auto command = request.value("command").toString();
@@ -826,7 +845,7 @@ QJsonObject RunQueue::change(const QJsonObject& request, Interface origin, const
         if (!job.initial.source.isEmpty()) row.insert("source",job.initial.source);
         if (origin == Interface::Window) row.insert("initiatedBy","window");
         const auto dir = folder(row);
-        if (!createJob(dir, fig5_, executable_, job, error))
+        if (!createJob(dir, fig5_, executable_, job, error, files))
             return reject(job.initial.source.isEmpty() ? error : QStringLiteral("snapshot_failed"));
         row.insert("requestSha256", fileDigest(dir + "/request.json"));
         if (shared_) {

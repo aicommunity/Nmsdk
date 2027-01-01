@@ -323,13 +323,15 @@ function canSend(w,cmd) {
       !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(cmd.command) ||
       cmd.command==='00000000-0000-0000-0000-000000000000') return false;
   return cmd.action==='projectStart'
-    ? exact(cmd,[...fields,'ns','paused','parentOwner','parentRun','parentReceiptSha256']) &&
+    ? exact(cmd,[...fields,'ns','paused','parentOwner','parentRun','parentReceiptSha256',
+                 ...(cmd.transfer==='files'?['transfer']:[])]) &&
       [2,3].includes(cmd.ns) && typeof cmd.paused==='boolean' && sourceOk(cmd)
     : exact(cmd,[...fields,'owner','id']) && actions.has(cmd.action) && cmd.owner===w.report.member && id(cmd.id);
 }
 function words(cmd) {
   if(cmd.action!=='projectStart') return actions.get(cmd.action)+' · расчёт № '+cmd.id;
   return 'Новая копия · '+cmd.ns+' сегмента'+(cmd.paused?' · с паузы':' · без паузы')+
+    (cmd.transfer==='files'?' · передача пяти файлов':'')+
     (cmd.parentRun?' · по расчёту № '+cmd.parentRun+' участника '+cmd.parentOwner:'');
 }
 function recover(w) {
@@ -454,7 +456,7 @@ async function refresh(w,offset,automatic=false) {
 const label=row=>'№ '+row.id+' · участник '+row.owner+' · '+row.ns+' сегмента';
 function allowed(w,r,action) {
   if(!w.ready || w.busy || dialog.open || w.body || w.locked) return false;
-  if(action==='repeat') return r.state==='completed';
+  if(action==='repeat' || action==='snapshot') return r.state==='completed';
   if(r.owner!==w.report.member || finished(r) || r.desired==='cancel') return false;
   return action==='projectPause' ? r.state==='running' && r.desired==='run' :
          action==='projectResume' ? r.state==='paused' && r.desired==='pause' : action==='projectCancel';
@@ -462,7 +464,7 @@ function allowed(w,r,action) {
 function rowElement(w,k) {
   const li=document.createElement('li');
   li.innerHTML='<div><strong></strong><time></time><small></small></div><div><b></b><small></small></div><div class="sharedActions"></div>';
-  for(const [name,title] of [...actions,['repeat','Повторить у себя'],['pick','Сравнить']]) {
+  for(const [name,title] of [...actions,['repeat','Повторить у себя'],['snapshot','Скачать модель'],['pick','Сравнить']]) {
     const b=document.createElement('button');
     b.type='button';
     b.className='quiet';
@@ -481,6 +483,7 @@ function rowElement(w,k) {
         return;
       }
       if(!allowed(w,r,name)) return;
+      if(name==='snapshot') return saveProject(w,r);
       if(name==='repeat') prepare(w,r);
       else {
         const cmd=payload(w,name,{owner:r.owner,id:r.id,command:crypto.randomUUID()});
@@ -517,7 +520,7 @@ function renderRows(w) {
         button.setAttribute('aria-pressed',String(selected>=0));
         button.disabled=!w.ready || w.busy || (selected<0 && w.picks.length===2);
       } else {
-        button.hidden=action==='repeat' ? !complete : !own || finished(r) ||
+        button.hidden=(action==='repeat' || action==='snapshot') ? !complete : !own || finished(r) ||
           (action==='projectResume' && r.state!=='paused') || (action==='projectPause' && r.state!=='running');
         button.disabled=!allowed(w,r,action);
       }
@@ -529,7 +532,7 @@ function renderRows(w) {
 function render(w) {
   const blocked=!w.ready || w.busy;
   const readonly=blocked || w.locked || !!w.body;
-  for(const field of ['sharedStart','sharedNs','sharedPaused']) $(field).disabled=readonly;
+  for(const field of ['sharedStart','sharedNs','sharedPaused','sharedTransfer']) $(field).disabled=readonly;
   $('sharedRefresh').disabled=!!w.read || w.busy || !!w.lost;
   $('sharedRecovery').hidden=!w.body;
   $('sharedLookup').disabled=blocked;
@@ -561,6 +564,7 @@ $('sharedClear').onclick=()=>{
 function prepare(w,parent) {
   if(!w.ready || w.busy || w.body || w.locked) return;
   confirmAction(w,payload(w,'projectStart',{
+    ...($('sharedTransfer').checked?{transfer:'files'}:{}),
     command:crypto.randomUUID(),ns:parent?.ns ?? Number($('sharedNs').value),
     paused:parent ? false : $('sharedPaused').checked,parentOwner:parent?.owner ?? '',
     parentRun:parent?.id ?? '',parentReceiptSha256:parent?.receiptSha256 ?? ''
@@ -652,6 +656,74 @@ async function issue(w,body,lookup=false) {
 }
 $('sharedLookup').onclick=()=>issue(shared,shared.body,true);
 $('sharedRetry').onclick=()=>issue(shared,shared.body);
+// Produce a small, uncompressed ZIP containing only the reviewed Fig5 names.
+// The project can be extracted in an empty directory on both platforms.
+const projectNames=['Interface.xml','Model_00.xml','Parameters_00.xml','README.md','project.ini'];
+function projectZip(files) {
+  const local=[], central=[];
+  let offset=0, size=0;
+  const header=(n,fields)=>{
+    const data=new DataView(new ArrayBuffer(n));
+    for(const [at,value,bits=16] of fields) data['setUint'+bits](at,value,true);
+    return data.buffer;
+  };
+  for(const name of projectNames) {
+    const path=new TextEncoder().encode(name);
+    const bytes=Uint8Array.from(atob(files[name]),c=>c.charCodeAt(0));
+    let crc=0xffffffff;
+    for(const byte of bytes) {
+      crc^=byte;
+      for(let bit=0;bit<8;bit++) crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+    }
+    const common=[[4,20],[12,33],[14,~crc,32],[18,bytes.length,32],[22,bytes.length,32],[26,path.length]];
+    local.push(header(30,[[0,0x04034b50,32],...common]),path,bytes);
+    central.push(header(46,[[0,0x02014b50,32],[4,20],...common.map(([i,...fields])=>[i+2,...fields]),
+                            [42,offset,32]]),path);
+    offset+=30+path.length+bytes.length;
+    size+=46+path.length;
+  }
+  const count=projectNames.length;
+  const footer=header(22,[[0,0x06054b50,32],[8,count],[10,count],[12,size,32],[16,offset,32]]);
+  return new Blob([...local,...central,footer],{type:'application/zip'});
+}
+async function saveProject(w,row) {
+  stopList(w);
+  w.controller=new AbortController();
+  w.busy=true;
+  render(w);
+  message('sharedReport','loading','Сверяем файлы модели и квитанцию расчёта…');
+  try {
+    const {owner,id,ns,receiptSha256}=row;
+    const cmd=payload(w,'projectSnapshot',{owner,id,receiptSha256});
+    const result=await post(w,JSON.stringify(cmd),w.controller);
+    if(w!==shared) return;
+    if(result.error || !exact(result,[...common,'owner','id','ns','receiptSha256','files','filesSha256']) ||
+       result.owner!==owner || result.id!==id || result.ns!==ns || result.receiptSha256!==receiptSha256 ||
+       !exact(result.files,projectNames) || !digest(result.filesSha256)) throw Error(result.error || bad);
+    const ordered=Object.fromEntries(projectNames.map(name=>[name,result.files[name]]));
+    const data=new TextEncoder().encode(JSON.stringify(ordered));
+    const sha=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
+    if(w!==shared) return;
+    if(Array.from(sha,n=>n.toString(16).padStart(2,'0')).join('')!==result.filesSha256) throw Error(bad);
+    const link=document.createElement('a');
+    link.download='Fig5-Ns'+ns+'-'+id+'.zip';
+    const url=URL.createObjectURL(projectZip(ordered));
+    try {
+      link.href=url;
+      link.click();
+    } finally {setTimeout(()=>URL.revokeObjectURL(url),60000);}
+    message('sharedReport','ready','Подготовлен '+link.download+
+      '. Распакуйте архив в пустую папку и откройте project.ini в Проектировщике.');
+  } catch(e) {
+    if(w===shared) message('sharedReport','error','Не удалось получить модель. '+(messages.get(e.message) || messages.get(bad)));
+  } finally {
+    if(w===shared) {
+      w.busy=false;
+      render(w);
+      poll(w);
+    }
+  }
+}
 // Reading two pinned results
 async function readTrace(w,r) {
   const {owner,id,receiptSha256}=r;

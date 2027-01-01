@@ -79,6 +79,7 @@ def identity(row, unit):
                'Series':'open-point', 'TrainingPlot':'select-point', 'UiDensity':'density-mode',
                'PatternDatasetWidget':'assign' if 'roles()' in args[0] else 'move',
                'StructuralTrainingMainWindow':'wizard*' if args[0]=='exp' else 'new*',
-               'UGEngineControlWidget':'custom-widget' if args[0]=='descriptor.title' else 'recent-project'}.get(stem)
+               'UGEngineControlWidget':{('descriptor.title',):'custom-widget',
+                                         ('displayName',):'recent-project'}.get(tuple(args))}.get(stem)
         require(title,'missing identifier for a dynamic site in '+stem)
     return stem+'::'+row['api']+'/'+title, None

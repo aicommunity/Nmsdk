@@ -46,7 +46,7 @@
 .sharedTools,.sharedActions{display:flex;align-items:center;gap:8px 12px}
 .sharedTools label{font-weight:600}
 #sharedNs{border-radius:8px;background:white;border:1px solid #849f9a;min-height:42px;padding:8px 18px;font:inherit;color:var(--ink)}
-#sharedPaused{accent-color:var(--green);width:18px;height:18px;vertical-align:middle}
+#sharedPaused,#sharedTransfer{accent-color:var(--green);width:18px;height:18px;vertical-align:middle}
 #sharedProject [data-state=error],#sharedProject [data-state=unknown]{color:#814614}
 #sharedProject [data-state=accepted]{color:var(--strong);font-weight:600}
 #sharedRecovery{background:#fff2df;padding:1px 14px 14px;border-radius:9px;margin-top:12px}

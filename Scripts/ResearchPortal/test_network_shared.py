@@ -1,4 +1,5 @@
 """Recreate approved inputs and command lineage independently of the server."""
+import base64
 from copy import deepcopy
 from hashlib import sha256
 import json
@@ -7,11 +8,12 @@ import unittest
 from uuid import UUID
 
 from network_inspect import CLASSES, NAMES, check, digest, project_id, require, sha
+from network_shared import snapshot_bytes
 from test_network_selection import DOC, PROJECT, VARIANTS, fingerprint
 
 
-def variant(ns):
-    items = []
+def variant_bytes(ns):
+    items = {}
     for name in NAMES:
         body = (PROJECT / name).read_bytes().replace(b"\r\n", b"\n")
         if name in ("Model_00.xml", "Parameters_00.xml"):
@@ -21,8 +23,13 @@ def variant(ns):
             require(neuron.count(before) == 1 and head.count(before) == 1, "Changed article model")
             change = before.replace(b">1<", f">{ns}<".encode())
             body = head + b'<CSNM Class="NArticleNeuron">' + neuron.replace(before, change) + b"</CSNM>" + rest
-        items.append(dict(path=name, bytes=len(body), sha256=sha256(body).hexdigest()))
+        items[name] = body
     return items
+
+
+def variant(ns):
+    return [dict(path=name, bytes=len(body), sha256=sha256(body).hexdigest())
+            for name, body in variant_bytes(ns).items()]
 
 
 def verify(proof):
@@ -148,6 +155,39 @@ def verify(proof):
     require(regression["python"] == 301 and len(set(regression["tests"])) == 41 and
             all("ResearchPortal.Network."+t in regression["tests"] for t in
                 ("Shared", "SharedBrowsers", "Selection", "Browsers", "Transport")), "Coverage changed")
+
+
+class SnapshotReadback(unittest.TestCase):
+    def test_exact_variants(self):
+        link = dict(server="win", binding="e"*64)
+        for ns in (2, 3):
+            row = dict(owner="151", id="31", ns=ns, receiptSha256="a"*64, state="completed", ticks=3200)
+            raw = variant_bytes(ns)
+            files = {name: base64.b64encode(body).decode() for name, body in raw.items()}
+            expected = dict(link, ok=True, owner="151", id="31", ns=ns, receiptSha256="a"*64,
+                            files=files, filesSha256=digest(files))
+            self.assertEqual(snapshot_bytes(expected, link, row), raw)
+            for field, value in (("binding", "0"*64), ("server", "other"), ("owner", "152"), ("id", "32"),
+                                 ("ok", 1), ("ns", 5-ns), ("ns", float(ns)), ("receiptSha256", "b"*64),
+                                 ("filesSha256", "0"*64), ("extra", False)):
+                with self.subTest(ns=ns, field=field), self.assertRaises(ValueError):
+                    snapshot_bytes(dict(expected, **{field: value}), link, row)
+            other = variant_bytes(5-ns)
+            for fault in ("mixed", "other", "path", "lineEndings", "extra"):
+                altered = dict(raw)
+                if fault == "mixed":
+                    altered["Parameters_00.xml"] = other["Parameters_00.xml"]
+                elif fault == "other":
+                    altered = other
+                elif fault == "path":
+                    altered["../project.ini"] = altered.pop("project.ini")
+                elif fault == "lineEndings":
+                    altered["README.md"] = raw["README.md"].replace(b"\n", b"\r\n")
+                else:
+                    altered["old.Output.txt"] = b"old"
+                changed = {name: base64.b64encode(body).decode() for name, body in altered.items()}
+                with self.subTest(ns=ns, fault=fault), self.assertRaises(ValueError):
+                    snapshot_bytes(dict(expected, files=changed, filesSha256=digest(changed)), link, row)
 
 
 class SharedMeasurements(unittest.TestCase):

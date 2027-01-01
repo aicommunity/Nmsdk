@@ -1,6 +1,7 @@
 #pragma once
 
 #include "DesktopPresence.protocol.h"
+#include "Fig5Portable.h"
 #include <QCryptographicHash>
 #include <QDateTime>
 #include <QJsonArray>
@@ -68,12 +69,15 @@ inline bool request(const QJsonObject& value)
         return value.size() == 4 && offset >= 0 && offset <= 128000 && offset % 50 == 0;
     }
     const auto target = validNumber(value.value("owner").toString()) && validNumber(value.value("id").toString());
-    if (action == "projectResult") return value.size() == 6 && target &&
+    if (action == "projectResult" || action == "projectSnapshot") return value.size() == 6 && target &&
         sha256(value.value("receiptSha256").toString());
     if (!designer::validUuid(value.value("command"))) return false;
     if (action == "projectLookup") return value.size() == 4;
-    if (action == "projectStart")
-        return value.size() == 9 && variant(value.value("ns")) && value.value("paused").isBool() && provenance(value);
+    if (action == "projectStart") {
+        const bool transfer = value.contains("transfer");
+        return value.size() == (transfer ? 10 : 9) && (!transfer || value.value("transfer") == "files") &&
+               variant(value.value("ns")) && value.value("paused").isBool() && provenance(value);
+    }
     return mutates(value) && value.size() == 6 && target;
 }
 
@@ -118,10 +122,15 @@ inline bool sharedReply(const QJsonObject& query, const QJsonObject& response)
     }
     const auto id = response.value("id");
     if (!validNumber(id.toString()) || (query.contains("id") && query.value("id") != id)) return false;
-    if (action != "projectResult") return response.size() == 4;
+    if (action != "projectResult" && action != "projectSnapshot") return response.size() == 4;
     if (response.size() != 9 || !variant(response.value("ns")) ||
         response.value("owner") != query.value("owner") ||
         response.value("receiptSha256") != query.value("receiptSha256")) return false;
+    if (action == "projectSnapshot") {
+        const int ns = response.value("ns").toInt();
+        return response.value("filesSha256") == fig5FileDigest(ns) &&
+               approvedFig5Files(response.value("files").toObject(),ns);
+    }
     const auto encoded = response.value("trace").toString().toLatin1();
     if (encoded.size() != 307200) return false;
     const auto trace = QByteArray::fromBase64(encoded, QByteArray::AbortOnBase64DecodingErrors);

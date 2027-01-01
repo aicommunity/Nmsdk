@@ -181,7 +181,12 @@ def serve(args, root):
         match = sha(folder/"output/trace.bin")
         require(match == shared.TRACES[2], "Server trace differs from control")
         require(sha(folder/"started")==paused["started"], "Worker marker replaced")
-        return dict(id=run, workerPreserved=True, submissionPreserved=True, trace=match, files=files,
+        transfer = {}
+        if args.transfer:
+            submission = load(folder/"submission.json")["submission"]
+            require(submission["filesSha256"] == shared.SNAPSHOTS[2], "No uploaded model in submission")
+            transfer["filesSha256"] = submission["filesSha256"]
+        return dict(**transfer, id=run, workerPreserved=True, submissionPreserved=True, trace=match, files=files,
                     marker=paused["started"], lock=paused["worker.lock"],
                     workspace=load(store/"project-identity.json")["workspaceId"])
 
@@ -240,6 +245,8 @@ def client(args, root):
         profile = api.inspect(first.s, "win")
         require(not first.rows(), "Use a fresh queue")
         request = first.start(2, True)
+        if args.transfer:
+            request["transfer"] = "files"
         run = first.send(request)["id"]
         paused = first.wait(run, "paused")
         require(paused["ticks"] == 0, "Unexpected partial calculation")
@@ -262,11 +269,17 @@ def client(args, root):
         result = actor.result(row)
         require(actor.send(resume)["id"] == run and actor.rows() == [row] and not actor.s.api()["runs"],
                 "Unexpected extra work")
+        transfer = {}
+        if args.transfer:
+            copy = actor.snapshot(row)
+            shared.check_copy(actor.s, copy)
+            transfer.update(filesSha256=shared.SNAPSHOTS[2], checked=True,
+                            received={name:sha256(body).hexdigest() for name,body in copy.items()})
         send("completed", row=row)
     repeat = local_repeat(args, root/"repeat", result)
     require(repeat["workspace"]!=profile["workspaceId"] and repeat["id"]!=run and
             repeat["receipt"]!=row["receiptSha256"], "Local repeat is not independent")
-    return dict(id=run, project=profile["projectSha256"], profile=profile["profileSha256"],
+    return dict(**transfer, id=run, project=profile["projectSha256"], profile=profile["profileSha256"],
                 workspace=profile["workspaceId"], command=request["command"], resume=resume["command"],
                 serverEngine=profile["engineSha256"], receipt=row["receiptSha256"], ticks=row["ticks"],
                 trace=sha256(result).hexdigest(), local=repeat["trace"], repeat=repeat, columns=9, unavailable=True, commandsReused=True,
@@ -279,6 +292,7 @@ def main():
     parser.add_argument("--address", type=private_ip, required=True)
     parser.add_argument("--port", type=int, default=0, help="Preselected service port or 0 for an ephemeral one")
     parser.add_argument("--target", choices=TARGETS, required=True)
+    parser.add_argument("--transfer", action="store_true", help="Send and reopen a changed Fig5 copy")
     for name in ("full", "scratch", "openssl"):
         parser.add_argument("--"+name, type=Path, required=True)
     parser.add_argument("--openssl-config", type=Path, help="Override the test process configuration only")

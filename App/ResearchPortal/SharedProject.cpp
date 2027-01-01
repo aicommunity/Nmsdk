@@ -1,4 +1,5 @@
 #include "SharedProject.h"
+#include "RunFiles.h"
 #include "ComputeProtocol.h"
 #include <QDir>
 #include <QFileInfo>
@@ -77,7 +78,7 @@ QJsonObject SharedProject::list(int offset)
     return {{"ok",true},{"total",total},{"offset",offset},{"runs",page}};
 }
 
-QJsonObject SharedProject::submit(const QString& member, const QJsonObject& query)
+QJsonObject SharedProject::submit(const QString& member, const QJsonObject& query, const QJsonObject& files)
 {
     const auto id = query.value("command");
     const auto local = queues_.find(member);
@@ -99,23 +100,26 @@ QJsonObject SharedProject::submit(const QString& member, const QJsonObject& quer
     for (const auto* key : {"command","paused","ns","parentOwner","parentRun","parentReceiptSha256"})
         command.insert(key,query.value(key));
     QString error;
+    if (query.contains("transfer") != !files.isEmpty()) return refuse("project_changed");
+    if (!files.isEmpty()) command.insert("filesSha256",digest(compact(files)));
     auto* target = queue(member,error);
     // Even an acknowledged UUID must match the entire original submission.
-    return target ? target->sharedCommand(command) : refuse(storage);
+    return target ? target->sharedCommand(command,files) : refuse(storage);
 }
 
-QJsonObject SharedProject::handle(const QString& member, const QJsonObject& query)
+QJsonObject SharedProject::handle(const QString& member, const QJsonObject& query, const QJsonObject& files)
 {
     if (!validNumber(member) || !request(query) || !query.contains("binding")) return refuse("invalid_command");
     const auto action = query.value("action");
-    if (action == "projectStart") return submit(member,query);
+    if (action == "projectStart") return submit(member,query,files);
     if (action == "projectRuns") return list(query.value("offset").toInt());
     const auto id = query.value("id");
     const auto owner = query.value("owner").toString();
-    if (action == "projectResult") {
+    if (action == "projectResult" || action == "projectSnapshot") {
         const auto source = queues_.find(owner);
         if (source == queues_.end()) return refuse("unknown_run");
-        auto result = source->second->sharedCommand({{"action","result"},{"id",id}});
+        const auto read = action == "projectResult" ? "result" : "snapshot";
+        auto result = source->second->sharedCommand({{"action",read},{"id",id}});
         if (!result.value("ok").toBool()) return result;
         if (result.value("receiptSha256") != query.value("receiptSha256")) return refuse("result_unavailable");
         result.insert("owner",owner);

@@ -60,6 +60,13 @@ def public_options(program, cpp):
     head = re.match(r'parser\.setApplicationDescription\("[^"]*"\);parser\.addHelpOption\(\);', body)
     require(head, "expected standard Qt help")
     body = body[head.end():]
+    # The installer uses a private stdin channel. Only the exact hidden switch is exempt
+    # from the public operator guide. Still reject other registrations or visibility changes.
+    if program in ("Portal", "Dispatcher"):
+        private = ('QCommandLineOptionmanaged("setup-session","Use private setup control pipes.");'
+                   'managed.setFlags(QCommandLineOption::HiddenFromHelp);parser.addOption(managed);')
+        require(body.endswith(private), "changed setup-session registration")
+        body = body[:-len(private)]
     declarations = {}
     while body:
         item = re.match(r'parser\.addOption\(\{"([a-z0-9-]+)","[^"]*","([a-z-]+)"(?:,([^}]+))?\}\);', body)
@@ -143,6 +150,18 @@ class ServiceStart(unittest.TestCase):
                 self.assertNotEqual(src, changed)
                 with self.assertRaises(ValueError):
                     public_options(program, changed)
+
+    def test_setup_session_stays_private(self):
+        for program in ("Portal", "Dispatcher"):
+            src = read(APP/ENTRY[program])
+            for old, new in (("HiddenFromHelp", "ShortOptionStyle"),
+                             ('"setup-session"', '"other-session"'),
+                             ("parser.addOption(managed);", ""),
+                             ("parser.addOption(managed);", "parser.addOption(managed);" * 2)):
+                with self.subTest(program=program, change=old), self.assertRaises(ValueError):
+                    public_options(program, src.replace(old,new,1))
+        for lang in ("ru", "en"):
+            self.assertNotIn("setup-session", unescape(read(PAGES/lang/"service-start.html")))
 
     def test_chapters(self):
         for lang in ("ru", "en"):

@@ -5,6 +5,7 @@ import re
 import unittest
 
 import gui_commands
+import help_commands
 from guide_bundle import ROOT
 from inventory import json_object, require
 
@@ -19,6 +20,16 @@ def targets():
                       object_pairs_hook=json_object)
 
 
+def window_entries(path, source):
+    omitted = Counter()
+    rows = list(gui_commands.cpp_entries(path, source, omitted))
+    require(omitted["watch_placement"] == int(path == gui_commands.WATCH_HOST),
+            "Expected one placement of the Designer Watch shortcut")
+    for row in rows:
+        require(row.get("variable"), "Unreviewed window command at " + row["id"])
+    return rows
+
+
 def bindings():
     result = {}
     captions = {}
@@ -26,7 +37,7 @@ def bindings():
         file = QT/(stem+".cpp")
         source = file.read_text(encoding="utf-8-sig")
         flat = "".join(m[0] for m in gui_commands.LEX.finditer(source) if not m[0].startswith(("//","/*")))
-        rows = list(gui_commands.cpp_entries(file.relative_to(ROOT).as_posix(), source, Counter()))
+        rows = window_entries(file.relative_to(ROOT).as_posix(), source)
         assigned = {}
         for address, names in re.findall(r'UContextHelp::assign\("([^"]+)",\{([^}]+)\}\);', flat):
             for name in names.split(","):
@@ -88,6 +99,28 @@ class WindowCommands(unittest.TestCase):
                         self.assertIn(name,section)
                 elif topic.endswith("#open"):
                     self.assertIn("Recent Configs", section)
+
+    def test_watch_placement(self):
+        form = gui_commands.FORM
+        actions = gui_commands.form_entries(form, (ROOT/form).read_text(encoding="utf-8-sig"))
+        self.assertEqual([r["placements"] for r in actions if r["name"] == "actionWatchWindow"],
+                         [["menuWindow"]])
+        path = gui_commands.WATCH_HOST
+        source = (ROOT/path).read_text(encoding="utf-8-sig")
+        placement = "addAction(ui->actionWatchWindow);"
+        self.assertEqual(source.count(placement), 1)
+        for replacement in ("", placement * 2, "menu->" + placement, "// " + placement,
+                            "addAction(ui->actionImagesFromWindow);", placement + 'addAction("New");',
+                            placement + "addAction(ui->actionImagesFromWindow);"):
+            with self.subTest(replacement=replacement), self.assertRaises(ValueError):
+                window_entries(path, source.replace(placement, replacement))
+
+    def test_unknown_dynamic_action_is_not_a_recent_project(self):
+        path = gui_commands.WATCH_HOST
+        source = "QAction* action = menu->addAction(otherTitle);"
+        row, = gui_commands.cpp_entries(path, source, Counter())
+        with self.assertRaisesRegex(ValueError, "missing identifier"):
+            help_commands.identity(row, help_commands.Unit(path, source))
 
     def test_substitutions(self):
         for key in self.topics:
