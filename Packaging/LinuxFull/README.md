@@ -12,20 +12,22 @@
 
 ## Подготовка на сборочной машине
 
-См. [подготовку основного пакета](../README.md) и [результаты проверки](../../Docs/ResearchPortal/Delivery.md). Требуются Linux, Python 3.10 или новее со стандартной библиотекой, оригинальный Full.zip, доступ к проверенным файлам 31 библиотеки и новая личная папка. Выберите доверенный каталог для сборки. Не используйте для записи существующие установки и пользовательские данные. Пути в примере задаются в терминале сборочной машины.
+См. [подготовку основного пакета](../README.md) и [результаты проверки](../../Docs/ResearchPortal/Delivery.md). Для подготовки носителя требуются Linux, Python 3.10 или новее со стандартной библиотекой, проверенный Full.zip и новая личная папка. Все 31 библиотека установщика уже входят в базовый архив этой версии. Сценарий извлекает их на сборочной машине. На целевой системе искать, устанавливать или копировать их вручную не требуется. Выберите доверенный каталог для сборки. Не используйте для записи существующие установки и пользовательские данные.
 
 ~~~bash
 set -eu
 umask 077
 full="$HOME/Approved04/Full.zip"
-libs=/usr/lib/x86_64-linux-gnu
 work=$(mktemp -d "$HOME/Full04.XXXXXXXX")
-python3 -B -I Packaging/LinuxFull/test_prepare.py --full "$full" --libraries "$libs" --scratch "$work"
-python3 -B -I Packaging/LinuxFull/prepare.py --full "$full" --libraries "$libs" --out "$work/Medium"
-python3 -B -I Packaging/LinuxFull/prepare.py --full "$full" --libraries "$libs" --check "$work/Medium"
+python3 -B -I Packaging/LinuxFull/test_payload.py
+python3 -B -I Packaging/LinuxFull/test_prepare.py --full "$full" --scratch "$work"
+python3 -B -I Packaging/LinuxFull/prepare.py --full "$full" --out "$work/Medium"
+python3 -B -I Packaging/LinuxFull/prepare.py --full "$full" --check "$work/Medium"
 ~~~
 
-Входные имена библиотек разрешаются только внутри выбранного каталога. Требуется совпадение полного имени при размещении, длины и SHA-256 исходных байтов. В производных файлах символические ссылки не допускаются. Собираются ровно три элемента верхнего уровня.
+До извлечения библиотек сценарий сверяет SHA-256 исходного Full.zip и всех четырёх его файлов, в том числе layout.json и payload/base.zip. Состав базового архива должен точно соответствовать индексу. Для каждой библиотеки из профиля требуется обычный файл в Bin/Platform/Linux/lib с совпадающими именем, длиной, режимом и SHA-256. Вариант разработчика не используется в качестве источника. Несовпадение останавливает подготовку носителя.
+
+Для отдельной сверки на прежней сборочной машине сохранён вариант с явным источником. Добавьте `--libraries /usr/lib/x86_64-linux-gnu` к командам test_prepare.py и prepare.py. В этом режиме имена разрешаются только внутри выбранного каталога и все размеры и SHA-256 также проверяются по профилю. Автоматического перехода между источниками нет. В подготовленном дереве символические ссылки не допускаются. Собираются ровно три элемента верхнего уровня.
 
 | Имя | Состав |
 |---|---|
@@ -95,10 +97,12 @@ cp -R "$root/versions/$pin"d/program/Developer/PulseExample/Example01/. "$exampl
 ./StartLinux --approved "$pin" remove --root "$root" --yes
 ~~~
 
-Выполнение испытано только в терминале. Примеры команд копирования проектов описывают ручной эквивалент действий проверочного сценария, который создавал копии снаружи гостевой системы. Путь запуска ограничен Full 0.0.0.4 и двумя консольными ролями. Нет автоматического подтверждения, сетевого обновления, первого запуска графического интерфейса и разрешения на выпуск. Каждый запуск повторно читает содержимое носителя и требует сохранения доверия к нему на протяжении испытания.
+Выполнение испытано только в терминале. На носителе, подготовленном из одного архива Full, обе рабочие копии созданы командами mkdir и cp внутри изолированной системы. Получены три файла по 3 200 тактов в Fig5 и один файл на 24 такта в Example01. После отката и удаления программы все четыре файла сохранились. Путь запуска ограничен Full 0.0.0.4 и двумя консольными ролями. Нет автоматического подтверждения, сетевого обновления, первого запуска графического интерфейса и разрешения на выпуск. Каждый запуск повторно читает содержимое носителя и требует сохранения доверия к нему на протяжении испытания.
 
 ## EN
 
 This [local packaging trial](../README.md) is restricted to Full 0.0.0.4 for Linux x86-64, Qt 6.2.4 and Ubuntu Core 22 revision 3177. It exercises only the console roles. The original Setup needs 31 extra libraries on the medium. The installed executables use their own per-edition library directories. Check the [profile](Profile04.json) and obtain the expected hashes independently. Review notice and redistribution requirements separately. No release is authorized.
 
-On the build host, follow the commands above with Python 3.10 or later, the pinned archive and verified library files. Use a fresh private destination. Check the generated tree before transfer. Mount it read-only with execution enabled. As a normal user with a clean loader environment, check the script and index against trusted hashes. Review the installation plan before confirmation. Run Fig5 and Example01 on fresh copies. Expect 3200 and 24 ticks respectively. Rollback and removal apply only to the private test installation. Verify the personal results afterwards. See the [limitations](../../Docs/ResearchPortal/Delivery.md) before interpreting this as an offline test.
+On the Linux build host, use Python 3.10 or later, the pinned Full.zip and a fresh private directory. The default commands above take all 31 libraries from Bin/Platform/Linux/lib in the verified base archive. Each file must match both the index and the profile. The optional `--libraries DIR` selects the original external directory method explicitly. Neither method falls back to the other. Check the generated tree before transfer.
+
+Mount the medium read-only with execution enabled. As a normal user with a clean loader environment, check the script and index against trusted hashes. Review the installation plan before confirmation. Run Fig5 and Example01 on fresh copies. Expect 3200 and 24 ticks respectively. Rollback and removal apply only to the private test installation. Verify the personal results afterwards. See the [limitations](../../Docs/ResearchPortal/Delivery.md) before interpreting this as an offline test.
