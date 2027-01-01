@@ -43,11 +43,21 @@ class PortalParts(unittest.TestCase):
         self.assertEqual(len(self.files), 95)
         index = web.header(self.files)
         self.assertEqual(sha256(index).hexdigest(),
-                         '63debd6981a46e524004ba1079ab0bbdb103a245eb3e788179d1438324b304f3')
+                         '210e22c5bdb163e20eaa2010a1e503d5709dedbbe65bced4961fc9ee97784b24')
         self.assertEqual(web.header(dict(reversed(list(self.files.items())))), index)
         for key, body in self.files.items():
             self.assertEqual(index.count(('"' + key + '"').encode()), 1)
             self.assertIn(sha256(body).hexdigest().encode(), index)
+
+    def test_all_embedded_resources_match_package_review(self):
+        lock = json.loads((web.HERE / 'Inputs.json').read_bytes())
+        manifest = json.loads((ROOT / 'Docs/ResearchPortal/PortalAssets.json').read_bytes())
+        expected = dict(manifest['files'])
+        for name in ('components.js', 'components/ComponentGuide.json', 'components/properties.json'):
+            expected['/' + name] = sha256(self.sources[name]).hexdigest()
+        self.assertEqual(lock['embedded'], expected)
+        policy = web.POLICY.read_bytes().replace(b'\r\n', b'\n')
+        self.assertEqual(lock['profileSha256'], sha256(policy).hexdigest())
 
     def test_section_trials(self):
         raw = (ROOT / 'Docs/ResearchPortal/WebPartsEvidence.json').read_bytes().replace(b'\r\n', b'\n')
@@ -68,6 +78,20 @@ class PortalParts(unittest.TestCase):
 
         entry = b'    {"course/course-developer.js", "text/javascript", %d, "%s"},\n'
         index = restore(web.header(self.files), entry % (len(lesson), current), entry % (30692, old))
+        # Reconstruct only the changed rows and the historical HTML used by the
+        # HTTP cases. The current portal assets are checked independently above.
+        historical = json.loads((web.HERE / 'WebTrial.json').read_bytes())
+        rendered = self.files.copy()
+        for key, (size, stamp) in historical['fragments'].items():
+            mime = web.TYPES[Path(key).suffix]
+            row = '    {"%s", "%s", %d, "%s"},\n' % (key, mime, size, stamp)
+            index = restore(index, web.header({key: self.files[key]}), row.encode('ascii'))
+            if key in historical['html']:
+                lines = rendered[key].decode('utf-8').splitlines(keepends=True)
+                for first, last, text in historical['html'][key]:
+                    lines[first:last] = [text]
+                rendered[key] = ''.join(lines).encode('utf-8')
+                self.assertEqual(sha256(rendered[key]).hexdigest(), stamp)
         self.assertEqual(sha256(index).hexdigest(), proof['index'])
         self.assertEqual(len(proof['sourceLf']), 9)
         for key, stamp in proof['sourceLf'].items():
@@ -75,6 +99,10 @@ class PortalParts(unittest.TestCase):
             if key == 'Scripts/Distribution/public_inputs.json':
                 row = b'    "App/ResearchPortal/web/course-developer.js": "%s",\n'
                 source = restore(source, row % current, row % old)
+                for name, previous in historical['source'].items():
+                    row = b'    "App/ResearchPortal/web/' + name.encode('ascii') + b'": "%s",\n'
+                    source = restore(source, row % sha256(self.sources[name]).hexdigest().encode('ascii'),
+                                     row % previous.encode('ascii'))
                 # The six desktop resources belong to the profile, not the web index.
                 for path, (_, _, original) in TRIAL_EXAMPLES.items():
                     lf = (ROOT / path).read_bytes().replace(b'\r\n', b'\n')
@@ -86,7 +114,7 @@ class PortalParts(unittest.TestCase):
         for mask in range(1, 8):
             groups = [part for bit, part in enumerate(web.GROUPS[1:]) if (1 << bit) & mask]
             for active in ([False, True] if 'control' in groups else [False]):
-                body = web.expand(self.files, self.files['portal/index.html'], {'portal', *groups})
+                body = web.expand(rendered, rendered['portal/index.html'], {'portal', *groups})
                 if active:
                     body = body.replace(b'data-dispatch="off"', b'data-dispatch="on"')
                 expected.append((groups, active, sum(len(self.parts[x]) for x in ['portal', *groups]),
