@@ -171,10 +171,19 @@ void diskExercise(const QString& root, const QString& role, const QTemporaryDir&
     Core core;
     initialize(core, work);
     auto& app = core.application;
+    const bool legacy=external && QFileInfo::exists(root+"/legacy");
+    const bool relative=external && QFileInfo::exists(root+"/relative");
+    const auto expected=legacy ? QDir(root).relativeFilePath(parameters)
+                       : relative ? QDir(source).relativeFilePath(parameters)
+                       : external ? parameters : QStringLiteral("Parameters_00.xml");
+    // Constrain the alternate candidate too. Both locations are inside the private fixture.
+    if (relative) check(QDir().mkdir(root+"/ipc/"+role) && QDir::setCurrent(root+"/ipc/"+role),"Private cwd");
+    if (legacy) check(QDir::setCurrent(root),"Legacy cwd");
     openFig5(app, source + "/project.ini");
+    if (legacy || relative) check(QDir::setCurrent(work.path()),"Restore cwd before saving");
     RDK::UGlogMirrorSink::Instance().Disable();
     const auto& channel = app.GetProjectConfig().ChannelsConfig.at(0);
-    check(channel.ParametersFileName == (external ? encoded(parameters) : "Parameters_00.xml"),
+    check(channel.ParametersFileName == encoded(expected),
           "Project did not retain the expected parameter path");
     if (role == "DiskReopen") {
         checkDiagram(0.75);

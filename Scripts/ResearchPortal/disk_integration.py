@@ -54,7 +54,7 @@ def unchanged(folder, before, *, calculated=False):
     require(not diff, f"Unexpected project writes: {sorted(map(str, diff))}")
 
 
-def prepare(root, files, external):
+def prepare(root, files, external, legacy, relative):
     projects = root / "projects"
     source = projects / "Fig5"
     if external:
@@ -68,7 +68,10 @@ def prepare(root, files, external):
                 continue  # A local duplicate would mask a wrong external reference.
             if external and name == "project.ini":
                 require(data.count(b"Parameters_00.xml") == 1, "Unexpected Fig5 channel layout")
-                data = data.replace(b"Parameters_00.xml", escape(shared.as_posix()).encode())
+                ref_name = shared
+                if relative or legacy:
+                    ref_name = Path(os.path.relpath(shared, root if legacy else target))
+                data = data.replace(b"Parameters_00.xml", escape(ref_name.as_posix()).encode())
             (target / name).write_bytes(data)
     return source
 
@@ -99,10 +102,17 @@ def change(source, case):
         raise ValueError(f"Unknown test {case}")
 
 
+PAIRED = ["same-project", "shared-parameters", "shared-relative", "shared-legacy"]
+
+
 def exercise(worker, root, case, files):
-    paired = case in ("same-project", "shared-parameters")
-    external = case == "shared-parameters"
-    source = prepare(root, files, external)
+    paired = case in PAIRED
+    legacy = case in ("shared-legacy", "removed-legacy", "ambiguous-legacy")
+    relative = case == "shared-relative"
+    external = legacy or relative or case == "shared-parameters"
+    source = prepare(root, files, external, legacy, relative)
+    if legacy or relative:
+        (root / ("legacy" if legacy else "relative")).touch()
     projects = source.parent
     (root / "fixture.flag").touch()
     (root / "ipc").mkdir(mode=0o700)
@@ -149,6 +159,12 @@ def exercise(worker, root, case, files):
                     "Writer did not retain its last description, settings and history")
             if external:
                 unchanged(source, private)
+        elif case == "removed-legacy":
+            (projects / "shared" / "Parameters_00.xml").unlink()
+        elif case == "ambiguous-legacy":
+            rival = source / "projects" / "shared" / "Parameters_00.xml"
+            rival.parent.mkdir(parents=True)
+            rival.write_bytes(files["Parameters_00.xml"])
         else:
             change(source, case)
         # A is gone. B must refuse on the saved bytes, not on a lingering lock.
@@ -175,14 +191,14 @@ def main():
     worker = args.worker.resolve(strict=True)
     project = args.project.resolve(strict=True)
     files = fig5(project)
-    cases = ["same-project", "shared-parameters", "same-size-and-time", "removed", "new-history",
-             "empty-settings", "readme"]
+    cases = PAIRED + ["same-size-and-time", "removed", "new-history", "empty-settings", "readme",
+                      "removed-legacy", "ambiguous-legacy"]
     for case in cases:
         with tempfile.TemporaryDirectory(prefix="nm-disk-") as directory:
             exercise(worker, Path(directory).resolve(), case, files)
     require(fig5(project) == files, "Original Fig5 files changed")
     print(json.dumps({"status": "passed", "worker_sha256": sha(worker), "cases": cases,
-                      "paired": 2, "independent_reopens": 2, "ticks_per_reopen": 3200}, indent=2))
+                      "paired": len(PAIRED), "independent_reopens": len(PAIRED), "ticks_per_reopen": 3200}, indent=2))
 
 
 if __name__ == "__main__":

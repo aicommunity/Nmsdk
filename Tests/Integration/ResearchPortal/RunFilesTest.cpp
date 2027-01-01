@@ -158,6 +158,30 @@ void inputs(const QTemporaryDir& workspace, const QString& source)
     const auto copy=workspace.filePath("Fig5");
     OK(copyOriginalFig5(source,copy,error));
     CHECK(verifyOriginalFig5(copy));
+    // Desktop compatibility is not a relaxation of the server input contract.
+    const auto ini=bytes(copy+"/project.ini");
+    const auto shared=workspace.filePath("shared.xml");
+    OK(atomicWrite(shared,bytes(copy+"/Parameters_00.xml"),error));
+    for (const auto& reference : {QByteArray("../shared.xml"),QByteArray("./Parameters_00.xml"),
+                                  shared.toUtf8()}) {
+        auto changed=ini;
+        changed.replace("Parameters_00.xml",reference);
+        CHECK(changed!=ini);
+        replace(copy+"/project.ini",changed);
+        CHECK(!verifyOriginalFig5(copy));
+        REJECT(copyOriginalFig5(copy,workspace.filePath("bad-reference"),error));
+        CHECK(error=="invalid_source" && !QFileInfo::exists(workspace.filePath("bad-reference")));
+        replace(copy+"/project.ini",ini);
+        for (const auto* folder : {"work","snapshot"}) {
+            const auto path=dir+"/"+folder+"/project.ini";
+            const auto originalIni=bytes(path);
+            replace(path,changed);
+            REJECT(readJob(dir,loaded,error));
+            replace(path,originalIni);
+            OK(readJob(dir,loaded,error));
+        }
+    }
+    CHECK(verifyOriginalFig5(copy));
     REJECT(copyOriginalFig5(source,copy,error));
     CHECK(error=="storage_failed");
     const auto model=copy+"/Model_00.xml";
