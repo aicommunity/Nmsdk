@@ -1,0 +1,194 @@
+{
+  "calculation": false,
+  "checks": {
+    "developer": "95b7dd6809cb43ddfece544776ee9e5f0807c40970e083cc9bbbede18be3e074",
+    "linux39": "6fb6b152c868e2aefce7277f7906f94def233d9517273951aefee6d98d757a81",
+    "source39": "b191582722874d44dd8fab6955532b26f26d957bad8e4e17bdcac21a42fdf736",
+    "win39": "3b73faf22ce62fca2cc836546c234dbe4770529f0acd6a06040d2a5207f482a7"
+  },
+  "copyChanges": [
+    "LF",
+    "MC-RCN-00-2CL-Old/Interface.xml AutoStartFlag=0"
+  ],
+  "developer": {
+    "linux01": {
+      "inputMC0RCN": 0,
+      "inputMembers": 275,
+      "inputProjectIni": {}
+    },
+    "windows01": {
+      "inputMC0RCN": 0,
+      "inputMembers": 315,
+      "inputProjectIni": {}
+    }
+  },
+  "externalDownload": false,
+  "media": {
+    "linux": {
+      "Full": {
+        "archiveSha256": "091a1b5821cc6dfa0087a729c195afe4912b21cdba32f9c7cda050cabee78688",
+        "bytes": 45738889,
+        "contentSha256": "a1c34a1a7e646181cddd121c54de881a4adc4be6db6370850f1d58b4e2b763c3",
+        "files": 1974,
+        "included": 340,
+        "layoutSha256": "d11ed93701686299065be29040442d873da65635bf88a3e9bf28a9f18a67f45f",
+        "missing": [],
+        "parts": {
+          "examples": "a77d88f080493a91fbe3291fc283c1672d2e15016e5c648f90175bec398a7539",
+          "profiles": "0ae4c01d0015fd4845c1dd9b4d5e1d68a0810f626fa30c1d1f91ba13046f645a"
+        },
+        "pathsSha256": "624223070c9bced44ba52f4f57b193163b0aad582e2c8ce986eb76b241bbc383",
+        "profileFiles": 11,
+        "repositoryOnly": [
+          "MC0-RCN"
+        ],
+        "target": "linux-x64-qt6",
+        "version": "0.0.0.18"
+      },
+      "Lite": {
+        "archiveSha256": "7bb89ade1764f778bbb0e38321919090793babd9b02d54feb854d6fe81477797",
+        "bytes": 45738889,
+        "contentSha256": "a1c34a1a7e646181cddd121c54de881a4adc4be6db6370850f1d58b4e2b763c3",
+        "files": 1974,
+        "included": 340,
+        "layoutSha256": "d11ed93701686299065be29040442d873da65635bf88a3e9bf28a9f18a67f45f",
+        "missing": [],
+        "parts": {
+          "examples": "a77d88f080493a91fbe3291fc283c1672d2e15016e5c648f90175bec398a7539",
+          "profiles": "0ae4c01d0015fd4845c1dd9b4d5e1d68a0810f626fa30c1d1f91ba13046f645a"
+        },
+        "pathsSha256": "624223070c9bced44ba52f4f57b193163b0aad582e2c8ce986eb76b241bbc383",
+        "profileFiles": 11,
+        "repositoryOnly": [
+          "MC0-RCN"
+        ],
+        "target": "linux-x64-qt6",
+        "version": "0.0.0.18"
+      },
+      "standalone": {
+        "archiveSha256": "569b94a9d8942651636244857ae8132329387f1530dc0748ac7d284862a36fb9",
+        "bytes": 45738889,
+        "contentSha256": "a1c34a1a7e646181cddd121c54de881a4adc4be6db6370850f1d58b4e2b763c3",
+        "files": 1974,
+        "included": 340,
+        "layoutSha256": "6e73f363d141ee262de497fd408396d3f3e8af301eb13fc190a233c1bc950f09",
+        "missing": [],
+        "parts": {
+          "examples": "f55893a97c6a4b3d1330b43f6cf4bf44feefe79b126909b811f084e8e6bc714c"
+        },
+        "pathsSha256": "624223070c9bced44ba52f4f57b193163b0aad582e2c8ce986eb76b241bbc383",
+        "profileFiles": 0,
+        "repositoryOnly": [
+          "MC0-RCN"
+        ],
+        "target": "linux-x64-qt6",
+        "version": "0.0.0.7"
+      }
+    },
+    "windows": {
+      "Full": {
+        "archiveSha256": "02326705a540b5616e098c433ae0ab3c26639433b5e8c7a22e9c0661567bff81",
+        "bytes": 45738889,
+        "contentSha256": "a1c34a1a7e646181cddd121c54de881a4adc4be6db6370850f1d58b4e2b763c3",
+        "files": 1974,
+        "included": 340,
+        "layoutSha256": "4f65897138d818f8f3e136bbe7cfaedcd3c2fd7eac3c99827a326d24dddee12d",
+        "missing": [],
+        "parts": {
+          "examples": "a77d88f080493a91fbe3291fc283c1672d2e15016e5c648f90175bec398a7539",
+          "profiles": "0ae4c01d0015fd4845c1dd9b4d5e1d68a0810f626fa30c1d1f91ba13046f645a"
+        },
+        "pathsSha256": "624223070c9bced44ba52f4f57b193163b0aad582e2c8ce986eb76b241bbc383",
+        "profileFiles": 11,
+        "repositoryOnly": [
+          "MC0-RCN"
+        ],
+        "target": "win-x64-qt5",
+        "version": "0.0.0.18"
+      },
+      "Lite": {
+        "archiveSha256": "73974a2d174c83cbff06f801a9d9d8c1cfe86bdaf0a93bcd72689947a7378315",
+        "bytes": 45738889,
+        "contentSha256": "a1c34a1a7e646181cddd121c54de881a4adc4be6db6370850f1d58b4e2b763c3",
+        "files": 1974,
+        "included": 340,
+        "layoutSha256": "4f65897138d818f8f3e136bbe7cfaedcd3c2fd7eac3c99827a326d24dddee12d",
+        "missing": [],
+        "parts": {
+          "examples": "a77d88f080493a91fbe3291fc283c1672d2e15016e5c648f90175bec398a7539",
+          "profiles": "0ae4c01d0015fd4845c1dd9b4d5e1d68a0810f626fa30c1d1f91ba13046f645a"
+        },
+        "pathsSha256": "624223070c9bced44ba52f4f57b193163b0aad582e2c8ce986eb76b241bbc383",
+        "profileFiles": 11,
+        "repositoryOnly": [
+          "MC0-RCN"
+        ],
+        "target": "win-x64-qt5",
+        "version": "0.0.0.18"
+      },
+      "standalone": {
+        "archiveSha256": "d1e2fc5270ee6fdbc14e1bf3462a278e1c20e598ab2a997fdf303aeaef1ef913",
+        "bytes": 45738889,
+        "contentSha256": "a1c34a1a7e646181cddd121c54de881a4adc4be6db6370850f1d58b4e2b763c3",
+        "files": 1974,
+        "included": 340,
+        "layoutSha256": "1562bb5677b525165dbdf39d193526785d6422a392d6e0cb163e83c0f7be0232",
+        "missing": [],
+        "parts": {
+          "examples": "f55893a97c6a4b3d1330b43f6cf4bf44feefe79b126909b811f084e8e6bc714c"
+        },
+        "pathsSha256": "624223070c9bced44ba52f4f57b193163b0aad582e2c8ce986eb76b241bbc383",
+        "profileFiles": 0,
+        "repositoryOnly": [
+          "MC0-RCN"
+        ],
+        "target": "win-x64-qt5",
+        "version": "0.0.0.9"
+      }
+    }
+  },
+  "rebuild": {
+    "linux": {
+      "defaultExamples": {
+        "included": 340,
+        "missing": [],
+        "pathsSha256": "624223070c9bced44ba52f4f57b193163b0aad582e2c8ce986eb76b241bbc383",
+        "repositoryOnly": [
+          "MC0-RCN"
+        ]
+      },
+      "input": "d907af3d45e49673434397fb1dbfc08f9339e709db13bae362c19463d7a47692",
+      "output": {
+        "sha256": "569b94a9d8942651636244857ae8132329387f1530dc0748ac7d284862a36fb9",
+        "size": 205956647
+      }
+    },
+    "windows": {
+      "defaultExamples": {
+        "included": 340,
+        "missing": [],
+        "pathsSha256": "624223070c9bced44ba52f4f57b193163b0aad582e2c8ce986eb76b241bbc383",
+        "repositoryOnly": [
+          "MC0-RCN"
+        ]
+      },
+      "input": "c2b2f7d4427c82b596a6f1bf199194f717c43a65278f19289cd0885756185c9c",
+      "output": {
+        "sha256": "d1e2fc5270ee6fdbc14e1bf3462a278e1c20e598ab2a997fdf303aeaef1ef913",
+        "size": 143988513
+      }
+    }
+  },
+  "releaseAuthorized": false,
+  "repositoryOnly": {
+    "calculation": false,
+    "compatibilityClaim": false,
+    "diagnostic": "--check-config",
+    "excluded": 39,
+    "exit1PerPlatform": 39,
+    "group": "MC0-RCN",
+    "historical": 379,
+    "retainedInBin": true
+  },
+  "schema": 1
+}

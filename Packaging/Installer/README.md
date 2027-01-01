@@ -50,7 +50,7 @@
 
 Отдельный пробный комплект `Standalone.zip` устанавливает Проектировщик, консоль, справку и примеры без загрузки из сети. Python для установки и запуска не требуется. Портал, диспетчер, вычислительный узел и Developer отсутствуют. Для перехода между этим комплектом и Full или Lite нужна отдельная установка. Храните проекты вне папки программы.
 
-В варианте с `--include-muscles` по описи доступны 340 проектов (338 исходных и две модели MC-Muscles). Отсутствуют 39 проектов MC0-RCN из прежних 379. [Сборка, предварительная сверка и испытание на обеих системах](../README.md#standalonezip) предназначены для разработчика. Сценарий `accept_standalone.py` выполняет расчёты только для двух добавленных моделей. Комплект не допущен к выпуску.
+Установщик включает 340 согласованных проектов (338 исходных и две модели MC-Muscles). Все 39 проектов MC0-RCN остаются только в репозитории. [Сборка, предварительная сверка и испытание на обеих системах](../README.md#standalonezip) предназначены для разработчика. Сценарий `accept_standalone.py` выполняет расчёты только для двух добавленных моделей. Комплект не допущен к выпуску.
 
 Перед запуском проверьте архив и установщик по независимо подтверждённым суммам. Распакуйте архив целиком в новую папку. Рядом с установщиком должны находиться `layout.json` со схемой 2 и каталог `payload` с файлами `console.zip`, `designer.zip` и `examples.zip`. Оставьте их в упакованном виде. В Linux проверьте право на исполнение файла `NeuroModelerSetup`.
 
@@ -191,7 +191,7 @@ Verify the archive and setup against independently approved hashes. Extract the 
 
 Run the [PowerShell or shell commands](#только-neuromodeler) from the extracted directory with the index hash and an absolute destination. Use the application target from the index, even if the Linux wizard uses a different Qt version. After verification and review, repeat the install command with `--yes` in place of `--plan`. Use `--mode standalone` for `verify`, `install` and `update` only. The wizard offers exit or Designer launch. Use the `console` role with `--launch` for terminal work.
 
-The [build and test procedure](../README.md#standalonezip) with `--include-muscles` lists 338 original projects plus two MC-Muscles projects, 340 of the historical 379. All 39 MC0-RCN projects are absent. Only the two additions are simulated by `accept_standalone.py`. This trial is **not approved for release**.
+The [build and test procedure](../README.md#standalonezip) includes all 340 approved examples by default. All 39 MC0-RCN projects remain in the repository only. Only the two additions are simulated by `accept_standalone.py`. This trial is **not approved for release**.
 
 ### Full and Lite
 
