@@ -2,7 +2,7 @@
 
 ## RU
 
-Этап 14 продолжается. Номера `0.0.0.1`–`0.0.0.3` обозначают испытательные сборки. Публикация не разрешена. [Программа испытаний](https://chatgpt.com/space/page_2891d884b2f481919348728d90995f11) предусматривает автономную установку Full, загрузку Lite и подключение Developer к обоим вариантам. Состояние работ указано в [реестре](plan.json). Хеши архивов, индексов, протоколов и результатов собраны в [ведомости испытаний](DeliveryEvidence.json).
+Этап 14 продолжается. Номера `0.0.0.1`–`0.0.0.6` обозначают испытательные сборки. Публикация не разрешена. [Программа испытаний](https://chatgpt.com/space/page_2891d884b2f481919348728d90995f11) предусматривает автономную установку Full, загрузку Lite и подключение Developer к обоим вариантам. Состояние работ указано в [реестре](plan.json). Хеши архивов, индексов, протоколов и результатов собраны в [ведомости испытаний](DeliveryEvidence.json).
 
 ### Что получает исследователь
 
@@ -71,7 +71,15 @@
 
 **Ограничение версии 0.0.0.3.** Для дополнительного проекта с личными правками проверили ссылку `../Shared/Parameters_00.xml`. Консоль отказала в чтении как при отсутствующем файле, так и при наличии файла в соседней папке. На второй копии проверенный файл поместили рядом с `project.ini` под новым именем и изменили одну ссылку. На 16 активных тактах подтверждён уровень 0,5. Это проверка перенесённых параметров. Совместное использование исходного файла в таком варианте прекращается.
 
-После возврата с Developer к базовой версии, повторного открытия и удаления программы подтверждена сохранность всех 19 файлов в каждой из двух копий исходного дерева и 11 контрольных файлов личной папки. Прямой переход с действующей прежней установки и общее разрешение относительных путей остаются открытыми.
+После возврата с Developer к базовой версии, повторного открытия и удаления программы подтверждена сохранность всех 19 файлов в каждой из двух копий исходного дерева и 11 контрольных файлов личной папки. Прямой переход с действующей прежней установки пока не проверен.
+
+**Исправление и повторное испытание.** В Windows `0.0.0.5` и `0.0.0.6` провели по 23 обращения через установщик. Общий файл найден по исходной ссылке. В отсутствие файла получен отказ. Для обеих копий, с общим и перенесённым файлом, совпали все три ряда за 3 200 тактов. Изменение амплитуды до 0,5 было только в параметрах. На выходе генератора во всех четырёх расчётах получили 16 таких отсчётов. После удаления совпали контрольные суммы тех же 11 личных файлов.
+
+В отдельной проверке на Windows, Linux с Qt 5 и Linux с Qt 6 сопоставили четыре способа задания пути. Файл лежал рядом с проектом, в соседней папке, по прежнему адресу относительно рабочей папки процесса либо по абсолютному адресу. Ряды совпали внутри каждой системы и между системами после приведения переводов строк. Если обе относительные ссылки вели к разным файлам, расчёт не начался даже при одинаковом содержимом файлов. На каждой системе проверили 11 случаев сохранения и конфликтов, в том числе удаление файла и появление второго подходящего файла. Четыре независимые копии повторно открыты для расчёта. Серверный приём Fig5 сохранил ограничение на утверждённые имена.
+
+[Проверка форматов](../../Packaging/Installer/HistoryValidation.md) охватила по 32 случая на каждой системе. Использованы 13 исходных одноканальных образцов, случай отсутствия файла состояния и 18 проверок на синтетических двухканальных примерах форматов 1.0, 2.0 и 2.1. В Windows консоль и данные были из сборки `0.0.0.6`. На Linux для проверки отдельно скомпоновали изменённую консоль с объектными файлами прежних сборок. Данные взяли из `0.0.0.3` для Qt 5 и `0.0.0.4` для Qt 6. Во всех трёх сериях получено по 10 ожидаемых отказов. Состав и контрольные суммы входов сохранились.
+
+В ранней реализации проверка конфигурации создавала временную папку внутри проекта, если именно там находился системный каталог временных файлов. На Windows зарегистрирована запись даже после удаления временной копии. В исправленной реализации при совпадении папок или вложении временной папки в проект проверка прекращается до записи. Обратная вложенность допустима. В Windows проверили уведомления об изменениях, на Linux сравнили снимки до и после. Чтение исторического формата не гарантирует сохранение в том же формате после редактирования.
 
 ### Практикум C++
 
@@ -91,6 +99,27 @@
 
 Испытание Lite с локальным сервером включало потерю соединения, повтор, отказы при ошибках сертификата, несовпадении размера и изменении байта. Испытательный центр сертификации применялся только в изолированной среде. Передача с публичного сервера не проверялась. Положительные результаты для дополненной среды относятся к консоли. Работа окна и отображение графиков на чистой системе требуют отдельного испытания.
 
+### Автономный запуск на исходном образе Ubuntu Core 22
+
+В пробной версии `0.0.0.4` сохранили исходную файловую систему образа ревизии 3177. На носителе рядом с установщиком разместили 31 библиотеку и сценарий запуска. В саму установку включили по 46 дополнительных библиотек для приложений и по восемь для портала в каждой редакции. [Сборка носителя Full](../../Packaging/LinuxFull/README.md) привязана к контрольным суммам этой версии. Без внешней папки библиотек прямой вызов установщика по-прежнему завершается с кодом 127.
+
+Full работал без сети. Для Lite запустили сервер HTTPS в отдельном сетевом пространстве с единственным локальным интерфейсом. Для испытания скопировали системный список доверенных сертификатов и временно добавили в копию только испытательный корневой сертификат. До добавления и после исключения сертификата загрузка с этого сервера отклонялась с кодом 69. Исходный файл сертификатов сохранился. При разрыве связи зарегистрированы два запроса одной части. Это подтверждает повтор запроса. Продолжение с прерванного байта отдельно не установлено.
+
+| Состав | Файлов | Байт | Проверка после расчёта |
+|---|---:|---:|---|
+| База | 2 464 | 265 101 657 | Fig5, 3 200 тактов |
+| База с Developer | 2 592 | 466 416 811 | Example01, 24 такта |
+
+Для каждой поставки выполнены пять запусков через встроенную команду мастера. Четыре файла расчётов совпали побайтно между Full и Lite и с прежним запуском на Linux с Qt 6. После возврата к основному комплекту и удаления рассчитанные данные сохранились. В Lite проверено 17 операций установки и проверки, включая восемь ожидаемых отказов. В Full зафиксировано 20 обращений с учётом проверки изоляции, прямого вызова, запуска консолей и отказов. Это испытание консольных функций. Графический рабочий стол, видеодрайверы и внешний сервер Lite в проверку не входили.
+
+### Повторение после исправлений в Rdk
+
+На стенде Windows 08 и на Linux 12 проверены комплекты Full `0.0.0.6` со встроенным запуском. В Windows выполнено 16 обращений, в Linux 19. На каждой машине стандартная консоль отклонила учебный класс, после подключения Developer расчёт завершился. После удаления сохранились четыре файла сигналов. Суммы совпали с предыдущими проверками каждой платформы. Для Iris2022 проверено открытие конфигурации.
+
+В Linux дополнительно запустили обе версии Проектировщика с внешним модулем Qt без экрана и повторно открыли конфигурацию. Использовали обычную установленную систему. Эти результаты хранятся отдельно от испытаний минимального образа `0.0.0.4`. В Windows в этой серии проверены только консольные команды.
+
+В отдельной серии на рабочей станции Windows первый прогон дал 58 из 60. Проверка нового ограничения временной папки использовала консоль предыдущей сборки. Тест окна наблюдения превысил время ожидания. После пересборки явно указали пути к тестовой библиотеке и модулю Qt для работы без экрана. Повтор тех же 60 проверок завершился без отказов.
+
 ### Повторная проверка
 
 [Подготовка пакетов](../../Packaging/README.md) описывает команды для испытаний Full и перехода между двумя версиями. Для проверки ведомости запустите в корне проекта следующие команды.
@@ -101,14 +130,14 @@ python -B -m unittest discover -s Packaging -p 'test_*.py'
 python -B Scripts/ResearchPortal/progress.py --sources
 ```
 
-Первая команда сопоставляет уже записанные результаты, в том числе повторно вычисляет контрольные суммы указателя действующей версии. Для новой установки следует отдельно выполнить [проверку программы](../../Packaging/accept_full.py) и [проверку обновления](../../Packaging/accept_upgrade.py) на собранных комплектах. До завершения испытаний на чистых системах, проверки относительных ссылок и перехода с прежней Windows-установки этап остаётся открытым.
+Первая команда сопоставляет уже записанные результаты, в том числе повторно вычисляет контрольные суммы указателя действующей версии. Для новой установки следует отдельно выполнить [проверку программы](../../Packaging/accept_full.py) и [проверку обновления](../../Packaging/accept_upgrade.py) на собранных комплектах. До завершения испытаний на чистых системах, проверки рабочего стола и перехода с прежней Windows-установки этап остаётся открытым.
 
 ## EN
 
-Stage 14 remains open. Versions 0.0.0.1–0.0.0.3 are local test media. The [evidence](DeliveryEvidence.json) binds Full and Lite to the same component index per platform and version. The embedded launcher, console, Fig5 and Developer example were exercised on Windows and both Linux targets. Iris2022 received a configuration check here. Two Linux Designer runs used an external offscreen plugin.
+Stage 14 remains open. Versions 0.0.0.1–0.0.0.6 are local test media. The [evidence](DeliveryEvidence.json) binds Full and Lite to the same component index per platform and version. The embedded launcher, console, Fig5 and Developer example were exercised on Windows and both Linux targets. Iris2022 received a configuration check here. Two Linux Designer runs used an external offscreen plugin.
 
 A browser run on Windows and another on Linux produced identical 230,400-byte traces. Reopening kept the first answer and receipt without submitting new work. Linux used an instrumented offscreen wizard with the original launcher and calculation programs. All three upgrade trials retained 33 personal files after rollback, reactivation and removal. The standalone C++17 signal check used preinstalled compilers. Only the Linux compilation runs had isolated networking.
 
-In separate Windows and Linux Qt 6 trials, both the running portal and a Designer session with an unsaved change blocked an update. After saving and updating, all seven documents and the first answer survived on each platform. Both trials used an offscreen Qt plugin and controlled test-process exits. [Legacy migration](../../Packaging/Installer/Migration.md) covered copies from the previous installer. A sibling parameter file failed to load in 0.0.0.3. A separately rebound copy produced the expected signal. A live legacy installation was outside this trial.
+In separate Windows and Linux Qt 6 trials, both the running portal and a Designer session with an unsaved change blocked an update. After saving and updating, all seven documents and the first answer survived on each platform. Both trials used an offscreen Qt plugin and controlled test-process exits. [Legacy migration](../../Packaging/Installer/Migration.md) covered copies from the previous installer. A sibling parameter file failed to load in 0.0.0.3. A separately rebound copy produced the expected signal. Windows 0.0.0.5 and 0.0.0.6 resolved the original sibling reference and produced the same three signals as the local copy. Tests of [historical formats](../../Packaging/Installer/HistoryValidation.md) covered 32 cases per platform, including ten expected refusals. The two-channel cases were synthetic. Windows monitored write events. Linux compared snapshots. A live legacy installation was outside this trial.
 
-The clean Windows guest was powered off during GUI startup and testing is deferred. Its earlier checks are partial. The minimal Ubuntu Core 22 image required additional libraries before either installer could run. The [test instructions](../../Packaging/README.md) cover reproducing the trials. The consistency checks above neither install software nor authorize publication.
+The clean Windows guest was powered off during GUI startup and testing is deferred. Its earlier checks are partial. On the unmodified Ubuntu Core 22 filesystem, the [Full companion](../../Packaging/LinuxFull/README.md) and a private Lite trial for 0.0.0.4 supplied 31 additional libraries on the medium. Starting Setup directly still returned 127. Both console trials reproduced Fig5 and Example01. Lite used a loopback server and a temporary copy of the certificate bundle. A desktop session and an external delivery server remain untested. Full 0.0.0.6 repeated the console checks on a Windows and a Linux host with preinstalled software. Linux additionally exercised the Designer with an external offscreen plugin. The [test instructions](../../Packaging/README.md) cover reproducing the trials. The consistency checks above neither install software nor authorize publication.

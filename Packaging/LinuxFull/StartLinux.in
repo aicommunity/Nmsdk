@@ -1,0 +1,72 @@
+#!/bin/bash -p
+# Local experiment only. Validate this script separately on a read-only medium.
+set -euo pipefail
+umask 077
+export PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8
+fail() { printf '%s\n' "Full 0.0.0.4 — $1" >&2; exit 65; }
+usage() {
+    printf '%s\n' 'StartLinux --help' \
+          'StartLinux --approved SHA256 verify' \
+          'StartLinux --approved SHA256 install|developer|check|rollback|remove --root ABSOLUTE [--plan|--yes]' \
+          'StartLinux --approved SHA256 --launch --root ABSOLUTE --data ABSOLUTE --edition base|developer console|developer-console -- ARGUMENTS' >&2
+    exit 64
+}
+[[ -z ${LD_LIBRARY_PATH-} && -z ${LD_PRELOAD-} && -z ${LD_AUDIT-} ]] || fail 'Требуется чистое окружение загрузчика.'
+[[ ! -L "$0" ]] || fail 'Ссылка на сценарий запуска.'
+self=$(/usr/bin/realpath -e -- "$0") || fail 'Нет пути запуска.'
+base=$(/usr/bin/dirname -- "$self")
+[[ "$self" == "$base/StartLinux" && "$base" != "/" && "$base" != *:* && "$base" != *';'* && "$base" != *'$'* &&
+   ! "$base" =~ [[:cntrl:]] ]] || fail 'Недопустимый путь к комплекту.'
+[[ -n "$HOME" && "$HOME" == /* ]] || fail 'Нет домашней папки.'
+# Work relative to the installed script when checking the exact set, not in the caller's directory.
+(
+    cd -- "$base"
+    shopt -s dotglob nullglob
+    for folder in . Full Full/payload lib; do
+        [[ -d "$folder" && ! -L "$folder" && ! -w "$folder" ]] || fail "Требуется защищённый от записи каталог $folder."
+    done
+    paths=(* Full/* Full/payload/* lib/*)
+    [[ @count@ -eq "${#paths[@]}" ]] || fail 'Состав комплекта изменился.'
+    # Literal set of names and hashes from the independently approved Full and guest check.
+    while read -r hash file; do
+        [[ -f "$file" && ! -L "$file" && ! -w "$file" ]] || fail "Не принят файл $file."
+        digest=$(/usr/bin/sha256sum -- "$file")
+        [[ "$digest" == "$hash  $file" ]] || fail "Не совпала контрольная сумма $file."
+    done <<'VERIFIED_FILES'
+@files@
+VERIFIED_FILES
+)
+binary="$base/Full/NeuroModelerSetup"
+[[ -x "$binary" ]] || fail 'Установщик недоступен.'
+if [[ $# -eq 1 && "$1" == --help ]]; then
+    arguments=(--help)
+else
+    [[ $# -ge 3 && "$1" == --approved ]] || usage
+    [[ "$2" == '@layout@' ]] || fail 'Проверьте контрольную сумму индекса.'
+    action="$3"
+    arguments=("$action" --target linux-x64-qt6 --approved "$2")
+    shift 3
+    case "$action" in
+      verify)
+        [[ $# == 0 ]] || usage
+        arguments+=(--mode full --json)
+        ;;
+      check|install|developer|rollback|remove)
+        [[ ( $# == 2 || $# == 3 ) && "$1" == --root && "$2" == /* ]] || usage
+        if (( $# == 3 )); then
+            [[ "$action" != check && ( "$3" == --plan || "$3" == --yes ) ]] || usage
+        fi
+        if [[ "$action" == install || "$action" == developer ]]; then arguments+=(--mode full); fi
+        arguments+=("$@" --json)
+        ;;
+      --launch)
+        [[ $# -ge 9 && "$1" == --root && "$2" == /* && "$3" == --data && "$4" == /* &&
+           "$5" == --edition && "$8" == -- ]] || usage
+        [[ "$6/$7" == base/console || "$6/$7" == developer/developer-console ]] || usage
+        arguments=(--launch "$1" "$2" "$3" "$4" --target linux-x64-qt6 --approved '@layout@' "${@:5}")
+        ;;
+      *) usage ;;
+    esac
+fi
+exec /usr/bin/env -i PATH=/usr/bin:/bin HOME="$HOME" LANG=C.UTF-8 LC_ALL=C.UTF-8 \
+    LD_LIBRARY_PATH="$base/lib" "$binary" "${arguments[@]}"

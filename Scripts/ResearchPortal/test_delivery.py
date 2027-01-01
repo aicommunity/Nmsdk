@@ -200,6 +200,174 @@ class Delivery(unittest.TestCase):
         for k in ("realLegacyInstall","cleanSystemProven","distributionAuthorized"):
             self.assertIs(a[k], False)
 
+    def test_shared_parameter_migration(self):
+        transfer = self.data["projectTransfer"]
+        fixed = transfer["resolved"]
+        self.assertEqual(set(fixed), {"0.0.0.5", "0.0.0.6"})
+        before = transfer["archive"]
+        for version, item in fixed.items():
+            self.assertEqual(item["legacy"], before["legacy"])
+            self.assertEqual(item["reference"], self.data["reference"])
+            self.assertEqual(item["embedded"]["version"], version)
+            self.assertEqual(item["embedded"]["scope"], "local-test")
+            self.assertEqual(item["embedded"]["setupSha256"], before["embedded"]["setupSha256"])
+            self.assertEqual(item["relativeSibling"], "resolved")
+            self.assertEqual(item["relativeResult"], item["personal"])
+            self.assertEqual(item["personal"], before["personal"])
+            self.assertEqual(set(item["sharedTraces"]), set(before["signals"]))
+            self.assertEqual(item["sharedTraces"]["PGenerator"], item["personal"]["sha256"])
+            self.assertEqual(item["refusals"], {"missing": 1, "occupied-refused": 65})
+            self.assertEqual([item[k] for k in ("calls","legacyFiles","backupFiles","protected")], [23,11,19,11])
+            for k in ("sourceUnchanged","rolledBack","removed"):
+                self.assertIs(item[k], True)
+            for k in ("realLegacyInstall","cleanSystemProven","distributionAuthorized"):
+                self.assertIs(item[k], False)
+            for k in ("full","base","report","plan","verification","keptDigest"):
+                check_sha(item[k])
+        for k in ("sharedTraces","keptDigest"):
+            self.assertEqual(fixed["0.0.0.5"][k], fixed["0.0.0.6"][k])
+        for k in ("full","base","report","plan","verification","rdk"):
+            self.assertNotEqual(fixed["0.0.0.5"][k], fixed["0.0.0.6"][k])
+
+    def test_historical_readers(self):
+        transfer = self.data["projectTransfer"]
+        fixed = transfer["resolved"]["0.0.0.6"]
+        qt5 = self.data["packages"]["L11"][VERSIONS[2]]
+        portable = self.data["portable"]
+        archives = {"Win": (fixed["embedded"]["layoutSha256"], fixed["base"]),
+                    "L11": (qt5["layoutSha256"], qt5["base"]),
+                    "L12": (portable["approved"]["layout.json"], portable["parts"]["base"]["sha256"])}
+        expected = ["stateMissing"] + ["format"+v+suffix for v in ("10","20","21")
+                                      for suffix in ("Missing","NoModel","Blocked")]
+        formats = transfer["formats"]
+        self.assertEqual(set(formats), set(archives))
+        for host, row in formats.items():
+            self.assertEqual((row["layout"],row["baseZip"]), archives[host])
+            self.assertEqual((row["cases"],row["originals"],row["unchanged"]), (32,13,32))
+            self.assertEqual(row["negative"], expected)
+            self.assertEqual(row["neuronFormats"], {"1.0":8,"2.0":2,"2.1":58})
+            self.assertIs(row["liveControl"], True if host == "Win" else None)
+            for name in ("console","report"):
+                check_sha(row[name])
+            if host == "Win":
+                continue
+            check_sha(row["checks"])
+            valid = {"simple","relative","absolute","legacy","temp-parent"}
+            refused = {"ambiguous","missing","non-regular","no-temp","temp-inside","temp-equal"}
+            self.assertEqual(row["pathCases"], {name:int(name in refused) for name in valid|refused})
+            disk = row["disk"]
+            self.assertEqual(len(set(disk["cases"])), 11)
+            self.assertTrue({"shared-relative","shared-legacy","removed-legacy","ambiguous-legacy"}
+                            <= set(disk["cases"]))
+            self.assertEqual((disk["paired"],disk["independent_reopens"],disk["ticks_per_reopen"]), (4,4,3200))
+        self.assertEqual(formats["L11"]["series"], formats["L12"]["series"])
+        self.assertEqual(formats["L11"]["series"]["PGenerator"],
+                         "ee866f8fa89f6d22c59397be81a55a0a39dd3de071b555475a34ebd53d2a7eb2")
+
+    def test_core22_companion(self):
+        p = self.data["portable"]
+        packaging = DOC.parents[1] / "Packaging"
+        inventory = (packaging / "Core22.json").read_bytes().replace(b"\r\n", b"\n")
+        self.assertEqual(p["inventory"], sha256(inventory).hexdigest())
+        extra = json.loads(inventory, object_pairs_hook=json_object)["files"]
+        companion = packaging / "LinuxFull"
+        profile = json.loads((companion/"Profile04.json").read_bytes(), object_pairs_hook=json_object)
+        self.assertEqual((p["version"], p["core"], p["target"], p["mode"]),
+                         ("0.0.0.4", "3177", "linux-x64-qt6", "console"))
+        self.assertEqual(profile["version"], p["version"])
+        for flag in ("distributionAuthorized", "desktopVerified", "publicServer"):
+            self.assertIs(p[flag], False)
+        self.assertIs(profile["releaseAuthorized"], False)
+        self.assertEqual(profile["full"], p["approved"]["Full.zip"])
+        self.assertEqual((p["external"], p["externalBytes"]), (31, 63682280))
+        self.assertEqual(len(profile["libraries"]), p["external"])
+        self.assertEqual(sum(r["size"] for r in profile["libraries"].values()), p["externalBytes"])
+        self.assertEqual((p["native"],p["images"],p["system"]), (203,204,76))
+        self.assertEqual(p["additionCount"], 2 * sum(1 + r["portal"] for r in extra.values()))
+        self.assertEqual(p["additionCount"], 108)
+        self.assertEqual(p["parts"]["base"]["sha256"], p["parts"]["developer"]["requiresBase"])
+        for k,v in profile["media"].items():
+            part = next((r for r in p["parts"].values() if r["path"] == k), None)
+            self.assertEqual(v, part["sha256"] if part else p["approved"][k])
+        for stamp in (*p["inputs"].values(), *p["approved"].values()):
+            check_sha(stamp)
+        full, lite = p["full"], p["lite"]
+        self.assertEqual(profile["start"], full["wrapper"])
+        for r in (full, lite):
+            for k in ("bundle","report","log","wrapper"):
+                check_sha(r[k])
+            self.assertEqual(r["outputs"], self.data["installed"]["L12"]["outputs"])
+        self.assertEqual((full["launch"],lite["launchCalls"]), (5,5))
+        self.assertEqual((full["calls"],len(full["codes"])), (20,20))
+        self.assertEqual({k:v for k,v in full["codes"].items() if v},
+                         dict(original=127,wrongLibrary=65,wrongLayout=65,refuse=64))
+        self.assertEqual(full["files"], [2464,2592])
+        self.assertEqual(full["bytes"], [265101657,466416811])
+        self.assertEqual(full["removed"], sum(full["files"]))
+        self.assertEqual(full["ticks"], dict(Stimulus=24, PGenerator=3200, CSNM=3200, IaF=3200))
+        self.assertEqual((full["builderControls"],full["negativeControls"],lite["negativeControls"]), (4,7,8))
+        self.assertTrue(lite["loopback"] and lite["retained"])
+        self.assertEqual(lite["direct"],127)
+        self.assertEqual([lite[k] for k in ("installerCalls","expectedRejections","success")], [17,8,9])
+        self.assertEqual(len(lite["codes"]), lite["installerCalls"]+lite["launchCalls"])
+        self.assertEqual({k:v for k,v in lite["codes"].items() if v},
+                         dict(unknownRoot=69,hostname=69,missingIssuer=69,interrupted=69,length=65,
+                              corrupt=65,noConfirmation=64,removedRoot=69))
+        self.assertEqual(lite["trustBefore"],lite["trustAfter"])
+        self.assertNotEqual(lite["trustBefore"],lite["temporaryBundle"])
+        self.assertEqual(lite["requests"]["interrupted"], ["payload/base.zip"]*2)
+        self.assertEqual(len(lite["independentRead"]), 4)
+        for i, row in enumerate(lite["independentRead"]):
+            self.assertEqual(row, dict(operation="independentRead",allModes=True,allSha256=True,
+                                      developer=i>=2, files=full["files"][i//2], bytes=full["bytes"][i//2]))
+
+    def test_post_migration_packages(self):
+        d = self.data
+        tests = d["windowsRegression"]
+        for key in ("first","repeat"):
+            check_sha(tests[key]["log"])
+            self.assertEqual(tests[key]["count"], 60)
+        self.assertEqual(tests["first"]["passed"], 58)
+        self.assertEqual(set(tests["first"]["nonPass"]), {"WatchReliabilityTest","ResearchPortal.Project.References"})
+        self.assertEqual(tests["repeat"]["passed"], 60)
+        self.assertEqual(tests["repeat"]["nonPass"], [])
+        self.assertEqual(set(d["repeat"]), {"W08", "L12"})
+        fixed = d["projectTransfer"]["resolved"]["0.0.0.6"]
+        for host, info in d["repeat"].items():
+            win = host == "W08"
+            baseline = d["installed"]["Win" if win else host]
+            pair = info["pair"]
+            self.assertEqual((pair["version"], pair["scope"], pair["target"]),
+                             ("0.0.0.6","local-test",baseline["pair"]["target"]))
+            self.assertIs(pair["embedded"], True)
+            self.assertIs(info["cleanSystemProven"], False)
+            self.assertIs(info["distributionAuthorized"], False)
+            self.assertIs(info["removed"], True)
+            self.assertEqual(info["reference"], d["reference"])
+            self.assertEqual(info["outputs"], baseline["outputs"])
+            self.assertEqual(info["signals"], baseline["signals"])
+            self.assertEqual(info["developerTicks"], 24)
+            self.assertEqual((info["images"], info["system"]), (102,43) if win else (204,76))
+            self.assertEqual((info["base-check"], info["developer-check"]),
+                             (2413,2490) if win else (2464,2592))
+            self.assertEqual(len(info["calls"]), 16 if win else 19)
+            self.assertEqual({k:v for k,v in info["calls"].items() if v}, {"missing":1})
+            self.assertEqual(info["setupFiles"]["base"]["sha256"],
+                             info["setupFiles"]["developer"]["requiresBase"])
+            self.assertEqual(pair["setupSha256"], baseline["pair"]["setupSha256"])
+            for name in ("report","verification","plan","closure","archive"):
+                check_sha(info[name])
+            if win:
+                self.assertEqual(pair["layoutSha256"], fixed["embedded"]["layoutSha256"])
+                self.assertEqual(info["archive"], fixed["full"])
+                self.assertEqual(info["plan"], fixed["plan"])
+                self.assertEqual(info["verification"], fixed["verification"])
+                self.assertNotIn("gui", info["calls"])
+            else:
+                self.assertIs(info["designerReopened"], True)
+                self.assertEqual(info["externalOffscreenSha256"], baseline["externalOffscreen"])
+                self.assertTrue({"gui","developer-gui","reopen"} <= set(info["calls"]))
+
     def test_record_limitations(self):
         vm = self.data["cleanWindows"]
         self.assertIs(vm["accepted"], False)
