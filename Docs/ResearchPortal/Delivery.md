@@ -4,6 +4,8 @@
 
 Этап 14 продолжается. Номера `0.0.0.1`–`0.0.0.9` обозначают испытательные сборки. Публикация не разрешена. [Программа испытаний](https://chatgpt.com/space/page_2891d884b2f481919348728d90995f11) предусматривает автономную установку Full, загрузку Lite и подключение Developer к обоим вариантам. Состояние работ указано в [реестре](plan.json). Хеши архивов, индексов, протоколов и результатов собраны в [ведомости испытаний](DeliveryEvidence.json).
 
+[Новый состав установки](Components.md) включает отдельный автономный установщик NeuroModeler и изменяемые наборы Lite и Full. Ниже приведены результаты испытаний прежней схемы с единой базой и дополнением Developer.
+
 ### Что получает исследователь
 
 В [мастере](../../Packaging/Installer/README.md) выберите комплект и укажите подтверждённую издателем контрольную сумму индекса. После проверки требуются отдельные действия для установки и запуска. Проектировщик открывается как штатное приложение. В режиме чтения портал даёт доступ к курсу и разборам без диспетчера. В практикуме портал и диспетчер работают с очередью в личной папке. Открытие практикума не ставит задание на расчёт. Установщик не возобновляет отложенную проверку проекта без решения исследователя.
@@ -395,6 +397,8 @@ python -B Scripts/ResearchPortal/progress.py --sources
 Первая команда сопоставляет уже записанные результаты, в том числе повторно вычисляет контрольные суммы указателя действующей версии. Для новой установки следует отдельно выполнить [проверку программы](../../Packaging/accept_full.py) и [проверку обновления](../../Packaging/accept_upgrade.py) на собранных комплектах. До завершения испытаний на чистых системах, проверки рабочего стола и перехода с прежней Windows-установки этап остаётся открытым.
 
 ## EN
+
+The [new installation scope](Components.md) adds an offline desktop installer and editable component presets for Lite and Full. Existing installation results cover the earlier base and Developer layout.
 
 Stage 14 remains open. Versions 0.0.0.1–0.0.0.7 are local test media. The [evidence](DeliveryEvidence.json) binds Full and Lite to the same component index per platform and version. The embedded launcher, console, Fig5 and Developer example were exercised on Windows and both Linux targets. Iris2022 received a configuration check here. Two Linux Designer runs used an external offscreen plugin.
 
