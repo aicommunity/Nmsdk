@@ -2,6 +2,8 @@
 
 ## RU
 
+В [сводке по 17 этапам](Progress.md) приведены результаты проверок, ссылки на отчёты и оставшиеся задачи.
+
 Исходную версию, работу над курсом, проверку статей и управление расчётами объединяет [реестр](plan.json). Он содержит 17 этапов. Для каждого этапа указаны ответственное направление, обязательные предшественники, условия приёмки и отдельные проверки. Состояние этапа меняют только после проверки результатов. [Исходные версии](baseline.json) фиксируют вершины develop2 и master до начала работ.
 
 [Отчёт исходной проверки](Baseline.md) и [результаты по сборкам](BaselineChecks.json) описывают первый этап.
@@ -132,6 +134,8 @@ python -B Scripts/ResearchPortal/smoke.py --runtime ../build/runtime/Release --o
 ---
 
 ## EN
+
+The [progress summary](Progress.md) links to the evidence for completed checks and lists outstanding work by stage.
 
 The [ledger](plan.json) tracks 17 stages, their prerequisites, acceptance criteria and checks. The [baseline](baseline.json) records the original Git commits. Use a task branch from the common feature branch in every affected repository. Merge with `--no-ff` in submodules first, then update the root pointers. Promote the accepted feature to develop2, verify it, then merge develop2 into master and verify again.
 
