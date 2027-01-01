@@ -138,7 +138,8 @@ void parse(Layout& m, const std::string& target) {
     throw Error(Code::invalid, "long version");
 }
 
-void exact(const fs::path& root, const std::set<std::string>& files, const Hooks& hooks) {
+void exact(const fs::path& root, const std::set<std::string>& files, const Hooks& hooks,
+           TreeKind kind = TreeKind::installed) {
     folder(root);
     std::set<std::string> dirs;
     for (const auto& name : files) {
@@ -149,6 +150,12 @@ void exact(const fs::path& root, const std::set<std::string>& files, const Hooks
     for (const auto& e : fs::recursive_directory_iterator(root)) {
         cancel(hooks);
         const auto name = e.path().lexically_relative(root).generic_u8string();
+        // UStorage::InitRTlibs creates this directory on the first model load.
+        // Keep walking it. No child is accepted, even in a private execution copy.
+        if (kind == TreeKind::executionCopy && name == "Bin/RTlibs") {
+            require(ordinary(e.path(),true) && dirs.count(name) == 0, "invalid runtime library directory");
+            continue;
+        }
         if (ordinary(e.path(),true)) require(dirs.erase(name) == 1, "unexpected directory");
         else require(ordinary(e.path(),false) && remaining.erase(name) == 1, "unexpected file or link");
     }
@@ -334,10 +341,10 @@ void consume(const Layout& layout, const Source& src, const fs::path& dest, bool
         }
     }
 }
-void verifyTree(const Layout& layout, const fs::path& dest, bool developer, const Hooks& hooks) {
+void verifyTree(const Layout& layout, const fs::path& dest, bool developer, const Hooks& hooks, TreeKind kind) {
     std::set<std::string> names;
     for (const auto& [name,file] : layout.files) if (!file.developer || developer) names.insert(name);
-    exact(dest,names,hooks);
+    exact(dest,names,hooks,kind);
     for (const auto& name : names)
         require(matchesFile(dest / name,layout.files.at(name),hooks), "installed file changed", Code::changed);
 }

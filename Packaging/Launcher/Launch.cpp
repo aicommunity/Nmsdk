@@ -168,7 +168,7 @@ std::uint64_t prepare(const Version& current, const Layout& source, const fs::pa
         verifyTree(view,stage,current.developer,{});
         publish(stage,dest,false);
     }
-    verifyTree(view,dest,current.developer,{});
+    verifyTree(view,dest,current.developer,{},TreeKind::executionCopy);
     return total;
 }
 
