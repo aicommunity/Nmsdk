@@ -13,6 +13,9 @@ class SourceSnapshot(unittest.TestCase):
     def test_explicit_set_and_platform_files(self):
         paths = snap.selected(self.policy, self.extra)
         self.assertIn('App/ResearchPortal/PortalContent.cpp', paths)
+        for file in ('Scripts/StructuralTraining/example_plots.py', 'Scripts/StructuralTraining/fig5_plots.py',
+                     'Tests/Integration/ResearchPortal/ExamplePlots.h'):
+            self.assertIn(file, paths)
         self.assertIn('Rdk/Core/System/Gcc/USharedMemoryLoader.gcc.cpp', paths)
         self.assertIn('Rdk/Deploy/Include/rdk_exceptions.win.cpp', paths)
         self.assertEqual({name for name in paths if name.startswith('Bin/')},

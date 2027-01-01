@@ -57,7 +57,7 @@ void run(const QTemporaryDir& profile, const QString& mode) {
         host.show();
         host.activateWindow();
         QApplication::processEvents();
-        if(mode=="watch-cable" || mode=="watch-pca")
+        if(mode=="watch-cable" || mode=="watch-pca" || mode=="watch-fig5" || mode=="watch-fig5-input")
             rows=example_plots::run(host,storage,mode);
         else
             rows=designer_practice::run(host,practice,mode);

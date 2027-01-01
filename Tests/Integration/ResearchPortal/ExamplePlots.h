@@ -60,39 +60,51 @@ inline QJsonObject observe(UWatchChart& graph) {
 inline QJsonArray run(UGEngineControlWidget& host,const QString& storage,const QString& mode) {
     auto& app=*host.engineApplication();
     const bool cable=mode=="watch-cable";
+    const bool fig5=mode=="watch-fig5" || mode=="watch-fig5-input";
+    const int page=cable || mode=="watch-fig5" ? 1 : 0;
     const auto source=qEnvironmentVariable("NMSDK_WATCH_EXAMPLE");
     const auto copy=storage+"/Example";
     check(QDir::isAbsolutePath(source) && QDir(source).exists() && QDir().mkdir(copy),"private example");
-    const QStringList files=QDir(source).entryList(QDir::Files);
+    QStringList files=QDir(source).entryList(QDir::Files);
+    if(fig5 && QFile::exists(source+"/Data/Model_00.xml")) {
+        check(QDir(copy).mkdir("Data") && QDir(copy).mkdir("View"),"Fig5 layout");
+        files << "Data/Model_00.xml" << "Data/Parameters_00.xml" << "View/Interface.xml";
+    }
     for(const auto& name:files)
         check(QFile::copy(source+"/"+name,copy+"/"+name),"copy example");
-    const auto project=copy+"/Project.ini";
+    const auto project=copy+(fig5?"/project.ini":"/Project.ini");
     QJsonArray result;
     for(int opening=0;opening<2;++opening) {
         check(QFile::exists(project) && app.OpenProject(project.toLocal8Bit().constData()),"open example");
         settle();
         auto* watch=host.findChild<UWatch*>();
-        check(watch && watch->watchTabCount()==(cable?2:1),"watch window");
+        check(watch && watch->watchTabCount()==(cable || fig5?2:1),"watch window");
         watch->show();
         auto* tabs=watch->findChild<QTabWidget*>("tabWidget");
         check(tabs!=nullptr,"tabs");
         // Select the response tab before Reset so the actual chart can subscribe.
-        tabs->setCurrentIndex(cable?1:0);
+        tabs->setCurrentIndex(page);
         settle();
         auto* tab=watch->getCurrentTab();
-        check(tab && tab==watch->watchTabAt(cable?1:0) && tab->countGraphs()==2,"response charts");
+        check(tab && tab==watch->watchTabAt(page) && tab->countGraphs()==(fig5?1:2),"response charts");
         designer_practice::trigger(host,"actionReset");
         settle();
         for(int batch=0;batch<2;++batch) {
-            const int steps=cable?800:1500;
+            const int steps=fig5?1600:(cable?800:1500);
             advance(host,steps);
             const double time=MModel_GetDoubleTime(0);
-            check(std::abs(time-(batch+1)*steps/(cable?8000.:2000.))<1e-10,"simulation time");
+            check(std::abs(time-(batch+1)*steps/(cable || fig5?8000.:2000.))<1e-10,"simulation time");
             QJsonArray graphs;
             for(int index=0;index<tab->countGraphs();++index) {
                 auto* graph=tab->getChart(index);
                 check(graph && graph->isVisible(),"hidden graph");
                 graphs.append(observe(*graph));
+            }
+            const auto shots=qEnvironmentVariable("NMSDK_WATCH_SHOTS");
+            if(fig5 && batch==1 && !shots.isEmpty()) {
+                const auto file=shots+"/"+mode+"-"+QString::number(opening)+".png";
+                check(QDir::isAbsolutePath(shots) && !QFile::exists(file) &&
+                      tabs->grab().save(file),"save Watch screenshot");
             }
             result.append(QJsonObject{{"opening",opening},{"time",time},{"graphs",graphs}});
         }
