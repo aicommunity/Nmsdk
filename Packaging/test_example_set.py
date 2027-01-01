@@ -8,22 +8,48 @@ import check_examples as check
 import component_media
 import layout
 import standalone
+from example_trial_inputs import TRIAL_EXAMPLES
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT/'Docs/ResearchPortal'
+# Independent pin for the current inventory, including the two muscle projects.
+CURRENT_CONTENT = '4ca71e7805aaf14cea59342046fd347c0908c047ea2010017bd1d398794be3a7'
 
 
 class ExampleSet(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        assets = layout.load(ROOT/'Packaging/Inputs.json')['files']
+        cls.inputs = layout.load(ROOT/'Packaging/Inputs.json')
+        assets = cls.inputs['files']
         cls.base = {n: dict(size=s, sha256=h, executable=False, part='examples')
                     for _, n, s, h in assets if n.startswith('Bin/Configs/')}
-        cls.files = deepcopy(cls.base)
-        standalone.attach_muscles({}, cls.files, ROOT)
+        cls.current = deepcopy(cls.base)
+        standalone.attach_muscles({}, cls.current, ROOT)
+        # Only the historical fixtures use the old byte identities. Missing paths
+        # must fail here rather than being added from the archived inventory.
+        cls.files = deepcopy(cls.current)
+        for name, (size, stamp, _) in TRIAL_EXAMPLES.items():
+            cls.files[name].update(size=size, sha256=stamp)
         cls.shared = deepcopy(cls.files)
         for name in component_media.PROFILE_NAMES:
             cls.shared[name]['part'] = 'profiles'
+
+    def test_current_examples(self):
+        entries = {name: [row['size'], row['sha256']] for name, row in self.current.items()}
+        self.assertEqual(len(entries), 1974)
+        self.assertEqual(layout.digest(layout.document(entries)), CURRENT_CONTENT)
+        policy = ROOT/'Scripts/Distribution/public_inputs.json'
+        public = layout.load(policy)['assets']
+        self.assertEqual(layout.digest(policy.read_bytes().replace(b'\r\n', b'\n')), self.inputs['profileSha256'])
+        self.assertEqual(len(TRIAL_EXAMPLES), 6)
+        for name in TRIAL_EXAMPLES:
+            with self.subTest(path=name):
+                lf = layout.safe_file(ROOT, name).read_bytes().replace(b'\r\n', b'\n')
+                self.assertEqual(layout.digest(lf), self.inputs['pins'][name])
+                self.assertEqual(layout.digest(lf), public[name])
+                # The checkout may use different line endings than the approved media.
+                self.assertIn(entries[name], [[len(raw), layout.digest(raw)]
+                                              for raw in (lf, lf.replace(b'\n', b'\r\n'))])
 
     def test_six_media(self):
         result = layout.load(DOCS/'ExampleSetEvidence.json')

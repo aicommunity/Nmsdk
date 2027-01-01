@@ -9,6 +9,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from catalog_inventory import root, bin_dir
 from catalog_papers import publications, site, source_surnames
+from catalog_author import author_records
 
 sys.path.insert(0,str(root/'Scripts/IrisReproduction'))
 from author_data import author
@@ -129,7 +130,8 @@ def add(key, directory, title, variant, topics, action, refs=(), **extra):
 def history():
     values = [28, 20, 13, 12, 12, 8, 10, 18, 26, 37, 43, 49, 50, 43]
     control = [28, 21, 13, 13, 12, 11, 15, 22, 29, 39, 45, 46, 51, 48]
-    raw = list(author())
+    raw, origin = author_records(root, author)
+    print(f'Iris2022: {origin}, verified 14 original sizes and SHA-256 in prior and prepared manifests')
     assert [sum(int(b)!=int(50<=j<100) for j,b in enumerate(row['bits'])) for row in raw]==values
     saved = {r['name']: r['answers'] for r in load(reports/'measurements.json')}
     def records(key, counts):

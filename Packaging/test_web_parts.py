@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 import web_parts as web
+from example_trial_inputs import TRIAL_EXAMPLES
 from web_fragments import split
 
 ROOT = web.HERE.parent
@@ -54,7 +55,7 @@ class PortalParts(unittest.TestCase):
                          '26e14ca046e444b2f01f716abe39445dc55394aa22b5d174875aa1ebec1cc815')
         proof = json.loads(raw)
         self.assertFalse(any(proof[k] for k in ('installedFromMedia', 'independentReview', 'releaseAuthorized')))
-        # Restore just the lesson 10 rows from b323074407a7990d4f896ebd4d995c7a559eecac
+        # Restore the lesson 10 rows from b323074407a7990d4f896ebd4d995c7a559eecac
         # in memory, including in source exports without Git. test_public_snapshot pins today's index.
         old = b'4947887cf0465b9c0f31bbb3a87ec777bc15112924b63ef8c6aaadcd12e1abdd'
         lesson = self.files['course/course-developer.js']
@@ -74,6 +75,12 @@ class PortalParts(unittest.TestCase):
             if key == 'Scripts/Distribution/public_inputs.json':
                 row = b'    "App/ResearchPortal/web/course-developer.js": "%s",\n'
                 source = restore(source, row % current, row % old)
+                # The six desktop resources belong to the profile, not the web index.
+                for path, (_, _, original) in TRIAL_EXAMPLES.items():
+                    lf = (ROOT / path).read_bytes().replace(b'\r\n', b'\n')
+                    row = b'    "' + path.encode('ascii') + b'": "%s",\n'
+                    source = restore(source, row % sha256(lf).hexdigest().encode('ascii'),
+                                     row % original.encode('ascii'))
             self.assertEqual(sha256(source).hexdigest(), stamp, key)
         expected = []
         for mask in range(1, 8):
