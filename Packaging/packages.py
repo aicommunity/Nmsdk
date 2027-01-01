@@ -15,6 +15,7 @@ from plans import assess,LAB,PILOT
 from release import STYLES, PILOTS, COURSE, version_ok, identity, reviewed, build_tree, build_label, local_identity
 from layout import exact_tree
 from release import paired_exports
+from distribution_identity import inspect_image
 
 
 def native_format(path,kind,target):
@@ -153,7 +154,15 @@ def check_plan(plan,expected,roots,proof,local=False):
             require(b'Technical local-test inventory' not in notice,'Unapproved local-test notices')
 
 
+def program_identity(path,item,version,snapshot):
+    profile={'baseBuild':'standard','developerBuild':'developer','native':'installer'}[item['root']]
+    require(item['kind']==('setup' if profile=='installer' else 'program'),'Unexpected executable kind')
+    info=inspect_image(path,path.stem,profile,version,snapshot)
+    return info['bytes'],info['sha256']
+
+
 def prepare(args,lock,target,version):
+    require(sha(args.snapshot_sha256),'Provide the reviewed source archive SHA-256 for all executables')
     require(all((args.source,args.base_build,args.developer_build,args.native,args.identity)),
             'Provide source, both builds, native runtime and release identity')
     roots=dict(source=args.source.resolve(),builder=HERE,baseBuild=args.base_build.absolute(),
@@ -166,6 +175,7 @@ def prepare(args,lock,target,version):
     frozen,module,names=reviewed(roots,lock)
     assess(roots,frozen)
     draft=proposal(frozen,target,version,args.core22,args.vc143)
+    draft['snapshotSha256']=args.snapshot_sha256
     if args.vc143:
         draft['vc143']=VC143_SHA256
     if args.core22:
@@ -184,7 +194,10 @@ def prepare(args,lock,target,version):
             local=safe_file(roots[item['root']],item['path'])
             native_format(local,item['kind'],target)
             module.binary(local,names)
-            item['size'],item['sha256']=measure(local)
+            if item['kind'] in ('program','setup'):
+                item['size'],item['sha256']=program_identity(local,item,version,args.snapshot_sha256)
+            else:
+                item['size'],item['sha256']=measure(local)
             if args.core22:
                 check_core22_file(name,item['size'],item['sha256'])
             if args.vc143:
@@ -206,6 +219,7 @@ def main():
     parser.add_argument('--version')
     for key in ('source','base-build','developer-build','native','identity','evidence','directory'):
         parser.add_argument('--'+key,type=Path)
+    parser.add_argument('--snapshot-sha256',help='reviewed SHA-256 of the common source archive')
     parser.add_argument('--approved-sha256',help='trusted SHA-256 of exact reviewed plan bytes')
     parser.add_argument('--developer',action='store_true',help='tree includes the additional Developer files')
     parser.add_argument('--local-test',action='store_true',help='Test medium only. No release authorization.')

@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 import distribution_identity as identity
+from packages import program_identity
 
 
 VERSION = '0.0.0.21'
@@ -32,6 +33,23 @@ class DistributionIdentity(unittest.TestCase):
             file.write_bytes(data)
             with self.assertRaisesRegex(ValueError, 'identity mismatch'):
                 identity.inspect_image(file, app, 'standard', VERSION, ARCHIVE)
+
+    def test_packaging_uses_destination_profile_and_version(self):
+        for root,role,name in [('baseBuild','standard','NeuroModelerConsole'),
+                               ('developerBuild','developer','NeuroModelerCourseCompute'),
+                               ('native','installer','NeuroModelerSetup')]:
+            for ext in ('.exe',''):
+                file = self.root / (name + ext)
+                file.write_bytes(image(name, role))
+                item = dict(root=root, kind='setup' if root == 'native' else 'program')
+                self.assertEqual(program_identity(file, item, VERSION, ARCHIVE)[0], file.stat().st_size)
+                with self.assertRaises(ValueError):
+                    program_identity(file, item, VERSION, 'f' * 64)
+                with self.assertRaises(ValueError):
+                    program_identity(file, item, '0.0.0.22', ARCHIVE)
+                file.write_bytes(image(name, 'developer' if role == 'standard' else 'standard'))
+                with self.assertRaises(ValueError):
+                    program_identity(file, item, VERSION, ARCHIVE)
 
     def test_mixed_edition(self):
         roots = {kind: self.root / kind for kind in identity.PROFILES}

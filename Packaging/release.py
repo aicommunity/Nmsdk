@@ -249,10 +249,13 @@ def paired_exports(roots,local,revision=None,records=None):
     first,second=[fixture_snapshot(root,bool(i),revision,records) for i,root in enumerate(builds)]
     require(first[0]==second[0],'The two source exports differ')
     if records is not None:
-        # Keep the pre-existing build exports immutable. materialize checks this separate
-        # licence against the same reviewed content pin as for a shared checkout.
-        safe_file(records,'license.txt')
-        roots['trialLicense']=records
+        # New shared snapshots include the licence in both identical inventories.
+        # Older Windows exports supplied it only in the records directory.
+        if 'license.txt' in first[0]:
+            require(not (records/'license.txt').exists(),'Ambiguous licence source')
+        else:
+            safe_file(records,'license.txt')
+            roots['trialLicense']=records
     return dict(report=revision,files=len(first[0]),sha256=digest(document(first[0])),
                 standard=first[1],developer=second[1])
 

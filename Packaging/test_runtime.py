@@ -205,6 +205,19 @@ class Runtime(unittest.TestCase):
         roots['source']=self.root/'base/src'
         return roots
 
+    def test_windows_license_in_both_source_trees(self):
+        records=self.root/'receipts'
+        roots=self._trial_exports(records)
+        for build,kind in [('baseBuild','standard'),('developerBuild','developer')]:
+            write_new(roots[build].parent/'src/license.txt',b'x')
+            with (records/kind/'version03/inputs.sha256').open('ab') as stream:
+                stream.write(f'{digest(b"x")}  license.txt\n'.encode())
+        self.assertEqual(paired_exports(roots,True,'version03',records)['files'],9)
+        self.assertNotIn('trialLicense',roots)
+        write_new(records/'license.txt',b'x')
+        with self.assertRaisesRegex(ValueError,'Ambiguous licence'):
+            paired_exports(roots,True,'version03',records)
+
     def test_windows_records(self):
         records=self.root/'receipts'
         roots=self._trial_exports(records)

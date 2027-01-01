@@ -30,6 +30,16 @@
 
 В двух каталогах проверены 68 вариантов Нейронной лаборатории и 272 варианта структурного обучения. Это 338 разных проектов. У трёх найден признак автоматического сохранения. Всегда открывайте рабочие копии, особенно `CableNeuronMulti_CSNM_Nsyn`, `PCAReplay` и `native-relearning`. Есть 75 пар архивных данных и описаний. Проверка состава не выполняет эксперименты. Учебный проект `Developer/PulseExample/Example01/project.ini` учитывается дополнительно. В Developer включён пример C++17 для независимой проверки сигнала. Изменение регистрации требует соответствующих исходников и подмодулей, C++20, Qt и отдельной сборки обоих приложений. Полный комплект исходников среды разработки не входит в пакет.
 
+### Единая версия программ
+
+Для новой сборки подготовьте общий архив исходников Windows и Linux. Проверьте перечень файлов, ревизии подмодулей и SHA-256 архива до передачи. Повторно сверьте архив и распакованные файлы на каждой сборочной машине. При настройке и компиляции задайте одну переменную окружения `NMSDK_RELEASE_VERSION` из четырёх чисел. В примерах ниже для неё выбрана локальная версия `0.0.0.1`.
+
+Во всех пяти каталогах сборки передайте CMake параметры `-DCMAKE_PROJECT_INCLUDE=<абсолютный путь к cmake/DistributionIdentity.cmake>` и `-DNMSDK_DISTRIBUTION_SHA256=<SHA-256 архива в нижнем регистре>`. Соберите два публичных профиля с включённым сетевым управлением, отдельно модульный портал с ресурсами основной сборки, мастер и программу запуска. Обычная разработка без подключения этого файла не требует архива.
+
+[Проверка исполняемых файлов](distribution_identity.py) читает 14 программ без запуска. В `--standard`, `--developer` и `--modular` укажите каталоги сборок, в `--installer` и `--launcher` укажите каталоги с готовыми программами. Передайте также `--system windows` или `--system linux`, `--version` и `--snapshot-sha256`. Сохраните результат вместе с первоначальной описью. Метка помогает обнаружить перепутанные программы. Происхождение архива и соответствие компиляции исходникам проверяют по журналам и отдельной описи.
+
+При подготовке реального набора файлов `packages.py` повторно сверяет каждую включённую программу и мастер. В примерах ниже `SNAPSHOT_SHA` для Bash и `$snapshotSha` для PowerShell содержат ранее проверенную сумму исходного архива. Отдельная программа запуска и модульный портал проверяются при подготовке соответствующего носителя.
+
 ### Входы и проверка зависимостей
 
 На целевой платформе сначала выполните `runtime_inputs.py review`. Эта операция не загружает файлы и составляет ведомость происхождения и контрольных сумм. Изучите `files`, `texts` и `gaps`, сравните с утверждёнными техническими входами и зафиксируйте SHA-256 самой ведомости независимо. Дальнейшие команды сверяют как точные байты ведомости, так и заново выбранные файлы. `notices` создаёт четыре отдельных текста уведомлений для рецензирования, `stage` создаёт полное дерево входов с теми же четырьмя текстами. Для каждой операции записи нужен новый каталог с существующей родительской папкой.
@@ -59,7 +69,7 @@ $r=$b+@('--setup',$setup,'--lock','lock01.json','--common',$common,'--qt',$qt,'-
 
 В испытательной сборке MSVC 14.44 укажите путь к `Microsoft.VC143.CRT` в `$crt` и добавьте `--vc143` ко всем вызовам `runtime_inputs.py` и `packages.py`. Для последнего требуется `--local-test`. Из [ведомости VC143](VC143.json) проверяются семь библиотек Boost 1.92 и четыре библиотеки среды выполнения 14.44.35211.0. Сборщик сохраняет контрольную сумму ведомости в плане. `check_runtime.py` берёт выбор из проверенного файла входов. Без ключа сохраняется обычный состав VC145.
 
-Если два варианта собраны из отдельных копий, у каждой должны быть соседние каталоги `src` и `build`. Укажите одну из двух исходных копий в `--source`. Для `plans.py` и `packages.py` задайте `--local-test --export-version version09 --export-records <папка>`. В этой папке нужны `license.txt` и два каталога `standard/version09` и `developer/version09`, каждый со списком всех входов `inputs.sha256` относительно своего `src` и списком программ `native.sha256` относительно родителя `build`. Одна строка содержит SHA-256, два пробела и путь с прямыми косыми чертами. Текст лицензии проверяется по общей ведомости `Inputs.json`. Этот способ предназначен для копий исходников без вложенного `license.txt`. Существующие каталоги сборки и исходных текстов остаются неизменными.
+Если два варианта собраны из отдельных копий, у каждой должны быть соседние каталоги `src` и `build`. Укажите одну из двух исходных копий в `--source`. Для `plans.py` и `packages.py` задайте `--local-test --export-version version09 --export-records <папка>`. В этой папке нужны два каталога `standard/version09` и `developer/version09`, каждый со списком всех входов `inputs.sha256` относительно своего `src` и списком программ `native.sha256` относительно родителя `build`. Одна строка содержит SHA-256, два пробела и путь с прямыми косыми чертами. Текст лицензии проверяется по общей ведомости `Inputs.json`. Если обе копии уже содержат `license.txt`, включите его в обе описи. Для старых копий без этого файла приложите его к отчётам. Одновременно указывать два источника лицензии нельзя. Существующие каталоги сборки и исходных текстов остаются неизменными.
 
 #### Linux
 
@@ -100,7 +110,7 @@ s=(--source "$SRC" --base-build "$BASE" --developer-build "$DEV" --local-test)
 if [[ -n "${EXPORT_VERSION:-}" ]]; then s+=(--export-version "$EXPORT_VERSION"); fi
 python3 -B Packaging/plans.py "${s[@]}" --out assets01.json --examples Examples01.md
 mkdir Identity01
-p=("${s[@]}" --target "$TARGET" --version 0.0.0.1 --native Runtime01 --identity Identity01 --plan TestPlan01.json)
+p=("${s[@]}" --snapshot-sha256 "$SNAPSHOT_SHA" --target "$TARGET" --version 0.0.0.1 --native Runtime01 --identity Identity01 --plan TestPlan01.json)
 python3 -B Packaging/packages.py template "${p[@]}"
 sha256sum TestPlan01.json
 ~~~
@@ -118,7 +128,7 @@ python3 -B Packaging/packages.py verify "${p[@]}" --approved-sha256 "$PLAN_SHA" 
 $s=@('--source',$src,'--base-build',$base,'--developer-build',$dev,'--local-test')
 & $py -B -X utf8 Packaging/plans.py @s --out assets01.json --examples Examples01.md
 New-Item -ItemType Directory -Path Identity01
-$p=$s+@('--target','win-x64-qt5','--version','0.0.0.1','--native','Runtime01','--identity','Identity01','--plan','TestPlan01.json')
+$p=$s+@('--snapshot-sha256',$snapshotSha,'--target','win-x64-qt5','--version','0.0.0.1','--native','Runtime01','--identity','Identity01','--plan','TestPlan01.json')
 & $py -B -X utf8 Packaging/packages.py template @p
 Get-FileHash TestPlan01.json -Algorithm SHA256
 ~~~
@@ -282,6 +292,8 @@ ZIP создаётся без сжатия, без ZIP64, с фиксирова�
 
 ## EN
 
+For a new distribution, verify the same source archive and each extracted file on both build hosts. Set `NMSDK_RELEASE_VERSION` at configure and build time. Configure all five builds with `-DCMAKE_PROJECT_INCLUDE=<absolute path to cmake/DistributionIdentity.cmake>` and `-DNMSDK_DISTRIBUTION_SHA256=<lowercase archive SHA-256>`. Use [distribution_identity.py](distribution_identity.py) to verify all 14 programs without executing them. Keep independent source and build records. Pass that same digest to `packages.py` with `--snapshot-sha256` for every operation on actual binaries. The tool checks the embedded program, edition, version and source digest before creating or verifying packages.
+
 Use the [installer test selection guide](../Docs/ResearchPortal/InstallationChecks.md) before running package trials.
 
 ### Component trial
@@ -306,7 +318,7 @@ After building both public Release profiles and the registry probe, run the full
 
 For schema 3, use the original media layout and its independent digest. See the [separate Linux C++20 tools](../Docs/ResearchPortal/DeveloperTools.md). With the C++17 compiler and CMake tools on PATH, run the [exercise check](accept_course.py) above on a verified Developer sample. The test introduces a one-tick change in a separate copy and checks that the original and restored versions pass. The [private C++20 exercise](Relink/README.md) records separate registration and Linux transfer trials with extra linker inputs.
 
-For a local Windows MSVC 14.44 trial, use `--vc143` for runtime input review, staging and every local package command. The [pinned inventory](VC143.json) covers Boost 1.92 and CRT 14.44.35211.0. Dependency checks read the selected inventory from the runtime lock. For independent Windows builds use `--local-test --export-version version09 --export-records <folder>` with plans and packages. Keep `license.txt` in the records folder alongside the standard and developer records. Each version folder must pin the whole source export and its own five or six executables. These options confer no release approval.
+For a local Windows MSVC 14.44 trial, use `--vc143` for runtime input review, staging and every local package command. The [pinned inventory](VC143.json) covers Boost 1.92 and CRT 14.44.35211.0. Dependency checks read the selected inventory from the runtime lock. For independent Windows builds use `--local-test --export-version version09 --export-records <folder>` with plans and packages. Include `license.txt` in both source inventories. Only for legacy exports without a licence file, supply it in the records folder. Each version folder must pin the whole source export and its own five or six executables. These options confer no release approval.
 
 For the optional Core 22 revision 3177 trial, use `linux-x64-qt6`. Add `--core22` to `runtime_inputs.py` for review, notices and staging, and to `packages.py` for template, build, verify and tree with `--local-test`. The runtime check reads the pinned selection from the lock file. The [inventory](Core22.json) adds 46 libraries for the applications and eight for the portal per edition. See the [Full trial companion](LinuxFull/README.md) for bootstrap dependencies. The [desktop profile](LinuxFull/Desktop.md) needs a separate local X11 display.
 
