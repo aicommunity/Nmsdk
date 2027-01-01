@@ -152,6 +152,19 @@ Get-FileHash TestPlan01.json -Algorithm SHA256
 python -B Packaging/accept_components.py --archive "$Archive" --setup "$Setup" --setup-sha256 "$SetupSha" --scratch "$Scratch" --work "$Work"
 ~~~
 
+### Новая автономная сборка
+
+[Сборщик «Только NeuroModeler»](standalone_snapshot.py) использует четыре программы из общей сборки. В `--programs` передайте каталог с Проектировщиком, консолью, мастером и программой запуска. Укажите отчёт `distribution_identity.py` и его независимо сверенный SHA-256. В `--runtime` передайте соответствующий архив Standalone из [проверки 0.0.0.20](../Docs/ResearchPortal/InstalledLauncher.md). Сборщик сверяет весь прежний архив, заимствует разбиение и внешние библиотеки, заново формирует опись, архивы и сценарий запуска Linux. Источник справки и примеров — указанный снимок. Два проекта MC-Muscles добавляются из репозитория по отдельной утверждённой описи. Окружение компилятора, Python и веб-разделы в автономный комплект не входят.
+
+~~~bash
+python3 -I -B Packaging/standalone_snapshot.py --system linux --version 0.0.0.21 \
+    --snapshot snapshot.zip --snapshot-sha256 "$SNAPSHOT_SHA" \
+    --report builds.json --report-sha256 "$REPORT_SHA" --programs bin21 \
+    --runtime Previous/Standalone.tar.gz --output Standalone21
+~~~
+
+Для Windows укажите `--system windows` и прежний архив `Standalone.zip`. Новый каталог содержит архив, `layout.json` и отчёт `result.json`. Носитель предназначен для локальной проверки. Запись прав Linux в архив проверяется повторным чтением его заголовков. Фактический запуск на системе входит в отдельную [программу проверок](../Docs/ResearchPortal/InstallationChecks.md).
+
 ### Standalone.zip
 
 Это отдельное локальное испытание «Только NeuroModeler». [Сборщик](standalone.py) принимает два точно закреплённых архива Full со схемой 1, Windows 0.0.0.9 и Linux 0.0.0.7. Он проверяет архив целиком, индекс, оба вложенных архива и файлы, не запуская программы. Версия приложений сохраняется. Для схемы 2 нужен заново собранный [установщик](Installer/README.md) соответствующей платформы со встроенным запуском.
@@ -301,6 +314,8 @@ Use the [installer test selection guide](../Docs/ResearchPortal/InstallationChec
 The [desktop comparison](accept_components.py) requires a pinned standalone medium, a reviewed schema 3 setup binary and its independent SHA-256. Use the command under [Проверка смены состава](#проверка-смены-состава) with a new working directory and a short, existing private scratch path. Only the original desktop programs are installed. The other components are inert fixtures. The script runs MC-Muscles 01 before and after the switch to console only and after rollback. It is not a release builder.
 
 ### Standalone desktop trial
+
+For new local builds, [standalone_snapshot.py](standalone_snapshot.py) takes the four stamped programs, the checked build report and source archive with their independent digests, and the platform-specific 0.0.0.20 Standalone archive for runtime dependencies. It packages the reviewed desktop resources with the two separately pinned MC-Muscles projects, checks all 340 project paths and writes the Linux startup inventory and permissions directly into the tar archive. This step does not run an installer. The following procedure documents the earlier schema conversion.
 
 Use the [Windows and Linux commands](#standalonezip) from the source root, one step at a time. The only approved inputs for this local trial are the pinned Windows 0.0.0.9 and Linux 0.0.0.7 Full archives. Supply absolute paths to Full, the new native setup with embedded launch support and two new directories outside the source tree. Use an existing private parent for the test workspace. On Windows set `$py` to the interpreter's absolute path. Verify the setup SHA-256 independently before building.
 
