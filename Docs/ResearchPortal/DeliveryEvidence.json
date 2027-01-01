@@ -4060,5 +4060,585 @@
       "rebuild.py": "f81ab18d6ddc45384a5ea7561f1373dacb5632e68e92e786886063e3e17e9a6f",
       "recipe.json": "c2c458e6d0d01de6bd33d1b31a6ec1151265d6fe5b417547446dac9a11ea2fa8"
     }
+  },
+  "wayland": {
+    "host": "L12",
+    "qt": "6.2.4",
+    "version": "0.0.0.12",
+    "compositor": "GNOME Shell 42.9",
+    "native": true,
+    "automated": true,
+    "screen": [
+      1920,
+      1080
+    ],
+    "physicalScreen": false,
+    "physicalScale": 1,
+    "clean": false,
+    "human": false,
+    "accepted": false,
+    "rdk": "246da384f7f56634ba3513cf27b5b239f9d5b0f6",
+    "original": {
+      "report": "a2dbdc656ee00a1229c42e1b9bc5316b8e119de08c7d99ef0ff5aa3b13eb5e61",
+      "gui": "a9a38d4df25ef75f1676bf96a4555e603deab1370bdb134f6ca0486201eb520b",
+      "manifest": "8b6e41c4cdf4fd18a55a0fc52d5ffcba610db5f07d7e66f9073f52a9559e01b2",
+      "patch": "eb4104cf3946d764d83d7de148a43979e242439e31f78bb76f7f15837cbc7cbc",
+      "sessions": [
+        {
+          "case": "case04",
+          "guideParent": "designer",
+          "buttonsRequiredAfterHelp": true,
+          "watchRestoredAfterHelp": false,
+          "firstF6AfterHelp": false,
+          "exitCode": 0,
+          "projectFilesPreserved": 5,
+          "activationWarnings": 6,
+          "scalePercent": 100,
+          "watch": [
+            1458,
+            757
+          ],
+          "designer": [
+            1542,
+            973
+          ],
+          "geometryWarnings": 1,
+          "protocol": "d994be305cebb38f7125d15d91f052be86954e533e1f1c0a4942ec33257fa8da",
+          "manifest": "9661c84b24ece05cbd91aa4da71757e24607a56dd507547f0b9ece2082a1c098",
+          "summary": "ae6979c5946e0274ffdce735f7f08767364dac5355a8bb88544f59ca347cdea9",
+          "closedHelp": "028cd7ac9bc9c90b15278bc2ac8abe0b642ae30e7541f84e1fd853e3061df96e",
+          "finalImage": "5feff6526742a38241efaff4b2ce404c547d295bb5f00dbd3745e904067f47ef"
+        },
+        {
+          "case": "case05",
+          "guideParent": "designer",
+          "buttonsRequiredAfterHelp": true,
+          "watchRestoredAfterHelp": false,
+          "firstF6AfterHelp": false,
+          "exitCode": 0,
+          "projectFilesPreserved": 5,
+          "activationWarnings": 6,
+          "scalePercent": 125,
+          "watch": [
+            1920,
+            1048
+          ],
+          "designer": [
+            1085,
+            718
+          ],
+          "geometryWarnings": 1,
+          "protocol": "5971c5b81086850191b5814391c1eea6127fe7df973d71ddf6cb8356220a5e7a",
+          "manifest": "3c0004bbdf184e445c082a2ec3132462ca9d11e7f901d8b66246bdd1743b4c1d",
+          "summary": "a98ac980d93d60b8ea260f685453debd25b77f90bdc32df81d0e352ff892b1fa",
+          "closedHelp": "5512513e96711176f25bc23a82e33925a67e1a46aa5a1fbb82c5d166984142a8",
+          "finalImage": "daae35a6ce628345ae873ef9f47e381f6b80267b1c14c500ec96a72e040b3cfb"
+        }
+      ]
+    },
+    "paired": {
+      "report": "8992fadd0a2b24766870ab5106d31d64043aa89069ad0582d12a370c08c6b080",
+      "gui": "315a3d4394bbddbda2df82496cc226040c5d64e798f05bdad7dca15127fddd98",
+      "manifest": "001de503b501b69102824b7473844f4afa949d300934eade62ded01f3cc69e07",
+      "patch": "1a78a6f7bc412a1f8714108278caf8779d334290e3968f314898420892e9b9b5",
+      "sessions": [
+        {
+          "case": "case01",
+          "guideParent": "watch",
+          "buttonsRequiredAfterHelp": false,
+          "watchRestoredAfterHelp": true,
+          "firstF6AfterHelp": true,
+          "exitCode": 0,
+          "projectFilesPreserved": 5,
+          "activationWarnings": 5,
+          "scalePercent": 100,
+          "watch": [
+            1458,
+            757
+          ],
+          "designer": [
+            1542,
+            973
+          ],
+          "geometryWarnings": 1,
+          "protocol": "3bed71a00157876bc90e1bea1f77d216b2b4765c5364be4391f0b01774ebefe9",
+          "manifest": "f623c2de013b7bec5b5562d1e69242c976a83e59ba7c8c3049e660b754e07fe8",
+          "summary": "75571fb32f8d868e086fc6aa4ca97248a00f49ae1ad280b2271d1172d5dbfa47",
+          "closedHelp": "1a2847eb927154f7e62c68dddd18f16a93ab00a06f8133c9219b2a7dd394a00b",
+          "finalImage": "7778b05474d24a176d42dc389d16d3fb197930f13b52e05cc5dce768c106327a"
+        },
+        {
+          "case": "case02",
+          "guideParent": "watch",
+          "buttonsRequiredAfterHelp": false,
+          "watchRestoredAfterHelp": true,
+          "firstF6AfterHelp": true,
+          "exitCode": 0,
+          "projectFilesPreserved": 5,
+          "activationWarnings": 5,
+          "scalePercent": 125,
+          "watch": [
+            1920,
+            1048
+          ],
+          "designer": [
+            1085,
+            718
+          ],
+          "geometryWarnings": 1,
+          "protocol": "ca6496866f364a3f0d6fde5584422bf20fedcbd7b510594d069e2aea07a02207",
+          "manifest": "c1a1d20924b0bb3e14018c41b9c3856ec739f6791fec675bc0583143c32d33f5",
+          "summary": "72d2361a266ed169b5f15520e1c1d3829f53db6a55c498106674790f17bb75f4",
+          "closedHelp": "fb5882da2d212914bb6a7182f57a02a6f6d62db945e1c544dd905d9a503667dd",
+          "finalImage": "105457c143a0e352add4fea2858a440cf9b8255eb4a17fcfbd26fef6cadd98ba"
+        }
+      ]
+    },
+    "geometry": {
+      "report": "83add37d27653ca6844d9354fbfe95d7448a6fde2dc44a1e0965d758ce41460c",
+      "gui": "b5857eeae15598c06daabbae691ef9a63d7048584f78613a3ff0424160ace2a4",
+      "manifest": "b864abd80bf3c870d81c2672a9a7485612222d93eedd2e580b0916a5004be26d",
+      "patch": "0896eccacc1406f13afae05b6cdee2a6454977d430d388621a68c54048fa91a5",
+      "sessions": [
+        {
+          "case": "case01",
+          "guideParent": "watch",
+          "buttonsRequiredAfterHelp": false,
+          "watchRestoredAfterHelp": true,
+          "firstF6AfterHelp": true,
+          "exitCode": 0,
+          "projectFilesPreserved": 5,
+          "activationWarnings": 5,
+          "scalePercent": 100,
+          "watch": [
+            1458,
+            757
+          ],
+          "designer": [
+            1542,
+            973
+          ],
+          "geometryWarnings": 0,
+          "protocol": "d2a472f76ac416bb0b4f83b9cb7a318e10c03ee102785749e111e684ef04f718",
+          "manifest": "a8c6775868aea877c169b0c0c9aeef32bdb484529f7749b728eab6d19049297f",
+          "summary": "1d0e8a428d722d1e1e619ecaed1d41356c8310998f13bc9bb7b27416e7529dd0",
+          "closedHelp": "b9aa986c38256730de58480bb3929838c600739976526070a18ad0672c7e9cae",
+          "finalImage": "9ae5b61616e628819feb5728c788aa4e7f87ab43ce935d03f26f328dd69c9e49"
+        },
+        {
+          "case": "case02",
+          "guideParent": "watch",
+          "buttonsRequiredAfterHelp": false,
+          "watchRestoredAfterHelp": true,
+          "firstF6AfterHelp": true,
+          "exitCode": 0,
+          "projectFilesPreserved": 5,
+          "activationWarnings": 5,
+          "scalePercent": 125,
+          "watch": [
+            1920,
+            1048
+          ],
+          "designer": [
+            1085,
+            718
+          ],
+          "geometryWarnings": 0,
+          "protocol": "71961835b13183455cbd9c965942e0a9fbb7eb07a1df56f259f8d26cc9c2b97a",
+          "manifest": "6e39e201e477081b336dae4864cb4422ab3f07e37e2413f6fae54d7728405144",
+          "summary": "4ae89f3c40ffbd92b03780c81410a000d58cb496b0f0bbab901ef1854adcd0ec",
+          "closedHelp": "a488ee72437356bf137701b8be79823247deda02da597bc538ac3cca793aec7b",
+          "finalImage": "193b26be7ad7d41e138cad88fd522b800eae8b908b11652eb083ba6dcd1435df"
+        }
+      ]
+    },
+    "current": {
+      "report": "e26cd8b7ca2679396a6a4253516800fc5486e09310fa448d012fe414867c55fa",
+      "gui": "08015d54e7b2c556c49e977535cce72358eaa1637a949a87da5a6a83e8164047",
+      "manifest": "87163132e30572d2058377aabf935c20b9af001a50dca60c556a7ffa433b96b2",
+      "patch": "6ac1570c35af07be33021c39fd9c6f26e3981fdd81fc968ade9ad7007c3cd4a3",
+      "sessions": [
+        {
+          "case": "case01",
+          "guideParent": "watch",
+          "buttonsRequiredAfterHelp": false,
+          "watchRestoredAfterHelp": true,
+          "firstF6AfterHelp": true,
+          "exitCode": 0,
+          "projectFilesPreserved": 5,
+          "activationWarnings": 5,
+          "scalePercent": 100,
+          "watch": [
+            1458,
+            757
+          ],
+          "designer": [
+            1542,
+            973
+          ],
+          "geometryWarnings": 0,
+          "protocol": "0d520da52b1f5c84a8300b824cb442fb20ef6a3e6711f63b0c7fc817c828d767",
+          "manifest": "e6cf1e2511c752c0f061e037bcbf4985fa2188c093c05ed07542578ca84b6eb3",
+          "summary": "c37df6de559df1fd5817878b1b59e4d3984036fe47945bfffb806f294bf377a6",
+          "closedHelp": "5785e6f743be74444d99d2bd781ff077622031fa7bd4c8f6bcac30d6dfd1799e",
+          "finalImage": "e6ad0d9a7ea9fac4ef84dadc03efd77690368daa4d50eacc367713b4600afe42"
+        },
+        {
+          "case": "case02",
+          "guideParent": "watch",
+          "buttonsRequiredAfterHelp": false,
+          "watchRestoredAfterHelp": true,
+          "firstF6AfterHelp": true,
+          "exitCode": 0,
+          "projectFilesPreserved": 5,
+          "activationWarnings": 5,
+          "scalePercent": 125,
+          "watch": [
+            1920,
+            1048
+          ],
+          "designer": [
+            1920,
+            1048
+          ],
+          "geometryWarnings": 0,
+          "protocol": "3f6ab72616ab3ea01f68bbbf6554e54dd8ef0bfe5a757896e344aead29dc7eb9",
+          "manifest": "2924e94a87a3e1995b114206e511973a6062f8fed03ec3b0cfa62e1b90951ebc",
+          "summary": "d6e1f231379453c1ddab5d338c416e358afd80ff4ece6e5c6898abeacbcee8d7",
+          "closedHelp": "4c7bd7dfc7eb324f773b2f4b429fd72c36c574df84c2dfefad2ab57ea2121f8d",
+          "finalImage": "25cbc5940cec4d5039baaad1b9345b21c41245d4f2d7d05f859f7611361a90a8"
+        },
+        {
+          "case": "case03",
+          "guideParent": "watch",
+          "buttonsRequiredAfterHelp": false,
+          "watchRestoredAfterHelp": true,
+          "firstF6AfterHelp": true,
+          "exitCode": 0,
+          "projectFilesPreserved": 5,
+          "activationWarnings": 5,
+          "scalePercent": 150,
+          "watch": [
+            1920,
+            1048
+          ],
+          "designer": [
+            1920,
+            1048
+          ],
+          "geometryWarnings": 0,
+          "protocol": "4278992021c9a75ca908990470e7eb7de4cd4d6d81608cd3495baeceab206250",
+          "manifest": "6d9fb1b88d5ce04fa1c7fde70e3ad92ef68721526e8447e13216a35d68820595",
+          "summary": "66b991621a3c1be56b12f897654663f201a29dfb6f8597994fd790b23c73a43d",
+          "closedHelp": "36a8af253627fae9af65323a7c5bde6e910f367f8b12b1bdc03ebc9be895c3b1",
+          "finalImage": "47f3c08dd7edbd17bffb2201b8692b5e66b66ab551bcca24581206b07e5cc9da"
+        }
+      ]
+    },
+    "pixels": "a645d11f190e0450b46423c55fcccc7b7a58f82aa097c52fac8183a1fc62cb83",
+    "sameFramesBelowPanel": 12,
+    "initialSizeCases": 20,
+    "inputHashes": {
+      "WindowWorkArea.h": "a88e8f9e1165b9e52ac5a1e540717174c130e9d952e9c66208c5032d5d64aecd",
+      "UGEngineControlWidget.cpp": "0b15caa339af2f7b2300da79817e63067e8e9f697103e21b6881241e8988b211",
+      "UWatch.cpp": "dd10c3e94aff180691443a3de7ebd93af74427b99a76a6d8ac28f8a1a5f638db",
+      "UWatch.h": "3fc31e5771fc95e13f0826a7cec3729abc11829e21e1c3d5ce3caa011233c598"
+    },
+    "windows": {
+      "tests": 10,
+      "build": "0b8f078caf352429b9f862858fbc0a297ba761ad573a3b9ea55a2b5d1239a3a1",
+      "ctest": "161c9ea09a2047ced062b6bd0778aa8557a54eea8a915883961cb15a8a50ffb0",
+      "assets": "542f1f6e25f97d2643a024ed67549bc8dd7c5ee4f7d699e2b098291e8c15536d",
+      "isolated": {
+        "trial": "4dc5b3b476db24fc47f22beb566a209f14acfb8a46b647bbb0166e27c09a2a79",
+        "runs": 36,
+        "control": "92f91cae1364bf24048568545906f8e6b498931b2ee90531bc4835c4e529e6d6",
+        "revised": "d6a008e22adf3a0d40c5b320180b1e22795f24f72d83bfeca5c42d379b9be7ae",
+        "actual": [
+          {
+            "key": "new-below",
+            "window": [
+              2,
+              2,
+              864,
+              548
+            ],
+            "scale": 1,
+            "zoom": 0.4581712062256809
+          },
+          {
+            "key": "new-saved",
+            "window": [
+              172,
+              103,
+              1037,
+              656
+            ],
+            "scale": 1,
+            "zoom": 0.6264591439688716
+          },
+          {
+            "key": "new-legacy",
+            "window": [
+              172,
+              103,
+              1037,
+              656
+            ],
+            "scale": 1,
+            "zoom": 0.6264591439688716
+          },
+          {
+            "key": "new-manual",
+            "window": [
+              127,
+              81,
+              1126,
+              719
+            ],
+            "scale": 1,
+            "zoom": 0.7130350194552529
+          },
+          {
+            "key": "new-repeat",
+            "window": [
+              127,
+              81,
+              1126,
+              719
+            ],
+            "scale": 1,
+            "zoom": 0.7130350194552529
+          },
+          {
+            "key": "new-reset",
+            "window": [
+              2,
+              2,
+              1200,
+              680
+            ],
+            "scale": 1,
+            "zoom": 0.7850194552529183
+          },
+          {
+            "key": "new-factor125",
+            "window": [
+              2,
+              2,
+              1472,
+              764
+            ],
+            "scale": 1.25,
+            "zoom": 1
+          },
+          {
+            "key": "new-factor150",
+            "window": [
+              1,
+              1,
+              1216,
+              620
+            ],
+            "scale": 1.5,
+            "zoom": 0.8005836575875487
+          },
+          {
+            "key": "old-below",
+            "window": [
+              2,
+              2,
+              864,
+              548
+            ],
+            "scale": 1,
+            "zoom": 0.4581712062256809
+          },
+          {
+            "key": "old-saved",
+            "window": [
+              172,
+              103,
+              1037,
+              656
+            ],
+            "scale": 1,
+            "zoom": 0.6264591439688716
+          },
+          {
+            "key": "old-legacy",
+            "window": [
+              172,
+              103,
+              1037,
+              656
+            ],
+            "scale": 1,
+            "zoom": 0.6264591439688716
+          },
+          {
+            "key": "old-manual",
+            "window": [
+              127,
+              81,
+              1126,
+              719
+            ],
+            "scale": 1,
+            "zoom": 0.7130350194552529
+          },
+          {
+            "key": "old-repeat",
+            "window": [
+              127,
+              81,
+              1126,
+              719
+            ],
+            "scale": 1,
+            "zoom": 0.7130350194552529
+          },
+          {
+            "key": "old-reset",
+            "window": [
+              2,
+              2,
+              1200,
+              680
+            ],
+            "scale": 1,
+            "zoom": 0.7850194552529183
+          },
+          {
+            "key": "old-factor125",
+            "window": [
+              2,
+              2,
+              864,
+              548
+            ],
+            "scale": 1.25,
+            "zoom": 0.4581712062256809
+          },
+          {
+            "key": "old-factor150",
+            "window": [
+              1,
+              1,
+              864,
+              548
+            ],
+            "scale": 1.5,
+            "zoom": 0.4581712062256809
+          }
+        ],
+        "verified": "59e99fcd0ab7fe1f0b7ca46ca8f6b1b082f01d79567e4843c12e3ea78244563c"
+      }
+    },
+    "limits": [
+      "isolated virtual monitor, QT_SCALE_FACTOR only",
+      "private build, not a clean installation",
+      "focus checked through protocol where a baseline frame did not refresh",
+      "activation warnings remain",
+      "release, physical display and independent human review pending"
+    ],
+    "blueBounds": {
+      "selection": "x in [490,1919], y in [405,834], strict blue B>220 B-R>40 B-G>25 R>=35 G>=80",
+      "bounds": "left,top,right,bottom inclusive",
+      "rows": [
+        {
+          "frame": "geometry/case01/shots/06-f6.png",
+          "frameHash": "9ae5b61616e628819feb5728c788aa4e7f87ab43ce935d03f26f328dd69c9e49",
+          "bounds": [
+            525,
+            512,
+            1546,
+            747
+          ],
+          "width": 1022,
+          "height": 236,
+          "count": 9414
+        },
+        {
+          "frame": "wide/case01/shots/06-f6.png",
+          "frameHash": "e6ad0d9a7ea9fac4ef84dadc03efd77690368daa4d50eacc367713b4600afe42",
+          "bounds": [
+            525,
+            512,
+            1546,
+            747
+          ],
+          "width": 1022,
+          "height": 236,
+          "count": 9414
+        },
+        {
+          "frame": "geometry/case02/shots/06-f6.png",
+          "frameHash": "193b26be7ad7d41e138cad88fd522b800eae8b908b11652eb083ba6dcd1435df",
+          "bounds": [
+            617,
+            456,
+            1106,
+            568
+          ],
+          "width": 490,
+          "height": 113,
+          "count": 2209
+        },
+        {
+          "frame": "wide/case02/shots/06-f6.png",
+          "frameHash": "25cbc5940cec4d5039baaad1b9345b21c41245d4f2d7d05f859f7611361a90a8",
+          "bounds": [
+            584,
+            485,
+            1861,
+            778
+          ],
+          "width": 1278,
+          "height": 294,
+          "count": 13596
+        },
+        {
+          "frame": "geometry/case03/shots/06-f6.png",
+          "frameHash": "59614613e321c87a65de7d332175fb704bb6de6073226f543f4cb21e069f2a81",
+          "bounds": [
+            679,
+            475,
+            1268,
+            610
+          ],
+          "width": 590,
+          "height": 136,
+          "count": 3204
+        },
+        {
+          "frame": "wide/case03/shots/06-f6.png",
+          "frameHash": "47f3c08dd7edbd17bffb2201b8692b5e66b66ab551bcca24581206b07e5cc9da",
+          "bounds": [
+            673,
+            505,
+            1875,
+            781
+          ],
+          "width": 1203,
+          "height": 277,
+          "count": 12507
+        }
+      ]
+    },
+    "requested": [
+      [
+        1542,
+        973
+      ],
+      [
+        1845,
+        1038
+      ],
+      [
+        1830,
+        1023
+      ]
+    ]
   }
 }

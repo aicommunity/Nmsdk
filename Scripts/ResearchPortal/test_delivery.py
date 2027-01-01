@@ -503,6 +503,77 @@ class Delivery(unittest.TestCase):
                 self.assertIn(f"{variant}/build/{app}/Factory.cpp.obj",r["pathFindings"])
         self.assertNotEqual(r["samples"]["control"]["lf"],r["samples"]["half"]["lf"])
 
+    def test_wayland_help_focus(self):
+        r = self.data["wayland"]
+        self.assertEqual((r["host"], r["qt"], r["screen"], r["physicalScale"]),
+                         ("L12", "6.2.4", [1920, 1080], 1))
+        self.assertTrue(r["native"] and r["automated"])
+        self.assertFalse(r["physicalScreen"] or r["human"] or r["clean"] or r["accepted"])
+        self.assertRegex(r["rdk"], r"^[0-9a-f]{40}$")
+        a, b = r["original"], r["paired"]
+        for group, fixed in ((a, False), (b, True), (r["geometry"], True), (r["current"], True)):
+            for field in ("report", "manifest", "gui", "patch"):
+                check_sha(group[field])
+            self.assertEqual([x["scalePercent"] for x in group["sessions"]][:2], [100, 125])
+            for s in group["sessions"]:
+                self.assertEqual((s["guideParent"], s["buttonsRequiredAfterHelp"]),
+                                 ("watch" if fixed else "designer", not fixed))
+                self.assertIs(s["watchRestoredAfterHelp"], fixed)
+                self.assertIs(s["firstF6AfterHelp"], fixed)
+                self.assertEqual((s["exitCode"], s["projectFilesPreserved"]), (0, 5))
+                for k in ("protocol", "manifest", "summary", "closedHelp", "finalImage"):
+                    check_sha(s[k])
+        for before, after in zip(a["sessions"], b["sessions"]):
+            self.assertEqual((before["watch"], before["designer"]), (after["watch"], after["designer"]))
+            self.assertEqual((before["geometryWarnings"], after["geometryWarnings"]), (1, 1))
+        self.assertEqual(len({r[k]["gui"] for k in ("original", "paired", "geometry", "current")}), 4)
+        self.assertEqual(r["sameFramesBelowPanel"], 12)
+        check_sha(r["pixels"])
+        for group in (r["geometry"], r["current"]):
+            self.assertTrue(all(x["geometryWarnings"] == 0 for x in group["sessions"]))
+        self.assertEqual([(x["designer"], x["watch"]) for x in b["sessions"]],
+                         [(x["designer"], x["watch"]) for x in r["geometry"]["sessions"]])
+        self.assertEqual(len(r["inputHashes"]), 4)
+        for h in r["inputHashes"].values():
+            check_sha(h)
+
+    def test_scaled_designer(self):
+        r = self.data["wayland"]
+        first, current = r["original"]["sessions"], r["current"]["sessions"]
+        self.assertEqual(first[0]["designer"], current[0]["designer"])
+        self.assertGreater(current[1]["designer"][0], first[1]["designer"][0])
+        self.assertEqual(first[1]["watch"], current[1]["watch"])
+        self.assertEqual(r["initialSizeCases"], 20)
+        self.assertEqual(r["windows"]["tests"], 10)
+        for key in ("build", "ctest", "assets"):
+            check_sha(r["windows"][key])
+        self.assertEqual([x["scalePercent"] for x in current], [100, 125, 150])
+        self.assertEqual(r["requested"], [[1542, 973], [1845, 1038], [1830, 1023]])
+        bounds = r["blueBounds"]["rows"]
+        self.assertEqual([(x["width"], x["height"]) for x in bounds],
+                         [(1022, 236), (1022, 236), (490, 113), (1278, 294), (590, 136), (1203, 277)])
+        for i, row in enumerate(bounds):
+            left, top, right, bottom = row["bounds"]
+            check_sha(row["frameHash"])
+            self.assertEqual((row["width"], row["height"]), (right-left+1, bottom-top+1))
+            if i % 2:
+                self.assertEqual(row["frameHash"], current[i // 2]["finalImage"])
+        w = r["windows"]["isolated"]
+        self.assertEqual(w["runs"], 36)
+        for key in ("trial", "control", "revised", "verified"):
+            check_sha(w[key])
+        self.assertNotEqual(w["control"], w["revised"])
+        cases = {x["key"]: x for x in w["actual"]}
+        for key in ("below", "saved", "legacy", "manual", "repeat", "reset"):
+            self.assertEqual(cases["old-" + key]["window"], cases["new-" + key]["window"])
+        self.assertEqual(cases["new-repeat"]["window"], [127, 81, 1126, 719])
+        for scale, size in ((125, [1472, 764]), (150, [1216, 620])):
+            after = cases["new-factor" + str(scale)]
+            before = cases["old-factor" + str(scale)]
+            self.assertEqual((before["scale"], after["scale"]), (scale / 100, scale / 100))
+            self.assertEqual(after["window"][2:], size)
+            self.assertGreater(after["zoom"], before["zoom"])
+
     def test_trial_media(self):
         d = self.data
         self.assertEqual(d["scope"], ["14.01", "14.02", "14.03"])
