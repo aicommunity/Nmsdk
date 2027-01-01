@@ -166,6 +166,8 @@ void diagnoseQtPlugins()
         qWarning() << "qt.conf NOT found at:" << qtConfPath;
     }
 
+    qDebug() << "Qt platform:" << QGuiApplication::platformName();
+#ifdef Q_OS_WIN
     // Проверяем наличие критически важных плагинов
     QString pluginsDir = appDir + "/plugins";
     QStringList criticalPlugins = {
@@ -184,11 +186,14 @@ void diagnoseQtPlugins()
         }
     }
 
+#endif
+
     // Проверяем версию Qt
     QString qtVersion = QLibraryInfo::version().toString();
     qDebug() << "Qt version:" << qtVersion;
     qDebug() << "Qt location:" << QLibraryInfo::location(QLibraryInfo::PrefixPath);
 
+#ifdef Q_OS_WIN
     // Проверяем наличие debug плагинов (не должны быть в production)
     QDir pluginsDirObj(pluginsDir);
     if (pluginsDirObj.exists()) {
@@ -208,6 +213,7 @@ void diagnoseQtPlugins()
         }
     }
 
+#endif
     qDebug() << "=== End Plugin Diagnostics ===";
 }
 

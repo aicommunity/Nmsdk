@@ -57,6 +57,7 @@ parser.add_argument("--scenarios",action="store_true")
 parser.add_argument("--layout", action="store_true")
 forms = parser.add_mutually_exclusive_group()
 forms.add_argument("--diagram", action="store_true")
+forms.add_argument("--diagram-fit", action="store_true")
 forms.add_argument("--tools-help", action="store_true")
 forms.add_argument("--other-tools-help", action="store_true")
 forms.add_argument("--course-designer", action="store_true")
@@ -72,10 +73,10 @@ if args.designer_case is not None and not args.course_designer:
     parser.error("--designer-case requires --course-designer")
 if (args.palette_run and not args.course_palette) or (args.palette_image and not args.palette_run):
     parser.error("--palette-image requires --course-palette --palette-run")
-if (args.course_designer or args.course_palette) and any((args.layout, args.watch, args.scenarios, args.lab, args.labbench,
+if (args.diagram_fit or args.course_designer or args.course_palette) and any((args.layout, args.watch, args.scenarios, args.lab, args.labbench,
                                  args.historical, args.holdout, args.diagnostic)):
-    parser.error("Course probes require their own test entry point")
-standalone = args.diagram or args.tools_help or args.other_tools_help or args.course_designer or args.course_palette
+    parser.error("Standalone probes require their own test entry point")
+standalone = args.diagram_fit or args.diagram or args.tools_help or args.other_tools_help or args.course_designer or args.course_palette
 if args.other_tools_help: args.tools_help=True
 if args.lab:args.gui=True
 if args.watch: args.layout=True
@@ -87,6 +88,7 @@ target="StructuralGuiProbe" if args.gui else "StructuralSessionProbe"
 if args.scenarios: target="ScenarioProbe"
 if args.layout: target="GuiLayoutAudit"
 if args.diagram: target="ProxyHelpTest"
+if args.diagram_fit: target="DiagramFitTest"
 if args.course_designer: target="DesignerPracticeTest"
 if args.course_palette: target="CoursePulsePalette"
 if args.tools_help: target="OtherToolsHelpTest" if args.other_tools_help else "ToolsHelpTest"
@@ -126,6 +128,8 @@ elif args.course_designer:
     # Keep relative includes in the test anchored to the source directory.
     entry = root / "Tests/Integration/ResearchPortal/DesignerPracticeTest.cpp"
     text = f'#include "{entry.as_posix()}"\n'
+elif args.diagram_fit:
+    text=(root / 'Tests/Integration/ResearchPortal/DiagramFitTest.cpp').read_text(encoding='utf-8')
 elif args.diagram or args.tools_help:
     name = 'ProxyHelpTest.cpp' if args.diagram else 'ToolsHelpTest.cpp'
     if args.other_tools_help: name='OtherToolsHelpTest.cpp'
@@ -226,7 +230,7 @@ assert len(edges)==2,len(edges)
 e="\n\n".join("build "+z.split("\nbuild ")[-1].removeprefix("build ") for z in edges)
 e=re.sub(r" \|\| [^\n]+","",e)
 e=re.sub(r"  POST_BUILD = .*","  POST_BUILD = cd .",e)
-if args.course_designer or args.course_palette:
+if args.diagram_fit or args.course_designer or args.course_palette:
     e=re.sub(r"/subsystem:windows\b", "/subsystem:console", e, flags=re.IGNORECASE)
 e=e.replace("  INCLUDES = ",f'  INCLUDES = -I"{source.parent}" -I"{root}/Libraries/Nmsdk-PulseLib" ')
 # Custom deployment roots must not mix test executables into the release kit.
