@@ -945,5 +945,116 @@
       "evaluationEndDate": null,
       "furtherBoots": false
     }
+  },
+  "projectTransfer": {
+    "revision": "46221d807dc6094ef0e147803ae336e5dc6e9116",
+    "archive": {
+      "actualVersion": "6.5",
+      "backupFiles": 19,
+      "cleanSystemProven": false,
+      "conflicts": [
+        "occupied-root",
+        "destination-changed",
+        "source-changed"
+      ],
+      "distributionAuthorized": false,
+      "embedded": {
+        "layoutSha256": "228ef873d7dea3ff406b734325d546bf188fde7bdc35c75c2011f66c8a5cbfb1",
+        "schema": 1,
+        "scope": "local-test",
+        "setupSha256": "0deee82c829fb0f0a47a7c7386df7aa3d9baa8ed53d48cf380499bbd853f1d2c",
+        "target": "win-x64-qt5",
+        "version": "0.0.0.3"
+      },
+      "full": "6497ed7ce86c060fc7bdfc3ab70ac1d5f74f83c76521f13ace3dfa0673d0dd54",
+      "legacy": "f2c16819103670b086953cdb2a7efee8d033ff13013cab326eaf4c70335cfcde",
+      "legacyFiles": 11,
+      "personal": {
+        "highTicks": 16,
+        "rows": 3200,
+        "sha256": "afb0d64e004cf193b00fb26e3e9459a5f94d4820229f170ba98079e9c2511ed8"
+      },
+      "realLegacyInstall": false,
+      "reference": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+      "relativeSibling": "rejected-while-present",
+      "removed": true,
+      "rolledBack": true,
+      "signals": {
+        "CSNM": 3200,
+        "IaF": 3200,
+        "PGenerator": 3200
+      },
+      "sourceUnchanged": true,
+      "transfer": [
+        "created",
+        "identical"
+      ],
+      "calls": 22,
+      "refusals": {
+        "occupied-refused": 65,
+        "missing": 1,
+        "relative": 1
+      },
+      "report": "057f2154d5b45b5c649f5f2334ad3503292e42e9dc3d540bfbb8460481ff4386",
+      "protected": 11
+    },
+    "openWindows": {
+      "target": "win-x64-qt5",
+      "testOnly": true,
+      "userTrial": false,
+      "blocked": {
+        "portal": {
+          "status": "busy",
+          "exit": 75
+        },
+        "designer": {
+          "status": "busy",
+          "exit": 75
+        }
+      },
+      "saved": {
+        "sha256": "1d520b8cfb3b4539859d95f898c0eb904a0b5d932d4f7548923fd4cdeddf3571",
+        "files": 7,
+        "amplitude": 0.375,
+        "amplitudeBefore": 1,
+        "channelIndex": 0,
+        "sameDirtyStateAcrossRefusal": true,
+        "reopenedClean": true
+      },
+      "settings": "Qt 5.15.2 offscreen, test profile",
+      "report": "a13f499af8afef50e97efc1f3d968f10f48def2e14380c3056087229f8348617",
+      "bundle": "14fcae49006cc6132b820877a18228e506dbd9a1acc11b55a8b4bf1ae7a1f1f0",
+      "journal": {
+        "attempt": "f5d1540427303a7adf57d15880a9b6bf6435ce249dffdfe48dd90da92b25cee1",
+        "exercise": "04a",
+        "attempts": 1,
+        "browser": "161.0.8219.4",
+        "sameFrameSha256": "a4dcadd6e8c1cfd82475a6242b41aa14bbabb7a7f69af7fe59678b9138a3e75d"
+      },
+      "packages": {
+        "0.0.0.2": {
+          "layoutSha256": "c192538cb86ea1fc3574227d6773b418361be6a9939eccde84e35187c6281b4a",
+          "fullSha256": "dbeee6673fd9ca916ef4a08b29233444a8905cd28a2a08ea75bb966ad0e6169e",
+          "setupSha256": "9686392cbf4122798a4a3d0b8e586687acf0fa4858f1114e39d7d2d213bdf2b8",
+          "portalSha256": "bc4fe13d092df1ecc4c323f59f3b573ee073945870af296784fd4a58ba4c340d",
+          "guiSha256": "f860db08e63f58467d6450f34819180970b222338f1ac47768b9a60009afb782",
+          "current": "d241d090f411652d75382082a989c7f4f7ba91cd7748f9b0d363bda5f50dd471",
+          "installedFiles": 2413,
+          "guiExit": 93,
+          "portalExit": 93
+        },
+        "0.0.0.3": {
+          "layoutSha256": "228ef873d7dea3ff406b734325d546bf188fde7bdc35c75c2011f66c8a5cbfb1",
+          "fullSha256": "6497ed7ce86c060fc7bdfc3ab70ac1d5f74f83c76521f13ace3dfa0673d0dd54",
+          "setupSha256": "0deee82c829fb0f0a47a7c7386df7aa3d9baa8ed53d48cf380499bbd853f1d2c",
+          "portalSha256": "3c7e8c4eeafd01c03dfeba7fd078fe204e5eb7dbd14dfada0f7eb14c509c5ee3",
+          "guiSha256": "10d8789fed6267496f9cfb4ed63e66e618bb611573dba854ce3cb71915707402",
+          "current": "012f3c09c6856778e64e93afe40f4966f56c64edb14148a9d35987b9af047090",
+          "installedFiles": 2413,
+          "guiExit": 93,
+          "portalExit": 0
+        }
+      }
+    }
   }
 }
