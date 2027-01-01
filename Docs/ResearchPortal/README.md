@@ -94,6 +94,8 @@
 
 [Переход между версиями](EditionTransfer.md) описывает отдельную установку, обновление Full, возврат к прежней версии и сохранность журнала в браузере. Для [проектов из 1.2.4.2](ActualTransfer.md) проверен перенос файлов в новую установку.
 
+[Проверка сборок 0.0.0.21](CoherentBuild.md) связывает исходные файлы, программы, три варианта поставки и результаты проверки семи проектов.
+
 [Сокращённый порядок проверок](InstallationChecks.md) определяет, когда достаточно автотестов, когда нужна установка и как выбрать семь проектов.
 
 [Установка и восстановление](Delivery.md) показывает, для каких сборок проверены запуск, обновление и сохранность результатов. [Ведомость](DeliveryEvidence.json) связывает архивы с измерениями и отмечает ограничения чистых систем.
@@ -232,6 +234,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Rebuilding Developer on Linux](DeveloperRelink.md) compares a change in amplitude with a one-tick shift.
 
 [C++ lesson with a separate Linux tool set](DeveloperTools.md) covers two component variants, project exchange and repeated calculations.
+
+[Build verification for 0.0.0.21](CoherentBuild.md) relates the source snapshot, programs, three editions and results for seven sample projects.
 
 [Starting without installation media](InstalledLauncher.md) covers the installed Windows and Linux launcher, Fig5 and data preservation.
 
