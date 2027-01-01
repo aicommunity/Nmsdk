@@ -43,11 +43,22 @@ class PortalParts(unittest.TestCase):
         self.assertEqual(len(self.files), 95)
         index = web.header(self.files)
         self.assertEqual(sha256(index).hexdigest(),
-                         '36cb5678665a0b279687230d020ce6c102b2905849bfd07938b99de9e667237e')
+                         '1b64e0fb371065222003484b454d3b24ac4d08ba572de3369a6ec4ef0f13df33')
         self.assertEqual(web.header(dict(reversed(list(self.files.items())))), index)
         for key, body in self.files.items():
             self.assertEqual(index.count(('"' + key + '"').encode()), 1)
             self.assertIn(sha256(body).hexdigest().encode(), index)
+
+    def test_fig5_download_instructions_follow_control(self):
+        for groups in ({"portal", "control"}, {"portal", "course", "publications"}, set(web.GROUPS)):
+            body = web.expand(self.files, self.files['portal/index.html'], groups).decode('utf-8')
+            title = '<summary>Как проверить скачанную модель Fig5 в Проектировщике</summary>'
+            self.assertEqual(body.count(title), int('control' in groups))
+            if 'control' in groups:
+                hint = body.split(title, 1)[1].split('</details>', 1)[0]
+                for marker in ('project.ini', 'Run N steps', 'Step run finished: 3200 model steps.',
+                               '0,399875 с', '400 мс'):
+                    self.assertIn(marker, hint)
 
     def test_all_embedded_resources_match_package_review(self):
         lock = json.loads((web.HERE / 'Inputs.json').read_bytes())
