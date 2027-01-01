@@ -36,7 +36,7 @@
 
 Для каждого такта Проектировщик указывает время его начала в секундах. Браузер показывает время окончания в миллисекундах. При частоте 8 кГц такт 856 занимает интервал от 0,107000 до 0,107125 с. На этом такте разность потенциалов CSNM при двух и трёх сегментах впервые достигает максимума по модулю. Значения равны −0,05649835939 и −0,06099912891. Разница меток времени 0,125 мс обусловлена способом обозначения такта. Вывод о задержке отклика по этим меткам сделать нельзя.
 
-В Windows с Qt 5 на частных копиях проверены два архива другого участника. Для двух сегментов взяты файлы в папках из Chromium, для трёх — в одной папке из Firefox. Во втором случае повтор сопоставлялся с записью исходного эксперимента с теми же условиями. [Сценарий](../../Scripts/StructuralTraining/fig5_plots.py) сверяет контрольные суммы модели и записи для выбранного варианта. [Проверка Проектировщика](../../Tests/Integration/ResearchPortal/ExamplePlots.h) читает видимые ряды Qt на каждой выбранной вкладке отдельно. После 1 600 и 3 200 тактов сверены время, границы осей и каждое значение. Соседние совпадающие пары времени и значения учитывались один раз. Вход и оба потенциала совпали с записями сервера до сохранения и после повторного открытия. Окно отрисовано вне экрана. Проверка не оценивает работу человека на физическом мониторе.
+В Windows с Qt 5 и Ubuntu 22.04.5 с Qt 6.2.4 на частных копиях проверены два архива другого участника. Для двух сегментов взяты файлы в папках из Chromium, для трёх — в одной папке из Firefox. Во втором случае повтор сопоставлялся с записью исходного эксперимента с теми же условиями. [Сценарий](../../Scripts/StructuralTraining/fig5_plots.py) сверяет контрольные суммы модели и записи для выбранного варианта. [Проверка Проектировщика](../../Tests/Integration/ResearchPortal/ExamplePlots.h) читает видимые ряды Qt на каждой выбранной вкладке отдельно. После 1 600 и 3 200 тактов сверены время, границы осей и каждое значение. Соседние совпадающие пары времени и значения учитывались один раз. Вход и оба потенциала совпали с записями сервера до сохранения и после повторного открытия. Окно отрисовано вне экрана. Проверка не оценивает работу человека на физическом мониторе.
 
 Для повторения из корня репозитория укажите каталог настроенной сборки вместо BUILD. Используйте архив одной модели и соответствующую двоичную запись из браузерного испытания. Для OUTPUT задайте новый каталог. В Windows требуется среда сборки с Qt и компилятором.
 
@@ -44,6 +44,16 @@
 python -B Scripts/StructuralTraining/probe.py BUILD --course-designer --tag Fig5Check01
 python -B Scripts/StructuralTraining/probe.py BUILD --course-designer --tag Fig5Check01 --fig5-plots MODEL.zip TRACE.bin OUTPUT
 ```
+
+В Linux на L12 проверочную программу собрали с объектными файлами Проектировщика 0.0.0.21 и текущим сценарием из редакции `aa3cb47ada`. Каталог готовой сборки был доступен только для чтения. В обоих вариантах модели обе платформы дали одинаковые значения входа и двух потенциалов на каждом такте. При 3 200 тактах в каждом ряду Qt получено 6 400 точек. В каждой соседней паре время и значение совпали. Повторы не добавляют измерений. После их объединения у всех трёх сигналов совпали и контрольные суммы значений в двоичном представлении. Предупреждения Qt о геометрии окон и строке меню требуют проверки на рабочем столе.
+
+Чтобы проверить два сохранённых отчёта, передайте одну серверную запись и два каталога OUTPUT для одного и того же архива. Повторите команду для второго архива и его записи. Порядок каталогов произвольный. Программа проверяет различие двоичных файлов испытательных программ, а сведения о платформах берут из журналов их сборки.
+
+```text
+python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINUX_OUTPUT
+```
+
+Контрольную проверку выполнили на временной копии отчёта. Изменение потенциала CSNM на 10⁻¹⁰ на такте 856 обнаружено после повторного открытия проекта. Также обнаружены сдвиг на один такт, пропуск последней точки, подмена источника сигнала и снимка. Удаление вторых экземпляров одинаковых пар прошло проверку.
 
 ### Передача изменённой модели и возврат проекта
 
@@ -128,7 +138,7 @@ python -B Scripts/StructuralTraining/probe.py BUILD --course-designer --tag Fig5
 
 ## EN
 
-In the Designer select a Watch tab before resetting and running 3,200 steps. The first tab displays the input. The second compares IaF and CSNM in one experiment. The browser compares CSNM across two experiments. Watch timestamps indicate step starts in seconds. Browser timestamps indicate step ends in milliseconds. Step 856 starts at 0.107 s and ends at 107.125 ms. The two downloaded projects passed offscreen checks of all three curves before and after saving and reopening on Windows.
+In the Designer select a Watch tab before resetting and running 3,200 steps. The first tab displays the input. The second compares IaF and CSNM in one experiment. The browser compares CSNM across two experiments. Watch timestamps indicate step starts in seconds. Browser timestamps indicate step ends in milliseconds. Step 856 starts at 0.107 s and ends at 107.125 ms. The two downloaded projects passed offscreen checks of all three curves before and after saving and reopening on Windows and Ubuntu 22.04.5. After merging adjacent identical time and value pairs, the packed signal values matched across platforms. The Linux probe used the 0.0.0.21 Designer objects. The offscreen checks cannot establish whether the menus are accessible on a physical display.
 
 After temporary unavailability or a timeout, refresh the list in the open project. The dispatcher checks the same binding before allowing further commands. Tests in Chromium and Firefox simulated these errors and a changed server response. The paused job resumed with local edits intact, and a comparison interrupted on the second trace retained the selected pair. A changed server still requires explicit inspection.
 
