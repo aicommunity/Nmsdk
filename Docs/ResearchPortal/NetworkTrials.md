@@ -55,6 +55,23 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 
 Контрольную проверку выполнили на временной копии отчёта. Изменение потенциала CSNM на 10⁻¹⁰ на такте 856 обнаружено после повторного открытия проекта. Также обнаружены сдвиг на один такт, пропуск последней точки, подмена источника сигнала и снимка. Удаление вторых экземпляров одинаковых пар прошло проверку.
 
+### Открытие полученного проекта в штатном Проектировщике на Wayland
+
+Для самостоятельного повтора выберите вкладку с потенциалами IaF и CSNM. Нажмите **F6**, чтобы вернуться к схеме. Выполните **Reset**, выберите мышью **Calculate → Run N steps**, введите `3200` и подтвердите ввод. Дождитесь модельного времени 0,400 с. Снова нажмите **F6**. На второй вкладке должны быть видны две кривые на интервале от 0 до 0,4 с и отклики на входные импульсы в 0,1 и 0,3 с. По **F6** фокус возвращается к схеме. Перед подтверждением команды сверьте название диалога **Run several steps**. В одном пробном сеансе при попытке выбрать пункт клавишей End остался выделенным **Start** и начался непрерывный расчёт. Сеанс завершили, данные из него в сравнение не включали.
+
+В Ubuntu 22.04.5 на L12 использован штатный исполняемый файл **0.0.0.21** из [согласованной сборки](CoherentBuild.md). Запускали отдельный процесс с параметрами `--scenario designer --config /work/Projects/Fig5/project.ini`. Исходные пять файлов получены из архива расчёта 16020235650892063439 с двумя сегментами CSNM. Участник 152 скачал проект участника 151 в Chromium. Программу запускали в четырёх изолированных сеансах GNOME Shell и Mutter 42.9. Каждый сеанс имел один виртуальный экран 1920 × 1080. Проверены загрузка Qt 6.2.4 с модулем Wayland и оболочкой xdg, отсутствие X11, действительный масштаб в Mutter и неизменный `QT_SCALE_FACTOR=1`. При дробных масштабах включали `scale-monitor-framebuffer` в отдельном профиле сеанса.
+
+| Масштаб GNOME | Логический размер экрана | Строк регистратора на сигнал | Максимальное отклонение от записи сервера |
+| --- | --- | ---: | ---: |
+| 100% | 1920 × 1080 | 3 200 | 0 |
+| 125% | 1536 × 864 | 3 200 | 0 |
+| 150% | 1280 × 720 | 3 200 | 0 |
+| 200% | 960 × 540 | 3 200 | 0 |
+
+В каждом сеансе после открытия были доступны схема, меню расчёта и диалог числа тактов. На полученных изображениях видны обе кривые и подписи осей. Проверены смена фокуса и возврат в то же окно, штатное завершение и сохранность пяти входных файлов. По трём файлам регистратора [восстановлена запись](../../Scripts/ResearchPortal/network_shared.py) с девятью числами на такт, включая обе границы такта. Её SHA-256 во всех четырёх случаях равна `4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e`.
+
+В этой сборке часть названий меню остаётся на английском при русском языке обучения. В инструкции приведены фактические надписи. Испытана программа с отдельно подготовленными зависимостями и личной копией модели. Это автоматическое испытание с виртуальным экраном. Установка на чистой системе, наблюдение за исследователем и проверка физического монитора остаются отдельными задачами.
+
 ### Передача изменённой модели и возврат проекта
 
 Для проверки переносимости меняем число сегментов тела CSNM с одного на два или три. Остальные параметры Fig5, включая число сегментов IaF, сохраняем. Диспетчер может подготовить вариант до отправки. Служба принимает только пять согласованных файлов. Она сопоставляет весь набор с ожидаемым вариантом, записывает полученное содержимое, повторно читает его и сохраняет контрольную сумму в журнале задания. Исходная модель при этом остаётся доступной для проверки совместимости.
@@ -132,11 +149,13 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 
 ### Что остаётся проверить
 
-Нужны успешные прямые испытания с Windows в роли сервера, повторное прохождение на согласованных итоговых версиях, проверка графиков и самостоятельно открытого проекта на экране. Пакеты испытывались без участия исследователя. Приёмка зависит от этапа 14.
+Нужны успешные прямые испытания с Windows в роли сервера, повторное прохождение на согласованных итоговых версиях, проверка графиков и самостоятельно открытого проекта на физических экранах. Пакеты испытывались без участия исследователя. Приёмка зависит от этапа 14.
 
 [Средства проверки](../../Packaging/Network.md) нужны для нового прогона. Команда `python -B -m unittest discover -s Packaging -p test_network_pair.py` сверяет уже зафиксированные протоколы и намеренные расхождения, без сетевых подключений.
 
 ## EN
+
+On Ubuntu 22.04.5 the standard 0.0.0.21 Designer opened a downloaded two-segment Fig5 project in four isolated native Wayland sessions. GNOME used 100%, 125%, 150% and 200% on a 1920 × 1080 virtual monitor with the Qt scale factor held at one. Use Reset and select Calculate → Run N steps explicitly. Enter 3200 in Run several steps. A preliminary keyboard attempt started continuous calculation and was excluded. F6 returned to the chart and then to the same Designer window. All four reconstructed traces matched the server exactly. The five input files were unchanged. Physical displays, clean installations and human assessment remain open.
 
 In the Designer select a Watch tab before resetting and running 3,200 steps. The first tab displays the input. The second compares IaF and CSNM in one experiment. The browser compares CSNM across two experiments. Watch timestamps indicate step starts in seconds. Browser timestamps indicate step ends in milliseconds. Step 856 starts at 0.107 s and ends at 107.125 ms. The two downloaded projects passed offscreen checks of all three curves before and after saving and reopening on Windows and Ubuntu 22.04.5. After merging adjacent identical time and value pairs, the packed signal values matched across platforms. The Linux probe used the 0.0.0.21 Designer objects. The offscreen checks cannot establish whether the menus are accessible on a physical display.
 
