@@ -32,6 +32,7 @@ REPORT_LABELS = {
     "InstalledLauncher.md": "запуск без установочного носителя",
     "WindowsDeveloper.md": "проверка Developer в Windows",
     "InstalledPractice.md": "занятие 10 после установки",
+    "DeveloperRelink.md": "повторная сборка Developer в Linux",
     "DeveloperTools.md": "сборка учебного класса на трёх Ubuntu",
     "QtDeployment.md": "проверка графических модулей Qt",
 }

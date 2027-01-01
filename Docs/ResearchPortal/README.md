@@ -84,6 +84,8 @@
 
 [Занятие 10 в установленном Developer](InstalledPractice.md) связывает прогноз, расчёт, изменение класса и проверку сохранённого результата. [Проверка Developer в Windows](WindowsDeveloper.md) помогает заранее проверить совместимость компилятора и библиотек.
 
+[Повторная сборка Developer в Linux](DeveloperRelink.md) показывает, как различить изменение амплитуды и сдвиг сигнала на один такт.
+
 [Практикум C++ с отдельным комплектом инструментов](DeveloperTools.md) описывает сборку и проверку двух вариантов источника импульсов, передачу проекта и повтор расчёта.
 
 [Запуск после отключения установочного носителя](InstalledLauncher.md) показывает, как воспользоваться установленной программой на Windows и Linux, повторить эксперимент Fig5 и проверить сохранность результатов.
@@ -226,6 +228,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Qt deployment tests](QtDeployment.md) verify the module loaded by each desktop platform.
 
 [Lesson 10 in an installed Developer](InstalledPractice.md) covers predictions, calculations, modified code and saved results. [Windows Developer checks](WindowsDeveloper.md) test the compiler and libraries before extraction.
+
+[Rebuilding Developer on Linux](DeveloperRelink.md) compares a change in amplitude with a one-tick shift.
 
 [C++ lesson with a separate Linux tool set](DeveloperTools.md) covers two component variants, project exchange and repeated calculations.
 

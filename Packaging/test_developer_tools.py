@@ -24,6 +24,23 @@ class DeveloperTools(unittest.TestCase):
         self.assertFalse(trial["windows"]["newClassRebuilt"])
         self.assertEqual(trial["humanObservations"], 0)
 
+    def test_snapshot_wrapper_preserves_shared_libraries(self):
+        from Relink.Linux import offline_snapshot as fresh
+        wrapper = (proof.HERE/"BuildDeveloper.in").read_text(encoding="utf-8")
+        runtime = pack.runtime(proof.HERE.parents[1]/"LinuxFull/Base19.json").decode()
+        files = {"Developer/" + n: dict(sha256=pack.sha(n.encode())) for n in fresh.FILES}
+        for row in runtime.splitlines():
+            pin, path = row.split("  ")
+            files["Bin/Platform/Developer-Linux/" + path] = dict(sha256=pin)
+        rendered = fresh.rebind(wrapper, files, runtime).decode()
+        self.assertIn("if [[ $name == lib/* ]]; then\n      [[ -f $dst ]]", rendered)
+        self.assertIn('cp -- "$runtime/$name" "$dst"', rendered)
+        self.assertEqual(rendered.count('sha256sum --strict --quiet -c "$here/host/runtime.sha256"'), 2)
+        self.assertNotIn("! -e $out/Build/bin/$name", rendered)
+        files["Bin/Platform/Developer-Linux/fonts.conf"]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "Wrong runtime input"):
+            fresh.rebind(wrapper, files, runtime)
+
     def test_staging_rejects_unexpected_paths(self):
         with tempfile.TemporaryDirectory() as work:
             for i, bad in enumerate(("usr/../stray", "/host/file", "bin/cc", "usr/x\ny", "usr/./x", "usr")):
