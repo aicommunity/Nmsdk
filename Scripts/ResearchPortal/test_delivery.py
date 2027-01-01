@@ -469,6 +469,40 @@ class Delivery(unittest.TestCase):
                 check_sha(item[key])
             check_sha(item["page"]["pin"])
 
+    def test_windows_relink_transfer(self):
+        r = self.data["windowsRelink09"]
+        folder = DOC.parents[1] / "Packaging/Relink/Windows09"
+        self.assertEqual((r["release"], r["producerHost"], r["consumerHost"]), ("0.0.0.9","W08","Win"))
+        self.assertEqual(r["layout"], self.data["windowsFull09"]["layout"])
+        self.assertEqual((r["kitFiles"],r["kitBytes"],r["runs"],r["checkedSamples"]), (374,2542619315,11,144))
+        self.assertTrue(r["internalTestOnly"] and r["controlMatchesOriginal"])
+        for flag in ("cleanSystemProven","distributionAuthorized","handsOn"):
+            self.assertIs(r[flag],False)
+        self.assertEqual(set(r["profile"]), {"kit.py","recipe.json","preflight.py","rebuild.py"})
+        for name,value in r["profile"].items():
+            self.assertEqual(sha256((folder/name).read_bytes()).hexdigest(),value)
+        self.assertEqual(r["profile"]["recipe.json"],r["approval"])
+        self.assertEqual(r["profile"]["rebuild.py"],r["driver"])
+        recipe = json.loads((folder/"recipe.json").read_bytes(), object_pairs_hook=json_object)
+        self.assertEqual((recipe["producer"]["msvc"],recipe["msvc"],recipe["sdk"]),
+                         ("14.44.35207","14.52.37025","10.0.26100.0"))
+        self.assertEqual((r["producer"],r["consumer"],r["sdk"]),
+                         (recipe["producer"]["msvc"],recipe["msvc"],recipe["sdk"]))
+        self.assertEqual(len(recipe["dependencies"]),373)
+        for key in ("runtime","transfer","summary"):
+            check_sha(r[key])
+        self.assertEqual(len(r["pathFindings"]),6)
+        for variant, level in (("control",.75),("half",.375)):
+            check_sha(r["result"][variant])
+            self.assertEqual(r["samples"][variant]["level"],level)
+            self.assertEqual(set(r["builds"][variant]),set(recipe["targets"]))
+            for app,row in r["builds"][variant].items():
+                check_sha(row["binary"])
+                check_sha(row["object"])
+                self.assertEqual(row["inputs"],len(recipe["targets"][app]["inputs"]))
+                self.assertIn(f"{variant}/build/{app}/Factory.cpp.obj",r["pathFindings"])
+        self.assertNotEqual(r["samples"]["control"]["lf"],r["samples"]["half"]["lf"])
+
     def test_trial_media(self):
         d = self.data
         self.assertEqual(d["scope"], ["14.01", "14.02", "14.03"])

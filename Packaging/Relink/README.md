@@ -81,6 +81,21 @@ $Inputs = @('--source', $Source, '--build', $Build, '--qt', $Qt, '--deps', $Deps
 
 Проверьте 373 файла и 2 510 190 633 байта на первых трёх шагах. В каждом новом каталоге `result.json` указывает фактические хеши исходников и программ. Контрольные суммы Windows-программ из разных сборок могут различаться. Загрузку нужной реализации проверяют по регистрации и по сигналам. Команда `verify` сверяет состав, драйвер, четыре инструмента и 13 библиотек. Подмена проверенных средств другой версией не допускается для этого испытания.
 
+### Перенос между двумя машинами Windows
+
+В испытании 0.0.0.9 выбрана другая пара средств разработки. Для этой редакции используйте [сценарии и опись Windows09](Windows09/kit.py) вместе с [проверкой среды](Windows09/preflight.py). Файлы закреплены в той редакции, в которой их испытывали. В приведённых выше командах для Windows поменяйте три значения.
+
+- Укажите путь к `Windows09/kit.py` и значение `$Pin` равным `c2c458e6d0d01de6bd33d1b31a6ec1151265d6fe5b417547446dac9a11ea2fa8`.
+- При подготовке (`plan` и `stage`) укажите в `$Vc` каталог MSVC 14.44.35207. Используйте исходники и план именно сборки 0.0.0.9 и её Full. Выбор библиотек привязан к трём каталогам сборки, Qt и внешних зависимостей.
+- После переноса пересоздайте `$Common` с путём к MSVC 14.52.37025 для `verify` и `build`. На обеих машинах используется SDK 10.0.26100.0. Перед переносом проверьте среду получателя сценарием `Windows09/preflight.py`.
+
+Общая проверка обеих редакций не запускает прикладные программы. Для сверки уже полученных результатов к последней команде можно дописать `--evidence $Control $Changed $Report`, где в последней папке находятся `runtime.json`, журналы и выходные сигналы именно этого испытания.
+
+```powershell
+& $Py -I -B -X utf8 Packaging/Relink/Windows/test_kit.py --local-test --profile 07
+& $Py -I -B -X utf8 Packaging/Relink/Windows/test_kit.py --local-test --profile 09
+```
+
 ### Сверка наблюдений
 
 Архивы в этом репозитории не хранятся. Для повторной обработки укажите в `Evidence` корень внутреннего архива испытаний. Требуются `developer05/observations.zip`, `developer07/observations.zip` и подкаталоги `control`, `half`, `trial01/report` из `developer06`. Запустите из корня репозитория.
@@ -94,6 +109,8 @@ python3 -I -B Packaging/Relink/check_trials.py --local-test --evidence "$Evidenc
 В объектных файлах остались локальные пути. Перед поставкой требуется исключить такие строки, проверить условия распространения объектных файлов и библиотек, заново сверить состав и проверить чистые машины. Ни разрешение на распространение, ни самостоятельное выполнение задания исследователем этими сценариями не подтверждаются.
 
 ## EN
+
+For Windows build 0.0.0.9 the 374-file internal kit moved from W08 with MSVC 14.44 to a second Windows machine with MSVC 14.52. Six linked programs, eleven process outcomes and 144 samples were verified. The component change halved the pulse amplitude from 0.75 to 0.375. The six new intermediate objects contained local build paths and stayed on the build host. This trial used preinstalled tools and offscreen Qt.
 
 Run the small toolchain checks above before transferring a 0.0.0.7 kit. Use a trusted copy of the listed files and a fresh output directory. First inspect the installed prerequisites. Then compile and link the standalone C++20 probe. Neither command executes the generated binary. Full component registration and signal comparisons are separate checks.
 
