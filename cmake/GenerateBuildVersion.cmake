@@ -20,6 +20,7 @@ function(nmsdk_add_build_version target_name)
       COMMAND "${CMAKE_COMMAND}"
         "-DGIT_EXECUTABLE=${_git_executable}"
         "-DSOURCE_DIR=${CMAKE_SOURCE_DIR}"
+        "-DEXPECTED_VERSION=${NMSDK_DISTRIBUTION_VERSION}"
         "-DOUTPUT_HEADER=${_version_header}"
         "-DOUTPUT_SOURCE=${_version_source}"
         -P "${CMAKE_SOURCE_DIR}/cmake/WriteBuildVersion.cmake"
