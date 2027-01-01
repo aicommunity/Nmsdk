@@ -48,8 +48,18 @@ write_new(Path("PairReport.json"), document(result))
 
 Участник получает по команде `projectSnapshot` копию исходных файлов завершённого расчёта. Запрос указывает владельца, номер расчёта и контрольную сумму его квитанции. Служба проверяет завершение расчёта, квитанцию и файлы. Сценарий записывает их в новую временную папку, вызывает консоль с параметрами `--check-config copy/project.ini` и сверяет все пять файлов с сервером. Независимый локальный повтор создаётся отдельно из исходной модели при тех же условиях.
 
+### Проект с вложенными папками
+
+Для варианта с `CSNM.Ns=2` добавьте `--nested` к командам обеих сторон. Передача уже включена, дополнительный флаг `--transfer` не требуется. Для Full вызывайте `coordinate(server, client, nested=True)`, для программ до упаковки — `coordinate(server, client, build_only=True, nested=True)`. Для проверки записанных результатов у `validate(info, reports, ...)` те же именованные параметры. Чтобы проверить обратное направление, поменяйте роли машин, укажите на обеих сторонах адрес нового сервера и сохраните отдельный отчёт.
+
+В запросе `projectStart` передаётся `transfer="nested"`. В папке `Data` находятся `Model_00.xml` и `Parameters_00.xml`, в `View` — `Interface.xml`. Файлы `README.md` и `project.ini` остаются в корне. В `project.ini` изменены три относительные ссылки. Контроллер сверяет пять файлов, опись `inputs.json` версии 4 и запись команды `submission.json` с указанием переданного набора.
+
+После получения снимка по квитанции клиент дополнительно выполняет расчёт длительностью 0,4 с из возвращённой копии. В `reports.client.calculation` входят контрольные суммы трёх файлов сигналов, число строк и столбцов, ошибки по столбцам и признак неизменности входов. Для всех 3 200 тактов две метки времени и семь сигналов должны точно воспроизвести двоичный ряд сервера. Независимый повтор из исходной модели остаётся в `reports.client.repeat`. Автономные проверки `test_network_pair.py` используют синтетические записи для этого режима и сами по себе не подтверждают передачу между машинами.
+
 ## EN
 
 Use `--transfer` on both Full workers and `transfer=True` on the coordinator for the modified Fig5 copy. The separate `accept_build_network.py` worker takes pinned build inputs and requires `build_only=True, transfer=True`. On Windows, pass a trusted file manifest and its SHA-256 using `--image` and `--image-sha256` to prepare a private runtime copy. This trial provides no installer evidence.
+
+Use `--nested` on both workers to transfer the Fig5 project with `CSNM.Ns=2` and relative references to `Data` and `View`. Call `coordinate(server, client, nested=True)` for Full, adding `build_only=True` for prepackaging tests. The same keywords apply to `validate(info, reports, ...)`. The client runs the returned copy for 0.4 s and compares all 3,200 rows and nine columns with the server trace. The report keeps this check in `reports.client.calculation` and the independent local run in `reports.client.repeat`. Use a separate report for each direction.
 
 Use the same reviewed test revision and two separately pinned Full archives of one version. Run the server and client workers on dedicated hosts with a trusted binary control channel, separate stderr and a private scratch directory on each. Pass the same private server address and service port to both workers. The coordinator relays public certificates and control messages. Private keys remain local and the C++ services exchange data directly. Keep the report, host roles and any failed attempts. See [measurements and limitations](../Docs/ResearchPortal/NetworkTrials.md).

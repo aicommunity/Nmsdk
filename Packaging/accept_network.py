@@ -41,6 +41,35 @@ def send(step, **values):
     print(json.dumps(dict(step=step, **values), separators=(",", ":")), flush=True)
 
 
+def transfer_mode(args):
+    if getattr(args, "nested", False):
+        return "nested"
+    return "files" if args.transfer else None
+
+
+def snapshot_pin(mode):
+    return (shared.NESTED_SNAPSHOTS if mode == "nested" else shared.SNAPSHOTS)[2]
+
+
+def returned_copy(actor, row, result, mode):
+    copy = actor.snapshot(row)
+    # A valid snapshot of another layout is still not the requested transfer.
+    pin = shared.snapshot_digest(copy)
+    require(pin == snapshot_pin(mode), "Different returned Fig5 layout")
+    report = dict(filesSha256=pin, checked=True,
+                  received={name:sha256(body).hexdigest() for name,body in copy.items()})
+    if mode == "nested":
+        repeat = shared.check_copy(actor.s, copy, result)
+        require(isinstance(repeat, dict) and repeat.get("rows") == row["ticks"] == 3200 and repeat.get("columns") == 9
+                and repeat.get("trace") == sha256(result).hexdigest() == shared.TRACES[2]
+                and repeat.get("unchanged") is True and repeat.get("maxError") == 0 and repeat.get("errors") == [0]*9,
+                "Returned Fig5 calculation differs from the server")
+        report["calculation"] = repeat
+    else:
+        shared.check_copy(actor.s, copy)
+    return report
+
+
 def receive(expected):
     # EOF, silence or an out-of-order frame must stop this worker and drain its own queue.
     lines = []
@@ -171,7 +200,8 @@ def serve(args, root):
         require(paused == snapshot(), "Worker or submission was replaced")
         send("resume", endpoint=endpoint)
         row = receive("completed")["row"]
-        require(row["owner"]=="151" and row["id"]==run and row["state"]=="completed" and row["ticks"]==3200,
+        require(row["owner"]=="151" and row["id"]==run and row["state"]=="completed" and row["ticks"]==3200
+                and row["ns"]==2,
                 "Invalid server result")
         files = shared.files(store, row)
         require(all(files[key]==paused[key] for key in ("request.json", "inputs.json", "submission.json")),
@@ -182,9 +212,10 @@ def serve(args, root):
         require(match == shared.TRACES[2], "Server trace differs from control")
         require(sha(folder/"started")==paused["started"], "Worker marker replaced")
         transfer = {}
-        if args.transfer:
+        mode = transfer_mode(args)
+        if mode:
             submission = load(folder/"submission.json")["submission"]
-            require(submission["filesSha256"] == shared.SNAPSHOTS[2], "No uploaded model in submission")
+            require(submission["filesSha256"] == snapshot_pin(mode), "Wrong uploaded model in submission")
             transfer["filesSha256"] = submission["filesSha256"]
         return dict(**transfer, id=run, workerPreserved=True, submissionPreserved=True, trace=match, files=files,
                     marker=paused["started"], lock=paused["worker.lock"],
@@ -245,8 +276,9 @@ def client(args, root):
         profile = api.inspect(first.s, "win")
         require(not first.rows(), "Use a fresh queue")
         request = first.start(2, True)
-        if args.transfer:
-            request["transfer"] = "files"
+        mode = transfer_mode(args)
+        if mode:
+            request["transfer"] = mode
         run = first.send(request)["id"]
         paused = first.wait(run, "paused")
         require(paused["ticks"] == 0, "Unexpected partial calculation")
@@ -269,12 +301,7 @@ def client(args, root):
         result = actor.result(row)
         require(actor.send(resume)["id"] == run and actor.rows() == [row] and not actor.s.api()["runs"],
                 "Unexpected extra work")
-        transfer = {}
-        if args.transfer:
-            copy = actor.snapshot(row)
-            shared.check_copy(actor.s, copy)
-            transfer.update(filesSha256=shared.SNAPSHOTS[2], checked=True,
-                            received={name:sha256(body).hexdigest() for name,body in copy.items()})
+        transfer = returned_copy(actor, row, result, mode) if mode else {}
         send("completed", row=row)
     repeat = local_repeat(args, root/"repeat", result)
     require(repeat["workspace"]!=profile["workspaceId"] and repeat["id"]!=run and
@@ -293,6 +320,7 @@ def main():
     parser.add_argument("--port", type=int, default=0, help="Preselected service port or 0 for an ephemeral one")
     parser.add_argument("--target", choices=TARGETS, required=True)
     parser.add_argument("--transfer", action="store_true", help="Send and reopen a changed Fig5 copy")
+    parser.add_argument("--nested", action="store_true", help="Transfer and run the nested Fig5 copy (implies --transfer)")
     for name in ("full", "scratch", "openssl"):
         parser.add_argument("--"+name, type=Path, required=True)
     parser.add_argument("--openssl-config", type=Path, help="Override the test process configuration only")

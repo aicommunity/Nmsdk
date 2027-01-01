@@ -45,7 +45,9 @@
 #sharedAddress{font-weight:600;color:var(--strong)}
 .sharedTools,.sharedActions{display:flex;align-items:center;gap:8px 12px}
 .sharedTools label{font-weight:600}
-#sharedNs{border-radius:8px;background:white;border:1px solid #849f9a;min-height:42px;padding:8px 18px;font:inherit;color:var(--ink)}
+#sharedNs,#sharedLayout{border-radius:8px;background:white;border:1px solid #849f9a;min-height:42px;padding:8px 12px;font:inherit;color:var(--ink)}
+#sharedLayoutPicker{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+#sharedLayout{max-width:100%;min-width:0;font-weight:400}
 #sharedPaused,#sharedTransfer{accent-color:var(--green);width:18px;height:18px;vertical-align:middle}
 #sharedProject [data-state=error],#sharedProject [data-state=unknown]{color:#814614}
 #sharedProject [data-state=accepted]{color:var(--strong);font-weight:600}

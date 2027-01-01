@@ -306,6 +306,34 @@ function validRows(value,offset) {
 const actions=new Map([['projectPause','Пауза'],['projectResume','Продолжить'],['projectCancel','Остановить']]);
 const storageKey='nm.shared.pending.v1';
 const panel=$('sharedProject'), dialog=$('sharedConfirmation');
+const transfer=$('sharedTransfer'), layout=$('sharedLayout');
+// Names are in canonical JSON order. The digest covers all five LF files,
+// including the relative paths in project.ini, for this layout and Ns only.
+const layouts=new Map([
+  ['files',{
+    names:['Interface.xml','Model_00.xml','Parameters_00.xml','README.md','project.ini'],
+    hashes:{2:'0d11e78547d488bdfdd90018edf4da903fc3224a77911a32f45fd471b6648c9f',
+            3:'508700eb4c456c8bc7b6ee3735ffa950f84b762ff9e98316f7d462e851e30fb3'},
+    summary:'пять файлов в одной папке',
+    hint:'Все файлы будут рядом с project.ini.'
+  }],
+  ['nested',{
+    names:['Data/Model_00.xml','Data/Parameters_00.xml','README.md','View/Interface.xml','project.ini'],
+    hashes:{2:'c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62',
+            3:'b5f10fc9d534bbbdb366b4da6bb75e73fb44700e7fd09af8a8053f3a88237619'},
+    summary:'пять файлов с папками Data и View',
+    hint:'Модель и параметры попадут в Data, интерфейс в View. Диспетчер обновит три пути в project.ini.'
+  }]
+]);
+function showLayout() {
+  $('sharedLayoutPicker').hidden=!transfer.checked;
+  layout.disabled=!transfer.checked || transfer.disabled;
+  if(!transfer.checked) layout.value='files';
+  $('sharedTransferHint').textContent=transfer.checked
+    ? 'Диспетчер изменит число сегментов в копии Fig5 на этом компьютере и отправит пять файлов. '+layouts.get(layout.value).hint
+    : 'Сервер изменит число сегментов в своей копии Fig5. Чтобы передать пять файлов с этого компьютера, отметьте «Передать изменённую модель».';
+}
+transfer.onchange=layout.onchange=showLayout;
 let shared;
 function message(target,state,text) {
   $(target).dataset.state=state;
@@ -324,27 +352,34 @@ function canSend(w,cmd) {
       cmd.command==='00000000-0000-0000-0000-000000000000') return false;
   return cmd.action==='projectStart'
     ? exact(cmd,[...fields,'ns','paused','parentOwner','parentRun','parentReceiptSha256',
-                 ...(cmd.transfer==='files'?['transfer']:[])]) &&
+                 ...(layouts.has(cmd.transfer)?['transfer']:[])]) &&
       [2,3].includes(cmd.ns) && typeof cmd.paused==='boolean' && sourceOk(cmd)
     : exact(cmd,[...fields,'owner','id']) && actions.has(cmd.action) && cmd.owner===w.report.member && id(cmd.id);
 }
 function words(cmd) {
   if(cmd.action!=='projectStart') return actions.get(cmd.action)+' · расчёт № '+cmd.id;
   return 'Новая копия · '+cmd.ns+' сегмента'+(cmd.paused?' · с паузы':' · без паузы')+
-    (cmd.transfer==='files'?' · передача пяти файлов':'')+
+    ' · '+(cmd.transfer?'передать '+layouts.get(cmd.transfer).summary:'изменить копию на сервере')+
     (cmd.parentRun?' · по расчёту № '+cmd.parentRun+' участника '+cmd.parentOwner:'');
 }
 function recover(w) {
   try {
     const record=JSON.parse(sessionStorage.getItem(storageKey));
     if(record===null) return;
+    const cmd=typeof record.body==='string' && JSON.parse(record.body);
     if(!exact(record,['member','machine','body']) || record.member!==w.report.member ||
-       record.machine!==w.report.machine || typeof record.body!=='string' || !canSend(w,JSON.parse(record.body))) {
+       record.machine!==w.report.machine || !canSend(w,cmd)) {
       w.locked=true;
       notice('error','В этой вкладке осталась команда для другого подключения. Сверьте её на исходном сервере с прежними правами.');
       return;
     }
     w.body=record.body;
+    if(cmd.action==='projectStart') {
+      $('sharedNs').value=String(cmd.ns);
+      $('sharedPaused').checked=cmd.paused;
+      transfer.checked=!!cmd.transfer;
+      layout.value=cmd.transfer || 'files';
+    }
     notice('unknown','Исход прежней команды не подтверждён. Сначала сверьте её с сервером.');
   } catch {
     w.locked=true;
@@ -382,8 +417,10 @@ function openShared(report,title) {
   $('sharedAddress').textContent=title+' · машина '+report.machine+' · мой номер '+report.member;
   $('sharedNs').value='2';
   $('sharedPaused').checked=false;
+  transfer.checked=false;
   notice('idle','');
   recover(w);
+  showLayout();
   panel.hidden=false;
   document.querySelector('.serverGrid').hidden=true;
   $('sharedTitle').focus();
@@ -533,6 +570,7 @@ function render(w) {
   const blocked=!w.ready || w.busy;
   const readonly=blocked || w.locked || !!w.body;
   for(const field of ['sharedStart','sharedNs','sharedPaused','sharedTransfer']) $(field).disabled=readonly;
+  layout.disabled=readonly || !transfer.checked;
   $('sharedRefresh').disabled=!!w.read || w.busy || !!w.lost;
   $('sharedRecovery').hidden=!w.body;
   $('sharedLookup').disabled=blocked;
@@ -562,9 +600,9 @@ $('sharedClear').onclick=()=>{
   render(shared);
 };
 function prepare(w,parent) {
-  if(!w.ready || w.busy || w.body || w.locked) return;
+  if(!w.ready || w.busy || w.body || w.locked || (transfer.checked && !layouts.has(layout.value))) return;
   confirmAction(w,payload(w,'projectStart',{
-    ...($('sharedTransfer').checked?{transfer:'files'}:{}),
+    ...(transfer.checked?{transfer:layout.value}:{}),
     command:crypto.randomUUID(),ns:parent?.ns ?? Number($('sharedNs').value),
     paused:parent ? false : $('sharedPaused').checked,parentOwner:parent?.owner ?? '',
     parentRun:parent?.id ?? '',parentReceiptSha256:parent?.receiptSha256 ?? ''
@@ -658,8 +696,7 @@ $('sharedLookup').onclick=()=>issue(shared,shared.body,true);
 $('sharedRetry').onclick=()=>issue(shared,shared.body);
 // Produce a small, uncompressed ZIP containing only the reviewed Fig5 names.
 // The project can be extracted in an empty directory on both platforms.
-const projectNames=['Interface.xml','Model_00.xml','Parameters_00.xml','README.md','project.ini'];
-function projectZip(files) {
+function projectZip(files,projectNames) {
   const local=[], central=[];
   let offset=0, size=0;
   const header=(n,fields)=>{
@@ -699,21 +736,25 @@ async function saveProject(w,row) {
     if(w!==shared) return;
     if(result.error || !exact(result,[...common,'owner','id','ns','receiptSha256','files','filesSha256']) ||
        result.owner!==owner || result.id!==id || result.ns!==ns || result.receiptSha256!==receiptSha256 ||
-       !exact(result.files,projectNames) || !digest(result.filesSha256)) throw Error(result.error || bad);
-    const ordered=Object.fromEntries(projectNames.map(name=>[name,result.files[name]]));
+       !digest(result.filesSha256)) throw Error(result.error || bad);
+    // The downloaded row can belong to a colleague. Its receipt and contents,
+    // not the current selection for a new run, determine the archive layout.
+    const schema=[...layouts.values()].find(s=>s.hashes[ns]===result.filesSha256 && exact(result.files,s.names));
+    if(!schema || !schema.names.every(name=>typeof result.files[name]==='string')) throw Error(bad);
+    const ordered=Object.fromEntries(schema.names.map(name=>[name,result.files[name]]));
     const data=new TextEncoder().encode(JSON.stringify(ordered));
     const sha=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
     if(w!==shared) return;
     if(Array.from(sha,n=>n.toString(16).padStart(2,'0')).join('')!==result.filesSha256) throw Error(bad);
     const link=document.createElement('a');
     link.download='Fig5-Ns'+ns+'-'+id+'.zip';
-    const url=URL.createObjectURL(projectZip(ordered));
+    const url=URL.createObjectURL(projectZip(ordered,schema.names));
     try {
       link.href=url;
       link.click();
     } finally {setTimeout(()=>URL.revokeObjectURL(url),60000);}
-    message('sharedReport','ready','Подготовлен '+link.download+
-      '. Распакуйте архив в пустую папку и откройте project.ini в Проектировщике.');
+    message('sharedReport','ready','Подготовлен '+link.download+' · '+schema.summary+
+      '. Распакуйте архив целиком в пустую папку и откройте project.ini в Проектировщике.');
   } catch(e) {
     if(w===shared) message('sharedReport','error','Не удалось получить модель. '+(messages.get(e.message) || messages.get(bad)));
   } finally {

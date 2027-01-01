@@ -51,6 +51,7 @@ def main():
     parser.add_argument("--address", type=private_ip, required=True)
     parser.add_argument("--port", type=int, default=0)
     parser.add_argument("--version", required=True)
+    parser.add_argument("--nested", action="store_true", help="Transfer and run the nested Fig5 copy")
     parser.add_argument("--inputs-sha256", required=True)
     parser.add_argument("--lib", type=Path, action="append", default=[])
     parser.add_argument("--openssl-config", type=Path)

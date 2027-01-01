@@ -101,7 +101,12 @@ QJsonObject SharedProject::submit(const QString& member, const QJsonObject& quer
         command.insert(key,query.value(key));
     QString error;
     if (query.contains("transfer") != !files.isEmpty()) return refuse("project_changed");
-    if (!files.isEmpty()) command.insert("filesSha256",digest(compact(files)));
+    if (!files.isEmpty()) {
+        const auto hash = digest(compact(files));
+        if (hash != fig5FileDigest(query.value("ns").toInt(),query.value("transfer") == "nested"))
+            return refuse("project_changed");
+        command.insert("filesSha256",hash);
+    }
     auto* target = queue(member,error);
     // Even an acknowledged UUID must match the entire original submission.
     return target ? target->sharedCommand(command,files) : refuse(storage);

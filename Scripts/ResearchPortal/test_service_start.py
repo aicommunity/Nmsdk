@@ -205,11 +205,13 @@ class ServiceStart(unittest.TestCase):
         for name, size, digest in allowed:
             data = ((folders/"NeuronLab/References" if name.endswith(".dat") else APP/"data")/name).read_bytes()
             self.assertEqual((len(data), sha256(data).hexdigest()), (int(size), digest))
-        pattern = r'\{"([\w.]+)",\s*"([a-f0-9]{64})"\}'
+        pattern = r'\{"([\w.]+)",\s*"([a-f0-9]{64})"(?:,\s*"(Data|View)")?\}'
         files = re.findall(pattern, read(APP/"RunFiles.cpp"))
-        self.assertEqual(len(files), 5)
+        self.assertEqual([(name, folder) for name, _, folder in files],
+                         [("Interface.xml", "View"), ("Model_00.xml", "Data"), ("Parameters_00.xml", "Data"),
+                          ("README.md", ""), ("project.ini", "")])
         project = folders/"SpikeSamples/NM-Neurons/Article2022/Fig5"
-        for name, digest in files:
+        for name, digest, _ in files:
             self.assertEqual(sha256((project/name).read_bytes().replace(b"\r\n", b"\n")).hexdigest(), digest)
         iris = folders/"StructuralTraining/Catalog/Profiles/Iris2022"
         names = re.search(r"QStringList inputs=\{([^}]+)\}", read(APP/"IrisSeries.cpp"))[1]
