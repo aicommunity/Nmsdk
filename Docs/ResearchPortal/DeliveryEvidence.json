@@ -2348,5 +2348,104 @@
       "Win": "d46be7d4c09816fa75706c1a67343ebb6bb0eed582227d88c92c07781756fa6c",
       "L12": "c102a9227aa9c355ef8c158212a4859ba7b6bc04892e92d8219ca5bd660bae8b"
     }
+  },
+  "desktop": {
+    "verified": true,
+    "releaseAuthorized": false,
+    "humanObservations": 0,
+    "offscreen": false,
+    "nativeWayland": false,
+    "xvfb": false,
+    "scenarios": [
+      {
+        "case": "case08",
+        "screen": [
+          1600,
+          1000
+        ],
+        "renderer": "Qt5 xcb via Xwayland",
+        "client": "Wayland environment, X11 fallback",
+        "statusSha256": "024df6b445cc3845b00ec4001ab54128e6946bb3135a454dba8cbb969d563a09",
+        "hashesSha256": "e60d41d46b09f0d579e342938968ce819c5228d1b869cebc3189e93e151f402a",
+        "screenshots": 11,
+        "designer": "fd43c3dff7f6f296f2d2fdb18d6e8e47318c747220f07dd898d9242d0ca4528a",
+        "fig5": "d90d9ad34623f5ba6bb321e097c01f5e5b00e6c4a094492d980cec624e44347d",
+        "linkedFiles": 2404,
+        "projectFiles": 5,
+        "setupExit": 0,
+        "fig5Exit": 0,
+        "visibleToEdge": 58,
+        "cropped": true,
+        "outerRightGap": 32,
+        "viewportWidth": 1103,
+        "leftMargin": 204
+      },
+      {
+        "case": "case09",
+        "screen": [
+          1920,
+          1080
+        ],
+        "renderer": "Qt5 xcb via Xwayland",
+        "client": "X11",
+        "statusSha256": "20579a45ee02899a3d399280700cda8a9b18d088dfe58987e51b2dbb15cf3aed",
+        "hashesSha256": "598518cb52dd51e2f2a13c8fa759caada851d5f59ee286b4d0b432b6fe49fbbe",
+        "screenshots": 11,
+        "designer": "9611922c558619f4f310fd0f7ffaa85cedb9542b0c1a541d47a6644668e1cd05",
+        "fig5": "3621f56394bf2fa98b56926daa7bd447291d367bb792c183ee76419e9891e5a8",
+        "linkedFiles": 2404,
+        "projectFiles": 5,
+        "setupExit": 0,
+        "fig5Exit": 0,
+        "visibleToEdge": 379,
+        "cropped": false,
+        "outerRightGap": 32,
+        "viewportWidth": 1423,
+        "leftMargin": 204
+      }
+    ],
+    "abnormalExitEvidence": "78d7db1f46ed940d2c64c942a9a7c762d17f3534315ac9dadf02b750974be58f",
+    "diagnosticScreenshot": "fc1ee3e817cb12a785a94891596e2b3bf0efb168412d1c9250ce633475cb6af2",
+    "host": "L11",
+    "archive": "8932d9de87458e5465b8c2c8827e7b345a41cce90f0626176bb4e499546dec37",
+    "version": "0.0.0.3",
+    "report": "bf98c0865a3f76507238fbbf94895c005e83ff8643f572705199e7fc38bd5dde",
+    "measurements": "24ccdc2fc3c56b453351d51ca06511bf62dfe311f16a88e16d3be390f60e2b11",
+    "calculationChecked": false,
+    "cleanSystemProven": false
+  },
+  "shutdown": {
+    "rdkMerge": "b7edd4a547f550e0cf2207cf790a8260a48f88b0",
+    "source": "830781d64715a49a0681dd18fe60b93b9202c7a5697160f18dcbcd5623bbe186",
+    "prior": "b2c7ae8c3f1a0ef3f47ac1e281f6f5bd7e914e07198367aa6b78dcadbbf3736b",
+    "log": "78d7db1f46ed940d2c64c942a9a7c762d17f3534315ac9dadf02b750974be58f",
+    "isolated": "66a9f22a60c9b974d2deacb34496295ef69bdd736fbe135852cbf7f94ae9047a",
+    "linked": {
+      "modes": [
+        "shutdown",
+        "detach",
+        "return",
+        "exit"
+      ],
+      "before": [
+        0,
+        0,
+        42,
+        42
+      ],
+      "after": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "linuxTests": "286997d161405618cbf50b5ee5a81c279d93154a1c28d4da024fa51cb2aa8160",
+      "windowsTests": "cf22785c395efcae303613b8cf938692057cc728b5fb444fa28d5907b3141995",
+      "linuxFeedback": 4,
+      "windowsFeedback": 4,
+      "windowsExitTest": false
+    },
+    "forcedDisplayLossRetested": false,
+    "installedInTestMedia": false
   }
 }
