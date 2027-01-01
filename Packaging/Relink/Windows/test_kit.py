@@ -15,7 +15,7 @@ kit = SimpleNamespace(**runpy.run_path(str(HOME / 'kit.py'), run_name='_test_kit
 need, sha = kit.need, kit.digest
 
 
-def tests():
+def tests(kit=kit, HOME=HOME):
     rejected = []
 
     def refuse(label, action):
@@ -27,7 +27,14 @@ def tests():
         raise AssertionError('Expected refusal: ' + label)
 
     base = kit.check_inputs(kit.APPROVED, HOME)
-    need(len(base['dependencies']) == 372, 'dependency count')
+    need(len(base['dependencies']) == {'0.0.0.7':372, '0.0.0.9':373}[kit.VERSION], 'dependency count')
+    if kit.VERSION == '0.0.0.9':
+        assigned = [item for group in kit.LIBRARIES.values() for item in group]
+        expected = [n[4:] for n in base['dependencies'] if n.startswith('lib/')]
+        need(len(assigned)==len(set(assigned))==34 and sorted(assigned)==sorted(expected),
+             'incomplete library providers')
+        need((base['producer']['msvc'], base['msvc']) == ('14.44.35207','14.52.37025'),
+             'different producer or consumer')
     with patch.object(sys, 'argv', ['kit.py', 'verify', '--approved', kit.APPROVED,
                                    '--vc', str(HOME), '--sdk', str(HOME), '--kit', str(HOME)]):
         with contextlib.redirect_stderr(io.StringIO()):
@@ -61,12 +68,16 @@ def tests():
     return {'refused': rejected, 'tinyCopyAndMove': True}
 
 
-def evidence(control, changed, report):
+def evidence(control, changed, report, *, kit=kit, HOME=HOME):
     # These three pins identify the existing experiment. They are not acceptance
     # criteria for a future build, whose PE timestamps and paths may be different.
     expected = ('b2750d00e000f706b40386dec1a82f7e49458ae41ca9b0486f73bfdf7b986004',
                 'cb5b1502933d9a332c70f4d96a3978cbcd2c75cd166b3c3e5afa64beeadb707b',
                 '25d258b21ab7cb24995cd9bfcc960e20f27c218865a329d381b86f5513243d6b')
+    if kit.VERSION == '0.0.0.9':
+        expected = ('577161a930fe949f68ec99d776a528df4e3e22cf42b9ea94106d5460e795691b',
+                    '666fd98a2875a8c085d2a64231b4fc6a32b15ff5fccd7e7befeae4e15d5d695c',
+                    '3c06a112c2de5363ef624bcf6088becd3968ebfdfd6fa19e6ddb221c25c8abc1')
     recipe = kit.check_inputs(kit.APPROVED, HOME)
     need(sha(report / 'runtime.json') == expected[2], 'runtime report')
     runtime = json.loads((report / 'runtime.json').read_bytes())
@@ -120,9 +131,15 @@ def evidence(control, changed, report):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--local-test', action='store_true', required=True)
+    parser.add_argument('--profile', choices=('07','09'), default='07')
     parser.add_argument('--evidence', nargs=3, metavar=('CONTROL', 'CHANGED', 'REPORT'), type=kit.local)
     args = parser.parse_args()
-    result = tests()
+    folder = HOME if args.profile == '07' else HOME.parent/'Windows09'
+    setup = runpy.run_path(str(folder/'preflight.py'), run_name='_test_preflight')
+    pin = kit.APPROVED if args.profile == '07' else 'c2c458e6d0d01de6bd33d1b31a6ec1151265d6fe5b417547446dac9a11ea2fa8'
+    setup['checked_inputs'](folder, pin)
+    selected = SimpleNamespace(**runpy.run_path(str(folder/'kit.py'), run_name='_selected_kit'))
+    result = tests(selected,folder)
     if args.evidence:
-        result.update(evidence(*args.evidence))
+        result.update(evidence(*args.evidence, kit=selected, HOME=folder))
     print(json.dumps(dict(**result, localTestOnly=True, productExecuted=False), sort_keys=True))

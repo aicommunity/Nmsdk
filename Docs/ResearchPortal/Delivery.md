@@ -284,6 +284,14 @@ Full работал без сети. Для Lite запустили сервер
 
 В задании C++17 сравнили исходную, изменённую и восстановленную проверки границы импульса. Замена `<` на `<=` обнаружена. Получены коды CTest 0, 8 и 0. Компилятор был установлен заранее. Полная повторная компоновка компонента в этом испытании, автономное обеспечение инструментами, чистая Windows и самостоятельная оценка окон остаются за пределами данного результата.
 
+### Повторная компоновка на второй машине Windows
+
+С W08 перенесли 374 файла объёмом 2 542 619 315 байт для внутренней версии 0.0.0.9. Исходные объектные файлы подготовлены с MSVC 14.44.35207. На второй машине с MSVC 14.52.37025 и тем же Windows SDK 10.0.26100.0 скомпилировали код учебного компонента и заново скомпоновали консоль, Проектировщик и программу проверки регистрации классов. Для одиннадцати библиотек Qt имена совпадали в двух каталогах с разными версиями. Для каждой библиотеки в [проверенном наборе](../../Packaging/Relink/README.md) указан конкретный источник.
+
+Изменяли только множитель выходного сигнала учебного класса. На одной и той же последовательности из 24 тактов уровень импульса изменился с 0,75 до 0,375. Для обоих вариантов совпали все отсчёты при сохранении, повторном открытии в консоли и в Проектировщике. Проверены 144 отсчёта и 11 запусков, включая ожидаемый отказ обычной версии при отсутствии класса. В [ведомости](DeliveryEvidence.json) эта серия обозначена `windowsRelink09`.
+
+В шести новых исполняемых файлах проверяемые пути среды разработки не обнаружены. В шести промежуточных файлах `Factory.cpp.obj` записан путь последней локальной сборки. Эти файлы не передавались. Проверена одна пара установленных компиляторов в одном направлении. Остаются подготовка среды для чистой машины и включение полного набора в установщик. Окна работали без вывода на экран.
+
 ### Как перейти от графиков к схеме Fig5
 
 При открытии Fig5 поверх схемы появляется отдельное окно наблюдения. В исходной раскладке на экранах 1600 × 1000 и 1920 × 1080 оно закрывало все четыре блока. После закрытия окна видны все четыре блока при масштабе 1. Свободные поля слева и справа составили 40 и 41 пиксель. Положение графиков задаётся проектом, поэтому мы сохранили исходную раскладку.
@@ -351,6 +359,8 @@ The initial Designer size now grows to 1536 × 940 logical pixels on work areas 
 Both Core 22 Full editions returned 75 while Fig5 was open, then switched from 0.0.0.4 to 0.0.0.6, rolled back and reactivated the update. Removal preserved 37 and 61 personal files. All eight Fig5 runs and four Developer examples matched their controls. Migration from an active 1.2.4.2 installation remains open.
 
 The W08 VS 2022 trial used a pinned VC143 profile and 4,305 source files per build. Full 0.0.0.9 passed all 19 expected outcomes on an existing development system. Console and offscreen Designer results were byte-identical. Only CRLF conversion was needed to match the four L12 files. A separate C++17 exercise detected the boundary change. Lite was built and verified only. This trial did not rebuild the complete component or evaluate the visible UI.
+
+For Windows build 0.0.0.9 the 374-file internal kit moved from W08 with MSVC 14.44 to a second Windows machine with MSVC 14.52. Six linked programs, eleven process outcomes and 144 samples were verified. The component change halved the pulse amplitude from 0.75 to 0.375. The six new intermediate objects contained local build paths and stayed on the build host. This trial used preinstalled tools and offscreen Qt.
 
 With Fig5 open, press **F6** in Watch or choose **View → Back to Designer** to inspect the diagram. F6 in Designer restores the active Watch tab. Linux X11 trials paired English with 1600 × 1000 and Russian with 1920 × 1080. The three captures within each trial matched, including after two returns to Watch. Windows Qt 5 and Linux Qt 6 also exercised both languages offscreen. These are preliminary checks for 15.01 and 15.02. F1 on the highlighted menu action opened the correct section in both languages and returned focus to Watch on close. Clean Windows, native Wayland, additional scaling settings and independent user trials remain open.
 
