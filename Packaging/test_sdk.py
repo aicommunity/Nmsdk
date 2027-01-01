@@ -11,6 +11,7 @@ from unittest.mock import patch
 import layout
 import sdk
 from Relink.check_installed_sdk import check_manifest
+from Relink.check_setup_linux import launch_sequence
 from Relink.check_trials import signal
 
 
@@ -172,6 +173,42 @@ class DeveloperSDK(unittest.TestCase):
 
 
 class Evidence(unittest.TestCase):
+    def test_linux_setup_is_pinned_before_packing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            setup = Path(tmp) / "NeuroModelerSetup"
+            raw = b"reviewed example"
+            setup.write_bytes(raw)
+            with self.assertRaisesRegex(ValueError, "Unreviewed installer"):
+                sdk.linux_setup(setup, LINUX)
+            with patch.dict(sdk.LINUX_SETUP, {layout.digest(raw): "console"}):
+                result = sdk.linux_setup(setup, LINUX)
+                self.assertEqual(result, dict(size=len(raw), name=setup.name, sha256=layout.digest(raw)))
+                with self.assertRaisesRegex(ValueError, "Wrong installer target"):
+                    sdk.linux_setup(setup, WIN)
+                with self.assertRaisesRegex(ValueError, "Wrong installer target"):
+                    sdk.linux_setup(setup.with_suffix(".bin"), LINUX)
+                setup.write_bytes(raw + b"changed")
+                with self.assertRaisesRegex(ValueError, "Unreviewed installer"):
+                    sdk.linux_setup(setup, LINUX)
+
+    def test_program_must_load_own_libraries_after_rollback(self):
+        index = {"version": "0.0.0.7", "files": {}}
+        trials = []
+        qt = ["libQt5Widgets.so.5"]
+        for role, platform in (("console", "Linux"), ("developer-console", "Developer-Linux"), ("console", "Linux")):
+            root = "Bin/Platform/" + platform + "/"
+            app = root + "NeuroModelerConsole"
+            libs = [root + "lib/" + name for name in ("libQt6Core.so.6", "libQt6SerialPort.so.6")]
+            for name in [app, *libs]:
+                index["files"][name] = dict(sha256=layout.digest(name.encode()))
+            trials.append(dict(role=role, exit=0, programUnchanged=True, version="NeuroModelerConsole 0.0.0.7",
+                               binary=app, binarySha256=index["files"][app]["sha256"], setupQt=qt,
+                               qt6={name: index["files"][name]["sha256"] for name in libs}))
+        launch_sequence({"launches": trials}, index, qt)
+        trials[-1]["qt6"] = trials[1]["qt6"]
+        with self.assertRaisesRegex(ValueError, "program Qt"):
+            launch_sequence({"launches": trials}, index, qt)
+
     def test_pulse_times_and_level(self):
         def samples(level="0.75", shift=0):
             return "".join(f"{n} {n / 1000} {level if (n + shift) % 8 in (2, 3, 4) else 0}\n"

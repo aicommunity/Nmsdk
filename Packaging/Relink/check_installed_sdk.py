@@ -88,7 +88,12 @@ def lite_trial(folder, info):
     env = report["environment"]
     require(report["success"] and not report["systemTrustModified"] and not env["standalone"], "scope")
     require(env["onlyLoopback"] and env["supportFromBase"] == proof["supplied"], "libraries")
-    require(env["pin"] == media["layoutSha256"] and report["operations"] == proof["operations"], "medium")
+    require(env["pin"] == media["layoutSha256"], "medium")
+    check_downloads(report, proof, media)
+
+
+def check_downloads(report, proof, media):
+    require(report["operations"] == proof["operations"], "operations")
     require([r["files"] for r in report["checks"]] == proof["files"] and
             all(r["allModes"] and r["allSha256"] for r in report["checks"]), "installed files")
     requests = report["successfulRequests"]

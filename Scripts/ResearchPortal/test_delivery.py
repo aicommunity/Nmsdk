@@ -611,6 +611,50 @@ class Delivery(unittest.TestCase):
             self.assertGreater(media["Full"]["size"], media["Lite"]["size"] +
                                sum(item["size"] for item in media["parts"].values()))
 
+    def test_setup_platform_switching(self):
+        item = self.data["linuxHostSetup"]
+        self.assertFalse(any(item[k] for k in ("releaseAuthorized", "cleanSystem", "physicalScreen", "externalHttps")))
+        self.assertEqual(item["invalid"], {"value": 7, "rc": 1})
+        for path, digest in item["sources"].items():
+            self.assertIn(path, ("Packaging/Installer/Wizard.cmake", "Packaging/Installer/Wizard/Linux.cpp"))
+            raw = (DOC.parents[1] / path).read_bytes().replace(b"\r\n", b"\n")
+            self.assertEqual(sha256(raw).hexdigest(), digest)
+        self.assertEqual(len(item["sources"]), 2)
+        for label, sequence in (("Default", [5, 6, 5]), ("Qt5", [6, 5, 6]), ("Qt6", [6, 5, 6])):
+            trial = item["ui"][label]
+            self.assertEqual(trial["sequence"], sequence)
+            self.assertEqual((trial["test"], trial["checked"]), ("InstallCore.Wizard", 17))
+            check_sha(trial["log"])
+            check_sha(trial["result"])
+        self.assertEqual(item["ui"]["Qt5"]["result"], item["ui"]["Qt6"]["result"])
+        self.assertNotEqual(item["ui"]["Default"]["result"], item["ui"]["Qt6"]["result"])
+
+    def test_standalone_lite_linux(self):
+        item = self.data["linuxHostSetup"]
+        reference = self.data["installedSdk"]["media"]["Linux"]
+        self.assertEqual(item["target"], reference["target"])
+        self.assertEqual(item["parts"], reference["parts"])
+        check_sha(item["pairLog"])
+        self.assertEqual(len({reference["layoutSha256"], item["Console"]["layoutSha256"],
+                              item["Wizard"]["layoutSha256"]}), 3)
+        for label, variant in (("Console", "console"), ("Wizard", "wizard-qt5")):
+            row = item[label]
+            self.assertEqual(row["installer"]["variant"], variant)
+            for k in ("summary", "trace", "layoutSha256", "launcherPair"):
+                check_sha(row[k])
+            for k in ("Lite", "Full", "installer"):
+                self.assertGreater(row[k]["size"], 0)
+                check_sha(row[k]["sha256"])
+            self.assertEqual(row["files"], [2464, 2599, 2464])
+            self.assertTrue(row["standalone"] and row["loopback"] and row["programUnchanged"])
+            self.assertEqual(row["supportFromBase"], {})
+            self.assertEqual(row["roles"], ["console", "developer-console", "console"])
+            self.assertEqual(row["exit"], [0, 0, 0])
+            self.assertEqual(row["versions"], ["NeuroModelerConsole 0.0.0.7"] * 3)
+            self.assertEqual(bool(row["setupQt"]), label == "Wizard")
+            self.assertTrue(all(name.startswith("libQt5") for name in row["setupQt"]))
+            self.assertEqual(row["operations"], self.data["installedSdk"]["LiteLinux"]["operations"])
+
     def test_lite_linux_setup_dependencies(self):
         row = self.data["installedSdk"]["LiteLinux"]
         self.assertIs(row["standalone"], False)

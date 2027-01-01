@@ -33,6 +33,12 @@ PROFILES = {
 # The original Windows producer also transferred an engineering Python driver.
 # Validate its identity as part of the old kit. It is never supplied to users.
 OMIT = {"win-x64-qt5": {"rebuild.py"}, "linux-x64-qt6": set()}
+# Internal Linux installer trials only. Both variants install the very same Qt 6.2.4 program.
+LINUX_SETUP = {
+    "cb77f7aa651152181207bdd94bfe7cc41381d77070096fb3037a927784ccd907": "wizard-qt5",
+    "4503ad5cf972ca3c695630d75aef28eb25bb01b283f1a16242c16dbf690f7622": "console",
+}
+LINUX_DEVELOPER = "95067792584fbf703e8cc307035ecf704ff6f8aeac50077bcd0ed15d17499004"
 MAX_GROUP = 450 * 1024**2
 need = files.require
 
@@ -269,10 +275,19 @@ def build_files(destination, entries, volumes, target, doc):
     files.exact_tree(destination, {*volumes, "Members.txt", "Platform.cmake", "Build.cmake", "README.md"})
 
 
-def compose(archive, kit, target, output):
+def linux_setup(setup, target):
+    need(target == "linux-x64-qt6" and setup.name == "NeuroModelerSetup", "Wrong installer target")
+    files.ordinary(setup)
+    size, sha = files.measure(setup)
+    need(sha in LINUX_SETUP, "Unreviewed installer build")
+    return dict(name=setup.name, size=size, sha256=sha)
+
+
+def compose(archive, kit, target, output, setup=None):
     need(target in PROFILES, "Unsupported Developer target")
     need(output.parent.is_dir() and not output.is_symlink() and not output.exists(), "Use a fresh destination")
     need(not output.resolve().is_relative_to(kit.resolve()), "Output must be outside the SDK")
+    alternate = linux_setup(setup, target) if setup is not None else None
     index = kit_index(kit, target)
     with tempfile.TemporaryDirectory(prefix="nm-sdk-", dir=output.parent) as tmp:
         scratch = Path(tmp)
@@ -290,15 +305,23 @@ def compose(archive, kit, target, output):
                                     size=size, sha256=sha, executable=False)
         plan = dict(files=plan_files, version=upstream["version"], qt=upstream["qt"], target=target)
         roots = {"upstream": scratch / "program", "extra": dest}
+        if alternate:
+            roots["installer"] = setup.parent
+            plan_files[setup.name] = dict(alternate, part="bootstrap", root="installer",
+                                          path=setup.name, executable=True)
         staged = scratch / "packages"
         result = files.create(plan, roots, staged)
         fresh = files.load(staged / "layout.json")
         need(upstream["parts"]["base"] == fresh["parts"]["base"] and
-             upstream["setup"] == fresh["setup"] and all(fresh["files"][k] == v for k, v in upstream["files"].items()),
+             (alternate or upstream["setup"]) == fresh["setup"] and
+             all(fresh["files"][k] == v for k, v in upstream["files"].items()),
              "Changed original installation")
         need(fresh["parts"]["developer"]["requiresBase"] == upstream["parts"]["base"]["sha256"] and
              fresh["parts"]["developer"] != upstream["parts"]["developer"], "Wrong Developer binding")
         need(not output.exists() and not output.is_symlink(), "Output exists")
+        if alternate:
+            need(fresh["parts"]["developer"]["sha256"] == LINUX_DEVELOPER, "Developer changed across installers")
+            result["installer"] = dict(alternate, variant=LINUX_SETUP[alternate["sha256"]])
         staged.rename(output)
         return dict(result, target=target, version=upstream["version"], originalLayout=PROFILES[target][3],
                     localTest=True, releaseAuthorized=False, members=len(entries), blocks=len(volumes),
@@ -313,9 +336,11 @@ def main():
     parser.add_argument("--target", choices=PROFILES, required=True)
     for name in ("full", "kit", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--linux-setup", type=Path, help="Reviewed alternative host installer for the Linux trial")
     args = parser.parse_args()
     try:
-        result = compose(args.full.absolute(), args.kit.absolute(), args.target, args.output.absolute())
+        result = compose(args.full.absolute(), args.kit.absolute(), args.target, args.output.absolute(),
+                         args.linux_setup.absolute() if args.linux_setup else None)
     except (OSError, ValueError, KeyError, tarfile.TarError, zipfile.BadZipFile) as exc:
         print("SDK: " + str(exc), file=sys.stderr)
         return 1

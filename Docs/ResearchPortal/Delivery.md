@@ -355,6 +355,25 @@ Full работал без сети. Для Lite запустили сервер
 python -B Packaging/Relink/check_installed_sdk.py --local-test --windows ../stage14/sdkExerciseWin01 --linux ../stage14/sdkExerciseLin01 --lite ../stage14/sdkLiteLin01
 ```
 
+#### Две редакции Lite для компьютера без Qt 6
+
+В следующей серии на L11 проверили два отдельных установщика программы Qt 6.2.4. Для консольного установщика Qt не требуется. Графический мастер использует установленную Qt 5.15.3. [При сборке мастера](../../Packaging/Installer/README.md) установили `NMSDK_SETUP_PAYLOAD_QT=6`, чтобы первым вариантом предлагалась платформа приложения. Для каждого установщика заново сформировали опись, Lite, Full и запись для отдельной программы запуска. База и Developer оказались побайтно одинаковыми у всех трёх редакций. Повторная подготовка на контроллере подтвердила контрольные суммы всех пяти файлов каждого нового комплекта. При проверке пары в Windows не подтвердился признак исполнимого файла Linux. Проверку обеих пар выполнили на L11, где подтверждены индекс, контрольные суммы и режим 0755.
+
+| Установщик | Размер Lite, байт | Библиотеки Qt установщика | Источник библиотек Qt приложения |
+| --- | ---: | --- | --- |
+| Консольный | 1 023 181 | Не требуются | Рабочая копия установленной программы |
+| С графическим мастером | 1 229 509 | Системные Qt 5 Core, Gui, Widgets | Рабочая копия установленной программы |
+
+С каждым установщиком выполнили одинаковые команды через терминал. Вспомогательные файлы из базы перед запуском не подключали. Проверили 16 исходов, включая загрузку с локального сервера HTTPS, отказы, установку, дополнение, откат и удаление. В обеих сериях получено 2 464 → 2 599 → 2 464 файла. Перед удалением трижды запускали консоль с параметром `--version` через `--launch`. Вначале и после отката использовали основную версию, между ними — Developer. По журналу динамического загрузчика все шесть запусков получили Qt 6 Core и SerialPort из соответствующей рабочей копии. Версия консоли каждый раз равнялась 0.0.0.7. Вычисление модели в эту проверку не входило.
+
+Окно мастера проверили отдельно на тестовых данных. На L11 мастер Qt 5 прошёл выбор 5 → 6 → 5 по умолчанию и 6 → 5 → 6 при явно заданной цели 6. На L12 мастер Qt 6 прошёл выбор 6 → 5 → 6 по умолчанию. Во всех трёх проверках выполнено по 17 действий. Модуль offscreen сообщил по 43 предупреждения об ограничении передачи размеров окон. CMake отклонил недопустимое значение 7. Внешний сервер загрузки, экран пользователя, установка из новых Full и новая чистая система не проверялись.
+
+Для сверки [двух редакций](../../Packaging/Relink/check_setup_linux.py) нужны сохранённые пакеты и результаты испытаний. Используется раздел `linuxHostSetup` [ведомости](DeliveryEvidence.json).
+
+```sh
+python -B Packaging/Relink/check_setup_linux.py --local-test --media ../stage14/sdkLinuxMedia02 --trials ../stage14/sdkLiteLin02
+```
+
 ### Повторная проверка
 
 [Подготовка пакетов](../../Packaging/README.md) описывает команды для испытаний Full и перехода между двумя версиями. Для проверки ведомости запустите в корне проекта следующие команды.
@@ -415,6 +434,8 @@ With Fig5 open, press **F6** in Watch or choose **View → Back to Designer** to
 
 On L12, native Wayland tests on an isolated GNOME virtual monitor reproduced loss of keyboard focus after closing help. Making Watch the guide owner restored the F6 round trip. Creating the saved tabs before the first window mapping removed a geometry warning. Twelve paired frames matched below the system panel. Qt still reported limits on programmatic activation. The revised initial size applies from 1280 logical pixels when no saved geometry exists. The scale tests used a Qt factor with unchanged compositor settings. Clean installations, physical displays and human acceptance remain open.
 
-The internal [Developer extension](../../Packaging/Relink/SDK/README.md) now carries native build inputs. The installed Windows 0.0.0.9 and Linux 0.0.0.7 trials each covered 11 launches and 144 samples. All six pairs of traces matched after newline normalization. The modified component halved pulse amplitude without changing pulse timing. Compilers, CMake and an external offscreen plugin were present. These were automated trials on prepared machines. The Qt 6 Lite installer initially failed on the Qt 5 host. Its HTTPS install, Developer addition, rollback and removal required five temporarily supplied libraries from the base archive. The command above rechecks the preserved records without executing the product.
+The internal [Developer extension](../../Packaging/Relink/SDK/README.md) now carries native build inputs. The installed Windows 0.0.0.9 and Linux 0.0.0.7 trials each covered 11 launches and 144 samples. All six pairs of traces matched after newline normalization. The modified component halved pulse amplitude without changing pulse timing. Compilers, CMake and an external offscreen plugin were present. These were automated trials on prepared machines. The Qt 6 Lite installer initially failed on the Qt 5 host. Its HTTPS install, Developer addition, rollback and removal required five temporarily supplied libraries from the base archive. The installed SDK verifier rechecks the preserved records without executing the product.
+
+Two additional Lite media use a Qt-free console installer and a Qt 5 wizard respectively. Both installed the same Qt 6.2.4 application on L11 without extra libraries. Command-line tests covered local HTTPS, adding Developer, rollback and removal. All six console version checks used the installed Qt 6 libraries. Three separate offscreen wizard tests used synthetic media on L11 and L12. The two new Full archives were compared after repacking. Their installation and external HTTPS delivery remain open.
 
 The clean Windows guest was powered off during GUI startup and testing is deferred. Its earlier checks are partial. On the unmodified Ubuntu Core 22 filesystem, the [Full companion](../../Packaging/LinuxFull/README.md) and a private Lite trial for 0.0.0.4 supplied 31 additional libraries on the medium. Starting Setup directly still returned 127. Both console trials reproduced Fig5 and Example01. Lite used a loopback server and a temporary copy of the certificate bundle. A clean Core 22 desktop and an external delivery server remain untested. Full 0.0.0.6 repeated the console checks on a Windows and a Linux host with preinstalled software. Linux additionally exercised the Designer with an external offscreen plugin. The [test instructions](../../Packaging/README.md) cover reproducing the trials. The consistency checks above neither install software nor authorize publication.

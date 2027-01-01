@@ -4831,5 +4831,212 @@
       },
       "loopback": true
     }
+  },
+  "linuxHostSetup": {
+    "releaseAuthorized": false,
+    "cleanSystem": false,
+    "physicalScreen": false,
+    "externalHttps": false,
+    "builds": {
+      "02": "08d340b314fb34d63b0605904b0538cd2c637e358bb8fc581b627f5b11a057ae",
+      "03": "b70a98fe8412a873e10e1d958d03dd2a603a25b49c2c7aa6bd9644c97bc5df16",
+      "04": "618457c74b9576a8c611c5c7c0abdbdbd75684c52f88a61434cccaf575a6d6aa"
+    },
+    "sources": {
+      "Packaging/Installer/Wizard.cmake": "0705c2494d162fc26c1654cdfb002be60d079df14ba9b89b5e9d649a57548e7d",
+      "Packaging/Installer/Wizard/Linux.cpp": "d23927bbd45f827c4fb1d83ca71dee4e69a3664002a072f81e5d9a16a3cf65ce"
+    },
+    "ui": {
+      "Default": {
+        "sequence": [
+          5,
+          6,
+          5
+        ],
+        "checked": 17,
+        "test": "InstallCore.Wizard",
+        "seconds": 0.59,
+        "warningCount": 43,
+        "log": "ddb237eeacabfc8349ed9a079d3ce818e00c8fd1be6150ea0fbe4536b2272e74",
+        "result": "f78ef76575d88dde8a9ae84e263ddc6fcf792889f8ba73e43e5030721dd699b8"
+      },
+      "Qt5": {
+        "sequence": [
+          6,
+          5,
+          6
+        ],
+        "checked": 17,
+        "test": "InstallCore.Wizard",
+        "seconds": 0.98,
+        "warningCount": 43,
+        "log": "407bb6f626ef5bc1457955b2f9d5b0307c1a03c85cb7ca575b235acdadb8ad00",
+        "result": "cc43e02cb2f2e6ae188d57c11b4f9286386b2e18f36dcf95ac701f59cba3e2c6"
+      },
+      "Qt6": {
+        "sequence": [
+          6,
+          5,
+          6
+        ],
+        "checked": 17,
+        "test": "InstallCore.Wizard",
+        "seconds": 1.29,
+        "warningCount": 43,
+        "log": "edff3cb312870df5a596ef7ab96417d26e8e6330b45188a198e1ca7dba42bba0",
+        "result": "cc43e02cb2f2e6ae188d57c11b4f9286386b2e18f36dcf95ac701f59cba3e2c6"
+      }
+    },
+    "invalid": {
+      "value": 7,
+      "rc": 1
+    },
+    "target": "linux-x64-qt6",
+    "parts": {
+      "base": {
+        "path": "payload/base.zip",
+        "sha256": "17341ccc61ef828717202ea8927a0f4b1cdc0140db5adfc2147387834ecb59c7",
+        "size": 265680551
+      },
+      "developer": {
+        "path": "payload/developer.zip",
+        "requiresBase": "17341ccc61ef828717202ea8927a0f4b1cdc0140db5adfc2147387834ecb59c7",
+        "sha256": "95067792584fbf703e8cc307035ecf704ff6f8aeac50077bcd0ed15d17499004",
+        "size": 234218081
+      }
+    },
+    "pairLog": "428ba9adda5d310911e01972217adc6dc54eacb01e25614678b26be58648152b",
+    "Console": {
+      "installer": {
+        "name": "NeuroModelerSetup",
+        "sha256": "4503ad5cf972ca3c695630d75aef28eb25bb01b283f1a16242c16dbf690f7622",
+        "size": 533592,
+        "variant": "console"
+      },
+      "Lite": {
+        "sha256": "9816c7ae1617e55db37bb36752ef8fb6e3aa93ad8aac569b163285a235ca2605",
+        "size": 1023181
+      },
+      "Full": {
+        "sha256": "5c2958091e11565c5f315fa7e0abd4a32dab22baf6e132ee1c514ab8fba1f6bf",
+        "size": 500922071
+      },
+      "layoutSha256": "aceb9dc47f8ed8c2f6e99280aa8627a1fa0d77e34d37d92c0efcc0ebbdc44fba",
+      "launcherPair": "347e6c96d7a83212c143652a90a5b69e43906bd9aa823b7f49547ff95f808aad",
+      "trial": "cli-01",
+      "summary": "de83fde379cef9ed732861ab65f55524546e44ebb0da61ebe2a5e362e5b82de0",
+      "trace": "02bb47fd03f576eec57e744230dc52c0fc10722289673162c437d2f6733b94e6",
+      "setupQt": [],
+      "supportFromBase": {},
+      "standalone": true,
+      "loopback": true,
+      "programUnchanged": true,
+      "roles": [
+        "console",
+        "developer-console",
+        "console"
+      ],
+      "exit": [
+        0,
+        0,
+        0
+      ],
+      "versions": [
+        "NeuroModelerConsole 0.0.0.7",
+        "NeuroModelerConsole 0.0.0.7",
+        "NeuroModelerConsole 0.0.0.7"
+      ],
+      "files": [
+        2464,
+        2599,
+        2464
+      ],
+      "operations": {
+        "all": 0,
+        "allRemoved": 0,
+        "base": 0,
+        "baseRead": 0,
+        "corrupt": 65,
+        "developer": 0,
+        "developerRead": 0,
+        "hostname": 69,
+        "length": 65,
+        "missingIssuer": 69,
+        "noConfirmation": 64,
+        "plan": 0,
+        "previous": 0,
+        "removedRoot": 69,
+        "rollbackRead": 0,
+        "unknownRoot": 69
+      }
+    },
+    "Wizard": {
+      "installer": {
+        "name": "NeuroModelerSetup",
+        "sha256": "cb77f7aa651152181207bdd94bfe7cc41381d77070096fb3037a927784ccd907",
+        "size": 739920,
+        "variant": "wizard-qt5"
+      },
+      "Lite": {
+        "sha256": "2de4c4347a7d898ff9f4651b6519fdcb5c8d407320d0cf1ca4c7e55bff800620",
+        "size": 1229509
+      },
+      "Full": {
+        "sha256": "d907af3d45e49673434397fb1dbfc08f9339e709db13bae362c19463d7a47692",
+        "size": 501128399
+      },
+      "layoutSha256": "94d9b2669067cbbb234bd67d24417043a4607c971bd812296389710230983cac",
+      "launcherPair": "67b38fdf1556d0f71bd977acd470a30d4c566966a3164dfae0352fff11464065",
+      "trial": "qt5-01",
+      "summary": "fdbb3a66d189d26f812ee29a0cf4718a876e8368cb4c1f36e702f3d34d060e7a",
+      "trace": "1faa8ecdef435e89e54a9ce631b57009122095509dc4e059a77ded8d70f25774",
+      "setupQt": [
+        "libQt5Core.so.5",
+        "libQt5Gui.so.5",
+        "libQt5Widgets.so.5"
+      ],
+      "supportFromBase": {},
+      "standalone": true,
+      "loopback": true,
+      "programUnchanged": true,
+      "roles": [
+        "console",
+        "developer-console",
+        "console"
+      ],
+      "exit": [
+        0,
+        0,
+        0
+      ],
+      "versions": [
+        "NeuroModelerConsole 0.0.0.7",
+        "NeuroModelerConsole 0.0.0.7",
+        "NeuroModelerConsole 0.0.0.7"
+      ],
+      "files": [
+        2464,
+        2599,
+        2464
+      ],
+      "operations": {
+        "all": 0,
+        "allRemoved": 0,
+        "base": 0,
+        "baseRead": 0,
+        "corrupt": 65,
+        "developer": 0,
+        "developerRead": 0,
+        "hostname": 69,
+        "length": 65,
+        "missingIssuer": 69,
+        "noConfirmation": 64,
+        "plan": 0,
+        "previous": 0,
+        "removedRoot": 69,
+        "rollbackRead": 0,
+        "unknownRoot": 69
+      }
+    }
   }
 }
