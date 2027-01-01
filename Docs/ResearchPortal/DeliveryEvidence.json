@@ -2662,5 +2662,86 @@
         }
       }
     }
+  },
+  "secondWindows": {
+    "host": "W08",
+    "version": "0.0.0.9",
+    "qt": "5.15.2",
+    "compiler": "19.44.35230.0",
+    "summary": "d4ae33545bb49d45797e59cb35347cdd748c723177d031d3077717b848956ec1",
+    "records": 17,
+    "ctest": "f8d175e3cd5d7008fd6f71058779ea7b5a759eb8c6d981b34f6dd2ddea050af3",
+    "passed": 6,
+    "paths": {
+      "clean": true,
+      "config": "Release",
+      "counts": {
+        "image": 7,
+        "library": 16,
+        "object": 734
+      },
+      "flagged": {},
+      "roots": [
+        "build",
+        "dependency1",
+        "dependency2",
+        "dependency3",
+        "source"
+      ],
+      "schema": 1,
+      "windows": true
+    },
+    "symbols": {
+      "portalDlls": {
+        "files": 5,
+        "pdb": {
+          "absolute": 5
+        },
+        "withRoots": {
+          "profile": 2
+        }
+      },
+      "programs": {
+        "files": 7,
+        "pdb": {
+          "absent": 7
+        },
+        "withRoots": {}
+      },
+      "runtimeDlls": {
+        "files": 75,
+        "pdb": {
+          "absolute": 74,
+          "relative": 1
+        },
+        "withRoots": {
+          "deps": 7,
+          "profile": 27
+        }
+      }
+    },
+    "preflight": {
+      "summary": "d3ecb5d4d2762f69ab9f9a22398009eebed7e0f4223f39c361cdd4f645c41522",
+      "report": "ae861ea0c34f88da2e357331d80f5efa4812c000ee726b63a1680640f86e3961",
+      "required": "14.52.37025",
+      "found": "14.44.35207",
+      "sdk": "10.0.26100.0",
+      "recipe": "624425ac6ad43c8c8ee028f0df6f18c9561d9233081bbee4cc6de6a7f67bb3c2",
+      "version": "0.0.0.7",
+      "exit": 1,
+      "status": "refused",
+      "matched": {
+        "tools": 2,
+        "system": 13
+      },
+      "different": [
+        "cl.exe",
+        "link.exe"
+      ],
+      "compiled": false,
+      "started": false
+    },
+    "installed": false,
+    "releaseAuthorized": false
   }
 }
