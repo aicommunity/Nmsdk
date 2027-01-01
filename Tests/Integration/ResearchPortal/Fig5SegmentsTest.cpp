@@ -4,6 +4,7 @@
 
 #include <QCoreApplication>
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QProcess>
 #include <QTemporaryDir>
@@ -172,6 +173,93 @@ QByteArray exercise(const QTemporaryDir& workspace, const QString& input,
     return trace;
 }
 
+void nestedRun(const QTemporaryDir& workspace, const QString& input,
+               const QString& engine, int ns, const QByteArray& reference)
+{
+    const quint64 id = 100 + ns;
+    const auto dir = workspace.filePath(QString::number(id));
+    const auto base = portableFig5(input);
+    const auto files = selectedFig5Files(base,ns,true);
+    const auto flat = selectedFig5Files(base,ns);
+    check(files.size() == 5 && files.keys() == QStringList{"Data/Model_00.xml","Data/Parameters_00.xml",
+           "README.md","View/Interface.xml","project.ini"} && approvedFig5Files(files,ns,true) &&
+           !approvedFig5Files(files,ns) && !approvedFig5Files(flat,ns,true),"Wrong nested selection");
+    ExperimentRecord job;
+    job.run = {id,Id(10+ns),{5,id},{32,Id(40+ns)},Interface::Browser,
+               Execution::Background,ExperimentMode::Fixed,{}};
+    job.initial.experiment = "project:variant:Fig5Segments";
+    job.initial.source = fig5SegmentsSource(ns,id,digest("project"),digest("server"),true);
+    job.channels = {{1,8000.,{},3200}};
+    QString error;
+    auto wrong = job;
+    wrong.initial.source["layout"] = "other";
+    check(!validFig5Segments(wrong),"Unexpected layout accepted");
+    QJsonObject misplaced;
+    for (auto it = files.constBegin(); it != files.constEnd(); ++it)
+        misplaced.insert(it.key() == "Data/Model_00.xml" ? QStringLiteral("Data/model_00.xml") : it.key(),it.value());
+    for (const auto& invalid : {flat,misplaced,selectedFig5Files(base,5-ns,true)}) {
+        const auto bad = workspace.filePath("bad-" + digest(compact(invalid)));
+        auto copy = job;
+        check(!createJob(bad,input,engine,copy,error,invalid) && !QFileInfo::exists(bad + "/snapshot"),
+              "Created snapshot with mismatched layout or Ns");
+    }
+    error.clear();
+    check(validFig5Segments(job) && job.initial.source.value("layout") == "nested","Lost nested request");
+    check(approvedFig5Files(files,ns,true),"Corrupt selection");
+    if (!createJob(dir,input,engine,job,error,files)) check(false,"Create nested job: " + error);
+    const auto snapshot = dir + "/snapshot";
+    const auto descriptor = readObject(dir + "/inputs.json",65536);
+    check(descriptor.value("version") == 4 && descriptor.value("source").toObject() == job.initial.source &&
+          readFig5Snapshot(snapshot,ns,true) == files && readFig5Snapshot(snapshot,ns).isEmpty(),
+          "Nested manifest missing or layout lost");
+    ExperimentRecord reread;
+    if (!loadJob(dir,reread,error)) check(false,"Reload: " + error);
+    check(reread.initial.source == job.initial.source,"Lost source");
+    const auto reject = [&] {
+        check(!loadJob(dir,reread,error) && readFig5Snapshot(snapshot,ns,true).isEmpty(),
+              "Accepted inconsistent folder or filename");
+    };
+    // Two renames force an actual case change on both Windows and Linux.
+    for (const auto& name : {QString("Data"),QString("View/Interface.xml")}) {
+        const auto from = snapshot + '/' + name;
+        const auto lower = snapshot + '/' + (name == "Data" ? "data" : "View/interface.xml");
+        const auto temp = dir + "/held";
+        check(QDir().rename(from,temp),"Cannot move test input");
+        reject();
+        check(QDir().rename(temp,lower),"Cannot change test name");
+        reject();
+        check(QDir().rename(lower,temp) && QDir().rename(temp,from),"Cannot restore test input");
+    }
+    const auto extra = snapshot + "/Data/other.xml";
+    check(atomicWrite(extra,"extra",error),error);
+    reject();
+    check(QFile::rename(extra,dir + "/unused.xml"),"Cannot isolate extra file");
+    for (const auto& name : {"project.ini","Data/Parameters_00.xml"}) {
+        const auto path = snapshot + "/" + name;
+        const auto original = readLimited(path,1048576);
+        auto changed = original;
+        if (changed.contains("Data/Model_00.xml")) changed.replace("Data/Model_00.xml","Model_00.xml");
+        else changed.append(' ');
+        check(changed != original && atomicWrite(path,changed,error),error);
+        reject();
+        check(atomicWrite(path,original,error),error);
+    }
+    error.clear();
+    const auto validation = QStringLiteral("validation-2f917f3e-d90c-4c12-8d16-64a4496002ce");
+    check(makeWorkingCopy(dir,job,validation,error) &&
+          readFig5Snapshot(dir + '/' + validation,ns,true) == files,error);
+    invoke(engine,dir,{"--check-config",validation + "/project.ini"},0);
+    check(makeWorkingCopy(dir,job,"work",error) && readFig5Snapshot(dir + "/work",ns,true) == files,error);
+    check(saveControl(dir,job,"run","test",error),error);
+    invoke(engine,dir,{"--portal-run",dir},0);
+    RunResult end;
+    QByteArray trace;
+    check(loadResult(dir,job,end,trace,error) && end.outcome == Outcome::Completed &&
+          trace == reference && readFig5Snapshot(snapshot,ns,true) == files,
+          "Nested project changed the experiment or inputs: " + error);
+    std::printf("Nested Fig5 Ns=%d files=%s result=%s\n",ns,qPrintable(digest(compact(files))),qPrintable(digest(trace)));
+}
+
 void compare(const QByteArray& a, const QByteArray& b)
 {
     const auto sample = [](const QByteArray& data, int t, int c) {
@@ -205,7 +293,12 @@ int main(int argc, char** argv)
         check(workspace.isValid() && verifyOriginalFig5(args[1]),"Missing workspace or Fig5");
         capabilities(workspace.filePath("probe"),args[2],missing);
         const auto a = exercise(workspace,args[1],args[2],2,missing);
-        if (!missing) compare(a,exercise(workspace,args[1],args[2],3,false));
+        if (!missing) {
+            const auto b = exercise(workspace,args[1],args[2],3,false);
+            compare(a,b);
+            nestedRun(workspace,args[1],args[2],2,a);
+            nestedRun(workspace,args[1],args[2],3,b);
+        }
         check(verifyOriginalFig5(args[1]),"Original inputs changed");
         std::printf("Fig5SegmentsTest passed, missing article class=%d\n",int(missing));
         return 0;

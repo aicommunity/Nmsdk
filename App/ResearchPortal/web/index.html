@@ -1004,6 +1004,7 @@
             <li>Интерфейс · <code>Interface.xml</code></li>
             <li>Описание · <code>README.md</code></li>
           </ul>
+          <p>Пять файлов можно передать в одной папке или с подпапками. Во втором случае модель и параметры находятся в <code>Data</code>, интерфейс в <code>View</code>. В <code>project.ini</code> указаны пути к этим трём файлам.</p>
         </details>
         <p class="serverScope">Проверка совместимости не запускает расчёт. После неё откройте общий проект и выберите параметры своей копии.</p>
       </aside>
@@ -1020,10 +1021,16 @@
           <label for="sharedNs">Число сегментов</label>
           <select id="sharedNs"><option value="2">2</option><option value="3">3</option></select>
           <label><input id="sharedPaused" type="checkbox"> Начать с паузы</label>
-          <label><input id="sharedTransfer" type="checkbox" aria-describedby="sharedTransferHint"> Передать изменённую модель</label>
+          <label><input id="sharedTransfer" type="checkbox" aria-controls="sharedLayoutPicker" aria-describedby="sharedTransferHint"> Передать изменённую модель</label>
+          <label id="sharedLayoutPicker" hidden>Файлы проекта
+            <select id="sharedLayout" aria-describedby="sharedTransferHint">
+              <option value="files">В одной папке</option>
+              <option value="nested">С папками Data и View</option>
+            </select>
+          </label>
           <button type="button" class="primary" id="sharedStart">Подготовить расчёт</button>
         </div>
-        <p id="sharedTransferHint" class="note">Обычно число сегментов меняет сервер. Если выбрать передачу модели, диспетчер изменит оба файла XML на этом компьютере в копии Fig5 и отправит пять файлов проекта. После расчёта модель можно скачать и открыть в Проектировщике.</p>
+        <p id="sharedTransferHint" class="note" aria-live="polite" aria-atomic="true"></p>
         <p id="sharedStatus" role="status" aria-atomic="true"></p>
         <div id="sharedRecovery" hidden>
           <p id="sharedCommand"></p>
@@ -1032,7 +1039,7 @@
             <button type="button" class="primary" id="sharedRetry" hidden>Повторить ту же команду</button>
           </div>
         </div>
-        <dialog id="sharedConfirmation" aria-labelledby="sharedQuestion">
+        <dialog id="sharedConfirmation" aria-labelledby="sharedQuestion" aria-describedby="sharedSummary">
           <h2 id="sharedQuestion"></h2>
           <p id="sharedSummary"></p>
           <div class="sharedTools">
@@ -1046,7 +1053,7 @@
           <h3 id="sharedQueueTitle">Эксперименты участников</h3>
           <button type="button" class="quiet" id="sharedRefresh">Обновить список</button>
         </div>
-        <p class="note">Управлять можно только своими расчётами. Любой завершённый вариант можно повторить в своей копии или выбрать для сравнения.</p>
+        <p class="note">Управлять можно только своими расчётами. После завершения можно скачать модель или сравнить результаты. При повторе число сегментов берётся из выбранного расчёта, а способ передачи задаётся выше.</p>
         <p id="sharedConnection" role="status" aria-atomic="true"></p>
         <ol id="sharedRuns"></ol>
         <div class="sharedTools" id="sharedPages" hidden>

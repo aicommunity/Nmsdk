@@ -4,15 +4,18 @@ from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
+import struct
+from tempfile import TemporaryDirectory
 import unittest
 from uuid import UUID
 
 from network_inspect import CLASSES, NAMES, check, digest, project_id, require, sha
+import network_shared as shared
 from network_shared import snapshot_bytes
 from test_network_selection import DOC, PROJECT, VARIANTS, fingerprint
 
 
-def variant_bytes(ns):
+def variant_bytes(ns, nested=False):
     items = {}
     for name in NAMES:
         body = (PROJECT / name).read_bytes().replace(b"\r\n", b"\n")
@@ -24,12 +27,23 @@ def variant_bytes(ns):
             change = before.replace(b">1<", f">{ns}<".encode())
             body = head + b'<CSNM Class="NArticleNeuron">' + neuron.replace(before, change) + b"</CSNM>" + rest
         items[name] = body
+    if nested:
+        paths = {}
+        for field, name in (("Model", "Data/Model_00.xml"), ("Parameters", "Data/Parameters_00.xml"),
+                            ("Interface", "View/Interface.xml")):
+            short = name.split("/")[1]
+            tag = f"<{field}FileName>{short}</{field}FileName>".encode()
+            require(items["project.ini"].count(tag) == 1, "Missing Fig5 reference: " + short)
+            items["project.ini"] = items["project.ini"].replace(tag, tag.replace(short.encode(), name.encode()))
+            paths[short] = name
+        # The input manifest keeps the order of the five logical files.
+        return {paths.get(name, name): body for name, body in items.items()}
     return items
 
 
-def variant(ns):
+def variant(ns, nested=False):
     return [dict(path=name, bytes=len(body), sha256=sha256(body).hexdigest())
-            for name, body in variant_bytes(ns).items()]
+            for name, body in variant_bytes(ns, nested).items()]
 
 
 def verify(proof):
@@ -158,6 +172,72 @@ def verify(proof):
 
 
 class SnapshotReadback(unittest.TestCase):
+    def test_nested_variants(self):
+        link = dict(server="win", binding="e"*64)
+        for ns in (2, 3):
+            address = dict(owner="151", id="31", ns=ns, receiptSha256="a"*64)
+            row = dict(address, state="completed", ticks=3200)
+
+            def receive(contents):
+                files = {name: base64.b64encode(body).decode() for name, body in contents.items()}
+                reply = dict(link, **address, ok=True, files=files, filesSha256=digest(files))
+                return snapshot_bytes(reply, link, row)
+
+            raw = variant_bytes(ns, nested=True)
+            self.assertEqual(receive(raw), raw)
+            self.assertEqual(sorted(raw), list(shared.NESTED_NAMES))
+            self.assertEqual([x["path"] for x in variant(ns, nested=True)],
+                             ["View/Interface.xml", "Data/Model_00.xml", "Data/Parameters_00.xml",
+                              "README.md", "project.ini"])
+            for name in ("Data/Model_00.xml", "Data/Parameters_00.xml", "View/Interface.xml"):
+                short = name.split("/")[1]
+                for bad in (short, "../"+name, name.replace("/", "\\"), name.lower()):
+                    changed = dict(raw)
+                    changed[bad] = changed.pop(name)
+                    with self.subTest(path=bad), self.assertRaises(ValueError):
+                        receive(changed)
+                    changed = dict(raw)
+                    changed["project.ini"] = raw["project.ini"].replace(name.encode(), bad.encode())
+                    with self.subTest(reference=bad), self.assertRaises(ValueError):
+                        receive(changed)
+            for changed in (variant_bytes(5-ns, nested=True), {**raw, "Model_00.xml": raw["Data/Model_00.xml"]},
+                            {**raw, "project.ini": raw["project.ini"].replace(b"\n", b"\r\n")}):
+                with self.assertRaises(ValueError):
+                    receive(changed)
+            with self.assertRaisesRegex(ValueError, "Trace does not belong"):
+                shared.check_copy(None, raw, bytes(3200*9*8))
+
+    def test_stored_snapshots(self):
+        row = dict(id="31", owner="151", ns=3, parentOwner="", parentRun="", parentReceiptSha256="")
+        for nested in (False, True):
+            with TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                folder = shared.run_dir(root, row)
+                raw = variant_bytes(row["ns"], nested)
+                for name, data in raw.items():
+                    path = folder / "snapshot" / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(data)
+                for name in ("inputs.json", "request.json", "receipt.json"):
+                    (folder/name).write_bytes(b"{}")
+                row["receiptSha256"] = sha(folder/"receipt.json")
+                command = {k: row[k] for k in ("parentOwner", "parentRun", "parentReceiptSha256", "ns")}
+                if nested:
+                    command["filesSha256"] = shared.NESTED_SNAPSHOTS[row["ns"]]
+                record = dict(id=row["id"], submission=command, requestSha256=sha(folder/"request.json"))
+                (folder/"submission.json").write_bytes(json.dumps(record).encode())
+                evidence = shared.files(root, row)
+                self.assertEqual(len(evidence), 9)
+                for name, data in raw.items():
+                    self.assertEqual(evidence["snapshot/"+name], sha256(data).hexdigest())
+                command["filesSha256"] = shared.NESTED_SNAPSHOTS[2]
+                (folder/"submission.json").write_bytes(json.dumps(record).encode())
+                with self.assertRaisesRegex(ValueError, "Wrong submission"):
+                    shared.files(root, row)
+                (folder/"snapshot/project.ini").write_bytes(b"changed")
+                with self.assertRaisesRegex(ValueError, "Unexpected saved"):
+                    shared.files(root, row)
+
     def test_exact_variants(self):
         link = dict(server="win", binding="e"*64)
         for ns in (2, 3):
@@ -188,6 +268,42 @@ class SnapshotReadback(unittest.TestCase):
                 changed = {name: base64.b64encode(body).decode() for name, body in altered.items()}
                 with self.subTest(ns=ns, fault=fault), self.assertRaises(ValueError):
                     snapshot_bytes(dict(expected, files=changed, filesSha256=digest(changed)), link, row)
+
+
+class SignalReadback(unittest.TestCase):
+    def test_all_columns(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            reference = bytearray()
+            signals = {name: [] for name in ("IaF", "PGenerator", "CSNM")}
+            for i in range(3200):
+                t = i / 8000
+                csnm = (-1/17, int(i == 817), 0.00001 if i == 817 else -1.)
+                iaf = (-1/19, int(i == 820), 0.00002 if i == 820 else -1.)
+                pulse = (int(800 <= i < 808 or 2400 <= i < 2408),)
+                reference.extend(struct.pack("<9d", t, (i+1)/8000, *csnm, *iaf, *pulse))
+                for name, values in (("IaF", iaf), ("PGenerator", pulse), ("CSNM", csnm)):
+                    signals[name].append(" ".join(map(str, (i, t, *values))))
+            for name, lines in signals.items():
+                (folder/(name+".Output.txt")).write_bytes("\n".join(lines).encode())
+            report = shared.check_signals(folder, reference)
+            self.assertEqual((report["rows"], report["columns"], report["maxError"]), (3200, 9, 0.))
+            self.assertEqual(report["trace"], sha256(reference).hexdigest())
+            self.assertEqual(report["errors"], [0.]*9)
+            for column in range(9):
+                wrong = bytearray(reference)
+                struct.pack_into("<d", wrong, 8*column, 0.5)
+                with self.subTest(column=column), self.assertRaisesRegex(ValueError, f"column {column}:"):
+                    shared.check_signals(folder, wrong)
+            for name, lines in signals.items():
+                path = folder/(name+".Output.txt")
+                original = path.read_bytes()
+                for wrong in (lines[1:], [lines[1]]+lines[1:], [lines[0].replace("0.0", "nan")]+lines[1:],
+                              [lines[0]+" 0"]+lines[1:]):
+                    path.write_bytes("\n".join(wrong).encode())
+                    with self.assertRaises(ValueError):
+                        shared.check_signals(folder, reference)
+                path.write_bytes(original)
 
 
 class SharedMeasurements(unittest.TestCase):

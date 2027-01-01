@@ -3,7 +3,10 @@ import base64
 from contextlib import contextmanager, ExitStack
 from hashlib import sha256
 import json
+import math
+import os
 from pathlib import Path
+import shutil
 import struct
 import subprocess
 from tempfile import TemporaryDirectory
@@ -19,18 +22,35 @@ FINAL = {"failed", "completed", "cancelled"}
 # Canonical JSON of the five LF inputs, independently reconstructed by test_network_shared.
 SNAPSHOTS = {2: "0d11e78547d488bdfdd90018edf4da903fc3224a77911a32f45fd471b6648c9f",
              3: "508700eb4c456c8bc7b6ee3735ffa950f84b762ff9e98316f7d462e851e30fb3"}
+NESTED_NAMES = ("Data/Model_00.xml", "Data/Parameters_00.xml", "README.md", "View/Interface.xml", "project.ini")
+NESTED_SNAPSHOTS = {2: "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+                    3: "b5f10fc9d534bbbdb366b4da6bb75e73fb44700e7fd09af8a8053f3a88237619"}
+
+
+def snapshot_layout(names):
+    keys = set(names)
+    if keys == set(NESTED_NAMES):
+        return NESTED_NAMES, NESTED_SNAPSHOTS
+    require(keys == set(api.NAMES), "Wrong snapshot filenames")
+    return api.NAMES, SNAPSHOTS
+
+
+def snapshot_digest(contents):
+    return api.digest({name: base64.b64encode(body).decode("ascii") for name, body in contents.items()})
 
 
 def snapshot_bytes(reply, link, row):
     ns = row["ns"]
     expected = dict(link, ok=True, owner=row["owner"], id=row["id"], ns=ns, receiptSha256=row["receiptSha256"])
-    require(row["state"] == "completed" and row["ticks"] == 3200 and ns in SNAPSHOTS, "Incomplete project")
+    require(row["state"] == "completed" and row["ticks"] == 3200 and
+            type(ns) is int and ns in SNAPSHOTS, "Incomplete project")
     require(set(reply) == set(expected) | {"files", "filesSha256"} and reply["ok"] is True and
             type(reply["ns"]) is int and all(reply[k] == v for k, v in expected.items()), "Wrong snapshot address")
     encoded = reply["files"]
-    require(isinstance(encoded, dict) and set(encoded) == set(api.NAMES), "Wrong snapshot filenames")
-    require(api.digest(encoded) == reply["filesSha256"] == SNAPSHOTS[ns], "Wrong Fig5 snapshot")
-    return {name: base64.b64decode(encoded[name], validate=True) for name in api.NAMES}
+    require(isinstance(encoded, dict) and all(isinstance(v, str) for v in encoded.values()), "Wrong snapshot data")
+    names, fingerprints = snapshot_layout(encoded)
+    require(api.digest(encoded) == reply["filesSha256"] == fingerprints[ns], "Wrong Fig5 snapshot")
+    return {name: base64.b64decode(encoded[name], validate=True) for name in names}
 
 
 def uid():
@@ -78,10 +98,14 @@ class Researcher:
             require(row["state"] not in FINAL, f"Unexpected terminal state: {row}")
         return until(query, 90)
 
-    def start(self, ns, paused, parent=None):
+    def start(self, ns, paused, parent=None, *, transfer=None):
         parent = parent or {}
-        return self.request("Start", command=uid(), ns=ns, paused=paused, parentOwner=parent.get("owner", ""),
-                            parentRun=parent.get("id", ""), parentReceiptSha256=parent.get("receiptSha256", ""))
+        start = self.request("Start", command=uid(), ns=ns, paused=paused, parentOwner=parent.get("owner", ""),
+                             parentRun=parent.get("id", ""), parentReceiptSha256=parent.get("receiptSha256", ""))
+        if transfer is not None:
+            require(transfer in ("files", "nested"), "Unknown transfer mode")
+            start["transfer"] = transfer
+        return start
 
     def control(self, action, row):
         return self.request(action, id=row["id"], owner=row["owner"], command=uid())
@@ -104,22 +128,90 @@ class Researcher:
         return snapshot_bytes(self.send(request), self.link, row)
 
 
-def check_copy(session, contents):
+def check_signals(folder, trace):
+    """Rebuild the worker's little-endian rows from the three named Recorder outputs."""
+    row = struct.Struct("<9d")
+    require(len(trace) == 3200 * row.size, "Wrong trace size")
+    outputs, signals = {}, []
+    for model, width in (("CSNM", 5), ("IaF", 5), ("PGenerator", 3)):
+        name = model + ".Output.txt"
+        body = (folder / name).read_bytes()
+        outputs[name] = sha256(body).hexdigest()
+        lines = body.splitlines()
+        require(len(lines) == 3200, "Wrong row count: " + name)
+        signals.append((model, width, lines))
+    errors = [0.] * 9
+    rebuilt = sha256()
+    for tick, reference in enumerate(row.iter_unpack(trace)):
+        # Each file records t0 and the zero-based tick. The end of the interval
+        # is the next clock boundary, not the rounded sum t0 + 1/8000.
+        actual = [tick / 8000., (tick + 1) / 8000.]
+        for model, width, lines in signals:
+            values = [float(token.replace(b",", b".")) for token in lines[tick].split()]
+            require(len(values) == width and all(map(math.isfinite, values)) and
+                    values[:2] == [tick, actual[0]], f"Invalid {model} row or clock at tick {tick}")
+            actual.extend(values[2:])
+        for column, (got, want) in enumerate(zip(actual, reference)):
+            require(math.isfinite(want), f"Invalid reference at tick {tick}, column {column}")
+            errors[column] = max(errors[column], abs(got - want))
+            require(got == want, f"Tick {tick}, column {column}: {got} != {want}")
+        # Recorder writes 17 significant digits. Also catch changes to signed zero.
+        rebuilt.update(row.pack(*actual))
+    digest = sha256(trace).hexdigest()
+    require(rebuilt.hexdigest() == digest, "Different binary Fig5 trace")
+    return dict(rows=3200, columns=9, trace=digest, maxError=max(errors), errors=errors, outputs=outputs)
+
+
+def check_copy(session, contents, trace=None):
+    names, fingerprints = snapshot_layout(contents)
+    pin = snapshot_digest(contents)
+    require(pin in fingerprints.values(), "Unapproved Fig5 copy")
+    if trace is not None:
+        ns = next(n for n, value in fingerprints.items() if value == pin)
+        require(sha256(trace).hexdigest() == TRACES[ns], "Trace does not belong to this Fig5 copy")
     with TemporaryDirectory(prefix="received-", dir=session.home.parent) as tmp:
-        folder = Path(tmp) / "copy"
-        folder.mkdir()
-        for name in api.NAMES:
-            (folder / name).write_bytes(contents[name])
-        proc = subprocess.run([session.console, "--check-config", "copy/project.ini"], cwd=tmp, env=session.env,
-                              stdin=subprocess.DEVNULL, capture_output=True, timeout=60,
-                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        require(proc.returncode == 0 and b"Configuration is VALID" in proc.stdout and
-                b"Channels loaded: 1/1" in proc.stdout, "Received project cannot be opened")
-        require({f.name: f.read_bytes() for f in folder.iterdir()} == contents, "Validation changed the copy")
+        work = Path(tmp).resolve()
+        folder, runtime, profile = work / "copy", work / "Runtime", work / "profile"
+        runtime.mkdir()
+        profile.mkdir()
+        for name in names:
+            target = folder / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(contents[name])
+        # Startup logs and project history are relative to the executable on
+        # both platforms. Keep those, profiles and the working directory private.
+        original = Path(session.console).resolve(strict=True)
+        console = runtime / original.name
+        shutil.copy2(original, console)
+        env = {k: v for k, v in session.env.items() if not k.startswith("NMSDK_")}
+        for key in ("HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "XDG_CONFIG_HOME",
+                    "XDG_CACHE_HOME", "XDG_DATA_HOME", "TEMP", "TMP", "TMPDIR"):
+            env[key] = str(profile)
+        search = "PATH" if os.name == "nt" else "LD_LIBRARY_PATH"
+        env[search] = os.pathsep.join(filter(None, (str(original.parent), str(original.parent / "lib"),
+                                                   env.get(search))))
+
+        def run(*args):
+            proc = subprocess.run([console, *args], cwd=work, env=env, stdin=subprocess.DEVNULL,
+                                  capture_output=True, timeout=60,
+                                  creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            require(proc.returncode == 0, f"Fig5 {args[0]} failed ({proc.returncode})")
+            require(all((folder / name).read_bytes() == contents[name] for name in names),
+                    f"Fig5 {args[0]} changed the copy")
+            return proc.stdout
+
+        report = run("--check-config", "copy/project.ini")
+        require(b"Configuration is VALID" in report and b"Channels loaded: 1/1" in report,
+                "Received project cannot be opened")
+        require({f.relative_to(folder).as_posix() for f in folder.rglob("*") if f.is_file()} == set(names),
+                "Validation added files")
+        if trace is not None:
+            run("--config", "copy/project.ini", "--start-calc", "--calc-time", "0.4", "--exit-after-calc")
+            return dict(check_signals(folder / "StatisticLog", trace), unchanged=True)
 
 
 def check_snapshots(a, b, result):
-    # A primary and its repeat have identical inputs but distinct owners and receipts.
+    # A repeat can use a different file layout for the same model.
     rows = result["runs"]
     checked = {}
     for row in rows:
@@ -132,10 +224,15 @@ def check_snapshots(a, b, result):
         stored = result["files"][row["id"]]
         require(all(sha256(body).hexdigest() == stored["snapshot/"+name] for name, body in contents.items()),
                 "Received files differ from committed inputs")
-        if not row["parentRun"]:
+        pin = snapshot_digest(contents)
+        nested = pin == NESTED_SNAPSHOTS[row["ns"]]
+        item = dict(reader=reader.id, filesSha256=pin, rejectedReceipt=twin["receiptSha256"],
+                    validated=nested or not row["parentRun"])
+        if nested:
+            item["calculation"] = check_copy(reader.s, contents, reader.result(row))
+        elif item["validated"]:
             check_copy(reader.s, contents)
-        checked[row["id"]] = dict(reader=reader.id, filesSha256=SNAPSHOTS[row["ns"]],
-                                  rejectedReceipt=twin["receiptSha256"], validated=not row["parentRun"])
+        checked[row["id"]] = item
     require(len(checked) == 4 and a.rows() == b.rows() == rows, "Reading snapshots changed the queue")
     return checked
 
@@ -158,11 +255,22 @@ def run_dir(workspace, row):
 def files(workspace, row):
     folder = run_dir(workspace, row)
     items = ["submission.json", "request.json", "inputs.json", "receipt.json"]
-    items += ["snapshot/"+name for name in api.NAMES]
     result = {key: sha(folder / key) for key in items}
+    snapshot = folder / "snapshot"
+    entries = {p.relative_to(snapshot).as_posix(): p for p in snapshot.rglob("*")}
+    require(not snapshot.is_symlink() and not any(p.is_symlink() for p in entries.values()), "Linked snapshot")
+    names, fingerprints = snapshot_layout(name for name, p in entries.items() if p.is_file())
+    require(set(entries) == set(names) | ({"View", "Data"} if names == NESTED_NAMES else set()),
+            "Extra snapshot entries")
+    contents = {name: entries[name].read_bytes() for name in names}
+    pin = snapshot_digest(contents)
+    require(pin == fingerprints.get(row["ns"]), "Unexpected saved snapshot")
+    result.update({"snapshot/"+name: sha256(body).hexdigest() for name, body in contents.items()})
     require(result["receipt.json"] == row["receiptSha256"], "Wrong receipt")
     record = read(folder/"submission.json")
     require(record["requestSha256"] == result["request.json"] and record["id"] == row["id"], "Mixed provenance")
+    if names == NESTED_NAMES or "filesSha256" in record["submission"]:
+        require(record["submission"].get("filesSha256") == pin, "Wrong submission snapshot")
     for key in ("parentOwner", "parentRun", "parentReceiptSha256", "ns"):
         require(record["submission"][key] == row[key], "Parent changed "+key)
     return result

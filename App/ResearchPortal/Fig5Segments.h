@@ -9,13 +9,15 @@ namespace NMSDK::portal {
 // snapshotSha256 binds the actual five files and this complete descriptor.
 [[nodiscard]] inline QJsonObject fig5SegmentsSource(int ns, quint64 revision,
                                                    const QString& projectSha256,
-                                                   const QString& profileSha256)
+                                                   const QString& profileSha256, bool nested = false)
 {
     static const QRegularExpression sha(QStringLiteral("\\A[0-9a-f]{64}\\z"));
     if ((ns != 2 && ns != 3) || !revision ||
         !sha.match(projectSha256).hasMatch() || !sha.match(profileSha256).hasMatch()) return {};
-    return {{"ns",ns},{"revision",QString::number(revision)},{"projectSha256",projectSha256},
-            {"profileSha256",profileSha256},{"amplitude",1}};
+    QJsonObject source{{"ns",ns},{"revision",QString::number(revision)},{"projectSha256",projectSha256},
+                       {"profileSha256",profileSha256},{"amplitude",1}};
+    if (nested) source.insert("layout","nested");
+    return source;
 }
 
 [[nodiscard]] inline bool validFig5Segments(const ExperimentRecord& record)
@@ -31,7 +33,8 @@ namespace NMSDK::portal {
         !channel.controls.empty()) return false;
     const auto& source = in.source;
     const auto expected = fig5SegmentsSource(source.value("ns").toInt(), run.project.revision,
-        source.value("projectSha256").toString(), source.value("profileSha256").toString());
+        source.value("projectSha256").toString(), source.value("profileSha256").toString(),
+        source.value("layout") == "nested");
     return !expected.isEmpty() && source.value("amplitude").toDouble() == 1.0 && source == expected;
 }
 

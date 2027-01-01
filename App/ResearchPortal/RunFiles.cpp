@@ -29,12 +29,17 @@ static_assert(sizeof(double) == 8);
 struct Input {
     const char* name;
     const char* normalizedSha;
+    const char* subfolder = nullptr;
+    QString path(bool nested) const
+    {
+        return nested && subfolder ? QString::fromLatin1(subfolder) + '/' + name : QString::fromLatin1(name);
+    }
 };
 // Pilot configuration from Bin. Preserve original bytes, accepting either Git line ending.
 const Input inputs[] = {
-    {"Interface.xml", "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2"},
-    {"Model_00.xml", "a41e9ee5f19b0098d21891133a9e58e51ff6ed29882f2c07fd512c39a93afbf0"},
-    {"Parameters_00.xml", "6a864bd44bb11fc09742d236416d34c43aacd3950765088ca1b55cc5ece1fbc1"},
+    {"Interface.xml", "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2", "View"},
+    {"Model_00.xml", "a41e9ee5f19b0098d21891133a9e58e51ff6ed29882f2c07fd512c39a93afbf0", "Data"},
+    {"Parameters_00.xml", "6a864bd44bb11fc09742d236416d34c43aacd3950765088ca1b55cc5ece1fbc1", "Data"},
     {"README.md", "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"},
     {"project.ini", "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"}
 };
@@ -62,19 +67,62 @@ bool directory(const QString& path)
     return info.isDir() && !link(info);
 }
 
+// Only compiled names enter filesystem operations. Check every level with its
+// on-disk spelling, including on case-insensitive Windows volumes.
+bool exactEntries(const QString& path, const QStringList& expected)
+{
+    if (!directory(path)) return false;
+    const auto entries = QDir(path).entryList(QDir::AllEntries | QDir::Hidden |
+                                                QDir::System | QDir::NoDotAndDotDot);
+    if (entries.size() != expected.size()) return false;
+    for (const auto& name : expected)
+        if (!entries.contains(name,Qt::CaseSensitive)) return false;
+    return true;
+}
+
+bool inputTree(const QString& path, bool nested)
+{
+    if (nested)
+        return exactEntries(path,{"Data","View","README.md","project.ini"}) &&
+               exactEntries(path + "/Data",{"Model_00.xml","Parameters_00.xml"}) &&
+               exactEntries(path + "/View",{"Interface.xml"});
+    QStringList names;
+    for (const auto& input : inputs) names.append(QString::fromLatin1(input.name));
+    return exactEntries(path,names);
+}
+
+bool newTree(const QString& path, bool nested)
+{
+    return QDir().mkdir(path) && (!nested || (QDir(path).mkdir("Data") && QDir(path).mkdir("View")));
+}
+
+bool rewriteReferences(QByteArray& ini, bool toNested)
+{
+    for (const auto& input : inputs) {
+        if (!input.subfolder) continue;
+        const auto flat = QByteArray(">") + input.name + "</";
+        const auto nested = QByteArray(">") + input.path(true).toLatin1() + "</";
+        const auto& from = toNested ? flat : nested;
+        if (ini.count(from) != 1) return false;
+        ini.replace(from,toNested ? nested : flat);
+    }
+    return true;
+}
+
 bool copyInputs(const QString& src, const QString& dest, QByteArray& manifest, QString& error,
                 bool strict, const QJsonObject& source)
 {
     if (!directory(src)) return fail(error, "Missing input folder");
-    if (strict && QDir(src).entryList(QDir::AllEntries | QDir::Hidden | QDir::System |
-                                       QDir::NoDotAndDotDot).size() != int(std::size(inputs)))
-        return fail(error, "Unexpected input set");
-    if (!dest.isEmpty() && !QDir().mkdir(dest)) return fail(error, "Cannot create isolated directory");
     const bool segments = source.contains("ns");
+    const bool nested = segments && source.value("layout") == "nested";
+    if (nested && !strict) return fail(error, "Nested inputs require a verified transfer");
+    if (strict && !inputTree(src,nested)) return fail(error, "Unexpected input set");
+    if (!dest.isEmpty() && !newTree(dest,nested)) return fail(error, "Cannot create isolated directory");
     QJsonArray files;
     for (const auto& input : inputs) {
         const auto name = QString::fromLatin1(input.name);
-        auto bytes = readLimited(src + "/" + name, 1024 * 1024);
+        const auto path = input.path(nested);
+        auto bytes = readLimited(src + "/" + path, 1024 * 1024);
         // The portable snapshot has LF on both systems. Do not silently
         // normalize a changed snapshot or working copy on subsequent reads.
         if (segments) {
@@ -82,8 +130,9 @@ bool copyInputs(const QString& src, const QString& dest, QByteArray& manifest, Q
             if (bytes.contains('\r')) return fail(error,"Noncanonical line ending in " + name);
         }
         auto base = bytes;
-        // The two profiles are disjoint. Undo the single permitted change in
-        // each XML on every read, then check the full original file digest.
+        // Undo only the approved edits before comparing with the original fixture.
+        if (nested && name == "project.ini" && !rewriteReferences(base,false))
+            return fail(error,"Incorrect nested Fig5 references");
         const bool model = name == "Model_00.xml" || name == "Parameters_00.xml";
         if (segments && model) {
             const auto ns = source.value("ns").toInt();
@@ -101,10 +150,10 @@ bool copyInputs(const QString& src, const QString& dest, QByteArray& manifest, Q
         }
         if (bytes.isEmpty() || digest(base.replace("\r\n","\n")) != input.normalizedSha)
             return fail(error, "Unrecognized Fig5 input: " + name);
-        files.append(QJsonObject{{"path", input.name}, {"bytes", int(bytes.size())}, {"sha256", digest(bytes)}});
-        if (!dest.isEmpty() && !atomicWrite(dest + "/" + input.name, bytes, error)) return false;
+        files.append(QJsonObject{{"path", path}, {"bytes", int(bytes.size())}, {"sha256", digest(bytes)}});
+        if (!dest.isEmpty() && !atomicWrite(dest + "/" + path, bytes, error)) return false;
     }
-    QJsonObject descriptor{{"version", segments ? 3 : source.isEmpty() ? 1 : 2}, {"files", files}};
+    QJsonObject descriptor{{"version", nested ? 4 : segments ? 3 : source.isEmpty() ? 1 : 2}, {"files", files}};
     if (!source.isEmpty()) descriptor.insert("source",source);
     manifest = compact(descriptor);
     return true;
@@ -265,7 +314,7 @@ QJsonObject portableFig5(const QString& folder)
     return files;
 }
 
-QJsonObject selectedFig5Files(QJsonObject original, int ns)
+QJsonObject selectedFig5Files(QJsonObject original, int ns, bool nested)
 {
     if (ns != 2 && ns != 3) return {};
     for (const auto* key : {"Model_00.xml", "Parameters_00.xml"}) {
@@ -274,19 +323,28 @@ QJsonObject selectedFig5Files(QJsonObject original, int ns)
         if (!replaceFig5SomaCount(xml,1,ns)) return {};
         original.insert(key,QString::fromLatin1(xml.toBase64()));
     }
-    return approvedFig5Files(original,ns) ? original : QJsonObject{};
+    if (!approvedFig5Files(original,ns)) return {};
+    if (!nested) return original;
+    auto ini = QByteArray::fromBase64(original.value("project.ini").toString().toLatin1(),
+                                      QByteArray::AbortOnBase64DecodingErrors);
+    if (!rewriteReferences(ini,true)) return {};
+    QJsonObject moved;
+    for (const auto& input : inputs) moved.insert(input.path(true),original.value(input.name));
+    moved.insert("project.ini",QString::fromLatin1(ini.toBase64()));
+    return approvedFig5Files(moved,ns,true) ? moved : QJsonObject{};
 }
 
-QJsonObject readFig5Snapshot(const QString& folder, int ns)
+QJsonObject readFig5Snapshot(const QString& folder, int ns, bool nested)
 {
-    if (!directory(folder)) return {};
+    if (!inputTree(folder,nested)) return {};
     QJsonObject files;
     for (const auto& input : inputs) {
-        const auto bytes = readLimited(folder + '/' + input.name, 1024 * 1024);
+        const auto path = input.path(nested);
+        const auto bytes = readLimited(folder + '/' + path, 1024 * 1024);
         if (bytes.isEmpty()) return {};
-        files.insert(input.name,QString::fromLatin1(bytes.toBase64()));
+        files.insert(path,QString::fromLatin1(bytes.toBase64()));
     }
-    return approvedFig5Files(files,ns) ? files : QJsonObject{};
+    return approvedFig5Files(files,ns,nested) ? files : QJsonObject{};
 }
 
 bool copyOriginalFig5(const QString& source, const QString& destination, QString& error)
@@ -381,17 +439,21 @@ bool createJob(const QString& dir, const QString& source, const QString& engine,
         if (!copyInputs(source, snapshot, manifest, error, false, job.initial.source)) return false;
     } else {
         const int ns = job.initial.source.value("ns").toInt();
-        if (!validFig5Segments(job) || !approvedFig5Files(received,ns) ||
-            selectedFig5Files(portableFig5(source),ns) != received || !QDir().mkdir(snapshot))
+        const bool nested = job.initial.source.value("layout") == "nested";
+        if (!validFig5Segments(job) || !approvedFig5Files(received,ns,nested))
             return fail(error,"Invalid Fig5 transfer");
+        if (selectedFig5Files(portableFig5(source),ns,nested) != received)
+            return fail(error,"Fig5 transfer does not match the approved project");
+        if (!newTree(snapshot,nested)) return fail(error,"Cannot create Fig5 snapshot folders");
         // Use the received bytes. Disk names always come from the compiled input list.
         for (const auto& input : inputs) {
-            const auto bytes = QByteArray::fromBase64(received.value(input.name).toString().toLatin1(),
+            const auto path = input.path(nested);
+            const auto bytes = QByteArray::fromBase64(received.value(path).toString().toLatin1(),
                                                        QByteArray::AbortOnBase64DecodingErrors);
-            if (bytes.isEmpty() || !atomicWrite(snapshot + '/' + input.name,bytes,error)) return false;
+            if (bytes.isEmpty() || !atomicWrite(snapshot + '/' + path,bytes,error)) return false;
         }
         if (!copyInputs(snapshot,{},manifest,error,true,job.initial.source) ||
-            readFig5Snapshot(snapshot,ns) != received) return fail(error,"Fig5 readback failed");
+            readFig5Snapshot(snapshot,ns,nested) != received) return fail(error,"Fig5 readback failed");
     }
     job.initial.snapshotSha256 = digest(manifest);
     if (!validFig5Conditions(job, stimulusFor(job).amplitude, error)) return false;

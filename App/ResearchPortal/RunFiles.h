@@ -21,8 +21,8 @@ inline FixedFig5Stimulus stimulusFor(const ExperimentRecord& job)
 QString dispatcherName(const QString& workspace);
 bool verifyOriginalFig5(const QString& folder);
 QJsonObject portableFig5(const QString& folder);
-QJsonObject selectedFig5Files(QJsonObject original, int ns);
-QJsonObject readFig5Snapshot(const QString& folder, int ns);
+QJsonObject selectedFig5Files(QJsonObject original, int ns, bool nested = false);
+QJsonObject readFig5Snapshot(const QString& folder, int ns, bool nested = false);
 bool copyOriginalFig5(const QString& source, const QString& destination, QString& error);
 QString digest(const QByteArray& bytes);
 QString fileDigest(const QString& path);

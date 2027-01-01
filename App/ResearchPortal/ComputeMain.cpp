@@ -62,8 +62,8 @@ public:
     {
         const auto call = QJsonDocument::fromJson(data).object();
         const auto query = call.value("query").toObject();
-        const bool transfer = query.value("action") == "projectStart" && query.value("transfer") == "files";
-        if (call.size() != 6 || call.value("version").toInt() != (transfer ? 2 : 1) || compact(call) != data ||
+        const auto version = network::envelopeVersion(query);
+        if (call.size() != 6 || call.value("version").toInt() != version || compact(call) != data ||
             !network::request(query) || query.value("action") == "listServers")
             return network::refuse("invalid_server_reply");
         if (member.isEmpty() || call.value("member") != member) return network::refuse("access_denied");
@@ -75,8 +75,8 @@ public:
         if (network::projectBundle(projectPath) != project) return network::refuse("project_changed");
         auto expected = project;
         QJsonObject received;
-        if (transfer) {
-            const auto files = selectedFig5Files(project.value("files").toObject(),query.value("ns").toInt());
+        if (version > 1) {
+            const auto files = selectedFig5Files(project.value("files").toObject(),query.value("ns").toInt(),version == 3);
             if (files.isEmpty()) return network::refuse("project_changed");
             expected.insert("files",files);
             received = call.value("project").toObject().value("files").toObject();

@@ -38,6 +38,12 @@ bool validId(const QString& id)
     return id.toULongLong() && id == QString::number(id.toULongLong());
 }
 
+bool nestedSubmission(const QJsonObject& request)
+{
+    const auto hash = fig5FileDigest(request.value("ns").toInt(),true);
+    return !hash.isEmpty() && request.value("filesSha256") == hash;
+}
+
 bool validSharedChange(const QJsonObject& request)
 {
     const auto action = request.value("action");
@@ -51,7 +57,7 @@ bool validSharedChange(const QJsonObject& request)
     const auto ns = request.value("ns").toInt();
     const bool transfer = request.contains("filesSha256");
     return request.size() == (transfer ? 9 : 8) &&
-           (!transfer || request.value("filesSha256") == fig5FileDigest(ns)) &&
+           (!transfer || request.value("filesSha256") == fig5FileDigest(ns) || nestedSubmission(request)) &&
            request.value("experiment") == "project:variant:Fig5Segments" &&
            request.value("paused").isBool() && (ns == 2 || ns == 3) &&
            ((owner == "" && run == "" && receipt == "") ||
@@ -443,6 +449,7 @@ bool RunQueue::open(QString& error, bool requireManualResume)
                 if (!validSharedChange(submitted) || submitted.value("action") != "submit" ||
                     replaying(row) || row.contains("initiatedBy") || submitted.value("parentRun") == id ||
                     row.value("source").toObject().value("ns") != submitted.value("ns") ||
+                    (row.value("source").toObject().value("layout") == "nested") != nestedSubmission(submitted) ||
                     !QDateTime::fromString(row.value("created").toString(),Qt::ISODateWithMs).isValid() ||
                     (state == "completed" && !designer::validDigest(row.value("receiptSha256").toString())) ||
                     readRecord(request,frozen) != RecordError::None || frozen.result ||
@@ -580,7 +587,8 @@ bool RunQueue::sameRequest(const QJsonObject& row, const ExperimentRecord& job, 
     if (shared_ && (!validFig5Segments(job) || job.run.project.revision != job.run.runId ||
                     job.initial.engineSha256 != shared_->engineSha256 ||
                     job.initial.source != fig5SegmentsSource(job.initial.source.value("ns").toInt(),
-                        job.run.runId,shared_->projectSha256,shared_->profileSha256))) return false;
+                        job.run.runId,shared_->projectSha256,shared_->profileSha256,
+                        job.initial.source.value("layout") == "nested"))) return false;
     const auto prior=job.run.replayOf;
     return bool(prior)==replaying(row) &&
            (!prior || (row.value("replayOf")==QString::number(*prior) &&
@@ -638,18 +646,20 @@ QJsonObject RunQueue::sharedCommand(const QJsonObject& request, const QJsonObjec
             auto reply = result(i); // Check the saved request and completed receipt first.
             if (action == "result" || reply.value("ok") != true) return reply;
             const auto ns = reply.value("ns").toInt();
-            const auto snapshot = readFig5Snapshot(folder(row) + "/snapshot",ns);
+            const auto nested = row.value("source").toObject().value("layout") == "nested";
+            const auto snapshot = readFig5Snapshot(folder(row) + "/snapshot",ns,nested);
             if (snapshot.isEmpty()) return reject("result_unavailable");
             reply.remove("trace");
             reply.remove("traceSha256");
             reply.insert("files",snapshot);
-            reply.insert("filesSha256",fig5FileDigest(ns));
+            reply.insert("filesSha256",fig5FileDigest(ns,nested));
             return reply;
         }
         return reject("unknown_run");
     }
     if (!validSharedChange(request) || request.contains("filesSha256") != !files.isEmpty() ||
-        (!files.isEmpty() && !approvedFig5Files(files,request.value("ns").toInt()))) return reject("invalid_command");
+        (!files.isEmpty() && !approvedFig5Files(files,request.value("ns").toInt(),nestedSubmission(request))))
+        return reject("invalid_command");
     return change(request,Interface::Browser,{},files);
 }
 
@@ -821,7 +831,7 @@ QJsonObject RunQueue::change(const QJsonObject& request, Interface origin, const
         if (shared_) {
             job.run.project.revision = job.run.runId;
             job.initial.source = fig5SegmentsSource(request.value("ns").toInt(),job.run.project.revision,
-                                                    shared_->projectSha256,shared_->profileSha256);
+                                                    shared_->projectSha256,shared_->profileSha256,nestedSubmission(request));
         } else if (source.isEmpty()) {
             job.initial.publication = "neuron:publication:2022";
         } else {

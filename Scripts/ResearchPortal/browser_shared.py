@@ -9,18 +9,28 @@ from zipfile import ZipFile
 from playwright.sync_api import expect
 
 from browser_network import require
-from network_shared import snapshot_bytes
+from network_shared import snapshot_bytes, TRACES
 
 
-def check_zip(path, contents):
+def check_zip(path, contents, layout):
     # Read in memory, never extract paths from a downloaded archive.
+    links = {"ModelFileName": "Model_00.xml", "ParametersFileName": "Parameters_00.xml",
+             "InterfaceFileName": "Interface.xml"}
+    if layout == "nested":
+        links = {k: ("View/" if k == "InterfaceFileName" else "Data/") + v for k, v in links.items()}
+    expected_names = sorted(["README.md", "project.ini", *links.values()])
+    require(layout in ("files", "nested") and sorted(contents) == expected_names, "Wrong requested layout")
     with ZipFile(path) as archive:
-        require(sorted(archive.namelist()) == sorted(contents), "Unexpected or duplicate ZIP entries")
+        require(archive.namelist() == expected_names, "Unexpected ZIP names or order")
         for entry in archive.infolist():
             expected = contents[entry.filename]
             require(entry.orig_filename == entry.filename and S_IFMT(entry.external_attr >> 16) in (0, S_IFREG)
                     and entry.file_size == len(expected) and b'\r' not in expected and archive.read(entry) == expected,
                     "Wrong ZIP data for " + entry.filename)
+        project = archive.read("project.ini")
+        for field, name in links.items():
+            require(project.count(f"<{field}>{name}</{field}>".encode()) == 1, "Wrong path to " + name)
+    return expected_names
 
 
 def measurements(reply, row):
@@ -78,6 +88,7 @@ class Participant:
         require(profile['compatible'] and (self.profile is None or profile == self.profile), "Profile changed on re-entry")
         self.profile = profile
         self.owner = profile["member"]
+        expect(self.find('#openShared')).to_be_visible()
         _, runs = self.response('projectRuns', '#openShared')
         expect(self.find('#sharedStart')).to_be_enabled(timeout=35000)
         expect(self.find('#sharedAddress')).to_contain_text(self.owner)
@@ -105,7 +116,15 @@ class Participant:
             expect(row.locator('[data-action="snapshot"]')).to_be_hidden()
         return row
 
-    def download(self, run):
+    def preserve(self, name, raw):
+        if self.output:
+            folder = self.output / self.browser / self.owner
+            folder.mkdir(parents=True, exist_ok=True)
+            with (folder / name).open('xb') as f:
+                require(f.write(raw) == len(raw), "Short browser evidence write")
+        return sha256(raw).hexdigest()
+
+    def download(self, run, layout):
         row = self.observe(run, 'completed')
         observed = dict(run, state=row.get_attribute('data-state'), ticks=int(row.get_attribute('data-ticks')))
         link = dict(server='win', binding=self.profile['binding'])
@@ -121,20 +140,33 @@ class Participant:
             require(cmd == request and download.suggested_filename == name and download.failure() is None,
                     "Wrong snapshot request or download name")
             contents = snapshot_bytes(body, link, observed)
-            check_zip(download.path(), contents)
+            names = check_zip(download.path(), contents, layout)
+            archive = self.preserve(name, download.path().read_bytes())
+            expect(self.find('#sharedReport')).to_contain_text('Data и View' if layout == 'nested' else 'в одной папке')
             self.downloads.append(dict(reader=self.owner, owner=run['owner'], id=run['id'], ns=run['ns'],
+                                       layout=layout, names=names, archiveSha256=archive,
                                        name=name, filesSha256=body['filesSha256'], receiptSha256=run['receiptSha256']))
         finally:
             download.delete()
 
-    def start(self, ns, paused=False, parent=None, transfer=False):
+    def start(self, ns, paused=False, parent=None, transfer=None):
         count = len(self.writes())
+        checkbox = self.find('#sharedTransfer')
+        layout = self.find('#sharedLayout')
         if transfer:
-            checkbox = self.find('#sharedTransfer')
             if not parent:
                 expect(checkbox).not_to_be_checked()
-                checkbox.set_checked(True)
+                expect(layout).to_be_hidden()
+                checkbox.press('Space')
+                checkbox.press('Tab')
+                expect(layout).to_be_focused()
+                expect(layout).to_have_value('files')
             expect(checkbox).to_be_checked()
+            layout.select_option(transfer)
+            expect(layout).to_have_value(transfer)
+        else:
+            expect(checkbox).not_to_be_checked()
+            expect(layout).to_be_hidden()
         if parent:
             self.row(parent).locator('[data-action="repeat"]').press('Enter')
         else:
@@ -143,6 +175,9 @@ class Participant:
             self.find('#sharedStart').press('Enter')
         expect(self.find('#sharedBack')).to_be_focused()
         expect(self.find('#sharedSummary')).to_contain_text(f'{ns} сегмента')
+        description = {None: 'изменить копию на сервере', 'files': 'пять файлов в одной папке',
+                       'nested': 'пять файлов с папками Data и View'}
+        expect(self.find('#sharedSummary')).to_contain_text(description[transfer])
         require(count == len(self.writes()), "Submission before explicit confirmation")
         params = dict(ns=ns, paused=paused, parentOwner=parent['owner'] if parent else "",
                       parentRun=parent['id'] if parent else "", parentReceiptSha256=parent["receiptSha256"] if parent else "")
@@ -152,7 +187,7 @@ class Participant:
         expected = dict(params, action='projectStart', server='win', binding=self.profile['binding'],
                         command=cmd['command'])
         if transfer:
-            expected['transfer'] = 'files'
+            expected['transfer'] = transfer
         require(cmd == expected, cmd)
         run = dict(**params, owner=self.owner, id=result['id'])
         self.observe(run, 'paused' if paused else 'completed')
@@ -177,6 +212,10 @@ class Participant:
             self.page.remove_listener('response', capture)
         require(len(responses) == 2, "Expected two pinned results")
         (ha, left), (hb, right) = [measurements(reply, run) for reply, run in zip(responses, (a, b))]
+        for run, reply in zip((a, b), responses):
+            data = b64decode(reply.json()['trace'], validate=True)
+            require(self.preserve("trace-" + run["id"] + ".bin", data) == TRACES[run['ns']],
+                    "Server comparison did not return the approved Fig5 measurement")
         differences = [abs(x[2] - y[2]) for x, y in zip(left, right)]
         maximum, tick = max(differences), differences.index(max(differences))
         require(maximum > 0 and all(x[:2] == y[:2] and x[5:] == y[5:] for x, y in zip(left, right)),
@@ -232,13 +271,13 @@ def exercise(first, second, url1, url2, output):
     one, two = Participant(first, url1, output), Participant(second, url2, output)
     try:
         require(not one.open(), "Expected an empty shared project")
-        a = one.start(2, paused=True, transfer=True)
+        a = one.start(2, paused=True, transfer='nested')
         one.shot("paused", 320)
         two.open()
         require(one.owner != two.owner and all(one.profile[k] == two.profile[k] for k in
                 ('machine', 'engineSha256', 'profileSha256', 'projectSha256')), "Wrong participants or machine")
         two.observe(a, 'paused')
-        b = two.start(3, transfer=True)
+        b = two.start(3, transfer='nested')
         two.observe(a, 'paused')
         one.observe(a, 'paused')
         cmd, reply = one.response('projectResume', '#sharedRuns button[data-action=projectResume]:visible')
@@ -250,16 +289,18 @@ def exercise(first, second, url1, url2, output):
         require(comparison == two.compare(a, b), "Participants disagree on this pair")
         one.shot("pair", 320)
         two.shot("pair", 1280)
-        c = one.start(3, parent=b, transfer=True)
-        d = two.start(2, parent=a, transfer=True)
+        c = one.start(3, parent=b, transfer='files')
+        d = two.start(2, parent=a, transfer='files')
         runs = [a, b, c, d]
         require(len({r['id'] for r in runs}) == 4, 'Expected independent runs')
         for person in (one, two):
             person.find('#sharedLeave').press('Enter')
             expect(person.find('#sharedProject')).to_be_hidden()
             require(len(person.open()) == 4, 'Unexpected run count after re-entry')
+            expect(person.find('#sharedTransfer')).not_to_be_checked()
+            expect(person.find('#sharedLayout')).to_be_hidden()
             for run in runs:
-                person.download(run)
+                person.download(run, 'files' if run['parentRun'] else 'nested')
         one.shot('reentry', 1280)
         one.check(['projectStart', 'projectResume', 'projectStart'])
         two.check(['projectStart', 'projectStart'])

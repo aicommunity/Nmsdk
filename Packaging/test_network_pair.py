@@ -5,13 +5,47 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock, patch
 
 from accept_build_network import private_copy
-from accept_network import api, private_ip
-from coordinate_network import read_frame, validate
+from accept_network import api, private_ip, returned_copy, shared, transfer_mode
+from coordinate_network import coordinate, read_frame, validate
 from layout import digest, document, load, sha
+from test_network_shared import variant_bytes
 
 DOC = Path(__file__).resolve().parents[1]/"Docs/ResearchPortal"
+
+
+def calculation(trace):
+    return dict(rows=3200, columns=9, trace=trace, maxError=0., errors=[0.]*9, unchanged=True,
+                outputs={name+".Output.txt":digest(name.encode()) for name in ("CSNM","IaF","PGenerator")})
+
+
+def nested_fixture(record):
+    """Synthetic controller frames only. Reconstruct the five inputs from the published project."""
+    reports = deepcopy(record["reports"])
+    user, site = reports["client"], reports["serve"]
+    copy = variant_bytes(2, nested=True)
+    user["checked"] = True
+    user["calculation"] = calculation(user["trace"])
+    user["received"] = {name:digest(data) for name,data in copy.items()}
+    user["filesSha256"] = site["filesSha256"] = shared.snapshot_digest(copy)
+    files = site["files"]
+    for name in api.NAMES:
+        del files["snapshot/"+name]
+    entries = []
+    for name in api.NAMES:
+        path, = [p for p in copy if Path(p).name==name]
+        files["snapshot/"+path] = digest(copy[path])
+        entries.append(dict(path=path, bytes=len(copy[path]), sha256=digest(copy[path])))
+    source = dict(ns=2, layout="nested", revision=user["id"], amplitude=1,
+                  profileSha256=user["profile"], projectSha256=user["project"])
+    files["inputs.json"] = api.digest(dict(version=4, files=entries, source=source))
+    origin = dict(action="submit", experiment="project:variant:Fig5Segments", ns=2, command=user["command"],
+                  filesSha256=user["filesSha256"], paused=True, parentOwner="", parentRun="", parentReceiptSha256="")
+    files["submission.json"] = api.digest(dict(id=user["id"], submission=origin, version=1,
+                                               requestSha256=files["request.json"]))
+    return reports
 
 
 class Pairs(unittest.TestCase):
@@ -198,6 +232,142 @@ class Pairs(unittest.TestCase):
                 a["checked"] = False
             with self.subTest(fault=fault), self.assertRaises(ValueError):
                 validate(bad["info"],bad["reports"],build_only=True,transfer=fault!="mode")
+
+    def test_returned_copy_mode(self):
+        self.assertIsNone(transfer_mode(SimpleNamespace(transfer=False)))
+        self.assertEqual(transfer_mode(SimpleNamespace(transfer=True)), "files")
+        for flag in (False, True):
+            self.assertEqual(transfer_mode(SimpleNamespace(transfer=flag, nested=True)), "nested")
+        actor = Mock()
+        row = dict(ticks=3200)
+        copy, trace = variant_bytes(2, nested=True), b"stand-in trace"
+        self.assertEqual(shared.snapshot_digest(copy), shared.NESTED_SNAPSHOTS[2])
+        with patch.dict(shared.TRACES, {2:digest(trace)}), patch.object(shared,"check_copy") as check:
+            actor.snapshot.return_value = copy
+            check.return_value = calculation(digest(trace))
+            ack = returned_copy(actor,row,trace,"nested")
+            check.assert_called_once_with(actor.s,copy,trace)
+            self.assertEqual(ack["calculation"], check.return_value)
+            check.return_value["trace"] = digest(b"other")
+            with self.assertRaises(ValueError):
+                returned_copy(actor,row,trace,"nested")
+            check.reset_mock()
+            actor.snapshot.return_value = variant_bytes(2)
+            with self.assertRaises(ValueError):
+                returned_copy(actor,row,trace,"nested")
+            self.assertNotIn("calculation",returned_copy(actor,row,trace,"files"))
+            check.assert_called_once_with(actor.s,actor.snapshot.return_value)
+
+    def test_returned_designer_archives(self):
+        record = self.evidence["nestedFig5"]
+        self.assertEqual(set(record["local"]), {"chromium", "firefox"})
+        self.assertTrue(record["automated"])
+        self.assertFalse(any(record[k] for k in ("accepted","manual","releaseAuthorized","cleanSystem")))
+        for key in ("policyLF","portalReview","suite","harness"):
+            self.assertTrue(sha(record[key]))
+        for browser, details in record["local"].items():
+            self.assertTrue(details["offscreen"])
+            self.assertTrue(all(sha(details[key]) for key in ("report","web","designer")))
+            self.assertEqual(set(details["screens"]), {browser+"-shared-"+name+".png" for name in
+                             ("paused-320","pair-320","reentry-1280","pair-1280")})
+            self.assertTrue(all(map(sha, details["screens"].values())))
+            compare = details["comparison"]
+            self.assertEqual((compare["first"],compare["second"]), (shared.TRACES[2],shared.TRACES[3]))
+            self.assertEqual((compare["tick"],compare["timeMs"]), (856,107.125))
+            self.assertAlmostEqual(compare["maximum"],0.004500769517913637,delta=1e-14)
+            by_id = {r["id"]:r for r in details["runs"]}
+            self.assertEqual(len(details["runs"]), 4)
+            self.assertEqual(len(by_id), 4)
+            self.assertEqual({(r["ns"],r["layout"]) for r in by_id.values()},
+                             {(n,k) for k in ("nested","files") for n in (2,3)})
+            for r in by_id.values():
+                nested = r["layout"]=="nested"
+                self.assertEqual({r["owner"],r["reader"]}, {"151","152"})
+                self.assertEqual(r["downloads"], {k:r["archive"] for k in ("151","152")})
+                self.assertTrue(sha(r["archive"]) and sha(r["receipt"]))
+                self.assertEqual(r["filesSha256"], shared.snapshot_digest(variant_bytes(r["ns"],nested=nested)))
+                self.assertEqual(r["console"], nested)
+                if nested:
+                    self.assertEqual((r["parent"],r["parentReceipt"]), ("",""))
+                else:
+                    parent = by_id[r["parent"]]
+                    self.assertEqual((parent["layout"],parent["owner"],parent["receipt"],parent["ns"]),
+                                     ("nested",r["reader"],r["parentReceipt"],r["ns"]))
+                    self.assertEqual(parent["outputs"], r["outputs"])
+                self.assertEqual(r["trace"], shared.TRACES[r["ns"]])
+                self.assertEqual((r["exit"],r["rows"],r["columns"],r["maxError"]), (0,3200,9,0.))
+                self.assertTrue(r["unchanged"])
+                self.assertEqual(r["errors"], [0.]*9)
+                self.assertEqual(set(r["outputs"]),set(calculation(r["trace"])["outputs"]))
+                self.assertTrue(all(map(sha, r["outputs"].values())))
+
+    def test_nested_direct_records(self):
+        record = self.evidence["nestedFig5"]
+        self.assertEqual(set(record["direct"]), {"L12-L11","L11-L12","W08-L11","W08-L12"})
+        linux = record["linux"]
+        self.assertEqual(len(linux["tests"]), 6)
+        for route, pair in record["direct"].items():
+            self.assertTrue(pair["direct"])
+            self.assertFalse(pair["cleanSystem"] or pair["releaseAuthorized"])
+            self.assertEqual(pair["report"], digest(document({k:v for k,v in pair.items() if k!="report"})))
+            self.assertEqual((pair["client"],pair["server"]),tuple(str(int(h[1:])) for h in route.split("-")))
+            for role, host in zip(("client","serve"), route.split("-")):
+                system = record["windows"] if host=="W08" else linux
+                info = pair["info"][role]
+                self.assertEqual(info["version"],"0.0.0.15")
+                self.assertEqual((info["binaries"],info["inputsSha256"]), (system["binaries"],system["inputs"]))
+                if host=="W08":
+                    self.assertEqual(info["privateImage"],system["manifest"])
+            validate(pair["info"],pair["reports"],build_only=True,nested=True)
+            with self.assertRaises(ValueError):
+                validate(pair["info"],pair["reports"],build_only=True,transfer=True)
+
+    def test_nested_pair(self):
+        for build, pair in ((True,self.evidence["changedFig5"]["direct"]["W08-L11"]),
+                            (False,self.evidence["serviceRecovery"]["W08-L12"])):
+            reports = nested_fixture(pair)
+            def worker(role, steps):
+                frames = [dict(step="installed",role=role,info=pair["info"][role]),
+                          *(dict(step=s) for s in steps),
+                          dict(step="done",role=role,report=reports[role],released=True)]
+                return SimpleNamespace(stdin=BytesIO(),stdout=BytesIO(b"".join(map(document,frames))),wait=lambda timeout:0)
+            result = coordinate(worker("serve",("ready","offline","resume")),
+                                worker("client",("request","paused","disconnected","completed")),
+                                build_only=build, nested=True)
+            self.assertEqual(result["reports"], reports)
+            validate(pair["info"], reports, build_only=build, transfer=True, nested=True)
+            with self.assertRaises(ValueError):
+                validate(pair["info"], reports, build_only=build, transfer=True)
+
+    def test_reject_nested_mismatch(self):
+        pair = self.evidence["changedFig5"]["direct"]["L12-L11"]
+        good = nested_fixture(pair)
+        for fault in ("ini", "flatten", "layout", "extra", "inputs.json", "submission.json",
+                      "trace", "errors", "maxError", "outputs", "rows", "columns", "unchanged",
+                      "calculation", "receipt", "repeat"):
+            bad = deepcopy(good)
+            user, site = bad["client"], bad["serve"]
+            if fault == "ini":
+                user["received"]["project.ini"] = site["files"]["snapshot/project.ini"] = digest(b"wrong")
+            elif fault == "flatten":
+                site["files"]["snapshot/Interface.xml"] = site["files"].pop("snapshot/View/Interface.xml")
+            elif fault == "layout":
+                user["filesSha256"] = site["filesSha256"] = shared.SNAPSHOTS[2]
+            elif fault == "extra":
+                user["received"]["Data/other"] = digest(b"extra")
+            elif fault.endswith(".json"):
+                site["files"][fault] = pair["reports"]["serve"]["files"][fault]
+            elif fault == "repeat":
+                user["repeat"]["trace"] = digest(b"different")
+            elif fault == "receipt":
+                user["receipt"] = digest(b"unrelated")
+            elif fault == "calculation":
+                del user[fault]
+            else:
+                user["calculation"][fault] = {"trace":digest(b"wrong"), "errors":[0.]*8+[1e-16],
+                    "maxError":False, "outputs":{}, "rows":3199, "columns":8, "unchanged":False}[fault]
+            with self.subTest(fault=fault), self.assertRaises(ValueError):
+                validate(pair["info"], bad, build_only=True, nested=True)
 
     def test_reject_incomplete_evidence(self):
         item = self.evidence["serviceRecovery"]["W08-L12"]

@@ -57,6 +57,15 @@ inline bool provenance(const QJsonObject& row)
            (validNumber(owner.toString()) && validNumber(id.toString()) && sha256(receipt.toString()));
 }
 
+// Existing peers keep their original envelopes. A nested submission requires
+// an explicit choice and a server that understands its additional directories.
+inline int envelopeVersion(const QJsonObject& query)
+{
+    if (query.value("action") != "projectStart") return 1;
+    const auto transfer = query.value("transfer");
+    return transfer == "nested" ? 3 : transfer == "files" ? 2 : 1;
+}
+
 inline bool request(const QJsonObject& value)
 {
     const auto action = value.value("action");
@@ -75,7 +84,7 @@ inline bool request(const QJsonObject& value)
     if (action == "projectLookup") return value.size() == 4;
     if (action == "projectStart") {
         const bool transfer = value.contains("transfer");
-        return value.size() == (transfer ? 10 : 9) && (!transfer || value.value("transfer") == "files") &&
+        return value.size() == (transfer ? 10 : 9) && (!transfer || envelopeVersion(value) > 1) &&
                variant(value.value("ns")) && value.value("paused").isBool() && provenance(value);
     }
     return mutates(value) && value.size() == 6 && target;
@@ -128,8 +137,10 @@ inline bool sharedReply(const QJsonObject& query, const QJsonObject& response)
         response.value("receiptSha256") != query.value("receiptSha256")) return false;
     if (action == "projectSnapshot") {
         const int ns = response.value("ns").toInt();
-        return response.value("filesSha256") == fig5FileDigest(ns) &&
-               approvedFig5Files(response.value("files").toObject(),ns);
+        const auto hash = response.value("filesSha256");
+        const bool nested = hash == fig5FileDigest(ns,true);
+        return hash == fig5FileDigest(ns,nested) &&
+               approvedFig5Files(response.value("files").toObject(),ns,nested);
     }
     const auto encoded = response.value("trace").toString().toLatin1();
     if (encoded.size() != 307200) return false;
