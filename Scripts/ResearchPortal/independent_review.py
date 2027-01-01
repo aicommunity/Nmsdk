@@ -4,20 +4,33 @@ from collections import Counter
 import json
 from pathlib import Path
 import re
+import stat
 import sys
 
 import portal_assets as assets
 import test_science_sources as sources
-from transfer_check import ROOT, DOC as TRANSFER, check_record, load, need, text
+from transfer_check import ROOT, DOC as TRANSFER, check_materials, check_record, load, need, text
 
 DOC = ROOT / "Docs/ResearchPortal"
 SCHEMA = "nm-independent-review/1"
 SHEETS = ("F", "G")
+OBSERVER_GUIDE = "observer/Docs/ResearchPortal/Transfer"
 PILOTS = {
     "Fig5": ("pulse", "event", "peak", "claim"),
     "Iris2022": ("minimum", "errors", "changes", "sample"),
 }
-DEVELOPER = ("devEnd", "devLevel", "devCount", "devWidth", "devMismatch", "devBoundary", "devValidation")
+DEVELOPER = {
+    "devEnd": "Для первого импульса отличить последний активный такт от первого такта паузы.",
+    "devLevel": "Предсказать уровень при известной фазе второго импульса.",
+    "devCount": "Сопоставить число активных тактов и число импульсов.",
+    "devWidth": "Пересчитать длительность в миллисекундах при удвоенной частоте.",
+    "devMismatch": "Проверить правую границу и первый такт расхождения в примере с r ≤ W.",
+    "devBoundary": "Проверить допустимость ширины независимо от загрузки проекта.",
+    "devInstalledSteps": "Сверить расположение файлов, платформу и редакцию. Сменить версию комплекта до копирования команд. Проверить, что пути и условия согласованы.",
+    "devSignalNote": "Открыть корректный и повреждённый ряд, переключить прогноз при том же файле. Для исходного ряда и половинного уровня первое расхождение на такте 2.",
+    "devPairNote": "Сопоставить Control01 и Half01. Проверить 9 изменённых тактов, границы и разницу с повтором исходного ряда. По двум записям нельзя отличить правку кода от изменения Amplitude.",
+    "devValidation": "Сопоставить сохранение и оба повтора. Проверить отсутствие класса и диагностику неверной ширины. Код 1 или 2 сам по себе не подтверждает её причину.",
+}
 FIELDS = {
     "science": ("source", "observation", "limits"),
     "methods": ("input", "response", "reason"),
@@ -74,6 +87,8 @@ def publications(web):
     methods["30.05"]["comparison"] = {
         "route": "#research/30.05", "object": 61, "stages": ["05", "06"],
         "input": 5, "unit": "ms", "otherClass": 134,
+        "grid": {"periodTicks": 1334, "startTick": 0, "source": "transfer.py::fronts",
+                 "05": [601, 601], "06": [601, 602], "measured": False},
     }
     for section in (science, methods):
         case(section, "topic-110", {"route": "#research/topic-110",
@@ -115,30 +130,43 @@ def course(web, methods):
             need(('value="' + key + '"').encode() in web["/index.html"], key)
             case(methods, pilot + "-" + key,
                  {"selector": "signalTask" if pilot == "Fig5" else "irisTask", "value": key})
-    for key in DEVELOPER:
-        case(methods, "10-" + key, {"topic": "10", "element": key})
-    case(observed, "10", {"title": "Разработка собственного компонента на C++"})
+    for key, prompt in DEVELOPER.items():
+        case(methods, "10-" + key, {"topic": "10", "element": key, "review": prompt})
+    case(observed, "10", {"title": "Разработка собственного компонента на C++",
+                          "goal": "Обосновать различие двух рядов, проверить условия, пояснить пределы вывода."})
     return observed
 
 
 def materials():
+    check_materials(ROOT)  # includes the blank original and the two worksheets
     web, _, _ = assets.sources(ROOT)
     science, methods = publications(web)
     observed = course(web, methods)
     data = {"science": science, "methods": methods, "course": observed}
     files = {f"{role}/Materials.json": encode(entries) for role, entries in data.items()}
     files["Instructions.md"] = (DOC / "IndependentReview.md").read_bytes()
+    # Keep the relative links in the protocol, form notes and answer key.
+    # This subtree is for the observer only. Never copy it into a handout.
+    guidance = [TRANSFER / name for name in (
+        "Session.ru.md", "Protocol.ru.md", "Record.ru.md", "Observer.ru.md",
+        "Record.json", "Reference.json", *(f"Participant-{sheet}.ru.md" for sheet in SHEETS))]
+    guidance.extend((ROOT / "Docs/GUI/Research/Observation.ru.md",
+                     ROOT / "Bin/Configs/SpikeSamples/NM-Neurons/Article2022/Fig5/README.md",
+                     ROOT / "Bin/Help/ru/portal-runs.html", ROOT / "Bin/Help/styles/help.css",
+                     DOC / "ScheduleDelivery.md", DOC / "QueueReplay.md", DOC / "Fig5Pilot.md"))
+    originals = {}
+    for source in guidance + [DOC / name for name in (
+            "Fig5Method.md", "IrisSources.md", "IrisPilot.md", "IrisPairs.md", "IrisPairs.json")]:
+        key = source.relative_to(ROOT).as_posix()
+        raw = assets.lf(source.read_bytes())
+        originals[key] = assets.sha(raw)
+        if source in guidance:
+            files["observer/" + key] = raw
     for sheet in SHEETS:
         name = f"Participant-{sheet}.ru.md"
-        files[f"handouts/{sheet}/{name}"] = (TRANSFER / name).read_bytes()
-    originals = [TRANSFER / name for name in ("Protocol.ru.md", "Record.ru.md", "Observer.ru.md",
-                                              "Record.json", "Reference.json")]
-    originals.extend(DOC / name for name in ("Fig5Method.md", "Fig5Pilot.md", "IrisSources.md", "IrisPilot.md",
-                                             "IrisPairs.md", "IrisPairs.json"))
+        files[f"handouts/{sheet}/{name}"] = files[f"{OBSERVER_GUIDE}/{name}"]
     files = {path: assets.lf(content) for path, content in files.items()}
-    manifest = {"schema": SCHEMA, "assets": assets.REVIEW,
-                "originals": {p.relative_to(ROOT).as_posix(): assets.sha(assets.lf(p.read_bytes()))
-                              for p in originals},
+    manifest = {"schema": SCHEMA, "assets": assets.REVIEW, "originals": originals,
                 "sha256": {path: assets.sha(raw) for path, raw in sorted(files.items())}}
     files["Manifest.json"] = encode(manifest)
     return files, data, assets.sha(files["Manifest.json"])
@@ -152,15 +180,20 @@ def template(role, entries, revision, sheet=None):
     return form
 
 
+def editable(files, data, revision):
+    forms = {f"{role}/Review.json": encode(template(role, data[role], revision))
+             for role in ("science", "methods")}
+    for sheet in SHEETS:
+        forms[f"observer/{sheet}/Course.json"] = encode(template("course", data["course"], revision, sheet))
+        forms[f"observer/{sheet}/Record.json"] = files[f"{OBSERVER_GUIDE}/Record.json"]
+    return forms
+
+
 def prepare(folder):
     folder = folder.resolve()
     need(not folder.is_relative_to(ROOT.resolve()), "private folder must be outside Nmsdk")
     files, data, revision = materials()
-    for role in ("science", "methods"):
-        files[f"{role}/Review.json"] = encode(template(role, data[role], revision))
-    for sheet in SHEETS:
-        files[f"observer/{sheet}/Course.json"] = encode(template("course", data["course"], revision, sheet))
-        files[f"observer/{sheet}/Record.json"] = (TRANSFER / "Record.json").read_bytes()
+    files = {**files, **editable(files, data, revision)}
     folder.mkdir(mode=0o700, exist_ok=False)
     for name, raw in files.items():
         path = folder / name
@@ -168,6 +201,7 @@ def prepare(folder):
         with path.open("xb") as target:
             target.write(raw)
     return {"revision": revision, "forms": {role: len(items) for role, items in data.items()}}
+
 
 def coverage(form, role, items, revision, sheet=None):
     original = template(role, items, revision, sheet)
@@ -193,8 +227,69 @@ def coverage(form, role, items, revision, sheet=None):
     return dict(totals)
 
 
+def check_tree(folder, names):
+    """Do not deliver extra files, linked answer keys or another person's records."""
+    paths = {Path(name) for name in names}
+    dirs = {parent for path in paths for parent in path.parents}
+    pending = [Path(".")]
+    found = set()
+    while pending:
+        base = pending.pop()
+        current = folder / base
+        info = current.lstat()
+        need(stat.S_ISDIR(info.st_mode) and not getattr(info, "st_file_attributes", 0) & 0x400,
+             "expected an ordinary review directory")
+        for entry in current.iterdir():
+            part = base / entry.name
+            if part in dirs:
+                pending.append(part)
+                continue
+            need(part in paths, "unexpected file in review directory")
+            info = entry.lstat()
+            need(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and
+                 not getattr(info, "st_file_attributes", 0) & 0x400, "expected a private regular file")
+            found.add(part.as_posix())
+    need(found == names, "review file inventory")
+
+
+# Course and specialist forms use a free build label. In a transfer record
+# the Nmsdk version and the build configuration are independent fields.
+VERSION = re.compile(r"(?:Nmsdk +)?([0-9]+(?:[.][0-9]+){2,3})", re.I | re.ASCII)
+MODES = {"release", "debug", "relwithdebinfo", "minsizerel"}
+
+
+def build_reference(label, mode=None):
+    """Comparable version, optional mode and private discriminator for legacy text."""
+    label = label.strip()
+    if mode is None:
+        head, _, tail = label.rpartition(" ")
+        if tail.lower() in MODES and VERSION.fullmatch(head.rstrip()):
+            label, mode = head.rstrip(), tail
+    match = VERSION.fullmatch(label)
+    if not match:
+        return None, None, (label, mode)
+    if mode is None:
+        return match[1], None, None
+    if mode.strip().lower() in MODES:
+        return match[1], mode.strip().lower(), None
+    return match[1], None, mode
+
+
+def compare_builds(course, transfer):
+    if not course:
+        return "no-course"
+    if not course[0] or not transfer[0]:
+        return "unknown-version"
+    if course[0] != transfer[0]:
+        return "different-version"
+    if not course[1] or not transfer[1]:
+        return "unknown-mode"
+    return "same-version-mode" if course[1] == transfer[1] else "different-mode"
+
+
 def inspect(folder):
     files, data, revision = materials()
+    check_tree(folder, set(files) | set(editable(files, data, revision)))
     for name, raw in files.items():
         need((folder / name).read_bytes() == raw, "different material " + name)
     reports, reviewers, participants, builds = {}, set(), set(), set()
@@ -204,24 +299,37 @@ def inspect(folder):
         if form["reviewer"]:
             need(form["reviewer"] not in reviewers, "separate specialist reviews")
             reviewers.add(form["reviewer"])
-            builds.add(form["build"])
+            builds.add(build_reference(form["build"]))
     for sheet in SHEETS:
         path = folder / "observer" / sheet
         chart, record = load(path / "Course.json"), load(path / "Record.json")
         reports["course-" + sheet] = coverage(chart, "course", data["course"], revision, sheet)
+        course_ref = build_reference(chart["build"]) if chart["build"] else None
+        if course_ref:
+            builds.add(course_ref)
         result = check_record(record)
         if record["status"] == "recorded":
             need(record["sheet"] == sheet and chart["participant"] in (None, record["code"]),
                  "transfer session mismatch")
             result["transfer"] = record["review"]["transfer"]
+            setup = record["setup"]
+            record_ref = build_reference(setup["Nmsdk"], setup["build"])
+            builds.add(record_ref)
+            result["courseBuild"] = compare_builds(course_ref, record_ref)
         code = chart["participant"] or record["code"]
         if code:
             need(code not in participants, "repeated participant across variants")
             participants.add(code)
-        if chart["build"]:
-            builds.add(chart["build"])
         reports["transfer-" + sheet] = result
-    return {"revision": revision, "buildCount": len(builds), "reports": reports}
+    versions = {v for v, _, _ in builds if v}
+    # Count distinct declarations, not binaries. Do not return labels, paths,
+    # program versions, reviewer codes, participant identifiers or quotations.
+    return {"revision": revision, "buildCount": len(builds),
+            "versionCount": len(versions),
+            "unknownVersions": sum(v is None for v, _, _ in builds),
+            "unknownModes": sum(v is not None and m is None for v, m, _ in builds),
+            "mixedModes": any(len({m for v, m, _ in builds if m and v == k}) > 1 for k in versions),
+            "reports": reports}
 
 
 def main():

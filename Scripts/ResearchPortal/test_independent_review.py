@@ -1,6 +1,7 @@
 """Check private review preparation. All synthetic answers stay in memory."""
 from copy import deepcopy
 import json
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -27,7 +28,7 @@ class TestIndependentReview(unittest.TestCase):
 
     def test_scope_and_sources(self):
         self.assertEqual({k: len(v) for k, v in self.data.items()},
-                         {"science": 64, "methods": 113, "course": 10})
+                         {"science": 64, "methods": 116, "course": 10})
         science, methods = self.data["science"], self.data["methods"]
         self.assertEqual(science["source-28"]["edition"]["pages"]["8"]["print"], 306)
         self.assertEqual(science["Fig5"]["exercise"], "28.01")
@@ -37,6 +38,13 @@ class TestIndependentReview(unittest.TestCase):
         self.assertEqual(len(science["30.05"]["archive"]["authorRecords"]), 14)
         self.assertEqual(methods["30.05"]["comparison"]["input"], 5)
         self.assertNotIn("recognition", methods["30.05"])
+        grid = methods["30.05"]["comparison"]["grid"]
+        self.assertEqual((grid["05"], grid["06"], grid["measured"]), ([601, 601], [601, 602], False))
+        self.assertEqual(len(review.DEVELOPER), 10)
+        for key in ("devInstalledSteps", "devSignalNote", "devPairNote", "devValidation"):
+            self.assertEqual(methods["10-" + key]["element"], key)
+            self.assertTrue(methods["10-" + key]["review"])
+        self.assertIn("Amplitude", methods["10-devPairNote"]["review"])
         self.assertEqual(sum("testInput" in e for e in methods.values()), 18)
         self.assertEqual(sum(len(e["exercise"]["fields"]) for e in methods.values() if "testInput" in e), 53)
         self.assertEqual(sum("action" in e and e["action"] is None for e in methods.values()), 6)
@@ -48,7 +56,7 @@ class TestIndependentReview(unittest.TestCase):
         summary = review.inspect(self.folder)
         self.assertEqual(summary["buildCount"], 0)
         self.assertEqual(summary["reports"]["science"], {"pending": 64})
-        self.assertEqual(summary["reports"]["methods"], {"pending": 113})
+        self.assertEqual(summary["reports"]["methods"], {"pending": 116})
         for sheet in review.SHEETS:
             files = list((self.folder / "handouts" / sheet).iterdir())
             self.assertEqual(len(files), 1)
@@ -67,6 +75,82 @@ class TestIndependentReview(unittest.TestCase):
     def test_changed_materials(self):
         (self.folder / "science/Materials.json").write_bytes(b"{}")
         with self.assertRaisesRegex(ValueError, "different material"):
+            review.inspect(self.folder)
+
+    def test_observer_pack_and_rehearsal(self):
+        library = self.folder / "observer"
+        guide = library / "Docs/ResearchPortal/Transfer"
+        manifest = review.load(self.folder / "Manifest.json")
+        for name in ("Session.ru.md", "Protocol.ru.md", "Observer.ru.md", "Record.ru.md",
+                     "Record.json", "Reference.json"):
+            file = guide / name
+            raw = file.read_bytes()
+            self.assertEqual(raw, review.assets.lf((review.TRANSFER / name).read_bytes()))
+            digest = review.assets.sha(raw)
+            self.assertEqual(digest, manifest["sha256"][file.relative_to(self.folder).as_posix()])
+            self.assertEqual(digest, manifest["originals"][file.relative_to(library).as_posix()])
+            if name.endswith(".md"):
+                for link in re.findall(r"\]\(([^)]+)\)", raw.decode()):
+                    rel, _, anchor = link.partition("#")
+                    target = (guide / rel).resolve()
+                    self.assertTrue(target.is_relative_to(library.resolve()) and target.is_file(), link)
+                    if anchor:
+                        self.assertIn(f'name="{anchor}"', target.read_text("utf-8"))
+        self.assertEqual(review.check_record(review.load(guide / "Record.json"))["form"], "pending")
+        note = (guide / "Session.ru.md").read_text("utf-8")
+        for label in ("Проба без участника", "Рабочее место исследователя", "новый профиль браузера",
+                      "новую копию", "Workspace", "Не возобновляйте", "Не очищайте чужие данные",
+                      "Ничего не рассчитывайте", "только один выбранный лист"):
+            self.assertIn(label, note)
+        for file, labels in (
+            ("Packaging/Installer/Wizard/Wizard.cpp", ("Открыть портал с локальным практикумом",)),
+            ("Packaging/Installer/Wizard/Start.cpp", ("Практикум готов",)),
+            ("App/ResearchPortal/web/index.html", ("Открыть копию Fig5", "Открыть в новом окне")),
+            ("App/ResearchPortal/web/dispatch.js", ("Диспетчер на связи", "Запусков пока нет.")),
+            ("App/NeuroModeler/NativeQueueDialog.cpp", ("Заданий в рабочей папке", "Подключиться")),
+        ):
+            target = (review.ROOT / file).read_text("utf-8")
+            for label in labels:
+                self.assertIn(label, target)
+                self.assertIn(label, note)
+        summary = review.inspect(self.folder)
+        for sheet in review.SHEETS:
+            self.assertEqual(summary["reports"]["transfer-" + sheet]["form"], "pending")
+
+    def test_immutable_attachments_and_no_extra_handout(self):
+        guide = self.folder / "observer/Docs/ResearchPortal/Transfer"
+        for name in ("Session.ru.md", "Protocol.ru.md", "Record.ru.md", "Reference.json", "Record.json"):
+            with self.subTest(name=name):
+                path = guide / name
+                raw = path.read_bytes()
+                path.write_bytes(raw + b" ")
+                with self.assertRaisesRegex(ValueError, "different material"):
+                    review.inspect(self.folder)
+                path.write_bytes(raw)
+        extra = self.folder / "handouts/F/Reference.json"
+        extra.write_bytes((guide / "Reference.json").read_bytes())
+        with self.assertRaisesRegex(ValueError, "unexpected file"):
+            review.inspect(self.folder)
+
+    def test_unexpected_handout_subdirectory(self):
+        (self.folder / "handouts/G/old-session").mkdir()
+        with self.assertRaisesRegex(ValueError, "unexpected file"):
+            review.inspect(self.folder)
+
+    def test_shared_copy_refused_even_when_bytes_match(self):
+        sheet = self.folder / "handouts/F/Participant-F.ru.md"
+        # A file linked into another directory could be modified outside the package.
+        alias = self.folder.parent / "shared.md"
+        try:
+            alias.hardlink_to(sheet)
+        except (OSError, NotImplementedError):
+            self.skipTest("hard links not available")
+        with self.assertRaisesRegex(ValueError, "private regular file"):
+            review.inspect(self.folder)
+
+    def test_missing_attachment(self):
+        (self.folder / "observer/Docs/ResearchPortal/Transfer/Session.ru.md").unlink()
+        with self.assertRaisesRegex(ValueError, "file inventory"):
             review.inspect(self.folder)
 
     def test_incomplete_or_foreign_form(self):
@@ -103,7 +187,7 @@ class TestIndependentReview(unittest.TestCase):
             return form
 
         summary = self.pretend({"methods/Review.json": answer})
-        self.assertEqual(summary["reports"]["methods"], {"revise": 1, "pending": 112})
+        self.assertEqual(summary["reports"]["methods"], {"revise": 1, "pending": 115})
         self.assertNotIn("private comment", json.dumps(summary))
         with self.assertRaisesRegex(ValueError, "specialist"):
             self.pretend({"methods/Review.json": answer, "science/Review.json": answer})
@@ -122,6 +206,50 @@ class TestIndependentReview(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "repeated"):
             self.pretend({"observer/F/Record.json": lambda _: fixture("F"),
                           "observer/G/Record.json": lambda _: fixture("G")})
+
+    def test_build_declarations(self):
+        study = "observer/F/Course.json"
+        transfer = "observer/F/Record.json"
+        version = "0.0.0.21"
+        record = fixture()
+        record["setup"].update(Nmsdk=version, build="Release")
+        only = self.pretend({transfer: lambda _: record})
+        self.assertEqual((only["buildCount"], only["versionCount"]), (1, 1))
+        self.assertEqual(only["reports"]["transfer-F"]["courseBuild"], "no-course")
+        for label, relation, counts in (
+            ("Nmsdk 0.0.0.21 RELEASE", "same-version-mode", (1, 1, 0, 0, False)),
+            ("0.0.0.21 Debug", "different-mode", (2, 1, 0, 0, True)),
+            ("0.0.0.22 Release", "different-version", (2, 2, 0, 0, False)),
+            ("0.0.0.21", "unknown-mode", (2, 1, 0, 1, False)),
+            ("private-label", "unknown-version", (2, 1, 1, 0, False)),
+        ):
+            with self.subTest(relation=relation):
+                report = self.pretend({
+                    study: lambda f: dict(f, reviewer="R01", participant=record["code"],
+                                          consent=True, build=label),
+                    transfer: lambda _: record,
+                })
+                self.assertEqual(report["reports"]["transfer-F"]["courseBuild"], relation)
+                self.assertEqual(tuple(report[k] for k in ("buildCount", "versionCount",
+                                 "unknownVersions", "unknownModes", "mixedModes")), counts)
+                for token in ("R01", record["code"], label, version, "Release", "synthetic"):
+                    self.assertNotIn(token, json.dumps(report))
+
+    def test_two_transfers_without_course_and_one_legacy_label(self):
+        f, g = fixture("F"), fixture("G")
+        g["code"] = "P02"
+        f["setup"].update(Nmsdk="1.2.3", build="private-mode")
+        g["setup"].update(Nmsdk="1.2.4", build="Debug")
+        result = self.pretend({
+            "observer/F/Record.json": lambda _: f,
+            "observer/G/Record.json": lambda _: g,
+            "methods/Review.json": lambda form: dict(form, reviewer="R02", build="1.2.4 Debug"),
+            "science/Review.json": lambda form: dict(form, reviewer="R03", build="private-label"),
+        })
+        self.assertEqual((result["buildCount"], result["versionCount"], result["unknownVersions"],
+                          result["unknownModes"], result["mixedModes"]), (3, 2, 1, 1, False))
+        for token in ("private-mode", "private-label", "1.2.3", "1.2.4", "P02", "R02", "R03"):
+            self.assertNotIn(token, json.dumps(result))
 
     def test_one_observation_does_not_cover_course(self):
         report = self.pretend({"observer/G/Record.json": lambda _: fixture("G")})["reports"]
