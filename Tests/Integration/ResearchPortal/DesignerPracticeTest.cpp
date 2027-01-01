@@ -6,6 +6,7 @@
 #include "Engine/UStorage.h"
 #include "../GUI/DesignerPracticeChecks.h"
 #include "ExamplePlots.h"
+#include "UGuiModelSnapshot.h"
 #include <QSettings>
 #include <QTemporaryDir>
 #include <cstdio>
@@ -57,7 +58,8 @@ void run(const QTemporaryDir& profile, const QString& mode) {
         host.show();
         host.activateWindow();
         QApplication::processEvents();
-        if(mode=="watch-cable" || mode=="watch-pca" || mode=="watch-fig5" || mode=="watch-fig5-input")
+        if(mode=="watch-cable" || mode=="watch-pca" || mode=="watch-fig5" || mode=="watch-fig5-input" ||
+           mode=="watch-fig5-cost")
             rows=example_plots::run(host,storage,mode);
         else
             rows=designer_practice::run(host,practice,mode);
@@ -80,6 +82,8 @@ int main(int argc, char** argv) try {
     QSettings::setPath(QSettings::IniFormat,QSettings::SystemScope,profile.filePath("system"));
     QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
     QApplication ui(argc,argv);
+    // Match the Designer's queued cross-thread snapshot delivery on Qt 5.
+    qRegisterMetaType<NMSDK::UGuiSnapshotPtr>("NMSDK::UGuiSnapshotPtr");
     ui.setOrganizationName("Isolated");
     ui.setApplicationName("DesignerPracticeTest");
     ui.setQuitOnLastWindowClosed(false);

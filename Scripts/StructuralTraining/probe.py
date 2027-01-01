@@ -70,6 +70,7 @@ forms.add_argument("--course-designer", action="store_true")
 forms.add_argument("--course-palette", action="store_true")
 parser.add_argument("--palette-run", action="store_true", help="Run the previously linked course palette test")
 parser.add_argument("--palette-image", type=Path, help="Optional new PNG for --palette-run")
+parser.add_argument("--measure-recorder", action="store_true", help="Measure the Fig5 Watch run with and without Recorder")
 parser.add_argument("--fig5-plots", type=Path, nargs=3, metavar=("ZIP", "TRACE", "OUTPUT"),
                     help="Check a downloaded Fig5 project against the corresponding server trace")
 parser.add_argument("--designer-case", help="Run one case of an already built --course-designer probe")
@@ -77,6 +78,8 @@ parser.add_argument("--watch",action="store_true")
 parser.add_argument("--lab",action="store_true")
 parser.add_argument("--labbench",action="store_true")
 args=parser.parse_args()
+if args.measure_recorder and not args.fig5_plots:
+    parser.error("--measure-recorder requires --fig5-plots")
 if args.fig5_plots and (not args.course_designer or args.designer_case is not None):
     parser.error("--fig5-plots requires --course-designer without --designer-case")
 if args.designer_case is not None and not args.course_designer:
@@ -134,7 +137,7 @@ elif args.course_designer:
     if args.fig5_plots:
         from fig5_plots import check_download
         binary = build / "runtime/Release" / (target + (".exe" if os.name == "nt" else ""))
-        check_download(private_process, binary, *args.fig5_plots)
+        check_download(private_process, binary, *args.fig5_plots, measure=args.measure_recorder)
         raise SystemExit
     if args.designer_case is not None:
         designer_case(build / "runtime/Release" / (target + (".exe" if os.name == "nt" else "")),

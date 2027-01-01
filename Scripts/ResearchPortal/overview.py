@@ -18,6 +18,7 @@ REPORT_LABELS = {
     "Delivery.md": "результаты испытаний",
     "ExamplePlots.md": "графики двух примеров",
     "Components.md": "выбор компонентов и проверку штатных примеров",
+    "RecorderCost.md": "замеры Fig5 с записью данных и без неё",
     "NetworkTrials.md": "сетевые испытания",
     "IndependentReview.md": "порядок независимой проверки",
     "LessonReview.md": "результаты проверки заданий",

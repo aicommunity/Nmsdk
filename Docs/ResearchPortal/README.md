@@ -102,6 +102,8 @@
 
 [Установка и восстановление](Delivery.md) показывает, для каких сборок проверены запуск, обновление и сохранность результатов. [Ведомость](DeliveryEvidence.json) связывает архивы с измерениями и отмечает ограничения чистых систем.
 
+[Измерения Fig5](RecorderCost.md) сопоставляют время расчёта и расход памяти с записью данных и без неё. Для обоих режимов проверены точки графиков IaF и CSNM.
+
 [Прямые расчёты между рабочими местами и серверами](NetworkTrials.md) показывают, как проверены остановка службы, восстановление задания и независимый повтор.
 
 [Практикум C++](Developer.md) связывает прогноз сигнала с регистрацией компонента, отладкой и расчётом на другой машине.
@@ -254,6 +256,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Installer test selection](InstallationChecks.md) separates quick checks, integration and release acceptance.
 
 [Installation and recovery](Delivery.md) links the [trial evidence](DeliveryEvidence.json) to package versions and describes the clean-system limitations.
+
+[Fig5 measurements](RecorderCost.md) compare timings, peak memory and Watch curves with and without Recorder output.
 
 [Direct network trials](NetworkTrials.md) cover service restart, reconnection and independent local results.
 

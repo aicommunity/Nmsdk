@@ -71,7 +71,59 @@ def compare_saved(reference, first, second):
     return dict(segments=ns, trace=fingerprint, reports=results)
 
 
-def check_download(run, binary, archive, reference, output):
+def recorder_off(raw):
+    start = b'<Recorder Class="UStatisticDoubleMatrix">'
+    flag = b'<Activity Type="bool" PType="257">1</Activity>'
+    require(raw.count(start) == raw.count(b'</Recorder>') == 1, "expected one recorder")
+    head, tail = raw.split(start)
+    body, rest = tail.split(b'</Recorder>')
+    require(body.count(flag) == 1, "recorder state")
+    return head + start + body.replace(flag, flag.replace(b'>1<', b'>0<')) + b'</Recorder>' + rest
+
+
+def measure_recorder(run, binary, files, rows, output, result):
+    from statistics import median
+    trials = []
+    result.pop("curves")
+    result.pop("screenshots")
+    for enabled in (True, False, False, True, True, False):
+        with TemporaryDirectory(prefix="nm-record-") as work:
+            for name, content in files.items():
+                dest = Path(work) / name
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                if not enabled and dest.name in ("Model_00.xml", "Parameters_00.xml"):
+                    content = recorder_off(content)
+                dest.write_bytes(content)
+            os.environ["NMSDK_WATCH_EXAMPLE"] = str(Path(work).resolve())
+            proc = run(binary, ["watch-fig5-cost"], timeout=90)
+            require(proc.returncode == 0, f"measurement failed: {proc.returncode}")
+            report = json.loads(proc.stdout.splitlines()[-1])
+            require(report["test"] == "watch-fig5-cost", "wrong driver")
+            item, = report["evidence"]
+            graph = item.pop("graph")
+            require(abs(item["time"] - .4) < 1e-12 and len(graph["series"]) == 2, "wrong final state")
+            for series, (name, col) in zip(graph["series"], (("IaF", 5), ("CSNM", 2))):
+                values = trace(graph, series, (name, "Output", 0), 8000, 3200, 0)
+                data = struct.pack("<3200d", *values)
+                require(data == struct.pack("<3200d", *(r[col] for r in rows)), "changed " + name)
+                item[name] = sha256(data).hexdigest()
+            logs = item["logs"]
+            expected = {name + ".Output.txt" for name in ("IaF", "CSNM", "PGenerator")} if enabled else set()
+            require(set(logs) == expected and all(v["rows"] == 3200 and v["bytes"] > 0 for v in logs.values()),
+                    f"unexpected recorder output: {logs}")
+            item["logBytes"] = sum(v["bytes"] for v in logs.values())
+            require(0 < item["firstProgressUs"] <= item["completedUs"] and
+                    item["renderUs"] > 0 and item["peakBytes"] > 0, "missing measurements")
+            trials.append(dict(enabled=enabled, **item))
+            print(len(trials), enabled, item["completedUs"], item["logBytes"], flush=True)
+    metrics = ("firstProgressUs", "completedUs", "renderUs", "peakBytes", "logBytes")
+    result.update(platform=sys.platform, trials=trials, medians={
+        key: {k: median(t[k] for t in trials if t["enabled"] == state) for k in metrics}
+        for key, state in (("on", True), ("off", False))})
+    (output / "measurements.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+
+
+def check_download(run, binary, archive, reference, output, measure=False):
     ns, fingerprint, rows = read_reference(reference)
     with ZipFile(archive) as package:
         names, approved = snapshot_layout(package.namelist())
@@ -84,6 +136,10 @@ def check_download(run, binary, archive, reference, output):
     output.mkdir(parents=True, exist_ok=False)
     result = dict(segments=ns, trace=fingerprint, files=digest, driver=sha256(binary.read_bytes()).hexdigest(),
                   ticks=len(rows), curves={}, screenshots={})
+    if os.name == "nt":
+        os.environ.setdefault("QT_QPA_FONTDIR", str(Path(os.environ["SystemRoot"]) / "Fonts"))
+    if measure:
+        return measure_recorder(run, binary, files, rows, output, result)
     with TemporaryDirectory(prefix="nm-watch-") as work:
         for name, content in files.items():
             dest = Path(work) / name
@@ -91,8 +147,6 @@ def check_download(run, binary, archive, reference, output):
             dest.write_bytes(content)
         os.environ["NMSDK_WATCH_EXAMPLE"] = str(Path(work).resolve())
         os.environ["NMSDK_WATCH_SHOTS"] = str(output)
-        if os.name == "nt":
-            os.environ.setdefault("QT_QPA_FONTDIR", str(Path(os.environ["SystemRoot"]) / "Fonts"))
         for mode in ("watch-fig5", "watch-fig5-input"):
             process = run(binary, [mode], timeout=150)
             require(process.returncode == 0, f"{mode} exited {process.returncode}")
