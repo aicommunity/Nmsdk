@@ -167,6 +167,16 @@ def exercise(engine, url, output, *, preview=None):
                       hrefs == list(filter(None, (work["sourceUrl"], work["bibliography"], item["url"]))),
                       "Missing source " + key)
                 check(links == ([item["lesson"]] if "lesson" in item else []), "Practice " + key)
+                if key == "05.02":
+                    check("На листе 7 авторской редакции 2012 года" in text and "значение Nₚ равно 3" in text,
+                          "Author edition and graph 05.02")
+                if key == "28.08":
+                    observed = find(".rsCase details table tbody tr").evaluate_all(
+                        "rows=>rows.map(row=>Array.from(row.cells,cell=>cell.textContent))")
+                    expected = [[method, gain, off, count]
+                                for gain, off, counts in [("0,3","1",["3"]*6), ("1","4",["11","11","10","10","11","11"])]
+                                for method, count in zip(("MATLAB","Article","Bio","Bio2","BioMidpoint","Bio2Midpoint"),counts)]
+                    check(observed == expected, "CSNM 28.08: implementations and gain")
                 task = quiz[key]
                 check(task["question"] in text, "Missing decision " + key)
                 test = find("#researchDecision")

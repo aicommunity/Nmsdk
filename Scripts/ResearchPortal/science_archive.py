@@ -280,39 +280,63 @@ def measurements(name, values, model, records):
     return result
 
 
-def size_counts(path, archive):
-    # Approximate ordinates on the printed graph are not counts from the recordings.
-    paper = table(path/"Size-2015.csv")
-    samples = table(path/"N02-frequency/SizeSaved/Responses.csv")
-    numbers = {}
-    for n in ("1","4"):
-        ordinates = {int(row["approximate_ordinate_if_count"]) for row in matches(paper, Ns=n)}
-        require(len(ordinates) == 1, "05.02 • чтение ординаты")
-        numbers["L"+n] = ordinates.pop()
+# Manual reading of work [5], author's 2012 PDF, leaf 7.
+# L -> (feedback coefficient from the continuation of Table 1, Np from Fig. 5 right).
+# These are source readings, not counts derived from an archived signal or the 2015 paper.
+SIZE_2012 = {1:(1.7,7), 2:(1.2,5), 3:(1.,4), 4:(.9,3), 6:(.7,2)}
+
+
+def size_counts(root, archive):
+    proof = read(root/"Docs/ResearchPortal/ScienceSources.json")
+    source = one(proof["works"], ref=5)
+    require(source["year"] == 2012 and source["edition"] == "Авторская редакция" and
+            source["primarySha256"] == "b8b058b673a66e7d0d20ab153394811e93373baec6de0098147b605da222d58a"
+            and "T1" in source["pages"]["6"]["markers"] and "F5" in source["pages"]["7"]["markers"]
+            and source["assignments"]["05.02"] == [86,"T1","F5"], "05.02 • редакция или рисунок")
+    require(archive["feedback"] == {"L"+str(k):SIZE_2012[k][0] for k in (1,4)},
+            "05.02 • коэффициенты таблицы 1")
+    samples = table(root/NEURONS/"Results/N02-frequency/SizeSaved/Responses.csv")
     for channel,ticks in archive["eventTicks"].items():
-        source = channel.rsplit(".",1)[0]
-        rows = matches(samples, mode="saved", source=source)
-        require(len(rows) >= 2 and all([int(r[k]) for k in ("count","first_tick","last_tick")] ==
-                                       [len(ticks),ticks[0],ticks[-1]] for r in rows), "05.02 • "+source)
-    return numbers
+        name = channel.rsplit(".",1)[0]
+        rows = matches(samples, mode="saved", source=name)
+        require(Counter(r["trial"] for r in rows) == {"1":1, "2":1} and
+                all([int(r[k]) for k in ("count","first_tick","last_tick")] ==
+                    [len(ticks),ticks[0],ticks[-1]] for r in rows), "05.02 • "+name)
+    return {"L"+str(k):SIZE_2012[k][1] for k in (1,4)}
 
 
 def gain_matrix(path):
-    # The independent 64 kHz experiment has one input. Do not mix in Fig5 at 8 kHz.
+    # The 64 kHz comparison has one input. MATLAB was sampled separately.
     kw = dict(Hz="64000", group="Fig5", case="CSNM")
     settings = matches(table(path/"Inputs.csv"), **kw)
-    result = {}
-    for r in matches(table(path/"Measurements.csv"), **kw, implementation="MATLAB"):
-        setup = {(float(s["Gain"]),float(s["ref_inhibition"])) for s in matches(settings, profile=r["profile"])}
-        require(len(setup) == 1 and int(r["pre_events"]) == 1, "28.08 • исходные условия")
-        key = setup.pop()
-        times = list(map(float,r["events_ms"].split(";")))
-        require(key not in result and len(times) == int(r["count"]) and times == sorted(set(times)) and
-                0 <= times[0] <= times[-1] < 100 and abs(times[0]-float(r["first_ms"])) < 1e-8,
-                "28.08 • события после стимула")
-        result[key] = len(times)
-    require(len(result) == 4, "28.08 • неполный набор")
-    return [dict(gain=g, off=result[g,0], on=result[g,1]) for g in (.3,1)]
+    signals = matches(table(path/"Measurements.csv"), **kw)
+    modes = {"C2":(.3,0), "C2Swap":(1.,0), "C3Swap":(.3,1), "C3":(1.,1)}
+    reference = ("MATLAB","Article","BioMidpoint","Bio2Midpoint")
+    original = ("Bio","Bio2")
+    require(len(settings) == 16 and len(signals) == 24, "28.08 • состав серии")
+    counts = {}
+    for profile, (gain, inhibition) in modes.items():
+        inputs = matches(settings, profile=profile)
+        require(Counter(r["cell"] for r in inputs) == {c+profile+"_CSNM":1 for c in "NBMT"} and
+                all(float(r["Gain"]) == gain and float(r["ref_inhibition"]) == float(r["inhibition"]) == inhibition
+                    and float(r["ref_coeff"]) == float(r["coeff"]) == 1
+                    and int(r["Hz"]) == 64000 and float(r["SecretionTC"]) == .001
+                    and float(r["DissociationTC"]) == .005 and
+                    math.isclose(float(r["Resistance"]),20_000_000/gain,rel_tol=1e-12)
+                    for r in inputs), "28.08 • режим синапса "+profile)
+        values = {}
+        for method in reference+original:
+            r = one(signals, profile=profile, implementation=method)
+            times = list(map(float,r["events_ms"].split(";")))
+            require(int(r["pre_events"]) == 1 and times and len(times) == int(r["count"])
+                    and times == sorted(set(times)) and 0 <= times[0] <= times[-1] < 100
+                    and abs(times[0]-float(r["first_ms"])) < 1e-8, "28.08 • события "+profile+" "+method)
+            values[method] = len(times)
+        for group in (reference,original):
+            require(len({values[k] for k in group}) == 1, "28.08 • число разрядов по реализациям "+profile)
+        counts[gain,inhibition] = values
+    return [dict(gain=g, off=counts[g,0]["MATLAB"], on=counts[g,1]["MATLAB"],
+                 bioOff=counts[g,0]["Bio"], bioOn=counts[g,1]["Bio"]) for g in (.3,1)]
 
 
 def neuron_archives(root, projects, data):
@@ -338,7 +362,7 @@ def neuron_archives(root, projects, data):
                      channels=len(summary["fronts"]), points=len(summary.get("points",[])))
     require(stats == dict(archives=29, ticks=307695, cells=2650124, channels=65, points=34),
             "Неполная проверка архивов")
-    facts["N02Size"]["paperCount"] = size_counts(path/"Results", facts["N02Size"])
+    facts["N02Size"]["paperCount"] = size_counts(root, facts["N02Size"])
     facts["gain107"] = gain_matrix(path/"Results/Table2022/Common64")
     marks = table(path/"Results/N03-Source/Events.csv")
     facts["figure04"] = {name:len(matches(marks,signal=name)) for name in ("input","Mixed","Slow")}
@@ -532,12 +556,14 @@ def site_check(root, site, cards, facts):
     for i, count in enumerate(facts["gain107"], 1):
         gain = float(grain[0][i].split("=")[1].replace(",","."))
         off,on = (int(re.search(r"(\d+) разряд", grain[row][i])[1]) for row in (1,2))
-        require(dict(gain=gain, off=off, on=on) == count, "Страница 107 • усиление и торможение")
-    for n in ("1","4"):
-        row, = [r for r in first_grid(body[86]) if r[0] == n]
-        size = facts["N02Size"]
-        require(int(row[2]) == size["paperCount"]["L"+n] and
-                float(row[1].replace(",",".")) == size["feedback"]["L"+n], "Страница 86 • ординаты")
+        require((gain, off, on) == (count["gain"], count["off"], count["on"]),
+                "Страница 107 • усиление и торможение")
+    saved = read(root/"Docs/ResearchPortal/ScienceSources.json")["site"]
+    for number in (86,107):
+        require(sha(body[number].encode()) == saved[str(number)]["bodySha256"], "Редакция страницы "+str(number))
+    grid = first_grid(body[86])
+    require(len(grid) == 6 and {int(row[0]): (float(row[1].replace(",",".")),int(row[2]))
+                                for row in grid[1:]} == SIZE_2012, "Страница 86 • таблица 1 и рисунок 5")
     sample, = [r for r in first_grid(body[116]) if r[0] == "№ 22"]
     require(int(sample[1]) == facts["Equal"]["A"]["steps22"] and
             int(sample[3]) == facts["cold22"]["22-current"]["iterations"], "Страница 116 • серии № 22")

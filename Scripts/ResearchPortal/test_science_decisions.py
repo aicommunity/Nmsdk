@@ -10,7 +10,7 @@ from test_science_catalog import digest, encode, read, require
 ROOT = Path(__file__).resolve().parents[2]
 DECISIONS = ROOT / 'App/ResearchPortal/web/ScienceDecisions.json'
 # Only the edited question data, independent of packaging, whitespace and ordering of JSON keys.
-REVIEW = '28f2deea0c1380985a387a96a04e9c5773bc0dde616eb1d52b5b15430b742c17'
+REVIEW = '1510a0264014972e04ae75f51aabf964be67ff91c9e8e765d945a3c5bc32cd96'
 CONDITIONS = {'15.01', '23.01', '30.05', '31.01', '31.02'}
 INPUT = 'PGenerator.Output'
 
@@ -114,8 +114,11 @@ def conclusions(cards, e):
     onset = ticks('CSNMMethods')[0]
     first = next(event for event in ref['events']['Reference'] if event['tick'] >= onset)
     add('28.07', number(first['timeMs'] - onset * ref['stepUs']/1000, 5) + ' мс')
-    low, high = [v['on'] - v['off'] for v in e['gain107']]
-    add('28.08', f'на {low} и на {high} соответственно')
+    low, high = e['gain107']
+    ref = high['on'] - high['off']
+    bio = high['bioOn'] - high['bioOff']
+    add('28.08', f'На {ref}, {bio} и {ref}.', (low['gain'], high['gain']) == (.3, 1)
+        and low['on'] - low['off'] == low['bioOn'] - low['bioOff'] == 2, 'Gain = 1', '100 мс')
 
     multiple = [r['n'] - r['correct'] - r['wrong'] - r['silent'] for r in (e['MC01'], e['MC02'])]
     add('29.01', f'Выросло с {multiple[0]} до {multiple[1]}')
@@ -235,6 +238,10 @@ class TestScienceDecisions(unittest.TestCase):
                 verify(doc, self.cards, self.expected)
 
     def test_source_controls(self):
+        facts = deepcopy(self.facts)
+        facts['gain107'][1]['bioOn'] = facts['gain107'][1]['on']
+        with self.assertRaisesRegex(ValueError, '28.08 • выбор'):
+            verify(self.doc, self.cards, conclusions(self.cards, facts))
         facts = deepcopy(self.facts)
         facts['Fig8_S2']['points'][-1]['archive'] = facts['Fig8_S2']['points'][-1]['graph']
         with self.assertRaisesRegex(ValueError, '28.06 • выбор'):
