@@ -75,6 +75,69 @@ class Pairs(unittest.TestCase):
             self.assertEqual(r["inputs"][role]["archive"],item["Full"]["sha256"])
             self.assertEqual(r["inputs"][role]["layout"],item["layoutSha256"])
 
+    def test_returned_fig5(self):
+        record = self.evidence["changedFig5"]
+        self.assertTrue(record["automated"])
+        for flag in ("releaseAuthorized","accepted","manual","cleanSystem"):
+            self.assertIs(record[flag],False)
+        self.assertEqual(record["linux"]["profileTests"],6)
+        self.assertEqual(set(record["local"]), {"L12","chromiumTransfer","firefoxTransfer",
+                                                "chromiumRecovery","firefoxRecovery"})
+        for key, trial in record["local"].items():
+            self.assertTrue(sha(trial["report"]))
+            self.assertTrue(all(sha(x) for x in trial["binaries"].values()))
+            rows = trial["runs"]
+            self.assertEqual(len(rows),4)
+            self.assertEqual(len({r[1] for r in rows}),4)
+            self.assertEqual(len({r[3] for r in rows}),4)
+            self.assertEqual({(r[0],r[2]) for r in rows},{(o,n) for o in ("151","152") for n in (2,3)})
+            self.assertEqual(sorted(r[2] for r in rows if r[5]),[2,3])
+            for owner, run, ns, receipt, reader, checked in rows:
+                self.assertEqual({owner,reader},{"151","152"})
+                self.assertTrue(sha(receipt) and run.isdecimal())
+            if key.endswith("Transfer"):
+                self.assertEqual((trial["archives"],trial["widths"]),(8,[320,1280]))
+                c = trial["comparison"]
+                self.assertEqual((c["tick"],c["timeMs"]),(856,107.125))
+                self.assertAlmostEqual(c["maximum"],.00450076951791,delta=1e-14)
+                self.assertEqual([c["first"],c["second"]],[record["local"]["L12"]["traces"][n] for n in ("2","3")])
+            if key.endswith("Recovery"):
+                self.assertEqual(trial["recovery"],["response","request"])
+        self.assertIn("L12-L11",record["direct"])
+        for route, pair in record["direct"].items():
+            self.assertTrue(sha(pair["report"]) and pair["direct"])
+            self.assertFalse(pair["cleanSystem"] or pair["releaseAuthorized"])
+            self.assertEqual({k:v["version"] for k,v in pair["info"].items()},
+                             {"client":"0.0.0.14","serve":"0.0.0.14"})
+            self.assertEqual((pair["client"],pair["server"]),tuple(str(int(h[1:])) for h in route.split("-")))
+            self.assertEqual(pair["info"]["serve"]["binaries"],record["local"]["L12"]["binaries"])
+            validate(pair["info"],pair["reports"],build_only=True,transfer=True)
+            with self.assertRaises(ValueError):
+                validate(pair["info"],pair["reports"],transfer=True)
+        for tag, issue in record["issues"].items():
+            self.assertTrue(sha(issue["client"]) and sha(issue["server"]))
+            self.assertIn(issue["reason"],("import","timeout"))
+
+    def test_reject_incomplete_transfer(self):
+        p = self.evidence["changedFig5"]["direct"]["L12-L11"]
+        for fault in ("download","receipt","server","files","profile","check","mode"):
+            bad = deepcopy(p)
+            a, b = bad["reports"]["client"], bad["reports"]["serve"]
+            if fault == "download":
+                a["received"].pop("Parameters_00.xml")
+            if fault == "receipt":
+                a["receipt"] = a["repeat"]["receipt"]
+            if fault == "server":
+                b["filesSha256"] = "0"*64
+            if fault == "files":
+                b["files"]["snapshot/Model_00.xml"] = "1"*64
+            if fault == "profile":
+                bad["info"]["client"]["binaries"]["dispatcher"] = "2"*64
+            if fault == "check":
+                a["checked"] = False
+            with self.subTest(fault=fault), self.assertRaises(ValueError):
+                validate(bad["info"],bad["reports"],build_only=True,transfer=fault!="mode")
+
     def test_reject_incomplete_evidence(self):
         item = self.evidence["serviceRecovery"]["W08-L12"]
         run = item["reports"]["client"]

@@ -452,6 +452,23 @@ class Delivery(unittest.TestCase):
             for key in keys.split():
                 check_sha(group[key])
 
+    def test_watch_help(self):
+        r = self.data["watchNavigation"]
+        h = r["contextHelp"]
+        check_sha(h["report"])
+        self.assertEqual(h["gui"], r["x11"]["gui"])
+        self.assertEqual([(t["language"], t["selected"], t["firstHeading"]) for t in h["sessions"]],
+                         [("ru","К Проектировщику","Создание вкладки наблюдения"),
+                          ("en","Back to Designer","Creating a Watch Tab")])
+        for item in h["sessions"]:
+            self.assertEqual((item["topic"],item["unchangedFiles"],item["exitCode"]),
+                             ("watch-window.html#tabs",5,0))
+            for key in ("f1Active","watchRegainedFocus","f6Active"):
+                self.assertIs(item[key], True)
+            for key in ("menuSha256","guideImageSha256"):
+                check_sha(item[key])
+            check_sha(item["page"]["pin"])
+
     def test_trial_media(self):
         d = self.data
         self.assertEqual(d["scope"], ["14.01", "14.02", "14.03"])

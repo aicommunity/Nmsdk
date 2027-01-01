@@ -1,6 +1,7 @@
 #include "RunFiles.h"
 #include "DesignerSource.h"
 #include "Fig5Segments.h"
+#include "Fig5Portable.h"
 #include "LocalEndpoint.h"
 
 #include <QCoreApplication>
@@ -264,6 +265,30 @@ QJsonObject portableFig5(const QString& folder)
     return files;
 }
 
+QJsonObject selectedFig5Files(QJsonObject original, int ns)
+{
+    if (ns != 2 && ns != 3) return {};
+    for (const auto* key : {"Model_00.xml", "Parameters_00.xml"}) {
+        auto xml = QByteArray::fromBase64(original.value(key).toString().toLatin1(),
+                                          QByteArray::AbortOnBase64DecodingErrors);
+        if (!replaceFig5SomaCount(xml,1,ns)) return {};
+        original.insert(key,QString::fromLatin1(xml.toBase64()));
+    }
+    return approvedFig5Files(original,ns) ? original : QJsonObject{};
+}
+
+QJsonObject readFig5Snapshot(const QString& folder, int ns)
+{
+    if (!directory(folder)) return {};
+    QJsonObject files;
+    for (const auto& input : inputs) {
+        const auto bytes = readLimited(folder + '/' + input.name, 1024 * 1024);
+        if (bytes.isEmpty()) return {};
+        files.insert(input.name,QString::fromLatin1(bytes.toBase64()));
+    }
+    return approvedFig5Files(files,ns) ? files : QJsonObject{};
+}
+
 bool copyOriginalFig5(const QString& source, const QString& destination, QString& error)
 {
     // The source may contain old charts and logs. A new copy must contain
@@ -344,14 +369,30 @@ bool atomicWrite(const QString& path, const QByteArray& bytes, QString& error)
 }
 
 bool createJob(const QString& dir, const QString& source, const QString& engine,
-               ExperimentRecord& job, QString& error)
+               ExperimentRecord& job, QString& error, const QJsonObject& received)
 {
     if (!pilot(job)) return fail(error, "Unsupported job definition");
     job.initial.engineSha256 = fileDigest(engine);
     if (job.initial.engineSha256.isEmpty()) return fail(error, "Cannot read console binary");
     if (!QDir().mkdir(dir) || !QDir(dir).mkdir("output")) return fail(error, "Cannot create run folder");
     QByteArray manifest;
-    if (!copyInputs(source, dir + "/snapshot", manifest, error, false, job.initial.source)) return false;
+    const auto snapshot = dir + "/snapshot";
+    if (received.isEmpty()) {
+        if (!copyInputs(source, snapshot, manifest, error, false, job.initial.source)) return false;
+    } else {
+        const int ns = job.initial.source.value("ns").toInt();
+        if (!validFig5Segments(job) || !approvedFig5Files(received,ns) ||
+            selectedFig5Files(portableFig5(source),ns) != received || !QDir().mkdir(snapshot))
+            return fail(error,"Invalid Fig5 transfer");
+        // Use the received bytes. Disk names always come from the compiled input list.
+        for (const auto& input : inputs) {
+            const auto bytes = QByteArray::fromBase64(received.value(input.name).toString().toLatin1(),
+                                                       QByteArray::AbortOnBase64DecodingErrors);
+            if (bytes.isEmpty() || !atomicWrite(snapshot + '/' + input.name,bytes,error)) return false;
+        }
+        if (!copyInputs(snapshot,{},manifest,error,true,job.initial.source) ||
+            readFig5Snapshot(snapshot,ns) != received) return fail(error,"Fig5 readback failed");
+    }
     job.initial.snapshotSha256 = digest(manifest);
     if (!validFig5Conditions(job, stimulusFor(job).amplitude, error)) return false;
     const auto request = requestBytes(job);

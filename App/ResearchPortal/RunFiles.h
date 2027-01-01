@@ -21,6 +21,8 @@ inline FixedFig5Stimulus stimulusFor(const ExperimentRecord& job)
 QString dispatcherName(const QString& workspace);
 bool verifyOriginalFig5(const QString& folder);
 QJsonObject portableFig5(const QString& folder);
+QJsonObject selectedFig5Files(QJsonObject original, int ns);
+QJsonObject readFig5Snapshot(const QString& folder, int ns);
 bool copyOriginalFig5(const QString& source, const QString& destination, QString& error);
 QString digest(const QByteArray& bytes);
 QString fileDigest(const QString& path);
@@ -29,7 +31,7 @@ QByteArray readLimited(const QString& path, qint64 limit);
 QJsonObject readObject(const QString& path, qint64 limit = 65536);
 QByteArray compact(const QJsonObject& value);
 bool createJob(const QString& dir, const QString& source, const QString& engine,
-               ExperimentRecord& job, QString& error);
+               ExperimentRecord& job, QString& error, const QJsonObject& received = {});
 bool loadJob(const QString& dir, ExperimentRecord& job, QString& error);
 bool makeWorkingCopy(const QString& dir, const ExperimentRecord& job,
                      const QString& name, QString& error);

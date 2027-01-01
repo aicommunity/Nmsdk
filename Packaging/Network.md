@@ -38,6 +38,16 @@ write_new(Path("PairReport.json"), document(result))
 
 Испытательные ключи создаются локально и остаются на своих машинах. Через контроллер передаются запрос на сертификат, открытые сертификаты и технические сообщения. Для расчёта диспетчер обращается по сети к самой службе. После проверки закрываются тестовые процессы и удаляются их временные папки. Контроллер принимает результат только при штатном завершении обеих сторон и сверке первичного и локального заданий. Отдельно запишите, на каких машинах запускались роли и была ли связь прямой. При ошибке сохраняйте диагностические потоки без закрытых ключей. Измерение на одном компьютере не подтверждает связь двух машин.
 
+### Изменённый вариант Fig5
+
+При проверке обновлённого Full добавьте `--transfer` в обе команды стенда и передайте `transfer=True` в `coordinate`. Команда запуска содержит поле `transfer` со значением `files`. В конверте версии 2 пять файлов передаются вместо исходного набора. Привязка сервера к исходной модели сохраняется. Повтор с тем же идентификатором команды и иным способом передачи считается противоречивой командой. При отсутствии поля действует обычный формат версии 1.
+
+Для проверки программ до упаковки используется отдельный сценарий `accept_build_network.py`. Передайте обеим сторонам одинаковую `--version` и абсолютные пути `--portal`, `--dispatcher`, `--compute`, `--console`, `--project`, `--scratch`, `--openssl`. Для библиотек предусмотрен повторяемый аргумент `--lib`. Параметр `--inputs-sha256` каждой стороны задавайте из независимо проверенной описи. Это SHA-256 представления `layout.document` для объекта с полем `binaries` (четыре пары из имени программы в нижнем регистре без префикса NeuroModeler и её SHA-256) и полем `project` (результат `network_inspect.project_id` исходного Fig5). Их нужно сверить до запуска. Вызовите `coordinate(server, client, build_only=True, transfer=True)`. Такие результаты получают отметку `build-test`, и проверка установленного Full их отклоняет.
+
+Участник получает по команде `projectSnapshot` копию исходных файлов завершённого расчёта. Запрос указывает владельца, номер расчёта и контрольную сумму его квитанции. Служба проверяет завершение расчёта, квитанцию и файлы. Сценарий записывает их в новую временную папку, вызывает консоль с параметрами `--check-config copy/project.ini` и сверяет все пять файлов с сервером. Независимый локальный повтор создаётся отдельно из исходной модели при тех же условиях.
+
 ## EN
+
+Use `--transfer` on both Full workers and `transfer=True` on the coordinator for the modified Fig5 copy. The separate `accept_build_network.py` worker takes pinned build inputs and requires `build_only=True, transfer=True`. This trial provides no installer evidence.
 
 Use the same reviewed test revision and two separately pinned Full archives of one version. Run the server and client workers on dedicated hosts with a trusted binary control channel, separate stderr and a private scratch directory on each. Pass the same private server address and service port to both workers. The coordinator relays public certificates and control messages. Private keys remain local and the C++ services exchange data directly. Keep the report, host roles and any failed attempts. See [measurements and limitations](../Docs/ResearchPortal/NetworkTrials.md).

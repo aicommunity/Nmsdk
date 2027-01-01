@@ -269,5 +269,402 @@
       "client": "12b725d7067e9baa1c54791a08c22e28a300bbd74c56e74977fea1d24ad1dd3c",
       "server": "beba4dd7376ba08aed0eb89d4cc75e8f8096573c39b6a06f97e0311df2ebfad0"
     }
+  },
+  "changedFig5": {
+    "releaseAuthorized": false,
+    "accepted": false,
+    "cleanSystem": false,
+    "automated": true,
+    "manual": false,
+    "profile": "fbcc11c33b86c54ed0bb9ff3e1362361e9bb427b7b3dfe2afc250300fe8f71de",
+    "versions": {
+      "nativeLinux": "0.0.0.14",
+      "localWindows": "1.2.4.2-304-g8dfcde7959"
+    },
+    "local": {
+      "L12": {
+        "report": "940f9c7c3ee2334dc1dbe283a5e4efadb887c04256267bff28544ff316c63e33",
+        "binaries": {
+          "console": "08c12f707058d921d3e54b2f4062420a78db8c2f38b980eb54b1f1ac5a996f29",
+          "compute": "545a05d9aa37ae7c25e735206298b06e31fc35f8356e52adb2b23dcf1cdc10f9",
+          "dispatcher": "ee76188fd4590330900fea75bb2a7ced42b6bb6aa4c3d57cf279afc86ad7986f",
+          "portal": "e1924c0fcfdf15ddf5b10e6a97d78e87292c8acf29fdb9fa2963e687d9b76e58"
+        },
+        "runs": [
+          [
+            "152",
+            "12466535155237342098",
+            2,
+            "9578bc5ecf6ecb0661b893236718c65ecf6c4c27a896ca786a7f2f2b6ede33e0",
+            "151",
+            false
+          ],
+          [
+            "151",
+            "4675272759225074460",
+            3,
+            "3e2af8a1ef6d618f2941332f5a324a824c66127cd1d7d1e12f6605558675c229",
+            "152",
+            false
+          ],
+          [
+            "152",
+            "16927575184983009151",
+            3,
+            "f45e9dd3ed26ad27e2228e59770776ed19af3e29704240e064b694b0495773c4",
+            "151",
+            true
+          ],
+          [
+            "151",
+            "2187483163820308517",
+            2,
+            "9c0939314ba782cd4aa6e592cd0e06091d9c33448c20eaffe6dfd35083f70c79",
+            "152",
+            true
+          ]
+        ],
+        "traces": {
+          "2": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "3": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb"
+        },
+        "difference": 0.004500769517913637
+      },
+      "chromiumTransfer": {
+        "report": "32e017a22d9c4a4b2418396cdf3fe6481d2bd6bf8a7dfb92b16de26b081bb05a",
+        "binaries": {
+          "console": "19c2c35988ad51c08aab72fdfef0cb8018a8f5b8546957e9ccbace70aef516eb",
+          "compute": "217fdda00023e9d75b7df6f4c75425ec3bb961bdca16b9574e86a873faae2031",
+          "dispatcher": "fd804c96f200d40f40d76e282dc2ebecd8cf211bd7dc497939de94ff16c1958b",
+          "portal": "7d20c464f5b9e1692cc36ba39495579e6379d16a1f331d4955f99e357594b8d2"
+        },
+        "runs": [
+          [
+            "152",
+            "6229792673190891905",
+            2,
+            "10701070f830e085daa2c51c36197f3545b233b391e9ed1c432a09dc7b52ce63",
+            "151",
+            false
+          ],
+          [
+            "151",
+            "6937477176983626152",
+            3,
+            "08190ad7612d05a1b96af0780bd90c69cf5197b2c7a36092fdc8e80f41b06e7b",
+            "152",
+            false
+          ],
+          [
+            "152",
+            "16237919685538161235",
+            3,
+            "6efdf1a28c69e5a605ab52f7d89a21f47dba87b950a76e6a17ef76233e7948f2",
+            "151",
+            true
+          ],
+          [
+            "151",
+            "4123646779061934801",
+            2,
+            "63074a4d25224e3f64f6e21e55bcdd6dc0553a3a629dcbe8629ac050e821c283",
+            "152",
+            true
+          ]
+        ],
+        "archives": 8,
+        "comparison": {
+          "first": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "second": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb",
+          "maximum": 0.004500769517913637,
+          "tick": 856,
+          "timeMs": 107.125
+        },
+        "widths": [
+          320,
+          1280
+        ]
+      },
+      "chromiumRecovery": {
+        "report": "48cc2f68e1f43b053249f5720cddfb2634bebc4f2b16712f756863f142eeaf82",
+        "binaries": {
+          "console": "19c2c35988ad51c08aab72fdfef0cb8018a8f5b8546957e9ccbace70aef516eb",
+          "compute": "217fdda00023e9d75b7df6f4c75425ec3bb961bdca16b9574e86a873faae2031",
+          "dispatcher": "fd804c96f200d40f40d76e282dc2ebecd8cf211bd7dc497939de94ff16c1958b",
+          "portal": "7d20c464f5b9e1692cc36ba39495579e6379d16a1f331d4955f99e357594b8d2"
+        },
+        "runs": [
+          [
+            "152",
+            "11040116903511224331",
+            2,
+            "14a5d4edbf0b837d30517bb5a070c5e51c24c332adc01d3b2ac273f2351df8c7",
+            "151",
+            false
+          ],
+          [
+            "151",
+            "3188253940758370610",
+            3,
+            "70b84b1173d610fc3e25486e1c106f97f6a02088327ac2631bcbcc9e86a23d50",
+            "152",
+            false
+          ],
+          [
+            "152",
+            "893612406334535960",
+            3,
+            "3853ee05916aa55328788f5965a1b181105f0a54d9b0c343ac3280474235c0f8",
+            "151",
+            true
+          ],
+          [
+            "151",
+            "8120658330760847150",
+            2,
+            "1227f6826e65abce2a6b493d7168a559d7ffcbcefb289b8544dc84ab6f8f48c8",
+            "152",
+            true
+          ]
+        ],
+        "recovery": [
+          "response",
+          "request"
+        ]
+      },
+      "firefoxTransfer": {
+        "report": "7cbe2123b0e7a62e8573ad4ad2918a7bfc84ba3689572ee8dd77e1b2125466a5",
+        "binaries": {
+          "console": "19c2c35988ad51c08aab72fdfef0cb8018a8f5b8546957e9ccbace70aef516eb",
+          "compute": "217fdda00023e9d75b7df6f4c75425ec3bb961bdca16b9574e86a873faae2031",
+          "dispatcher": "fd804c96f200d40f40d76e282dc2ebecd8cf211bd7dc497939de94ff16c1958b",
+          "portal": "7d20c464f5b9e1692cc36ba39495579e6379d16a1f331d4955f99e357594b8d2"
+        },
+        "runs": [
+          [
+            "152",
+            "2529367634455150225",
+            2,
+            "e35f465a267e74d0bd6cd23d189ce6be1bf2f5417793ac3569c6045f61b5e44a",
+            "151",
+            false
+          ],
+          [
+            "151",
+            "5854103950805080042",
+            3,
+            "8e1c9517370d97335138a715f0d9f10797dc73b8e95b2460d62f77142b432655",
+            "152",
+            false
+          ],
+          [
+            "152",
+            "12099402430794756712",
+            3,
+            "88ae9bbe2e7936fa3eb25047108cd23db1ee2cd1d05fbf79e228348fa687faf7",
+            "151",
+            true
+          ],
+          [
+            "151",
+            "1305466173746543492",
+            2,
+            "0195489156ded50effd7d68f4e9d02465cd6e2c1b4fc59ad40ce83a2e091d3c5",
+            "152",
+            true
+          ]
+        ],
+        "archives": 8,
+        "comparison": {
+          "first": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "second": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb",
+          "maximum": 0.004500769517913637,
+          "tick": 856,
+          "timeMs": 107.125
+        },
+        "widths": [
+          320,
+          1280
+        ]
+      },
+      "firefoxRecovery": {
+        "report": "eba617251d8b24308230c7ad09fd248561bdd03eae577e5c188765dc58fe48da",
+        "binaries": {
+          "console": "19c2c35988ad51c08aab72fdfef0cb8018a8f5b8546957e9ccbace70aef516eb",
+          "compute": "217fdda00023e9d75b7df6f4c75425ec3bb961bdca16b9574e86a873faae2031",
+          "dispatcher": "fd804c96f200d40f40d76e282dc2ebecd8cf211bd7dc497939de94ff16c1958b",
+          "portal": "7d20c464f5b9e1692cc36ba39495579e6379d16a1f331d4955f99e357594b8d2"
+        },
+        "runs": [
+          [
+            "152",
+            "13641935896566070609",
+            2,
+            "8c051cba58629d10dc4b094705a56b16e25222725b7f95e0a8ea9e701e3ee7c8",
+            "151",
+            false
+          ],
+          [
+            "151",
+            "8507514214973698773",
+            3,
+            "21dc01ea1ef33d556c5ad28891bd41087b59cbb77c3e09316c09313672053530",
+            "152",
+            false
+          ],
+          [
+            "152",
+            "14304615060269157352",
+            3,
+            "0535cd067200c7c9faa95d560e534998a2b2e33f2e03bb638e5d7812378c1de5",
+            "151",
+            true
+          ],
+          [
+            "151",
+            "11652917685531476261",
+            2,
+            "5b511f911e6f572ca553fdee865082dc9e15c82f931f7a01735e4a643413790a",
+            "152",
+            true
+          ]
+        ],
+        "recovery": [
+          "response",
+          "request"
+        ]
+      }
+    },
+    "direct": {
+      "L12-L11": {
+        "report": "e3899793020aa040bf5e7212ed442b44bcafc90cc15891686cfdae4d67192db5",
+        "cleanSystem": false,
+        "client": "12",
+        "direct": true,
+        "info": {
+          "client": {
+            "binaries": {
+              "compute": "545a05d9aa37ae7c25e735206298b06e31fc35f8356e52adb2b23dcf1cdc10f9",
+              "console": "08c12f707058d921d3e54b2f4062420a78db8c2f38b980eb54b1f1ac5a996f29",
+              "dispatcher": "ee76188fd4590330900fea75bb2a7ced42b6bb6aa4c3d57cf279afc86ad7986f",
+              "portal": "e1924c0fcfdf15ddf5b10e6a97d78e87292c8acf29fdb9fa2963e687d9b76e58"
+            },
+            "files": 9,
+            "inputsSha256": "7e1a6f59db4c3c33122c91ec872cc028b310bd2cdd775bca4a61e045ca7bca86",
+            "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "scope": "build-test",
+            "version": "0.0.0.14"
+          },
+          "serve": {
+            "binaries": {
+              "compute": "545a05d9aa37ae7c25e735206298b06e31fc35f8356e52adb2b23dcf1cdc10f9",
+              "console": "08c12f707058d921d3e54b2f4062420a78db8c2f38b980eb54b1f1ac5a996f29",
+              "dispatcher": "ee76188fd4590330900fea75bb2a7ced42b6bb6aa4c3d57cf279afc86ad7986f",
+              "portal": "e1924c0fcfdf15ddf5b10e6a97d78e87292c8acf29fdb9fa2963e687d9b76e58"
+            },
+            "files": 9,
+            "inputsSha256": "7e1a6f59db4c3c33122c91ec872cc028b310bd2cdd775bca4a61e045ca7bca86",
+            "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "scope": "build-test",
+            "version": "0.0.0.14"
+          }
+        },
+        "releaseAuthorized": false,
+        "reports": {
+          "client": {
+            "checked": true,
+            "columns": 9,
+            "command": "dec9e6a1-4c0c-4d5f-8fd4-ed86471b13e7",
+            "commandsReused": true,
+            "filesSha256": "0d11e78547d488bdfdd90018edf4da903fc3224a77911a32f45fd471b6648c9f",
+            "id": "17262344655410520030",
+            "local": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+            "profile": "ec6cd468de2b6581698b5524b886dead27d23b93c77d7143226d3e02f6992ad4",
+            "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "receipt": "8d9993458737d12e1e8b2ee8706127be70edace30d44ca3eb41d8a8834f981ea",
+            "received": {
+              "Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+              "Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+              "Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+              "README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+              "project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+            },
+            "repeat": {
+              "engine": "08c12f707058d921d3e54b2f4062420a78db8c2f38b980eb54b1f1ac5a996f29",
+              "id": "5477002380271128019",
+              "receipt": "8a5ff063fb4ed573d240e315111b60ae68908d620bd868b2159405483a70f6ea",
+              "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+              "workspace": "7d6ef60f-16e1-4ea7-b464-3f6b329b7129"
+            },
+            "resume": "139df2ae-d9c5-4460-ad60-8f2836606a9f",
+            "serverEngine": "08c12f707058d921d3e54b2f4062420a78db8c2f38b980eb54b1f1ac5a996f29",
+            "ticks": 3200,
+            "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+            "unavailable": true,
+            "waitedSeconds": 8.4,
+            "workspace": "d54a4c08-e307-412d-ac4d-3c644c5a1f65"
+          },
+          "serve": {
+            "files": {
+              "inputs.json": "cd5c4acacb6b4b4ddf712de5f1399d1b59c9b5ba8923254f438acc204a94d77c",
+              "receipt.json": "8d9993458737d12e1e8b2ee8706127be70edace30d44ca3eb41d8a8834f981ea",
+              "request.json": "b93ba1a891f85ad9049b2ccf36a3e306f31ad9e45c0cad5ff1de77cd93b70006",
+              "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+              "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+              "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+              "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+              "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7",
+              "submission.json": "3fcbc5a5b9ec2369858507d824209a5cc1b9a1b068dbb6450707ebb00d06e81c"
+            },
+            "filesSha256": "0d11e78547d488bdfdd90018edf4da903fc3224a77911a32f45fd471b6648c9f",
+            "id": "17262344655410520030",
+            "lock": "4d24e9bf7731999de83c94d78e081a0cecd1d44697a9cc227463709dffaf2fe6",
+            "marker": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+            "submissionPreserved": true,
+            "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+            "workerPreserved": true,
+            "workspace": "d54a4c08-e307-412d-ac4d-3c644c5a1f65"
+          }
+        },
+        "server": "11"
+      }
+    },
+    "issues": {
+      "build01": {
+        "reason": "import",
+        "client": "3dcca74bee189ae45b84367dc77d97ae07e45999e6d0a3854998f22e132be081",
+        "server": "3dcca74bee189ae45b84367dc77d97ae07e45999e6d0a3854998f22e132be081"
+      },
+      "build02": {
+        "reason": "timeout",
+        "client": "64ec8f24ec0a8fe0b031d11023fbb6a5b66d2a7cca2a8d04fc478a1db176ca6c",
+        "server": "17f25b9394b47b11f3d9d22609b9eb2905da69b2ee0cfee4fc322c8e033093fd"
+      },
+      "build03": {
+        "reason": "timeout",
+        "client": "64ec8f24ec0a8fe0b031d11023fbb6a5b66d2a7cca2a8d04fc478a1db176ca6c",
+        "server": "17f25b9394b47b11f3d9d22609b9eb2905da69b2ee0cfee4fc322c8e033093fd"
+      },
+      "build04": {
+        "reason": "import",
+        "client": "3dcca74bee189ae45b84367dc77d97ae07e45999e6d0a3854998f22e132be081",
+        "server": "3dcca74bee189ae45b84367dc77d97ae07e45999e6d0a3854998f22e132be081"
+      },
+      "build06": {
+        "reason": "timeout",
+        "client": "64ec8f24ec0a8fe0b031d11023fbb6a5b66d2a7cca2a8d04fc478a1db176ca6c",
+        "server": "17f25b9394b47b11f3d9d22609b9eb2905da69b2ee0cfee4fc322c8e033093fd"
+      }
+    },
+    "linux": {
+      "archive": "4fa63979782c6b405e89da3a6409015ef137275d861d3b83310fe835ed66ac93",
+      "source": "8544e322a17c5e6b8f8d56bebacb53fa6fbf360f982ba05c846a6b34d80c8480",
+      "runtime": "c4745f21cd3bc6a047c809cb7aeecf6ded1cdc3a7f42208b61aa8b3c13f639f3",
+      "librariesFrom": "0.0.0.6",
+      "libraries": 73,
+      "profileTests": 6,
+      "profile": "18db8e148791ac314dc4e69b791f25b27d951c0813d888b285dd76f8c0b30ffa",
+      "build": "7d7fdf478a07c9d4b5e24edf93b2256fe992b66fc127fae641fd72fdfd96f32e"
+    }
   }
 }

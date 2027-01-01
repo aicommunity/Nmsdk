@@ -71,8 +71,15 @@ void Client::handle(const QJsonObject& command, Reply reply)
     const auto project = projectBundle(project_);
     if (project.isEmpty()) return reply(refuse("project_changed"));
     const auto projectId = digest(compact(project));
-    const auto data = compact({{"version",1},{"machine",peer.machine},{"member",peer.member},
-                               {"engineSha256",peer.engine},{"project",project},{"query",command}});
+    const bool transfer = command.value("action") == "projectStart" && command.value("transfer") == "files";
+    auto payload = project;
+    if (transfer) {
+        const auto files = selectedFig5Files(project.value("files").toObject(),command.value("ns").toInt());
+        if (files.isEmpty()) return reply(refuse("project_changed"));
+        payload.insert("files",files);
+    }
+    const auto data = compact({{"version",transfer ? 2 : 1},{"machine",peer.machine},{"member",peer.member},
+                               {"engineSha256",peer.engine},{"project",payload},{"query",command}});
     transport_.send(peer.destination, data, [reply,command,peer,projectId](Failure failure, QByteArray body, bool sent) {
         const auto uncertain = sent && mutates(command);
         if (failure != Failure::None) return reply(refuse(uncertain ? QStringLiteral("outcome_unknown") : reason(failure)));

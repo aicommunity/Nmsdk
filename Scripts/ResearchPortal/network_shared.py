@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import struct
+import subprocess
 from tempfile import TemporaryDirectory
 import uuid
 
@@ -15,6 +16,21 @@ from dispatch_integration import Session, read, require, sha, stop, until
 TRACES = {2: "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
           3: "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb"}
 FINAL = {"failed", "completed", "cancelled"}
+# Canonical JSON of the five LF inputs, independently reconstructed by test_network_shared.
+SNAPSHOTS = {2: "0d11e78547d488bdfdd90018edf4da903fc3224a77911a32f45fd471b6648c9f",
+             3: "508700eb4c456c8bc7b6ee3735ffa950f84b762ff9e98316f7d462e851e30fb3"}
+
+
+def snapshot_bytes(reply, link, row):
+    ns = row["ns"]
+    expected = dict(link, ok=True, owner=row["owner"], id=row["id"], ns=ns, receiptSha256=row["receiptSha256"])
+    require(row["state"] == "completed" and row["ticks"] == 3200 and ns in SNAPSHOTS, "Incomplete project")
+    require(set(reply) == set(expected) | {"files", "filesSha256"} and reply["ok"] is True and
+            type(reply["ns"]) is int and all(reply[k] == v for k, v in expected.items()), "Wrong snapshot address")
+    encoded = reply["files"]
+    require(isinstance(encoded, dict) and set(encoded) == set(api.NAMES), "Wrong snapshot filenames")
+    require(api.digest(encoded) == reply["filesSha256"] == SNAPSHOTS[ns], "Wrong Fig5 snapshot")
+    return {name: base64.b64decode(encoded[name], validate=True) for name in api.NAMES}
 
 
 def uid():
@@ -83,6 +99,46 @@ class Researcher:
                 sha256(trace).hexdigest() == data["traceSha256"] == TRACES[row["ns"]], "Wrong result")
         return trace
 
+    def snapshot(self, row):
+        request = self.request("Snapshot", owner=row["owner"], id=row["id"], receiptSha256=row["receiptSha256"])
+        return snapshot_bytes(self.send(request), self.link, row)
+
+
+def check_copy(session, contents):
+    with TemporaryDirectory(prefix="received-", dir=session.home.parent) as tmp:
+        folder = Path(tmp) / "copy"
+        folder.mkdir()
+        for name in api.NAMES:
+            (folder / name).write_bytes(contents[name])
+        proc = subprocess.run([session.console, "--check-config", "copy/project.ini"], cwd=tmp, env=session.env,
+                              stdin=subprocess.DEVNULL, capture_output=True, timeout=60,
+                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        require(proc.returncode == 0 and b"Configuration is VALID" in proc.stdout and
+                b"Channels loaded: 1/1" in proc.stdout, "Received project cannot be opened")
+        require({f.name: f.read_bytes() for f in folder.iterdir()} == contents, "Validation changed the copy")
+
+
+def check_snapshots(a, b, result):
+    # A primary and its repeat have identical inputs but distinct owners and receipts.
+    rows = result["runs"]
+    checked = {}
+    for row in rows:
+        reader = b if row["owner"] == a.id else a
+        twin, = [v for v in rows if v["ns"] == row["ns"] and v["owner"] == reader.id]
+        require(twin["receiptSha256"] != row["receiptSha256"], "Reused snapshot receipt")
+        reader.send(reader.request("Snapshot", owner=row["owner"], id=row["id"],
+                                   receiptSha256=twin["receiptSha256"]), "result_unavailable")
+        contents = reader.snapshot(row)
+        stored = result["files"][row["id"]]
+        require(all(sha256(body).hexdigest() == stored["snapshot/"+name] for name, body in contents.items()),
+                "Received files differ from committed inputs")
+        if not row["parentRun"]:
+            check_copy(reader.s, contents)
+        checked[row["id"]] = dict(reader=reader.id, filesSha256=SNAPSHOTS[row["ns"]],
+                                  rejectedReceipt=twin["receiptSha256"], validated=not row["parentRun"])
+    require(len(checked) == 4 and a.rows() == b.rows() == rows, "Reading snapshots changed the queue")
+    return checked
+
 
 def compare(first, second):
     difference = 0.
@@ -114,7 +170,9 @@ def files(workspace, row):
 
 def two_owners(a, b, workspace):
     require(a.link != b.link and a.rows() == b.rows() == [], "Fresh project expected")
-    start = a.start(2, True)
+    legacy = a.start(2, True)
+    start = dict(legacy, transfer="files")
+    api.call(a.s, dict(start, transfer="auto"), 400)
     api.call(a.s, dict(start, ns=4), 400)
     api.call(a.s, dict(start, owner=b.id), 400)
     api.call(a.s, dict(start, parentRun="55"), 400)
@@ -123,6 +181,7 @@ def two_owners(a, b, workspace):
     key = a.send(start)["id"]
     require(key == a.send(start)["id"] == a.send(a.lookup(start))["id"], "Lost submission")
     a.send(dict(start, ns=3), "command_conflict")
+    a.send(legacy, "command_conflict")
     b.send(b.lookup(start), "unknown_command")
     paused = a.wait(key, "paused")
     require(paused["owner"] == a.id and paused["ticks"] == 0, "Wrong initial pause")
@@ -131,7 +190,7 @@ def two_owners(a, b, workspace):
     forged = dict(b.control("Resume", paused), owner=b.id)
     b.send(forged, "unknown_run")
     b.send(b.start(2, False, dict(paused, receiptSha256="a"*64)), "parent_changed")
-    other = b.start(3, False)
+    other = dict(b.start(3, False), transfer="files")
     second = b.wait(b.send(other)["id"], "completed")
     require(second["owner"] == b.id and b.wait(key, "paused") == paused, "Independent work interrupted")
     resume = a.control("Resume", paused)
@@ -159,6 +218,12 @@ def two_owners(a, b, workspace):
                 copy["parentReceiptSha256"] == parent["receiptSha256"] and
                 copy["receiptSha256"] != parent["receiptSha256"] and actor.result(copy) == signal, "Repeat changed")
     require(frozen == [files(workspace, item) for item in originals], "Previous files modified by repeat")
+    for row in rows:
+        submission = read(run_dir(workspace, row)/"submission.json")["submission"]
+        if row["parentRun"]:
+            require("filesSha256" not in submission, "Legacy repeat marked as transferred")
+        else:
+            require(submission["filesSha256"] == SNAPSHOTS[row["ns"]], "Unverified transfer")
     require(not a.send(a.request("Runs", offset=50))["runs"], "Unexpected second page")
     return dict(runs=rows, files={row["id"]: files(workspace, row) for row in rows}, difference=delta,
                 hashes={str(n): TRACES[n] for n in (2, 3)}, rejectedOtherControls=3)
@@ -202,6 +267,7 @@ def trial(args, base, browser=None, exercise=None):
             result.update(runs=rows, files={row["id"]: files(workspace, row) for row in rows})
         else:
             result = two_owners(a, b, workspace)
+        result["snapshots"] = check_snapshots(a, b, result)
         for ref in (a, b):
             require(not ref.s.api()["runs"], "Published a local queue")
             require({p.name: sha(p) for p in ref.s.project.iterdir()} == ref.s.before, "Client source changed")

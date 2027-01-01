@@ -1,12 +1,26 @@
 """Two participants, four independent Fig5 experiments on one compute server."""
 from base64 import b64decode
 from hashlib import sha256
+from stat import S_IFMT, S_IFREG
 import struct
 from uuid import UUID
+from zipfile import ZipFile
 
 from playwright.sync_api import expect
 
 from browser_network import require
+from network_shared import snapshot_bytes
+
+
+def check_zip(path, contents):
+    # Read in memory, never extract paths from a downloaded archive.
+    with ZipFile(path) as archive:
+        require(sorted(archive.namelist()) == sorted(contents), "Unexpected or duplicate ZIP entries")
+        for entry in archive.infolist():
+            expected = contents[entry.filename]
+            require(entry.orig_filename == entry.filename and S_IFMT(entry.external_attr >> 16) in (0, S_IFREG)
+                    and entry.file_size == len(expected) and b'\r' not in expected and archive.read(entry) == expected,
+                    "Wrong ZIP data for " + entry.filename)
 
 
 def measurements(reply, row):
@@ -24,7 +38,7 @@ class Participant:
         self.browser = page.context.browser.browser_type.name
         self.home = url.rstrip("/") + "/"
         self.endpoint = self.home + "api/servers"
-        self.errors, self.posts, self.shots = [], [], []
+        self.errors, self.posts, self.shots, self.downloads = [], [], [], []
         self.profile = None
         page.on("pageerror", self.error)
         page.on("request", self.request)
@@ -48,7 +62,8 @@ class Participant:
     def response(self, action, selector):
         with self.page.expect_response(lambda r: r.url == self.endpoint and r.request.method == 'POST'
                                        and r.request.post_data_json['action'] == action, timeout=35000) as event:
-            self.find(selector).press("Enter")
+            button = self.find(selector) if isinstance(selector, str) else selector
+            button.press("Enter")
         reply = event.value
         body = reply.json()
         require(reply.status == 200 and body['ok'] and body['server'] == 'win', body)
@@ -86,9 +101,40 @@ class Participant:
             receipt = row.get_attribute('data-receipt-sha256')
             require(len(receipt) == 64 and run.get("receiptSha256", receipt) == receipt, "Wrong receipt")
             run['receiptSha256'] = receipt
+        else:
+            expect(row.locator('[data-action="snapshot"]')).to_be_hidden()
+        return row
 
-    def start(self, ns, paused=False, parent=None):
+    def download(self, run):
+        row = self.observe(run, 'completed')
+        observed = dict(run, state=row.get_attribute('data-state'), ticks=int(row.get_attribute('data-ticks')))
+        link = dict(server='win', binding=self.profile['binding'])
+        request = dict(link, action='projectSnapshot', owner=run['owner'], id=run['id'],
+                       receiptSha256=run['receiptSha256'])
+        name = f"Fig5-Ns{run['ns']}-{run['id']}.zip"
+        button = row.locator('[data-action="snapshot"]')
+        expect(button).to_be_enabled(timeout=35000)
+        with self.page.expect_download(timeout=35000) as event:
+            cmd, body = self.response('projectSnapshot', button)
+        download = event.value
+        try:
+            require(cmd == request and download.suggested_filename == name and download.failure() is None,
+                    "Wrong snapshot request or download name")
+            contents = snapshot_bytes(body, link, observed)
+            check_zip(download.path(), contents)
+            self.downloads.append(dict(reader=self.owner, owner=run['owner'], id=run['id'], ns=run['ns'],
+                                       name=name, filesSha256=body['filesSha256'], receiptSha256=run['receiptSha256']))
+        finally:
+            download.delete()
+
+    def start(self, ns, paused=False, parent=None, transfer=False):
         count = len(self.writes())
+        if transfer:
+            checkbox = self.find('#sharedTransfer')
+            if not parent:
+                expect(checkbox).not_to_be_checked()
+                checkbox.set_checked(True)
+            expect(checkbox).to_be_checked()
         if parent:
             self.row(parent).locator('[data-action="repeat"]').press('Enter')
         else:
@@ -103,7 +149,11 @@ class Participant:
         if parent:
             expect(self.find('#sharedSummary')).to_contain_text(parent['id'])
         cmd, result = self.response('projectStart', '#sharedAccept')
-        require(all(cmd[k] == v for k, v in params.items()) and len(cmd) == 9, cmd)
+        expected = dict(params, action='projectStart', server='win', binding=self.profile['binding'],
+                        command=cmd['command'])
+        if transfer:
+            expected['transfer'] = 'files'
+        require(cmd == expected, cmd)
         run = dict(**params, owner=self.owner, id=result['id'])
         self.observe(run, 'paused' if paused else 'completed')
         return run
@@ -163,10 +213,12 @@ class Participant:
 
     def writes(self):
         return [r for r in self.posts if r['action'] not in
-                ('inspectServer', 'projectRuns', 'projectResult', 'projectLookup')]
+                ('inspectServer', 'projectRuns', 'projectResult', 'projectLookup', 'projectSnapshot')]
 
     def check(self, actions):
         require(not self.errors, self.errors)
+        require(sum(r['action'] == 'projectSnapshot' for r in self.posts) == len(self.downloads),
+                "Unexpected snapshot request")
         require([r['action'] for r in self.writes()] == actions, "Unexpected mutation or automatic retry")
         for r in self.posts:
             require(r['server'] == 'win' and (r['action'] == 'inspectServer' or
@@ -180,13 +232,13 @@ def exercise(first, second, url1, url2, output):
     one, two = Participant(first, url1, output), Participant(second, url2, output)
     try:
         require(not one.open(), "Expected an empty shared project")
-        a = one.start(2, paused=True)
+        a = one.start(2, paused=True, transfer=True)
         one.shot("paused", 320)
         two.open()
         require(one.owner != two.owner and all(one.profile[k] == two.profile[k] for k in
                 ('machine', 'engineSha256', 'profileSha256', 'projectSha256')), "Wrong participants or machine")
         two.observe(a, 'paused')
-        b = two.start(3)
+        b = two.start(3, transfer=True)
         two.observe(a, 'paused')
         one.observe(a, 'paused')
         cmd, reply = one.response('projectResume', '#sharedRuns button[data-action=projectResume]:visible')
@@ -198,8 +250,8 @@ def exercise(first, second, url1, url2, output):
         require(comparison == two.compare(a, b), "Participants disagree on this pair")
         one.shot("pair", 320)
         two.shot("pair", 1280)
-        c = one.start(3, parent=b)
-        d = two.start(2, parent=a)
+        c = one.start(3, parent=b, transfer=True)
+        d = two.start(2, parent=a, transfer=True)
         runs = [a, b, c, d]
         require(len({r['id'] for r in runs}) == 4, 'Expected independent runs')
         for person in (one, two):
@@ -207,14 +259,15 @@ def exercise(first, second, url1, url2, output):
             expect(person.find('#sharedProject')).to_be_hidden()
             require(len(person.open()) == 4, 'Unexpected run count after re-entry')
             for run in runs:
-                person.observe(run, 'completed')
+                person.download(run)
         one.shot('reentry', 1280)
         one.check(['projectStart', 'projectResume', 'projectStart'])
         two.check(['projectStart', 'projectStart'])
         uuids = [r['command'] for r in one.writes() + two.writes()]
         require(len(set(uuids)) == 5 and all(str(UUID(x)) == x and UUID(x).int for x in uuids), 'Repeated UUID')
         return dict(status='passed', browser=one.browser, runs=runs, comparison=comparison,
-                    commands=one.writes() + two.writes(), screenshots=one.shots + two.shots)
+                    downloads=one.downloads + two.downloads, commands=one.writes() + two.writes(),
+                    screenshots=one.shots + two.shots)
     finally:
         one.close()
         two.close()

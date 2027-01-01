@@ -1,4 +1,5 @@
 #include "Fig5Segments.h"
+#include "Fig5Portable.h"
 #include "RunFiles.h"
 
 #include <QCoreApplication>
@@ -96,6 +97,31 @@ QByteArray exercise(const QTemporaryDir& workspace, const QString& input,
     QString error;
     check(createJob(dir,input,engine,job,error),error);
     rejectMutations(job);
+    const auto base = portableFig5(input);
+    const auto selected = selectedFig5Files(base,ns);
+    const auto otherNs = selectedFig5Files(base,5-ns);
+    check(approvedFig5Files(selected,ns) && approvedFig5Files(otherNs,5-ns) &&
+          selectedFig5Files(base,4).isEmpty() && selectedFig5Files(selected,ns).isEmpty(),
+          "Invalid transfer choice");
+    check(readFig5Snapshot(dir + "/snapshot",ns) == selected,"Client and server selected different inputs");
+    const auto area = dir + "/received";
+    check(QDir().mkdir(area),"Cannot create separate test folder");
+    auto transferred = job;
+    const auto copy = area + '/' + QString::number(ns);
+    check(createJob(copy,input,engine,transferred,error,selected),error);
+    check(transferred.initial.snapshotSha256 == job.initial.snapshotSha256 &&
+          readFig5Snapshot(copy + "/snapshot",ns) == selected,"Different snapshot after transfer");
+    auto mixed = selected;
+    mixed.insert("Parameters_00.xml",otherNs.value("Parameters_00.xml"));
+    auto extra = selected;
+    extra.insert("additional.txt",QStringLiteral("unrelated"));
+    int index = 0;
+    for (const auto& invalid : {base, otherNs, mixed, extra}) {
+        const auto bad = area + "/refused" + QString::number(++index);
+        check(!approvedFig5Files(invalid,ns) && !createJob(bad,input,engine,transferred,error,invalid) &&
+              !QFileInfo::exists(bad + "/snapshot") && !QFileInfo::exists(bad + "/request.json"),
+              "Created snapshot from a different model");
+    }
     ExperimentRecord reread;
     check(loadJob(dir,reread,error),error);
     check(reread.initial.source == job.initial.source && reread.run.project.revision == revision &&
@@ -116,6 +142,7 @@ QByteArray exercise(const QTemporaryDir& workspace, const QString& input,
         wrong[count+1] = '1';
         check(atomicWrite(path,wrong,error),error);
         check(!loadJob(dir,reread,error) && error.contains("CSNM.Ns"),"Missing count mutation accepted");
+        check(readFig5Snapshot(dir + "/snapshot",ns).isEmpty(),"Exported changed model");
         check(atomicWrite(path,xml,error),error);
     }
     const auto work = dir + "/work/Parameters_00.xml";

@@ -16,6 +16,7 @@ DESIGN, LAB, TRAIN = "designer", "neuron-lab", "structural-training"
 WINDOWS = (DESIGN, LAB, TRAIN)
 PULSE = "Libraries/Nmsdk-PulseLib"
 FORM = "Rdk/GUI/Qt/UGEngineControllWidget.ui"
+WATCH_HOST = "Rdk/GUI/Qt/UGEngineControlWidget.cpp"
 MAIN = "App/NeuroModeler/main.cpp"
 LAUNCHER = "App/NeuroModeler/ScenarioLauncher.cpp"
 # Registry controls, not each component's custom editor or the full set of Qt dialogs.
@@ -199,6 +200,12 @@ def cpp_entries(path, text, omissions):
             continue
         args, end = arguments(tokens, i+1) if following == "(" else ([], i)
         first = args[0] if args else ""
+        # F6 attaches the form's existing QAction to the Designer even when
+        # its menu is hidden. Keep all other ui-> placements visible for review.
+        if (path == WATCH_HOST and api == "addAction" and args == ["ui->actionWatchWindow"]
+                and prev in (";", "{") and tokens[end+1:end+2] == [";"]):
+            omissions["watch_placement"] += 1
+            continue
         if api == "addAction" and len(args) == 1 and (
                 first.startswith("add(") or first.endswith("toggleViewAction()")
                 or re.fullmatch(r"(?:m_)?action[A-Z]\w*", first)

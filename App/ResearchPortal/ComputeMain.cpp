@@ -62,7 +62,8 @@ public:
     {
         const auto call = QJsonDocument::fromJson(data).object();
         const auto query = call.value("query").toObject();
-        if (call.size() != 6 || call.value("version").toInt() != 1 || compact(call) != data ||
+        const bool transfer = query.value("action") == "projectStart" && query.value("transfer") == "files";
+        if (call.size() != 6 || call.value("version").toInt() != (transfer ? 2 : 1) || compact(call) != data ||
             !network::request(query) || query.value("action") == "listServers")
             return network::refuse("invalid_server_reply");
         if (member.isEmpty() || call.value("member") != member) return network::refuse("access_denied");
@@ -71,13 +72,21 @@ public:
             return network::refuse("server_changed");
         // Compare the entire normalized closure, never consume a remote path,
         // class registration command, program, or unverified XML.
-        if (call.value("project") != project || network::projectBundle(projectPath) != project)
-            return network::refuse("project_changed");
+        if (network::projectBundle(projectPath) != project) return network::refuse("project_changed");
+        auto expected = project;
+        QJsonObject received;
+        if (transfer) {
+            const auto files = selectedFig5Files(project.value("files").toObject(),query.value("ns").toInt());
+            if (files.isEmpty()) return network::refuse("project_changed");
+            expected.insert("files",files);
+            received = call.value("project").toObject().value("files").toObject();
+        }
+        if (call.value("project") != expected) return network::refuse("project_changed");
         const auto status = network::inspection(query,profile,member,settings.machine,digest(compact(project)),workspaceId);
         if (query.value("action") == "inspectServer") return status;
         if (query.value("binding") != status.value("binding")) return network::refuse("server_changed");
         if (!status.value("compatible").toBool()) return network::refuse("incompatible");
-        auto result = runs.handle(member,query);
+        auto result = runs.handle(member,query,received);
         if (result.value("ok").toBool()) {
             result.insert("server",status.value("server"));
             result.insert("binding",status.value("binding"));

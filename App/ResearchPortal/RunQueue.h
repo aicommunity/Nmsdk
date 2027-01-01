@@ -31,7 +31,7 @@ public:
     QString fingerprint() const { return queueId(); }
     void handle(DesktopDirectory& desktops, const QJsonObject& command, DesktopDirectory::Reply reply);
     // The service checks ownership and approves the parent before a new submission.
-    [[nodiscard]] QJsonObject sharedCommand(const QJsonObject& command);
+    [[nodiscard]] QJsonObject sharedCommand(const QJsonObject& command, const QJsonObject& files = {});
 
 private:
     void tick();
@@ -54,7 +54,8 @@ private:
     bool sameRequest(const QJsonObject& row, const ExperimentRecord& job, const QString& sha) const;
     void submitDesigner(DesktopDirectory& desktops, const QJsonObject& request, Interface origin,
                         DesktopDirectory::Reply reply);
-    QJsonObject change(const QJsonObject& request, Interface origin, const QJsonObject& source = {});
+    QJsonObject change(const QJsonObject& request, Interface origin, const QJsonObject& source = {},
+                       const QJsonObject& files = {});
     struct Pending {
         QJsonObject request;
         Interface origin;
