@@ -171,6 +171,43 @@ class Delivery(unittest.TestCase):
             self.assertEqual(v["linuxSha256"], sha256(lines).hexdigest())
             self.assertEqual(v["windowsSha256"], sha256(lines.replace(b"\n", b"\r\n")).hexdigest())
 
+    def test_separate_course_factory(self):
+        r = self.data["factory"]
+        self.assertEqual((r["version"], r["exampleFiles"], r["profileEntries"]), ("0.0.0.7", 20, 195))
+        self.assertEqual(set(r["source"]), {"Factory.cpp", "Factory.h"})
+        self.assertEqual(r["windowsPassed"], [7, 8])
+        self.assertEqual(len(set(r["windowsTestLogs"])), 2)
+        for h in [r["assetReview"], *r["source"].values(), *r["windowsTestLogs"]]:
+            check_sha(h)
+        self.assertEqual(set(r["hosts"]), {"Win", "L12"})
+        for key, row in r["hosts"].items():
+            ref = self.data["repeat"]["W08" if key == "Win" else key]
+            for field in ("plan", "layout", "verify", "full", "lite", "report"):
+                check_sha(row[field])
+            self.assertNotEqual(row["layout"], ref["pair"]["layoutSha256"])
+            self.assertEqual(row["base"], ref["base-check"])
+            self.assertEqual(row["withDeveloper"], ref["developer-check"] + 2)
+            self.assertEqual(row["installedGuiMatches"], ref["outputs"])
+            self.assertEqual(row["calls"], 19)
+            self.assertIs(row["removed"], True)
+            self.assertIs(row["cleanSystem"], False)
+            self.assertIs(row["isolatedNetwork"], key == "L12")
+            if key == "L12":
+                check_sha(row["rejectedSystemFolder"])
+                self.assertEqual(row["externalOffscreen"], ref["externalOffscreenSha256"])
+            else:
+                self.assertIsNone(row["externalOffscreen"])
+            trial = row["example"]
+            self.assertEqual(trial["codes"], [0, 8, 0])
+            self.assertIs(trial["compilerPreinstalled"], True)
+            self.assertIs(trial["restored"], True)
+            self.assertIs(trial["fullComponentBuild"], False)
+            for name in ("report", "original", "changed"):
+                check_sha(trial[name])
+            self.assertNotEqual(trial["original"], trial["changed"])
+            for name in ("original", "changed"):
+                self.assertEqual(trial[name], r["hosts"]["Win"]["example"][name])
+
     def test_open_project_and_course_record(self):
         d = self.data
         self.check_transfer("Win", "openWindows", 93,

@@ -2,7 +2,7 @@
 
 ## RU
 
-Этап 14 продолжается. Номера `0.0.0.1`–`0.0.0.6` обозначают испытательные сборки. Публикация не разрешена. [Программа испытаний](https://chatgpt.com/space/page_2891d884b2f481919348728d90995f11) предусматривает автономную установку Full, загрузку Lite и подключение Developer к обоим вариантам. Состояние работ указано в [реестре](plan.json). Хеши архивов, индексов, протоколов и результатов собраны в [ведомости испытаний](DeliveryEvidence.json).
+Этап 14 продолжается. Номера `0.0.0.1`–`0.0.0.7` обозначают испытательные сборки. Публикация не разрешена. [Программа испытаний](https://chatgpt.com/space/page_2891d884b2f481919348728d90995f11) предусматривает автономную установку Full, загрузку Lite и подключение Developer к обоим вариантам. Состояние работ указано в [реестре](plan.json). Хеши архивов, индексов, протоколов и результатов собраны в [ведомости испытаний](DeliveryEvidence.json).
 
 ### Что получает исследователь
 
@@ -128,6 +128,14 @@ Full работал без сети. Для Lite запустили сервер
 
 В отдельной серии на рабочей станции Windows первый прогон дал 58 из 60. Проверка нового ограничения временной папки использовала консоль предыдущей сборки. Тест окна наблюдения превысил время ожидания. После пересборки явно указали пути к тестовой библиотеке и модулю Qt для работы без экрана. Повтор тех же 60 проверок завершился без отказов.
 
+### Учебная библиотека в поставке 0.0.0.7
+
+Вызов учебной библиотеки отделён от описания остальных компонентов. В комплекте Developer появились [функция получения библиотеки](../../Developer/PulseExample/Factory.cpp) и её объявление. В каждой системе программа без дополнения и программа с ним проходят раздельную проверку регистрации. В индекс контроля кода включены 195 файлов. Комплект учебных исходников и примеров содержит 20 файлов, одинаковых в обеих поставках.
+
+В Windows на отдельном рабочем столе и в Linux без сети проверены по 19 действий с Full. Основная установка содержит соответственно 2 413 и 2 464 файла, с дополнением — 2 492 и 2 594. Результаты Fig5 и учебного источника в Проектировщике совпали с результатами консоли. После удаления программы сохранились четыре проверяемых файла. В Linux для окон требовался внешний модуль Qt. Первое размещение под `/dev` было отклонено до установки. Повторная сборка носителя дала те же контрольные суммы, а установка в личную папку в изолированной среде прошла. В Windows отдельный тест рабочей копии без `qt.conf` превысил 60 секунд. После указания пути к модулю Qt для работы без экрана прошли все восемь проверок.
+
+Для [задания о границах импульса](../../Packaging/README.md#проверка-задания-о-форме-импульса) взяли 20 файлов из пакета Windows и сверили с обоими индексами. На каждой машине CTest сначала принял исходный вариант. После замены строгой верхней границы на нестрогую он обнаружил неверный отсчёт. После возврата исходной границы снова прошли 2 720 сравнений. На обеих машинах уже были компиляторы. В Linux потребовалось отдельно подключить ранее установленный CMake 3.28.4, поскольку системный каталог его не содержал. В этой проверке используется только самостоятельная часть задания на C++17.
+
 ### Повторная проверка
 
 [Подготовка пакетов](../../Packaging/README.md) описывает команды для испытаний Full и перехода между двумя версиями. Для проверки ведомости запустите в корне проекта следующие команды.
@@ -142,12 +150,14 @@ python -B Scripts/ResearchPortal/progress.py --sources
 
 ## EN
 
-Stage 14 remains open. Versions 0.0.0.1–0.0.0.6 are local test media. The [evidence](DeliveryEvidence.json) binds Full and Lite to the same component index per platform and version. The embedded launcher, console, Fig5 and Developer example were exercised on Windows and both Linux targets. Iris2022 received a configuration check here. Two Linux Designer runs used an external offscreen plugin.
+Stage 14 remains open. Versions 0.0.0.1–0.0.0.7 are local test media. The [evidence](DeliveryEvidence.json) binds Full and Lite to the same component index per platform and version. The embedded launcher, console, Fig5 and Developer example were exercised on Windows and both Linux targets. Iris2022 received a configuration check here. Two Linux Designer runs used an external offscreen plugin.
 
 A browser run on Windows and another on Linux produced identical 230,400-byte traces. Reopening kept the first answer and receipt without submitting new work. Linux used an instrumented offscreen wizard with the original launcher and calculation programs. All three upgrade trials retained 33 personal files after rollback, reactivation and removal. The standalone C++17 signal check used preinstalled compilers. Only the Linux compilation runs had isolated networking.
 
 In a separate C++ trial the project amplitude remained 0.75. Changing the implementation halved the output on exactly nine of 24 ticks. Six pairs of signals from Linux 0.0.0.4 and Windows 0.0.0.6 matched after line ending normalization. Both standard consoles rejected the missing class. The private builds relied on preinstalled compilers and additional link inputs outside the medium. Offline transfer and independent learner performance remain unverified.
 
 In separate Windows and Linux Qt 6 trials, both the running portal and a Designer session with an unsaved change blocked an update. After saving and updating, all seven documents and the first answer survived on each platform. Both trials used an offscreen Qt plugin and controlled test-process exits. [Legacy migration](../../Packaging/Installer/Migration.md) covered copies from the previous installer. A sibling parameter file failed to load in 0.0.0.3. A separately rebound copy produced the expected signal. Windows 0.0.0.5 and 0.0.0.6 resolved the original sibling reference and produced the same three signals as the local copy. Tests of [historical formats](../../Packaging/Installer/HistoryValidation.md) covered 32 cases per platform, including ten expected refusals. The two-channel cases were synthetic. Windows monitored write events. Linux compared snapshots. A live legacy installation was outside this trial.
+
+Version 0.0.0.7 separated the course library factory. Each of the two Full trials completed 19 steps. Both Designers reproduced their console signals on a separate Windows desktop and in an isolated Linux session with an external Qt plugin. A second Linux build reproduced the same media after the installer refused a system path. The Windows test suite passed eight checks after the offscreen plugin path was supplied to the copied test executable. The 20 sample files extracted on Windows matched both indexes. On both hosts the C++17 check caught the extra tick and passed after the original boundary was restored. The compilers and CMake were already available.
 
 The clean Windows guest was powered off during GUI startup and testing is deferred. Its earlier checks are partial. On the unmodified Ubuntu Core 22 filesystem, the [Full companion](../../Packaging/LinuxFull/README.md) and a private Lite trial for 0.0.0.4 supplied 31 additional libraries on the medium. Starting Setup directly still returned 127. Both console trials reproduced Fig5 and Example01. Lite used a loopback server and a temporary copy of the certificate bundle. A desktop session and an external delivery server remain untested. Full 0.0.0.6 repeated the console checks on a Windows and a Linux host with preinstalled software. Linux additionally exercised the Designer with an external offscreen plugin. The [test instructions](../../Packaging/README.md) cover reproducing the trials. The consistency checks above neither install software nor authorize publication.

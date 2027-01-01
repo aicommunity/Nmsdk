@@ -1824,5 +1824,94 @@
     "mediaOnly": false,
     "offlineTransfer": false,
     "userTrial": false
+  },
+  "factory": {
+    "version": "0.0.0.7",
+    "source": {
+      "Factory.cpp": "532d3ffd525adc862e516fae61ba290637c60c2b4af710023d08b5cdbc5bf4c9",
+      "Factory.h": "4d6c17b44ba19f9199f27bd677c757da25dc2d2428821e76ff64583f6afd921b"
+    },
+    "exampleFiles": 20,
+    "profileEntries": 195,
+    "assetReview": "ddcf914a26e152e4bd8a3b3956d64cb731dd82cbf59c16eb61cec754d4bfa275",
+    "hosts": {
+      "Win": {
+        "plan": "99ac37e3b52820ae7297a0388d3f6a5187b700db5094d6dc01acdf46437ad201",
+        "layout": "9097b811ac050c11b5d82f27c37cd62fbefe72e34d6605bdb61ad4719a261361",
+        "verify": "3f144da03d6bfd08767fd2fa4f1cee4597446e81d761fb33a48f83b2e1d4470f",
+        "full": "8ba3a2f77875acb6effd9a15a990890bc7854ff21e4f06e18564eb6babe564f5",
+        "lite": "b385e7ae59956d0a0d0b5e562670bf088c7cee912df5ce9d1116b2bbc66e7bc0",
+        "report": "c100a8840ed1ed28e8b75f6ba1ca3de77b059ca29a6aee7dc8916fdd8a87e941",
+        "base": 2413,
+        "withDeveloper": 2492,
+        "calls": 19,
+        "installedGuiMatches": {
+          "Stimulus": "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+          "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+          "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+          "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+        },
+        "removed": true,
+        "cleanSystem": false,
+        "isolatedNetwork": false,
+        "externalOffscreen": null,
+        "example": {
+          "report": "7e0885ded26c351b1f53df749a36881f92741afbfff50411d11db8e5212d2e4a",
+          "compilerPreinstalled": true,
+          "fullComponentBuild": false,
+          "restored": true,
+          "codes": [
+            0,
+            8,
+            0
+          ],
+          "original": "d34113488f82647929aa70a4dcf7b0a00a8f6c9cac2eb7f95fdda501468150e0",
+          "changed": "52e0b026a9131edab4657086bff9167bc2c3e36da7bedc1d30c1f45d73300b28"
+        }
+      },
+      "L12": {
+        "plan": "2a0cee11e152036fcff128744190053b028cd9ba47e7f23c4f1e0ebc954a8bfd",
+        "layout": "c271cde7e5278c2ac78d6315cf1efd1c2088387410b21858073664dea0d7c850",
+        "verify": "b03609c740ffdbe4274ac19ad2e1007b922bae392430ae4ad066a772fcd58dfc",
+        "full": "2abede196bcb74a54dda139f0759f061bd8083a4789711aa14c14b3e5d030502",
+        "lite": "1c9e6b9897930ea38dac39569d5f0d0d4895a86bf8e6aa6dc1725dd355a14f91",
+        "report": "e15060d456865a33600184a749d633e77ac6a8bb412aedd50823e259b518c521",
+        "base": 2464,
+        "withDeveloper": 2594,
+        "calls": 19,
+        "installedGuiMatches": {
+          "Stimulus": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+          "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+          "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+          "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4"
+        },
+        "removed": true,
+        "cleanSystem": false,
+        "isolatedNetwork": true,
+        "externalOffscreen": "2d2db5ec445eeb1fa802b44aa5bb02f628b3977ca27f305e1dad2722f917d0b5",
+        "example": {
+          "report": "952200385367be624cc76edee1b73c7d90f9927fb1b52b55c60b874c74f2fafd",
+          "compilerPreinstalled": true,
+          "fullComponentBuild": false,
+          "restored": true,
+          "codes": [
+            0,
+            8,
+            0
+          ],
+          "original": "d34113488f82647929aa70a4dcf7b0a00a8f6c9cac2eb7f95fdda501468150e0",
+          "changed": "52e0b026a9131edab4657086bff9167bc2c3e36da7bedc1d30c1f45d73300b28"
+        },
+        "rejectedSystemFolder": "41da71e5e7c6e27dcadce1291d9abb31e60fa5ec0cb3e0aa7fdead743035ca5f"
+      }
+    },
+    "windowsTestLogs": [
+      "2757db8506d58c7fdc1822b694cf20d3956346fe2641de689d2821e9c4b37463",
+      "8465eedf79350651f770cd6caa9c9dab66ca3aff9b275fbaee02b894577c6404"
+    ],
+    "windowsPassed": [
+      7,
+      8
+    ]
   }
 }
