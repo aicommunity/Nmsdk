@@ -3,7 +3,7 @@
 
 namespace nm::setup::model {
 
-enum class Operation { install, developer, update, rollback, remove, check, verify };
+enum class Operation { install, developer, update, rollback, remove, check, verify, change };
 bool needsMedium(Operation);
 const char* command(Operation);
 const char* title(Operation);
@@ -18,12 +18,14 @@ struct Request {
     Media media = Media::full;
     std::vector<LiteOrigin> origins;
     fs::path scratch; // lite only, defaults to store.parent
+    selection::Choices requested{};
     bool verifyDeveloper = false; // only needed for a separate verification of Lite
 };
 struct Preview {
     bool confirmation = false;
     bool resumingRemoval = false;
-    std::string previous, version, pin;
+    std::string previous, version, pin, activation;
+    selection::Choices requested{}, previousRequested{};
     bool previousDeveloper = false;
     bool previousStandalone = false;
     bool standalone = false;

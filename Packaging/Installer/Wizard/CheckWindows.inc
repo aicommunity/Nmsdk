@@ -14,6 +14,13 @@
     void abort(){SendMessageW(close,BM_CLICK,0,0);}
     void approve(){SendMessageW(confirm,BM_CLICK,0,0);}
     void extension(){SendMessageW(addon,BM_CLICK,0,0);}
+    void toggle(std::size_t i){ SendMessageW(choices.at(i),BM_CLICK,0,0); }
+    selection::Choices checked() const {
+        selection::Choices result;
+        for (std::size_t i=0;i<choices.size();++i)
+            result.set(i,choices[i] && chosen(choices[i]));
+        return result;
+    }
     bool enabled(){return IsWindowEnabled(next)!=FALSE;}
     std::string pageText(){return value(details);}
     void capture(const std::string& number){

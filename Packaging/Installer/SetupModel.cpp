@@ -9,13 +9,14 @@ namespace nm::setup::model {
 using detail::require;
 
 bool needsMedium(Operation op) {
-    return op == Operation::install || op == Operation::developer ||
+    return op == Operation::install || op == Operation::change || op == Operation::developer ||
            op == Operation::update || op == Operation::verify;
 }
 
 const char* command(Operation op) {
     switch (op) {
     case Operation::install: return "install";
+    case Operation::change: return "change";
     case Operation::developer: return "developer";
     case Operation::update: return "update";
     case Operation::rollback: return "rollback";
@@ -29,6 +30,7 @@ const char* command(Operation op) {
 const char* title(Operation op) {
     switch (op) {
     case Operation::install: return "Установка базовой версии";
+    case Operation::change: return "Изменение состава установки";
     case Operation::developer: return "Добавление средств разработчика";
     case Operation::update: return "Обновление с сохранением прежней версии";
     case Operation::rollback: return "Возврат к предыдущей версии";
@@ -45,6 +47,12 @@ const char* phaseText(const std::string& phase) {
     if (phase=="console") return "Проверяем консоль и её библиотеки";
     if (phase=="designer") return "Проверяем Проектировщик и справку";
     if (phase=="examples") return "Проверяем примеры и исходные данные";
+    if (phase=="common") return "Проверяем общие файлы выпуска";
+    if (phase=="portal") return "Проверяем общую веб-программу";
+    if (phase=="control") return "Проверяем управление расчётами";
+    if (phase=="compute") return "Проверяем вычислительный сервер";
+    if (phase=="course") return "Проверяем материалы курса";
+    if (phase=="publications") return "Проверяем разборы публикаций";
     if (phase=="base") return "Получаем и проверяем базовые файлы";
     if (phase=="developer") return "Получаем и проверяем дополнение разработчика";
     if (phase=="prepared") return "Сверяем подготовленные файлы";
@@ -58,6 +66,8 @@ std::string explain(const Error& e) {
     const std::string reason = e.what();
     // Errors owned by the UI and transport use Russian text without filenames.
     if (!reason.empty() && static_cast<unsigned char>(reason.front())>=128) return reason;
+    if (reason=="component medium required")
+        return "Выбор отдельных компонентов требует комплекта Lite или Full с описью версии 3.";
     if (reason=="different distribution")
         return "Проверьте тип комплекта. Для отдельной установки NeuroModeler нужен её автономный архив. Добавление Developer здесь недоступно.";
     if (reason=="release not approved" || reason=="unexpected layout digest")
@@ -105,10 +115,12 @@ void account(Preview& p, const detail::Layout& layout, bool developer) {
 }
 
 Source source(const Request& r, const std::string& pin, const Callbacks& callbacks) {
-    if (r.media != Media::lite) return {r.medium,pin,r.media,{}};
+    if (r.media != Media::lite) return {r.medium,pin,r.media,{},r.requested};
     LiteOptions options;
     options.progress = callbacks.transfer;
-    return liteSource(r.store, r.medium, pin, r.origins, r.scratch, callbacks.hooks, options);
+    auto src = liteSource(r.store, r.medium, pin, r.origins, r.scratch, callbacks.hooks, options);
+    src.requested = r.requested;
+    return src;
 }
 
 fs::path slot(const Store& store, const std::string& id) {
@@ -118,9 +130,7 @@ fs::path slot(const Store& store, const std::string& id) {
 }
 
 detail::Layout loadSlot(const Store& store, const std::string& id) {
-    auto layout = detail::load(store, slot(store,id)/"layout.json",id.substr(0,64));
-    require(!layout.standalone || id.back()=='b', "different distribution");
-    return layout;
+    return detail::installed(store,slot(store,id),id);
 }
 
 std::string generation(const Store& store, bool resuming) {
@@ -150,6 +160,8 @@ Plan::Plan(Request request, const Callbacks& callbacks) : input_(std::move(reque
     authorize(store);
     const bool verifying = op == Operation::verify;
     const bool lite = input_.media == Media::lite;
+    require(input_.requested.none() || verifying || op==Operation::install || op==Operation::change,
+            "Новый состав можно выбрать только при установке, изменении или проверке носителя.");
     require(lite || input_.media == Media::full || input_.media == Media::standalone, "Неизвестный тип поставки.");
     require(!input_.verifyDeveloper || (verifying && lite),
             "Отдельный выбор проверки дополнения доступен только для Lite.");
@@ -173,6 +185,7 @@ Plan::Plan(Request request, const Callbacks& callbacks) : input_(std::move(reque
             previous = loadSlot(store,versions.front());
             p.previous = previous.version;
             p.previousStandalone = previous.standalone;
+            p.previousRequested = previous.requested;
             p.previousDeveloper = versions.front().back() == 'd';
         }
     }
@@ -195,6 +208,9 @@ Plan::Plan(Request request, const Callbacks& callbacks) : input_(std::move(reque
             require(versions.size()>1, "no previous release",Code::unavailable);
         const auto& id = versions[op==Operation::rollback ? 1 : 0];
         auto selected = loadSlot(store,id);
+        require(selected.standalone==previous.standalone, "different distribution");
+        p.activation = id;
+        p.requested = selected.requested;
         p.version = selected.version;
         p.standalone = selected.standalone;
         p.pin = selected.pin;
@@ -211,21 +227,36 @@ Plan::Plan(Request request, const Callbacks& callbacks) : input_(std::move(reque
     // Compute only a lookup key. detail::medium separately checks membership in
     // Store::approved and validates the index, platform, setup and medium tree.
     p.pin = detail::hashText(detail::readText(input_.medium/"layout.json",16u*1024u*1024u));
-    const auto selected = detail::medium(store,source(input_,p.pin,callbacks),hooks);
+    auto selected = detail::medium(store,source(input_,p.pin,callbacks),hooks);
     p.version = selected.version;
     p.standalone = selected.standalone;
-    if (op==Operation::developer || op==Operation::update)
+    if (op==Operation::developer || op==Operation::update || op==Operation::change)
         require(previous.standalone == p.standalone && !(p.standalone && op==Operation::developer),
                 "different distribution", Code::changed);
+    if (selected.components) {
+        require(op!=Operation::developer && !input_.verifyDeveloper,
+                "Выберите Developer в составе установки или используйте изменение состава.");
+        if (op==Operation::change)
+            require(previous.components && previous.pin==p.pin && previous.requested!=input_.requested,
+                    "Для изменения состава нужен тот же выпуск и другой набор компонентов.",Code::changed);
+        if (verifying && !lite && input_.requested.none()) input_.requested=selection::preset(selection::Preset::complete);
+        p.requested = op==Operation::update ?
+            (previous.components ? previous.requested : selection::legacy(p.previousDeveloper)) : input_.requested;
+        require(p.requested.any(),"Укажите набор или хотя бы один компонент установки.");
+        detail::selectParts(selected,p.requested);
+    } else {
+        require(op!=Operation::change && !previous.components, "component medium required");
+    }
     if (op == Operation::developer)
         require(previous.pin == p.pin && !p.previousDeveloper,
                 "Для дополнения нужна базовая установка того же выпуска без средств разработчика.",Code::changed);
     if (op == Operation::update)
         require(selected.number > previous.number, "Для обновления выберите более новую версию.", Code::changed);
-    p.developer = verifying ? (!p.standalone && (!lite || input_.verifyDeveloper)) :
+    p.developer = selected.components ? selected.parts.count("developer")!=0 : verifying ? (!p.standalone && (!lite || input_.verifyDeveloper)) :
                   (op==Operation::developer || p.previousDeveloper);
     account(p,selected,p.developer);
-    const auto id = p.pin + (p.developer ? "d" : "b");
+    const auto id = detail::activationId(selected,p.developer);
+    p.activation = id;
     const bool known = std::find(versions.begin(),versions.end(),id) != versions.end();
     if (!verifying) {
         p.runtimeBytes = p.fileBytes;
@@ -233,8 +264,14 @@ Plan::Plan(Request request, const Callbacks& callbacks) : input_(std::move(reque
     }
     if (lite) {
         for (const auto& item : input_.origins) if (item.pin == p.pin) p.origin = item.root;
-        if (op != Operation::developer || known) p.downloadBytes += selected.base.size;
-        if (p.developer) p.downloadBytes += selected.developer.size;
+        if (selected.components) {
+            for (const auto& pair : selected.parts)
+                if (op!=Operation::change || (!known && !previous.parts.count(pair.first)))
+                    p.downloadBytes+=pair.second.size;
+        } else {
+            if (op != Operation::developer || known) p.downloadBytes += selected.base.size;
+            if (p.developer) p.downloadBytes += selected.developer.size;
+        }
     }
 }
 
@@ -264,7 +301,8 @@ Outcome Plan::execute(bool confirmed, const Callbacks& callbacks) const {
         sameActivation();
         detail::phase(hooks,"installed");
         done.version = use.version();
-        const auto layout = detail::load(store,done.version.program.parent_path()/"layout.json",shown_.pin);
+        const auto directory=done.version.program.parent_path();
+        const auto layout=detail::installed(store,directory,directory.filename().string());
         detail::verifyTree(layout,done.version.program,done.version.developer,hooks);
         detail::cancel(hooks);
     } else {
@@ -273,6 +311,7 @@ Outcome Plan::execute(bool confirmed, const Callbacks& callbacks) const {
             verifyMedium(store,src,shown_.developer,hooks);
         } else {
             const auto action = op == Operation::install ? Action::create :
+                                op == Operation::change ? Action::change :
                                 op == Operation::developer ? Action::addDeveloper : Action::update;
             done.version = install(store,src,action,hooks);
         }

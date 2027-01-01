@@ -1,0 +1,452 @@
+{
+  "localTest": true,
+  "accepted": false,
+  "cleanSystem": false,
+  "releaseAuthorized": false,
+  "syntheticContent": true,
+  "realSelections": [
+    "desktop",
+    "console",
+    "restored"
+  ],
+  "transport": "isolated-loopback-test",
+  "externalHttps": false,
+  "native": {
+    "windows": {
+      "ctestSha256": "ee8409f2cdc88c0b1d58713b1068816aa2d82730fe732eeca79ad79f731badef",
+      "full": {
+        "accepted": 107,
+        "archives": 10,
+        "fixture": true,
+        "migrations": 2,
+        "presets": 5,
+        "rejected": 22,
+        "singles": 8,
+        "target": "win-x64-qt5",
+        "web": 7
+      },
+      "integrity": {
+        "target": "win-x64-qt5",
+        "fixture": true,
+        "accepted": 11,
+        "rejected": 21,
+        "absentRoles": 5,
+        "staleSelectionRefused": true
+      },
+      "liteStepsSha256": "25e01aee908c0fdb94982186624c4711025ed3606ebce41bc361ffb8c456b757",
+      "screenshots": {
+        "gui31": "3e8ad1c8c1eafe7c1a48ac04606b8065a229f527b91f8ff3cff08b5d9cabf13d",
+        "gui32": "d5fd6e9d6b415146c4f9240beda3788bfb2154b9f6a5033da764f314bff7498d",
+        "gui33": "669e82226abed4b7cec0cb766c2214ad321d99e13287ab638a02391c8f6494ab",
+        "gui34": "935684675781f88e4c98c50383fb98f9d7c15e7b932651fbda0a8b745252d49f"
+      },
+      "verifiedSha256": "65adad146940d948ce3cb28b974c7b69d37b26d4a02537f54f632f97ad9970bb",
+      "trial": {
+        "archive": "d1e2fc5270ee6fdbc14e1bf3462a278e1c20e598ab2a997fdf303aeaef1ef913",
+        "calls": [
+          [
+            "desktop",
+            0,
+            "150478f64d074b204f6b5a9afe4e0dfa59ed852ef9bb2536ebb2feb53b9c0029",
+            "bbc5ac6c6520587819374d7d5d430feb96764a59bbdbbd7aecb09a5da47ed70d"
+          ],
+          [
+            "desktop-open",
+            0,
+            "282b2c97dd4181c2463160c51899aefcb716f0152e0bed6227f5107c33d536fc",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "desktop-run",
+            0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "desktop-check",
+            0,
+            "6b92fc1360343d9d6237e707184d9ecfb815f0c9f889b628bdf8914f426fac27",
+            "e3c40e4e2d5f1e5dd1ebc89ee1260a1deaf6ccae16e028c1279168c1d831c18f"
+          ],
+          [
+            "console",
+            0,
+            "f66d083a4b029c245fb8579f3bc533961171fe0cc286ecd3eccf6447cda6d1fa",
+            "7f37c74c21b1838d969fb40dca13c00d6a69b26ff3342bd27a6aed9a2db1463a"
+          ],
+          [
+            "console-open",
+            0,
+            "282b2c97dd4181c2463160c51899aefcb716f0152e0bed6227f5107c33d536fc",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "console-run",
+            0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "console-check",
+            0,
+            "e18397bcb24851b3bdd0b548ad07269ede2d4d0ceb72f58f72178c9faf25a861",
+            "e3c40e4e2d5f1e5dd1ebc89ee1260a1deaf6ccae16e028c1279168c1d831c18f"
+          ],
+          [
+            "restored",
+            0,
+            "cfb47679f788de2bd8a23f04ba29f9bf8fc23b10b5defd544c466a1490e4325a",
+            "74a6bfd5cddabfcd89e27f9a92e3481cd3946b1b7db818a7fd2b1133338c5faa"
+          ],
+          [
+            "restored-open",
+            0,
+            "282b2c97dd4181c2463160c51899aefcb716f0152e0bed6227f5107c33d536fc",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "restored-run",
+            0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "restored-check",
+            0,
+            "611dec8bc6bb5fe796e3815600848f147529e96e2f52de8278713106f39e9f6a",
+            "e3c40e4e2d5f1e5dd1ebc89ee1260a1deaf6ccae16e028c1279168c1d831c18f"
+          ],
+          [
+            "remove",
+            0,
+            "2c5ff56dcec389d5a071652a9d3e1ca237af04d9bd96810326f2554e64574a29",
+            "7a4cbe6e6952d2eeb74097c9321cd8bd79d1852863664bac02f937a0e3e239f9"
+          ]
+        ],
+        "cleanSystem": false,
+        "counts": {
+          "console": 26,
+          "desktop": 2409,
+          "restored": 2409
+        },
+        "fixture": true,
+        "fixturePin": "f425a337d0ca18b9d0b7255a9301363147eb074d8ee22a16c79b544e6c316aed",
+        "preserved": true,
+        "releaseAuthorized": false,
+        "removed": 2435,
+        "runs": {
+          "console": {
+            "lf": "746b19e37ac502bd4b3a10153e5b0a3b888c455e06a4c180e066be5b8af5dd04",
+            "maxError": 0.0,
+            "packed": "ab589ba1f938f4393b8def99c46b6e0f7b78277222372545a49e087562bfc5a0",
+            "rows": 800
+          },
+          "desktop": {
+            "lf": "746b19e37ac502bd4b3a10153e5b0a3b888c455e06a4c180e066be5b8af5dd04",
+            "maxError": 0.0,
+            "packed": "ab589ba1f938f4393b8def99c46b6e0f7b78277222372545a49e087562bfc5a0",
+            "rows": 800
+          },
+          "restored": {
+            "lf": "746b19e37ac502bd4b3a10153e5b0a3b888c455e06a4c180e066be5b8af5dd04",
+            "maxError": 0.0,
+            "packed": "ab589ba1f938f4393b8def99c46b6e0f7b78277222372545a49e087562bfc5a0",
+            "rows": 800
+          }
+        },
+        "setup": "0d12f4c611ed13cd666519291e756073a92fe97b73c72c2623c27281166fdff9",
+        "slots": [
+          "e78b0b1576b664d73dd0639a34c5c7f99951122757b7895b4cf50ae4db346849b",
+          "b8783cb717123e56e3cbeb8ae760a999a1f80d67a761a4ca1b49f717557254a9b",
+          "e78b0b1576b664d73dd0639a34c5c7f99951122757b7895b4cf50ae4db346849b"
+        ],
+        "sourceLayout": "1562bb5677b525165dbdf39d193526785d6422a392d6e0cb163e83c0f7be0232",
+        "target": "win-x64-qt5",
+        "version": "0.0.0.9"
+      }
+    },
+    "linux": {
+      "ctestSha256": "5f2f9d48da11716382f5184a7175de8c3b5aa527420f8b41c4f81893489133c8",
+      "full": {
+        "accepted": 107,
+        "archives": 10,
+        "fixture": true,
+        "migrations": 2,
+        "presets": 5,
+        "rejected": 22,
+        "singles": 8,
+        "target": "linux-x64-qt6",
+        "web": 7
+      },
+      "integrity": {
+        "target": "linux-x64-qt6",
+        "fixture": true,
+        "accepted": 11,
+        "rejected": 21,
+        "absentRoles": 5,
+        "staleSelectionRefused": true
+      },
+      "liteStepsSha256": "bbe87a5a9d6be02dd6fb0d8b579de9416b52634c264fd7149e093670687f857c",
+      "screenshots": {
+        "gui31": "49e77d07182237515badd504f75e8a408d7a18549244d03e739e2d0ed4b0220d",
+        "gui32": "a53aeea9ff9142beb52f8ee10735fa8afac433bbcf3568a7b40333d2a5ec024d",
+        "gui33": "67cf7360fc276baf158c0ad1cfa8c3fde92170f78f5390b0460b02b906ca6922",
+        "gui34": "1af212d8f0191c141a28ad346c07fd08f13d73ae080660cfd650b1fed894fa63"
+      },
+      "verifiedSha256": "07ee31422a76f8b2c8116e11b8c9e5b0acebfacc0695c0a8bb8332975688bead",
+      "trial": {
+        "archive": "569b94a9d8942651636244857ae8132329387f1530dc0748ac7d284862a36fb9",
+        "calls": [
+          [
+            "desktop",
+            0,
+            "f65710de0675802dc178594d90562726c752a3d8781fc72bb3313064b9073d53",
+            "277239f20c229b02aeb1e7122eb6bc82b4c4d64d9c2e866206ffc2ebcdf82094"
+          ],
+          [
+            "desktop-open",
+            0,
+            "e308b528673d84c18aeb959372e34656302491b4c7975196d09848332c420c9b",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "desktop-run",
+            0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "desktop-check",
+            0,
+            "6aa8189631bc45b8dd11dc5bd38d5371d397d11a495a1a80590b39e4154deffd",
+            "d177ab388b2eb3d1451a43252b8f6227cd169fd0816cfb71e6769693b97a1c3f"
+          ],
+          [
+            "console",
+            0,
+            "1db34e70bc7157d195de4f3dbabcbc64a9698bd9e68a614c273a1a757ed0d04b",
+            "df49983744007994d458321f0b431a359a7876146735b867be49c4bd42631f75"
+          ],
+          [
+            "console-open",
+            0,
+            "e308b528673d84c18aeb959372e34656302491b4c7975196d09848332c420c9b",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "console-run",
+            0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "console-check",
+            0,
+            "8bfe632d29424628b534888d429603ea4e8adae84db89c8c42d5d463f84b77c9",
+            "d177ab388b2eb3d1451a43252b8f6227cd169fd0816cfb71e6769693b97a1c3f"
+          ],
+          [
+            "restored",
+            0,
+            "38d2df7f4452838eed4a692bcd032d8b18a47eebd0ef731be6c2b4d1b4930575",
+            "eb4356e6089be15c885348b7c76d6d571860413943c9395730b2b7d954d74efe"
+          ],
+          [
+            "restored-open",
+            0,
+            "e308b528673d84c18aeb959372e34656302491b4c7975196d09848332c420c9b",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "restored-run",
+            0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "restored-check",
+            0,
+            "0aaead1d63763ba76ba9872ff52ca2e58455966b8dab0f3edb1904d41d14a53a",
+            "d177ab388b2eb3d1451a43252b8f6227cd169fd0816cfb71e6769693b97a1c3f"
+          ],
+          [
+            "remove",
+            0,
+            "e3710190d2a083847ba5487d9f03ccdc4de9088dcc4bee84f3aeaa6554590ba1",
+            "51ce8fcdb31363905572a323beadce804e579c8a38d5e739e24e72e68c3a75c0"
+          ]
+        ],
+        "cleanSystem": false,
+        "counts": {
+          "console": 39,
+          "desktop": 2453,
+          "restored": 2453
+        },
+        "fixture": true,
+        "fixturePin": "16a97422d046501f51a8726e2ba9708a41cab124e3f147a73b54633d611fad11",
+        "preserved": true,
+        "releaseAuthorized": false,
+        "removed": 2492,
+        "runs": {
+          "console": {
+            "lf": "746b19e37ac502bd4b3a10153e5b0a3b888c455e06a4c180e066be5b8af5dd04",
+            "maxError": 0.0,
+            "packed": "ab589ba1f938f4393b8def99c46b6e0f7b78277222372545a49e087562bfc5a0",
+            "rows": 800
+          },
+          "desktop": {
+            "lf": "746b19e37ac502bd4b3a10153e5b0a3b888c455e06a4c180e066be5b8af5dd04",
+            "maxError": 0.0,
+            "packed": "ab589ba1f938f4393b8def99c46b6e0f7b78277222372545a49e087562bfc5a0",
+            "rows": 800
+          },
+          "restored": {
+            "lf": "746b19e37ac502bd4b3a10153e5b0a3b888c455e06a4c180e066be5b8af5dd04",
+            "maxError": 0.0,
+            "packed": "ab589ba1f938f4393b8def99c46b6e0f7b78277222372545a49e087562bfc5a0",
+            "rows": 800
+          }
+        },
+        "setup": "1df300844111783c2507e57d769e17ff46de1dec0fd6d39a9d94c00c985def20",
+        "slots": [
+          "b7da7f3baa44053d0ce1940f136887d8c14e71a352efcca94fef05a53b8baf5db",
+          "4e11e9e5631518639a1a1b0ba8e6d0ec2e670ee91b1722879ff5ed3263f81981b",
+          "b7da7f3baa44053d0ce1940f136887d8c14e71a352efcca94fef05a53b8baf5db"
+        ],
+        "sourceLayout": "6e73f363d141ee262de497fd408396d3f3e8af301eb13fc190a233c1bc950f09",
+        "target": "linux-x64-qt6",
+        "version": "0.0.0.7"
+      }
+    }
+  },
+  "lite": {
+    "steps": 32,
+    "requests": 87,
+    "operations": [
+      {
+        "action": "install",
+        "selection": "reading",
+        "requests": [
+          "common",
+          "course",
+          "portal",
+          "publications"
+        ]
+      },
+      {
+        "action": "change",
+        "selection": "course,control",
+        "requests": [
+          "console",
+          "control"
+        ]
+      },
+      {
+        "action": "change",
+        "selection": "reading",
+        "requests": []
+      },
+      {
+        "action": "change",
+        "selection": "course,control",
+        "requests": []
+      },
+      {
+        "action": "update",
+        "selection": null,
+        "requests": [
+          "common",
+          "console",
+          "control",
+          "course",
+          "portal"
+        ]
+      }
+    ],
+    "verifyRequests": 76
+  },
+  "wizardChecks": [
+    "component Full distinguished from standalone",
+    "manual standalone path preserves update",
+    "legacy path preserves verification",
+    "no implicit conversion of Developer to change",
+    "no implicit conversion of change to Developer",
+    "component path preserves install and external pin",
+    "changed path cannot approve its own index",
+    "no legacy Developer shortcut on component Lite",
+    "preset checkboxes",
+    "preset checkboxes",
+    "preset checkboxes",
+    "preset checkboxes",
+    "preset checkboxes",
+    "empty selection blocked",
+    "Developer dependencies are automatic",
+    "Lite preview without downloads",
+    "back preserves requested choices",
+    "editable reading preset",
+    "review edited selection before consent",
+    "reading only after publication installation",
+    "reading index routes to portal without dispatcher",
+    "change starts with installed selection",
+    "control dependencies",
+    "change review compares both selections",
+    "designer and practice without reading",
+    "practice index routes to dispatcher",
+    "verify changed installation",
+    "remove without autostart"
+  ],
+  "linuxHostReplay": {
+    "previousRevision": "567851194dee8971715d0c47eed8a599d5c1458b",
+    "previousSources": {
+      "Packaging/Installer/Wizard.cmake": "0705c2494d162fc26c1654cdfb002be60d079df14ba9b89b5e9d649a57548e7d",
+      "Packaging/Installer/Wizard/Linux.cpp": "d23927bbd45f827c4fb1d83ca71dee4e69a3664002a072f81e5d9a16a3cf65ce"
+    },
+    "sources": {
+      "Packaging/Installer/Wizard.cmake": "0705c2494d162fc26c1654cdfb002be60d079df14ba9b89b5e9d649a57548e7d",
+      "Packaging/Installer/Wizard/Linux.cpp": "c8c706464757f0277d8493b61d9c5ca8909302f82de68d6e336c363f67f1cc8d"
+    },
+    "ui": {
+      "Qt6": {
+        "hostQt": 6,
+        "sequence": [
+          6,
+          5,
+          6
+        ],
+        "checked": 17,
+        "test": "InstallCore.Wizard",
+        "log": "daeed552bfe11befb174e30a4edfbe509a6e2b689337f79760c20033a2cc297d",
+        "result": "cc43e02cb2f2e6ae188d57c11b4f9286386b2e18f36dcf95ac701f59cba3e2c6"
+      },
+      "Default": {
+        "hostQt": 5,
+        "sequence": [
+          5,
+          6,
+          5
+        ],
+        "checked": 17,
+        "test": "InstallCore.Wizard",
+        "log": "9f56f81e92f1f3adf6507b087c8a5715d81a0343fbed3cda6f0e1f0a6e369b4c",
+        "result": "f78ef76575d88dde8a9ae84e263ddc6fcf792889f8ba73e43e5030721dd699b8"
+      },
+      "Qt5": {
+        "hostQt": 5,
+        "sequence": [
+          6,
+          5,
+          6
+        ],
+        "checked": 17,
+        "test": "InstallCore.Wizard",
+        "log": "d04c1e62a4b10f68ed3462fe6cd9291124efd81b7315707e9b6a67d4a41e45ce",
+        "result": "cc43e02cb2f2e6ae188d57c11b4f9286386b2e18f36dcf95ac701f59cba3e2c6"
+      }
+    },
+    "invalid": {
+      "value": 7,
+      "rc": 1
+    },
+    "invalidLog": "b5d84b65030cd4237b41731043d0f3ff7856e200bb909f267e324d288f1499e7"
+  }
+}

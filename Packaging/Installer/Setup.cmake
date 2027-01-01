@@ -36,8 +36,20 @@ if(BUILD_TESTING)
         COMMAND "${Python3_EXECUTABLE}" -I -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/desktop_setup.py"
             --layout "${NMSDK_LAYOUT_DIR}" --work "${CMAKE_CURRENT_BINARY_DIR}"
             --production "$<TARGET_FILE:NeuroModelerSetup>" ${_desktop_driver})
-    set_tests_properties(InstallCore.Standalone PROPERTIES TIMEOUT 150)
+    set(_component_args --layout "${NMSDK_LAYOUT_DIR}" --work "${CMAKE_CURRENT_BINARY_DIR}"
+                        --production "$<TARGET_FILE:NeuroModelerSetup>")
+    add_test(NAME InstallCore.Components
+        COMMAND "${Python3_EXECUTABLE}" -I -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/parts_setup.py"
+            ${_component_args} ${_desktop_driver})
+    add_test(NAME InstallCore.ComponentsLite
+        COMMAND "${Python3_EXECUTABLE}" -I -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/parts_setup.py"
+            ${_component_args} --loopback "$<TARGET_FILE:InstallSetupLoopbackTest>")
+    add_test(NAME InstallCore.ComponentsIntegrity
+        COMMAND "${Python3_EXECUTABLE}" -I -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/parts_integrity.py"
+            ${_component_args})
+    set(_component_tests InstallCore.Standalone InstallCore.Components InstallCore.ComponentsLite InstallCore.ComponentsIntegrity)
+    set_tests_properties(${_component_tests} PROPERTIES TIMEOUT 150)
     if(NOT WIN32 AND TARGET InstallStartUiTest)
-        set_tests_properties(InstallCore.Standalone PROPERTIES ENVIRONMENT "WIZARD_TEST_QT=${_payload_qt}")
+        set_tests_properties(${_component_tests} PROPERTIES ENVIRONMENT "WIZARD_TEST_QT=${_payload_qt}")
     endif()
 endif()

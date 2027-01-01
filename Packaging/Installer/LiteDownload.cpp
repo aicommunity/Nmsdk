@@ -478,9 +478,17 @@ struct Download {
         require(!active.test_and_set(), "Загрузка уже выполняется", Code::busy);
         struct Release { std::atomic_flag& flag; ~Release() { flag.clear(); } } release{active};
         detail::cancel(hooks);
-        require(key == "payload/base.zip" || key == "payload/developer.zip", "Неизвестный пакет Lite");
         const auto layout = detail::load(store, medium / "layout.json", pin);
-        const auto& expected = key == "payload/base.zip" ? layout.base : layout.developer;
+        const detail::Blob* part = nullptr;
+        if (layout.components) {
+            for (const auto& pair : layout.parts)
+                if (key=="payload/"+pair.first+".zip") part=&pair.second;
+        } else if (!layout.standalone) {
+            if (key=="payload/base.zip") part=&layout.base;
+            if (key=="payload/developer.zip") part=&layout.developer;
+        }
+        require(part!=nullptr, "Неизвестный пакет Lite");
+        const auto& expected = *part;
         require(expected.size == size && expected.sha == sha, "Пакет не соответствует выбранному выпуску", Code::changed);
         auto& existing = cache[key];
         if (existing) {
@@ -501,7 +509,7 @@ struct Download {
                 sink.report(TransferPhase::starting);
                 transfer(origin, sink);
                 auto spool = sink.validate(sha);
-                auto finished = spool->directory / (key == "payload/base.zip" ? "base.zip" : "developer.zip");
+                auto finished = spool->directory / fs::path(key).filename();
                 detail::cancel(hooks);
                 detail::publish(spool->path, finished, false);
                 spool->path.swap(finished);

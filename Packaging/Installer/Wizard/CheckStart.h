@@ -40,6 +40,125 @@ int checkStart(UI& ui) {
     std::ifstream("input.txt")>>pin;
     ui.put(Destination,install.u8string());
     ui.put(Pins,pin);
+    if (ui.task().form.componentMedium) {
+        using C=selection::Component;
+        using P=selection::Preset;
+        auto choices=[&](Field field) {
+            for (const auto& row:ui.task().page().fields) if (row.id==field) return row.options;
+            return std::vector<std::string>{};
+        };
+        auto contains=[&](const std::string& value){return ui.pageText().find(value)!=std::string::npos;};
+        const auto actions=choices(ActionId);
+        require(!ui.task().form.desktopMedium && actions.size()==7 && actions[1]==title(Operation::change)
+                && choices(Format).size()==2,"component Full distinguished from standalone");
+        // Inert prefixes exercise presentation changes only. Neither document
+        // is approved or used to install files. The real medium still needs its pin.
+        const auto legacy=home/"legacy", desktop=home/"desktop";
+        fs::create_directories(legacy/"payload");
+        fs::create_directories(desktop/"payload");
+        std::ofstream(legacy/"layout.json")<<"{\"files\":{},\"schema\":1}";
+        std::ofstream(desktop/"layout.json")<<"{\"distribution\":\"standalone\",\"schema\":2}";
+        auto switchTo=[&](const fs::path& dir){
+            ui.put(Medium,dir.u8string());ui.go();wait(Stage::edit);
+        };
+        auto& form=ui.task().form;
+        const auto full=home/"01/Full";
+        ui.choose(ActionId,2);
+        switchTo(desktop);
+        require(form.desktopMedium && form.action==1 && choices(ActionId).at(1)==title(Operation::update),
+                "manual standalone path preserves update");
+        ui.choose(ActionId,4);
+        switchTo(legacy);
+        require(!form.desktopMedium && !form.componentMedium && form.action==5 && choices(Format).size()==3,
+                "legacy path preserves verification");
+        ui.choose(ActionId,1);
+        switchTo(full);
+        require(form.componentMedium && form.action<0 && !ui.enabled() && !fs::exists(install),
+                "no implicit conversion of Developer to change");
+        ui.choose(ActionId,1);
+        switchTo(legacy);
+        require(form.action<0 && !ui.enabled(),"no implicit conversion of change to Developer");
+        ui.choose(ActionId,0);
+        const std::string foreign(64,pin==std::string(64,'a')?'b':'a');
+        ui.put(Pins,foreign);
+        switchTo(full);
+        require(form.action==0 && form.componentMedium && form.text[Pins]==foreign &&
+                form.text[Destination]==install.u8string(),"component path preserves install and external pin");
+        ui.go();wait(Stage::components);
+        ui.go();wait(Stage::failed);
+        require(!fs::exists(install) && contains("сумм"),"changed path cannot approve its own index");
+        ui.go();wait(Stage::edit);
+        ui.put(Pins,pin);
+        ui.choose(ActionId,5);ui.choose(Format,1);
+        ui.put(Medium,(home/"01/Lite").u8string());
+        ui.put(Origin,"https://releases.example.invalid/build/");
+        ui.put(Scratch,(home/"scratch").u8string());
+        require(!ui.task().page().showAddon,"no legacy Developer shortcut on component Lite");
+        ui.go();wait(Stage::components);
+        for (std::size_t i=0;i<selection::presets.size();++i) {
+            ui.choose(PresetId,int(i));
+            require(ui.checked()==selection::preset(static_cast<P>(i)) && ui.enabled(),"preset checkboxes");
+        }
+        for (std::size_t i=0;i<selection::names.size();++i) ui.toggle(i);
+        require(ui.checked().none() && !ui.enabled(),"empty selection blocked");
+        ui.toggle(std::size_t(C::developer));
+        require(ui.checked()==selection::components({C::developer}) && contains("Проектировщик, Консоль"),
+                "Developer dependencies are automatic");
+        ui.choose(PresetId,int(P::server));
+        ui.go();wait(Stage::review);
+        require(!ui.enabled() && contains("Вычислительный узел") && contains("Консоль расчётов") &&
+                contains("https://releases.example.invalid/") && fs::is_empty(home/"scratch") &&
+                !fs::exists(install),"Lite preview without downloads");
+        ui.previous();wait(Stage::components);
+        require(ui.checked()==selection::preset(P::server),"back preserves requested choices");
+        ui.previous();wait(Stage::edit);
+        ui.choose(Format,0);ui.choose(ActionId,0);
+        ui.put(Medium,(home/"01/Full").u8string());
+        ui.go();wait(Stage::components);
+        ui.choose(PresetId,int(P::reading));
+        ui.toggle(std::size_t(C::course));
+        const auto reading=selection::components({C::publications});
+        require(ui.checked()==reading && contains("общая программа портала"),"editable reading preset");
+        ui.capture("31");
+        ui.go();wait(Stage::review);
+        require(!ui.enabled() && contains("Научные публикации") && !contains("Учебный курс") &&
+                !fs::exists(install),"review edited selection before consent");
+        ui.approve();ui.go();wait(Stage::done);
+        const std::string quit="Завершить работу мастера",designer="Запустить Проектировщик";
+        require(choices(StartMode)==std::vector<std::string>{quit,"Открыть портал для чтения"},
+                "reading only after publication installation");
+        ui.choose(StartMode,1);
+        require(contains(localUrl) && !contains("Workspace"),"reading index routes to portal without dispatcher");
+        ui.capture("32");
+        ui.previous();wait(Stage::edit);
+        ui.choose(ActionId,1);
+        ui.go();wait(Stage::components);
+        require(ui.checked()==reading && !ui.enabled(),"change starts with installed selection");
+        ui.choose(PresetId,int(P::desktop));
+        ui.toggle(std::size_t(C::control));
+        require(contains("диспетчер") && contains("Консоль расчётов") && ui.enabled(),"control dependencies");
+        ui.capture("33");
+        ui.go();wait(Stage::review);
+        require(!ui.enabled() && contains("Прежний выбор") && contains("Научные публикации") &&
+                contains("Управление расчётами"),"change review compares both selections");
+        ui.approve();ui.go();wait(Stage::done);
+        require(choices(StartMode)==std::vector<std::string>{quit,designer,"Открыть портал с локальным практикумом"},
+                "designer and practice without reading");
+        ui.choose(StartMode,2);
+        require(contains("Workspace") && contains(localUrl),"practice index routes to dispatcher");
+        ui.capture("34");
+        ui.previous();wait(Stage::edit);
+        ui.choose(ActionId,4);ui.go();wait(Stage::review);
+        ui.go();wait(Stage::done);
+        require(contains("Проверены файлы") && contains("Управление расчётами"),"verify changed installation");
+        ui.previous();wait(Stage::edit);
+        ui.choose(ActionId,6);ui.go();wait(Stage::review);
+        ui.approve();ui.go();wait(Stage::done);
+        require(!fs::exists(install) && !fs::exists(home/"NeuroModelerData") &&
+                ui.browserRequests==0 && fs::is_empty(home/"scratch"),"remove without autostart");
+        std::cout<<"PASS components\n";
+        return 0;
+    }
     if (ui.task().form.desktopMedium) {
         const auto initial=ui.task().page();
         bool found=false;

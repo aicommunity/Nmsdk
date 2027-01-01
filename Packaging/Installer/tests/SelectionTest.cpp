@@ -36,6 +36,10 @@ void checkAll()
     for (unsigned i = 1; i < count; ++i) {
         const Choices chosen(i);
         const auto plan = resolve(chosen);
+        require(parse(list(chosen),false)==chosen, "Explicit choices did not survive serialization");
+        require(needs(plan,"portal")==plan.portal && needs(plan,"common"), "Missing shared package");
+        for (std::size_t n=0;n<names.size();++n)
+            require(needs(plan,names[n])==plan.installed.test(n), "Unexpected archive");
         const auto has = [chosen](C c) { return chosen.test(static_cast<std::size_t>(c)); };
         require(plan.requested == chosen && (plan.installed & chosen) == chosen, "Lost user choice");
         const auto designer = has(C::designer) || has(C::developer);

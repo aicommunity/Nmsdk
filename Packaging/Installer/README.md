@@ -8,6 +8,38 @@
 
 ### Выбор комплекта и подтверждение выпуска
 
+### Наборы и выбор компонентов в Lite и Full
+
+В новой описи версии 3 мастер предлагает [пять наборов и восемь флажков](../../Docs/ResearchPortal/Components.md). Для учебного курса, разборов публикаций и управления расчётами предусмотрены отдельные флажки. Любой из них добавляет общую веб-программу. Автоматические дополнения указаны под флажками. Снятие последнего зависимого компонента убирает автоматическое дополнение. Компонент, который вы отметили вручную, остаётся выбранным.
+
+Вместо всего комплекта можно установить только нужные части или изменить существующую установку. Сверьте предложенный состав, размер файлов и объём загрузки до подтверждения. Если установка ещё нужна для расчётов, отложите операцию до их завершения. Удалённые из текущего состава программы могут оставаться в предыдущей версии до удаления установки. Храните личные файлы отдельно.
+
+| Название набора | Аргумент командной строки |
+| --- | --- |
+| Только NeuroModeler | `--preset desktop` |
+| Рабочее место исследователя | `--preset researcher` |
+| Чтение материалов | `--preset reading` |
+| Вычислительный узел | `--preset server` |
+| Полный состав | `--preset complete` |
+
+При ручном выборе передайте `--components` со списком без пробелов. Допустимы `designer`, `console`, `examples`, `course`, `publications`, `control`, `compute` и `developer`. Указание набора вместе со списком, повтор элемента и пустой список вызывают отказ. В графическом мастере можно начать с набора и изменить его флажки. В текстовом мастере после выбора набора можно ввести новый список.
+
+Для испытаний используйте только проверенные программы и носитель с описью версии 3. Ниже приведены примеры просмотра плана установки набора чтения на Windows и смены состава на Linux. Значения переменных нужно получить независимо от комплекта. Путь к существующей установке должен соответствовать указанному выпуску.
+
+~~~powershell
+& .\NeuroModelerSetup.exe install --mode full --target win-x64-qt5 --root $Dest --approved $Pin --preset reading --plan
+~~~
+
+~~~sh
+./NeuroModelerSetup change --mode lite --target linux-x64-qt6 --root "$Dest" --approved "$Pin" --origin "$Pin=$Origin" --components course,control --plan
+~~~
+
+После проверки плана замените `--plan` на `--yes`. При изменении состава в Lite проверенные общие файлы копируются из текущей установки. Для возврата к ранее установленному составу этого же выпуска можно использовать `change` без повторной загрузки. Операция `rollback` меняет местами действующую и предыдущую версии без обращения к носителю. Команда `update` сохраняет явный выбор. Обязательные зависимости вычисляются заново. При обновлении со схемы 1 сохраняется прежний полный набор с Developer или без него.
+
+Для `verify` без выбора Full сверяет все десять архивов. Lite требует явного выбора. При проверке отдельных компонентов сверяются они и их зависимости. Носитель Full должен содержать все архивы даже при выборочной установке. Данные прежней схемы 1 описаны далее отдельно. Для схемы 2 используется [фиксированный автономный комплект](#только-neuromodeler). Готовность реальных разделённых материалов и выпуск проверяются отдельно.
+
+### Прежняя схема с базой и дополнением
+
 1. Для автономной установки возьмите `Full.zip`. После распаковки в отдельную папку там должны находиться `NeuroModelerSetup.exe` в Windows или `NeuroModelerSetup` в Linux, `layout.json` и подпапка `payload` с базой и дополнением. Программа проверяет оба архива и устанавливает выбранный состав. В сеть она не обращается.
 2. Если выбран `Lite.zip`, распакуйте в отдельную папку только содержимое этого архива. Рядом с установщиком должен быть `layout.json`. Для получения архивов нужен разрешённый адрес HTTPS с завершающей косой чертой.
 3. Средства разработчика добавляются к уже установленной базе по операции `developer`. Первоначально установите базу через `install`. При добавлении используйте тот же выпуск. В Lite при первом добавлении достаточно получить архив дополнения. Если версия с дополнением уже хранится после отката, ядро заново сверяет оба архива при её повторном выборе.
@@ -162,6 +194,8 @@ Run the [PowerShell or shell commands](#только-neuromodeler) from the extr
 The [build and test procedure](../README.md#standalonezip) with `--include-muscles` lists 338 original projects plus two MC-Muscles projects, 340 of the historical 379. All 39 MC0-RCN projects are absent. Only the two additions are simulated by `accept_standalone.py`. This trial is **not approved for release**.
 
 ### Full and Lite
+
+Schema 3 uses the same editable selections in Full and Lite. Choose one preset or provide explicit components. See the [examples and names](#наборы-и-выбор-компонентов-в-lite-и-full). Use `change` on the same release, `update` to retain the explicit selection across versions and `rollback` to return to the previous slot. The shared web application is included once for any nonempty selection of course, publications and calculation control. Lite reuses verified files for a change within one release. Without a selection, Full verification covers every archive. Lite verification requires a selection. The release media are still under development. The base and add-on procedure below covers schema 1.
 
 On Linux the initial program target follows the wizard Qt major unless configured with `-DNMSDK_SETUP_PAYLOAD_QT=5` or `6`. This only selects the initial field value. Check the target against the approved medium. A Qt 5 wizard can install Qt 6 applications and the console build retains `--launch`. Generate a fresh index and a matching launcher record for each installer.
 

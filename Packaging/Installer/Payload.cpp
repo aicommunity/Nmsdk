@@ -105,10 +105,65 @@ void desktopEntry(const std::string& target, const std::string& name, const File
     if (prefix(bin) && !gui && !console)
         require(leaf.rfind("neuromodeler",0) != 0, "unexpected desktop program");
 }
+// Roles are fixed by the programs that Launcher can start. Do not let a
+// component claim another role or make an ordinary resource executable.
+void componentEntry(const std::string& target, const std::string& name, const FileInfo& item) {
+    const bool win = target == "win-x64-qt5";
+    const std::string platform = win ? "Win/" : "Linux/";
+    const std::string suffix = win ? ".exe" : "";
+    const std::string bin = "Bin/Platform/", web = "Portal/";
+    const auto& part = item.part;
+    const auto starts = [&](const std::string& prefix) { return name.rfind(prefix,0)==0; };
+    const auto role = [&](const std::string& prefix, const std::string& exe) {
+        return name==prefix+platform+exe+suffix;
+    };
+    const bool executable =
+        (part=="console" && role(bin,"NeuroModelerConsole")) ||
+        (part=="designer" && role(bin,"NeuroModeler")) ||
+        (part=="portal" && role(web,"NeuroModelerPortal")) ||
+        (part=="control" && role(web,"NeuroModelerDispatcher")) ||
+        (part=="compute" && role(web,"NeuroModelerCompute")) ||
+        (part=="developer" && (role(bin+"Developer-","NeuroModelerConsole") ||
+                                role(bin+"Developer-","NeuroModeler") ||
+                                role(web+"Developer-","NeuroModelerCourseCompute")));
+    require(executable==item.executable,"unexpected component executable");
+    if (executable) return;
+    if (part=="console" || part=="designer" || part=="examples") {
+        desktopEntry(target,name,item);
+        require(name!="license.txt" && (part=="designer" || !starts("Bin/Help/")), "unexpected desktop resource");
+    } else if (part=="common") {
+        require(name=="license.txt","unexpected shared resource");
+    } else if (part=="developer") {
+        require(starts("Developer/") || starts(bin+"Developer-"+platform) ||
+                starts(web+"Developer-"+platform),"unexpected developer resource");
+    } else if (part=="course" || part=="publications") {
+        require(starts("Portal/Content/"+part+"/"),"unexpected learning resource");
+    } else {
+        require((part=="portal" || part=="control" || part=="compute") &&
+                (starts(web+platform) || starts("Portal/Content/"+part+"/")), "unexpected service resource");
+    }
+    const auto leaf = fold(name.substr(name.rfind('/') + 1));
+    require(leaf.size()<4 || leaf.substr(leaf.size()-4)!=".exe","unexpected executable extension");
+}
+
+void requireDesktop(const Layout& m) {
+    for (const auto* key : {"license.txt","Bin/Help/ru/index.html","Bin/Help/en/index.html"}) {
+        const auto row = m.files.find(key);
+        require(row!=m.files.end() && row->second.size!=0, "missing license or help");
+    }
+    require(std::any_of(m.files.begin(),m.files.end(),[](const auto& pair) {
+        const auto& name = pair.first;
+        return pair.second.part=="examples" && pair.second.size && name.size()>12 &&
+               fold(name.substr(name.size()-12))=="/project.ini";
+    }), "missing desktop projects");
+}
+
 void parse(Layout& m, const std::string& target) {
     Cursor c{m.bytes};
     c.expect("{");
     m.standalone = c.take("\"distribution\":\"standalone\",");
+    m.components = !m.standalone && c.take("\"distribution\":\"components\",");
+    std::set<std::string> programParts;
     c.expect("\"files\":{");
     std::map<std::string,std::string> prefixes;
     std::string last;
@@ -129,6 +184,10 @@ void parse(Layout& m, const std::string& target) {
             require(item.part=="console" || item.part=="designer" || item.part=="examples", "unexpected desktop part");
             desktopEntry(target,name,item);
             if (item.executable) ++programs;
+        } else if (m.components) {
+            item.developer = item.part=="developer";
+            componentEntry(target,name,item);
+            if (item.executable) programParts.insert(item.part);
         } else {
             item.developer = item.part=="developer";
             require(item.developer || item.part=="base", "unexpected package part");
@@ -139,14 +198,25 @@ void parse(Layout& m, const std::string& target) {
     } while (c.take(","));
     c.expect("},\"parts\":{");
     if (m.standalone) {
-        require(programs == 2 && m.files.count("Bin/Help/ru/index.html") &&
-                m.files.count("Bin/Help/en/index.html"), "incomplete desktop");
+        require(programs == 2, "incomplete desktop");
+        requireDesktop(m);
         for (const std::string part : {"console","designer","examples"}) {
             if (part != "console") c.expect(",");
             c.expect("\""+part+"\":{\"path\":\"payload/"+part+".zip\"");
             auto& blob = m.parts[part];
             c.blob(blob,partLimit);
             require(sums[part] && sums[part] < blob.size, "invalid desktop package size");
+        }
+    } else if (m.components) {
+        requireDesktop(m);
+        for (const auto* role : {"console","designer","portal","compute","control"})
+            require(programParts.count(role), "missing component program");
+        for (const std::string part : selection::archives) {
+            if (part!="common") c.expect(",");
+            c.expect("\""+part+"\":{\"path\":\"payload/"+part+".zip\"");
+            auto& blob = m.parts[part];
+            c.blob(blob,partLimit);
+            require(sums[part] && sums[part] < blob.size, "invalid component package size");
         }
     } else {
         c.expect("\"base\":{\"path\":\"payload/base.zip\"");
@@ -159,7 +229,7 @@ void parse(Layout& m, const std::string& target) {
     }
     c.expect("},\"qt\":");
     const auto qt = c.string();
-    c.expect(m.standalone ? ",\"schema\":2," : ",\"schema\":1,");
+    c.expect(m.components ? ",\"schema\":3," : m.standalone ? ",\"schema\":2," : ",\"schema\":1,");
     c.expect("\"setup\":{\"name\":");
     m.setupName = c.string();
     c.blob(m.setup,fileLimit);
@@ -352,12 +422,66 @@ Layout load(const Store& store, const fs::path& file, const std::string& pin) {
     return layout;
 }
 
+// Slot IDs address the exact set of explicit choices as well as the release.
+// The approved digest always covers the unmodified publisher's document.
+// Keep a single self-contained JSON document for crash recovery and Runtime.
+void selectParts(Layout& layout, selection::Choices requested) {
+    require(layout.components && layout.requested.none() && requested.any(), "missing component selection");
+    const auto chosen = selection::resolve(requested);
+    const auto filter = [&](auto& entries, const auto& part) {
+        for (auto it=entries.begin();it!=entries.end();) {
+            if (!selection::needs(chosen,part(*it))) it=entries.erase(it);
+            else ++it;
+        }
+    };
+    filter(layout.parts,[](const auto& x){return x.first;});
+    filter(layout.files,[](const auto& x){return x.second.part;});
+    layout.requested = requested;
+    layout.bytes.pop_back(); // parse() requires one trailing LF
+    layout.bytes = "{\"choices\":\""+requested.to_string()+"\",\"layout\":"+layout.bytes+"}\n";
+    require(layout.bytes.size()<=layoutLimit, "component selection exceeds layout limit");
+}
+
+std::string activationId(const Layout& layout, bool developer) {
+    require(!layout.components || (layout.requested.any() && layout.parts.count("developer")==unsigned(developer)),
+            "wrong component edition");
+    return (layout.components ? hashText(layout.bytes) : layout.pin) + (developer ? "d" : "b");
+}
+
+Layout installed(const Store& store, const fs::path& directory, const std::string& id) {
+    require(id.size()==65 && isDigest(id.substr(0,64)), "invalid installation entry");
+    const auto bytes = readText(directory/"layout.json",layoutLimit);
+    require(hashText(bytes)==id.substr(0,64), "unexpected layout digest", Code::changed);
+    Layout layout;
+    Cursor prefix{bytes};
+    const bool selected = prefix.take("{\"choices\":");
+    selection::Choices mask;
+    if (selected) {
+        const auto bits = prefix.string();
+        require(bits.size()==mask.size() && bits.find_first_not_of("01")==bits.npos, "invalid choices");
+        mask = selection::Choices(bits);
+        prefix.expect(",\"layout\":");
+        require(bytes.size()>prefix.i+2 && bytes.compare(bytes.size()-2,2,"}\n")==0,"missing selection layout");
+        layout.bytes = bytes.substr(prefix.i,bytes.size()-prefix.i-2)+"\n";
+    } else layout.bytes = bytes;
+    layout.pin = hashText(layout.bytes);
+    require(std::find(store.approved.begin(),store.approved.end(),layout.pin)!=store.approved.end(),
+            "release not approved", Code::unavailable);
+    parse(layout,store.target);
+    require(layout.components==selected, "unexpected choice record");
+    if (selected) selectParts(layout,mask);
+    require(bytes==layout.bytes && (!layout.standalone || id.back()=='b') &&
+            activationId(layout,id.back()=='d')==id, "different distribution");
+    return layout;
+}
+
 Layout medium(const Store& store, const Source& src, const Hooks& hooks) {
     folder(src.expanded);
     auto layout = load(store,src.expanded / "layout.json",src.pin);
     std::set<std::string> files = {"layout.json",layout.setupName};
     require(layout.standalone == (src.type == Media::standalone), "different distribution");
-    if (layout.standalone) {
+    require(layout.components || src.requested.none(), "component medium required");
+    if (layout.standalone || (layout.components && src.type==Media::full)) {
         for (const auto& pair : layout.parts) files.insert("payload/"+pair.first+".zip");
     } else if (src.type == Media::full) {
         files.insert("payload/base.zip");
@@ -370,7 +494,30 @@ Layout medium(const Store& store, const Source& src, const Hooks& hooks) {
     return layout;
 }
 void consume(const Layout& layout, const Source& src, const fs::path& dest, bool developer,
-             const fs::path& previousBase, const Hooks& hooks) {
+             const fs::path& previousBase, const Hooks& hooks, const Layout* previous) {
+    if (layout.components) {
+        require(layout.requested.any() && layout.parts.count("developer")==unsigned(developer) &&
+                (previousBase.empty() || (previous && previous->pin==layout.pin)), "wrong component edition");
+        for (const auto& [part,info] : layout.parts) {
+            phase(hooks,part);
+            if (!previousBase.empty() && previous->parts.count(part)) {
+                folder(previousBase);
+                for (const auto& [name,row] : layout.files) if (row.part==part) {
+                    cancel(hooks);
+                    const auto input=previousBase/name;
+                    folder(input.parent_path());
+                    Reader reader(input);
+                    payload(reader,dest,name,row,hooks);
+                    reader.finish(row);
+                }
+                continue;
+            }
+            const auto key = "payload/"+part+".zip";
+            const auto path = src.type==Media::lite ? src.acquire(key,info.size,info.sha) : src.expanded/key;
+            archive(path,layout,part,info,dest,hooks);
+        }
+        return;
+    }
     if (layout.standalone) {
         require(src.type == Media::standalone && !developer && previousBase.empty(), "different distribution");
         for (const auto& [part,info] : layout.parts) {

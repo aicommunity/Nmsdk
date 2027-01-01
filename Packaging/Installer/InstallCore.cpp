@@ -89,8 +89,7 @@ struct Release {
 Release reopen(const Store& store, const fs::path& root, const std::string& id) {
     const auto dir = root / "versions" / id;
     folder(dir);
-    auto layout = load(store,dir / "layout.json",id.substr(0,64));
-    require(!layout.standalone || id.back() == 'b', "different distribution");
+    auto layout = installed(store,dir,id);
     Version version{layout.version, id.back() == 'd', layout.pin, dir / "program"};
     return {std::move(layout),version};
 }
@@ -230,6 +229,7 @@ const Version& Session::version() const { return data_->active; }
 void verifyMedium(const Store& store, const Source& src, bool developer, const Hooks& hooks) {
     phase(hooks,"index");
     auto index = medium(store,src,hooks);
+    if (index.components) selectParts(index,src.requested);
     consume(index,src,{},developer,{},hooks);
     cancel(hooks);
 }
@@ -237,7 +237,7 @@ void verifyMedium(const Store& store, const Source& src, bool developer, const H
 Version install(const Store& store, const Source& src, Action action, const Hooks& hooks) {
     const auto root = location(store);
     const bool create = action == Action::create;
-    require(create || action == Action::update || action == Action::addDeveloper, "unknown installation action");
+    require(create || action == Action::change || action == Action::update || action == Action::addDeveloper, "unknown installation action");
     quiet(hooks);
     std::unique_ptr<Stream> use;
     History before;
@@ -256,9 +256,25 @@ Version install(const Store& store, const Source& src, Action action, const Hook
     bool developer = action == Action::addDeveloper || previous.version.developer;
     require((create || layout.standalone == previous.layout.standalone) &&
             (!layout.standalone || !developer), "different distribution");
+    if (layout.components) {
+        require(action!=Action::addDeveloper, "change components instead");
+        auto choices=src.requested;
+        if (action==Action::update) {
+            require(choices.none(), "update preserves selection");
+            choices=previous.layout.components ? previous.layout.requested :
+                    selection::legacy(previous.version.developer);
+        }
+        selectParts(layout,choices);
+        developer=layout.parts.count("developer")!=0;
+    } else {
+        require(!previous.layout.components && action!=Action::change, "component medium required");
+    }
     fs::path base;
     if (!create) {
-        if (action == Action::addDeveloper) {
+        if (action == Action::change) {
+            require(previous.layout.components && layout.pin==previous.version.pin &&
+                    layout.requested!=previous.layout.requested, "change requires different choices for this release", Code::changed);
+        } else if (action == Action::addDeveloper) {
             require(!previous.version.developer && layout.pin == previous.version.pin,
                     "Developer requires the same installed base", Code::changed);
             base = previous.version.program;
@@ -267,7 +283,7 @@ Version install(const Store& store, const Source& src, Action action, const Hook
         }
         verifyTree(previous.layout,previous.version.program,previous.version.developer,hooks);
     }
-    const auto id = layout.pin + (developer ? "d" : "b");
+    const auto id = activationId(layout,developer);
     History after{id};
     for (const auto& item : before) if (item != id) after.push_back(item);
     const auto finalDir = root / "versions" / id;
@@ -300,7 +316,8 @@ Version install(const Store& store, const Source& src, Action action, const Hook
         const bool known = std::find(before.begin(),before.end(),id) != before.end();
         if (known) {
             require(!create, "bad history");
-            consume(layout,src,{},developer,{},hooks);
+            if (action!=Action::change || src.type!=Media::lite)
+                consume(layout,src,{},developer,{},hooks);
             verifyTree(layout,version.program,developer,hooks);
         } else {
             require(!existsRaw(finalDir), "unexpected version already present", Code::changed);
@@ -314,7 +331,8 @@ Version install(const Store& store, const Source& src, Action action, const Hook
             }
             writeNew(candidate / "layout.json",layout.bytes);
             mkdirNew(candidate / "program");
-            consume(layout,src,candidate / "program",developer,base,hooks);
+            if (action==Action::change && src.type==Media::lite) base=previous.version.program;
+            consume(layout,src,candidate / "program",developer,base,hooks,&previous.layout);
             phase(hooks,"prepared");
             verifyTree(layout,candidate / "program",developer,hooks);
             if (create) {
@@ -363,6 +381,7 @@ Version rollback(const Store& store, const Hooks& hooks) {
     auto after = before;
     std::swap(after[0],after[1]);
     auto target = reopen(store,root,after[0]);
+    require(reopen(store,root,before[0]).layout.standalone==target.layout.standalone, "different distribution");
     activate(root,before,after,target.layout,target.version,hooks);
     return std::move(target.version);
 }

@@ -132,6 +132,14 @@ Get-FileHash TestPlan01.json -Algorithm SHA256
 
 В `Run01` находятся четыре ZIP-файла и `layout.json`. Lite содержит установщик и индекс. Full дополнительно содержит payload/base.zip и payload/developer.zip. Дополнение связано с точным хешем основного пакета. В `verify` повторно формируется эталонный поток, сверяется весь архив и независимо читается содержимое каждого члена. Для сверки уже установленной неизменяемой папки программы замените `verify` на `tree`, передайте нужный каталог в `--directory` и добавьте `--developer` при проверке расширенного дерева. Данные и настройки исследователя находятся отдельно. Не добавляйте файлы отчётов в эти каталоги.
 
+### Проверка смены состава
+
+[Сценарий](accept_components.py) проверяет побайтовое соответствие настольной части, запуск консоли до и после изменения состава, откат и удаление. Требуются проверенный установщик с поддержкой схемы 3 и контрольный автономный архив из [ведомости](../Docs/ResearchPortal/StandaloneEvidence.json). Выберите абсолютные пути в личной папке. Для `--scratch` нужен существующий короткий путь, для `--work` новый каталог. Прочие компоненты имитируются внутри временного каталога. Публикация такой смеси не предусмотрена.
+
+~~~sh
+python -B Packaging/accept_components.py --archive "$Archive" --setup "$Setup" --setup-sha256 "$SetupSha" --scratch "$Scratch" --work "$Work"
+~~~
+
 ### Standalone.zip
 
 Это отдельное локальное испытание «Только NeuroModeler». [Сборщик](standalone.py) принимает два точно закреплённых архива Full со схемой 1, Windows 0.0.0.9 и Linux 0.0.0.7. Он проверяет архив целиком, индекс, оба вложенных архива и файлы, не запуская программы. Версия приложений сохраняется. Для схемы 2 нужен заново собранный [установщик](Installer/README.md) соответствующей платформы со встроенным запуском.
@@ -271,6 +279,10 @@ ZIP создаётся без сжатия, без ZIP64, с фиксирова�
 [Проверка](../Scripts/Distribution/check_build_paths.py) ищет заданные абсолютные пути в байтах файлов. При совпадении она возвращает ошибку, а в ведомости указывает категорию пути и относительное имя файла. В списке есть корни исходного дерева и сборки. На Windows добавляются известные каталоги заголовков зависимостей. При смене среды уточните этот перечень. Отдельно проверяйте сторонние библиотеки, символы отладки, архивы и произвольные строковые константы с другими путями.
 
 ## EN
+
+### Component trial
+
+The [desktop comparison](accept_components.py) requires a pinned standalone medium, a reviewed schema 3 setup binary and its independent SHA-256. Use the command under [Проверка смены состава](#проверка-смены-состава) with a new working directory and a short, existing private scratch path. Only the original desktop programs are installed. The other components are inert fixtures. The script runs MC-Muscles 01 before and after the switch to console only and after rollback. It is not a release builder.
 
 ### Standalone desktop trial
 
