@@ -43,10 +43,32 @@ def check_core22_file(name, size, stamp):
         require((size, stamp) == (row['size'], row['sha256']), 'Core 22 library mismatch: '+name)
 
 
-def native_files(target, core22=False):
+VC143_SHA256 = 'c2843e0384e033fc3de4a675938ce923d0b10551df23da54acf4d989301e76db'
+
+
+@lru_cache(maxsize=1)
+def vc143_files():
+    """Only the Boost and MSVC runtime used by the local VS 2022 trial."""
+    source = HERE / 'VC143.json'
+    require(digest(source.read_bytes().replace(b'\r\n', b'\n')) == VC143_SHA256, 'Changed VC143 inventory')
+    files = load(source)['files']
+    expected = set(WIN_CRT) | {'boost_'+n+'-vc143-mt-x64-1_92.dll' for n in WIN_BOOST}
+    require(set(files)==expected,'Incomplete VC143 inventory')
+    return files
+
+
+def check_vc143_file(name, size, stamp):
+    base = Path(name).name
+    if base.startswith('boost_') or base in WIN_CRT:
+        row = vc143_files().get(base)
+        require(row and (size, stamp)==(row['size'],row['sha256']), 'VC143 library mismatch: '+name)
+
+
+def native_files(target, core22=False, vc143=False):
     """The build stage arranges these names in a new private tree before a release can be reviewed."""
     require(target in TARGETS,'Unknown target')
     require(not core22 or target=='linux-x64-qt6','Core 22 test requires Qt 6 Linux')
+    require(not vc143 or target=='win-x64-qt5','VC143 test requires Qt 5 Windows')
     os,version=TARGETS[target]
     windows=os=='Win'
     qt=version[0]
@@ -67,7 +89,8 @@ def native_files(target, core22=False):
             add(('Qt'+qt+name+'.dll' for name in components),'qt')
             if gui:
                 add(WIN_TOOLS,'lib')
-                add(('boost_'+name+'-vc145-mt-x64-1_92.dll' for name in WIN_BOOST),'lib')
+                suffix='-vc143-mt-x64-1_92.dll' if vc143 else '-vc145-mt-x64-1_92.dll'
+                add(('boost_'+name+suffix for name in WIN_BOOST),'lib')
                 add(('plugins/'+name+'.dll' for name in WIN_PLUGINS),'qt')
             else:
                 add(['z.dll','libcrypto-3-x64.dll','libssl-3-x64.dll'],'lib')

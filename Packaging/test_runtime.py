@@ -1,5 +1,6 @@
 """Small offline negative tests for the runtime handoff."""
 import sys
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -7,7 +8,8 @@ import unittest
 from launcher_pair import checked_setup,pair,output
 from layout import digest,document,write_new,measure
 from native import native_files,locations,TARGETS,WIN_CRT,core22_files,check_core22_file
-from release import paired_exports
+from native import vc143_files,check_vc143_file
+from release import paired_exports,materialize
 from runtime_inputs import write_set
 
 
@@ -69,6 +71,56 @@ class Runtime(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_core22_file(name,row["size"],"0"*64)
 
+    def test_vc143_pinned_libraries(self):
+        for target in ('linux-x64-qt5','linux-x64-qt6'):
+            with self.assertRaises(ValueError):
+                native_files(target,vc143=True)
+        target='win-x64-qt5'
+        with self.assertRaises(ValueError):
+            native_files(target,core22=True,vc143=True)
+        baseline=native_files(target)
+        updated=native_files(target,vc143=True)
+        self.assertEqual(len(set(updated)-set(baseline)),14)
+        self.assertEqual({k.replace('-vc145-','-vc143-'): v for k,v in baseline.items()},updated)
+        rows=vc143_files()
+        self.assertEqual(len(rows),11)
+        self.assertEqual(sum(r['size'] for r in rows.values()),1481744)
+        self.assertEqual(sum(Path(k).name in rows for k in updated),30)
+        for k,r in rows.items():
+            check_vc143_file('runtime/'+k,r['size'],r['sha256'])
+            for n,h in ((r['size']+1,r['sha256']),(r['size'],'0'*64)):
+                with self.assertRaises(ValueError):
+                    check_vc143_file(k,n,h)
+            if k.startswith('boost_'):
+                with self.assertRaises(ValueError):
+                    check_vc143_file(k.replace('vc143','vc145'),r['size'],r['sha256'])
+
+    def test_no_vc143_release_plan(self):
+        plan=self.root/'plan.json'
+        common=[sys.executable,'-B',str(Path(__file__).with_name('packages.py')),'template',
+                '--plan',str(plan),'--version','1.2.3.4','--target','win-x64-qt5']
+        for option in (['--vc143'],['--export-records',str(self.root)]):
+            result=subprocess.run(common+option,capture_output=True)
+            self.assertNotEqual(result.returncode,0)
+            self.assertIn(b'VC143',result.stderr)
+            self.assertFalse(plan.exists())
+
+    def test_trial_license(self):
+        src=self.root/'src'
+        src.mkdir()
+        roots=dict(source=src,trialLicense=self.root)
+        filename='license.txt'
+        lock=dict(schema=2,files=[['source',filename,1,digest(b'x')]],pins={filename:digest(b'x')})
+        license_file=self.root/filename
+        write_new(license_file,b'x')
+        self.assertEqual(materialize(roots,lock)['files'],[['trialLicense',filename,1,digest(b'x')]])
+        license_file.write_bytes(b'y')
+        with self.assertRaisesRegex(ValueError,'Unreviewed source'):
+            materialize(roots,lock)
+        write_new(src/filename,b'x')
+        with self.assertRaisesRegex(ValueError,'Ambiguous licence'):
+            materialize(roots,lock)
+
     def test_separate_launcher(self):
         win=sys.platform=='win32'
         raw=(b'MZ'+bytes(58)+b'\x40\0\0\0PE\0\0\x64\x86' if win else
@@ -117,7 +169,9 @@ class Runtime(unittest.TestCase):
         write_set(out,record,{name:approved},True)
         self.assertEqual((out/name).read_bytes(),approved)
 
-    def test_matching_local_export_pair(self):
+    def _trial_exports(self,records=None):
+        windows=records is not None
+        build='build' if windows else 'c'
         files={'CMakeLists.txt':b'c','Libraries/Libraries.cpp':b'l','cmake/PublicProfile.cmake':b'r',
                '.gitmodules':b'm','Docs/ResearchPortal/PortalAssets.json':b'a',
                'Docs/ResearchPortal/PilotData.json':b'd','App/LauncherProfileLayout.h':b'h\n'}
@@ -130,23 +184,60 @@ class Runtime(unittest.TestCase):
                 dest.parent.mkdir(parents=True,exist_ok=True)
                 write_new(dest,raw if not dev else raw.replace(b'\n',b'\r\n'))
             write_new(src/'other.txt',b'x')
-            stage=area/'version03'
-            stage.mkdir()
+            stage=(records/('developer' if dev else 'standard') if windows else area)/'version03'
+            stage.mkdir(parents=True)
             rows=''.join(f'{measure(src/p)[1]}  {p}\n' for p in files)
+            if windows:
+                rows+=f'{digest(b"x")}  other.txt\n'
             write_new(stage/'inputs.sha256',rows.encode())
-            records=[]
+            images=[]
             for n in ('','Console','Portal','Dispatcher','Compute')+(('CourseCompute',)if dev else ()):
-                p='c/'+('runtime' if n in ('','Console') else 'portal')+'/Release/NeuroModeler'+n
+                p=build+'/'+('runtime' if n in ('','Console') else 'portal')+'/Release/NeuroModeler'+n+('.exe' if windows else '')
                 dest=area/p
                 dest.parent.mkdir(parents=True,exist_ok=True)
                 write_new(dest,b'local')
-                records.append(f'{measure(dest)[1]}  {p}\n')
-            write_new(stage/'native.sha256',''.join(records).encode())
-            write_new(area/'c/CMakeCache.txt',f'CMAKE_HOME_DIRECTORY:INTERNAL={src}\n'.encode())
-            return area/'c'
+                images.append(f'{measure(dest)[1]}  {p}\n')
+            write_new(stage/'native.sha256',''.join(images).encode())
+            write_new(area/build/'CMakeCache.txt',f'CMAKE_HOME_DIRECTORY:INTERNAL={src}\n'.encode())
+            return area/build
         roots['baseBuild']=create('base',False)
         roots['developerBuild']=create('addon',True)
         roots['source']=self.root/'base/src'
+        return roots
+
+    def test_windows_records(self):
+        records=self.root/'receipts'
+        roots=self._trial_exports(records)
+        write_new(records/'license.txt',b'x')
+        self.assertEqual(paired_exports(roots,True,'version03',records)['files'],8)
+        self.assertEqual(roots['trialLicense'],records)
+        for local,rev,folder in ((False,'version03',records),(True,None,records),
+                                 (True,'version03',None),(True,'../version03',records)):
+            with self.assertRaises(ValueError):
+                paired_exports(roots,local,rev,folder)
+        fake=dict(roots,source=self.root)
+        with self.assertRaisesRegex(ValueError,'actual source'):
+            paired_exports(fake,True,'version03',records)
+        for src in ('base','addon'):
+            write_new(self.root/src/'src/extra',b'extra')
+        with self.assertRaisesRegex(ValueError,'Unrecorded'):
+            paired_exports(roots,True,'version03',records)
+
+    def test_windows_developer_mismatch(self):
+        records=self.root/'receipts'
+        roots=self._trial_exports(records)
+        row=records/'developer/version03/native.sha256'
+        original=row.read_bytes()
+        row.write_bytes(original.splitlines(keepends=True)[0])
+        with self.assertRaisesRegex(ValueError,'executable set'):
+            paired_exports(roots,True,'version03',records)
+        row.write_bytes(original)
+        (roots['developerBuild']/'portal/Release/NeuroModelerCourseCompute.exe').write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError,'Different export'):
+            paired_exports(roots,True,'version03',records)
+
+    def test_matching_local_export_pair(self):
+        roots=self._trial_exports()
         self.assertEqual(paired_exports(roots,True,'version03')['files'],8)
         with self.assertRaises(ValueError):
             paired_exports(roots,False,'version03')

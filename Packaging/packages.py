@@ -9,6 +9,7 @@ import sys
 
 from layout import (HERE,LIMIT,document,digest,load,measure,require,safe_file,sha,validate_names,
                     create,produce,verify_tree,write_new)
+from native import VC143_SHA256,check_vc143_file
 from native import TARGETS, CHECKS, locations, native_files, windows_version, CORE22_SHA256, check_core22_file
 from plans import assess,LAB,PILOT
 from release import STYLES, PILOTS, COURSE, version_ok, identity, reviewed, build_tree, build_label, local_identity
@@ -49,7 +50,7 @@ def native_format(path,kind,target):
                 tail=chunk[-128:]
 
 
-def proposal(frozen,target,version,core22=False):
+def proposal(frozen,target,version,core22=False,vc143=False):
     require(target in TARGETS and version_ok(version),'Expected ABI and canonical version')
     files={}
     def add(part,base,src,dest,size=None,hash_=None,kind='data'):
@@ -62,7 +63,8 @@ def proposal(frozen,target,version,core22=False):
         # The structural catalog explicitly pins one zero-byte historical description.
         legacy=(path=='Bin/Configs/SpikeSamples/Classifier/SpikeIrisClassifier/Description.rtf'
                 and size==0 and hash_==digest(b''))
-        require(root in {'source','assets','addon','builder'} and sha(hash_) and (legacy or 0<size<=LIMIT),
+        trial=vc143 and root=='trialLicense' and path=='license.txt'
+        require((trial or root in {'source','assets','addon','builder'}) and sha(hash_) and (legacy or 0<size<=LIMIT),
                 'Invalid frozen input')
         table[path]=(size,hash_)
         if root=='assets':
@@ -74,7 +76,7 @@ def proposal(frozen,target,version,core22=False):
             else:
                 require(path.startswith('Bin/'),'Unapproved public asset')
                 add('base',root,path,path,size,hash_)
-        elif root=='source' and path=='license.txt':
+        elif trial or (root=='source' and path=='license.txt'):
             add('base',root,path,path,size,hash_)
         elif root=='builder':
             require(path in {'Developer/README.md','Developer/CMakeLists.txt'},'Unapproved template')
@@ -88,7 +90,7 @@ def proposal(frozen,target,version,core22=False):
         size,hash_=table.get(src,[None,None])
         require(sha(hash_) and size>0,'Missing portal data pin')
         add('base','assets',src,portal+'data/'+name,size,hash_)
-    for dest,(part,kind) in native_files(target,core22).items():
+    for dest,(part,kind) in native_files(target,core22,vc143).items():
         if kind=='program':
             root='baseBuild' if part=='base' else 'developerBuild'
             prefix='runtime/' if dest.startswith((gui,devgui)) else 'portal/'
@@ -159,11 +161,13 @@ def prepare(args,lock,target,version):
                identity=args.identity.absolute())
     roots['assets']=build_tree(roots['baseBuild'],roots['source'],False,args.local_test)
     roots['addon']=build_tree(roots['developerBuild'],roots['source'],True,args.local_test)
-    checked=paired_exports(roots,args.local_test,args.export_version)
+    checked=paired_exports(roots,args.local_test,args.export_version,args.export_records)
     label=build_label(roots,version,args.local_test)
     frozen,module,names=reviewed(roots,lock)
     assess(roots,frozen)
-    draft=proposal(frozen,target,version,args.core22)
+    draft=proposal(frozen,target,version,args.core22,args.vc143)
+    if args.vc143:
+        draft['vc143']=VC143_SHA256
     if args.core22:
         draft['core22']=CORE22_SHA256
     exact_tree(roots['native'],[n for n,item in draft['files'].items() if item['root']=='native'])
@@ -183,6 +187,8 @@ def prepare(args,lock,target,version):
             item['size'],item['sha256']=measure(local)
             if args.core22:
                 check_core22_file(name,item['size'],item['sha256'])
+            if args.vc143:
+                check_vc143_file(name,item['size'],item['sha256'])
             require(0<item['size']<=LIMIT,'Invalid binary size')
     gui,_,addon,_=locations(target)
     ext='.exe' if target.startswith('win') else ''
@@ -203,9 +209,13 @@ def main():
     parser.add_argument('--approved-sha256',help='trusted SHA-256 of exact reviewed plan bytes')
     parser.add_argument('--developer',action='store_true',help='tree includes the additional Developer files')
     parser.add_argument('--local-test',action='store_true',help='Test medium only. No release authorization.')
+    parser.add_argument('--vc143',action='store_true',help='Local Windows Qt 5 trial with pinned VS 2022 libraries')
     parser.add_argument('--core22',action='store_true',help='Local Linux Qt 6 trial with pinned supplementary libraries')
+    parser.add_argument('--export-records',type=Path,help='Separate records and licence for Windows trial builds')
     parser.add_argument('--export-version',help='local independent build reports, for example version03')
     args=parser.parse_args()
+    require(args.export_records is None or args.vc143,'External Windows records require VC143')
+    require(not args.vc143 or args.local_test,'VC143 additions are only for local tests')
     require(not args.core22 or args.local_test,'Core 22 additions are only for local tests')
     if args.local_test:
         print('LOCAL TEST ONLY. No release checks are accepted. Do not distribute.',file=sys.stderr)

@@ -221,6 +221,7 @@ def main():
     parser.add_argument('--local-test',action='store_true')
     parser.add_argument('--out',type=Path)
     parser.add_argument('--examples',type=Path)
+    parser.add_argument('--export-records',type=Path,help='Separate records and licence for Windows trial builds')
     parser.add_argument('--export-version',help='local independent build reports, for example version03')
     args=parser.parse_args()
     roots=dict(source=args.source.resolve(),builder=HERE,baseBuild=args.base_build.absolute(),
@@ -228,7 +229,7 @@ def main():
     from release import paired_exports
     roots['assets']=build_tree(roots['baseBuild'],roots['source'],False,args.local_test)
     roots['addon']=build_tree(roots['developerBuild'],roots['source'],True,args.local_test)
-    paired_exports(roots,args.local_test,args.export_version)
+    paired_exports(roots,args.local_test,args.export_version,args.export_records)
     frozen,_,_=reviewed(roots,load(HERE/'Inputs.json'))
     result=assess(roots,frozen)
     if args.out:
