@@ -8,8 +8,8 @@ import sys
 import unittest
 
 HERE = Path(__file__).resolve().parent
-REVIEW = 'e0277e6a33d1c2d83c3dc9b5e28cd029bde73a6c3f972339193d8c90f103ce99'
-MEASUREMENTS = '746b7a22930a7e7a2016e885dd2f0b961771b0d39520e1fe6cc5bdc63e01dcf4'
+REVIEW = '91e2d0c729850edcb5b88610a3ccd6a131cfaab5cb05fcf64a43dca90dc651c8'
+MEASUREMENTS = 'e1ef873ce1239f2815e89c3ad2fe6c7f1b25699fcb01ea04a1475722f2193bb0'
 ROOT = HERE.parents[1]
 CATALOG = ROOT / 'App/ResearchPortal/web/ScienceCatalog.json'
 LESSONS = {'28.01': '#fig5', '30.01': '#iris2022'}
@@ -63,7 +63,9 @@ def catalogs(root):
 def scientific_checks(facts):
     """Проверяем численные выводы, для которых легко перепутать метрику или источник."""
     clock = [x for x in facts.values() if isinstance(x,dict) and x.get('nominalHz') == 32000]
-    require([x['on']-x['off'] for x in facts['gain107']] == [2,7], '28.08 • исходные условия')
+    require(facts['gain107'] == [dict(gain=.3,off=1,on=3,bioOff=1,bioOn=3),
+                                 dict(gain=1,off=4,on=11,bioOff=4,bioOn=10)],
+            '28.08 • MATLAB и исходный метод PulseLib')
     require(len(clock) == 5 and all(x['stepUs'] == 31 and x['rows'] == 32259 for x in clock),
             'Сетка архивов с номинальной частотой 32 кГц')
     pulse = facts['Fig5']['fronts']
@@ -102,6 +104,9 @@ def scientific_checks(facts):
         require(facts[name]['mode']==1 and facts[name]['maximum']>0, name+' • отключённая генерация')
     size = facts['N02Size']
     require(size['feedback']=={'L1':1.7,'L4':.9} and size['paperCount']=={'L1':7,'L4':3}, '05.02 • рисунок')
+    require([len(size['eventTicks'][name]) for name in
+             ('L1.Signal','NL1.LTZone.Output','L4.Signal','NL4.LTZone.Output')] == [8,7,4,4],
+            '05.02 • архивные фронты')
     for key, ticks in size['eventTicks'].items():
         require(len(ticks)==size['fronts'][key]['count'] and ticks[:3]==size['fronts'][key]['firstThreeTicks']
                 and ticks==sorted(set(ticks)) and min(ticks)>=4000 and max(ticks)<5600, '05.02 • события')

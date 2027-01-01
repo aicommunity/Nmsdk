@@ -229,8 +229,17 @@ function dataBlock(name) {
          ['Новые ошибки в реконструкции по сравнению с архивом',d.newErrors]]));
     case 'pairs':return table('Порядок предъявления',['Вариант','Целевой объект','Дополнительный объект','Номер режима'],
       rows.map(([k,r])=>[k,r.target,r.additional,r.managed]));
-    case 'gain107':return table('Число разрядов',['Торможение',...d.map(r=>'Gain = '+fmt(r.gain))],
-      [['Выключено',...d.map(r=>r.off)],['Включено',...d.map(r=>r.on)]]);
+    case 'gain107':return wrap('div','rsData',
+      table('Пресинаптическое торможение · число разрядов',
+        ['Реализация','Gain','Выключено','Включено'],
+        d.flatMap(r=>[
+          ['MATLAB',r.gain,r.off,r.on],
+          ['Article',r.gain,r.off,r.on],
+          ['Bio',r.gain,r.bioOff,r.bioOn],
+          ['Bio2',r.gain,r.bioOff,r.bioOn],
+          ['BioMidpoint',r.gain,r.off,r.on],
+          ['Bio2Midpoint',r.gain,r.off,r.on]])),
+      para('Article обозначает NArticleNeuron. В PulseLib у Bio и Bio2 сохранён исходный метод. У BioMidpoint и Bio2Midpoint изменён способ расчёта синапса, ионного канала и низкопороговой зоны. В C++ шаг соответствует 64 кГц. Ряд MATLAB с переменным шагом приведён к этой сетке для сравнения потенциалов.'));
     default:throw Error();
   }
 }
@@ -268,8 +277,8 @@ function measurement(d){
     const L='L'+size.value, width=Number(span.value);
     const channels=[L+'.Signal','N'+L+'.LTZone.Output'];
     const ms=t=>(t-start)*1000/d.nominalHz;
-    label.textContent='Таблица 1 · коэффициент перезаряда '+fmt(d.feedback[L])+
-      '. По рисунку 5 для L = '+size.value+' число разрядов равно '+d.paperCount[L]+'.';
+    label.textContent='Таблица 1 работы [5] · коэффициент перезаряда '+fmt(d.feedback[L])+
+      '. Рисунок 5 справа · при L = '+size.value+' значение Nₚ равно '+d.paperCount[L]+'.';
     const chart=svg('svg',{viewBox:'0 0 448 178',role:'img','aria-label':'Фронты после входного импульса. Выберите метку под графиком для чтения такта и времени.'});
     for(let i=0;i<=4;i++){
       const x=24+i*100;
@@ -306,7 +315,7 @@ function measurement(d){
   span.onchange=draw;
   const form=el('form','rsMeasure');
   const check=el('button','primary','Проверить измерение');check.type='submit';check.id='researchCheck';
-  form.append(el('h3','','Сколько разрядов за полные 200 мс?'),
+  form.append(el('h3','','Каково Nₚ на рисунке и сколько фронтов в каждом ряду за 200 мс?'),
     wrap('div','rsInputs',...fields.map((a,i)=>wrap('label','',['Рисунок 5','Signal','LTZone.Output'][i],a))),
     reason,check,feedback);
   form.oninput=reset;
@@ -329,7 +338,7 @@ function measurement(d){
   draw();
   return wrap('div','rsStudy',el('h3','','Фронты разрядов в N02Size'),
     para('Сопоставьте две реализации при L = 4, затем при L = 1. Время отсчитано от начала такта '+start+
-      '. На один такт приходится '+fmt(d.stepUs)+' мкс. Правая граница окна в подсчёт не входит.'),
+      '. На один такт приходится '+fmt(d.stepUs)+' мкс. Правая граница окна в подсчёт не входит. Signal — выход NArticleNeuron, LTZone.Output — выход составной модели PulseLib.'),
     wrap('div','rsTools',wrap('label','','Размер тела',size),wrap('label','','Участок после стимула',span)),label,plot,chosen,form);
 }
 
@@ -586,8 +595,9 @@ function detail({work:w,item:x}){
     tag(book.statusLabels[x.status],['contrast','disputed'].includes(x.status)));
   const size=x.id==='05.02';
   card.append(meta,el('h2','',x.question),el('h3','','Условия сравнения'),
-    para(size?'В таблице 1 заданы две пары значений. Размеру L = 1 соответствует коэффициент перезаряда 1,7, размеру L = 4 соответствует 0,9. Число разрядов на рисунке 5 указано над диаграммой. Подсчитайте фронты после одного стимула в двух архивных рядах и сопоставьте все три значения.':x.conditions));
+    para(size?'На листе 7 авторской редакции 2012 года справа на рисунке 5 показано среднее число импульсов в пачке Nₚ в зависимости от числа участков тела L. Коэффициент перезаряда берём из продолжения таблицы 1 на том же листе. Сравните ординату с числом фронтов в двух архивных рядах после одного стимула.':x.conditions));
   if(size)card.append(measurement(book.evidence.N02Size));
+  if(x.id==='28.08')card.append(para('Числа на странице 107 совпадают с результатами MATLAB в серии Common64. Откройте таблицу ниже и сравните шесть реализаций при одном и том же усилении. Для каждой вычтите число разрядов без торможения из числа с торможением.'));
   if(x.id==='30.05')card.append(irisPairs(x));
   const blocks=x.evidence.map(key=>details(book.evidenceLabels[key],dataBlock(key)));
   card.append(...blocks,rules(x),decision(x.id,blocks));
