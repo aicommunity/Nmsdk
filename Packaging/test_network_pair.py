@@ -2,10 +2,12 @@
 from copy import deepcopy
 from io import BytesIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 
-from accept_network import private_ip
+from accept_build_network import private_copy
+from accept_network import api, private_ip
 from coordinate_network import read_frame, validate
 from layout import digest, document, load, sha
 
@@ -75,6 +77,65 @@ class Pairs(unittest.TestCase):
             self.assertEqual(r["inputs"][role]["archive"],item["Full"]["sha256"])
             self.assertEqual(r["inputs"][role]["layout"],item["layoutSha256"])
 
+    def test_isolated_program_files(self):
+        names = ("console","portal","compute","dispatcher")
+        with TemporaryDirectory(prefix="nm-build-copy-") as tmp:
+            root = Path(tmp)
+            source = root/"programs"
+            (source/"Fig5").mkdir(parents=True)
+            spec = SimpleNamespace(project=source/"Fig5",openssl=root/"openssl",
+                                   **{n:source/(n+".exe") for n in names})
+            entries = {}
+            for file in [*(getattr(spec,n) for n in names), *(spec.project/n for n in api.NAMES),source/"run.dll"]:
+                data = file.name.encode()
+                file.write_bytes(data)
+                entries[file.relative_to(source).as_posix()] = digest(data)
+            (source/"old.projecthist").write_bytes(b"untouched")
+            inventory = root/"manifest.json"
+            inventory.write_bytes(document(entries))
+            copied = private_copy(spec,root/"temp",inventory,digest(document(entries)))
+            self.assertEqual(copied.console,root/"temp/console.exe")
+            self.assertFalse((copied.console.parent/"old.projecthist").exists())
+            self.assertEqual((copied.project/"project.ini").read_bytes(),b"project.ini")
+            self.assertEqual(copied.openssl,spec.openssl)
+            with self.assertRaises(ValueError):
+                private_copy(spec,root/"other",inventory,"1"*64)
+            for i, bad in enumerate(({n:v for n,v in entries.items() if n!="console.exe"},
+                                     dict(entries, **{"run.dll":"0"*64}),
+                                     dict(entries, **{"RUN.dll":"0"*64}),
+                                     dict(entries, **{"../other.dll":"0"*64}))):
+                inventory.write_bytes(document(bad))
+                with self.subTest(case=i), self.assertRaises(ValueError):
+                    private_copy(spec,root/f"bad{i}",inventory,digest(document(bad)))
+            self.assertEqual((source/"old.projecthist").read_bytes(),b"untouched")
+
+    def test_windows_changed_model(self):
+        record = self.evidence["changedFig5"]
+        windows = record["windows"]
+        self.assertFalse(windows["installerUsed"] or windows["releaseAuthorized"])
+        self.assertEqual((windows["sourceFiles"],windows["modules"],windows["totalFiles"]),(4306,22,37))
+        self.assertEqual((windows["qt"],windows["compiler"]),("5.15.2","14.44.35207"))
+        self.assertEqual(windows["policyLF"],record["profile"])
+        self.assertEqual(windows["buildImages"],windows["images"])
+        self.assertEqual((windows["beforeFiles"],windows["afterFiles"]),(40,40))
+        self.assertTrue(sha(windows["before"]) and windows["before"]==windows["after"])
+        self.assertEqual(windows["extra"],{"history":1,"logs":2})
+        for item in ("report","source","header","manifest","evidence","networkTests"):
+            self.assertTrue(sha(windows[item]))
+        self.assertEqual(windows["passed"],10)
+        pair = record["direct"]["W08-L11"]
+        first = windows["firstRun"]
+        validate(first["info"],first["reports"],build_only=True,transfer=True)
+        self.assertNotEqual(first["reports"]["client"]["id"], pair["reports"]["client"]["id"])
+        self.assertNotIn("privateImage",first["info"]["client"])
+        for route, row in record["direct"].items():
+            if route.startswith("W08-"):
+                client = row["info"]["client"]
+                self.assertEqual(client["privateImage"], windows["manifest"])
+                self.assertEqual({"NeuroModeler"+name.capitalize()+".exe":h for name,h in
+                                  client["binaries"].items()},windows["images"])
+                self.assertEqual(client["binaries"],first["info"]["client"]["binaries"])
+
     def test_returned_fig5(self):
         record = self.evidence["changedFig5"]
         self.assertTrue(record["automated"])
@@ -103,7 +164,7 @@ class Pairs(unittest.TestCase):
                 self.assertEqual([c["first"],c["second"]],[record["local"]["L12"]["traces"][n] for n in ("2","3")])
             if key.endswith("Recovery"):
                 self.assertEqual(trial["recovery"],["response","request"])
-        self.assertIn("L12-L11",record["direct"])
+        self.assertTrue({"L12-L11","W08-L11","W08-L12"}.issubset(record["direct"]))
         for route, pair in record["direct"].items():
             self.assertTrue(sha(pair["report"]) and pair["direct"])
             self.assertFalse(pair["cleanSystem"] or pair["releaseAuthorized"])
