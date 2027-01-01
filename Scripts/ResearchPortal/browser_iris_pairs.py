@@ -73,6 +73,8 @@ def exercise(engine, url, output):
         expect(find('#pairStage')).to_be_focused()
         expect(find('#pairStage')).to_have_value('05')
         expect(find('#pairObject')).to_have_value('61')
+        timing, tick = find('#pairTiming'), find('#pairTicks')
+        expect(find('#pairGrid')).to_be_hidden()
         for wrong in ('', '0,5', '0,25 мс', '0.25x'):
             field.fill(wrong)
             field.press('Enter')
@@ -82,6 +84,16 @@ def exercise(engine, url, output):
             field.fill(value)
             field.press('Enter')
             expect(feedback).to_have_attribute('data-state', 'ok')
+        expect(find('#pairIndices')).to_contain_text('на такт 601, в Lag на такт 601')
+        for wrong in ('0,25', '1', '0.0', '0 мс', ''):
+            tick.fill(wrong)
+            tick.press('Enter')
+            expect(timing).to_have_attribute('data-state', 'retry')
+            expect(tick).to_be_focused()
+        tick.fill('0')
+        tick.press('Enter')
+        expect(timing).to_have_attribute('data-state', 'ok')
+        expect(timing).to_contain_text('равен 0 мс')
         card.locator('summary').press('Enter')
         expect(card.locator('details table')).to_be_visible()
         fit()
@@ -90,13 +102,32 @@ def exercise(engine, url, output):
         expect(find('#pairStage')).to_have_value('06')
         expect(field).to_have_value('')
         expect(feedback).to_be_empty()
+        expect(find('#pairGrid')).to_be_hidden()
+        expect(tick).to_have_value('')
+        expect(timing).to_be_empty()
         field.fill('0.75')
         field.press('Enter')
         expect(feedback).to_have_attribute('data-state', 'ok')
+        expect(find('#pairIndices')).to_contain_text('на такт 601, в Lag на такт 602')
+        tick.fill('0')
+        tick.press('Enter')
+        expect(timing).to_have_attribute('data-state', 'retry')
+        tick.fill('1')
+        tick.press('Enter')
+        expect(timing).to_have_attribute('data-state', 'ok')
+        expect(timing).to_contain_text('равен 0,5 мс')
+        field.fill('0,25')
+        expect(find('#pairGrid')).to_be_hidden()
+        expect(timing).to_be_empty()
         find('#pairObject').select_option('134')
         expect(field).to_have_value('')
         expect(feedback).to_be_empty()
         page.set_viewport_size({'width': 320, 'height': 940})
+        field.fill('0,75')
+        field.press('Enter')
+        tick.fill('1')
+        tick.press('Enter')
+        expect(timing).to_have_attribute('data-state', 'ok')
         card.locator('summary').press('Enter')
         fit()
         shot('mobile')
@@ -133,6 +164,24 @@ def exercise(engine, url, output):
             result = 'верное решение' if target == answer else 'ложный отклик' if answer else 'пропуск'
             check(f"ошибок — {stages['publishedErrors'][n-1]} из 150." in note and
                   f'№ {i} ожидается {target}, ответ в авторской записи — {answer} ({result})' in note, note)
+        grid = []
+        for n, obj, *_ in measured:
+            find('#pairStage').select_option(n)
+            find('#pairObject').select_option(obj)
+            start = (int(obj)-1)*1334
+            def earliest(delay):
+                return next(k for k in range(598,605)
+                            if (start+k)*500/1e6-start*500/1e6 >= 0.1+delay/1e6)
+            a, b = (expected[obj][index][4] for index in (0,int(n)))
+            before, after = earliest(a), earliest(b)
+            field.fill(str((b-a)/1000))
+            field.press('Enter')
+            expect(find('#pairIndices')).to_contain_text(f'на такт {before}, в Lag на такт {after}')
+            tick.fill(str(after-before))
+            tick.press('Enter')
+            expect(timing).to_have_attribute('data-state','ok')
+            fit()
+            grid.append([n,obj,before,after])
         controls = json.loads((PORTAL.parents[1]/'Docs/ResearchPortal/IrisPairs.json').read_bytes())['projects']
         checks = 0
         for n in ('05', '06'):
@@ -169,7 +218,7 @@ def exercise(engine, url, output):
         browser.close()
     return dict(browser=engine, status='passed', screens=screens, requests=sorted(set(paths)), tables=len(measured),
                 checkedInputs=sum(len(row[3]) for row in measured), comparisons=checks, corruptedArchiveRejected=True,
-                retryPassed=True, progressChanged=False, modelStarted=False)
+                retryPassed=True, progressChanged=False, modelStarted=False, fifthFronts=grid)
 
 
 if __name__ == '__main__':

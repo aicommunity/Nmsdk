@@ -14,6 +14,21 @@
 
 Между этапами меняется структура нейрона. Влияние замены входного файла исследуем внутри одной пары. В ней меняется сразу несколько задержек. Эти данные не позволяют приписать изменение решения одному калибровочному импульсу.
 
+### Какую часть такта видит проверка
+
+После верного ответа откроется второе задание. Сопоставьте номера тактов начала калибровочного импульса. Вычтите номер такта Stage из номера такта Lag. Умножьте разность на 0,5 мс. Это сдвиг на сетке [проверочной формулы fronts](../../Scripts/IrisReproduction/transfer.py), вычисленный по пятому столбцу двух файлов. В таблице приведены данные для объекта № 61.
+
+| Этап | Разность в файлах, мс | Такт Stage | Такт Lag | Разность тактов | Сдвиг на сетке, мс |
+|---|---:|---:|---:|---:|---:|
+| 05 | 0,25 | 601 | 601 | 0 | 0 |
+| 06 | 0,75 | 601 | 602 | 1 | 0,5 |
+
+Откуда берётся такт 601 для Stage при задержке 200 мс? В расчёте к задержке прибавляется 0,1 с. При начальном такте 0 и периоде 1 334 такта предъявление № 61 начинается на такте 80 040. Чтобы определить, наступил ли фронт к местному такту 600, формула сравнивает разность двух абсолютных времён с суммой задержек. В двойной точности разность равна примерно 0,29999999999999716 с, сумма равна 0,30000000000000004 с. Проверка выбирает следующий такт. При точной десятичной арифметике граница пришлась бы на такт 600. Перегруппировка операций на такой границе может изменить результат.
+
+Для [подготовки Lag](../../Scripts/IrisReproduction/install.py) использовали другое окно, 1 333 такта, начальный момент по этапу, округление задержек и сдвиг на длину ветви. В файле Lag поправка уже учтена. В обоих проектах для проверки готового входа используется одна формула с периодом 1 334. Для трёх выбранных объектов за 14 этапов в 16 парах номера тактов совпали, в 26 отличались на один. Только пятый столбец проверен на сохранение значения двойной точности при записи целого числа микросекунд. Вывод на остальные входы не переносится.
+
+Формула даёт независимую оценку для этого разбора. Она не участвует в обучении, не меняет архивные ответы и не считывает сигнал из работающей программы. Для измерения фактического фронта требуется отдельная запись генератора.
+
 ### Как соотносятся два критерия
 
 Ошибка классификации означает расхождение с целевым классом. Для оценки воспроизведения считаем расхождения с авторской записью на тех же 150 объектах. На этапе 05 по статье получено 12 ошибок, на этапе 06 — 8. Остальные числа в таблице вычислены по отдельным ответам из [архива](../../App/ResearchPortal/data/Iris2022.json) и [четырёх контрольных расчётов](IrisPairs.json).
@@ -44,5 +59,7 @@ NeuroModelerConsole.exe --config C:\Work\Stage05\project.ini --start-calc --calc
 ## EN
 
 In task 30.05 compare Stage and Lag within the same training stage. Each pair shares one recorded structure. The input files differ in stimulus timing. For object 61, the fifth delay increases by 0.25 ms at stage 05 and by 0.75 ms at stage 06, despite the same one-segment calibration branch. Several input delays change together.
+
+The follow-up exercise uses the discrete check in `transfer.py` with start 0 and period 1,334. At object 61 the estimated fifth-input indices are 601/601 for Stage05/Lag05 and 601/602 for Stage06/Lag06, giving shifts of 0 and 0.5 ms. The boundary at 0.3 s depends on the order of operations in double precision. The 1,333-tick preparation of the Lag files already includes the branch adjustment. These are independent estimates, not direct generator measurements.
 
 Four independent project copies ran for 101 model seconds each using the Windows console from build 0.0.0.21. Stage05 made 10 classification errors and disagreed with four archived decisions. Stage06 made nine errors and disagreed with three. Lag05 and Lag06 matched all 300 recorded decisions, including the errors. Reconstruction used prior knowledge of the archive. This comparison establishes neither uniqueness nor generalization. The new reader postdates the media. Independent human review is pending.

@@ -478,6 +478,15 @@ function irisPairs(item){
   return area;
 }
 
+// Match transfer.py fronts(start=0, period=1334) for the fifth input only.
+// Keep the two absolute clock readings separate. Reassociating the subtraction
+// changes the result at boundaries in double precision.
+function fifthFront(id,delayUs){
+  const origin=(id-1)*1334, offset=delayUs/1e6+0.1;
+  const k=Math.trunc(offset*2000);
+  return k+Number((origin+k)*500/1e6-origin*500/1e6<offset);
+}
+
 function irisContrast(stages,names){
   const stage=option('pairStage','',names.map(n=>[n,'Этап '+n]));
   const object=option('pairObject','',Object.keys(irisDelaysUs).map(n=>[n,'№ '+n]));
@@ -488,11 +497,41 @@ function irisContrast(stages,names){
   const feedback=el('p','rsFeedback');feedback.id='pairFeedback';feedback.setAttribute('role','status');
   const check=el('button','primary','Проверить разность');check.type='submit';
   const task=wrap('form','rsMeasure',
-    wrap('label','','На сколько миллисекунд увеличилась задержка пятого входа?',answer),
+    wrap('label','','На сколько миллисекунд увеличилась задержка пятого входа в файле?',answer),
     el('p','rsSmall','Вычтите задержку Stage из задержки Lag. Укажите до трёх знаков после запятой. Сравните результат с одним тактом при частоте 2 кГц.'),
     wrap('div','rsTools',check),feedback);
+  const ticks=el('input');ticks.id='pairTicks';ticks.inputMode='numeric';ticks.autocomplete='off';
+  const explain=el('p','rsSmall');explain.id='pairIndices';
+  const timing=el('p','rsFeedback');timing.id='pairTiming';timing.setAttribute('role','status');
+  const compare=el('button','primary','Проверить сдвиг');compare.type='submit';
+  const gridTask=wrap('form','rsMeasure',el('h4','','Что получится на сетке тактов?'),explain,
+    wrap('label','','На сколько тактов позже начинается импульс в Lag? Если фронты совпали, введите 0.',ticks),
+    wrap('div','rsTools',compare),timing,
+    el('p','rsSmall','Это отдельный расчёт по формуле fronts из transfer.py. Отсчёт начинается с нуля, на каждый объект отведено 1 334 такта. Входной файл Lag уже содержит поправку на передачу по ветви. Прибавлять её второй раз нельзя.'));
+  gridTask.id='pairGrid';
+  function resetTicks(){
+    timing.textContent='';delete timing.dataset.state;ticks.removeAttribute('aria-invalid');
+  }
+  ticks.oninput=resetTicks;
+  function indices(){
+    const id=Number(object.value), data=irisDelaysUs[id];
+    return [fifthFront(id,data[0][4]),fifthFront(id,data[Number(stage.value)][4])];
+  }
+  gridTask.onsubmit=event=>{
+    event.preventDefault();
+    if(gridTask.hidden)return;
+    const [a,b]=indices(), diff=b-a;
+    const valid=ticks.value.trim()===String(diff);
+    ticks.setAttribute('aria-invalid',String(!valid));
+    timing.dataset.state=valid?'ok':'retry';
+    timing.textContent=valid?
+      'Верно. Сдвиг фронта на сетке равен '+fmt(diff*0.5)+' мс. Разность задержек в файлах и разность номеров тактов описывают разные величины. Чтобы установить время импульса в программе, нужна запись генератора.':
+      'Вычтите номер такта Stage из номера такта Lag. Введите целое число тактов. Миллисекунды здесь переводить в такты не требуется.';
+    if(!valid)ticks.focus();
+  };
   function reset(){
     feedback.textContent='';delete feedback.dataset.state;answer.removeAttribute('aria-invalid');
+    gridTask.hidden=true;ticks.value='';explain.textContent='';resetTicks();
   }
   answer.oninput=reset;
   task.onsubmit=event=>{
@@ -504,8 +543,10 @@ function irisContrast(stages,names){
     feedback.dataset.state=valid?'ok':'retry';
     answer.setAttribute('aria-invalid',String(!valid));
     if(valid){
-      feedback.textContent='Верно. Разность равна '+fmt(shift)+' мс. Пятая ветвь состоит из одного сегмента. '+
-        'Один такт составляет 0,5 мс. Для объяснения сдвига нужно также учесть округление задержек и положение импульса на сетке тактов.';
+      feedback.textContent='Верно. В файлах разность равна '+fmt(shift)+' мс. Пятая ветвь состоит из одного сегмента. Один такт составляет 0,5 мс.';
+      const [a,b]=indices();
+      explain.textContent='Пятый вход для объекта № '+object.value+'. По расчёту с учётом начальной задержки 100 мс фронт в Stage приходится на такт '+a+', в Lag на такт '+b+'. Номера отсчитаны от начала предъявления. На границе такта результат сравнения зависит от точности представления времени в программе.';
+      gridTask.hidden=false;
     }else{
       feedback.textContent='Сравните два последних числа в строке 5. Введите разность в миллисекундах без обозначения единицы.';
       answer.focus();
@@ -532,7 +573,7 @@ function irisContrast(stages,names){
     para('Выберите объект № 61. Сначала сопоставьте два проекта этапа 05, затем повторите сравнение на этапе 06. Проследите за пятым входом, который задаёт калибровочный импульс.'),
     wrap('div','rsTools',wrap('label','','Этап обучения',stage),wrap('label','','Объект',object)),
     para('Внутри пары длина ветви D в сегментах и число синапсов S совпадают. Между этапами структура меняется. Столбцы Stage и Lag показывают задержки из файлов input_data.txt с округлением до 0,001 мс.'),
-    rows,task,para('В обоих проектах обучение выключено. Пары проверяют распознавание при заданной структуре. По одной разности входных задержек нельзя установить, изменится ли ответ нейрона.'),
+    rows,task,gridTask,para('В обоих проектах обучение выключено. Пары проверяют распознавание при заданной структуре. По одной разности входных задержек нельзя установить, изменится ли ответ нейрона.'),
     link('#iris2022','Посмотреть все 150 ответов на каждом этапе →'));
 }
 
