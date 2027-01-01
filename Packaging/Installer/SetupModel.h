@@ -28,6 +28,7 @@ struct Preview {
     selection::Choices requested{}, previousRequested{};
     bool previousDeveloper = false;
     bool previousStandalone = false;
+    bool hasProfiles = false;
     bool standalone = false;
     bool developer = false;
     std::uint64_t fileBytes = 0;     // uncompressed files in selected version(s)

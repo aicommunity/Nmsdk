@@ -65,8 +65,10 @@ inline Selection standalone() { return resolve(preset(Preset::desktop)); }
 inline constexpr std::array<const char*,8> names{{"designer","console","examples","course",
                                                  "publications","control","compute","developer"}};
 static_assert(names.size()==static_cast<std::size_t>(Component::count));
-inline constexpr std::array<const char*,10> archives{{"common","compute","console","control","course",
-                                                        "designer","developer","examples","portal","publications"}};
+// Two implicit archives keep shared inputs and service libraries out of
+// unrelated installations. Earlier ten-part media lacked both of them.
+inline constexpr std::array<const char*,12> archives{{"common","compute","console","control","course",
+    "designer","developer","examples","portal","profiles","publications","services"}};
 inline constexpr std::array<const char*,5> presets{{"desktop","researcher","reading","server","complete"}};
 
 inline Choices parse(const std::string& list, bool isPreset)
@@ -112,6 +114,11 @@ inline bool needs(const Selection& selected, const std::string& part)
 {
     if (part=="common") return true;
     if (part=="portal") return selected.portal;
+    using C = Component;
+    const bool compute = selected.installed.test(static_cast<std::size_t>(C::compute));
+    if (part=="services") return selected.portal || compute;
+    if (part=="profiles") return compute || selected.dispatcher ||
+        selected.installed.test(static_cast<std::size_t>(C::examples));
     for (std::size_t i=0;i<names.size();++i)
         if (part==names[i]) return selected.installed.test(i);
     return false;

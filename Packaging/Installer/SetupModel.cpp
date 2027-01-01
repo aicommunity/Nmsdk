@@ -211,6 +211,7 @@ Plan::Plan(Request request, const Callbacks& callbacks) : input_(std::move(reque
         require(selected.standalone==previous.standalone, "different distribution");
         p.activation = id;
         p.requested = selected.requested;
+        p.hasProfiles = selected.parts.count("profiles")!=0;
         p.version = selected.version;
         p.standalone = selected.standalone;
         p.pin = selected.pin;
@@ -244,6 +245,7 @@ Plan::Plan(Request request, const Callbacks& callbacks) : input_(std::move(reque
             (previous.components ? previous.requested : selection::legacy(p.previousDeveloper)) : input_.requested;
         require(p.requested.any(),"Укажите набор или хотя бы один компонент установки.");
         detail::selectParts(selected,p.requested);
+        p.hasProfiles = selected.parts.count("profiles")!=0;
     } else {
         require(op!=Operation::change && !previous.components, "component medium required");
     }

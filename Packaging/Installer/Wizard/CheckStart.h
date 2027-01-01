@@ -151,6 +151,33 @@ int checkStart(UI& ui) {
         ui.choose(ActionId,4);ui.go();wait(Stage::review);
         ui.go();wait(Stage::done);
         require(contains("Проверены файлы") && contains("Управление расчётами"),"verify changed installation");
+        if (fs::exists(full/"payload/profiles.zip")) {
+            ui.previous();wait(Stage::edit);
+            ui.choose(ActionId,1);
+            ui.go();wait(Stage::components);
+            ui.choose(PresetId,int(P::desktop));
+            ui.toggle(std::size_t(C::designer));
+            ui.toggle(std::size_t(C::examples));
+            ui.toggle(std::size_t(C::control));
+            require(ui.checked()==selection::components({C::control}) && ui.enabled() &&
+                    contains("Для локального практикума") && contains("Консоль расчётов"),"control selected alone");
+            ui.capture("35");
+            ui.go();wait(Stage::review);
+            ui.approve();ui.go();wait(Stage::done);
+            require(choices(StartMode)==std::vector<std::string>{quit,"Открыть портал с локальным практикумом"},
+                    "practice available without optional examples and designer");
+            ui.choose(StartMode,1);
+            require(contains("Fig5 и Iris2022") && contains("Workspace") && contains(localUrl),
+                    "control-only experiment inputs");
+            ui.put(Personal,personal.u8string());
+            ui.capture("36");
+            ui.go();ready();
+            require(ui.pageText().find(localUrl)!=std::string::npos && ui.browserRequests==0,
+                    "live practice without designer");
+            ui.previous();finish();
+            require(!ui.task().browse() && fs::is_regular_file(personal/"Workspace/queue.json"),
+                    "private control workspace retained after shutdown");
+        }
         ui.previous();wait(Stage::edit);
         ui.choose(ActionId,6);ui.go();wait(Stage::review);
         ui.approve();ui.go();wait(Stage::done);

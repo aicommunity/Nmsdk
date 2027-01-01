@@ -313,8 +313,11 @@ Start::Start(const model::Plan& plan,const fs::path& data,DestinationKind choice
     } else if (choice==DestinationKind::reader) d.startPortal();
     else {
         check(choice==DestinationKind::practice);
-        args.insert(args.end(),{"dispatcher","--","--workspace","@default","--console","@default","--gui","@default",
-                                "--fig5","@default","--iris2022","@default","--setup-session"});
+        args.insert(args.end(),{"dispatcher","--","--workspace","@default","--console","@default"});
+        if (p.requested.none() || selection::resolve(p.requested).installed.test(
+                    static_cast<std::size_t>(selection::Component::designer)))
+            args.insert(args.end(),{"--gui","@default"});
+        args.insert(args.end(),{"--fig5","@default","--iris2022","@default","--setup-session"});
         d.dispatcher.spawn(self(),args);
         d.set("Проверяем рабочую копию и ждём подтверждения диспетчера…");
     }

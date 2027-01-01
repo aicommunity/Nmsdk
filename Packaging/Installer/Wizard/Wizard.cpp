@@ -63,7 +63,8 @@ std::vector<DestinationKind> destinations(const Preview& preview) {
     std::vector<D> result;
     if (has(C::designer)) result.push_back(D::designer);
     if (has(C::course) || has(C::publications)) result.push_back(D::reader);
-    if (selected.dispatcher && has(C::designer) && has(C::examples)) result.push_back(D::practice);
+    if (selected.dispatcher && (preview.hasProfiles || (has(C::designer) && has(C::examples))))
+        result.push_back(D::practice);
     return result;
 }
 DestinationKind destination(const Preview& preview,int index) {
@@ -301,7 +302,7 @@ Page Wizard::page() const {
         p.details=selectionText(form.requested);
         p.details+="\n\nПроектировщик, управление расчётами и вычислительный узел требуют консоль. "
                    "Средства разработчика требуют Проектировщик.";
-        p.details+="\nДля практикума из мастера выберите управление расчётами, Проектировщик и примеры.";
+        p.details+="\nДля локального практикума выберите управление расчётами. Для работы в графическом окне добавьте Проектировщик.";
         p.canAdvance=form.requested.any();
         if (action==Operation::change && form.requested==form.previous) {
             p.details+="\n\nОтмечен текущий состав. Измените выбор для продолжения.";
@@ -344,7 +345,11 @@ Page Wizard::page() const {
                 p.fields.push_back({Personal,"Личная папка данных вне установки. Выберите прежнюю папку или родительскую для новой.",{},true});
                 p.note="Приложение запустится только по вашей команде. Сохраните путь к личным данным.";
                 p.details+="\n\nПри первом запуске потребуется отдельная копия файлов, около "+quantity(activated_->preview().fileBytes)+".";
-                if (kind==DestinationKind::practice) p.details+="\nВключится диспетчер папки Workspace. Расчёт требует отдельной команды.";
+                if (kind==DestinationKind::practice) {
+                    p.details+="\nВключится диспетчер папки Workspace. Расчёт требует отдельной команды.";
+                    if (preview.hasProfiles)
+                        p.details+="\nПроекты Fig5 и Iris2022 доступны независимо от установки остальных примеров.";
+                }
                 if (kind!=DestinationKind::designer) p.details+="\nПортал откроется только на этом компьютере с адресом "+std::string(localUrl);
                 p.next="Запустить";
             }

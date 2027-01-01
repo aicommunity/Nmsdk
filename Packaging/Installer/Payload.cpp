@@ -105,6 +105,21 @@ void desktopEntry(const std::string& target, const std::string& name, const File
     if (prefix(bin) && !gui && !console)
         require(leaf.rfind("neuromodeler",0) != 0, "unexpected desktop program");
 }
+const std::set<std::string>& experimentInputs() {
+    static const auto files=[] {
+        std::set<std::string> paths;
+        const std::string fig="Bin/Configs/SpikeSamples/NM-Neurons/Article2022/Fig5/";
+        const std::string iris="Bin/Configs/StructuralTraining/Catalog/Profiles/Iris2022/";
+        for (const auto* leaf : {"project.ini","Model_00.xml","Parameters_00.xml","Interface.xml","README.md"}) {
+            paths.insert(fig+leaf);
+            paths.insert(iris+leaf);
+        }
+        paths.insert(iris+"input_data.txt");
+        return paths;
+    }();
+    return files;
+}
+
 // Roles are fixed by the programs that Launcher can start. Do not let a
 // component claim another role or make an ordinary resource executable.
 void componentEntry(const std::string& target, const std::string& name, const FileInfo& item) {
@@ -131,6 +146,10 @@ void componentEntry(const std::string& target, const std::string& name, const Fi
     if (part=="console" || part=="designer" || part=="examples") {
         desktopEntry(target,name,item);
         require(name!="license.txt" && (part=="designer" || !starts("Bin/Help/")), "unexpected desktop resource");
+    } else if (part=="profiles") {
+        require(experimentInputs().count(name)!=0, "unexpected experiment input");
+    } else if (part=="services") {
+        require(starts(web+platform) && !starts(web+platform+"data/"),"unexpected shared service resource");
     } else if (part=="common") {
         require(name=="license.txt","unexpected shared resource");
     } else if (part=="developer") {
@@ -211,7 +230,17 @@ void parse(Layout& m, const std::string& target) {
         requireDesktop(m);
         for (const auto* role : {"console","designer","portal","compute","control"})
             require(programParts.count(role), "missing component program");
+        const bool shared=sums.count("profiles")!=0;
+        require(shared==(sums.count("services")!=0), "incomplete shared archives");
+        if (shared) {
+            for (const auto& file : experimentInputs()) {
+                const auto it=m.files.find(file);
+                require(it!=m.files.end() && it->second.part=="profiles" && it->second.size,
+                        "missing experiment input");
+            }
+        }
         for (const std::string part : selection::archives) {
+            if (!shared && (part=="profiles" || part=="services")) continue;
             if (part!="common") c.expect(",");
             c.expect("\""+part+"\":{\"path\":\"payload/"+part+".zip\"");
             auto& blob = m.parts[part];
