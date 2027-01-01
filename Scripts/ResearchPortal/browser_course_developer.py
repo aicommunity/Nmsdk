@@ -66,6 +66,16 @@ def exercise(args, origin, fulfill=None):
             expect(choose).to_be_focused()
             expect(loc('#devSignalFile')).to_have_value('')
 
+        def verify_pair(content, ok, text):
+            choose=loc('#devChoosePair')
+            with page.expect_file_chooser() as picker:
+                choose.press('Enter' if ok else 'Space')
+            picker.value.set_files({'name':'Stimulus.Output.txt','mimeType':'text/plain','buffer':content})
+            expect(loc('#devPairNote')).to_contain_text(text)
+            checked('#devPairNote',ok)
+            expect(choose).to_be_focused()
+            expect(loc('#devSecondFile')).to_have_value('')
+
         def series(level,extra=None):
             active={2,3,4,10,11,12,18,19,20,extra}
             return ''.join(f'{k:08d} {k/1000} \t{level if k in active else 0}\t\t\r\n'
@@ -193,7 +203,25 @@ def exercise(args, origin, fulfill=None):
                 raw=control.read_bytes() if control else series(0.75)
                 changed=half.read_bytes() if half else series(0.375)
                 verify_signal(raw,True,'Совпали все 24')
+                verify_pair(raw,False,'Обе записи совпали')
+                verify_pair(series(0.375,extra=5),False,'Проверьте такты 5')
+                expect(loc('#devSignalTick')).to_contain_text('Такт 5 ')
+                verify_pair(series(0.25),False,'На такте 2 получено 0,25')
+                if getattr(args,'shifted',None):
+                    verify_pair(args.shifted.read_bytes(),False,'Проверьте такты 1, 4, 9, 12, 17, 20')
+                    expect(loc('#devSignalTick')).to_contain_text('Такт 1 ')
+                verify_pair(changed,True,'Изменились 9 из 24')
+                expect(loc('#devSignalStrip svg path')).to_have_count(48)
+                loc('#devSignalStrip .dev-cell').nth(4).press('Enter')
+                expect(loc('#devSignalTick')).to_contain_text('Слева исходный ряд 0,75, справа второй 0,375')
+                if not signals:
+                    shot('11-comparison','#courseDev')
+                verify_pair(b'bad data',False,'24 строки')
+                expect(loc('#devSignalStrip svg path')).to_have_count(24)
+                verify_pair(changed,True,'Первое отличие на такте 2')
                 loc('#devHalf').press('Space')
+                expect(loc('#devPair')).to_be_hidden()
+                expect(loc('#devSignalStrip svg path')).to_have_count(24)
                 checked('#devSignalNote',False)
                 expect(loc('#devSignalNote')).to_contain_text('такте 2')
                 verify_signal(changed,True,'0,375')
@@ -218,6 +246,10 @@ def exercise(args, origin, fulfill=None):
             expect(loc('body')).not_to_contain_text('HIDDEN_SENTINEL')
             if args.summary:
                 report=json.loads(args.summary.read_text('utf8'))
+                for code in (0,1,2):
+                    bad=deepcopy(report)
+                    bad['invalid_width'].update(check_config=code,diagnostic=False)
+                    verify_file(json.dumps(bad).encode(),False,f'Код {code} сам по себе')
                 for phase in ('save','console','designer'):
                     bad=deepcopy(report)
                     bad['samples'][phase][10]=0.5
@@ -253,7 +285,13 @@ def exercise(args, origin, fulfill=None):
             loc('#devReport').click()
             local_only=True
             verify_signal(series(0.75),True,'Совпали все 24')
+            verify_pair(series(0.375),True,'Изменились 9 из 24')
+            loc('#devSignalStrip .dev-cell').nth(5).press('Enter')
+            expect(loc('#devSignalTick')).to_contain_text('Слева исходный ряд 0, справа второй 0.')
             shot('08-mobile-report','#courseDev')
+            loc('#devClearSignal').click()
+            expect(loc('#devPair')).to_be_hidden()
+            expect(loc('#devSignalStrip .dev-cell')).to_have_count(0)
             local_only=False
             page.goto(origin+'#course/99')
             expect(loc('#courseIndex > li')).to_have_count(9)
@@ -261,7 +299,8 @@ def exercise(args, origin, fulfill=None):
             check(not errors, errors)
             return {'browser':args.browser,'version':browser.version,'transport':'fixture' if fulfill else 'portal',
                     'status':'passed','control':False,'topics':ids,'keyboardPicker':True,'requests':sorted(requests),'geometry':geometry,'summary':bool(args.summary),
-                    'signals':signals,'localFilesOnly':True}
+                    'signals':signals,'localFilesOnly':True,
+                    'shifted':sha256(args.shifted.read_bytes()).hexdigest() if getattr(args,'shifted',None) else None}
         except Exception:
             page.screenshot(path=args.out/'failure.png')
             print(errors)
@@ -276,6 +315,7 @@ if __name__ == '__main__':
     parser.add_argument('--browser',choices=['chromium','firefox'],required=True)
     parser.add_argument('--out',type=Path)
     parser.add_argument('--summary',type=Path,help='Optional full summary.json from roundtrip.py with --standard')
+    parser.add_argument('--shifted',type=Path,help='Optional control shifted one tick earlier')
     parser.add_argument('--signals',type=Path,nargs=2,action='append',metavar=('CONTROL','HALF'),
                         help='Optional pairs of recorded Example01 signals, control then halved output')
     args=parser.parse_args()

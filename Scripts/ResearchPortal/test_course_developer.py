@@ -141,6 +141,24 @@ for(const half of [false,true]) {
   assert.match(c.gui,/developer-gui/);
   assert.match(c.half,/NCoursePulse.h/);
 }
+const half=row.map(x=>x/2);
+const pair=m.comparePair(row,half);
+assert.deepEqual(pair.differences,[2,3,4,10,11,12,18,19,20]);
+assert.deepEqual(pair.timing,[]);
+assert.deepEqual(pair.unexpected,[]);
+assert.equal(pair.first,2);
+assert.throws(()=>m.comparePair(half,row));
+assert.throws(()=>m.comparePair(row,half.slice(1)));
+assert.match(m.comparePair(row,row).message,/Обе записи совпали/);
+const shifted=[...row.slice(1),0];
+assert.deepEqual(m.comparePair(row,shifted).timing,[1,4,9,12,17,20]);
+for(let k=0;k<24;k++) {
+  const values=[...half];values[k]=.25;
+  const result=m.comparePair(row,values);
+  assert.deepEqual(result.unexpected,[k]);
+  assert.equal(result.first,k);
+  assert.deepEqual(result.timing,half[k]?[]:[k]);
+}
 const changes=['','0002 0.002','2 0.002 0.75 1','2 0.002 NaN','2 0.002 0x1','1 0.002 0.75',
                '2.0 0.002 0.75','2 0.002000000002 0.75','2 0.002 -0.5','2 0.002 1.1','2 0.002 0.75\0'];
 for(const cell of changes) {
@@ -158,14 +176,15 @@ for(const i of [0,1]){
   assert.equal(m.reportProblem(report),'');
 }
 const bad=[r=>delete r.standard, r=>r.standard.code=0, r=>r.invalid_width.accepted_by_course=true,
-  r=>r.invalid_width.diagnostic=false, r=>r.invalid_width.check_config=-1, r=>r.unexpected=true,
+  ...[0,1,2].map(code=>r=>{r.invalid_width.diagnostic=false;r.invalid_width.check_config=code;}),
+  r=>r.invalid_width.check_config=-1, r=>r.unexpected=true,
   r=>r.inputs['project.ini']=sha, r=>r.executables.designer=sha, r=>r.executables.preflight='',
   r=>r.executables.missing=sha, r=>r.samples.save.pop(), r=>r.samples.designer[2]='0.75',
   r=>delete r.samples.console, r=>r.samples.console[5]=.75, r=>r.samples.save[4]=0];
 for(const change of bad){
   const copy=JSON.parse(JSON.stringify(report));change(copy);assert(m.reportProblem(copy),String(change));
 }
-console.log(JSON.stringify({shapes:checks,invalidShapes:12,series:3,samplesPerSeries:24,rejectedReports:bad.length,signalVariants:2,rejectedSignals:changes.length+3}));
+console.log(JSON.stringify({shapes:checks,invalidShapes:12,series:3,samplesPerSeries:24,rejectedReports:bad.length,pairedMutations:24,signalVariants:2,rejectedSignals:changes.length+3}));
 """
 
 
