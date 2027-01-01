@@ -6,6 +6,7 @@ import unittest
 import zipfile
 
 import check_detached
+import check_lite_https
 import detached_media as build
 import layout
 
@@ -64,6 +65,27 @@ class InstalledLauncher(unittest.TestCase):
         data.write_bytes(b'\0\0\0\x01'+check_detached.zlib.compress(b'x'))
         with self.assertRaisesRegex(ValueError, 'Different Fig5 archive'):
             check_detached.signals(self.root, data)
+
+    def test_stock_lite(self):
+        report = check_lite_https.read(check_lite_https.DOCS / 'LiteHttps.json')
+        medium = check_lite_https.read(check_lite_https.DOCS / 'InstalledLauncher.json')
+        check_lite_https.check_matrix(report, medium)
+        mutations = [
+            (report, 'externalSite', True),
+            (report, 'setup', 'other client'),
+            (report['matrix'][1]['codes'], '01b-unrelated-ca', 0),
+            (report['matrix'][1], 'base', report['matrix'][0]['base']),
+            (report['choices']['control']['tree'], 'files', 116),
+            (report['choices']['publications']['resumed'][0], 'offset', 0),
+        ]
+        for item, key, value in mutations:
+            with self.subTest(key=key):
+                before, item[key] = item[key], value
+                try:
+                    with self.assertRaises(ValueError):
+                        check_lite_https.check_matrix(report, medium)
+                finally:
+                    item[key] = before
 
     def test_installed_trial(self):
         doc = json.loads((build.HERE.parent/'Docs/ResearchPortal/InstalledLauncher.json').read_bytes())
