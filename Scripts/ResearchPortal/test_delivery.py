@@ -380,6 +380,47 @@ class Delivery(unittest.TestCase):
             self.assertEqual(row["channels"], {k: {"ticks": n, "sha": repeat["outputs"][k]}
                                                 for k, n in ticks.items()})
 
+    def test_windows_full_vc143(self):
+        r = self.data["windowsFull09"]
+        linux = self.data["repacked"]
+        dev = self.data["secondWindows"]
+        self.assertEqual((r["host"], r["version"], r["scope"]), ("W08", "0.0.0.9", "local-test"))
+        self.assertEqual(r["pair"]["version"], linux["version"])
+        self.assertEqual((r["pair"]["target"], r["pair"]["layoutSha256"]), (TARGETS["Win"][0], r["layout"]))
+        self.assertEqual(r["paths"]["developer"]["counts"], dev["paths"]["counts"])
+        self.assertEqual(r["paths"]["standard"]["counts"], {"image": 6, "library": 16, "object": 728})
+        self.assertEqual((r["profilePassed"], r["sourceCount"], r["snapshot"]["files"]), (6,4305,4305))
+        self.assertEqual((r["runtimeFiles"], r["images"], r["system"], r["applicationPrograms"]), (101,102,43,8))
+        for key in ("compare", "test", "plan", "verified", "layout", "archive", "programs", "windows",
+                    "closure", "lock", "shape", "sourceLock", "evidence"):
+            check_sha(r[key])
+        check_sha(r["lite"]["sha256"])
+        for entry in r["paths"].values():
+            check_sha(entry["sha256"])
+        vc = (DOC.parents[1] / "Packaging/VC143.json").read_bytes().replace(b"\r\n", b"\n")
+        self.assertEqual(r["vc143"], sha256(vc).hexdigest())
+        self.assertEqual((r["files"],r["filesAndBytes"]["base"][0],r["filesAndBytes"]["developer"][0]),
+                         (2493,2413,2492))
+        self.assertEqual(r["removed"], sum(item[0] for item in r["filesAndBytes"].values()))
+        self.assertEqual(r["commands"],linux["checks"])
+        self.assertEqual(r["fullSteps"],len(r["commands"]))
+        self.assertEqual(r["linux"],linux["report"])
+        self.assertEqual(r["control"], self.data["reference"])
+        self.assertEqual(r["signals"], linux["signals"])
+        self.assertEqual(r["exampleTicks"], 24)
+        expected = dict(r["signals"],Stimulus=24)
+        self.assertEqual(len(r["preserved"]),len(expected))
+        for name, count in expected.items():
+            row = r["data"][name+".Output.txt"]
+            self.assertEqual((row["rows"], row["linuxAndNormalizedWindows"]), (count,linux["outputs"][name]))
+            self.assertIn(row["windowsConsoleAndGui"], r["preserved"].values())
+        self.assertEqual([r["shapeSteps"][n] for n in ("original","changed","restored")], [0,8,0])
+        for key in ("liteInstalled", "irisCalculated", "cleanSystemProven", "distributionAuthorized",
+                    "fullComponentBuild"):
+            self.assertIs(r[key], False)
+        for key in ("compilerPreinstalled","courseRestored","reopened","offscreen"):
+            self.assertIs(r[key], True)
+
     def test_trial_media(self):
         d = self.data
         self.assertEqual(d["scope"], ["14.01", "14.02", "14.03"])

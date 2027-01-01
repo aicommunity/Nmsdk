@@ -274,6 +274,16 @@ Full работал без сети. Для Lite запустили сервер
 
 Во второй серии к базовому набору 0.0.0.4 сначала добавили Developer, затем обновили уже расширенный состав. Поэтому при удалении учтены три каталога программ. Во всех восьми расчётах Fig5 сверены три сигнала по 3 200 тактов. Для Developer дополнительно проверены четыре расчёта Example01 по 24 такта. Контрольные суммы совпали с отдельным испытанием 0.0.0.6. Проверка протокола обнаружила девять намеренных изменений в каждой серии. В журналах этих прежних сборок ещё встречается предупреждение о поиске модулей Windows на Linux. Эти две серии относятся к переходу между внутренними комплектами Full. Проверка обновления действующей установки 1.2.4.2 остаётся открытой.
 
+### Установка Full 0.0.0.9 на втором компьютере Windows
+
+На W08 использовали Visual Studio 2022 с MSVC 14.44 и Qt 5.15.2. Для обычной редакции и Developer отдельно сверили 4 305 исходных файлов. При сборке базовой редакции прошли шесть проверок открытого профиля. В обоих вариантах проверены 1 462 объектных файла, 32 библиотеки и 13 программ. Проверяемые пути машины сборки в них не найдены. Этот вывод не распространяется на отладочные ссылки в сторонних библиотеках.
+
+В [отдельном испытательном профиле](../../Packaging/README.md) зафиксированы семь библиотек Boost и четыре библиотеки среды выполнения Microsoft. Сверены зависимости 102 образов, в том числе программы запуска. Собраны и проверены архивы Lite и Full. Установку выполняли из Full. Базовый вариант содержит 2 413 файлов, вариант с Developer — 2 492.
+
+Все 19 обращений дали ожидаемый результат. Базовая редакция отклонила проект с отсутствующим NCoursePulse. После подключения Developer выполнен расчёт учебного компонента на 24 такта. В Fig5 получены три сигнала по 3 200 тактов. Для Iris2022 проверена конфигурация. В служебном сеансе с отключённым выводом на экран Проектировщик повторил оба расчёта. Все четыре файла совпали с результатами консоли побайтно. После замены окончаний строк CRLF на LF без иных изменений совпали также четыре контрольные суммы с Linux L12 той же версии. После повторного открытия и удаления программы сохранились четыре файла результатов.
+
+В задании C++17 сравнили исходную, изменённую и восстановленную проверки границы импульса. Замена `<` на `<=` обнаружена. Получены коды CTest 0, 8 и 0. Компилятор был установлен заранее. Полная повторная компоновка компонента в этом испытании, автономное обеспечение инструментами, чистая Windows и самостоятельная оценка окон остаются за пределами данного результата.
+
 ### Повторная проверка
 
 [Подготовка пакетов](../../Packaging/README.md) описывает команды для испытаний Full и перехода между двумя версиями. Для проверки ведомости запустите в корне проекта следующие команды.
@@ -325,5 +335,7 @@ A separate [X11 profile](../../Packaging/LinuxFull/Desktop.md) for 0.0.0.4 insta
 The initial Designer size now grows to 1536 × 940 logical pixels on work areas at least 1600 pixels wide. Existing and legacy settings retain priority. Sixteen Windows offscreen runs tested resizing and persistence. A portable test covered 12 sizing cases on both platforms. The L12 0.0.0.11 build passed three Designer tests and six public profile tests.
 
 Both Core 22 Full editions returned 75 while Fig5 was open, then switched from 0.0.0.4 to 0.0.0.6, rolled back and reactivated the update. Removal preserved 37 and 61 personal files. All eight Fig5 runs and four Developer examples matched their controls. Migration from an active 1.2.4.2 installation remains open.
+
+The W08 VS 2022 trial used a pinned VC143 profile and 4,305 source files per build. Full 0.0.0.9 passed all 19 expected outcomes on an existing development system. Console and offscreen Designer results were byte-identical. Only CRLF conversion was needed to match the four L12 files. A separate C++17 exercise detected the boundary change. Lite was built and verified only. This trial did not rebuild the complete component or evaluate the visible UI.
 
 The clean Windows guest was powered off during GUI startup and testing is deferred. Its earlier checks are partial. On the unmodified Ubuntu Core 22 filesystem, the [Full companion](../../Packaging/LinuxFull/README.md) and a private Lite trial for 0.0.0.4 supplied 31 additional libraries on the medium. Starting Setup directly still returned 127. Both console trials reproduced Fig5 and Example01. Lite used a loopback server and a temporary copy of the certificate bundle. A clean Core 22 desktop and an external delivery server remain untested. Full 0.0.0.6 repeated the console checks on a Windows and a Linux host with preinstalled software. Linux additionally exercised the Designer with an external offscreen plugin. The [test instructions](../../Packaging/README.md) cover reproducing the trials. The consistency checks above neither install software nor authorize publication.
