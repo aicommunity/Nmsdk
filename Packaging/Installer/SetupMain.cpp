@@ -325,7 +325,8 @@ Callbacks progress(bool json) {
             write("{\"phase\":"+quote(stage)+",\"package\":"+quote(p.key)+",\"attempt\":"+attempt+
                   ",\"received\":"+now+",\"total\":"+all+"}\n",true);
         else if (p.phase==TransferPhase::retrying)
-            write("Связь прервана. Загрузка начнётся заново.\n",true);
+            write(p.received ? "Связь прервана. Запросим продолжение после " + now + " байт.\n"
+                             : "Связь прервана. Загрузка начнётся заново.\n",true);
         else if (p.phase==TransferPhase::verified)
             write("Размер и контрольная сумма архива подтверждены.\n",true);
         else

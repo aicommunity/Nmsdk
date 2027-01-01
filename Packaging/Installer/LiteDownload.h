@@ -11,7 +11,7 @@ struct LiteOrigin {
 enum class TransferPhase { starting, receiving, retrying, verified };
 struct TransferProgress {
     std::string key;
-    unsigned attempt;  // 1-based, starts over at byte zero on a retry
+    unsigned attempt;  // 1-based. received counts the retained prefix, or zero on a full restart.
     std::uint64_t received, total;
     TransferPhase phase;
 };

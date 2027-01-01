@@ -38,7 +38,9 @@
 
 Мастер перечисляет версию, состав, объём файлов, временной загрузки и ориентировочный объём отдельной рабочей копии при первом запуске. Числа отражают объёмы данных без накладных расходов файловой системы и без повторных скачиваний. Для удаления приведён объём по перечню. Изменённые и посторонние файлы могут остаться. Перед началом операции перечитайте сведения и введите `ДА` для подтверждения. Иной ответ на запрос подтверждения отменяет действие. Во время ввода знак `!` завершает мастер. Нажатие Ctrl+C во время подготовки запрашивает отмену в следующей допустимой точке. После переключения версии или перехода к удалению отмена уже неприменима.
 
-При временном обрыве связи предусмотрена одна дополнительная попытка с начала загрузки. Если действие выполнить не удалось, мастер пояснит причину и предложит начать выбор заново. Для нового выбора снова потребуются реквизиты и подтверждение. После прерывания удаления используйте `remove` повторно. Активированная версия сохраняется при неудачном обновлении до переключения. Собственные материалы храните в отдельной папке данных. Они не входят в область удаления.
+При временном обрыве Lite делает одну дополнительную попытку. Если сервер прислал сильную метку версии архива (`ETag`), мастер запрашивает оставшиеся байты. Для продолжения сервер должен подтвердить ту же метку, точный диапазон и длину остатка. Если метки нет или сервер вернул архив целиком, загрузка начинается заново. Мастер проверяет размер и SHA-256 всего архива. При несогласованном ответе установка этой версии прекращается.
+
+Дозагрузка возможна только во время текущего действия. После отмены или выхода из мастера загрузка при следующем запуске начнётся с нуля. Если действие выполнить не удалось, мастер пояснит причину и предложит начать выбор заново. Для нового выбора снова потребуются реквизиты и подтверждение. После прерывания удаления используйте `remove` повторно. Активированная версия сохраняется при неудачном обновлении до переключения. Собственные материалы храните в отдельной папке данных. Они не входят в область удаления.
 
 ### Командная строка
 
@@ -115,6 +117,8 @@ ctest --test-dir b-setup01 -C Release -R "^InstallCore[.]" -V --no-tests=error
 
 Для локальной проверки HTTPS при конфигурации нужен исполняемый файл OpenSSL. Если он не найден, соответствующие проверки отсутствуют в списке CTest. В `InstallCore.HttpsStock` проверяется штатная программа. Отказ принять временный корень без изменения системного доверия даёт код 77 и статус `Skipped`. Проверяйте строки отдельных тестов. Только отдельный тестовый клиент `InstallCore.Https` на Linux получает файл доверия для обращения по HTTPS к 127.0.0.1. Он проверяет имя и цепочку сертификата, длину и контрольную сумму каждого архива, установку и добавление Developer. Эту программу нельзя включать в поставку.
 
+`InstallCore.ResumeLoopback` проверяет границу прерывания по запросам `Range` и `If-Range` и сверяет установленные файлы. Используется отдельный клиент, ограниченный локальным адресом. Для той же проверки по HTTPS предусмотрены `InstallCore.ResumeHttpsStock` со штатным мастером и `InstallCore.ResumeHttps` с отдельным клиентом на Linux. Код 77 у штатного клиента означает пропуск. Проверка `InstallCore.Lite` дополнительно прерывает загрузку дважды и отменяет действие до и во время продолжения.
+
 Испытания с синтетическими комплектами не подтверждают работу приложения после установки, положительную передачу штатным клиентом на реальном выпуске, подлинность издателя или удобство для человека. Физическое прерывание Ctrl+C требует отдельной проверки.
 
 ## EN
@@ -122,6 +126,8 @@ ctest --test-dir b-setup01 -C Release -R "^InstallCore[.]" -V --no-tests=error
 For a previous Windows installation from Actual Installer, follow the [side-by-side migration instructions](Migration.md) before changing any project.
 
 Run `NeuroModelerSetup --wizard` for the native window or `NeuroModelerSetup --interactive` for the text installer or `--help` for the command reference. Verify the installer and obtain the target, approved layout SHA-256 values and the Lite HTTPS origin independently of the media. Use an ordinary user account and a new private directory. Full includes both payloads. Lite retrieves the selected payload on demand. Add Developer to the matching installed release.
+
+Within one confirmed operation, Lite retries a transient interruption once. With a strong ETag it requests the remaining bytes and accepts a partial response only for the same tag and exact remaining range and length. A full response replaces all previously received bytes. Without a usable tag the retry starts at zero. Verification uses the complete archive size and SHA-256. Cancellation and a new process do not reuse partial files.
 
 After installation or verification, explicitly select the Designer, reading or local practice and a separate personal directory. Wait for readiness before opening the browser. Use the same browser profile to retain progress at `http://127.0.0.1:18724/`. Reading runs without a dispatcher. Practice leaves pending work for manual resumption. Finish or cancel active work before stopping the session. See [launch options](../Launcher/README.md) for terminal use. To enable the optional graphical `InstallCore.Start` test, configure `NMSDK_SETUP_PORTAL_DIR` with the matching Release directory containing the portal, dispatcher, libraries and data.
 

@@ -263,7 +263,8 @@ void Wizard::start() {
             };
             cb.transfer=[this](const TransferProgress& t){
                 std::lock_guard<std::mutex> hold(guard_);
-                progress_={(t.phase==TransferPhase::retrying?"Повторная загрузка  ":"Получено  ")+
+                progress_={(t.phase==TransferPhase::retrying ?
+                                (t.received ? "Запрос продолжения после  " : "Повторная загрузка  ") : "Получено  ")+
                     quantity(t.received)+" из "+quantity(t.total)+"   ·   попытка "+std::to_string(t.attempt),
                     t.total?int(100*t.received/t.total):-1};
             };

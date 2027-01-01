@@ -7,6 +7,7 @@
 #include <exception>
 #include <atomic>
 #include <thread>
+#include <string_view>
 #include <utility>
 #ifdef _WIN32
 #ifndef NOMINMAX
@@ -92,15 +93,101 @@ void status(long code) {
         throw Interrupted{"Сервер временно недоступен. Повторите загрузку позднее"};
     if (code >= 300 && code < 400)
         throw Error(Code::unavailable, "Перенаправление запрещено. Проверьте утверждённый канал выпуска");
-    require(code == 200, "Пакет этого выпуска недоступен на сервере", Code::unavailable);
+    require(code == 200 || code == 206, "Пакет этого выпуска недоступен на сервере", Code::unavailable);
 }
+
+// One private directory per representation, including its validated continuations.
+// Unrelated items, including anything added after creation, are never traversed.
+struct Spool {
+    fs::path directory, path;
+    bool created = false;
+
+    explicit Spool(const fs::path& parent)
+        : directory(parent / ("nm-lite-" + detail::randomName())), path(directory / "download.part") {
+        detail::folder(parent);
+        detail::mkdirNew(directory);
+    }
+    ~Spool() {
+        try {
+            detail::folder(directory);
+            std::error_code ec;
+            if (created && detail::ordinary(path, false)) fs::remove(path, ec);
+            fs::remove(directory, ec);
+        } catch (...) {} // Best effort, leave an inaccessible workspace alone.
+    }
+    Spool(const Spool&) = delete;
+    Spool& operator=(const Spool&) = delete;
+};
+
+// Do not parse a weak, ambiguous, or non-ASCII validator into a request header.
+// An unrecognised tag still allows an ordinary full download.
+struct Field {
+    unsigned count = 0;
+    std::string value;
+    void put(std::string_view item) {
+        while (!item.empty() && (item.front()==' ' || item.front()=='\t')) item.remove_prefix(1);
+        while (!item.empty() && (item.back()==' ' || item.back()=='\t')) item.remove_suffix(1);
+        if (++count == 1) value.assign(item);
+    }
+    bool is(const std::string& expected) const { return count == 1 && value == expected; }
+    std::string strongTag() const {
+        if (count != 1 || value.size()<2 || value.size()>256 ||
+            value.front()!='"' || value.back()!='"') return {};
+        for (auto it=value.begin()+1; it!=value.end()-1; ++it)
+            if (*it < '!' || *it > '~' || *it == '"') return {};
+        return value;
+    }
+};
+
+std::string lower(std::string_view text) {
+    std::string value(text);
+    for (auto& ch : value) if (ch>='A' && ch<='Z') ch=static_cast<char>(ch-'A'+'a');
+    return value;
+}
+
+struct Headers {
+    Field tag, range, size, encoding, transfer, type;
+    void line(std::string_view text) {
+        while (!text.empty() && (text.back()=='\r' || text.back()=='\n')) text.remove_suffix(1);
+        // Only the final block supplies response metadata (e.g. after 103).
+        if (text.substr(0,5) == "HTTP/") {
+            *this = {};
+            return;
+        }
+        if (text.empty()) return;
+        require(text.front()!=' ' && text.front()!='\t', "Неверная строка заголовка ответа", Code::changed);
+        const auto colon = text.find(':');
+        if (colon == text.npos) return;
+        const auto name = lower(text.substr(0, colon));
+        const auto value = text.substr(colon+1);
+        if (name == "etag") tag.put(value);
+        else if (name == "content-range") range.put(value);
+        else if (name == "content-length") size.put(value);
+        else if (name == "content-encoding") encoding.put(value);
+        else if (name == "transfer-encoding") transfer.put(value);
+        else if (name == "content-type") type.put(value);
+    }
+};
+
+// A pending representation is never looked up by file name. Keep the same
+// open stream and SHA state until success, a full replacement, or cancellation.
+struct Pending {
+    std::unique_ptr<Spool> spool;
+    detail::Hash hash;
+    detail::Stream file;
+    explicit Pending(const fs::path& scratch)
+        : spool(std::make_unique<Spool>(scratch)), file(spool->path, detail::Stream::createNew) {
+        spool->created = true;
+    }
+};
 
 struct Sink {
     const Hooks& hooks;
     const LiteOptions& options;
     TransferProgress progress;
-    detail::Stream& file;
-    detail::Hash hash;
+    const fs::path& scratch;
+    std::unique_ptr<Pending> pending;
+    std::string tag;
     Clock::time_point deadline = Clock::now() + std::chrono::hours(1);
     Clock::time_point last{};
 
@@ -115,22 +202,65 @@ struct Sink {
         last = Clock::now();
         poll();
     }
+    void discard() {
+        pending.reset();
+        progress.received = 0;
+        tag.clear();
+    }
+    std::vector<std::string> request() const {
+        std::vector<std::string> lines{"Accept-Encoding: identity"};
+        if (progress.received) {
+            lines.push_back("Range: bytes=" + std::to_string(progress.received) + "-");
+            lines.push_back("If-Range: " + tag);
+        }
+        return lines;
+    }
+    void headers(long code, const Headers& h) {
+        status(code);
+        require(!h.encoding.count || (h.encoding.count == 1 && lower(h.encoding.value) == "identity"),
+                "Неожиданная кодировка архива", Code::changed);
+        const auto n = progress.received, total = progress.total;
+        if (code == 206) {
+            require(n > 0 && n < total && !tag.empty() && h.tag.is(tag),
+                    "Версия части архива не подтверждена", Code::changed);
+            const auto range = "bytes " + std::to_string(n) + "-" +
+                               std::to_string(total-1) + "/" + std::to_string(total);
+            require(h.range.count == 1 && lower(h.range.value) == range &&
+                    h.size.is(std::to_string(total-n)) && !h.transfer.count &&
+                    h.type.count <= 1 && lower(h.type.value).find("multipart/") != 0,
+                    "Неверный диапазон или размер части архива", Code::changed);
+            return;
+        }
+        require(!h.range.count && (!h.size.count || (!h.transfer.count && h.size.is(std::to_string(total)))),
+                "Заявленный размер пакета отличается от описания выпуска", Code::changed);
+        // A 200 in response to If-Range replaces the entire representation.
+        // Never append it or retain the old hash, even for an unchanged tag.
+        if (n) {
+            discard();
+            report(TransferPhase::starting);
+        }
+        tag = h.tag.strongTag();
+        pending = std::make_unique<Pending>(scratch);
+    }
     void bytes(const void* data, std::size_t size) {
         poll();
         require(size <= progress.total - progress.received, "Сервер прислал лишние данные", Code::changed);
-        file.write(data, size);
-        hash.add(data, size);
+        pending->file.write(data, size);
+        pending->hash.add(data, size);
         progress.received += size;
-        if (progress.received == size || progress.received == progress.total ||
+        if (progress.phase == TransferPhase::starting || progress.received == progress.total ||
             Clock::now() - last >= std::chrono::milliseconds(100))
             report(TransferPhase::receiving);
     }
-    void validate(const std::string& sha) {
+    std::unique_ptr<Spool> validate(const std::string& sha) {
         poll();
         if (progress.received < progress.total)
             throw Interrupted{"Получена только часть пакета. Повторите загрузку"};
-        require(hash.finish() == sha, "Контрольная сумма SHA-256 пакета отличается от описания выпуска", Code::changed);
-        file.sync();
+        require(pending && pending->hash.finish() == sha, "Контрольная сумма SHA-256 пакета отличается от описания выпуска", Code::changed);
+        pending->file.sync();
+        auto spool = std::move(pending->spool);
+        pending.reset();
+        return spool;
     }
 };
 
@@ -173,22 +303,38 @@ void transfer(const Origin& origin, Sink& sink) {
     DWORD disabled = WINHTTP_DISABLE_REDIRECTS | WINHTTP_DISABLE_AUTHENTICATION | WINHTTP_DISABLE_COOKIES;
     sent(WinHttpSetOption(request.handle, WINHTTP_OPTION_DISABLE_FEATURE, &disabled, sizeof disabled));
     sink.poll();
-    sent(WinHttpSendRequest(request.handle, L"Accept-Encoding: identity\r\n", DWORD(-1),
+    std::wstring lines;
+    for (const auto& line : sink.request()) {
+        lines.append(line.begin(), line.end());
+        lines += L"\r\n";
+    }
+    sent(WinHttpSendRequest(request.handle, lines.c_str(), DWORD(-1),
                             WINHTTP_NO_REQUEST_DATA, 0, 0, 0));
     sink.poll();
     sent(WinHttpReceiveResponse(request.handle, nullptr));
     DWORD code = 0, count = sizeof code;
     sent(WinHttpQueryHeaders(request.handle, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
                               WINHTTP_HEADER_NAME_BY_INDEX, &code, &count, WINHTTP_NO_HEADER_INDEX));
-    status(static_cast<long>(code));
-    DWORD size = 0;
-    count = sizeof size;
-    if (WinHttpQueryHeaders(request.handle, WINHTTP_QUERY_CONTENT_LENGTH | WINHTTP_QUERY_FLAG_NUMBER,
-                             WINHTTP_HEADER_NAME_BY_INDEX, &size, &count, WINHTTP_NO_HEADER_INDEX)) {
-        require(size == sink.progress.total, "Заявленный размер пакета отличается от описания выпуска", Code::changed);
-    } else {
-        require(GetLastError() == ERROR_WINHTTP_HEADER_NOT_FOUND, "Неверный размер ответа", Code::changed);
+    count = 0;
+    require(!WinHttpQueryHeaders(request.handle, WINHTTP_QUERY_RAW_HEADERS_CRLF,
+                WINHTTP_HEADER_NAME_BY_INDEX, nullptr, &count, WINHTTP_NO_HEADER_INDEX) &&
+            GetLastError() == ERROR_INSUFFICIENT_BUFFER && count <= 256 * 1024,
+            "Не удалось получить заголовки ответа", Code::unavailable);
+    std::vector<wchar_t> raw(count / sizeof(wchar_t) + 1);
+    sent(WinHttpQueryHeaders(request.handle, WINHTTP_QUERY_RAW_HEADERS_CRLF,
+            WINHTTP_HEADER_NAME_BY_INDEX, raw.data(), &count, WINHTTP_NO_HEADER_INDEX));
+    Headers headers;
+    std::string field;
+    for (const auto ch : raw) {
+        if (ch == L'\n' || ch == 0) {
+            headers.line(field);
+            field.clear();
+            if (!ch) break;
+        } else {
+            field += ch <= 127 ? static_cast<char>(ch) : '\x7f';
+        }
     }
+    sink.headers(code, headers);
     char data[65536];
     for (;;) {
         sink.poll();
@@ -209,24 +355,37 @@ struct Callback {
     CURL* curl;
     Sink& sink;
     std::exception_ptr error;
+    Headers response;
     bool checked = false;
 
-    void headers() {
-        if (checked) return;
-        long response = 0;
-        curl_off_t size = -1;
-        require(curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &response) == CURLE_OK &&
-                curl_easy_getinfo(curl, CURLINFO_CONTENT_LENGTH_DOWNLOAD_T, &size) == CURLE_OK,
-                "Не удалось прочитать ответ сервера", Code::unavailable);
-        status(response);
-        require(size < 0 || static_cast<u64>(size) == sink.progress.total,
-                "Заявленный размер пакета отличается от описания выпуска", Code::changed);
-        checked = true;
+    static std::size_t header(char* data, std::size_t size, std::size_t count, void* context) noexcept {
+        auto& self = *static_cast<Callback*>(context);
+        if (self.error) return 0;
+        try {
+            const std::string_view text(data, size*count);
+            if (!self.checked) {
+                if (text=="\r\n" || text=="\n") {
+                    long code = 0;
+                    require(curl_easy_getinfo(self.curl, CURLINFO_RESPONSE_CODE, &code) == CURLE_OK,
+                            "Не удалось прочитать ответ сервера", Code::unavailable);
+                    if (code >= 200) {
+                        // Reject a bad range even if the body is empty or interrupted.
+                        self.sink.headers(code, self.response);
+                        self.checked = true;
+                    }
+                } else self.response.line(text);
+            }
+            return text.size();
+        } catch (...) {
+            self.error = std::current_exception();
+            return 0;
+        }
     }
     static std::size_t write(char* data, std::size_t size, std::size_t count, void* context) noexcept {
         auto& self = *static_cast<Callback*>(context);
+        if (self.error) return 0;
         try {
-            self.headers();
+            require(self.checked, "Получены данные без заголовков ответа", Code::unavailable);
             self.sink.bytes(data, size * count);
             return size * count;
         } catch (...) {
@@ -249,16 +408,27 @@ struct Callback {
 
 void transfer(const Origin& origin, Sink& sink) {
     static CurlSession global;
+    Callback handler{nullptr, sink, {}, {}};
+    std::unique_ptr<curl_slist,decltype(&curl_slist_free_all)> lines(nullptr, curl_slist_free_all);
     std::unique_ptr<CURL,decltype(&curl_easy_cleanup)> handle(curl_easy_init(), curl_easy_cleanup);
     require(bool(handle), "Не удалось подготовить загрузку", Code::unavailable);
     const std::string url = std::string(origin.secure ? "https://" : "http://") + origin.host + ":" +
                             std::to_string(origin.port) + origin.prefix + sink.progress.key;
-    Callback handler{handle.get(), sink, {}, false};
+    handler.curl = handle.get();
+    for (const auto& line : sink.request()) {
+        auto* next = curl_slist_append(lines.get(), line.c_str());
+        require(next != nullptr, "Не удалось подготовить заголовки запроса", Code::unavailable);
+        lines.release();
+        lines.reset(next);
+    }
     auto set = [&](CURLoption key, auto value) {
         require(curl_easy_setopt(handle.get(), key, value) == CURLE_OK,
                 "Не удалось настроить загрузку", Code::unavailable);
     };
     set(CURLOPT_URL, url.c_str());
+    set(CURLOPT_HTTPHEADER, lines.get());
+    set(CURLOPT_HEADERFUNCTION, &Callback::header);
+    set(CURLOPT_HEADERDATA, &handler);
     set(CURLOPT_PROXY, "");
     set(CURLOPT_FOLLOWLOCATION, 0L);
     set(CURLOPT_SSL_VERIFYPEER, 1L);
@@ -290,32 +460,9 @@ void transfer(const Origin& origin, Sink& sink) {
         throw Interrupted{"Соединение с сервером прервано. Проверьте сеть и повторите загрузку"};
     require(result != CURLE_PEER_FAILED_VERIFICATION, "Не удалось подтвердить сертификат сервера Lite", Code::unavailable);
     require(result == CURLE_OK, "Не удалось получить пакет по утверждённому адресу", Code::unavailable);
-    handler.headers();
+    require(handler.checked, "Не удалось прочитать ответ сервера", Code::unavailable);
 }
 #endif
-
-// An attempt owns exactly one new directory and one file. No recursive cleanup:
-// unrelated items, including anything added after creation, are never traversed.
-struct Spool {
-    fs::path directory, path;
-    bool created = false;
-
-    explicit Spool(const fs::path& parent)
-        : directory(parent / ("nm-lite-" + detail::randomName())), path(directory / "download.part") {
-        detail::folder(parent);
-        detail::mkdirNew(directory);
-    }
-    ~Spool() {
-        try {
-            detail::folder(directory);
-            std::error_code ec;
-            if (created && detail::ordinary(path, false)) fs::remove(path, ec);
-            fs::remove(directory, ec);
-        } catch (...) {} // Best effort, leave an inaccessible workspace alone.
-    }
-    Spool(const Spool&) = delete;
-    Spool& operator=(const Spool&) = delete;
-};
 
 struct Download {
     Store store;
@@ -345,18 +492,15 @@ struct Download {
             }
             return existing->path;
         }
+        Sink sink{hooks, options, {key, 0, 0, size, TransferPhase::starting}, scratch, {}, {}};
         for (unsigned attempt = 1;; ++attempt) {
             detail::cancel(hooks);
             try {
-                auto spool = std::make_unique<Spool>(scratch);
-                {
-                    detail::Stream output(spool->path, detail::Stream::createNew);
-                    spool->created = true;
-                    Sink sink{hooks, options, {key, attempt, 0, size, TransferPhase::starting}, output, {}};
-                    sink.report(TransferPhase::starting);
-                    transfer(origin, sink);
-                    sink.validate(sha);
-                }
+                sink.progress.attempt = attempt;
+                sink.deadline = Clock::now() + std::chrono::hours(1);
+                sink.report(TransferPhase::starting);
+                transfer(origin, sink);
+                auto spool = sink.validate(sha);
                 auto finished = spool->directory / (key == "payload/base.zip" ? "base.zip" : "developer.zip");
                 detail::cancel(hooks);
                 detail::publish(spool->path, finished, false);
@@ -368,7 +512,10 @@ struct Download {
             } catch (const Interrupted& error) {
                 detail::cancel(hooks);
                 if (attempt > options.retries) throw Error(Code::unavailable, error.message);
-                if (options.progress) options.progress({key, attempt, 0, size, TransferPhase::retrying});
+                const auto n = sink.progress.received;
+                if (!n || n >= size || sink.tag.empty()) sink.discard();
+                if (options.progress)
+                    options.progress({key, attempt, sink.progress.received, size, TransferPhase::retrying});
                 for (unsigned i = 0; i < 5 * attempt; ++i) {
                     detail::cancel(hooks);
                     std::this_thread::sleep_for(std::chrono::milliseconds(50));

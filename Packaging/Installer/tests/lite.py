@@ -74,6 +74,10 @@ def test(home, layout, target, args):
     sentinel.write_bytes(b"preserve")
     calls=Counter()
     lock=threading.Lock()
+    cut=65536+137
+    offsets={"double-range":[0,cut,cut+4097],"transient-range":[0,cut,cut],
+             "cancel-before":[0,0],"cancel-during":[0,cut,0]}
+    observed={name:[] for name in offsets}
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -88,6 +92,28 @@ def test(home, layout, target, args):
                 self.send_error(404)
                 return
             body=data[key]
+            if name in offsets:
+                tag='"local-etag"'
+                observed[name].append((self.headers.get("Range"),self.headers.get("If-Range")))
+                start=offsets[name][attempt-1]
+                if name=="transient-range" and attempt==2:
+                    self.send_response(503)
+                    self.send_header("Content-Length","0")
+                    self.end_headers()
+                    return
+                self.send_response(206 if start else 200)
+                self.send_header("ETag",tag)
+                self.send_header("Content-Length",str(len(body)-start))
+                if start:
+                    self.send_header("Content-Range",f"bytes {start}-{len(body)-1}/{len(body)}")
+                self.end_headers()
+                stop=cut if attempt==1 else cut+4097 if name=="double-range" and attempt==2 else len(body)
+                try:
+                    self.wfile.write(body[start:stop])
+                except OSError:
+                    pass  # The user may have cancelled the new response.
+                self.close_connection=True
+                return
             if name in ("denied","redirect") or (name=="transient" and attempt==1):
                 self.send_response({"denied":404,"redirect":302,"transient":503}[name])
                 if name=="redirect":
@@ -143,6 +169,10 @@ def test(home, layout, target, args):
                      "exhausted","chunked","transient","cache")
     })
     reference.update("/"+case+"/payload/developer.zip" for case in ("corrupt","addon","cache"))
+    for name,positions in offsets.items():
+        reference["/"+name+"/payload/base.zip"]=len(positions)
+        expected=[(f"bytes={n}-",'"local-etag"') if n else (None,None) for n in positions]
+        require(observed[name]==expected,(name,observed[name],expected))
     require(calls==reference,(calls,reference))
     require(sentinel.read_bytes()==b"preserve" and not list((home/"scratch").iterdir()),"workspace changed")
     require(pin==hashlib.sha256((home/"Lite/layout.json").read_bytes()).hexdigest(),"medium changed")
