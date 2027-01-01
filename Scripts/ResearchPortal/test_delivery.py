@@ -93,6 +93,52 @@ class Delivery(unittest.TestCase):
         self.assertEqual((linked["linuxFeedback"], linked["windowsFeedback"]), (4, 4))
         self.assertIs(linked["windowsExitTest"], False)
 
+    def test_matrix_resize(self):
+        row = self.data["matrixResize"]
+        for name in ("source", "prior", "oldLog", "newLog", "standalone", "windows", "linux"):
+            check_sha(row[name])
+        self.assertNotEqual(row["prior"], row["source"])
+        self.assertEqual(len(set(row["affectedUnits"])), 4)
+        self.assertEqual((row["oldWarnings"], row["newWarnings"]), (5, 0))
+        self.assertEqual(row["types"], ["double", "float", "int"])
+        n = row["maxDimension"] + 1
+        self.assertEqual(n, 9)
+        self.assertEqual(row["shapes"], 2 * len(row["types"]) * n**4)
+        self.assertEqual(row["cells"], 2 * len(row["types"]) * n**2 * sum(range(n))**2)
+        self.assertEqual(row["widenings"], len(row["types"]) * (n-2)**2 * sum(range(n-1)))
+        self.assertIs(row["ubsanPassed"], True)
+        self.assertIs(row["largeSizesTested"], False)
+        self.assertIs(row["installedInTestMedia"], False)
+
+    def test_repacked_full(self):
+        r = self.data["repacked"]
+        self.assertEqual((r["version"], r["host"]), (self.data["publicPaths"]["version"], "L12"))
+        self.assertEqual(len(set(r["builds"])), 2)
+        for key in ("plan", "snapshot", "assets", "verify", "layout", "setup", "report", "externalPlugin"):
+            check_sha(r[key])
+        for item in r["builds"]:
+            check_sha(item)
+        for part in (r["Lite"], r["Full"], *r["parts"].values()):
+            check_sha(part["sha256"])
+            self.assertGreater(part["size"], 0)
+        base, dev = r["parts"]["base"], r["parts"]["developer"]
+        self.assertEqual(dev["requiresBase"], base["sha256"])
+        self.assertGreater(r["Full"]["size"], base["size"] + dev["size"])
+        self.assertLess(r["Lite"]["size"], base["size"])
+        self.assertEqual(r["filesInstalled"], [2464, 2594])
+        self.assertEqual(r["files"], r["filesInstalled"][1] + 1)
+        steps = "verify install-plan install-yes base-check initial Fig5 Iris2022 calculate developer-plan " \
+                "developer-yes developer-check registered missing pulse gui developer-gui reopen remove-plan remove-yes"
+        self.assertEqual(r["checks"], [dict(name=s, code=int(s == "missing")) for s in steps.split()])
+        self.assertEqual(r["control"], self.data["reference"])
+        self.assertEqual(r["outputs"], self.data["installed"]["L12"]["outputs"])
+        self.assertEqual(r["signals"], dict(CSNM=3200, IaF=3200, PGenerator=3200))
+        self.assertEqual(r["exampleTicks"], 24)
+        for key in ("reopened", "removed"):
+            self.assertIs(r[key], True)
+        for key in ("liteInstalled", "irisCalculated", "releaseAuthorized", "cleanSystemProven"):
+            self.assertIs(r[key], False)
+
     def test_trial_media(self):
         d = self.data
         self.assertEqual(d["scope"], ["14.01", "14.02", "14.03"])

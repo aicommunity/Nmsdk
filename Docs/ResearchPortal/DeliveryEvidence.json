@@ -2447,5 +2447,175 @@
     },
     "forcedDisplayLossRetested": false,
     "installedInTestMedia": false
+  },
+  "matrixResize": {
+    "rdkMerge": "a21184dd2c11068d6fcc40d75bec3a9d669cc22e",
+    "prior": "0fa2168c5d464cad53d6adb4cd647e8fd7cd53f9c2cec34b2ca787d5e1a58200",
+    "source": "814b2180618ec35d54e8f3dde4384b38fab0395b4a6f57e919a1e002892015ce",
+    "standalone": "1e3063be596d407a4da9f0110c1a2a3462e91261a26c91c4dfe28989c09964e8",
+    "oldLog": "baa2374fea9c65f830f5f13b349f5d909ca9665557950c54393e8507b459c942",
+    "newLog": "4fcb778217ee713eb14c584fa13cd77572a467382ecaf3c3aa8bf14d622ec31a",
+    "affectedUnits": [
+      "NFrequencyReceiver.cpp",
+      "NNewPositionControlElement.cpp",
+      "NPCNElement.cpp",
+      "NPositionControlElement.cpp"
+    ],
+    "oldWarnings": 5,
+    "newWarnings": 0,
+    "windows": "94834529db71d2d9c7feb597c1ee15d063fe731057df81d94bba42e9a035d9c0",
+    "linux": "a658d8874ac0dc33af4311304e87b215accadadce4aac9aad9337d86b9825636",
+    "types": [
+      "double",
+      "float",
+      "int"
+    ],
+    "maxDimension": 8,
+    "shapes": 39366,
+    "cells": 629856,
+    "widenings": 4116,
+    "ubsanPassed": true,
+    "largeSizesTested": false,
+    "installedInTestMedia": false
+  },
+  "repacked": {
+    "version": "0.0.0.9",
+    "host": "L12",
+    "profileRevision": "21c3b200330092d14604d8374e048498f44b5142",
+    "plan": "de07afac22c0a86125f38553bb37ee079c337137c7ba3ed3b507b969e6fc5bed",
+    "snapshot": "e92b1228fb79eaf723e10368059d22ef4301091f838a5feed9d782f4b7c93a96",
+    "assets": "ddcf914a26e152e4bd8a3b3956d64cb731dd82cbf59c16eb61cec754d4bfa275",
+    "files": 2595,
+    "builds": [
+      "ff678f2e422c0a3aae506b8456f7bc83c541a4d669ad8de8c2424d8c8d525328",
+      "7a811f2e19830611aed6b5b71cabe30885c61f1ee2b633d28c62562f9a74606b"
+    ],
+    "verify": "56a2fd7f781ada548b76cbf3d12f6d63a7bb2d959166a5ef9fbdf6aca353aa5c",
+    "layout": "77b392e644ecfae1a21a8f9f80623844219483aef92125ed15d29317ec500ae7",
+    "setup": "93959c9199404a7c9a1c4251e90ed07901a38e3ca7079452c14d3cc3a2420423",
+    "Full": {
+      "sha256": "7f1520bb5449345868d30169101d3eafe7ddf13a75cbfc27c4a70762fcffa229",
+      "size": 468272551
+    },
+    "Lite": {
+      "sha256": "5574c44a391fa9f90b399ed29bff0a667a7ae0cd8ea2ebfc45f3720d606fedb8",
+      "size": 1223560
+    },
+    "parts": {
+      "base": {
+        "path": "payload/base.zip",
+        "sha256": "66c90b035122a5f5c01efdb91128a0a3462995bd58075c9399a16171f40e388b",
+        "size": 265676255
+      },
+      "developer": {
+        "path": "payload/developer.zip",
+        "requiresBase": "66c90b035122a5f5c01efdb91128a0a3462995bd58075c9399a16171f40e388b",
+        "sha256": "1ba4a467fd923e1e1dcccfed5aae344e3a22ac1b90f02ef8f1e71f77f9a4035d",
+        "size": 201372478
+      }
+    },
+    "report": "eff4b5d7226e1fca9444c609101a36c38117b4fac26fb5d7616284e60b3a0c8d",
+    "filesInstalled": [
+      2464,
+      2594
+    ],
+    "checks": [
+      {
+        "code": 0,
+        "name": "verify"
+      },
+      {
+        "code": 0,
+        "name": "install-plan"
+      },
+      {
+        "code": 0,
+        "name": "install-yes"
+      },
+      {
+        "code": 0,
+        "name": "base-check"
+      },
+      {
+        "code": 0,
+        "name": "initial"
+      },
+      {
+        "code": 0,
+        "name": "Fig5"
+      },
+      {
+        "code": 0,
+        "name": "Iris2022"
+      },
+      {
+        "code": 0,
+        "name": "calculate"
+      },
+      {
+        "code": 0,
+        "name": "developer-plan"
+      },
+      {
+        "code": 0,
+        "name": "developer-yes"
+      },
+      {
+        "code": 0,
+        "name": "developer-check"
+      },
+      {
+        "code": 0,
+        "name": "registered"
+      },
+      {
+        "code": 1,
+        "name": "missing"
+      },
+      {
+        "code": 0,
+        "name": "pulse"
+      },
+      {
+        "code": 0,
+        "name": "gui"
+      },
+      {
+        "code": 0,
+        "name": "developer-gui"
+      },
+      {
+        "code": 0,
+        "name": "reopen"
+      },
+      {
+        "code": 0,
+        "name": "remove-plan"
+      },
+      {
+        "code": 0,
+        "name": "remove-yes"
+      }
+    ],
+    "signals": {
+      "CSNM": 3200,
+      "IaF": 3200,
+      "PGenerator": 3200
+    },
+    "exampleTicks": 24,
+    "outputs": {
+      "Stimulus": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+      "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+      "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+      "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4"
+    },
+    "control": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+    "externalPlugin": "2d2db5ec445eeb1fa802b44aa5bb02f628b3977ca27f305e1dad2722f917d0b5",
+    "reopened": true,
+    "removed": true,
+    "liteInstalled": false,
+    "irisCalculated": false,
+    "releaseAuthorized": false,
+    "cleanSystemProven": false
   }
 }

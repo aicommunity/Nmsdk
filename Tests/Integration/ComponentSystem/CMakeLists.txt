@@ -39,3 +39,11 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
         set_tests_properties(Rdk.FanoutShutdown.${mode} PROPERTIES TIMEOUT 15)
     endforeach()
 endif()
+
+add_executable(RdkMatrixResizeTest MatrixResizeTest.cpp
+    "${CMAKE_SOURCE_DIR}/Rdk/Core/Math/MMatrixBase.cpp")
+target_include_directories(RdkMatrixResizeTest PRIVATE "${CMAKE_SOURCE_DIR}/Rdk/Core")
+set_target_properties(RdkMatrixResizeTest PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/portal-tools/$<CONFIG>")
+add_test(NAME Rdk.MatrixResize COMMAND RdkMatrixResizeTest)
+set_tests_properties(Rdk.MatrixResize PROPERTIES TIMEOUT 30)
