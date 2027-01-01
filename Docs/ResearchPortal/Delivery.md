@@ -2,7 +2,7 @@
 
 ## RU
 
-Этап 14 продолжается. Номера `0.0.0.1`–`0.0.0.8` обозначают испытательные сборки. Публикация не разрешена. [Программа испытаний](https://chatgpt.com/space/page_2891d884b2f481919348728d90995f11) предусматривает автономную установку Full, загрузку Lite и подключение Developer к обоим вариантам. Состояние работ указано в [реестре](plan.json). Хеши архивов, индексов, протоколов и результатов собраны в [ведомости испытаний](DeliveryEvidence.json).
+Этап 14 продолжается. Номера `0.0.0.1`–`0.0.0.9` обозначают испытательные сборки. Публикация не разрешена. [Программа испытаний](https://chatgpt.com/space/page_2891d884b2f481919348728d90995f11) предусматривает автономную установку Full, загрузку Lite и подключение Developer к обоим вариантам. Состояние работ указано в [реестре](plan.json). Хеши архивов, индексов, протоколов и результатов собраны в [ведомости испытаний](DeliveryEvidence.json).
 
 ### Что получает исследователь
 
@@ -173,6 +173,24 @@ Full работал без сети. Для Lite запустили сервер
 
 На Windows в обычном открытом профиле и на L12 в профиле Developer прошли по пять проверок `PublicProfile`. Контроль упаковки отклонил три старые программы Windows и принял шесть заново проверенных программ, включая тест регистрации. Сохранились другие пути сборки в объектных файлах и сведения о расположении отладочных символов в сторонних библиотеках. Для 0.0.0.8 проверялись сборки программ. Установочные архивы ещё не изготовлены. Описания повторной компоновки 0.0.0.7 остаются привязаны к прежним исходникам.
 
+### Пути сборочной машины в программах
+
+При разборе ошибок полезно знать имя исходного файла. Полное имя рабочего каталога разработчика для этого не требуется. В открытом профиле 0.0.0.9 компилятор подставляет короткие имена корней. [Проверка](../../Packaging/README.md) просматривает объектные файлы, статические библиотеки и программы Release, включая контрольную программу регистрации.
+
+В таблице числитель показывает количество файлов, содержащих хотя бы один искомый путь. Знаменатель показывает объём проверки.
+
+| Система и сборка | Объектные файлы | Библиотеки | Программы |
+| --- | ---: | ---: | ---: |
+| Windows Developer 0.0.0.7 | 733/733 | 13/16 | 3/7 |
+| Windows Developer 0.0.0.9 | 0/734 | 0/16 | 0/7 |
+| Linux L12 Developer 0.0.0.7 | 34/729 | 2/13 | 3/7 |
+| Linux L12 Developer 0.0.0.9 | 0/730 | 0/13 | 0/7 |
+| Linux L12 основной комплект 0.0.0.9 | 0/724 | 0/13 | 0/6 |
+
+Проверены каталоги исходников и сборки. На Windows добавлены три каталога заголовков. В трёх новых сборках прошли по шесть проверок профиля. Совпали 2 350 записей общей части учебных материалов. Переводы строк в файле правил различаются, поэтому в ведомости сохранены обе контрольные суммы. В копиях исходников Linux отличались девять файлов вспомогательных проверок. После их замены текущими версиями, повторной настройки и сборки все контрольные суммы проверенных двоичных файлов сохранились. Оба профиля вновь прошли по шесть проверок.
+
+Сторонние библиотеки и отладочные записи требуют отдельной проверки. В частности, результат таблицы не распространяется на пути к файлам символов в готовых библиотеках Windows. При сборке каждого профиля Linux компилятор также выдал пять предупреждений о возможном превышении размера при копировании. По их наличию нельзя судить о поведении на конкретных входных данных.
+
 ### Повторная проверка
 
 [Подготовка пакетов](../../Packaging/README.md) описывает команды для испытаний Full и перехода между двумя версиями. Для проверки ведомости запустите в корне проекта следующие команды.
@@ -202,5 +220,7 @@ The [private C++20 trial](../../Packaging/Relink/README.md) added linker inputs 
 A second Linux 0.0.0.7 trial changed only the installer. Both payloads matched the Full trial. On Core 22 the production client fetched the two remaining ranges over loopback HTTPS after interruptions at 8,388,745 and 4,194,331 bytes. The trial used the supplementary libraries and an isolated copy of the certificate bundle. Two stock HTTPS tests per host were skipped without test certificate trust in the regular CTest environments. No external delivery endpoint was tested.
 
 The 0.0.0.8 public builds disable implicit desktop traces in a shared STDP helper. The discrete rule passed positive and negative delay, saturation and disabled learning checks. The four Windows diagnostic configurations produced identical numerical output. Five profile tests passed on Windows and five on Linux. No new installation media were built. The older relink recipes still require the original sources. Other build and debug paths remain under review.
+
+The 0.0.0.9 public profile maps the producer directories to logical roots. The Windows Developer scan covered 734 objects, 16 libraries and seven programs including the probe. The corresponding Linux scans covered 730/13/7 for Developer and 724/13/6 for the standard profile. All three builds passed the six checks. Replacing nine old auxiliary test files in the staged Linux sources left all scanned binaries unchanged. The two platforms shared 2,350 asset records. Raw policy digests differ with line endings. Third-party binaries, debug records and compiler warnings still need review.
 
 The clean Windows guest was powered off during GUI startup and testing is deferred. Its earlier checks are partial. On the unmodified Ubuntu Core 22 filesystem, the [Full companion](../../Packaging/LinuxFull/README.md) and a private Lite trial for 0.0.0.4 supplied 31 additional libraries on the medium. Starting Setup directly still returned 127. Both console trials reproduced Fig5 and Example01. Lite used a loopback server and a temporary copy of the certificate bundle. A desktop session and an external delivery server remain untested. Full 0.0.0.6 repeated the console checks on a Windows and a Linux host with preinstalled software. Linux additionally exercised the Designer with an external offscreen plugin. The [test instructions](../../Packaging/README.md) cover reproducing the trials. The consistency checks above neither install software nor authorize publication.
