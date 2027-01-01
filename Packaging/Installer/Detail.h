@@ -7,6 +7,11 @@
 
 namespace nm::setup::detail {
 using u64 = std::uint64_t;
+#ifdef _WIN32
+inline constexpr char launcherName[] = "NeuroModelerLauncher.exe";
+#else
+inline constexpr char launcherName[] = "NeuroModelerLauncher";
+#endif
 struct Blob {
     u64 size = 0;
     std::string sha;
@@ -26,6 +31,14 @@ struct Layout {
     std::map<std::string, Blob> parts;
     std::map<std::string, FileInfo> files;
 };
+
+// The only executable outside the application directories is the launcher.
+// Schema 1 predates this contract. Never promote an arbitrary legacy entry.
+inline const FileInfo* launcher(const Layout& layout) {
+    if (!layout.standalone && !layout.components) return nullptr;
+    auto it = layout.files.find(launcherName);
+    return it==layout.files.end() ? nullptr : &it->second;
+}
 
 inline void require(bool test, const char* message, Code code = Code::invalid) {
     if (!test) throw Error(code, message);

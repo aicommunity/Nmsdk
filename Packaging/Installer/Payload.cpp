@@ -199,7 +199,10 @@ void parse(Layout& m, const std::string& target) {
         if (!item.executable) c.expect("false");
         c.expect(",\"part\":");
         item.part = c.string();
-        if (m.standalone) {
+        if ((m.standalone || m.components) && name==launcherName) {
+            require(item.executable && item.part==(m.standalone ? "console" : "common"),
+                    "unexpected launcher component");
+        } else if (m.standalone) {
             require(item.part=="console" || item.part=="designer" || item.part=="examples", "unexpected desktop part");
             desktopEntry(target,name,item);
             if (item.executable) ++programs;

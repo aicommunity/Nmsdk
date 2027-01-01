@@ -111,8 +111,19 @@ int runProcess(const Plan& plan) {
     // Build an environment for execve only. No global process setting or
     // user configuration is changed. In particular no empty path means cwd.
     std::vector<char*> vars;
-    for (auto e=environ; e && *e; ++e)
-        if (std::string(*e).compare(0,16,"LD_LIBRARY_PATH=")!=0) vars.push_back(*e);
+    for (auto e=environ; e && *e; ++e) {
+        const std::string variable(*e);
+        if (variable.rfind("LD_LIBRARY_PATH=",0)==0) continue;
+        // A running wizard may use a different Qt and a removable medium.
+        // Each application resolves its own plugins through its installed qt.conf.
+        if (variable.rfind("QT_PLUGIN_PATH=",0)==0 ||
+            variable.rfind("QT_QPA_PLATFORM_PLUGIN_PATH=",0)==0) continue;
+        if (!plan.fontConfig.empty() && (variable.rfind("FONTCONFIG_FILE=",0)==0 ||
+            variable.rfind("FONTCONFIG_PATH=",0)==0)) continue;
+        vars.push_back(*e);
+    }
+    std::string fonts="FONTCONFIG_FILE="+plan.fontConfig;
+    if (!plan.fontConfig.empty()) vars.push_back(fonts.data());
     std::string path="LD_LIBRARY_PATH="+plan.libraries;
     if (!plan.libraries.empty()) vars.push_back(path.data());
     vars.push_back(nullptr);

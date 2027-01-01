@@ -28,6 +28,7 @@ REPORT_LABELS = {
     "WebParts.md": "разделы портала",
     "Modular.md": "выборочную установку",
     "LinuxStartup.md": "единый комплект для трёх выпусков Ubuntu",
+    "InstalledLauncher.md": "запуск без установочного носителя",
 }
 
 

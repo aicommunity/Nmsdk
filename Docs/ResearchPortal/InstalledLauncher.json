@@ -1,0 +1,441 @@
+{
+  "applicationVersion": {
+    "linux": "0.0.0.7",
+    "windows": "0.0.0.9"
+  },
+  "baseCommit": "e0a2507cc472554d7a31aad60767b204b0e5c28b",
+  "binarySources": {
+    "Packaging/Installer/Detail.h": "0b9d415277f70421326eefbca884c4049af86fcdc6a8197c33ae71da3b7980d4",
+    "Packaging/Installer/InstallCore.cpp": "fe1a1d3a338e5ddb29dc67a89496aa0a288208051d367921ed5c1fefc6df388d",
+    "Packaging/Installer/Payload.cpp": "9db261cec093fe0af76d6d64b43a02f937373e41e4c380d7367c80045ca283c6",
+    "Packaging/Installer/SetupModel.cpp": "a05a3dbc4165986bd7ea5c2059657631e462e841d79abf15051946714c33ab64",
+    "Packaging/Launcher/Child.cpp": "7887d59b75b171ef8a9c01424174e8bbaeb0e4693ba92e2ec06f3dcaa8100354",
+    "Packaging/Launcher/Launch.cpp": "c28cf2ef185d1b444814d8754414fd412c5d0e96eb2fae8d24b249317a2bbd89",
+    "Packaging/Launcher/Launch.h": "15f7613f811594263f11e813e9513dd90f710d8d2597b5cd41553167303de3bb"
+  },
+  "control": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+  "desktop": {
+    "fonts": {
+      "DejaVuSans-Bold.ttf": "d1c3ff99f1e1ce1827a33efd4dad81f40babda06bff9e43bd7591c86662a287b",
+      "DejaVuSans.ttf": "690243adfefe0ce154b547db6205794bd30ac4277275179517a90994f4980648"
+    },
+    "humanObservations": 0,
+    "medium": false,
+    "runs": {
+      "22.04.5": {
+        "codes": [
+          0,
+          0
+        ],
+        "reopenedView": "5d265bbbc9851103f4d8a05a27babc705e5436a495882487841a07c427b74295",
+        "report": "bee6040b490c98091ba115fec08d0f51685175647b7c49a4766cf4cc5a697b1a",
+        "view": "5d265bbbc9851103f4d8a05a27babc705e5436a495882487841a07c427b74295"
+      },
+      "24.04.5": {
+        "codes": [
+          0,
+          0
+        ],
+        "reopenedView": "5d265bbbc9851103f4d8a05a27babc705e5436a495882487841a07c427b74295",
+        "report": "7ce0f84981735b5cac42c98b581bf9db4de754010b2763e999b98ebfc2acc41f",
+        "view": "5d265bbbc9851103f4d8a05a27babc705e5436a495882487841a07c427b74295"
+      },
+      "26.04.1": {
+        "codes": [
+          0,
+          0
+        ],
+        "reopenedView": "5d265bbbc9851103f4d8a05a27babc705e5436a495882487841a07c427b74295",
+        "report": "98e908c7947d2e51cb43a3d0cffa6d1fc39c51da275df0798aae4256d0b8e463",
+        "view": "5d265bbbc9851103f4d8a05a27babc705e5436a495882487841a07c427b74295"
+      }
+    },
+    "server": "private Xwayland",
+    "systemFontConfig": false
+  },
+  "localTest": true,
+  "logs": {
+    "bases/comparison.json": "c2d0e100716ef0fcf1429827fd552916ee68fcfe98f35bf65726bcc034c8cb6c",
+    "build20/summary.json": "23ccbeede548976a16d01c2ede637161ffb3b4361566642c9e11c062bc3f6daf",
+    "buildWin20/loopback/report.json": "f67f6104036343af95625a57636952f88cc634ec52011cc9ddb0b67def656e6d",
+    "buildWin20/result.json": "fe75b8a45a9b3101eb4a1e57849583a792c25e550c1b028c4d2a9443216eb9e0",
+    "casesWin/check02.py": "78da19e6d98c38074da1b5cf7863aa96c0587d2bd8021f7327a648d60c0d4a8a",
+    "checkWizard02.py": "12047d6211bf4ee91bb0ecc64da76c2279d638aea707ccce72ad77c648f22276",
+    "desktop/verified.json": "263671da407952085bdc019ddba1fc739f173455bd3f25ca9953b56f174d9185",
+    "guiLinux02/results.json": "33b97c000ad89da01e2e1f303f5bcbee9b5d72b80e7c672cbf73bb327edd72b3",
+    "guiWin02/results.json": "f8e8e580a4dc2d2d2ec2b423e8b9a34986b7691208732cc01d5ba932ae7bc84f",
+    "linux-test01-check_detached.py": "0addbc45fc4361c5b258ad22aca417a29902ee68224626d364301080969463f4",
+    "upgrade20.json": "ae07d1db9e18b6f8b330ce9394b4f18b20283878ee8b0557c23728516eaa79b5",
+    "upgrade20.py": "a2809504fa9a1d3bd52fa9b8a1c6ef9ae57517ca2073d63c4148fc0fcfd72e7f"
+  },
+  "os": {
+    "linux": {
+      "cases": {
+        "22.04": {
+          "Full": {
+            "activation": "52ca4f9c1993403dd372c28b02de6e89b83348f6091126449dc9334083d4400dd",
+            "log": "47426ef4676da49e5c649c5106010114d302b03e8c530862b764db8bb42936ee",
+            "resultPreserved": true,
+            "retained": 0,
+            "steps": {
+              "Fig5": 0,
+              "console": 0,
+              "developer-console": 0,
+              "dispatcher": 0,
+              "install": 0,
+              "portal": 0,
+              "remove": 0,
+              "wrong-pin": 65
+            },
+            "trace": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e"
+          },
+          "Standalone": {
+            "activation": "580a98ffd4167481ef0842c063179dd47d46eb0af01c56e698f1367094a3b434b",
+            "log": "963af6334cf945380e58a5d531587ce4696dc6cbab51077e6b8808529f966839",
+            "resultPreserved": true,
+            "retained": 1,
+            "steps": {
+              "Fig5": 0,
+              "console": 0,
+              "install": 0,
+              "no-portal": 65,
+              "remove": 0,
+              "wrong-pin": 65
+            },
+            "trace": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e"
+          }
+        },
+        "24.04": {
+          "Full": {
+            "activation": "52ca4f9c1993403dd372c28b02de6e89b83348f6091126449dc9334083d4400dd",
+            "log": "804ea88f1c243fe592bd3ff5fcb849971d0bcfd53b4e59efc991714fa1d18cbc",
+            "resultPreserved": true,
+            "retained": 0,
+            "steps": {
+              "Fig5": 0,
+              "console": 0,
+              "developer-console": 0,
+              "dispatcher": 0,
+              "install": 0,
+              "portal": 0,
+              "remove": 0,
+              "wrong-pin": 65
+            },
+            "trace": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e"
+          },
+          "Standalone": {
+            "activation": "580a98ffd4167481ef0842c063179dd47d46eb0af01c56e698f1367094a3b434b",
+            "log": "c799eaf0363043d7a68edaa14dad8a9712f4e7fea7d2d8de11c7dee74da98d05",
+            "resultPreserved": true,
+            "retained": 1,
+            "steps": {
+              "Fig5": 0,
+              "console": 0,
+              "install": 0,
+              "no-portal": 65,
+              "remove": 0,
+              "wrong-pin": 65
+            },
+            "trace": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e"
+          }
+        },
+        "26.04": {
+          "Full": {
+            "activation": "52ca4f9c1993403dd372c28b02de6e89b83348f6091126449dc9334083d4400dd",
+            "log": "9aa8db7046252ecd9792abf257a16637ccf1d7b0170de8c9297cab9dced9a258",
+            "resultPreserved": true,
+            "retained": 0,
+            "steps": {
+              "Fig5": 0,
+              "console": 0,
+              "developer-console": 0,
+              "dispatcher": 0,
+              "install": 0,
+              "portal": 0,
+              "remove": 0,
+              "wrong-pin": 65
+            },
+            "trace": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e"
+          },
+          "Standalone": {
+            "activation": "580a98ffd4167481ef0842c063179dd47d46eb0af01c56e698f1367094a3b434b",
+            "log": "76425fc0a3e46ff47293238d6c15da8b52b288e457d829d4eab1cc36d3afaa60",
+            "resultPreserved": true,
+            "retained": 1,
+            "steps": {
+              "Fig5": 0,
+              "console": 0,
+              "install": 0,
+              "no-portal": 65,
+              "remove": 0,
+              "wrong-pin": 65
+            },
+            "trace": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e"
+          }
+        }
+      },
+      "ctest": {
+        "Installer": {
+          "InstallCore.Components": "Passed",
+          "InstallCore.ComponentsIntegrity": "Passed",
+          "InstallCore.ComponentsLite": "Passed",
+          "InstallCore.Https": "Passed",
+          "InstallCore.HttpsStock": "Skipped",
+          "InstallCore.Lifecycle": "Passed",
+          "InstallCore.Lite": "Passed",
+          "InstallCore.ResumeHttps": "Passed",
+          "InstallCore.ResumeHttpsStock": "Skipped",
+          "InstallCore.ResumeLoopback": "Passed",
+          "InstallCore.Selection": "Passed",
+          "InstallCore.Setup": "Passed",
+          "InstallCore.Standalone": "Passed",
+          "InstallCore.Wizard": "Passed"
+        },
+        "Launcher": {
+          "InstallCore.Launcher": "Passed"
+        }
+      },
+      "inputs": {
+        "Full": "e56e28501f56e74dd47f0e9758b802d507229ab3e5dc20675a06158968361630",
+        "Lite": "e56e28501f56e74dd47f0e9758b802d507229ab3e5dc20675a06158968361630",
+        "Standalone": "70625b74d4fb4d6510cea1f5e7d865cc35a4e11b86727bb1fbf69b647626471b"
+      },
+      "integrity": {
+        "absentRoles": 5,
+        "accepted": 19,
+        "fixture": true,
+        "launcherCopies": true,
+        "rejected": 25,
+        "staleSelectionRefused": true,
+        "target": "linux-x64-qt6"
+      },
+      "launcher": {
+        "name": "NeuroModelerLauncher",
+        "sha256": "9c624138b85abf7e181d25c38c7764d5bfc33148728de24b732aecbe2cf979d9",
+        "size": 364008
+      },
+      "media": {
+        "Full": {
+          "archive": {
+            "bytes": 244568500,
+            "sha256": "6de23ac07cca3c6d43d639b9406fb9e331168a652a7143be2ba764f07637e86b"
+          },
+          "bytes": 611621751,
+          "files": 90,
+          "inventory": "da5714c817c1ed3431f8d3aef06139e3ca73c10001046116a54960d54559dfa9",
+          "layout": "dcd9a0ae46441eefff4e86e39c4f7769393f161dd90897ccc56db0a692661eb6",
+          "programFiles": 2776,
+          "setup": "db363de46b5f20a05e1aeb5c953ac254be4028bd70c08ca629211d78debe32ad",
+          "start": "7f934d661795eaaf6a8d3b11c2c87deef690e49c5cd6909ed9d060b095a6fc5e",
+          "ui": {
+            "checks": 33,
+            "driver": "794409ceb620ee682a3e9f357734d39f563a357509009dbe75a36147f1a2eff9",
+            "frames": 6,
+            "log": "adfb472d24a7dd7ab20ca4b540f6418a6ab02a128937f3a8a24377b8e8391016"
+          }
+        },
+        "Lite": {
+          "archive": {
+            "bytes": 31259903,
+            "sha256": "c1c9745568d5a36d06c8ce7c899f89bc91911cb874635f654d2ad2e46b283b55"
+          },
+          "bytes": 77881766,
+          "files": 78,
+          "inventory": "a677cbf0599f1846e62dc919f8f0d0f23b5ad4611a14ede135a4c449c23d2e47",
+          "layout": "dcd9a0ae46441eefff4e86e39c4f7769393f161dd90897ccc56db0a692661eb6",
+          "programFiles": 2776,
+          "setup": "db363de46b5f20a05e1aeb5c953ac254be4028bd70c08ca629211d78debe32ad",
+          "start": "65edff068143e5e13d5bc22cc638f0c53ee4f6720b36580f8dc1ab56c141584c"
+        },
+        "Standalone": {
+          "archive": {
+            "bytes": 104315000,
+            "sha256": "02db6889e9ccc1dbd9316e3d9e7610e73488be38e84f1acf21ae7bb4a8ff9ec3"
+          },
+          "bytes": 294313043,
+          "files": 81,
+          "inventory": "46680bfdf20cbbb1c18b427b145d6b8d349a4fd54802a09e66421ae9df34d0fb",
+          "layout": "580a98ffd4167481ef0842c063179dd47d46eb0af01c56e698f1367094a3b434",
+          "programFiles": 2479,
+          "setup": "db363de46b5f20a05e1aeb5c953ac254be4028bd70c08ca629211d78debe32ad",
+          "start": "cd24b3278edc0b3800914bccade95668ecdbfcfaeb8d1a2c90fd383985d3dfbc",
+          "ui": {
+            "checks": 5,
+            "driver": "794409ceb620ee682a3e9f357734d39f563a357509009dbe75a36147f1a2eff9",
+            "frames": 2,
+            "log": "a2ace3dcde3bf48ef175c19ebaaeaa82145b4e81fe6fbf9f134dd8fef8cbcaf4"
+          }
+        }
+      },
+      "setup": {
+        "name": "NeuroModelerSetup",
+        "sha256": "db363de46b5f20a05e1aeb5c953ac254be4028bd70c08ca629211d78debe32ad",
+        "size": 791352
+      },
+      "target": "linux-x64-qt6"
+    },
+    "windows": {
+      "cases": {
+        "Windows": {
+          "Full": {
+            "activation": "d2ee9aff023bf4561fe323e3d4ea2255e88b6499d6f4e06f8e1453fd42b62bb0d",
+            "log": "fda9375b60a6b0242bd5f078aa2d74e4aea7902f24d5bbef33c186d82be069a0",
+            "resultPreserved": true,
+            "retained": 0,
+            "steps": {
+              "Fig5": 0,
+              "console": 0,
+              "developer-console": 0,
+              "install": 0,
+              "remove": 0,
+              "wrong-pin": 65
+            },
+            "trace": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e"
+          },
+          "Standalone": {
+            "activation": "9979b7fb5ef515ac9ec849be1cb364bac398ea8d460e6963318948c627d9eed9b",
+            "log": "16ff95a3feb596494ac55a3ea68fdc765e47535880b6431bbea071e29849aac5",
+            "resultPreserved": true,
+            "retained": 1,
+            "steps": {
+              "Fig5": 0,
+              "console": 0,
+              "install": 0,
+              "no-portal": 65,
+              "remove": 0,
+              "wrong-pin": 65
+            },
+            "trace": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e"
+          }
+        }
+      },
+      "ctest": {
+        "failedPrivateWindowCheck": [
+          "Wizard",
+          "Standalone",
+          "Components"
+        ],
+        "loopback": [
+          "InstallCore.Lite",
+          "InstallCore.Setup",
+          "InstallCore.ComponentsLite",
+          "InstallCore.ResumeLoopback"
+        ],
+        "passed": [
+          "Lifecycle",
+          "Selection",
+          "ComponentsIntegrity",
+          "Launcher"
+        ]
+      },
+      "inputs": {
+        "Full": "4f65897138d818f8f3e136bbe7cfaedcd3c2fd7eac3c99827a326d24dddee12d",
+        "Lite": "4f65897138d818f8f3e136bbe7cfaedcd3c2fd7eac3c99827a326d24dddee12d",
+        "Standalone": "1562bb5677b525165dbdf39d193526785d6422a392d6e0cb163e83c0f7be0232"
+      },
+      "integrity": {
+        "absentRoles": 5,
+        "accepted": 19,
+        "fixture": true,
+        "launcherCopies": true,
+        "rejected": 25,
+        "staleSelectionRefused": true,
+        "target": "win-x64-qt5"
+      },
+      "launcher": {
+        "name": "NeuroModelerLauncher.exe",
+        "sha256": "fa5c2de6f8c0685b413f1afbac26d6e3e11086d9f456abc54df74c96150d5d48",
+        "size": 416256
+      },
+      "localWindows": {
+        "check": "0ba25986063d6996130ca796d2b646d2d460c262248f061e04ea482718abcc52",
+        "desktop_setup": "29ab44a9f4681bf022fe869c84bc08f6000779a757281d9d4a2ce453a3f43ff7",
+        "parts_setup": "d5ebca1a9f9b13bc15b2065a2f9fea37003f8a5c8675746d3b582733a6e1525a"
+      },
+      "media": {
+        "Full": {
+          "archive": {
+            "bytes": 368038412,
+            "sha256": "30ee6b88ee8368ef0317e954ad78b4aafda9d308fbcaa25ea5ac991fa78b9408"
+          },
+          "layout": "101b4f75dade23f27d7fa0572a9d3c9fd4fe9dcbf3b6f37ad811c01d5ce48047",
+          "programFiles": 2612,
+          "setup": "88275d343b87890a1fc86c4b4d88cb037bbdd935e15223c81e361cdb929877d6",
+          "ui": {
+            "checks": 33,
+            "driver": "4fcf2ea79d94f8b01df51b8c6b409f6684e78ed489f9ef6d113ad0071963ece7",
+            "frames": 6,
+            "log": "f5070f0fe2980d21806b6391f766b49d5ac2a0d442e4e25d979194609e44a317"
+          }
+        },
+        "Lite": {
+          "archive": {
+            "bytes": 485902,
+            "sha256": "016e1e64d19a46cfc427ce4cfa67f7eb9b51dab4d73b7de5376e8e8108d3d9c8"
+          },
+          "layout": "101b4f75dade23f27d7fa0572a9d3c9fd4fe9dcbf3b6f37ad811c01d5ce48047",
+          "programFiles": 2612,
+          "setup": "88275d343b87890a1fc86c4b4d88cb037bbdd935e15223c81e361cdb929877d6"
+        },
+        "Standalone": {
+          "archive": {
+            "bytes": 50587903,
+            "sha256": "56e68993e78dd6675e3066d2d5415e72a2c329544794b62ffb7f047fa858a805"
+          },
+          "layout": "9979b7fb5ef515ac9ec849be1cb364bac398ea8d460e6963318948c627d9eed9",
+          "programFiles": 2410,
+          "setup": "88275d343b87890a1fc86c4b4d88cb037bbdd935e15223c81e361cdb929877d6",
+          "ui": {
+            "checks": 5,
+            "driver": "4fcf2ea79d94f8b01df51b8c6b409f6684e78ed489f9ef6d113ad0071963ece7",
+            "frames": 2,
+            "log": "6a7e558caea90e7903b41143a67f4ff11758be08a75d004762290758392a53b2"
+          }
+        }
+      },
+      "setup": {
+        "name": "NeuroModelerSetup.exe",
+        "sha256": "88275d343b87890a1fc86c4b4d88cb037bbdd935e15223c81e361cdb929877d6",
+        "size": 816128
+      },
+      "target": "win-x64-qt5"
+    }
+  },
+  "pages": {
+    "/": "8235839aff72661b59137880f001870c20aebad96284d5728530cad64c5e4a5c",
+    "/archive/Fig5.json": "06de9d528202532f6307088fc1b9650b6dcbe8720d690e8ea2cfe519fa1d00cf",
+    "/archive/Iris2022.json": "fd4f6df3e8fceaaf2bc37eb3372c5e001a8d87f0ae4a00b6d84c801e987c383e"
+  },
+  "releaseAuthorized": false,
+  "samples": 3200,
+  "scripts": {
+    "Packaging/Installer/tests/parts_integrity.py": "32272d66225d0d94850333ddf0588e6b2bbdff4acd2958f2714986baad93bdc8",
+    "Packaging/check_detached.py": "78da19e6d98c38074da1b5cf7863aa96c0587d2bd8021f7327a648d60c0d4a8a",
+    "Packaging/detached_media.py": "430903deebca8f7988580f0521f7c1519be24262b7a5f635a242808b91217e5b"
+  },
+  "upgrade": {
+    "codes": [
+      0,
+      0,
+      0,
+      0,
+      65,
+      0,
+      0,
+      0
+    ],
+    "fromVersion": "0.0.0.19",
+    "operations": [
+      "install",
+      "update",
+      "--root",
+      "rollback",
+      "--root",
+      "rollback",
+      "--root",
+      "remove"
+    ],
+    "system": "24.04"
+  },
+  "version": "0.0.0.20"
+}
