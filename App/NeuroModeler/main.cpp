@@ -501,6 +501,19 @@ int main(int argc, char *argv[])
      if(init_res != 0)
       return init_res;
 
+    // Before a project opens, the diagram stores its cache under ConfigsMainPath.
+    // The launcher and the dispatcher use absolute startup INIs. Keep this
+    // writable fallback in their respective profiles, away from packaged assets.
+    if (QDir::isAbsolutePath(startupIni)) {
+        const auto work = QString::fromLocal8Bit(AppCore.application.GetWorkDirectory().c_str());
+        if (!QDir::isAbsolutePath(work)) {
+            qCritical() << "Missing personal Designer working directory.";
+            return 2;
+        }
+        const auto configs = QDir(work).absoluteFilePath("Configs/");
+        AppCore.application.SetConfigsMainPath(configs.toLocal8Bit().constData());
+    }
+
 #ifdef NMSDK_GUI_PRESENCE
     if (opening.enabled()) {
         if (!AppCore.application.IsInit() || AppCore.application.IsTestMode() ||

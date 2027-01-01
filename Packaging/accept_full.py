@@ -61,6 +61,23 @@ def pulse(output):
     return len(rows)
 
 
+def designer(launch, addon, work, root, traces, rows, output):
+    # Exercise both front ends and reopen the same private execution copy
+    # after each exit. A cache written inside Runtime makes the next launch fail.
+    cases = (("gui", smoke.SAMPLE, "0.4"), ("developer-gui", "Developer/PulseExample/Example01", "0.024"))
+    for role, relative, duration in cases:
+        project = work / role
+        shutil.copytree(addon / relative, project)
+        launch(role, role, "--scenario", "designer", "--config", project/"project.ini",
+               "--start-calc", "--calc-time", duration, "--exit-after-calc")
+        if role == "gui":
+            require(smoke.check_project(project, root/"gui.log", rows) == traces, "GUI and console traces differ")
+        else:
+            result = safe_file(project/"StatisticLog", "Stimulus.Output.txt")
+            require(pulse(result) == 24 and result.read_bytes() == output.read_bytes(), "Developer outputs differ")
+    launch("reopen", "console", "--check-config", work/"Iris2022/project.ini")
+
+
 def run(args):
     root, target, pin = args.out, args.target, args.approved
     require(target.startswith("win") == (os.name == "nt") and sha(pin), "Target platform or index")
@@ -157,6 +174,14 @@ def run(args):
     output = safe_file(sample/"StatisticLog", "Stimulus.Output.txt")
     report["developerTicks"] = pulse(output)
     protected[output] = measure(output)
+    if args.designer:
+        if args.offscreen_plugins:
+            require(os.name != "nt" and args.offscreen_plugins.is_absolute(), "Linux Qt platform directory")
+            plugin = safe_file(args.offscreen_plugins, "libqoffscreen.so")
+            report["externalOffscreenSha256"] = measure(plugin)[1]
+            env.update(QT_QPA_PLATFORM="offscreen", QT_QPA_PLATFORM_PLUGIN_PATH=str(args.offscreen_plugins))
+        designer(launch, addon, work, root, traces, rows, output)
+        report["designerReopened"] = True
     verify_tree(layout, base, False)
     verify_tree(layout, addon, True)
     require(all(measure(p) == identity for p, identity in protected.items()), "Result changed after upgrade")
@@ -179,7 +204,11 @@ def main():
         parser.add_argument("--"+name, required=True)
     parser.add_argument("--target", choices=TARGETS, required=True)
     parser.add_argument("--remove", action="store_true", help="also uninstall this new test installation")
+    parser.add_argument("--designer", action="store_true", help="run both Designer applications on a test desktop")
+    parser.add_argument("--offscreen-plugins", type=Path, help="directory with the Linux Qt offscreen test plugin")
     args = parser.parse_args()
+    if args.offscreen_plugins and not args.designer:
+        parser.error("--offscreen-plugins requires --designer")
     args.launcher = args.launcher.absolute()
     run(args)
 
