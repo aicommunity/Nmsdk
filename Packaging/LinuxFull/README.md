@@ -4,6 +4,8 @@
 
 Это отдельный технический вариант для локального испытания 0.0.0.4 на Linux x86-64 с файловой системой Ubuntu Core 22 ревизии 3177. Передача пользователям и разрешение на выпуск не входят в область испытания. Для доставки другого выпуска нужно отдельно подтвердить состав и повторить проверки. Профиль фиксирует конкретные файлы и версию.
 
+По умолчанию сохраняется консольный вариант. Если требуется проверить графический мастер и Проектировщик в отдельном сеансе X11, см. [подготовку с --desktop](Desktop.md). Для неё подходит тот же Full.zip.
+
 ## Причина отдельной подготовки
 
 На минимальной системе загрузчик не может открыть libQt6Widgets.so.6 ещё до обработки установщиком аргумента --help. Поэтому рядом с неизменённой папкой Full размещаются 31 дополнительная библиотека общим объёмом 63 682 280 байт и проверяемый сценарий StartLinux. Контрольные суммы, имена пакетов Ubuntu и версии собраны в [Profile04.json](Profile04.json). Право распространения каждого стороннего компонента должно рассматриваться отдельно.
@@ -97,11 +99,11 @@ cp -R "$root/versions/$pin"d/program/Developer/PulseExample/Example01/. "$exampl
 ./StartLinux --approved "$pin" remove --root "$root" --yes
 ~~~
 
-Выполнение испытано только в терминале. На носителе, подготовленном из одного архива Full, обе рабочие копии созданы командами mkdir и cp внутри изолированной системы. Получены три файла по 3 200 тактов в Fig5 и один файл на 24 такта в Example01. После отката и удаления программы все четыре файла сохранились. Путь запуска ограничен Full 0.0.0.4 и двумя консольными ролями. Нет автоматического подтверждения, сетевого обновления, первого запуска графического интерфейса и разрешения на выпуск. Каждый запуск повторно читает содержимое носителя и требует сохранения доверия к нему на протяжении испытания.
+Выполнение испытано только в терминале. На носителе, подготовленном из одного архива Full, обе рабочие копии созданы командами mkdir и cp внутри изолированной системы. Получены три файла по 3 200 тактов в Fig5 и один файл на 24 такта в Example01. После отката и удаления программы все четыре файла сохранились. Описанный выше консольный путь запуска ограничен Full 0.0.0.4 и двумя консольными ролями. Нет автоматического подтверждения, сетевого обновления, первого запуска графического интерфейса и разрешения на выпуск. Каждый запуск повторно читает содержимое носителя и требует сохранения доверия к нему на протяжении испытания.
 
 ## EN
 
-This [local packaging trial](../README.md) is restricted to Full 0.0.0.4 for Linux x86-64, Qt 6.2.4 and Ubuntu Core 22 revision 3177. It exercises only the console roles. The original Setup needs 31 extra libraries on the medium. The installed executables use their own per-edition library directories. Check the [profile](Profile04.json) and obtain the expected hashes independently. Review notice and redistribution requirements separately. No release is authorized.
+This [local packaging trial](../README.md) is restricted to Full 0.0.0.4 for Linux x86-64, Qt 6.2.4 and Ubuntu Core 22 revision 3177. The default checks exercise only the console roles. See [the separate X11 trial](Desktop.md) for the optional --desktop companion. The original Setup needs 31 extra libraries on the medium. The installed executables use their own per-edition library directories. Check the [profile](Profile04.json) and obtain the expected hashes independently. Review notice and redistribution requirements separately. No release is authorized.
 
 On the Linux build host, use Python 3.10 or later, the pinned Full.zip and a fresh private directory. The default commands above take all 31 libraries from Bin/Platform/Linux/lib in the verified base archive. Each file must match both the index and the profile. The optional `--libraries DIR` selects the original external directory method explicitly. Neither method falls back to the other. Check the generated tree before transfer.
 

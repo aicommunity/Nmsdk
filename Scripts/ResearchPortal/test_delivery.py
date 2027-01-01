@@ -272,6 +272,39 @@ class Delivery(unittest.TestCase):
             self.assertEqual((b-a, c-b, d-c), (420, 0, 420))
             self.assertTrue(464 < a-90 and d+90 < 464 + old["viewportWidth"])
 
+    def test_desktop_full(self):
+        import runpy
+        r = self.data["desktopFull"]
+        console = self.data["singleArchive"]
+        for field in ("version", "host", "core", "layout"):
+            self.assertEqual(console[field], r[field])
+        self.assertEqual((r["display"], r["releaseAuthorized"]), ("Xwayland", False))
+        tools = runpy.run_path(str(DOC.parents[1] / "Packaging/LinuxFull/prepare.py"))
+        p, refs, _ = tools["recipe"]()
+        desktop, files, script, _ = tools["desktop_recipe"](p, refs)
+        self.assertEqual((tools["DESKTOP"], desktop["layout"], sha256(script).hexdigest()),
+                         (r["profile"], r["layout"], r["start"]))
+        self.assertEqual(len(files), r["total"])
+        self.assertEqual(len(files), console["medium"] + r["libraries"] + 2)
+        self.assertEqual(len(desktop["libraries"]), r["libraries"])
+        self.assertEqual(sum(row["size"] for row in desktop["libraries"].values()), r["addedBytes"])
+        self.assertEqual((r["total"], r["libraries"], r["addedBytes"]), (57, 19, 1475040))
+        self.assertEqual((r["consoleRejected"], r["preparationRejected"]), (4, 10))
+        self.assertEqual(set(r["inputs"]), {"Interface.xml", "Model_00.xml", "Parameters_00.xml",
+                                           "README.md", "project.ini"})
+        for value in (r["checks"], *r["verified"].values(), *r["inputs"].values()):
+            check_sha(value)
+        self.assertEqual([a["case"] for a in r["trials"]], ["case05", "case06", "case01"])
+        for i, a in enumerate(r["trials"]):
+            self.assertEqual(a["checked"], [2464] * 3)
+            self.assertEqual(a["fontWarning"], [i == 0] * 2)
+            self.assertGreaterEqual(a["frameCount"], 11)
+            self.assertIs(a["releaseAuthorized"], False)
+            check_sha(a["report"])
+            check_sha(a["trial"])
+        self.assertEqual(r["trials"][-1]["rejected"], {"argument": 64, "mode": 64, "display": 65,
+                                                       "layout": 65, "loader": 65, "plugin": 65})
+
     def test_trial_media(self):
         d = self.data
         self.assertEqual(d["scope"], ["14.01", "14.02", "14.03"])

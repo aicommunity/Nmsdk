@@ -2987,5 +2987,91 @@
         }
       }
     ]
+  },
+  "desktopFull": {
+    "host": "L12",
+    "version": "0.0.0.4",
+    "core": "3177",
+    "display": "Xwayland",
+    "root": "Core 22",
+    "releaseAuthorized": false,
+    "profile": "9a8b01a8e6394f69e5d4de97400a34d473c8fa6da2847cda9dcc9bf14b583ad6",
+    "layout": "135437c6f6573ebdd20da5041fa5e0cce46eea0f8dacfcb3006e9fb631350382",
+    "start": "2c41ae20511b0457aebd741554041230bb919b50c4ec465e3347691c287872db",
+    "libraries": 19,
+    "addedBytes": 1475040,
+    "total": 57,
+    "preparationRejected": 10,
+    "consoleRejected": 4,
+    "checks": "f600c8851c3c54a8d1c4c9d30ab763f36dca7b8c635c45fafa9d4782e2f227f8",
+    "verified": {
+      "bootgui01": "30eb0a13cd123c54fa74f7c4aa144a4cd9ad06541fc03496ea1f99f71663c2f9",
+      "bootgui02": "4a726efef56ccc9d64db662cae74277f0e33c2347c9ac8a1fe371b34230e6595"
+    },
+    "trials": [
+      {
+        "case": "case05",
+        "checked": [
+          2464,
+          2464,
+          2464
+        ],
+        "fontWarning": [
+          true,
+          true
+        ],
+        "frameCount": 11,
+        "releaseAuthorized": false,
+        "report": "5184893bf44f5e97796180c505760b0f0de83e0607e79791d2505d23940195a0",
+        "trial": "584096859257be6690c1cf1d2304477897b9c4927fc71084f4ccb832f69bcef5"
+      },
+      {
+        "case": "case06",
+        "checked": [
+          2464,
+          2464,
+          2464
+        ],
+        "fontWarning": [
+          false,
+          false
+        ],
+        "frameCount": 12,
+        "releaseAuthorized": false,
+        "report": "2836485b4781951926cf73bbc97698997b0891e5653c26ca048ef4c3336cc031",
+        "trial": "3c7e7d588f4bf8a6551f1a35bb394b572c98842b39fc5570d3f3eae1e2ea2c3b"
+      },
+      {
+        "case": "case01",
+        "checked": [
+          2464,
+          2464,
+          2464
+        ],
+        "fontWarning": [
+          false,
+          false
+        ],
+        "frameCount": 12,
+        "rejected": {
+          "argument": 64,
+          "display": 65,
+          "layout": 65,
+          "loader": 65,
+          "mode": 64,
+          "plugin": 65
+        },
+        "releaseAuthorized": false,
+        "report": "6d7efccf7bd2dcab88d54c4fdd93a76ac90ddfd48dcc5e8fc698925befb01226",
+        "trial": "063965d09308dd5ffd4e9e8a458699a6658ea92099b498af782b2e7d5cc2450f"
+      }
+    ],
+    "inputs": {
+      "Interface.xml": "4cbf819b911873abccac6b97479581ee80c78c082e5ea913991d5a1fb6a4444b",
+      "Model_00.xml": "df2b03528247b837de5e90f0e7b65599b12355835e3e5697fa4a3b0b9bfa37f8",
+      "Parameters_00.xml": "5ae9b085519222f6fe99cf182f5b1effefca88fb42489d92c08b942b454c6590",
+      "README.md": "2a9834a7eb5feb4c06fd6e9c96cba3c5bed07537bf4c139668c6c9b11c7c0d44",
+      "project.ini": "52729f841372408a25035091dd750d4004fa935d05cb6e0a17f208de9ae9af07"
+    }
   }
 }

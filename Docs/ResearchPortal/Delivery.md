@@ -245,6 +245,14 @@ Full работал без сети. Для Lite запустили сервер
 
 Оба запуска выполнены из сборки. На L12 также прошли шесть проверок открытого профиля. В журнале новой сборки больше нет пяти предупреждений о переносе строк матрицы. Автоматические измерения не подтверждают удобство чтения для человека и работу с собственным модулем Wayland.
 
+### Установка Full и повторное открытие Fig5 через X11
+
+На L12 для версии 0.0.0.4 оставили исходную файловую систему Ubuntu Core 22 ревизии 3177. Ядро и отдельный сервер Xwayland предоставляла машина испытаний. Установщик и Проектировщик работали без сети. В первой проверке Fontconfig сообщал об отсутствии настроек. Указали каталог системных шрифтов и личный кеш. В двух следующих проверках сообщение не повторилось.
+
+Для [графического варианта](../../Packaging/LinuxFull/Desktop.md) из того же архива Full извлекли 18 библиотек и модуль платформы Qt. Вместе они занимают 1 475 040 байт. На носителе 57 файлов, из них 36 принадлежат исходному консольному комплекту. При подготовке проверены 10 отказов для графического варианта и четыре для консольного. При запуске графического варианта получены ещё шесть ожидаемых отказов, включая несовпадение контрольной суммы модуля платформы.
+
+Мастер открыл Проектировщик. После его закрытия повторно открыли личную копию Fig5 через встроенную команду запуска. В каждом из трёх испытаний на трёх рубежах совпали содержимое и права исполнения 2 464 файлов установки. Сохранились пять исходных файлов проекта. В первом сеансе модуль платформы загружался с носителя, при повторном открытии из проверенной рабочей копии. Мастер и команда повторного открытия завершились с кодом 0. Код первого дочернего процесса отдельно не получен. Самостоятельная работа исследователя, штатный сеанс Wayland и физический экран в эту проверку не входили.
+
 ### Повторная проверка
 
 [Подготовка пакетов](../../Packaging/README.md) описывает команды для испытаний Full и перехода между двумя версиями. Для проверки ведомости запустите в корне проекта следующие команды.
@@ -290,5 +298,7 @@ The 0.0.0.4 companion can now obtain all 31 pinned libraries directly from the a
 The new graphical Linux wizard defaults to its own Qt major version. The Qt 5 and Qt 6 offscreen tests verified the initial selection, switching and returning before running the wizard scenario on synthetic media. Earlier archives remain unchanged.
 
 The new Designer fits the root diagram until the user pans or zooms. Windows and Linux each passed 17 viewport observations. Both test copies preserved their manual view in a new process. On L12, version 0.0.0.10 showed the complete Fig5 diagram on the two Xwayland test screens after enlarging the window. Resizing back reproduced the same pixels. The initial 864 × 548 window displays small labels. This was an automated build-tree check with the Qt Charts and Core5Compat libraries supplied separately.
+
+A separate [X11 profile](../../Packaging/LinuxFull/Desktop.md) for 0.0.0.4 installed Full, started the Designer and reopened Fig5. The Core 22 filesystem stayed unchanged. The test host provided the kernel and Xwayland. Each of three trials verified 2,464 installed files three times and preserved five project inputs. A private Fontconfig configuration resolved the initial warning. The first child's exit code was unavailable. Native Wayland, a physical display and a human trial remain open.
 
 The clean Windows guest was powered off during GUI startup and testing is deferred. Its earlier checks are partial. On the unmodified Ubuntu Core 22 filesystem, the [Full companion](../../Packaging/LinuxFull/README.md) and a private Lite trial for 0.0.0.4 supplied 31 additional libraries on the medium. Starting Setup directly still returned 127. Both console trials reproduced Fig5 and Example01. Lite used a loopback server and a temporary copy of the certificate bundle. A clean Core 22 desktop and an external delivery server remain untested. Full 0.0.0.6 repeated the console checks on a Windows and a Linux host with preinstalled software. Linux additionally exercised the Designer with an external offscreen plugin. The [test instructions](../../Packaging/README.md) cover reproducing the trials. The consistency checks above neither install software nor authorize publication.
