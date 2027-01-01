@@ -77,6 +77,12 @@ python3 -B Packaging/check_runtime.py "${b[@]}" --native Runtime01 --launcher "$
 
 На обеих системах загружены модули Qt, проверены SQLite в памяти и выбор OpenSSL 3.0.2. Имеются семь модулей Qt 5 и восемь Qt 6 в графической части. Системные библиотеки по-прежнему нужны. Среди обязательных входов самого Launcher есть libcrypto.so.3, для установщика также нужна libcurl.so.4. Первая проверка в минимальной среде Linux проведена с консольным установщиком. Графический мастер Linux дополнительно требует Qt Widgets 5 или 6 с модулем графической платформы.
 
+#### Пробная сборка для минимального образа Ubuntu Core 22
+
+Для испытания на образе ревизии 3177 выберите `linux-x64-qt6`. Перед вызовом `review` добавьте `r+=(--core22)`. Используйте этот же массив для `notices` и `stage`. Проверка `check_runtime.py` определит вариант по зафиксированной ведомости. В следующем разделе сразу после задания массива `p` добавьте `p+=(--core22)` для всех четырёх операций `packages.py` с `--local-test`. Подставьте метку проверяемой сборки и создайте отдельный план. Смешивание составов исключено проверками дерева и контрольных сумм.
+
+В [перечне](Core22.json) указаны пакеты, версии, размеры и SHA-256 дополнительных библиотек. Для каждой из двух редакций в папку приложений помещаются 46 библиотек, в папку портала восемь. Программы получают их после запуска через Launcher. Проверяются точные файлы и собираются тексты copyright. Для самого установщика нужны отдельно подготовленные зависимости на носителе. Этот вариант не разрешён для выпуска. Он не подтверждает наличие видеодрайверов, графического сеанса и работоспособность окна.
+
 ### Изготовление и контроль носителя
 
 В примере для Linux переменная `SRC` указывает на дерево исходников основной сборки. При двух независимых экспортах задайте имя сверенного отчёта, например `EXPORT_VERSION=version03`. Допускаются только деревья с папками src и c и соответствующими отчётами. Для общего дерева не задавайте этот параметр.
@@ -202,5 +208,7 @@ python3 -B -m unittest discover -s Packaging -p 'test_*.py' -v
 ZIP создаётся без сжатия, без ZIP64, с фиксированной датой и упорядоченными записями. Проверяются точные байты, чтение каждого члена и повторное получение исходного потока данных. Для воспроизводимости закрепите версию интерпретатора и одинаковые фактические входы, включая переводы строк. Лимит одного файла 512 МиБ. Каждая часть должна занимать не более 2 147 483 647 байтов, для внешнего ZIP также действует предел используемой реализации без ZIP64. Для большего объёма потребуется согласованная смена формата.
 
 ## EN
+
+For the optional Core 22 revision 3177 trial, use `linux-x64-qt6`. Add `--core22` to `runtime_inputs.py` for review, notices and staging, and to `packages.py` for template, build, verify and tree with `--local-test`. The runtime check reads the pinned selection from the lock file. The [inventory](Core22.json) adds 46 libraries for the applications and eight for the portal per edition. Bootstrap dependencies on the medium and desktop operation require separate checks.
 
 See [Setup](Installer/README.md) and [Launcher](Launcher/README.md) for user instructions. Use separate standard and Developer Release builds with `NMSDK_PUBLIC_PROFILE=ON`, `NMSDK_PUBLIC_TESTS=ON` and `NMSDK_PORTAL_NETWORK=ON`. The trials above use `--local-test` and a reserved four-part version. Review runtime inputs, verify their origin and lock the exact plan before building. Run `verify` against the generated media. Supply the Full archive and index hashes independently to `accept_full.py`. Choose `--embedded` to test the setup executable in the archive, or provide the standalone launcher and its independent hash. Use a new absolute test folder outside the source tree. Its optional `--remove` step checks that uninstall preserves the calculated results. Use `accept_upgrade.py` with two increasing Full test versions and an independently pinned standalone launcher to check busy refusal, rollback, repeat activation and data preservation. Trials do not authorize a release or prove that the operating system is clean.

@@ -6,7 +6,7 @@ import unittest
 
 from launcher_pair import checked_setup,pair,output
 from layout import digest,document,write_new,measure
-from native import native_files,locations,TARGETS,WIN_CRT
+from native import native_files,locations,TARGETS,WIN_CRT,core22_files,check_core22_file
 from release import paired_exports
 from runtime_inputs import write_set
 
@@ -37,6 +37,37 @@ class Runtime(unittest.TestCase):
                     for key in ('OpenGL','OpenGLWidgets','DBus','SvgWidgets','XcbQpa'):
                         self.assertIn(name+'lib/libQt6'+key+'.so.6',files)
             self.assertFalse(any('Launcher' in name for name in files))
+
+    def test_core22_inventory_is_explicit(self):
+        for target in ("win-x64-qt5", "linux-x64-qt5"):
+            with self.assertRaises(ValueError):
+                native_files(target, True)
+        target = "linux-x64-qt6"
+        baseline = native_files(target)
+        expanded = native_files(target, True)
+        self.assertEqual(native_files(target), baseline)
+        self.assertEqual({k:expanded[k] for k in baseline}, baseline)
+        names = core22_files()
+        self.assertEqual(len(names), 46)
+        self.assertEqual(sum(r["size"] for r in names.values()), 43090648)
+        added = set(expanded).difference(baseline)
+        self.assertEqual(len(added), 108)
+        for i, folder in enumerate(locations(target)):
+            paths = [k for k in added if k.startswith(folder)]
+            self.assertEqual(len(paths), 8 if i % 2 else 46)
+            self.assertEqual(sum(names[Path(k).name]["size"] for k in paths), 36044656 if i % 2 else 43090648)
+            self.assertIn(folder+"lib/libicui18n.so.70", paths)
+            self.assertIn(folder+"lib/libproxy.so.1", paths)
+            for path in paths:
+                self.assertEqual(expanded[path], ("developer" if i>=2 else "base","lib"))
+
+    def test_core22_changed_file(self):
+        for name, row in core22_files().items():
+            check_core22_file(name,row["size"],row["sha256"])
+            with self.assertRaises(ValueError):
+                check_core22_file(name,row["size"]+1,row["sha256"])
+            with self.assertRaises(ValueError):
+                check_core22_file(name,row["size"],"0"*64)
 
     def test_separate_launcher(self):
         win=sys.platform=='win32'

@@ -1,5 +1,7 @@
 """Exact target paths for native files. No directory fallback, globs or PATH discovery."""
-from layout import require, safe_path
+from functools import lru_cache
+from pathlib import Path
+from layout import HERE, digest, load, require, safe_path
 
 TARGETS={'win-x64-qt5':('Win','5.15.2'), 'linux-x64-qt5':('Linux','5.15.3'),
          'linux-x64-qt6':('Linux','6.2.4')}
@@ -24,9 +26,27 @@ def locations(target):
     return ('Bin/Platform/'+os+'/', 'Portal/'+os+'/', 'Bin/Platform/Developer-'+os+'/', 'Portal/Developer-'+os+'/')
 
 
-def native_files(target):
+CORE22_SHA256 = '18b4e8fb13f2194f5d1b0f8643f3db5cc446dafc32d29f1f92a88c35b6bfd2fb'
+
+
+@lru_cache(maxsize=1)
+def core22_files():
+    """Reviewed Ubuntu 22.04 additions for a local Qt 6 test. No host discovery."""
+    source = HERE / 'Core22.json'
+    require(digest(source.read_bytes().replace(b'\r\n', b'\n')) == CORE22_SHA256, 'Changed Core 22 inventory')
+    return load(source)['files']
+
+
+def check_core22_file(name, size, stamp):
+    row = core22_files().get(Path(name).name)
+    if row:
+        require((size, stamp) == (row['size'], row['sha256']), 'Core 22 library mismatch: '+name)
+
+
+def native_files(target, core22=False):
     """The build stage arranges these names in a new private tree before a release can be reviewed."""
     require(target in TARGETS,'Unknown target')
+    require(not core22 or target=='linux-x64-qt6','Core 22 test requires Qt 6 Linux')
     os,version=TARGETS[target]
     windows=os=='Win'
     qt=version[0]
@@ -62,6 +82,8 @@ def native_files(target):
             if qt=='6':
                 add(['plugins/tls/libqopensslbackend.so'],'qt')
             add(('lib/'+name for name in ELF_TLS),'lib')
+            if core22:
+                add(('lib/'+name for name,row in core22_files().items() if gui or row['portal']),'lib')
         add(['THIRD-PARTY-NOTICES.txt'],'notices')
     return result
 

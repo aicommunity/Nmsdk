@@ -9,7 +9,7 @@ import sys
 
 from layout import (HERE,LIMIT,document,digest,load,measure,require,safe_file,sha,validate_names,
                     create,produce,verify_tree,write_new)
-from native import TARGETS, CHECKS, locations, native_files, windows_version
+from native import TARGETS, CHECKS, locations, native_files, windows_version, CORE22_SHA256, check_core22_file
 from plans import assess,LAB,PILOT
 from release import STYLES, PILOTS, COURSE, version_ok, identity, reviewed, build_tree, build_label, local_identity
 from layout import exact_tree
@@ -46,7 +46,7 @@ def native_format(path,kind,target):
                 tail=chunk[-128:]
 
 
-def proposal(frozen,target,version):
+def proposal(frozen,target,version,core22=False):
     require(target in TARGETS and version_ok(version),'Expected ABI and canonical version')
     files={}
     def add(part,base,src,dest,size=None,hash_=None,kind='data'):
@@ -85,7 +85,7 @@ def proposal(frozen,target,version):
         size,hash_=table.get(src,[None,None])
         require(sha(hash_) and size>0,'Missing portal data pin')
         add('base','assets',src,portal+'data/'+name,size,hash_)
-    for dest,(part,kind) in native_files(target).items():
+    for dest,(part,kind) in native_files(target,core22).items():
         if kind=='program':
             root='baseBuild' if part=='base' else 'developerBuild'
             prefix='runtime/' if dest.startswith((gui,devgui)) else 'portal/'
@@ -160,7 +160,9 @@ def prepare(args,lock,target,version):
     label=build_label(roots,version,args.local_test)
     frozen,module,names=reviewed(roots,lock)
     assess(roots,frozen)
-    draft=proposal(frozen,target,version)
+    draft=proposal(frozen,target,version,args.core22)
+    if args.core22:
+        draft['core22']=CORE22_SHA256
     exact_tree(roots['native'],[n for n,item in draft['files'].items() if item['root']=='native'])
     if args.local_test:
         size,stamp=local_identity(roots['source'],roots['identity'],version,lock,label,args.action=='template')
@@ -170,12 +172,14 @@ def prepare(args,lock,target,version):
     else:
         size,stamp=identity(roots['source'],roots['identity'],version,lock)
     draft['files'][COURSE+'SourceVersion.json'].update(size=size,sha256=stamp)
-    for item in draft['files'].values():
+    for name,item in draft['files'].items():
         if item['root'] in ('native','baseBuild','developerBuild'):
             local=safe_file(roots[item['root']],item['path'])
             native_format(local,item['kind'],target)
             module.binary(local,names)
             item['size'],item['sha256']=measure(local)
+            if args.core22:
+                check_core22_file(name,item['size'],item['sha256'])
             require(0<item['size']<=LIMIT,'Invalid binary size')
     gui,_,addon,_=locations(target)
     ext='.exe' if target.startswith('win') else ''
@@ -196,8 +200,10 @@ def main():
     parser.add_argument('--approved-sha256',help='trusted SHA-256 of exact reviewed plan bytes')
     parser.add_argument('--developer',action='store_true',help='tree includes the additional Developer files')
     parser.add_argument('--local-test',action='store_true',help='Test medium only. No release authorization.')
+    parser.add_argument('--core22',action='store_true',help='Local Linux Qt 6 trial with pinned supplementary libraries')
     parser.add_argument('--export-version',help='local independent build reports, for example version03')
     args=parser.parse_args()
+    require(not args.core22 or args.local_test,'Core 22 additions are only for local tests')
     if args.local_test:
         print('LOCAL TEST ONLY. No release checks are accepted. Do not distribute.',file=sys.stderr)
         require(args.evidence is None and args.source,'Local test requires source and no acceptance evidence')
