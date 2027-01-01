@@ -24,6 +24,16 @@ class Overview(unittest.TestCase):
                 else:
                     self.assertIn("**" + check["id"] + "**", page)
 
+    def test_reports_with_the_same_suffix(self):
+        names = ("Transfer.md", "ActualTransfer.md", "EditionTransfer.md")
+        text = f"См. {names[0]}, {names[1]} и {names[2]}."
+        linked = overview.link_reports(text, progress.DOC)
+        for name in names:
+            self.assertEqual(linked.count(f"]({name})"), 1)
+        self.assertEqual(overview.link_reports(linked, progress.DOC), linked)
+        other = r"UnknownTransfer.md Extra-Transfer.md Transfer.md.old old/Transfer.md old\Transfer.md"
+        self.assertEqual(overview.link_reports(other, progress.DOC), other)
+
     def test_passed_checks_do_not_imply_acceptance(self):
         stages = self.plan["stages"]
         for stage in stages:

@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import json
+import re
 import sys
 
 import progress
@@ -10,6 +11,34 @@ import progress
 STATUS = {"planned": "запланировано", "running": "в работе", "review": "на проверке",
           "passed": "пройдено", "failed": "ошибка", "skipped": "пропущено",
           "missing": "нет данных", "blocked": "есть препятствие"}
+
+
+REPORT_LABELS = {
+    "Transfer.md": "наблюдения",
+    "Delivery.md": "результаты испытаний",
+    "Components.md": "выбор компонентов и проверку штатных примеров",
+    "NetworkTrials.md": "сетевые испытания",
+    "IndependentReview.md": "порядок независимой проверки",
+    "EditionTransfer.md": "переход между версиями",
+    "ActualTransfer.md": "перенос проектов из 1.2.4.2",
+    "ProjectReopening.md": "повторное открытие проектов",
+    "ComponentTrials.md": "испытания отдельных компонентов",
+    "ExampleSet.md": "состав примеров",
+    "Standalone.md": "автономную установку",
+    "WebParts.md": "разделы портала",
+    "Modular.md": "выборочную установку",
+}
+
+
+def link_reports(reason, folder):
+    """Match whole report names once. Several valid reports end in Transfer.md."""
+    def link(match):
+        name = match[0]
+        if name in REPORT_LABELS and (folder / name).is_file():
+            return f"[{REPORT_LABELS[name]}]({name})"
+        return name
+
+    return re.sub(r"(?<![\w./\\-])(?<!\]\()[A-Za-z][A-Za-z0-9_-]*\.md(?![\w/\\-]|\.\w)", link, reason)
 
 
 def cell(text):
@@ -55,14 +84,7 @@ def render(index, folder=progress.DOC):
         if not pending:
             lines += ["Все проверки пройдены. Решение о приёмке ещё не внесено в реестр."]
         for item in pending:
-            reason = item.get("reason", "").strip()
-            for name in ("Transfer.md", "Delivery.md", "Components.md", "NetworkTrials.md", "IndependentReview.md"):
-                if name in reason and (folder / name).is_file():
-                    label = {"Transfer.md": "наблюдения", "Delivery.md": "результаты испытаний",
-                             "Components.md": "выбор компонентов и проверку штатных примеров",
-                             "NetworkTrials.md": "сетевые испытания",
-                             "IndependentReview.md": "порядок независимой проверки"}[name]
-                    reason = reason.replace(name, f"[{label}]({name})")
+            reason = link_reports(item.get("reason", "").strip(), folder)
             detail = " " + reason if reason else ""
             lines.append(f"- **{item['id']}** {item['name']} ({STATUS[item['status']]}).{detail}")
     lines += ["", "### Как проверить сводку", "",

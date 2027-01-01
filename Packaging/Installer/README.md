@@ -70,6 +70,19 @@
 
 Для установки после успешной проверки и согласия с планом повторите вторую команду, заменив `--plan` на `--yes`. В Linux выбирайте платформу приложений по описи, даже если у самого мастера другая версия Qt.
 
+### Как перейти на выборочную установку
+
+Сначала определите прежний комплект. Пункт «Только NeuroModeler» в меню Lite или Full и отдельный установщик дают одинаковый набор программ, но каталог установки обслуживается по-разному. Сохраните изменения, завершите расчёты и закройте приложения. Сделайте проверенную копию своих проектов вместе с общими файлами, архивами и результатами. Сохраните личную папку данных и профиль браузера с журналом курса.
+
+| Откуда начинаем | Действие в новом мастере | Как вернуться |
+| --- | --- | --- |
+| Lite или Full с выбором компонентов | Для того же выпуска выберите изменение состава. Для более нового выпуска выберите обновление. Сначала сохраняется прежний выбор. После обновления можно изменить флажки. | Выберите откат в этой установке. |
+| Прежний Full с базой и дополнением Developer | Обновите по прежнему пути. Будут выбраны все обычные компоненты. Developer останется выбранным, если он уже был установлен. | Выполните откат через **новый мастер**. Он читает описи обоих выпусков. |
+| Отдельный автономный установщик «Только NeuroModeler» | Создайте **новую установку в другой папке**. Начните с набора «Только NeuroModeler», при необходимости добавьте разделы. | Завершите новые сеансы и запустите прежнюю программу из её папки. |
+| Actual Installer 1.2.4.2 | Выполните [перенос копий проектов](Migration.md) с отдельной установкой. | Сохраните прежнюю программу и резервную копию проектов в прежнем формате. |
+
+Для обновления и отката подготовьте подтверждённые суммы `layout.json` для нового и сохранённых выпусков. Папка с программой и личная папка данных должны быть разными. При переходе между выпусками нового установщика можно указать прежнюю личную папку. Закройте все сеансы, использующие её, в том числе из второй установки. В каждой версии отдельно создаётся рабочая копия программ в `Runtime`. Сначала откройте копию своего проекта и сверьте изменённые параметры и результат контрольного расчёта. Откат переключает программу. Он не восстанавливает прежнее содержимое отредактированных проектов. Для возвращения к прежнему формату используйте резервную копию.
+
 ### Графическая установка
 
 Запустите `NeuroModelerSetup` без параметров или с ключом `--wizard`. Выберите действие, платформу и комплект. В Linux первоначальное значение поля «Платформа выпуска» задаётся при сборке мастера. Если целевую версию не указывали, мастер Qt 5 предлагает `linux-x64-qt5`, а мастер Qt 6 предлагает `linux-x64-qt6`. Сверьте значение с подтверждёнными данными выпуска и при необходимости измените его. В прежних пробных комплектах начальное значение могло отличаться. При первой установке укажите родительскую папку. Мастер предложит создать в ней папку NeuroModeler. Для управления существующей установкой укажите саму папку программы. Вводите каждую подтверждённую сумму на отдельной строке. Для Lite укажите первой сумму выбранного комплекта и введите адрес сервера.
@@ -192,6 +205,17 @@ Verify the archive and setup against independently approved hashes. Extract the 
 Run the [PowerShell or shell commands](#только-neuromodeler) from the extracted directory with the index hash and an absolute destination. Use the application target from the index, even if the Linux wizard uses a different Qt version. After verification and review, repeat the install command with `--yes` in place of `--plan`. Use `--mode standalone` for `verify`, `install` and `update` only. The wizard offers exit or Designer launch. Use the `console` role with `--launch` for terminal work.
 
 The [build and test procedure](../README.md#standalonezip) includes all 340 approved examples by default. All 39 MC0-RCN projects remain in the repository only. Only the two additions are simulated by `accept_standalone.py`. This trial is **not approved for release**.
+
+### Moving to component selection
+
+Save edits, finish calculations, close applications and back up projects with shared inputs, archives, results, application data and the browser profile. Retain the approved layout hashes of the new and installed releases.
+
+* For a component installation, change the selection within one version. Updating to a newer version retains the existing selection.
+* For an earlier single-base Full, update in place. All standard components are selected. Developer stays selected if present. Use the **new** installer for rollback because it can read both formats.
+* For a separate Standalone installation, install Full or Lite in **another folder** and start with the desktop preset. After closing all sessions, the personal data folder can be reused. Test a project copy and its expected outputs. Return to the original application by starting it from the original installation.
+* For Actual Installer 1.2.4.2, follow the [project transfer procedure](Migration.md).
+
+Keep applications and personal data separate. Rollback switches programs. Restore earlier project contents from your backup if needed.
 
 ### Full and Lite
 

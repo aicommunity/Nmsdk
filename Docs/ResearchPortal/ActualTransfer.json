@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "legacyVersion": "1.2.4.2",
+  "actualVersion": "6.5",
+  "version": "0.0.0.18",
+  "target": "win-x64-qt5",
+  "qt": "5.15.2",
+  "mediaSchema": 3,
+  "parts": 12,
+  "full": "02326705a540b5616e098c433ae0ab3c26639433b5e8c7a22e9c0661567bff81",
+  "layout": "4f65897138d818f8f3e136bbe7cfaedcd3c2fd7eac3c99827a326d24dddee12d",
+  "setup": "32b10b8d2419dc7ddef8bc530f6fa0c93b393bd03b2e4ca5106c64ada5e108bc",
+  "runnerLf": "5803008481afe9ca4f9a6cbbd0e644b6e51d1452e69ff17f484689745af4d0d6",
+  "evidence": {
+    "run01/prepare.stderr": "712f89f4976302078a5046faca78c00b32aaf1aa6c5f6455945d776ff60eafb5",
+    "run02/trial.log": "2801f04dae09cd16903fb456288576fd62e9bbc6a09f3cf77887e452fafe8a45",
+    "run03/inputs.json": "645242de80b2e9f8801cf95e89635f7d67c5334bbac156ea40c36ccdd31a699d",
+    "run03/proof/files.json": "1bb9df533dc2b4d222433a3123c9cea519b73cfb511ba4f90acb54201e1ac035",
+    "run03/timing.json": "c862ed66b816e0b67d44df7d59b187a7e96ebff9438cd43dae2c87ea00c9ada6",
+    "run03/review.json": "cb64591483421bf0cbc08b4d8cc261d96f2f6dc188cae6d7680b7c749355a334"
+  },
+  "elapsedSeconds": 82.17,
+  "review": {
+    "verified": "a6a233b36099c71c71ade807e46018098119651a9d537f4d77bba591c22a64db",
+    "files": "6c747659452911a662d9b1b60008f706cd4cbbce7b16eee6ad90c361265e78db",
+    "calls": 23,
+    "source": "f2c16819103670b086953cdb2a7efee8d033ff13013cab326eaf4c70335cfcde",
+    "samples": "cd42942a3fa6d271fae32a8e60ac66babe2a16e104951a2c88f486cd710d04c3",
+    "signals": {
+      "CSNM": 3200,
+      "IaF": 3200,
+      "PGenerator": 3200
+    },
+    "half": {
+      "highTicks": 16,
+      "rows": 3200,
+      "sha256": "afb0d64e004cf193b00fb26e3e9459a5f94d4820229f170ba98079e9c2511ed8"
+    },
+    "retained": 37,
+    "removed": 4908
+  },
+  "refusals": {
+    "occupied-refused": 65,
+    "missing": 1
+  },
+  "legacyFiles": 11,
+  "backupFiles": 19,
+  "transfer": [
+    "created",
+    "identical"
+  ],
+  "conflicts": [
+    "occupied-root",
+    "destination-changed",
+    "source-changed"
+  ],
+  "stages": [
+    {
+      "requested": "designer,examples",
+      "automatic": "console",
+      "files": 2409,
+      "fileBytes": 142217517,
+      "activation": "ede88980fe5c6353c8a96cfefc84979d54fe2e35cd99eec79cf673f303349204b"
+    },
+    {
+      "requested": "designer,examples,developer",
+      "automatic": "console",
+      "files": 2499,
+      "fileBytes": 518411434,
+      "activation": "90735c2aba8ad9af93c77ac8f15ec3e611f64b66e4cbaddedc33357a9da62164d"
+    },
+    {
+      "requested": "designer,examples",
+      "automatic": "console",
+      "files": 2409,
+      "fileBytes": 142217517,
+      "activation": "ede88980fe5c6353c8a96cfefc84979d54fe2e35cd99eec79cf673f303349204b"
+    }
+  ],
+  "reference": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+  "relativeSibling": "accepted-while-present",
+  "recordings": {
+    "local": {
+      "CSNM": "1d61624d72698da0acf96afbdc612880b5aad29a9eb14a829be597ba16c2805a",
+      "IaF": "da961d13ace308e9f29bcc890483c6d752f17d1280721284f6d356cfde36c0ff",
+      "PGenerator": "afb0d64e004cf193b00fb26e3e9459a5f94d4820229f170ba98079e9c2511ed8"
+    },
+    "original": {
+      "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+      "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+      "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+    },
+    "shared": {
+      "CSNM": "1d61624d72698da0acf96afbdc612880b5aad29a9eb14a829be597ba16c2805a",
+      "IaF": "da961d13ace308e9f29bcc890483c6d752f17d1280721284f6d356cfde36c0ff",
+      "PGenerator": "afb0d64e004cf193b00fb26e3e9459a5f94d4820229f170ba98079e9c2511ed8"
+    }
+  },
+  "sourceUnchanged": true,
+  "rolledBack": true,
+  "realLegacyInstall": false,
+  "cleanSystemProven": false,
+  "releaseAuthorized": false
+}
