@@ -431,10 +431,16 @@ $('sharedLeave').onclick=()=>{
   choose();
   select.focus();
 };
-function interrupted(w) {
+function interrupted(w,reason) {
   w.ready=false;
-  w.lost=true;
   w.retry=false;
+  // Retry only the read against the existing binding. A different workspace
+  // or an unverified response still requires explicit inspection.
+  w.lost=reason!=='server_unavailable' && reason!=='server_timeout';
+  if(!w.lost) {
+    message('sharedConnection','error','Данные могли устареть. Когда связь восстановится, нажмите «Обновить список». Повторно запускать расчёт не нужно.');
+    return;
+  }
   message('sharedConnection','error','Данные могли устареть. Для продолжения вернитесь к выбору сервера и повторите проверку совместимости.');
 }
 async function post(w,body,controller) {
@@ -480,7 +486,7 @@ async function refresh(w,offset,automatic=false) {
     message('sharedConnection','ready',w.total?'':'Пока нет экспериментов.');
   } catch(e) {
     if(w!==shared || c!==w.read) return;
-    interrupted(w);
+    interrupted(w,e.message);
     $('sharedConnection').textContent=messages.get(e.message)+' '+$('sharedConnection').textContent;
   } finally {
     if(w===shared && c===w.read) {
@@ -857,7 +863,7 @@ $('sharedCompare').onclick=async()=>{
     if(w!==shared) return;
     clearPlot(w);
     message('sharedReport','error','Сравнение недоступно. '+(messages.get(e.message) || messages.get(bad)));
-    if(e.message!=='result_unavailable') interrupted(w);
+    if(e.message!=='result_unavailable') interrupted(w,e.message);
   } finally {
     if(w===shared) {
       w.busy=false;

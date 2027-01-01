@@ -97,6 +97,14 @@
 
 После повторного запроса совпали номер расчёта, владелец, квитанция и вся запись из 3 200 тактов по девять чисел. Длина записи после декодирования составила 230 400 байтов. В общей очереди остался один расчёт, в обеих локальных очередях расчётов не было. Испытание проверяет обработку ответов внутри каждой машины.
 
+### Как продолжить работу после краткого перерыва связи
+
+Если сервер временно недоступен или истекло время ожидания, оставьте открытым общий проект. После восстановления связи нажмите «Обновить список». До получения свежих данных управление расчётами заблокировано. Диспетчер проверяет прежнюю привязку к серверу. Если сервер или хранилище изменились, вернитесь к выбору сервера и заново проверьте совместимость.
+
+В исходном интерфейсе даже кратковременная недоступность сервера блокировала кнопку «Обновить список». При изменении локальной модели повторная проверка совместимости требовала возврата к исходным файлам. Отказ воспроизведён в Chromium. В [проверке браузера](../../Scripts/ResearchPortal/browser_shared.py) для изменённой копии Fig5 временная недоступность и смена сервера моделируются ответами портала. Расчёты и получение списка после восстановления выполняются через диспетчер и вычислительную службу на одной машине.
+
+В Chromium и Firefox на Windows после обновления списка удалось продолжить приостановленный расчёт без потери локальной правки. При имитации задержки второго ответа в сравнении график оставался скрытым. После обновления списка сохранилась выбранная пара. При повторном сравнении сверены обе записи по 3 200 тактов. При сообщении о смене сервера быстрый возврат к работе заблокирован.
+
 ### Что остаётся проверить
 
 Нужны успешные прямые испытания с Windows в роли сервера, повторное прохождение на согласованных итоговых версиях, проверка графиков и самостоятельно открытого проекта на экране. Пакеты испытывались без участия исследователя. Приёмка зависит от этапа 14.
@@ -104,6 +112,8 @@
 [Средства проверки](../../Packaging/Network.md) нужны для нового прогона. Команда `python -B -m unittest discover -s Packaging -p test_network_pair.py` сверяет уже зафиксированные протоколы и намеренные расхождения, без сетевых подключений.
 
 ## EN
+
+After temporary unavailability or a timeout, refresh the list in the open project. The dispatcher checks the same binding before allowing further commands. Tests in Chromium and Firefox simulated these errors and a changed server response. The paused job resumed with local edits intact, and a comparison interrupted on the second trace retained the selected pair. A changed server still requires explicit inspection.
 
 The loopback fixture submitted one Fig5 calculation to a real service. It stopped one byte short of a full acknowledgement. A lookup by command ID recovered the accepted job. When the fixture sent only half the result, the portal returned an error with no trace. Requesting the same result again returned all 3,200 rows. The shared queue contained just one job and both local queues were empty.
 

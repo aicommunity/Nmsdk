@@ -193,10 +193,32 @@ class Participant:
         self.observe(run, 'paused' if paused else 'completed')
         return run
 
-    def compare(self, a, b):
+    def compare(self, a, b, *, interrupt_second=False):
         for run in (a, b):
             self.observe(run, 'completed')
             self.row(run).locator('[data-action="pick"]').press('Enter')
+        if interrupt_second:
+            reads = []
+
+            def timeout(route):
+                if route.request.method == 'POST' and route.request.post_data_json['action'] == 'projectResult':
+                    reads.append(route.request.post_data_json['id'])
+                    if len(reads) == 2:
+                        route.fulfill(status=409, json=dict(ok=False, error='server_timeout'))
+                        return
+                route.fallback()
+
+            self.page.route(self.endpoint, timeout)
+            try:
+                self.find('#sharedCompare').press('Enter')
+                expect(self.find('#sharedReport')).to_contain_text('Сервер не ответил вовремя', timeout=35000)
+                expect(self.find('#sharedComparison')).to_be_hidden()
+                expect(self.find('#sharedCompare')).to_be_disabled()
+                require(reads == [a['id'], b['id']], 'Wrong pair before timeout')
+            finally:
+                self.page.unroute(self.endpoint, timeout)
+            self.response('projectRuns', '#sharedRefresh')
+            expect(self.find('#sharedCompare')).to_be_enabled()
         responses = []
 
         def capture(reply):
@@ -302,7 +324,28 @@ def resume_while_edited(one, project, paused, peer):
         expect(status).to_contain_text('Локальная копия Fig5')
         expect(one.find('#sharedRecovery')).to_be_hidden()
         expect(one.find('#sharedRefresh')).to_be_enabled(timeout=35000)
-        _, listing = one.response('projectRuns', '#sharedRefresh')
+        # A failed poll must freeze controls until an explicit, bound read succeeds.
+        failures = []
+
+        def unavailable(route):
+            if route.request.method == 'POST' and route.request.post_data_json['action'] == 'projectRuns':
+                failures.append(route.request.post_data_json)
+                route.fulfill(status=409, json=dict(ok=False, error='server_unavailable'))
+            else:
+                route.fallback()
+
+        one.page.route(one.endpoint, unavailable)
+        try:
+            one.find('#sharedRefresh').press('Enter')
+            expect(one.find('#sharedConnection')).to_contain_text('Сервер недоступен')
+            expect(one.find('#sharedStart')).to_be_disabled()
+            expect(one.find('[data-action="projectResume"]:visible')).to_be_disabled()
+            expect(one.find('#sharedRefresh')).to_be_enabled()
+        finally:
+            one.page.unroute(one.endpoint, unavailable)
+        retry, listing = one.response('projectRuns', '#sharedRefresh')
+        require(failures == [retry] and retry['binding'] == one.profile['binding'],
+                "Recovery changed server or retried automatically")
         require(listing['total'] == len(listing['runs']) == 2 and
                 {(r['owner'], r['id'], r['state'], r['ticks']) for r in listing['runs']} ==
                 {(one.owner, paused['id'], 'paused', 0), (peer['owner'], peer['id'], 'completed', 3200)},
@@ -320,7 +363,7 @@ def resume_while_edited(one, project, paused, peer):
     restored = model.read_bytes()
     require(restored == original, "Did not restore client model")
     return dict(rejected=rejected, status=reply.status, error=reply.json()['error'], total=listing['total'],
-                resumed=paused['id'], receiptSha256=paused['receiptSha256'],
+                retriedList=True, resumed=paused['id'], receiptSha256=paused['receiptSha256'],
                 originalSha256=sha256(original).hexdigest(), editedSha256=sha256(edited).hexdigest(),
                 restoredSha256=sha256(restored).hexdigest())
 
@@ -341,7 +384,7 @@ def exercise(first, second, url1, url2, output, *, project):
         one.observe(a, 'paused')
         local_edit = resume_while_edited(one, project, a, b)
         two.response('projectRuns', '#sharedRefresh')
-        comparison = one.compare(a, b)
+        comparison = one.compare(a, b, interrupt_second=True)
         require(comparison == two.compare(a, b), "Participants disagree on this pair")
         one.shot("pair", 320)
         two.shot("pair", 1280)
@@ -358,6 +401,21 @@ def exercise(first, second, url1, url2, output, *, project):
             for run in runs:
                 person.download(run, 'files' if run['parentRun'] else 'nested')
         one.shot('reentry', 1280)
+        # A change in the server binding still requires a new inspection.
+        def changed(route):
+            if route.request.method == 'POST' and route.request.post_data_json['action'] == 'projectRuns':
+                route.fulfill(status=409, json=dict(ok=False, error='server_changed'))
+            else:
+                route.fallback()
+
+        one.page.route(one.endpoint, changed)
+        try:
+            one.find('#sharedRefresh').press('Enter')
+            expect(one.find('#sharedConnection')).to_contain_text('Настройки сервера изменились')
+            expect(one.find('#sharedRefresh')).to_be_disabled()
+            expect(one.find('#sharedStart')).to_be_disabled()
+        finally:
+            one.page.unroute(one.endpoint, changed)
         one.check(['projectStart', 'projectStart', 'projectResume', 'projectStart'])
         two.check(['projectStart', 'projectStart'])
         writes = one.writes() + two.writes()
