@@ -19,3 +19,5 @@ if(BUILD_TESTING)
             --local "$<TARGET_FILE:InstallSetupLoopbackTest>")
     set_tests_properties(InstallCore.Setup PROPERTIES TIMEOUT 150)
 endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/Wizard.cmake")

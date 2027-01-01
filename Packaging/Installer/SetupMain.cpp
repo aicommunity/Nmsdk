@@ -1,4 +1,7 @@
 #include "SetupModel.h"
+#ifdef NMSDK_SETUP_GUI
+#include "Wizard/Wizard.h"
+#endif
 #include <algorithm>
 #include <csignal>
 #include <iostream>
@@ -377,6 +380,10 @@ Failure code(Code c) {
 }
 
 int entry(const Words& args) {
+#ifdef NMSDK_SETUP_GUI
+    if (args.empty() || args==Words{"--wizard"}) return nm::setup::wizard::run(executableFolder());
+    if (args==Words{"--help"}) write("Запуск без параметров или --wizard открывает графический мастер.\n");
+#endif
     if (args==Words{"--help"}) { write(help); return 0; }
     const bool interactive=args.empty() || args==Words{"--interactive"};
     const bool json=std::find(args.begin(),args.end(),"--json")!=args.end();

@@ -16,6 +16,9 @@
 #include <winhttp.h>
 #else
 #include <curl/curl.h>
+#ifdef NMSDK_LITE_TEST_CAFILE
+#include <cstdlib>
+#endif
 #endif
 
 namespace nm::setup {
@@ -260,6 +263,15 @@ void transfer(const Origin& origin, Sink& sink) {
     set(CURLOPT_FOLLOWLOCATION, 0L);
     set(CURLOPT_SSL_VERIFYPEER, 1L);
     set(CURLOPT_SSL_VERIFYHOST, 2L);
+#ifdef NMSDK_LITE_TEST_CAFILE
+    // Dedicated Linux test image. Its network requests cannot leave loopback.
+    require(origin.secure && origin.host == "127.0.0.1", "Only HTTPS loopback is allowed");
+    if (const char* ca = std::getenv("NMSDK_TEST_ROOT_CA")) {
+        const auto pem = fs::path(ca);
+        require(pem.is_absolute() && detail::ordinary(pem,false), "Expected absolute local test CA file");
+        set(CURLOPT_CAINFO, ca);
+    }
+#endif
     set(CURLOPT_NOSIGNAL, 1L);
     set(CURLOPT_CONNECTTIMEOUT, 5L);
     set(CURLOPT_LOW_SPEED_LIMIT, 1L);
