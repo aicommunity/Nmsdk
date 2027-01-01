@@ -3397,5 +3397,135 @@
       "tests": "2608ef37b186d8d665713c9e23e3dcc665ce94a49c99094ca24068e39b04f1ca",
       "testsPassed": 3
     }
+  },
+  "desktopUpdate": {
+    "host": "L12",
+    "core": "3177",
+    "display": "Xwayland",
+    "releaseAuthorized": false,
+    "source": "Full",
+    "setup": "77099d848c97609915a6be8a6dc4aae5f77f7c7ac0185d34d5b704d67498df88",
+    "versions": {
+      "0.0.0.4": {
+        "base": 2464,
+        "developer": 128,
+        "full": "9d926ba71d27cb29ddf058896fc752fda639c8c7deba0969ff03ee124cf67e2d",
+        "layout": "135437c6f6573ebdd20da5041fa5e0cce46eea0f8dacfcb3006e9fb631350382"
+      },
+      "0.0.0.6": {
+        "base": 2464,
+        "developer": 128,
+        "full": "25d41f725dffc415dfa8d644421dba5a0dc1000b753ec84487dd8365f9c1d33a",
+        "layout": "9802e6fade557050838c632ae437ba726161c3049f3f61d32bb47ce28874ce53"
+      }
+    },
+    "libraries": 50,
+    "libraryBytes": 65157320,
+    "verified": "4ca1ebb05bf04ce2b2b9abd8ef6cca5940ade88a757641fb2ca76eba7698d6b7",
+    "signals": "b760b97b7cc965394456df8b26fa53fd10928f9353fb1af04e79c1695f6689fe",
+    "cases": {
+      "base": {
+        "activeHistory": [
+          "0.0.0.4",
+          "0.0.0.6",
+          "0.0.0.4",
+          "0.0.0.6"
+        ],
+        "automated": true,
+        "calls": 25,
+        "installerCalls": 15,
+        "preserved": 37,
+        "rejected": [
+          "busy",
+          "after-busy",
+          "restored-tree",
+          "updated-version",
+          "active-IaF",
+          "active-CSNM",
+          "after-remove",
+          "02-updated-active",
+          "updated-Fig5"
+        ],
+        "released": "334931d9dbc89ec574ab4ff979d706c258ebb79e4545a866b3bc9a8160e31f41",
+        "removed": 4928,
+        "report": "9a4fcb198c7edff148ebdc93721b2765a94679b17a92ee7bf493393efe029fde",
+        "traceFiles": 12,
+        "trial": "9d1de125a0f8992d060c425481f43974f5b49572ca8940ad2372274b8675fc46",
+        "busy": 75,
+        "channels": {
+          "CSNM": {
+            "sha": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+            "ticks": 3200
+          },
+          "IaF": {
+            "sha": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+            "ticks": 3200
+          },
+          "PGenerator": {
+            "sha": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4",
+            "ticks": 3200
+          }
+        },
+        "gui": {
+          "01-original": "54e44eb47550c8391c0fe152eba66a02236c64eb81b02375d8e2b6ee949be002",
+          "02-updated": "1c59acf509a9d35e840481325e77762100e05ec88d5c6af00ea11e8b4f89cd76"
+        },
+        "repetitions": 4,
+        "control": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e"
+      },
+      "developer": {
+        "activeHistory": [
+          "0.0.0.4",
+          "0.0.0.6",
+          "0.0.0.4",
+          "0.0.0.6"
+        ],
+        "automated": true,
+        "calls": 31,
+        "installerCalls": 17,
+        "preserved": 61,
+        "rejected": [
+          "busy",
+          "after-busy",
+          "restored-tree",
+          "updated-version",
+          "active-IaF",
+          "active-CSNM",
+          "after-remove",
+          "02-updated-active",
+          "updated-Fig5"
+        ],
+        "released": "482c141e2cf7d4ce7d9b5be85edc1a3bd45bae431cdb28232f9eb8ac738e3efc",
+        "removed": 7648,
+        "report": "e29f4cc212ff779744c9467af2d8fb396cb3f1d923423e63b3bac0fa510299aa",
+        "traceFiles": 16,
+        "trial": "51ce89f26c2890485b69e1561ee2b5ccecab3bf678a43042c4ccc07df837cd67",
+        "busy": 75,
+        "channels": {
+          "CSNM": {
+            "sha": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+            "ticks": 3200
+          },
+          "IaF": {
+            "sha": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+            "ticks": 3200
+          },
+          "PGenerator": {
+            "sha": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4",
+            "ticks": 3200
+          },
+          "Stimulus": {
+            "sha": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+            "ticks": 24
+          }
+        },
+        "gui": {
+          "01-original": "190c7d62acc73dcc582fdff450a1848cfed8993255cdbf611054d1aa38c2ef7c",
+          "02-updated": "e945542e0e6123d24544ac9bfff745e4654eaba011c75668d7309b4dcf6c0fce"
+        },
+        "repetitions": 4,
+        "control": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e"
+      }
+    }
   }
 }
