@@ -223,6 +223,20 @@ class Delivery(unittest.TestCase):
         self.assertIs(r["desktopVerified"], False)
         self.assertIs(r["releaseAuthorized"], False)
 
+    def test_linux_wizard_targets(self):
+        w = self.data["wizardTargets"]
+        check_sha(w["source"])
+        self.assertIs(w["syntheticMedia"], True)
+        self.assertIs(w["offscreen"], True)
+        self.assertIs(w["oldMediaChanged"], False)
+        for host, version in (("L11", "5.15.3"), ("L12", "6.2.4")):
+            row = w["hosts"][host]
+            self.assertEqual((row["qt"], row["selected"]), (version, TARGETS[host][0]))
+            for key in ("manualSwitch", "returned"):
+                self.assertIs(row[key], True)
+            check_sha(row["setup"])
+            check_sha(row["ctest"])
+
     def test_trial_media(self):
         d = self.data
         self.assertEqual(d["scope"], ["14.01", "14.02", "14.03"])
