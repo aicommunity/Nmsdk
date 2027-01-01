@@ -7,6 +7,13 @@
 #include <QJsonObject>
 #include <QTabWidget>
 #include <QTest>
+#include <QStatusBar>
+#ifdef Q_OS_WIN
+#include <windows.h>
+#include <psapi.h>
+#else
+#include <sys/resource.h>
+#endif
 
 namespace example_plots {
 using designer_practice::check;
@@ -17,13 +24,33 @@ inline void settle() {
     QTest::qWait(100);
 }
 
-inline void advance(UGEngineControlWidget& host,int steps) {
+inline double peakBytes() {
+#ifdef Q_OS_WIN
+    PROCESS_MEMORY_COUNTERS counters{};
+    check(GetProcessMemoryInfo(GetCurrentProcess(),&counters,sizeof(counters))!=0,"working set");
+    return double(counters.PeakWorkingSetSize);
+#else
+    rusage usage{};
+    check(getrusage(RUSAGE_SELF,&usage)==0,"peak RSS");
+    return double(usage.ru_maxrss)*1024;
+#endif
+}
+
+inline void advance(UGEngineControlWidget& host,int steps,QJsonObject* cost=nullptr) {
+    QElapsedTimer clock;
+    QObject observer;
+    if(cost) QObject::connect(host.statusBar(),&QStatusBar::messageChanged,&observer,
+        [&](const QString& message) {
+            if(clock.isValid() && message.startsWith("Step run:") && !cost->contains("firstProgressUs"))
+                cost->insert("firstProgressUs",double(clock.nsecsElapsed())/1000);
+        });
     bool entered=false;
     QTimer::singleShot(0,&host,[&](){
         auto* dialog=qobject_cast<QInputDialog*>(QApplication::activeModalWidget());
         if(!dialog || dialog->inputMode()!=QInputDialog::TextInput) return;
         dialog->setTextValue(QString::number(steps));
         entered=true;
+        if(cost) clock.start();
         dialog->accept();
     });
     designer_practice::trigger(host,"actionRunNSteps");
@@ -31,6 +58,11 @@ inline void advance(UGEngineControlWidget& host,int steps) {
     timer.start();
     while(host.calculationScheduled() && timer.elapsed()<30000) QApplication::processEvents();
     check(entered && !host.calculationScheduled(),"calculating steps");
+    if(cost) {
+        cost->insert("completedUs",double(clock.nsecsElapsed())/1000);
+        check(host.statusBar()->currentMessage().startsWith("Step run finished:"),"incomplete batch");
+        return;
+    }
     settle();
     QTest::qWait(250);
     settle();
@@ -60,8 +92,9 @@ inline QJsonObject observe(UWatchChart& graph) {
 inline QJsonArray run(UGEngineControlWidget& host,const QString& storage,const QString& mode) {
     auto& app=*host.engineApplication();
     const bool cable=mode=="watch-cable";
-    const bool fig5=mode=="watch-fig5" || mode=="watch-fig5-input";
-    const int page=cable || mode=="watch-fig5" ? 1 : 0;
+    const bool measure=mode=="watch-fig5-cost";
+    const bool fig5=measure || mode=="watch-fig5" || mode=="watch-fig5-input";
+    const int page=cable || measure || mode=="watch-fig5" ? 1 : 0;
     const auto source=qEnvironmentVariable("NMSDK_WATCH_EXAMPLE");
     const auto copy=storage+"/Example";
     check(QDir::isAbsolutePath(source) && QDir(source).exists() && QDir().mkdir(copy),"private example");
@@ -89,6 +122,28 @@ inline QJsonArray run(UGEngineControlWidget& host,const QString& storage,const Q
         check(tab && tab==watch->watchTabAt(page) && tab->countGraphs()==(fig5?1:2),"response charts");
         designer_practice::trigger(host,"actionReset");
         settle();
+        if(measure) {
+            QJsonObject cost;
+            advance(host,3200,&cost);
+            QElapsedTimer draw;
+            draw.start();
+            check(!tabs->grab().isNull(),"render completed curves");
+            cost.insert("renderUs",double(draw.nsecsElapsed())/1000);
+            cost.insert("peakBytes",peakBytes());
+            cost.insert("time",MModel_GetDoubleTime(0));
+            cost.insert("graph",observe(*tab->getChart(0)));
+            check(app.CloseProject(),"flush recorder");
+            QJsonObject logs;
+            const QDir output(copy+"/StatisticLog");
+            for(const auto& name:output.entryList(QDir::Files)) {
+                QFile f(output.filePath(name));
+                check(f.open(QIODevice::ReadOnly),"read recorder");
+                const auto data=f.readAll();
+                logs.insert(name,QJsonObject{{"bytes",double(data.size())},{"rows",double(data.count('\n'))}});
+            }
+            cost.insert("logs",logs);
+            return QJsonArray{cost};
+        }
         for(int batch=0;batch<2;++batch) {
             const int steps=fig5?1600:(cable?800:1500);
             advance(host,steps);
