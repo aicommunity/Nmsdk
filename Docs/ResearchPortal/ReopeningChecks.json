@@ -1,0 +1,385 @@
+{
+  "consoleSeconds": 0.01,
+  "details": "87c95a97ca9d2a97571b46ea7154b625355c4e0b2e5139956079248c5b813945",
+  "exactResume": false,
+  "guiReopen": false,
+  "input": {
+    "digests": "d1e9dbf936effc3e6adbeafb1d74d317992cc5bae1a7bc6ca0a923fd4e6ae938",
+    "links": 9263,
+    "nodes": 9372,
+    "parameters": 133144,
+    "sameNodes": 340,
+    "sameValues": 316
+  },
+  "linux": {
+    "digests": "2b3d4a70aad781699eb2f36e8c9a1578ce50b28a64e9250083c809b94db76d81",
+    "links": 90770,
+    "nodes": 84540,
+    "parameters": 1262559,
+    "sameNodes": 340,
+    "sameValues": 340
+  },
+  "linuxChanges": {
+    "changedNumbers": 325,
+    "configured": {
+      "added": {
+        "items": 75169,
+        "projects": 262
+      },
+      "changed": {
+        "items": 0,
+        "projects": 0
+      },
+      "removed": {
+        "items": 1,
+        "projects": 1
+      }
+    },
+    "counts": {
+      "additionsOnly": 263,
+      "removalsOrReplacements": 3,
+      "unchanged": 74
+    },
+    "defaults": {
+      "added": {
+        "items": 1132421,
+        "projects": 340
+      },
+      "changed": {
+        "items": 991,
+        "projects": 102
+      },
+      "removed": {
+        "items": 3006,
+        "projects": 293
+      }
+    },
+    "exceptions": {
+      "Bin/Configs/SpikeSamples/Classifier/SpikeIrisClassifier/Project.ini": {
+        "added": 12,
+        "linksDigest": "359fd97dfdd9bdff94d162dfdad46d3a703455fc3e0c65e2dfdbcde9574874a2",
+        "nodes": {
+          "added": [],
+          "changed": [],
+          "removed": []
+        },
+        "removed": 30
+      },
+      "Bin/Configs/SpikeSamples/StructTrain/SpikeAnsTrainer/project.ini": {
+        "added": 12,
+        "linksDigest": "359fd97dfdd9bdff94d162dfdad46d3a703455fc3e0c65e2dfdbcde9574874a2",
+        "nodes": {
+          "added": [],
+          "changed": [],
+          "removed": []
+        },
+        "removed": 30
+      },
+      "Bin/Configs/SpikeSamples/StructTrain/XOR/Project.ini": {
+        "added": 0,
+        "linksDigest": "81c3088807a953997e29e57b25360f95705459188a2dcca54da6cacbbe52bc9e",
+        "nodes": {
+          "added": [],
+          "changed": [],
+          "removed": [
+            "Model.Classifier.OrNeuron1.Soma1.InhSynapse1"
+          ]
+        },
+        "removed": 0
+      }
+    },
+    "frequencyEqual": 340,
+    "linkOrderEqual": 43,
+    "links": {
+      "added": {
+        "items": 81567,
+        "projects": 265
+      },
+      "removed": {
+        "items": 60,
+        "projects": 2
+      }
+    },
+    "maxRelative": 1.0,
+    "nodeOrderEqual": 70,
+    "nodes": {
+      "added": {
+        "items": 75169,
+        "projects": 262
+      },
+      "changed": {
+        "items": 0,
+        "projects": 0
+      },
+      "removed": {
+        "items": 1,
+        "projects": 1
+      }
+    },
+    "otherParameters": 74,
+    "parameters": {
+      "added": {
+        "items": 1132421,
+        "projects": 340
+      },
+      "changed": {
+        "items": 967,
+        "projects": 78
+      },
+      "removed": {
+        "items": 3006,
+        "projects": 293
+      }
+    }
+  },
+  "overrides": 24,
+  "overridesPreserved": 24,
+  "platforms": {
+    "affectedProjects": [
+      "Bin/Configs/StructTrainAutoPreset/Comparison/111/B/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/111/C/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/129/B/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/129/C/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/134/B/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/134/C/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/22/B/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/22/C/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/37/B/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/37/C/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/51/B/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/51/C/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/60/B/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/60/C/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/61/B/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/61/C/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/64/B/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/64/C/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/90/B/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/90/C/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/mean/B/project.ini",
+      "Bin/Configs/StructTrainAutoPreset/Comparison/mean/C/project.ini"
+    ],
+    "changedFields": {
+      "AutoPresetCapacity": 22,
+      "AutoPresetResistance": 20,
+      "Capacity": 314,
+      "InitialSomaPotential": 16,
+      "Resistance": 238
+    },
+    "changedNumbers": 634,
+    "configured": {
+      "added": {
+        "items": 0,
+        "projects": 0
+      },
+      "changed": {
+        "items": 0,
+        "projects": 0
+      },
+      "removed": {
+        "items": 0,
+        "projects": 0
+      }
+    },
+    "counts": {
+      "unchanged": 340
+    },
+    "defaults": {
+      "added": {
+        "items": 0,
+        "projects": 0
+      },
+      "changed": {
+        "items": 610,
+        "projects": 22
+      },
+      "removed": {
+        "items": 0,
+        "projects": 0
+      }
+    },
+    "exceptions": {},
+    "frequencyEqual": 340,
+    "linkOrderEqual": 340,
+    "links": {
+      "added": {
+        "items": 0,
+        "projects": 0
+      },
+      "removed": {
+        "items": 0,
+        "projects": 0
+      }
+    },
+    "maxRelative": 3.1395871421181476e-13,
+    "nodeOrderEqual": 340,
+    "nodes": {
+      "added": {
+        "items": 0,
+        "projects": 0
+      },
+      "changed": {
+        "items": 0,
+        "projects": 0
+      },
+      "removed": {
+        "items": 0,
+        "projects": 0
+      }
+    },
+    "otherParameters": 0,
+    "parameters": {
+      "added": {
+        "items": 0,
+        "projects": 0
+      },
+      "changed": {
+        "items": 610,
+        "projects": 22
+      },
+      "removed": {
+        "items": 0,
+        "projects": 0
+      }
+    }
+  },
+  "projects": 340,
+  "releaseAuthorized": false,
+  "retried": [
+    "Bin/Configs/SpikeSamples/NM-Neurons/CableModel/CableNeuronMulti_Lengths_ver94/project.ini"
+  ],
+  "scientificAcceptance": false,
+  "trials": {
+    "linux": {
+      "pilot.json": "81f2f122e28822339c190e44c94beae851da7212e3e5c87a37bfd512ece645f3",
+      "rest.json": "1ff6cf8e28607e1023cb39830528a80479f1cea11f32a18ed7b9c0130e973ca5"
+    },
+    "windows": {
+      "batch01.zip": "a4ed3fdb4c0e19d4b41420d3b518ffb0532fb57cef1fa11a9c8b5305d389c43a",
+      "pilot.zip": "c0089c7c31ba2ea062f1d6487948437739641b674a2557161b32ebb68e2bc069",
+      "rest.zip": "95d42b494e0bff6beff8b09faa36627048eaab68f6019a55b40bd4141eb21e2b",
+      "retry01.zip": "490ff7ddf1a215080a609e5931e6c75209fef1991ee41bd70583c662ae1133c1"
+    }
+  },
+  "winChanges": {
+    "changedNumbers": 325,
+    "configured": {
+      "added": {
+        "items": 75169,
+        "projects": 262
+      },
+      "changed": {
+        "items": 0,
+        "projects": 0
+      },
+      "removed": {
+        "items": 1,
+        "projects": 1
+      }
+    },
+    "counts": {
+      "additionsOnly": 263,
+      "removalsOrReplacements": 3,
+      "unchanged": 74
+    },
+    "defaults": {
+      "added": {
+        "items": 1132421,
+        "projects": 340
+      },
+      "changed": {
+        "items": 991,
+        "projects": 102
+      },
+      "removed": {
+        "items": 3006,
+        "projects": 293
+      }
+    },
+    "exceptions": {
+      "Bin/Configs/SpikeSamples/Classifier/SpikeIrisClassifier/Project.ini": {
+        "added": 12,
+        "linksDigest": "359fd97dfdd9bdff94d162dfdad46d3a703455fc3e0c65e2dfdbcde9574874a2",
+        "nodes": {
+          "added": [],
+          "changed": [],
+          "removed": []
+        },
+        "removed": 30
+      },
+      "Bin/Configs/SpikeSamples/StructTrain/SpikeAnsTrainer/project.ini": {
+        "added": 12,
+        "linksDigest": "359fd97dfdd9bdff94d162dfdad46d3a703455fc3e0c65e2dfdbcde9574874a2",
+        "nodes": {
+          "added": [],
+          "changed": [],
+          "removed": []
+        },
+        "removed": 30
+      },
+      "Bin/Configs/SpikeSamples/StructTrain/XOR/Project.ini": {
+        "added": 0,
+        "linksDigest": "81c3088807a953997e29e57b25360f95705459188a2dcca54da6cacbbe52bc9e",
+        "nodes": {
+          "added": [],
+          "changed": [],
+          "removed": [
+            "Model.Classifier.OrNeuron1.Soma1.InhSynapse1"
+          ]
+        },
+        "removed": 0
+      }
+    },
+    "frequencyEqual": 340,
+    "linkOrderEqual": 43,
+    "links": {
+      "added": {
+        "items": 81567,
+        "projects": 265
+      },
+      "removed": {
+        "items": 60,
+        "projects": 2
+      }
+    },
+    "maxRelative": 1.0,
+    "nodeOrderEqual": 70,
+    "nodes": {
+      "added": {
+        "items": 75169,
+        "projects": 262
+      },
+      "changed": {
+        "items": 0,
+        "projects": 0
+      },
+      "removed": {
+        "items": 1,
+        "projects": 1
+      }
+    },
+    "otherParameters": 74,
+    "parameters": {
+      "added": {
+        "items": 1132421,
+        "projects": 340
+      },
+      "changed": {
+        "items": 967,
+        "projects": 78
+      },
+      "removed": {
+        "items": 3006,
+        "projects": 293
+      }
+    }
+  },
+  "windows": {
+    "digests": "029446594ddb554fac54c74dec63c2a8663b1e6a07030df9a64859181ac6ab64",
+    "links": 90770,
+    "nodes": 84540,
+    "parameters": 1262559,
+    "sameNodes": 340,
+    "sameValues": 340
+  }
+}
