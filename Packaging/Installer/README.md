@@ -4,6 +4,8 @@
 
 Программа `NeuroModelerSetup` предназначена для локальной установки в личную папку без регистрации в системе и без изменения профиля пользователя. Перед запуском проверьте происхождение установщика. Запускайте обычной учётной записью, без повышения прав. Сохраните изменения в проектах, завершите расчёты и закройте программы, работающие с этой установкой.
 
+Для перехода с прежней установки 1.2.4.2 под Windows ознакомьтесь с [порядком переноса проектов](Migration.md). Сначала сохраните открытые изменения. Устанавливайте новую программу в отдельный каталог.
+
 ### Выбор комплекта и подтверждение выпуска
 
 1. Для автономной установки возьмите `Full.zip`. После распаковки в отдельную папку там должны находиться `NeuroModelerSetup.exe` в Windows или `NeuroModelerSetup` в Linux, `layout.json` и подпапка `payload` с базой и дополнением. Программа проверяет оба архива и устанавливает выбранный состав. В сеть она не обращается.
@@ -116,6 +118,8 @@ ctest --test-dir b-setup01 -C Release -R "^InstallCore[.]" -V --no-tests=error
 Испытания с синтетическими комплектами не подтверждают работу приложения после установки, положительную передачу штатным клиентом на реальном выпуске, подлинность издателя или удобство для человека. Физическое прерывание Ctrl+C требует отдельной проверки.
 
 ## EN
+
+For a previous Windows installation from Actual Installer, follow the [side-by-side migration instructions](Migration.md) before changing any project.
 
 Run `NeuroModelerSetup --wizard` for the native window or `NeuroModelerSetup --interactive` for the text installer or `--help` for the command reference. Verify the installer and obtain the target, approved layout SHA-256 values and the Lite HTTPS origin independently of the media. Use an ordinary user account and a new private directory. Full includes both payloads. Lite retrieves the selected payload on demand. Add Developer to the matching installed release.
 
