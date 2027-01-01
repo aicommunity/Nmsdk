@@ -213,6 +213,10 @@ Full работал без сети. Для Lite запустили сервер
 
 [Проверка](../../Tests/Integration/ComponentSystem/MatrixResizeTest.cpp) на Windows и Linux охватывает по 39 366 переходов между размерами от 0 до 8 по каждой оси. Сопоставлены 629 856 значений для трёх типов чисел. Дополнительно проверены переходы 160 × 27 → 637 × 4 → 160 × 27, назначение частоты и отклонение отрицательных размеров. В отдельном прогоне Linux до и после изменения совпали результаты. Проверка неопределённого поведения UBSan на изменённой версии замечаний не выявила. Предельные размеры выделяемой памяти не испытывались.
 
+### Проверка средств сборки до переноса Developer
+
+Для внутреннего набора 0.0.0.7 подготовлена [предварительная проверка](../../Packaging/Relink/README.md). На Windows совпали четыре инструмента и 13 библиотек. Пример использовал 298 заголовков. На L11 и L12 сверены 369 системных заголовков. Пример включил 228 заголовков и дал одинаковый исполняемый файл на обеих машинах. Пробные программы не запускались. Успех предварительной проверки не подтверждает установку компилятора с нуля или совместимость с более поздними версиями Developer.
+
 ### Повторная проверка
 
 [Подготовка пакетов](../../Packaging/README.md) описывает команды для испытаний Full и перехода между двумя версиями. Для проверки ведомости запустите в корне проекта следующие команды.
@@ -248,5 +252,7 @@ The 0.0.0.9 public profile maps the producer directories to logical roots. The W
 Two automated L11 Full 0.0.0.3 installations opened the Designer and Fig5 through Qt 5 on Xwayland. All four blocks were visible at 1920 × 1080. At 1600 × 1000 the diagram clipped the recorder. An earlier loss of the test display exposed a teardown fault. The Linux regression caught a still-registered log sink on return and explicit process exit. After the Rdk fix, the linked library passed all four shutdown cases. Both platforms passed four component link tests each. The shutdown test uses GNU linker wrapping on Linux. Display loss with the fix, native Wayland and independent use remain untested.
 
 Two L12 packaging runs for 0.0.0.9 produced identical Full, Lite and layout digests. The offline Full trial passed all 19 expected outcomes, including the missing-component refusal. It covered Fig5 signals, the Iris2022 configuration, 24 example ticks, offscreen Designer and data preservation on uninstall. This trial did not install Lite. A subsequent matrix stride clarification removed all five warnings when recompiling the four affected units. The regression covered 39,366 resizes on each platform and a separate Linux UBSan run. It excludes extreme allocation sizes.
+
+The private 0.0.0.7 preflight checked four Windows tools and 13 libraries. Both Linux hosts matched all 369 system headers and produced the same C++20 probe binary. No probe or product was run in this check.
 
 The clean Windows guest was powered off during GUI startup and testing is deferred. Its earlier checks are partial. On the unmodified Ubuntu Core 22 filesystem, the [Full companion](../../Packaging/LinuxFull/README.md) and a private Lite trial for 0.0.0.4 supplied 31 additional libraries on the medium. Starting Setup directly still returned 127. Both console trials reproduced Fig5 and Example01. Lite used a loopback server and a temporary copy of the certificate bundle. A clean Core 22 desktop and an external delivery server remain untested. Full 0.0.0.6 repeated the console checks on a Windows and a Linux host with preinstalled software. Linux additionally exercised the Designer with an external offscreen plugin. The [test instructions](../../Packaging/README.md) cover reproducing the trials. The consistency checks above neither install software nor authorize publication.

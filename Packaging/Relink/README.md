@@ -8,6 +8,37 @@
 
 Используйте доверенную редакцию сценариев, контрольные суммы из независимого протокола и исходную конфигурацию Release. Все пути абсолютные, каталоги вывода новые, их родительские каталоги уже существуют. Нужны отдельные каталоги вне исходников, рабочей установки, инструментальных средств и самого набора. Прекратите последовательность при первом ненулевом коде. Изменение сборки, среды или окончания строк может нарушить точное совпадение. Для другой конфигурации потребуется отдельная проверка состава и разрешённых входных файлов.
 
+### Проверка перед переносом набора
+
+Проверку выполняют на компьютере, где будет собран компонент. Она применима к дополнительному набору 0.0.0.7. Сначала сверьте по доверенной ревизии состав и контрольные суммы маленького каталога проверки. Подготовьте пустое место для отчёта вне этого каталога. Указанная папка отчёта не должна существовать. Режим `--inspect-only` позволяет выяснить, каких средств не хватает. Режим `--out` повторяет проверку, компилирует и компонует небольшой пример C++20. Полученная программа не запускается. При расхождениях изучите `issues` и отложите перенос до выбора совместимой среды.
+
+На Linux нужны [сценарий проверки](Linux/preflight.py), `relink_common.py` и [ведомость заголовков](Linux/Toolchain07.json) из одной ревизии. Команды приведены для запуска из корня проекта с Python 3.10 или новее. В первом режиме вызывается также препроцессор.
+
+```sh
+set -e
+script="$PWD/Packaging/Relink/Linux/preflight.py"
+pin=b4d3f2e01ab4c108e041cc7f6f45b537e6fcf702d8b227aa240f9ea0f8a05eaf
+env -i PATH=/usr/bin:/bin LC_ALL=C.UTF-8 /usr/bin/python3 -I -B "$script" --local-test --sha256 "$pin" --inspect-only
+env -i PATH=/usr/bin:/bin LC_ALL=C.UTF-8 /usr/bin/python3 -I -B "$script" --local-test --sha256 "$pin" --out "$HOME/Probe07"
+```
+
+На Windows нужны [сценарий проверки](Windows/preflight.py), `kit.py`, `rebuild.py` и `recipe.json`. Укажите полные пути к установленному Python x64 версии 3.12 или новее и инструментам сборки. Для разбора отчёта компоновщика требуются сообщения на английском языке.
+
+```powershell
+$env:PYTHON_MANAGER_AUTOMATIC_INSTALL = 'false'
+$Py = 'C:\Python314\python.exe'
+$Vc = 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025'
+$Sdk = 'C:\Program Files (x86)\Windows Kits\10'
+$Pin = '624425ac6ad43c8c8ee028f0df6f18c9561d9233081bbee4cc6de6a7f67bb3c2'
+$Check = @('-I','-B','-X','utf8','Packaging\Relink\Windows\preflight.py','--local-test','--approved',$Pin,'--vc',$Vc,'--sdk',$Sdk)
+& $Py @Check --inspect-only
+if ($LASTEXITCODE) { throw 'Проверьте состав среды' }
+& $Py @Check --out "$HOME\Probe07"
+if ($LASTEXITCODE) { throw 'Проверьте отчёт о сборке' }
+```
+
+Успешная проверка означает, что доступны проверенные инструменты и компонуется пробная программа. Для вывода о совместимости учебного класса всё ещё нужны сборка с полным набором, регистрация и сравнение сигналов.
+
 ### Linux x64
 
 На машине подготовки использованы исходники `Source`, каталог сборки Developer с Makefiles `Build`, проверенный индекс `Layout` выпуска 0.0.0.7, индекс `Previous` и архив `Runtime` версии 0.0.0.6. Из архива взяты только 73 библиотеки, для каждой сверены размер и SHA-256 по обоим индексам. В `Tools` укажите каталог [Linux](Linux). Перед началом задайте также пути `Kit`, `Report`, `Control`, `Changed` и `Header` к набору, отчёту, двум вариантам сборки и изменённому файлу.
@@ -63,6 +94,8 @@ python3 -I -B Packaging/Relink/check_trials.py --local-test --evidence "$Evidenc
 В объектных файлах остались локальные пути. Перед поставкой требуется исключить такие строки, проверить условия распространения объектных файлов и библиотек, заново сверить состав и проверить чистые машины. Ни разрешение на распространение, ни самостоятельное выполнение задания исследователем этими сценариями не подтверждаются.
 
 ## EN
+
+Run the small toolchain checks above before transferring a 0.0.0.7 kit. Use a trusted copy of the listed files and a fresh output directory. First inspect the installed prerequisites. Then compile and link the standalone C++20 probe. Neither command executes the generated binary. Full component registration and signal comparisons are separate checks.
 
 This private 0.0.0.7 exercise replaces only the C++20 course factory in three programs. It requires a preinstalled toolchain. The installer does not contain these extra linker inputs. Use only a reviewed local header and the exact trusted scripts, recipes and build trees. Run each command above separately with absolute paths and fresh output locations. Stop on failure. Never accept a replacement hash from the input being verified.
 

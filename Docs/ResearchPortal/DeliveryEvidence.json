@@ -2617,5 +2617,50 @@
     "irisCalculated": false,
     "releaseAuthorized": false,
     "cleanSystemProven": false
+  },
+  "preflight": {
+    "version": "0.0.0.7",
+    "released": false,
+    "kitsCopied": false,
+    "productsRun": false,
+    "samplesRun": false,
+    "Win": {
+      "report": "0ade2a3cf143d702eb184ccc846b3d76ca08cc216d6b44de689b23a3671b1722",
+      "inspect": "f016edfe49b17df0d466570c170a2a3f4f984f57478c0d00b1dfdaaa0e37deff",
+      "recipe": "624425ac6ad43c8c8ee028f0df6f18c9561d9233081bbee4cc6de6a7f67bb3c2",
+      "msvc": "14.52.37025",
+      "sdk": "10.0.26100.0",
+      "matched": {
+        "tools": 4,
+        "system": 13
+      },
+      "includeDirs": 6,
+      "includes": 298,
+      "probe": "fa3f4550d47b35ded9836f1fe6ba444f5d2d8c4fe63de92a1336ee19bcade4fc",
+      "tests": 5
+    },
+    "Linux": {
+      "manifest": "78909082304c40e4de6a9cd6bf616bf2989954881aedc3fa7f6c62c131dd33be",
+      "producer": "c138d46251c12253cfd40d61ab45c3232f3c0eecc2173af44247ab894140f9b0",
+      "profile": "b4d3f2e01ab4c108e041cc7f6f45b537e6fcf702d8b227aa240f9ea0f8a05eaf",
+      "headers": 369,
+      "headerDigest": "8b922020c83e3377f89587272baa7b624c57de9311d040475ff7371f43d5ca41",
+      "hosts": {
+        "L11": {
+          "report": "5f8bfe2ea459d2bf52f833a4ac9d00ef881db544ec9bd716947edb10bd2286eb",
+          "inspect": "7e739978c13d65273e23a4cf6192097fab1e5fcbbe54212ee307f5a9ab9b25a2",
+          "probe": "206811ef779d3d8032c8eea408cfb892da06819e461fd98c46676dc8722e9a0a",
+          "includes": 228,
+          "tests": 3
+        },
+        "L12": {
+          "report": "94cd06207a662a0b17ac66d1c32aa6061070ec6eb80d42eb806dac9b3887373b",
+          "inspect": "7e739978c13d65273e23a4cf6192097fab1e5fcbbe54212ee307f5a9ab9b25a2",
+          "probe": "206811ef779d3d8032c8eea408cfb892da06819e461fd98c46676dc8722e9a0a",
+          "includes": 228,
+          "tests": 3
+        }
+      }
+    }
   }
 }
