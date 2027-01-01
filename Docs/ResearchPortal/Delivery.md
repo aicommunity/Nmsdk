@@ -261,6 +261,19 @@ Full работал без сети. Для Lite запустили сервер
 
 [Переносимая проверка](../../Tests/Integration/ResearchPortal/DesignerInitialSizeTest.cpp) охватывает 12 условий. В Windows и Linux прошли она и две проверки отображения схемы. На L12 с Qt 6.2.4 повторили все три проверки и шесть проверок открытого профиля для сборки 0.0.0.11. При сверке кадров окна наблюдения версии 0.0.0.10 учли, что отрицательное смещение X11 отсчитывается от правого края. На обоих экранах начало окна было в точке (110, 80), размер 1 452 × 724. Правая граница находилась внутри экрана.
 
+### Обновление Full при открытом Fig5 на Ubuntu Core 22
+
+На L12 с отдельным сеансом Xwayland испытали обновление базовой установки и установки с подключённым Developer. Перед началом сопоставили индексы двух версий. Установщик, 50 библиотек и модулей совпали. Изменились четыре программы и запись о версии исходников. Оба архива Full проверены до начала установки.
+
+Пока личный проект Fig5 был открыт в Проектировщике, обновление вернуло код 75. Активная версия, программа и пять исходных файлов проекта сохранились. После закрытия окна выполнили переход с 0.0.0.4 на 0.0.0.6, откат к 0.0.0.4 и возврат к 0.0.0.6. В обоих циклах программы запускались из проверенных каталогов соответствующих версий. При удалении проверили, какие файлы остались в личной папке.
+
+| Комплект | Вызовов с учётом ожидаемого отказа | Удалено файлов программ | Сохранено личных файлов | В том числе файлов сигналов |
+| --- | ---: | ---: | ---: | ---: |
+| Базовый | 25 | 4 928 | 37 | 12 |
+| С Developer | 31 | 7 648 | 61 | 16 |
+
+Во второй серии к базовому набору 0.0.0.4 сначала добавили Developer, затем обновили уже расширенный состав. Поэтому при удалении учтены три каталога программ. Во всех восьми расчётах Fig5 сверены три сигнала по 3 200 тактов. Для Developer дополнительно проверены четыре расчёта Example01 по 24 такта. Контрольные суммы совпали с отдельным испытанием 0.0.0.6. Проверка протокола обнаружила девять намеренных изменений в каждой серии. В журналах этих прежних сборок ещё встречается предупреждение о поиске модулей Windows на Linux. Эти две серии относятся к переходу между внутренними комплектами Full. Проверка обновления действующей установки 1.2.4.2 остаётся открытой.
+
 ### Повторная проверка
 
 [Подготовка пакетов](../../Packaging/README.md) описывает команды для испытаний Full и перехода между двумя версиями. Для проверки ведомости запустите в корне проекта следующие команды.
@@ -310,5 +323,7 @@ The new Designer fits the root diagram until the user pans or zooms. Windows and
 A separate [X11 profile](../../Packaging/LinuxFull/Desktop.md) for 0.0.0.4 installed Full, started the Designer and reopened Fig5. The Core 22 filesystem stayed unchanged. The test host provided the kernel and Xwayland. Each of three trials verified 2,464 installed files three times and preserved five project inputs. A private Fontconfig configuration resolved the initial warning. The first child's exit code was unavailable. Native Wayland, a physical display and a human trial remain open.
 
 The initial Designer size now grows to 1536 × 940 logical pixels on work areas at least 1600 pixels wide. Existing and legacy settings retain priority. Sixteen Windows offscreen runs tested resizing and persistence. A portable test covered 12 sizing cases on both platforms. The L12 0.0.0.11 build passed three Designer tests and six public profile tests.
+
+Both Core 22 Full editions returned 75 while Fig5 was open, then switched from 0.0.0.4 to 0.0.0.6, rolled back and reactivated the update. Removal preserved 37 and 61 personal files. All eight Fig5 runs and four Developer examples matched their controls. Migration from an active 1.2.4.2 installation remains open.
 
 The clean Windows guest was powered off during GUI startup and testing is deferred. Its earlier checks are partial. On the unmodified Ubuntu Core 22 filesystem, the [Full companion](../../Packaging/LinuxFull/README.md) and a private Lite trial for 0.0.0.4 supplied 31 additional libraries on the medium. Starting Setup directly still returned 127. Both console trials reproduced Fig5 and Example01. Lite used a loopback server and a temporary copy of the certificate bundle. A clean Core 22 desktop and an external delivery server remain untested. Full 0.0.0.6 repeated the console checks on a Windows and a Linux host with preinstalled software. Linux additionally exercised the Designer with an external offscreen plugin. The [test instructions](../../Packaging/README.md) cover reproducing the trials. The consistency checks above neither install software nor authorize publication.

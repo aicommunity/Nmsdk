@@ -341,6 +341,45 @@ class Delivery(unittest.TestCase):
         for key in ("archive", "gui", "build", "profile", "tests"):
             check_sha(b[key])
 
+    def test_desktop_update(self):
+        r = self.data["desktopUpdate"]
+        old, new = "0.0.0.4", "0.0.0.6"
+        self.assertEqual((r["source"], r["display"], r["releaseAuthorized"]), ("Full", "Xwayland", False))
+        self.assertEqual((r["libraries"], r["libraryBytes"]), (50, 65157320))
+        self.assertEqual(r["setup"], self.data["portable"]["approved"]["NeuroModelerSetup"])
+        self.assertEqual(r["versions"][old]["layout"], self.data["desktopFull"]["layout"])
+        self.assertEqual(r["versions"][old]["full"], self.data["singleArchive"]["full"])
+        repeat = self.data["repeat"][r["host"]]
+        self.assertEqual(r["versions"][new]["full"], repeat["archive"])
+        self.assertEqual(r["versions"][new]["layout"], repeat["pair"]["layoutSha256"])
+        check_sha(r["verified"])
+        check_sha(r["signals"])
+        for edition, calls, checks, personal in (("base", 25, 15, 37), ("developer", 31, 17, 61)):
+            row = r["cases"][edition]
+            self.assertEqual(row["activeHistory"], [old, new, old, new])
+            self.assertEqual((row["calls"], row["installerCalls"], row["busy"]), (calls, checks, 75))
+            self.assertTrue(row["automated"])
+            self.assertEqual(row["preserved"], personal)
+            self.assertEqual(len(set(row["rejected"])), 9)
+            # Both trials first installed the original base. The update retained the active edition.
+            files = [r["versions"][old]["base"]]
+            if edition == "developer":
+                files.extend(v["base"] + v["developer"] for v in r["versions"].values())
+            else:
+                files.append(r["versions"][new]["base"])
+            self.assertEqual(row["removed"], sum(files))
+            self.assertEqual(len(set(row["gui"].values())), 2)
+            for value in (row["report"], row["trial"], row["released"], *row["gui"].values()):
+                check_sha(value)
+            self.assertEqual(row["control"], self.data["reference"])
+            self.assertEqual(row["repetitions"], 4)
+            ticks = dict(repeat["signals"])
+            if edition == "developer":
+                ticks["Stimulus"] = repeat["developerTicks"]
+            self.assertEqual(row["traceFiles"], len(ticks) * row["repetitions"])
+            self.assertEqual(row["channels"], {k: {"ticks": n, "sha": repeat["outputs"][k]}
+                                                for k, n in ticks.items()})
+
     def test_trial_media(self):
         d = self.data
         self.assertEqual(d["scope"], ["14.01", "14.02", "14.03"])
