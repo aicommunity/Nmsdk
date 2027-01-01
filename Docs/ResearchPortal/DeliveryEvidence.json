@@ -4832,6 +4832,208 @@
       "loopback": true
     }
   },
+  "linuxHostFull": {
+    "host": "L11",
+    "os": "Ubuntu 22.04.5 LTS",
+    "version": "0.0.0.7",
+    "target": "linux-x64-qt6",
+    "summary": "9bd80bdc0eada8acd5ddd72960b37e3b0da90852144a275ab208ba76610330b8",
+    "interface": "cli",
+    "network": false,
+    "cleanSystem": false,
+    "physicalScreen": false,
+    "releaseAuthorized": false,
+    "calculated": 6,
+    "librarySource": "Runtime",
+    "qt6": {
+      "libQt6Core.so.6": "1a31b98c8c8c05f6cd94836c77cc5cc4fa321d2d7458f0427a40d032266bf9bc",
+      "libQt6SerialPort.so.6": "d2eec9d24061ede24212876936b896a5b0ac2eedea30d6e5885f96d08ecb0381"
+    },
+    "fig5": {
+      "hz": 8000,
+      "rows": 3200,
+      "columns": 9,
+      "csnm": [
+        817,
+        2417
+      ],
+      "iaf": [
+        820,
+        2420
+      ],
+      "referenceFile": "e7df9ac4ae9dc050b42a0226b72cf6d489fe98877ef28bfdeae2ee68aaee928f",
+      "outputs": {
+        "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+        "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+        "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4"
+      },
+      "recorded": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "trace": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+      "archiveClockTrace": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+      "firstClockDifference": 8,
+      "differences": [
+        0,
+        822,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxError": 5.551115123125783e-17
+    },
+    "editions": {
+      "Console": {
+        "full": "5c2958091e11565c5f315fa7e0abd4a32dab22baf6e132ee1c514ab8fba1f6bf",
+        "layout": "aceb9dc47f8ed8c2f6e99280aa8627a1fa0d77e34d37d92c0efcc0ebbdc44fba",
+        "setup": "4503ad5cf972ca3c695630d75aef28eb25bb01b283f1a16242c16dbf690f7622",
+        "setupQt": [],
+        "verified": "3bfa8afd8f65f3f912796f3c9950fe89742c85c72f169e8fe85cd5fad699de8d",
+        "audit": "9bb0eea4569b84f6b365d3e0768c09755bd962cccbab728d50fa6c6dbb162d8b",
+        "commands": "ddaff3dc4d9b84702ed5f7b5b66fda1087388af6b71669b2484371ffbccfae15",
+        "interrupted": "145854635af5508a74c78f13f3aeebf9b1857749ad393494e3be4d2828885f83",
+        "firstCheckAndRemoval": true,
+        "operations": {
+          "verify": 0,
+          "plan": 0,
+          "unconfirmed": 64,
+          "install": 0,
+          "baseCheck": 0,
+          "developer": 0,
+          "developerCheck": 0,
+          "rollback": 0,
+          "rollbackCheck": 0,
+          "finalCheck": 0,
+          "remove": 0
+        },
+        "files": [
+          2464,
+          2599,
+          2464
+        ],
+        "downloadBytes": 0,
+        "versions": [
+          "NeuroModelerConsole 0.0.0.7",
+          "NeuroModelerConsole 0.0.0.7",
+          "NeuroModelerConsole 0.0.0.7"
+        ],
+        "roles": [
+          "console",
+          "developer-console",
+          "console"
+        ],
+        "consoles": [
+          "d287549b1f2c6a7994d047d411627f100cce84fba76970cbfb2a1f9ed6ba4cfc",
+          "66d3bfb071247e7a1a8452d379c273778f5e53f25de650888850a84e329ba866",
+          "d287549b1f2c6a7994d047d411627f100cce84fba76970cbfb2a1f9ed6ba4cfc"
+        ],
+        "exit": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "traces": [
+          "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+          "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+          "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+        ],
+        "removed": 5063,
+        "retained": 0,
+        "personalDataPreserved": true,
+        "projectsPreserved": true,
+        "mediaUnchanged": true,
+        "programUnchanged": true
+      },
+      "Wizard": {
+        "full": "d907af3d45e49673434397fb1dbfc08f9339e709db13bae362c19463d7a47692",
+        "layout": "94d9b2669067cbbb234bd67d24417043a4607c971bd812296389710230983cac",
+        "setup": "cb77f7aa651152181207bdd94bfe7cc41381d77070096fb3037a927784ccd907",
+        "setupQt": [
+          "libQt5Core.so.5",
+          "libQt5Gui.so.5",
+          "libQt5Widgets.so.5"
+        ],
+        "verified": "f321db19514939383ad807ee0467e54fe59a4788c79875191eb29235edec6e54",
+        "audit": "5642532f9c42fe90c488d7c952135eb378363702acee7328f58dc655bb244d4e",
+        "commands": "634998685d02745e092a337f4b6b202adb8ce1131544e4f3daf3091141a23a40",
+        "interrupted": "c5910615dbb16934934b6f5b4acb84ba49b31bf190fd09c4e22ad2f68df4c5bf",
+        "firstCheckAndRemoval": true,
+        "operations": {
+          "verify": 0,
+          "plan": 0,
+          "unconfirmed": 64,
+          "install": 0,
+          "baseCheck": 0,
+          "developer": 0,
+          "developerCheck": 0,
+          "rollback": 0,
+          "rollbackCheck": 0,
+          "finalCheck": 0,
+          "remove": 0
+        },
+        "files": [
+          2464,
+          2599,
+          2464
+        ],
+        "downloadBytes": 0,
+        "versions": [
+          "NeuroModelerConsole 0.0.0.7",
+          "NeuroModelerConsole 0.0.0.7",
+          "NeuroModelerConsole 0.0.0.7"
+        ],
+        "roles": [
+          "console",
+          "developer-console",
+          "console"
+        ],
+        "consoles": [
+          "d287549b1f2c6a7994d047d411627f100cce84fba76970cbfb2a1f9ed6ba4cfc",
+          "66d3bfb071247e7a1a8452d379c273778f5e53f25de650888850a84e329ba866",
+          "d287549b1f2c6a7994d047d411627f100cce84fba76970cbfb2a1f9ed6ba4cfc"
+        ],
+        "exit": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "traces": [
+          "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+          "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+          "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+        ],
+        "removed": 5063,
+        "retained": 0,
+        "personalDataPreserved": true,
+        "projectsPreserved": true,
+        "mediaUnchanged": true,
+        "programUnchanged": true
+      }
+    }
+  },
   "linuxHostSetup": {
     "releaseAuthorized": false,
     "cleanSystem": false,

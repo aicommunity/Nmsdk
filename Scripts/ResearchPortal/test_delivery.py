@@ -2,7 +2,9 @@
 from hashlib import sha256
 from math import exp
 import json
+import struct
 import unittest
+import zlib
 
 from inventory import json_object
 from test_manual_evidence import DOC, check_sha
@@ -654,6 +656,90 @@ class Delivery(unittest.TestCase):
             self.assertEqual(bool(row["setupQt"]), label == "Wizard")
             self.assertTrue(all(name.startswith("libQt5") for name in row["setupQt"]))
             self.assertEqual(row["operations"], self.data["installedSdk"]["LiteLinux"]["operations"])
+
+    def test_offline_full_linux(self):
+        trial = self.data["linuxHostFull"]
+        media = self.data["linuxHostSetup"]
+        self.assertEqual((trial["host"], trial["os"], trial["version"], trial["interface"]),
+                         ("L11", "Ubuntu 22.04.5 LTS", "0.0.0.7", "cli"))
+        self.assertEqual(trial["target"], media["target"])
+        for field in ("cleanSystem", "network", "physicalScreen", "releaseAuthorized"):
+            self.assertIs(trial[field], False)
+        self.assertEqual(trial["librarySource"], "Runtime")
+        self.assertEqual(set(trial["qt6"]), {"libQt6Core.so.6", "libQt6SerialPort.so.6"})
+        for h in trial["qt6"].values():
+            check_sha(h)
+        expected = dict.fromkeys(("verify", "plan", "install", "baseCheck", "developer", "developerCheck",
+                                  "rollback", "rollbackCheck", "finalCheck", "remove"), 0)
+        expected["unconfirmed"] = 64
+        reports = {trial["summary"]}
+        self.assertEqual(set(trial["editions"]), {"Console", "Wizard"})
+        for label, row in trial["editions"].items():
+            original = media[label]
+            self.assertEqual((row["full"], row["layout"], row["setup"], row["setupQt"]),
+                             (original["Full"]["sha256"], original["layoutSha256"],
+                              original["installer"]["sha256"], original["setupQt"]))
+            self.assertEqual(row["operations"], expected)
+            self.assertEqual(row["downloadBytes"], 0)
+            for name in ("roles", "versions", "files"):
+                self.assertEqual(row[name], original[name])
+            self.assertEqual(row["exit"], [0] * 9)
+            self.assertEqual(row["traces"], [trial["fig5"]["trace"]] * 3)
+            base, developer, rollback = row["consoles"]
+            self.assertEqual(base, rollback)
+            self.assertNotEqual(base, developer)
+            self.assertEqual(row["consoles"], trial["editions"]["Console"]["consoles"])
+            for h in (base, developer):
+                check_sha(h)
+            for field in ("firstCheckAndRemoval", "personalDataPreserved", "projectsPreserved",
+                          "programUnchanged", "mediaUnchanged"):
+                self.assertIs(row[field], True)
+            self.assertEqual((row["removed"], row["retained"]), (sum(row["files"][:2]), 0))
+            for field in ("verified", "commands", "audit", "interrupted"):
+                self.assertNotIn(row[field], reports)
+                reports.add(row[field])
+        for h in reports:
+            check_sha(h)
+        self.assertEqual(trial["calculated"], sum(len(r["traces"]) for r in trial["editions"].values()))
+
+    def test_offline_full_fig5(self):
+        trial = self.data["linuxHostFull"]["fig5"]
+        archive = (DOC.parents[1] / "Bin/Configs/NeuronLab/References/Fig5.dat").read_bytes()
+        self.assertEqual(sha256(archive).hexdigest(), trial["referenceFile"])
+        raw = zlib.decompress(archive[4:])
+        self.assertEqual(sha256(raw).hexdigest(), self.data["reference"])
+        self.assertEqual((trial["rows"], trial["columns"], trial["hz"]), (3200, 9, 8000))
+        self.assertEqual((len(raw), int.from_bytes(archive[:4], "big")), (3200 * 72,) * 2)
+        rows = list(struct.iter_unpack("<9d", raw))
+        self.assertEqual(trial["recorded"], [0, 2, 3, 4, 5, 6, 7, 8])
+        self.assertEqual(trial["csnm"], [i for i, row in enumerate(rows) if row[3]])
+        self.assertEqual(trial["iaf"], [i for i, row in enumerate(rows) if row[6]])
+        # Reconstruct the Linux Recorder files at their actual decimal precision.
+        outputs = {}
+        for name, first, last in (("CSNM", 2, 5), ("IaF", 5, 8), ("PGenerator", 8, 9)):
+            text = "".join(f"{i:08d} {row[0]:.17g} \t" + "".join(f"{v:.17g}\t\t" for v in row[first:last])
+                           + "\n" for i, row in enumerate(rows))
+            outputs[name] = sha256(text.encode("ascii")).hexdigest()
+            self.assertEqual(outputs[name], self.data["endings"][name]["raw"])
+        self.assertEqual(outputs, trial["outputs"])
+        # t1 is absent in all three text files. Check each way of recovering it.
+        hz = trial["hz"]
+        calculated, archived = sha256(), sha256()
+        differences = {}
+        for tick, (t0, t1, *values) in enumerate(rows):
+            self.assertEqual(t0, tick / hz)
+            self.assertEqual(t1, t0 + 1 / hz)
+            end = (tick + 1) / hz
+            if t1 != end:
+                differences[tick] = abs(t1 - end)
+            calculated.update(struct.pack("<9d", t0, end, *values))
+            archived.update(struct.pack("<9d", t0, t0 + 1 / hz, *values))
+        self.assertEqual(trial["differences"], [0, len(differences)] + [0] * 7)
+        self.assertEqual(trial["firstClockDifference"], min(differences))
+        self.assertEqual(trial["maxError"], max(differences.values()))
+        self.assertEqual(trial["trace"], calculated.hexdigest())
+        self.assertEqual(trial["archiveClockTrace"], archived.hexdigest())
+        self.assertEqual(trial["archiveClockTrace"], self.data["reference"])
 
     def test_lite_linux_setup_dependencies(self):
         row = self.data["installedSdk"]["LiteLinux"]
