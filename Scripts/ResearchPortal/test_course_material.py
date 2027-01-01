@@ -110,8 +110,8 @@ def oracle(root):
     add('03a',('signals','сигналов',len(data[0])-2),('columns','полей',len(data[0])))
     add('03b',('index','индекс',0),('cs','значение',data[817][3]),('ia','значение',data[817][6]))
     edge=next(r[0] for r in data if r[-1]>0)
-    latency=[next((r[0]+r[i+1]-edge)*1000 for r in data if r[i]==1) for i in (3,6)]
-    add('04a',('cs','мс',round(latency[0],3)),('ia','мс',round(latency[1],3)))
+    latency=[next((r[0]+r[i+1])*1000-edge*1000 for r in data if r[i]==1) for i in (3,6)]
+    add('04a',('cs','мс',latency[0]),('ia','мс',latency[1]))
     add('04b',*((name,'разрядов',sum(r[i] for r in data if .1-1e-12<=r[1]<=.1025+1e-12))
                for name,i in [('cs',3),('ia',6)]))
     for key,lo,hi in [('06a',105,200),('06b',305,400)]:
@@ -369,7 +369,10 @@ class CourseTest(unittest.TestCase):
             eps=Decimal('0.0005') if key=='04a' else Decimal(0)
             self.assertEqual(set(case['accepted']),set(expected))
             for field,text in case['accepted'].items():
-                self.assertEqual(Decimal(text.replace(',','.')),expected[field][1])
+                reference=expected[field][1]
+                shown=Decimal(text.replace(',','.'))
+                self.assertEqual(shown,reference.quantize(Decimal('0.001')) if key=='04a' else reference)
+                self.assertLessEqual(abs(shown-reference),eps)
             unit,value=expected[case['field']]
             self.assertEqual(unit,case['unit'])
             self.assertTrue(case['why'])

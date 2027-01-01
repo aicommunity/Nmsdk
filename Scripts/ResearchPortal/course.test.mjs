@@ -68,10 +68,27 @@ test('no empty, boolean, exponent, mixed-unit or truncated answers',()=>{
     assert.equal(evaluate(f,input),'invalid');
   assert.equal(evaluate(f,'0,5'),'integer');
   assert.equal(evaluate(f,'-.0'),'correct');
-  const g=tasks.find(t=>t.id==='04a').fields[0];
-  for(const v of ['2.1805','2,1815','2.180594']) assert.equal(evaluate(g,v),'correct');
-  for(const v of ['2.18049999999999999','2.1815000000000001']) assert.equal(evaluate(g,v),'wrong');
   assert.equal(draftValues(tasks[0],{last:'192.0.2.1',started:'name'}).last,'');
+});
+
+test('04a centres the inclusive interval on the event, not the displayed rounding',()=>{
+  const task=tasks.find(t=>t.id==='04a'), [cs,ia]=task.fields;
+  for(const [field,good,bad] of [
+    [cs,['2,181','2.180594','2.180499','2.1800937127210058','2.1810937127210058'],
+        ['2,180','2,1815','2.1800937127210057','2.1810937127210059','102.180594']],
+    [ia,['2,522','2.522470','2.5229','2.521970068419338','2.522970068419338'],
+        ['2,523','2,5215','2.521970068419337','2.522970068419339','102.522470']]
+  ]) {
+    for(const v of good) assert.equal(evaluate(field,v),'correct',v);
+    for(const v of bad) assert.equal(evaluate(field,v),'wrong',v);
+  }
+  const old={...task,fields:[{...cs,answer:2.181},{...ia,answer:2.522}]};
+  for(const [cs,ia,keep] of [['2,181','2.522',true],['2.180594','2.522470',true],
+                             ['2,1815','2,522',false],['2,181','2.5215',false]]) {
+    const history=addAttempt([],old,{cs,ia});
+    assert(passed(history,old));
+    assert.equal(passed(history,task),keep);
+  }
 });
 
 test('editorial changes preserve prior progress, a changed exercise requires rechecking',()=>{

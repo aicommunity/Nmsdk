@@ -82,7 +82,16 @@ function control(ctx,flag='') {
   if(flag!=='notOpened') ctx.opened(r);
 }
 function native(ctx,flag='') {
-  const r=fixed(true);
+  const r=structuredClone(fixed(true));
+  if(flag==='half' || flag==='drift') {
+    // These are legitimate completed jobs, but neither repeats the reference experiment.
+    if(flag==='half') {
+      r.source.amplitude=.5;
+      for(const row of r.data.samples) row[8]*=.5;
+    } else r.data.samples[817][2]+=1e-6;
+    r.matchesArchive=false;
+    assert(validators.validResult(r,summary(r)),flag);
+  }
   ctx.paused(r);
   if(flag!=='viewer') ctx.give(event('resume',{id:r.id}),r.id);
   if(flag==='swap') r.source={...source,project:uid()};
@@ -183,7 +192,7 @@ assert.deepEqual(readState(JSON.stringify(state)),state);
 for(const flag of ['observer','noPause','notOpened']) {
   const ctx=session(); control(ctx,flag); native(ctx); await absent(ctx,'submit '+flag);
 }
-for(const flag of ['viewer','cancelled','notOpened','swap']) {
+for(const flag of ['viewer','cancelled','notOpened','swap','half','drift']) {
   const ctx=session(); control(ctx); native(ctx,flag); await absent(ctx,'native '+flag);
 }
 for(const flag of ['viewer','noPause','noStimulus','noResume','unconfirmed','otherActor','cancelled',
