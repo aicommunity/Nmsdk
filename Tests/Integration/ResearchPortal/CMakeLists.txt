@@ -815,7 +815,10 @@ if(Python3_Interpreter_FOUND)
     add_test(NAME ResearchPortal.Project.Disk
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/disk_integration.py"
         --worker "$<TARGET_FILE:ProjectCopyTest>" --project "${_portal_fig5}")
-    set_tests_properties(ResearchPortal.Project.Disk PROPERTIES TIMEOUT 240)
+    add_test(NAME ResearchPortal.Project.References
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/relative_project.py"
+        --console "$<TARGET_FILE:NeuroModelerConsole>" --project "${_portal_fig5}")
+    set_tests_properties(ResearchPortal.Project.Disk ResearchPortal.Project.References PROPERTIES TIMEOUT 240)
     if(WIN32)
         set_tests_properties(ResearchPortal.Project.Disk PROPERTIES
             ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:NeuroModelerConsole>")

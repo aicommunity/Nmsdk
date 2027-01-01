@@ -6,6 +6,18 @@ target_include_directories(Test_WatchReliability PRIVATE "${CMAKE_SOURCE_DIR}/Rd
 target_link_libraries(Test_WatchReliability PRIVATE GTest::gtest Qt${QT_VERSION_MAJOR}::Widgets)
 add_test(NAME WatchReliabilityTest COMMAND Test_WatchReliability)
 set_tests_properties(WatchReliabilityTest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+if(WIN32)
+    # A deployed qt.conf selects the application plugins. The offscreen test
+    # requires the platform plugin from the same Qt used for compilation.
+    set_property(TEST WatchReliabilityTest APPEND PROPERTY ENVIRONMENT
+        "QT_QPA_PLATFORM_PLUGIN_PATH=$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>/../plugins/platforms"
+        "QT_QPA_FONTDIR=$ENV{SystemRoot}/Fonts")
+    get_target_property(_watch_gtest_type GTest::gtest TYPE)
+    if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.22 AND _watch_gtest_type STREQUAL "SHARED_LIBRARY")
+        set_property(TEST WatchReliabilityTest APPEND PROPERTY ENVIRONMENT_MODIFICATION
+            "PATH=path_list_prepend:$<TARGET_FILE_DIR:GTest::gtest>")
+    endif()
+endif()
 
 option(NMSDK_ENABLE_INTERACTIVE_GUI_TESTS
     "Build and run interactive/flaky GUI integration tests"

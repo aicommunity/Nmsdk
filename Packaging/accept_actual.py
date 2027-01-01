@@ -275,6 +275,8 @@ def run(args):
         launch("relative", "--check-config", project/"project.ini")
         launch("relative-calculate", "-c", project/"project.ini", "-s", "-t", "0.4", "-x")
         report["relativeResult"] = check_variant(project, rows)
+        report["sharedTraces"] = {name: measure(project/"StatisticLog"/(name+".Output.txt"))[1]
+                                  for name in traces}
         report["relativeSibling"] = "resolved"
     # Explicit, fixture-specific relocation. General projects require individual review.
     relative_before = inventory(relative)
@@ -291,6 +293,10 @@ def run(args):
     launch("rebound", "--check-config", ini)
     launch("personal", "-c", ini, "-s", "-t", "0.4", "-x")
     report["personal"] = check_variant(project, rows)
+    if not args.replay_03:
+        require(report["relativeResult"] == report["personal"] and
+                all(measure(project/"StatisticLog"/(key+".Output.txt"))[1] == value
+                    for key, value in report["sharedTraces"].items()), "Shared and local copies disagree")
     require(measure(shared)[1] == original["Work01/Shared/Parameters_00.xml"], "Personal edit lost")
     require(measure(project/"README.md")[1] == original["Work01/Project/README.md"], "Local note lost")
     protected = {p.relative_to(data).as_posix(): measure(p)[1] for p in
