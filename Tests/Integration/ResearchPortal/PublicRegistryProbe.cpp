@@ -41,11 +41,14 @@ bool same(const QString& path,const QString& resource)
 }
 }
 
+int checkPublicStdp();
+
 int main(int argc,char **argv)
 {
     QCoreApplication app(argc,argv);
     if (argc!=2) return 2;
     const auto root=app.arguments().at(1);
+    if (root=="--check-stdp") return checkPublicStdp();
     const auto guide=root+"/Bin/Help/ru/components/";
     if (!same(root+"/Bin/ClDesc/PulseLibrary/Naming.json",":/rdk/palette/components.json") ||
         !same(guide+"ComponentGuide.json",":/portal/components/ComponentGuide.json") ||

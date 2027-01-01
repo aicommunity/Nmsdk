@@ -1,5 +1,6 @@
 """Cross-check the archived trials. These checks do not install software or grant release approval."""
 from hashlib import sha256
+from math import exp
 import json
 import unittest
 
@@ -300,6 +301,40 @@ class Delivery(unittest.TestCase):
         self.assertEqual(len(set(reports)), 14)
         for digest in reports:
             check_sha(digest)
+
+    def test_trainer_diagnostics(self):
+        item = self.data["trainerDiagnostics"]
+        self.assertEqual(item["version"], "0.0.0.8")
+        self.assertEqual(item["classTested"], "NSynapseTrainerStdpClassicDiscrete")
+        self.assertEqual(item["callsSharingTrace"], 7)
+        self.assertRegex(item["pulseMerge"], "^[0-9a-f]{40}$")
+        for field in ("otherRulesMeasured", "kitsRebuilt", "otherPathsReviewedForRelease", "releaseAuthorized"):
+            self.assertIs(item[field], False)
+        for key in ("profile", "assets", "source", "windowsTrial", "windowsReport", "linuxReport"):
+            check_sha(item[key])
+        self.assertEqual(item["assetFiles"], 2350)
+        self.assertEqual(set(item["builds"]), {"Win", "L12"})
+        for node, result in item["builds"].items():
+            check_sha(result["tests"])
+            self.assertIs(result["developer"], node == "L12")
+            self.assertEqual(result["passed"], 5)
+            self.assertEqual(result["programs"], 6 if node == "Win" else 3)
+        self.assertEqual(item["builds"]["Win"]["previousRejected"],
+                         ["NeuroModeler.exe", "NeuroModelerConsole.exe", "PublicRegistryProbe.exe"])
+        values = item["numerical"]
+        check_sha(values["sharedOutput"])
+        self.assertEqual(values["captures"], {"Captured": 0, "Default": 0, "Public": 0, "Internal": 2})
+        self.assertEqual(values["intervalMs"], [10, -20])
+        self.assertEqual(values["limits"], [-2, 2])
+        self.assertEqual(values["absoluteTolerance"], 1e-14)
+        # For an initial weight of zero, the available interval is half the range.
+        # The second step uses the updated weight, not the initial value.
+        first = 5 * 0.5**10 * exp(-1)
+        second = -5 * ((first + 2) / 4)**10 * exp(-1)
+        for key, expected in (("defaultChanges", (first, second)), ("additiveChanges", (exp(-1), -exp(-1)))):
+            self.assertEqual(len(values[key]), 2)
+            for measured, reference in zip(values[key], expected):
+                self.assertLess(abs(measured - reference), values["absoluteTolerance"])
 
     def test_open_project_and_course_record(self):
         d = self.data

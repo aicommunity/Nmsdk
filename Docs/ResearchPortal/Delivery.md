@@ -2,7 +2,7 @@
 
 ## RU
 
-Этап 14 продолжается. Номера `0.0.0.1`–`0.0.0.7` обозначают испытательные сборки. Публикация не разрешена. [Программа испытаний](https://chatgpt.com/space/page_2891d884b2f481919348728d90995f11) предусматривает автономную установку Full, загрузку Lite и подключение Developer к обоим вариантам. Состояние работ указано в [реестре](plan.json). Хеши архивов, индексов, протоколов и результатов собраны в [ведомости испытаний](DeliveryEvidence.json).
+Этап 14 продолжается. Номера `0.0.0.1`–`0.0.0.8` обозначают испытательные сборки. Публикация не разрешена. [Программа испытаний](https://chatgpt.com/space/page_2891d884b2f481919348728d90995f11) предусматривает автономную установку Full, загрузку Lite и подключение Developer к обоим вариантам. Состояние работ указано в [реестре](plan.json). Хеши архивов, индексов, протоколов и результатов собраны в [ведомости испытаний](DeliveryEvidence.json).
 
 ### Что получает исследователь
 
@@ -163,6 +163,16 @@ Full работал без сети. Для Lite запустили сервер
 
 Отдельно на искусственных данных проверены 30 сценариев на Windows и по 30 для двух целевых вариантов на Linux с Qt 6.2.4. Проверки включают смену версии, несогласованный диапазон, отмену и отказ после повторного обрыва. В штатной среде CTest по две проверки HTTPS на каждой платформе пропущены из-за отсутствия доверия к испытательному сертификату. В Linux отдельный испытательный клиент прошёл 60 сценариев HTTPS. Открытый сервер распространения не проверялся. [Условия дозагрузки](../../Packaging/Installer/README.md) действуют в пределах одного подтверждённого действия. После закрытия мастера загрузка начинается заново.
 
+### Диагностические файлы при изменении веса синапса
+
+В сборке 0.0.0.7 семь реализаций правила пластичности, зависящей от времени спайков (STDP), вызывали общий метод записи в два файла на рабочем столе конкретного пользователя. В 0.0.0.8 такая запись отключена. Для внутренней отладки [метод](../../Libraries/Nmsdk-PulseLib/Docs/Components/NSynapseTrainerStdp.md) допускает явное указание отдельного каталога при компиляции. В открытом профиле запись исключена и при заданном каталоге.
+
+В [автопроверке](../../Tests/Integration/ResearchPortal/PublicStdpCheck.cpp) выбран класс `NSynapseTrainerStdpClassicDiscrete`. При начальном весе 0 пресинаптические импульсы поданы на 10-й и 40-й миллисекундах, постсинаптический на 20-й. Получились интервалы +10 и −20 мс. С исходными параметрами вес сначала увеличился на 0,00179628633, затем уменьшился на 0,00181248492. В аддитивном варианте изменения равны +1/e и −1/e. Для расчёта второго изменения при исходных параметрах существенен вес после первого импульса. Выбрана абсолютная погрешность менее 10⁻¹⁴. В расчёте используются неокруглённые значения. Дополнительно проверены запрет обучения, отсутствие повторного изменения на тихих тактах и ограничения веса −2 и +2.
+
+На Windows сопоставлены четыре варианта с одинаковым численным выводом. В контрольном варианте события перехватывались в памяти. Обычная и открытая сборки не записали файлы. Внутренняя отладочная сборка с явно заданным каталогом сохранила четыре пары значений. Отдельных расчётов для шести остальных классов в этой серии не проводили.
+
+На Windows в обычном открытом профиле и на L12 в профиле Developer прошли по пять проверок `PublicProfile`. Контроль упаковки отклонил три старые программы Windows и принял шесть заново проверенных программ, включая тест регистрации. Сохранились другие пути сборки в объектных файлах и сведения о расположении отладочных символов в сторонних библиотеках. Для 0.0.0.8 проверялись сборки программ. Установочные архивы ещё не изготовлены. Описания повторной компоновки 0.0.0.7 остаются привязаны к прежним исходникам.
+
 ### Повторная проверка
 
 [Подготовка пакетов](../../Packaging/README.md) описывает команды для испытаний Full и перехода между двумя версиями. Для проверки ведомости запустите в корне проекта следующие команды.
@@ -190,5 +200,7 @@ Version 0.0.0.7 separated the course library factory. Each of the two Full trial
 The [private C++20 trial](../../Packaging/Relink/README.md) added linker inputs outside the installer. The L12 kit reproduced all six executables on L11 without network access or installed Qt 6. The test used preinstalled compilers and a separate Linux offscreen plugin. Windows was tested locally. Neither W08 nor W15 had the required compiler pair. Three archived trials covered 33 launches, including three expected refusals. All 432 samples matched. Additional builds without executions were counted separately. Embedded paths, redistribution review and deployment of the toolchain remain open.
 
 A second Linux 0.0.0.7 trial changed only the installer. Both payloads matched the Full trial. On Core 22 the production client fetched the two remaining ranges over loopback HTTPS after interruptions at 8,388,745 and 4,194,331 bytes. The trial used the supplementary libraries and an isolated copy of the certificate bundle. Two stock HTTPS tests per host were skipped without test certificate trust in the regular CTest environments. No external delivery endpoint was tested.
+
+The 0.0.0.8 public builds disable implicit desktop traces in a shared STDP helper. The discrete rule passed positive and negative delay, saturation and disabled learning checks. The four Windows diagnostic configurations produced identical numerical output. Five profile tests passed on Windows and five on Linux. No new installation media were built. The older relink recipes still require the original sources. Other build and debug paths remain under review.
 
 The clean Windows guest was powered off during GUI startup and testing is deferred. Its earlier checks are partial. On the unmodified Ubuntu Core 22 filesystem, the [Full companion](../../Packaging/LinuxFull/README.md) and a private Lite trial for 0.0.0.4 supplied 31 additional libraries on the medium. Starting Setup directly still returned 127. Both console trials reproduced Fig5 and Example01. Lite used a loopback server and a temporary copy of the certificate bundle. A desktop session and an external delivery server remain untested. Full 0.0.0.6 repeated the console checks on a Windows and a Linux host with preinstalled software. Linux additionally exercised the Designer with an external offscreen plugin. The [test instructions](../../Packaging/README.md) cover reproducing the trials. The consistency checks above neither install software nor authorize publication.

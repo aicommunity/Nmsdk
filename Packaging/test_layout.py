@@ -216,6 +216,21 @@ class Inventory(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_frame(compressed,header,digest(bytes(8)))
 
+    def test_private_trainer_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            image=Path(tmp)/'Sample'
+            elf=b'\x7fELF\x02\x01'+bytes(12)+b'\x3e\x00'
+            pe=b'MZ'+bytes(58)+struct.pack('<I',64)+b'PE\0\0\x64\x86'
+            for abi,header in [('linux-x64-qt6',elf),('win-x64-qt5',pe)]:
+                image.write_bytes(header+b'NSynapseTrainerStdp')
+                native_format(image,'program',abi)
+                for text in ('DeltaW.txt','DELTAT.TXT','D:/Users/Sample/test.log',r'c:\users\sample\file'):
+                    for enc in ['ascii','utf-16-le']:
+                        with self.subTest(abi=abi,name=text,codec=enc):
+                            image.write_bytes(header+bytes(1024**2-len(header)-5)+text.encode(enc))
+                            with self.assertRaisesRegex(ValueError,'User profile'):
+                                native_format(image,'program',abi)
+
     def test_wrong_abi_and_restricted_class(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/'Sample'

@@ -43,6 +43,9 @@ def native_format(path,kind,target):
             for chunk in iter(lambda:f.read(1024*1024),b''):
                 text=(tail+chunk).lower().replace(b'\x00',b'')
                 require(not re.search(rb'time[ _-]?(?:learn|train)|develop_uni',text),'Non-public build: '+path.name)
+                # A public simulation must not write an internal trainer trace on a developer's desktop.
+                require(not re.search(rb'[a-z]:[\\/]users[\\/]|delta[tw]\.txt',text),
+                        'User profile path or internal STDP trace in '+path.name)
                 tail=chunk[-128:]
 
 
