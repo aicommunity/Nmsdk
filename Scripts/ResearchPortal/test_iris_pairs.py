@@ -41,6 +41,28 @@ class IrisPairs(unittest.TestCase):
         self.assertEqual({row[-1] - obj[0][-1] for obj in rows.values() for row in obj[1:]}, {250, 750})
         self.assertEqual([rows['61'][i][-1] for i in (0, 5, 6)], [200000, 200250, 200750])
 
+    def test_fifth_front_witness(self):
+        # Reading the fifth column as double must give the same value after
+        # conversion to integral microseconds. Do not assume this for other inputs.
+        changed = 0
+        for n in range(1, 15):
+            profiles = [(PROFILES / f'{tag}{n:02d}' / 'input_data.txt').read_text('ascii').splitlines()
+                        for tag in ('Stage', 'Lag')]
+            for obj in OBJECTS:
+                a, b = [Decimal(lines[obj-1].split()[4]) for lines in profiles]
+                self.assertEqual(float(a), 0.2)
+                self.assertIn(float(b), (0.20025, 0.20075))
+                for delay in (a, b):
+                    self.assertEqual(float(delay), round(delay*1_000_000)/1e6)
+                start = (obj-1)*1334
+                elapsed = lambda k: (start+k)*500/1e6-start*500/1e6
+                def earliest(value):
+                    return next(k for k in range(598, 605) if elapsed(k) >= 0.1+float(value))
+                self.assertEqual(earliest(a), 601)
+                self.assertEqual(earliest(b), 602 if float(b) == 0.20075 else 601)
+                changed += earliest(a) != earliest(b)
+        self.assertEqual(changed, 26)
+
     def test_each_record_is_one_reference_for_two_projects(self):
         controls = json.loads((PORTAL/'data/Iris2022.json').read_bytes())['authorRecords']
         catalog = json.loads((PROFILES.parent/'catalog.json').read_bytes())
