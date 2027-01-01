@@ -12,6 +12,19 @@ import subprocess
 HERE = Path(__file__).resolve().parent
 BIN = HERE.parents[3] / "Bin"
 
+# The published qt.csv predates corrections to these two projects in Bin.
+# Each snapshot is a complete Interface.xml. The checksum uses LF on all platforms.
+HISTORICAL = {
+    "Configs/SpikeSamples/NM-Neurons/CableModel/CableModelTest/Interface.xml": (
+        (174, 175), "CableModelTest.xml",
+        "016d78b35364ff86522a552420d89f5694372030a2cce4e2932cbf1cb18fd031",
+    ),
+    "Configs/StructuralTraining/PCAReplay/Interface.xml": (
+        (512,), "PCAReplay.xml",
+        "761d439af54d0980af8879b7c253309079dde2530ee6b144197ab9dfe18bf825",
+    ),
+}
+
 
 def read_csv(file):
     with (HERE / file).open(encoding="utf-8-sig", newline="") as stream:
@@ -34,7 +47,17 @@ def prepare_sections(output):
         expected.setdefault(key, []).append(
             [*row[2:11], int(row[11]), int(row[12]), row[13], row[-1] == "Да"]
         )
+    for path, (keys, filename, checksum) in HISTORICAL.items():
+        if sorted(key for key, (name, _) in sections.items() if name == path) != list(keys):
+            raise ValueError(f"{path}: expected historical sections {keys}")
+        data = (HERE / "fixtures" / filename).read_bytes().replace(b"\r\n", b"\n")
+        if hashlib.sha256(data).hexdigest() != checksum:
+            raise ValueError(f"{filename}: historical Interface.xml checksum mismatch (LF)")
+        for key in keys:
+            (output / f"{key}.xml").write_bytes(data)
     for key, (relative_path, _) in sections.items():
+        if relative_path in HISTORICAL:
+            continue
         matches = list(BIN.glob(relative_path))
         if len(matches) != 1:
             raise ValueError(f"{key}: expected one match for {relative_path}, found {len(matches)}")

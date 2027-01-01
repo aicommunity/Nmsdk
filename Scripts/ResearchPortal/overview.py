@@ -16,6 +16,7 @@ STATUS = {"planned": "запланировано", "running": "в работе",
 REPORT_LABELS = {
     "Transfer.md": "наблюдения",
     "Delivery.md": "результаты испытаний",
+    "ExamplePlots.md": "графики двух примеров",
     "Components.md": "выбор компонентов и проверку штатных примеров",
     "NetworkTrials.md": "сетевые испытания",
     "IndependentReview.md": "порядок независимой проверки",

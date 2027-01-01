@@ -5,6 +5,7 @@
 #include "Application/UProjectDeployer.h"
 #include "Engine/UStorage.h"
 #include "../GUI/DesignerPracticeChecks.h"
+#include "ExamplePlots.h"
 #include <QSettings>
 #include <QTemporaryDir>
 #include <cstdio>
@@ -56,7 +57,10 @@ void run(const QTemporaryDir& profile, const QString& mode) {
         host.show();
         host.activateWindow();
         QApplication::processEvents();
-        rows=designer_practice::run(host,practice,mode);
+        if(mode=="watch-cable" || mode=="watch-pca")
+            rows=example_plots::run(host,storage,mode);
+        else
+            rows=designer_practice::run(host,practice,mode);
         if(app.GetProjectOpenFlag()) check(app.CloseProject(),"cannot close test project");
         check(practice.courseEvidence().isEmpty(),"closed model still advertised");
         host.hide();

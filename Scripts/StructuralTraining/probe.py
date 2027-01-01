@@ -33,11 +33,17 @@ def private_process(binary, arguments, timeout=60):
 
 
 def designer_case(binary, case):
-    result = private_process(binary, [case])
+    from example_plots import PROJECTS, compare
+    if case in PROJECTS:
+        os.environ["NMSDK_WATCH_EXAMPLE"] = str(PROJECTS[case])
+    result = private_process(binary, [case], timeout=150 if case in PROJECTS else 60)
     lines = result.stdout.splitlines()
     if result.returncode or not lines:
         raise SystemExit(f"DesignerPracticeTest {case} exited {result.returncode}: {result.stdout[-1200:]!r}")
     report = json.loads(lines[-1])
+    if case in PROJECTS:
+        print(json.dumps(compare(case, report)))
+        return
     rows = report["evidence"]
     if (report["test"] != case or not isinstance(rows, list) or len(rows) != int(case == "pass")
             or any(not re.fullmatch("[a-f0-9]{64}", row[k]) for row in rows for k in ("runKey", "proofKey"))):
