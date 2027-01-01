@@ -1,4 +1,4 @@
-#include "Launch.h"
+#include "LaunchCli.h"
 #include <iostream>
 #ifdef _WIN32
 #ifndef _WIN32_WINNT
@@ -16,19 +16,7 @@
 #endif
 
 namespace nm::launcher {
-namespace {
-void require(bool ok,const char* text) {
-    if (!ok) throw Error(Code::io,text);
-}
 #ifdef _WIN32
-struct Handle {
-    HANDLE value = nullptr;
-    ~Handle() { if (value && value != INVALID_HANDLE_VALUE) CloseHandle(value); }
-};
-struct Attributes {
-    LPPROC_THREAD_ATTRIBUTE_LIST value = nullptr;
-    ~Attributes() { if (value) DeleteProcThreadAttributeList(value); }
-};
 // Inverse of the MS CRT splitting rules, including empty values and trailing slashes.
 std::wstring quote(const std::wstring& word) {
     std::wstring result(1,L'"');
@@ -43,6 +31,20 @@ std::wstring quote(const std::wstring& word) {
     result.push_back(L'"');
     return result;
 }
+#endif
+namespace {
+void require(bool ok,const char* text) {
+    if (!ok) throw Error(Code::io,text);
+}
+#ifdef _WIN32
+struct Handle {
+    HANDLE value = nullptr;
+    ~Handle() { if (value && value != INVALID_HANDLE_VALUE) CloseHandle(value); }
+};
+struct Attributes {
+    LPPROC_THREAD_ATTRIBUTE_LIST value = nullptr;
+    ~Attributes() { if (value) DeleteProcThreadAttributeList(value); }
+};
 int runProcess(const Plan& plan) {
     std::wstring line = quote(plan.executable.native());
     for (const auto& word : plan.arguments) line += L" " + quote(fs::u8path(word).native());

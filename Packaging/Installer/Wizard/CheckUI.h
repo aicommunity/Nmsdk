@@ -1,4 +1,7 @@
 #pragma once
+#ifdef NM_START_TEST
+#include "CheckStart.h"
+#endif
 #include <fstream>
 #include <iostream>
 #include <chrono>

@@ -91,7 +91,7 @@ std::string completed(const Plan& plan,const Outcome& outcome) {
           "\nЛичные папки и рабочие копии Launcher остаются на диске.";
     const auto& s=plan.request().store;
     return "Доступна версия "+edition(outcome.version.version,outcome.version.developer)+".\n"+
-        (s.parent/s.folder).u8string()+"\n\nДля запуска используйте NeuroModelerLauncher и отдельную личную папку."+
+        (s.parent/s.folder).u8string()+"\n\nХраните свои проекты и результаты в отдельной личной папке."+
         (op==Operation::install?"\nДля дополнения Developer вернитесь к выбору действия и укажите тот же выпуск.":"");
 }
 }
@@ -101,12 +101,32 @@ std::string quantity(std::uint64_t size) {
 }
 const char* confirmation() { return "Сверил параметры и подтверждаю выбранное действие"; }
 fs::path selectedFolder(const fs::path& picked,int action,Field which) {
+    if (which==Personal) {
+        std::error_code ec;
+        return fs::is_regular_file(picked/".nm-user-root",ec) ? picked : picked/"NeuroModelerData";
+    }
     return which==Destination && action==0 ? picked/"NeuroModeler" : picked;
 }
 Wizard::Wizard(const fs::path& medium) { form.text[Medium]=medium.u8string(); }
 Wizard::~Wizard() { stop_=true; if (task_.valid()) task_.wait(); }
 Page Wizard::page() const {
     Page p;
+#ifdef NMSDK_SETUP_LAUNCH
+    if (stage_==Stage::live) {
+        const auto desktop=start_->desktop();
+        p.header=desktop?"Проектировщик":form.mode==2?"Чтение материалов":"Локальный практикум";
+        p.note=desktop?"Для работы открывается отдельное окно.":"Браузер и расчёты автоматически не запускаются.";
+        p.details=start_->status()+"\n\nЛичная папка   "+form.text[Personal];
+        if (browse()) {
+            p.details+="\n\n"+std::string(localUrl)+"\nОткройте этот адрес в том же профиле браузера, чтобы видеть личный журнал.";
+            if (browserFailed_) p.details+="\nНе удалось вызвать браузер. Скопируйте этот адрес вручную.";
+            p.next="Открыть в браузере";
+        }
+        if (start_->finished()) p.back="К выбору";
+        else if (!desktop) p.back="Завершить сеанс";
+        return p;
+    }
+#endif
     if (stage_==Stage::edit) {
         p.header="Настройка NeuroModeler";
         const auto action=ops[form.action];
@@ -151,6 +171,21 @@ Page Wizard::page() const {
         p.details=message_;
         p.next=done?"Закрыть":"К параметрам";
         if (done) p.back="Ещё действие";
+#ifdef NMSDK_SETUP_LAUNCH
+        if (done && activated_) {
+            p.fields.push_back({StartMode,"После проверки установки",{
+                "Завершить работу мастера", "Запустить Проектировщик",
+                "Открыть портал для чтения", "Открыть портал с локальным практикумом"}});
+            if (form.mode) {
+                p.fields.push_back({Personal,"Личная папка данных вне установки. Выберите прежнюю папку или родительскую для новой.",{},true});
+                p.note="Приложение запустится только по вашей команде. Сохраните путь к личным данным.";
+                p.details+="\n\nПри первом запуске потребуется отдельная копия файлов, около "+quantity(activated_->preview().fileBytes)+".";
+                if (form.mode==3) p.details+="\nВключится диспетчер папки Workspace. Расчёт требует отдельной команды.";
+                if (form.mode!=1) p.details+="\nПортал откроется только на этом компьютере с адресом "+std::string(localUrl);
+                p.next="Запустить";
+            }
+        }
+#endif
     }
     return p;
 }
@@ -159,13 +194,54 @@ Progress Wizard::progress() const {
     std::lock_guard<std::mutex> hold(guard_);
     return stop_?Progress{"Запрошена отмена. Ждём безопасного завершения.",-1}:progress_;
 }
+bool Wizard::browse() const {
+#ifdef NMSDK_SETUP_LAUNCH
+    return stage_==Stage::live && start_->canBrowse();
+#else
+    return false;
+#endif
+}
+void Wizard::browseFailed() {
+#ifdef NMSDK_SETUP_LAUNCH
+    browserFailed_=true;
+#endif
+}
+bool Wizard::closeRequested() {
+#ifdef NMSDK_SETUP_LAUNCH
+    if (stage_==Stage::live && !start_->desktop() && !start_->finished()) {
+        start_->stop();
+        return false;
+    }
+#endif
+    return true;
+}
 void Wizard::back() {
+#ifdef NMSDK_SETUP_LAUNCH
+    if (stage_==Stage::live) {
+        if (start_->finished()) {start_.reset();stage_=Stage::done;}
+        else start_->stop();
+        return;
+    }
+    activated_.reset();
+    form.mode=0;
+#endif
     if (busy()) return;
     stage_=Stage::edit;
     plan_.reset();
 }
 void Wizard::cancel() { if (busy()) stop_=true; }
 bool Wizard::advance(bool confirmed) {
+#ifdef NMSDK_SETUP_LAUNCH
+    if (stage_==Stage::done && activated_ && form.mode) {
+        try {
+            browserFailed_=false;
+            start_=std::make_unique<Start>(*activated_,location(form.text[Personal]),DestinationKind(form.mode));
+            stage_=Stage::live;
+        } catch (const Error& e) { message_=explain(e); }
+        catch (...) { message_="Не удалось начать сеанс. Проверьте путь программы и личной папки."; }
+        return false;
+    }
+#endif
     if (stage_==Stage::done) return true;
     if (stage_==Stage::failed) back();
     else if (stage_==Stage::edit || (stage_==Stage::review && (!plan_->preview().confirmation || confirmed))) start();
@@ -211,9 +287,20 @@ void Wizard::start() {
     } catch (...) { stage_=Stage::failed; message_="Не удалось подготовить рабочий поток. Закройте мастер и попробуйте снова."; }
 }
 bool Wizard::poll() {
+#ifdef NMSDK_SETUP_LAUNCH
+    if (stage_==Stage::live) return start_->poll();
+#endif
     if (!busy() || task_.wait_for(std::chrono::milliseconds(0))!=std::future_status::ready) return false;
     try {
         auto result=task_.get();
+#ifdef NMSDK_SETUP_LAUNCH
+        if (result.success && plan_ && !result.plan && plan_->request().action!=Operation::remove &&
+            plan_->request().action!=Operation::verify) {
+            activated_=plan_;
+            form.mode=0;
+            if (form.text[Personal].empty()) form.text[Personal]=(plan_->request().store.parent/"NeuroModelerData").u8string();
+        }
+#endif
         plan_=result.plan;
         message_=std::move(result.message);
         if (stop_ && plan_) { plan_.reset(); message_="Проверка отменена."; stage_=Stage::failed; }

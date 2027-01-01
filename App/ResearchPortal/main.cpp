@@ -1,3 +1,4 @@
+#include "SetupChannel.h"
 #include "PilotDataReader.h"
 #include "PortalServer.h"
 #include <QCommandLineParser>
@@ -52,7 +53,12 @@ int main(int argc, char **argv)
                       QStringLiteral("folder"), QCoreApplication::applicationDirPath() + "/data"});
     parser.addOption({QStringLiteral("workspace"), QStringLiteral("Connect to a separate local dispatcher."),
                       QStringLiteral("absolute-directory")});
+    QCommandLineOption managed("setup-session","Use private setup control pipes.");
+    managed.setFlags(QCommandLineOption::HiddenFromHelp);
+    parser.addOption(managed);
     parser.process(app);
+    const bool controlled=parser.isSet(managed);
+    if (controlled && !NMSDK::portal::SetupChannel::valid()) return 64;
     bool valid = false;
     const auto port = parser.value("port").toUShort(&valid);
     const auto workspace = parser.value("workspace");
@@ -115,6 +121,8 @@ int main(int argc, char **argv)
         std::fprintf(stderr, "Local portal failed: %s\n", qPrintable(server.errorString()));
         return 5;
     }
+    NMSDK::portal::SetupChannel stop;
+    if (controlled) stop.watch([&]{ server.close(); stop.reply(true); });
     std::printf("%s\n", server.url().toEncoded().constData());
     std::fflush(stdout);
     return app.exec();

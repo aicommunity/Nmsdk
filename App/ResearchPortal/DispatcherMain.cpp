@@ -1,3 +1,4 @@
+#include "SetupChannel.h"
 #include "RunQueue.h"
 #include "ComputeClient.h"
 #include "IrisSeries.h"
@@ -112,7 +113,12 @@ int main(int argc, char** argv)
     parser.addOption({"fig5","Approved Fig5 input directory containing project.ini.","folder"});
     parser.addOption({"data-dir","Approved archive directory.","folder",
                       QCoreApplication::applicationDirPath() + "/data"});
+    QCommandLineOption managed("setup-session","Use private setup control pipes.");
+    managed.setFlags(QCommandLineOption::HiddenFromHelp);
+    parser.addOption(managed);
     parser.process(app);
+    const bool controlled=parser.isSet(managed);
+    if (controlled && !NMSDK::portal::SetupChannel::valid()) return 64;
     if (!parser.positionalArguments().isEmpty()) parser.showHelp(2);
     for (const auto* key : {"workspace","console","fig5"}) {
         const auto value = QDir::fromNativeSeparators(parser.value(key));
@@ -167,7 +173,13 @@ int main(int argc, char** argv)
     if (parser.isSet("servers") && (parser.values("servers").size() != 1 ||
         !computes.open(parser.value("servers"),project))) return fail("Invalid or unsupported compute server configuration");
     RunQueue queue(workspace,executable.canonicalFilePath(),project,reference);
-    if (!queue.open(error)) return fail(error);
+    if (!queue.open(error,controlled)) {
+        if (controlled && error=="Manual dispatcher start required") {
+            std::puts("QUEUE_PENDING");
+            std::fflush(stdout);
+        }
+        return fail(error);
+    }
 
     IrisSeries irisRuns(workspace,executable.canonicalFilePath(),irisProfile,queue.fingerprint());
     DesktopDirectory desktops;
@@ -180,6 +192,19 @@ int main(int argc, char** argv)
     if (!server.listen(name)) return fail(server.errorString());
     QObject::connect(&server,&QLocalServer::newConnection,&app,[&] {
         while (auto* connection = server.nextPendingConnection()) serve(connection,queue,desktops,openings,irisRuns,computes);
+    });
+    SetupChannel stop;
+    if (controlled) stop.watch([&]{
+        if (!queue.safeToClose() || openings.opening() || irisRuns.pending()) return stop.reply(false);
+        // Inspect Iris on its own thread. Recheck all writers on the event loop
+        // before closing the endpoint, to include arrivals during the read.
+        irisRuns.process({{"action","irisStatus"}},[&](const QJsonObject& response) {
+            const auto state=response.value("run").toObject().value("state").toString();
+            const auto idle=response.value("ok").toBool() && !iris::active(state) &&
+                !irisRuns.pending() && !openings.opening() && queue.safeToClose();
+            if (idle) server.close();
+            stop.reply(idle);
+        });
     });
     std::printf("READY\n");
     std::fflush(stdout);

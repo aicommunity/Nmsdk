@@ -1,5 +1,8 @@
 #pragma once
 #include "SetupModel.h"
+#ifdef NMSDK_SETUP_LAUNCH
+#include "Start.h"
+#endif
 #include <atomic>
 #include <future>
 #include <mutex>
@@ -8,10 +11,10 @@ namespace nm::setup::wizard {
 using namespace model;
 
 // One persistent form. Rebuild only the visible rows after changing the operation.
-enum Field { ActionId, Format, Platform, Destination, Medium, Pins, Origin, Scratch, Count };
+enum Field { ActionId, Format, Platform, StartMode, Destination, Medium, Pins, Origin, Scratch, Personal, Count };
 struct Form {
     std::string text[Count];
-    int action = 0, format = 0, platform = 0;
+    int action = 0, format = 0, platform = 0, mode = 0;
     bool addon = false;
 };
 struct Row {
@@ -20,7 +23,7 @@ struct Row {
     std::vector<std::string> options;
     bool directory = false;
 };
-enum class Stage { edit, reading, review, working, done, failed };
+enum class Stage { edit, reading, review, working, done, failed, live };
 struct Page {
     std::string header, note, details, next, back;
     bool ask = false;
@@ -45,6 +48,9 @@ public:
     void back();
     bool advance(bool confirmed); // true requests closing a successful wizard
     void cancel();
+    bool closeRequested();
+    bool browse() const;
+    void browseFailed();
 private:
     struct Result { std::shared_ptr<Plan> plan; std::string message; bool success = false; };
     Stage stage_ = Stage::edit;
@@ -55,6 +61,11 @@ private:
     Progress progress_;
     std::atomic<bool> stop_{false};
     void start();
+#ifdef NMSDK_SETUP_LAUNCH
+    std::shared_ptr<Plan> activated_;
+    std::unique_ptr<Start> start_;
+    bool browserFailed_=false;
+#endif
 };
 const char* confirmation();
 std::string quantity(std::uint64_t bytes);

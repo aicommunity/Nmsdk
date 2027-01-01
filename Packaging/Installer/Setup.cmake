@@ -2,7 +2,9 @@
 add_library(NeuroModelerSetupModel STATIC SetupModel.h SetupModel.cpp)
 target_link_libraries(NeuroModelerSetupModel PUBLIC NeuroModelerLite)
 add_executable(NeuroModelerSetup SetupMain.cpp)
-target_link_libraries(NeuroModelerSetup PRIVATE NeuroModelerSetupModel)
+include("${CMAKE_CURRENT_LIST_DIR}/../Launcher/Engine.cmake")
+target_compile_definitions(NeuroModelerSetup PRIVATE NMSDK_SETUP_LAUNCH=1)
+target_link_libraries(NeuroModelerSetup PRIVATE NeuroModelerSetupModel NeuroModelerLaunchEngine)
 
 if(BUILD_TESTING)
     add_executable(InstallSetupModelTest tests/InstallSetupModelTest.cpp)

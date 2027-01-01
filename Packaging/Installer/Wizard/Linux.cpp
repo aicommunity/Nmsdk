@@ -1,5 +1,7 @@
 #include "Wizard.h"
 #include <QApplication>
+#include <QDesktopServices>
+#include <QUrl>
 #include <QComboBox>
 #include <QCheckBox>
 #include <QDialog>
@@ -58,6 +60,7 @@ class Window final : public QDialog {
             if (auto combo=qobject_cast<QComboBox*>(box)) {
                 if (row.id==ActionId) f.action=combo->currentIndex();
                 if (row.id==Format) f.format=combo->currentIndex();
+                if (row.id==StartMode) f.mode=combo->currentIndex();
                 if (row.id==Platform) f.platform=combo->currentIndex();
             } else if (auto pins=qobject_cast<QPlainTextEdit*>(box)) f.text[row.id]=value(pins->toPlainText());
             else f.text[row.id]=value(static_cast<QLineEdit*>(box)->text());
@@ -88,7 +91,7 @@ class Window final : public QDialog {
             if (!row.options.empty()) {
                 auto combo=new QComboBox;
                 for (auto& s : row.options) combo->addItem(q(s));
-                combo->setCurrentIndex(id==ActionId?wizard.form.action:id==Format?wizard.form.format:wizard.form.platform);
+                combo->setCurrentIndex(id==ActionId?wizard.form.action:id==Format?wizard.form.format:id==StartMode?wizard.form.mode:wizard.form.platform);
                 connect(combo,qOverload<int>(&QComboBox::activated),this,[this,id](int) {
                     read(); if (id!=Platform) render(id);
                 });
@@ -151,15 +154,17 @@ class Window final : public QDialog {
         back->setVisible(!page.back.empty());
         closeButton->setText(wizard.busy()?QStringLiteral("Прервать"):QStringLiteral("Отмена"));
         closeButton->setEnabled(true);
-        closeButton->setVisible(wizard.stage()!=Stage::done);
+        closeButton->setVisible(wizard.stage()!=Stage::done && wizard.stage()!=Stage::live);
         if (boxes[focus]) boxes[focus]->setFocus();
+        else if (boxes[StartMode]) boxes[StartMode]->setFocus();
         else if (wizard.busy()) closeButton->setFocus();
         else if (confirm) confirm->setFocus();
         else next->setFocus();
     }
     void reject() override {
         if (wizard.busy()) {wizard.cancel();closeButton->setEnabled(false);}
-        else QDialog::reject();
+        else if (wizard.closeRequested()) QDialog::reject();
+        else render();
     }
     void tick() {
         if (wizard.poll()) render();
@@ -196,7 +201,20 @@ public:
                 "QPushButton#next:enabled{color:white; background:#12675b; border:2px solid #12675b;border-radius:4px;}"
                 "QPushButton#next:focus{border:2px solid #d5ab45;}");
         connect(next,&QPushButton::clicked,this,[this] {
-            if (wizard.stage()==Stage::edit) read();
+            if (wizard.stage()==Stage::edit || wizard.stage()==Stage::done) read();
+#ifdef NMSDK_SETUP_LAUNCH
+            if (wizard.stage()==Stage::live) {
+                if (wizard.browse()) {
+#ifdef NM_START_TEST
+                    ++browserRequests;
+#else
+                    if (!QDesktopServices::openUrl(QUrl(q(localUrl),QUrl::StrictMode))) wizard.browseFailed();
+#endif
+                }
+                render();
+                return;
+            }
+#endif
             if (wizard.advance(confirm && confirm->isChecked())) accept();
             else render();
         });
@@ -208,6 +226,10 @@ public:
         resize(QSize(780,770).boundedTo(QGuiApplication::primaryScreen()->availableSize()-QSize(30,60)));
     }
 #ifdef NM_WIZARD_TEST
+#ifdef NM_START_TEST
+    int browserRequests=0;
+    void closeWhileBusy(){ close(); if (!isVisible()) throw std::runtime_error("window closed while busy"); }
+#endif
     Wizard& task(){ return wizard; }
     void pulse(){ tick(); }
     void put(Field id,const std::string& text){
@@ -251,7 +273,11 @@ int run(const fs::path& medium) {
     window.show();
     if (qgetenv("WIZARD_TEST_TARGET")=="linux-x64-qt6") window.choose(Platform,1);
     std::cout << "Qt " << qVersion() << " offscreen\n";
+#ifdef NM_START_TEST
+    return checkStart(window);
+#else
     return check(window);
+#endif
 #else
     window.exec();return 0;
 #endif

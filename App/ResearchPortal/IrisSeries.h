@@ -16,6 +16,7 @@ public:
     void process(const QJsonObject& request, std::function<void(const QJsonObject&)> reply);
     static int supervise(const QString& folder, const QString& executable, const QString& requestHash);
 
+    bool pending() const { return outstanding_!=0; }
 private:
     QJsonObject handle(const QJsonObject& request);
     QJsonObject latest() const;

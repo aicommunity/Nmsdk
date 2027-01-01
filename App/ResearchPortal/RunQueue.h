@@ -26,7 +26,8 @@ class RunQueue final : public QObject {
 public:
     RunQueue(QString workspace, QString executable, QString fig5, QJsonArray reference,
              std::optional<SharedFig5> shared = std::nullopt);
-    bool open(QString& error);
+    bool open(QString& error, bool requireManualResume = false);
+    bool safeToClose() const;
     QString fingerprint() const { return queueId(); }
     void handle(DesktopDirectory& desktops, const QJsonObject& command, DesktopDirectory::Reply reply);
     // The service checks ownership and approves the parent before a new submission.
