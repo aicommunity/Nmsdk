@@ -168,6 +168,35 @@ class Delivery(unittest.TestCase):
         self.assertEqual({k:v for k,v in a.items() if k != "report"},
                          {k:v for k,v in b.items() if k != "report"})
 
+    def test_second_windows(self):
+        data = self.data
+        w = data["secondWindows"]
+        self.assertEqual((w["host"], w["qt"], w["version"]), ("W08", "5.15.2", data["publicPaths"]["version"]))
+        self.assertEqual((w["records"], w["passed"]), (17, 6))
+        self.assertIs(w["installed"], False)
+        self.assertIs(w["releaseAuthorized"], False)
+        paths = w["paths"]
+        self.assertIs(paths["clean"], True)
+        self.assertEqual(paths["flagged"], {})
+        self.assertEqual(paths["counts"], data["publicPaths"]["current"]["Win"]["counts"])
+        symbols = w["symbols"]
+        self.assertEqual(symbols["programs"]["pdb"], {"absent": 7})
+        for role, count in (("runtimeDlls", 74), ("portalDlls", 5)):
+            self.assertEqual(symbols[role]["pdb"]["absolute"], count)
+            self.assertEqual(sum(symbols[role]["pdb"].values()), symbols[role]["files"])
+        probe = w["preflight"]
+        for value in (w["summary"], w["ctest"], probe["summary"], probe["report"]):
+            check_sha(value)
+        self.assertEqual(probe["required"], data["preflight"]["Win"]["msvc"])
+        self.assertEqual(probe["recipe"], data["preflight"]["Win"]["recipe"])
+        self.assertEqual(probe["version"], data["preflight"]["version"])
+        self.assertNotEqual(probe["found"], probe["required"])
+        self.assertEqual((probe["exit"], probe["status"]), (1, "refused"))
+        self.assertEqual(probe["matched"], {"tools": 2, "system": 13})
+        self.assertEqual(sorted(probe["different"]), ["cl.exe", "link.exe"])
+        self.assertIs(probe["compiled"], False)
+        self.assertIs(probe["started"], False)
+
     def test_trial_media(self):
         d = self.data
         self.assertEqual(d["scope"], ["14.01", "14.02", "14.03"])

@@ -217,6 +217,12 @@ Full работал без сети. Для Lite запустили сервер
 
 Для внутреннего набора 0.0.0.7 подготовлена [предварительная проверка](../../Packaging/Relink/README.md). На Windows совпали четыре инструмента и 13 библиотек. Пример использовал 298 заголовков. На L11 и L12 сверены 369 системных заголовков. Пример включил 228 заголовков и дал одинаковый исполняемый файл на обеих машинах. Пробные программы не запускались. Успех предварительной проверки не подтверждает установку компилятора с нуля или совместимость с более поздними версиями Developer.
 
+### Проверка Developer на втором компьютере Windows
+
+На W08 с Qt 5.15.2 и MSVC 14.44.35207 сборка открытого профиля Developer 0.0.0.9 прошла все шесть проверок. В 734 объектных файлах, 16 статических библиотеках и семи программах заданные пути не найдены. Проведена отдельная проверка записей о расположении отладочных символов. В семи программах таких записей не обнаружено. Абсолютные пути к файлам PDB есть в 74 из 75 динамических библиотек в каталоге приложений и во всех пяти в каталоге портала. Проверялись каталоги сборки. Состав дистрибутива и допустимость включения конкретных библиотек предстоит подтвердить отдельно.
+
+На этом же компьютере предварительная проверка внутреннего набора 0.0.0.7 выявила различие версий компилятора. Совпали все 13 библиотек и два из четырёх инструментов. Контрольные суммы `cl.exe` и `link.exe` отличались от требуемых для MSVC 14.52.37025. Проверка завершилась до компиляции. Сборка приложения из исходников и повторная компоновка учебного компонента с готовыми объектными файлами предъявляют разные требования к среде.
+
 ### Повторная проверка
 
 [Подготовка пакетов](../../Packaging/README.md) описывает команды для испытаний Full и перехода между двумя версиями. Для проверки ведомости запустите в корне проекта следующие команды.
@@ -254,5 +260,7 @@ Two automated L11 Full 0.0.0.3 installations opened the Designer and Fig5 throug
 Two L12 packaging runs for 0.0.0.9 produced identical Full, Lite and layout digests. The offline Full trial passed all 19 expected outcomes, including the missing-component refusal. It covered Fig5 signals, the Iris2022 configuration, 24 example ticks, offscreen Designer and data preservation on uninstall. This trial did not install Lite. A subsequent matrix stride clarification removed all five warnings when recompiling the four affected units. The regression covered 39,366 resizes on each platform and a separate Linux UBSan run. It excludes extreme allocation sizes.
 
 The private 0.0.0.7 preflight checked four Windows tools and 13 libraries. Both Linux hosts matched all 369 system headers and produced the same C++20 probe binary. No probe or product was run in this check.
+
+W08 built the 0.0.0.9 Developer profile with MSVC 14.44.35207 and passed six tests. The program images had no PDB references. Absolute PDB paths appeared in 74 of 75 runtime DLLs and all five portal DLLs in the build tree. The 0.0.0.7 relink inventory stopped before compiling because the compiler and linker differed from the pinned 14.52.37025 tools. No installation was attempted in this check.
 
 The clean Windows guest was powered off during GUI startup and testing is deferred. Its earlier checks are partial. On the unmodified Ubuntu Core 22 filesystem, the [Full companion](../../Packaging/LinuxFull/README.md) and a private Lite trial for 0.0.0.4 supplied 31 additional libraries on the medium. Starting Setup directly still returned 127. Both console trials reproduced Fig5 and Example01. Lite used a loopback server and a temporary copy of the certificate bundle. A clean Core 22 desktop and an external delivery server remain untested. Full 0.0.0.6 repeated the console checks on a Windows and a Linux host with preinstalled software. Linux additionally exercised the Designer with an external offscreen plugin. The [test instructions](../../Packaging/README.md) cover reproducing the trials. The consistency checks above neither install software nor authorize publication.
