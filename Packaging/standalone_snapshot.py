@@ -128,11 +128,12 @@ def applications(folder, system, version, snapshot, report, report_pin):
     return result
 
 
-def linux_archive(path, outer, medium):
+def linux_archive(path, outer, medium, *, kind="Standalone"):
     """Write Linux permissions into tar, independent of the producer filesystem."""
     require(digest((boot.HERE/'StartNeuroModeler.in').read_text(encoding='utf-8').encode()) ==
             '9d574454168908e1929828216db64c41ba2641d1d4765d4ed4f642980ed6e972',
             'Review the Linux startup script')
+    require(kind in ('Standalone', 'Lite', 'Full'), 'Unexpected archive kind')
     files = dict(outer)
     with zipfile.ZipFile(medium) as z:
         files.update({'Medium/' + name: z.read(name) for name in z.namelist()})
@@ -142,7 +143,7 @@ def linux_archive(path, outer, medium):
     with path.open('xb') as f, GzipFile(filename='', fileobj=f, mode='wb', mtime=0, compresslevel=5) as gz, \
             tarfile.open(fileobj=gz, mode='w|', format=tarfile.USTAR_FORMAT) as tar:
         for key in names:
-            ent = tarfile.TarInfo('Standalone/' + key if key else 'Standalone')
+            ent = tarfile.TarInfo(kind + '/' + key if key else kind)
             if key in files:
                 ent.mode = 0o500 if key in (boot.START, 'Medium/' + boot.BOOT) else 0o400
                 ent.size = len(files[key])
@@ -154,7 +155,8 @@ def linux_archive(path, outer, medium):
     with tarfile.open(path, 'r:gz') as tar:
         actual = []
         for ent in tar:
-            key = ent.name.removeprefix('Standalone').removeprefix('/')
+            require(ent.name == kind or ent.name.startswith(kind + '/'), 'Wrong archive root')
+            key = ent.name.removeprefix(kind).removeprefix('/')
             actual.append(key)
             if key in files:
                 require(ent.isfile() and tar.extractfile(ent).read() == files[key], 'Changed tar entry')
