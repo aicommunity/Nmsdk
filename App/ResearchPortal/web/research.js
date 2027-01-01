@@ -565,6 +565,14 @@ function detail({work:w,item:x}){
   if(x.lesson)card.append(wrap('div','rsPractice',el('h3','','Самостоятельная работа с архивом'),
     para('Откройте сохранённые данные и проверьте вывод. Для выполнения упражнения новый расчёт не требуется.'),actionLink(x)));
   else card.append(el('p','rsSmall','Это задание разбирают по сохранённым материалам. Запуск расчёта на этой странице не предусмотрен.'));
+  if($('course')){
+    const exercise={
+      '28.01':['04/04a','04 · Измерить задержку первого разряда'],
+      '30.01':['05/05a','05 · Сопоставить этапы 4 и 5'],
+      '30.05':['05','05 · Исследовать изменение структуры при обучении']
+    }[x.id];
+    if(exercise)card.append(link('#course/'+exercise[0],'Перейти к теме курса '+exercise[1],'quiet'));
+  }
   const links=el('div','rsSiblings');
   for(const s of w.experiments)if(s!==x)links.append(link(route(s.id),s.id+' · '+s.question));
   const source=provenance(w,x);
