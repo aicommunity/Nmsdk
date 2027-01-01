@@ -80,6 +80,8 @@
 
 [Выбор компонентов](Components.md) описывает отдельный установщик NeuroModeler, изменяемые наборы Lite и Full и сверку штатных примеров. [Испытание каждого флажка](ComponentTrials.md) включает проверку начальной настройки моделей. [Проверка сохранённых проектов](ProjectReopening.md) показывает, как меняется структура при коротком запуске. [Сверка 340 проектов](ExampleSet.md) охватывает все три вида поставки на Windows и Linux. [Проверка веб-разделов](WebParts.md) охватывает все семь сочетаний курса, публикаций и управления. [Испытание Lite и Full](Modular.md) показывает, какие архивы получены и что сохранилось после смены состава.
 
+[Переход между версиями](EditionTransfer.md) описывает отдельную установку, обновление Full, возврат к прежней версии и сохранность журнала в браузере. Для [проектов из 1.2.4.2](ActualTransfer.md) проверен перенос файлов в новую установку.
+
 [Установка и восстановление](Delivery.md) показывает, для каких сборок проверены запуск, обновление и сохранность результатов. [Ведомость](DeliveryEvidence.json) связывает архивы с измерениями и отмечает ограничения чистых систем.
 
 [Прямые расчёты между рабочими местами и серверами](NetworkTrials.md) показывают, как проверены остановка службы, восстановление задания и независимый повтор.
@@ -208,6 +210,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Practice evidence](Practice.md) explains separate checks for the browser, desktop, console and remote services.
 
 [Component selection](Components.md) covers the standalone installer, editable Lite and Full presets, and the example inventory. [Individual selections and project checks](ComponentTrials.md) include a review of initialization warnings. [Saving and reopening](ProjectReopening.md) compares the exported graphs. [The approved example inventory](ExampleSet.md) covers all 340 projects across six media. [Web sections](WebParts.md) covers all seven combinations of course, publications and control. [Component media trials](Modular.md) document the actual downloads and retained selections.
+
+[Edition transitions](EditionTransfer.md) covers separate desktop installations, Full updates, rollback and browser history. The [1.2.4.2 transfer](ActualTransfer.md) checks two archived projects.
 
 [Installation and recovery](Delivery.md) links the [trial evidence](DeliveryEvidence.json) to package versions and describes the clean-system limitations.
 

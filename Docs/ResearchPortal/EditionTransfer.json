@@ -1,0 +1,403 @@
+{
+  "amplitude": 0.5,
+  "cleanSystem": false,
+  "commands": 164,
+  "control": {
+    "raw": "a6a233b36099c71c71ade807e46018098119651a9d537f4d77bba591c22a64db",
+    "traces": {
+      "CSNM": "41f322cb378e6e5856ee378591d35838437a3d7d1c4100159907717bd01b4df5",
+      "IaF": "1ac1d95042da2a4e219e60228dafba8237e34f663e4558ce40b51e8d6a9d2807",
+      "PGenerator": "65d213e20d1d395b52dba3eccc9e5065a0a44a76818f9226df60bba1a2e29620"
+    }
+  },
+  "courseHistory": {
+    "linux": {
+      "attempts": 2,
+      "available": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "browser": "161.0.8219.4",
+      "checkedReload": true,
+      "codes": [
+        0,
+        75,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "disabledStatus": 404,
+      "driver": "aa241982f8da9eefc9690d8a158cb54700d3fab7845dfc05367e710700899995",
+      "node": "6ed25b3b5f44fc7cc4802bd4e71535b0a55a0b693f4d60c7f134b0ee06042a33",
+      "origin": "http://127.0.0.1:18724",
+      "programFiles": [
+        2464,
+        2572,
+        2464,
+        2572,
+        67,
+        2572,
+        2572
+      ],
+      "raw": "102a527b791d530e810284373160b4d7bb3356e38da68e5c980c5b4b56bdc145",
+      "record": "36079b4da663b81ea9c5d6d472e565d5a9a59a85934eded63aee735cfa4adb4c",
+      "screenshots": {
+        "01": "3c4487a16d78763ada79e3052ac211b425841c1cff84e45c53f0d1550769ab47",
+        "01-after-refusal": "3c4487a16d78763ada79e3052ac211b425841c1cff84e45c53f0d1550769ab47",
+        "02": "3c4487a16d78763ada79e3052ac211b425841c1cff84e45c53f0d1550769ab47",
+        "03": "3c4487a16d78763ada79e3052ac211b425841c1cff84e45c53f0d1550769ab47",
+        "04": "3c4487a16d78763ada79e3052ac211b425841c1cff84e45c53f0d1550769ab47",
+        "05": "53d56f06874e256367a781ad2a940553c8443f6a8c88ba2bd0a009a2469e4715",
+        "06": "3c4487a16d78763ada79e3052ac211b425841c1cff84e45c53f0d1550769ab47",
+        "07": "3c4487a16d78763ada79e3052ac211b425841c1cff84e45c53f0d1550769ab47"
+      },
+      "unsavedWhileBusy": true
+    },
+    "windows": {
+      "attempts": 2,
+      "available": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "browser": "161.0.8219.4",
+      "checkedReload": true,
+      "codes": [
+        0,
+        75,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "disabledStatus": 404,
+      "driver": "aa241982f8da9eefc9690d8a158cb54700d3fab7845dfc05367e710700899995",
+      "node": "b1ace379282a421fdd144e7b4b6870bec23daba268f8919e3405b307d7c5500e",
+      "origin": "http://127.0.0.1:18724",
+      "programFiles": [
+        2413,
+        2521,
+        2413,
+        2521,
+        60,
+        2521,
+        2521
+      ],
+      "raw": "217079dec2ea14647de65411d50175eb9c6585d3d90b57f697d7b410843f1719",
+      "record": "977ef95343ed3dec0fcc4958a51f314af945d28409720b00ba5205e5fbc41ae6",
+      "screenshots": {
+        "01": "a69474e767b0a68a57ce9d8ad3d9f515791a20856ab30c0028ab484f08a141aa",
+        "01-after-refusal": "a69474e767b0a68a57ce9d8ad3d9f515791a20856ab30c0028ab484f08a141aa",
+        "02": "a69474e767b0a68a57ce9d8ad3d9f515791a20856ab30c0028ab484f08a141aa",
+        "03": "a69474e767b0a68a57ce9d8ad3d9f515791a20856ab30c0028ab484f08a141aa",
+        "04": "a69474e767b0a68a57ce9d8ad3d9f515791a20856ab30c0028ab484f08a141aa",
+        "05": "573ac82515286787b781eb35b52f5cc2d7314744b74be9d223fe958c0e07cec1",
+        "06": "a69474e767b0a68a57ce9d8ad3d9f515791a20856ab30c0028ab484f08a141aa",
+        "07": "a69474e767b0a68a57ce9d8ad3d9f515791a20856ab30c0028ab484f08a141aa"
+      },
+      "unsavedWhileBusy": true
+    }
+  },
+  "independentReview": false,
+  "platforms": {
+    "linux": {
+      "base": {
+        "calculations": 4,
+        "commands": 23,
+        "difference": {
+          "added": 108,
+          "addedDigest": "a22ebacae5dbf71d4c9fcbe907afd8b648e3b3826b870b4799ab117a69211627",
+          "changed": [
+            "Portal/Linux/NeuroModelerCompute",
+            "Portal/Linux/NeuroModelerDispatcher",
+            "Portal/Linux/NeuroModelerPortal"
+          ],
+          "missing": []
+        },
+        "files": [
+          2464,
+          2572,
+          2464,
+          2572
+        ],
+        "latest": "d11ed93701686299065be29040442d873da65635bf88a3e9bf28a9f18a67f45f",
+        "pages": [
+          "3787d6c6eb6287bcc98ef9b00e567e0f9bfc5c2aa75b08ecc99413e255dc1385",
+          "8235839aff72661b59137880f001870c20aebad96284d5728530cad64c5e4a5c",
+          "3787d6c6eb6287bcc98ef9b00e567e0f9bfc5c2aa75b08ecc99413e255dc1385",
+          "8235839aff72661b59137880f001870c20aebad96284d5728530cad64c5e4a5c"
+        ],
+        "parameters": "27006472e91634c51340b29a486a9fbfef661e18531cd44c62fef3925ab2c393",
+        "previous": "94d9b2669067cbbb234bd67d24417043a4607c971bd812296389710230983cac",
+        "previousTool": "cb77f7aa651152181207bdd94bfe7cc41381d77070096fb3037a927784ccd907",
+        "protected": 20,
+        "pulses": [],
+        "raw": "c954567971ccf79233611bf1373789daaa67ab6ff00e45d6e1167c61fa54d78b",
+        "removals": {
+          "07-remove-full": {
+            "preserved": 5098,
+            "removed": 5036,
+            "snapshot": "797e187cdee8713c3d25176b5fc067a55937163e89d51480973516d94f93b6ed"
+          }
+        },
+        "responses": [
+          189,
+          189
+        ]
+      },
+      "developer": {
+        "calculations": 4,
+        "commands": 30,
+        "difference": {
+          "added": 108,
+          "addedDigest": "a22ebacae5dbf71d4c9fcbe907afd8b648e3b3826b870b4799ab117a69211627",
+          "changed": [
+            "Portal/Linux/NeuroModelerCompute",
+            "Portal/Linux/NeuroModelerDispatcher",
+            "Portal/Linux/NeuroModelerPortal"
+          ],
+          "missing": []
+        },
+        "files": [
+          2464,
+          2599,
+          2707,
+          2599,
+          2707
+        ],
+        "latest": "d11ed93701686299065be29040442d873da65635bf88a3e9bf28a9f18a67f45f",
+        "pages": [
+          "3787d6c6eb6287bcc98ef9b00e567e0f9bfc5c2aa75b08ecc99413e255dc1385",
+          "8235839aff72661b59137880f001870c20aebad96284d5728530cad64c5e4a5c",
+          "3787d6c6eb6287bcc98ef9b00e567e0f9bfc5c2aa75b08ecc99413e255dc1385",
+          "8235839aff72661b59137880f001870c20aebad96284d5728530cad64c5e4a5c"
+        ],
+        "parameters": "27006472e91634c51340b29a486a9fbfef661e18531cd44c62fef3925ab2c393",
+        "previous": "94d9b2669067cbbb234bd67d24417043a4607c971bd812296389710230983cac",
+        "previousTool": "cb77f7aa651152181207bdd94bfe7cc41381d77070096fb3037a927784ccd907",
+        "protected": 24,
+        "pulses": [
+          "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+          "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+          "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+          "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e"
+        ],
+        "raw": "a2fdfdafb8aae155b904f588fcc2661de34a87db45a7244a89d51fc60cc75ef7",
+        "removals": {
+          "07-remove-full": {
+            "preserved": 5406,
+            "removed": 7770,
+            "snapshot": "58a7522249cfed74e4aa9b2c6e2f5b730fe17acdb8189f6da768788d942058a6"
+          }
+        },
+        "responses": [
+          189,
+          189
+        ]
+      },
+      "standalone": {
+        "calculations": 5,
+        "commands": 29,
+        "difference": {
+          "added": 0,
+          "addedDigest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "changed": [],
+          "missing": []
+        },
+        "files": [
+          2453,
+          2453,
+          2516,
+          2453,
+          2453
+        ],
+        "latest": "d11ed93701686299065be29040442d873da65635bf88a3e9bf28a9f18a67f45f",
+        "pages": [
+          "88a5b0580fea71eb3c50d360597dca10d63282285099f7d1961b8f68be351c30"
+        ],
+        "parameters": "27006472e91634c51340b29a486a9fbfef661e18531cd44c62fef3925ab2c393",
+        "previous": "6e73f363d141ee262de497fd408396d3f3e8af301eb13fc190a233c1bc950f09",
+        "previousTool": "413eda80b6d03bb76653add5035493e590a8f8149fa164bb6962f6683a3ed72c",
+        "protected": 23,
+        "pulses": [],
+        "raw": "a065c7afcd5f09f4589fcd50b0e3af64d27767ee90742a4d463e070be330683c",
+        "removals": {
+          "08-remove-full": {
+            "preserved": 7488,
+            "removed": 4969,
+            "snapshot": "c908393d783a38b6d5a9f5103ab48d4950dbaf54116bc021dfb1ebf1f4ec7e5e"
+          },
+          "10-remove-original": {
+            "preserved": 7499,
+            "removed": 2453,
+            "snapshot": "f7ea6d8de475af2f07130887b33fefc3a74fe0a0823560bbb40e0e9cdf2c12d7"
+          }
+        },
+        "responses": [
+          189
+        ]
+      }
+    },
+    "windows": {
+      "base": {
+        "calculations": 4,
+        "commands": 23,
+        "difference": {
+          "added": 108,
+          "addedDigest": "a22ebacae5dbf71d4c9fcbe907afd8b648e3b3826b870b4799ab117a69211627",
+          "changed": [
+            "Portal/Win/NeuroModelerCompute.exe",
+            "Portal/Win/NeuroModelerDispatcher.exe",
+            "Portal/Win/NeuroModelerPortal.exe"
+          ],
+          "missing": []
+        },
+        "files": [
+          2413,
+          2521,
+          2413,
+          2521
+        ],
+        "latest": "4f65897138d818f8f3e136bbe7cfaedcd3c2fd7eac3c99827a326d24dddee12d",
+        "pages": [
+          "3787d6c6eb6287bcc98ef9b00e567e0f9bfc5c2aa75b08ecc99413e255dc1385",
+          "8235839aff72661b59137880f001870c20aebad96284d5728530cad64c5e4a5c",
+          "3787d6c6eb6287bcc98ef9b00e567e0f9bfc5c2aa75b08ecc99413e255dc1385",
+          "8235839aff72661b59137880f001870c20aebad96284d5728530cad64c5e4a5c"
+        ],
+        "parameters": "27006472e91634c51340b29a486a9fbfef661e18531cd44c62fef3925ab2c393",
+        "previous": "3d575255aa66abb86ccfcd83a774d9b41ff00cc931d66e7b23607f7dd2ae31c9",
+        "previousTool": "b79a246b16d31675d2a5548e53682dc6d7cb2a6c9cbff819ee8531a84b018b34",
+        "protected": 20,
+        "pulses": [],
+        "raw": "2506baa44d432f5741c1daba195c79c9d946be22e88c6fc08a577aa36dabe014",
+        "removals": {
+          "07-remove-full": {
+            "preserved": 4995,
+            "removed": 4934,
+            "snapshot": "c468dba6f1beaf67a0eee3e61b37d1194948ca184d6657272b9a2f3b08501bb8"
+          }
+        },
+        "responses": [
+          189,
+          189
+        ]
+      },
+      "developer": {
+        "calculations": 4,
+        "commands": 30,
+        "difference": {
+          "added": 108,
+          "addedDigest": "a22ebacae5dbf71d4c9fcbe907afd8b648e3b3826b870b4799ab117a69211627",
+          "changed": [
+            "Portal/Win/NeuroModelerCompute.exe",
+            "Portal/Win/NeuroModelerDispatcher.exe",
+            "Portal/Win/NeuroModelerPortal.exe"
+          ],
+          "missing": []
+        },
+        "files": [
+          2413,
+          2503,
+          2611,
+          2503,
+          2611
+        ],
+        "latest": "4f65897138d818f8f3e136bbe7cfaedcd3c2fd7eac3c99827a326d24dddee12d",
+        "pages": [
+          "3787d6c6eb6287bcc98ef9b00e567e0f9bfc5c2aa75b08ecc99413e255dc1385",
+          "8235839aff72661b59137880f001870c20aebad96284d5728530cad64c5e4a5c",
+          "3787d6c6eb6287bcc98ef9b00e567e0f9bfc5c2aa75b08ecc99413e255dc1385",
+          "8235839aff72661b59137880f001870c20aebad96284d5728530cad64c5e4a5c"
+        ],
+        "parameters": "27006472e91634c51340b29a486a9fbfef661e18531cd44c62fef3925ab2c393",
+        "previous": "3d575255aa66abb86ccfcd83a774d9b41ff00cc931d66e7b23607f7dd2ae31c9",
+        "previousTool": "b79a246b16d31675d2a5548e53682dc6d7cb2a6c9cbff819ee8531a84b018b34",
+        "protected": 24,
+        "pulses": [
+          "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+          "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+          "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+          "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa"
+        ],
+        "raw": "b3d5c9cfedc1f195672a548a2abfa4ca4a76a698c1520344920e6ab839e7c84c",
+        "removals": {
+          "07-remove-full": {
+            "preserved": 5212,
+            "removed": 7527,
+            "snapshot": "84c2421af7f66e8cee71299fc208ec4692e3bcd750ab45b9578fa0ea9058f8b8"
+          }
+        },
+        "responses": [
+          189,
+          189
+        ]
+      },
+      "standalone": {
+        "calculations": 5,
+        "commands": 29,
+        "difference": {
+          "added": 0,
+          "addedDigest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "changed": [],
+          "missing": []
+        },
+        "files": [
+          2409,
+          2409,
+          2465,
+          2409,
+          2409
+        ],
+        "latest": "4f65897138d818f8f3e136bbe7cfaedcd3c2fd7eac3c99827a326d24dddee12d",
+        "pages": [
+          "88a5b0580fea71eb3c50d360597dca10d63282285099f7d1961b8f68be351c30"
+        ],
+        "parameters": "27006472e91634c51340b29a486a9fbfef661e18531cd44c62fef3925ab2c393",
+        "previous": "1562bb5677b525165dbdf39d193526785d6422a392d6e0cb163e83c0f7be0232",
+        "previousTool": "a24ed9c3f35c3e3bc3bebf35fc1b9a392319e7c8504e3cd1f1f998761d1ea332",
+        "protected": 23,
+        "pulses": [],
+        "raw": "2607b21b8759bfca31ed5e59b002a834763c0cc1eb513a42f90de460f300e705",
+        "removals": {
+          "08-remove-full": {
+            "preserved": 7348,
+            "removed": 4874,
+            "snapshot": "411ce3ea753bd467f73e555f8c67df75ad69599570e79c73828c09233b735979"
+          },
+          "10-remove-original": {
+            "preserved": 7359,
+            "removed": 2409,
+            "snapshot": "ea7e7cdf38c90c141e5a0b9dc25e47c09bc07bc6c3042971509685e865234a72"
+          }
+        },
+        "responses": [
+          189
+        ]
+      }
+    }
+  },
+  "pulseLF": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+  "realLegacyInstall": false,
+  "releaseAuthorized": false,
+  "runs": 26,
+  "samples": 3200
+}
