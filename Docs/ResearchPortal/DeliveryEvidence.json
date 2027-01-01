@@ -1055,6 +1055,64 @@
           "portalExit": 0
         }
       }
+    },
+    "openLinux": {
+      "target": "linux-x64-qt6",
+      "testOnly": true,
+      "userTrial": false,
+      "blocked": {
+        "portal": {
+          "status": "busy",
+          "exit": 75
+        },
+        "designer": {
+          "status": "busy",
+          "exit": 75
+        }
+      },
+      "saved": {
+        "sha256": "3bdde8d208004db756e5b17b4c82c7cac56041690714517a683d25ddcf8ecdee",
+        "files": 7,
+        "amplitude": 0.375,
+        "amplitudeBefore": 1,
+        "channelIndex": 0,
+        "sameDirtyStateAcrossRefusal": true,
+        "reopenedClean": true
+      },
+      "settings": "Qt 6.2.4 offscreen, test profile",
+      "report": "421322cf22af4f2e1d42251021fdded2ef560b9c54e2c03f767d841a0772276e",
+      "bundle": "2b70a9becfcfe779fd8a2e6f20f7e42b8ab297a87708701f1422ccd4ad7549c1",
+      "journal": {
+        "attempt": "2aff8a4e25cd2d86621dcc71826f000a2681d3f0e1f97461973d68ca7e3d3730",
+        "exercise": "04a",
+        "attempts": 1,
+        "browser": "161.0.8219.4",
+        "sameFrameSha256": "e17affac57f82760cfbb309a03f37f317558f92dfdd95000f1c58169dc0fee39"
+      },
+      "packages": {
+        "0.0.0.2": {
+          "layoutSha256": "655149cd3e714642047b6534e9a5f9aadb900ac042a021df77a65cb6cffe1f02",
+          "fullSha256": "db4817196a3a616ae0b548ace7e9cd96b508738448ac16de22c01bd8774a991a",
+          "setupSha256": "b8ea874e866ca1a53d1cca1e4b8ab195b784f5043c9153e37da09c484bbce47c",
+          "portalSha256": "9598fe2e85c6f8d3944ac5d36ae3bcc3ff5385d21adb44d098868f1be18f49cd",
+          "guiSha256": "f957de1740662673a49eb4b48cab1311e2599e78fdd4f9c8d6745a0fd7fcb2ec",
+          "current": "165b89b49ba1f10119c128dcc560a5784f9738beadbdb64e11de0b03c8e04437",
+          "installedFiles": 2410,
+          "guiExit": 143,
+          "portalExit": 143
+        },
+        "0.0.0.3": {
+          "layoutSha256": "0b14e85be48ea5fbc04fb8fe6ea79bdc71a41fc958903d76c933fe613fa41e1c",
+          "fullSha256": "21a14ff2bca4bdb6ccbdb2586500ba637105ae7d3462dc4a9791231bc8beaaa0",
+          "setupSha256": "77099d848c97609915a6be8a6dc4aae5f77f7c7ac0185d34d5b704d67498df88",
+          "portalSha256": "0d5bc93f26ba2e5ed9dde2193b6d3293470f808d4b8a5b3960c308d3cd2c28eb",
+          "guiSha256": "92d55df423b9dfb517a88e2b2c80a76133d9661e5031464c9788887dfdc462b3",
+          "current": "cecb0a1b493a3dac68a4b45eda4b09c4347ffeb9a59178a871c9c2e45e50e98e",
+          "installedFiles": 2410,
+          "guiExit": 143,
+          "portalExit": 0
+        }
+      }
     }
   }
 }

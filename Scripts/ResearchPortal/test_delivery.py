@@ -142,25 +142,45 @@ class Delivery(unittest.TestCase):
 
     def test_open_project_and_course_record(self):
         d = self.data
-        r = d["projectTransfer"]["openWindows"]
+        self.check_transfer("Win", "openWindows", 93,
+            "1d520b8cfb3b4539859d95f898c0eb904a0b5d932d4f7548923fd4cdeddf3571",
+            "f5d1540427303a7adf57d15880a9b6bf6435ce249dffdfe48dd90da92b25cee1")
+        self.check_transfer("L12", "openLinux", 143,
+            "3bdde8d208004db756e5b17b4c82c7cac56041690714517a683d25ddcf8ecdee",
+            "2aff8a4e25cd2d86621dcc71826f000a2681d3f0e1f97461973d68ca7e3d3730")
+        for field in ("report", "bundle"):
+            self.assertNotEqual(d["projectTransfer"]["openWindows"][field],
+                                d["projectTransfer"]["openLinux"][field])
+
+    def check_transfer(self, key, name, stopped, documents, attempt):
+        d = self.data
+        r = d["projectTransfer"][name]
+        self.assertEqual(r["target"], TARGETS[key][0])
+        for h in (r["report"], r["bundle"], r["journal"]["sameFrameSha256"]):
+            check_sha(h)
         self.assertIs(r["userTrial"], False)
         self.assertIs(r["testOnly"], True)
         self.assertEqual(r["blocked"], {k:dict(status="busy",exit=75) for k in ("portal","designer")})
         self.assertEqual((r["journal"]["exercise"], r["journal"]["attempts"]), ("04a", 1))
-        self.assertEqual(r["journal"]["attempt"], "f5d1540427303a7adf57d15880a9b6bf6435ce249dffdfe48dd90da92b25cee1")
+        self.assertEqual(r["journal"]["attempt"], attempt)
         self.assertEqual(r["saved"], dict(files=7, amplitudeBefore=1, amplitude=.375, channelIndex=0,
             sameDirtyStateAcrossRefusal=True, reopenedClean=True,
-            sha256="1d520b8cfb3b4539859d95f898c0eb904a0b5d932d4f7548923fd4cdeddf3571"))
+            sha256=documents))
         self.assertEqual(set(r["packages"]), set(VERSIONS[1:]))
         slots = []
         for v in VERSIONS[1:]:
-            m, receipt = d["packages"]["Win"][v], r["packages"][v]
+            m, receipt = d["packages"][key][v], r["packages"][v]
+            self.assertEqual(receipt["installedFiles"], TARGETS[key][1])
+            for field in ("portalSha256", "guiSha256", "setupSha256"):
+                check_sha(receipt[field])
+            if v == VERSIONS[2]:
+                self.assertEqual(receipt["setupSha256"], d["installed"][key]["pair"]["setupSha256"])
             slots.insert(0, m["layoutSha256"]+"b")
             self.assertEqual(receipt["layoutSha256"], m["layoutSha256"])
             self.assertEqual(receipt["fullSha256"], m["Full"]["sha256"])
             self.assertEqual(receipt["current"], pointer(slots))
-            self.assertEqual(receipt["guiExit"], 93)
-            self.assertEqual(receipt["portalExit"], 93 if v == VERSIONS[1] else 0)
+            self.assertEqual(receipt["guiExit"], stopped)
+            self.assertEqual(receipt["portalExit"], stopped if v == VERSIONS[1] else 0)
 
     def test_prior_installer_is_data(self):
         d = self.data
