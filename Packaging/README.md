@@ -195,6 +195,10 @@ python3 -B Packaging/accept_upgrade.py --target "$TARGET" \
 
 Для перехода с Actual Installer 1.2.4.2 предусмотрена [проверка переноса копий проектов](Installer/Migration.md). Она выполняется отдельно, поскольку исходный архив не входит в набор тестов.
 
+### Проверка двух установок в локальной сети
+
+[Испытание двух комплектов Full](Network.md) связывает рабочее место с выделенным сервером, останавливает тестовую службу и сверяет расчёт с независимым повтором на клиенте.
+
 ### Регрессия и открытые вопросы
 
 ~~~bash
@@ -232,6 +236,8 @@ ZIP создаётся без сжатия, без ZIP64, с фиксирова�
 [Проверка](../Scripts/Distribution/check_build_paths.py) ищет заданные абсолютные пути в байтах файлов. При совпадении она возвращает ошибку, а в ведомости указывает категорию пути и относительное имя файла. В списке есть корни исходного дерева и сборки. На Windows добавляются известные каталоги заголовков зависимостей. При смене среды уточните этот перечень. Отдельно проверяйте сторонние библиотеки, символы отладки, архивы и произвольные строковые константы с другими путями.
 
 ## EN
+
+[Two-host testing](Network.md) uses pinned Full media, a temporary compute service and a fresh local control calculation.
 
 After building both public Release profiles and the registry probe, run the full `PublicProfile` test suite. To save a new audit, use the `PublicProfile.Paths` command from verbose CTest discovery with an extra `--report` argument. The scan covers selected roots in project objects, static libraries, programs and the probe. Review third-party binaries, debug records, other absolute strings and packaged media separately.
 

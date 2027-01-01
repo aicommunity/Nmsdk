@@ -1,0 +1,43 @@
+# Сверка двух установок Full в локальной сети
+
+## RU
+
+[Протоколы испытаний](../Docs/ResearchPortal/NetworkTrials.md) относятся к конкретным внутренним сборкам. Используйте две заранее выбранные машины, независимые контрольные суммы архивов и индексов и приватный канал управления каждой машиной. В штатной программе остаётся реализация на C++. Python на стенде устанавливает доверенный комплект в отдельную временную папку, вызывает программы, прерывает службу и сверяет результаты.
+
+### Подготовка
+
+На каждой машине понадобятся OpenSSL, Python и одинаковая проверенная редакция следующих файлов из исходного дерева. Сохраните относительные пути.
+
+- В `Packaging` нужны `accept_network.py`, `accept_full.py`, `layout.py`, `launcher_pair.py`, `native.py`, `packages.py`, `plans.py` и `release.py`.
+- В `Scripts/ResearchPortal` нужны `dispatch_integration.py`, `network_inspect.py`, `network_recovery.py`, `network_shared.py`, `network_transport.py` и `smoke.py`.
+- На управляющей машине нужны `Packaging/coordinate_network.py` и `Packaging/layout.py`.
+
+На каждой машине выберите локальную папку для временной установки вне исходников и рабочей установки. Укажите адрес выделенного сервера в частной сети. Порт 0 означает, что номер выберет система. Один и тот же номер используется до и после остановки службы. Если выделен конкретный разрешённый порт, передайте на обеих сторонах одинаковый номер. Настройки брандмауэра не меняются сценарием.
+
+### Запуск
+
+Выполните два процесса с аргументами по образцу ниже. Вместо `ROLE` на сервере передайте `serve`, на рабочем месте `client`. Пути, вариант поставки и обе суммы укажите для своей системы. Для Windows можно передать `--openssl-config` с полным путём к соответствующему `openssl.cnf`. Это настройка только дочернего испытательного процесса.
+
+```text
+python -I -B Packaging/accept_network.py ROLE --address 192.168.10.12 --port 0 --target linux-x64-qt6 --scratch /tmp --full /medium/Full.zip --archive-sha256 ARCHIVE_SHA256 --approved LAYOUT_SHA256 --openssl /usr/bin/openssl
+```
+
+Контроллер соединяет два процесса. В примере `server_args` и `client_args` — подготовленные оператором списки аргументов запуска на соответствующих машинах, включая используемое на стенде средство удалённого запуска. Пример выполняется из каталога `Packaging`. Для передачи управляющих сообщений нужны двоичные потоки без эмуляции терминала. Диагностический поток оставьте отдельным.
+
+```python
+from pathlib import Path
+from subprocess import PIPE, Popen
+from coordinate_network import coordinate
+from layout import document, write_new
+
+with Popen(server_args, stdin=PIPE, stdout=PIPE) as server, \
+     Popen(client_args, stdin=PIPE, stdout=PIPE) as client:
+    result = coordinate(server, client)
+write_new(Path("PairReport.json"), document(result))
+```
+
+Испытательные ключи создаются локально и остаются на своих машинах. Через контроллер передаются запрос на сертификат, открытые сертификаты и технические сообщения. Для расчёта диспетчер обращается по сети к самой службе. После проверки закрываются тестовые процессы и удаляются их временные папки. Контроллер принимает результат только при штатном завершении обеих сторон и сверке первичного и локального заданий. Отдельно запишите, на каких машинах запускались роли и была ли связь прямой. При ошибке сохраняйте диагностические потоки без закрытых ключей. Измерение на одном компьютере не подтверждает связь двух машин.
+
+## EN
+
+Use the same reviewed test revision and two separately pinned Full archives of one version. Run the server and client workers on dedicated hosts with a trusted binary control channel, separate stderr and a private scratch directory on each. Pass the same private server address and service port to both workers. The coordinator relays public certificates and control messages. Private keys remain local and the C++ services exchange data directly. Keep the report, host roles and any failed attempts. See [measurements and limitations](../Docs/ResearchPortal/NetworkTrials.md).
