@@ -29,6 +29,8 @@ REPORT_LABELS = {
     "Modular.md": "выборочную установку",
     "LinuxStartup.md": "единый комплект для трёх выпусков Ubuntu",
     "InstalledLauncher.md": "запуск без установочного носителя",
+    "WindowsDeveloper.md": "проверка Developer в Windows",
+    "InstalledPractice.md": "занятие 10 после установки",
     "DeveloperTools.md": "сборка учебного класса на трёх Ubuntu",
     "QtDeployment.md": "проверка графических модулей Qt",
 }

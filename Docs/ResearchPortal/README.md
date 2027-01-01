@@ -82,6 +82,8 @@
 
 [Проверка графических модулей Qt](QtDeployment.md) устанавливает, какой файл использует приложение на каждом рабочем столе.
 
+[Занятие 10 в установленном Developer](InstalledPractice.md) связывает прогноз, расчёт, изменение класса и проверку сохранённого результата. [Проверка Developer в Windows](WindowsDeveloper.md) помогает заранее проверить совместимость компилятора и библиотек.
+
 [Практикум C++ с отдельным комплектом инструментов](DeveloperTools.md) описывает сборку и проверку двух вариантов источника импульсов, передачу проекта и повтор расчёта.
 
 [Запуск после отключения установочного носителя](InstalledLauncher.md) показывает, как воспользоваться установленной программой на Windows и Linux, повторить эксперимент Fig5 и проверить сохранность результатов.
@@ -220,6 +222,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Component selection](Components.md) covers the standalone installer, editable Lite and Full presets, and the example inventory. [Individual selections and project checks](ComponentTrials.md) include a review of initialization warnings. [Saving and reopening](ProjectReopening.md) compares the exported graphs. [The approved example inventory](ExampleSet.md) covers all 340 projects across six media. [Web sections](WebParts.md) covers all seven combinations of course, publications and control. [Component media trials](Modular.md) document the actual downloads and retained selections.
 
 [Qt deployment tests](QtDeployment.md) verify the module loaded by each desktop platform.
+
+[Lesson 10 in an installed Developer](InstalledPractice.md) covers predictions, calculations, modified code and saved results. [Windows Developer checks](WindowsDeveloper.md) test the compiler and libraries before extraction.
 
 [C++ lesson with a separate Linux tool set](DeveloperTools.md) covers two component variants, project exchange and repeated calculations.
 
