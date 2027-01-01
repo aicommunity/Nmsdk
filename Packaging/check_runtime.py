@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,os,re,subprocess
 from layout import measure,require,write_new,document,safe_file,load,exact_tree
-from native import native_files,TARGETS,locations
+from native import native_files,TARGETS,locations,CORE22_SHA256,check_core22_file
 from packages import native_format
 
 
@@ -73,7 +73,10 @@ def main():
     require(info['target']==args.target and info['releaseAuthorized'] is False,'Wrong test runtime')
     native=args.native.resolve()
     exact_tree(native,info['files'])
-    target=native_files(args.target)
+    core22='core22' in info
+    if core22:
+        require(info['core22']==CORE22_SHA256,'Different Core 22 inventory')
+    target=native_files(args.target,core22)
     roots=locations(args.target)
     launcher='NeuroModelerLauncher'+('.exe' if win else '')
     require(args.launcher.name==launcher and measure(args.launcher)[1]==args.launcher_sha256,'Launcher pin mismatch')
@@ -96,6 +99,8 @@ def main():
             else:
                 f=safe_file(native,name)
         n,h=measure(f)
+        if core22:
+            check_core22_file(name,n,h)
         if kind not in ('launcher','program'):
             old=info['files'][name]
             require((n,h)==(old['size'],old['sha256']),'Input changed: '+name)

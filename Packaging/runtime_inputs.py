@@ -6,7 +6,7 @@ import shutil
 import sys
 import tempfile
 from layout import document,digest,measure,load,ordinary,require,safe_file,write_new,exact_tree
-from native import TARGETS,locations,native_files,WIN_CRT
+from native import TARGETS,locations,native_files,WIN_CRT,CORE22_SHA256,core22_files,check_core22_file
 from packages import native_format
 
 QT_CONF=b'[Paths]\nPrefix=.\nPlugins=plugins\n'
@@ -49,6 +49,9 @@ def linux_texts(a,gui):
                 'libboost-filesystem1.74.0','libgoogle-glog0v5','libgflags2.2','libunwind8','libcurl4']
         if q=='6':
             names+=['libqt6core5compat6','libqt6svgwidgets6','qt6-qpa-plugins']
+    if a.core22:
+        extra={row['pkg'] for row in core22_files().values() if gui or row['portal']}
+        names+=sorted(extra.difference(names))
     for name in names:
         key=Path('share/doc')/name/'copyright'
         use_sdk=name in ('libqt6charts6','libqt6core5compat6','nlohmann-json3-dev') and a.sdk and (a.sdk/key).is_file()
@@ -124,10 +127,14 @@ def describe(a):
             ordinary(src)
             length,stamp=measure(src)
             native_format(src,table[name][1],a.target)
+            if a.core22:
+                check_core22_file(name,length,stamp)
         require(name not in sources and length>0,'Invalid source')
         sources[name]=src
         report['files'][name]=dict(origin=origin,size=length,sha256=stamp)
-    table=native_files(a.target)
+    table=native_files(a.target,a.core22)
+    if a.core22:
+        report['core22']=CORE22_SHA256
     for i,root in enumerate(locations(a.target)):
         group={name[len(root):]:key for name,(_,key) in table.items() if name.startswith(root)}
         gui=i in (0,2)
@@ -191,6 +198,7 @@ def main():
         parser.add_argument('--'+key,type=Path,required=True)
     for key in ('out','qt','sdk','common','local','external','crt','msdocs'):
         parser.add_argument('--'+key,type=Path)
+    parser.add_argument('--core22',action='store_true',help='Use the pinned Ubuntu Core 22 trial set')
     parser.add_argument('--checked-sha256')
     a=parser.parse_args()
     report,sources=describe(a)
