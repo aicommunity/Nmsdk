@@ -80,12 +80,40 @@ struct Cursor {
         i = end+1;
     }
 };
+// An offline desktop layout cannot be used to install another program role.
+// Paths have already passed safe(). Derive the target names from the caller's ABI.
+void desktopEntry(const std::string& target, const std::string& name, const FileInfo& file) {
+    const bool windows = target == "win-x64-qt5";
+    const std::string bin = windows ? "Bin/Platform/Win/" : "Bin/Platform/Linux/";
+    const auto suffix = windows ? ".exe" : "";
+    const bool gui = name == bin + "NeuroModeler" + suffix;
+    const bool console = name == bin + "NeuroModelerConsole" + suffix;
+    const auto prefix = [&](const std::string& path){ return name.rfind(path,0) == 0; };
+    require(file.executable == (gui || console) &&
+            (!gui || file.part == "designer") && (!console || file.part == "console"),
+            "unexpected desktop executable");
+    require(prefix("Bin/Configs/") == (file.part == "examples"), "unexpected desktop sample");
+    require(prefix(bin) || prefix("Bin/Configs/") || prefix("Bin/ClDesc/") || prefix("Bin/Help/") ||
+            prefix("Bin/Docs/") || prefix("Bin/Styles/") || prefix("Bin/WatchPresets/") ||
+            prefix("Bin/WatchTemplates/") || name == "license.txt", "unexpected desktop folder");
+    const auto leaf = fold(name.substr(name.rfind('/') + 1));
+    const auto dot = leaf.find_last_of('.');
+    const auto ext = dot == std::string::npos ? std::string{} : leaf.substr(dot);
+    require((gui || console || ext != ".exe") && ext != ".py" && ext != ".pyc" &&
+            ext != ".pyd" && leaf.rfind("python",0) != 0 && leaf.rfind("libpython",0) != 0,
+            "unexpected desktop file");
+    if (prefix(bin) && !gui && !console)
+        require(leaf.rfind("neuromodeler",0) != 0, "unexpected desktop program");
+}
 void parse(Layout& m, const std::string& target) {
     Cursor c{m.bytes};
-    c.expect("{\"files\":{");
+    c.expect("{");
+    m.standalone = c.take("\"distribution\":\"standalone\",");
+    c.expect("\"files\":{");
     std::map<std::string,std::string> prefixes;
     std::string last;
-    u64 sums[] = {0,0};
+    std::map<std::string,u64> sums;
+    unsigned programs = 0;
     do {
         auto name = c.string();
         safe(name,prefixes);
@@ -96,21 +124,43 @@ void parse(Layout& m, const std::string& target) {
         item.executable = c.take("true");
         if (!item.executable) c.expect("false");
         c.expect(",\"part\":");
-        item.developer = c.take("\"developer\"");
-        if (!item.developer) c.expect("\"base\"");
+        item.part = c.string();
+        if (m.standalone) {
+            require(item.part=="console" || item.part=="designer" || item.part=="examples", "unexpected desktop part");
+            desktopEntry(target,name,item);
+            if (item.executable) ++programs;
+        } else {
+            item.developer = item.part=="developer";
+            require(item.developer || item.part=="base", "unexpected package part");
+        }
         c.blob(item,fileLimit,true);
         require(item.size || !item.executable, "empty executable");
-        sums[item.developer] += item.size;
+        sums[item.part] += item.size;
     } while (c.take(","));
-    c.expect("},\"parts\":{\"base\":{\"path\":\"payload/base.zip\"");
-    c.blob(m.base,partLimit);
-    c.expect(",\"developer\":{\"path\":\"payload/developer.zip\",\"requiresBase\":");
-    require(c.string() == m.base.sha, "mismatched base dependency");
-    c.blob(m.developer,partLimit);
-    require(sums[0] && sums[1] && sums[0] < m.base.size && sums[1] < m.developer.size, "invalid package sizes");
+    c.expect("},\"parts\":{");
+    if (m.standalone) {
+        require(programs == 2 && m.files.count("Bin/Help/ru/index.html") &&
+                m.files.count("Bin/Help/en/index.html"), "incomplete desktop");
+        for (const std::string part : {"console","designer","examples"}) {
+            if (part != "console") c.expect(",");
+            c.expect("\""+part+"\":{\"path\":\"payload/"+part+".zip\"");
+            auto& blob = m.parts[part];
+            c.blob(blob,partLimit);
+            require(sums[part] && sums[part] < blob.size, "invalid desktop package size");
+        }
+    } else {
+        c.expect("\"base\":{\"path\":\"payload/base.zip\"");
+        c.blob(m.base,partLimit);
+        c.expect(",\"developer\":{\"path\":\"payload/developer.zip\",\"requiresBase\":");
+        require(c.string() == m.base.sha, "mismatched base dependency");
+        c.blob(m.developer,partLimit);
+        require(sums["base"] && sums["developer"] && sums["base"] < m.base.size &&
+                sums["developer"] < m.developer.size, "invalid package sizes");
+    }
     c.expect("},\"qt\":");
     const auto qt = c.string();
-    c.expect(",\"schema\":1,\"setup\":{\"name\":");
+    c.expect(m.standalone ? ",\"schema\":2," : ",\"schema\":1,");
+    c.expect("\"setup\":{\"name\":");
     m.setupName = c.string();
     c.blob(m.setup,fileLimit);
     c.expect(",\"target\":");
@@ -262,9 +312,8 @@ std::uint32_t payload(Reader& reader, const fs::path& dest, const std::string& n
         throw;
     }
 }
-void archive(const fs::path& path, const Layout& layout, bool developer,
-             const fs::path& dest, const Hooks& hooks) {
-    const auto& info = developer ? layout.developer : layout.base;
+void archive(const fs::path& path, const Layout& layout, const std::string& part,
+             const Blob& info, const fs::path& dest, const Hooks& hooks) {
     require(path.is_absolute() && ordinary(path,false), "missing package", Code::unavailable);
     folder(path.parent_path());
     require(fs::file_size(path) == info.size, "archive length mismatch", Code::changed);
@@ -272,7 +321,7 @@ void archive(const fs::path& path, const Layout& layout, bool developer,
     std::string central;
     u64 count = 0;
     for (const auto& [name, file] : layout.files) {
-        if (file.developer != developer) continue;
+        if (file.part != part) continue;
         cancel(hooks);
         const auto offset = stream.offset;
         const auto common = le16(20) + le16(8) + le16(0) + le16(0) + le16(33);
@@ -307,7 +356,10 @@ Layout medium(const Store& store, const Source& src, const Hooks& hooks) {
     folder(src.expanded);
     auto layout = load(store,src.expanded / "layout.json",src.pin);
     std::set<std::string> files = {"layout.json",layout.setupName};
-    if (src.type == Media::full) {
+    require(layout.standalone == (src.type == Media::standalone), "different distribution");
+    if (layout.standalone) {
+        for (const auto& pair : layout.parts) files.insert("payload/"+pair.first+".zip");
+    } else if (src.type == Media::full) {
         files.insert("payload/base.zip");
         files.insert("payload/developer.zip");
     } else {
@@ -319,6 +371,14 @@ Layout medium(const Store& store, const Source& src, const Hooks& hooks) {
 }
 void consume(const Layout& layout, const Source& src, const fs::path& dest, bool developer,
              const fs::path& previousBase, const Hooks& hooks) {
+    if (layout.standalone) {
+        require(src.type == Media::standalone && !developer && previousBase.empty(), "different distribution");
+        for (const auto& [part,info] : layout.parts) {
+            phase(hooks,part);
+            archive(src.expanded/"payload"/(part+".zip"),layout,part,info,dest,hooks);
+        }
+        return;
+    }
     for (bool addon : {false,true}) {
         const auto& info = addon ? layout.developer : layout.base;
         const std::string key = addon ? "payload/developer.zip" : "payload/base.zip";
@@ -327,7 +387,7 @@ void consume(const Layout& layout, const Source& src, const fs::path& dest, bool
             phase(hooks,addon ? "developer" : "base");
             const auto path = src.type == Media::full ? src.expanded / key : src.acquire(key,info.size,info.sha);
             cancel(hooks);
-            archive(path,layout,addon,wanted ? dest : fs::path{},hooks);
+            archive(path,layout,addon ? "developer" : "base",info,wanted ? dest : fs::path{},hooks);
         }
     }
     if (!previousBase.empty()) {
@@ -342,6 +402,7 @@ void consume(const Layout& layout, const Source& src, const fs::path& dest, bool
     }
 }
 void verifyTree(const Layout& layout, const fs::path& dest, bool developer, const Hooks& hooks, TreeKind kind) {
+    require(!layout.standalone || !developer,"different distribution");
     std::set<std::string> names;
     for (const auto& [name,file] : layout.files) if (!file.developer || developer) names.insert(name);
     exact(dest,names,hooks,kind);

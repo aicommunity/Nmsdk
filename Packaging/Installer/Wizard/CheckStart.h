@@ -40,6 +40,38 @@ int checkStart(UI& ui) {
     std::ifstream("input.txt")>>pin;
     ui.put(Destination,install.u8string());
     ui.put(Pins,pin);
+    if (ui.task().form.desktopMedium) {
+        const auto initial=ui.task().page();
+        bool found=false;
+        for (const auto& row:initial.fields) {
+            if (row.id==Format || row.id==Origin || row.id==Scratch) throw std::runtime_error("foreign medium");
+            if (row.id==ActionId) found=row.options.size()==6 && row.options[1]==title(Operation::update);
+        }
+        require(found && initial.header=="Только NeuroModeler","desktop-only actions");
+        ui.capture("21");
+        ui.go();wait(Stage::review);
+        require(ui.pageText().find("Только NeuroModeler")!=std::string::npos && !ui.enabled(),
+                "offline desktop preview before confirmation");
+        ui.approve();ui.go();wait(Stage::done);
+        auto installed=ui.task().page();
+        bool launch=false;
+        for (const auto& row:installed.fields) if (row.id==StartMode)
+            launch=row.options==std::vector<std::string>{"Завершить работу мастера","Запустить Проектировщик"};
+        require(launch && ui.browserRequests==0 && !fs::exists(personal) &&
+                ui.pageText().find("Developer")==std::string::npos,"only installed actions offered");
+        ui.choose(StartMode,1);
+        ui.capture("22");
+        ui.previous();wait(Stage::edit);
+        ui.choose(ActionId,3);ui.go();wait(Stage::review);
+        ui.go();wait(Stage::done);
+        require(ui.pageText().find("Проверены файлы")!=std::string::npos,"desktop verification");
+        ui.previous();wait(Stage::edit);
+        ui.choose(ActionId,5);ui.go();wait(Stage::review);
+        ui.approve();ui.go();wait(Stage::done);
+        require(!fs::exists(install) && ui.browserRequests==0,"desktop removal");
+        std::cout<<"PASS standalone\n";
+        return 0;
+    }
     ui.go();wait(Stage::review);
     ui.approve();ui.go();wait(Stage::done);
     require(!fs::exists(personal) && ui.task().form.mode==0 && ui.browserRequests==0,"no automatic launch");

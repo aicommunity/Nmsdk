@@ -293,7 +293,7 @@ Start::Start(const model::Plan& plan,const fs::path& data,DestinationKind choice
   : data_(new Data(choice)) {
     const auto& store=plan.request().store;
     const auto& p=plan.preview();
-    check(!p.pin.empty() && !store.folder.empty());
+    check(!p.pin.empty() && !store.folder.empty() && (!p.standalone || choice==DestinationKind::designer));
     auto& d=*data_;
     d.common={"--launch","--root",(store.parent/store.folder).u8string(),"--data",data.u8string(),
               "--target",store.target,"--approved",p.pin,"--edition",p.developer?"developer":"base"};

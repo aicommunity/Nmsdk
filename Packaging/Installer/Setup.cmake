@@ -27,3 +27,17 @@ if(BUILD_TESTING)
 endif()
 
 include("${CMAKE_CURRENT_LIST_DIR}/Wizard.cmake")
+if(BUILD_TESTING)
+    set(_desktop_driver)
+    if(TARGET InstallStartUiTest)
+        set(_desktop_driver --driver "$<TARGET_FILE:InstallStartUiTest>")
+    endif()
+    add_test(NAME InstallCore.Standalone
+        COMMAND "${Python3_EXECUTABLE}" -I -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/desktop_setup.py"
+            --layout "${NMSDK_LAYOUT_DIR}" --work "${CMAKE_CURRENT_BINARY_DIR}"
+            --production "$<TARGET_FILE:NeuroModelerSetup>" ${_desktop_driver})
+    set_tests_properties(InstallCore.Standalone PROPERTIES TIMEOUT 150)
+    if(NOT WIN32 AND TARGET InstallStartUiTest)
+        set_tests_properties(InstallCore.Standalone PROPERTIES ENVIRONMENT "WIZARD_TEST_QT=${_payload_qt}")
+    endif()
+endif()

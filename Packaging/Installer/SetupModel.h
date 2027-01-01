@@ -25,6 +25,8 @@ struct Preview {
     bool resumingRemoval = false;
     std::string previous, version, pin;
     bool previousDeveloper = false;
+    bool previousStandalone = false;
+    bool standalone = false;
     bool developer = false;
     std::uint64_t fileBytes = 0;     // uncompressed files in selected version(s)
     std::uint64_t candidateBytes = 0; // new version, before filesystem overhead

@@ -132,6 +132,37 @@ Get-FileHash TestPlan01.json -Algorithm SHA256
 
 В `Run01` находятся четыре ZIP-файла и `layout.json`. Lite содержит установщик и индекс. Full дополнительно содержит payload/base.zip и payload/developer.zip. Дополнение связано с точным хешем основного пакета. В `verify` повторно формируется эталонный поток, сверяется весь архив и независимо читается содержимое каждого члена. Для сверки уже установленной неизменяемой папки программы замените `verify` на `tree`, передайте нужный каталог в `--directory` и добавьте `--developer` при проверке расширенного дерева. Данные и настройки исследователя находятся отдельно. Не добавляйте файлы отчётов в эти каталоги.
 
+### Standalone.zip
+
+Это отдельное локальное испытание «Только NeuroModeler». [Сборщик](standalone.py) принимает два точно закреплённых архива Full со схемой 1, Windows 0.0.0.9 и Linux 0.0.0.7. Он проверяет архив целиком, индекс, оба вложенных архива и файлы, не запуская программы. Версия приложений сохраняется. Для схемы 2 нужен заново собранный [установщик](Installer/README.md) соответствующей платформы со встроенным запуском.
+
+Флаг `--inspect-only` проверяет входы и показывает состав без записи комплекта. По умолчанию в описи 338 проектов. Флаг `--include-muscles` добавляет 13 проверенных файлов из `Bin/Configs/SpikeSamples/MC-Muscles` с нормализацией переводов строк в LF. Получается **340 из 379** проектов прежней поставки, включая две модели глазной мышцы. Остальные 39 проектов MC0-RCN отсутствуют. Все варианты помечены как частичные, выпуск не разрешён. См. [состав и границы проверки](../Docs/ResearchPortal/Standalone.md).
+
+Выполняйте команды из корня проекта по одной. Задайте абсолютные пути к исходному Full, новому установщику и двум разным новым каталогам вне исходников для сборки и испытания. Родительские папки должны существовать, для испытания нужна личная папка. В Windows задайте также полный путь к интерпретатору в `$py`. До сборки независимо подтвердите SHA-256 нового установщика. В результате получатся `Standalone.zip` и копия нового `layout.json`. Для испытания отдельно сверяйте и подтверждайте суммы архива, нового индекса и установщика по ведомости сборки. Индекс исходного Full здесь не подходит.
+
+**Windows · PowerShell**
+
+~~~powershell
+$env:PYTHON_MANAGER_AUTOMATIC_INSTALL='false'
+$srcArgs = @('--local-test','--full',$Full,'--include-muscles')
+& $py -B -X utf8 Packaging/standalone.py @srcArgs --inspect-only
+& $py -B -X utf8 Packaging/standalone.py @srcArgs --setup $Setup --setup-sha256 $SetupSha --output $Out
+& $py -B -X utf8 Packaging/accept_standalone.py --target win-x64-qt5 --work $Work --archive (Join-Path $Out 'Standalone.zip') --archive-sha256 $ArchiveSha --layout-sha256 $LayoutSha --setup-sha256 $SetupSha
+~~~
+
+**Linux · Bash**
+
+~~~bash
+src_args=(--local-test --full "$FULL" --include-muscles)
+python3 -B Packaging/standalone.py "${src_args[@]}" --inspect-only
+python3 -B Packaging/standalone.py "${src_args[@]}" --setup "$SETUP" --setup-sha256 "$SETUP_SHA" --output "$OUT"
+python3 -B Packaging/accept_standalone.py --target linux-x64-qt6 --work "$WORK" \
+  --archive "$OUT/Standalone.zip" --archive-sha256 "$ARCHIVE_SHA" \
+  --layout-sha256 "$LAYOUT_SHA" --setup-sha256 "$SETUP_SHA"
+~~~
+
+[Испытание](accept_standalone.py) рассчитано на вариант с `--include-muscles`. Оно запускает извлечённый установщик в режиме `--mode standalone`, сверяет дерево, проверяет отказ для шести отсутствующих ролей и выполняет два расчёта через `--launch console` на отдельных копиях. Для MC-M-00 проверяются события старта и паузы, для MC-M-01 сверяются 800 отсчётов. После удаления проверяется сохранность входов и результата. Итоговый `verified.json` появляется в рабочей папке при успехе. Число проектов в описи не означает их запуск. Графический сеанс, чистая система и выпуск требуют отдельных проверок.
+
 ### Отдельная программа запуска
 
 В испытанном варианте Launcher находится вне сменяемого дерева версий. После сборки носителя получите независимые SHA-256 файла layout.json и исполняемого Launcher. Укажите оба значения заранее, а для `--setup` выберите тот же файл, который был включён в носитель. На Linux с проверенным `LAYOUT_SHA` выполните следующие команды.
@@ -240,6 +271,16 @@ ZIP создаётся без сжатия, без ZIP64, с фиксирова�
 [Проверка](../Scripts/Distribution/check_build_paths.py) ищет заданные абсолютные пути в байтах файлов. При совпадении она возвращает ошибку, а в ведомости указывает категорию пути и относительное имя файла. В списке есть корни исходного дерева и сборки. На Windows добавляются известные каталоги заголовков зависимостей. При смене среды уточните этот перечень. Отдельно проверяйте сторонние библиотеки, символы отладки, архивы и произвольные строковые константы с другими путями.
 
 ## EN
+
+### Standalone desktop trial
+
+Use the [Windows and Linux commands](#standalonezip) from the source root, one step at a time. The only approved inputs for this local trial are the pinned Windows 0.0.0.9 and Linux 0.0.0.7 Full archives. Supply absolute paths to Full, the new native setup with embedded launch support and two new directories outside the source tree. Use an existing private parent for the test workspace. On Windows set `$py` to the interpreter's absolute path. Verify the setup SHA-256 independently before building.
+
+`--inspect-only` checks the original medium and selected inputs without writing a package. `--include-muscles` adds two reviewed MC-Muscles projects to the 338 original entries. The resulting 340 of 379 projects omit all 39 MC0-RCN projects. The builder preserves the application version and writes `Standalone.zip` and its schema 2 `layout.json`. Independently confirm the new archive, layout and setup hashes before running [accept_standalone.py](accept_standalone.py) on the target system.
+
+This test requires the two added examples. It runs the extracted installer with `--mode standalone`, verifies installed files and six unavailable roles, then runs the two copies via `--launch console`. It checks start and pause events for MC-M-00 and 800 samples for MC-M-01. Success writes `verified.json` after removal and data preservation checks. The remaining projects are inventory entries. The test does not qualify the GUI or a clean OS. This partial trial has **no release approval**. See [scope and evidence](../Docs/ResearchPortal/Standalone.md).
+
+### Other package checks
 
 [Internal SDK media](Relink/SDK/README.md) include a CMake exercise for rebuilding the example in private working directories. See the [exercise instructions](Relink/SDK/Exercise.md).
 

@@ -126,7 +126,7 @@ const char* help = R"(NeuroModelerSetup   Мастер установки NeuroM
   --target ABI      win-x64-qt5 или linux-x64-qt5, linux-x64-qt6
   --approved SHA256 одобренная сумма layout.json, повторите для прежних выпусков
   --root DIR        полный путь установки. Для verify не указывается
-  --mode full|lite  для install, developer, update, verify
+  --mode full|lite|standalone  для install, update, verify (developer только full и lite)
   --medium DIR      папка распакованного носителя, по умолчанию рядом с установщиком
   --origin SHA256=HTTPS_ROOT   утверждённые сумма и адрес Lite с завершающей /
   --scratch DIR     личная папка временных файлов Lite, обязательна для verify
@@ -172,8 +172,8 @@ Options parse(const Words& args) {
             } else if (k=="--target") store.target=v;
             else if (k=="--approved") store.approved.push_back(v);
             else if (k=="--mode") {
-                require(v=="full" || v=="lite","Укажите вариант full или lite.");
-                r.media = v=="full" ? Media::full : Media::lite;
+                require(v=="full" || v=="lite" || v=="standalone","Укажите вариант full, lite или standalone.");
+                r.media = v=="standalone" ? Media::standalone : v=="full" ? Media::full : Media::lite;
             } else if (k=="--medium") r.medium=selectedPath(v);
             else if (k=="--scratch") r.scratch=selectedPath(v);
             else if (k=="--origin") {
@@ -186,7 +186,7 @@ Options parse(const Words& args) {
     require(!flags.yes || !flags.plan,"Укажите только один вариант подтверждения.");
     if (r.action!=Operation::verify) require(!store.folder.empty(),"Укажите папку установки через --root.");
     if (needsMedium(r.action)) {
-        require(seen.count("--mode")!=0,"Выберите тип поставки через --mode full или --mode lite.");
+        require(seen.count("--mode")!=0,"Выберите тип поставки через --mode full, --mode lite или --mode standalone.");
         if (r.medium.empty()) r.medium=executableFolder();
     } else require(!seen.count("--mode"),"Для работы с установленной версией носитель не используется.");
     return flags;
@@ -204,6 +204,7 @@ bool yes(const std::string& text) {
 Options wizard() {
     write("\nNeuroModeler   Установка в личную папку\n"
           "Сохраните проекты и закройте программы перед изменениями.\n"
+          "Только NeuroModeler устанавливает Проектировщик, консоль и примеры без сети.\n"
           "Full содержит базу и дополнение. Его можно использовать без сети.\n"
           "Lite получает нужные архивы по утверждённому адресу HTTPS.\n"
           "Средства разработчика добавляются отдельно после установки базы.\n"
@@ -233,8 +234,9 @@ Options wizard() {
     if (needsMedium(op)) {
         auto path=read("Папка распакованного комплекта [Enter — рядом с установщиком]");
         if (!path.empty()) args.insert(args.end(),{"--medium",path});
-        const bool lite=choice("Какой комплект получен?  1. Full   2. Lite","12")=="2";
-        args.insert(args.end(),{"--mode",lite ? "lite" : "full"});
+        const auto format=choice("Какой комплект получен?  1. Full   2. Lite   3. Только NeuroModeler","123");
+        const bool lite=format=="2";
+        args.insert(args.end(),{"--mode",lite ? "lite" : format=="3" ? "standalone" : "full"});
         if (lite) {
             write("Используйте только адрес для выбранного выпуска из того же сообщения издателя.\n");
             args.insert(args.end(),{"--origin",read("Сумма и адрес в формате SHA256=https://сервер/папка/")});
@@ -260,8 +262,9 @@ void show(const Plan& plan) {
     if (op!=Operation::verify) write("Папка установки   "+(r.store.parent/r.store.folder).u8string()+"\n");
     if (!p.previous.empty()) write("Установлено   "+edition(p.previous,p.previousDeveloper)+"\n");
     if (needsMedium(op))
-        write(std::string("Комплект   ")+(r.media==Media::lite ? "Lite " : "Full ")+r.medium.u8string()+"\n");
+        write(std::string("Комплект   ")+(r.media==Media::standalone ? "Только NeuroModeler " : r.media==Media::lite ? "Lite " : "Full ")+r.medium.u8string()+"\n");
     if (op!=Operation::check && !p.version.empty()) write("Выбрано   "+edition(p.version,p.developer)+"\n");
+    if (p.standalone || p.previousStandalone) write("Отдельная установка NeuroModeler с консолью и примерами.\n");
     if (!p.pin.empty()) write("SHA-256 описания   "+p.pin+"\n");
     if (op==Operation::remove) {
         if (p.resumingRemoval) write("Ранее начатое удаление будет продолжено.\n");
@@ -291,7 +294,7 @@ std::string summary(const Plan& plan, bool planned, const Outcome& done) {
       << ",\"status\":" << quote(planned ? "plan" : "done")
       << ",\"target\":" << quote(r.store.target)
       << ",\"mode\":" << quote(!needsMedium(r.action) ? "installed" :
-            (r.media==Media::full ? "full" : "lite"))
+            (r.media==Media::standalone ? "standalone" : r.media==Media::full ? "full" : "lite"))
       << ",\"confirmation\":" << jsonBool(p.confirmation)
       << ",\"resumingRemoval\":" << jsonBool(p.resumingRemoval)
       << ",\"previous\":" << quote(p.previous)
@@ -302,6 +305,7 @@ std::string summary(const Plan& plan, bool planned, const Outcome& done) {
       << ",\"files\":" << p.files << ",\"fileBytes\":" << p.fileBytes
       << ",\"candidateBytes\":" << p.candidateBytes << ",\"runtimeBytes\":" << p.runtimeBytes
       << ",\"downloadBytes\":" << p.downloadBytes;
+    if (p.standalone || p.previousStandalone) s << ",\"standalone\":true";
     if (!planned && r.action==Operation::remove)
         s << ",\"removed\":" << done.removal.removed << ",\"retained\":" << done.removal.retained
           << ",\"folderRemains\":" << jsonBool(done.removal.folderRemains);

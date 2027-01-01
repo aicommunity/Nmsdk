@@ -12,7 +12,7 @@ const std::vector<std::string> targets{"win-x64-qt5"};
 #else
 const std::vector<std::string> targets{"linux-x64-qt5","linux-x64-qt6"};
 #endif
-const std::vector<std::string> formats{"Full — всё в распакованном архиве", "Lite — загрузить после подтверждения"};
+const std::vector<std::string> formats{"Full — всё в распакованном архиве", "Lite — загрузить после подтверждения", "Только NeuroModeler — без сети"};
 void ensure(bool ok,const char* why) { if (!ok) throw Error(Code::invalid,why); }
 fs::path location(const std::string& value) {
     auto p=fs::u8path(value);
@@ -22,11 +22,17 @@ fs::path location(const std::string& value) {
            "Выберите папку на локальном диске. Укажите полный путь без переходов в родительский каталог.");
     return p;
 }
+Operation operation(const Form& f) {
+    // The standalone wizard omits the Developer action from the visible list.
+    const auto index = f.desktopMedium && f.action>0 ? std::size_t(f.action)+1 : std::size_t(f.action);
+    ensure(index < std::size(ops),"Выберите действие.");
+    return ops[index];
+}
 Request make(const Form& f) {
-    ensure(f.action>=0 && std::size_t(f.action)<std::size(ops) && f.platform>=0 &&
-           std::size_t(f.platform)<targets.size() && (f.format==0 || f.format==1),"Выберите действие и платформу.");
+    ensure(f.platform>=0 && std::size_t(f.platform)<targets.size() &&
+           std::size_t(f.format)<formats.size() && (!f.desktopMedium || f.format==2),"Выберите действие и платформу.");
     Request r;
-    r.action=ops[f.action];
+    r.action=operation(f);
     r.store.target=targets[f.platform];
     std::istringstream input(f.text[Pins]);
     std::string pin;
@@ -42,6 +48,7 @@ Request make(const Form& f) {
     }
     if (needsMedium(r.action)) {
         r.medium=location(f.text[Medium]);
+        if (f.format==2) r.media=Media::standalone;
         if (f.format==1) {
             r.media=Media::lite;
             r.origins.push_back({r.store.approved.front(),f.text[Origin]});
@@ -63,7 +70,8 @@ std::string summary(const Plan& plan) {
     if (!p.previous.empty()) s<<"\nСейчас   "<<edition(p.previous,p.previousDeveloper);
     if (!p.version.empty()) s<<"\nВыбрано   "<<edition(p.version,p.developer);
     if (!r.store.folder.empty()) s<<"\nПапка программы   "<<(r.store.parent/r.store.folder).u8string();
-    if (needsMedium(r.action)) s<<"\nКомплект   "<<(r.media==Media::lite?"Lite":"Full")<<"   "<<r.medium.u8string();
+    if (needsMedium(r.action)) s<<"\nКомплект   "<<(r.media==Media::standalone?"Только NeuroModeler":r.media==Media::lite?"Lite":"Full")<<"   "<<r.medium.u8string();
+    if (p.standalone) s<<"\nПроектировщик, консоль, штатная справка и примеры. Установка без сети.";
     if (!p.pin.empty()) s<<"\nSHA-256 файла layout.json\n"<<p.pin;
     s<<"\n\nФайлов по описанию   "<<p.files<<"   ·   "<<quantity(p.fileBytes);
     if (p.candidateBytes) s<<"\nНовая версия   "<<quantity(p.candidateBytes);
@@ -92,7 +100,7 @@ std::string completed(const Plan& plan,const Outcome& outcome) {
     const auto& s=plan.request().store;
     return "Доступна версия "+edition(outcome.version.version,outcome.version.developer)+".\n"+
         (s.parent/s.folder).u8string()+"\n\nХраните свои проекты и результаты в отдельной личной папке."+
-        (op==Operation::install?"\nДля дополнения Developer вернитесь к выбору действия и укажите тот же выпуск.":"");
+        (op==Operation::install && !plan.preview().standalone?"\nДля дополнения Developer вернитесь к выбору действия и укажите тот же выпуск.":"");
 }
 }
 std::string quantity(std::uint64_t size) {
@@ -107,7 +115,16 @@ fs::path selectedFolder(const fs::path& picked,int action,Field which) {
     }
     return which==Destination && action==0 ? picked/"NeuroModeler" : picked;
 }
-Wizard::Wizard(const fs::path& medium) { form.text[Medium]=medium.u8string(); }
+Wizard::Wizard(const fs::path& medium) {
+    form.text[Medium]=medium.u8string();
+    // Presentation hint only. The installer still requires an independent pin,
+    // a matching schema and an exact inventory before trusting the medium.
+    std::error_code ec;
+    if (!medium.empty() && fs::is_regular_file(fs::symlink_status(medium/"payload"/"designer.zip",ec))) {
+        form.desktopMedium=true;
+        form.format=2;
+    }
+}
 Wizard::~Wizard() { stop_=true; if (task_.valid()) task_.wait(); }
 Page Wizard::page() const {
     Page p;
@@ -129,7 +146,8 @@ Page Wizard::page() const {
 #endif
     if (stage_==Stage::edit) {
         p.header="Настройка NeuroModeler";
-        const auto action=ops[form.action];
+        const auto action=operation(form);
+        if (form.desktopMedium) p.header="Только NeuroModeler";
         const bool media=needsMedium(action);
         const bool lite=media && form.format==1;
         p.note=action==Operation::install ?
@@ -137,9 +155,10 @@ Page Wizard::page() const {
             action==Operation::verify ? "Проверьте распакованный комплект отдельно от установленной программы." :
             "Укажите папку установленной программы. Закройте её окна и дождитесь завершения расчётов.";
         std::vector<std::string> operations;
-        for (const auto& operation:ops) operations.emplace_back(title(operation));
+        for (const auto op:ops)
+            if (!form.desktopMedium || op!=Operation::developer) operations.emplace_back(title(op));
         p.fields.push_back({ActionId,"Что сделать",operations});
-        if (media) p.fields.push_back({Format,"Комплект",formats});
+        if (media && !form.desktopMedium) p.fields.push_back({Format,"Комплект",formats});
         if (targets.size()>1) p.fields.push_back({Platform,"Платформа выпуска",targets});
         if (action!=Operation::verify)
             p.fields.push_back({Destination,action==Operation::install?"Новая личная папка программы":"Установка NeuroModeler",{},true});
@@ -173,9 +192,12 @@ Page Wizard::page() const {
         if (done) p.back="Ещё действие";
 #ifdef NMSDK_SETUP_LAUNCH
         if (done && activated_) {
-            p.fields.push_back({StartMode,"После проверки установки",{
-                "Завершить работу мастера", "Запустить Проектировщик",
-                "Открыть портал для чтения", "Открыть портал с локальным практикумом"}});
+            std::vector<std::string> startup{"Завершить работу мастера","Запустить Проектировщик"};
+            if (!activated_->preview().standalone) {
+                startup.emplace_back("Открыть портал для чтения");
+                startup.emplace_back("Открыть портал с локальным практикумом");
+            }
+            p.fields.push_back({StartMode,"После проверки установки",startup});
             if (form.mode) {
                 p.fields.push_back({Personal,"Личная папка данных вне установки. Выберите прежнюю папку или родительскую для новой.",{},true});
                 p.note="Приложение запустится только по вашей команде. Сохраните путь к личным данным.";

@@ -14,6 +14,30 @@
 4. Узнайте от издателя по независимому подтверждённому каналу целевую платформу, SHA-256 точных байтов `layout.json` и для Lite разрешённый корень адреса. Сумма содержит 64 знака из `0–9` и `a–f`. Не считайте авторизацией выпуска значение, прочитанное с самого носителя или вычисленное по нему. Если подтверждённых реквизитов нет, прекратите установку.
 5. Если указана версия `0.0.0.N`, это номер тестового пакета. Он не подтверждает выпуск новой версии программы.
 
+### Только NeuroModeler
+
+Отдельный пробный комплект `Standalone.zip` устанавливает Проектировщик, консоль, справку и примеры без загрузки из сети. Python для установки и запуска не требуется. Портал, диспетчер, вычислительный узел и Developer отсутствуют. Для перехода между этим комплектом и Full или Lite нужна отдельная установка. Храните проекты вне папки программы.
+
+В варианте с `--include-muscles` по описи доступны 340 проектов (338 исходных и две модели MC-Muscles). Отсутствуют 39 проектов MC0-RCN из прежних 379. [Сборка, предварительная сверка и испытание на обеих системах](../README.md#standalonezip) предназначены для разработчика. Сценарий `accept_standalone.py` выполняет расчёты только для двух добавленных моделей. Комплект не допущен к выпуску.
+
+Перед запуском проверьте архив и установщик по независимо подтверждённым суммам. Распакуйте архив целиком в новую папку. Рядом с установщиком должны находиться `layout.json` со схемой 2 и каталог `payload` с файлами `console.zip`, `designer.zip` и `examples.zip`. Оставьте их в упакованном виде. В Linux проверьте право на исполнение файла `NeuroModelerSetup`.
+
+Графический мастер распознаёт комплект по наличию `payload/designer.zip` и показывает заголовок «Только NeuroModeler». Для проверки подлинности всё равно нужна подтверждённая сумма `layout.json` именно этого комплекта. В текстовом мастере выберите вариант 3. После установки графический мастер позволяет завершить работу или запустить Проектировщик. Для консоли используйте `--launch` с ролью `console`. Указания ниже о чтении материалов в браузере, локальном практикуме и добавлении Developer относятся к Full и Lite.
+
+В командной строке для `verify`, `install` и `update` явно укажите `--mode standalone`. Для `check`, `rollback` и `remove` этот ключ не передавайте. В следующих командах из папки распакованного комплекта `Pin` означает подтверждённый SHA-256 нового индекса, `Dest` — абсолютный путь к новой установке. Сначала проверьте носитель, затем изучите план.
+
+```powershell
+& .\NeuroModelerSetup.exe verify --mode standalone --target win-x64-qt5 --approved $Pin
+& .\NeuroModelerSetup.exe install --mode standalone --target win-x64-qt5 --approved $Pin --root $Dest --plan
+```
+
+```sh
+./NeuroModelerSetup verify --mode standalone --target linux-x64-qt6 --approved "$PIN"
+./NeuroModelerSetup install --mode standalone --target linux-x64-qt6 --approved "$PIN" --root "$DEST" --plan
+```
+
+Для установки после успешной проверки и согласия с планом повторите вторую команду, заменив `--plan` на `--yes`. В Linux выбирайте платформу приложений по описи, даже если у самого мастера другая версия Qt.
+
 ### Графическая установка
 
 Запустите `NeuroModelerSetup` без параметров или с ключом `--wizard`. Выберите действие, платформу и комплект. В Linux первоначальное значение поля «Платформа выпуска» задаётся при сборке мастера. Если целевую версию не указывали, мастер Qt 5 предлагает `linux-x64-qt5`, а мастер Qt 6 предлагает `linux-x64-qt6`. Сверьте значение с подтверждёнными данными выпуска и при необходимости измените его. В прежних пробных комплектах начальное значение могло отличаться. При первой установке укажите родительскую папку. Мастер предложит создать в ней папку NeuroModeler. Для управления существующей установкой укажите саму папку программы. Вводите каждую подтверждённую сумму на отдельной строке. Для Lite укажите первой сумму выбранного комплекта и введите адрес сервера.
@@ -21,6 +45,8 @@
 Перед подтверждением сверьте версию, папку, состав, размер загрузки и ориентировочный объём рабочей копии. Изменение файлов и загрузка начинаются только после явного согласия. Пока выполняется операция, доступен запрос отмены до безопасной границы. Дождитесь сообщения о результате. Для добавления Developer выберите «Ещё действие» и укажите установленную базу того же выпуска. После успешной операции мастер предложит варианты запуска.
 
 ### Первый запуск и возвращение к работе
+
+Следующие варианты запуска и перечень восьми ролей относятся к Full и Lite. В отдельной установке доступны только `gui` и `console`.
 
 1. Сохраните проверенный установщик и подтверждённую сумму индекса. После установки, обновления, добавления Developer или отката можно продолжить работу на последнем экране. При следующем входе выберите проверку текущей установки. Проверка одного носителя и удаление программы завершаются без предложения запуска.
 2. По умолчанию мастер завершит работу. Чтобы продолжить, выберите Проектировщик, чтение материалов или локальный практикум. Укажите отдельную личную папку и нажмите «Запустить». В ней понадобится место для рабочей копии каждого выпуска. Храните свои проекты и результаты вне установки и подкаталога `Runtime`. Сохраните путь к личной папке для следующего входа.
@@ -124,6 +150,18 @@ ctest --test-dir b-setup01 -C Release -R "^InstallCore[.]" -V --no-tests=error
 Испытания с синтетическими комплектами не подтверждают работу приложения после установки, положительную передачу штатным клиентом на реальном выпуске, подлинность издателя или удобство для человека. Физическое прерывание Ctrl+C требует отдельной проверки.
 
 ## EN
+
+### Standalone installer
+
+The local `Standalone.zip` trial installs the Designer, console, help and examples offline. Installation and use require no Python. Portal, Dispatcher, Compute and Developer are unavailable. Use a separate installation for Full or Lite. Keep personal data outside the installation.
+
+Verify the archive and setup against independently approved hashes. Extract the complete medium into a new directory. The schema 2 index and installer belong at the medium root. Keep `console.zip`, `designer.zip` and `examples.zip` intact under `payload`. On Linux check that the installer is executable. The wizard uses `payload/designer.zip` to select «Только NeuroModeler» automatically. Supply the independently confirmed SHA-256 of this medium's `layout.json`. In text mode select option 3.
+
+Run the [PowerShell or shell commands](#только-neuromodeler) from the extracted directory with the index hash and an absolute destination. Use the application target from the index, even if the Linux wizard uses a different Qt version. After verification and review, repeat the install command with `--yes` in place of `--plan`. Use `--mode standalone` for `verify`, `install` and `update` only. The wizard offers exit or Designer launch. Use the `console` role with `--launch` for terminal work.
+
+The [build and test procedure](../README.md#standalonezip) with `--include-muscles` lists 338 original projects plus two MC-Muscles projects, 340 of the historical 379. All 39 MC0-RCN projects are absent. Only the two additions are simulated by `accept_standalone.py`. This trial is **not approved for release**.
+
+### Full and Lite
 
 On Linux the initial program target follows the wizard Qt major unless configured with `-DNMSDK_SETUP_PAYLOAD_QT=5` or `6`. This only selects the initial field value. Check the target against the approved medium. A Qt 5 wizard can install Qt 6 applications and the console build retains `--launch`. Generate a fresh index and a matching launcher record for each installer.
 

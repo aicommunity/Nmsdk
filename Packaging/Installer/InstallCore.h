@@ -26,9 +26,9 @@ struct Store {
 };
 
 enum class Action { create, addDeveloper, update };
-enum class Media { full, lite };
+enum class Media { full, lite, standalone };
 struct Source {
-    fs::path expanded;  // Exact expanded Full or Lite media
+    fs::path expanded;  // Exact expanded Full, Lite or standalone media
     std::string pin;    // Independently selected release
     Media type = Media::full;
     // Lite only. Return a checked local regular file for this release key.
