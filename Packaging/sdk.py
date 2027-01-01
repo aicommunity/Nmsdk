@@ -221,7 +221,7 @@ def materialize_original(archive, target, scratch):
     return doc, {key: dict(item, root="upstream", path=key) for key, item in entries.items()}
 
 
-def build_files(destination, entries, volumes, target, doc):
+def build_files(destination, entries, volumes, target, doc, *, driver=None, instructions=None):
     platform = "Windows" if target == "win-x64-qt5" else "Linux"
     prefix = "Bin/Platform/Developer-" + ("Win" if platform == "Windows" else "Linux") + "/"
     checks, unpack = [], []
@@ -231,7 +231,7 @@ def build_files(destination, entries, volumes, target, doc):
         checks.append(f'    check_file("${{{root}}}/{path}" "{pin}")')
 
     def copy(original, name):
-        need(doc["files"][original]["part"] in ("base", "developer"), "Expected installation source")
+        need(doc["files"][original]["part"] in ("base", "designer", "developer"), "Expected installation source")
         check("program", original, doc["files"][original]["sha256"])
         unpack.append('file(MAKE_DIRECTORY "${KIT}/' + name.rsplit("/", 1)[0] + '")')
         unpack.append('file(COPY_FILE "${program}/' + original + '" "${KIT}/' + name + '")')
@@ -259,7 +259,8 @@ def build_files(destination, entries, volumes, target, doc):
             copy(installed, name)
     files.write_new(destination / "Members.txt", ("\n".join(lines) + "\n").encode())
     check("here", "Members.txt", files.measure(destination / "Members.txt")[1])
-    script = files.safe_file(HERE, platform + ".cmake").read_bytes().replace(b"\r\n", b"\n")
+    script = (driver if driver is not None else files.safe_file(HERE, platform + ".cmake").read_bytes())
+    script = script.replace(b"\r\n", b"\n")
     if platform == "Windows":
         # Preserve the final empty line in the original 0.0.0.9 driver byte stream.
         script = script.rstrip(b"\n") + b"\n\n"
@@ -271,7 +272,9 @@ def build_files(destination, entries, volumes, target, doc):
         need(template.count("@" + marker + "@") == 1, "Invalid build driver template")
         template = template.replace("@" + marker + "@", value)
     files.write_new(destination / "Build.cmake", template.encode())
-    files.write_new(destination / "README.md", files.safe_file(HERE, "Exercise.md").read_bytes().replace(b"\r\n", b"\n"))
+    if instructions is None:
+        instructions = files.safe_file(HERE, "Exercise.md").read_bytes()
+    files.write_new(destination / "README.md", instructions.replace(b"\r\n", b"\n"))
     files.exact_tree(destination, {*volumes, "Members.txt", "Platform.cmake", "Build.cmake", "README.md"})
 
 
