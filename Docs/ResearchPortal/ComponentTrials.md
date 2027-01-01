@@ -38,7 +38,7 @@
 | Проекты без замечаний по обоим источникам | 324 | 324 |
 | Изменённые или добавленные файлы в папках проектов | 0 | 0 |
 
-Число компонентов верхнего уровня совпало для каждой пары проектов, суммарно 740 на каждой платформе. Сверены 1 819 файлов в отдельных папках проектов. Общие файлы вне этих папок учтены в проверке комплекта. [Машиночитаемые результаты](ProjectChecks.json) различают сообщения самой команды и предупреждения в журнале. Расчёт, сохранение копии и повторное открытие в графической программе требуют самостоятельной проверки.
+Число компонентов верхнего уровня совпало для каждой пары проектов, суммарно 740 на каждой платформе. Сверены 1 819 файлов в отдельных папках проектов. Общие файлы вне этих папок учтены в проверке комплекта. [Машиночитаемые результаты](ProjectChecks.json) различают сообщения самой команды и предупреждения в журнале. Отдельно проверены [короткий расчёт и повторное чтение в консоли](ProjectReopening.md). Проверка в графической программе продолжается.
 
 ### Как интерпретировать предупреждения
 
@@ -68,4 +68,4 @@ python -B Packaging/test_single_parts.py
 
 All eight individual selections were installed separately from Full and Lite on Windows and Linux. Each resulting program tree matched the expected files and dependencies. For Lite the test client used a loopback HTTP server. The [receipts](SingleComponents.json) do not cover public HTTPS delivery or a clean Windows system.
 
-All 340 approved examples passed console configuration validation on each platform. Component counts matched by path. Independent service logs contain initial normalization warnings in 16 projects. All 15 affected information inputs in both B and C match the [historical reference](../../Reports/StructTrainAutoPreset/Validation/III/nominal.csv) at the logged precision. The other 324 projects had no warnings in either source. See [the comparison](ProjectChecks.json). Calculation, interactive editing and reopening are separate acceptance steps.
+All 340 approved examples passed console configuration validation on each platform. Component counts matched by path. Independent service logs contain initial normalization warnings in 16 projects. All 15 affected information inputs in both B and C match the [historical reference](../../Reports/StructTrainAutoPreset/Validation/III/nominal.csv) at the logged precision. The other 324 projects had no warnings in either source. See [the comparison](ProjectChecks.json). See the separate [short calculation and console reopen trial](ProjectReopening.md). Native GUI editing and reopening remain separate checks.
