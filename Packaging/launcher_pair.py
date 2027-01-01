@@ -9,8 +9,8 @@ from packages import native_format
 from release import version_ok
 
 
-def pair(target,layout,layout_pin,launcher,launcher_pin,setup):
-    for path in (layout,launcher,setup):
+def checked_setup(target,layout,layout_pin,setup):
+    for path in (layout,setup):
         ordinary(path)
     require(layout.name=='layout.json' and sha(layout_pin) and measure(layout)[1]==layout_pin,'Index mismatch')
     index=load(layout)
@@ -19,19 +19,25 @@ def pair(target,layout,layout_pin,launcher,launcher_pin,setup):
             and document(index)==layout.read_bytes(),'Unexpected installation index')
     ext='.exe' if target.startswith('win') else ''
     install_name='NeuroModelerSetup'+ext
-    launch_name='NeuroModelerLauncher'+ext
-    require(launcher.name==launch_name and launch_name not in index['files'],'Use a separate launcher')
-    n,h=measure(launcher)
-    require(sha(launcher_pin) and h==launcher_pin and n>0,'Launcher pin mismatch')
-    native_format(launcher,'program',target)
+    require('NeuroModelerLauncher'+ext not in index['files'],'Use a separate launcher')
     native_format(setup,'setup',target)
     size,stamp=measure(setup)
     require(setup.name==install_name and index['setup']==dict(name=install_name,sha256=stamp,size=size),
             'Installer mismatch')
     version=index['version']
     return dict(schema=1,target=target,version=version,layoutSha256=layout_pin,setupSha256=stamp,
-                scope='local-test' if version.startswith('0.0.0.') else 'review-required',
-                launcher=dict(name=launch_name,sha256=h,size=n))
+                scope='local-test' if version.startswith('0.0.0.') else 'review-required')
+
+
+def pair(target,layout,layout_pin,launcher,launcher_pin,setup):
+    record=checked_setup(target,layout,layout_pin,setup)
+    ordinary(launcher)
+    launch_name='NeuroModelerLauncher'+('.exe' if target.startswith('win') else '')
+    require(launcher.name==launch_name,'Use a separate launcher')
+    n,h=measure(launcher)
+    require(sha(launcher_pin) and h==launcher_pin and n>0,'Launcher pin mismatch')
+    native_format(launcher,'program',target)
+    return dict(record,launcher=dict(name=launch_name,sha256=h,size=n))
 
 
 def output(record,launcher,out,create):

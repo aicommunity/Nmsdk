@@ -142,7 +142,7 @@ $pair=@('--target','win-x64-qt5','--layout','Run01/layout.json','--layout-sha256
 
 ### Испытание автономной установки
 
-Сначала определите и независимо сверьте контрольные суммы `Full.zip`, `layout.json` и программы запуска. Подставьте каждую в свой параметр. Сценарий `accept_full.py` принимает только испытательные комплекты. Он создаёт отдельную папку, распаковывает проверенный архив и запускает именно извлечённый установщик. В файле `report.json` фиксируются результаты только полностью завершённой серии. При отказе проверьте отдельные файлы вывода и диагностики. Для Windows используйте соответствующий интерпретатор, исполняемый файл с расширением `.exe` и цель `win-x64-qt5`.
+Сначала независимо сверьте контрольные суммы `Full.zip` и `layout.json`. Для отдельной программы запуска потребуется и её контрольная сумма. Сценарий `accept_full.py` принимает только испытательные комплекты. Он создаёт отдельную папку, распаковывает проверенный архив и запускает именно извлечённый установщик. В файле `report.json` фиксируются результаты только полностью завершённой серии. При отказе проверьте отдельные файлы вывода и диагностики. Для Windows используйте соответствующий интерпретатор, исполняемый файл с расширением `.exe` и цель `win-x64-qt5`.
 
 ~~~bash
 python3 -B Packaging/accept_full.py --target "$TARGET" --full Run01/Full.zip \
@@ -150,7 +150,24 @@ python3 -B Packaging/accept_full.py --target "$TARGET" --full Run01/Full.zip \
   --launcher-sha256 "$LAUNCHER_SHA" --out "$TRIAL" --remove
 ~~~
 
+Для поставки со встроенным запуском выполните ту же проверку с единственным параметром `--embedded` вместо пары `--launcher` и `--launcher-sha256`. Тогда после сверки контрольных сумм архива, индекса и встроенного установщика сценарий для всех запусков использует извлечённый `NeuroModelerSetup --launch`. Признак `pair.embedded` фиксируется в отчёте. При отсутствии поддержки запуска сценарий остановится.
+
 Путь `TRIAL` должен быть новым и абсолютным, вне исходного дерева. Параметр `--remove` завершает испытание удалением именно созданной тестовой установки. Личные копии и журналы сохраняются. Проверяются все установленные файлы, повторное открытие конфигураций Fig5 и Iris2022, все три ряда Fig5 за 3 200 тактов, согласованность состава Developer, отказ обычной версии при загрузке учебного класса и все 24 такта учебного источника. Дополнительно можно указать `--designer` в отдельной тестовой сессии рабочего стола. Тогда выполняются два расчёта в Проектировщике, сопоставление со штатной консолью и повторное открытие конфигурации после выхода из окна. Для Linux без графической сессии укажите также `--offscreen-plugins` с абсолютным путём к папке платформенного модуля Qt для испытаний. Его контрольная сумма фиксируется отдельно, поскольку модуль берётся из тестовой среды. Проверка не создаёт виртуальную машину, не подтверждает чистоту операционной системы и не заменяет оценку читаемости окна человеком.
+
+### Обновление двух проверенных комплектов Full
+
+Используйте два разных тестовых выпуска в порядке возрастания. Выберите отдельный Launcher, проверенный с обоими выпусками. Подготовьте независимо подтверждённые контрольные суммы двух архивов, двух индексов и клиента. Укажите новую личную папку `TRIAL` за пределами исходного дерева. Проверка не затрагивает прежнюю установку пользователя.
+
+~~~bash
+python3 -B Packaging/accept_upgrade.py --target "$TARGET" \
+  --previous "$FIRST" --previous-sha256 "$FIRST_SHA" --previous-approved "$FIRST_PIN" \
+  --full "$SECOND" --full-sha256 "$SECOND_SHA" --approved "$SECOND_PIN" \
+  --launcher "$LAUNCHER" --launcher-sha256 "$LAUNCHER_SHA" --out "$TRIAL" --remove
+~~~
+
+Сценарий устанавливает базу, добавляет Developer и имитирует неполное получение следующего комплекта на отдельной копии. Вторую попытку обновления он начинает только после появления файла сигнала нового расчёта Fig5. Требуются отказ из-за занятости, сохранение активной версии и продолжение сеанса. Если сеанс успел завершиться до получения отказа, проверка считается незавершённой.
+
+Затем сценарий обновляет установку, откатывает её и повторно активирует проверенную версию. После каждой операции сверяются порядок версий, установленные файлы и реально запущенные консоли. Четыре серии Fig5 и учебного сигнала проходят численную проверку и побайтное сопоставление внутри одной системы. Параметр `--remove` включает удаление тестовой установки и проверку сохранности 33 личных файлов. Сценарий не проверяет миграцию прежнего установщика, открытую вкладку и несохранённую схему.
 
 ### Регрессия и открытые вопросы
 
@@ -158,7 +175,7 @@ python3 -B Packaging/accept_full.py --target "$TARGET" --full Run01/Full.zip \
 python3 -B -m unittest discover -s Packaging -p 'test_*.py' -v
 ~~~
 
-В Windows используйте `& $py -B -X utf8 -m unittest discover -s Packaging -p 'test_*.py' -v`. Проверка 28 групп подготовки дополнена двумя проверками входов и ожидаемого сигнала для установки Full. Среди отрицательных примеров есть подмена файла уведомлений между сверкой и копированием, неверный Launcher, замена перевода строки без собственного совпадающего хеша и расхождение другого исходного файла.
+В Windows используйте `& $py -B -X utf8 -m unittest discover -s Packaging -p 'test_*.py' -v`. Проверка 28 групп подготовки дополнена четырьмя проверками выбора программы запуска, порядка выпусков, входов и ожидаемого сигнала для установки Full. Среди отрицательных примеров есть подмена файла уведомлений между сверкой и копированием, неверный Launcher, замена перевода строки без собственного совпадающего хеша и расхождение другого исходного файла.
 
 Генератор уведомлений собирает исходные тексты из выбранного окружения. В Windows это сообщения из заголовков Qt, файлы copyright пакетов vcpkg, общие тексты GNU и ссылка из Redist.txt. В Linux используются тексты copyright пакетов и common-licenses. Для каждой папки сохраняется происхождение и SHA-256 каждого прочитанного текста. Полученный перечень явно помечен как неполный. Для выпуска остаются проверка прав и полноты уведомлений, исходников встроенных библиотек и ресурсов, средств графического вывода, состава зависимостей на чистой системе и отдельные проверки установки и первого запуска. Для включённой копии mermaid.min.js следует установить происхождение сопровождающего файла mermaid.min.js.LICENSE.txt.
 
@@ -184,4 +201,4 @@ ZIP создаётся без сжатия, без ZIP64, с фиксирова�
 
 ## EN
 
-See [Setup](Installer/README.md) and [Launcher](Launcher/README.md) for user instructions. Use separate standard and Developer Release builds with `NMSDK_PUBLIC_PROFILE=ON`, `NMSDK_PUBLIC_TESTS=ON` and `NMSDK_PORTAL_NETWORK=ON`. The trials above use `--local-test` and a reserved four-part version. Review runtime inputs, verify their origin and lock the exact plan before building. Run `verify` against the generated media. Supply the Full archive, index and launcher hashes independently to `accept_full.py`. Use a new absolute test folder outside the source tree. Its optional `--remove` step checks that uninstall preserves the calculated results. Trials do not authorize a release or prove that the operating system is clean.
+See [Setup](Installer/README.md) and [Launcher](Launcher/README.md) for user instructions. Use separate standard and Developer Release builds with `NMSDK_PUBLIC_PROFILE=ON`, `NMSDK_PUBLIC_TESTS=ON` and `NMSDK_PORTAL_NETWORK=ON`. The trials above use `--local-test` and a reserved four-part version. Review runtime inputs, verify their origin and lock the exact plan before building. Run `verify` against the generated media. Supply the Full archive and index hashes independently to `accept_full.py`. Choose `--embedded` to test the setup executable in the archive, or provide the standalone launcher and its independent hash. Use a new absolute test folder outside the source tree. Its optional `--remove` step checks that uninstall preserves the calculated results. Use `accept_upgrade.py` with two increasing Full test versions and an independently pinned standalone launcher to check busy refusal, rollback, repeat activation and data preservation. Trials do not authorize a release or prove that the operating system is clean.

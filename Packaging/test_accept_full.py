@@ -1,10 +1,13 @@
 """Check the real-application trial's input gates and the numerical control."""
 from pathlib import Path
+import contextlib
+import io
 import tempfile
 import unittest
 import zipfile
 
-from accept_full import extract, pulse
+from accept_full import extract, options, pulse
+from accept_upgrade import increasing
 from layout import measure
 
 
@@ -13,6 +16,25 @@ class FullTrial(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
+
+    def test_launch_mode_must_be_unambiguous(self):
+        required = ["--target","linux-x64-qt6","--full","Full.zip","--full-sha256","a"*64,
+                    "--approved","b"*64,"--out",str(self.root/"trial")]
+        launcher = ["--launcher","NeuroModelerLauncher"]
+        pin = ["--launcher-sha256","c"*64]
+        self.assertTrue(options(required+["--embedded"]).embedded)
+        self.assertFalse(options(required+launcher+pin).embedded)
+        for extra in ([], launcher, pin, launcher+["--launcher-sha256","bad"], ["--embedded",*launcher,*pin],
+                      ["--embedded",*pin]):
+            with self.subTest(extra=extra), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                options(required+extra)
+
+    def test_upgrade_requires_two_ordered_test_versions(self):
+        increasing("0.0.0.2", "0.0.0.10")
+        for a,b in [("1.2.4.2","0.0.0.3"),("0.0.0.0","0.0.0.1"),("0.0.0.1","0.0.0.1"),
+                    ("0.0.0.3","0.0.0.2"),("0.0.0.2","0.0.0.03"),("0.0.0.1","1.2.4.3")]:
+            with self.subTest(a=a,b=b), self.assertRaises(ValueError):
+                increasing(a,b)
 
     def test_exact_members_and_pin_before_extraction(self):
         bundle = self.root / "Full.zip"
