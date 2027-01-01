@@ -177,9 +177,9 @@ class Window final : public QDialog {
     }
 public:
     explicit Window(const fs::path& medium):wizard(medium) {
-        // The bundled wizard and programs use the same Qt major version.
-        // Another installed package can still be selected explicitly.
-        wizard.form.platform = QT_VERSION_MAJOR == 6 ? 1 : 0;
+        // This is only an initial selection. The approved medium is still checked.
+        static_assert(NMSDK_SETUP_PAYLOAD_QT == 5 || NMSDK_SETUP_PAYLOAD_QT == 6);
+        wizard.form.platform = NMSDK_SETUP_PAYLOAD_QT == 6 ? 1 : 0;
         setWindowTitle(QStringLiteral("NeuroModeler  ·  Установка"));
         auto frame=new QVBoxLayout(this);
         frame->setContentsMargins(0,0,0,0);frame->setSpacing(0);
