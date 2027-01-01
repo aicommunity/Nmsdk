@@ -92,6 +92,8 @@
 
 [Переход между версиями](EditionTransfer.md) описывает отдельную установку, обновление Full, возврат к прежней версии и сохранность журнала в браузере. Для [проектов из 1.2.4.2](ActualTransfer.md) проверен перенос файлов в новую установку.
 
+[Сокращённый порядок проверок](InstallationChecks.md) определяет, когда достаточно автотестов, когда нужна установка и как выбрать семь проектов.
+
 [Установка и восстановление](Delivery.md) показывает, для каких сборок проверены запуск, обновление и сохранность результатов. [Ведомость](DeliveryEvidence.json) связывает архивы с измерениями и отмечает ограничения чистых систем.
 
 [Прямые расчёты между рабочими местами и серверами](NetworkTrials.md) показывают, как проверены остановка службы, восстановление задания и независимый повтор.
@@ -232,6 +234,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [One build for three Ubuntu releases](LinuxStartup.md) covers installation, Designer, Fig5 and the limits of testing on minimal systems.
 
 [Edition transitions](EditionTransfer.md) covers separate desktop installations, Full updates, rollback and browser history. The [1.2.4.2 transfer](ActualTransfer.md) checks two archived projects.
+
+[Installer test selection](InstallationChecks.md) separates quick checks, integration and release acceptance.
 
 [Installation and recovery](Delivery.md) links the [trial evidence](DeliveryEvidence.json) to package versions and describes the clean-system limitations.
 
