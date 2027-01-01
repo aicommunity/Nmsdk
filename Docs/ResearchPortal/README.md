@@ -78,6 +78,8 @@
 
 [Проверка действий в двух интерфейсах](Practice.md) поясняет, когда можно перенести запись из окна программы и что подтверждают консоль и сервер.
 
+[Выбор компонентов](Components.md) описывает отдельный установщик NeuroModeler, изменяемые наборы Lite и Full и сверку штатных примеров.
+
 [Установка и восстановление](Delivery.md) показывает, для каких сборок проверены запуск, обновление и сохранность результатов. [Ведомость](DeliveryEvidence.json) связывает архивы с измерениями и отмечает ограничения чистых систем.
 
 [Прямые расчёты между рабочими местами и серверами](NetworkTrials.md) показывают, как проверены остановка службы, восстановление задания и независимый повтор.
@@ -204,6 +206,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [The research course](Course.md) offers nine independent topics and tracks answers separately from practical actions.
 
 [Practice evidence](Practice.md) explains separate checks for the browser, desktop, console and remote services.
+
+[Component selection](Components.md) covers the standalone installer, editable Lite and Full presets, and the example inventory.
 
 [Installation and recovery](Delivery.md) links the [trial evidence](DeliveryEvidence.json) to package versions and describes the clean-system limitations.
 

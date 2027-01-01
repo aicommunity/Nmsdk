@@ -7,6 +7,10 @@ target_compile_definitions(NeuroModelerSetup PRIVATE NMSDK_SETUP_LAUNCH=1)
 target_link_libraries(NeuroModelerSetup PRIVATE NeuroModelerSetupModel NeuroModelerLaunchEngine)
 
 if(BUILD_TESTING)
+    add_executable(InstallSelectionTest tests/SelectionTest.cpp)
+    target_link_libraries(InstallSelectionTest PRIVATE NeuroModelerInstallCore)
+    add_test(NAME InstallCore.Selection COMMAND InstallSelectionTest)
+
     add_executable(InstallSetupModelTest tests/InstallSetupModelTest.cpp)
     target_link_libraries(InstallSetupModelTest PRIVATE NeuroModelerSetupModel)
     # Never link this executable with a shipping application.
