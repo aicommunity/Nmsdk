@@ -15,7 +15,7 @@ CORE = ("main.cpp","Portal.qrc","web/index.html","web/portal.js")
 # Review changes to sources, disclosure and wording before updating this allowlist.
 EDITION = {
     "web/ScienceDecisions.json": "eb27b6ec4599a3eeb8270c8fed251f600abf94712927e056b383ba6f4985b7f7",
-    "web/research.js": "e14464cd06182470b84dcbf62d904227693e92d3c4f22da7033259f4d2bb416e",
+    "web/research.js": "8f714fcacac8ebbb68404c52f1fef84bb0adc0a51a020c9988fe32aa3f822942",
     "web/research.css": "1d7b2aabeaa20b9271cdfb5f18a3393be7c79bb2bf5b4bace40ba04527b4e832",
     "web/ScienceCatalog.json": "921448e5a11c1054f54d0d201f6fb623cd7e158b0f49177d37d0f7bfb44d77fa",
 }

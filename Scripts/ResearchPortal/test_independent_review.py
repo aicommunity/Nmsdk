@@ -32,6 +32,11 @@ class TestIndependentReview(unittest.TestCase):
         self.assertEqual(science["source-28"]["edition"]["pages"]["8"]["print"], 306)
         self.assertEqual(science["Fig5"]["exercise"], "28.01")
         self.assertEqual(science["Iris2022"]["exercise"], "30.01")
+        self.assertEqual(set(science["30.05"]["recognition"]["projects"]),
+                         {"Stage05", "Stage06", "Lag05", "Lag06"})
+        self.assertEqual(len(science["30.05"]["archive"]["authorRecords"]), 14)
+        self.assertEqual(methods["30.05"]["comparison"]["input"], 5)
+        self.assertNotIn("recognition", methods["30.05"])
         self.assertEqual(sum("testInput" in e for e in methods.values()), 18)
         self.assertEqual(sum(len(e["exercise"]["fields"]) for e in methods.values() if "testInput" in e), 53)
         self.assertEqual(sum("action" in e and e["action"] is None for e in methods.values()), 6)

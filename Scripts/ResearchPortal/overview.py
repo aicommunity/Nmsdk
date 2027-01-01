@@ -20,6 +20,7 @@ REPORT_LABELS = {
     "Components.md": "выбор компонентов и проверку штатных примеров",
     "NetworkTrials.md": "сетевые испытания",
     "IndependentReview.md": "порядок независимой проверки",
+    "IrisPairs.md": "сравнение входов и решений в задании 30.05",
     "EditionTransfer.md": "переход между версиями",
     "ActualTransfer.md": "перенос проектов из 1.2.4.2",
     "ProjectReopening.md": "повторное открытие проектов",

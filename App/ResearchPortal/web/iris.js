@@ -19,7 +19,7 @@ function differences(a,b) {
   return changed;
 }
 
-async function readArchive() {
+export async function readArchive() {
   const response=await fetch('/archive/Iris2022.json');
   if(!response.ok) throw Error();
   const data=await response.json();
