@@ -585,7 +585,18 @@ void verifyTree(const Layout& layout, const fs::path& dest, bool developer, cons
     std::set<std::string> names;
     for (const auto& [name,file] : layout.files) if (!file.developer || developer) names.insert(name);
     exact(dest,names,hooks,kind);
-    for (const auto& name : names)
-        require(matchesFile(dest / name,layout.files.at(name),hooks), "installed file changed", Code::changed);
+    for (const auto& name : names) {
+        const auto path = dest / name;
+        if (matchesFile(path,layout.files.at(name),hooks)) continue;
+        if (kind == TreeKind::executionCopy) {
+            // Generated INIs bind the private copy to its absolute location.
+            // Never fix up a copy that failed verification or disclose its path.
+            if (path.filename()=="NeuroModeler.ini" || path.filename()=="NeuroModelerConsole.ini")
+                throw Error(Code::changed, "Runtime INI differs from the expected settings for this data path. "
+                            "If moving data, keep the backup and copy personal data without Runtime to a new --data directory.");
+            throw Error(Code::changed, "private Runtime file changed");
+        }
+        throw Error(Code::changed, "installed file changed");
+    }
 }
 }

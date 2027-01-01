@@ -1,6 +1,7 @@
 """Small host-side controls. No executable, network access or real installation."""
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 import zipfile
@@ -93,6 +94,14 @@ class InstalledLauncher(unittest.TestCase):
         for group in ('binarySources', 'scripts'):
             for key, expected in doc[group].items():
                 actual = (build.HERE.parent/key).read_bytes().replace(b'\r\n', b'\n')
+                if key == 'Packaging/Installer/Payload.cpp':
+                    # The relocation diagnostic was added after the recorded .20 and .21 builds.
+                    ref = '4c602b8e7ba97b76294db88e7eb32c9dd2716fe1'
+                    raw = subprocess.check_output(['git', 'cat-file', 'blob', ref+':'+key],
+                                                  cwd=build.HERE.parent)
+                    self.assertEqual(layout.digest(raw.replace(b'\r\n', b'\n')), expected, key)
+                    trial = build.HERE.parent/'Docs/ResearchPortal/RegisteredUpgrade.json'
+                    expected = json.loads(trial.read_bytes())['launcherSourceLf'][key]
                 self.assertEqual(layout.digest(actual), expected, key)
         self.assertFalse(doc['releaseAuthorized'])
         self.assertTrue(doc['localTest'])
