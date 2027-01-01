@@ -144,6 +144,69 @@ def linux(root, version, refs, gui, expected, win):
                 exchange=sha(exchange / "final.json"), variants=variants, removed=removed["removed"])
 
 
+def check_lite_matrix(report, build, course):
+    image = build["os"]["linux"]
+    medium = image["media"]["Lite"]
+    require(report["series"] == course["series"] == build["version"] and report["target"] == image["target"],
+            "Linux release")
+    require(report["layout"] == medium["layout"] and report["setup"] == medium["setup"]
+            and report["wrapper"] == medium["start"], "Lite image")
+    require(not report["externalSite"] and not report["officialRelease"] and not report["signatureVerified"]
+            and report["client"] == "unmodified Lite" and report["protocol"] == "TLSv1.3", "local trial")
+    require(report["tools"]["toolsSha256"] == course["tools"]["catalog"]
+            and report["tools"]["buildDeveloper"] == course["tools"]["builder"]
+            and report["tools"]["launcher"] == image["launcher"]["sha256"]
+            and not report["tools"]["versionCode"] and not report["tools"]["toolCode"], "detached checks")
+    tree = report["tree"]
+    require(tree["choices"] == "10000000" and tree["files"] == 674 and tree["fileBytes"] == 419165589
+            and report["downloadBytes"] == 419287263, "Developer choice")
+    require(set(report["archives"]) == {f"payload/{k}.zip" for k in ("common", "console", "designer", "developer")},
+            "Developer archives")
+    require(len(report["matrix"]) == 3 and len({r["trustSha256"] for r in report["matrix"]}) == 3, "matrix")
+    for pos, (row, full) in enumerate(zip(report["matrix"], course["linux"]), 1):
+        require(row["name"] == f"run{pos:02d}" and f'Ubuntu {full["system"]}.' in row["base"]
+                and full["activation"] == tree["activation"] and full["files"] == tree["files"], "match Full")
+        require(row["removed"] and row["installerCases"] == 8 and row["additionalCases"] == 2, "step count")
+        require(row["codes"] == {"01-no-trust": 69, "01b-unrelated-ca": 69, "02-wrong-address": 69,
+                "03-developer": 0, "04-check": 0, "05-check-kit": 0, "06-console-version": 0,
+                "07-recheck": 0, "08-remove": 0, "09-no-trust-again": 69}, row["name"])
+
+
+def check_lite_logs(folder, report):
+    for row in report["matrix"]:
+        logs = folder/row["name"]/"logs"
+        ledger = logs/"collection.sha256"
+        require(sha(ledger) == row["rosterSha256"] and sha(logs/"summary.json") == row["summarySha256"], logs)
+        rows = ledger.read_text(encoding="ascii").splitlines()
+        require(len(rows) == row["logsMatched"], "log count")
+        for record in rows:
+            expected, name = record.split("  ")
+            require(Path(name).name == name and sha(logs/name) == expected, name)
+        data = read(logs/"summary.json")
+        require(data["keysRemoved"] and data["interface"] == "lo" and not data["externalNetwork"], "isolation")
+        for step in data["cases"]:
+            label = step["label"]
+            require(row["codes"][label] == step["code"] and step["reply"] == read(logs/(label+".stdout")), label)
+            if step["code"] == 69:
+                require(not step["requests"] and not step["verified"], label)
+            elif step["operation"] == "remove":
+                require(not step["reply"]["folderRemains"] and not step["reply"]["retained"], label)
+            else:
+                files = read(logs/(label+"-installed.json"))
+                raw = json.dumps(files, ensure_ascii=False, sort_keys=True, separators=(",", ":"))+"\n"
+                require(step["tree"] == report["tree"] and digest(raw.encode()) == step["tree"]["manifestSha256"]
+                        and len(files) == 674 and sum(x["size"] for x in files.values()) == 419165589, label)
+                if step["operation"] == "check":
+                    require(not step["requests"] and not step["reply"]["downloadBytes"], label)
+                else:
+                    require(set(step["verified"]) == set(report["archives"])
+                            and step["reply"]["requested"] == "developer"
+                            and sum(r["written"] for r in step["requests"]) == report["downloadBytes"], label)
+        detached = data["detached"].copy()
+        detached.pop("bytesWithRuntime")
+        require(detached == report["tools"], "tool checks")
+
+
 def audit(root):
     build = read(DOCS/"InstalledLauncher.json")
     refs = read(DOCS/"DeliveryEvidence.json")["relink"]["Linux"]["variants"]
@@ -180,6 +243,10 @@ def audit(root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
-    result = audit(parser.parse_args().folder)
+    args = parser.parse_args()
+    result = audit(args.folder)
     require(result == read(DOCS/"DeveloperTools.json"), "published trial report")
-    print("Developer tools, six builds, GUI, console, removal and project exchange verified.")
+    lite = read(DOCS/"DeveloperLite.json")
+    check_lite_matrix(lite, read(DOCS/"InstalledLauncher.json"), result)
+    check_lite_logs(args.folder/"lite01", lite)
+    print("Developer tools, Full and Lite, six builds, GUI, console, removal and project exchange verified.")

@@ -36,6 +36,23 @@ class DeveloperTools(unittest.TestCase):
                 pack.stage([], root)
             (root/"usr/bin/tool").chmod(0o600)
 
+    def test_matching_lite_selection(self):
+        report = proof.read(proof.DOCS/"DeveloperLite.json")
+        full = proof.read(proof.DOCS/"DeveloperTools.json")
+        build = proof.read(proof.DOCS/"InstalledLauncher.json")
+        proof.check_lite_matrix(report, build, full)
+        for obj, key, wrong in ((report["tree"], "activation", "wrong"),
+                                (report["tools"], "toolCode", 1),
+                                (report["matrix"][2]["codes"], "01-no-trust", 0),
+                                (report, "externalSite", True)):
+            with self.subTest(field=key):
+                before, obj[key] = obj[key], wrong
+                try:
+                    with self.assertRaises(ValueError):
+                        proof.check_lite_matrix(report, build, full)
+                finally:
+                    obj[key] = before
+
     def test_six_variants(self):
         trial = proof.read(proof.DOCS/"DeveloperTools.json")
         refs = proof.read(proof.DOCS/"DeliveryEvidence.json")["relink"]["Linux"]["variants"]

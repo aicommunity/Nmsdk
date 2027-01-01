@@ -1,0 +1,28 @@
+cmake_minimum_required(VERSION 3.16)
+
+# The same two tests can be built without the SDK, GTest or interactive GUI suite.
+if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
+    project(NeuroModelerQtDeployment LANGUAGES CXX)
+    enable_testing()
+    if(NOT QT_VERSION_MAJOR MATCHES "^[56]$")
+        message(FATAL_ERROR "Select the deployed Qt with -DQT_VERSION_MAJOR=5 or 6")
+    endif()
+endif()
+
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core Widgets Test)
+set(qt "Qt${QT_VERSION_MAJOR}")
+add_executable(Test_PluginLoading ../test_plugin_loading.cpp ../DeploymentChecks.h)
+add_executable(Test_AppStartup ../test_app_startup.cpp ../DeploymentChecks.h)
+target_link_libraries(Test_PluginLoading PRIVATE ${qt}::Core ${qt}::Test)
+target_link_libraries(Test_AppStartup PRIVATE ${qt}::Widgets ${qt}::Test)
+foreach(t IN ITEMS Test_PluginLoading Test_AppStartup)
+    target_compile_features(${t} PRIVATE cxx_std_17)
+    set_target_properties(${t} PROPERTIES AUTOMOC ON)
+    if(MSVC)
+        target_compile_options(${t} PRIVATE /utf-8)
+    endif()
+endforeach()
+
+add_test(NAME PluginLoadingTest COMMAND Test_PluginLoading)
+add_test(NAME AppStartupTest COMMAND Test_AppStartup)
+set_tests_properties(PluginLoadingTest AppStartupTest PROPERTIES LABELS "deployment" TIMEOUT 45)
