@@ -112,6 +112,8 @@
 
 [Разбор публикаций](Science.md) объединяет задания по данным 12 работ, измерение N02Size и самостоятельную тему о кабельной модели. [Проверка научных заданий и состава портала](ScienceReview.md) показывает границы сделанных выводов и перечень доступных материалов.
 
+Если установлен раздел «Публикации», в блоке «Материалы и справка» тем 04 и 05 есть прямые ссылки на разборы. В теме 04 сравните время первого разряда с моментом максимума по рисунку 5 (28.01). В теме 05 сначала выясните, какие решения изменились при одинаковом числе ошибок (30.01). Затем [сопоставьте задержки при одинаковой структуре](IrisPairs.md) внутри одной пары проектов (30.05). Ссылка под заданием возвращает к соответствующему упражнению или к началу темы. При переходе в той же вкладке сохраняются черновик ответа и текст вывода. После перезагрузки текст вывода теряется. Ответ в разборе публикации не засчитывается как выполнение упражнения курса.
+
 [Последовательное обучение Iris2022](IrisSources.md) сопоставляет опубликованные итоги с ответами на отдельные объекты и изменениями структуры нейрона. [Практикум](IrisPractice.md) показывает сравнение режимов, расчёт с паузами и запуск отдельной контрольной серии. [Порядок проверки](IrisVerification.md) охватывает исходные сигналы, ответы и повторный расчёт. Отдельно проверено [восстановление при прерывании записи](IrisStorage.md). В [итогах второго пилотного эксперимента](IrisPilot.md) сопоставлены десять полных серий и результаты изменения условий расчёта. Отдельно приведены [три дополнительные серии на Windows и Linux](IrisReplications.md). В [задании 30.05](IrisPairs.md) сравниваются входные задержки и решения при заданной структуре нейрона.
 
 [Проверка вычислительной среды](ComputeEnvironment.md) объясняет, как проверить классы выбранной сборки до первого такта и сопоставить два варианта Fig5 с разным числом сегментов. В [руководстве по выбору сервера](ServerSelection.md) приведены примеры настройки и результаты переключения между машинами. [Общий проект Fig5](SharedProject.md) показывает, как два исследователя сравнивают свои варианты модели и повторяют расчёты друг друга. В [руководстве по восстановлению связи](ConnectionRecovery.md) описаны сверка команд и смена рабочего места. [Итоги проверки связи и очереди](NetworkValidation.md) включают разбор сбоя в Firefox.
@@ -258,6 +260,8 @@ The [transfer study protocol](Transfer.md) separates prediction, a new experimen
 [Clean Windows help builds](GuideWindows.md) verify both desktop languages and Fig5 startup.
 
 [Publication exercises](Science.md) cover 12 works, the N02Size measurements and a separate cable model example. See the [exercise and portal review](ScienceReview.md) for the evidence and its limits.
+
+With Publications installed, topics 04 and 05 link to studies 28.01, 30.01 and [30.05](IrisPairs.md). Use the link below a study to revisit the course. A same-tab visit preserves the draft and reflection. Reloading clears the reflection. A study decision grants no course credit.
 
 [Sequential training in Iris2022](IrisSources.md) compares published totals with individual responses and structural changes. The [exercise](IrisPractice.md) covers the alternative control, native pauses and an independent browser launch. [Verification](IrisVerification.md) covers the underlying signals, responses and a new pair of runs. See also [request recovery](IrisStorage.md), [the second pilot](IrisPilot.md) and [three further runs](IrisReplications.md). [Task 30.05](IrisPairs.md) compares input timing and individual decisions for fixed structures.
 

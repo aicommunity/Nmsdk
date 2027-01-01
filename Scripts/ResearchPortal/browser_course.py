@@ -39,6 +39,8 @@ def exercise(args,origin):
         browser=getattr(pw,args.browser).launch(headless=True)
         # Avoid any dependency on data stored by a previously visited lesson.
         fresh=[]
+        returns=[]
+        routes={'04':[('28.01','04/04a')], '05':[('30.01','05/05a'),('30.05','05')]}
         for i in range(9,0,-1):
             code=f'{i:02d}'
             isolated=browser.new_page(locale='ru-RU',viewport={'width':320,'height':750},service_workers='block')
@@ -53,6 +55,32 @@ def exercise(args,origin):
                 expect(isolated.locator('#courseStarter')).to_be_visible()
             if isolated.evaluate("!!localStorage.getItem('NeuroModeler.course.v1')"):
                 raise ValueError('Opening a topic created a personal result')
+            studies=routes.get(code,[])
+            expect(isolated.locator('#courseBody a[href^="#research/"]')).to_have_count(len(studies))
+            for key, destination in studies:
+                draft=isolated.locator('#answer-04a-cs' if code=='04' else '#answer-05a-changed')
+                note=isolated.locator('#courseNote')
+                draft.fill('2')
+                note.fill('Гипотеза для '+key)
+                before=isolated.evaluate("localStorage.getItem('NeuroModeler.course.v1')")
+                isolated.locator(f'#courseBody a[href="#research/{key}"]').press('Enter')
+                case=isolated.locator(f'.rsCase[data-study="{key}"]')
+                expect(case).to_be_visible()
+                expect(case.locator('#researchSolution')).to_be_hidden()
+                case.locator('input[name=conclusion]').first.check()
+                case.locator('#researchDecide').press('Enter')
+                expect(case.locator('#researchReasoning')).not_to_be_empty()
+                if isolated.evaluate('document.documentElement.scrollWidth>innerWidth'):
+                    raise ValueError('clipped publication '+key)
+                case.locator(f'a[href="#course/{destination}"]').press('Enter')
+                if '/' in destination:
+                    expect(isolated.locator('#task-'+destination.split('/')[1])).to_be_focused()
+                expect(draft).to_have_value('2')
+                expect(note).to_have_value('Гипотеза для '+key)
+                expect(isolated.locator('#coursePractice [data-status="verified"]')).to_have_count(0)
+                if not before or before!=isolated.evaluate("localStorage.getItem('NeuroModeler.course.v1')"):
+                    raise ValueError('A paper decision changed course records')
+                returns.append(key)
             fresh.append(code)
             isolated.close()
         page=browser.new_page(locale='ru-RU',viewport={'width':320,'height':750},service_workers='block')
@@ -199,7 +227,7 @@ def exercise(args,origin):
             if errs or any(link.startswith('api/') for link in requests):
                 raise ValueError((errs,sorted(requests)))
             return {'browser':args.browser,'engine':browser.version,'viewports':measurements,
-                'status':'passed','topics':9,'fresh':fresh,'requests':sorted(requests),'archive':archive,'checkedForms':len(questions),'errors':errs,'practice':'synthetic adapter only'}
+                'status':'passed','topics':9,'fresh':fresh,'studyRoutes':returns,'requests':sorted(requests),'archive':archive,'checkedForms':len(questions),'errors':errs,'practice':'synthetic adapter only'}
         except Exception:
             shot('failure')
             print(errs)

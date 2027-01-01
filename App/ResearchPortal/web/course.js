@@ -333,6 +333,14 @@ function aside(topic,state) {
   const box=article(heading(2,'Материалы и справка'),list('ul',links),link('Вся справка →','#help'));
   if(['08','09'].includes(topic.id) && document.documentElement.dataset.dispatch!=='on')
     box.append(muted('Открыт архивный режим. Для собственных запусков понадобится портал с диспетчером.'));
+  // Research pages are optional. A reading link carries no skill credit.
+  if($('research') && (topic.id==='04'||topic.id==='05')) {
+    const studies=topic.id==='04'
+      ? [link('28.01 · Fig5. Как отличить первый разряд от максимума потенциала?','#research/28.01')]
+      : [link('30.01 · Iris2022. Какие ответы изменились при одинаковом числе ошибок?','#research/30.01'),
+         link('30.05 · Iris2022. Что меняется при одной и той же структуре?','#research/30.05')];
+    box.append(heading(2,'Разборы публикаций'),list('ul',studies));
+  }
   return el('aside','cr-side',nav,box);
 }
 
