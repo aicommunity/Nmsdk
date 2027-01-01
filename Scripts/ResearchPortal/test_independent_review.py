@@ -38,6 +38,13 @@ class TestIndependentReview(unittest.TestCase):
         self.assertEqual(len(science["30.05"]["archive"]["authorRecords"]), 14)
         self.assertEqual(methods["30.05"]["comparison"]["input"], 5)
         self.assertNotIn("recognition", methods["30.05"])
+        self.assertNotIn("recognitionLinux", methods["30.05"])
+        windows = science["30.05"]["recognition"]
+        linux = science["30.05"]["recognitionLinux"]
+        self.assertEqual((windows["os"], linux["os"]), ("windows", "linux"))
+        self.assertEqual(windows["version"], linux["version"])
+        self.assertNotEqual(windows["console"], linux["console"])
+        self.assertEqual(windows["projects"].keys(), linux["projects"].keys())
         grid = methods["30.05"]["comparison"]["grid"]
         self.assertEqual((grid["05"], grid["06"], grid["measured"]), ([601, 601], [601, 602], False))
         self.assertEqual(len(review.DEVELOPER), 10)
