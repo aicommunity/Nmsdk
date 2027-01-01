@@ -28,11 +28,14 @@ PARTS = set(components.PARTS) - {'developer'}
 DESKTOP = {'common', 'designer', 'console', 'examples', 'profiles'}
 
 
-def medium(archive, pin, system, desktop):
-    """Use only the service libraries from the preceding Full. Never import an old application."""
+def medium(archive, pin, system, desktop, *, developer=False):
+    """Use only verified non-program inputs from the preceding Full."""
+    require(not (desktop and developer), 'Separate media required')
     layout.ordinary(archive)
     require(layout.sha(pin) and measure(archive)[1] == pin, 'Wrong medium digest')
     payloads = ('console', 'designer', 'examples') if desktop else ('services',)
+    if developer:
+        payloads = ('developer',)
     keys = {'layout.json', *('payload/' + k + '.zip' for k in payloads)}
     if desktop:
         keys.add('NeuroModelerSetup' + ('.exe' if system == 'windows' else ''))
@@ -61,8 +64,10 @@ def medium(archive, pin, system, desktop):
             members = {n for n, r in doc['files'].items() if r['part'] == part}
             require(z.namelist() == sorted(members), 'Unexpected payload names')
             for n in members:
-                body = z.read(n)
                 row = doc['files'][n]
+                if developer and (row['executable'] or n.startswith('Developer/')):
+                    continue
+                body = z.read(n)
                 require(len(body) == row['size'] and digest(body) == row['sha256']
                         and (desktop or not row['executable']), 'Wrong input: ' + n)
                 result[n] = body
