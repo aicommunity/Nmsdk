@@ -151,6 +151,9 @@ def materialize(roots,lock):
     selected=[]
     for root,path,_,_ in lock['files']:
         require(root in {'source','assets','addon','builder'},'Unexpected input root')
+        if root=='source' and path=='license.txt' and 'trialLicense' in roots:
+            require(not (roots[root]/path).exists(),'Ambiguous licence source')
+            root='trialLicense'
         data=safe_file(roots[root],path).read_bytes()
         require(canonical_hash(path,data)==lock['pins'][path],'Unreviewed source: '+path)
         selected.append([root,path,len(data),digest(data)])
@@ -173,13 +176,15 @@ def build_tree(root,src,developer,local=False):
     return root/'Public/Assets'
 
 
-def fixture_snapshot(root,developer,revision):
+def fixture_snapshot(root,developer,revision,records=None):
     """Two independent exports, used only by the explicit local packaging test."""
     src=root.parent/'src'
     ordinary(src,True)
     indexed={}
+    windows=records is not None
+    evidence=records/('developer' if developer else 'standard') if windows else root.parent
     def rows(name,folder,table):
-        for line in safe_file(root.parent,name).read_text(encoding='utf-8').splitlines():
+        for line in safe_file(evidence,name).read_text(encoding='utf-8').splitlines():
             stamp,sep,rel=line.partition('  ')
             require(sep and sha(stamp) and re.fullmatch(r'[A-Za-z0-9._/+ -]+',rel)
                     and all(x not in ('','.','..') for x in rel.split('/')),'Unexpected evidence path')
@@ -189,18 +194,17 @@ def fixture_snapshot(root,developer,revision):
                     'Different export file: '+rel)
     require(re.fullmatch(r'version[0-9]{2}',revision),'Expected numbered build report')
     rows(revision+'/inputs.sha256',src,indexed)
-    if (root.parent/'reports/supplement.sha256').exists():
+    if not windows and (root.parent/'reports/supplement.sha256').exists():
         rows('reports/supplement.sha256',src,indexed)
     require({'.gitmodules','CMakeLists.txt','cmake/PublicProfile.cmake','Libraries/Libraries.cpp',
              'Docs/ResearchPortal/PortalAssets.json','Docs/ResearchPortal/PilotData.json'}<=indexed.keys(),
             'Incomplete export evidence')
     binaries={}
     rows(revision+'/native.sha256',root.parent,binaries)
-    required={'c/runtime/Release/NeuroModeler','c/runtime/Release/NeuroModelerConsole',
-              'c/portal/Release/NeuroModelerPortal','c/portal/Release/NeuroModelerDispatcher',
-              'c/portal/Release/NeuroModelerCompute'}
-    if developer:
-        required.add('c/portal/Release/NeuroModelerCourseCompute')
+    suffix='.exe' if windows else ''
+    programs=('','Console','Portal','Dispatcher','Compute')+(('CourseCompute',) if developer else ())
+    required={root.name+'/'+('runtime' if n in ('','Console') else 'portal')+'/Release/NeuroModeler'+n+suffix
+              for n in programs}
     require(set(binaries)==required,'Different executable set')
     files={}
     for file in src.rglob('*'):
@@ -217,10 +221,15 @@ def fixture_snapshot(root,developer,revision):
         else:
             files[rel]=indexed[rel] if rel in indexed else measure(file)[1]
     require(set(indexed)<=files.keys(),'Unseen export inputs')
+    if windows:
+        require(set(indexed)==files.keys(),'Unrecorded Windows source')
     return files,digest(document([indexed,binaries]))
 
 
-def paired_exports(roots,local,revision=None):
+def paired_exports(roots,local,revision=None,records=None):
+    if records is not None:
+        require(local and revision,'External Windows records require a numbered local test')
+        ordinary(records,True)
     builds=[roots[name] for name in ('baseBuild','developerBuild')]
     selected=roots['source'].resolve()
     src=[]
@@ -233,11 +242,17 @@ def paired_exports(roots,local,revision=None):
     if src[0]==src[1]:
         require(revision is None,'Do not specify export records for a shared checkout')
         return None
-    require(local and all(root.name=='c' and (root.parent/'src').resolve()==source
+    directory='build' if records is not None else 'c'
+    require(local and all(root.name==directory and (root.parent/'src').resolve()==source
                           for root,source in zip(builds,src)),'Different build roots outside local export test')
     require(revision,'Specify --export-version for the independent export records')
-    first,second=[fixture_snapshot(root,bool(i),revision) for i,root in enumerate(builds)]
+    first,second=[fixture_snapshot(root,bool(i),revision,records) for i,root in enumerate(builds)]
     require(first[0]==second[0],'The two source exports differ')
+    if records is not None:
+        # Keep the pre-existing build exports immutable. materialize checks this separate
+        # licence against the same reviewed content pin as for a shared checkout.
+        safe_file(records,'license.txt')
+        roots['trialLicense']=records
     return dict(report=revision,files=len(first[0]),sha256=digest(document(first[0])),
                 standard=first[1],developer=second[1])
 

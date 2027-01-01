@@ -6,6 +6,7 @@ import shutil
 import sys
 import tempfile
 from layout import document,digest,measure,load,ordinary,require,safe_file,write_new,exact_tree
+from native import VC143_SHA256,check_vc143_file
 from native import TARGETS,locations,native_files,WIN_CRT,CORE22_SHA256,core22_files,check_core22_file
 from packages import native_format
 
@@ -129,10 +130,14 @@ def describe(a):
             native_format(src,table[name][1],a.target)
             if a.core22:
                 check_core22_file(name,length,stamp)
+            if a.vc143:
+                check_vc143_file(name,length,stamp)
         require(name not in sources and length>0,'Invalid source')
         sources[name]=src
         report['files'][name]=dict(origin=origin,size=length,sha256=stamp)
-    table=native_files(a.target,a.core22)
+    table=native_files(a.target,a.core22,a.vc143)
+    if a.vc143:
+        report['vc143']=VC143_SHA256
     if a.core22:
         report['core22']=CORE22_SHA256
     for i,root in enumerate(locations(a.target)):
@@ -198,6 +203,7 @@ def main():
         parser.add_argument('--'+key,type=Path,required=True)
     for key in ('out','qt','sdk','common','local','external','crt','msdocs'):
         parser.add_argument('--'+key,type=Path)
+    parser.add_argument('--vc143',action='store_true',help='Use the pinned Windows VS 2022 trial set')
     parser.add_argument('--core22',action='store_true',help='Use the pinned Ubuntu Core 22 trial set')
     parser.add_argument('--checked-sha256')
     a=parser.parse_args()
