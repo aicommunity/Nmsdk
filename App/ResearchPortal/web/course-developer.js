@@ -90,6 +90,30 @@ export function compareSignal(values,half) {
   return {expected,first,message:'Первое расхождение на такте '+first+'. Получено '+fmt(values[first])+', ожидается '+fmt(expected[first])+'. '+hint};
 }
 
+// Both files have already passed the tick and time checks in readSignal.
+// Compare the second recording to the actual control, without generating a waveform.
+export function comparePair(control,changed) {
+  if(control.length!==ticks || changed.length!==ticks || compareSignal(control,false).first!==-1)
+    throw new Error('Example01 requires a verified 24-tick control');
+  const differences=[], timing=[], unexpected=[];
+  control.forEach((value,k)=>{
+    if(changed[k]!==value) differences.push(k);
+    if((changed[k]===0)!==(value===0)) timing.push(k);
+    if(changed[k]!==value/2) unexpected.push(k);
+  });
+  const first=unexpected[0]??differences[0]??0;
+  let message;
+  if(!unexpected.length)
+    message='Изменились '+differences.length+' из 24 отсчётов. Первое отличие на такте '+first+'. На всех активных тактах выход уменьшился вдвое. Границы трёх импульсов совпали.';
+  else if(!differences.length)
+    message='Обе записи совпали. На такте '+first+' уровень остался '+fmt(control[first])+'. Проверьте, что второй файл получен из Half01.';
+  else if(timing.length)
+    message='Различается набор активных тактов. Проверьте такты '+timing.join(', ')+'. Первое отклонение от половины исходного уровня на такте '+first+'. Сверьте задержку, ширину, период и сброс.';
+  else
+    message='Границы импульсов совпали. На такте '+first+' получено '+fmt(changed[first])+', половина исходного уровня равна '+fmt(control[first]/2)+'. Сверьте множитель и Amplitude.';
+  return {differences,timing,unexpected,first,message};
+}
+
 export function reportProblem(report) {
   if(!keys(report,['inputs','executables','samples','standard','invalid_width']))
     return 'Нужен полный summary.json после запуска с параметром --standard.';
@@ -109,7 +133,7 @@ export function reportProblem(report) {
   if(!keys(bad,['check_config','diagnostic','accepted_by_course']) || ![0,1,2].includes(bad.check_config) ||
      typeof bad.diagnostic!=='boolean' || bad.accepted_by_course!==false)
     return 'Требуется отрицательная проверка ширины. Пример с шириной больше периода принимать нельзя.';
-  if(!bad.diagnostic && bad.check_config===0) return 'Код 0 без диагностики ширины недостаточен для вывода об отказе. Проверьте Build и Reset отдельно.';
+  if(!bad.diagnostic) return 'Нет сообщения о недопустимой ширине. Код '+bad.check_config+' сам по себе не указывает причину. В invalid-width/log.txt найдите «WidthTicks must be in [1,PeriodTicks]». Проверьте Build и Reset отдельно.';
   if(!keys(report.samples,stages)) return 'Нужны три ряда отсчётов для сохранения и повторного чтения.';
   for(const [i,key] of stages.entries()) {
     const row=report.samples[key];
@@ -359,15 +383,18 @@ export function developer({el,attr,p,article,button,link,heading,fold,status,mut
         p('Регистратор получает сигнал источника. Нейрона в схеме нет, поэтому число разрядов по этому ряду определить нельзя.'))));
   }
 
-  const bar=(n,active)=>{
+  const bar=(n,active,second=null)=>{
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('aria-hidden','true'); svg.setAttribute('viewBox','0 0 20 50');
     svg.setAttribute('preserveAspectRatio','none');
-    const path=document.createElementNS(svg.namespaceURI,'path');
-    const h=46*n;
-    path.setAttribute('d','M0 49h20v-'+(h+2)+'H0Z');
-    path.setAttribute('fill',active?'currentColor':'#7b908b');
-    svg.append(path);
+    function draw(x,width,value,color) {
+      const path=document.createElementNS(svg.namespaceURI,'path');
+      path.setAttribute('d','M'+x+' 49h'+width+'v-'+(46*value+2)+'h-'+width+'Z');
+      path.setAttribute('fill',color);
+      svg.append(path);
+    }
+    draw(0,second===null?20:9,n,active?'currentColor':'#7b908b');
+    if(second!==null) draw(11,9,second,'#a04c14');
     return svg;
   };
   function laboratory() {
@@ -566,9 +593,21 @@ export function developer({el,attr,p,article,button,link,heading,fold,status,mut
     const strip=attr(el('div','dev-strip'),'devSignalStrip');
     strip.setAttribute('role','group');strip.setAttribute('aria-label','Измеренный выход по тактам');
     const detail=attr(status(''),'devSignalTick');
-    let revision=0, values=null, half=false;
-    function clear() {
+    const second=attr(el('input'),'devSecondFile');
+    second.type='file';second.accept=file.accept;second.hidden=true;
+    const pair=choice('devChoosePair','Сравнить с записью Half01',()=>second.click());
+    pair.setAttribute('aria-describedby','devPairNote');
+    const pairNote=attr(status(''),'devPairNote');
+    const pairBox=attr(el('div','dev-stack',row(pair),pairNote),'devPair');
+    pairBox.hidden=true;
+    let revision=0, values=null, half=false, comparison=null;
+    function resetPair() {
       revision++;
+      second.value='';comparison=null;
+      result(pairNote,null,'Откройте второй файл с теми же номерами тактов и временем начала. Слева будет показан исходный ряд, справа — второй.');
+    }
+    function clear() {
+      resetPair();pairBox.hidden=true;
       file.value='';values=null;
       strip.replaceChildren();detail.textContent='';
       result(note,null,'Файл не выбран.');
@@ -576,45 +615,62 @@ export function developer({el,attr,p,article,button,link,heading,fold,status,mut
     function show() {
       if(!values) return;
       const {first,expected,message}=compareSignal(values,half);
-      result(note,first<0,message);
+      result(note,first<0,(half?'Один ряд, половинный уровень. ':'Исходный класс. ')+message);
+      pairBox.hidden=half || first>=0;
+      const stats=comparison && comparePair(values,comparison);
+      if(stats) result(pairNote,stats.unexpected.length===0,'Сравнение двух записей. '+stats.message);
+      const observation=k=>comparison
+        ? 'Слева исходный ряд '+fmt(values[k])+', справа второй '+fmt(comparison[k])+'. Ожидалось '+fmt(values[k]/2)+'.'
+        : 'Измерено '+fmt(values[k])+', ожидается '+fmt(expected[k])+'.';
       function inspect(k) {
         cells.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===k)));
-        detail.textContent='Такт '+k+' начинается в '+fmt(k/1000)+' с. Измерено '+fmt(values[k])+', ожидается '+fmt(expected[k])+'.';
+        detail.textContent='Такт '+k+' начинается в '+fmt(k/1000)+' с. '+observation(k);
       }
       const cells=values.map((v,k)=>{
         const b=button('','dev-cell',()=>inspect(k));
-        b.append(bar(v,v>0),el('span','',String(k)));
-        b.setAttribute('aria-label','Такт '+k+', измерено '+fmt(v)+', ожидается '+fmt(expected[k]));
+        b.append(bar(v,v>0,comparison?.[k]),el('span','',String(k)));
+        b.setAttribute('aria-label','Такт '+k+'. '+observation(k));
         return b;
       });
       strip.replaceChildren(...cells);
-      inspect(first<0?2:first);
+      inspect(stats?.first??(first<0?2:first));
     }
     const variant=options('Версия компонента',[['Control','Исходный класс'],['Half','Выход вдвое меньше']],
-      i=>{half=i===1;show();});
-    file.addEventListener('change',async()=>{
-      const selected=file.files[0];
-      clear();
+      i=>{
+        if(half!==(i===1) && values) resetPair();
+        half=i===1;show();
+      });
+    async function importSignal(input,feedback,paired) {
+      const selected=input.files[0];
+      if(paired) {
+        if(!values || pairBox.hidden) return;
+        resetPair();show();
+      } else clear();
       const ticket=revision;
       if(!selected) return;
-      if(selected.size>16384) return result(note,false,'Файл больше 16 КиБ. Выберите один ряд из 24 тактов.');
-      result(note,null,'Читаем измерения…');
+      if(selected.size>16384) return result(feedback,false,'Файл больше 16 КиБ. Выберите один ряд из 24 тактов.');
+      result(feedback,null,'Читаем измерения…');
       try {
         const text=await selected.text();
         if(ticket!==revision) return;
         const signal=readSignal(text);
-        if(signal.error) return result(note,false,signal.error);
-        values=signal.values;show();
+        if(signal.error) return result(feedback,false,signal.error);
+        if(paired) comparison=signal.values;
+        else values=signal.values;
+        show();
       } catch {
-        if(ticket===revision) result(note,false,'Не удалось прочитать файл измерений.');
+        if(ticket===revision) result(feedback,false,'Не удалось прочитать файл измерений.');
       }
-    });
+    }
+    file.addEventListener('change',()=>importSignal(file,note,false));
+    second.addEventListener('change',()=>importSignal(second,pairNote,true));
     return article(title('04','Сопоставление данных'),h('Измерения в установленном Developer'),
       p('Откройте файл из папки StatisticLog рабочей копии Example01. Выберите версию компонента, которую использовали при расчёте.'),
-      variant,file,row(pick,choice('devClearSignal','Убрать измерения',clear)),note,strip,detail,
+      variant,file,second,row(pick,choice('devClearSignal','Убрать измерения',clear)),note,pairBox,strip,detail,
       fold('Как читать результат',
         p('График показывает выход Stimulus.Output. Выберите такт, чтобы сравнить измерение с прогнозом. Сверяем номера тактов от 0 до 23, время их начала с точностью 10⁻¹² с и каждое значение выхода.'),
-        p('Переключение варианта меняет только прогноз. Совпадение значений не позволяет определить, каким способом получен ряд.')));
+        p('Для сравнения двух измерений сначала проверьте исходный класс. Загрузите вторую запись кнопкой «Сравнить с записью Half01». На каждом такте сравниваем выход с половиной исходного значения. При переключении варианта второй ряд убирается.'),
+        p('Можно ли получить такую же пару, изменив только Amplitude? Сверьте параметры обеих копий проекта и версии программы. Совпадение рядов с прогнозом само по себе не устанавливает причину изменения.')));
   }
 
   function protocol() {
@@ -635,9 +691,7 @@ export function developer({el,attr,p,article,button,link,heading,fold,status,mut
         if(ticket!==revision) return;
         const reason=reportProblem(report);
         if(reason) return result(note,false,reason);
-        const detail=report.invalid_width.diagnostic?'Указана диагностика недопустимой ширины.':
-          'Диагностика ширины компонентом в файле не отмечена. Сверьте отказ Build и Reset отдельно.';
-        result(note,true,'Пять отпечатков входов и три ряда по 24 отсчёта совпали с Example01. В протоколе указаны три разные программы и две отрицательные проверки. '+detail+' Факт исполнения отдельно не проверен.');
+        result(note,true,'Пять отпечатков входов и три ряда по 24 отсчёта совпали с Example01. Указаны три разные программы. Обычная консоль сообщила об отсутствии класса, учебная — о недопустимой ширине. Код проверки загрузки '+report.invalid_width.check_config+'. Отказ при Build и Reset проверьте отдельно. Факт исполнения отдельно не проверен.');
       } catch {
         if(ticket===revision) result(note,false,'Не удалось прочитать протокол JSON. Выберите summary.json из каталога проверки.');
       }
