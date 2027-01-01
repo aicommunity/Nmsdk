@@ -81,5 +81,7 @@ Layout load(const Store&, const fs::path&, const std::string& pin);
 Layout medium(const Store&, const Source&, const Hooks&);
 void consume(const Layout&, const Source&, const fs::path& dest, bool developer,
              const fs::path& previousBase, const Hooks&);
-void verifyTree(const Layout&, const fs::path& dest, bool developer, const Hooks&);
+enum class TreeKind { installed, executionCopy };
+void verifyTree(const Layout&, const fs::path& dest, bool developer, const Hooks&,
+                TreeKind = TreeKind::installed);
 }

@@ -171,6 +171,34 @@ def main():
     command(launch("console","--portal-run",str(caller)),65)
     command(launch("console","--exit"),37)
     passed("reject installed paths, arbitrary child paths and private command modes, forward exit code")
+    # The real RDK engine creates this empty folder on --check-config.
+    libraries = first_runtime/"Bin/RTlibs"
+    libraries.mkdir()
+    command(launch("console"))
+    nested = libraries/"extra"
+    nested.mkdir()
+    command(launch("gui"),65)
+    nested.rmdir()
+    plugin = libraries/"foreign.txt"
+    plugin.write_bytes(b"unexpected")
+    command(launch("console"),65)
+    require(plugin.read_bytes()==b"unexpected","changed runtime addition")
+    plugin.unlink()
+    libraries.rmdir()
+    libraries.write_bytes(b"wrong kind")
+    command(launch("console"),65)
+    libraries.unlink()
+    if not win:
+        libraries.symlink_to(caller, target_is_directory=True)
+        command(launch("gui"),65)
+        libraries.unlink()
+    libraries.mkdir()
+    staged = base/"Bin/RTlibs"
+    staged.mkdir()
+    command(launch("gui"),65)
+    staged.rmdir()
+    command(launch("gui"))
+    passed("only an empty RTlibs directory in the private copy can survive model startup")
     marker = first_runtime/".nm-runtime"
     saved = marker.read_bytes()
     marker.write_bytes(b"../caller")
