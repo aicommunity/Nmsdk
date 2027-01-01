@@ -43,7 +43,7 @@ class PortalParts(unittest.TestCase):
         self.assertEqual(len(self.files), 95)
         index = web.header(self.files)
         self.assertEqual(sha256(index).hexdigest(),
-                         '210e22c5bdb163e20eaa2010a1e503d5709dedbbe65bced4961fc9ee97784b24')
+                         '9cf7ff8431c7290a7f3721d7ec91bb51097b0dac81d690a877a6398e4604bab6')
         self.assertEqual(web.header(dict(reversed(list(self.files.items())))), index)
         for key, body in self.files.items():
             self.assertEqual(index.count(('"' + key + '"').encode()), 1)

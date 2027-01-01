@@ -37,12 +37,18 @@ cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake
 
 В Windows для новой версии подтверждены четыре инструмента и 18 системных библиотек. Тестовая программа скомпилирована и скомпонована без запуска. Из отдельных входов Developer собрали Проектировщик, консоль и программу проверки реестра с исходным классом и с изменённой амплитудой. В обоих расчётах консоль записала 24 ожидаемых значения. На тактах 2–4, 10–12 и 18–20 получили 0,75 и 0,375 соответственно. Пять файлов проекта совпали с Linux и не изменились после расчётов. Для этого испытания Windows использован инженерный комплект до упаковки. Повторную сборку из установленного пакета и графический запуск этих вариантов ещё предстоит проверить.
 
+### Занятие 10 после фиксации версии
+
+В рабочей ветке в практикум добавлен выбор версии. Команды для `0.0.0.20` сохранены. Для `0.0.0.21` требуется ввести по запросу в терминале три контрольные суммы из независимой описи. Сначала сверяют опись пакетов, затем программу запуска и перед практикумом C++ отдельный инструмент. В качестве суммы допускаются ровно 64 шестнадцатеричные цифры. Браузер выводит текст команд. Исследователь решает, какие из них выполнить.
+
+На портале, отдельно собранном после фиксации архивов, в Chromium и Firefox проверили переключение систем и версий, работу с клавиатуры и чтение четырёх рядов измерений. Для каждого варианта амплитуды использовали файлы консоли из Windows и Linux. При чтении локального файла сетевых запросов не было. При выдаче ресурсов порталом проверены 37 встроенных файлов и по 40 ответов для двух режимов запуска. При смене инструкции изменился ровно один из 95 файлов модульного содержимого. Команды установки из браузерного сценария не выполнялись.
+
 ### Границы проверки
 
-Последние [изменения переходов от статей к эксперименту](ArticleRoutes.md) внесены после фиксации исходников. Они проверялись отдельно. Встроенное занятие 10 содержит команды для носителей `0.0.0.20`. Они содержат контрольные суммы именно той версии. Для новой поставки используйте её собственные суммы и инструменты.
+Последние [изменения переходов от статей к эксперименту](ArticleRoutes.md) внесены после фиксации исходников. Они проверялись отдельно. Встроенное в архивы занятие 10 содержит команды для носителей `0.0.0.20`. Они содержат контрольные суммы именно той версии. Для новой поставки используйте её собственные суммы и инструменты.
 
 На этой версии выполнена быстрая часть [согласованного порядка](InstallationChecks.md). Проверка `--check-config` читает конфигурацию без расчёта. Установок, обновлений и удалений для этих архивов не выполнялось. Следующую интеграционную проверку проводим на согласованной версии носителей. Испытания чистой Windows отложены. Архивы не публиковались. Научная и методическая приёмка остаётся отдельной задачей.
 
 ## EN
 
-Trial `0.0.0.21` records the source snapshot, program role and application version in native binaries. The source manifest, the desktop package and the twelve components are checked against one another. Lite and Full share the same index on each platform. Seven configurations were selected for a read-only check. The checks do not establish installation, upgrade, network delivery or release readiness. The embedded lesson still identifies its commands as intended for `0.0.0.20`. The updated article links were tested in a separate build.
+Trial `0.0.0.21` records the source snapshot, program role and application version in native binaries. The source manifest, the desktop package and the twelve components are checked against one another. Lite and Full share the same index on each platform. Seven configurations were selected for a read-only check. The checks do not establish installation, upgrade, network delivery or release readiness. The embedded lesson still identifies its commands as intended for `0.0.0.20`. A separate build adds a version selector to the lesson. Chromium and Firefox switched between both editions and reviewed four local signal files without network requests. The updated article links were also tested separately.

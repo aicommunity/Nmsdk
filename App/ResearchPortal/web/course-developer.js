@@ -139,27 +139,67 @@ export function commands(windows) {
   ];
 }
 
-// Terminal recipes for the reviewed .20 installation. Never execute these in the browser.
-export function installedCommands(win) {
-  return {
+// The approved hash comes from a separate inventory. The file is only the comparison target.
+const verify21Win=String.raw`function Confirm-CourseFile21([string]$Path) {
+    $Expected = Read-Host "SHA-256 из отдельной описи для $Path"
+    if ($Expected -cnotmatch '\A[0-9a-fA-F]{64}\z') { throw 'SHA-256' }
+    $Actual = (Get-FileHash -LiteralPath $Path -Algorithm SHA256 -ErrorAction Stop).Hash
+    if ($Actual -ne $Expected) { throw "SHA-256 $Path" }
+    $Expected.ToLowerInvariant()
+}`;
+const verify21Linux=`confirm_course_file21() {
+  local expected actual
+  IFS= read -r -p "SHA-256 из отдельной описи для $1: " expected || return 1
+  [[ $expected =~ ^[0-9a-fA-F]{64}$ ]] || { echo 'SHA-256' >&2; return 1; }
+  actual=$(sha256sum < "$1") || return 1
+  [[ \${actual%% *} == "\${expected,,}" ]] || { echo "SHA-256 $1" >&2; return 1; }
+  printf '%s' "\${expected,,}"
+}`;
+
+// Group pasted commands. Failed validation clears permission to continue in that terminal.
+function steps21(win,commands) {
+  const wrap=(key,allowed,next)=>{
+    const text=commands[key];
+    if(win) {
+      const guard=allowed?`if ($NmStep21 -notin @(${allowed.join(',')})) { throw 'Проверьте предыдущий шаг 0.0.0.21' }\n`:'';
+      commands[key]=`. {\n${guard}${next?'$NmStep21 = 0\n':''}${text}${next?'\n$NmStep21 = '+next:''}\n}`;
+    } else {
+      const guard=allowed?`if [[ \${NM_STEP21:-} =~ ^[${allowed.join('')}]$ ]]; then\n`:'';
+      commands[key]=`{\n${guard}${next?'NM_STEP21=0\n':''}${text}${next?' &&\n  NM_STEP21='+next:''}${allowed?'\nelse\n  echo "Проверьте предыдущий шаг 0.0.0.21" >&2\nfi':''}\n}`;
+    }
+  };
+  wrap('check',null,1);
+  wrap('run',[1],2);
+  for(const key of ['gui','shape']) wrap(key,[2,3,4]);
+  wrap('tools',[2],3);
+  wrap('control',[3],4);
+  wrap('half',[4]);
+  return commands;
+}
+
+// Terminal recipes only. The original guide stays byte-identical by default.
+export function installedCommands(win,version='0.0.0.20') {
+  if(version!=='0.0.0.20' && version!=='0.0.0.21') throw new RangeError('Developer version');
+  const current=version==='0.0.0.21';
+  const commands={
     check:win?`$NM = "$HOME\\NeuroModeler"
 $Media = 'C:\\Lab\\Full'
 $Data = "$HOME\\NeuroModelerData"
 $Lab = 'C:/Lab/Practice01'
-$Pin = '101b4f75dade23f27d7fa0572a9d3c9fd4fe9dcbf3b6f37ad811c01d5ce48047'
-& "$Media\\NeuroModelerSetup.exe" check --root $NM --target win-x64-qt5 --approved $Pin --json`:`NM="$HOME/NeuroModeler"
+${current?verify21Win+'\n$Pin = Confirm-CourseFile21 "$Media\\layout.json"':"$Pin = '101b4f75dade23f27d7fa0572a9d3c9fd4fe9dcbf3b6f37ad811c01d5ce48047'"}
+& "$Media\\NeuroModelerSetup.exe" check --root $NM --target win-x64-qt5 --approved $Pin --json${current?"\nif ($LASTEXITCODE -ne 0) { throw 'check' }":''}`:`NM="$HOME/NeuroModeler"
 MEDIA="$HOME/Full"
 DATA="$HOME/NeuroModelerData"
 LAB="$HOME/Practice01"
-PIN=dcd9a0ae46441eefff4e86e39c4f7769393f161dd90897ccc56db0a692661eb6
+${current?verify21Linux+'\nPIN=$(confirm_course_file21 "$MEDIA/Medium/layout.json") &&':'PIN=dcd9a0ae46441eefff4e86e39c4f7769393f161dd90897ccc56db0a692661eb6'}
 "$MEDIA/StartNeuroModeler" check --root "$NM" --target linux-x64-qt6 --approved "$PIN" --json`,
     run:win?`$ID = Read-Host 'activation'
 if ($ID -cnotmatch '^[0-9a-f]{64}d$') { throw 'activation' }
 $Program = "$NM\\versions\\$ID\\program"
 $Launcher = "$NM\\NeuroModelerLauncher.exe"
 if (!(Test-Path -LiteralPath $Launcher)) { $Launcher = "$Program\\NeuroModelerLauncher.exe" }
-if ((Get-FileHash -LiteralPath $Launcher -Algorithm SHA256).Hash -ne
-    'fa5c2de6f8c0685b413f1afbac26d6e3e11086d9f456abc54df74c96150d5d48') { throw 'Launcher SHA-256' }
+${current?'$null = Confirm-CourseFile21 $Launcher':`if ((Get-FileHash -LiteralPath $Launcher -Algorithm SHA256).Hash -ne
+    'fa5c2de6f8c0685b413f1afbac26d6e3e11086d9f456abc54df74c96150d5d48') { throw 'Launcher SHA-256' }`}
 $Base = @('--root',$NM,'--data',$Data,'--target','win-x64-qt5',
           '--approved',$Pin,'--edition','developer','--activation',$ID)
 New-Item -ItemType Directory -Path $Lab -ErrorAction Stop | Out-Null
@@ -177,8 +217,8 @@ if [ ! -f "$LAUNCHER" ]; then LAUNCHER="$PROGRAM/NeuroModelerLauncher"; fi
 BASE=(--root "$NM" --data "$DATA" --target linux-x64-qt6
       --approved "$PIN" --edition developer --activation "$ID")
 [[ $ID =~ ^[0-9a-f]{64}d$ ]] &&
-  printf '%s  %s\\n' 9c624138b85abf7e181d25c38c7764d5bfc33148728de24b732aecbe2cf979d9 "$LAUNCHER" |
-  sha256sum -c - &&
+  ${current?'confirm_course_file21 "$LAUNCHER" >/dev/null &&':`printf '%s  %s\\n' 9c624138b85abf7e181d25c38c7764d5bfc33148728de24b732aecbe2cf979d9 "$LAUNCHER" |
+  sha256sum -c - &&`}
   mkdir -m 700 "$LAB" &&
   cp -R "$PROGRAM/Developer/PulseExample" "$LAB/Sample01" &&
   cp -R "$LAB/Sample01/Example01" "$LAB/Model01" &&
@@ -194,19 +234,27 @@ cmake -S . -B build01 -DCMAKE_BUILD_TYPE=Release
 cmake --build build01 --config Release
 cd build01
 ctest -C Release --output-on-failure`,
-    tools:win?`cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake`:`cd "$LAB"
+    tools:current?(win?`$Probe = "$Lab/CheckDeveloper.cmake"
+$null = Confirm-CourseFile21 $Probe
+cmake "-DOUTPUT=$Lab/Check01" -P $Probe
+if ($LASTEXITCODE -ne 0) { throw 'CheckDeveloper' }`:`T="$LAB/DeveloperTools/BuildDeveloper"
+confirm_course_file21 "$LAB/DeveloperTools.tar.gz" >/dev/null &&
+  [[ ! -e "$LAB/DeveloperTools" && ! -L "$LAB/DeveloperTools" ]] &&
+  tar -C "$LAB" -xzf "$LAB/DeveloperTools.tar.gz" &&
+  "$T" check "$PROGRAM" "$LAB/Check01" &&
+  "$T" shape "$PROGRAM" "$LAB/Shape01"`):win?`cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake`:`cd "$LAB"
 printf '%s  %s\\n' 1feca2901e7de2fe42d9a5c3e7f8c3d0006dd8723bbdb422a19cfcf38e44e507 DeveloperTools.tar.gz |
   sha256sum -c - &&
   tar -xzf DeveloperTools.tar.gz
 T="$LAB/DeveloperTools/BuildDeveloper"
 "$T" check "$PROGRAM" "$LAB/Check01"
 "$T" shape "$PROGRAM" "$LAB/Shape01"`,
-    control:win?`Set-Location "$Program\\Developer\\Rebuild"
-cmake -DCHECK_ONLY=ON -P Build.cmake
-cmake "-DOUTPUT=$Lab/Control01" -P Build.cmake
-Copy-Item "$Program\\Developer\\PulseExample\\NCoursePulse.h" "$Lab/NCoursePulse.h" -ErrorAction Stop`:`"$T" build "$PROGRAM" "$LAB/Control01"
+    control:win?`Set-Location "$Program\\Developer\\Rebuild"${current?' -ErrorAction Stop':''}
+cmake -DCHECK_ONLY=ON -P Build.cmake${current?"\nif ($LASTEXITCODE -ne 0) { throw 'check' }":''}
+cmake "-DOUTPUT=$Lab/Control01" -P Build.cmake${current?"\nif ($LASTEXITCODE -ne 0) { throw 'control' }":''}
+Copy-Item "$Program\\Developer\\PulseExample\\NCoursePulse.h" "$Lab/NCoursePulse.h" -ErrorAction Stop`:`"$T" build "$PROGRAM" "$LAB/Control01"${current?' &&':''}
 cp "$PROGRAM/Developer/PulseExample/NCoursePulse.h" "$LAB/NCoursePulse.h"`,
-    half:win?`cmake "-DOUTPUT=$Lab/Half01" "-DCOMPONENT=$Lab/NCoursePulse.h" -P Build.cmake
+    half:win?`cmake "-DOUTPUT=$Lab/Half01" "-DCOMPONENT=$Lab/NCoursePulse.h" -P Build.cmake${current?"\nif ($LASTEXITCODE -ne 0) { throw 'half' }":''}
 foreach ($Mode in 'Control01','Half01') {
     $Run = "$Lab/$Mode"
     Set-Location "$Run/Build/runtime"
@@ -219,7 +267,7 @@ foreach ($Mode in 'Control01','Half01') {
     .\\NeuroModelerConsole.exe --config $Cfg --start-calc --calc-time 0.024 --exit-after-calc --save-project
     if ($LASTEXITCODE -ne 0) { throw 'calculation' }
     Get-Content "$Run/Model01/StatisticLog/Stimulus.Output.txt"
-}`:`"$T" build "$PROGRAM" "$LAB/Half01" "$LAB/NCoursePulse.h"
+}`:`"$T" build "$PROGRAM" "$LAB/Half01" "$LAB/NCoursePulse.h"${current?' &&':''}
 (
   set -e
   for mode in Control01 Half01; do
@@ -233,6 +281,7 @@ foreach ($Mode in 'Control01','Half01') {
   done
 )`,
   };
+  return current?steps21(win,commands):commands;
 }
 
 export function developer({el,attr,p,article,button,link,heading,fold,status,muted}) {
@@ -414,14 +463,24 @@ export function developer({el,attr,p,article,button,link,heading,fold,status,mut
 
   function installedBuild() {
     const body=attr(el('div'),'devInstalledSteps');
+    let win=true, current=false;
     const system=options('Система с установленным Developer',[['KitWindows','Windows'],['KitLinux','Linux']],i=>{
-      const win=i===0, commands=installedCommands(win);
+      win=i===0;
+      render();
+    });
+    const edition=options('Версия установленного Developer',[['Kit20','0.0.0.20'],['Kit21','0.0.0.21']],i=>{
+      current=i===1;
+      render();
+    });
+    function render() {
+      const commands=installedCommands(win,current?'0.0.0.21':'0.0.0.20');
       const block=key=>el('pre','',code(commands[key]));
       body.replaceChildren(
         p('Откройте '+(win?'PowerShell. В примере уже создана папка C:\\Lab.':'Bash. Для окна потребуется X11 или Xwayland со шрифтами.')+
           ' Замените пути своими. Используйте одну сессию терминала и новую личную папку вне установки. При ошибке остановитесь.'),
         fold('1. Проверить состав установки',
-          p('Команды ниже рассчитаны на проверенный комплект 0.0.0.20. Для другого выпуска нужны его инструкция и контрольные суммы. Сверьте носитель и SHA-256 файла layout.json с независимой описью своей поставки.'),
+          p(current?'Для 0.0.0.21 возьмите из независимой проверенной описи своего комплекта SHA-256 файлов '+(win?'Full/layout.json, NeuroModelerLauncher.exe и CheckDeveloper.cmake.':'Full/Medium/layout.json, NeuroModelerLauncher и DeveloperTools.tar.gz.')+' Введите по запросу ровно 64 шестнадцатеричные цифры. Сначала проверьте сам носитель. Вставляйте каждый блок команд целиком. Если нет описи или проверка не прошла, остановитесь.':
+            'Команды ниже рассчитаны на проверенный комплект 0.0.0.20. Для другого выпуска нужны его инструкция и контрольные суммы. Сверьте носитель и SHA-256 файла layout.json с независимой описью своей поставки.'),
           block('check'),
           p('После успешной проверки найдите developer, designer и console в installed. Убедитесь, что developer равен true. Для следующего шага скопируйте activation без кавычек. После изменения состава повторите проверку.')),
         fold('2. Получить ряд в учебной консоли',
@@ -439,7 +498,9 @@ export function developer({el,attr,p,article,button,link,heading,fold,status,mut
           el('pre','',code('cmake --build . --config Release --clean-first\nctest -C Release --output-on-failure')),
           p('Ожидаемые коды CTest — 0, 8, 0. Объясните, почему при неверной границе добавляются такты 5, 13 и 21. Установленный класс при этом остаётся прежним.')),
         fold('5. Изменить выход компонента на C++20',
-          p(win?'Нужны CMake от 3.21, MSVC 14.52.37025 x64, Windows SDK 10.0.26100.0 и английский вывод компоновщика. Выполните проверку из папки с отдельно полученным и проверенным CheckDeveloper.cmake. Нужен новый каталог Check01.':
+          p(current?(win?'Для 0.0.0.21 нужны CMake от 3.21, MSVC 14.44.35207 x64, Windows SDK 10.0.26100.0 и английский вывод компоновщика. Поместите отдельный CheckDeveloper.cmake для 0.0.0.21 в папку практикума $Lab.':
+            'Поместите DeveloperTools.tar.gz для 0.0.0.21 в папку практикума $LAB. Нужны пользовательские пространства имён, право на выполнение файлов и чистое окружение загрузчика.'):
+            win?'Нужны CMake от 3.21, MSVC 14.52.37025 x64, Windows SDK 10.0.26100.0 и английский вывод компоновщика. Выполните проверку из папки с отдельно полученным и проверенным CheckDeveloper.cmake. Нужен новый каталог Check01.':
             'Нужен отдельный проверенный архив DeveloperTools.tar.gz в папке практикума. В состав Lite и Full он не входит. Потребуются пользовательские пространства имён, право на выполнение файлов и чистое окружение загрузчика.'),
           block('tools'),
           p('После успешной проверки соберите контрольную программу. Для каждого варианта используйте новую папку.'),
@@ -447,11 +508,11 @@ export function developer({el,attr,p,article,button,link,heading,fold,status,mut
           p('В личной копии NCoursePulse.h замените только Output(0, 0) = output; на Output(0, 0) = 0.5 * output; и оставьте Amplitude равной 0,75. Соберите вторую программу и выполните оба расчёта.'),
           block('half'),
           p('В «Протоколе» проверьте по очереди файл из Control01 и файл из Half01. Объясните, почему при той же длительности импульса выход для Half01 вдвое меньше.')));
-    });
+    }
     return el('div','cr-layout',
       el('div','cr-main',article(title('03','Работа на компьютере'),h('От прогноза к измерению'),
         p('Для первого расчёта достаточно установленного Developer. Начните с шагов 1–3. Для шагов 4 и 5 понадобятся средства сборки.'),
-        system,body)),
+        system,edition,body)),
       el('aside','cr-side',article(h('Что установить'),
         p('В Lite или Full выберите «Курс» и Developer. Мастер подключит Проектировщик и консоль. Example01 уже входит в Developer. Для шагов 1–3 компилятор и Python не требуются.'),
         p('Для установки «Только NeuroModeler» учебный класс недоступен.')),

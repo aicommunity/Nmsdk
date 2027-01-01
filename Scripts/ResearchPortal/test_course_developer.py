@@ -103,6 +103,43 @@ for(const half of [false,true]) {
   assert.match(commands.gui,/developer-gui/);
   assert.match(commands.half,/NCoursePulse.h/);
   assert(!Object.values(commands).join(' ').toLowerCase().includes('python'));
+  assert.deepEqual(m.installedCommands(!half,'0.0.0.20'),commands);
+  assert.throws(()=>m.installedCommands(!half,'0.0.0.22'),RangeError);
+  const c=m.installedCommands(!half,'0.0.0.21');
+  assert.deepEqual(Object.keys(c),Object.keys(commands));
+  const all=Object.values(c).join('\n');
+  assert.doesNotMatch(all,/[0-9a-f]{64}|python|0\.0\.0\.20/i);
+  assert.match(c.check,/SHA-256 из отдельной описи/);
+  const before=(str,a,b)=>assert(str.includes(a)&&str.lastIndexOf(a)<str.indexOf(b),a+' must guard '+b);
+  const digest=c.check.match(/\[0-9a-fA-F\]\{64\}/);
+  assert(digest);
+  for(const s of ['0'.repeat(64),'A0bF'.repeat(16),'','a'.repeat(63),'a'.repeat(65),'z'.repeat(64),'a'.repeat(64)+' '])
+    assert.equal(new RegExp('^'+digest[0]+'$').test(s),s.length===64&&!s.includes('z'));
+  if(!half){
+    assert(c.check.includes(String.raw`'\A[0-9a-fA-F]{64}\z'`));
+    before(c.check,'-cnotmatch','Get-FileHash');
+    before(c.check,'$Actual -ne $Expected','$Expected.ToLowerInvariant()');
+    before(c.check,'$Pin = Confirm-CourseFile21 "$Media\\layout.json"',' check --root');
+    before(c.check,'$LASTEXITCODE -ne 0','$NmStep21 = 1');
+    before(c.run,'Confirm-CourseFile21 $Launcher','& $Launcher');
+    before(c.tools,'Confirm-CourseFile21 $Probe','cmake "-DOUTPUT');
+    assert.match(c.tools,/CheckDeveloper\.cmake/);
+    for(const key of ['run','gui','shape','tools','control','half'])
+      assert(c[key].startsWith('. {\nif ($NmStep21 -notin '));
+  } else {
+    assert(c.check.includes('[[ $expected =~ ^[0-9a-fA-F]{64}$ ]] ||'));
+    before(c.check,'read -r -p','sha256sum <');
+    before(c.check,'sha256sum <','actual%% *');
+    before(c.check,'PIN=$(confirm_course_file21 "$MEDIA/Medium/layout.json") &&',' check --root');
+    before(c.run,'confirm_course_file21 "$LAUNCHER" >/dev/null &&','"$LAUNCHER" "\u0024{BASE[@]}"');
+    before(c.tools,'confirm_course_file21 "$LAB/DeveloperTools.tar.gz" >/dev/null &&','tar -C');
+    before(c.tools,'tar -C','"$T" check');
+    for(const key of ['run','gui','shape','tools','control','half'])
+      assert(c[key].startsWith('{\nif [[ \u0024{NM_STEP21:-} =~ '));
+  }
+  assert.match(c.run,/developer-console/);
+  assert.match(c.gui,/developer-gui/);
+  assert.match(c.half,/NCoursePulse.h/);
 }
 const changes=['','0002 0.002','2 0.002 0.75 1','2 0.002 NaN','2 0.002 0x1','1 0.002 0.75',
                '2.0 0.002 0.75','2 0.002000000002 0.75','2 0.002 -0.5','2 0.002 1.1','2 0.002 0.75\0'];
