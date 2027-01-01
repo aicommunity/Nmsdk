@@ -35,7 +35,7 @@ Lite и Full используют одну опись на платформу и
 
 [Сборочный сценарий](../../Packaging/component_media.py) использует проверенные локальные комплекты Developer для Windows 0.0.0.9 и Linux 0.0.0.7. Настольные программы и учебный комплект для пересборки сохраняют их собственные версии. Обновлены установщик и три серверные программы, добавлены [раздельные материалы](WebParts.md) и две модели MC-Muscles. Обе поставки подготовлены заново и проверены повторным чтением архивов. Для каждой платформы 12 архивов в 0.0.0.17 и 0.0.0.18 совпадают побайтно. Изменились установщик и опись.
 
-В обеих системах для набора «Только NeuroModeler» сравнили путь, исполняемый признак, размер и SHA-256 каждого файла с [отдельным установщиком](Standalone.md). Все совпали. Python нужен для подготовки и автоматизированных проверок. В составе поставок исполняемой среды и файлов Python нет. Эта сверка не подтверждает наличие всех исторических проектов. Доступны 340 из 379 путей. Ещё 39 моделей MC0-RCN требуют проверки совместимости.
+В обеих системах для набора «Только NeuroModeler» сравнили путь, исполняемый признак, размер и SHA-256 каждого файла с [отдельным установщиком](Standalone.md). Все совпали. Python нужен для подготовки и автоматизированных проверок. В составе поставок исполняемой среды и файлов Python нет. [Все 340 согласованных проектов](ExampleSet.md) присутствуют. Ещё 39 исторических проектов MC0-RCN сохраняются только в репозитории.
 
 ### Проверки на стендах
 
@@ -75,6 +75,6 @@ python -B Packaging/test_modular.py
 
 ## EN
 
-The private 0.0.0.17 and 0.0.0.18 trials use real Windows and Linux components. Both media share an installer and layout per platform and version. Eight selectable components use four implicit archives for the license, portal, service libraries and project inputs. The desktop selection matches the standalone trial file by file. The 39 unresolved MC0-RCN projects remain outside both distributions.
+The private 0.0.0.17 and 0.0.0.18 trials use real Windows and Linux components. Both media share an installer and layout per platform and version. Eight selectable components use four implicit archives for the license, portal, service libraries and project inputs. The desktop selection matches the standalone trial file by file. The [approved collection](ExampleSet.md) contains 340 projects. The 39 MC0-RCN projects remain in the repository only.
 
 Each Full run covered seven selections, eleven sessions and rollback. Each Lite test used the loopback client for 19 actions and verified 27 requests. The second wizard run added a working control-only session without Designer or the optional example collection. Trial media keep the same twelve payloads across the update. External HTTPS, clean systems, compatibility of all examples, independent acceptance and release approval remain open. See [trial evidence](ModularEvidence.json) and [component selection](Components.md).

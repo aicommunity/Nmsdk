@@ -1,4 +1,4 @@
-"""Build or inspect the partial, offline standalone trial. Never run either installer."""
+"""Build or inspect the offline standalone trial with all approved examples. Never run either installer."""
 from __future__ import annotations
 
 import argparse
@@ -22,7 +22,9 @@ FULL = {
     'd907af3d45e49673434397fb1dbfc08f9339e709db13bae362c19463d7a47692':
         ('linux-x64-qt6', '0.0.0.7', '94d9b2669067cbbb234bd67d24417043a4607c971bd812296389710230983cac'),
 }
-# Sorted, case-sensitive project paths in the source media, LF between names.
+# Sorted case-sensitive project paths, LF between names. The source schema 1
+# medium predates MC-Muscles. Schema 2/3 must contain the same final collection.
+APPROVED_PROJECTS = (340, '624223070c9bced44ba52f4f57b193163b0aad582e2c8ce986eb76b241bbc383')
 PROJECTS = (338, '0d41490003ea55ebc5b035d22121708149f0e9b1b75f70c25c8e80fc84182a91')
 PARTS = ('console', 'designer', 'examples')
 RESOURCES = ('Bin/ClDesc/', 'Bin/Help/', 'Bin/Styles/', 'Bin/WatchPresets/',
@@ -127,7 +129,7 @@ def partition(doc):
     require(native <= files.keys() and 'license.txt' in files, 'Incomplete desktop runtime or license')
     projects = sorted(n for n, row in files.items()
                       if row['part'] == 'examples' and n.lower().endswith('/project.ini'))
-    require((len(projects), digest('\n'.join(projects).encode())) == PROJECTS, 'Changed partial project set')
+    require((len(projects), digest('\n'.join(projects).encode())) == PROJECTS, 'Changed source project set')
     return files
 
 
@@ -152,6 +154,22 @@ def muscle_inputs(source):
     return approved
 
 
+def check_examples(files):
+    """Count the desktop selection. Schema 3 also installs two shared profiles."""
+    projects = []
+    for name, row in files.items():
+        require('mc0-rcn' not in name.casefold(), 'MC0-RCN is repository only')
+        config = name.startswith('Bin/Configs/')
+        require(config == (row['part'] in ('examples', 'profiles')), 'Unexpected sample location')
+        if config:
+            require(not row['executable'], 'Executable sample')
+            if name.lower().endswith('/project.ini'):
+                projects.append(name)
+    fingerprint = digest('\n'.join(sorted(projects)).encode())
+    require((len(projects), fingerprint) == APPROVED_PROJECTS, 'Changed approved project set')
+    return dict(included=len(projects), pathsSha256=fingerprint, repositoryOnly=['MC0-RCN'], missing=[])
+
+
 def attach_muscles(items, files, source):
     for name, data in muscle_inputs(source).items():
         require(name not in files and name not in items, 'Duplicate sample')
@@ -159,6 +177,7 @@ def attach_muscles(items, files, source):
         items[name] = (data, row)
         files[name] = row
     layout.validate_names(files)
+    return check_examples(files)
 
 
 def assemble(doc, source_items, files, setup, setup_sha256, folder):
@@ -196,19 +215,18 @@ def assemble(doc, source_items, files, setup, setup_sha256, folder):
     return dict(layoutSha256=digest(raw), Standalone=blob, parts=index['parts'], setup=bootstrap)
 
 
-def compose(full, setup=None, setup_sha256=None, output=None, *, muscles=False):
+def compose(full, setup=None, setup_sha256=None, output=None, *, muscles=True):
+    require(muscles is True, 'Both MC-Muscles projects are required')
     inspect = output is None
     require((inspect and setup is None and setup_sha256 is None) or
             (not inspect and setup is not None and setup_sha256 is not None), 'Incomplete build arguments')
     with source(full) as (doc, items, result):
         files = partition(doc)
-        if muscles:
-            attach_muscles(items, files, Path(__file__).resolve().parents[1])
-            result['musclesLF'] = MUSCLE_PIN
+        examples = attach_muscles(items, files, Path(__file__).resolve().parents[1])
+        result['musclesLF'] = MUSCLE_PIN
         result.update(target=doc['target'], version=doc['version'], qt=doc['qt'], localTest=True,
-                      releaseAuthorized=False, inspectOnly=inspect, partial=True,
-                      examples=dict(included=PROJECTS[0] + (2 if muscles else 0), historical=379,
-                                    missing=['MC0-RCN'] if muscles else ['MC0-RCN', 'MC-Muscles']),
+                      releaseAuthorized=False, inspectOnly=inspect, partial=False,
+                      examples=examples,
                       counts={p: sum(f['part'] == p for f in files.values()) for p in PARTS})
         if not inspect:
             require(output.parent.is_dir() and not output.exists() and not output.is_symlink(),
@@ -226,7 +244,7 @@ def main():
     parser.add_argument('--local-test', action='store_true', required=True)
     parser.add_argument('--full', type=Path, required=True)
     parser.add_argument('--inspect-only', action='store_true')
-    parser.add_argument('--include-muscles', action='store_true', help='Add both reviewed MC-Muscles projects')
+    parser.add_argument('--include-muscles', action='store_true', help='Accepted for older build commands. Both projects are always included.')
     parser.add_argument('--setup', type=Path)
     parser.add_argument('--setup-sha256')
     parser.add_argument('--output', type=Path)
@@ -234,7 +252,7 @@ def main():
     if args.inspect_only != (args.output is None):
         parser.error('Choose --inspect-only or --setup FILE --setup-sha256 HEX --output NEW_DIRECTORY')
     try:
-        result = compose(args.full, args.setup, args.setup_sha256, args.output, muscles=args.include_muscles)
+        result = compose(args.full, args.setup, args.setup_sha256, args.output)
     except (OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
         print('Standalone: ' + str(exc), file=sys.stderr)
         return 1

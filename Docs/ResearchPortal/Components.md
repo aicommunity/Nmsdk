@@ -6,7 +6,7 @@
 
 ### Что получает исследователь
 
-Для **«Только NeuroModeler»** предусмотрен отдельный автономный установщик. В завершённый комплект должны войти Проектировщик, консоль, все штатные примеры, обе языковые версии штатной справки и необходимые библиотеки. Модельный эксперимент в графической программе может запускать консоль. Поэтому она входит в комплект. В этот дистрибутив не входят веб-программа, курс, разборы публикаций, диспетчер, вычислительный сервер и Developer. Работа с собственными проектами и справкой доступна без сети.
+Для **«Только NeuroModeler»** предусмотрен отдельный автономный установщик. В завершённый комплект должны войти Проектировщик, консоль, 340 штатных проектов, обе языковые версии штатной справки и необходимые библиотеки. Модельный эксперимент в графической программе может запускать консоль. Поэтому она входит в комплект. В этот дистрибутив не входят веб-программа, курс, разборы публикаций, диспетчер, вычислительный сервер и Developer. Работа с собственными проектами и справкой доступна без сети.
 
 **Lite и Full** предлагают одинаковый выбор на двух платформах. Lite загружает выбранные части и их зависимости. Full содержит их на носителе и позволяет установить любую выбранную часть без подключения к сети. В обоих случаях исследователь выбирает готовый набор и меняет отдельные флажки. Выбор «Только NeuroModeler» в этом меню даёт тот же состав, что и отдельная поставка. Все программы и файлы данных сверяются с одной версией описи для данной платформы.
 
@@ -30,7 +30,7 @@
 | --- | --- |
 | Проектировщик | Добавляет консоль для штатных лабораторий, графические библиотеки, справку и обязательные настройки. При отсутствии примеров позволяет открывать свои проекты. |
 | Консоль | Допускает отдельную установку. Для расчёта не нужен веб-интерфейс. |
-| Все штатные примеры | Устанавливает оригиналы проектов и их входные данные. Для редактирования исследователь открывает личную копию. |
+| Все штатные примеры | Устанавливает 340 проектов и их входные данные. Для редактирования исследователь открывает личную копию. |
 | Обучающий курс | Добавляет общую веб-программу. Практические задания указывают, какие дополнительные программы нужны для локального запуска. |
 | Разборы публикаций | Добавляют общую веб-программу и архивы результатов. Повторный расчёт добровольный. |
 | Управление расчётами | Добавляет общую веб-программу, диспетчер, консоль и необходимые для управления данные. При отсутствии Проектировщика штатные действия с его окнами недоступны. |
@@ -43,17 +43,17 @@
 
 За исходный перечень взяты правила [подготовки выпуска 1.2.4.2](../../Installers/Neuro%20Modeler%20SDK/stage_release.py) и закреплённое дерево Bin. Считаем разные пути к файлам проекта. Две записи каталога могут открывать один файл. Перечень стандартных проектов исключает учебный пример из Developer и неопубликованные исследования.
 
-| Группа | Разных входных файлов проекта | В описи пробного автономного комплекта с MC-Muscles | Что ещё проверить |
+| Группа | Проекты по правилам 1.2.4.2 | В поставке | Состояние |
 | --- | ---: | ---: | --- |
 | Нейронная лаборатория | 68 | 68 | Открытие всех вариантов, архивы и справка |
 | Структурное обучение | 270 | 270 | Связь 272 записей каталога с входными данными |
 | MC-Muscles | 2 | 2 | Консольные расчёты проверены на обеих системах. Остаётся повторно открыть копии в Проектировщике |
-| MC0-RCN | 39 | 0 | В публичном реестре отсутствуют 19 различных имён классов. Нужна проверка совместимости каждой модели |
-| Итого | 379 | 340 | Для 39 проектов нет подтверждения совместимости |
+| MC0-RCN | 39 | 0 | Только в репозитории. В приёмку дистрибутивов не входят |
+| Итого | 379 | 340 | Все 340 согласованных путей проверены на шести носителях |
 
-[Статическая проверка](../../Packaging/test_desktop_examples.py) сопоставляет пути и имена классов с [открытым составом сборки](../../Scripts/Distribution/public_inputs.json). В [настройках сборки](../../cmake/PublicProfile.cmake) исключена библиотека управления движением. Простого изменения перечня копируемых файлов недостаточно. Для каждого дополнительного проекта необходимо установить соответствие старых и актуальных классов, сверить регистр имён на Linux и исключить личные журналы и настройки. Оригиналы сохраняем. Любую миграцию выполняем в новой копии.
+[Статическая проверка](../../Packaging/test_desktop_examples.py) сопоставляет пути и имена классов с [открытым составом сборки](../../Scripts/Distribution/public_inputs.json). В [настройках сборки](../../cmake/PublicProfile.cmake) исключена библиотека управления движением. По решению владельца проекта все 39 MC0-RCN остаются в Bin. Их перенос не входит в эту поставку. [Сверка состава](ExampleSet.md) учитывает самостоятельный комплект и компонент «Примеры проектов» в Lite и Full.
 
-Перед приёмкой открыть каждый проект в чистом профиле, сравнить компоненты, соединения и значения параметров с исходником, выполнить предусмотренный для проекта расчёт или просмотр архива. После сохранения копии закрыть и повторно открыть её, ещё раз сверить связи и данные. Отметить отдельно наличие файла, загрузку, расчёт, численное совпадение при наличии эталона и повторное открытие. Пропущенный класс или связь оставляет проверку открытой. Наличие архивного файла не заменяет проверку работоспособности.
+Перед приёмкой открыть каждый из 340 поставляемых проектов в чистом профиле, сравнить компоненты, соединения и значения параметров с исходником, выполнить предусмотренный для проекта расчёт или просмотр архива. После сохранения копии закрыть и повторно открыть её, ещё раз сверить связи и данные. Отметить отдельно наличие файла, загрузку, расчёт, численное совпадение при наличии эталона и повторное открытие. Пропущенный класс или связь оставляет проверку открытой. Наличие архивного файла не заменяет проверку работоспособности.
 
 ### Проверка выборочных комплектов
 
@@ -114,7 +114,7 @@ A separate offline NeuroModeler installer for Windows and Linux must include the
 
 Lite and offline Full share editable presets and individual choices. Course, publication studies and calculation control are independent selections. Any of them adds the shared portal once. The proposed presets cover desktop, researcher workstation, reading, compute node and all components. Installation alone must not enable network access. Changes and rollback must preserve user data and explicit selections.
 
-The C++ selection test covered 255 nonempty combinations, empty selection rejection, five presets and the standalone selection on Windows and Linux. It does not install files. Legacy Lite and Full packages contain a base plus Developer. Schema 3 supports selection, changes, updates and rollback from both the wizard and CLI. The [selectable web build](WebParts.md) has four physical resource groups. The [component media trials](Modular.md) verified shared libraries, selective downloads and retained choices during updates. Clean installation trials remain open. The 1.2.4.2 staging rules identify 379 project paths, 338 in the original base. The [standalone trial](Standalone.md) installed 340 paths including two additional muscle projects tested via the console on both systems. The remaining 39 require a compatibility review of 19 distinct missing names. Verify components, connections, simulation and reopening on a copy before accepting the examples.
+The C++ selection test covered 255 nonempty combinations, empty selection rejection, five presets and the standalone selection on Windows and Linux. It does not install files. Legacy Lite and Full packages contain a base plus Developer. Schema 3 supports selection, changes, updates and rollback from both the wizard and CLI. The [selectable web build](WebParts.md) has four physical resource groups. The [component media trials](Modular.md) verified shared libraries, selective downloads and retained choices during updates. Clean installation trials remain open. The 1.2.4.2 staging rules identify 379 project paths, 338 in the original base. The [standalone trial](Standalone.md) installed 340 paths including two additional muscle projects tested via the console on both systems. The approved set contains these 340 projects. All 39 MC0-RCN projects stay in the repository and are outside the distribution requirements. See the [media checks](ExampleSet.md). Verify components, connections, simulation and reopening on a copy before accepting the examples.
 
 The [component trials](ComponentEvidence.json) distinguish synthetic Full, Lite and wizard fixtures from the real desktop payload. On both platforms 107 Full operations succeeded and 22 were rejected as expected. The wizard passed 28 checks. A separate loopback client issued 87 requests in 32 Lite steps. A change fetched only the console and dispatcher. Returning to a known selection fetched nothing. The production HTTPS origin was outside this trial. Both previous editions upgraded and rolled back. Launching a stale selection was refused before creating a runtime copy.
 

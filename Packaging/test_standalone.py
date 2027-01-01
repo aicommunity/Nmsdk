@@ -39,7 +39,9 @@ class Standalone(unittest.TestCase):
         self.root = Path(tmp.name)
         self.full, self.setup = self.root / 'Full.zip', self.root / 'Setup'
         self.out = self.root / 'trial'
-        for change in (patch.dict(tool.FULL, {}, clear=True),
+        names = [PROJECT, *(tool.MUSCLE_ROOT + p + '/Project.ini' for p in tool.MUSCLE_NAMES)]
+        fixture = (len(names), layout.digest('\n'.join(sorted(names)).encode()))
+        for change in (patch.object(tool, 'APPROVED_PROJECTS', fixture), patch.dict(tool.FULL, {}, clear=True),
                        patch.object(tool, 'PROJECTS', (1, layout.digest(PROJECT.encode())))):
             change.start()
             self.addCleanup(change.stop)
@@ -105,7 +107,12 @@ class Standalone(unittest.TestCase):
         source, expected = self.medium(win)
         inputs = [layout.measure(p) for p in (self.full, self.setup)]
         preview = tool.compose(self.full)
-        self.assertTrue(preview['inspectOnly'] and preview['partial'])
+        self.assertTrue(preview['inspectOnly'])
+        self.assertFalse(preview['partial'])
+        extra = tool.muscle_inputs(Path(tool.__file__).resolve().parents[1])
+        expected.update(extra)
+        self.assertEqual(preview['examples']['included'], 3)
+        self.assertEqual(preview['examples']['missing'], [])
         self.assertFalse(self.out.exists())
         first = self.build()
         self.assertFalse(first['releaseAuthorized'])
@@ -146,7 +153,8 @@ class Standalone(unittest.TestCase):
                     self.assertEqual(payload.namelist(), names)
                     for n in names:
                         self.assertEqual(payload.read(n), expected.pop(n))
-                        self.assertEqual(doc['files'][n], dict(source['files'][n], part=part))
+                        record = layout.record(extra[n])[1] if n in extra else source['files'][n]
+                        self.assertEqual(doc['files'][n], dict(record, part=part, executable=record.get('executable', False)))
             self.assertFalse(expected)
 
     def test_windows(self):
@@ -191,8 +199,9 @@ class Standalone(unittest.TestCase):
         copy.write_bytes(b"changed")
         with self.assertRaisesRegex(ValueError, "Unreviewed MC-Muscles"):
             tool.muscle_inputs(self.root)
-        items, files = {}, {}
+        items, files = {}, {PROJECT: dict(part='examples', executable=False)}
         tool.attach_muscles(items, files, Path(tool.__file__).resolve().parents[1])
+        files.pop(PROJECT)
         self.assertEqual(set(items), set(ordinary_files))
         self.assertEqual(len([k for k in files if k.endswith("/Project.ini")]), 2)
         for k, row in files.items():
@@ -205,12 +214,18 @@ class Standalone(unittest.TestCase):
         self.medium()
         result = tool.compose(self.full, self.setup, layout.measure(self.setup)[1], self.out, muscles=True)
         self.assertEqual(result["examples"]["included"], 3)
-        self.assertEqual(result["examples"]["missing"], ["MC0-RCN"])
+        self.assertEqual(result["examples"]["missing"], [])
+        self.assertEqual(result["examples"]["repositoryOnly"], ["MC0-RCN"])
         self.assertFalse(result["releaseAuthorized"])
         with zipfile.ZipFile(self.out/"Standalone.zip") as outer:
             with zipfile.ZipFile(BytesIO(outer.read("payload/examples.zip"))) as examples:
                 extra = {n:examples.read(n) for n in examples.namelist() if n.startswith(tool.MUSCLE_ROOT)}
         self.assertEqual(extra, tool.muscle_inputs(Path(tool.__file__).resolve().parents[1]))
+
+    def test_incomplete_rebuild_is_rejected(self):
+        self.medium()
+        with self.assertRaisesRegex(ValueError, 'required'):
+            tool.compose(self.full, muscles=False)
 
     def test_existing_directory_unchanged(self):
         self.medium()
