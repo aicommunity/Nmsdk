@@ -1,4 +1,7 @@
 #include "SetupModel.h"
+#ifdef NMSDK_SETUP_LAUNCH
+#include "LaunchCli.h"
+#endif
 #ifdef NMSDK_SETUP_GUI
 #include "Wizard/Wizard.h"
 #endif
@@ -380,6 +383,12 @@ Failure code(Code c) {
 }
 
 int entry(const Words& args) {
+#ifdef NMSDK_SETUP_LAUNCH
+    if (!args.empty() && args.front()=="--launch")
+        return nm::launcher::launch(Words(args.begin()+1,args.end()));
+    if (args==Words{"--help"})
+        write("Запуск установленной программы   --launch --help\n");
+#endif
 #ifdef NMSDK_SETUP_GUI
     if (args.empty() || args==Words{"--wizard"}) return nm::setup::wizard::run(executableFolder());
     if (args==Words{"--help"}) write("Запуск без параметров или --wizard открывает графический мастер.\n");

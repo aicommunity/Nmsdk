@@ -13,6 +13,7 @@ public:
     DesignerOpening(const QString& workspace, const QString& executable, const QString& project);
     void handle(QObject* client, const DesktopDirectory& desktops, const QJsonObject& command,
                 DesktopDirectory::Reply reply);
+    bool opening() const { return !pending_.isEmpty(); }
 private:
     QString root_;
     QString executable_;

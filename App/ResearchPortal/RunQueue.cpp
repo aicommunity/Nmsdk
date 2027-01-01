@@ -320,7 +320,15 @@ QString RunQueue::folder(const QJsonObject& row) const
     return workspace_ + "/runs/" + row.value("id").toString();
 }
 
-bool RunQueue::open(QString& error)
+bool RunQueue::safeToClose() const
+{
+    if (!captures_.isEmpty() || validator_.state()!=QProcess::NotRunning) return false;
+    for (const auto& value:rows_)
+        if (!finalState(value.toObject().value("state").toString())) return false;
+    return true;
+}
+
+bool RunQueue::open(QString& error, bool requireManualResume)
 {
     if (shared_ && (!validId(shared_->member) || !validId(shared_->machine) ||
                     !designer::validDigest(shared_->profileSha256) ||
@@ -467,6 +475,14 @@ bool RunQueue::open(QString& error)
                 (request.value("action") == "stimulate") != stimuli.contains(it.key()) ||
                 (shared_ ? (event.size() != 2 || !validSharedChange(request)) : !validRequest(request,originOf(event))))
                 return fail(error, "Invalid command history");
+        }
+    }
+    // Check under dispatcher.lock before the first tick can validate or start work.
+    if (requireManualResume) {
+        for (const auto& value:std::as_const(rows_)) {
+            const auto state=value.toObject().value("state").toString();
+            if (state=="queued" || state=="checking")
+                return fail(error,"Manual dispatcher start required");
         }
     }
     tick();

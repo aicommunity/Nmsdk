@@ -2,15 +2,28 @@
 
 ## RU
 
-После [установки](../Installer/README.md) запустите программу через `NeuroModelerLauncher`. Она проверяет установленную версию, готовит отдельную рабочую копию и удерживает сеанс, пока открыто приложение и запущенные им дочерние процессы. В это время переключить версию или удалить установку нельзя. Сначала сохраните результаты и завершите работу приложений.
+После [установки](../Installer/README.md) выберите действие в мастере либо используйте `NeuroModelerSetup --launch` в терминале. Отдельная программа `NeuroModelerLauncher` принимает те же параметры. Общая библиотека проверяет установленную версию, готовит отдельную рабочую копию и удерживает сеанс, пока открыто приложение и запущенные им дочерние процессы. В это время переключить версию или удалить установку нельзя. Сначала сохраните результаты и завершите работу приложений.
 
 ### Команда
 
 ```text
-NeuroModelerLauncher --root DIR --data DATA --target ABI --approved PIN [--approved PIN]... ENTRY -- [ARGUMENTS...]
+NeuroModelerSetup --launch --root DIR --data DATA --target ABI --approved PIN [--approved PIN]... [--edition base|developer] ENTRY -- [ARGUMENTS...]
 ```
 
-DIR — уже установленная программа. DATA — новое имя отдельной личной папки в существующем доступном пользователю каталоге либо ранее созданная папка. Оба пути абсолютные. Варианты ABI — win-x64-qt5, linux-x64-qt5, linux-x64-qt6. PIN — одобренная независимо от комплекта контрольная сумма SHA-256 исходного layout.json. Доверенный вызывающий код передаёт допущенные суммы. Изменяемый локальный список версий не предоставляет такого доверия. При разных выпусках допустимо передать несколько одобренных значений.
+DIR — уже установленная программа. DATA — новое имя отдельной личной папки в существующем доступном пользователю каталоге либо ранее созданная папка. Оба пути абсолютные. Варианты ABI — win-x64-qt5, linux-x64-qt5, linux-x64-qt6. PIN — одобренная независимо от комплекта контрольная сумма SHA-256 исходного layout.json. Доверенный вызывающий код передаёт допущенные суммы. Изменяемый локальный список версий не предоставляет такого доверия. При разных выпусках допустимо передать несколько одобренных значений. Задайте `--edition base` или `--edition developer` перед именем роли, чтобы при изменении активного состава запуск прекратился до создания рабочей копии.
+
+Для Linux задайте в `SETUP` путь к проверенному мастеру, в `NM` и `DATA` абсолютные пути к установленной программе и личной папке. Для запуска Проектировщика выполните следующую команду.
+
+```sh
+"$SETUP" --launch --root "$NM" --data "$DATA" --target "$ABI" --approved "$PIN" gui -- --scenario designer
+```
+
+Команда диспетчера может сразу продолжить прежнюю очередь. Применяйте её после проверки оставшихся заданий. Для работы в браузере запустите вторую команду в другом терминале с теми же переменными. Передавайте `@default` буквально. Мастер не останавливает процессы, запущенные вручную.
+
+```sh
+"$SETUP" --launch --root "$NM" --data "$DATA" --target "$ABI" --approved "$PIN" dispatcher -- --workspace @default --console @default --gui @default --fig5 @default --iris2022 @default
+"$SETUP" --launch --root "$NM" --data "$DATA" --target "$ABI" --approved "$PIN" portal -- --port 18724 --workspace @default
+```
 
 | ENTRY | Программа |
 |---|---|
@@ -58,10 +71,10 @@ cmake --build build-launch01 --config Release --parallel 2
 ctest --test-dir build-launch01 -C Release -R "^InstallCore[.]Launcher$" --no-tests=error -V
 ```
 
-На Windows и Linux с Qt 5 выполнено по 20 групп проверок. В том числе проверены кириллические пути, повторный запуск с явной рабочей папкой, отказ при изменении копии, блокировка при работающем дочернем процессе и сохранение личных данных после удаления. На Linux дочерняя программа открыла две проверочные библиотеки из разных каталогов по имени. Это проверка механизма запуска. Состав зависимостей каждого реального приложения проверяется при испытании конкретного пакета.
+На Windows и Linux с Qt 5 и Qt 6 выполнено по 21 группе проверок. В том числе проверены кириллические пути, повторный запуск с явной рабочей папкой, отказ при изменении копии, блокировка при работающем дочернем процессе и сохранение личных данных после удаления. На Linux дочерняя программа открыла две проверочные библиотеки из разных каталогов по имени. Это проверка механизма запуска. Состав зависимостей каждого реального приложения проверяется при испытании конкретного пакета.
 
 ## EN
 
-After [installation](../Installer/README.md), choose one entry from the table. Provide the absolute installation and personal data directories, the target and the independently approved layout hashes. The launcher checks the installation and the separate working copy. Participating processes hold a shared session to prevent switching versions during use. Direct execution outside the launcher omits this protection. Save projects outside the installed and mirrored program directories.
+After [installation](../Installer/README.md), choose one entry from the table. Use `NeuroModelerSetup --launch` or the standalone launcher. Pass `--edition base` or `--edition developer` before the entry to require a specific active edition. Starting a dispatcher manually can resume pending work immediately. Provide the absolute installation and personal data directories, the target and the independently approved layout hashes. The launcher checks the installation and the separate working copy. Participating processes hold a shared session to prevent switching versions during use. Direct execution outside the launcher omits this protection. Save projects outside the installed and mirrored program directories.
 
 The automated tests use substitute programs. They cover separate profiles, child lifetimes, Unicode paths and retained user data. Applications and their actual native dependencies require separate checks on the installed distribution.

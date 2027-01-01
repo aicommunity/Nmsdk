@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <commctrl.h>
 #include <shobjidl.h>
+#include <shellapi.h>
 #include "Wizard.h"
 #include <algorithm>
 #include <array>
@@ -94,6 +95,7 @@ class Window {
                 if (row.id==ActionId) f.action=index;
                 if (row.id==Platform) f.platform=index;
                 if (row.id==Format) f.format=index;
+                if (row.id==StartMode) f.mode=index;
             }
         }
         if (addon) f.addon=chosen(addon);
@@ -130,7 +132,7 @@ class Window {
         SetWindowTextW(back,wide(page.back).c_str());
         ShowWindow(next,page.next.empty()?SW_HIDE:SW_SHOW);
         ShowWindow(back,page.back.empty()?SW_HIDE:SW_SHOW);
-        ShowWindow(close,wizard.stage()==Stage::done?SW_HIDE:SW_SHOW);
+        ShowWindow(close,wizard.stage()==Stage::done || wizard.stage()==Stage::live?SW_HIDE:SW_SHOW);
         SetWindowTextW(close,wizard.busy()?L"Прервать":L"Отмена");
         EnableWindow(close,TRUE);
         EnableWindow(next,!page.ask);
@@ -142,7 +144,7 @@ class Window {
             if (!row.options.empty()) {
                 line.box=create(content,L"COMBOBOX","",CBS_DROPDOWNLIST|WS_TABSTOP|WS_VSCROLL,First+id);
                 for (auto& s : row.options) SendMessageW(line.box,CB_ADDSTRING,0,LPARAM(wide(s).c_str()));
-                int index=id==ActionId?f.action:id==Format?f.format:f.platform;
+                int index=id==ActionId?f.action:id==Format?f.format:id==StartMode?f.mode:f.platform;
                 SendMessageW(line.box,CB_SETCURSEL,index,0);
             } else {
                 DWORD style=id==Pins ? ES_MULTILINE|ES_WANTRETURN|ES_AUTOVSCROLL|WS_VSCROLL : ES_AUTOHSCROLL;
@@ -165,6 +167,8 @@ class Window {
         }
         layout();
         auto target=focus?GetDlgItem(content,focus):nullptr;
+        if (!target) target=lines_[StartMode].box;
+        if (!target && wizard.stage()==Stage::live) target=page.next.empty()?details:next;
         if (!target) target=lines_[ActionId].box ? lines_[ActionId].box : wizard.busy()?close : confirm?confirm:next;
         SetFocus(target);
     }
@@ -200,7 +204,7 @@ class Window {
             }
             if (addon) { place(addon,0,inner,px(28)); y+=px(38); }
             if (details) {
-                const auto dh=std::max(px(140),area-px(confirm?73:30));
+                const auto dh=std::max(px(140),area-y-px(confirm?60:17));
                 place(details,0,inner,dh); y+=dh+px(10);
             }
             if (confirm) { place(confirm,0,inner,px(30)); y+=px(40); }
@@ -214,8 +218,8 @@ class Window {
         rows(true);
         const auto y=height-px(54);
         const auto x=width-margin;
-        MoveWindow(back,margin,y,px(155),px(36),TRUE);
-        MoveWindow(next,x-px(wizard.stage()==Stage::done?168:309),y,px(168),px(36),TRUE);
+        MoveWindow(back,margin,y,px(174),px(36),TRUE);
+        MoveWindow(next,x-px(wizard.stage()==Stage::done || wizard.stage()==Stage::live?188:329),y,px(188),px(36),TRUE);
         MoveWindow(close,x-px(130),y,px(130),px(36),TRUE);
         InvalidateRect(top,nullptr,TRUE);
     }
@@ -229,15 +233,30 @@ class Window {
     void handle(int id,int event) {
         if (id==Exit) {
             if (wizard.busy()) { wizard.cancel();EnableWindow(close,FALSE); }
-            else DestroyWindow(top);
+            else if (wizard.closeRequested()) DestroyWindow(top);
+            else rebuild();
         } else if (id==Third && IsWindowEnabled(next) && !wizard.busy()) {
-            if (wizard.stage()==Stage::edit) read();
+            if (wizard.stage()==Stage::edit || wizard.stage()==Stage::done) read();
+#ifdef NMSDK_SETUP_LAUNCH
+            if (wizard.stage()==Stage::live) {
+                if (wizard.browse()) {
+#ifdef NM_START_TEST
+                    ++browserRequests;
+#else
+                    if (INT_PTR(ShellExecuteW(top,L"open",wide(localUrl).c_str(),nullptr,nullptr,SW_SHOW))<=32)
+                        wizard.browseFailed();
+#endif
+                }
+                rebuild();
+                return;
+            }
+#endif
             if (wizard.advance(confirm && chosen(confirm))) DestroyWindow(top);
             else rebuild();
         } else if (id==Change) {
             wizard.back(); rebuild();
         } else if (id==Confirm && event==BN_CLICKED) EnableWindow(next,chosen(confirm));
-        else if (id>=First && id<=First+Platform &&
+        else if (id>=First && id<=First+StartMode &&
                  (event==CBN_SELENDOK || (event==CBN_SELCHANGE &&
                     !SendMessageW(lines_[id-First].box,CB_GETDROPPEDSTATE,0,0)))) {
             read();
@@ -258,7 +277,7 @@ class Window {
     LRESULT message(HWND h,UINT msg,WPARAM w,LPARAM l) {
         switch (msg) {
         case WM_CREATE: if (h==top) init(); return 0;
-        case WM_APP+1: if (wizard.stage()==Stage::edit) { read(); rebuild(int(w)); } return 0;
+        case WM_APP+1: if (wizard.stage()==Stage::edit || wizard.stage()==Stage::done) { read(); rebuild(int(w)); } return 0;
         case WM_COMMAND: handle(LOWORD(w),HIWORD(w)); return 0;
         case WM_CLOSE: handle(Exit,0); return 0;
         case WM_DESTROY: if (h==top) PostQuitMessage(0); return 0;
@@ -341,7 +360,11 @@ public:
 #ifdef NM_WIZARD_TEST
         ShowWindow(top,SW_SHOWNOACTIVATE);
         UpdateWindow(top);
+#ifdef NM_START_TEST
+        return checkStart(*this);
+#else
         return check(*this);
+#endif
 #else
         ShowWindow(top,SW_SHOW);
         UpdateWindow(top);
@@ -350,12 +373,13 @@ public:
             const auto focused=GetFocus();
             const auto field=focused?GetDlgCtrlID(focused)-First:-1;
             if (msg.message==WM_KEYDOWN && (msg.wParam==VK_ESCAPE || msg.wParam==VK_RETURN) &&
-                field>=0 && field<=Platform && SendMessageW(focused,CB_GETDROPPEDSTATE,0,0)) {
+                field>=0 && field<=StartMode && SendMessageW(focused,CB_GETDROPPEDSTATE,0,0)) {
                 DispatchMessageW(&msg); // The combo accepts or restores its own selection.
                 continue;
             }
             if (msg.message==WM_KEYDOWN && msg.wParam==VK_ESCAPE) { handle(Exit,0);continue; }
             if (msg.message==WM_KEYDOWN && msg.wParam==VK_RETURN && GetFocus()!=lines_[Pins].box) {
+                if (focused==lines_[StartMode].box && focused) { SetFocus(next);continue; }
                 auto focus=GetFocus();
                 if (focus==back || focus==close || focus==confirm || focus==addon ||
                     (GetDlgCtrlID(focus)>=Pick && GetDlgCtrlID(focus)<Pick+Count)) SendMessageW(focus,BM_CLICK,0,0);
@@ -370,6 +394,10 @@ public:
     }
 #ifdef NM_WIZARD_TEST
 #include "CheckWindows.inc"
+#ifdef NM_START_TEST
+    int browserRequests=0;
+    void closeWhileBusy(){ SendMessageW(top,WM_CLOSE,0,0); }
+#endif
 #endif
 };
 } // namespace

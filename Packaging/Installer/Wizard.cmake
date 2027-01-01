@@ -11,19 +11,45 @@ if(NMSDK_SETUP_GUI)
         set(_ui Linux.cpp)
         set(_tools Qt${QT_VERSION_MAJOR}::Widgets)
     endif()
-    foreach(_app IN ITEMS NeuroModelerSetup InstallWizardUiTest)
-        if(_app STREQUAL InstallWizardUiTest)
+    foreach(_app IN ITEMS NeuroModelerSetup InstallWizardUiTest InstallStartUiTest)
+        if(NOT _app STREQUAL NeuroModelerSetup)
             if(NOT BUILD_TESTING)
                 continue()
             endif()
-            add_executable(InstallWizardUiTest "${_wizard}/CheckUI.cpp")
-            target_compile_definitions(InstallWizardUiTest PRIVATE NM_WIZARD_TEST=1)
+            add_executable(${_app} "${_wizard}/CheckUI.cpp")
+            target_compile_definitions(${_app} PRIVATE NM_WIZARD_TEST=1)
+        endif()
+        if(NOT _app STREQUAL InstallWizardUiTest)
+            target_compile_definitions(${_app} PRIVATE NMSDK_SETUP_LAUNCH=1)
+            target_link_libraries(${_app} PRIVATE NeuroModelerLaunchEngine)
+            target_sources(${_app} PRIVATE "${_wizard}/Start.cpp")
+        endif()
+        if(_app STREQUAL InstallStartUiTest)
+            target_compile_definitions(${_app} PRIVATE NM_START_TEST=1)
+            add_dependencies(${_app} NeuroModelerSetup)
         endif()
         target_compile_definitions(${_app} PRIVATE NMSDK_SETUP_GUI=1)
         target_sources(${_app} PRIVATE "${_wizard}/Wizard.cpp" "${_wizard}/${_ui}")
         target_link_libraries(${_app} PRIVATE NeuroModelerSetupModel Threads::Threads ${_tools})
     endforeach()
     if(BUILD_TESTING)
+        add_executable(InstallStartProbe "${_wizard}/StartProbe.cpp")
+        target_compile_features(InstallStartProbe PRIVATE cxx_std_17)
+        set(NMSDK_SETUP_PORTAL_DIR "" CACHE PATH "Release directory with reviewed portal, dispatcher and data")
+        if(NMSDK_SETUP_PORTAL_DIR)
+            add_test(NAME InstallCore.Start
+                COMMAND "${Python3_EXECUTABLE}" -I -B "${_wizard}/start_test.py"
+                    --layout "${NMSDK_LAYOUT_DIR}" --work "${CMAKE_CURRENT_BINARY_DIR}"
+                    --driver "$<TARGET_FILE:InstallStartUiTest>"
+                    --setup "$<TARGET_FILE:NeuroModelerSetup>"
+                    --probe "$<TARGET_FILE:InstallStartProbe>"
+                    --programs "${NMSDK_SETUP_PORTAL_DIR}"
+                    --catalog "${CMAKE_CURRENT_SOURCE_DIR}/../../Bin/Configs")
+            set_tests_properties(InstallCore.Start PROPERTIES TIMEOUT 200 RESOURCE_LOCK nm_local_port_18724)
+            if(NOT WIN32)
+                set_tests_properties(InstallCore.Start PROPERTIES ENVIRONMENT "WIZARD_TEST_QT=${QT_VERSION_MAJOR}")
+            endif()
+        endif()
         add_test(NAME InstallCore.Wizard
             COMMAND "${Python3_EXECUTABLE}" -I -B "${_wizard}/check.py"
                 --layout "${NMSDK_LAYOUT_DIR}" --work "${CMAKE_CURRENT_BINARY_DIR}"
