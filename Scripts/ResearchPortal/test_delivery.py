@@ -574,6 +574,59 @@ class Delivery(unittest.TestCase):
             self.assertEqual(after["window"][2:], size)
             self.assertGreater(after["zoom"], before["zoom"])
 
+    def test_installed_sdk(self):
+        proof = self.data["installedSdk"]
+        for field in ("cleanSystem", "releaseAuthorized", "humanTrial"):
+            self.assertIs(proof[field], False)
+        for field in ("compilerPreinstalled", "externalOffscreen"):
+            self.assertIs(proof[field], True)
+        check_sha(proof["recovery"])
+        for os, target, version, base, total, members, reused, blocks, size in (
+            ("Win", "win-x64-qt5", "0.0.0.9", 2413, 2503, 373, 58, 7, 2542609055),
+            ("Linux", "linux-x64-qt6", "0.0.0.7", 2464, 2599, 361, 86, 1, 234636876)
+        ):
+            row = proof[os]
+            self.assertEqual((row["base"], row["total"], row["runs"], row["samples"]), (base, total, 11, 144))
+            self.assertEqual(row["fileCount"], 135 if os == "Win" else 129)
+            self.assertEqual(set(row["builds"]), {"control", "half"})
+            for value in [row["summary"], row["manifest"], row["runtime"], *row["builds"].values()]:
+                check_sha(value)
+            media = proof["media"][os]
+            self.assertTrue(media["localTest"])
+            self.assertFalse(media["releaseAuthorized"])
+            self.assertEqual((media["target"], media["version"]), (target, version))
+            self.assertEqual((media["members"], media["fromInstallation"], media["blocks"], media["unpackedBytes"]),
+                             (members, reused, blocks, size))
+            self.assertNotEqual(media["originalLayout"], media["layoutSha256"])
+            if os == "Win":
+                self.assertEqual(media["originalLayout"], self.data["windowsRelink09"]["layout"])
+            repeat = proof["repack"]["Packed" + os]
+            self.assertEqual(set(repeat), {"layout.json", "Full.zip", "Lite.zip", "base.zip", "developer.zip"})
+            self.assertEqual(repeat["layout.json"][1], media["layoutSha256"])
+            for part in ("Full", "Lite", "base", "developer"):
+                entry = media[part] if part in media else media["parts"][part]
+                check_sha(entry["sha256"])
+                self.assertEqual(repeat[part + ".zip"], [entry["size"], entry["sha256"]])
+            self.assertEqual(media["parts"]["developer"]["requiresBase"], media["parts"]["base"]["sha256"])
+            self.assertGreater(media["Full"]["size"], media["Lite"]["size"] +
+                               sum(item["size"] for item in media["parts"].values()))
+
+    def test_lite_linux_setup_dependencies(self):
+        row = self.data["installedSdk"]["LiteLinux"]
+        self.assertIs(row["standalone"], False)
+        self.assertIs(row["loopback"], True)
+        self.assertEqual((row["exit"], row["diagnostic"]), (127, "libQt6Widgets.so.6"))
+        self.assertEqual(set(row["supplied"]), {"libQt6Core.so.6", "libQt6DBus.so.6", "libQt6Gui.so.6",
+                                               "libQt6Widgets.so.6", "libb2.so.1"})
+        for value in [row["first"], row["summary"], row["trace"], *row["supplied"].values()]:
+            check_sha(value)
+        self.assertEqual(row["files"], [2464, 2599, 2464])
+        expected = dict.fromkeys(("plan", "base", "baseRead", "developer", "all", "previous",
+                                  "developerRead", "rollbackRead", "allRemoved"), 0)
+        expected.update(noConfirmation=64, length=65, corrupt=65, unknownRoot=69, missingIssuer=69,
+                        hostname=69, removedRoot=69)
+        self.assertEqual(row["operations"], expected)
+
     def test_trial_media(self):
         d = self.data
         self.assertEqual(d["scope"], ["14.01", "14.02", "14.03"])

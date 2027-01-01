@@ -2,7 +2,7 @@
 
 ## RU
 
-В [практикуме](../../Docs/ResearchPortal/Delivery.md) мы проверяем, как замена одного метода C++ изменяет сигнал в том же проекте. Обычная проверка [формы импульса](../accept_course.py) использует C++17. Для регистрации класса в программе нужны C++20 и дополнительные файлы компоновки. Здесь описано внутреннее испытание сборки 0.0.0.7. Установщики не добавляют эти файлы. Для воспроизведения 0.0.0.7 используйте исходную редакцию до изменения диагностики STDP, включая подмодуль PulseLib. Сценарии намеренно отклоняют профиль 0.0.0.8.
+В [практикуме](../../Docs/ResearchPortal/Delivery.md) мы проверяем, как замена одного метода C++ изменяет сигнал в том же проекте. Обычная проверка [формы импульса](../accept_course.py) использует C++17. Для регистрации класса в программе нужны C++20 и дополнительные файлы компоновки. Здесь описано внутреннее испытание сборки 0.0.0.7. В этой первой серии файлы переносились отдельно. [Испытание Developer с комплектом компоновки](SDK/README.md) описывает их включение в установку. Для воспроизведения 0.0.0.7 используйте исходную редакцию до изменения диагностики STDP, включая подмодуль PulseLib. Сценарии намеренно отклоняют профиль 0.0.0.8.
 
 Сохраните исходные файлы в неизменном виде. В отдельной копии `NCoursePulse.h` замените только `Output(0, 0) = output;` на `Output(0, 0) = 0.5 * output;`. Программный код для компиляции должен быть проверен. Не принимайте код с сервера или из загруженного проекта автоматически. Мы собираем две версии консоли, Проектировщика и программы контроля регистрации. Сценарии сборки не запускают полученные приложения.
 
@@ -114,7 +114,7 @@ For Windows build 0.0.0.9 the 374-file internal kit moved from W08 with MSVC 14.
 
 Run the small toolchain checks above before transferring a 0.0.0.7 kit. Use a trusted copy of the listed files and a fresh output directory. First inspect the installed prerequisites. Then compile and link the standalone C++20 probe. Neither command executes the generated binary. Full component registration and signal comparisons are separate checks.
 
-This private 0.0.0.7 exercise replaces only the C++20 course factory in three programs. It requires a preinstalled toolchain. The installer does not contain these extra linker inputs. Use only a reviewed local header and the exact trusted scripts, recipes and build trees. Run each command above separately with absolute paths and fresh output locations. Stop on failure. Never accept a replacement hash from the input being verified.
+This private 0.0.0.7 exercise replaces only the C++20 course factory in three programs. It requires a preinstalled toolchain. These original trials used separate inputs. See [integrated Developer media](SDK/README.md) for the later packaging trial. Use only a reviewed local header and the exact trusted scripts, recipes and build trees. Run each command above separately with absolute paths and fresh output locations. Stop on failure. Never accept a replacement hash from the input being verified.
 
 Linux uses GCC 11.4, binutils 2.38, glibc 2.35 and the glog and gflags development headers. The producer uses 73 identical shared libraries from the pinned 0.0.0.6 archive after comparison against both indexes. For Windows use MSVC 14.52.37025 and SDK 10.0.26100.0 with English diagnostics. Use the wrapper for all four operations. Neither workflow installs software or runs the resulting applications.
 

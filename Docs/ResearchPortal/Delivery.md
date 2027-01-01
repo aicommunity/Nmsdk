@@ -148,7 +148,7 @@ Full работал без сети. Для Lite запустили сервер
 
 По [архивным записям](DeliveryEvidence.json) сверили на каждой машине 11 запусков, включая ожидаемый отказ обычной консоли. В каждой из трёх пар сигналов проверили время и уровень на 24 тактах. При неизменных параметрах проекта высота девяти ненулевых отсчётов изменилась с 0,75 до 0,375. Все 432 отсчёта соответствуют расчёту. Контрольные суммы исходных сигналов на Windows и Linux совпали после замены CRLF на LF. Дополнительно повторили сборку через сценарии из репозитория. Повторные компоновки без запуска в эти 33 запуска не входят.
 
-Дополнительные файлы компоновки хранятся отдельно от установщиков. На Linux строки с путём исходников обнаружены в 17 входных файлах. На Windows пути дерева исходников или сборки присутствуют в 180 из 203 объектов и библиотек. До переноса в поставку требуется проверить пути в программах и зависимостях, условия распространения и подготовку инструментальной среды. На каждой из трёх машин использовался установленный компилятор.
+В этой первоначальной серии дополнительные файлы компоновки передавались отдельно. Дальнейшее испытание [общего комплекта Developer](../../Packaging/Relink/SDK/README.md) описано ниже. На Linux строки с путём исходников обнаружены в 17 входных файлах. На Windows пути дерева исходников или сборки присутствуют в 180 из 203 объектов и библиотек. До переноса в поставку требуется проверить пути в программах и зависимостях, условия распространения и подготовку инструментальной среды. На каждой из трёх машин использовался установленный компилятор.
 
 ### Дозагрузка Lite после обрыва связи
 
@@ -326,6 +326,35 @@ Full работал без сети. Для Lite запустили сервер
 
 Журналы и контрольные суммы записаны в разделе `wayland` [ведомости](DeliveryEvidence.json). Это внутренние сборки с обозначением 0.0.0.12. Для различения сборок использованы суммы исполняемых файлов. Проверка не охватывает установку модуля Wayland из дистрибутива, изменение системного масштаба, физические экраны и самостоятельную работу исследователя.
 
+### Сборка учебного компонента из установленного Developer
+
+Для проверки 14.02 исследователю нужно иметь возможность заменить вычисление в учебном классе, собрать программу и проверить результат эксперимента. В этих испытаниях [набор для повторной сборки](../../Packaging/Relink/SDK/README.md) входит в дополнение Developer. Установщик и базовый пакет сохранились побайтно. Изменились дополнение, опись и оба носителя. Для каждой системы при повторной упаковке совпали пять файлов. Исходный Full для Linux восстановили по 2 586 прежним и восьми новым или изменённым файлам, затем сверили его целиком с ранее зафиксированной суммой SHA-256.
+
+| Проверяемое свойство | Windows, 0.0.0.9 | Linux, 0.0.0.7 |
+| --- | ---: | ---: |
+| Размер Full, байт | 539 556 530 | 501 106 255 |
+| Файлов в базе и после добавления Developer | 2 413 → 2 503 | 2 464 → 2 599 |
+| Файлов для сборки из установленного дерева и дополнительных архивов | 58 + 315 | 86 + 275 |
+| Объём одной распакованной копии до сборки, байт | 2 542 609 055 | 234 636 876 |
+| Запусков с ожидаемым исходом | 11 из 11 | 11 из 11 |
+| Проверенных отсчётов | 144 из 144 | 144 из 144 |
+
+В каждом случае сначала установили Full и добавили Developer. Затем средствами CMake и компилятора собрали три программы с исходным классом и ещё три с изменённым. Обе редакции зарегистрировали класс `NCoursePulse`. По завершении испытаний повторная проверка установки подтвердила сохранность всех файлов. При открытии проекта обычная консоль без учебного класса указала на его отсутствие и сохранила исходные файлы.
+
+Сравниваемое свойство — амплитуда импульса. Для каждой редакции измерили выход при сохранении эксперимента и после повторного открытия в консоли и Проектировщике. В каждом ряду по 24 отсчёта с интервалом 1 мс. Импульсы занимают такты 2–4, 10–12 и 18–20 при нумерации с нуля. Во второй редакции на этих тактах уровень уменьшился с 0,75 до 0,375, на остальных остался нулевым. Все шесть пар рядов совпали после приведения переводов строк. Сравнение подтверждает поведение учебного класса в указанных редакциях. Совместимость двоичных файлов разных версий этим не проверялась.
+
+На контроллере Windows использовались MSVC 14.52.37025, Windows SDK 10.0.26100.0 и CMake 4.3.1-msvc1. На L12 использованы GCC 11.4 и CMake 3.28.4, сеть отключена за исключением обратной петли. Средства сборки установлены заранее. Для графических запусков на обеих системах потребовался внешний модуль Qt offscreen. На Linux использовали один проверенный каталог библиотек для обоих вариантов. На Windows в первой попытке сценарий неверно объединил два потока вывода и остановился до установки. На Linux при сверке стилей в список файлов попал каталог. После уточнения отбора сверку повторили. Испытания на чистых системах, пользовательское прохождение и проверка условий распространения остаются открытыми.
+
+#### Установка через Lite на L11
+
+В Ubuntu 22.04.5 с Qt 5 исходный установщик этой серии для Qt 6 завершился с кодом 127 до первого запроса. Для отдельной проверки временно подключили из проверенной базы четыре библиотеки Qt 6 и `libb2.so.1`. При таком условии с локального сервера по HTTPS получены оба пакета. Сверили все имена, байты и права исполнения в базе, после добавления Developer и после отката. Получили соответственно 2 464, 2 599 и 2 464 файла. Прошли проверки отказа без подтверждения, при ошибках сертификатов, несоответствии размера и контрольной суммы. Преждевременный обрыв без тела вызвал повтор и код 69. Для отдельной проверки размера передали полный ответ другой длины и получили код 65. Системное хранилище доверия не менялось. Самостоятельная установка этого Lite на L11 без вспомогательных библиотек не подтверждена.
+
+Для повторной сверки на машине с сохранёнными первичными материалами выполните из корня Nmsdk следующую команду. Имена каталогов можно заменить абсолютными путями. [Проверяющая программа](../../Packaging/Relink/check_installed_sdk.py) использует раздел `installedSdk` [ведомости](DeliveryEvidence.json), перечитывает 135 файлов Windows и 129 файлов Linux, отдельно сверяет журналы Lite, не запускает установку и вычисление.
+
+```sh
+python -B Packaging/Relink/check_installed_sdk.py --local-test --windows ../stage14/sdkExerciseWin01 --linux ../stage14/sdkExerciseLin01 --lite ../stage14/sdkLiteLin01
+```
+
 ### Повторная проверка
 
 [Подготовка пакетов](../../Packaging/README.md) описывает команды для испытаний Full и перехода между двумя версиями. Для проверки ведомости запустите в корне проекта следующие команды.
@@ -385,5 +414,7 @@ For Windows build 0.0.0.9 the 374-file internal kit moved from W08 with MSVC 14.
 With Fig5 open, press **F6** in Watch or choose **View → Back to Designer** to inspect the diagram. F6 in Designer restores the active Watch tab. Linux X11 trials paired English with 1600 × 1000 and Russian with 1920 × 1080. The three captures within each trial matched, including after two returns to Watch. Windows Qt 5 and Linux Qt 6 also exercised both languages offscreen. These are preliminary checks for 15.01 and 15.02. F1 on the highlighted menu action opened the correct section in both languages and returned focus to Watch on close. Clean Windows, native Wayland, additional scaling settings and independent user trials remain open.
 
 On L12, native Wayland tests on an isolated GNOME virtual monitor reproduced loss of keyboard focus after closing help. Making Watch the guide owner restored the F6 round trip. Creating the saved tabs before the first window mapping removed a geometry warning. Twelve paired frames matched below the system panel. Qt still reported limits on programmatic activation. The revised initial size applies from 1280 logical pixels when no saved geometry exists. The scale tests used a Qt factor with unchanged compositor settings. Clean installations, physical displays and human acceptance remain open.
+
+The internal [Developer extension](../../Packaging/Relink/SDK/README.md) now carries native build inputs. The installed Windows 0.0.0.9 and Linux 0.0.0.7 trials each covered 11 launches and 144 samples. All six pairs of traces matched after newline normalization. The modified component halved pulse amplitude without changing pulse timing. Compilers, CMake and an external offscreen plugin were present. These were automated trials on prepared machines. The Qt 6 Lite installer initially failed on the Qt 5 host. Its HTTPS install, Developer addition, rollback and removal required five temporarily supplied libraries from the base archive. The command above rechecks the preserved records without executing the product.
 
 The clean Windows guest was powered off during GUI startup and testing is deferred. Its earlier checks are partial. On the unmodified Ubuntu Core 22 filesystem, the [Full companion](../../Packaging/LinuxFull/README.md) and a private Lite trial for 0.0.0.4 supplied 31 additional libraries on the medium. Starting Setup directly still returned 127. Both console trials reproduced Fig5 and Example01. Lite used a loopback server and a temporary copy of the certificate bundle. A clean Core 22 desktop and an external delivery server remain untested. Full 0.0.0.6 repeated the console checks on a Windows and a Linux host with preinstalled software. Linux additionally exercised the Designer with an external offscreen plugin. The [test instructions](../../Packaging/README.md) cover reproducing the trials. The consistency checks above neither install software nor authorize publication.
