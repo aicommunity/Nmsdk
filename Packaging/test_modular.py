@@ -154,6 +154,12 @@ class ModularTrials(unittest.TestCase):
                 raw = subprocess.check_output(['git', 'cat-file', 'blob', trial+':'+key], cwd=root)
                 self.assertEqual(digest(raw.replace(b'\r\n', b'\n')), stamp, key)
                 stamp = updated[key]
+                if key == 'Packaging/Installer/Payload.cpp':
+                    launcher = '4c602b8e7ba97b76294db88e7eb32c9dd2716fe1'
+                    raw = subprocess.check_output(['git', 'cat-file', 'blob', launcher+':'+key], cwd=root)
+                    self.assertEqual(digest(raw.replace(b'\r\n', b'\n')), stamp, key)
+                    upgrade = root/'Docs/ResearchPortal/RegisteredUpgrade.json'
+                    stamp = json.loads(upgrade.read_bytes(), object_pairs_hook=object_pairs)['launcherSourceLf'][key]
             self.assertEqual(digest((root / key).read_bytes().replace(b'\r\n', b'\n')), stamp, key)
 
     def test_malformed_pins(self):

@@ -90,6 +90,18 @@ portal -- --workspace @default --port 0
 * Маркер ищется относительно пути приложения. Путь из содержимого проекта, текущей папки и маркера не служит указанием, куда перенести личный профиль. Штатный каталог ресурсов остаётся рядом с приложением. До открытия проекта Проектировщик сохраняет кэш компонентов под `Configs` своего рабочего профиля. После открытия проекта его собственный кэш размещается в папке проекта. В RDK путь ../../Configs от новой рабочей папки указывает на личные проекты. Подменённые маркер, индекс, служебный INI или перенаправленная история приводят к отказу в обычном режиме запуска копии. На Windows проверяется представимость путей в локальной кодировке RDK. При чрезмерной длине выберите более короткие папки. Смена системных настроек не требуется.
 * Для самостоятельного запуска используйте приложения из проверенной копии DATA/Runtime/ID. Прямой вызов обходит блокировку Launcher и полную проверку двоичных файлов. Это относится также к принудительному завершению Launcher при оставленных дочерних процессах. Установщик не отслеживает произвольные процессы. Не открывайте для изменения проекты внутри копии или установленной версии. Хранилище программы не является механизмом изоляции произвольного кода или защиты от пользователя с правом записи в его каталоги.
 
+### Перенос личного каталога на другой путь
+
+При обычном обновлении оставьте прежний путь `--data`. В рабочей копии `Runtime` служебные файлы INI содержат абсолютные пути. При переносе всей папки на другой путь запуск может прерваться с кодом 65 даже при исправной установке. Код 65 возможен также при повреждении файлов. Сначала сверьте установку командой `check`, сохраните исходные данные и выясните причину.
+
+Если вы меняете путь `--data` у установки с личным каталогом NeuroModeler, действуйте в следующем порядке.
+
+1. Сохраните изменения, завершите расчёты и закройте программы, включая диспетчер и портал. Сделайте полную резервную копию. Сохраните отдельно проекты, которые могли попасть внутрь `Runtime`.
+2. В новый пустой личный каталог вне установки скопируйте скрытый маркер `.nm-user-root`, каталоги `Profile`, `Workspace`, результаты и остальные личные файлы. Исключите только служебный каталог `Runtime` в корне. Оставьте исходный каталог и резервную копию без изменений.
+3. Укажите новый абсолютный путь в `--data`. При первом запуске консоли программа создаст рабочую копию заново. Проверьте копию проекта и пути к его файлам. Старые пути в истории и ссылках проекта могут сохраниться. Проверьте очередь до запуска диспетчера, который может сразу продолжить расчёты.
+
+История занятий хранится в браузере. Для доступа к ней сохраните профиль браузера и прежний адрес портала, включая протокол, имя узла и порт. [Пример переноса и границы проверки](../../Docs/ResearchPortal/RegisteredUpgrade.md).
+
 ### Библиотеки Linux
 
 Дочерняя программа получает пути к модулям Qt из собственного `qt.conf`. Пути `QT_PLUGIN_PATH` и `QT_QPA_PLATFORM_PLUGIN_PATH` мастера исключены из её окружения. Если версия программы содержит `fonts.conf`, для неё задаётся `FONTCONFIG_FILE` в проверенной личной копии. Потребуются графический сеанс и шрифты с кириллицей.
@@ -125,5 +137,13 @@ After [installation](../Installer/README.md), choose one entry from the table. U
 For the [C++ exercise](../../Docs/ResearchPortal/DeveloperTools.md), use the developer edition with the matching activation and the explicit role `developer-gui` or `developer-console`. The standard GUI and console omit the registered exercise class.
 
 The offscreen Qt test home does not override the installed application profile. Logs, history and the diagram cache still use a personal directory. A missing or corrupt marker must stop startup even in a test. Explicit work directories set by the dispatcher retain precedence.
+
+### Moving personal data to a new path
+
+Keep the same `--data` path for ordinary updates. Generated INI files in `Runtime` refer to absolute paths. Moving the entire directory may cause exit code 65. Damaged files can also cause that error. Check the installation with `check` and establish the cause first.
+
+To relocate an existing personal directory, save work and stop all applications, including the dispatcher and portal. Keep a complete backup, including any projects inadvertently saved inside `Runtime`. Copy the hidden `.nm-user-root` marker, `Profile`, `Workspace`, results and all other personal files to a new empty personal directory outside the installation. Exclude only the top-level `Runtime`. Keep the original and backup intact. Supply the new absolute path to `--data` and start the console to regenerate the working copy. Verify a project copy, references and history for old paths. Check the queue before restarting the dispatcher, which may resume pending work immediately. Course history requires the same browser profile and portal origin, including scheme, host and port. See the [transfer trial](../../Docs/ResearchPortal/RegisteredUpgrade.md).
+
+### Test scope
 
 The automated tests use substitute programs. They cover separate profiles, child lifetimes, Unicode paths and retained user data. Applications and their actual native dependencies require separate checks on the installed distribution.

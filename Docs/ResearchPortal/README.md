@@ -92,7 +92,7 @@
 
 [Один комплект для трёх выпусков Ubuntu](LinuxStartup.md) описывает установку, запуск Проектировщика, расчёт Fig5 и границы проверки в минимальном окружении.
 
-[Переход между версиями](EditionTransfer.md) описывает отдельную установку, обновление Full, возврат к прежней версии и сохранность журнала в браузере. Для [проектов из 1.2.4.2](ActualTransfer.md) проверен перенос файлов в новую установку.
+[Переход между версиями](EditionTransfer.md) описывает отдельную установку, обновление Full, возврат к прежней версии и сохранность журнала в браузере. Для [проектов из 1.2.4.2](ActualTransfer.md) проверен перенос файлов в новую установку. Для [двух проектов из зарегистрированной версии 1.2.2.0](RegisteredUpgrade.md) сопоставлены расчёты до и после обновления Full на Windows.
 
 [Проверка сборок 0.0.0.21](CoherentBuild.md) связывает исходные файлы, программы, три варианта поставки и результаты проверки семи проектов.
 
@@ -243,7 +243,7 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 
 [One build for three Ubuntu releases](LinuxStartup.md) covers installation, Designer, Fig5 and the limits of testing on minimal systems.
 
-[Edition transitions](EditionTransfer.md) covers separate desktop installations, Full updates, rollback and browser history. The [1.2.4.2 transfer](ActualTransfer.md) checks two archived projects.
+[Edition transitions](EditionTransfer.md) covers separate desktop installations, Full updates, rollback and browser history. The [1.2.4.2 transfer](ActualTransfer.md) checks two archived projects. A [Windows Full update trial](RegisteredUpgrade.md) compares signals for two projects copied from a registered 1.2.2.0 installation.
 
 [Installer test selection](InstallationChecks.md) separates quick checks, integration and release acceptance.
 

@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -97,11 +98,14 @@ def main():
         with zipfile.ZipFile(archive/"Full.zip") as f:
             f.extractall(home/f"v{generation}")
 
-    def command(cmd,expected=0,cwd=caller,*,env=None):
+    def command(cmd,expected=0,cwd=caller,*,env=None,diagnostic=None):
         process = subprocess.run(cmd,cwd=cwd,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=25)
         require(process.returncode==expected,
                 f"{cmd[0]} returned {process.returncode} instead of {expected}: "
                 +process.stderr.decode("utf-8","replace")[:400])
+        if diagnostic:
+            require(diagnostic in process.stderr and str(home).encode() not in process.stderr,
+                    "missing or non-private diagnostic")
         return process.stdout.decode("utf-8").strip()
 
     def fixture(mode,code=0):
@@ -141,6 +145,24 @@ def main():
     require(Path(first["program"])==first_runtime/program("gui"),"wrong runtime")
     sizes["initial"] = sum(f.stat().st_size for f in first_runtime.rglob("*") if f.is_file())
     passed("Unicode paths, relative input, literal arguments and separate writable profile")
+    # Moving an entire data root leaves absolute paths in its generated INI files.
+    # Preserve the rejected copy as evidence. Only a fresh Runtime is usable here.
+    moved = home/"Данные 02"
+    shutil.copytree(data,moved)
+    snapshot = tree(moved)
+    command(launch("console",profile=moved),65,diagnostic=b"without Runtime")
+    require(tree(moved)==snapshot, "relocated data changed after refusal")
+    restored = home/"Данные 03"
+    shutil.copytree(moved,restored,ignore=lambda src,items: ["Runtime"] if Path(src)==moved else [])
+    imported = tree(restored)
+    resumed = json.loads(command(launch("console",profile=restored)))
+    require(Path(resumed["work"])==restored/"Profile/Platform"/os_name and
+            Path(resumed["ini"]).is_relative_to(restored/"Runtime") and
+            (restored/"Runtime"/(pins[0]+"b")/"Bin").as_posix() in
+            Path(resumed["ini"]).read_bytes().decode("mbcs" if win else "utf-8") and
+            all(sha(restored/k)==v for k,v in imported.items()) and tree(moved)==snapshot,
+            "restored data or regenerated local settings differ")
+    passed("relocation rejects stale settings and preserves data with a fresh Runtime")
     # Redirecting Qt test settings must not redirect logs or history into Runtime.
     qt_home = home/"test-settings"
     qt_home.mkdir(mode=0o700)
@@ -242,7 +264,7 @@ def main():
     copied = first_runtime/"Bin/Help/ru/console.html"
     raw = copied.read_bytes()
     copied.write_bytes(b"x"*len(raw))
-    command(launch("gui"),65)
+    command(launch("gui"),65,diagnostic=b"private Runtime file changed")
     copied.write_bytes(raw)
     unexpected = first_runtime/"injected.txt"
     unexpected.write_bytes(b"unexpected file")

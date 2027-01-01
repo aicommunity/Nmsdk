@@ -23,6 +23,7 @@ REPORT_LABELS = {
     "IrisPairs.md": "сравнение входов и решений в задании 30.05",
     "EditionTransfer.md": "переход между версиями",
     "ActualTransfer.md": "перенос проектов из 1.2.4.2",
+    "RegisteredUpgrade.md": "два проекта из зарегистрированной версии 1.2.2.0",
     "ProjectReopening.md": "повторное открытие проектов",
     "ComponentTrials.md": "испытания отдельных компонентов",
     "ExampleSet.md": "состав примеров",
