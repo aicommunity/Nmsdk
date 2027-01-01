@@ -171,6 +171,39 @@ class Delivery(unittest.TestCase):
             self.assertEqual(v["linuxSha256"], sha256(lines).hexdigest())
             self.assertEqual(v["windowsSha256"], sha256(lines.replace(b"\n", b"\r\n")).hexdigest())
 
+    def test_pair_resume_offsets(self):
+        r = self.data["resume"]
+        ref = self.data["factory"]["hosts"]["L12"]
+        self.assertEqual((r["version"], r["target"], r["core22"]), ("0.0.0.7", TARGETS["L12"][0], "3177"))
+        self.assertEqual((r["network"], r["externalServer"]), ("loopback", False))
+        for field in ("report", "transcript", "setup", "layout", "plan", "lite", "full", "start"):
+            check_sha(r[field])
+        for field in ("layout", "plan", "lite", "full"):
+            self.assertNotEqual(r[field], ref[field])
+        self.assertEqual((r["setupOnly"], r["withLibraries"]), (127, 0))
+        self.assertEqual(r["installed"], [ref["base"]]*2 + [ref["withDeveloper"]]*2)
+        self.assertEqual(r["outputs"], ref["installedGuiMatches"])
+        self.assertEqual(r["controls"], dict(unknownRoot=69, hostname=69, missingIssuer=69, interrupted=69,
+                                             length=65, corrupt=65, noConfirmation=64, removedRoot=69))
+        self.assertEqual(set(r["parts"]), {"base", "developer"})
+        for key, offset, total in (("base", 8388745, 265680551), ("developer", 4194331, 201376782)):
+            part = r["parts"][key]
+            self.assertEqual([part["bytes"], part["sha256"]], ref["parts"][key])
+            self.assertEqual((part["bytes"], part["first"], part["remaining"]), (total, offset, total-offset))
+            self.assertEqual(part["range"], f"bytes={offset}-")
+            self.assertEqual(part["tls"], "TLSv1.3")
+            self.assertIs(part["sameTag"], True)
+            self.assertEqual(len(set(part["fragmentHashes"] + [part["sha256"]])), 3)
+            for h in part["fragmentHashes"] + [part["sha256"]]:
+                check_sha(h)
+        for key, count in (("Win", 1), ("L12", 2)):
+            s = r["suite"][key]
+            check_sha(s["log"])
+            self.assertEqual((s["passed"], s["skipped"]), (5+count, 2))
+            self.assertEqual((s["loopback"], s["requests"]), (30*count, 59*count))
+            self.assertEqual(s["testHttps"], 60 if key == "L12" else 0)
+            self.assertEqual(s["codes"], {"0":10*count, "65":18*count, "69":2*count})
+
     def test_separate_course_factory(self):
         r = self.data["factory"]
         self.assertEqual((r["version"], r["exampleFiles"], r["profileEntries"]), ("0.0.0.7", 20, 195))

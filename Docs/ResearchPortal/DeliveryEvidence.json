@@ -1867,6 +1867,16 @@
           ],
           "original": "d34113488f82647929aa70a4dcf7b0a00a8f6c9cac2eb7f95fdda501468150e0",
           "changed": "52e0b026a9131edab4657086bff9167bc2c3e36da7bedc1d30c1f45d73300b28"
+        },
+        "parts": {
+          "base": [
+            162360482,
+            "496ad33215c4f8aa264d9fd837eaec82fe217216a9862a7c3b93030240c22f2b"
+          ],
+          "developer": [
+            99099433,
+            "da8de342b815f92e7d2b6a2f59ae0b033177c35f571deaa626ac5c3c822fe3f1"
+          ]
         }
       },
       "L12": {
@@ -1902,7 +1912,17 @@
           "original": "d34113488f82647929aa70a4dcf7b0a00a8f6c9cac2eb7f95fdda501468150e0",
           "changed": "52e0b026a9131edab4657086bff9167bc2c3e36da7bedc1d30c1f45d73300b28"
         },
-        "rejectedSystemFolder": "41da71e5e7c6e27dcadce1291d9abb31e60fa5ec0cb3e0aa7fdead743035ca5f"
+        "rejectedSystemFolder": "41da71e5e7c6e27dcadce1291d9abb31e60fa5ec0cb3e0aa7fdead743035ca5f",
+        "parts": {
+          "base": [
+            265680551,
+            "17341ccc61ef828717202ea8927a0f4b1cdc0140db5adfc2147387834ecb59c7"
+          ],
+          "developer": [
+            201376782,
+            "c9ff9407b1bde771ff4bc08fa93368829ff16f2161e03cb60bbac6acd4404842"
+          ]
+        }
       }
     },
     "windowsTestLogs": [
@@ -1913,5 +1933,100 @@
       7,
       8
     ]
+  },
+  "resume": {
+    "version": "0.0.0.7",
+    "suite": {
+      "Win": {
+        "passed": 6,
+        "skipped": 2,
+        "log": "116cdb6445933722aee615baea3d02f7287c8ccf9f4237e12024017431d0be5a",
+        "loopback": 30,
+        "requests": 59,
+        "codes": {
+          "0": 10,
+          "65": 18,
+          "69": 2
+        },
+        "testHttps": 0
+      },
+      "L12": {
+        "passed": 7,
+        "skipped": 2,
+        "log": "22618e1dfd05a6cf1604c6446d01fcc0b1440bc4e4eed5a983cde05031f16751",
+        "loopback": 60,
+        "requests": 118,
+        "codes": {
+          "0": 20,
+          "65": 36,
+          "69": 4
+        },
+        "testHttps": 60
+      }
+    },
+    "report": "ec2501ae103ea8032a90ccfe89a95a281ad888389889b74d88b0a4f9b2b2c8cd",
+    "transcript": "70e337a0c2db2bb0fa6dc772488f0eb03f9012b922e03fc89da3eb3e63ce2124",
+    "target": "linux-x64-qt6",
+    "setup": "93959c9199404a7c9a1c4251e90ed07901a38e3ca7079452c14d3cc3a2420423",
+    "layout": "3778aa8eae3ac3436be9cc700b624575b6aec3791dbafdd0ca4f300c9ef48886",
+    "plan": "caf1221f8f9cc8b956eba9f2e2d79ef226d2a6e7b6adc0d6a115b164f053c670",
+    "lite": "93240f9025984769c9bcae22a183e4acbc65d35c414932f5c8bac1a5db8104ca",
+    "full": "c57b45d1510012134ec6e8acd37d1d67238897cfe79f05733fcc33f4e90c87e8",
+    "start": "7e5352f5a288f83f04cbd474ddc9291d5b02e544f38c0a539569eb608f9751b3",
+    "core22": "3177",
+    "externalServer": false,
+    "network": "loopback",
+    "setupOnly": 127,
+    "withLibraries": 0,
+    "parts": {
+      "base": {
+        "bytes": 265680551,
+        "sha256": "17341ccc61ef828717202ea8927a0f4b1cdc0140db5adfc2147387834ecb59c7",
+        "first": 8388745,
+        "remaining": 257291806,
+        "range": "bytes=8388745-",
+        "sameTag": true,
+        "tls": "TLSv1.3",
+        "fragmentHashes": [
+          "a513f11bd2f278e8cbf4da6675839f8334217a4ecf488be8d56cab9416a7734a",
+          "63f03a2e890961865273cb9c8f9e72a3ffea5ce63b24779930e03c0deeb7c1ad"
+        ]
+      },
+      "developer": {
+        "bytes": 201376782,
+        "sha256": "c9ff9407b1bde771ff4bc08fa93368829ff16f2161e03cb60bbac6acd4404842",
+        "first": 4194331,
+        "remaining": 197182451,
+        "range": "bytes=4194331-",
+        "sameTag": true,
+        "tls": "TLSv1.3",
+        "fragmentHashes": [
+          "c17f54bf5f5e2ced558c4132c3902e5a7375ee1d2cf0045a0e586326df83310a",
+          "de9ff61fcaa30e137441c09d35496bac4b5b8b1711dd225823e41926899f8039"
+        ]
+      }
+    },
+    "installed": [
+      2464,
+      2464,
+      2594,
+      2594
+    ],
+    "controls": {
+      "unknownRoot": 69,
+      "hostname": 69,
+      "missingIssuer": 69,
+      "interrupted": 69,
+      "length": 65,
+      "corrupt": 65,
+      "noConfirmation": 64,
+      "removedRoot": 69
+    },
+    "outputs": {
+      "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+      "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+      "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4",
+      "Stimulus": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e"
+    }
   }
 }

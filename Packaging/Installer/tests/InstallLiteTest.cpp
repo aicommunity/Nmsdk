@@ -126,6 +126,48 @@ int main(int argc, char** argv) try {
     verifyMedium(store,source(channel("manual"),hooks,options),false,hooks);
     check(fs::is_empty(scratch),"manual retry left files");
 
+    // A restart without a validator was checked above. Now require two
+    // resumptions within the same acquisition, including an intervening 503.
+    constexpr std::uint64_t cut=65536+137, second=cut+4097;
+    options.retries=2;
+    for (const std::string test : {"double-range", "transient-range"}) {
+        const auto next=test=="double-range" ? second : cut;
+        std::vector<std::uint64_t> starts, retained;
+        unsigned confirmed=0;
+        options.progress=[&](const TransferProgress& p){
+            if (p.phase==TransferPhase::starting) starts.push_back(p.received);
+            if (p.phase==TransferPhase::retrying) retained.push_back(p.received);
+            if (p.phase==TransferPhase::verified) {
+                check(p.attempt==3 && p.received==p.total,"verified partial transfer");
+                ++confirmed;
+            }
+        };
+        verifyMedium(store,source(channel(test),hooks,options),false,hooks);
+        check(starts==std::vector<std::uint64_t>{0,cut,next} &&
+              retained==std::vector<std::uint64_t>{cut,next} && confirmed==1 &&
+              fs::is_empty(scratch), "multiple resumptions");
+    }
+    options.retries=1;
+    for (const std::string test : {"cancel-before", "cancel-during"}) {
+        bool enabled=true;
+        unsigned confirmed=0;
+        options.progress=[&](const TransferProgress& p){
+            if (p.phase==TransferPhase::verified) ++confirmed;
+            if (enabled && ((test=="cancel-before" && p.phase==TransferPhase::retrying && p.received==cut) ||
+                (test=="cancel-during" && p.attempt==2 && p.phase==TransferPhase::receiving &&
+                 p.received>cut && p.received<p.total))) cancel=true;
+        };
+        {
+            auto same=source(channel(test),hooks,options);
+            rejected(test.c_str(), Code::cancelled,[&]{verifyMedium(store,same,false,hooks);});
+            check(!confirmed && fs::is_empty(scratch),"cancelled range retained");
+            enabled=cancel=false;
+            verifyMedium(store,same,false,hooks); // no prefix across operations
+        } // successful cache released with the last Source
+        check(confirmed==1 && fs::is_empty(scratch), "retry after cancellation");
+    }
+    options.progress={};
+
     for (auto item : {std::make_pair("mismatch",Code::changed), {"wrong-length",Code::changed},
                       {"extra",Code::changed}, {"redirect",Code::unavailable}, {"denied",Code::unavailable},
                       {"exhausted",Code::unavailable}}) {
