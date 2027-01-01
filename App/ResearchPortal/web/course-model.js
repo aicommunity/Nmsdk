@@ -150,11 +150,28 @@ export function readState(raw) {
   }
   return state;
 }
+// The .21 reader rejects additional fields. Keep its workbook readable on
+// rollback. Only the browser part of topic 08 acquired a stricter rule.
+export const amplitudeKey=storageKey+'.08.browser.unit.v2';
+const unitCheck=row=>row.topic==='08' && row.skill==='browser';
+function confirmedKeys(raw,rows) {
+  if(!raw) return new Set();
+  let keys;
+  try { keys=JSON.parse(raw); } catch { return new Set(); }
+  if(!Array.isArray(keys) || !keys.every(id)) return new Set();
+  const live=new Set(rows.filter(unitCheck).map(r=>r.proofKey));
+  return new Set(keys.filter(k=>live.has(k)));
+}
+
 export function localRecord(storage,notify) {
-  let state=empty(),locked=false;
+  let state=empty(),locked=false,confirmed=new Set();
   const load=()=>{
     if(!locked) {
-      try {state=readState(storage().getItem(storageKey));}
+      try {
+        const store=storage();
+        state=readState(store.getItem(storageKey));
+        confirmed=confirmedKeys(store.getItem(amplitudeKey),state.evidence);
+      }
       catch {
         locked=true;
         notify('Сохранённые ответы недоступны или повреждены. Изменения останутся в этой вкладке. Для начала новой истории можно удалить только данные курса.');
@@ -164,6 +181,23 @@ export function localRecord(storage,notify) {
   };
   return {
     load,
+    verified(row) {return !unitCheck(row) || confirmed.has(row.proofKey);},
+    record(proof) {
+      // Only a new observation from the running portal can confirm the
+      // amplitude. Never upgrade an old receipt on read or redelivery.
+      const added=this.change(s=>accept(s,proof));
+      if(added && unitCheck(proof)) {
+        confirmed.add(proof.proofKey);
+        if(!locked) {
+          try {storage().setItem(amplitudeKey,JSON.stringify([...confirmed]));}
+          catch {
+            confirmed.delete(proof.proofKey);
+            notify('Не удалось сохранить подтверждение амплитуды. Запись осталась в истории. Повторите практику после освобождения места.');
+          }
+        }
+      }
+      return added;
+    },
     change(update) {
       const current=load();
       const changed=update(current);
@@ -178,7 +212,10 @@ export function localRecord(storage,notify) {
     },
     clear(){
       try {
-        storage().removeItem(storageKey);
+        const store=storage();
+        store.removeItem(amplitudeKey);
+        store.removeItem(storageKey);
+        confirmed.clear();
         locked=false;state=empty();notify('');
         return true;
       } catch {

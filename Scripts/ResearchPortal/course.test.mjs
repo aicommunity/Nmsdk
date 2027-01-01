@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {accept, actions, addAttempt, assess, destination, draftValues, empty, evaluate, latest, localRecord,
+import {accept, actions, addAttempt, amplitudeKey, assess, destination, draftValues, empty, evaluate, latest, localRecord,
         passed, readState, revision, route, storageKey, validProof, validate} from '../../App/ResearchPortal/web/course-model.js';
 
 const read=file=>JSON.parse(readFileSync(new URL(file,import.meta.url)));
@@ -145,6 +145,45 @@ test('private state survives reload and is independent of unrelated keys',()=>{
   first.clear();
   assert.equal(saved.size,1);
   assert.equal(saved.get('archive'),'unchanged');
+});
+
+test('v1 workbook remains readable and only a fresh topic 08 browser action counts',()=>{
+  const window={...proof,skill:'desktop',interface:'window',action:'resume',proofKey:'3'.repeat(64)};
+  const original=JSON.stringify({...empty(),evidence:[window,proof]});
+  const saved=new Map([[storageKey,original]]);
+  const storage=()=>({getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v),removeItem:k=>saved.delete(k)});
+  const first=localRecord(storage,assert.fail);
+  assert.deepEqual(first.load().evidence.filter(first.verified),[window]);
+  assert.equal(first.record(proof),false);
+  assert.equal(saved.get(storageKey),original);
+  assert(!saved.has(amplitudeKey));
+  const live={...proof,runKey:'4'.repeat(64),proofKey:'5'.repeat(64)};
+  assert(first.record(live));
+  assert.deepEqual(JSON.parse(saved.get(amplitudeKey)),[live.proofKey]);
+  const next=localRecord(storage,text=>assert.equal(text,''));
+  assert.deepEqual(next.load().evidence.filter(next.verified),[live,window]);
+  // Roll back to the original workbook without dropping the additional key.
+  saved.set(storageKey,original);
+  assert.deepEqual(next.load().evidence.filter(next.verified),[window]);
+  for(const raw of ['{','[true]','[]',JSON.stringify([live.proofKey,'x'])]) {
+    saved.set(amplitudeKey,raw);
+    assert.deepEqual(first.load().evidence.filter(first.verified),[window]);
+    assert.equal(saved.get(amplitudeKey),raw);
+  }
+  assert(next.clear());
+  assert.equal(saved.size,0);
+});
+
+test('failure while saving the new rule never grants a persistent confirmation',()=>{
+  const saved=new Map(),warnings=[];
+  const book=localRecord(()=>({getItem:k=>saved.get(k)??null,setItem(k,v){
+    if(k===amplitudeKey) throw Error();
+    saved.set(k,v);
+  }}),v=>warnings.push(v));
+  assert(book.record(proof));
+  assert.deepEqual(book.load().evidence,[proof]);
+  assert.equal(book.verified(proof),false);
+  assert.equal(warnings.length,1);
 });
 
 test('no overwriting corrupted data or disabled storage',()=>{

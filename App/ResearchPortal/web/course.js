@@ -1,4 +1,4 @@
-import {accept, actions, addAttempt, assess, destination, draftValues, latest, localRecord,
+import {accept, actions, addAttempt, amplitudeKey, assess, destination, draftValues, latest, localRecord,
         passed, readState, revision, route, skills, storageKey, validProof, validate} from './course-model.js';
 
 import {createArchiveProofs, createConsoleProof, sameFig5Samples, sameIrisRecords} from './course-proof.js';
@@ -48,8 +48,9 @@ const notes=new Map();
 let pages, generation=0, active=null;
 
 function proofCount(state) {
-  const archive=state.evidence.filter(p=>p.action.startsWith('archive-')).length;
-  return 'Подтверждено по архиву — '+archive+'. Действий в программе — '+(state.evidence.length-archive)+'.';
+  const current=state.evidence.filter(book.verified);
+  const archive=current.filter(p=>p.action.startsWith('archive-')).length;
+  return 'Подтверждено по архиву — '+archive+'. Действий в программе — '+(current.length-archive)+'.';
 }
 // Only a host adapter which has verified the full action and its provenance should call this.
 // Neither a submitted answer, an archive, the location hash nor a DOM event is such an adapter.
@@ -106,7 +107,7 @@ export function previewWindow(rows,source) {
 }
 
 export function recordPractice(proof) {
-  const added=book.change(state=>accept(state,proof));
+  const added=book.record(proof);
   if(added) updatePractice();
   return added;
 }
@@ -225,10 +226,11 @@ function practice(topic,state) {
   box.append(p('Ответ в тетради, просмотр архива и открытие окна сами по себе не подтверждают действие в программе.'));
   for(const item of topic.evidence) {
     const contract=actions[topic.id+':'+item.skill];
-    const record=state.evidence.filter(row=>row.topic===topic.id && row.skill===item.skill);
+    const rows=state.evidence.filter(row=>row.topic===topic.id && row.skill===item.skill);
+    const record=rows.filter(book.verified), earlier=rows.filter(row=>!book.verified(row));
     const entry=el('section','cr-skill',el('span','cr-eyebrow',skills[item.skill]),heading(3,item.title),p(item.check));
     entry.dataset.skill=item.skill;
-    entry.dataset.status=!contract?'manual':record.length?'verified':'pending';
+    entry.dataset.status=!contract?'manual':record.length?'verified':earlier.length?'recheck':'pending';
     const reading=contract?.[0].startsWith('archive-');
     if(reading) entry.append(muted('Архивное задание. Подтверждает работу с готовой записью. Собственный запуск учитывается отдельно.'));
     if(item.skill==='desktop' && (laboratoryTopics.has(topic.id) || ['03','05'].includes(topic.id)) &&
@@ -240,9 +242,15 @@ function practice(topic,state) {
     if(record.length) {
       const timeline=record.map(row=>el('li','',date(row.completedAt)+' · '+contract[2]));
       entry.append(el('strong','cr-good',reading?'Подтверждена работа с архивом':'Подтверждено локально'),el('ul','cr-proof',timeline));
+    } else if(earlier.length) {
+      entry.append(el('strong','cr-muted','Повторите практику в браузере'),
+        p('Прежняя проверка не подтверждала амплитуду. Заново выполните оба запуска по шагам темы 08. В Проектировщике задайте амплитуду 1 и продолжите это задание из браузера.'));
     } else if(contract) {
       entry.append(el('strong','cr-muted','Практика ещё не подтверждена'),muted('Что потребуется подтвердить'),p(contract[2]));
     } else entry.append(el('strong','cr-muted','Для самостоятельной сверки'));
+    if(earlier.length) entry.append(fold('Прежние проверки · '+earlier.length,
+      muted('Без подтверждения амплитуды. Эти записи сохранены отдельно от текущего зачёта.'),
+      list('ul',earlier.map(row=>date(row.completedAt)))));
     if(reading && !record.length) entry.append(attr(button('Начать проверку по архиву','quiet',
       e=>startReading(e,topic.id)),'courseReadArchive'));
     if(topic.id==='08' && item.skill==='console' && !record.length) entry.append(consoleField());
@@ -254,9 +262,13 @@ function practice(topic,state) {
   return box;
 }
 
+function needsReview(task,attempts) {
+  return attempts.some(a=>a.ok) && !passed(attempts,task);
+}
 function shortState(task,state) {
   const attempts=state.attempts[task.id]??[];
   if(passed(attempts,task)) return 'Ответ проверен';
+  if(needsReview(task,attempts)) return 'Проверьте заново';
   if(latest(attempts,task)) return 'Есть разбор';
   if(state.drafts[task.id]?.revision===revision(task)) return 'Черновик';
   return attempts.length?'Прежняя редакция':'Без ответа';
@@ -304,6 +316,13 @@ function overview(course,state) {
     el('p','cr-total',el('strong','',String(count)),' из 18 заданий'),progress,
     muted('Здесь учтены только верные числовые ответы. Практика проверяется отдельно.'),
     attr(p(proofCount(state)),'courseProofCount'));
+  const revisit=course.topics.flatMap(t=>t.tasks)
+    .filter(t=>needsReview(t,state.attempts[t.id]??[]))
+    .map(t=>link(t.id+' · '+t.title,ref(t)));
+  const browser08=state.evidence.filter(r=>r.topic==='08' && r.skill==='browser');
+  if(browser08.length && !browser08.some(book.verified))
+    revisit.push(link('08 · Подтвердить амплитуду при продолжении из браузера',address('08')));
+  if(revisit.length) side.append(attr(el('section','',heading(3,'Проверьте заново'),list('ul',revisit)),'courseRecheck'));
   if(recent.length) side.append(heading(3,'Последние проверки'),list('ul',recent.slice(0,4).map(({task})=>
     link(task.id.slice(0,2)+' · '+task.title,ref(task)))));
   else side.append(link('Открыть первую тему →',address('01'),'primary'));
@@ -350,7 +369,8 @@ function history(task,attempts) {
   const entries=el('ol','cr-history');
   attempts.forEach(entry=>{
     const current=entry.revision===revision(task);
-    const title=current ? (entry.ok && passed([entry],task)?'Верно':'Проверьте решение') : 'Прежняя редакция';
+    const title=current ? (entry.ok ? (passed([entry],task)?'Верно':'Ранее зачтено. Сейчас ответ вне допуска') :
+      'Проверьте решение') : 'Прежняя редакция';
     const values=Object.entries(entry.inputs).map(([id,v])=>{
       const field=current && task.fields.find(f=>f.id===id);
       return field ? field.label+' — '+v+' '+field.unit : id+' — '+v;
@@ -367,6 +387,9 @@ function exercise(task,state) {
   const values=unsaved??previous?.inputs??{};
   const box=attr(article(el('p','cr-eyebrow',variant?'Перенос навыка':'Практическое задание'),heading(2,task.title),p(task.prompt)),'task-'+id);
   box.dataset.task=id;box.tabIndex=-1;
+  if(needsReview(task,entries)) box.append(attr(muted(id==='04a' ?
+    'Допуск теперь отсчитывается от времени разряда до округления. Прежний зачёт сохранён в истории. Повторите измерение и проверьте ответ.' :
+    'Прежний зачёт сохранён в истории. Проверьте ответ по текущему заданию.'),'recheck-'+id));
   const form=el('form','cr-fields');form.noValidate=true;
   form.setAttribute('aria-label',task.title);
   const fields={};
@@ -433,6 +456,7 @@ function exercise(task,state) {
       record.attempts[id]=addAttempt(record.attempts[id]??[],task,inputs);
       delete record.drafts[id];
       $('progress-'+id).textContent=shortState(task,record);
+      if(!needsReview(task,record.attempts[id])) $('recheck-'+id)?.remove();
       $('history-'+id).replaceWith(history(task,record.attempts[id]));
     });
     review.open=false;
@@ -701,7 +725,7 @@ window.addEventListener('storage',event=>{
   if((event.key===storageKey || event.key===null) && event.newValue===null) {
     window.dispatchEvent(new Event('nm-course-clear'));
   }
-  if(pages && location.hash!=='#course/10' && event.key===storageKey && !$('course').hidden) {
+  if(pages && location.hash!=='#course/10' && [storageKey,amplitudeKey,null].includes(event.key) && !$('course').hidden) {
     if(!active) $('courseBody').replaceChildren(overview(pages,book.load()));
     else updatePractice();
   }
