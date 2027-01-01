@@ -36,6 +36,8 @@ class Coverage(unittest.TestCase):
             ("Portal.qrc",'web/ScienceCatalog.json','web/other.json'),
             ("Portal.qrc","</qresource>",'<file alias="extra.json">web/extra.json</file></qresource>'),
             ("main.cpp",'"/ScienceCatalog.json"','"/other.json"'),
+            ("main.cpp",'"/guide.json", "application/json"','"/guide.json", "text/javascript"'),
+            ("main.cpp",'loadContent(resources, !workspace.isEmpty())','loadContent(resources, false)'),
             ("main.cpp",'"/iris.js",','"/extra.json","application/json"}, {"/iris.js",'),
             ("web/index.html",'href="#research"','href="#fig5"'),
             ("web/portal.js","hash.startsWith('research/')","hash.startsWith('unknown/')"),

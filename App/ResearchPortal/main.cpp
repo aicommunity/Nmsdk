@@ -1,6 +1,9 @@
 #include "SetupChannel.h"
 #include "PilotDataReader.h"
 #include "PortalServer.h"
+#ifdef NMSDK_PORTAL_COMPONENTS
+#include "PortalContent.h"
+#endif
 #include <QCommandLineParser>
 #include <QCoreApplication>
 #include <QFile>
@@ -16,9 +19,7 @@ using namespace NMSDK::portal;
 namespace {
 bool addGuide(QHash<QByteArray, Resource>& resources)
 {
-    QFile book(":/portal/guide.json");
-    if (!book.open(QIODevice::ReadOnly)) return false;
-    const auto data = book.readAll();
+    const auto data = resources.value("/guide.json").body;
     const auto manual = QJsonDocument::fromJson(data).object();
     const auto images = manual.value("figures").toObject();
     if (manual.value("version") != 1 || manual.value("language") != "ru" ||
@@ -35,7 +36,6 @@ bool addGuide(QHash<QByteArray, Resource>& resources)
             it.value().toObject().value("sha256").toString() != QString::fromLatin1(actual)) return false;
         resources.insert(key,Resource{"image/png", body});
     }
-    resources.insert("/guide.json", Resource{"application/json", data});
     return true;
 }
 } // namespace
@@ -72,7 +72,14 @@ int main(int argc, char **argv)
         return 3;
     }
     QHash<QByteArray, Resource> resources;
+#ifdef NMSDK_PORTAL_COMPONENTS
+    if (!loadContent(resources, !workspace.isEmpty())) {
+        std::fprintf(stderr, "Invalid portal components or unavailable workspace control\n");
+        return 4;
+    }
+#else
     QHash<QByteArray, QByteArray> types = {
+        {"/guide.json", "application/json"},
         {"/index.html", "text/html"}, {"/portal.css", "text/css"},
         {"/portal.js", "text/javascript"}, {"/plot.js", "text/javascript"},
         {"/course.js", "text/javascript"},
@@ -110,6 +117,7 @@ int main(int argc, char **argv)
         }
         resources.insert(it.key(), Resource{it.value(), body});
     }
+#endif
     resources.insert("/archive/Fig5.json", Resource{"application/json", archives.fig5});
     resources.insert("/archive/Iris2022.json", Resource{"application/json", archives.iris2022});
     if (!addGuide(resources)) {
