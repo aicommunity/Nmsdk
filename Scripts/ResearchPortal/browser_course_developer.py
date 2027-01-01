@@ -1,6 +1,7 @@
 """Check the optional developer lab over a real local portal, with no dispatcher."""
 import argparse
 from copy import deepcopy
+from hashlib import sha256
 import json
 from pathlib import Path
 import tempfile
@@ -12,7 +13,14 @@ from browser_fig5 import serve, check
 def exercise(args, origin, fulfill=None):
     errors, requests, geometry = [], set(), []
 
+    local_only=False
+    signals=[]
+
     def intercept(route):
+        if local_only:
+            errors.append('network request while reviewing a local file')
+            route.abort()
+            return
         url = route.request.url
         if not url.startswith(origin) or route.request.method != 'GET' or url.startswith(origin+'api/'):
             errors.append('unexpected request'); route.abort()
@@ -47,6 +55,21 @@ def exercise(args, origin, fulfill=None):
 
         def checked(target, ok):
             expect(loc(target)).to_have_attribute('data-ok', str(ok).lower())
+
+        def verify_signal(content, ok, text):
+            choose=loc('#devChooseSignal')
+            with page.expect_file_chooser() as picker:
+                choose.press('Enter' if ok else 'Space')
+            picker.value.set_files({'name':'Stimulus.Output.txt','mimeType':'text/plain','buffer':content})
+            expect(loc('#devSignalNote')).to_contain_text(text)
+            checked('#devSignalNote',ok)
+            expect(choose).to_be_focused()
+            expect(loc('#devSignalFile')).to_have_value('')
+
+        def series(level,extra=None):
+            active={2,3,4,10,11,12,18,19,20,extra}
+            return ''.join(f'{k:08d} {k/1000} \t{level if k in active else 0}\t\t\r\n'
+                           for k in range(24)).encode()
 
         def verify_file(content, ok, text):
             choose=loc('#devChoose')
@@ -124,12 +147,52 @@ def exercise(args, origin, fulfill=None):
             loc('#devFinish').click()
             expect(loc('#devReading')).to_contain_text('интервал активен. Output = 0.')
             loc('#devBuild').click()
+            expect(loc('#devInstalled')).to_have_attribute('aria-pressed','true')
+            expect(loc('#devInstalledSteps')).to_contain_text('NeuroModelerLauncher.exe')
+            expect(loc('.dev-steps')).to_be_hidden()
+            loc('#devKitLinux').press('Enter')
+            expect(loc('#devInstalledSteps')).to_contain_text('developer-console')
+            expect(loc('#devInstalledSteps')).to_contain_text('developer-gui')
+            expect(loc('#devInstalledSteps')).to_contain_text('BuildDeveloper')
+            expect(loc('#devInstalledSteps')).not_to_contain_text('.exe')
+            loc('#devInstalledSteps summary').nth(1).click()
+            shot('09-installed','#courseDev')
+            loc('#devSources').click()
             expect(loc('.dev-steps')).to_contain_text('NeuroModelerConsole.exe')
             loc('#devLinux').click()
             expect(loc('.dev-steps')).to_contain_text('python3 -B')
             expect(loc('.dev-steps')).not_to_contain_text('.exe')
             shot('03-linux','#courseDev')
             loc('#devReport').click()
+            local_only=True
+            verify_signal(b' '*16385,False,'16 КиБ')
+            verify_signal(b'HIDDEN_SENTINEL',False,'24 строки')
+            expect(loc('body')).not_to_contain_text('HIDDEN_SENTINEL')
+            verify_signal(series(0.75, extra=5),False,'такте 5')
+            expect(loc('#devSignalStrip [aria-pressed=true]')).to_have_text('5')
+            for control,half in getattr(args,'signals',None) or [(None,None)]:
+                raw=control.read_bytes() if control else series(0.75)
+                changed=half.read_bytes() if half else series(0.375)
+                verify_signal(raw,True,'Совпали все 24')
+                loc('#devHalf').press('Space')
+                checked('#devSignalNote',False)
+                expect(loc('#devSignalNote')).to_contain_text('такте 2')
+                verify_signal(changed,True,'0,375')
+                expect(loc('#devSignalStrip .dev-cell')).to_have_count(24)
+                loc('#devSignalStrip .dev-cell').nth(23).press('Enter')
+                expect(loc('#devSignalTick')).to_contain_text('0,023 с')
+                if control:
+                    signals.append([sha256(v).hexdigest() for v in (raw,changed)])
+                loc('#devControl').click()
+                checked('#devSignalNote',False)
+                loc('#devHalf').click()
+                checked('#devSignalNote',True)
+                if len(signals)<=1:
+                    shot('10-measurement','#courseDev')
+                loc('#devClearSignal').click()
+                expect(loc('#devSignalNote')).to_have_text('Файл не выбран.')
+                expect(loc('#devSignalStrip .dev-cell')).to_have_count(0)
+                loc('#devControl').click()
             verify_file(b' '*16385, False, '16 КиБ')
             verify_file(b'{',False,'прочитать')
             verify_file(b'{"q":"HIDDEN_SENTINEL"}',False,'--standard')
@@ -146,6 +209,7 @@ def exercise(args, origin, fulfill=None):
             loc('#devForget').click()
             expect(loc('#devValidation')).to_have_text('Файл не выбран.')
             check(page.evaluate("localStorage.getItem('NeuroModeler.course.v1')===null"),'workbook created')
+            local_only=False
             loc('#courseDev .dev-back').press('Enter')
             expect(page).to_have_url(origin+'#course')
             expect(loc('#courseIndex > li')).to_have_count(9)
@@ -163,15 +227,20 @@ def exercise(args, origin, fulfill=None):
             loc('#devFinish').click()
             shot('06-mobile-steps','#courseDev')
             loc('#devBuild').click()
+            loc('#devInstalledSteps summary').nth(1).press('Enter')
             shot('07-mobile-build','#courseDev')
             loc('#devReport').click()
+            local_only=True
+            verify_signal(series(0.75),True,'Совпали все 24')
             shot('08-mobile-report','#courseDev')
+            local_only=False
             page.goto(origin+'#course/99')
             expect(loc('#courseIndex > li')).to_have_count(9)
             check('dispatch.js' not in requests, 'control disabled')
             check(not errors, errors)
             return {'browser':args.browser,'version':browser.version,'transport':'fixture' if fulfill else 'portal',
-                    'status':'passed','control':False,'topics':ids,'keyboardPicker':True,'requests':sorted(requests),'geometry':geometry,'summary':bool(args.summary)}
+                    'status':'passed','control':False,'topics':ids,'keyboardPicker':True,'requests':sorted(requests),'geometry':geometry,'summary':bool(args.summary),
+                    'signals':signals,'localFilesOnly':True}
         except Exception:
             page.screenshot(path=args.out/'failure.png')
             print(errors)
@@ -186,6 +255,8 @@ if __name__ == '__main__':
     parser.add_argument('--browser',choices=['chromium','firefox'],required=True)
     parser.add_argument('--out',type=Path)
     parser.add_argument('--summary',type=Path,help='Optional full summary.json from roundtrip.py with --standard')
+    parser.add_argument('--signals',type=Path,nargs=2,action='append',metavar=('CONTROL','HALF'),
+                        help='Optional pairs of recorded Example01 signals, control then halved output')
     args=parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         args.out=args.out or Path(tmp)/'developer'

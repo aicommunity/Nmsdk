@@ -55,6 +55,41 @@ const keys=(obj,names)=>obj!==null && typeof obj==='object' && !Array.isArray(ob
 const stages=['save','console','designer'];
 const names=['сохранение','повтор в консоли','повтор в окне'];
 const on=new Set([2,3,4,10,11,12,18,19,20]);
+
+// The installed recorder exports tick, start time in seconds and output.
+// Keep the reference intervals independent of the model used by the interactive simulator.
+export function readSignal(text) {
+  const clean=text.trim(), rows=clean?clean.split(/\r?\n/):[];
+  if(rows.length!==ticks) return {error:'Нужны ровно 24 строки. Получено '+rows.length+'. Сбросьте модель и выполните 24 такта.'};
+  const values=[];
+  for(const [k,line] of rows.entries()) {
+    const cells=line.trim().split(/[ \t]+/);
+    const where='Строка '+(k+1)+'. ';
+    if(cells.length!==3) return {error:where+'Нужны три столбца — номер такта, время в секундах и выход.'};
+    if(readNumber(cells[0],true)!==k) return {error:where+'Ожидается номер такта '+k+'. Проверьте порядок и начало записи.'};
+    const time=readNumber(cells[1]), value=readNumber(cells[2]);
+    if(!Number.isFinite(time) || Math.abs(time-k/1000)>1e-12)
+      return {error:where+'Такт '+k+' должен начаться в '+fmt(k/1000)+' с. Проверьте частоту 1 000 Гц.'};
+    if(!Number.isFinite(value) || value>1)
+      return {error:where+'Ожидается число от 0 до 1 в столбце выхода.'};
+    values.push(value);
+  }
+  return {values};
+}
+
+export function compareSignal(values,half) {
+  const level=half?0.375:0.75;
+  const expected=values.map((_,k)=>on.has(k)?level:0);
+  const first=values.findIndex((v,k)=>v!==expected[k]);
+  if(first<0) return {expected,first,message:'Совпали все 24 отсчёта. Уровень '+fmt(level)+' на тактах 2–4, 10–12 и 18–20. На остальных 15 тактах выход нулевой.'};
+  let hint='Сверьте свойства источника и сброс счётчика.';
+  if(values.every((v,k)=>v===(on.has(k)?(half?0.75:0.375):0)))
+    hint='Ряд совпадает с другим вариантом. Проверьте, какую программу вы запустили и какой вариант выбрали.';
+  else if(first===5 && values[first]===level)
+    hint='Проверьте правую границу. При ширине 3 остаток 3 уже соответствует паузе.';
+  return {expected,first,message:'Первое расхождение на такте '+first+'. Получено '+fmt(values[first])+', ожидается '+fmt(expected[first])+'. '+hint};
+}
+
 export function reportProblem(report) {
   if(!keys(report,['inputs','executables','samples','standard','invalid_width']))
     return 'Нужен полный summary.json после запуска с параметром --standard.';
@@ -102,6 +137,102 @@ export function commands(windows) {
     py+' -B Developer/PulseExample/tests/roundtrip.py --console '+app+'Console'+exe+
       ' --gui '+app+exe+' --standard build-standard01/runtime/Release/NeuroModelerConsole'+exe+' --out evidence01'
   ];
+}
+
+// Terminal recipes for the reviewed .20 installation. Never execute these in the browser.
+export function installedCommands(win) {
+  return {
+    check:win?`$NM = "$HOME\\NeuroModeler"
+$Media = 'C:\\Lab\\Full'
+$Data = "$HOME\\NeuroModelerData"
+$Lab = 'C:/Lab/Practice01'
+$Pin = '101b4f75dade23f27d7fa0572a9d3c9fd4fe9dcbf3b6f37ad811c01d5ce48047'
+& "$Media\\NeuroModelerSetup.exe" check --root $NM --target win-x64-qt5 --approved $Pin --json`:`NM="$HOME/NeuroModeler"
+MEDIA="$HOME/Full"
+DATA="$HOME/NeuroModelerData"
+LAB="$HOME/Practice01"
+PIN=dcd9a0ae46441eefff4e86e39c4f7769393f161dd90897ccc56db0a692661eb6
+"$MEDIA/StartNeuroModeler" check --root "$NM" --target linux-x64-qt6 --approved "$PIN" --json`,
+    run:win?`$ID = Read-Host 'activation'
+if ($ID -cnotmatch '^[0-9a-f]{64}d$') { throw 'activation' }
+$Program = "$NM\\versions\\$ID\\program"
+$Launcher = "$NM\\NeuroModelerLauncher.exe"
+if (!(Test-Path -LiteralPath $Launcher)) { $Launcher = "$Program\\NeuroModelerLauncher.exe" }
+if ((Get-FileHash -LiteralPath $Launcher -Algorithm SHA256).Hash -ne
+    'fa5c2de6f8c0685b413f1afbac26d6e3e11086d9f456abc54df74c96150d5d48') { throw 'Launcher SHA-256' }
+$Base = @('--root',$NM,'--data',$Data,'--target','win-x64-qt5',
+          '--approved',$Pin,'--edition','developer','--activation',$ID)
+New-Item -ItemType Directory -Path $Lab -ErrorAction Stop | Out-Null
+Copy-Item "$Program\\Developer\\PulseExample" "$Lab/Sample01" -Recurse -ErrorAction Stop
+Copy-Item "$Lab/Sample01/Example01" "$Lab/Model01" -Recurse -ErrorAction Stop
+$Config = "$Lab/Model01/project.ini"
+& $Launcher @Base developer-console '--' --check-config $Config
+if ($LASTEXITCODE -ne 0) { throw 'check-config' }
+& $Launcher @Base developer-console '--' --config $Config --start-calc --calc-time 0.024 --exit-after-calc
+if ($LASTEXITCODE -ne 0) { throw 'calculation' }
+Get-Content "$Lab/Model01/StatisticLog/Stimulus.Output.txt"`:`read -r -p 'activation: ' ID
+PROGRAM="$NM/versions/$ID/program"
+LAUNCHER="$NM/NeuroModelerLauncher"
+if [ ! -f "$LAUNCHER" ]; then LAUNCHER="$PROGRAM/NeuroModelerLauncher"; fi
+BASE=(--root "$NM" --data "$DATA" --target linux-x64-qt6
+      --approved "$PIN" --edition developer --activation "$ID")
+[[ $ID =~ ^[0-9a-f]{64}d$ ]] &&
+  printf '%s  %s\\n' 9c624138b85abf7e181d25c38c7764d5bfc33148728de24b732aecbe2cf979d9 "$LAUNCHER" |
+  sha256sum -c - &&
+  mkdir -m 700 "$LAB" &&
+  cp -R "$PROGRAM/Developer/PulseExample" "$LAB/Sample01" &&
+  cp -R "$LAB/Sample01/Example01" "$LAB/Model01" &&
+  CONFIG="$LAB/Model01/project.ini" &&
+  "$LAUNCHER" "\${BASE[@]}" developer-console -- --check-config "$CONFIG" &&
+  "$LAUNCHER" "\${BASE[@]}" developer-console -- --config "$CONFIG" --start-calc --calc-time 0.024 --exit-after-calc &&
+  cat "$LAB/Model01/StatisticLog/Stimulus.Output.txt"`,
+    gui:win?`Copy-Item "$Lab/Sample01/Example01" "$Lab/Model02" -Recurse -ErrorAction Stop
+& $Launcher @Base developer-gui '--' --scenario designer --config "$Lab/Model02/project.ini"`:`cp -R "$LAB/Sample01/Example01" "$LAB/Model02" &&
+  "$LAUNCHER" "\${BASE[@]}" developer-gui -- --scenario designer --config "$LAB/Model02/project.ini"`,
+    shape:`cd "$LAB/Sample01"
+cmake -S . -B build01 -DCMAKE_BUILD_TYPE=Release
+cmake --build build01 --config Release
+cd build01
+ctest -C Release --output-on-failure`,
+    tools:win?`cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake`:`cd "$LAB"
+printf '%s  %s\\n' 1feca2901e7de2fe42d9a5c3e7f8c3d0006dd8723bbdb422a19cfcf38e44e507 DeveloperTools.tar.gz |
+  sha256sum -c - &&
+  tar -xzf DeveloperTools.tar.gz
+T="$LAB/DeveloperTools/BuildDeveloper"
+"$T" check "$PROGRAM" "$LAB/Check01"
+"$T" shape "$PROGRAM" "$LAB/Shape01"`,
+    control:win?`Set-Location "$Program\\Developer\\Rebuild"
+cmake -DCHECK_ONLY=ON -P Build.cmake
+cmake "-DOUTPUT=$Lab/Control01" -P Build.cmake
+Copy-Item "$Program\\Developer\\PulseExample\\NCoursePulse.h" "$Lab/NCoursePulse.h" -ErrorAction Stop`:`"$T" build "$PROGRAM" "$LAB/Control01"
+cp "$PROGRAM/Developer/PulseExample/NCoursePulse.h" "$LAB/NCoursePulse.h"`,
+    half:win?`cmake "-DOUTPUT=$Lab/Half01" "-DCOMPONENT=$Lab/NCoursePulse.h" -P Build.cmake
+foreach ($Mode in 'Control01','Half01') {
+    $Run = "$Lab/$Mode"
+    Set-Location "$Run/Build/runtime"
+    .\\PublicRegistryProbe.exe ..\\..\\Kit\\Assets
+    if ($LASTEXITCODE -ne 0) { throw 'probe' }
+    Copy-Item "$Run/Build/Example01" "$Run/Model01" -Recurse -ErrorAction Stop
+    $Cfg = "$Run/Model01/project.ini"
+    .\\NeuroModelerConsole.exe --check-config $Cfg
+    if ($LASTEXITCODE -ne 0) { throw 'check-config' }
+    .\\NeuroModelerConsole.exe --config $Cfg --start-calc --calc-time 0.024 --exit-after-calc --save-project
+    if ($LASTEXITCODE -ne 0) { throw 'calculation' }
+    Get-Content "$Run/Model01/StatisticLog/Stimulus.Output.txt"
+}`:`"$T" build "$PROGRAM" "$LAB/Half01" "$LAB/NCoursePulse.h"
+(
+  set -e
+  for mode in Control01 Half01; do
+    run="$LAB/$mode/Run01"
+    "$run/RunDeveloper" probe
+    cp -R "$run/Build/Example01" "$LAB/$mode/Model01"
+    cfg="$LAB/$mode/Model01/project.ini"
+    "$run/RunDeveloper" console --check-config "$cfg"
+    "$run/RunDeveloper" console --config "$cfg" --start-calc --calc-time 0.024 --exit-after-calc --save-project
+    cat "$LAB/$mode/Model01/StatisticLog/Stimulus.Output.txt"
+  done
+)`,
+  };
 }
 
 export function developer({el,attr,p,article,button,link,heading,fold,status,muted}) {
@@ -179,6 +310,17 @@ export function developer({el,attr,p,article,button,link,heading,fold,status,mut
         p('Регистратор получает сигнал источника. Нейрона в схеме нет, поэтому число разрядов по этому ряду определить нельзя.'))));
   }
 
+  const bar=(n,active)=>{
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('aria-hidden','true'); svg.setAttribute('viewBox','0 0 20 50');
+    svg.setAttribute('preserveAspectRatio','none');
+    const path=document.createElementNS(svg.namespaceURI,'path');
+    const h=46*n;
+    path.setAttribute('d','M0 49h20v-'+(h+2)+'H0Z');
+    path.setAttribute('fill',active?'currentColor':'#7b908b');
+    svg.append(path);
+    return svg;
+  };
   function laboratory() {
     const fields=Object.entries(labels).map(([k,name])=>[k,field('dev'+name,name,fmt(example[k]),k!=='A')]);
     const note=attr(status(''),'devReading');
@@ -189,17 +331,6 @@ export function developer({el,attr,p,article,button,link,heading,fold,status,mut
     const step=attr(button('Шаг','primary',()=>advance(next+1)),'devStep');
     const end=choice('devFinish','До такта 23',()=>advance(ticks));
     const reset=choice('devReset','Применить и сбросить',initialize);
-    const bar=(n,active)=>{
-      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-      svg.setAttribute('aria-hidden','true'); svg.setAttribute('viewBox','0 0 20 50');
-      svg.setAttribute('preserveAspectRatio','none');
-      const path=document.createElementNS(svg.namespaceURI,'path');
-      const h=46*n;
-      path.setAttribute('d','M0 49h20v-'+(h+2)+'H0Z');
-      path.setAttribute('fill',active?'currentColor':'#7b908b');
-      svg.append(path);
-      return svg;
-    };
     const cells=Array.from({length:ticks},(_,k)=>{
       const b=button('','dev-cell',()=>read(k));
       strip.append(b);return b;
@@ -281,7 +412,62 @@ export function developer({el,attr,p,article,button,link,heading,fold,status,mut
         p('Изменение свойства в NCoursePulse.h требует новой инициализации. После вычисления выхода счётчик увеличивается на единицу.'))));
   }
 
+  function installedBuild() {
+    const body=attr(el('div'),'devInstalledSteps');
+    const system=options('Система с установленным Developer',[['KitWindows','Windows'],['KitLinux','Linux']],i=>{
+      const win=i===0, commands=installedCommands(win);
+      const block=key=>el('pre','',code(commands[key]));
+      body.replaceChildren(
+        p('Откройте '+(win?'PowerShell. В примере уже создана папка C:\\Lab.':'Bash. Для окна потребуется X11 или Xwayland со шрифтами.')+
+          ' Замените пути своими. Используйте одну сессию терминала и новую личную папку вне установки. При ошибке остановитесь.'),
+        fold('1. Проверить состав установки',
+          p('Команды ниже рассчитаны на проверенный комплект 0.0.0.20. Для другого выпуска нужны его инструкция и контрольные суммы. Сверьте носитель и SHA-256 файла layout.json с независимой описью своей поставки.'),
+          block('check'),
+          p('После успешной проверки найдите developer, designer и console в installed. Убедитесь, что developer равен true. Для следующего шага скопируйте activation без кавычек. После изменения состава повторите проверку.')),
+        fold('2. Получить ряд в учебной консоли',
+          p('Введите activation при запросе. Скопируйте пример и рассчитайте 0,024 с при частоте 1 000 Гц. Роль developer-console подключает учебный класс.'),
+          block('run'),
+          p('Сохраните файл Model01/StatisticLog/Stimulus.Output.txt до следующего расчёта. Выберите его на вкладке «Протокол».')),
+        fold('3. Проверить результат в Проектировщике',
+          p('Откройте вторую копию в роли developer-gui. Найдите связь Stimulus.Output с Recorder.InputMatrixData. Сверьте StartTick, PeriodTicks, WidthTicks и Amplitude с прогнозом.'),
+          block('gui'),
+          p('В меню Calculate выполните Reset, затем Run N steps с числом шагов 24. Проверьте ряд Model02 в «Протоколе». Сохраните проект и закройте окно. Повторите только команду запуска окна с той же копией. Проверьте свойства, связь и ряд после сброса.')),
+        fold('4. Проверить границу импульса на C++17',
+          p('В папке Sample01 есть самостоятельный тест. Потребуются CMake и CTest от 3.16 и компилятор C++17. В Windows используйте среду Visual C++ для x64.'),
+          block('shape'),
+          p('В копии Sample01/PulseShape.h замените < static_cast<unsigned>(width) на <= static_cast<unsigned>(width). Из build01 выполните обе команды. Затем восстановите строгую границу и повторите их.'),
+          el('pre','',code('cmake --build . --config Release --clean-first\nctest -C Release --output-on-failure')),
+          p('Ожидаемые коды CTest — 0, 8, 0. Объясните, почему при неверной границе добавляются такты 5, 13 и 21. Установленный класс при этом остаётся прежним.')),
+        fold('5. Изменить выход компонента на C++20',
+          p(win?'Нужны CMake от 3.21, MSVC 14.52.37025 x64, Windows SDK 10.0.26100.0 и английский вывод компоновщика. Выполните проверку из папки с отдельно полученным и проверенным CheckDeveloper.cmake. Нужен новый каталог Check01.':
+            'Нужен отдельный проверенный архив DeveloperTools.tar.gz в папке практикума. В состав Lite и Full он не входит. Потребуются пользовательские пространства имён, право на выполнение файлов и чистое окружение загрузчика.'),
+          block('tools'),
+          p('После успешной проверки соберите контрольную программу. Для каждого варианта используйте новую папку.'),
+          block('control'),
+          p('В личной копии NCoursePulse.h замените только Output(0, 0) = output; на Output(0, 0) = 0.5 * output; и оставьте Amplitude равной 0,75. Соберите вторую программу и выполните оба расчёта.'),
+          block('half'),
+          p('В «Протоколе» проверьте по очереди файл из Control01 и файл из Half01. Объясните, почему при той же длительности импульса выход для Half01 вдвое меньше.')));
+    });
+    return el('div','cr-layout',
+      el('div','cr-main',article(title('03','Работа на компьютере'),h('От прогноза к измерению'),
+        p('Для первого расчёта достаточно установленного Developer. Начните с шагов 1–3. Для шагов 4 и 5 понадобятся средства сборки.'),
+        system,body)),
+      el('aside','cr-side',article(h('Что установить'),
+        p('В Lite или Full выберите «Курс» и Developer. Мастер подключит Проектировщик и консоль. Example01 уже входит в Developer. Для шагов 1–3 компилятор и Python не требуются.'),
+        p('Для установки «Только NeuroModeler» учебный класс недоступен.')),
+      article(h('Две причины отказа'),
+        p('На свежей копии замените developer-console на console в проверке --check-config. В обычной консоли нет класса NCoursePulse. Ожидается код 1.'),
+        p('В другой копии задайте WidthTicks = 9 при PeriodTicks = 8. Проверьте сообщения при построении и сбросе. Успешная загрузка сама по себе не подтверждает правильность параметров.'))));
+  }
+
   function build() {
+    const routes=[installedBuild(),sourceBuild()];
+    const route=options('Как вы работаете',[['Installed','Установленный Developer'],['Sources','Полные исходники']],
+      i=>routes.forEach((section,j)=>section.hidden=i!==j));
+    return el('div','',route,...routes);
+  }
+
+  function sourceBuild() {
     const body=el('ol','dev-steps');
     const system=options('Система сборки',[['Windows','Windows'],['Linux','Linux']],i=>{
       const cmd=commands(i===0);
@@ -297,7 +483,7 @@ export function developer({el,attr,p,article,button,link,heading,fold,status,mut
     return el('div','cr-layout',
       el('div','cr-main',article(title('03','Работа на компьютере'),h('Две сборки из одной редакции'),
         p('Понадобятся исходники NeuroModeler с соответствующими подмодулями и средствами сборки проекта, C++20, Qt с модулем offscreen, CMake, Ninja и Python 3.10 или новее. Используйте отдельную рабочую копию.'),
-        p('Проверьте наличие Developer/PulseExample и параметра NMSDK_DEVELOPER_EXAMPLE в корневом CMakeLists.txt. Если их нет, сначала подключите пример из комплекта разработчика по его инструкции. Повторно накладывать изменения не следует.'),
+        p('Проверьте наличие Developer/PulseExample и параметра NMSDK_DEVELOPER_EXAMPLE в корневом CMakeLists.txt. Если их нет, сверьте редакцию и подмодули с SourceVersion.json из Developer. Для этой проверки нужен полный совместимый проект.'),
         system,body)),
       el('aside','cr-side',article(h('Устройство примера'),
         p('В каталоге Developer/PulseExample начните с README.md. Функция sample в PulseShape.h вычисляет один отсчёт. Класс NCoursePulse связывает это правило с четырьмя свойствами и матрицей Output.'),
@@ -308,6 +494,66 @@ export function developer({el,attr,p,article,button,link,heading,fold,status,mut
         p('В Проектировщике откройте рабочую копию Example01. Сверьте имена Stimulus и Recorder, классы NCoursePulse и UStatisticDoubleMatrix, а также направление связи от источника к регистратору. На остановленной модели выполните File → Save Config. Перезапустите приложение, снова откройте копию и сверьте четыре свойства и связь.'),
         p('Выберите Calculate → Reset, затем Run N steps и задайте 24 шага. Сохраните StatisticLog/Stimulus.Output.txt до нового сброса. На такте 2 ожидается отметка 0,002 с.'),
         fold('В отладчике',p('Соберите CoursePulseRegistry в отдельном каталоге Debug. Поставьте точки останова в NCoursePulse::initialize и NCoursePulse::ACalculate. Проверьте nextTick для тактов 0, 1, 2, 4 и 5 до записи Output(0,0).')))));
+  }
+
+  function signalReport() {
+    const file=attr(el('input'),'devSignalFile');
+    file.type='file';file.accept='.txt,text/plain';file.hidden=true;
+    const pick=attr(button('Выбрать Stimulus.Output.txt','primary',()=>file.click()),'devChooseSignal');
+    const note=attr(status('Файл не выбран.'),'devSignalNote');
+    pick.setAttribute('aria-describedby',note.id);
+    const strip=attr(el('div','dev-strip'),'devSignalStrip');
+    strip.setAttribute('role','group');strip.setAttribute('aria-label','Измеренный выход по тактам');
+    const detail=attr(status(''),'devSignalTick');
+    let revision=0, values=null, half=false;
+    function clear() {
+      revision++;
+      file.value='';values=null;
+      strip.replaceChildren();detail.textContent='';
+      result(note,null,'Файл не выбран.');
+    }
+    function show() {
+      if(!values) return;
+      const {first,expected,message}=compareSignal(values,half);
+      result(note,first<0,message);
+      function inspect(k) {
+        cells.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===k)));
+        detail.textContent='Такт '+k+' начинается в '+fmt(k/1000)+' с. Измерено '+fmt(values[k])+', ожидается '+fmt(expected[k])+'.';
+      }
+      const cells=values.map((v,k)=>{
+        const b=button('','dev-cell',()=>inspect(k));
+        b.append(bar(v,v>0),el('span','',String(k)));
+        b.setAttribute('aria-label','Такт '+k+', измерено '+fmt(v)+', ожидается '+fmt(expected[k]));
+        return b;
+      });
+      strip.replaceChildren(...cells);
+      inspect(first<0?2:first);
+    }
+    const variant=options('Версия компонента',[['Control','Исходный класс'],['Half','Выход вдвое меньше']],
+      i=>{half=i===1;show();});
+    file.addEventListener('change',async()=>{
+      const selected=file.files[0];
+      clear();
+      const ticket=revision;
+      if(!selected) return;
+      if(selected.size>16384) return result(note,false,'Файл больше 16 КиБ. Выберите один ряд из 24 тактов.');
+      result(note,null,'Читаем измерения…');
+      try {
+        const text=await selected.text();
+        if(ticket!==revision) return;
+        const signal=readSignal(text);
+        if(signal.error) return result(note,false,signal.error);
+        values=signal.values;show();
+      } catch {
+        if(ticket===revision) result(note,false,'Не удалось прочитать файл измерений.');
+      }
+    });
+    return article(title('04','Сопоставление данных'),h('Измерения в установленном Developer'),
+      p('Откройте файл из папки StatisticLog рабочей копии Example01. Выберите версию компонента, которую использовали при расчёте.'),
+      variant,file,row(pick,choice('devClearSignal','Убрать измерения',clear)),note,strip,detail,
+      fold('Как читать результат',
+        p('График показывает выход Stimulus.Output. Выберите такт, чтобы сравнить измерение с прогнозом. Сверяем номера тактов от 0 до 23, время их начала с точностью 10⁻¹² с и каждое значение выхода.'),
+        p('Переключение варианта меняет только прогноз. Совпадение значений не позволяет определить, каким способом получен ряд.')));
   }
 
   function protocol() {
@@ -336,16 +582,17 @@ export function developer({el,attr,p,article,button,link,heading,fold,status,mut
       }
     });
     return el('div','cr-layout',
-      el('div','cr-main',article(title('04','Сопоставление данных'),h('Сверка с Example01'),
-        p('После шага «Сборка» выберите evidence01/summary.json. Файл до 16 КиБ читается в этой вкладке. Его данные не отправляются на сервер и не записываются в тетрадь.'),
+      el('div','cr-main',signalReport(),article(h('Протокол полной сборки'),
+        p('Если вы работали с полными исходниками, выберите evidence01/summary.json. Для проверки файла измерений этот протокол не нужен.'),
         file,pick,note,
         choice('devForget','Убрать результат',()=>{revision++; file.value=''; result(note,null,'Файл не выбран.');}),
         fold('Что проверяет страница',
           p('Сверяются SHA-256 пяти файлов проекта, согласованность обозначений учебной консоли, обычной консоли и приложения, сообщения об отсутствии класса и отказе принять некорректную ширину. Для пяти файлов учтены окончания строк LF и CRLF.'),
           p('В каждом ряду выход должен равняться 0,75 на тактах 2–4, 10–12 и 18–20. На остальных тактах ожидается ноль. Проверка останавливается на первом различии.')))),
       el('aside','cr-side',article(h('Граница вывода'),
+        p('Каждый файл до 16 КиБ читается в этой вкладке. Данные не отправляются на сервер и не записываются в тетрадь.'),
         p('Согласованность файла с примером не удостоверяет происхождение данных. Протокол можно составить вручную.'),
-        p('Для проверки реального опыта сохраните редакцию исходников и подмодулей, версии компилятора и Qt, команды сборки, отчёт CTest, исполняемые файлы и исходные журналы. Укажите первый отличающийся отсчёт и условия сброса.'))));
+        p('Для воспроизведения эксперимента сохраните редакцию исходников и подмодулей, версии компилятора и Qt, команды сборки, отчёт CTest, исполняемые файлы и исходные журналы. Укажите первый отличающийся отсчёт и условия сброса.'))));
   }
   const pages=[predictions(),laboratory(),build(),protocol()];
   const nav=options('Этапы практикума',[['Predict','Прогноз'],['Lab','Шаги'],['Build','Сборка'],['Report','Протокол']],

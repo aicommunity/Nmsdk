@@ -100,7 +100,7 @@ def render(index, folder=progress.DOC):
               "Первая команда проверяет реестр, отчёты и версии подмодулей. Вторая сверяет сводку. "
               "После изменения реестра обновите страницу командой "
               "`python -B Scripts/ResearchPortal/overview.py --write`. "
-              "Для новых испытаний установки используйте [программу проверок](Delivery.md). "
+              "Для этапа 14 выбирайте [объём проверки по характеру изменения](InstallationChecks.md). "
               "Решение о публикации принимается отдельно.", "", "## EN", "",
               f"The [ledger](plan.json) records {accepted} accepted stages out of {len(index)} "
               f"and {counts['passed']} passed checks out of {nt}. "
