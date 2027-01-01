@@ -72,6 +72,14 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 
 В этой сборке часть названий меню остаётся на английском при русском языке обучения. В инструкции приведены фактические надписи. Испытана программа с отдельно подготовленными зависимостями и личной копией модели. Это автоматическое испытание с виртуальным экраном. Установка на чистой системе, наблюдение за исследователем и проверка физического монитора остаются отдельными задачами.
 
+### Как определить окончание расчёта в Windows
+
+После ввода числа тактов следите за строкой состояния в окне схемы. Надпись **Step run: 2088 of 3200. Use Pause to stop.** означает, что расчёт продолжается. В этот момент последний отсчёт на графике относится к 0,260875 с. После **Step run finished: 3200 model steps.** перейдите к графикам по **F6**. Последний отсчёт обеих кривых относится к 3199 / 8000 = 0,399875 с. Такт заканчивается в 0,400 с.
+
+В первом запуске снимок по таймеру захватил только часть графика. В повторном запуске дождались завершения задания по признаку `calculationScheduled()` и сверили сообщение в строке состояния. В каждом ряду Qt зарегистрировано 6 400 точек с учётом повторов. Время последней точки совпало у обеих кривых. Три файла регистратора дали ровно по 3 200 строк. Восстановленная запись побайтно совпала с указанной выше записью сервера. Пять файлов проекта не изменились.
+
+Использован тот же архив с двумя сегментами. На отдельном неинтерактивном рабочем столе Windows работала тестовая сборка с Qt 5 и модулем `windows`. В копии точки входа подключены отдельный файл настроек и сценарий Qt Test. Он нажимал кнопку сброса, выбирал команду в меню, вводил число в диалог и посылал F6 окнам приложения. Снимки получены из виджетов. Испытание не подтверждает переключение системного фокуса физической клавиатурой или работу установленного дистрибутива.
+
 ### Передача изменённой модели и возврат проекта
 
 Для проверки переносимости меняем число сегментов тела CSNM с одного на два или три. Остальные параметры Fig5, включая число сегментов IaF, сохраняем. Диспетчер может подготовить вариант до отправки. Служба принимает только пять согласованных файлов. Она сопоставляет весь набор с ожидаемым вариантом, записывает полученное содержимое, повторно читает его и сохраняет контрольную сумму в журнале задания. Исходная модель при этом остаётся доступной для проверки совместимости.
@@ -154,6 +162,8 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 [Средства проверки](../../Packaging/Network.md) нужны для нового прогона. Команда `python -B -m unittest discover -s Packaging -p test_network_pair.py` сверяет уже зафиксированные протоколы и намеренные расхождения, без сетевых подключений.
 
 ## EN
+
+On a separate Windows desktop a Qt 5 test build used the native Windows platform plugin, private settings and Qt Test input. Wait for the 3200-step completion message before inspecting both curves. A timed capture was premature. Both curves reached 0.399875 s and the reconstructed 3200-row recording matched the server byte for byte. Physical keyboard focus and the installed build were outside this test.
 
 On Ubuntu 22.04.5 the standard 0.0.0.21 Designer opened a downloaded two-segment Fig5 project in four isolated native Wayland sessions. GNOME used 100%, 125%, 150% and 200% on a 1920 × 1080 virtual monitor with the Qt scale factor held at one. Use Reset and select Calculate → Run N steps explicitly. Enter 3200 in Run several steps. A preliminary keyboard attempt started continuous calculation and was excluded. F6 returned to the chart and then to the same Designer window. All four reconstructed traces matched the server exactly. The five input files were unchanged. Physical displays, clean installations and human assessment remain open.
 
