@@ -1,0 +1,127 @@
+{
+  "CTest": false,
+  "archives": {
+    "payload/common.zip": "cdbae39fe911d3749e86380a247cc9ae28c22bd3fb0224b49fa169580f1f3ceb",
+    "payload/console.zip": "9a5435003cc6070efd5da5d686e45cd5aa3e8306be554ede49ca51348b75287e",
+    "payload/designer.zip": "f1023b909ad2f8a28c0ac2adda3a86d57eb53855591bb8819896055991087ace",
+    "payload/developer.zip": "5d2c6825bb1aee6f25ce355a4f00dd20ede36451fddaa270f8570996ee4e8754"
+  },
+  "client": "unmodified Lite",
+  "downloadBytes": 419287263,
+  "externalSite": false,
+  "layout": "dcd9a0ae46441eefff4e86e39c4f7769393f161dd90897ccc56db0a692661eb6",
+  "matrix": [
+    {
+      "additionalCases": 2,
+      "base": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"",
+      "codes": {
+        "01-no-trust": 69,
+        "01b-unrelated-ca": 69,
+        "02-wrong-address": 69,
+        "03-developer": 0,
+        "04-check": 0,
+        "05-check-kit": 0,
+        "06-console-version": 0,
+        "07-recheck": 0,
+        "08-remove": 0,
+        "09-no-trust-again": 69
+      },
+      "installerCases": 8,
+      "logsMatched": 71,
+      "name": "run01",
+      "removed": true,
+      "rosterSha256": "18ddd4672a9c258fe29fd77cfe9893b1baf12fdee835b1ceb70a91530b1b1f0c",
+      "space": {
+        "sampledFreeMin": 4550959104,
+        "sampledPeakBytes": 843341824
+      },
+      "summarySha256": "394644a013818953158867039b70e3c26dc954d9a3f2dc10138ed6ce81c96592",
+      "trialSha256": "ba409d98a7ba57f5485f47676529d21755451befa2418e8f2fb502a8e12e8640",
+      "trustSha256": "30aae992ce816db0e687ed54a9aa390c6a9d93c47c431979e673b345296aa912"
+    },
+    {
+      "additionalCases": 2,
+      "base": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"",
+      "codes": {
+        "01-no-trust": 69,
+        "01b-unrelated-ca": 69,
+        "02-wrong-address": 69,
+        "03-developer": 0,
+        "04-check": 0,
+        "05-check-kit": 0,
+        "06-console-version": 0,
+        "07-recheck": 0,
+        "08-remove": 0,
+        "09-no-trust-again": 69
+      },
+      "installerCases": 8,
+      "logsMatched": 71,
+      "name": "run02",
+      "removed": true,
+      "rosterSha256": "eb4271fd8883b10c4e8c12116f063b17228929b63eeea506ba7f71fcf64da5a1",
+      "space": {
+        "sampledFreeMin": 4550942720,
+        "sampledPeakBytes": 843358208
+      },
+      "summarySha256": "1830f3a07320668b153d7fd8183f74d72b83d044bb4b909d7cb2bad94a3ad631",
+      "trialSha256": "7f01e4a647890280d369ed0942c25f4f2f1413353c52b0e05c92c789d78d451a",
+      "trustSha256": "203c3ad626547b42ea338b9d7f470e006d918538615dad7940dfca70dbcbe8bc"
+    },
+    {
+      "additionalCases": 2,
+      "base": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"",
+      "codes": {
+        "01-no-trust": 69,
+        "01b-unrelated-ca": 69,
+        "02-wrong-address": 69,
+        "03-developer": 0,
+        "04-check": 0,
+        "05-check-kit": 0,
+        "06-console-version": 0,
+        "07-recheck": 0,
+        "08-remove": 0,
+        "09-no-trust-again": 69
+      },
+      "installerCases": 8,
+      "logsMatched": 71,
+      "name": "run03",
+      "removed": true,
+      "rosterSha256": "08ebadb9d432037517bc133a50ae7b6435c8695a9c5439855dbefa66eeeb0cf3",
+      "space": {
+        "sampledFreeMin": 4550995968,
+        "sampledPeakBytes": 843304960
+      },
+      "summarySha256": "59de1fd00e4d4f92a72434b6611dc18dcad45998724c0e9b47807c41e623c841",
+      "trialSha256": "6278d745adaf6420e96f24536f1619f861f1b034987c39e4fcb51fdf7a9525eb",
+      "trustSha256": "1ed1da77213be964ef7ef51d262b9b69d5b9d720f48d97dfd5827e41f435f86d"
+    }
+  ],
+  "officialRelease": false,
+  "passed": 30,
+  "protocol": "TLSv1.3",
+  "series": "0.0.0.20",
+  "server": "temporary HTTPS loopback",
+  "setup": "db363de46b5f20a05e1aeb5c953ac254be4028bd70c08ca629211d78debe32ad",
+  "signatureVerified": false,
+  "source": "0e6c8b856419a4f8d7be15583156374c1bba1ace87f0fb1d5ad28d61cc85d81f",
+  "target": "linux-x64-qt6",
+  "tools": {
+    "buildDeveloper": "d22628b25622a37c18ace7bc8fb672de03445c4950db4da4d21d583c20ba8d41",
+    "consoleSha256": "66d3bfb071247e7a1a8452d379c273778f5e53f25de650888850a84e329ba866",
+    "launcher": "9c624138b85abf7e181d25c38c7764d5bfc33148728de24b732aecbe2cf979d9",
+    "outputDirectory": true,
+    "toolCode": 0,
+    "toolOutput": "-- Developer 0.0.0.7, linux-x64-qt6: media and installed inputs match. No build requested.\n",
+    "toolsSha256": "79b81ccee3fa6a08926fe46db35d2f1ef5f1d5e078a3fc625efbb1d846cea146",
+    "versionCode": 0,
+    "versionText": "NeuroModelerConsole 0.0.0.7\n"
+  },
+  "tree": {
+    "activation": "eb87942301d1218d3e7001d847cd6c46a6a208d05d2eb6f6a985d26519439458d",
+    "choices": "10000000",
+    "fileBytes": 419165589,
+    "files": 674,
+    "manifestSha256": "7000b6a9dba5e05e31f46418657e040fc11f5a05c0f35aed235dd52a792cb836"
+  },
+  "wrapper": "65edff068143e5e13d5bc22cc638f0c53ee4f6720b36580f8dc1ab56c141584c"
+}
