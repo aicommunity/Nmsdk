@@ -77,6 +77,43 @@ class StandaloneTrials(unittest.TestCase):
                     series.append(pin)
             self.assertCountEqual(series,[PROBE,SIGNAL,SIGNAL])
 
+    def test_corrected_profile_on_windows(self):
+        proof = ROW["profileWindows"]
+        earlier = ROW["initial"]["windows"]
+        self.assertEqual(proof["version"],"0.0.0.16")
+        self.assertTrue(sha(proof["reviewSha256"]))
+        self.assertEqual((proof["importsChecked"],sum(proof["warnings"].values())),(40,90))
+        self.assertTrue(proof["testOnly"] and not proof["distributionAuthorized"])
+        self.assertEqual(proof["sourceChanges"],["App/LauncherProfile.h"])
+        header=(DOCS.parents[1]/"App"/"LauncherProfile.h").read_bytes().replace(b"\r\n",b"\n")
+        self.assertEqual(proof["header"],digest(header))
+        self.assertEqual(proof["control"],earlier["control"])
+        self.assertEqual(proof["guiPlugin"],earlier["externalDiagnosticPlugin"])
+        self.assertEqual(proof["setup"],earlier["setup"])
+        self.assertEqual(proof["earlier"],ROW["packages"]["windows"]["layoutSha256"])
+        self.assertNotEqual(proof["earlier"],proof["layout"])
+        self.assertEqual(set(proof["programs"]),{"NeuroModeler.exe","NeuroModelerConsole.exe"})
+        self.assertTrue(all(sha(x) for x in [*proof["programs"].values(),proof["evidence"],
+                                            proof["raw"],proof["sourceInventory"],proof["proof"]]))
+        self.assertEqual((proof["publicInputs"],proof["exactSupport"],proof["programFiles"]),(395,46,443))
+        self.assertEqual(proof["exactMirror"],proof["programFiles"]+4)
+        self.assertEqual(proof["mirrorVerifiedAfterLaunches"],4)
+        self.assertTrue(proof["oneDataDirectory"] and proof["isolatedSettings"] and proof["appRemoved"])
+        self.assertEqual((proof["postRemovalData"],proof["postRemovalProjects"]),(455,29))
+        expected = {"verify","install-plan","install-yes","check-before","gui","console","test-config",
+                    "plain-config","check-after","remove-yes"}
+        self.assertEqual(set(proof["operations"]),expected)
+        self.assertTrue(all(r["exitCode"]==0 for r in proof["operations"].values()))
+        self.assertTrue(proof["identicalOutputs"])
+        for name,columns in (("PGenerator",3),("CSNM",5),("IaF",5)):
+            signal=proof["series"][name]
+            self.assertEqual(signal["rows"],3200)
+            self.assertEqual(signal["maxAbsoluteErrors"],[0]*columns)
+            self.assertEqual(signal["sha256"],earlier["guiDiagnostic"][name+".Output.txt"]["sha256"])
+        self.assertEqual(proof["profileFiles"],dict(cache=1,logs=4,histories=2))
+        self.assertEqual(proof["runtime"]["count"],proof["exactMirror"])
+        self.assertTrue(proof["runtime"]["emptyRTlibs"] and sha(proof["runtime"]["treeSha256"]))
+
     def test_bad_trace(self):
         with tempfile.TemporaryDirectory() as work:
             p = Path(work)/"trace.txt"

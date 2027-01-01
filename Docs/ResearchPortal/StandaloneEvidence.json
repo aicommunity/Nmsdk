@@ -597,5 +597,138 @@
       "target": "linux-x64-qt5",
       "wizard": false
     }
+  },
+  "profileWindows": {
+    "appRemoved": true,
+    "changes": [
+      "Bin/Help/en/watch-window.html",
+      "Bin/Help/ru/watch-window.html"
+    ],
+    "control": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+    "distributionAuthorized": false,
+    "earlier": "1562bb5677b525165dbdf39d193526785d6422a392d6e0cb163e83c0f7be0232",
+    "evidence": "a0507a5754db538e4dac7dc045c395252955ca173b68befe33990c4ac99dcfd1",
+    "exactMirror": 447,
+    "exactSupport": 46,
+    "guiPlugin": "54097626faae718a4bc8e436c85b4ded8f8fb7051b2b9563a29aee4ed5c32b7b",
+    "header": "d4e37fe75971c160ea1b4fc1647e9c000c3ba9e448e979d507365c2ae3446b96",
+    "identicalOutputs": true,
+    "importsChecked": 40,
+    "isolatedSettings": true,
+    "language": "MSVC x64 Release",
+    "layout": "6ee9025a93680e5d629cd2ff5e63e63c25116787bf195c33d07c2326a9fca4ec",
+    "mirrorVerifiedAfterLaunches": 4,
+    "oneDataDirectory": true,
+    "operations": {
+      "check-after": {
+        "exitCode": 0,
+        "seconds": 0.144
+      },
+      "check-before": {
+        "exitCode": 0,
+        "seconds": 0.157
+      },
+      "console": {
+        "exitCode": 0,
+        "seconds": 5.154
+      },
+      "gui": {
+        "exitCode": 0,
+        "seconds": 6.837
+      },
+      "install-plan": {
+        "exitCode": 0,
+        "seconds": 0.026
+      },
+      "install-yes": {
+        "exitCode": 0,
+        "seconds": 1.591
+      },
+      "plain-config": {
+        "exitCode": 0,
+        "seconds": 1.055
+      },
+      "remove-yes": {
+        "exitCode": 0,
+        "seconds": 0.234
+      },
+      "test-config": {
+        "exitCode": 0,
+        "seconds": 1.071
+      },
+      "verify": {
+        "exitCode": 0,
+        "seconds": 0.363
+      }
+    },
+    "postRemovalData": 455,
+    "postRemovalProjects": 29,
+    "programFiles": 443,
+    "programs": {
+      "NeuroModeler.exe": "42054f10f0631f9f4f1a187b2794935491e1e2b6e3af836c5a599d020a557a6f",
+      "NeuroModelerConsole.exe": "bb1d55f399bdb05d5ad2bdd07d82d5fd642a7c5ad3750239b8c4233a7337193b"
+    },
+    "proof": "7ce7f9c37fd8a7367af16500917b8d0ae930b0ab992adaaf9226bae48a88a0d8",
+    "publicInputs": 395,
+    "raw": "b9d0f797cebc57dd2b670d6bea2d267f80ddc04a3ad5e6b8283b90a05abb8626",
+    "runtime": {
+      "count": 447,
+      "emptyRTlibs": true,
+      "treeSha256": "d59d4b3b382ed638f6f05a1b06bc0a0c141083366e9ad7277f1773a250c2feef"
+    },
+    "series": {
+      "CSNM": {
+        "maxAbsoluteErrors": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rows": 3200,
+        "sha256": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484"
+      },
+      "IaF": {
+        "maxAbsoluteErrors": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rows": 3200,
+        "sha256": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d"
+      },
+      "PGenerator": {
+        "maxAbsoluteErrors": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rows": 3200,
+        "sha256": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+      }
+    },
+    "setup": "a24ed9c3f35c3e3bc3bebf35fc1b9a392319e7c8504e3cd1f1f998761d1ea332",
+    "sourceChanges": [
+      "App/LauncherProfile.h"
+    ],
+    "sourceInventory": "360fe832972b71ff73f4e75912bb334a60b41fdfe05c878f720f4cf76346ba99",
+    "testOnly": true,
+    "version": "0.0.0.16",
+    "warnings": {
+      "warning C4100": 45,
+      "warning C4127": 1,
+      "warning C4189": 13,
+      "warning C4244": 2,
+      "warning C4456": 1,
+      "warning C4458": 28
+    },
+    "profileFiles": {
+      "cache": 1,
+      "histories": 2,
+      "logs": 4
+    },
+    "reviewSha256": "612b8cdfc378b088ba6fbf12590ae859ff2c745fe315b92a40b3a4d10b03aeb0"
   }
 }
