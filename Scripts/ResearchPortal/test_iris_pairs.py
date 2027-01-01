@@ -95,6 +95,40 @@ class IrisPairs(unittest.TestCase):
             self.assertNotEqual((left/'input_data.txt').read_bytes(), (right/'input_data.txt').read_bytes())
             self.assertIn(b'<GlobalTimeStep>2000</GlobalTimeStep>', (left/'project.ini').read_bytes())
 
+    def test_reject_same_error_total(self):
+        from iris_measure import HEADER, RESPONSES
+        from iris_pairs import compare, DOC, ARCHIVE, read_json
+        control = read_json(DOC/'IrisPairs.json', 'Windows controls')['projects']['Stage05']
+        ref = read_json(ARCHIVE, 'archive')['authorRecords'][4]
+        graph = ''.join(str(v)+'\t' for v in control['D'] + control['S'])
+        bits = list(control['bits'])
+        a, b = [bits.index(v, 50, 100) for v in '01']
+        bits[a], bits[b] = bits[b], bits[a]
+        self.assertEqual(sum(int(v) != int(51 <= i <= 100) for i, v in enumerate(bits, 1)), control['errors'])
+        raw = '\n'.join([HEADER, graph, RESPONSES, *bits, '']).encode()
+        with self.assertRaisesRegex(ValueError, f'Stage05: object {min(a, b)+1},'):
+            compare('Stage05', raw, control, ref)
+
+    def test_linux_recognition(self):
+        from iris_measure import HEADER, RESPONSES
+        from iris_pairs import ARCHIVE, DOC, NAMES, compare, digest, read_json
+        build = read_json(DOC/'CoherentBuild.json', 'paired build')
+        windows = read_json(DOC/'IrisPairs.json', 'Windows controls')
+        linux = read_json(DOC/'IrisPairsLinux.json', 'Linux controls')
+        archive = read_json(ARCHIVE, 'archive')['authorRecords']
+        self.assertEqual((linux['version'], linux['os'], linux['seconds']), (build['version'], 'linux', 101))
+        self.assertEqual(linux['console'], build['systems']['linux']['programs'][
+            'Bin/Platform/Linux/NeuroModelerConsole'])
+        self.assertEqual(set(linux['projects']), set(NAMES))
+        for name in NAMES:
+            row = linux['projects'][name]
+            control = windows['projects'][name]
+            graph = ''.join(str(v)+'\t' for v in row['D'] + row['S'])
+            raw = '\n'.join([HEADER, graph, RESPONSES, *row['bits'], '']).encode()
+            self.assertEqual(digest(raw), row['sha256'])
+            measured = compare(name, raw, control, archive[int(name[-2:])-1])
+            self.assertEqual(row, dict(inputs=control['inputs'], output=control['output'], **measured))
+
     def test_measured_decisions(self):
         from iris_measure import HEADER, RESPONSES, read_console
         from iris_protocol import FILES, digest, read_json

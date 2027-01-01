@@ -31,7 +31,7 @@
 
 ### Как соотносятся два критерия
 
-Ошибка классификации означает расхождение с целевым классом. Для оценки воспроизведения считаем расхождения с авторской записью на тех же 150 объектах. На этапе 05 по статье получено 12 ошибок, на этапе 06 — 8. Остальные числа в таблице вычислены по отдельным ответам из [архива](../../App/ResearchPortal/data/Iris2022.json) и [четырёх контрольных расчётов](IrisPairs.json).
+Ошибка классификации означает расхождение с целевым классом. Для оценки воспроизведения считаем расхождения с авторской записью на тех же 150 объектах. На этапе 05 по статье получено 12 ошибок, на этапе 06 — 8. Остальные числа в таблице вычислены по отдельным ответам из [архива](../../App/ResearchPortal/data/Iris2022.json) и четырёх контрольных расчётов на каждой платформе ([Windows](IrisPairs.json), [Linux](IrisPairsLinux.json)).
 
 | Этап | Источник | Ложные отклики | Пропуски | Всего ошибок | Объекты с расхождением относительно архива |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -46,13 +46,23 @@
 
 ### Как повторить проверку
 
-Взяты консоль Windows и четыре проекта из [автономного комплекта 0.0.0.21](CoherentBuild.md). Версия веб-страницы с этим заданием подготовлена позже. Установка комплекта для проверки не выполнялась. Для каждого проекта берут новую рабочую копию из `Bin/Configs/StructuralTraining/Catalog/Profiles`. Пример команды из каталога консоли для Stage05 приведён ниже. Путь заменяют на путь к копии проекта.
+Для каждой платформы взяты консоль и четыре проекта из [автономного комплекта 0.0.0.21](CoherentBuild.md). Версия веб-страницы с этим заданием подготовлена позже. Установка комплекта для проверки не выполнялась. Для каждого проекта берут новую рабочую копию из `Bin/Configs/StructuralTraining/Catalog/Profiles`. Пример команды из каталога консоли для Stage05 приведён ниже. Путь заменяют на путь к копии проекта.
 
 ```text
 NeuroModelerConsole.exe --config C:\Work\Stage05\project.ini --start-calc --calc-time 101 --exit-after-calc
 ```
 
-Длительность 101 с задана по модельным часам. Результат каждого проекта записан в `output_data1.txt`. Сначала сверяют десять целых значений структуры, затем 150 решений в исходном порядке объектов. Для входных текстовых файлов контрольные суммы рассчитаны после приведения переводов строк к LF. Для выходных файлов Windows сохранены суммы исходных байтов с CRLF.
+Длительность 101 с задана по модельным часам. Результат каждого проекта записан в `output_data1.txt`. Сначала сверяют десять целых значений структуры, затем 150 решений в исходном порядке объектов. Для входных текстовых файлов контрольные суммы рассчитаны после приведения переводов строк к LF. Для выходных файлов сохранены суммы исходных байтов с CRLF в Windows и LF в Linux.
+
+На машине L12 с Ubuntu 22.04.5 четыре консольных процесса работали одновременно в отдельных папках. Перед запуском проверены исходный архив, исполняемая программа и 26 входных файлов. После выхода проверена сохранность входов. На двух платформах совпали 600 решений и 40 целых значений структуры. После приведения переводов строк к LF совпали и сами файлы результатов. В частности, семь расхождений Stage05 и Stage06 с архивом воспроизводятся на обеих системах. Это проверка распознавания для двух заданных структур. Она не устанавливает причину расхождений или идентичность промежуточных значений потенциала.
+
+[Программа сверки](../../Scripts/ResearchPortal/iris_pairs.py) читает готовые результаты, оставляя проекты без изменений. Укажите путь к исполняемому файлу из проверенного комплекта 0.0.0.21 и четыре каталога с входами и результатами. Имя каждого каталога должно совпадать с именем проекта. Например, из корня репозитория в Linux выполните
+
+```text
+python3 -B Scripts/ResearchPortal/iris_pairs.py /work/Bin/Platform/Linux/NeuroModelerConsole /work/Stage05 /work/Lag05 /work/Stage06 /work/Lag06
+```
+
+Команда проверяет переданные файлы и останавливается на первом расхождении. Она не подтверждает, какой процесс создал файлы. Сведения о запуске сохраняйте отдельно.
 
 [Автопроверка данных](../../Scripts/ResearchPortal/test_iris_pairs.py) сверяет 28 проектов с архивом, все отображаемые задержки и четыре записи с контрольными суммами файлов. [Проверка в браузере](../../Scripts/ResearchPortal/browser_iris_pairs.py) сравнивает 42 таблицы входов для объектов № 51, 61 и 134 и шесть таблиц решений с исходными данными. Она также проверяет ввод, возврат из архива, отказ при перестановке двух ответов одного класса и повторное открытие исправных данных. В Windows в Chromium и Firefox проверены оба размера окна, 1280 и 320 пикселей по ширине. Все 49 заданий открыты в обоих браузерах. Сравнение не изменило прогресс курса и не отправило запрос на расчёт. [Независимое заключение](IndependentReview.md) остаётся открытым.
 
@@ -62,4 +72,4 @@ In task 30.05 compare Stage and Lag within the same training stage. Each pair sh
 
 The follow-up exercise uses the discrete check in `transfer.py` with start 0 and period 1,334. At object 61 the estimated fifth-input indices are 601/601 for Stage05/Lag05 and 601/602 for Stage06/Lag06, giving shifts of 0 and 0.5 ms. The boundary at 0.3 s depends on the order of operations in double precision. The 1,333-tick preparation of the Lag files already includes the branch adjustment. These are independent estimates, not direct generator measurements.
 
-Four independent project copies ran for 101 model seconds each using the Windows console from build 0.0.0.21. Stage05 made 10 classification errors and disagreed with four archived decisions. Stage06 made nine errors and disagreed with three. Lag05 and Lag06 matched all 300 recorded decisions, including the errors. Reconstruction used prior knowledge of the archive. This comparison establishes neither uniqueness nor generalization. The new reader postdates the media. Independent human review is pending.
+Four independent project copies ran for 101 model seconds each on both Windows and Linux with the respective consoles from build 0.0.0.21. All 600 decisions and 40 structural values agreed across the two platforms. The output files matched after line ending normalization. Stage05 made 10 classification errors and disagreed with four archived decisions. Stage06 made nine errors and disagreed with three. Lag05 and Lag06 matched all 300 recorded decisions, including the errors. Reconstruction used prior knowledge of the archive. This comparison establishes neither uniqueness nor generalization. The new reader postdates the media. Independent human review is pending.

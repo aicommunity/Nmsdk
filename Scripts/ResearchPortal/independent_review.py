@@ -83,6 +83,7 @@ def publications(web):
     need(len(decisions) == 49 and methods.keys() == decisions.keys(), "science exercises")
     controls = load(DOC / "IrisPairs.json")
     science["30.05"]["recognition"] = controls
+    science["30.05"]["recognitionLinux"] = load(DOC / "IrisPairsLinux.json")
     science["30.05"]["archive"] = assets.decode((ROOT / "App/ResearchPortal/data/Iris2022.json").read_bytes())
     methods["30.05"]["comparison"] = {
         "route": "#research/30.05", "object": 61, "stages": ["05", "06"],
@@ -156,7 +157,7 @@ def materials():
                      DOC / "ScheduleDelivery.md", DOC / "QueueReplay.md", DOC / "Fig5Pilot.md"))
     originals = {}
     for source in guidance + [DOC / name for name in (
-            "Fig5Method.md", "IrisSources.md", "IrisPilot.md", "IrisPairs.md", "IrisPairs.json")]:
+            "Fig5Method.md", "IrisSources.md", "IrisPilot.md", "IrisPairs.md", "IrisPairs.json", "IrisPairsLinux.json")]:
         key = source.relative_to(ROOT).as_posix()
         raw = assets.lf(source.read_bytes())
         originals[key] = assets.sha(raw)
