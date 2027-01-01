@@ -1,10 +1,12 @@
 """Negative controls for the dedicated profile. No Git, GUI, user projects or network."""
 import argparse
 from copy import deepcopy
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 import public_profile as profile
+import check_build_paths as paths
 
 
 def suite(source, target, read):
@@ -117,6 +119,48 @@ def suite(source, target, read):
                 (root/'extra').write_bytes(b'other')
                 with self.assertRaises(ValueError):
                     profile.exact_tree(root,['source'])
+
+        def test_mapped_paths(self):
+            with TemporaryDirectory() as temp:
+                root = Path(temp).resolve()
+                build = root / 'Producer Build'
+                src = root / 'Исходный каталог'
+                res = build / 'lib/Release/Example.lib'
+                obj = build / 'App/CMakeFiles/Example.dir/Example.obj'
+                image = build / 'runtime/Release/Example'
+                for path in (res, image, obj):
+                    path.parent.mkdir(parents=True)
+                    path.write_bytes(b'src/Example.cpp\0build/Example.obj')
+                roots = dict(source=src, build=build)
+                def review():
+                    return paths.audit(build, 'Release', roots, [image])
+                result = review()
+                self.assertTrue(result['clean'])
+                self.assertEqual(result['counts'], dict(object=1, image=1, library=1))
+                for enc in ('utf-8', 'utf-16-le'):
+                    for path in (res, image, obj):
+                        path.write_bytes(bytes(1024**2 - 7) + str(src / 'file.cpp').encode(enc))
+                    result = review()
+                    self.assertFalse(result['clean'])
+                    self.assertEqual(result['flagged'], result['counts'])
+                    for entry in result['files'].values():
+                        self.assertEqual(entry['found'], ['source'])
+                with self.assertRaises(ValueError):
+                    paths.audit(build, 'Release', roots, [image, image])
+                with self.assertRaises(ValueError):
+                    paths.audit(build, 'Release', roots, [root / 'image'])
+                obj.unlink()
+                with self.assertRaisesRegex(ValueError, 'Missing objects'):
+                    review()
+
+        def test_windows_path_spellings(self):
+            prefix = Path.cwd().resolve() / 'SourceTree'
+            for enc in ('utf-8', 'utf-16-le'):
+                data = str(prefix / 'Unit.cpp').replace('/', '\\').upper().encode(enc)
+                needles = paths.terms({'source': prefix}, True)
+                found = paths.inspect(BytesIO(data), needles, True, size=5)
+                self.assertEqual(found['found'], ['source'])
+                self.assertEqual(found['sha256'], profile.digest(data))
 
         def test_binary_boundaries(self):
             with TemporaryDirectory() as tmp:

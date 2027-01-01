@@ -219,7 +219,15 @@ python3 -B -m unittest discover -s Packaging -p 'test_*.py' -v
 
 ZIP создаётся без сжатия, без ZIP64, с фиксированной датой и упорядоченными записями. Проверяются точные байты, чтение каждого члена и повторное получение исходного потока данных. Для воспроизводимости закрепите версию интерпретатора и одинаковые фактические входы, включая переводы строк. Лимит одного файла 512 МиБ. Каждая часть должна занимать не более 2 147 483 647 байтов, для внешнего ZIP также действует предел используемой реализации без ZIP64. Для большего объёма потребуется согласованная смена формата.
 
+### Проверка имён каталогов сборки
+
+Соберите цели `PublicImages` и `PublicRegistryProbe` в отдельном каталоге Release каждого открытого профиля. Запустите `ctest --test-dir <каталог> -C Release -R "^PublicProfile[.]" --no-tests=error --output-on-failure`. Тест `PublicProfile.Paths` проверяет объектные файлы в каталогах целей CMake, статические библиотеки из `lib/Release`, программы профиля и контрольную программу. Для сохранения ведомости возьмите команду теста из `ctest -N -V` и добавьте аргумент `--report` с именем нового файла за пределами сборки.
+
+[Проверка](../Scripts/Distribution/check_build_paths.py) ищет заданные абсолютные пути в байтах файлов. При совпадении она возвращает ошибку, а в ведомости указывает категорию пути и относительное имя файла. В списке есть корни исходного дерева и сборки. На Windows добавляются известные каталоги заголовков зависимостей. При смене среды уточните этот перечень. Отдельно проверяйте сторонние библиотеки, символы отладки, архивы и произвольные строковые константы с другими путями.
+
 ## EN
+
+After building both public Release profiles and the registry probe, run the full `PublicProfile` test suite. To save a new audit, use the `PublicProfile.Paths` command from verbose CTest discovery with an extra `--report` argument. The scan covers selected roots in project objects, static libraries, programs and the probe. Review third-party binaries, debug records, other absolute strings and packaged media separately.
 
 With the C++17 compiler and CMake tools on PATH, run the [exercise check](accept_course.py) above on a verified Developer sample. The test introduces a one-tick change in a separate copy and checks that the original and restored versions pass. The [private C++20 exercise](Relink/README.md) records separate registration and Linux transfer trials with extra linker inputs.
 

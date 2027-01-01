@@ -2226,5 +2226,127 @@
     "kitsRebuilt": false,
     "otherPathsReviewedForRelease": false,
     "releaseAuthorized": false
+  },
+  "publicPaths": {
+    "version": "0.0.0.9",
+    "config": "Release",
+    "reference": "0.0.0.7",
+    "check": "6622155d8123ad61683945abea3762852b2ebe544f025564b01b1ed564d0495d",
+    "prior": {
+      "Win": {
+        "report": "289899a6e66f603d687d6ca5f28f0d40f5fac965ded812a7216f553cc69ff7e2",
+        "counts": {
+          "image": 7,
+          "library": 16,
+          "object": 733
+        },
+        "flagged": {
+          "image": 3,
+          "library": 13,
+          "object": 733
+        },
+        "roots": [
+          "build",
+          "dependency1",
+          "dependency2",
+          "dependency3",
+          "source"
+        ],
+        "clean": false,
+        "profile": "developer"
+      },
+      "L12": {
+        "report": "f1eefc467aeea455b6418c52f84cca7170629160fb68599ddbd2e007de77d7d0",
+        "counts": {
+          "image": 7,
+          "library": 13,
+          "object": 729
+        },
+        "flagged": {
+          "image": 3,
+          "library": 2,
+          "object": 34
+        },
+        "roots": [
+          "build",
+          "source"
+        ],
+        "clean": false,
+        "profile": "developer"
+      }
+    },
+    "current": {
+      "Win": {
+        "report": "5861e80d654d79b648e89f1c666263a3b86f0e0ce6482d49f81fdd0a5b2a2f77",
+        "counts": {
+          "image": 7,
+          "library": 16,
+          "object": 734
+        },
+        "flagged": {},
+        "roots": [
+          "build",
+          "dependency1",
+          "dependency2",
+          "dependency3",
+          "source"
+        ],
+        "clean": true,
+        "profile": "developer",
+        "ctest": "ac4aa019f00edd3cf7d8dc9b62c8897e06f1ed98db4247e400447ff8211202ff",
+        "passed": 6
+      },
+      "L12": {
+        "report": "ab8ec13cd29ee427ca669890554b680245b251b0b83611b989837c76ee20e32a",
+        "counts": {
+          "image": 7,
+          "library": 13,
+          "object": 730
+        },
+        "flagged": {},
+        "roots": [
+          "build",
+          "source"
+        ],
+        "clean": true,
+        "profile": "developer",
+        "ctest": "8eac6260c3e07825fe79fa1514193b83c5cadba3b12c96c78913985a47d3d73f",
+        "passed": 6
+      },
+      "L12Base": {
+        "report": "3de0aebf977168f135653edd4264103fe57d15ee6a76df924fe470e0867ce07a",
+        "counts": {
+          "image": 6,
+          "library": 13,
+          "object": 724
+        },
+        "flagged": {},
+        "roots": [
+          "build",
+          "source"
+        ],
+        "clean": true,
+        "profile": "standard",
+        "ctest": "384d8257b5a922d29298f9bfaff7a6e90ea5f3099a5e248c0357c3c55351d84f",
+        "passed": 6
+      }
+    },
+    "thirdPartyReviewed": false,
+    "debugRecordsReviewed": false,
+    "stageAccepted": false,
+    "releaseAuthorized": false,
+    "repeat": {
+      "updatedChecks": 9,
+      "changesInAuditedFiles": 0,
+      "tests": {
+        "dev": "b696104ea84b788677cdd4b840f04f2aadc3dc4099308854536771397eb41682",
+        "base": "5979f8c44da16b3edd3955635a615eed556294a64a9440eb82cd5004dc302aad"
+      }
+    },
+    "sharedAssets": 2350,
+    "policy": {
+      "Win": "d46be7d4c09816fa75706c1a67343ebb6bb0eed582227d88c92c07781756fa6c",
+      "L12": "c102a9227aa9c355ef8c158212a4859ba7b6bc04892e92d8219ca5bd660bae8b"
+    }
   }
 }

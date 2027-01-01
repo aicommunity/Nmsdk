@@ -24,6 +24,9 @@ if(NOT WIN32 AND NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
     message(FATAL_ERROR "Public profile covers Windows and Linux only")
 endif()
 
+include("${CMAKE_CURRENT_LIST_DIR}/PublicPaths.cmake")
+nmsdk_map_public_paths()
+
 find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
 set(_nm_rules "${CMAKE_SOURCE_DIR}/Scripts/Distribution")
 set(_nm_policy "${_nm_rules}/public_inputs.json")
@@ -102,6 +105,21 @@ function(nmsdk_public_checks)
         --runtime "$<TARGET_FILE_DIR:NeuroModeler>" --portal "$<TARGET_FILE_DIR:NeuroModelerPortal>")
     add_test(NAME PublicProfile.Registry COMMAND PublicRegistryProbe "${NMSDK_PUBLIC_ROOT}")
     add_test(NAME PublicProfile.Stdp COMMAND PublicRegistryProbe --check-stdp)
+    set(_audit_roots)
+    foreach(_root IN LISTS NMSDK_PUBLIC_EXTERNAL_HEADERS)
+        list(APPEND _audit_roots --dependency "${_root}")
+    endforeach()
+    if(CMAKE_CONFIGURATION_TYPES OR CMAKE_BUILD_TYPE STREQUAL "Release")
+        set(_only_release)
+        if(CMAKE_CONFIGURATION_TYPES)
+            set(_only_release CONFIGURATIONS Release)
+        endif()
+        add_test(NAME PublicProfile.Paths COMMAND "${Python3_EXECUTABLE}" -I -B
+            "${_nm_rules}/check_build_paths.py" --config "$<CONFIG>"
+            --source "${CMAKE_SOURCE_DIR}" --build "${CMAKE_BINARY_DIR}" ${_audit_roots}
+            ${_images} --image "$<TARGET_FILE:PublicRegistryProbe>" ${_only_release})
+        set_tests_properties(PublicProfile.Paths PROPERTIES TIMEOUT 420)
+    endif()
     add_test(NAME PublicProfile.Rejections COMMAND "${Python3_EXECUTABLE}" -B
         "${_nm_rules}/test_public_profile.py" --source "${CMAKE_SOURCE_DIR}" --assets "${NMSDK_PUBLIC_ROOT}")
     add_test(NAME PublicProfile.Portal COMMAND "${Python3_EXECUTABLE}" -B

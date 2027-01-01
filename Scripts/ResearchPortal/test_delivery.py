@@ -22,6 +22,42 @@ class Delivery(unittest.TestCase):
     def setUpClass(cls):
         cls.data = json.loads((DOC / "DeliveryEvidence.json").read_bytes(), object_pairs_hook=json_object)
 
+    def test_build_paths(self):
+        p = self.data["publicPaths"]
+        self.assertEqual((p["version"], p["config"], p["reference"]), ("0.0.0.9", "Release", "0.0.0.7"))
+        check_sha(p["check"])
+        for key in ("thirdPartyReviewed", "debugRecordsReviewed", "stageAccepted", "releaseAuthorized"):
+            self.assertIs(p[key], False)
+        self.assertEqual(set(p["prior"]), {"Win", "L12"})
+        self.assertEqual(set(p["current"]), {"Win", "L12", "L12Base"})
+        self.assertEqual(p["sharedAssets"], 2350)
+        self.assertEqual(p["repeat"]["updatedChecks"], 9)
+        self.assertEqual(p["repeat"]["changesInAuditedFiles"], 0)
+        for group in (p["repeat"]["tests"], p["policy"]):
+            self.assertEqual(len(set(group.values())), 2)
+            for value in group.values():
+                check_sha(value)
+        reports = set()
+        for version in ("prior", "current"):
+            for name, row in p[version].items():
+                check_sha(row["report"])
+                self.assertNotIn(row["report"], reports)
+                reports.add(row["report"])
+                self.assertEqual(row["profile"], "standard" if name == "L12Base" else "developer")
+                self.assertEqual(row["counts"]["image"], 6 if name == "L12Base" else 7)
+                self.assertEqual(row["counts"]["library"], 16 if name == "Win" else 13)
+                self.assertGreater(row["counts"]["object"], 700)
+                self.assertTrue({"build", "source"}.issubset(row["roots"]))
+                self.assertIs(row["clean"], version == "current")
+                if version == "prior":
+                    self.assertEqual(row["flagged"], dict(object=733, library=13, image=3)
+                                     if name == "Win" else dict(object=34, library=2, image=3))
+                    self.assertEqual(row["roots"], p["current"][name]["roots"])
+                else:
+                    check_sha(row["ctest"])
+                    self.assertEqual(row["passed"], 6)
+                    self.assertEqual(row["flagged"], {})
+
     def test_trial_media(self):
         d = self.data
         self.assertEqual(d["scope"], ["14.01", "14.02", "14.03"])
