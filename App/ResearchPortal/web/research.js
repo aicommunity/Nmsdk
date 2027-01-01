@@ -112,7 +112,7 @@ function catalog(returning){
   search.oninput=refs.onchange=type.onchange=only.onchange=update;
   const topic=link(route('topic-110'),'Кабельная модель · где измерен максимум?');
   topic.id='cableOpen';
-  root.replaceChildren(el('p','rsLead','Начните с исследовательского вопроса. Изучите сохранённые данные и сверьте свой вывод. В Fig5 и Iris2022 можно отдельно выполнить расчёт.'),
+  root.replaceChildren(el('p','rsLead','Начните с исследовательского вопроса. Изучите сохранённые данные и сверьте свой вывод. В Fig5 и Iris2022 есть упражнения по архивным записям.'),
     wrap('div','rsIntro',el('span','rsSmall','Пример измерения'),link(route('05.02'),'Сколько разрядов в пачке?')),
     wrap('div','rsIntro',el('span','rsSmall','Самостоятельная тема 110'),topic),panel,list,
     el('p','rsSmall',book.notice));
@@ -434,8 +434,8 @@ function detail({work:w,item:x}){
   reveal.id='researchReveal';reveal.setAttribute('aria-controls',result.id);
   reveal.setAttribute('aria-expanded','false');
   card.append(reveal,result);
-  if(x.lesson)card.append(wrap('div','rsPractice',el('h3','','Самостоятельный эксперимент'),
-    para('Перейдите в практикум для работы с архивом. Повторный расчёт доступен при подключении к диспетчеру и требует отдельного действия.'),actionLink(x)));
+  if(x.lesson)card.append(wrap('div','rsPractice',el('h3','','Самостоятельная работа с архивом'),
+    para('Откройте сохранённые данные и проверьте вывод. Для выполнения упражнения новый расчёт не требуется.'),actionLink(x)));
   else card.append(el('p','rsSmall','Это задание разбирают по сохранённым материалам. Запуск расчёта на этой странице не предусмотрен.'));
   const links=el('div','rsSiblings');
   for(const s of w.experiments)if(s!==x)links.append(link(route(s.id),s.id+' · '+s.question));

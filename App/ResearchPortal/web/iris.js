@@ -372,15 +372,17 @@ function compareSeries(run,archive) {
 
 function control(archive) {
   const panel=$('irisReproduce');
+  panel.hidden=false;
   let current=null,pending=null,plan=null,busy=false,timer;
   const visible=()=>panel.open && !$('iris2022').hidden && !document.hidden;
   function show() {
     const run=current?.run, state=run?.state;
     const active=['starting','running','cancelling'].includes(state);
-    $('irisNoControl').hidden=Boolean(current?.enabled);
+    $('irisNoControl').hidden=!current || current.enabled;
     $('irisLive').hidden=Boolean(current && !current.enabled && !run && !pending);
     $('irisConfirm').hidden=!plan;
     $('irisStart').hidden=!current?.enabled || active || !!pending || !!plan;
+    $('irisCost').hidden=$('irisStart').hidden && plan?.action!=='irisStart';
     $('irisStop').hidden=!active || state==='cancelling' || !!pending || !!plan;
     $('irisRetry').hidden=!pending;
     for(const key of ['Start','Stop','Commit','Dismiss','Refresh','Retry']) $('iris'+key).disabled=busy;

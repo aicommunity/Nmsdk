@@ -26,6 +26,32 @@ function restore() {
     warn('Не удалось прочитать личные результаты. Упражнение доступно с начала.');
   }
 }
+// A publication may be installed without the control page. Create its
+// links only once the workspace UI has loaded, never submit a command here.
+function articleRoutes() {
+  const workspace=$('control') && document.documentElement.dataset.dispatch==='on';
+  const reader=$('control')
+    ? 'Портал открыт для чтения. Для работы с запусками выберите в мастере после проверки установки «Открыть портал с локальным практикумом», если этот режим доступен.'
+    : 'Доступен архив. Для собственных запусков добавьте в мастере установки компонент «Управление расчётами» и откройте портал с локальным практикумом.';
+  $('irisAccess').textContent=workspace?'':reader;
+  $('irisAccess').hidden=Boolean(workspace);
+  for(const block of document.querySelectorAll('[data-fig-runs]')) {
+    if(!workspace || $('dispatch').hidden) {
+      block.hidden=Boolean(workspace);
+      block.querySelector('p').textContent=workspace?'':reader;
+      continue;
+    }
+    block.hidden=false;
+    block.querySelector('p').textContent='В очереди выберите «Открыть результат» у завершённого расчёта. Для сверки с архивом используйте исходный Fig5 без вмешательств. Переход к очереди не запускает расчёт.';
+    const link=block.querySelector('a') ?? document.createElement('a');
+    link.className='quiet';
+    link.href='#control';
+    link.textContent='Результаты и запуск Fig5 →';
+    block.append(link);
+  }
+}
+articleRoutes();
+
 function skills() {
   $('skillMeasure').textContent=state.measure?'Подтверждено':'Ещё не проверено';
   $('skillInterpret').textContent=state.interpret?'Подтверждено':'Ещё не проверено';
@@ -604,7 +630,10 @@ async function openArchive() {
 }
 const archiveReady=openArchive().then(()=>data);
 if(dispatchEnabled) {
-  import('./dispatch.js').then(module=>module.start(archiveReady)).catch(()=>{
+  import('./dispatch.js').then(module=>{
+    module.start(archiveReady);
+    if($('papers')) articleRoutes();
+  }).catch(()=>{
     warn('Не удалось подключить управление расчётами. Обновите страницу.');
   });
 }
