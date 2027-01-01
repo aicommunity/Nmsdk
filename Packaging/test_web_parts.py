@@ -42,19 +42,39 @@ class PortalParts(unittest.TestCase):
         self.assertEqual(len(self.files), 95)
         index = web.header(self.files)
         self.assertEqual(sha256(index).hexdigest(),
-                         'b541e1419d1869d6d8f28abdca464c933fd62ce0511b817ce0f0f0fc59193a4d')
+                         '63debd6981a46e524004ba1079ab0bbdb103a245eb3e788179d1438324b304f3')
         self.assertEqual(web.header(dict(reversed(list(self.files.items())))), index)
         for key, body in self.files.items():
             self.assertEqual(index.count(('"' + key + '"').encode()), 1)
             self.assertIn(sha256(body).hexdigest().encode(), index)
 
     def test_section_trials(self):
-        proof = json.loads((ROOT / 'Docs/ResearchPortal/WebPartsEvidence.json').read_bytes())
+        raw = (ROOT / 'Docs/ResearchPortal/WebPartsEvidence.json').read_bytes().replace(b'\r\n', b'\n')
+        self.assertEqual(sha256(raw).hexdigest(),
+                         '26e14ca046e444b2f01f716abe39445dc55394aa22b5d174875aa1ebec1cc815')
+        proof = json.loads(raw)
         self.assertFalse(any(proof[k] for k in ('installedFromMedia', 'independentReview', 'releaseAuthorized')))
-        self.assertEqual(sha256(web.header(self.files)).hexdigest(), proof['index'])
+        # Restore just the lesson 10 rows from b323074407a7990d4f896ebd4d995c7a559eecac
+        # in memory, including in source exports without Git. test_public_snapshot pins today's index.
+        old = b'4947887cf0465b9c0f31bbb3a87ec777bc15112924b63ef8c6aaadcd12e1abdd'
+        lesson = self.files['course/course-developer.js']
+        self.assertEqual(lesson, self.sources['course-developer.js'])
+        current = sha256(lesson).hexdigest().encode('ascii')
+
+        def restore(data, line, historical):
+            self.assertEqual(data.splitlines(keepends=True).count(line), 1)
+            return data.replace(line, historical, 1)
+
+        entry = b'    {"course/course-developer.js", "text/javascript", %d, "%s"},\n'
+        index = restore(web.header(self.files), entry % (len(lesson), current), entry % (30692, old))
+        self.assertEqual(sha256(index).hexdigest(), proof['index'])
         self.assertEqual(len(proof['sourceLf']), 9)
         for key, stamp in proof['sourceLf'].items():
-            self.assertEqual(sha256((ROOT / key).read_bytes().replace(b'\r\n', b'\n')).hexdigest(), stamp, key)
+            source = (ROOT / key).read_bytes().replace(b'\r\n', b'\n')
+            if key == 'Scripts/Distribution/public_inputs.json':
+                row = b'    "App/ResearchPortal/web/course-developer.js": "%s",\n'
+                source = restore(source, row % current, row % old)
+            self.assertEqual(sha256(source).hexdigest(), stamp, key)
         expected = []
         for mask in range(1, 8):
             groups = [part for bit, part in enumerate(web.GROUPS[1:]) if (1 << bit) & mask]

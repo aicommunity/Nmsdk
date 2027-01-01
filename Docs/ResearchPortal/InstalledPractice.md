@@ -235,13 +235,24 @@ foreach ($Mode in 'Control01','Half01') {
 
 Для каждого варианта сохраните отдельную запись эксперимента. Укажите систему, идентификатор установки, параметры и вывод о границах импульсов. Приложите использованный `NCoursePulse.h` (для контроля из `Sample01`, для изменённого варианта из корня рабочей папки), отчёт `Build/result.json` в Windows либо `Run01/Build/build.json` в Linux и измеренный `Stimulus.Output.txt`. Запишите в одной строке контрольные суммы SHA-256 заголовка, отчёта сборки, запущенной программы и ряда. Для сверки каждого файла используйте `Get-FileHash -Algorithm SHA256 -LiteralPath $Path` в PowerShell или `sha256sum "$path"` в Bash, указав его полный путь. Только по файлам проекта восстановить множитель в коде нельзя.
 
+### Как сверить измерения в браузере
+
+В обновлённом портале откройте занятие 10. В разделе «Сборка» выберите «Установленный Developer» и свою систему. Разверните нужный шаг. Команды для первого расчёта соответствуют проверенным комплектам 0.0.0.20. Архивы этих комплектов сохранены без изменений. В исходной поставке 0.0.0.20 вкладка «Протокол» читает только `summary.json`. Для новой формы нужна новая сборка портала.
+
+1. Во вкладке «Протокол» выберите «Исходный класс». Откройте `StatisticLog/Stimulus.Output.txt` из рабочей копии. Для первого сравнения подойдёт результат шага 3.
+2. Выберите на графике такты 4 и 5. Объясните, почему между ними уровень падает с 0,75 до нуля. Сравните с прогнозом для тактов 12 и 13.
+3. Если выполнили шаг 6, выберите «Выход вдвое меньше». Пока открыт контрольный ряд, первое отличие должно появиться на такте 2. Загрузите файл из `Half01`. Все 24 значения должны совпасть с новым прогнозом.
+4. Нажмите «Убрать измерения». Данные остаются в ваших файлах. Тетрадь курса не меняется.
+
+Проверка читает файл до 16 КиБ в браузере. Для каждого такта сверяются номер, время начала и выход. Допускаются десятичная точка и запятая. Ошибка в строке или времени требует проверки исходной записи. Расхождение с прогнозом требует сверки параметров, программы и сброса. По форме сигнала нельзя установить происхождение файла.
+
 ### 7. Когда нужны полные исходники
 
-Для регистрации другого класса, изменения движка или получения `summary.json` для вкладки «Протокол» перейдите к [руководству исходного проекта](../../Developer/PulseExample/README.md). Подберите соответствующую редакцию с подмодулями по `Developer/PulseExample/SourceVersion.json`. Команды вкладки «Сборка» выполняются из корня полного проекта. Файл `CMakeLists.txt` установленного примера предназначен для шага 5. Копировать его в исходный проект нельзя.
+Для регистрации другого класса, изменения движка или получения `summary.json` для вкладки «Протокол» перейдите к [руководству исходного проекта](../../Developer/PulseExample/README.md). Подберите соответствующую редакцию с подмодулями по `Developer/PulseExample/SourceVersion.json`. Команды варианта «Полные исходники» выполняются из корня полного проекта. Файл `CMakeLists.txt` установленного примера предназначен для шага 5. Копировать его в исходный проект нельзя.
 
 Подготовьте C++20, Qt, зависимости проекта, Ninja и для полной проверки Python 3.10 или новее и модуль Qt `offscreen`. В разных каталогах соберите обычную консоль с `NMSDK_DEVELOPER_EXAMPLE=OFF` и учебные приложения с `NMSDK_DEVELOPER_EXAMPLE=ON`. Для исходной амплитуды выполните [roundtrip.py](../../Developer/PulseExample/tests/roundtrip.py) с `--console`, `--gui`, `--standard` и `--out evidence01` согласно руководству. Из рассмотренных способов только этот даёт ожидаемый `evidence01/summary.json`.
 
-Вкладка «Протокол» читает файл объёмом до 16 КиБ локально. Она сверяет входные данные, отрицательные случаи и три ряда по 24 отсчёта при сохранении и повторном открытии в консоли и Проектировщике. Проверка подтверждает согласованность представленного протокола. По нему одному нельзя установить факт исполнения программы. Ряд с уровнем 0,375 и отчёты компоновки нужны для отдельного сравнения. Они не подходят для этой формы. Результат в тетрадь не записывается.
+Форма «Протокол полной сборки» читает файл объёмом до 16 КиБ локально. Она сверяет входные данные, отрицательные случаи и три ряда по 24 отсчёта при сохранении и повторном открытии в консоли и Проектировщике. Проверка подтверждает согласованность представленного протокола. По нему одному нельзя установить факт исполнения программы. Ряд с уровнем 0,375 и отчёты компоновки нужны для отдельного сравнения. Они не подходят для этой формы. Результат в тетрадь не записывается.
 
 ---
 
@@ -480,10 +491,16 @@ To repeat step 4, use fresh copies of `Build/Example01`. On Windows run `.\Neuro
 
 Save a separate experiment record for each variant. Include the system, activation identifier, parameters and conclusions about pulse boundaries. Attach the exact `NCoursePulse.h` used (from `Sample01` for the control or the working directory root for the modified version), the `Build/result.json` report on Windows or `Run01/Build/build.json` on Linux, and the measured `Stimulus.Output.txt`. Record the SHA-256 digests of the header, build report, executable used and trace together in one row. Use `Get-FileHash -Algorithm SHA256 -LiteralPath $Path` in PowerShell or `sha256sum "$path"` in Bash for each file, substituting its full path. The project files alone cannot identify the factor applied in the code.
 
+### Checking measurements in the browser
+
+In the updated portal choose the installed Developer route in lesson 10 and select your operating system. The first calculation uses the tested 0.0.0.20 instructions. The original 0.0.0.20 archives still contain the earlier report form for `summary.json` only. The new form requires a rebuilt portal.
+
+Open the Report tab, select the original class and load the working copy's `StatisticLog/Stimulus.Output.txt`. Compare ticks 4 and 5, then 12 and 13. Explain the falling edge. Select the halved output while keeping the control file. The first mismatch should occur at tick 2. Load the file from `Half01` to verify all 24 samples, then clear the measurements. The browser checks the tick, start time and output locally, accepting decimal points or commas. File size is limited to 16 KiB. No result is written to the workbook. Agreement alone cannot establish provenance.
+
 ### 7. When to switch to full sources
 
-To register another class, modify the engine or produce `summary.json` for the Report tab, proceed to the [source project guide](../../Developer/PulseExample/README.md). Use `Developer/PulseExample/SourceVersion.json` to match the revision and its submodules. Run the Build tab commands at the full project root. The installed example's `CMakeLists.txt` is for step 5. Do not copy it over the source project file.
+To register another class, modify the engine or produce `summary.json` for the Report tab, proceed to the [source project guide](../../Developer/PulseExample/README.md). Use `Developer/PulseExample/SourceVersion.json` to match the revision and its submodules. Run the full-source commands on the Build tab at the full project root. The installed example's `CMakeLists.txt` is for step 5. Do not copy it over the source project file.
 
 Prepare C++20, Qt, project dependencies, Ninja and, for the complete check, Python 3.10 or later and the Qt `offscreen` plugin. In separate directories build a standard console with `NMSDK_DEVELOPER_EXAMPLE=OFF` and teaching applications with `NMSDK_DEVELOPER_EXAMPLE=ON`. With the original amplitude run [roundtrip.py](../../Developer/PulseExample/tests/roundtrip.py) with `--console`, `--gui`, `--standard` and `--out evidence01` as documented. Of the workflows in this guide, only this one produces the expected `evidence01/summary.json`.
 
-The tab reads a file of up to 16 KiB locally. It checks the input data, negative cases and three traces of 24 samples each, recorded while saving the project and when reopening it in the console and Designer. This confirms consistency of the submitted report. The file alone cannot establish that the program ran. Keep the 0.375 trace and link reports for the separate comparison. They are unsuitable for this form. No result is recorded in the workbook.
+The full build report form reads a file of up to 16 KiB locally. It checks the input data, negative cases and three traces of 24 samples each, recorded while saving the project and when reopening it in the console and Designer. This confirms consistency of the submitted report. The file alone cannot establish that the program ran. Keep the 0.375 trace and link reports for the separate comparison. They are unsuitable for this form. No result is recorded in the workbook.

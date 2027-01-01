@@ -52,7 +52,7 @@ def inspect(files):
 CHECK = r"""
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-const data=JSON.parse(readFileSync(0,'utf8'));
+const {fingerprints:data,guide}=JSON.parse(readFileSync(0,'utf8'));
 const m=await import('data:text/javascript;base64,'+readFileSync(process.argv[1]).toString('base64'));
 assert.deepEqual(m.example,{S:2,W:3,P:8,A:0.75});
 assert.deepEqual(m.inputs,data);
@@ -82,6 +82,37 @@ for(const win of [true,false]){
     path+'Console'+suffix+' --gui '+path+suffix+' --standard build-standard01/runtime/Release/NeuroModelerConsole'+suffix+' --out evidence01');
 }
 const sha='a'.repeat(64), row=Array(3).fill([0,0,.75,.75,.75,0,0,0]).flat();
+const rows=row.map((v,k)=>String(k).padStart(8,'0')+' '+k/1000+' \t'+v+'\t\t');
+for(const half of [false,true]) {
+  const values=row.map(v=>half?v/2:v);
+  const text=rows.join('\r\n').replaceAll('0.75',String(values[2]));
+  for(const sample of [text,'\ufeff'+text.replaceAll('.',',')+'\r\n']) {
+    assert.deepEqual(m.readSignal(sample),{values});
+    assert.equal(m.compareSignal(values,half).first,-1);
+    assert.equal(m.compareSignal(values,!half).first,2);
+  }
+  for(const k of [0,2,5,13,22,23]) {
+    const changed=[...values]; changed[k]=k===5?values[2]:0.25;
+    const diff=m.compareSignal(changed,half);
+    assert.equal(diff.first,k);
+    if(k===5) assert.match(diff.message,/границ/);
+  }
+  const commands=m.installedCommands(!half);
+  for(const block of Object.values(commands)) assert(guide.includes('\n'+block+'\n'),'Command differs from InstalledPractice.md');
+  assert.match(commands.run,/developer-console/);
+  assert.match(commands.gui,/developer-gui/);
+  assert.match(commands.half,/NCoursePulse.h/);
+  assert(!Object.values(commands).join(' ').toLowerCase().includes('python'));
+}
+const changes=['','0002 0.002','2 0.002 0.75 1','2 0.002 NaN','2 0.002 0x1','1 0.002 0.75',
+               '2.0 0.002 0.75','2 0.002000000002 0.75','2 0.002 -0.5','2 0.002 1.1','2 0.002 0.75\0'];
+for(const cell of changes) {
+  const changed=[...rows];changed[2]=cell;
+  assert.match(m.readSignal(changed.join('\n')).error,/Строка 3/);
+}
+for(const size of [0,23,25]) assert.match(m.readSignal([...rows,...rows].slice(0,size).join('\n')).error,/24/);
+assert.deepEqual(m.readSignal(rows.join('\n').replace('0.002','0.0020000000005')),{values:row});
+
 const report={inputs:{},samples:{save:[...row],console:[...row],designer:[...row]},
   executables:{preflight:sha,save:sha,'invalid-width':sha,console:sha,designer:'b'.repeat(64),missing:'c'.repeat(64)},
   standard:{code:1,missing:'NCoursePulse'},invalid_width:{check_config:0,diagnostic:true,accepted_by_course:false}};
@@ -97,7 +128,7 @@ const bad=[r=>delete r.standard, r=>r.standard.code=0, r=>r.invalid_width.accept
 for(const change of bad){
   const copy=JSON.parse(JSON.stringify(report));change(copy);assert(m.reportProblem(copy),String(change));
 }
-console.log(JSON.stringify({shapes:checks,invalidShapes:12,series:3,samplesPerSeries:24,rejectedReports:bad.length}));
+console.log(JSON.stringify({shapes:checks,invalidShapes:12,series:3,samplesPerSeries:24,rejectedReports:bad.length,signalVariants:2,rejectedSignals:changes.length+3}));
 """
 
 
@@ -109,5 +140,6 @@ if __name__ == '__main__':
     args=parser.parse_args()
     fingerprints=inspect(source(args.example))
     module=ROOT/'App/ResearchPortal/web/course-developer.js'
+    guide=(ROOT/'Docs/ResearchPortal/InstalledPractice.md').read_text('utf8').split('## EN')[0]
     subprocess.run([args.node,'--input-type=module','-e',CHECK,str(module)],
-                   input=json.dumps(fingerprints).encode(),check=True)
+                   input=json.dumps(dict(fingerprints=fingerprints,guide=guide)).encode(),check=True)
