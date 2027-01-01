@@ -36,3 +36,4 @@ endif()
 
 include("${CMAKE_CURRENT_LIST_DIR}/Lite.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/Setup.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/SetupHttps.cmake")
