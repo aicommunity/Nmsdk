@@ -80,6 +80,8 @@
 
 [Установка и восстановление](Delivery.md) показывает, для каких сборок проверены запуск, обновление и сохранность результатов. [Ведомость](DeliveryEvidence.json) связывает архивы с измерениями и отмечает ограничения чистых систем.
 
+[Прямые расчёты между рабочими местами и серверами](NetworkTrials.md) показывают, как проверены остановка службы, восстановление задания и независимый повтор.
+
 [Практикум C++](Developer.md) связывает прогноз сигнала с регистрацией компонента, отладкой и расчётом на другой машине.
 
 [Протокол проверки переноса навыка](Transfer.md) разделяет прогноз исследователя, выполнение незнакомого эксперимента и объяснение результата. Наблюдатель выдаёт участнику только один лист задания.
@@ -202,6 +204,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Practice evidence](Practice.md) explains separate checks for the browser, desktop, console and remote services.
 
 [Installation and recovery](Delivery.md) links the [trial evidence](DeliveryEvidence.json) to package versions and describes the clean-system limitations.
+
+[Direct network trials](NetworkTrials.md) cover service restart, reconnection and independent local results.
 
 The [C++ exercise](Developer.md) traces a pulse source from a prediction to registration, debugging and a remote run.
 
