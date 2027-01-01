@@ -18,7 +18,7 @@
 
 [Первый разбор Fig5](Portal.md) открывается локально. [Методическая проверка](Fig5Method.md) объясняет критерии измерения и интерпретации. [Отчёт этапа 04](PortalValidation.md) содержит результаты проверок серверов и браузеров.
 
-[Диспетчер и независимый расчёт Fig5](Dispatcher.md) описывают запуск, повторное подключение и численную проверку.
+[Диспетчер и независимый расчёт Fig5](Dispatcher.md) описывают запуск, повторное подключение и численную проверку. [От публикации к собственному эксперименту](ArticleRoutes.md) показывает, где найти результаты Fig5 и Iris2022 в текущей редакции.
 
 [Список открытых окон](Desktop.md) показывает, как различать процессы NeuroModeler и рабочие области внутри одного приложения.
 
@@ -163,7 +163,7 @@ After each verified integration merge, run `python -B Scripts/ResearchPortal/pro
 
 Run the commands above from the SDK root with Python 3.10 or later. A valid ledger may still contain unfinished work. Use `--require 15` to enforce acceptance before integration. Completed, failed and reviewed checks need a relative evidence path and an LF-normalized SHA-256 digest. Skipped and unsuccessful checks cannot satisfy acceptance.
 
-The [background Fig5 guide](Dispatcher.md) covers the dispatcher, console, portal and recovery tests.
+The [background Fig5 guide](Dispatcher.md) covers the dispatcher, console, portal and recovery tests. [From an article to a personal run](ArticleRoutes.md) describes the current Fig5 and Iris2022 links.
 
 The [calculation guide](Manual.md) describes help in the portal, native dialogs, menus and console. See [help coverage](ManualCoverage.md) for the scope of the checks.
 
