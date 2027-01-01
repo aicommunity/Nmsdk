@@ -140,6 +140,46 @@ class Delivery(unittest.TestCase):
             self.assertEqual([row[k] for k in ("files", "signals", "samples", "invalid", "large")],
                              [18, 2720, 97, 14, 7])
 
+    def test_open_project_and_course_record(self):
+        d = self.data
+        r = d["projectTransfer"]["openWindows"]
+        self.assertIs(r["userTrial"], False)
+        self.assertIs(r["testOnly"], True)
+        self.assertEqual(r["blocked"], {k:dict(status="busy",exit=75) for k in ("portal","designer")})
+        self.assertEqual((r["journal"]["exercise"], r["journal"]["attempts"]), ("04a", 1))
+        self.assertEqual(r["journal"]["attempt"], "f5d1540427303a7adf57d15880a9b6bf6435ce249dffdfe48dd90da92b25cee1")
+        self.assertEqual(r["saved"], dict(files=7, amplitudeBefore=1, amplitude=.375, channelIndex=0,
+            sameDirtyStateAcrossRefusal=True, reopenedClean=True,
+            sha256="1d520b8cfb3b4539859d95f898c0eb904a0b5d932d4f7548923fd4cdeddf3571"))
+        self.assertEqual(set(r["packages"]), set(VERSIONS[1:]))
+        slots = []
+        for v in VERSIONS[1:]:
+            m, receipt = d["packages"]["Win"][v], r["packages"][v]
+            slots.insert(0, m["layoutSha256"]+"b")
+            self.assertEqual(receipt["layoutSha256"], m["layoutSha256"])
+            self.assertEqual(receipt["fullSha256"], m["Full"]["sha256"])
+            self.assertEqual(receipt["current"], pointer(slots))
+            self.assertEqual(receipt["guiExit"], 93)
+            self.assertEqual(receipt["portalExit"], 93 if v == VERSIONS[1] else 0)
+
+    def test_prior_installer_is_data(self):
+        d = self.data
+        a = d["projectTransfer"]["archive"]
+        self.assertEqual(a["legacy"], "f2c16819103670b086953cdb2a7efee8d033ff13013cab326eaf4c70335cfcde")
+        self.assertEqual(a["full"], d["installed"]["Win"]["archive"])
+        self.assertEqual(a["embedded"]["layoutSha256"], d["installed"]["Win"]["pair"]["layoutSha256"])
+        self.assertEqual(a["reference"], d["reference"])
+        self.assertEqual(a["signals"], d["installed"]["Win"]["signals"])
+        self.assertEqual(a["transfer"], ["created","identical"])
+        self.assertEqual([a[k] for k in ("calls","legacyFiles","backupFiles","protected")], [22,11,19,11])
+        self.assertEqual(a["refusals"], dict(missing=1, relative=1, **{"occupied-refused":65}))
+        self.assertEqual(a["relativeSibling"], "rejected-while-present")
+        self.assertEqual([a["personal"][k] for k in ("rows","highTicks")], [3200,16])
+        for k in ("sourceUnchanged","rolledBack","removed"):
+            self.assertIs(a[k], True)
+        for k in ("realLegacyInstall","cleanSystemProven","distributionAuthorized"):
+            self.assertIs(a[k], False)
+
     def test_record_limitations(self):
         vm = self.data["cleanWindows"]
         self.assertIs(vm["accepted"], False)
