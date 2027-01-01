@@ -85,6 +85,7 @@ function(nmsdk_public_checks)
     endif()
     add_executable(PublicRegistryProbe
         Tests/Integration/ResearchPortal/PublicRegistryProbe.cpp
+        Tests/Integration/ResearchPortal/PublicStdpCheck.cpp
         Libraries/Libraries.cpp
         Rdk/Core/Application/UEngineControl.cpp Rdk/Core/Application/UServerTransportTcp.cpp
         Rdk/Core/Application/UProjectDeployer.cpp
@@ -100,15 +101,16 @@ function(nmsdk_public_checks)
     add_test(NAME PublicProfile.Resources COMMAND ${_nm_prepare} --verify ${_images}
         --runtime "$<TARGET_FILE_DIR:NeuroModeler>" --portal "$<TARGET_FILE_DIR:NeuroModelerPortal>")
     add_test(NAME PublicProfile.Registry COMMAND PublicRegistryProbe "${NMSDK_PUBLIC_ROOT}")
+    add_test(NAME PublicProfile.Stdp COMMAND PublicRegistryProbe --check-stdp)
     add_test(NAME PublicProfile.Rejections COMMAND "${Python3_EXECUTABLE}" -B
         "${_nm_rules}/test_public_profile.py" --source "${CMAKE_SOURCE_DIR}" --assets "${NMSDK_PUBLIC_ROOT}")
     add_test(NAME PublicProfile.Portal COMMAND "${Python3_EXECUTABLE}" -B
         "${_nm_rules}/test_public_portal.py" --source "${CMAKE_SOURCE_DIR}" --assets "${NMSDK_PUBLIC_ROOT}"
         --portal "$<TARGET_FILE:NeuroModelerPortal>")
-    set_tests_properties(PublicProfile.Resources PublicProfile.Registry PublicProfile.Rejections PublicProfile.Portal
+    set_tests_properties(PublicProfile.Resources PublicProfile.Registry PublicProfile.Stdp PublicProfile.Rejections PublicProfile.Portal
         PROPERTIES TIMEOUT 150)
     if(WIN32)
-        set_tests_properties(PublicProfile.Registry PROPERTIES
+        set_tests_properties(PublicProfile.Registry PublicProfile.Stdp PROPERTIES
             ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:NeuroModelerConsole>")
     endif()
 endfunction()

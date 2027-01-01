@@ -2164,5 +2164,67 @@
         }
       }
     }
+  },
+  "trainerDiagnostics": {
+    "version": "0.0.0.8",
+    "pulseMerge": "4ec2ee09b4b45c300f896e7150173c46279c2077",
+    "source": "d11b217d41ece63c4ebda3a29847fd292e41c8f30e0ae0bbb9b826cda2d3e1e9",
+    "profile": "c102a9227aa9c355ef8c158212a4859ba7b6bc04892e92d8219ca5bd660bae8b",
+    "assets": "789667d6479ae22b534b1498168cb85d8838fc45622a773850ff883a31da545b",
+    "assetFiles": 2350,
+    "classTested": "NSynapseTrainerStdpClassicDiscrete",
+    "callsSharingTrace": 7,
+    "otherRulesMeasured": false,
+    "windowsTrial": "23519eb2f0188db5f75dfa73b8bdc4bdac2d3502f102be641aa04ba99dbdccd4",
+    "windowsReport": "ebbf33a7a35907c1b18c78edc1fbfd4de266b287230da88323cb015ba77f5ccf",
+    "linuxReport": "a9e3bac21db64a51b2e9b5f063bf827653645dac6936abafb33850e956215b67",
+    "builds": {
+      "Win": {
+        "developer": false,
+        "tests": "65313931e617ebc2f4759d9a2542eb7a29ed3cd764349262623dd55e6887cb8e",
+        "passed": 5,
+        "programs": 6,
+        "previousRejected": [
+          "NeuroModeler.exe",
+          "NeuroModelerConsole.exe",
+          "PublicRegistryProbe.exe"
+        ]
+      },
+      "L12": {
+        "developer": true,
+        "tests": "8e01bff7bd9ab48dc5a472079d29ea4f02564ac4147c3560b4d811295561b494",
+        "passed": 5,
+        "programs": 3
+      }
+    },
+    "numerical": {
+      "absoluteTolerance": 1e-14,
+      "intervalMs": [
+        10,
+        -20
+      ],
+      "defaultChanges": [
+        0.0017962863338449333,
+        -0.001812484917972827
+      ],
+      "additiveChanges": [
+        0.36787944117144233,
+        -0.36787944117144233
+      ],
+      "limits": [
+        -2,
+        2
+      ],
+      "sharedOutput": "dcf895e685960eefcfc1befaecf25af7423603d7f87346efb7eef079fd6d3f52",
+      "captures": {
+        "Captured": 0,
+        "Default": 0,
+        "Public": 0,
+        "Internal": 2
+      }
+    },
+    "kitsRebuilt": false,
+    "otherPathsReviewedForRelease": false,
+    "releaseAuthorized": false
   }
 }
