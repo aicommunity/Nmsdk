@@ -1,8 +1,11 @@
 """Check the evidence from the technical trial without rerunning the scientific models."""
+import csv
+from collections import Counter, defaultdict
 from pathlib import Path
 import unittest
 
-from layout import load, sha
+from layout import digest, load, sha
+from saved_differences import COLUMNS
 
 DOCS = Path(__file__).resolve().parents[1]/'Docs/ResearchPortal'
 
@@ -48,6 +51,41 @@ class SavedChecks(unittest.TestCase):
             x = changes[prefix+'StructTrain/XOR/Project.ini']
             self.assertEqual(x['added'] + x['removed'], 0)
             self.assertEqual(x['nodes']['removed'], ['Model.Classifier.OrNeuron1.Soma1.InhSynapse1'])
+
+    def test_each_recorded_difference(self):
+        src = DOCS / 'SavedDifferences.csv'
+        self.assertEqual(digest(src.read_bytes().replace(b'\r\n', b'\n')),
+                         '0b78033912b98b0cc5df0d4e5841f1575ed6f2c7f59e35fce3172e3782863c50')
+        with src.open(encoding='utf-8', newline='') as stream:
+            reader = csv.reader(stream)
+            self.assertEqual(tuple(next(reader)), COLUMNS)
+            rows = list(reader)
+        ref = self.proof['platforms']
+        self.assertEqual(len(rows), ref['changedNumbers'])
+        self.assertEqual(len({tuple(r[:3]) for r in rows}), len(rows))
+        pairs = defaultdict(list)
+        for project, key, index, left, right, delta, relative in rows:
+            x, y = float(left), float(right)
+            self.assertGreater(int(index), 0)
+            self.assertNotEqual(x, y)
+            self.assertEqual(float(delta), y-x)
+            self.assertEqual(float(relative), abs(y-x) / max(abs(x), abs(y)))
+            pairs[project].append((key, index, x, y))
+        self.assertEqual(sorted(pairs), ref['affectedProjects'])
+        for project in ref['affectedProjects']:
+            if project.endswith('/B/project.ini'):
+                self.assertEqual(pairs[project], pairs[project.replace('/B/', '/C/')])
+        fields = {(r[0], r[1]) for r in rows}
+        self.assertEqual(Counter(k.rsplit('/', 1)[1] for _, k in fields), ref['changedFields'])
+        self.assertEqual(max(float(r[-1]) for r in rows), ref['maxRelative'])
+        peak = [r for r in rows if float(r[-1]) == ref['maxRelative']]
+        self.assertEqual(Counter(tuple(r[0].split('/')[-3:-1]) for r in peak),
+                         {('61', 'B'): 13, ('61', 'C'): 13})
+        expected = {(f'Model.Subject.Neuron.Dendrite3_{i}.ExcChannel/Resistance', '1')
+                    for i in range(1, 13)}
+        expected.add(('Model.Subject/AutoPresetResistance', '3'))
+        self.assertEqual({(r[1], r[2]) for r in peak}, expected)
+        self.assertEqual({(r[3], r[4]) for r in peak}, {('335842299.7506916', '335842299.75058615')})
 
     def test_platform_comparison(self):
         r = self.proof['platforms']
