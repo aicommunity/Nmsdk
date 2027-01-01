@@ -11,6 +11,7 @@
 #include "UModernDiagramNodeItem.h"
 #include "UiDensity.h"
 #include "UGuiModelSnapshot.h"
+#include "WatchNavigationChecks.h"
 #include <QApplication>
 #include <QDir>
 #include <QJsonArray>
@@ -62,7 +63,7 @@ bool same(const Pose& a,const Pose& b) {
            std::abs(a.center.x()-b.center.x())*a.scale<2.1 &&
            std::abs(a.center.y()-b.center.y())*a.scale<2.1;
 }
-void run(const QString& profile,bool patched,const QString& input,bool repeat) {
+void run(const QString& profile,bool patched,const QString& input,bool repeat,bool watch) {
     const QDir work(profile+"/local/runtime/Release");
     const auto storage=profile+"/local/Configs";
     check(QDir().mkpath(work.path()) && QDir().mkpath(storage),"test paths");
@@ -129,7 +130,7 @@ void run(const QString& profile,bool patched,const QString& input,bool repeat) {
         early.resize(260,160);
     }
     pump();
-    if(!repeat) {
+    if(!repeat && !watch) {
         const auto empty=storage+"/Empty";
         check(QDir().mkpath(empty) && app.CreateProject(native(empty+"/project.ini"),"Model"),"empty project");
         RDK::UIVisualControllerStorage::UpdateInterface(true);
@@ -141,6 +142,12 @@ void run(const QString& profile,bool patched,const QString& input,bool repeat) {
         std::puts("CHECK empty and close during startup");
     }
     open("A");
+    if(watch) {
+        WatchNavigation::exercise(host,app,*diagram,view);
+        close();
+        host.hide();
+        return;
+    }
     if(repeat) {
         const auto saved=observe(view,"new_process_a");
         check(std::abs(saved.scale-1.7)<1.e-6,"new process did not restore zoom");
@@ -276,8 +283,9 @@ int main(int argc,char** argv) try {
     ui.setProperty("uiTestIni",profile+"/settings.ini");
     check(ui.platformName()=="offscreen","offscreen required");
     qRegisterMetaType<NMSDK::UGuiSnapshotPtr>("NMSDK::UGuiSnapshotPtr");
-    check(ui.arguments().at(1)=="patched" || ui.arguments().at(1)=="repeat","invalid test mode");
-    run(profile,true,ui.arguments().at(2),ui.arguments().at(1)=="repeat");
+    const auto mode=ui.arguments().at(1);
+    check(mode=="patched" || mode=="repeat" || mode=="watch","invalid test mode");
+    run(profile,true,ui.arguments().at(2),mode=="repeat",mode=="watch");
     return 0;
 } catch(const std::exception& e) {
     std::fprintf(stderr,"DiagramFitTest failed %s\n",e.what());

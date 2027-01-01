@@ -25,4 +25,19 @@ elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
         endif()
     endforeach()
 endif()
+foreach(_language ru en)
+    set(_watch_check "ResearchPortal.DiagramFit.Watch.${_language}")
+    add_test(NAME ${_watch_check}
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/diagram_fit.py"
+            --driver "${CMAKE_BINARY_DIR}/runtime/Release/DiagramFitTestLive01${CMAKE_EXECUTABLE_SUFFIX}"
+            --project "${CMAKE_SOURCE_DIR}/Bin/Configs/SpikeSamples/NM-Neurons/Article2022/Fig5"
+            --watch ${_language})
+    set_tests_properties(${_watch_check} PROPERTIES FIXTURES_REQUIRED DiagramFit TIMEOUT 90)
+    get_property(_watch_env TEST ResearchPortal.DiagramFit.Viewport PROPERTY ENVIRONMENT_MODIFICATION)
+    if(_watch_env)
+        set_property(TEST ${_watch_check} PROPERTY ENVIRONMENT_MODIFICATION "${_watch_env}")
+    endif()
+endforeach()
+unset(_watch_env)
+unset(_watch_check)
 unset(_fit_probe)

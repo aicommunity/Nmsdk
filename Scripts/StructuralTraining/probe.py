@@ -129,7 +129,8 @@ elif args.course_designer:
     entry = root / "Tests/Integration/ResearchPortal/DesignerPracticeTest.cpp"
     text = f'#include "{entry.as_posix()}"\n'
 elif args.diagram_fit:
-    text=(root / 'Tests/Integration/ResearchPortal/DiagramFitTest.cpp').read_text(encoding='utf-8')
+    entry = root / "Tests/Integration/ResearchPortal/DiagramFitTest.cpp"
+    text = f'#include "{entry.as_posix()}"\n'
 elif args.diagram or args.tools_help:
     name = 'ProxyHelpTest.cpp' if args.diagram else 'ToolsHelpTest.cpp'
     if args.other_tools_help: name='OtherToolsHelpTest.cpp'
