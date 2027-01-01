@@ -70,11 +70,15 @@ forms.add_argument("--course-designer", action="store_true")
 forms.add_argument("--course-palette", action="store_true")
 parser.add_argument("--palette-run", action="store_true", help="Run the previously linked course palette test")
 parser.add_argument("--palette-image", type=Path, help="Optional new PNG for --palette-run")
+parser.add_argument("--fig5-plots", type=Path, nargs=3, metavar=("ZIP", "TRACE", "OUTPUT"),
+                    help="Check a downloaded Fig5 project against the corresponding server trace")
 parser.add_argument("--designer-case", help="Run one case of an already built --course-designer probe")
 parser.add_argument("--watch",action="store_true")
 parser.add_argument("--lab",action="store_true")
 parser.add_argument("--labbench",action="store_true")
 args=parser.parse_args()
+if args.fig5_plots and (not args.course_designer or args.designer_case is not None):
+    parser.error("--fig5-plots requires --course-designer without --designer-case")
 if args.designer_case is not None and not args.course_designer:
     parser.error("--designer-case requires --course-designer")
 if (args.palette_run and not args.course_palette) or (args.palette_image and not args.palette_run):
@@ -127,6 +131,11 @@ if args.course_palette:
     text = ('#ifndef NMSDK_DEVELOPER_EXAMPLE\n#error Enable NMSDK_DEVELOPER_EXAMPLE in the GUI build\n#endif\n'
             '#define NMSDK_COURSE_PALETTE_TEST\n' + f'#include "{entry.as_posix()}"\n')
 elif args.course_designer:
+    if args.fig5_plots:
+        from fig5_plots import check_download
+        binary = build / "runtime/Release" / (target + (".exe" if os.name == "nt" else ""))
+        check_download(private_process, binary, *args.fig5_plots)
+        raise SystemExit
     if args.designer_case is not None:
         designer_case(build / "runtime/Release" / (target + (".exe" if os.name == "nt" else "")),
                       args.designer_case)
