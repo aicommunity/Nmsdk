@@ -101,6 +101,11 @@ def check_guards(policy, read):
 
 def check_units(policy, read, names, developer):
     units=policy['code']
+    required={'Libraries/Libraries.cpp'}
+    if developer:
+        required.update(COURSE+name for name in ('Factory.cpp','Factory.h','DeveloperLibrary.h',
+                                                  'NCoursePulse.h','PulseShape.h'))
+    need(required <= set(units),'Unchecked library registration')
     need({CORE+name for name in policy['pulse'] if name!='NPulseLibrary.cpp'} <= set(units),
          'Unchecked compilation unit')
     for path,signature in units.items():

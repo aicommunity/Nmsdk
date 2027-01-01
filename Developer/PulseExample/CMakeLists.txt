@@ -1,10 +1,3 @@
-# Entered only in a dedicated developer tree. The library registration lives in
-# Libraries.cpp, which the two production targets compile independently.
-function(nmsdk_enable_course_source target)
-    target_compile_definitions(${target} PRIVATE NMSDK_DEVELOPER_EXAMPLE)
-    target_sources(${target} PRIVATE DeveloperLibrary.h NCoursePulse.h PulseShape.h)
-endfunction()
-
 nmsdk_enable_course_source(NeuroModeler)
 nmsdk_enable_course_source(NeuroModelerConsole)
 add_subdirectory(compat)
@@ -51,6 +44,11 @@ if(Python3_Interpreter_FOUND)
         COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/roundtrip.py"
             --console "$<TARGET_FILE:NeuroModelerConsole>" --gui "$<TARGET_FILE:NeuroModeler>" ${_standard})
     set_tests_properties(Developer.CoursePulse.Project PROPERTIES TIMEOUT 340)
+    if(WIN32)
+        # The test runs a private copy without the deployed application's qt.conf.
+        set_tests_properties(Developer.CoursePulse.Project PROPERTIES ENVIRONMENT
+            "QT_QPA_PLATFORM_PLUGIN_PATH=$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>/../plugins/platforms;QT_QPA_FONTDIR=$ENV{SystemRoot}/Fonts")
+    endif()
 else()
     message(STATUS "Developer.CoursePulse.Project requires Python 3.10 or later")
 endif()

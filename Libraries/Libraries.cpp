@@ -1,10 +1,7 @@
 #include "Libraries.h"
 
 #ifdef NMSDK_DEVELOPER_EXAMPLE
-#include "../Developer/PulseExample/DeveloperLibrary.h"
-namespace {
-NMSDK::DeveloperLibrary developerLibrary;
-}
+#include "../Developer/PulseExample/Factory.h"
 #endif
 
 namespace RDK {
@@ -28,7 +25,7 @@ bool RDK_CALL RdkLoadPredefinedLibraries(std::list<RDK::ULibrary*> &libs_list)
 
  libs_list.push_back(&NMSDK::PulseLibrary);
 #ifdef NMSDK_DEVELOPER_EXAMPLE
- libs_list.push_back(&developerLibrary);
+ libs_list.push_back(&LocalCourse::library());
 #endif
  #ifndef NMSDK_DEBUG
  #ifndef NO_MOTION_CONTROL

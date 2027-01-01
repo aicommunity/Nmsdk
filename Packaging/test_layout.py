@@ -189,7 +189,9 @@ class Inventory(unittest.TestCase):
             self.assertFalse(any(s.endswith(('/History.xml','/settings.qt','.py')) for s in files))
             self.assertEqual([s for s in files if s.endswith('/Naming.json')],['Bin/ClDesc/PulseLibrary/Naming.json'])
             self.assertEqual(sum(f['root']=='assets' and s.startswith('Bin/') and s==f['path'] for s,f in files.items()),2348)
-            self.assertEqual(sum(s.startswith('Developer/PulseExample/') for s in files),18)
+            self.assertEqual(sum(s.startswith('Developer/PulseExample/') for s in files),20)
+            for name in ('Factory.cpp','Factory.h'):
+                self.assertEqual(files['Developer/PulseExample/'+name]['root'],'source')
             self.assertEqual(sum(f['root']=='baseBuild' for f in files.values()),5)
             self.assertEqual(sum(f['root']=='developerBuild' for f in files.values()),3)
             self.assertEqual(sum('/Styles/' in s for s in files),18)

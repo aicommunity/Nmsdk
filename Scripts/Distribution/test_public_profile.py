@@ -38,6 +38,19 @@ def suite(source, target, read):
             with self.assertRaises(ValueError):
                 profile.check_units(policy,lambda key:read(key)+b'\n// changed\n',names,False)
 
+        def test_course_factory(self):
+            for name in ('Factory.cpp','Factory.h'):
+                path=profile.COURSE+name
+                wrong=deepcopy(policy)
+                del wrong['code'][path]
+                with self.assertRaisesRegex(ValueError,'Unchecked library registration'):
+                    profile.check_units(wrong,read,names,True)
+                if (target/profile.COURSE).exists():
+                    def changed(key):
+                        return read(key)+(b'\n// changed\n' if key==path else b'')
+                    with self.assertRaisesRegex(ValueError,'Unreviewed registration'):
+                        profile.check_units(policy,changed,names,True)
+
         def test_published_addresses(self):
             self.assertEqual(len(names),3)
             regular={(lib,name) for lib,name,_ in policy['classes']}
