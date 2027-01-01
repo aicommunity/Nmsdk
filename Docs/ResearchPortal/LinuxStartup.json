@@ -1,0 +1,302 @@
+{
+  "Fig5": {
+    "columns": [
+      "t0",
+      "t1",
+      "CSNM.Output[0]",
+      "CSNM.Output[1]",
+      "CSNM.Output[2]",
+      "IaF.Output[0]",
+      "IaF.Output[1]",
+      "IaF.Output[2]",
+      "PGenerator.Output"
+    ],
+    "console": "d287549b1f2c6a7994d047d411627f100cce84fba76970cbfb2a1f9ed6ba4cfc",
+    "control": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+    "derived": [
+      "t1=t0+1/8000"
+    ],
+    "hz": 8000,
+    "rows": 3200
+  },
+  "applications": "0.0.0.7",
+  "archiveCheck": {
+    "Lite": {
+      "changed": 65,
+      "extra": 65,
+      "restored": 0,
+      "startup": 0,
+      "writable": 65
+    },
+    "command": "--help",
+    "system": "Ubuntu 22.04.5 LTS"
+  },
+  "inputArchives": {
+    "Full": "091a1b5821cc6dfa0087a729c195afe4912b21cdba32f9c7cda050cabee78688",
+    "Lite": "7bb89ade1764f778bbb0e38321919090793babd9b02d54feb854d6fe81477797",
+    "Standalone": "569b94a9d8942651636244857ae8132329387f1530dc0748ac7d284862a36fb9"
+  },
+  "inputs": {
+    "Base19.json": "c23d30b05b8e9237a6dc8ec4ff4a410b1292b6a94254d3f2c633d3722d7ca440",
+    "Desktop04.json": "9a8b01a8e6394f69e5d4de97400a34d473c8fa6da2847cda9dcc9bf14b583ad6",
+    "Profile04.json": "eb7e954d3ee89a2908d91acfa6225e3154a462cbc33c0639b7a9a66342fc0478",
+    "StartNeuroModeler.in": "9d574454168908e1929828216db64c41ba2641d1d4765d4ed4f642980ed6e972",
+    "boot_media.py": "ce50f5c120c7165539ab61c785328cbda3ce2d71ace6500b5fbf3844da8af1a0",
+    "check_base.py": "bcaf4ce94d230dbffc4dbaa3eaeafe6e36d8a6fe2bd0445a00d94225d6097f66",
+    "fonts.conf": "bd181a986ce3398087b5569c294dfc75db9b7df941b9036050a0316dcc9cf21d"
+  },
+  "localTest": true,
+  "media": {
+    "Full": {
+      "bytes": 611251529,
+      "files": 90,
+      "gzip": {
+        "bytes": 244415637,
+        "sha256": "db399e4caae9292ad37d4466a0177b70e85c856d455c2e87f228c473b551a4fc"
+      },
+      "inventory": "e7613b4e14b24be7412066bd44972f0e657b7585abbe52631cb1d22f0dc7c1ca",
+      "layout": "e56e28501f56e74dd47f0e9758b802d507229ab3e5dc20675a06158968361630",
+      "setup": "938129f64ff6103aa9a885c12b83e2011e1fd7da93a7734aafb7f00f581e5032",
+      "start": "bd081fa91935fbea84d69d21ab3fa19e3baa3c764e67b74f6704cb38099b26b0"
+    },
+    "Lite": {
+      "bytes": 77876256,
+      "files": 78,
+      "gzip": {
+        "bytes": 31255199,
+        "sha256": "f5604b0622c2751828b0bec43d10a2be0f1dbe54b241c45e9f122aea08d02246"
+      },
+      "inventory": "03fabcf1066b2affaf2bed85d2235ac849a329b8a65d4e6fc80c513be1f1bf5f",
+      "layout": "e56e28501f56e74dd47f0e9758b802d507229ab3e5dc20675a06158968361630",
+      "setup": "938129f64ff6103aa9a885c12b83e2011e1fd7da93a7734aafb7f00f581e5032",
+      "start": "b19da7f54ded04593321fac4d53ffafc98ece428447ef4a742a9298b407e63e2"
+    },
+    "Standalone": {
+      "bytes": 293943287,
+      "files": 81,
+      "gzip": {
+        "bytes": 104171087,
+        "sha256": "a809d24cd99349d0cd908268a8b8b0072c66c6665d0d13dcaed4c6d4309ba964"
+      },
+      "inventory": "87e604e32bfe617e3318445074b3e944cbe4f8295b1ac16085b74699bfefce97",
+      "layout": "70625b74d4fb4d6510cea1f5e7d865cc35a4e11b86727bb1fbf69b647626471b",
+      "setup": "938129f64ff6103aa9a885c12b83e2011e1fd7da93a7734aafb7f00f581e5032",
+      "start": "8f432875c8e7a8ad9aa54c0abbabaf7f356da1249506f7b1e4c3c9bc094f14c0"
+    }
+  },
+  "qt": "6.2.4",
+  "records": {
+    "compression/report.json": "bd5ef8b502dfa44f2d1cf2f3563a4c5fe1984740c7eee307fbf1ad4d5e7408a7",
+    "fig5/comparison.json": "436c80a34f2d3eabd04a997c295ad56f8458917d8938cad5a57d566b797111c5",
+    "final/digests.json": "351a838ab7769ab185ec4f6a3a8d0d00f2a7f595d87e50e28e96cffae8e91f30",
+    "need02.json": "2d242289579235ed61e117e2e0026e3ffc373b80c76cd33e89df53776b7f88ca",
+    "test11.py": "5f66cc36cb3e3c4897c61228e5b79083fa9aac8e7574b8fac5185ce1aa08164f",
+    "transfer.json": "9e63fb7d6956fe57e793d20c557f28fa15cbf48904afc1c80fc9480a66f62c2c",
+    "wizardBases02/verified.json": "592ed34152ef46b49fa4b6e30aa7637e046be6424e19444c4b25251aa307efa1"
+  },
+  "releaseAuthorized": false,
+  "scope": "shared kernel, x86-64, private Ubuntu Base tests only",
+  "target": "linux-x64-qt6",
+  "ubuntu": {
+    "22.04": {
+      "Fig5": {
+        "inputsUnchanged": true,
+        "installationUnchanged": true,
+        "manifestSha256": "9bac8761082c5ed0b90ded7a7791c5ddf3aa73026be3e1ebfbdb9d581f44a348",
+        "returncode": 0,
+        "traceSha256": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e"
+      },
+      "archive": "ubuntu-base-22.04.5-base-amd64.tar.gz",
+      "glibc": "glibc 2.35",
+      "media": {
+        "Full": {
+          "activation": "eaed5c712b54f80263ae6e3fc808b7db494bdf6197e7beb420fca5c1efbbffe5d",
+          "commands": 12,
+          "failures": 0,
+          "files": 2773,
+          "log": "42f5cf3cc17e2d5cfe79bd6ae5123d77001174a5c0de6d649f7dc65776c6ac95"
+        },
+        "Lite": {
+          "activation": null,
+          "commands": 1,
+          "failures": 0,
+          "files": null,
+          "log": "266c754ac15c10bfdfdbc61da60670e3b1213c5ce25b44d56349547b67b28af1"
+        },
+        "Standalone": {
+          "activation": "70625b74d4fb4d6510cea1f5e7d865cc35a4e11b86727bb1fbf69b647626471bb",
+          "commands": 5,
+          "failures": 0,
+          "files": 2477,
+          "log": "77ac993bc66cdfc6027dc90f2dd6171df369b3fb9523e185acbea8a7bd851c5d"
+        }
+      },
+      "missingBefore": 10,
+      "python3": "absent",
+      "release": "22.04.5",
+      "sha256": "242cd8898b33ea806ef5f13b1076ed7c76f9f989d18384452f7166692438ff1a",
+      "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092",
+      "source": "https://cdimage.ubuntu.com/ubuntu-base/releases/22.04/release/",
+      "windows": {
+        "designer": {
+          "exit": 0,
+          "image": "2a37bfb99a3f3170f5bfbe9b025b5fb1621a6d1f1bbbce2513ee13d75dd5e044",
+          "report": "432de877a625fa53b15b84c85c9aa3322de219708365f6d556cdd380de1896b9"
+        },
+        "full": {
+          "exit": 0,
+          "image": "47565acd2dc95c304c272105b4090c708af9006a272478b70b6969fa51123580",
+          "report": "2ce212a843df314ae8d54959049ab2e054a90b89b189a97a2d315168d5be11b7"
+        },
+        "lite": {
+          "exit": 0,
+          "image": "323e5fc61b715d0e73b4a91b850d76a1e1050d568c954534ab0e3d9a6f3a2d20",
+          "report": "3c04cd3474877980425bdbd1ab2ef7cebf6a12b3fdef23a6858d9a9d6e817f2f"
+        },
+        "standalone": {
+          "exit": 0,
+          "image": "092359c792cff7ffaf968d1f5a8737b2bbc3ce54dcdc3e04a86994a5e062c940",
+          "report": "9001066d5202fc88766fafc7e14bd177e24435146b8f7cf06bfc40edc3afbcbf"
+        }
+      }
+    },
+    "24.04": {
+      "Fig5": {
+        "inputsUnchanged": true,
+        "installationUnchanged": true,
+        "manifestSha256": "e9f739918bebaf9f25d7175d939de95091ac65e489320ed56bfb921804f23934",
+        "returncode": 0,
+        "traceSha256": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e"
+      },
+      "archive": "ubuntu-base-24.04.5-base-amd64.tar.gz",
+      "glibc": "glibc 2.39",
+      "media": {
+        "Full": {
+          "activation": "eaed5c712b54f80263ae6e3fc808b7db494bdf6197e7beb420fca5c1efbbffe5d",
+          "commands": 12,
+          "failures": 0,
+          "files": 2773,
+          "log": "a7f6b9dde67616cfb9da70834d64fa38626afa89790bef533f99bfdb0be436f8"
+        },
+        "Lite": {
+          "activation": null,
+          "commands": 1,
+          "failures": 0,
+          "files": null,
+          "log": "7bb97bc57ec77bf711095b4a0fde2db8e9169ce96c577734a90c9dbcb5c7858f"
+        },
+        "Standalone": {
+          "activation": "70625b74d4fb4d6510cea1f5e7d865cc35a4e11b86727bb1fbf69b647626471bb",
+          "commands": 5,
+          "failures": 0,
+          "files": 2477,
+          "log": "cbc09e1b9c829dba31e13f3ecb72099341ed8ac1c77a337448c209f16c0a2e44"
+        }
+      },
+      "missingBefore": 16,
+      "python3": "absent",
+      "release": "24.04.5",
+      "sha256": "e77b6f10c2590cef872b33ee9f635a0e3fd1f57fb074c0e52b5c7f56147a0c86",
+      "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092",
+      "source": "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/",
+      "windows": {
+        "designer": {
+          "exit": 0,
+          "image": "2a37bfb99a3f3170f5bfbe9b025b5fb1621a6d1f1bbbce2513ee13d75dd5e044",
+          "report": "421874c765631210929f34d9dd2ec8a1379bba8eebc2c64d38b42d8c56e74ab8"
+        },
+        "full": {
+          "exit": 0,
+          "image": "47565acd2dc95c304c272105b4090c708af9006a272478b70b6969fa51123580",
+          "report": "db48c4c98df79cd943059d1942fc1654a70a5bb393a78c6b356e86453e3667c0"
+        },
+        "lite": {
+          "exit": 0,
+          "image": "323e5fc61b715d0e73b4a91b850d76a1e1050d568c954534ab0e3d9a6f3a2d20",
+          "report": "713c5111adaa508c2b2d14d1ae2ccec957e0d65d2a59fae3058b6fd6be8eecf5"
+        },
+        "standalone": {
+          "exit": 0,
+          "image": "092359c792cff7ffaf968d1f5a8737b2bbc3ce54dcdc3e04a86994a5e062c940",
+          "report": "833f00274464c68c05888496d4912e86652fc87a5244f38568b22eb3fcb6c484"
+        }
+      }
+    },
+    "26.04": {
+      "Fig5": {
+        "inputsUnchanged": true,
+        "installationUnchanged": true,
+        "manifestSha256": "0af61fef7fc8d79320b821a677cda99749afcc4c97eb849546eb389739950c9a",
+        "returncode": 0,
+        "traceSha256": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e"
+      },
+      "archive": "ubuntu-base-26.04.1-base-amd64.tar.gz",
+      "glibc": "glibc 2.43",
+      "media": {
+        "Full": {
+          "activation": "eaed5c712b54f80263ae6e3fc808b7db494bdf6197e7beb420fca5c1efbbffe5d",
+          "commands": 12,
+          "failures": 0,
+          "files": 2773,
+          "log": "13ddfab3dc86dd30ba0a7799064fd25e12df195cdfc6317464eb21a1ee261366"
+        },
+        "Lite": {
+          "activation": null,
+          "commands": 1,
+          "failures": 0,
+          "files": null,
+          "log": "31285122bbbae22291d655d54157607c8d52986a0216a5ee0bc0360191ea8757"
+        },
+        "Standalone": {
+          "activation": "70625b74d4fb4d6510cea1f5e7d865cc35a4e11b86727bb1fbf69b647626471bb",
+          "commands": 5,
+          "failures": 0,
+          "files": 2477,
+          "log": "1637c1513bb5918514f01cdc62e3764abcb045c90d553fbd1ce8a94d39bae281"
+        }
+      },
+      "missingBefore": 22,
+      "python3": "absent",
+      "release": "26.04.1",
+      "sha256": "a496a960472ce474a59590b8987d3a1135d3cbef1991f3b1abe8cacfea8bf85a",
+      "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092",
+      "source": "https://cdimage.ubuntu.com/ubuntu-base/releases/26.04/release/",
+      "windows": {
+        "designer": {
+          "exit": 0,
+          "image": "2a37bfb99a3f3170f5bfbe9b025b5fb1621a6d1f1bbbce2513ee13d75dd5e044",
+          "report": "927fdc09946defe1510f04e77655cf57f8a3c26dd7a66de22ecf872593806d2e"
+        },
+        "full": {
+          "exit": 0,
+          "image": "47565acd2dc95c304c272105b4090c708af9006a272478b70b6969fa51123580",
+          "report": "01ff75817e80cd7cfddffe9db17f4c0b28b59fdfe198a369e48586d675a56303"
+        },
+        "lite": {
+          "exit": 0,
+          "image": "323e5fc61b715d0e73b4a91b850d76a1e1050d568c954534ab0e3d9a6f3a2d20",
+          "report": "ad22ec6b5a529600079fe486648258635e014a6b659c20de789527f4e22ca9e9"
+        },
+        "standalone": {
+          "exit": 0,
+          "image": "092359c792cff7ffaf968d1f5a8737b2bbc3ce54dcdc3e04a86994a5e062c940",
+          "report": "627a199ec02503c46b791c98d9f00e10bdff16637a39e977f45a29b1febda10b"
+        }
+      }
+    }
+  },
+  "version": "0.0.0.19",
+  "visual": {
+    "fonts": {
+      "DejaVuSans-Bold.ttf": "d1c3ff99f1e1ce1827a33efd4dad81f40babda06bff9e43bd7591c86662a287b",
+      "DejaVuSans.ttf": "690243adfefe0ce154b547db6205794bd30ac4277275179517a90994f4980648"
+    },
+    "humanObservations": 0,
+    "missingFonts": "7e6462bbf47aa89aa4ddd1ac9332983f35ec5de9f7cd60acfa30802a286c2e98",
+    "nativeWayland": false,
+    "negative": "replacement boxes without fonts",
+    "plugin": "/mnt/plugins/platforms/libqxcb.so",
+    "resized": "5d265bbbc9851103f4d8a05a27babc705e5436a495882487841a07c427b74295",
+    "server": "private Xwayland"
+  }
+}
