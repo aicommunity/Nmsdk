@@ -139,6 +139,35 @@ class Delivery(unittest.TestCase):
         for key in ("liteInstalled", "irisCalculated", "releaseAuthorized", "cleanSystemProven"):
             self.assertIs(r[key], False)
 
+    def test_preflight(self):
+        r = self.data["preflight"]
+        trials = self.data["relink"]
+        self.assertEqual(r["version"], trials["version"])
+        for flag in ("released", "kitsCopied", "productsRun", "samplesRun"):
+            self.assertIs(r[flag], False)
+        w, linux = r["Win"], r["Linux"]
+        for key in ("recipe", "msvc", "sdk"):
+            self.assertEqual(w[key], trials["Win"][key])
+        self.assertEqual(w["matched"], {"tools": 4, "system": 13})
+        self.assertEqual((w["includeDirs"], w["includes"], w["tests"]), (6, 298, 5))
+        for key in ("manifest", "producer"):
+            self.assertEqual(linux[key], trials["Linux"][key])
+        profile = DOC.parents[1] / "Packaging/Relink/Linux/Toolchain07.json"
+        raw = profile.read_bytes()
+        self.assertEqual(sha256(raw).hexdigest(), linux["profile"])
+        spec = json.loads(raw, object_pairs_hook=json_object)
+        self.assertEqual(spec["producerSha256"], linux["producer"])
+        self.assertEqual(spec["manifest"], linux["manifest"])
+        self.assertEqual(linux["headers"], len(spec["headers"]))
+        self.assertEqual((spec["systemCount"], spec["systemHeaders"]), (369, linux["headerDigest"]))
+        a, b = linux["hosts"]["L11"], linux["hosts"]["L12"]
+        for row in (w, a, b):
+            for key in ("report", "inspect", "probe"):
+                check_sha(row[key])
+        self.assertEqual((a["includes"], a["tests"]), (228, 3))
+        self.assertEqual({k:v for k,v in a.items() if k != "report"},
+                         {k:v for k,v in b.items() if k != "report"})
+
     def test_trial_media(self):
         d = self.data
         self.assertEqual(d["scope"], ["14.01", "14.02", "14.03"])
