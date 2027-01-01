@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+import shutil
 import sys
 import tarfile
 import tempfile
@@ -24,6 +25,8 @@ LINUX_KIT = '82eef6bb37b6119ecb094600304e4d05ada09b799d06191237a249535e8a2f71'
 LINUX_INDEX = '6516a1e4b8b96d56798c88f64402b164eb20b43a34482c28143d86bb0b63eee8'
 LINUX_LIB = 'Bin/Platform/Developer-Linux/lib/'
 PROBE = 'PublicRegistryProbe'
+WINDOWS_KIT = 'e8f56715bbe8268c4b311b9da9917116e21c0bff66670109a54f9dc01efe6f7f'
+WINDOWS_INDEX = 'b5f0fde25f0b21249c17c91e356a85e372a55d3ac66dcf99f366a1fda08ceab7'
 
 
 def source_files(snapshot, inventory, names):
@@ -140,6 +143,85 @@ def linux_driver(pin):
     return source.encode()
 
 
+def windows_recipe(raw, driver, source_pin):
+    """The recipe authenticates the engineering driver. Pin the consumer script from outside the Kit."""
+    pins = raw['dependencies'].copy()
+    require(raw['schema'] == 1 and raw['release'] == VERSION and raw['snapshot'] == SNAPSHOT
+            and raw['msvc'] == '14.44.35207' and raw['sdk'] == '10.0.26100.0', 'Unexpected MSVC kit')
+    require(raw['targets'].keys() == {'NeuroModeler', 'NeuroModelerConsole', PROBE}
+            and len(raw['tools']) == 4 and len(raw['system']) == 13 and len(raw['implicit']) == 5,
+            'Wrong Windows targets or libraries')
+    require(pins.pop('Platform21.cmake') == digest(driver) and layout.sha(source_pin),
+            'Wrong Windows SDK driver')
+    require('runtime/THIRD-PARTY-NOTICES.txt' in pins, 'Missing dependency notices')
+    for key, spec in raw['targets'].items():
+        require(spec['inputs'].count('@factory') == 1 and
+                spec['link'].count('/INCLUDE:nmsdk_distribution_identity') == int(key != PROBE),
+                'Unexpected Windows link')
+    original = b'set(pin "${RECIPE_SHA256}")'
+    require(driver.count(original) == 1, 'Revisit the new Windows driver')
+    recipe = document(dict(raw, dependencies=pins, producer=source_pin, releaseAuthorized=False))
+    pin = digest(recipe)
+    pins['recipe.json'] = pin
+    return recipe, pins, driver.replace(original, b'set(pin "' + pin.encode() + b'")')
+
+
+def windows_probe(recipe, driver):
+    """Preflight uses only the recipient compiler. Never load a compiler command from a project."""
+    doc = json.loads(recipe)
+    target = doc['targets']['NeuroModelerConsole']
+    env = {k: doc[k] for k in ('msvc', 'sdk', 'system', 'implicit', 'tools')}
+    options = list(target['link'])
+    options.remove('/INCLUDE:nmsdk_distribution_identity')
+    env.update(flags=target['flags'], link=options)
+    source = (sdk.HERE.parent/'Windows09/CheckDeveloper.in').read_text(encoding='utf-8')
+    source = source.replace('_nm09_', '_nm21_').replace('Visual Studio/18/', 'Visual Studio/2022/')
+    source = source.replace('13 system libraries', '18 system libraries')
+    source = source.replace('the 2.54 GB kit', 'the kit')
+    source = source.replace(r'\"system\":13}', r'\"system\":13,\"implicit\":5}')
+    shared, sep, _ = driver.decode().partition('function(_nm21_headers)')
+    require(sep and 'function(_nm21_tools)' in shared and 'function(_nm21_run tool lines)' in shared,
+            'Wrong preflight driver')
+    data = json.dumps(env, sort_keys=True)
+    require(']==]' not in data, 'Unexpected probe field')
+    return (shared + '\nset(recipe [==[' + data + ']==])\nset(approved "' + digest(recipe) + '")\n'
+            + source).encode()
+
+def windows_kit(path, kit, staged, files):
+    sdk.checked_file(path, WINDOWS_KIT)
+    kit.mkdir()
+    with tarfile.open(path, 'r|gz') as archive:
+        for member in archive:
+            if member.isdir():
+                continue
+            require(member.isfile() and member.name.startswith('Kit/') and 0 < member.size <= sdk.MAX_GROUP,
+                    'Unexpected MSVC kit entry')
+            name = member.name[4:]
+            if name != 'Platform21.cmake':
+                sdk.allowed(name, 'win-x64-qt5')
+            dest = kit/name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with dest.open('xb') as f:
+                shutil.copyfileobj(archive.extractfile(member), f, layout.CHUNK)
+    manifest = kit/'recipe.json'
+    sdk.checked_file(manifest, WINDOWS_INDEX)
+    raw = load(manifest)
+    layout.exact_tree(kit, {*raw['dependencies'], 'recipe.json'})
+    driver = kit/'Platform21.cmake'
+    recipe, pins, script = windows_recipe(raw, driver.read_bytes(), WINDOWS_INDEX)
+    driver.rename(kit.parent/'ReviewedPlatform.cmake')
+    manifest.write_bytes(recipe)
+    for n, pin in pins.items():
+        dest = sdk.installed_path(n, 'win-x64-qt5')
+        if not dest or not n.startswith('runtime/') or files[dest]['sha256'] == pin:
+            continue
+        require(n.startswith('runtime/Styles/') or n == 'runtime/qt.conf', 'Changed Windows runtime: ' + n)
+        body = (kit/n).read_bytes()
+        require(body.replace(b'\r\n', b'\n') == staged[dest].replace(b'\r\n', b'\n'), 'Changed Qt resource')
+        staged[dest] = body
+        files[dest] = dict(files[dest], sha256=digest(body), size=len(body))
+    return pins, script
+
 def instructions(platform):
     source = (sdk.HERE/'Exercise.md').read_text(encoding='utf-8')
     start = source.index('Сценарий рассчитан')
@@ -153,7 +235,7 @@ def stage(a):
     sdk.checked_file(a.prepared, a.prepared_sha256)
     prepared = load(a.prepared)
     system = prepared['system']
-    require(system == 'linux' and prepared['version'] == VERSION and prepared['snapshot'] == SNAPSHOT
+    require(system in common.BASE and prepared['version'] == VERSION and prepared['snapshot'] == SNAPSHOT
             and prepared['parts'].keys() == common.PARTS and prepared['missing'] == ['developer']
             and not prepared['releaseAuthorized'], 'Wrong trial or platform')
     reference, data, _ = common.medium(a.runtime, common.BASE[system], system, False, developer=True)
@@ -175,8 +257,14 @@ def stage(a):
     with tempfile.TemporaryDirectory(dir=a.output.parent, prefix='nm-rebuild-') as tmp:
         kit, dest = Path(tmp)/'kit', Path(tmp)/'driver'
         files = {**prepared['files'], **metadata()}
-        pins, driver = linux_kit(a.kit, kit, data, files)
-        toolchain = 'GCC 11.4.0, GNU ld 2.38, glibc 2.35 и Qt 6.2.4 для Linux x86-64'
+        if system == 'linux':
+            pins, driver = linux_kit(a.kit, kit, data, files)
+            toolchain = 'GCC 11.4.0, GNU ld 2.38, glibc 2.35 и Qt 6.2.4 для Linux x86-64'
+        else:
+            pins, driver = windows_kit(a.kit, kit, data, files)
+            probe = windows_probe((kit/'recipe.json').read_bytes(), driver)
+            toolchain = ('MSVC 14.44.35207 с англоязычными сообщениями компоновщика, '
+                         'Windows SDK 10.0.26100.0 и Qt 5.15.2 для Windows x64')
         layout.exact_tree(kit, pins)
         doc = dict(version=VERSION, files=files)
         entries = sdk.inspect(kit, pins, target, doc)
@@ -201,6 +289,9 @@ def stage(a):
     proof = dict(schema=1, system=system, version=VERSION, scope='local-test', releaseAuthorized=False,
                  snapshot=SNAPSHOT, prepared=a.prepared_sha256, sdk=checks, files=payload,
                  part=dict(path='payload/developer.zip', **blob), members=len(entries), inputs=len(volumes))
+    if system == 'windows':
+        layout.write_new(a.output/'CheckDeveloper.cmake', probe)
+        proof['preflight'] = digest(probe)
     layout.write_new(a.output/'developer.json', document(proof))
     return dict(files=len(payload), members=len(entries), checks=checks, part=blob, proof=digest(document(proof)))
 

@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "version": "0.0.0.21",
+  "source": {
+    "revision": "637e4c687d8f130595ba7920affd0b3d9634805b",
+    "submodules": {
+      "Bin": "ff8428c53d6294b3df23e9e8641237e654ff53b5",
+      "Libraries/Nmsdk-MotionControlLib": "6e822bcd16481a172a300dd24b9635e1eec90984",
+      "Libraries/Nmsdk-PulseLib": "4ec2ee09b4b45c300f896e7150173c46279c2077",
+      "Libraries/Rdk-BasicLib": "4b1d5c5010dec6e9f716a650c55aee743d7b2cf4",
+      "Libraries/Rdk-CvBasicLib": "1bdfbb499d06a6c849d62d2fc8ea761735be8f2f",
+      "Libraries/Rdk-HardwareLib": "4561d18d508f833dadbd6a6df6c2eb508a743de0",
+      "Rdk": "246da384f7f56634ba3513cf27b5b239f9d5b0f6"
+    },
+    "snapshot": "e72244fa3aa0ba6b696cfc512664fc065546de587b36ce45b1b897957b744c6b",
+    "inventory": "2fabcd8c66f6c04e4fe68463295a69d6f52a449cbda404ef2c56def80015cb61",
+    "files": 4352,
+    "profile": "3835cd25d7298ece6c7819a5730fd8debc1cbf945d7213b062f0ee772020898f"
+  },
+  "scope": "local-test",
+  "releaseAuthorized": false,
+  "installerRuns": 0,
+  "systems": {
+    "linux": {
+      "identity": "a794466c2ac8d3d22b8fe805188c40b868c7dc0eab00322896deaf7bb7fc10a7",
+      "programs": {
+        "Bin/Platform/Linux/NeuroModeler": "76fbdddf7ff28a08c500e38009d4f5f9719c5863a4aeff58cec14ea191fc498a",
+        "Bin/Platform/Linux/NeuroModelerConsole": "84107505f213986177825b437e5b77d90efe4f8d60500cba058fdafa651b3769",
+        "NeuroModelerLauncher": "cf8c28b3cc4dabb107bb6f6b897fedb9d8e056ccd3ad14c2090d82b8c30bd816"
+      },
+      "setup": "73859460b846ce113c0aa4f1737aa3afc8c4d5865413284acbbcd6a04a409b80",
+      "standalone": {
+        "bytes": 107492054,
+        "name": "Standalone.tar.gz",
+        "sha256": "6c1b872bbf61364aebdc587d6789710684bca9de21ec8aeae7105e2a4eced6e2"
+      },
+      "layout": "6584a8a5990a78872152b5a7b0afd4240f91bc2a3bdbab74d15f76694de51a9e",
+      "examples": 340,
+      "files": 2479,
+      "sample": "c88b1040c7e3a8c850aada5df66f7375f54a3549cb85e357d7f2a01f8552e170",
+      "unchanged": 44,
+      "checked": 7,
+      "shared": "ad3542d32b9571a4f2419d1db1dd647db4093c9fef02a68ed68825f80f2e5a9f",
+      "sharedParts": 11,
+      "developerImages": {
+        "Bin/Platform/Developer-Linux/NeuroModeler": "48691d565ca48085ac223b12384864a634f03d7d5b9b6aefcd85853438639840",
+        "Bin/Platform/Developer-Linux/NeuroModelerConsole": "b556304c88861d9ae463f86b97b000182d912b323478624306b89c3fed7780a1",
+        "Portal/Developer-Linux/NeuroModelerCourseCompute": "3e8d8fa90c045a093b4d70037f473291600f5f8d13f9fcdade3c1267cc1d5577"
+      },
+      "components": {
+        "Full": {
+          "bytes": 251657418,
+          "name": "Full.tar.gz",
+          "sha256": "404cfd153e9d4b37496a388e1ce291da837e5551cb16c54458bceee5823dcf5c"
+        },
+        "Lite": {
+          "bytes": 32380674,
+          "name": "Lite.tar.gz",
+          "sha256": "3dc1504ee8c2413ef3fc39ab7d840171b42d969c9f4cd919a282205e101b6327"
+        }
+      },
+      "componentLayout": "08713c655f8daf02fd0fbdc4f52d5c2e4608fc7011efefa628fb576053d67c02",
+      "componentFiles": 2776,
+      "developer": "be72fe952446fa51a89b4d49dceb086c9be4b75c3a8bac39e5e470486732cd51",
+      "packages": 12,
+      "offline": "867c25e856a51a49af2943937114f096491f076f7a4d590c1390a8b644000ea7",
+      "tools": "7b1695903454a2c726781a38278685a78fc33b10756b629bace1b0d693ea909e",
+      "builder": "7de98e3fdac63f909645dc659709ff16490b31775bfbdf63b241244041a847d8",
+      "half": "897df9ead51caa7d40a174692b0d47b68ab909012758357658333115972fc2b9",
+      "trace": "66604b468b382593a8859352600afaac4196717fb75abe5b6972ed00f222e550",
+      "build": "71fca094f52bc7f849c09bace51bcb0353a38b6af62ab4835b6ce56d17b88f53",
+      "programIdentities": 14,
+      "tests": {
+        "developer": [
+          "Paths",
+          "Portal",
+          "Registry",
+          "Rejections",
+          "Resources",
+          "Stdp"
+        ],
+        "standard": [
+          "Paths",
+          "Portal",
+          "Registry",
+          "Rejections",
+          "Resources",
+          "Stdp"
+        ]
+      }
+    },
+    "windows": {
+      "identity": "94503ec16afdb7b6d2c7372c9de12d358177f6da96acbe9db8f1c8399147ad3c",
+      "programs": {
+        "Bin/Platform/Win/NeuroModeler.exe": "ed5d4048e40cd5f8ce17997b8e3c4269c7a99b7dd80d6bbdf51ffdfffc8c9c62",
+        "Bin/Platform/Win/NeuroModelerConsole.exe": "30a5d4932cc11d316977d12661b1a799c7c170fbe4cbd7ca2438796084804481",
+        "NeuroModelerLauncher.exe": "568a6f02bddd8e811bc3d4b16038112295dabb3332937eba0235597d6a6157c0"
+      },
+      "setup": "b1e9efaffb780e2613eaa83983e0d9b6f7a5fe8bbe0c46b9a21aa559809b1e58",
+      "standalone": {
+        "bytes": 143949445,
+        "name": "Standalone.zip",
+        "sha256": "cb8eb95abc00efb2b3fc57cf69fab2bb12daac5f4bb52b1d01c2493ca9c8635a"
+      },
+      "layout": "6bebdaa5f5255cfdf5f0676740e0ab0c47d8eca2baca0cfd9625754ad0ff8ff6",
+      "examples": 340,
+      "files": 2410,
+      "sample": "a61a0b8fd5c9ef24bbc693d407c0cfcf778f13066539fdf1aa78525266bca48f",
+      "unchanged": 44,
+      "checked": 7,
+      "shared": "c08b26a14019ed449f6b1d9256e3e7b2f17feded1a44f9d51c2f7ff22d580115",
+      "sharedParts": 11,
+      "developerImages": {
+        "Bin/Platform/Developer-Win/NeuroModeler.exe": "e148d43f30660009992fdd1ffb13625e4c659b9a74d0d723de322508cea33370",
+        "Bin/Platform/Developer-Win/NeuroModelerConsole.exe": "e7eff9576388d97296f3b026f43cb76f1d6da9262ca7747cdc5b3f8f705d0fee",
+        "Portal/Developer-Win/NeuroModelerCourseCompute.exe": "8d6c6fabbed6c33dd05e871806398841909bb6752a032ef826107106ca43ff5d"
+      },
+      "components": {
+        "Full": {
+          "bytes": 543642836,
+          "name": "Full.zip",
+          "sha256": "605532c5746277a320057da926d91974ad9416e052b91bfaaccd343f31307a7c"
+        },
+        "Lite": {
+          "bytes": 1318058,
+          "name": "Lite.zip",
+          "sha256": "e1ec7bd90187aab20831da99a04c4e1f58fe597c868606f2b09356ecb7378730"
+        }
+      },
+      "componentLayout": "775bd10bb0d52b3f45a259d24bf14a680d4cab61c443de92cffb5eecc7750701",
+      "componentFiles": 2612,
+      "developer": "b85c3ee388d4df396394feb0418100e3e4bc5ea0a5e6ed08ee22862b5e1ff247",
+      "packages": 12,
+      "preflight": "f2ef4065076f8ab3d6c2ef8a35dbe2b3c3ebd390d278cef821f4cb632e9db904",
+      "preflightResult": "71aafa016cb96f78d4802526c98f82a9fe9f401787c16c22673ebddfc6a63396",
+      "compiler": "14.44.35207",
+      "linked": "289fbe2a2d61ea00802016e5f4265a290851f91b9d4709442d2629e33e36a60b",
+      "trial": "39a66153256ec57d100e960fe7036cbfd2357c0b674dfa3d9e9354ece85b53bb",
+      "traces": {
+        "control": "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+        "half": "fd5f9ffcbe0573bad3055b80693762096ff4d38e5c79d9290b51e4fecd8238b6"
+      },
+      "build": "4f846ea41556f7c898f4c5de2b824f59f3290152759aaad16480a69562ed5563",
+      "programIdentities": 14,
+      "tests": {
+        "standard": [
+          "Paths",
+          "Portal",
+          "Registry",
+          "Rejections",
+          "Resources",
+          "Stdp"
+        ],
+        "developer": [
+          "Paths",
+          "Portal",
+          "Registry",
+          "Rejections",
+          "Resources",
+          "Stdp"
+        ]
+      }
+    }
+  },
+  "projects": [
+    "Bin/Configs/SpikeSamples/MC-Muscles/MC-M-01-EyeMuscle/Project.ini",
+    "Bin/Configs/SpikeSamples/NM-Neurons/Article2022/Fig5/project.ini",
+    "Bin/Configs/SpikeSamples/NM-Neurons/CableModel/CableModelTest/Project.ini",
+    "Bin/Configs/SpikeSamples/NM-Neurons/CableModel/CableNeuronMulti_Lengths_ver94/project.ini",
+    "Bin/Configs/StructTrainAutoPreset/Comparison/22/B/project.ini",
+    "Bin/Configs/StructuralTraining/Catalog/Profiles/Iris2022/project.ini",
+    "Bin/Configs/StructuralTraining/PCAReplay/Project.ini"
+  ]
+}

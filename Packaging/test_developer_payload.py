@@ -41,6 +41,45 @@ class TrialDeveloper(unittest.TestCase):
         with self.assertRaises(ValueError):
             dev.linux_driver('missing')
 
+    def test_windows_kit_uses_only_selected_inputs(self):
+        driver = b'set(pin "${RECIPE_SHA256}")'
+        marker = '/INCLUDE:nmsdk_distribution_identity'
+        targets = {n: dict(inputs=['@factory'], link=[] if n == dev.PROBE else [marker])
+                   for n in ('NeuroModeler', 'NeuroModelerConsole', dev.PROBE)}
+        original = dict(schema=1, release=dev.VERSION, snapshot=dev.SNAPSHOT,
+                        msvc='14.44.35207', sdk='10.0.26100.0', targets=targets,
+                        tools=['x'] * 4, system=['x'] * 13, implicit=['x'] * 5,
+                        dependencies={'Platform21.cmake': dev.digest(driver),
+                                      'runtime/THIRD-PARTY-NOTICES.txt': 'c' * 64})
+        recipe, pins, script = dev.windows_recipe(original, driver, 'b' * 64)
+        self.assertIn(dev.digest(recipe).encode(), script)
+        self.assertNotIn('Platform21.cmake', pins)
+        self.assertNotIn(b'RECIPE_SHA256', script)
+        self.assertNotIn(b'recipe.json', recipe)
+        self.assertEqual(pins['recipe.json'], dev.digest(recipe))
+        with self.assertRaisesRegex(ValueError, 'Wrong Windows SDK driver'):
+            dev.windows_recipe(original, driver + b' ', 'b' * 64)
+        with self.assertRaisesRegex(ValueError, 'Unexpected MSVC kit'):
+            dev.windows_recipe(dict(original, msvc='14.52.37025'), driver, 'b' * 64)
+        targets['NeuroModeler']['link'] = []
+        with self.assertRaisesRegex(ValueError, 'Unexpected Windows link'):
+            dev.windows_recipe(original, driver, 'b' * 64)
+
+    def test_probe_does_not_link_product_identity(self):
+        env = dict(tools={}, system={}, implicit={}, msvc='14.44.35207', sdk='10.0.26100.0',
+                   targets={'NeuroModelerConsole': dict(flags=['/std:c++20'],
+                                                        link=['/INCLUDE:nmsdk_distribution_identity'])})
+        driver = b'function(_nm21_tools)\nfunction(_nm21_run tool lines)\nfunction(_nm21_headers)\n'
+        probe = dev.windows_probe(dev.document(env), driver)
+        self.assertIn(b'Visual Studio/2022/', probe)
+        self.assertIn(b'14.44.35207', probe)
+        self.assertIn(b'\\"implicit\\":5', probe)
+        self.assertIn(b'check_developer()', probe)
+        self.assertNotIn(b'_nm09_', probe)
+        self.assertNotIn(b'nmsdk_distribution_identity', probe)
+        with self.assertRaisesRegex(ValueError, 'Wrong preflight driver'):
+            dev.windows_probe(dev.document(env), b'')
+
     def test_only_current_platform_in_exercise(self):
         text = dev.instructions('GCC').decode('utf-8')
         self.assertIn(dev.VERSION, text)
