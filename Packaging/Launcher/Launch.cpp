@@ -268,6 +268,8 @@ Prepared::Prepared(const Request& request) : session(request.installation) {
 #ifndef _WIN32
     // A portal process can start a GUI or a console from the other directory.
     // Use only directories already covered by the per-file mirror verification.
+    const auto fonts = (fs::path("Bin/Platform")/suffix/"fonts.conf").generic_string();
+    if (source.files.count(fonts)) plan_.fontConfig = (plan_.runtime/fonts).string();
     const auto peer = (role.find("Portal/")==0 ? fs::path("Bin/Platform") : fs::path("Portal")) / suffix;
     for (const auto& entry : {fs::path(role).parent_path(),peer}) {
         const auto prefix = (entry / "lib").generic_string()+"/";

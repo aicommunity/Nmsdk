@@ -13,6 +13,7 @@ struct Plan {
     std::vector<std::string> arguments;
 #ifndef _WIN32
     std::string libraries;
+    std::string fontConfig;
 #endif
     std::uint64_t mirrorBytes = 0;
 };

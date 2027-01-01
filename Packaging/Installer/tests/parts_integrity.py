@@ -6,6 +6,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import zipfile
 
 
 def run(home, product, target):
@@ -107,7 +108,49 @@ def run(home, product, target):
     layout.require(saved==current.read_bytes(),"Wrong standalone transition")
     cli("remove","--yes")
     layout.require(not root.exists(),"Standalone remains")
-    print(json.dumps(dict(target=target,fixture=True,accepted=calls.count(0),
+    # Each new installation owns two independent checked copies. These are
+    # inert payload bytes. Never execute a fixture, even on a successful install.
+    name = "NeuroModelerLauncher" + (".exe" if target.startswith("win") else "")
+    sample = b"inert launcher"
+    for folder, part, choice in ((desk, "console", ()), (full, "common", ("--components", "publications"))):
+        index = layout.load(folder/"layout.json")
+        archive = folder/index["parts"][part]["path"]
+        with zipfile.ZipFile(archive) as source:
+            entries = {n: (source.read(n), index["files"][n]) for n in source.namelist()}
+        row = dict(part=part, executable=True, size=len(sample), sha256=layout.digest(sample))
+        entries[name] = (sample, row)
+        index["files"][name] = row
+        with archive.open("wb") as stream:
+            index["parts"][part].update(layout.zip_stream(entries, stream))
+        for bad in (dict(row, executable=False), dict(row, part="designer")):
+            index["files"][name] = bad
+            raw = layout.document(index)
+            (folder/"layout.json").write_bytes(raw)
+            cli("install","--plan",*choice,medium=folder,pins=(layout.digest(raw),),expected=64)
+            layout.require(not root.exists(),"Unapproved launcher created a folder")
+        index["files"][name] = row
+        payload = layout.document(index)
+        (folder/"layout.json").write_bytes(payload)
+        pins = (layout.digest(payload),)
+        plan = cli("install","--plan",*choice,medium=folder,pins=pins)
+        layout.require(plan["candidateBytes"] == plan["fileBytes"]+len(sample),"Missing launcher overhead")
+        cli("install","--yes",*choice,medium=folder,pins=pins)
+        slot = current.read_text(encoding="ascii").splitlines()[1]
+        entry, original = root/name, root/"versions"/slot/"program"/name
+        layout.require(not entry.samefile(original) and entry.read_bytes()==original.read_bytes()==sample,
+                       "Missing or aliased launcher")
+        if folder==full:
+            cli("change","--yes","--components","console",medium=folder,pins=pins)
+            cli("rollback","--yes",pins=pins)
+            layout.require(entry.read_bytes()==sample,"Entry lost on component changes")
+            entry.write_bytes(b"edited")
+        removed = cli("remove","--yes",pins=pins)
+        if folder==full:
+            layout.require(removed["retained"]==1 and list(root.iterdir())==[entry]
+                           and entry.read_bytes()==b"edited", "Modified launcher was lost")
+        else:
+            layout.require(not root.exists() and not removed["retained"],"Unmodified launcher left behind")
+    print(json.dumps(dict(target=target,fixture=True,launcherCopies=True,accepted=calls.count(0),
                           rejected=len(calls)-calls.count(0),absentRoles=5,staleSelectionRefused=True)))
 
 

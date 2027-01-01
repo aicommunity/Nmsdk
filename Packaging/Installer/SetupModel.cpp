@@ -263,6 +263,8 @@ Plan::Plan(Request request, const Callbacks& callbacks) : input_(std::move(reque
     if (!verifying) {
         p.runtimeBytes = p.fileBytes;
         if (!known) p.candidateBytes = p.fileBytes;
+        if (op==Operation::install && detail::launcher(selected))
+            p.candidateBytes += detail::launcher(selected)->size;
     }
     if (lite) {
         for (const auto& item : input_.origins) if (item.pin == p.pin) p.origin = item.root;

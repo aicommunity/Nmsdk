@@ -4,6 +4,30 @@
 
 После [установки](../Installer/README.md) выберите действие в мастере либо используйте `NeuroModelerSetup --launch` в терминале. Отдельная программа `NeuroModelerLauncher` принимает те же параметры. Общая библиотека проверяет установленную версию, готовит отдельную рабочую копию и удерживает сеанс, пока открыто приложение и запущенные им дочерние процессы. В это время переключить версию или удалить установку нельзя. Сначала сохраните результаты и завершите работу приложений.
 
+### Запуск без носителя
+
+В новой установке 0.0.0.20 программа запуска размещается в корне выбранного каталога. Установщик можно закрыть и отключить носитель. При первом запуске сохраните контрольную сумму описи и при необходимости идентификатор выбранного состава. Для этой пробы контрольные суммы опубликованы в [отчёте разработчика](../../Docs/ResearchPortal/InstalledLauncher.md) и [описи испытаний](../../Docs/ResearchPortal/InstalledLauncher.json). Сверьте также SHA-256 самой программы запуска. Не берите подтверждение выпуска из файла `current` или из проверяемой копии.
+
+Предположим, что в Standalone папка программы называется NeuroModeler, а личная папка рядом с ней называется NeuroModelerData. В Linux подставьте в переменную `PIN` подтверждённую сумму описи Standalone для Linux. Откройте Проектировщик следующей командой.
+
+```bash
+NM="$HOME/NeuroModeler"
+DATA="$HOME/NeuroModelerData"
+"$NM/NeuroModelerLauncher" --root "$NM" --data "$DATA" --target linux-x64-qt6 --approved "$PIN" --edition base gui -- --scenario designer
+```
+
+В Windows для той же задачи задайте переменную `$Pin` с подтверждённой суммой Standalone для Windows и выполните команды в PowerShell.
+
+```powershell
+$NM = Join-Path $HOME NeuroModeler
+$Data = Join-Path $HOME NeuroModelerData
+& "$NM\NeuroModelerLauncher.exe" --root $NM --data $Data --target win-x64-qt5 --approved $Pin --edition base gui -- --scenario designer
+```
+
+Чтобы проверить консоль, замените `gui -- --scenario designer` на `console -- --version`. Если уже работали из мастера, укажите ту же личную папку, чтобы сохранить доступ к проектам и настройкам. Для Lite или Full с той же платформой замените контрольную сумму и добавьте перед названием программы `--activation ID` с подтверждённым составом. Если установлен Developer, вместо `--edition base` используйте `--edition developer`. Для установки только разделов портала выберите `portal -- --port 0` и откройте напечатанный локальный адрес. Не запускайте диспетчер, пока не проверите очередь.
+
+При смене версии запись в корне не заменяется. В каждой версии с новой программой запуска есть также проверяемый экземпляр `versions/ID/program/NeuroModelerLauncher` (в Windows с окончанием `.exe`). При обновлении со старой установки, в которой отсутствует файл в корне, используйте экземпляр соответствующей активной версии после проверки контрольной суммы. Аргумент `--root` по-прежнему указывает на корень установки. Подробнее см. [границы проверки](../../Docs/ResearchPortal/InstalledLauncher.md).
+
 ### Команда
 
 ```text
@@ -60,6 +84,8 @@ portal -- --workspace @default --port 0
 
 ### Библиотеки Linux
 
+Дочерняя программа получает пути к модулям Qt из собственного `qt.conf`. Пути `QT_PLUGIN_PATH` и `QT_QPA_PLATFORM_PLUGIN_PATH` мастера исключены из её окружения. Если версия программы содержит `fonts.conf`, для неё задаётся `FONTCONFIG_FILE` в проверенной личной копии. Потребуются графический сеанс и шрифты с кириллицей.
+
 Перед запуском приложения формируется отдельный список `LD_LIBRARY_PATH` из двух каталогов `lib` выбранной редакции. Первым идёт каталог выбранной программы, вторым — каталог другой подсистемы. Это нужно, когда диспетчер из папки портала запускает консоль из папки моделирования. Установки вызывающего процесса не изменяются.
 
 ### Сборка и проверка
@@ -75,6 +101,16 @@ ctest --test-dir build-launch01 -C Release -R "^InstallCore[.]Launcher$" --no-te
 На Windows и Linux с Qt 5 и Qt 6 выполнено по 21 группе проверок. В том числе проверены кириллические пути, повторный запуск с явной рабочей папкой, отказ при изменении копии, блокировка при работающем дочернем процессе и сохранение личных данных после удаления. На Linux дочерняя программа открыла две проверочные библиотеки из разных каталогов по имени. Это проверка механизма запуска. Состав зависимостей каждого реального приложения проверяется при испытании конкретного пакета.
 
 ## EN
+
+### Running without installation media
+
+A fresh installation of the 0.0.0.20 trial puts NeuroModelerLauncher in its root. Verify the executable and the publisher's layout hash independently. Use the same arguments as for `NeuroModelerSetup --launch`, omitting the `--launch` switch. For example, on Linux Standalone, set NM, DATA and PIN to the installation root, separate personal folder and approved layout digest.
+
+```bash
+"$NM/NeuroModelerLauncher" --root "$NM" --data "$DATA" --target linux-x64-qt6 --approved "$PIN" --edition base console -- --version
+```
+
+For Windows use NeuroModelerLauncher.exe and win-x64-qt5. For components supply the approved activation and correct edition. The root copy is created on initial installation only. A newer release also contains its launcher under `versions/ID/program`. Keep the original root argument when using that copy. See the [trial report](../../Docs/ResearchPortal/InstalledLauncher.md) for limitations.
 
 After [installation](../Installer/README.md), choose one entry from the table. Use `NeuroModelerSetup --launch` or the standalone launcher. Pass `--edition base` or `--edition developer` before the entry to require a specific active edition. In schema 3 also pass `--activation ID` after the edition. Use the `activation` value reported by the confirmed installation or `check --json`. A changed selection aborts startup even within a release. Starting a dispatcher manually can resume pending work immediately. Provide the absolute installation and personal data directories, the target and the independently approved layout hashes. The launcher checks the installation and the separate working copy. Participating processes hold a shared session to prevent switching versions during use. Direct execution outside the launcher omits this protection. Save projects outside the installed and mirrored program directories.
 

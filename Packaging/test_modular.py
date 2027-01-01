@@ -1,6 +1,7 @@
 """Verify the real component trials independently of the files on the test controllers."""
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 
@@ -141,7 +142,18 @@ class ModularTrials(unittest.TestCase):
     def test_trial_sources(self):
         root = Path(__file__).resolve().parents[1]
         self.assertEqual(len(self.proof['sourceLf']), 13)
+        # The installed-launcher trials supersede exactly two of these sources.
+        # Verify the original bytes at the trial commit AND the new working tree.
+        trial = '09bd6f0fa5a27deb90084bde4b726d9aba176a6e'
+        updated = json.loads((root/'Docs/ResearchPortal/InstalledLauncher.json').read_bytes(),
+                             object_pairs_hook=object_pairs)['binarySources']
+        replaced = {'Packaging/Installer/Payload.cpp', 'Packaging/Installer/SetupModel.cpp'}
+        self.assertEqual(set(updated) & set(self.proof['sourceLf']), replaced)
         for key, stamp in self.proof['sourceLf'].items():
+            if key in replaced:
+                raw = subprocess.check_output(['git', 'cat-file', 'blob', trial+':'+key], cwd=root)
+                self.assertEqual(digest(raw.replace(b'\r\n', b'\n')), stamp, key)
+                stamp = updated[key]
             self.assertEqual(digest((root / key).read_bytes().replace(b'\r\n', b'\n')), stamp, key)
 
     def test_malformed_pins(self):

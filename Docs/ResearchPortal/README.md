@@ -80,6 +80,8 @@
 
 [Выбор компонентов](Components.md) описывает отдельный установщик NeuroModeler, изменяемые наборы Lite и Full и сверку штатных примеров. [Испытание каждого флажка](ComponentTrials.md) включает проверку начальной настройки моделей. [Проверка сохранённых проектов](ProjectReopening.md) показывает, как меняется структура при коротком запуске. [Сверка 340 проектов](ExampleSet.md) охватывает все три вида поставки на Windows и Linux. [Проверка веб-разделов](WebParts.md) охватывает все семь сочетаний курса, публикаций и управления. [Испытание Lite и Full](Modular.md) показывает, какие архивы получены и что сохранилось после смены состава.
 
+[Запуск после отключения установочного носителя](InstalledLauncher.md) показывает, как воспользоваться установленной программой на Windows и Linux, повторить эксперимент Fig5 и проверить сохранность результатов.
+
 [Один комплект для трёх выпусков Ubuntu](LinuxStartup.md) описывает установку, запуск Проектировщика, расчёт Fig5 и границы проверки в минимальном окружении.
 
 [Переход между версиями](EditionTransfer.md) описывает отдельную установку, обновление Full, возврат к прежней версии и сохранность журнала в браузере. Для [проектов из 1.2.4.2](ActualTransfer.md) проверен перенос файлов в новую установку.
@@ -212,6 +214,8 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 [Practice evidence](Practice.md) explains separate checks for the browser, desktop, console and remote services.
 
 [Component selection](Components.md) covers the standalone installer, editable Lite and Full presets, and the example inventory. [Individual selections and project checks](ComponentTrials.md) include a review of initialization warnings. [Saving and reopening](ProjectReopening.md) compares the exported graphs. [The approved example inventory](ExampleSet.md) covers all 340 projects across six media. [Web sections](WebParts.md) covers all seven combinations of course, publications and control. [Component media trials](Modular.md) document the actual downloads and retained selections.
+
+[Starting without installation media](InstalledLauncher.md) covers the installed Windows and Linux launcher, Fig5 and data preservation.
 
 [One build for three Ubuntu releases](LinuxStartup.md) covers installation, Designer, Fig5 and the limits of testing on minimal systems.
 

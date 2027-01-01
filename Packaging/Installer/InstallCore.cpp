@@ -98,6 +98,24 @@ bool eraseSame(const fs::path& path, const std::string& text) {
     if (!ordinary(path,false) || readText(path,text.size()) != text) return false;
     return fs::remove(path);
 }
+// The per-version copy is covered by the approved layout. Publish an independent
+// entry at the root on initial creation. Do not copy via links or run the file.
+void stageLauncher(const fs::path& stage, const fs::path& program, const FileInfo& pin) {
+    const auto source = program / launcherName;
+    const auto target = stage / launcherName;
+    require(matchesFile(source,pin), "invalid launcher", Code::changed);
+    Stream input(source,Stream::readOnly);
+    Stream output(target,Stream::createNew);
+    char bytes[65536];
+    u64 left = pin.size;
+    while (const auto n = input.read(bytes,sizeof bytes)) {
+        require(n<=left,"launcher size changed",Code::changed);
+        output.write(bytes,n);
+        left-=n;
+    }
+    require(!left,"launcher truncated",Code::changed);
+    output.sync(true);
+}
 void emptyDir(const fs::path& dir) {
     if (ordinary(dir,true)) {
         std::error_code ec;
@@ -333,6 +351,7 @@ Version install(const Store& store, const Source& src, Action action, const Hook
             mkdirNew(candidate / "program");
             if (action==Action::change && src.type==Media::lite) base=previous.version.program;
             consume(layout,src,candidate / "program",developer,base,hooks,&previous.layout);
+            if (create && launcher(layout)) stageLauncher(stage,candidate/"program",*launcher(layout));
             phase(hooks,"prepared");
             verifyTree(layout,candidate / "program",developer,hooks);
             if (create) {
@@ -341,6 +360,8 @@ Version install(const Store& store, const Source& src, Action action, const Hook
                         readText(candidate / "layout.json",layout.bytes.size()) == layout.bytes,
                         "first activation changed", Code::changed);
                 verifyTree(layout,candidate / "program",developer,hooks);
+                if (const auto* pin=launcher(layout))
+                    require(matchesFile(stage/launcherName,*pin,hooks),"launcher changed",Code::changed);
                 quiet(hooks);
                 publish(stage,root,false);
                 return version;
@@ -359,6 +380,8 @@ Version install(const Store& store, const Source& src, Action action, const Hook
         if (create && owned) {
             try {
                 if (ordinary(stage,true)) {
+                    if (const auto* pin=launcher(layout); pin && matchesFile(stage/launcherName,*pin))
+                        fs::remove(stage/launcherName);
                     eraseSame(stage / ".use",marker);
                     eraseSame(stage / "current",state);
                     emptyDir(stage / "versions");
@@ -412,6 +435,20 @@ Removal uninstall(const Store& store, const Hooks& hooks) {
     // Cancellation stops at the commit point. If an I/O error follows, .removing
     // disables launch and allows the same operation to be resumed.
     Removal result;
+    const auto entry = root / launcherName;
+    if (existsRaw(entry)) {
+        bool declared = false;
+        for (const auto& item : releases) {
+            const auto* pin=launcher(item.layout);
+            if (!pin) continue;
+            declared = true;
+            if (!matchesFile(entry,*pin)) continue;
+            require(fs::remove(entry),"cannot remove launcher",Code::io);
+            ++result.removed;
+            break;
+        }
+        if (declared && existsRaw(entry)) ++result.retained;
+    }
     for (const auto& item : releases)
         removeKnown(item.version.program.parent_path(),item.layout,item.version.developer,result);
     for (const auto& item : releases) {
