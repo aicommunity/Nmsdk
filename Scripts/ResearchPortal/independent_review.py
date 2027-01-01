@@ -68,6 +68,13 @@ def publications(web):
             })
             case(methods, key, {"experiment": row, "exercise": decisions[key]})
     need(len(decisions) == 49 and methods.keys() == decisions.keys(), "science exercises")
+    controls = load(DOC / "IrisPairs.json")
+    science["30.05"]["recognition"] = controls
+    science["30.05"]["archive"] = assets.decode((ROOT / "App/ResearchPortal/data/Iris2022.json").read_bytes())
+    methods["30.05"]["comparison"] = {
+        "route": "#research/30.05", "object": 61, "stages": ["05", "06"],
+        "input": 5, "unit": "ms", "otherClass": 134,
+    }
     for section in (science, methods):
         case(section, "topic-110", {"route": "#research/topic-110",
                                     "question": "Где измерен максимум в кабельной модели?"})
@@ -126,7 +133,8 @@ def materials():
         files[f"handouts/{sheet}/{name}"] = (TRANSFER / name).read_bytes()
     originals = [TRANSFER / name for name in ("Protocol.ru.md", "Record.ru.md", "Observer.ru.md",
                                               "Record.json", "Reference.json")]
-    originals.extend(DOC / name for name in ("Fig5Method.md", "Fig5Pilot.md", "IrisSources.md", "IrisPilot.md"))
+    originals.extend(DOC / name for name in ("Fig5Method.md", "Fig5Pilot.md", "IrisSources.md", "IrisPilot.md",
+                                             "IrisPairs.md", "IrisPairs.json"))
     files = {path: assets.lf(content) for path, content in files.items()}
     manifest = {"schema": SCHEMA, "assets": assets.REVIEW,
                 "originals": {p.relative_to(ROOT).as_posix(): assets.sha(assets.lf(p.read_bytes()))

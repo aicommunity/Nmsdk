@@ -409,6 +409,133 @@ function decision(id,blocks){
   return form;
 }
 
+// input_data.txt rows 51, 61 and 134, rounded to microseconds. The first
+// vector is common to Stage01..14. The other fourteen come from Lag01..14.
+// test_iris_pairs.py reads all 28 files independently and verifies both XMLs.
+const irisDelaysUs={
+  "51":[[150000,100000,125424,108333,200000],[152750,105750,129750,113250,200750],[153250,106250,130250,113750,200750],[153750,106750,130750,114250,200250],[154250,107250,131250,114750,200250],[154750,107750,131750,115250,200250],[155250,107750,131750,115250,200250],[155750,108250,131750,115250,200250],[156250,108750,131750,115250,200250],[156750,109250,131750,115250,200250],[157250,109750,131750,115250,200250],[157750,110250,131750,115250,200750],[158250,110750,131750,115250,200750],[158750,110250,131750,115250,200750],[158250,110250,131750,115250,200750]],
+  "61":[[38889,0,84746,75000,200000],[41750,5250,89250,80250,200750],[42250,6250,89750,80250,200250],[42750,6750,90250,80750,200250],[43250,7250,90750,81250,200250],[43750,7750,91250,81750,200250],[44250,8250,91250,82250,200750],[44750,8750,91250,82250,200750],[45250,9250,91250,82250,200750],[45750,9750,91250,82250,200750],[46250,9750,91250,82250,200750],[46750,10750,91250,82250,200750],[47250,11250,91250,82250,200750],[47750,10750,91250,82250,200750],[47250,10750,91250,82250,200750]],
+  "134":[[111111,66667,138983,116667,200000],[114250,72250,143750,121750,200750],[114750,72750,144250,122250,200750],[115250,73250,144750,122750,200250],[115750,73750,145250,123250,200250],[116250,74250,145250,123750,200250],[116750,74750,145750,123750,200750],[117250,75250,145750,123750,200750],[117750,75750,145750,123750,200750],[118250,76250,145250,123750,200750],[118750,76750,145250,123750,200750],[119250,77250,145250,123750,200250],[119750,77750,145750,123750,200750],[120250,77250,145750,123750,200750],[119750,77250,145750,123750,200750]]
+};
+
+// Separate Windows console runs. These are deliberately absent from the author archive.
+const irisControls={
+  "Stage05": "000000000000000000000000000000000000000000000000001111111111011111010101111111111110001111111111111100000000000000000100000000000001010000000000000000",
+  "Lag05": "000000000000000000000000000000000000000000000000001111110111011111010101011110111110001111111111111100000000000000000100000000000001000000000000000000",
+  "Lag06": "000000000000000000000000000000000000000000000000001111111111111111011101111111111110001111111111111100000000000000000100000001000001000000000000000000",
+  "Stage06": "000000000000000000000000000000000000000000000000001111111111111111111101111111111110001111111111111100000000000000000100000001000001011000000000000000"
+};
+
+function irisRunTable(stage,id,ref){
+  const summary=[],differences=[];
+  for(const name of ['Stage'+stage,'Lag'+stage]){
+    const bits=irisControls[name];
+    const changed=[];
+    let fp=0,fn=0;
+    for(let i=1;i<=150;i++){
+      const answer=Number(bits[i-1]);
+      if(bits[i-1]!==ref.bits[i-1])changed.push(i);
+      if(i>=51 && i<=100)fn+=1-answer;
+      else fp+=answer;
+    }
+    summary.push([name,bits[id-1],fp,fn,fp+fn,changed.length]);
+    if(changed.length)differences.push(para(name+' расходится с архивом на объектах № '+changed.join(', ')+'.'));
+  }
+  return details('Сравнить с расчётами на этапе '+stage,
+    para('В Windows по отдельности запустили два проекта в консоли NeuroModeler 0.0.0.21. За 101 с модельного времени каждый проект выдал 150 ответов. Здесь приведены сохранённые результаты.'),
+    table('Этап '+stage+' · расхождения считаем по отношению к авторской записи',
+      ['Источник','№ '+id,'Ложные отклики','Пропуски','Ошибки','Расхождения'],
+      [['Архив',ref.bits[id-1],ref.fp,ref.fn,ref.total,'—'],...summary]),
+    ...differences,
+    para('Число ошибок получаем при сравнении с классами объектов. Число расхождений получаем при сравнении двух записей. Сопоставьте обе величины.'),
+    para('Параметры реконструкции подбирали с учётом архива. Совпадение ответов на этих объектах не устанавливает единственности реконструкции или точности на новых данных.'));
+}
+
+function irisPairs(item){
+  const area=el('section','rsStudy');
+  area.id='irisPairs';
+  const notice=el('p','rsSmall');
+  notice.setAttribute('role','status');
+  const open=button('Сравнить входы двух проектов',async()=>{
+    open.disabled=true;
+    notice.textContent='Проверяем архив Iris2022…';
+    try{
+      const {readArchive}=await import('./iris.js');
+      const {stages}=await readArchive();
+      const names=stages.map((_,i)=>String(i+1).padStart(2,'0'));
+      const keys=names.flatMap(n=>['stage','lag'].map(s=>'structural:variant:replay-'+s+'-'+n));
+      if(keys.length!==item.variants.length || !keys.every(key=>item.variants.includes(key)))throw Error();
+      const content=irisContrast(stages,names);
+      area.replaceChildren(content);
+      if(area.isConnected && !$('research').hidden)content.querySelector('select').focus();
+    }catch{
+      open.disabled=false;
+      notice.textContent='Не удалось проверить архив или состав пар. Проверьте локальные данные и повторите сравнение.';
+    }
+  });
+  open.id='irisPairsOpen';
+  area.append(open,notice);
+  return area;
+}
+
+function irisContrast(stages,names){
+  const stage=option('pairStage','',names.map(n=>[n,'Этап '+n]));
+  const object=option('pairObject','',Object.keys(irisDelaysUs).map(n=>[n,'№ '+n]));
+  stage.remove(0);object.remove(0);
+  stage.value='05';object.value='61';
+  const rows=el('div','rsData');
+  const answer=el('input');answer.id='pairShift';answer.inputMode='decimal';answer.autocomplete='off';
+  const feedback=el('p','rsFeedback');feedback.id='pairFeedback';feedback.setAttribute('role','status');
+  const check=el('button','primary','Проверить разность');check.type='submit';
+  const task=wrap('form','rsMeasure',
+    wrap('label','','На сколько миллисекунд увеличилась задержка пятого входа?',answer),
+    el('p','rsSmall','Вычтите задержку Stage из задержки Lag. Укажите до трёх знаков после запятой. Сравните результат с одним тактом при частоте 2 кГц.'),
+    wrap('div','rsTools',check),feedback);
+  function reset(){
+    feedback.textContent='';delete feedback.dataset.state;answer.removeAttribute('aria-invalid');
+  }
+  answer.oninput=reset;
+  task.onsubmit=event=>{
+    event.preventDefault();
+    const text=answer.value.trim().replace(',','.');
+    const delays=irisDelaysUs[object.value], n=Number(stage.value);
+    const shift=(delays[n][4]-delays[0][4])/1000;
+    const valid=/^0?\.\d{1,3}$/.test(text) && Number(text)===shift;
+    feedback.dataset.state=valid?'ok':'retry';
+    answer.setAttribute('aria-invalid',String(!valid));
+    if(valid){
+      feedback.textContent='Верно. Разность равна '+fmt(shift)+' мс. Пятая ветвь состоит из одного сегмента. '+
+        'Один такт составляет 0,5 мс. Для объяснения сдвига нужно также учесть округление задержек и положение импульса на сетке тактов.';
+    }else{
+      feedback.textContent='Сравните два последних числа в строке 5. Введите разность в миллисекундах без обозначения единицы.';
+      answer.focus();
+    }
+  };
+  function render(){
+    const n=Number(stage.value), id=Number(object.value);
+    const {D,S,bits,published}=stages[n-1];
+    const record=Number(bits[id-1]), expected=Number(id>=51 && id<=100);
+    const delays=irisDelaysUs[id];
+    const status=record===expected?'верное решение':record?'ложный отклик':'пропуск';
+    const title='replay-stage-'+stage.value+' и replay-lag-'+stage.value+' · объект № '+id;
+    const grid=table(title,['Вход','D','S','Stage, мс','Lag, мс'],
+      D.map((d,i)=>[i+1,d,S[i],delays[0][i]/1000,delays[n][i]/1000]));
+    rows.replaceChildren(grid,el('p','rsSmall','По таблице 1 статьи [30] на этом этапе ошибок — '+published+
+      ' из 150. Для № '+id+' ожидается '+expected+', ответ в авторской записи — '+record+' ('+status+'). 1 означает наличие отклика, 0 — его отсутствие.'));
+    if(n===5 || n===6)rows.append(irisRunTable(stage.value,id,stages[n-1]));
+    else rows.append(el('p','rsSmall','Сохранённые расчёты двух проектов доступны для этапов 05 и 06.'));
+    answer.value='';reset();
+  }
+  stage.onchange=object.onchange=render;
+  render();
+  return wrap('div','rsData',el('h3','','Что меняется при одной и той же структуре?'),
+    para('Выберите объект № 61. Сначала сопоставьте два проекта этапа 05, затем повторите сравнение на этапе 06. Проследите за пятым входом, который задаёт калибровочный импульс.'),
+    wrap('div','rsTools',wrap('label','','Этап обучения',stage),wrap('label','','Объект',object)),
+    para('Внутри пары длина ветви D в сегментах и число синапсов S совпадают. Между этапами структура меняется. Столбцы Stage и Lag показывают задержки из файлов input_data.txt с округлением до 0,001 мс.'),
+    rows,task,para('В обоих проектах обучение выключено. Пары проверяют распознавание при заданной структуре. По одной разности входных задержек нельзя установить, изменится ли ответ нейрона.'),
+    link('#iris2022','Посмотреть все 150 ответов на каждом этапе →'));
+}
+
 function detail({work:w,item:x}){
   changedTitle(x.topicTitle);
   const trail=wrap('div','trail',link('#research','Все задания'),el('span','','Работа ['+w.ref+']'),
@@ -420,6 +547,7 @@ function detail({work:w,item:x}){
   card.append(meta,el('h2','',x.question),el('h3','','Условия сравнения'),
     para(size?'В таблице 1 заданы две пары значений. Размеру L = 1 соответствует коэффициент перезаряда 1,7, размеру L = 4 соответствует 0,9. Число разрядов на рисунке 5 указано над диаграммой. Подсчитайте фронты после одного стимула в двух архивных рядах и сопоставьте все три значения.':x.conditions));
   if(size)card.append(measurement(book.evidence.N02Size));
+  if(x.id==='30.05')card.append(irisPairs(x));
   const blocks=x.evidence.map(key=>details(book.evidenceLabels[key],dataBlock(key)));
   card.append(...blocks,rules(x),decision(x.id,blocks));
   const result=wrap('div','rsAnswer',el('h3','','Наблюдение'),para(x.observation),
