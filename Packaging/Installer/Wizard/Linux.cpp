@@ -177,6 +177,9 @@ class Window final : public QDialog {
     }
 public:
     explicit Window(const fs::path& medium):wizard(medium) {
+        // The bundled wizard and programs use the same Qt major version.
+        // Another installed package can still be selected explicitly.
+        wizard.form.platform = QT_VERSION_MAJOR == 6 ? 1 : 0;
         setWindowTitle(QStringLiteral("NeuroModeler  ·  Установка"));
         auto frame=new QVBoxLayout(this);
         frame->setContentsMargins(0,0,0,0);frame->setSpacing(0);
@@ -230,6 +233,10 @@ public:
     int browserRequests=0;
     void closeWhileBusy(){ close(); if (!isVisible()) throw std::runtime_error("window closed while busy"); }
 #endif
+    bool selectedPlatform(const QByteArray& target) const {
+        auto* box=static_cast<QComboBox*>(boxes[Platform]);
+        return box && box->currentText().toUtf8()==target && box->currentIndex()==wizard.form.platform;
+    }
     Wizard& task(){ return wizard; }
     void pulse(){ tick(); }
     void put(Field id,const std::string& text){
@@ -271,7 +278,14 @@ int run(const fs::path& medium) {
 #ifdef NM_WIZARD_TEST
     if (QGuiApplication::platformName()!="offscreen") return 72;
     window.show();
-    if (qgetenv("WIZARD_TEST_TARGET")=="linux-x64-qt6") window.choose(Platform,1);
+    const auto expected = qgetenv("WIZARD_TEST_TARGET");
+    if (!window.selectedPlatform(expected)) return 73;
+    const bool qt6 = expected=="linux-x64-qt6";
+    window.choose(Platform, qt6 ? 0 : 1);
+    if (!window.selectedPlatform(qt6 ? "linux-x64-qt5" : "linux-x64-qt6")) return 74;
+    window.choose(Platform, qt6 ? 1 : 0);
+    if (!window.selectedPlatform(expected)) return 75;
+    std::cout << "Default platform and manual switching: " << expected.constData() << "\n";
     std::cout << "Qt " << qVersion() << " offscreen\n";
 #ifdef NM_START_TEST
     return checkStart(window);

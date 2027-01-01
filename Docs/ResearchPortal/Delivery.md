@@ -229,6 +229,12 @@ Full работал без сети. Для Lite запустили сервер
 
 На файловой системе Ubuntu Core 22 ревизии 3177 выполнены 22 обращения без сети. Обнаружена подмена библиотеки, прямой запуск без оболочки вернул код 127, попытка установки без подтверждения была отклонена. После подтверждения основной комплект и Developer установлены последовательно. Рабочие копии обоих примеров созданы штатными командами внутри изолированной системы. По завершении расчётов, возврата к основному комплекту и удаления 5 056 файлов сохранились четыре файла результатов Fig5 и Example01. Их контрольные суммы совпали с предыдущим испытанием. В этой серии графический режим не проверялся.
 
+### Начальный выбор платформы в мастере
+
+В графическом мастере 0.0.0.4 на L12 при запуске предлагался комплект Qt 5, хотя мастер был собран с Qt 6. В новой редакции начальный выбор зависит от основной версии Qt самого мастера. Для работы с другим комплектом выбор можно изменить. Проверка целевой платформы по утверждённому индексу сохранена.
+
+На L11 с Qt 5.15.3 и на L12 с Qt 6.2.4 проверены начальный выбор, переход на другую платформу и возврат. На каждой машине выполнен сценарий `InstallCore.Wizard` с временным комплектом без вывода окна на экран. Готовые пробные архивы при этом не заменялись.
+
 ### Повторная проверка
 
 [Подготовка пакетов](../../Packaging/README.md) описывает команды для испытаний Full и перехода между двумя версиями. Для проверки ведомости запустите в корне проекта следующие команды.
@@ -270,5 +276,7 @@ The private 0.0.0.7 preflight checked four Windows tools and 13 libraries. Both 
 W08 built the 0.0.0.9 Developer profile with MSVC 14.44.35207 and passed six tests. The program images had no PDB references. Absolute PDB paths appeared in 74 of 75 runtime DLLs and all five portal DLLs in the build tree. The 0.0.0.7 relink inventory stopped before compiling because the compiler and linker differed from the pinned 14.52.37025 tools. No installation was attempted in this check.
 
 The 0.0.0.4 companion can now obtain all 31 pinned libraries directly from the approved base archive. Its 36 files matched the previous medium. The Core 22 console trial repeated installation, Developer activation, calculations, rollback and removal in 22 calls with three expected refusals. All four outputs matched. The wrapper is still required.
+
+The new graphical Linux wizard defaults to its own Qt major version. The Qt 5 and Qt 6 offscreen tests verified the initial selection, switching and returning before running the wizard scenario on synthetic media. Earlier archives remain unchanged.
 
 The clean Windows guest was powered off during GUI startup and testing is deferred. Its earlier checks are partial. On the unmodified Ubuntu Core 22 filesystem, the [Full companion](../../Packaging/LinuxFull/README.md) and a private Lite trial for 0.0.0.4 supplied 31 additional libraries on the medium. Starting Setup directly still returned 127. Both console trials reproduced Fig5 and Example01. Lite used a loopback server and a temporary copy of the certificate bundle. A clean Core 22 desktop and an external delivery server remain untested. Full 0.0.0.6 repeated the console checks on a Windows and a Linux host with preinstalled software. Linux additionally exercised the Designer with an external offscreen plugin. The [test instructions](../../Packaging/README.md) cover reproducing the trials. The consistency checks above neither install software nor authorize publication.
