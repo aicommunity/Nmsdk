@@ -207,6 +207,10 @@ inline bool portalRequest(const QJsonObject& value)
 
 inline bool portalReply(QJsonObject query, QJsonObject response)
 {
+    // This refusal is produced before sending anything. A remote peer
+    // cannot claim that a workstation file changed.
+    if (query.value("action") == "projectStart" && response == refuse("local_project_changed"))
+        return request(query);
     if (query.value("action") == "courseServer") {
         if (!portalRequest(query)) return false;
         query.insert("action","inspectServer");

@@ -48,6 +48,7 @@ bool matchesInspection(const QJsonObject& command, const QJsonObject& response,
 
 bool Client::open(const QString& path, const QString& project)
 {
+    inspected_.clear();
     project_ = project;
     Identity identity;
     return clientSettings(path, identity, peers_, directory_) && transport_.client(identity);
@@ -68,9 +69,18 @@ void Client::handle(const QJsonObject& command, Reply reply)
             reply(result);
         });
     }
-    const auto project = projectBundle(project_);
+    // A submitted run belongs to the checked server revision. Editing the
+    // workstation copy must not prevent a lookup, pause, resume or download.
+    // Always read the current files for an inspection or a new submission.
+    const auto server = command.value("server").toString();
+    const auto action = command.value("action");
+    const auto pinned = inspected_.constFind(server);
+    const bool bound = pinned != inspected_.constEnd() && command.value("binding") == pinned->binding;
+    const bool existing = bound && action != "projectStart" && action != "inspectServer";
+    const auto project = existing ? pinned->bundle : projectBundle(project_);
+    if (bound && action == "projectStart" && project != pinned->bundle)
+        return reply(refuse("local_project_changed"));
     if (project.isEmpty()) return reply(refuse("project_changed"));
-    const auto projectId = digest(compact(project));
     const auto version = envelopeVersion(command);
     auto payload = project;
     if (version > 1) {
@@ -80,15 +90,20 @@ void Client::handle(const QJsonObject& command, Reply reply)
     }
     const auto data = compact({{"version",version},{"machine",peer.machine},{"member",peer.member},
                                {"engineSha256",peer.engine},{"project",payload},{"query",command}});
-    transport_.send(peer.destination, data, [reply,command,peer,projectId](Failure failure, QByteArray body, bool sent) {
+    transport_.send(peer.destination, data, [this,reply,command,peer,project,server](Failure failure, QByteArray body, bool sent) {
         const auto uncertain = sent && mutates(command);
         if (failure != Failure::None) return reply(refuse(uncertain ? QStringLiteral("outcome_unknown") : reason(failure)));
         const auto response = QJsonDocument::fromJson(body).object();
         if (body != compact(response) || !validReply(command, response))
             return reply(refuse(uncertain ? "outcome_unknown" : "invalid_server_reply"));
-        if (command.value("action") == "inspectServer" && !validError(response) &&
-            !matchesInspection(command, response, peer, projectId))
-            return reply(refuse("server_changed"));
+        if (command.value("action") == "inspectServer" && response.value("ok") == true) {
+            if (!matchesInspection(command, response, peer, digest(compact(project))))
+                return reply(refuse("server_changed"));
+            if (response.value("compatible") == true)
+                inspected_.insert(server,InspectedProject{response.value("binding").toString(),project});
+            else
+                inspected_.remove(server);
+        }
         reply(response);
     });
 }

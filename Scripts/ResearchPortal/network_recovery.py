@@ -97,7 +97,8 @@ def restore(args, base):
         require(lock.read_bytes() == identity, "Worker stopped during disconnection")
         stop(first.s.web)
         stop(first.s.manager)
-        service.rejected(store, "32", b"Cannot open a project queue")
+        service.rejected(store, "32", b"workspace identity")
+        require(lock.read_bytes() == identity, "Wrong machine touched a paused worker")
         # Same name, same machine number, same TLS certificate, engine and
         # project, but a different data directory. Never retry into that store.
         other = researcher("other-store", service.start(replacement))
@@ -148,14 +149,27 @@ def restore(args, base):
         require(start["command"] in index["commands"] and resume["command"] in index["commands"], "Lost audit log")
         index["commands"].pop(start["command"])
         journal.write_text(json.dumps(index, sort_keys=True, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        service.rejected(damaged, "31", b"Cannot open a project queue")
+        service.rejected(damaged, "31", b"Compute queue index changed")
         shutil.copyfile(store/"owners/151/queue.json", journal)
         record = shared.run_dir(damaged, completed)/"submission.json"
         record.write_bytes(record.read_bytes()+b"\n")
-        service.rejected(damaged, "31", b"Cannot open a project queue")
+        service.rejected(damaged, "31", b"Inconsistent shared Fig5 submission")
         shutil.copyfile(path/"submission.json", record)
-        (damaged/"project-identity.json").write_bytes(b"{}")
+        # A damaged identity must fail before entering even the first queue.
+        # Both submitted items have finished, so use a separate disposable
+        # directory to test legacy startup without sharing live work.
+        marker = damaged/"project-identity.json"
+        marker.write_bytes(b"{}")
+        journal.write_bytes(b"{}")
         service.rejected(damaged, "31", b"workspace identity")
+        require(journal.read_bytes() == b"{}", "Invalid store changed a queue")
+        marker.unlink()
+        service.rejected(damaged, "31", b"Cannot read queue index")
+        require(not marker.exists(), "Invalid legacy store received an identity")
+        shutil.copyfile(store/"owners/151/queue.json", journal)
+        service.start(damaged)
+        require(read(marker)["workspaceId"] != profile["workspaceId"], "Copied store kept a stale binding")
+        service.stop()
 
         back = service.start(store)
         again = researcher("desktop-again", back)

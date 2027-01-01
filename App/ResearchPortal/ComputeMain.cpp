@@ -33,11 +33,12 @@ bool inside(const QString& path, const QString& base)
 // An endpoint and a build can be reused for a different empty store. Retain
 // the identity with the queues, across restarts and address changes.
 bool workspaceIdentity(const QString& path, const QString& machine, const QString& project,
-                       QByteArray& data)
+                       QByteArray& data, bool allowCreate)
 {
     QFileInfo file(path);
     if (file.isSymbolicLink() || file.isJunction() || file.isShortcut()) return false;
     if (!file.exists()) {
+        if (!allowCreate) return false;
         const auto id = QUuid::createUuid().toString(QUuid::WithoutBraces);
         const auto record = compact({{"version",1},{"workspaceId",id},{"machine",machine},{"project",project}});
         QString error;
@@ -136,11 +137,22 @@ int main(int argc, char** argv)
     if (service.profile.isEmpty()) return fail("Console registry check failed");
     const SharedFig5 context{{},service.settings.machine,digest(compact(service.project)),
                              digest(compact(service.profile)),service.profile.value("engineSha256").toString()};
-    QString error;
-    if (!service.runs.open(workspace,service.engine,service.projectPath,context,error))
-        return fail("Cannot open a project queue with the selected build");
+    // Opening a queue can resume a worker. Verify an existing workspace
+    // before touching any queue. A legacy store without a marker gets its
+    // first identity only after all stored queues have been accepted.
     service.markerPath = workspace + "/project-identity.json";
-    if (!workspaceIdentity(service.markerPath,service.settings.machine,context.projectSha256,service.marker))
+    const QFileInfo marker(service.markerPath);
+    const bool legacy = !marker.exists() && !marker.isSymbolicLink() && !marker.isJunction() && !marker.isShortcut();
+    if (!legacy && !workspaceIdentity(service.markerPath,service.settings.machine,
+                                      context.projectSha256,service.marker,false))
+        return fail("Cannot verify compute workspace identity");
+    QString error;
+    if (!service.runs.open(workspace,service.engine,service.projectPath,context,error)) {
+        if (!error.isEmpty()) std::fprintf(stderr,"Queue check failed: %s\n",qPrintable(error));
+        return fail("Cannot open a project queue with the selected build");
+    }
+    if (legacy ? !workspaceIdentity(service.markerPath,service.settings.machine,context.projectSha256,service.marker,true)
+               : readLimited(service.markerPath,1024) != service.marker)
         return fail("Cannot verify compute workspace identity");
     service.workspaceId = QJsonDocument::fromJson(service.marker).object().value("workspaceId").toString();
     network::Transport transport;

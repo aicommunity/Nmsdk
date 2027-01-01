@@ -14,6 +14,12 @@ public:
     bool open(const QString& path, const QString& project);
     void handle(const QJsonObject& command, Reply reply);
 private:
+    struct InspectedProject {
+        QString binding;
+        QJsonObject bundle;
+    };
+    // At most one verified revision per configured server, for this client only.
+    QHash<QString,InspectedProject> inspected_;
     Transport transport_;
     QString project_;
     QHash<QString,Peer> peers_;
