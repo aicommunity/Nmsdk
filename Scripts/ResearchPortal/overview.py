@@ -56,10 +56,11 @@ def render(index, folder=progress.DOC):
             lines += ["Все проверки пройдены. Решение о приёмке ещё не внесено в реестр."]
         for item in pending:
             reason = item.get("reason", "").strip()
-            for name in ("Transfer.md", "Delivery.md", "NetworkTrials.md"):
+            for name in ("Transfer.md", "Delivery.md", "NetworkTrials.md", "IndependentReview.md"):
                 if name in reason and (folder / name).is_file():
                     label = {"Transfer.md": "наблюдения", "Delivery.md": "результаты испытаний",
-                             "NetworkTrials.md": "сетевые испытания"}[name]
+                             "NetworkTrials.md": "сетевые испытания",
+                             "IndependentReview.md": "порядок независимой проверки"}[name]
                     reason = reason.replace(name, f"[{label}]({name})")
             detail = " " + reason if reason else ""
             lines.append(f"- **{item['id']}** {item['name']} ({STATUS[item['status']]}).{detail}")
