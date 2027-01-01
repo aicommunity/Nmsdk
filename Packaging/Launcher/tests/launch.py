@@ -97,8 +97,8 @@ def main():
         with zipfile.ZipFile(archive/"Full.zip") as f:
             f.extractall(home/f"v{generation}")
 
-    def command(cmd,expected=0,cwd=caller):
-        process = subprocess.run(cmd,cwd=cwd,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=25)
+    def command(cmd,expected=0,cwd=caller,*,env=None):
+        process = subprocess.run(cmd,cwd=cwd,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=25)
         require(process.returncode==expected,
                 f"{cmd[0]} returned {process.returncode} instead of {expected}: "
                 +process.stderr.decode("utf-8","replace")[:400])
@@ -141,6 +141,21 @@ def main():
     require(Path(first["program"])==first_runtime/program("gui"),"wrong runtime")
     sizes["initial"] = sum(f.stat().st_size for f in first_runtime.rglob("*") if f.is_file())
     passed("Unicode paths, relative input, literal arguments and separate writable profile")
+    # Redirecting Qt test settings must not redirect logs or history into Runtime.
+    qt_home = home/"test-settings"
+    qt_home.mkdir(mode=0o700)
+    isolated = dict(os.environ, NMSDK_PORTAL_TEST_HOME=str(qt_home), QT_QPA_PLATFORM="offscreen")
+    snapshot = tree(first_runtime)
+    for role in ("gui","console"):
+        ordinary = json.loads(command(launch(role)))
+        probe = json.loads(command(launch(role),env=isolated))
+        require(probe["work"]==first["work"] and probe["log"]==first["log"] and
+                Path(probe["ini"]).is_absolute() and probe["ini"]==ordinary["ini"] and
+                probe["cwd"]==ordinary["cwd"], "Qt test settings bypassed the personal profile for "+role)
+        direct = json.loads(command([ordinary["program"]],env=isolated))
+        require(all(direct[k]==probe[k] for k in ("work","log","ini")), "direct profile bypass for "+role)
+    require(tree(first_runtime)==snapshot, "test launch changed runtime files")
+    passed("offscreen settings preserve the installed GUI and console profile")
     explicit = json.loads(command([first["program"],"--own-workdir"]))
     require(explicit["work"]=="chosen-by-app/","explicit application profile ignored")
     direct = json.loads(command([first["program"]]))
@@ -202,12 +217,15 @@ def main():
     marker = first_runtime/".nm-runtime"
     saved = marker.read_bytes()
     marker.write_bytes(b"../caller")
+    command([first["program"]],16,env=isolated)
     command([first["program"]],16)
     command(launch("gui"),65)
     marker.unlink()
+    command([first["program"]],16,env=isolated)
     command([first["program"]],16)
     command(launch("gui"),65)
     marker.write_bytes(saved)
+    passed("offscreen settings cannot bypass missing or corrupt runtime markers")
     history=Path(first["work"])/"NeuroModeler.projecthist"
     original=history.read_bytes()
     history.unlink()

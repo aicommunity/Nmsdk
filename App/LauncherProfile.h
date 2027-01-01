@@ -52,7 +52,9 @@ inline QByteArray bounded(const QString& name, qint64 limit) {
 // or marker. Every name below is derived solely from the application executable.
 template<class Application>
 bool apply(Application& app, QString& ini, QString& log) {
-    if (!app.GetWorkDirectory().empty() || qEnvironmentVariableIsSet("NMSDK_PORTAL_TEST_HOME")) return true;
+    // A dispatcher may have selected an explicit work directory. Offscreen Qt
+    // settings alone do not redirect RDK history, logs or the diagram cache.
+    if (!app.GetWorkDirectory().empty()) return true;
     const auto binary = QCoreApplication::applicationDirPath();
     const auto runtime = QDir::cleanPath(binary + "/../../..");
     const auto root = QDir::cleanPath(runtime + "/../..");
