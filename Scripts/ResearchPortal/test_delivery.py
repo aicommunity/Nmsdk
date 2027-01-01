@@ -237,6 +237,41 @@ class Delivery(unittest.TestCase):
             check_sha(row["setup"])
             check_sha(row["ctest"])
 
+    def test_root_diagram(self):
+        fit = self.data["diagramFit"]
+        self.assertEqual((fit["host"], fit["version"]), ("L12", "0.0.0.10"))
+        self.assertEqual((fit["matrixWarnings"], fit["profilePassed"]), (0, 6))
+        for key in ("gui", "report", "archive", "images", "profile", "build"):
+            check_sha(fit[key])
+        for key in ("installed", "human", "nativeWayland"):
+            self.assertIs(fit[key], False)
+        self.assertEqual(set(fit["tests"]), {"Win", "L12"})
+        for test in fit["tests"].values():
+            check_sha(test["ctest"])
+            self.assertEqual((test["observations"], test["processes"], test["files"]), (17, 2, 5))
+            self.assertEqual(test["viewports"][1:], [1103, 1423, 1103])
+            self.assertTrue(0 < test["scales"][0] < 1)
+            self.assertEqual(test["scales"][1:], [1, 1, 1])
+            self.assertEqual(test["manual"], [1.7, 1.7, 1, 1])
+            self.assertTrue(all(0 <= delta <= 2.1 for delta in test["drift"]))
+        self.assertEqual(len(fit["screens"]), 2)
+        for old, row in zip(self.data["desktop"]["scenarios"], fit["screens"]):
+            self.assertEqual(row["size"], old["screen"])
+            self.assertEqual(row["window"], [row["size"][0] - 64, row["size"][1] - 60])
+            self.assertEqual((row["exit"], row["styles"]), (0, 6))
+            for key in ("status", "measurements", "frame"):
+                check_sha(row[key])
+            self.assertEqual(set(row["extraQt"]), {"libQt6Charts.so.6", "libQt6Core5Compat.so.6"})
+            for h in row["extraQt"].values():
+                check_sha(h)
+            self.assertEqual(row["borders"], [174]*8)
+            self.assertEqual(row["frame"], row["back"])
+            initial, wide, small, back = row["scales"]
+            self.assertTrue(0 < initial < small < wide == back == 1)
+            a, b, c, d = row["centerX"]
+            self.assertEqual((b-a, c-b, d-c), (420, 0, 420))
+            self.assertTrue(464 < a-90 and d+90 < 464 + old["viewportWidth"])
+
     def test_trial_media(self):
         d = self.data
         self.assertEqual(d["scope"], ["14.01", "14.02", "14.03"])
