@@ -42,6 +42,10 @@ void checkAll()
             require(needs(plan,names[n])==plan.installed.test(n), "Unexpected archive");
         const auto has = [chosen](C c) { return chosen.test(static_cast<std::size_t>(c)); };
         require(plan.requested == chosen && (plan.installed & chosen) == chosen, "Lost user choice");
+        require(needs(plan,"services") == (has(C::course) || has(C::publications) || has(C::control) ||
+                has(C::compute)), "Incorrect service dependencies");
+        require(needs(plan,"profiles") == (has(C::control) || has(C::compute) || has(C::examples)),
+                "Incorrect experiment profiles");
         const auto designer = has(C::designer) || has(C::developer);
         const auto console = designer || has(C::console) || has(C::compute) || has(C::control);
         auto expected = chosen;
