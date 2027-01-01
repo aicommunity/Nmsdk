@@ -1,4 +1,5 @@
 """Compare both Watch tabs with one approved Fig5 measurement from the portal."""
+import argparse
 from hashlib import sha256
 import json
 import os
@@ -11,10 +12,10 @@ from zipfile import ZipFile
 from example_plots import require, trace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ResearchPortal"))
-from network_shared import TRACES, snapshot_digest, snapshot_layout
+from network_shared import NESTED_SNAPSHOTS, SNAPSHOTS, TRACES, snapshot_digest, snapshot_layout
 
 
-def compare(mode, report, rows):
+def compare(mode, report, rows, measurements=None):
     columns = [("PGenerator", 8)] if mode == "watch-fig5-input" else [("IaF", 5), ("CSNM", 2)]
     require(report["test"] == mode and len(report["evidence"]) == 4, "expected two openings")
     for number, item in enumerate(report["evidence"]):
@@ -27,15 +28,51 @@ def compare(mode, report, rows):
             samples = trace(graph, series, (name, "Output", 0), 8000, count, 0)
             for k, value in enumerate(samples):
                 require(value == rows[k][col], f"{name}, opening {opening}, tick {k}: {value} vs {rows[k][col]}")
+            if measurements is not None:
+                packed = struct.pack(f"<{count}d", *samples)
+                measurements[f"{name}-{opening}-{count}"] = dict(signal=sha256(packed).hexdigest(),
+                                                                points=len(series["samples"]))
     return [name for name, _ in columns]
 
 
-def check_download(run, binary, archive, reference, output):
+def read_reference(reference):
     data = reference.read_bytes()
     fingerprint = sha256(data).hexdigest()
     require(fingerprint in TRACES.values() and len(data) == 3200*72, "unknown Fig5 measurement")
     ns = next(n for n, digest in TRACES.items() if digest == fingerprint)
     rows = list(struct.iter_unpack("<9d", data))
+    return ns, fingerprint, rows
+
+
+def compare_saved(reference, first, second):
+    """Recheck all samples. The two builds may emit different counts of duplicate points."""
+    ns, fingerprint, rows = read_reference(reference)
+    require(not first.samefile(second), "expected independent report directories")
+    results = []
+    for directory in (first, second):
+        record = json.loads((directory / "verified.json").read_bytes())
+        require(record["segments"] == ns and record["trace"] == fingerprint and record["ticks"] == len(rows)
+                and record["files"] in (SNAPSHOTS[ns], NESTED_SNAPSHOTS[ns]), "wrong project or reference")
+        measurements = {}
+        for mode in ("watch-fig5", "watch-fig5-input"):
+            report = json.loads((directory / (mode + ".json")).read_bytes())
+            require(compare(mode, report, rows, measurements) == record["curves"][mode], "wrong labels")
+            for opening in (0, 1):
+                name = f"{mode}-{opening}.png"
+                image = (directory / name).read_bytes()
+                require(image.startswith(b"\x89PNG\r\n\x1a\n") and
+                        sha256(image).hexdigest() == record["screenshots"][name], "wrong chart image")
+        results.append(dict(driver=record["driver"], files=record["files"], measurements=measurements))
+    a, b = results
+    require(a["files"] == b["files"], "different project layouts")
+    require(a["driver"] != b["driver"], "same test binary")
+    require(all(v["signal"] == b["measurements"][k]["signal"] for k, v in a["measurements"].items()),
+            "binary signal mismatch")
+    return dict(segments=ns, trace=fingerprint, reports=results)
+
+
+def check_download(run, binary, archive, reference, output):
+    ns, fingerprint, rows = read_reference(reference)
     with ZipFile(archive) as package:
         names, approved = snapshot_layout(package.namelist())
         require(len(package.infolist()) == len(names) and
@@ -67,3 +104,12 @@ def check_download(run, binary, archive, reference, output):
                 result["screenshots"][image.name] = sha256(image.read_bytes()).hexdigest()
     (output / "verified.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(f"Fig5, {ns} segments, both tabs and both openings passed")
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description="Recheck saved Watch reports against a common Fig5 trace")
+    cli.add_argument("trace_file", type=Path)
+    cli.add_argument("first", type=Path)
+    cli.add_argument("second", type=Path)
+    args = cli.parse_args()
+    print(json.dumps(compare_saved(args.trace_file, args.first, args.second), indent=2))
