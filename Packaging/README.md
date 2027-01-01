@@ -32,7 +32,15 @@
 
 ### Единая версия программ
 
-Для новой сборки подготовьте общий архив исходников Windows и Linux. Проверьте перечень файлов, ревизии подмодулей и SHA-256 архива до передачи. Повторно сверьте архив и распакованные файлы на каждой сборочной машине. При настройке и компиляции задайте одну переменную окружения `NMSDK_RELEASE_VERSION` из четырёх чисел. В примерах ниже для неё выбрана локальная версия `0.0.0.1`.
+Для новой сборки подготовьте общий архив исходников Windows и Linux. [Сценарий экспорта](source_snapshot.py) читает файлы из заданного коммита Nmsdk и семи зафиксированных в нём коммитов подмодулей. Понадобятся локальные объекты Git этих ревизий. Материалы берутся из `public_inputs.json`, остальные исходники и средства сборки перечислены в [BuildSources.txt](BuildSources.txt). При добавлении нового исходного файла проверьте, что он входит в одну из этих двух описей. Каталог `Bin` можно пополнять только через проверку публичного профиля.
+
+```sh
+python3 -I -B Packaging/source_snapshot.py --revision "$REVISION" --version 0.0.0.21 --output ../Source21
+```
+
+В примере `REVISION` содержит полный идентификатор коммита, а `../Source21` обозначает новый каталог. Файл `snapshot.json` хранит ревизии и контрольные суммы файлов. Архив `snapshot.zip` содержит исходники для сборочных машин. Его не включают в дистрибутив.
+
+Проверьте перечень файлов, ревизии подмодулей и SHA-256 архива до передачи. Повторно сверьте архив и распакованные файлы на каждой сборочной машине. При настройке и компиляции задайте одну переменную окружения `NMSDK_RELEASE_VERSION` из четырёх чисел. В примерах ниже для неё выбрана локальная версия `0.0.0.1`.
 
 Во всех пяти каталогах сборки передайте CMake параметры `-DCMAKE_PROJECT_INCLUDE=<абсолютный путь к cmake/DistributionIdentity.cmake>` и `-DNMSDK_DISTRIBUTION_SHA256=<SHA-256 архива в нижнем регистре>`. Соберите два публичных профиля с включённым сетевым управлением, отдельно модульный портал с ресурсами основной сборки, мастер и программу запуска. Обычная разработка без подключения этого файла не требует архива.
 
@@ -305,7 +313,7 @@ ZIP создаётся без сжатия, без ZIP64, с фиксирова�
 
 ## EN
 
-For a new distribution, verify the same source archive and each extracted file on both build hosts. Set `NMSDK_RELEASE_VERSION` at configure and build time. Configure all five builds with `-DCMAKE_PROJECT_INCLUDE=<absolute path to cmake/DistributionIdentity.cmake>` and `-DNMSDK_DISTRIBUTION_SHA256=<lowercase archive SHA-256>`. Use [distribution_identity.py](distribution_identity.py) to verify all 14 programs without executing them. Keep independent source and build records. Pass that same digest to `packages.py` with `--snapshot-sha256` for every operation on actual binaries. The tool checks the embedded program, edition, version and source digest before creating or verifying packages.
+Use [source_snapshot.py](source_snapshot.py) with the full Nmsdk commit ID, a four-part version and a new output directory. It reads committed blobs from the selected revision and its seven pinned submodules. Review the public input policy and [additional build sources](BuildSources.txt) when adding files. Keep this archive internal. For a new distribution, verify the same source archive and each extracted file on both build hosts. Set `NMSDK_RELEASE_VERSION` at configure and build time. Configure all five builds with `-DCMAKE_PROJECT_INCLUDE=<absolute path to cmake/DistributionIdentity.cmake>` and `-DNMSDK_DISTRIBUTION_SHA256=<lowercase archive SHA-256>`. Use [distribution_identity.py](distribution_identity.py) to verify all 14 programs without executing them. Keep independent source and build records. Pass that same digest to `packages.py` with `--snapshot-sha256` for every operation on actual binaries. The tool checks the embedded program, edition, version and source digest before creating or verifying packages.
 
 Use the [installer test selection guide](../Docs/ResearchPortal/InstallationChecks.md) before running package trials.
 
