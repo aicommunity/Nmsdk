@@ -91,8 +91,16 @@ def resources(files, complete):
     main = files["main.cpp"]
     types = unique(re.findall(r'\{\s*"/([^"]+)"\s*,\s*"([^"]+)"\s*\}',main))
     extra = re.findall(r'(?:resources|types)\.insert\(\s*"/([^"]+)"',main)
-    need(set(types) == aliases-{"guide.json","dispatch.js"} and
-         sorted(extra) == ["archive/Fig5.json","archive/Iris2022.json","dispatch.js","guide.json"],
+    # The selectable build reads the manual through the same verified table as
+    # every other page. Historical pilot snapshots opened the manual separately.
+    separate = {"dispatch.js"}
+    if "#ifdef NMSDK_PORTAL_COMPONENTS" not in main:
+        separate.add("guide.json")
+    else:
+        need('resources.value("/guide.json").body' in main and
+             'if (!loadContent(resources, !workspace.isEmpty()))' in main, "Проверка состава портала")
+    need(set(types) == aliases - separate and
+         sorted(extra) == sorted(["archive/Fig5.json","archive/Iris2022.json", *separate]),
          "Маршруты встроенных ресурсов")
     for route, mime in types.items():
         need(mime == {".json":"application/json",".js":"text/javascript",".css":"text/css",
