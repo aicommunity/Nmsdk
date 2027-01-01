@@ -1,0 +1,73 @@
+#!/bin/bash -p
+# Local test only. Verify this script independently and use a private, isolated X11 server.
+set -euo pipefail
+umask 077
+export PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8
+fail() { printf '%s\n' "Full X11 0.0.0.4 — $1" >&2; exit 65; }
+usage() {
+    printf '%s\n' 'StartDesktop --approved SHA256 --wizard' \
+        'StartDesktop --approved SHA256 --launch --root ABSOLUTE --data ABSOLUTE [--config ABSOLUTE]' >&2
+    exit 64
+}
+[[ -z ${LD_LIBRARY_PATH-} && -z ${LD_PRELOAD-} && -z ${LD_AUDIT-} ]] || fail 'Требуется чистое окружение загрузчика.'
+[[ $# -ge 3 && "$1" == --approved ]] || usage
+[[ "$2" == '@layout@' ]] || fail 'Проверьте контрольную сумму индекса.'
+[[ ! -L "$0" ]] || fail 'Ссылка на сценарий запуска.'
+self=$(/usr/bin/realpath -e -- "$0") || fail 'Нет пути запуска.'
+base=$(/usr/bin/dirname -- "$self")
+[[ "$self" == "$base/StartDesktop" && "$base" != "/" && "$base" != *:* && "$base" != *';'* &&
+   "$base" != *'$'* && ! "$base" =~ [[:cntrl:]] ]] || fail 'Недопустимый путь к комплекту.'
+[[ ${HOME-} == /* && ${XDG_RUNTIME_DIR-} == /* && -d "$XDG_RUNTIME_DIR" && ! -L "$XDG_RUNTIME_DIR" &&
+   -O "$XDG_RUNTIME_DIR" && $(/usr/bin/stat -c '%a' -- "$XDG_RUNTIME_DIR") == 700 ]] ||
+    fail 'Укажите личную папку XDG_RUNTIME_DIR с правами 0700.'
+[[ ${DISPLAY-} =~ ^:([0-9]{1,5})([.][0-9]{1,3})?$ ]] || fail 'Требуется отдельный локальный сеанс X11.'
+socket="/tmp/.X11-unix/X${BASH_REMATCH[1]}"
+[[ -S "$socket" && ! -L "$socket" ]] || fail 'Нет локального сокета X11.'
+(
+    cd -- "$base"
+    shopt -s dotglob nullglob
+    for folder in . Medium Medium/Full Medium/Full/payload Medium/lib Xcb Xcb/lib Xcb/plugins Xcb/plugins/platforms; do
+        [[ -d "$folder" && ! -L "$folder" && ! -w "$folder" && $(/usr/bin/stat -c '%a' -- "$folder") == 500 ]] ||
+            fail "Недопустимый каталог $folder."
+    done
+    paths=(* Medium/* Medium/Full/* Medium/Full/payload/* Medium/lib/* Xcb/* Xcb/lib/* Xcb/plugins/* Xcb/plugins/platforms/*)
+    [[ @count@ -eq "${#paths[@]}" ]] || fail 'Состав комплекта изменился.'
+    # The independent hash of StartDesktop is checked by the operator.
+    file_ok() {
+        [[ -f "$1" && ! -L "$1" && ! -w "$1" && $(/usr/bin/stat -c '%h:%a' -- "$1") == "1:$2" ]] ||
+            fail "Не принят файл $1."
+    }
+    file_ok StartDesktop 500
+    while read -r hash mode file; do
+        file_ok "$file" "$mode"
+        digest=$(/usr/bin/sha256sum -- "$file")
+        [[ "$digest" == "$hash  $file" ]] || fail "Не совпала контрольная сумма $file."
+    done <<'VERIFIED_DESKTOP'
+@files@
+VERIFIED_DESKTOP
+)
+binary="$base/Medium/Full/NeuroModelerSetup"
+[[ -x "$binary" ]] || fail 'Установщик недоступен.'
+action="$3"
+shift 3
+environment=(PATH=/usr/bin:/bin HOME="$HOME" LANG=C.UTF-8 LC_ALL=C.UTF-8 DISPLAY="$DISPLAY"
+             XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" XDG_SESSION_TYPE=x11 FONTCONFIG_FILE="$base/Xcb/fonts.conf")
+case "$action" in
+    --wizard)
+        [[ $# == 0 ]] || usage
+        environment+=(LD_LIBRARY_PATH="$base/Medium/lib:$base/Xcb/lib" QT_PLUGIN_PATH="$base/Xcb/plugins")
+        arguments=(--wizard)
+        ;;
+    --launch)
+        [[ ( $# == 4 || $# == 6 ) && "$1" == --root && "$2" == /* && "$3" == --data && "$4" == /* ]] || usage
+        environment+=(LD_LIBRARY_PATH="$base/Medium/lib")
+        arguments=(--launch "$1" "$2" "$3" "$4" --target linux-x64-qt6 --approved '@layout@'
+                   --edition base gui -- --scenario designer)
+        if (( $# == 6 )); then
+            [[ "$5" == --config && "$6" == /* ]] || usage
+            arguments+=("$5" "$6")
+        fi
+        ;;
+    *) usage ;;
+esac
+exec /usr/bin/env -i "${environment[@]}" "$binary" "${arguments[@]}"
