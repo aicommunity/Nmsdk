@@ -1,0 +1,153 @@
+{
+  "cleanSystem": false,
+  "parts": {
+    "compute": [
+      "common",
+      "services",
+      "console",
+      "profiles",
+      "compute"
+    ],
+    "console": [
+      "common",
+      "console"
+    ],
+    "control": [
+      "common",
+      "services",
+      "portal",
+      "console",
+      "profiles",
+      "control"
+    ],
+    "course": [
+      "common",
+      "services",
+      "portal",
+      "course"
+    ],
+    "designer": [
+      "common",
+      "designer",
+      "console"
+    ],
+    "developer": [
+      "common",
+      "designer",
+      "console",
+      "developer"
+    ],
+    "examples": [
+      "common",
+      "examples",
+      "profiles"
+    ],
+    "publications": [
+      "common",
+      "services",
+      "portal",
+      "publications"
+    ]
+  },
+  "platforms": {
+    "linux": {
+      "downloads": {
+        "compute": 137741151,
+        "console": 82113175,
+        "control": 145302456,
+        "course": 61791141,
+        "designer": 158535118,
+        "developer": 392753199,
+        "examples": 46189002,
+        "publications": 61941324
+      },
+      "files": {
+        "compute": 69,
+        "console": 39,
+        "control": 105,
+        "course": 64,
+        "designer": 479,
+        "developer": 614,
+        "examples": 1975,
+        "publications": 67
+      },
+      "payloadBytes": {
+        "common": 2409,
+        "compute": 1152618,
+        "console": 82110766,
+        "control": 1572300,
+        "course": 227472,
+        "designer": 76421943,
+        "developer": 234218081,
+        "examples": 46130872,
+        "portal": 7141623,
+        "profiles": 55721,
+        "publications": 377655,
+        "services": 54419637
+      },
+      "pins": {
+        "layout": "d11ed93701686299065be29040442d873da65635bf88a3e9bf28a9f18a67f45f",
+        "lite": "7bb89ade1764f778bbb0e38321919090793babd9b02d54feb854d6fe81477797",
+        "loopbackClient": "54f00919cc5bca7002524514cf47ebf8bce63b15c83f2bff68aee2b519feed94",
+        "setup": "938129f64ff6103aa9a885c12b83e2011e1fd7da93a7734aafb7f00f581e5032"
+      },
+      "rawSha256": "9eebe002154e25e8fa455e4124a52c6a792cda4a195cf891d93ce941452bfa1a",
+      "requests": 31,
+      "responsesSha256": "9596a150cf8a346f678efc7c9e370556e9af374f41e0d75c8277b61c4ab22318",
+      "size": 1086366566
+    },
+    "windows": {
+      "downloads": {
+        "compute": 36085742,
+        "console": 20999639,
+        "control": 43224295,
+        "course": 21373752,
+        "designer": 96557000,
+        "developer": 472767001,
+        "examples": 46189002,
+        "publications": 21523935
+      },
+      "files": {
+        "compute": 49,
+        "console": 26,
+        "control": 85,
+        "course": 57,
+        "designer": 435,
+        "developer": 525,
+        "examples": 1975,
+        "publications": 60
+      },
+      "payloadBytes": {
+        "common": 2409,
+        "compute": 530614,
+        "console": 20997230,
+        "control": 1025064,
+        "course": 227472,
+        "designer": 75557361,
+        "developer": 376210001,
+        "examples": 46130872,
+        "portal": 6644103,
+        "profiles": 55721,
+        "publications": 377655,
+        "services": 14499768
+      },
+      "pins": {
+        "layout": "4f65897138d818f8f3e136bbe7cfaedcd3c2fd7eac3c99827a326d24dddee12d",
+        "lite": "73974a2d174c83cbff06f801a9d9d8c1cfe86bdaf0a93bcd72689947a7378315",
+        "loopbackClient": "6240af8f29998ea98a8c08432706754dbf7cee180ee2b5b80c60f4fe01f10b55",
+        "setup": "32b10b8d2419dc7ddef8bc530f6fa0c93b393bd03b2e4ca5106c64ada5e108bc"
+      },
+      "rawSha256": "a8dae7f7e3f89aa196c20971a2e3a71a4f28933836069dfa90946b6085ae75de",
+      "requests": 31,
+      "responsesSha256": "b5969c5b77e9c82762fda7eae953c551f0ca608864d4da81cb6eec0bba9dc62f",
+      "size": 758720366
+    }
+  },
+  "productionHttps": false,
+  "releaseAuthorized": false,
+  "schema": 1,
+  "sourceLf": {
+    "Packaging/accept_single_parts.py": "1b9c80958b6bf1fd989323c8139a7ab987111e1e8bec510c880cc74679b48423",
+    "Packaging/compare_configs.py": "bdd286a94a16116676d45b8f6fecfe4a3bb9bddc0ba188458ed733abad3695bb"
+  }
+}

@@ -78,7 +78,7 @@
 
 [Проверка действий в двух интерфейсах](Practice.md) поясняет, когда можно перенести запись из окна программы и что подтверждают консоль и сервер.
 
-[Выбор компонентов](Components.md) описывает отдельный установщик NeuroModeler, изменяемые наборы Lite и Full и сверку штатных примеров. [Сверка 340 проектов](ExampleSet.md) охватывает все три вида поставки на Windows и Linux. [Проверка веб-разделов](WebParts.md) охватывает все семь сочетаний курса, публикаций и управления. [Испытание Lite и Full](Modular.md) показывает, какие архивы получены и что сохранилось после смены состава.
+[Выбор компонентов](Components.md) описывает отдельный установщик NeuroModeler, изменяемые наборы Lite и Full и сверку штатных примеров. [Испытание каждого флажка](ComponentTrials.md) включает проверку начальной настройки моделей. [Сверка 340 проектов](ExampleSet.md) охватывает все три вида поставки на Windows и Linux. [Проверка веб-разделов](WebParts.md) охватывает все семь сочетаний курса, публикаций и управления. [Испытание Lite и Full](Modular.md) показывает, какие архивы получены и что сохранилось после смены состава.
 
 [Установка и восстановление](Delivery.md) показывает, для каких сборок проверены запуск, обновление и сохранность результатов. [Ведомость](DeliveryEvidence.json) связывает архивы с измерениями и отмечает ограничения чистых систем.
 
@@ -207,7 +207,7 @@ The [laboratory control exercise](LabControl.md) follows one worker across both 
 
 [Practice evidence](Practice.md) explains separate checks for the browser, desktop, console and remote services.
 
-[Component selection](Components.md) covers the standalone installer, editable Lite and Full presets, and the example inventory. [The approved example inventory](ExampleSet.md) covers all 340 projects across six media. [Web sections](WebParts.md) covers all seven combinations of course, publications and control. [Component media trials](Modular.md) document the actual downloads and retained selections.
+[Component selection](Components.md) covers the standalone installer, editable Lite and Full presets, and the example inventory. [Individual selections and project checks](ComponentTrials.md) include a review of initialization warnings. [The approved example inventory](ExampleSet.md) covers all 340 projects across six media. [Web sections](WebParts.md) covers all seven combinations of course, publications and control. [Component media trials](Modular.md) document the actual downloads and retained selections.
 
 [Installation and recovery](Delivery.md) links the [trial evidence](DeliveryEvidence.json) to package versions and describes the clean-system limitations.
 
