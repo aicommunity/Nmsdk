@@ -421,6 +421,37 @@ class Delivery(unittest.TestCase):
         for key in ("compilerPreinstalled","courseRestored","reopened","offscreen"):
             self.assertIs(r[key], True)
 
+    def test_watch_navigation(self):
+        r = self.data["watchNavigation"]
+        self.assertIs(r["automated"], True)
+        self.assertIs(r["manual"], False)
+        self.assertIs(r["clean"], False)
+        for key in ("base", "rdk", "bin"):
+            self.assertRegex(r[key], r"^[0-9a-f]{40}$")
+        a, b = r["original"], r["x11"]
+        self.assertEqual((a["version"], a["keyboardReturns"], b["host"]), ("0.0.0.11", 3, "L12"))
+        self.assertEqual([x["screen"] for x in a["sessions"]], [[1600, 1000], [1920, 1080]])
+        self.assertEqual([x["language"] for x in b["sessions"]], ["en", "ru"])
+        for src, run in zip(a["sessions"], b["sessions"]):
+            self.assertEqual((src["initialNodesVisible"], src["afterWatchClosed"]), (0, 4))
+            self.assertEqual((src["margins"]["marginLeft"], src["margins"]["marginRight"]), (40, 41))
+            self.assertEqual(run["screen"], "x".join(map(str, src["screen"])))
+            self.assertEqual((run["watch"], run["scale"]), ([110, 80, 1452, 724], 1))
+            self.assertEqual((run["switches"], len(set(run["watchXIDs"])), run["exitCode"]), (5, 3, 0))
+            check_sha(src["firstImage"])
+            for key in ("watchPixelSha256", "report", "manifest"):
+                check_sha(run[key])
+        w, l, g = r["windows"], r["linux"], r["guide"]
+        self.assertEqual((w["qt"], w["passed"], w["browsers"]), (5, 10, ["chromium", "firefox"]))
+        self.assertEqual(w["resources"], {"default": 40, "workspace": 40})
+        self.assertEqual((l["qt"], l["passed"], l["profilePassed"], l["version"]), (6, 5, 6, "0.0.0.13"))
+        self.assertEqual((g["pages"], g["sections"], g["figures"], g["bindings"]), (36, 395, 10, 244))
+        self.assertEqual(g["sha256"], "dc5d82f28ee99c7f637c94cf71a0f92774db6395feb2c98291a8d358cc9d4c52")
+        for group, keys in [(a, "report keyboard"), (b, "gui report"), (w, "ctest portal http"),
+                            (l, "gui build ctest profile"), (g, "profile review audit")]:
+            for key in keys.split():
+                check_sha(group[key])
+
     def test_trial_media(self):
         d = self.data
         self.assertEqual(d["scope"], ["14.01", "14.02", "14.03"])

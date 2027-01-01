@@ -48,7 +48,7 @@ class ToolsHelp(unittest.TestCase):
 
     def test_control_map(self):
         self.assertEqual(len(self.code), 12)
-        self.assertEqual(sum(map(len, self.bound.values())), 243)
+        self.assertEqual(sum(map(len, self.bound.values())), 244)
         for key, code in self.code.items():
             self.check_bindings(key, code)
         engine = self.code["UGEngineControlWidget"]
@@ -58,6 +58,15 @@ class ToolsHelp(unittest.TestCase):
                              re.escape(topic)+r'",\{'+var+r'\.back\(\)\}\);')
         self.assertRegex(engine, r'watchWindow=newUWatch\([^;]+;[^{}]*'
                          r'UContextHelp::assign\("watch-window.html#tabs",\{watchWindow\}\);')
+
+    def test_paired_watch_navigation(self):
+        for key, action in (("UWatch", "back"), ("UGEngineControlWidget", "ui->actionWatchWindow")):
+            code = self.code[key]
+            self.assertIn(action + "->setShortcut(QKeySequence(Qt::Key_F6));", code)
+            self.assertIn(action + "->setShortcutContext(Qt::WindowShortcut);", code)
+            self.assertIn(action + "->setAutoRepeat(false);", code)
+        self.assertIn("back", self.bound["UWatch"])
+        self.assertIn("connect(back,&QAction::triggered,designer,", self.code["UWatch"])
 
     def test_locales_and_links(self):
         both = []
