@@ -4640,5 +4640,196 @@
         1023
       ]
     ]
+  },
+  "installedSdk": {
+    "releaseAuthorized": false,
+    "cleanSystem": false,
+    "compilerPreinstalled": true,
+    "externalOffscreen": true,
+    "humanTrial": false,
+    "media": {
+      "Win": {
+        "Full": {
+          "sha256": "c2b2f7d4427c82b596a6f1bf199194f717c43a65278f19289cd0885756185c9c",
+          "size": 539556530
+        },
+        "Lite": {
+          "sha256": "b21820e10eb8f1782dd9c7c667c368814db5d4e8430605c77f77ddf6ab1fd462",
+          "size": 1205251
+        },
+        "blocks": 7,
+        "compressedBytes": 277253260,
+        "fromInstallation": 58,
+        "layoutSha256": "3d575255aa66abb86ccfcd83a774d9b41ff00cc931d66e7b23607f7dd2ae31c9",
+        "localTest": true,
+        "members": 373,
+        "originalLayout": "3960de36a7a016f99fa2dfa499c2e1b37209b6a4fe1cb411a334642cd75fdcee",
+        "parts": {
+          "base": {
+            "path": "payload/base.zip",
+            "sha256": "be57f32730c356c4c1b792bb26416f77435082ab719ed9f53a64782c1dbbc1ef",
+            "size": 162141020
+          },
+          "developer": {
+            "path": "payload/developer.zip",
+            "requiresBase": "be57f32730c356c4c1b792bb26416f77435082ab719ed9f53a64782c1dbbc1ef",
+            "sha256": "8d72963c6ae05d43398760600edbd0a9357c74278847e82156299f320280f683",
+            "size": 376210001
+          }
+        },
+        "releaseAuthorized": false,
+        "target": "win-x64-qt5",
+        "unpackedBytes": 2542609055,
+        "version": "0.0.0.9"
+      },
+      "Linux": {
+        "Full": {
+          "sha256": "77ea90f72fc2e88b3426647dc062e6eb0bbfd99fbb38f55b93daa8d6e09c78aa",
+          "size": 501106255
+        },
+        "Lite": {
+          "sha256": "511d058282bb06b2487698812ccfdba36e9dd055b70eff7b9b92ae31f057c2b9",
+          "size": 1207365
+        },
+        "blocks": 1,
+        "compressedBytes": 32748530,
+        "fromInstallation": 86,
+        "layoutSha256": "cdfaa8e64b97dfedb01956ffc98265fecfbaeacec9a8b0f0048771b0c6ef7ead",
+        "localTest": true,
+        "members": 361,
+        "originalLayout": "c271cde7e5278c2ac78d6315cf1efd1c2088387410b21858073664dea0d7c850",
+        "parts": {
+          "base": {
+            "path": "payload/base.zip",
+            "sha256": "17341ccc61ef828717202ea8927a0f4b1cdc0140db5adfc2147387834ecb59c7",
+            "size": 265680551
+          },
+          "developer": {
+            "path": "payload/developer.zip",
+            "requiresBase": "17341ccc61ef828717202ea8927a0f4b1cdc0140db5adfc2147387834ecb59c7",
+            "sha256": "95067792584fbf703e8cc307035ecf704ff6f8aeac50077bcd0ed15d17499004",
+            "size": 234218081
+          }
+        },
+        "releaseAuthorized": false,
+        "target": "linux-x64-qt6",
+        "unpackedBytes": 234636876,
+        "version": "0.0.0.7"
+      }
+    },
+    "repack": {
+      "PackedLinux": {
+        "Full.zip": [
+          501106255,
+          "77ea90f72fc2e88b3426647dc062e6eb0bbfd99fbb38f55b93daa8d6e09c78aa"
+        ],
+        "Lite.zip": [
+          1207365,
+          "511d058282bb06b2487698812ccfdba36e9dd055b70eff7b9b92ae31f057c2b9"
+        ],
+        "base.zip": [
+          265680551,
+          "17341ccc61ef828717202ea8927a0f4b1cdc0140db5adfc2147387834ecb59c7"
+        ],
+        "developer.zip": [
+          234218081,
+          "95067792584fbf703e8cc307035ecf704ff6f8aeac50077bcd0ed15d17499004"
+        ],
+        "layout.json": [
+          489327,
+          "cdfaa8e64b97dfedb01956ffc98265fecfbaeacec9a8b0f0048771b0c6ef7ead"
+        ]
+      },
+      "PackedWin": {
+        "Full.zip": [
+          539556530,
+          "c2b2f7d4427c82b596a6f1bf199194f717c43a65278f19289cd0885756185c9c"
+        ],
+        "Lite.zip": [
+          1205251,
+          "b21820e10eb8f1782dd9c7c667c368814db5d4e8430605c77f77ddf6ab1fd462"
+        ],
+        "base.zip": [
+          162141020,
+          "be57f32730c356c4c1b792bb26416f77435082ab719ed9f53a64782c1dbbc1ef"
+        ],
+        "developer.zip": [
+          376210001,
+          "8d72963c6ae05d43398760600edbd0a9357c74278847e82156299f320280f683"
+        ],
+        "layout.json": [
+          472309,
+          "3d575255aa66abb86ccfcd83a774d9b41ff00cc931d66e7b23607f7dd2ae31c9"
+        ]
+      }
+    },
+    "recovery": "d2978995eb511953d936dc9539c1b4feba45e8a9e7823569d963458a56f4a0a1",
+    "Win": {
+      "summary": "eb246321279707471b5f6c4a0ad3e904dfae4e2f247a029410675efc86eb27b8",
+      "manifest": "188c7138bc2ad45a937f597059826b2db5a819c9a9e91da63a33605fa167a1c8",
+      "fileCount": 135,
+      "runtime": "61ad4e6eab649dc85de72b0b914d3e24037d12c45055be2a5b8bf35e17eaf3dd",
+      "builds": {
+        "control": "02752880c42351a3aab520be3f7b447d8888433ad32da3c04ac3961b961e4d9e",
+        "half": "0641ccebd38b2d0cb8930727c396f0cd2480f9556361d8a9e732f499ed8bd7cc"
+      },
+      "base": 2413,
+      "total": 2503,
+      "samples": 144,
+      "runs": 11
+    },
+    "Linux": {
+      "summary": "f4f32ebb33bb4be3989fc01c21ff468da31236fb2698e87311e1f9a8ab854d23",
+      "manifest": "49fa6509d19b228a679da5ba95779116b1a26e6504e6098571ac103d556c7ba0",
+      "fileCount": 129,
+      "runtime": "9c84b1f30fba97b44bde289e55cc9035c7e901376e05fe4ed26e973a97a48a4b",
+      "builds": {
+        "control": "9e4445cb175c6944f709f04c10c7aef76ee858be5fab1b936c64863a70ceae3b",
+        "half": "c54ac58bc0a4cfd259b373479fad92bc52488421995f3580897b5695fa94dd2a"
+      },
+      "base": 2464,
+      "total": 2599,
+      "samples": 144,
+      "runs": 11
+    },
+    "LiteLinux": {
+      "standalone": false,
+      "first": "ffa7660d5faf2e951c3ea2d10d46af182e12fec64e5cadb5d1bd54c08e219e47",
+      "exit": 127,
+      "diagnostic": "libQt6Widgets.so.6",
+      "summary": "1f713247c179de1272a576670206bfee95aa18227a4b9e229022e198028277f1",
+      "trace": "96d729162f6cdc8587707e7508a551ed071948fef14a7b0eeb564e01d6e02906",
+      "supplied": {
+        "libQt6Core.so.6": "1a31b98c8c8c05f6cd94836c77cc5cc4fa321d2d7458f0427a40d032266bf9bc",
+        "libQt6DBus.so.6": "f434f01a7554ad22ec1a1e341789ac45747076f1eef8e89bcc83fad807528cba",
+        "libQt6Gui.so.6": "f7608581911f2c0e5cbe59fe141df29c511eb1c5c856d5d678e78f9306b54771",
+        "libQt6Widgets.so.6": "2cdfeb48346e2d7c0f8b07991e32d9a41b6df31dd4a2200f8d8d78a6fb275de4",
+        "libb2.so.1": "18229001827213cd0e78e159859aeeea14501ceb69d48fb8ade512c0ce28fd3c"
+      },
+      "files": [
+        2464,
+        2599,
+        2464
+      ],
+      "operations": {
+        "all": 0,
+        "allRemoved": 0,
+        "base": 0,
+        "baseRead": 0,
+        "corrupt": 65,
+        "developer": 0,
+        "developerRead": 0,
+        "hostname": 69,
+        "length": 65,
+        "missingIssuer": 69,
+        "noConfirmation": 64,
+        "plan": 0,
+        "previous": 0,
+        "removedRoot": 69,
+        "rollbackRead": 0,
+        "unknownRoot": 69
+      },
+      "loopback": true
+    }
   }
 }
