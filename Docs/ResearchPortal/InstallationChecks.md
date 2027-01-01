@@ -39,10 +39,19 @@
 | Данные и автосохранение | `Configs/StructuralTraining/PCAReplay/Project.ini` |
 | Автоматическая настройка | `Configs/StructTrainAutoPreset/Comparison/22/B/project.ini` |
 
+Для быстрой проверки на целевой системе используйте [сценарий чтения семи проектов](../../Packaging/check_desktop_sample.py). Он сверяет архив с независимо полученной суммой SHA-256 и извлекает во временный каталог консоль с её библиотеками и копии выбранных проектов. Для каждого проекта консоль выполняет `--check-config`. В отчёт входят версия программы, контрольные суммы входов, число ошибок и предупреждений. Сценарий не вызывает установщик, не начинает расчёт и не проверяет работу графического интерфейса. Для Linux нужен `bwrap`, для Windows подходит штатная среда сборочной машины. Python используется только для проверки.
+
+```sh
+python3 -I -B Packaging/check_desktop_sample.py --archive Standalone.tar.gz \
+    --archive-sha256 "$APPROVED" --scratch "$PRIVATE_TEMP"
+```
+
+В Windows выберите `Standalone.zip` и передайте путь к отдельному временному каталогу. Подробный результат сохраните отдельно от дистрибутива.
+
 Функциональный прогон 340 проектов относится к совместимости NeuroModeler. Он нужен при изменениях загрузки и сохранения проектов, форматов или вычислительного ядра. Сама подготовка выпуска без таких изменений его не требует. 39 архивных проектов MC0-RCN остаются в репозитории. См. [правила отбора](ExampleSet.md) и [проверку повторного открытия](ProjectReopening.md).
 
 В отчёте укажите выполненные проверки, платформу, идентификатор сборки и отклонения. Для пропущенных проверок укажите причину и при наличии ссылку на прежний протокол. Отложенная проверка остаётся открытой в [реестре](plan.json).
 
 ## EN
 
-Use targeted checks after code changes. Check all 255 nonempty selections in memory and verify the inventory and hashes of all 340 projects when packaging. Significant installer changes require six scenarios on Windows and Ubuntu 22.04 each, reusing installations for changes, upgrades and recovery. Smoke-test the same Linux build on Ubuntu 24.04 and 26.04. Use the seven projects listed above. Run all 340 only for changes to loading, saving, project formats or the computation engine. Full release acceptance still covers clean installations on all target systems, upgrades, recovery and removal. Keep evidence tied to the tested revision.
+[The sample check](../../Packaging/check_desktop_sample.py) reads seven projects using the console from a verified standalone archive on its target platform. It uses temporary project copies and checks that their original inputs remain unchanged. This check covers configuration loading only. Use targeted checks after code changes. Check all 255 nonempty selections in memory and verify the inventory and hashes of all 340 projects when packaging. Significant installer changes require six scenarios on Windows and Ubuntu 22.04 each, reusing installations for changes, upgrades and recovery. Smoke-test the same Linux build on Ubuntu 24.04 and 26.04. Use the seven projects listed above. Run all 340 only for changes to loading, saving, project formats or the computation engine. Full release acceptance still covers clean installations on all target systems, upgrades, recovery and removal. Keep evidence tied to the tested revision.
