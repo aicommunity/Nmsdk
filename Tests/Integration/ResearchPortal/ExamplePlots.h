@@ -89,12 +89,55 @@ inline QJsonObject observe(UWatchChart& graph) {
                        {"yMin",graph.getAxisYmin()},{"yMax",graph.getAxisYmax()}};
 }
 
+// Queue Pause from a real progress notification. The event loop is free to
+// advance another slice before delivery, so measure both request and stop.
+inline QJsonObject pauseAndResume(UGEngineControlWidget& host,UWatchChart& chart) {
+    auto* pause=host.findChild<QAction*>("actionPause");
+    check(pause && pause->isEnabled(),"pause action");
+    auto ticks=[] { return int(std::llround(MModel_GetDoubleTime(0)*8000)); };
+    QObject observer;
+    QElapsedTimer latency;
+    int requested=0,stopped=0;
+    double elapsed=0;
+    QObject::connect(host.statusBar(),&QStatusBar::messageChanged,&observer,
+        [&](const QString& message) {
+            if(requested || !message.startsWith("Step run:") || ticks()<1000) return;
+            requested=ticks();
+            latency.start();
+            QTimer::singleShot(0,&observer,[&](){
+                pause->trigger();
+                elapsed=double(latency.nsecsElapsed())/1000;
+                stopped=ticks();
+            });
+        });
+    advance(host,3200);
+    check(requested>=1000 && requested<=stopped && stopped<2400 && ticks()==stopped,"late or missed pause");
+    check(host.statusBar()->currentMessage()==QString("Step run stopped after %1 model steps.").arg(stopped),
+          "incorrect pause count");
+    QJsonObject result{{"requested",requested},{"stopped",stopped},{"pauseUs",elapsed},
+                       {"pausedGraph",observe(chart)}};
+    QTest::qWait(250);
+    check(!host.calculationScheduled() && ticks()==stopped,"advanced after pause");
+    designer_practice::trigger(host,"actionStep");
+    settle();
+    check(ticks()==stopped+1 && !host.calculationScheduled(),"single step after pause");
+    result.insert("stepGraph",observe(chart));
+    const int remaining=3200-ticks();
+    advance(host,remaining);
+    check(ticks()==3200 && host.statusBar()->currentMessage()==
+          QString("Step run finished: %1 model steps.").arg(remaining),"resume count");
+    result.insert("remaining",remaining);
+    result.insert("graph",observe(chart));
+    return result;
+}
+
 inline QJsonArray run(UGEngineControlWidget& host,const QString& storage,const QString& mode) {
     auto& app=*host.engineApplication();
     const bool cable=mode=="watch-cable";
     const bool measure=mode=="watch-fig5-cost";
-    const bool fig5=measure || mode=="watch-fig5" || mode=="watch-fig5-input";
-    const int page=cable || measure || mode=="watch-fig5" ? 1 : 0;
+    const bool interrupt=mode=="watch-fig5-pause";
+    const bool fig5=interrupt || measure || mode=="watch-fig5" || mode=="watch-fig5-input";
+    const int page=cable || interrupt || measure || mode=="watch-fig5" ? 1 : 0;
     const auto source=qEnvironmentVariable("NMSDK_WATCH_EXAMPLE");
     const auto copy=storage+"/Example";
     check(QDir::isAbsolutePath(source) && QDir(source).exists() && QDir().mkdir(copy),"private example");
@@ -122,6 +165,19 @@ inline QJsonArray run(UGEngineControlWidget& host,const QString& storage,const Q
         check(tab && tab==watch->watchTabAt(page) && tab->countGraphs()==(fig5?1:2),"response charts");
         designer_practice::trigger(host,"actionReset");
         settle();
+        if(interrupt) {
+            auto interrupted=pauseAndResume(host,*tab->getChart(0));
+            check(app.CloseProject(),"flush paused recorder");
+            QJsonObject logs;
+            const QDir output(copy+"/StatisticLog");
+            for(const auto& name:output.entryList(QDir::Files)) {
+                QFile f(output.filePath(name));
+                check(f.open(QIODevice::ReadOnly) && f.size()<=1024*1024,"read paused recorder");
+                logs.insert(name,QString::fromLatin1(f.readAll().toBase64()));
+            }
+            interrupted.insert("logs",logs);
+            return QJsonArray{interrupted};
+        }
         if(measure) {
             QJsonObject cost;
             advance(host,3200,&cost);
