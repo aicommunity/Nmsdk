@@ -127,6 +127,14 @@ if(NMSDK_DEVELOPER_EXAMPLE)
     if(NMSDK_DEVELOPER_TESTS)
         enable_testing()
     endif()
+    # Each consumer needs a factory compiled with its own flags and ABI.
+    function(nmsdk_enable_course_source target)
+        set(_example "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/Developer/PulseExample")
+        target_compile_definitions(${target} PRIVATE NMSDK_DEVELOPER_EXAMPLE)
+        target_sources(${target} PRIVATE
+            "${_example}/Factory.cpp" "${_example}/Factory.h"
+            "${_example}/DeveloperLibrary.h" "${_example}/NCoursePulse.h" "${_example}/PulseShape.h")
+    endfunction()
     add_subdirectory(Developer/PulseExample)
 endif()
 if(NMSDK_PUBLIC_PROFILE)

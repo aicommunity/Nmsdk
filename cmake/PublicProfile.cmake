@@ -94,7 +94,7 @@ function(nmsdk_public_checks)
     target_link_libraries(PublicRegistryProbe PRIVATE "$<TARGET_PROPERTY:NeuroModelerConsole,LINK_LIBRARIES>")
     set_target_properties(PublicRegistryProbe PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/public-tests/$<CONFIG>")
     if(NMSDK_DEVELOPER_EXAMPLE)
-        target_compile_definitions(PublicRegistryProbe PRIVATE NMSDK_DEVELOPER_EXAMPLE)
+        nmsdk_enable_course_source(PublicRegistryProbe)
     endif()
     add_dependencies(PublicRegistryProbe NeuroModelerConsole)
     add_test(NAME PublicProfile.Resources COMMAND ${_nm_prepare} --verify ${_images}

@@ -3,6 +3,9 @@
 #error Missing public registration profile on the consumer
 #endif
 
+#ifdef NMSDK_DEVELOPER_EXAMPLE
+#include "../../../Developer/PulseExample/Factory.h"
+#endif
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
@@ -104,6 +107,9 @@ int main(int argc,char **argv)
         const auto library=storage->FindCollection(name);
         if (!library || expected.take(QString::fromStdString(name))!=QString::fromStdString(library->GetName()))
             return 13;
+#ifdef NMSDK_DEVELOPER_EXAMPLE
+        if (name=="NCoursePulse" && &*library!=&LocalCourse::library()) return 15;
+#endif
     }
     if (!expected.isEmpty()) return 14;
     std::printf("Verified %d classes, 324 guide rows, %d property bindings and Qt resources\n",
