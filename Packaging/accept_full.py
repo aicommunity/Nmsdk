@@ -10,7 +10,7 @@ import sys
 import zipfile
 
 from layout import measure, ordinary, require, safe_file, sha, verify_tree, write_new, document, load
-from launcher_pair import pair
+from launcher_pair import checked_setup, pair
 from native import TARGETS
 
 SOURCE = Path(__file__).resolve().parents[1]
@@ -88,8 +88,13 @@ def run(args):
     app, data = root/"Program", root/"Data"
     setup = extract(args.full, args.full_sha256, target, root/"Full")
     index = setup.parent/"layout.json"
-    launcher = args.launcher
-    proof = pair(target, index, pin, launcher, args.launcher_sha256, setup)
+    if args.embedded:
+        proof = checked_setup(target, index, pin, setup)
+        proof["embedded"] = True
+        launch_cmd = [setup, "--launch"]
+    else:
+        proof = pair(target, index, pin, args.launcher, args.launcher_sha256, setup)
+        launch_cmd = [args.launcher]
     require(proof["scope"] == "local-test", "This check is for local-test releases only")
     if os.name != "nt":
         setup.chmod(0o700)
@@ -137,7 +142,7 @@ def run(args):
         return tree
 
     def launch(label, role, *params, expected=0):
-        return command(label, [launcher, "--root", app, "--data", data, *options,
+        return command(label, [*launch_cmd, "--root", app, "--data", data, *options,
                                role, "--", *params], expected)
 
     execute("verify")
@@ -196,21 +201,34 @@ def run(args):
     print("Verified", report["signals"], report["developerTicks"])
 
 
-def main():
+def options(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    for name in ("full","launcher","out"):
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--embedded", action="store_true", help="use only the approved Setup --launch in the archive")
+    mode.add_argument("--launcher", type=Path, help="use an independently approved standalone launcher")
+    parser.add_argument("--launcher-sha256")
+    for name in ("full","out"):
         parser.add_argument("--"+name, type=Path, required=True)
-    for name in ("full-sha256","launcher-sha256","approved"):
+    for name in ("full-sha256","approved"):
         parser.add_argument("--"+name, required=True)
     parser.add_argument("--target", choices=TARGETS, required=True)
     parser.add_argument("--remove", action="store_true", help="also uninstall this new test installation")
     parser.add_argument("--designer", action="store_true", help="run both Designer applications on a test desktop")
     parser.add_argument("--offscreen-plugins", type=Path, help="directory with the Linux Qt offscreen test plugin")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.embedded and args.launcher_sha256 is not None:
+        parser.error("--embedded cannot use a standalone launcher pin")
+    if args.launcher:
+        if not args.launcher_sha256 or not sha(args.launcher_sha256):
+            parser.error("--launcher requires --launcher-sha256")
+        args.launcher = args.launcher.absolute()
     if args.offscreen_plugins and not args.designer:
         parser.error("--offscreen-plugins requires --designer")
-    args.launcher = args.launcher.absolute()
-    run(args)
+    return args
+
+
+def main():
+    run(options())
 
 
 if __name__ == "__main__":

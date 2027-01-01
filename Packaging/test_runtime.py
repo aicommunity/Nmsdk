@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from launcher_pair import pair,output
+from launcher_pair import checked_setup,pair,output
 from layout import digest,document,write_new,measure
 from native import native_files,locations,TARGETS,WIN_CRT
 from release import paired_exports
@@ -53,7 +53,11 @@ class Runtime(unittest.TestCase):
                   setup=dict(name=setup.name,size=setup.stat().st_size,sha256=measure(setup)[1]))
         write_new(index,document(data))
         args=[target,index,measure(index)[1],launcher,measure(launcher)[1],setup]
+        embedded=checked_setup(target,index,args[2],setup)
         record=pair(*args)
+        self.assertEqual(embedded,{k:v for k,v in record.items() if k!='launcher'})
+        with self.assertRaises(ValueError):
+            checked_setup(target,index,'b'*64,setup)
         self.assertEqual(record['scope'],'local-test')
         dest=self.root/'Pair'
         self.assertEqual(output(record,launcher,dest,True),output(record,launcher,dest,False))
@@ -66,6 +70,8 @@ class Runtime(unittest.TestCase):
             with self.assertRaises(ValueError):
                 pair(*other)
         setup.write_bytes(raw+b'G')
+        with self.assertRaises(ValueError):
+            checked_setup(target,index,args[2],setup)
         with self.assertRaises(ValueError):
             pair(*args)
 
