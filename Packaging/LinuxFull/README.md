@@ -2,6 +2,8 @@
 
 ## RU
 
+Более поздняя [проверка Standalone, Lite и Full на Ubuntu Base 22.04, 24.04 и 26.04](../../Docs/ResearchPortal/LinuxStartup.md) использует общий комплект библиотек и другой индекс. Ниже сохранён протокол прежнего выпуска.
+
 Это отдельный технический вариант для локального испытания 0.0.0.4 на Linux x86-64 с файловой системой Ubuntu Core 22 ревизии 3177. Передача пользователям и разрешение на выпуск не входят в область испытания. Для доставки другого выпуска нужно отдельно подтвердить состав и повторить проверки. Профиль фиксирует конкретные файлы и версию.
 
 По умолчанию сохраняется консольный вариант. Если требуется проверить графический мастер и Проектировщик в отдельном сеансе X11, см. [подготовку с --desktop](Desktop.md). Для неё подходит тот же Full.zip.
@@ -102,6 +104,8 @@ cp -R "$root/versions/$pin"d/program/Developer/PulseExample/Example01/. "$exampl
 Выполнение испытано только в терминале. На носителе, подготовленном из одного архива Full, обе рабочие копии созданы командами mkdir и cp внутри изолированной системы. Получены три файла по 3 200 тактов в Fig5 и один файл на 24 такта в Example01. После отката и удаления программы все четыре файла сохранились. Описанный выше консольный путь запуска ограничен Full 0.0.0.4 и двумя консольными ролями. Нет автоматического подтверждения, сетевого обновления, первого запуска графического интерфейса и разрешения на выпуск. Каждый запуск повторно читает содержимое носителя и требует сохранения доверия к нему на протяжении испытания.
 
 ## EN
+
+See the [newer Standalone, Lite and Full trial on three Ubuntu Base releases](../../Docs/ResearchPortal/LinuxStartup.md) for a shared library set and a separate index.
 
 This [local packaging trial](../README.md) is restricted to Full 0.0.0.4 for Linux x86-64, Qt 6.2.4 and Ubuntu Core 22 revision 3177. The default checks exercise only the console roles. See [the separate X11 trial](Desktop.md) for the optional --desktop companion. The original Setup needs 31 extra libraries on the medium. The installed executables use their own per-edition library directories. Check the [profile](Profile04.json) and obtain the expected hashes independently. Review notice and redistribution requirements separately. No release is authorized.
 

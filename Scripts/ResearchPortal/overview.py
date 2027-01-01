@@ -27,6 +27,7 @@ REPORT_LABELS = {
     "Standalone.md": "автономную установку",
     "WebParts.md": "разделы портала",
     "Modular.md": "выборочную установку",
+    "LinuxStartup.md": "единый комплект для трёх выпусков Ubuntu",
 }
 
 

@@ -1,0 +1,38 @@
+#!/bin/bash -p
+# Local Qt 6 trial. Verify the launcher hash separately before use.
+set -euo pipefail
+umask 077
+export PATH=/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8
+fail() { printf '%s\n' "NeuroModeler — $1" >&2; exit 65; }
+[[ -z ${LD_LIBRARY_PATH-} && -z ${LD_PRELOAD-} && -z ${LD_AUDIT-} ]] || fail 'Требуется чистое окружение загрузчика.'
+[[ ! -L "$0" ]] || fail 'Откройте сценарий запуска непосредственно из комплекта.'
+self=$(/usr/bin/realpath -e -- "$0")
+base=$(/usr/bin/dirname -- "$self")
+[[ "$self" == "$base/StartNeuroModeler" && "$base" != "/" && "$base" != *:* && "$base" != *';'* &&
+   "$base" != *'$'* && ! "$base" =~ [[:cntrl:]] ]] || fail 'Недопустимый путь к комплекту.'
+[[ ${HOME-} == /* ]] || fail 'Нет домашней папки.'
+(
+    cd -- "$base"
+    shopt -s dotglob nullglob
+    for folder in @folders@; do
+        [[ -d "$folder" && ! -L "$folder" && ! -w "$folder" ]] || fail "Каталог должен быть доступен только для чтения. $folder"
+    done
+    paths=(@entries@)
+    [[ @count@ -eq "${#paths[@]}" ]] || fail 'Состав комплекта изменился.'
+    while read -r hash file; do
+        [[ -f "$file" && ! -L "$file" && ! -w "$file" && $(/usr/bin/stat -c '%h' -- "$file") == 1 ]] ||
+            fail "Проверьте файл $file"
+        actual=$(/usr/bin/sha256sum -- "$file")
+        [[ "$actual" == "$hash  $file" ]] || fail "Не совпала контрольная сумма $file"
+    done <<'SUPPORTED_FILES'
+@files@
+SUPPORTED_FILES
+)
+binary="$base/Medium/NeuroModelerSetup"
+[[ -x "$binary" ]] || fail 'Установщик недоступен.'
+environment=(PATH=/usr/bin:/bin HOME="$HOME" LANG=C.UTF-8 LC_ALL=C.UTF-8
+             LD_LIBRARY_PATH="$base/lib" QT_PLUGIN_PATH="$base/plugins" FONTCONFIG_FILE="$base/fonts.conf")
+for name in DISPLAY XDG_RUNTIME_DIR XAUTHORITY; do
+    if [[ -v "$name" ]]; then environment+=("$name=${!name}"); fi
+done
+exec /usr/bin/env -i "${environment[@]}" "$binary" "$@"
