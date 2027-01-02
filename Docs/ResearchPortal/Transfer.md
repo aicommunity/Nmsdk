@@ -10,6 +10,44 @@
 
 Для записи скопируйте [пустую форму](Transfer/Record.json) в личный рабочий каталог. Порядок заполнения приведён в [описании полей](Transfer/Record.ru.md). Доступ к [пояснению для наблюдателя](Transfer/Observer.ru.md) и [контрольным измерениям](Transfer/Reference.json) во время выполнения задания изменит условия наблюдения. При знакомстве участника с ответами заранее отразите это в форме. Не помещайте частные записи участников в репозиторий.
 
+### Комплекты для наблюдения на Windows
+
+На Windows 08 в `D:\nm-portal-01\stage15\Media24-01` подготовлены два внутренних комплекта. Передайте только выбранный ZIP. В соседних каталогах есть контрольные данные. В каждом архиве 91 файл, различается только `Task.md`. Включены Проектировщик, консоль, диспетчер и портал 0.0.0.24, библиотеки из Full 0.0.0.21 и две копии исходного Fig5. Python участнику не нужен.
+
+| Файл | Байт | SHA-256 |
+| --- | ---: | --- |
+| Fig5-F.zip | 44163605 | `da45884e94f35ce5f9a736d869bc06bdf18808ee1b272dc9dcee3b89236eceba` |
+| Fig5-G.zip | 44163607 | `27d5e3b8972a3c5d8bcaf4a85a18770c914743e521aa63290d5d5b3df570bbac` |
+
+Проверьте архив командой `Get-FileHash`. В отдельном профиле Windows распакуйте его в новую доступную для записи папку. Откройте в ней три окна PowerShell. В первом запустите диспетчер и дождитесь `READY`.
+
+```powershell
+$env:QT_QPA_PLATFORM='offscreen'
+.\Service\NeuroModelerDispatcher.exe --workspace "$PWD\queue" --console "$PWD\Service\NeuroModelerConsole.exe" --fig5 "$PWD\Service\Fig5"
+```
+
+Во втором запустите Проектировщик.
+
+```powershell
+$project="$PWD\Fig5\project.ini"
+Set-Location Designer
+.\NeuroModeler.exe --scenario designer --config $project
+```
+
+В третьем запустите портал.
+
+```powershell
+.\Service\NeuroModelerPortal.exe --workspace "$PWD\queue" --port 18725
+```
+
+Сверьте адрес с сообщением запуска. В чистом профиле браузера откройте [управление](http://127.0.0.1:18725/#control). Убедитесь, что очередь пуста. Сообщите участнику абсолютный путь к папке `queue` и откройте `Task.md`. После завершения дождитесь окончания расчётов, закройте Проектировщик и остановите портал и диспетчер в их окнах.
+
+### Проверка комплектов
+
+В пробной серии программный клиент отправил вторую команду до подтверждения первой и получил `schedule_pending`. В итоговой серии клиент ждал подтверждения каждой команды на начальной паузе. Из каждого архива выполнены контроль, два интерактивных расчёта и повтор второго по квитанции через локальный интерфейс HTTP. Во всех восьми записях проверены 3 200 тактов, сигнал и маркеры разрядов. Оба повтора совпали с первичными записями по девяти столбцам с допусками [проверки](../../Scripts/ResearchPortal/transfer_reference.py). Отдельно в каждом комплекте проверены два окна Проектировщика на изолированном рабочем столе, два фоновых расчёта и перезапуск диспетчера и портала. Ручной запуск по инструкции и действия участника ещё предстоит проверить.
+
+Описи и протоколы в `C:\nm-portal\stage15\coherent24\windows` хранятся в файлах `media01.json`, `measure01.json`, `measure02.json`, `trial01.json` и `trial02.json`. Они содержат контрольные данные и предназначены для организатора.
+
 ### Воспроизводимая проверка
 
 Из корня исходного дерева первую команду выполняют для проверки согласованности материалов и начального состояния формы. Вторая запускает тесты. В третьей укажите путь к заполненной копии.
@@ -41,6 +79,8 @@ ctest --test-dir <build> -C Release -R "ResearchPortal[.]Transfer[.][FG]$" --no-
 Не показывайте протокол и тестовые каталоги участнику. Сценарий не заполняет формы, не проверяет объяснение исследователя и не засчитывает навык. Физический экран и взаимодействие человека с интерфейсом здесь не оценивались.
 
 ## EN
+
+Two internal Windows kits contain identical binaries and a single distinct worksheet each. Each archive passed four HTTP runs including a replay, plus a separate two-window queue restart test. The manual setup and the participant study are pending.
 
 The [technical rehearsal](TransferRehearsal.json) checks both worksheets in separate empty queues. Chromium and Firefox submit the runs. A Qt offscreen test build of the Designer confirms the selected receipt and requests a paused replay. The browser resumes the replay and checks the comparison with the primary run separately from the publication archive. No participant was observed or credited.
 
