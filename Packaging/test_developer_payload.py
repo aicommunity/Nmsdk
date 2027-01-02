@@ -42,12 +42,12 @@ class TrialDeveloper(unittest.TestCase):
             dev.linux_driver('missing')
 
     def test_separate_native_kits_per_build(self):
-        for build in (dev.BUILD21, dev.BUILD24):
+        for build in dev.REVIEWED_BUILDS:
             driver = dev.linux_driver('a' * 64, build)
             self.assertIn(build.version.encode(), driver)
             self.assertIn(build.version.encode(), dev.instructions('toolchain', build))
         for key in ('linux_kit', 'linux_index', 'windows_kit', 'windows_index', 'inventory'):
-            self.assertNotEqual(getattr(dev.BUILD21, key), getattr(dev.BUILD24, key))
+            self.assertEqual(len({getattr(build, key) for build in dev.REVIEWED_BUILDS}), len(dev.REVIEWED_BUILDS))
 
     def test_windows_kit_uses_only_selected_inputs(self):
         driver = b'set(pin "${RECIPE_SHA256}")'

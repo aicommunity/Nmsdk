@@ -2,6 +2,17 @@
 
 ## RU
 
+### Комплекты для приёмки 0.0.0.25
+
+2 января 2027 г. из редакции Nmsdk `da87527cb2` и семи подмодулей подготовлен [единый комплект для Windows и Linux](Candidate25.json). В исходном архиве 4 355 файлов. В него вошли исправления проверки записи о запуске Iris2022, перехода к такту на графике и команд учебного раздела C++. Контрольные суммы комплектов Developer добавлены в [упаковщик](../../Packaging/developer_payload.py) после сборки.
+
+| Платформа | Только NeuroModeler | Lite | Full |
+| --- | ---: | ---: | ---: |
+| Windows x64 | 143 952 517 байт | 1 319 082 байта | 549 030 274 байта |
+| Linux x86-64 | 105 101 467 байт | 31 437 507 байт | 246 260 042 байта |
+
+На каждой платформе для обычного варианта и Developer пройдено по шесть проверок PublicProfile. Сверено происхождение 14 программ на каждой системе. Автономные архивы содержат 340 проектов. Контрольные суммы пакетов примеров совпали. В Lite и Full используется одна опись на платформу из 12 компонентов, включая Developer. В Full сверено содержимое всех компонентов, в Lite — установщик и опись. Загрузка через Lite, установка версии 0.0.0.25 и независимая приёмка этим протоколом не подтверждаются. Архивы предназначены для внутренних испытаний.
+
 Внутренняя версия `0.0.0.21` нужна для проверки состава дистрибутивов. В [предыдущих испытаниях](InstalledLauncher.md) номер `0.0.0.20` относился к носителю, установщику и программе запуска. Внутри оставались программы других сборок. Это ограничивало выводы о том, какие исправления попадут к исследователю.
 
 ### Как устанавливается происхождение программы
@@ -189,6 +200,8 @@ cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake
 В локальной сборке портала проверили по 40 ресурсов в двух режимах. Chromium и Firefox приняли журналы из обеих систем, распознали девять изменённых отсчётов, отклонили повтор исходной записи вместо изменённой. При чтении журналов браузеры не выполняли сетевых запросов. Проверены размеры области просмотра по ширине 320 и 1 360 пикселей. Уже созданные архивы 0.0.0.24 остались без изменений. Для независимой проверки этой редакции требуется новый комплект форм.
 
 ## EN
+
+[Candidate 0.0.0.25](Candidate25.json) records the six internal archives and their common source. Both standard and Developer passed six PublicProfile checks per platform. Archive readback covers 340 examples and all 12 Full components. Installation, Lite downloads and independent review remain separate.
 
 [Lesson 10 terminal trial](TerminalPractice.json) used the displayed Full commands on both platforms. The new Linux offline boundary exercise passed, failed on a deliberately changed sample, then passed after restoration. Chromium and Firefox checked Windows and Linux records locally. The revised lesson was tested in a local portal build and is absent from the existing 0.0.0.24 archives.
 

@@ -1,0 +1,144 @@
+{
+  "version": "0.0.0.25",
+  "base": "da87527cb2108ffd7661a3ec0c950cac87d8bc48",
+  "sha256": "2300915c521e2454e4ac1adc9d3dad362e3245b8cee2bc5b954d3f466e71264f",
+  "count": 4355,
+  "submodules": {
+    "Bin": "ff8428c53d6294b3df23e9e8641237e654ff53b5",
+    "Libraries/Nmsdk-MotionControlLib": "6e822bcd16481a172a300dd24b9635e1eec90984",
+    "Libraries/Nmsdk-PulseLib": "4ec2ee09b4b45c300f896e7150173c46279c2077",
+    "Libraries/Rdk-BasicLib": "4b1d5c5010dec6e9f716a650c55aee743d7b2cf4",
+    "Libraries/Rdk-CvBasicLib": "1bdfbb499d06a6c849d62d2fc8ea761735be8f2f",
+    "Libraries/Rdk-HardwareLib": "4561d18d508f833dadbd6a6df6c2eb508a743de0",
+    "Rdk": "22c4efb35ca293632cd2d0012a023d6fe3c7949b"
+  },
+  "installed": false,
+  "releaseAuthorized": false,
+  "systems": {
+    "windows": {
+      "standalone": {
+        "bytes": 143952517,
+        "name": "Standalone.zip",
+        "sha256": "2a1f766bcbc8214734bd5c9409df368ecd841445ae3101de8d90cf7f9b7df77f"
+      },
+      "identity": "2a7276c046354e1c4ffdda06dabacbbf5fe52b008c0f35fca47707cdab99f2b8",
+      "examples": 340,
+      "standaloneReadback": {
+        "files": 2410,
+        "projects": 340,
+        "examplePackage": "95f7609c394e95458bf215412997bc50b16a9941360caa139d60ada706d2b5ad",
+        "unchanged": 2407,
+        "previous": "cb8eb95abc00efb2b3fc57cf69fab2bb12daac5f4bb52b1d01c2493ca9c8635a",
+        "checkedArchive": "2a1f766bcbc8214734bd5c9409df368ecd841445ae3101de8d90cf7f9b7df77f"
+      },
+      "paired": {
+        "archives": {
+          "Full": {
+            "bytes": 549030274,
+            "name": "Full.zip",
+            "sha256": "80d62424d94ba4aa38ff2e3acab321e7ede4d6eb2c94e9282fcb3f9b6036a9ad"
+          },
+          "Lite": {
+            "bytes": 1319082,
+            "name": "Lite.zip",
+            "sha256": "24047d10dc19fd32fedcd3f6ae68c3091bdaad15681e0d13fa1b6bc5276a99e8"
+          }
+        },
+        "developer": "daffbd997696f99205637fdb7dd6e491f3c42f8367aa46e52f083b49fd17a34a",
+        "files": 2612,
+        "layout": "de1da5c97f13466ef1982c9e0a5b3887312299354c5c43b4c3d2ada6cb748423",
+        "parts": 12,
+        "prepared": "360d3a29402aae8d45f6ba2c25ca2e52e41d025ca47dabab788ac97644526f3d",
+        "releaseAuthorized": false,
+        "schema": 1,
+        "scope": "local-test",
+        "snapshot": "2300915c521e2454e4ac1adc9d3dad362e3245b8cee2bc5b954d3f466e71264f",
+        "standalone": "2a1f766bcbc8214734bd5c9409df368ecd841445ae3101de8d90cf7f9b7df77f",
+        "system": "windows",
+        "version": "0.0.0.25"
+      },
+      "pairedReadback": {
+        "files": 2612,
+        "layout": "de1da5c97f13466ef1982c9e0a5b3887312299354c5c43b4c3d2ada6cb748423",
+        "archives": {
+          "Full": {
+            "bytes": 549030274,
+            "name": "Full.zip",
+            "sha256": "80d62424d94ba4aa38ff2e3acab321e7ede4d6eb2c94e9282fcb3f9b6036a9ad"
+          },
+          "Lite": {
+            "bytes": 1319082,
+            "name": "Lite.zip",
+            "sha256": "24047d10dc19fd32fedcd3f6ae68c3091bdaad15681e0d13fa1b6bc5276a99e8"
+          }
+        },
+        "start": {}
+      }
+    },
+    "linux": {
+      "standalone": {
+        "bytes": 105101467,
+        "name": "Standalone.tar.gz",
+        "sha256": "75ba54ff1e76ee891d80ec7be6e746900a567d8231db25a45b1b3a6ded2805ba"
+      },
+      "identity": "6624bd9eb3be2dd193fd5705e1fbc7663a87a0113216796613eb9df99168c8d8",
+      "examples": 340,
+      "standaloneReadback": {
+        "files": 2479,
+        "projects": 340,
+        "examplePackage": "95f7609c394e95458bf215412997bc50b16a9941360caa139d60ada706d2b5ad",
+        "unchanged": 2476,
+        "previous": "6c1b872bbf61364aebdc587d6789710684bca9de21ec8aeae7105e2a4eced6e2",
+        "checkedArchive": "75ba54ff1e76ee891d80ec7be6e746900a567d8231db25a45b1b3a6ded2805ba"
+      },
+      "paired": {
+        "archives": {
+          "Full": {
+            "bytes": 246260042,
+            "name": "Full.tar.gz",
+            "sha256": "a0b0a9995e40a0735de3fc73de8e8cfe00671daeb9c2c3981d9c927bb327dbcf"
+          },
+          "Lite": {
+            "bytes": 31437507,
+            "name": "Lite.tar.gz",
+            "sha256": "0228e4f49550c8994a3d517d5142f4e4043599e753fe71ea70164507ca923340"
+          }
+        },
+        "developer": "a99e72c4ab45f59d0d4564fab5169ac0cf4df1178e1aaf49cfff284da304fc0e",
+        "files": 2776,
+        "layout": "3bdfa8ad52881cbdec8c66e10843ab8d3d3a4c141dcdaae59699ae60c902ea07",
+        "parts": 12,
+        "prepared": "ef049045450375569b37fdca05b0b5ab271c842c829afa91be1f5fc065a7a6d1",
+        "releaseAuthorized": false,
+        "schema": 1,
+        "scope": "local-test",
+        "snapshot": "2300915c521e2454e4ac1adc9d3dad362e3245b8cee2bc5b954d3f466e71264f",
+        "standalone": "75ba54ff1e76ee891d80ec7be6e746900a567d8231db25a45b1b3a6ded2805ba",
+        "system": "linux",
+        "version": "0.0.0.25"
+      },
+      "pairedReadback": {
+        "files": 2776,
+        "layout": "3bdfa8ad52881cbdec8c66e10843ab8d3d3a4c141dcdaae59699ae60c902ea07",
+        "archives": {
+          "Full": {
+            "bytes": 246260042,
+            "name": "Full.tar.gz",
+            "sha256": "a0b0a9995e40a0735de3fc73de8e8cfe00671daeb9c2c3981d9c927bb327dbcf"
+          },
+          "Lite": {
+            "bytes": 31437507,
+            "name": "Lite.tar.gz",
+            "sha256": "0228e4f49550c8994a3d517d5142f4e4043599e753fe71ea70164507ca923340"
+          }
+        },
+        "start": {
+          "Lite": "b6f6fa51339099baf4b31bffb43bfad6880ee149086bf20bd9ee389a8f1ca6f8",
+          "Full": "7bf29f4037e3315ca73c959918aaa1b145138c025a6abdb2cd56f2c8c0e3cad5"
+        }
+      }
+    }
+  },
+  "inventory": "4ed177c8a67d28398ef0f6fa19ed15c375067b2070f0cd13d26d3660961ef5ce",
+  "producer": "6407c140f60e296d0bb8ae029c06543689b0d71ac833d359f612a4773b9a63fb"
+}
