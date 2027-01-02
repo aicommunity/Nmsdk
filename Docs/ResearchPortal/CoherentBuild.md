@@ -100,11 +100,35 @@ cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake
 
 Сверены 95 ресурсов модульного портала. Их имена, размеры, распределение между разделами и контрольные суммы совпали на двух платформах. Относительно 0.0.0.21 в каждой системе изменились шесть программ и 17 ресурсов. Из них шесть относятся к курсу, шесть к публикациям и пять к управлению. Пакеты курса, публикаций, примеров и профилей совпадают побайтно между платформами. В пакет управления входит также диспетчер соответствующей системы.
 
-Файл `prepared.json` фиксирует промежуточный результат. Для завершения Lite и Full нужен двенадцатый пакет Developer. Контрольные суммы трёх новых программ Developer уже зафиксированы для каждой системы, но комплект объектных файлов и сценарий сборки учебного класса версии 0.0.0.21 нельзя смешивать с текущими программами. [Автопроверка](../../Packaging/test_shared_build.py) сверяет запись об общих пакетах с протоколом автономной сборки.
+Файл `prepared.json` фиксирует промежуточный результат. Для каждой системы в нём зафиксированы три программы Developer. Комплект объектных файлов и сценарий сборки учебного класса должны соответствовать версии этих программ. [Автопроверка](../../Packaging/test_shared_build.py) сверяет запись об общих пакетах с протоколом автономной сборки.
+
+### Комплекты Lite и Full с Developer 0.0.0.24
+
+После повторной компоновки учебного класса добавлен двенадцатый пакет Developer. [Протокол четырёх архивов](PairedBuild.json) содержит контрольные суммы установочных архивов, описи и результаты экспериментов. На машине W08 файлы находятся в `D:\nm-portal-01\stage15\Standalone24`. Пути в таблице указаны относительно этого каталога.
+
+| Файл | Байт | SHA-256 |
+| --- | ---: | --- |
+| `windows/paired/Lite.zip` | 1319082 | `9525484caa9cd2ff6242fa22b5a30822616d0956d74b3726fb505e6bf7412ed2` |
+| `windows/paired/Full.zip` | 549024427 | `ee56411feee316d6738bffde08c7995161aa04727d5e51d12fa5339405528060` |
+| `linux/paired/Lite.tar.gz` | 31437477 | `9512c516057637e2dc077de34aee97f2d0b76a9966e91865a6f6657ca766d524` |
+| `linux/paired/Full.tar.gz` | 246266196 | `86c0dd78bee972bbe28e4bb9d897b050a33e4322d1099e57a674c81973562b2f` |
+
+При повторном чтении носителей сверены одинаковые для Lite и Full файлы установки и описи в пределах каждой платформы. В Full сверены имена, размеры и контрольные суммы всех файлов внутри 12 пакетов, всего 2 612 в Windows и 2 776 в Linux. На обеих платформах в состав входят 340 проектов. В Lite пакетов нет. Архивы предназначены для внутреннего испытания. В эту серию не входили установка, загрузка с внешнего сервера и публикация.
+
+### Эксперименты с учебным классом
+
+До упаковки из объектных файлов Developer заново скомпоновали Проектировщик, консоль и программу проверки регистрации класса. В учебной модели выход отличен от нуля на тактах 2–4, 10–12 и 18–20 при нумерации с нуля. На обеих системах проверили 24 отсчёта с шагом 1 мс. Исходная амплитуда равна 0,75.
+
+* На W08 перед записью выхода умножили вычисленное значение на 0,5. Амплитуда стала равна 0,375 на тех же девяти тактах. Остальные 15 отсчётов сохранили нулевые значения.
+* На L12 вместо `nextTick` в функцию вычисления сигнала передали `nextTick + 1`. Каждый импульс начался и закончился на шаг раньше. Изменились значения на тактах 1, 4, 9, 12, 17 и 20. После восстановления кода и переноса комплекта в другой каталог все три программы побайтно совпали с исходными, а ряд вернулся к исходному виду.
+
+Это две разные преднамеренные правки учебного класса. По ним нельзя судить о расхождении моделей между платформами. Результаты после установки архивов 0.0.0.24 ещё предстоит проверить. [Проверка протокола](../../Packaging/test_paired_build.py) сопоставляет серии, а [сборщик](../../Packaging/developer_payload.py) выбирает проверенные комплекты по паре из номера версии и контрольной суммы снимка. Наборы 0.0.0.21 и 0.0.0.24 проверяются раздельно.
 
 ## EN
 
-[Shared payloads 0.0.0.24](SharedBuild.json) cover eleven packages on each platform. The 95 modular web resources matched across platforms. The Developer kit is pending. The intermediate index cannot be used as a Lite or Full installer.
+[Lite and Full 0.0.0.24](PairedBuild.json) share a twelve-package index per platform. Readback verified 2,612 files on Windows and 2,776 on Linux. Before packaging, the Windows example halved pulse amplitude. A separate Linux edit advanced the signal by one tick. Restoring the Linux source reproduced all three original binaries. These trials exclude installation, external Lite downloads and release approval.
+
+[Shared payloads 0.0.0.24](SharedBuild.json) cover eleven packages on each platform. The 95 modular web resources matched across platforms. This intermediate index predates the Developer package and cannot be used as an installer.
 
 [Standalone 0.0.0.24](StandaloneBuild.json) contains the Designer, console, launcher, help, dependencies and 340 projects. The installer is separate from the installed tree. Independent archive readback checked all 2,410 Windows and 2,479 Linux files. Both consoles validated seven configurations with 44 identical inputs and no errors or warnings. The trial did not cover installation, simulation, Lite or Full. The archives remain private.
 

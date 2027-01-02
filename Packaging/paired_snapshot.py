@@ -10,7 +10,7 @@ import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import component_payloads as common
-from developer_payload import VERSION, SNAPSHOT
+from developer_payload import VERSION, SNAPSHOT, reviewed_build
 import layout
 from layout import digest, document, load, measure, require
 from standalone_snapshot import linux_archive, RUNTIMES, boot
@@ -19,16 +19,17 @@ sys.path.pop(0)
 
 
 def merge(prepared, dev, desktop):
+    build = reviewed_build(prepared)
     system = prepared['system']
     require(system in RUNTIMES and desktop['target'] == RUNTIMES[system][0]
-            and desktop['version'] == VERSION and desktop['schema'] == 2 and desktop['distribution'] == 'standalone'
+            and desktop['version'] == build.version and desktop['schema'] == 2 and desktop['distribution'] == 'standalone'
             and desktop['setup'] == prepared['setup'], 'Different standalone program')
     for row in (prepared, dev):
-        require(row['schema'] == 1 and row['system'] == system and row['version'] == VERSION
-                and row['snapshot'] == SNAPSHOT and row['scope'] == 'local-test'
+        require(row['schema'] == 1 and row['system'] == system and row['version'] == build.version
+                and row['snapshot'] == build.snapshot and row['scope'] == 'local-test'
                 and row['releaseAuthorized'] is False, 'Different build')
     require(prepared['missing'] == ['developer'] and prepared['parts'].keys() == common.PARTS
-            and digest(document(prepared)) == dev['prepared'] and dev['sdk']['applicationLabel'] == VERSION,
+            and digest(document(prepared)) == dev['prepared'] and dev['sdk']['applicationLabel'] == build.version,
             'Developer belongs to another build')
     files = prepared['files']
     require(not files.keys() & dev['files'].keys() and all(v['part'] == 'developer' for v in dev['files'].values())
@@ -45,7 +46,7 @@ def merge(prepared, dev, desktop):
     for key, info in parts.items():
         require(info['path'] == 'payload/' + key + '.zip' and layout.sha(info['sha256'])
                 and 0 < info['size'] <= 0x7fffffff, 'Invalid package')
-    return dict(schema=3, distribution='components', target=desktop['target'], version=VERSION,
+    return dict(schema=3, distribution='components', target=desktop['target'], version=build.version,
                 qt=desktop['qt'], files=all_files, parts=parts, setup=prepared['setup'])
 
 
@@ -97,6 +98,7 @@ def assemble(a):
     dev = load(a.developer)
     checked(a.prepared, dev['prepared'])
     prepared = load(a.prepared)
+    build = reviewed_build(prepared)
     desktop, setup, outer = bootstrap(a.standalone, prepared)
     index = merge(prepared, dev, desktop)
     raw = document(index)
@@ -126,8 +128,8 @@ def assemble(a):
                 linux_archive(archive, outer, medium, kind=kind)
             size, sha = measure(archive)
             archives[kind] = dict(name=archive.name, bytes=size, sha256=sha)
-        proof = dict(schema=1, system=prepared['system'], version=VERSION, scope='local-test',
-                     releaseAuthorized=False, snapshot=SNAPSHOT, standalone=prepared['standalone'],
+        proof = dict(schema=1, system=prepared['system'], version=build.version, scope='local-test',
+                     releaseAuthorized=False, snapshot=build.snapshot, standalone=prepared['standalone'],
                      prepared=dev['prepared'], developer=a.developer_sha256, parts=len(index['parts']),
                      files=len(index['files']), layout=digest(raw), archives=archives)
         layout.write_new(ready/'result.json', document(proof))

@@ -1,6 +1,7 @@
 """Compose the local Developer part from the exact native build used for the other eleven parts."""
 
 import argparse
+from typing import NamedTuple
 import json
 from pathlib import Path
 import shutil
@@ -29,11 +30,41 @@ WINDOWS_KIT = 'e8f56715bbe8268c4b311b9da9917116e21c0bff66670109a54f9dc01efe6f7f'
 WINDOWS_INDEX = 'b5f0fde25f0b21249c17c91e356a85e372a55d3ac66dcf99f366a1fda08ceab7'
 
 
-def source_files(snapshot, inventory, names):
-    sdk.checked_file(snapshot, SNAPSHOT)
-    sdk.checked_file(inventory, INVENTORY)
+
+class Build(NamedTuple):
+    version: str
+    snapshot: str
+    inventory: str
+    linux_kit: str
+    linux_index: str
+    windows_kit: str
+    windows_index: str
+
+
+BUILD21 = Build(VERSION, SNAPSHOT, INVENTORY, LINUX_KIT, LINUX_INDEX, WINDOWS_KIT, WINDOWS_INDEX)
+BUILD24 = Build(
+    '0.0.0.24',
+    '2238f8eb1cd69a2e00efc6132feea3d0fdea68c7658ed2cd3159f189db8ed06b',
+    'b0718c4aaccd37bc346552a8d066733994d5fde665a8970e3d25cb4d94e8a4bd',
+    'fad83920c165dd1cb80a928aa4f8250e143bff0a585300454588af807cf64b5a',
+    '17acc8f379bd0ddf7b771ee85e7317ad9acf2661a04f11dbb49da9995c093c63',
+    '0b097ce507ce35e26553e9aa7ddfa750712ffa99fdd8a0a8fdce05b009c7dc73',
+    '473af87911eb3669ce07fb21d70ffea521b1c7fd02fdacab9ad7293e1c10c2d7',
+)
+
+
+def reviewed_build(prepared):
+    for build in (BUILD21, BUILD24):
+        if prepared['version'] == build.version and prepared['snapshot'] == build.snapshot:
+            return build
+    raise ValueError('Unreviewed version or source snapshot')
+
+
+def source_files(snapshot, inventory, names, build=BUILD21):
+    sdk.checked_file(snapshot, build.snapshot)
+    sdk.checked_file(inventory, build.inventory)
     record = load(inventory)
-    require(record['sha256'] == SNAPSHOT and record['version'] == VERSION, 'Different snapshot')
+    require(record['sha256'] == build.snapshot and record['version'] == build.version, 'Different snapshot')
     with zipfile.ZipFile(snapshot) as z:
         policy = z.read('Scripts/Distribution/public_inputs.json').replace(b'\r\n', b'\n')
         require(digest(policy) == record['policyLF'], 'Different public profile')
@@ -43,9 +74,9 @@ def source_files(snapshot, inventory, names):
                 continue
             entry = n[len(sdk.COURSE):]
             if entry == 'SourceVersion.json':
-                result[n] = document(dict(schema=1, scope='local-test', testSequence=VERSION,
-                                          applicationLabel=VERSION, profileSha256=record['policyLF'],
-                                          materialsSha256=INVENTORY))
+                result[n] = document(dict(schema=1, scope='local-test', testSequence=build.version,
+                                          applicationLabel=build.version, profileSha256=record['policyLF'],
+                                          materialsSha256=build.inventory))
             elif entry in ('CMakeLists.txt', 'README.md'):
                 # Use the standalone CMake project, not the in-tree build with its test dependencies.
                 file = layout.safe_file(Path(__file__).parent/'Developer', entry)
@@ -83,8 +114,8 @@ def linux_spec(spec, shared, libraries):
     return dict(spec, sequence=sequence, objects=objects, libraries=used)
 
 
-def linux_kit(path, kit, staged, files):
-    sdk.checked_file(path, LINUX_KIT)
+def linux_kit(path, kit, staged, files, build=BUILD21):
+    sdk.checked_file(path, build.linux_kit)
     kit.mkdir()
     with tarfile.open(path, 'r|gz') as archive:
         for member in archive:
@@ -96,9 +127,9 @@ def linux_kit(path, kit, staged, files):
             dest = kit/name
             dest.parent.mkdir(parents=True, exist_ok=True)
             layout.write_new(dest, archive.extractfile(member).read())
-    sdk.checked_file(kit/'manifest.json', LINUX_INDEX)
+    sdk.checked_file(kit/'manifest.json', build.linux_index)
     raw = load(kit/'manifest.json')
-    require(raw['version'] == VERSION and raw['sourceSha256'] == SNAPSHOT
+    require(raw['version'] == build.version and raw['sourceSha256'] == build.snapshot
             and raw['releaseAuthorized'] is False, 'Different build')
     layout.exact_tree(kit, {*raw['files'], 'manifest.json'})
     for k, row in raw['files'].items():
@@ -114,24 +145,24 @@ def linux_kit(path, kit, staged, files):
         if key != PROBE:
             require(spec['reference'] == files[LINUX_LIB[:-4] + key]['sha256'], 'SDK target mismatch')
         require(len(spec['libraries']) == (17 if key == 'NeuroModeler' else 7), 'Wrong shared inputs')
-    index = dict(schema=1, version=VERSION, target=raw['target'], sourceSha256=SNAPSHOT, producer=LINUX_INDEX,
+    index = dict(schema=1, version=build.version, target=raw['target'], sourceSha256=build.snapshot, producer=build.linux_index,
                  releaseAuthorized=False, files={**raw['files'], **{'lib/' + n: r for n, r in libs.items()}},
                  targets=targets, toolchain=raw['toolchain'])
     body = document(index)
     (kit/'manifest.json').write_bytes(body)
     pins = {k: r[1] for k, r in index['files'].items()}
     pins['manifest.json'] = digest(body)
-    return pins, linux_driver(digest(body))
+    return pins, linux_driver(digest(body), build)
 
 
-def linux_driver(pin):
+def linux_driver(pin, build=BUILD21):
     require(layout.sha(pin), 'Missing manifest pin')
     source = (sdk.HERE/'Linux.cmake').read_text(encoding='utf-8')
     flags = '    list(APPEND flags -O3 -DNDEBUG -std=gnu++20 -fPIC)'
     options = '    set(options -O3 -DNDEBUG -Wl,-z,defs -Wl,-t)'
     replacements = {
-        sdk.PROFILES['linux-x64-qt6'][2]: pin, 'профиль .7 Linux': 'профиль .21 Linux',
-        '0.0.0.7': VERSION,
+        sdk.PROFILES['linux-x64-qt6'][2]: pin, 'профиль .7 Linux': 'профиль .' + build.version.split('.')[-1] + ' Linux',
+        '0.0.0.7': build.version,
         flags: flags + '\n    list(APPEND flags "-ffile-prefix-map=${OUT}=build" '
         '"-ffile-prefix-map=${KIT}/Include=src" "-ffile-prefix-map=${OUT}/Example=src/Developer/PulseExample")',
         options: options + '\n    if(NOT target STREQUAL "PublicRegistryProbe")\n'
@@ -143,10 +174,10 @@ def linux_driver(pin):
     return source.encode()
 
 
-def windows_recipe(raw, driver, source_pin):
+def windows_recipe(raw, driver, source_pin, build=BUILD21):
     """The recipe authenticates the engineering driver. Pin the consumer script from outside the Kit."""
     pins = raw['dependencies'].copy()
-    require(raw['schema'] == 1 and raw['release'] == VERSION and raw['snapshot'] == SNAPSHOT
+    require(raw['schema'] == 1 and raw['release'] == build.version and raw['snapshot'] == build.snapshot
             and raw['msvc'] == '14.44.35207' and raw['sdk'] == '10.0.26100.0', 'Unexpected MSVC kit')
     require(raw['targets'].keys() == {'NeuroModeler', 'NeuroModelerConsole', PROBE}
             and len(raw['tools']) == 4 and len(raw['system']) == 13 and len(raw['implicit']) == 5,
@@ -187,8 +218,8 @@ def windows_probe(recipe, driver):
     return (shared + '\nset(recipe [==[' + data + ']==])\nset(approved "' + digest(recipe) + '")\n'
             + source).encode()
 
-def windows_kit(path, kit, staged, files):
-    sdk.checked_file(path, WINDOWS_KIT)
+def windows_kit(path, kit, staged, files, build=BUILD21):
+    sdk.checked_file(path, build.windows_kit)
     kit.mkdir()
     with tarfile.open(path, 'r|gz') as archive:
         for member in archive:
@@ -204,11 +235,11 @@ def windows_kit(path, kit, staged, files):
             with dest.open('xb') as f:
                 shutil.copyfileobj(archive.extractfile(member), f, layout.CHUNK)
     manifest = kit/'recipe.json'
-    sdk.checked_file(manifest, WINDOWS_INDEX)
+    sdk.checked_file(manifest, build.windows_index)
     raw = load(manifest)
     layout.exact_tree(kit, {*raw['dependencies'], 'recipe.json'})
     driver = kit/'Platform21.cmake'
-    recipe, pins, script = windows_recipe(raw, driver.read_bytes(), WINDOWS_INDEX)
+    recipe, pins, script = windows_recipe(raw, driver.read_bytes(), build.windows_index, build)
     driver.rename(kit.parent/'ReviewedPlatform.cmake')
     manifest.write_bytes(recipe)
     for n, pin in pins.items():
@@ -222,11 +253,11 @@ def windows_kit(path, kit, staged, files):
         files[dest] = dict(files[dest], sha256=digest(body), size=len(body))
     return pins, script
 
-def instructions(platform):
+def instructions(platform, build=BUILD21):
     source = (sdk.HERE/'Exercise.md').read_text(encoding='utf-8')
     start = source.index('Сценарий рассчитан')
     end = source.index('### Как поставить', start)
-    text = ('Для сборки ' + VERSION + ' требуются CMake 3.21 или новее и ' + platform +
+    text = ('Для сборки ' + build.version + ' требуются CMake 3.21 или новее и ' + platform +
             '. Точные версии инструментов сверяет сценарий сборки.\n\n')
     return (source[:start] + text + source[end:]).encode()
 
@@ -234,14 +265,15 @@ def instructions(platform):
 def stage(a):
     sdk.checked_file(a.prepared, a.prepared_sha256)
     prepared = load(a.prepared)
+    build = reviewed_build(prepared)
     system = prepared['system']
-    require(system in common.BASE and prepared['version'] == VERSION and prepared['snapshot'] == SNAPSHOT
+    require(system in common.BASE
             and prepared['parts'].keys() == common.PARTS and prepared['missing'] == ['developer']
             and not prepared['releaseAuthorized'], 'Wrong trial or platform')
     reference, data, _ = common.medium(a.runtime, common.BASE[system], system, False, developer=True)
     desired = {n: r for n, r in reference['files'].items() if r['part'] == 'developer'}
     target = reference['target']
-    data.update(source_files(a.snapshot, a.inventory, desired))
+    data.update(source_files(a.snapshot, a.inventory, desired, build))
     programs = {n for n, r in desired.items() if r['executable']}
     require(programs == prepared['developerImages'].keys(), 'Wrong Developer tools')
     for n in programs:
@@ -258,18 +290,18 @@ def stage(a):
         kit, dest = Path(tmp)/'kit', Path(tmp)/'driver'
         files = {**prepared['files'], **metadata()}
         if system == 'linux':
-            pins, driver = linux_kit(a.kit, kit, data, files)
+            pins, driver = linux_kit(a.kit, kit, data, files, build)
             toolchain = 'GCC 11.4.0, GNU ld 2.38, glibc 2.35 и Qt 6.2.4 для Linux x86-64'
         else:
-            pins, driver = windows_kit(a.kit, kit, data, files)
+            pins, driver = windows_kit(a.kit, kit, data, files, build)
             probe = windows_probe((kit/'recipe.json').read_bytes(), driver)
             toolchain = ('MSVC 14.44.35207 с англоязычными сообщениями компоновщика, '
                          'Windows SDK 10.0.26100.0 и Qt 5.15.2 для Windows x64')
         layout.exact_tree(kit, pins)
-        doc = dict(version=VERSION, files=files)
+        doc = dict(version=build.version, files=files)
         entries = sdk.inspect(kit, pins, target, doc)
         volumes = sdk.compress_kit(kit, entries, dest)
-        sdk.build_files(dest, entries, volumes, target, doc, driver=driver, instructions=instructions(toolchain))
+        sdk.build_files(dest, entries, volumes, target, doc, driver=driver, instructions=instructions(toolchain, build))
         for p in dest.iterdir():
             data[sdk.FOLDER + p.name] = p.read_bytes()
         require(data.keys() == desired.keys(), 'Review SDK volume count')
@@ -279,15 +311,15 @@ def stage(a):
         label = Path(tmp)/'SourceVersion.json'
         layout.write_new(label, data[version])
         checks = check_kit({version: (label,), sdk.FOLDER + 'Build.cmake': (dest/'Build.cmake',)},
-                           {**prepared['files'], **payload}, VERSION)
+                           {**prepared['files'], **payload}, build.version)
     a.output.mkdir()
     path = a.output/'developer.zip'
     items = {n: (blob, payload[n]) for n, blob in data.items()}
     with path.open('xb') as f:
         blob = layout.zip_stream(items, f)
     require(layout.same_archive(path, items) == blob, 'Different Developer payload')
-    proof = dict(schema=1, system=system, version=VERSION, scope='local-test', releaseAuthorized=False,
-                 snapshot=SNAPSHOT, prepared=a.prepared_sha256, sdk=checks, files=payload,
+    proof = dict(schema=1, system=system, version=build.version, scope='local-test', releaseAuthorized=False,
+                 snapshot=build.snapshot, prepared=a.prepared_sha256, sdk=checks, files=payload,
                  part=dict(path='payload/developer.zip', **blob), members=len(entries), inputs=len(volumes))
     if system == 'windows':
         layout.write_new(a.output/'CheckDeveloper.cmake', probe)
