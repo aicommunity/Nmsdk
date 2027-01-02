@@ -1,0 +1,2198 @@
+{
+  "bases": {
+    ".": "82e3b681dfa4e1d2bab7af6d856df8d33d6b8011",
+    "Bin": "4bc107c46bc7ecf49db10dfe73519f011d32b0d0",
+    "Libraries/Nmsdk-MotionControlLib": "6e822bcd16481a172a300dd24b9635e1eec90984",
+    "Libraries/Nmsdk-PulseLib": "ad0ab7c8f998a1fd2bec662383dbbb6fd42ebef7",
+    "Libraries/Rdk-BasicLib": "4b1d5c5010dec6e9f716a650c55aee743d7b2cf4",
+    "Libraries/Rdk-CvBasicLib": "1bdfbb499d06a6c849d62d2fc8ea761735be8f2f",
+    "Libraries/Rdk-HardwareLib": "4561d18d508f833dadbd6a6df6c2eb508a743de0",
+    "Rdk": "1a7e7899b56172f4076b67c1e7240bc8a8617e75"
+  },
+  "branch": "feature/neuromodeler-research-portal",
+  "gitlinks": {
+    "00ec800c6de9fa1a4017a747e5df45c818bf6199": {
+      "Bin": "f851120a8fc11a12db8b2d150d2a33ea945ac253",
+      "Rdk": "1baefee4282bcc603483b62d4c171d92e4ba68f3"
+    },
+    "0d9ddc34c62ba432eb51fa6dd09f7862a2fc847c": {
+      "Bin": "00dd374518384a9024b397586e5fbed0e929836f"
+    },
+    "0fe56d8716279d6fc1f17de67f766cadde9b8caa": {
+      "Rdk": "0d65b92db3c7989b421bfd74771f6c1fe6427588"
+    },
+    "19dc7832dc09fabd6dc38645903baa9091cecb56": {
+      "Bin": "ff8428c53d6294b3df23e9e8641237e654ff53b5"
+    },
+    "29e6ca8888f22d706c2eea54920492d040c21108": {
+      "Bin": "567b5e4ecf4378bbad00124a9e02c535e8a56a9b",
+      "Rdk": "31e12dcebf10838333bfd197e1fd409c64fbe812"
+    },
+    "313b5fabdbf89200815d5f4cb25114bfc87bd0b0": {
+      "Bin": "a4574b3fd2803cb2b61bf626516620dd2a2536ba",
+      "Rdk": "3a4d379a2eaffe01234c45abca14db09e00f8d48"
+    },
+    "31c98ebddb6762320c69631a6e788dd81956ea13": {
+      "Rdk": "db803ffe91f2b14275860c19670efdbee6b2b694"
+    },
+    "34d06797207749fdb8b3aa05b81443bb3bc4d490": {
+      "Bin": "59a725e5756848f0676fa2c17cf6d03814a22795",
+      "Rdk": "ad999338d607c7c67a31c329d32000bd65c045aa"
+    },
+    "4161390431805dd4a3f31e6d8e8f477e4f6f92c7": {
+      "Libraries/Nmsdk-PulseLib": "f8cc6d8c5bb664d94a92f9b96df04db04d393d89"
+    },
+    "44860bd0832ccabd736231a65583682c3d5c3b8f": {
+      "Bin": "8d5ad517c40889d22e23fe5f9fe4fb7f517c17b7"
+    },
+    "4ab289f67a04374f60e1bbd19b58bb28a4f6f97b": {
+      "Libraries/Nmsdk-PulseLib": "4cb83df1f9c6950b36ccbd87272b83a885507782",
+      "Rdk": "19eb03fe35966dcf0c6d31976e0e914aa58545eb"
+    },
+    "4d43ec342a0a6742753e2dd8f80e5734bef04c36": {
+      "Libraries/Nmsdk-PulseLib": "155c7a6622b6f0864a8415ca2bdfba7921145d11"
+    },
+    "60b0829fb898c21d216dc5ac0b3f7498283fdd82": {
+      "Libraries/Nmsdk-PulseLib": "32e983109b75910c7f1d51bc0c5f605c3c56e260"
+    },
+    "6275053f8eef00039b1919ad627df2eafb023f34": {
+      "Bin": "5040185c621aec1fd773cbd43fd9799efa83658a"
+    },
+    "68efcbde23012e2b35f76d65ee87317dc8af6e0a": {
+      "Rdk": "e7400c3a6737af17b05aed1aa4f236f88eae56b6"
+    },
+    "71ce8b1dbfe658bb198e35aaecf1b468f3237b5f": {
+      "Libraries/Nmsdk-PulseLib": "14a794d6f314aa543ae5654b8d4f916b4a99075c",
+      "Rdk": "8850ccff32d588754bf9484035f61d9ef4d4b68b"
+    },
+    "7b9336ff09bdabc6b5a2ffeb27746de619fe2582": {
+      "Rdk": "43684995734c46bc1b00dcb8122c42caec454681"
+    },
+    "7c6049daa28dcae3b4588b2e1a9bcaab9dcaf939": {
+      "Libraries/Nmsdk-PulseLib": "4ec2ee09b4b45c300f896e7150173c46279c2077"
+    },
+    "7f3117ccec262a72a6288645fea8af7d3a8583c8": {
+      "Rdk": "246da384f7f56634ba3513cf27b5b239f9d5b0f6"
+    },
+    "82e1d80a34eb7a76b25a63586b907b46409d3c29": {
+      "Rdk": "f7c6e3f133ff8f0abf26b36eb605358cb6ddf4bb"
+    },
+    "8dfcde795951314edc952916b826eae3999ff162": {
+      "Bin": "a8a1594eb1d4fa6daf0eb66ed4082d961a70116d",
+      "Rdk": "fff558b701a70a003974f5c6cd5a0e64cdaad69c"
+    },
+    "93e0753c88a05e092ff3645b59b1d07572e6e876": {
+      "Rdk": "b7edd4a547f550e0cf2207cf790a8260a48f88b0"
+    },
+    "95f912249e0df918df55b4c393a97969b868741f": {
+      "Bin": "3a219ce1d54e117bccaf611c2a11589095962fc0",
+      "Libraries/Nmsdk-PulseLib": "568c7c6cdaa37860fe1e3e80881f5e034c30322b"
+    },
+    "9df5de48fbede424b0e5a549a17d924791a09be6": {
+      "Libraries/Nmsdk-PulseLib": "9fa278f1eb3eedd6ec69b5acba9d46f661ff1c3c"
+    },
+    "ab7bfeba498c655247eddecc8aa9b00511591f7f": {
+      "Rdk": "0bfc3b9098b2f43b12fe1dcafecc667ab2e313c6"
+    },
+    "adf1ee51ff07834c93c59393021632da3649f55f": {
+      "Rdk": "22c4efb35ca293632cd2d0012a023d6fe3c7949b"
+    },
+    "b73ba71f4353bfd6535f0cb52451a3b99d103ad7": {
+      "Rdk": "78c97800b59ef6730c919f47b9ac609a610875dc"
+    },
+    "be1f2e0fb20010acd9570bbb15e12bef1970596c": {
+      "Bin": "c7c3712f7481b9d18a209bb5f66f89f6693d7ec9",
+      "Rdk": "1af782fc2ab5dff90f7be00012b404c40e9638e1"
+    },
+    "cd331b805d8d52ca1709cedd9a036bb99c45658d": {
+      "Bin": "c57a8f9a148a5f69214f3dd24898be57df8c77f0",
+      "Rdk": "4495bddff5b6f10de55369603fc28c2434991462"
+    },
+    "cdec2034e875ce6427b4ac528bedf7cc944538b6": {
+      "Bin": "222e90b7d7adfffe27817e54348c5b10195d1244",
+      "Rdk": "1b7eb53ba3148ccc9b4842a1eea23ca285911176"
+    },
+    "d45ce57fd57a089a6bcb0e0d5c4d6edb6b8a1cc7": {
+      "Rdk": "a21184dd2c11068d6fcc40d75bec3a9d669cc22e"
+    },
+    "d4a547311639894175afb39cc13d6168eb3b5e85": {
+      "Libraries/Nmsdk-PulseLib": "b2c332062139a4e1f2a83fd0588eefe5027d0a6b"
+    },
+    "e6d9e2c6e3081391ec98716b8a4f3017b362c89f": {
+      "Libraries/Nmsdk-PulseLib": "06554f6169e65554cf4b34f080227257fc7a74b1"
+    },
+    "e87fd67c34b0eb15634f7aedcc2c29a94d336878": {
+      "Libraries/Nmsdk-PulseLib": "e14e7091982974c1393c8b2a3c6f276142f89bf1"
+    },
+    "fa6b90a4e341be1cfdb03caad2c0b6ee779a73e8": {
+      "Bin": "02739c378773890b8aa41f5bf690918c2aed2f7e",
+      "Libraries/Nmsdk-PulseLib": "27be3ce6537c67722c50816b9623081619a488be"
+    },
+    "fc4b027ae1de426156ffc83ed155d568d675dbbf": {
+      "Bin": "627e005ba9975670cd7c419722d3ec11737094ab"
+    },
+    "fc75b09e0909499d535bbeb68e1eebe9fc566876": {
+      "Rdk": "8f9735a51b7bb01814d719b754037162056aeacf"
+    },
+    "fc8458de19b56b12a57df9c71e556e99cc3ecbcf": {
+      "Bin": "3235c10b6e5f99decd659666e16ab188cddc648a",
+      "Rdk": "0cc1775f66697e7dc968dac3c3ec2575f2c2cfa5"
+    }
+  },
+  "merges": {
+    ".": [
+      {
+        "commits": 1,
+        "result": "60b0829fb898c21d216dc5ac0b3f7498283fdd82",
+        "source": "723943646699c82f0413a892a44215f5b7eed07d",
+        "start": "82e3b681dfa4e1d2bab7af6d856df8d33d6b8011",
+        "target": "82e3b681dfa4e1d2bab7af6d856df8d33d6b8011",
+        "task": "task/portal-01-baseline"
+      },
+      {
+        "commits": 1,
+        "result": "6275053f8eef00039b1919ad627df2eafb023f34",
+        "source": "280879276a5c0640db18becae5c97785fabfce91",
+        "start": "60b0829fb898c21d216dc5ac0b3f7498283fdd82",
+        "target": "60b0829fb898c21d216dc5ac0b3f7498283fdd82",
+        "task": "task/portal-02-inventory"
+      },
+      {
+        "commits": 1,
+        "result": "7c41062cac424413abc98ee31236e58974f41b01",
+        "source": "5743a1e146fcf59495015c126f04b9f045c60d47",
+        "start": "6275053f8eef00039b1919ad627df2eafb023f34",
+        "target": "6275053f8eef00039b1919ad627df2eafb023f34",
+        "task": "task/portal-03-archive"
+      },
+      {
+        "commits": 1,
+        "result": "c12a27e27cab783e20e2c8060eebc4b2dcd01c69",
+        "source": "410112fbbb47d00c65759a105e4865c749f9ce58",
+        "start": "7c41062cac424413abc98ee31236e58974f41b01",
+        "target": "7c41062cac424413abc98ee31236e58974f41b01",
+        "task": "task/portal-02-coverage"
+      },
+      {
+        "commits": 1,
+        "result": "19e02330390410e7c0d5b245611308fbd273202a",
+        "source": "23cd9d71eca32a15e61fbb938364ce37c6527828",
+        "start": "c12a27e27cab783e20e2c8060eebc4b2dcd01c69",
+        "target": "c12a27e27cab783e20e2c8060eebc4b2dcd01c69",
+        "task": "task/portal-03-contract"
+      },
+      {
+        "commits": 1,
+        "result": "b73ba71f4353bfd6535f0cb52451a3b99d103ad7",
+        "source": "7d167c5ea915aa4c121b31ac6a6de7ce2b3002e4",
+        "start": "19e02330390410e7c0d5b245611308fbd273202a",
+        "target": "19e02330390410e7c0d5b245611308fbd273202a",
+        "task": "task/portal-02-cldesc"
+      },
+      {
+        "commits": 1,
+        "result": "c0372d5c76ed4f0e762b1501c2918a7400662b7e",
+        "source": "d9baf65a8364a29d3cabb9b791c240826beb6119",
+        "start": "b73ba71f4353bfd6535f0cb52451a3b99d103ad7",
+        "target": "b73ba71f4353bfd6535f0cb52451a3b99d103ad7",
+        "task": "task/portal-03-evidence"
+      },
+      {
+        "commits": 1,
+        "result": "db8098bad3519df3cb6d2485edd4200a853b84c0",
+        "source": "92f149deabd91a5c42d1827b650f356fdcbedb8d",
+        "start": "c0372d5c76ed4f0e762b1501c2918a7400662b7e",
+        "target": "c0372d5c76ed4f0e762b1501c2918a7400662b7e",
+        "task": "task/portal-04-fig5"
+      },
+      {
+        "commits": 1,
+        "result": "210f0e37208408aff890787fffc8d9cd89459688",
+        "source": "5d1dd810743317de350fb960e32a10bd62450898",
+        "start": "db8098bad3519df3cb6d2485edd4200a853b84c0",
+        "target": "db8098bad3519df3cb6d2485edd4200a853b84c0",
+        "task": "task/portal-04-proof"
+      },
+      {
+        "commits": 1,
+        "result": "0614fff8519a007c603d12d77d25ca707d362c45",
+        "source": "bf26d0cd1781d08ac4c9a55c7d1ca40e72fd80c8",
+        "start": "210f0e37208408aff890787fffc8d9cd89459688",
+        "target": "210f0e37208408aff890787fffc8d9cd89459688",
+        "task": "task/portal-05-dispatch"
+      },
+      {
+        "commits": 1,
+        "result": "5374b6a144eb11d4efb3d25ad639cc60370c749f",
+        "source": "5701befdc6cabd20356d525a1e84218108ab2033",
+        "start": "0614fff8519a007c603d12d77d25ca707d362c45",
+        "target": "0614fff8519a007c603d12d77d25ca707d362c45",
+        "task": "task/portal-05-proof"
+      },
+      {
+        "commits": 1,
+        "result": "c65adfc91eb6cea246a203538b0fcb9b4035f724",
+        "source": "28012b0ff6f52d204fede7e4082d5378e1bdbf02",
+        "start": "5374b6a144eb11d4efb3d25ad639cc60370c749f",
+        "target": "5374b6a144eb11d4efb3d25ad639cc60370c749f",
+        "task": "task/portal-06-instances"
+      },
+      {
+        "commits": 1,
+        "result": "cedb6313763fa0015d71aa049049b4b1d0f3a68c",
+        "source": "2bf2871e20809caa245505026101fe8d4fe032b2",
+        "start": "c65adfc91eb6cea246a203538b0fcb9b4035f724",
+        "target": "c65adfc91eb6cea246a203538b0fcb9b4035f724",
+        "task": "task/portal-06-presence-proof"
+      },
+      {
+        "commits": 1,
+        "result": "68efcbde23012e2b35f76d65ee87317dc8af6e0a",
+        "source": "05c9bf9b7ec386d22ff7eb5503cfc322a9a02208",
+        "start": "cedb6313763fa0015d71aa049049b4b1d0f3a68c",
+        "target": "cedb6313763fa0015d71aa049049b4b1d0f3a68c",
+        "task": "task/portal-06-copy"
+      },
+      {
+        "commits": 1,
+        "result": "82e1d80a34eb7a76b25a63586b907b46409d3c29",
+        "source": "5efa1af03a897b28192d058ac469b93b273378c6",
+        "start": "68efcbde23012e2b35f76d65ee87317dc8af6e0a",
+        "target": "68efcbde23012e2b35f76d65ee87317dc8af6e0a",
+        "task": "task/portal-06-address"
+      },
+      {
+        "commits": 1,
+        "result": "c6afeed9504aa55ade052928ab75d628a25f7f0a",
+        "source": "7c9ffc95e8064640eede06b7e6be65fcf18356ac",
+        "start": "82e1d80a34eb7a76b25a63586b907b46409d3c29",
+        "target": "82e1d80a34eb7a76b25a63586b907b46409d3c29",
+        "task": "task/portal-06-live-window"
+      },
+      {
+        "commits": 2,
+        "result": "0fe56d8716279d6fc1f17de67f766cadde9b8caa",
+        "source": "64a4aac54dcd9104b362c9ea8d7b51d9c33cc800",
+        "start": "c6afeed9504aa55ade052928ab75d628a25f7f0a",
+        "target": "c6afeed9504aa55ade052928ab75d628a25f7f0a",
+        "task": "task/portal-06-disk-revision"
+      },
+      {
+        "commits": 2,
+        "result": "7b9336ff09bdabc6b5a2ffeb27746de619fe2582",
+        "source": "246dc8f9db52a29241bf0ff56cfd601ec7659999",
+        "start": "0fe56d8716279d6fc1f17de67f766cadde9b8caa",
+        "target": "0fe56d8716279d6fc1f17de67f766cadde9b8caa",
+        "task": "task/portal-06-save-command"
+      },
+      {
+        "commits": 2,
+        "result": "a7c0e0f438fce5a6788a7a6659fccbaed7021be1",
+        "source": "c9c17028d700872972e1e29b14fb96f72e858353",
+        "start": "7b9336ff09bdabc6b5a2ffeb27746de619fe2582",
+        "target": "7b9336ff09bdabc6b5a2ffeb27746de619fe2582",
+        "task": "task/portal-06-fixed-input"
+      },
+      {
+        "commits": 2,
+        "result": "f5952b950bdbe016d33ff91c8102ad6c0c44c7c2",
+        "source": "cbc7972ab2004ef11177cbf86ec617af32c83e63",
+        "start": "a7c0e0f438fce5a6788a7a6659fccbaed7021be1",
+        "target": "a7c0e0f438fce5a6788a7a6659fccbaed7021be1",
+        "task": "task/portal-06-designer-background"
+      },
+      {
+        "commits": 2,
+        "result": "e174da9f1abcbf581ac566ee5f6d8b938f8befd1",
+        "source": "e0b43965166986c61d3a791d40884f93fbacba38",
+        "start": "f5952b950bdbe016d33ff91c8102ad6c0c44c7c2",
+        "target": "f5952b950bdbe016d33ff91c8102ad6c0c44c7c2",
+        "task": "task/portal-06-native-queue"
+      },
+      {
+        "commits": 2,
+        "result": "35bb73b17f2b360861fcb41b47a59fc4a3ff8d9d",
+        "source": "468c2585d3c9b54f8891635b4de79434683b016c",
+        "start": "e174da9f1abcbf581ac566ee5f6d8b938f8befd1",
+        "target": "e174da9f1abcbf581ac566ee5f6d8b938f8befd1",
+        "task": "task/portal-06-designer-steps"
+      },
+      {
+        "commits": 2,
+        "result": "bd0bef0ff9ed1968178940ead3d5024ebcb659d6",
+        "source": "314fb484b8c23a06ac4e386fb80c106b1e6b2d6e",
+        "start": "35bb73b17f2b360861fcb41b47a59fc4a3ff8d9d",
+        "target": "35bb73b17f2b360861fcb41b47a59fc4a3ff8d9d",
+        "task": "task/portal-06-application-run"
+      },
+      {
+        "commits": 3,
+        "result": "15ecd23e40d40f6d62c101586295ef0ad4a8c0d7",
+        "source": "c32727939f9b4d724c1f7ea747ef40f360cf6391",
+        "start": "bd0bef0ff9ed1968178940ead3d5024ebcb659d6",
+        "target": "bd0bef0ff9ed1968178940ead3d5024ebcb659d6",
+        "task": "task/portal-06-open-designer"
+      },
+      {
+        "commits": 2,
+        "result": "f4ff0b1afd94586279660c37a88adbb505d57a11",
+        "source": "128a014fbf5f3e532fc5297bd63a740592251066",
+        "start": "15ecd23e40d40f6d62c101586295ef0ad4a8c0d7",
+        "target": "15ecd23e40d40f6d62c101586295ef0ad4a8c0d7",
+        "task": "task/portal-06-status-recovery"
+      },
+      {
+        "commits": 2,
+        "result": "4d43ec342a0a6742753e2dd8f80e5734bef04c36",
+        "source": "91c7792ec084bd33197b71ccff60ac668076cc0c",
+        "start": "f4ff0b1afd94586279660c37a88adbb505d57a11",
+        "target": "f4ff0b1afd94586279660c37a88adbb505d57a11",
+        "task": "task/portal-06-lab-session"
+      },
+      {
+        "commits": 2,
+        "result": "e87fd67c34b0eb15634f7aedcc2c29a94d336878",
+        "source": "d459a46a4a3e3bb09030ba25ab11684667700141",
+        "start": "4d43ec342a0a6742753e2dd8f80e5734bef04c36",
+        "target": "4d43ec342a0a6742753e2dd8f80e5734bef04c36",
+        "task": "task/portal-06-lab-control"
+      },
+      {
+        "commits": 3,
+        "result": "e6d9e2c6e3081391ec98716b8a4f3017b362c89f",
+        "source": "7f4f3ea2e94930c42469cf7028d210cda7c3d737",
+        "start": "e87fd67c34b0eb15634f7aedcc2c29a94d336878",
+        "target": "e87fd67c34b0eb15634f7aedcc2c29a94d336878",
+        "task": "task/portal-06-lab-exit"
+      },
+      {
+        "commits": 2,
+        "result": "5ce810b0331dd7c6298c369dcfd8e44d9a1daec4",
+        "source": "30d6dd4ad839ba734de4f03250310ffe368ee014",
+        "start": "e6d9e2c6e3081391ec98716b8a4f3017b362c89f",
+        "target": "e6d9e2c6e3081391ec98716b8a4f3017b362c89f",
+        "task": "task/portal-06-reopen"
+      },
+      {
+        "commits": 3,
+        "result": "4ab289f67a04374f60e1bbd19b58bb28a4f6f97b",
+        "source": "4b1da3bad62fef86922fd0a08721ac1b4067d784",
+        "start": "5ce810b0331dd7c6298c369dcfd8e44d9a1daec4",
+        "target": "5ce810b0331dd7c6298c369dcfd8e44d9a1daec4",
+        "task": "task/portal-06-training-save"
+      },
+      {
+        "commits": 1,
+        "result": "3f92b169b7d50b57d3352f28446f13e5b7c7e2fa",
+        "source": "f01160af1d55ddc934497e1caae1c1e9c49fa879",
+        "start": "4ab289f67a04374f60e1bbd19b58bb28a4f6f97b",
+        "target": "4ab289f67a04374f60e1bbd19b58bb28a4f6f97b",
+        "task": "task/portal-06-integration-review"
+      },
+      {
+        "commits": 2,
+        "result": "b1df20979fdc2b72657342204f9b77143256d07d",
+        "source": "12d8399b7a1645139919f12967980d6e3f095632",
+        "start": "3f92b169b7d50b57d3352f28446f13e5b7c7e2fa",
+        "target": "3f92b169b7d50b57d3352f28446f13e5b7c7e2fa",
+        "task": "task/portal-07-tick-journal"
+      },
+      {
+        "commits": 2,
+        "result": "49ee653de1c51b4c7a09d6070c3b4e1b25fd87a7",
+        "source": "94f55c387a06611870505799d680b2eeb6e1b75d",
+        "start": "b1df20979fdc2b72657342204f9b77143256d07d",
+        "target": "b1df20979fdc2b72657342204f9b77143256d07d",
+        "task": "task/portal-07-worker-schedule"
+      },
+      {
+        "commits": 2,
+        "result": "846831032cca9c735cc6891901e547405965f821",
+        "source": "1f40330cb2db51a3dad0511e27c7627c1b2f4615",
+        "start": "49ee653de1c51b4c7a09d6070c3b4e1b25fd87a7",
+        "target": "49ee653de1c51b4c7a09d6070c3b4e1b25fd87a7",
+        "task": "task/portal-07-schedule-delivery"
+      },
+      {
+        "commits": 3,
+        "result": "3066e89356fcd5493fca8dca7504912494fb30d8",
+        "source": "4f934cf85cda7bd68e11b978d22726d4768b2502",
+        "start": "846831032cca9c735cc6891901e547405965f821",
+        "target": "846831032cca9c735cc6891901e547405965f821",
+        "task": "task/portal-07-interactive-designer"
+      },
+      {
+        "commits": 2,
+        "result": "91455b7f9e71865eedfc80c2914e6b88111a3609",
+        "source": "2af548324fcf37980e9076a4114558082ea77681",
+        "start": "3066e89356fcd5493fca8dca7504912494fb30d8",
+        "target": "3066e89356fcd5493fca8dca7504912494fb30d8",
+        "task": "task/portal-07-replay"
+      },
+      {
+        "commits": 4,
+        "result": "4bd16671df50a8cd7161770e4cc3020606b3cd8d",
+        "source": "c047565a8e6db21fda115f4425cffd19e083730f",
+        "start": "91455b7f9e71865eedfc80c2914e6b88111a3609",
+        "target": "91455b7f9e71865eedfc80c2914e6b88111a3609",
+        "task": "task/portal-07-designer-replay"
+      },
+      {
+        "commits": 4,
+        "result": "1d1030cbc2a47c518fc5143f65e9889217bd6759",
+        "source": "978aa7d7ca629865352cda04124db5e044e0d15f",
+        "start": "4bd16671df50a8cd7161770e4cc3020606b3cd8d",
+        "target": "4bd16671df50a8cd7161770e4cc3020606b3cd8d",
+        "task": "task/portal-07-queue-replay"
+      },
+      {
+        "commits": 6,
+        "result": "55f447c11efe8febff1031ec166b9c2c57df4cb2",
+        "source": "3211b419f1fd989eacaa905267090f5e2a8ed8de",
+        "start": "1d1030cbc2a47c518fc5143f65e9889217bd6759",
+        "target": "1d1030cbc2a47c518fc5143f65e9889217bd6759",
+        "task": "task/portal-08-fig5-measurements"
+      },
+      {
+        "commits": 5,
+        "result": "d4a547311639894175afb39cc13d6168eb3b5e85",
+        "source": "01d117c8a65338461abc5d9f6d12badb3db6366e",
+        "start": "55f447c11efe8febff1031ec166b9c2c57df4cb2",
+        "target": "55f447c11efe8febff1031ec166b9c2c57df4cb2",
+        "task": "task/portal-09-iris2022"
+      },
+      {
+        "commits": 3,
+        "result": "038b54b8ef839f37c375a6eb4b15db110c8bbe88",
+        "source": "679a9093c6e8560bee85efac47d4ad67a3c0b2d8",
+        "start": "d4a547311639894175afb39cc13d6168eb3b5e85",
+        "target": "d4a547311639894175afb39cc13d6168eb3b5e85",
+        "task": "task/portal-09-iris2022-validation"
+      },
+      {
+        "commits": 2,
+        "result": "d5967ab8ca665d4feb5769d750356e3a0969f11c",
+        "source": "7f3f52b6cbef7cc9e7e1da960e031648bc194135",
+        "start": "038b54b8ef839f37c375a6eb4b15db110c8bbe88",
+        "target": "038b54b8ef839f37c375a6eb4b15db110c8bbe88",
+        "task": "task/portal-09-iris2022-acceptance"
+      },
+      {
+        "commits": 2,
+        "result": "9df5de48fbede424b0e5a549a17d924791a09be6",
+        "source": "d0b78b79e74ae913964991b9c471ea284ec12068",
+        "start": "d5967ab8ca665d4feb5769d750356e3a0969f11c",
+        "target": "d5967ab8ca665d4feb5769d750356e3a0969f11c",
+        "task": "task/portal-09-iris2022-report"
+      },
+      {
+        "commits": 1,
+        "result": "c2f3dcd8d7e5f7f77059e75e4b18c2aa57617f62",
+        "source": "843be646f4e07e774b6ed0984b52223f32f10e57",
+        "start": "9df5de48fbede424b0e5a549a17d924791a09be6",
+        "target": "9df5de48fbede424b0e5a549a17d924791a09be6",
+        "task": "task/portal-10-network-compatibility"
+      },
+      {
+        "commits": 2,
+        "result": "f11ef74dc5eab8ce5ca318281bd0b2c1b0856e5d",
+        "source": "f3365b63e2b6284bd3fcb59c49e48df12814391a",
+        "start": "c2f3dcd8d7e5f7f77059e75e4b18c2aa57617f62",
+        "target": "c2f3dcd8d7e5f7f77059e75e4b18c2aa57617f62",
+        "task": "task/portal-10-server-selection"
+      },
+      {
+        "commits": 2,
+        "result": "1532d97935ec40867e1ba38c4ba69426a305d727",
+        "source": "90cdf607be716da3f0a7ad697fb55173558a048c",
+        "start": "f11ef74dc5eab8ce5ca318281bd0b2c1b0856e5d",
+        "target": "f11ef74dc5eab8ce5ca318281bd0b2c1b0856e5d",
+        "task": "task/portal-10-independent-runs"
+      },
+      {
+        "commits": 2,
+        "result": "5ec81e8907f53ebf07b62bb8896d42d4c838d841",
+        "source": "52af05b0f67d31a8704f8ab4d90f18d5bda01c9d",
+        "start": "1532d97935ec40867e1ba38c4ba69426a305d727",
+        "target": "1532d97935ec40867e1ba38c4ba69426a305d727",
+        "task": "task/portal-10-connection-recovery"
+      },
+      {
+        "commits": 1,
+        "result": "5e00f88bb4f151e1b5ac5dd4ff0d9e55babec0d4",
+        "source": "343ee27a133c4694fd5c56eadad0c5eb6c980394",
+        "start": "5ec81e8907f53ebf07b62bb8896d42d4c838d841",
+        "target": "5ec81e8907f53ebf07b62bb8896d42d4c838d841",
+        "task": "task/portal-09-replications"
+      },
+      {
+        "commits": 2,
+        "result": "97284fdd3ad695dd973641d4524baf0769c18b27",
+        "source": "6e8a740289429daccfc876474b1dd2913033d515",
+        "start": "5e00f88bb4f151e1b5ac5dd4ff0d9e55babec0d4",
+        "target": "5e00f88bb4f151e1b5ac5dd4ff0d9e55babec0d4",
+        "task": "task/portal-10-fresh-queue-observation"
+      },
+      {
+        "commits": 1,
+        "result": "44860bd0832ccabd736231a65583682c3d5c3b8f",
+        "source": "4b3daf896175398938e9f8e6f828bdebb464a7d6",
+        "start": "97284fdd3ad695dd973641d4524baf0769c18b27",
+        "target": "97284fdd3ad695dd973641d4524baf0769c18b27",
+        "task": "task/portal-11-manual"
+      },
+      {
+        "commits": 1,
+        "result": "00ec800c6de9fa1a4017a747e5df45c818bf6199",
+        "source": "0b8483229d671cd5f15c9a2bcbce689db6417b0e",
+        "start": "44860bd0832ccabd736231a65583682c3d5c3b8f",
+        "target": "44860bd0832ccabd736231a65583682c3d5c3b8f",
+        "task": "task/portal-11-design-actions"
+      },
+      {
+        "commits": 1,
+        "result": "95f912249e0df918df55b4c393a97969b868741f",
+        "source": "fb28aa460b25b617bb2f1f803574819f657380c9",
+        "start": "00ec800c6de9fa1a4017a747e5df45c818bf6199",
+        "target": "00ec800c6de9fa1a4017a747e5df45c818bf6199",
+        "task": "task/portal-11-neuron-help"
+      },
+      {
+        "commits": 1,
+        "result": "fa6b90a4e341be1cfdb03caad2c0b6ee779a73e8",
+        "source": "6d29bd0f427d1700d84c694ab42beff2f14d43ac",
+        "start": "95f912249e0df918df55b4c393a97969b868741f",
+        "target": "95f912249e0df918df55b4c393a97969b868741f",
+        "task": "task/portal-11-training-help"
+      },
+      {
+        "commits": 1,
+        "result": "fc8458de19b56b12a57df9c71e556e99cc3ecbcf",
+        "source": "bb176da51e5ef02050f8181a0ac13bc554bafc6a",
+        "start": "fa6b90a4e341be1cfdb03caad2c0b6ee779a73e8",
+        "target": "fa6b90a4e341be1cfdb03caad2c0b6ee779a73e8",
+        "task": "task/portal-11-shared-help"
+      },
+      {
+        "commits": 1,
+        "result": "cdec2034e875ce6427b4ac528bedf7cc944538b6",
+        "source": "6226e6b8ce3f653cf7c973490e51a3bea155be95",
+        "start": "fc8458de19b56b12a57df9c71e556e99cc3ecbcf",
+        "target": "fc8458de19b56b12a57df9c71e556e99cc3ecbcf",
+        "task": "task/portal-11-diagram-help"
+      },
+      {
+        "commits": 1,
+        "result": "be1f2e0fb20010acd9570bbb15e12bef1970596c",
+        "source": "99dca70bacd475bdae43acb47591fc83cb7c6245",
+        "start": "cdec2034e875ce6427b4ac528bedf7cc944538b6",
+        "target": "cdec2034e875ce6427b4ac528bedf7cc944538b6",
+        "task": "task/portal-11-designer-tools"
+      },
+      {
+        "commits": 1,
+        "result": "29e6ca8888f22d706c2eea54920492d040c21108",
+        "source": "f77ad38b0c11c88b7588049728c3f4744146ef93",
+        "start": "be1f2e0fb20010acd9570bbb15e12bef1970596c",
+        "target": "be1f2e0fb20010acd9570bbb15e12bef1970596c",
+        "task": "task/portal-11-command-coverage"
+      },
+      {
+        "commits": 1,
+        "result": "313b5fabdbf89200815d5f4cb25114bfc87bd0b0",
+        "source": "a23c0a1c2606732d6f19683127bb91398f435c55",
+        "start": "29e6ca8888f22d706c2eea54920492d040c21108",
+        "target": "29e6ca8888f22d706c2eea54920492d040c21108",
+        "task": "task/portal-11-inspector-reference"
+      },
+      {
+        "commits": 1,
+        "result": "f31772512d5daf6289dcd276c18f2ded33177c0d",
+        "source": "cb9e90fc9be10c1b8a5562ed325a3652be764961",
+        "start": "313b5fabdbf89200815d5f4cb25114bfc87bd0b0",
+        "target": "313b5fabdbf89200815d5f4cb25114bfc87bd0b0",
+        "task": "task/portal-11-browser-components"
+      },
+      {
+        "commits": 1,
+        "result": "34d06797207749fdb8b3aa05b81443bb3bc4d490",
+        "source": "b7e587147954ab60c6d91c1fb83b59f542687705",
+        "start": "f31772512d5daf6289dcd276c18f2ded33177c0d",
+        "target": "f31772512d5daf6289dcd276c18f2ded33177c0d",
+        "task": "task/portal-11-inspector-and-tools"
+      },
+      {
+        "commits": 1,
+        "result": "1c11e79237c2be5edca482c40cf7ecc165fdc9bd",
+        "source": "783f24a1970cfbb1f943d6fd66a8b3eb84c456ba",
+        "start": "34d06797207749fdb8b3aa05b81443bb3bc4d490",
+        "target": "34d06797207749fdb8b3aa05b81443bb3bc4d490",
+        "task": "task/portal-11-component-windows"
+      },
+      {
+        "commits": 1,
+        "result": "fc4b027ae1de426156ffc83ed155d568d675dbbf",
+        "source": "e2778f0790c2f0266e4cf7fb3b5b655b31f3f58f",
+        "start": "1c11e79237c2be5edca482c40cf7ecc165fdc9bd",
+        "target": "1c11e79237c2be5edca482c40cf7ecc165fdc9bd",
+        "task": "task/portal-11-startup-help"
+      },
+      {
+        "commits": 1,
+        "result": "0d9ddc34c62ba432eb51fa6dd09f7862a2fc847c",
+        "source": "ed68075b9f320e63effefd43e84c557879cd8af5",
+        "start": "fc4b027ae1de426156ffc83ed155d568d675dbbf",
+        "target": "fc4b027ae1de426156ffc83ed155d568d675dbbf",
+        "task": "task/portal-11-project-descriptions"
+      },
+      {
+        "commits": 1,
+        "result": "cd331b805d8d52ca1709cedd9a036bb99c45658d",
+        "source": "34598ef7f4970f6f9ef7309c2e6ac3424db1a27b",
+        "start": "0d9ddc34c62ba432eb51fa6dd09f7862a2fc847c",
+        "target": "0d9ddc34c62ba432eb51fa6dd09f7862a2fc847c",
+        "task": "task/portal-11-link-class-test-help"
+      },
+      {
+        "commits": 1,
+        "result": "637ba6296e70ff8e79f72503be7c9da3b272d7df",
+        "source": "e24ed4a793e6b4471006a72048185d5fde0732da",
+        "start": "cd331b805d8d52ca1709cedd9a036bb99c45658d",
+        "target": "cd331b805d8d52ca1709cedd9a036bb99c45658d",
+        "task": "task/portal-11-manual-coverage"
+      },
+      {
+        "commits": 1,
+        "result": "b2b3fe14881e5f57ca1502f16ace7c453474d2cb",
+        "source": "3fd601396882c113db2b1bd2c6efec1a3f1db35a",
+        "start": "637ba6296e70ff8e79f72503be7c9da3b272d7df",
+        "target": "637ba6296e70ff8e79f72503be7c9da3b272d7df",
+        "task": "task/portal-11-scientific-workshops"
+      },
+      {
+        "commits": 1,
+        "result": "7c5dc3c29b4fe12c6371f7c108ea85171ad75565",
+        "source": "ff96dad340edece74b87b74acb1ad03be45ae5f7",
+        "start": "b2b3fe14881e5f57ca1502f16ace7c453474d2cb",
+        "target": "b2b3fe14881e5f57ca1502f16ace7c453474d2cb",
+        "task": "task/portal-11-scientific-sources"
+      },
+      {
+        "commits": 1,
+        "result": "fe301eb86922ab0fa5c0896b55592c55f089ecc7",
+        "source": "f30333dc93d256cb47cc1a73911f42b76bd9bc26",
+        "start": "7c5dc3c29b4fe12c6371f7c108ea85171ad75565",
+        "target": "7c5dc3c29b4fe12c6371f7c108ea85171ad75565",
+        "task": "task/portal-11-scientific-interpretation"
+      },
+      {
+        "commits": 1,
+        "result": "7b4d834e5ddeebd46836e5f79b8c055bf038a51d",
+        "source": "2b73b7aa8bea1922082c3bd43311617df2e5466a",
+        "start": "fe301eb86922ab0fa5c0896b55592c55f089ecc7",
+        "target": "fe301eb86922ab0fa5c0896b55592c55f089ecc7",
+        "task": "task/portal-11-scientific-coverage"
+      },
+      {
+        "commits": 1,
+        "result": "46008685bb33a57501e2f9ba9241d5850c11fb98",
+        "source": "05fcdda4fb9842dde354021ef549416a34d6ec02",
+        "start": "7b4d834e5ddeebd46836e5f79b8c055bf038a51d",
+        "target": "7b4d834e5ddeebd46836e5f79b8c055bf038a51d",
+        "task": "task/portal-11-acceptance"
+      },
+      {
+        "commits": 1,
+        "result": "48233bbadbf46b2f9cc51958ec893afd1a39d436",
+        "source": "ae20815ea91395230b8016ca9cefaff44986f395",
+        "start": "46008685bb33a57501e2f9ba9241d5850c11fb98",
+        "target": "46008685bb33a57501e2f9ba9241d5850c11fb98",
+        "task": "task/portal-12-control-transition"
+      },
+      {
+        "commits": 1,
+        "result": "9d78a0f9bdec80af92b6f92c71723d8f8d61ea4a",
+        "source": "974b0333f746e070b0c54239fdacafa61034fa7d",
+        "start": "48233bbadbf46b2f9cc51958ec893afd1a39d436",
+        "target": "48233bbadbf46b2f9cc51958ec893afd1a39d436",
+        "task": "task/portal-11-windows-final-help"
+      },
+      {
+        "commits": 1,
+        "result": "bc81ca92d058f7564aa1fae0ba3a1c51b3dd0fc9",
+        "source": "cb92cf2c55c0939318e0e0be5c2908ae6e39e084",
+        "start": "9d78a0f9bdec80af92b6f92c71723d8f8d61ea4a",
+        "target": "9d78a0f9bdec80af92b6f92c71723d8f8d61ea4a",
+        "task": "task/portal-12-independent-course"
+      },
+      {
+        "commits": 1,
+        "result": "a454fa17633ce9ed08215fa3ac2190fa73ee4030",
+        "source": "5d23bf49cafbef6130d3d3d3995fe8c2349ab2c9",
+        "start": "bc81ca92d058f7564aa1fae0ba3a1c51b3dd0fc9",
+        "target": "bc81ca92d058f7564aa1fae0ba3a1c51b3dd0fc9",
+        "task": "task/portal-12-course-material-checks"
+      },
+      {
+        "commits": 1,
+        "result": "462bcd6a155c0291ede1f23fc334ccbf42aea9eb",
+        "source": "717a1d17521a68e4cb7f24c2fc748df147446df3",
+        "start": "a454fa17633ce9ed08215fa3ac2190fa73ee4030",
+        "target": "a454fa17633ce9ed08215fa3ac2190fa73ee4030",
+        "task": "task/portal-12-course-entry"
+      },
+      {
+        "commits": 1,
+        "result": "1be27e3f4c2ea21a8415e17da8fcd58224dd485e",
+        "source": "af1bec8243a2842af7ac22455a7f4090f3dc9ff3",
+        "start": "462bcd6a155c0291ede1f23fc334ccbf42aea9eb",
+        "target": "462bcd6a155c0291ede1f23fc334ccbf42aea9eb",
+        "task": "task/portal-12-native-resume-and-replay"
+      },
+      {
+        "commits": 1,
+        "result": "66d6697c2543adb7a5aabce258c90a102ceecb7a",
+        "source": "a9a15947b06e7276d35d701be2234a06c0300185",
+        "start": "1be27e3f4c2ea21a8415e17da8fcd58224dd485e",
+        "target": "1be27e3f4c2ea21a8415e17da8fcd58224dd485e",
+        "task": "task/portal-12-confirm-remote-inspection"
+      },
+      {
+        "commits": 1,
+        "result": "71ce8b1dbfe658bb198e35aaecf1b468f3237b5f",
+        "source": "13b5256030dcbcf0ea3577290a1594ceee641f18",
+        "start": "66d6697c2543adb7a5aabce258c90a102ceecb7a",
+        "target": "66d6697c2543adb7a5aabce258c90a102ceecb7a",
+        "task": "task/portal-12-confirm-desktop-practice"
+      },
+      {
+        "commits": 1,
+        "result": "97ee35eeb50e1b43c7ab08566381b1e14d32cea8",
+        "source": "50fb6dfd0e13b2e1ed47a40903814a890cf67f45",
+        "start": "71ce8b1dbfe658bb198e35aaecf1b468f3237b5f",
+        "target": "71ce8b1dbfe658bb198e35aaecf1b468f3237b5f",
+        "task": "task/portal-12-confirm-console-practice"
+      },
+      {
+        "commits": 1,
+        "result": "34d965030b0923d20fb001c2ca1f9f6172f039e7",
+        "source": "985266a4a56dbf1a06410739bae55d353ec4e6e0",
+        "start": "97ee35eeb50e1b43c7ab08566381b1e14d32cea8",
+        "target": "97ee35eeb50e1b43c7ab08566381b1e14d32cea8",
+        "task": "task/portal-13-developer-pulse-example"
+      },
+      {
+        "commits": 1,
+        "result": "91b6446cfddcf2dca28413e36738355f04901212",
+        "source": "4ed8dc90841a6d3a0accbbbe2f94048d17d7ea90",
+        "start": "34d965030b0923d20fb001c2ca1f9f6172f039e7",
+        "target": "34d965030b0923d20fb001c2ca1f9f6172f039e7",
+        "task": "task/portal-12-transfer-observation"
+      },
+      {
+        "commits": 1,
+        "result": "6e1870313aea344e001cc02e6507b848ac35ea95",
+        "source": "2385bc018f19f2d70637f196c0e0536a8c1b3ca6",
+        "start": "91b6446cfddcf2dca28413e36738355f04901212",
+        "target": "91b6446cfddcf2dca28413e36738355f04901212",
+        "task": "task/portal-13-developer-palette"
+      },
+      {
+        "commits": 1,
+        "result": "31fd2fe8aff10eb92286cabafdccdb56a3f8dd0a",
+        "source": "f02f42d38a15b865c5fa290217d0eefb85e0310c",
+        "start": "91b6446cfddcf2dca28413e36738355f04901212",
+        "target": "6e1870313aea344e001cc02e6507b848ac35ea95",
+        "task": "task/portal-12-iris-preview-check"
+      },
+      {
+        "commits": 1,
+        "result": "0a8f856fa87f6b9e4e4e58d38be0d73c07616bdf",
+        "source": "73bf0d111b48416e4f87743d2a4a65c330899585",
+        "start": "31fd2fe8aff10eb92286cabafdccdb56a3f8dd0a",
+        "target": "31fd2fe8aff10eb92286cabafdccdb56a3f8dd0a",
+        "task": "task/portal-12-proof-evidence"
+      },
+      {
+        "commits": 1,
+        "result": "50a6a20c35fdcbfbb7085e7a91272204562573c7",
+        "source": "9c89581595c43f49badebee022416f1094c1792f",
+        "start": "0a8f856fa87f6b9e4e4e58d38be0d73c07616bdf",
+        "target": "0a8f856fa87f6b9e4e4e58d38be0d73c07616bdf",
+        "task": "task/portal-12-proof-acceptance"
+      },
+      {
+        "commits": 1,
+        "result": "8e03ad632023ff7db72ea8debc073ab743a4db3b",
+        "source": "c9f16a00dd176f63ed19a1e42763471f7e799c29",
+        "start": "50a6a20c35fdcbfbb7085e7a91272204562573c7",
+        "target": "50a6a20c35fdcbfbb7085e7a91272204562573c7",
+        "task": "task/portal-13-developer-reports"
+      },
+      {
+        "commits": 1,
+        "result": "c89fedff1905b0a616d280d1dcfc8c4efe35a137",
+        "source": "aa8b7514e340c3dcd6cb4d6dcc07309ff0c6ea6d",
+        "start": "8e03ad632023ff7db72ea8debc073ab743a4db3b",
+        "target": "8e03ad632023ff7db72ea8debc073ab743a4db3b",
+        "task": "task/portal-13-developer-acceptance"
+      },
+      {
+        "commits": 1,
+        "result": "c082a08535346eb13c0d8a36de1ca178196752d3",
+        "source": "f7b8eeaa91d8a3811f21ad7e9cfadde4eb7d0993",
+        "start": "c89fedff1905b0a616d280d1dcfc8c4efe35a137",
+        "target": "c89fedff1905b0a616d280d1dcfc8c4efe35a137",
+        "task": "task/portal-14-setup-core"
+      },
+      {
+        "commits": 1,
+        "result": "72c05bfd3e4976dd1f1f5ab1a1daaf7eda014c65",
+        "source": "437ffe6fd3b157854ecc5543cb9523c63e22129a",
+        "start": "c082a08535346eb13c0d8a36de1ca178196752d3",
+        "target": "c082a08535346eb13c0d8a36de1ca178196752d3",
+        "task": "task/portal-14-sessions"
+      },
+      {
+        "commits": 1,
+        "result": "6916df09973e365fd28ac84c5591493c20dd2310",
+        "source": "6e5652981c56a4d8818d3e9b48da22a6a6cb1326",
+        "start": "72c05bfd3e4976dd1f1f5ab1a1daaf7eda014c65",
+        "target": "72c05bfd3e4976dd1f1f5ab1a1daaf7eda014c65",
+        "task": "task/portal-14-graphical-setup"
+      },
+      {
+        "commits": 1,
+        "result": "4161390431805dd4a3f31e6d8e8f477e4f6f92c7",
+        "source": "e118f97bb716479b4fcb9dfe505429c4a0fd058e",
+        "start": "50a6a20c35fdcbfbb7085e7a91272204562573c7",
+        "target": "6916df09973e365fd28ac84c5591493c20dd2310",
+        "task": "task/portal-14-public-package-inputs"
+      },
+      {
+        "commits": 1,
+        "result": "d365bda2c9d7c3cd34a44c7c2a402c30a667181f",
+        "source": "e5088fb24df0a1ae0de7326883e5ff5f9ea4cbb0",
+        "start": "4161390431805dd4a3f31e6d8e8f477e4f6f92c7",
+        "target": "4161390431805dd4a3f31e6d8e8f477e4f6f92c7",
+        "task": "task/portal-14-runtime-directory"
+      },
+      {
+        "commits": 1,
+        "result": "d97a85287a42702ece9c65e2c161d71eb1a97168",
+        "source": "c57a4dfe73c3cd6928fa8c32718e361893e03473",
+        "start": "d365bda2c9d7c3cd34a44c7c2a402c30a667181f",
+        "target": "d365bda2c9d7c3cd34a44c7c2a402c30a667181f",
+        "task": "task/portal-14-package-tools"
+      },
+      {
+        "commits": 1,
+        "result": "0a648dae0497b3bd790569a1cf6168a9e81e50d0",
+        "source": "8948eba0c71c423a87b07729761daff0e6285b8a",
+        "start": "d97a85287a42702ece9c65e2c161d71eb1a97168",
+        "target": "d97a85287a42702ece9c65e2c161d71eb1a97168",
+        "task": "task/portal-14-designer-profile"
+      },
+      {
+        "commits": 1,
+        "result": "905afa5a1edec59b174cd8ba4345a63ba06bf546",
+        "source": "d3ca5db94dfd28027e4375c5539f51361d574d64",
+        "start": "0a648dae0497b3bd790569a1cf6168a9e81e50d0",
+        "target": "0a648dae0497b3bd790569a1cf6168a9e81e50d0",
+        "task": "task/portal-14-first-start"
+      },
+      {
+        "commits": 1,
+        "result": "2b477ae274cb0dfc3472e230a2a5cc1343d553c0",
+        "source": "d97ae7d67781ec7db0c016930ba7b1f6cf51dd11",
+        "start": "905afa5a1edec59b174cd8ba4345a63ba06bf546",
+        "target": "905afa5a1edec59b174cd8ba4345a63ba06bf546",
+        "task": "task/portal-14-embedded-trial"
+      },
+      {
+        "commits": 1,
+        "result": "6bfe5cfc24e2087d68b6dbc2b9d91e38f78841e4",
+        "source": "684b8316b69c673cc088d61f186ffc77aaed11b7",
+        "start": "2b477ae274cb0dfc3472e230a2a5cc1343d553c0",
+        "target": "2b477ae274cb0dfc3472e230a2a5cc1343d553c0",
+        "task": "task/portal-14-delivery-evidence"
+      },
+      {
+        "commits": 1,
+        "result": "46221d807dc6094ef0e147803ae336e5dc6e9116",
+        "source": "120bee44fc56110d60b5e44bb2feef5275fb4b2e",
+        "start": "6bfe5cfc24e2087d68b6dbc2b9d91e38f78841e4",
+        "target": "6bfe5cfc24e2087d68b6dbc2b9d91e38f78841e4",
+        "task": "task/portal-14-legacy-projects"
+      },
+      {
+        "commits": 1,
+        "result": "53795e7289c1fecc252e145aacf4d07595322025",
+        "source": "1c26ebfa929fd4dec8684606c9ef4ce9c2c31a2c",
+        "start": "46221d807dc6094ef0e147803ae336e5dc6e9116",
+        "target": "46221d807dc6094ef0e147803ae336e5dc6e9116",
+        "task": "task/portal-14-project-evidence"
+      },
+      {
+        "commits": 1,
+        "result": "2edc8ea8838fe2f3cbfa545ad3ab05a66b477a6a",
+        "source": "6a4063edc7a382c805cbe7d0bbf644e975c23ebf",
+        "start": "53795e7289c1fecc252e145aacf4d07595322025",
+        "target": "53795e7289c1fecc252e145aacf4d07595322025",
+        "task": "task/portal-14-core22"
+      },
+      {
+        "commits": 1,
+        "result": "cc1761e230f0b2a68cc19ff335c21a8831cbd3aa",
+        "source": "d3633334be9de24bc1e6167273ec0d912ca71fe2",
+        "start": "2edc8ea8838fe2f3cbfa545ad3ab05a66b477a6a",
+        "target": "2edc8ea8838fe2f3cbfa545ad3ab05a66b477a6a",
+        "task": "task/portal-14-linux-open"
+      },
+      {
+        "commits": 1,
+        "result": "31c98ebddb6762320c69631a6e788dd81956ea13",
+        "source": "81e252b78cac253edade39b6915a655e1a3f67bb",
+        "start": "cc1761e230f0b2a68cc19ff335c21a8831cbd3aa",
+        "target": "cc1761e230f0b2a68cc19ff335c21a8831cbd3aa",
+        "task": "task/portal-14-relative-projects"
+      },
+      {
+        "commits": 1,
+        "result": "3b016ff2c3bf9f67049a0b6b751b0985092a022d",
+        "source": "89be5f8b08d172b13cc07d5674f310e513d39903",
+        "start": "31c98ebddb6762320c69631a6e788dd81956ea13",
+        "target": "31c98ebddb6762320c69631a6e788dd81956ea13",
+        "task": "task/portal-14-portable-proof"
+      },
+      {
+        "commits": 1,
+        "result": "735b25d2c6e6a8fd69d0774fc436011f95fd27ee",
+        "source": "cb2d31e3363a5c4648d9ad4c4ed2bf4a1e72f1e9",
+        "start": "3b016ff2c3bf9f67049a0b6b751b0985092a022d",
+        "target": "3b016ff2c3bf9f67049a0b6b751b0985092a022d",
+        "task": "task/portal-14-developer-trial"
+      },
+      {
+        "commits": 1,
+        "result": "dd4b5ac69103cdafab2636b8fd39810e7382e913",
+        "source": "72eebf3bf6d4bf227817e8942b6322d8764bdc4a",
+        "start": "735b25d2c6e6a8fd69d0774fc436011f95fd27ee",
+        "target": "735b25d2c6e6a8fd69d0774fc436011f95fd27ee",
+        "task": "task/portal-14-course-factory"
+      },
+      {
+        "commits": 1,
+        "result": "7ae4b5e6c9a1af09973e24ce229a486c0b8b7f31",
+        "source": "0fc4a41c2a9bc7cba09199b0bcf0e6a648a11105",
+        "start": "dd4b5ac69103cdafab2636b8fd39810e7382e913",
+        "target": "dd4b5ac69103cdafab2636b8fd39810e7382e913",
+        "task": "task/portal-14-course-check"
+      },
+      {
+        "commits": 1,
+        "result": "2551742a667f61461b6c4d15ae2c155c6e3bc0b0",
+        "source": "80c373a32fe68211227778642aac7cdefb443b5e",
+        "start": "7ae4b5e6c9a1af09973e24ce229a486c0b8b7f31",
+        "target": "7ae4b5e6c9a1af09973e24ce229a486c0b8b7f31",
+        "task": "task/portal-14-lite-resume"
+      },
+      {
+        "commits": 1,
+        "result": "c6aed2604a1b364d916b1d70cfb1fef397da334d",
+        "source": "bc7c51de3e2b35d54fcab11983dbed53a3e7b461",
+        "start": "2551742a667f61461b6c4d15ae2c155c6e3bc0b0",
+        "target": "2551742a667f61461b6c4d15ae2c155c6e3bc0b0",
+        "task": "task/portal-14-relink"
+      },
+      {
+        "commits": 1,
+        "result": "7c6049daa28dcae3b4588b2e1a9bcaab9dcaf939",
+        "source": "8b518cbc62c751864a8d53783df6eafdeeaa8393",
+        "start": "c6aed2604a1b364d916b1d70cfb1fef397da334d",
+        "target": "c6aed2604a1b364d916b1d70cfb1fef397da334d",
+        "task": "task/portal-14-stdp"
+      },
+      {
+        "commits": 1,
+        "result": "21c3b200330092d14604d8374e048498f44b5142",
+        "source": "21bb15fe0e5db769382bbebaeef0b993b0368e82",
+        "start": "7c6049daa28dcae3b4588b2e1a9bcaab9dcaf939",
+        "target": "7c6049daa28dcae3b4588b2e1a9bcaab9dcaf939",
+        "task": "task/portal-14-public-paths"
+      },
+      {
+        "commits": 1,
+        "result": "93e0753c88a05e092ff3645b59b1d07572e6e876",
+        "source": "0e081eaade64397c75f1e9ac269bcf1685d3eb50",
+        "start": "21c3b200330092d14604d8374e048498f44b5142",
+        "target": "21c3b200330092d14604d8374e048498f44b5142",
+        "task": "task/portal-14-shutdown"
+      },
+      {
+        "commits": 1,
+        "result": "d45ce57fd57a089a6bcb0e0d5c4d6edb6b8a1cc7",
+        "source": "74a57d4c92220b938033b826527f73f2bafc9373",
+        "start": "93e0753c88a05e092ff3645b59b1d07572e6e876",
+        "target": "93e0753c88a05e092ff3645b59b1d07572e6e876",
+        "task": "task/portal-14-matrix"
+      },
+      {
+        "commits": 1,
+        "result": "0c671a9e50db0729bcd9c0b8e534a57ee3eca99d",
+        "source": "314cd7948b586e77ce4db511485fec0b4c91782d",
+        "start": "d45ce57fd57a089a6bcb0e0d5c4d6edb6b8a1cc7",
+        "target": "d45ce57fd57a089a6bcb0e0d5c4d6edb6b8a1cc7",
+        "task": "task/portal-14-preflight"
+      },
+      {
+        "commits": 1,
+        "result": "b193a15bd505be7be4dceb4f58cba5e6a6bb9c15",
+        "source": "bad450e907043686b4abf66d8640e94586daeacb",
+        "start": "0c671a9e50db0729bcd9c0b8e534a57ee3eca99d",
+        "target": "0c671a9e50db0729bcd9c0b8e534a57ee3eca99d",
+        "task": "task/portal-14-overview"
+      },
+      {
+        "commits": 1,
+        "result": "044e288fb8ce64c2a3a89dfaa8307bb390ce0d47",
+        "source": "a34f56b6e01de29f1c20a5323dcad19eed49c7ed",
+        "start": "b193a15bd505be7be4dceb4f58cba5e6a6bb9c15",
+        "target": "b193a15bd505be7be4dceb4f58cba5e6a6bb9c15",
+        "task": "task/portal-14-w08"
+      },
+      {
+        "commits": 1,
+        "result": "b84a25be1476dee241027419371590836f0d8e12",
+        "source": "7d0b087152587dd52478415bf819ace687768913",
+        "start": "044e288fb8ce64c2a3a89dfaa8307bb390ce0d47",
+        "target": "044e288fb8ce64c2a3a89dfaa8307bb390ce0d47",
+        "task": "task/portal-14-full-input"
+      },
+      {
+        "commits": 1,
+        "result": "2c659ec5b0720422c1fb16881a87fa2ed1a33f6b",
+        "source": "95ab69230d3a8e79dc109e817b8335a6ee0b226b",
+        "start": "b84a25be1476dee241027419371590836f0d8e12",
+        "target": "b84a25be1476dee241027419371590836f0d8e12",
+        "task": "task/portal-14-wizard-platform"
+      },
+      {
+        "commits": 1,
+        "result": "fc75b09e0909499d535bbeb68e1eebe9fc566876",
+        "source": "70b0dece6e27d460a644ddac54d9fe5e1ce4f23e",
+        "start": "0c671a9e50db0729bcd9c0b8e534a57ee3eca99d",
+        "target": "2c659ec5b0720422c1fb16881a87fa2ed1a33f6b",
+        "task": "task/portal-14-diagram"
+      },
+      {
+        "commits": 1,
+        "result": "ac92b0f97a74fbf1024a459a68e8122e40354c0f",
+        "source": "73ec38ef1ef1aaf418be05ce11f07c57e28e667f",
+        "start": "fc75b09e0909499d535bbeb68e1eebe9fc566876",
+        "target": "fc75b09e0909499d535bbeb68e1eebe9fc566876",
+        "task": "task/portal-14-viewport-results"
+      },
+      {
+        "commits": 1,
+        "result": "e27b3102b76f870bf810b00ee093203521a30017",
+        "source": "b6b7704a03598c2f4470cd89c7f14a18dc5746f5",
+        "start": "ac92b0f97a74fbf1024a459a68e8122e40354c0f",
+        "target": "ac92b0f97a74fbf1024a459a68e8122e40354c0f",
+        "task": "task/portal-14-msvc143"
+      },
+      {
+        "commits": 1,
+        "result": "af49f4a9df132717ea6ca5384e334f63e18f8953",
+        "source": "8cc93c89defe1326668dc4ad9fde1a0da1ac348d",
+        "start": "e27b3102b76f870bf810b00ee093203521a30017",
+        "target": "e27b3102b76f870bf810b00ee093203521a30017",
+        "task": "task/portal-14-desktopfull"
+      },
+      {
+        "commits": 1,
+        "result": "ab7bfeba498c655247eddecc8aa9b00511591f7f",
+        "source": "596ede9eeb4ca636bafd024e4f5f7625f91511c9",
+        "start": "af49f4a9df132717ea6ca5384e334f63e18f8953",
+        "target": "af49f4a9df132717ea6ca5384e334f63e18f8953",
+        "task": "task/portal-14-startsize"
+      },
+      {
+        "commits": 1,
+        "result": "21524247bc69c1fcb6e6151686f002e481783a1e",
+        "source": "05b922ad20fe436894d8f7043afe494e02bfadfb",
+        "start": "ab7bfeba498c655247eddecc8aa9b00511591f7f",
+        "target": "ab7bfeba498c655247eddecc8aa9b00511591f7f",
+        "task": "task/portal-14-desktopupdate"
+      },
+      {
+        "commits": 1,
+        "result": "4558992f1f9cf553457053b9e385d1afb3452b16",
+        "source": "fe0cfffef46e3b3d58c6ae9f8a407840602d798d",
+        "start": "21524247bc69c1fcb6e6151686f002e481783a1e",
+        "target": "21524247bc69c1fcb6e6151686f002e481783a1e",
+        "task": "task/portal-15-pairtrial"
+      },
+      {
+        "commits": 1,
+        "result": "4edc6b3c1eb3c89dee8f76a07e68a1cc8f5419ef",
+        "source": "a474b6690bf3ffbd970527d043ab4566ca89a753",
+        "start": "4558992f1f9cf553457053b9e385d1afb3452b16",
+        "target": "4558992f1f9cf553457053b9e385d1afb3452b16",
+        "task": "task/portal-14-w08media"
+      },
+      {
+        "commits": 1,
+        "result": "8dfcde795951314edc952916b826eae3999ff162",
+        "source": "633dd1631caad9f1a5a377fc32f5a925920bca6c",
+        "start": "4edc6b3c1eb3c89dee8f76a07e68a1cc8f5419ef",
+        "target": "4edc6b3c1eb3c89dee8f76a07e68a1cc8f5419ef",
+        "task": "task/portal-15-watch"
+      },
+      {
+        "commits": 1,
+        "result": "072e5fbcc389591f746501ea0f16e99ce35ab9cd",
+        "source": "3f3e8ffbe92d3b8de7eba816f79788157fc5e445",
+        "start": "8dfcde795951314edc952916b826eae3999ff162",
+        "target": "8dfcde795951314edc952916b826eae3999ff162",
+        "task": "task/portal-15-snapshot"
+      },
+      {
+        "commits": 1,
+        "result": "26a495b888ad8974c62c45f468ddea5ff1fa8674",
+        "source": "cfd49387c7c0b9341f1dfdd49423fb65c2783ee8",
+        "start": "072e5fbcc389591f746501ea0f16e99ce35ab9cd",
+        "target": "072e5fbcc389591f746501ea0f16e99ce35ab9cd",
+        "task": "task/portal-14-relink09"
+      },
+      {
+        "commits": 1,
+        "result": "3fa45361e67fcd9f3bc61b15651924b2e61aa7a1",
+        "source": "0f4685399b7d380b00e283fd483b0017a6b610ce",
+        "start": "26a495b888ad8974c62c45f468ddea5ff1fa8674",
+        "target": "26a495b888ad8974c62c45f468ddea5ff1fa8674",
+        "task": "task/portal-15-pair14"
+      },
+      {
+        "commits": 1,
+        "result": "b80695aae144270aa25ea8498f0193d524a05522",
+        "source": "7e0e73f7ff0c1c222a653e41d40216f92418ee27",
+        "start": "3fa45361e67fcd9f3bc61b15651924b2e61aa7a1",
+        "target": "3fa45361e67fcd9f3bc61b15651924b2e61aa7a1",
+        "task": "task/portal-15-review"
+      },
+      {
+        "commits": 1,
+        "result": "7f3117ccec262a72a6288645fea8af7d3a8583c8",
+        "source": "539d9b8d705a1e516329e5974a6842ec8682f0a1",
+        "start": "b80695aae144270aa25ea8498f0193d524a05522",
+        "target": "b80695aae144270aa25ea8498f0193d524a05522",
+        "task": "task/portal-15-wayland"
+      },
+      {
+        "commits": 1,
+        "result": "cb111dcc8704e5b4eae48cb416146986b4f2ae7c",
+        "source": "c11400d73fa8f8a48d01ef9579369c1ef853e3d1",
+        "start": "7f3117ccec262a72a6288645fea8af7d3a8583c8",
+        "target": "7f3117ccec262a72a6288645fea8af7d3a8583c8",
+        "task": "task/portal-14-sdk"
+      },
+      {
+        "commits": 1,
+        "result": "b299c8a2076712791f68e1a628eb988c9d9c4d96",
+        "source": "12d973a82bed3f41d1b1b5eadabac6d519e28172",
+        "start": "cb111dcc8704e5b4eae48cb416146986b4f2ae7c",
+        "target": "cb111dcc8704e5b4eae48cb416146986b4f2ae7c",
+        "task": "task/portal-14-setup-qt"
+      },
+      {
+        "commits": 2,
+        "result": "754193a64e453f8c74200c03fb7252449eada204",
+        "source": "ba2c4d420ec5e1a32e1a7ecc6a9e1fa4c544e7e0",
+        "start": "b299c8a2076712791f68e1a628eb988c9d9c4d96",
+        "target": "b299c8a2076712791f68e1a628eb988c9d9c4d96",
+        "task": "task/portal-15-nested"
+      },
+      {
+        "commits": 1,
+        "result": "819a14e7952cbf58599e2476098c0bcd7246343f",
+        "source": "e5a1ea4f4afc58b8f58740beac225ce48ee39a12",
+        "start": "754193a64e453f8c74200c03fb7252449eada204",
+        "target": "754193a64e453f8c74200c03fb7252449eada204",
+        "task": "task/portal-14-components"
+      },
+      {
+        "commits": 1,
+        "result": "c8ebfdb041189bd249087eb897b482c93cc77773",
+        "source": "a39165bef30082bcf59466a4111d7c837a111188",
+        "start": "819a14e7952cbf58599e2476098c0bcd7246343f",
+        "target": "819a14e7952cbf58599e2476098c0bcd7246343f",
+        "task": "task/portal-14-standalone"
+      },
+      {
+        "commits": 1,
+        "result": "567851194dee8971715d0c47eed8a599d5c1458b",
+        "source": "aa3692f977db50efc4ab0205caaaca79e0ff3bbb",
+        "start": "c8ebfdb041189bd249087eb897b482c93cc77773",
+        "target": "c8ebfdb041189bd249087eb897b482c93cc77773",
+        "task": "task/portal-14-runtime-profile"
+      },
+      {
+        "commits": 1,
+        "result": "28ac1dac41e0c06cae2cad8df1b84c9efd3e0d0a",
+        "source": "17ff1f7d035db825ced1ddfd5079d159cc5cf0e6",
+        "start": "567851194dee8971715d0c47eed8a599d5c1458b",
+        "target": "567851194dee8971715d0c47eed8a599d5c1458b",
+        "task": "task/portal-14-components-core"
+      },
+      {
+        "commits": 1,
+        "result": "fe44025bd215943a78b2e0b7ebdd95d1d3c7acaf",
+        "source": "ce09e137baddf8c2e73b6afcdaeab4b6757c5127",
+        "start": "28ac1dac41e0c06cae2cad8df1b84c9efd3e0d0a",
+        "target": "28ac1dac41e0c06cae2cad8df1b84c9efd3e0d0a",
+        "task": "task/portal-14-profile-proof"
+      },
+      {
+        "commits": 1,
+        "result": "7c38ce31ce1e7cbeb01937b75d941d8e4031b06d",
+        "source": "661cc605bc9df1a10b8a662e42cfd8a433dfead3",
+        "start": "fe44025bd215943a78b2e0b7ebdd95d1d3c7acaf",
+        "target": "fe44025bd215943a78b2e0b7ebdd95d1d3c7acaf",
+        "task": "task/portal-14-web-parts"
+      },
+      {
+        "commits": 1,
+        "result": "5abc35b8f6f38816c3d83e55e4222586b1ce510e",
+        "source": "09bd6f0fa5a27deb90084bde4b726d9aba176a6e",
+        "start": "7c38ce31ce1e7cbeb01937b75d941d8e4031b06d",
+        "target": "7c38ce31ce1e7cbeb01937b75d941d8e4031b06d",
+        "task": "task/portal-14-modular"
+      },
+      {
+        "commits": 1,
+        "result": "7879c36d0e0be8f88aaf9c6293973a53d07d82a9",
+        "source": "ceca786b3916570fc919bbeaade4f48dbc57cf05",
+        "start": "5abc35b8f6f38816c3d83e55e4222586b1ce510e",
+        "target": "5abc35b8f6f38816c3d83e55e4222586b1ce510e",
+        "task": "task/portal-14-rcn-projects"
+      },
+      {
+        "commits": 1,
+        "result": "e21272693c5cc62e2347ec56aeaa457c61aed642",
+        "source": "fce2f4d90e0bfb6ebbdb54dd7d13c626c0d0e956",
+        "start": "7879c36d0e0be8f88aaf9c6293973a53d07d82a9",
+        "target": "7879c36d0e0be8f88aaf9c6293973a53d07d82a9",
+        "task": "task/portal-14-single-components"
+      },
+      {
+        "commits": 1,
+        "result": "e05fa6db3d1525b3e5626d2a103d22dbfe4cfc11",
+        "source": "4b8c1e81bdf5bbca1e0a258ed503d34efb81acf5",
+        "start": "e21272693c5cc62e2347ec56aeaa457c61aed642",
+        "target": "e21272693c5cc62e2347ec56aeaa457c61aed642",
+        "task": "task/portal-14-project-reopening"
+      },
+      {
+        "commits": 1,
+        "result": "5d95dfa51f9defe0984aee94fe6e6287431b183b",
+        "source": "c60ba7a13e50c66e257330d5b779c7feec34b935",
+        "start": "e05fa6db3d1525b3e5626d2a103d22dbfe4cfc11",
+        "target": "e05fa6db3d1525b3e5626d2a103d22dbfe4cfc11",
+        "task": "task/portal-14-edition-transfer"
+      },
+      {
+        "commits": 1,
+        "result": "e0a2507cc472554d7a31aad60767b204b0e5c28b",
+        "source": "8b44dd2ecb8e8ecc53b03ee622de933b00dcf2d7",
+        "start": "5d95dfa51f9defe0984aee94fe6e6287431b183b",
+        "target": "5d95dfa51f9defe0984aee94fe6e6287431b183b",
+        "task": "task/portal-14-linux-startup"
+      },
+      {
+        "commits": 1,
+        "result": "61fd86bbe919d5891e09602ac4a4a47cafc91c3a",
+        "source": "4c602b8e7ba97b76294db88e7eb32c9dd2716fe1",
+        "start": "e0a2507cc472554d7a31aad60767b204b0e5c28b",
+        "target": "e0a2507cc472554d7a31aad60767b204b0e5c28b",
+        "task": "task/portal-14-installed-launcher"
+      },
+      {
+        "commits": 1,
+        "result": "6badb0c7e07ced320b08b78740ff45d939956e03",
+        "source": "6a7698a065c62dc59503baa14ec38efdb788f8f0",
+        "start": "61fd86bbe919d5891e09602ac4a4a47cafc91c3a",
+        "target": "61fd86bbe919d5891e09602ac4a4a47cafc91c3a",
+        "task": "task/portal-14-stock-lite"
+      },
+      {
+        "commits": 1,
+        "result": "3e34d543bf665574fb937cbbe2b88028e64af841",
+        "source": "225c9a51b546ca776b2799522c874cb299f6c15f",
+        "start": "6badb0c7e07ced320b08b78740ff45d939956e03",
+        "target": "6badb0c7e07ced320b08b78740ff45d939956e03",
+        "task": "task/portal-14-developer-tools"
+      },
+      {
+        "commits": 1,
+        "result": "1e6d8b80c0eb72a3df3ec5ba572c8474dc0958a1",
+        "source": "80b6da54ec2a149116e3b08f7b69e8c3276dd389",
+        "start": "3e34d543bf665574fb937cbbe2b88028e64af841",
+        "target": "3e34d543bf665574fb937cbbe2b88028e64af841",
+        "task": "task/portal-15-deployed-qt"
+      },
+      {
+        "commits": 1,
+        "result": "0590a76ed61e566b38027d880ff0459fb3f667b1",
+        "source": "4739f392cfb81e3079d9c0165a04985e2501264b",
+        "start": "1e6d8b80c0eb72a3df3ec5ba572c8474dc0958a1",
+        "target": "1e6d8b80c0eb72a3df3ec5ba572c8474dc0958a1",
+        "task": "task/portal-14-windows-developer"
+      },
+      {
+        "commits": 1,
+        "result": "b323074407a7990d4f896ebd4d995c7a559eecac",
+        "source": "248593ef782bc7225f02af1df603a1e30e25137a",
+        "start": "0590a76ed61e566b38027d880ff0459fb3f667b1",
+        "target": "0590a76ed61e566b38027d880ff0459fb3f667b1",
+        "task": "task/portal-14-designer-reopen"
+      },
+      {
+        "commits": 2,
+        "result": "d1d784d92415b1422f26a16b3de56531b46eb1f4",
+        "source": "c319dce5c4c178cfb0b8bb626cb643a74eb7e2a2",
+        "start": "b323074407a7990d4f896ebd4d995c7a559eecac",
+        "target": "b323074407a7990d4f896ebd4d995c7a559eecac",
+        "task": "task/portal-14-installed-lesson"
+      },
+      {
+        "commits": 1,
+        "result": "19dc7832dc09fabd6dc38645903baa9091cecb56",
+        "source": "d420f55908b4650c973b44cba93fe61ff59d6b28",
+        "start": "d1d784d92415b1422f26a16b3de56531b46eb1f4",
+        "target": "d1d784d92415b1422f26a16b3de56531b46eb1f4",
+        "task": "task/portal-14-example-plots"
+      },
+      {
+        "commits": 1,
+        "result": "637e4c687d8f130595ba7920affd0b3d9634805b",
+        "source": "fe5024c7188c4f3ec9aa29aa65f267f184cf1db5",
+        "start": "19dc7832dc09fabd6dc38645903baa9091cecb56",
+        "target": "19dc7832dc09fabd6dc38645903baa9091cecb56",
+        "task": "task/portal-14-release-identity"
+      },
+      {
+        "commits": 1,
+        "result": "be82f77ae872db1186c2f334b4bd45bcbec1db67",
+        "source": "b40c77664853ca97dcc69b4706d3d9a9267216c4",
+        "start": "637e4c687d8f130595ba7920affd0b3d9634805b",
+        "target": "637e4c687d8f130595ba7920affd0b3d9634805b",
+        "task": "task/portal-14-package-preflight"
+      },
+      {
+        "commits": 1,
+        "result": "780712d84fbda1ffbb61569142205e8fe8e3d813",
+        "source": "d3d41de1b476a79fc749ade487e834bbf5dfa91a",
+        "start": "be82f77ae872db1186c2f334b4bd45bcbec1db67",
+        "target": "be82f77ae872db1186c2f334b4bd45bcbec1db67",
+        "task": "task/portal-14-standalone-build"
+      },
+      {
+        "commits": 2,
+        "result": "b283eddfb4e2cef167c97af909e38643b48f635f",
+        "source": "eb07d4b62a69814ff244bb993c5d0f3f416911c1",
+        "start": "780712d84fbda1ffbb61569142205e8fe8e3d813",
+        "target": "780712d84fbda1ffbb61569142205e8fe8e3d813",
+        "task": "task/portal-13-article-actions"
+      },
+      {
+        "commits": 1,
+        "result": "6b4911317f8e915513d944dd826b8e0c94a704e8",
+        "source": "a728ee42a5d277ad123f08dae923474f6bfff063",
+        "start": "b283eddfb4e2cef167c97af909e38643b48f635f",
+        "target": "b283eddfb4e2cef167c97af909e38643b48f635f",
+        "task": "task/portal-14-sample-check"
+      },
+      {
+        "commits": 1,
+        "result": "e77fc44090899330b75524f79f7c6c3c136088e4",
+        "source": "5b15570e9ea25d94fbc69659b9e7305b69c54d05",
+        "start": "6b4911317f8e915513d944dd826b8e0c94a704e8",
+        "target": "6b4911317f8e915513d944dd826b8e0c94a704e8",
+        "task": "task/portal-14-source-archive"
+      },
+      {
+        "commits": 1,
+        "result": "5f94920020d74d27a989b6c3089dde8058aa273b",
+        "source": "ecd70f38e19b31a692a8624dee88661cc03992c1",
+        "start": "e77fc44090899330b75524f79f7c6c3c136088e4",
+        "target": "e77fc44090899330b75524f79f7c6c3c136088e4",
+        "task": "task/portal-14-component-payloads"
+      },
+      {
+        "commits": 1,
+        "result": "59f9fe98e8dc44b8fb224521da75933be517dee8",
+        "source": "872a40e4d7d9c7963dd54c8e006fd59ef9806824",
+        "start": "5f94920020d74d27a989b6c3089dde8058aa273b",
+        "target": "5f94920020d74d27a989b6c3089dde8058aa273b",
+        "task": "task/portal-14-developer-payload"
+      },
+      {
+        "commits": 1,
+        "result": "bf2d2e50a7d998edf5f81a62ff81039eb05c12d2",
+        "source": "84cf6f2d2ccabb3a106f7664525a7233a4ea6e4a",
+        "start": "59f9fe98e8dc44b8fb224521da75933be517dee8",
+        "target": "59f9fe98e8dc44b8fb224521da75933be517dee8",
+        "task": "task/portal-14-paired-index"
+      },
+      {
+        "commits": 2,
+        "result": "92f88a8801a2915bac672561435a3e10e3913b54",
+        "source": "789f2bd4199160a652183ec2f971df04b1bd460d",
+        "start": "bf2d2e50a7d998edf5f81a62ff81039eb05c12d2",
+        "target": "bf2d2e50a7d998edf5f81a62ff81039eb05c12d2",
+        "task": "task/portal-14-developer-platforms"
+      },
+      {
+        "commits": 1,
+        "result": "9345222238f1b7355bd07739ec8664c1e9c80049",
+        "source": "467e3277276520d311a118e0dd074b232306a8a5",
+        "start": "92f88a8801a2915bac672561435a3e10e3913b54",
+        "target": "92f88a8801a2915bac672561435a3e10e3913b54",
+        "task": "task/portal-14-windows-developer-payload"
+      },
+      {
+        "commits": 1,
+        "result": "9dcbec1671c72550d5095ce13638b69ac9ba9b51",
+        "source": "507f03863016627d37d51092c1467c5f1a6df163",
+        "start": "9345222238f1b7355bd07739ec8664c1e9c80049",
+        "target": "9345222238f1b7355bd07739ec8664c1e9c80049",
+        "task": "task/portal-14-course-editions"
+      },
+      {
+        "commits": 1,
+        "result": "93b5c21e972eb96ea3867819ca2387d8814d9c45",
+        "source": "908459c293f134101e9bc9a922794e31b00f0e13",
+        "start": "9dcbec1671c72550d5095ce13638b69ac9ba9b51",
+        "target": "9dcbec1671c72550d5095ce13638b69ac9ba9b51",
+        "task": "task/portal-15-iris-inputs"
+      },
+      {
+        "commits": 1,
+        "result": "efd83584c915295482227d2b26de7053619a90ab",
+        "source": "488bb57fd365b58a339f203ddac87df907541070",
+        "start": "93b5c21e972eb96ea3867819ca2387d8814d9c45",
+        "target": "93b5c21e972eb96ea3867819ca2387d8814d9c45",
+        "task": "task/portal-15-course-articles"
+      },
+      {
+        "commits": 1,
+        "result": "dc06194e322a29caea4e470b74e9470cf6d10e33",
+        "source": "c7518352ef7dc24cd5a43c3473313261945b47d4",
+        "start": "efd83584c915295482227d2b26de7053619a90ab",
+        "target": "efd83584c915295482227d2b26de7053619a90ab",
+        "task": "task/portal-14-registered-upgrade"
+      },
+      {
+        "commits": 1,
+        "result": "9cefe505780dcb4b0ee76096482772508b98173d",
+        "source": "b93b90b720eb8414e7bbf3a75e6ba28ee6266b99",
+        "start": "dc06194e322a29caea4e470b74e9470cf6d10e33",
+        "target": "dc06194e322a29caea4e470b74e9470cf6d10e33",
+        "task": "task/portal-research-effects"
+      },
+      {
+        "commits": 1,
+        "result": "2e73f55550df493c0450f0acb1e770a9936edab1",
+        "source": "7c7e4d7a839e3315f974dff774d17def836b317b",
+        "start": "9cefe505780dcb4b0ee76096482772508b98173d",
+        "target": "9cefe505780dcb4b0ee76096482772508b98173d",
+        "task": "task/portal-15-paired-measurements"
+      },
+      {
+        "commits": 1,
+        "result": "6700c217c7e9ea9d2475a14950f721b027ece2f4",
+        "source": "2b0a9ac13b4eac1d97453d70c5433ab27c0c8530",
+        "start": "2e73f55550df493c0450f0acb1e770a9936edab1",
+        "target": "2e73f55550df493c0450f0acb1e770a9936edab1",
+        "task": "task/portal-15-iris-fronts"
+      },
+      {
+        "commits": 1,
+        "result": "cc0354b8cae8dc76d1a7d5ae27c85460d634c62d",
+        "source": "b9711c42c97279ecccd6ddbd59a10685008ae5d3",
+        "start": "6700c217c7e9ea9d2475a14950f721b027ece2f4",
+        "target": "6700c217c7e9ea9d2475a14950f721b027ece2f4",
+        "task": "task/portal-15-observer-protocol"
+      },
+      {
+        "commits": 1,
+        "result": "d77cff59f97a17671d6b0fc913bd0d88629d09cf",
+        "source": "a06a11fac520d622bdc2f098cff10704cc5b5c7b",
+        "start": "cc0354b8cae8dc76d1a7d5ae27c85460d634c62d",
+        "target": "cc0354b8cae8dc76d1a7d5ae27c85460d634c62d",
+        "task": "task/portal-15-course-assessment"
+      },
+      {
+        "commits": 1,
+        "result": "7bd36ae1108fb2dffa22113a0df8312d49962622",
+        "source": "4cdfbbeace0ad9440c0642c2f99bb8536e106d3c",
+        "start": "d77cff59f97a17671d6b0fc913bd0d88629d09cf",
+        "target": "d77cff59f97a17671d6b0fc913bd0d88629d09cf",
+        "task": "task/portal-15-publication-accuracy"
+      },
+      {
+        "commits": 1,
+        "result": "2a76341798ab7f095d929872ca22b98dd83cf347",
+        "source": "7c244021a4057d0d64ed2fefefc2f29229605576",
+        "start": "7bd36ae1108fb2dffa22113a0df8312d49962622",
+        "target": "7bd36ae1108fb2dffa22113a0df8312d49962622",
+        "task": "task/portal-15-skill-review"
+      },
+      {
+        "commits": 1,
+        "result": "17d043cbc3fb65cc3ba6d02a7eb668db525eb0a0",
+        "source": "a589e07a68be35748adb5af3718ddb48c9b2801a",
+        "start": "2a76341798ab7f095d929872ca22b98dd83cf347",
+        "target": "2a76341798ab7f095d929872ca22b98dd83cf347",
+        "task": "task/portal-15-keep-shared-control"
+      },
+      {
+        "commits": 1,
+        "result": "41c26f33a037ef3d2851fdf2c3c91ae9cbab9072",
+        "source": "96acd1aef032ccf97a65b82b9f544575c107c2d8",
+        "start": "17d043cbc3fb65cc3ba6d02a7eb668db525eb0a0",
+        "target": "17d043cbc3fb65cc3ba6d02a7eb668db525eb0a0",
+        "task": "task/portal-15-recover-interrupted-reply"
+      },
+      {
+        "commits": 1,
+        "result": "44c10fa66089b5f6c349e765a8964851eac623cc",
+        "source": "3a2b55cd281eeeba0c89642200634c176f6b4ac9",
+        "start": "41c26f33a037ef3d2851fdf2c3c91ae9cbab9072",
+        "target": "41c26f33a037ef3d2851fdf2c3c91ae9cbab9072",
+        "task": "task/portal-15-reconnect-list"
+      },
+      {
+        "commits": 1,
+        "result": "aa3cb47ada74995c1fb0bf5e5789a117ca77aada",
+        "source": "d12c1da9dfebd049555151af4c4f6a384780ef53",
+        "start": "44c10fa66089b5f6c349e765a8964851eac623cc",
+        "target": "44c10fa66089b5f6c349e765a8964851eac623cc",
+        "task": "task/portal-15-fig5-watch"
+      },
+      {
+        "commits": 1,
+        "result": "16e9107e44ba7ee680f33e1c18e7fc0cdee25c56",
+        "source": "6d65a71b472f62d374ed13ff4355737fe1eb403e",
+        "start": "aa3cb47ada74995c1fb0bf5e5789a117ca77aada",
+        "target": "aa3cb47ada74995c1fb0bf5e5789a117ca77aada",
+        "task": "task/portal-15-linux-fig5-watch"
+      },
+      {
+        "commits": 1,
+        "result": "5dedc2803e93ed2571f54d8a5b7b3089158617c0",
+        "source": "9aacaa8f47d1228cc962fb3e08b8776b42a17f01",
+        "start": "16e9107e44ba7ee680f33e1c18e7fc0cdee25c56",
+        "target": "16e9107e44ba7ee680f33e1c18e7fc0cdee25c56",
+        "task": "task/portal-15-wayland-fig5-native"
+      },
+      {
+        "commits": 1,
+        "result": "88beb9f2fc9893618c988736507058f02b001c66",
+        "source": "802b5bb99dd7cf5a7559ce28cdc22a430b83d21b",
+        "start": "5dedc2803e93ed2571f54d8a5b7b3089158617c0",
+        "target": "5dedc2803e93ed2571f54d8a5b7b3089158617c0",
+        "task": "task/portal-15-windows-fig5-native"
+      },
+      {
+        "commits": 1,
+        "result": "8ba374ef6852ebb10dfdc225a2a4c0b3fb8c1ea1",
+        "source": "c3b431d63f085a04970e78d0b6f018f17a454806",
+        "start": "88beb9f2fc9893618c988736507058f02b001c66",
+        "target": "88beb9f2fc9893618c988736507058f02b001c66",
+        "task": "task/portal-15-fig5-measurements"
+      },
+      {
+        "commits": 1,
+        "result": "032f677c0d9101f8db4444531743267ace1e9ef9",
+        "source": "e6a244990b3bbb4ba3be6e2e11b527a0335a1df6",
+        "start": "8ba374ef6852ebb10dfdc225a2a4c0b3fb8c1ea1",
+        "target": "8ba374ef6852ebb10dfdc225a2a4c0b3fb8c1ea1",
+        "task": "task/portal-15-pause-resume"
+      },
+      {
+        "commits": 1,
+        "result": "fd1413128057424919583ef649816e48718a0993",
+        "source": "52f5634575275dc77d2a9f74d0db013c33618721",
+        "start": "032f677c0d9101f8db4444531743267ace1e9ef9",
+        "target": "032f677c0d9101f8db4444531743267ace1e9ef9",
+        "task": "task/portal-15-iris-pairs-linux"
+      },
+      {
+        "commits": 1,
+        "result": "d66fbce1d2fc9d9fae1b0d3c195dddd304989ee7",
+        "source": "36c62d00675e0a7b2a8a3bc526f2ce0ccfa38a87",
+        "start": "fd1413128057424919583ef649816e48718a0993",
+        "target": "fd1413128057424919583ef649816e48718a0993",
+        "task": "task/portal-15-coherent-network22"
+      },
+      {
+        "commits": 1,
+        "result": "135a2737e4870faa1e0998ea705a6ccb00607e71",
+        "source": "3df2adaa6024a4fe7425abed7a11239c17564094",
+        "start": "d66fbce1d2fc9d9fae1b0d3c195dddd304989ee7",
+        "target": "d66fbce1d2fc9d9fae1b0d3c195dddd304989ee7",
+        "task": "task/portal-15-worker-loss"
+      },
+      {
+        "commits": 1,
+        "result": "adf1ee51ff07834c93c59393021632da3649f55f",
+        "source": "ddc95097ab82c94151294441a88da3f9c7a7cdc7",
+        "start": "135a2737e4870faa1e0998ea705a6ccb00607e71",
+        "target": "135a2737e4870faa1e0998ea705a6ccb00607e71",
+        "task": "task/portal-15-watch-duplicates"
+      },
+      {
+        "commits": 1,
+        "result": "01124a28929b7864671f77a5ecbac2dd8bb76ab8",
+        "source": "62eb0eb3d16b8ab23cc1b59c517008a1533d9b0f",
+        "start": "adf1ee51ff07834c93c59393021632da3649f55f",
+        "target": "adf1ee51ff07834c93c59393021632da3649f55f",
+        "task": "task/portal-15-linux-full-desktop"
+      },
+      {
+        "commits": 1,
+        "result": "a0a86ea2579f4a8c667ea7292ad6807e1a396c18",
+        "source": "c73ddc880322904dee54870613b3b31dd5b3daaa",
+        "start": "01124a28929b7864671f77a5ecbac2dd8bb76ab8",
+        "target": "01124a28929b7864671f77a5ecbac2dd8bb76ab8",
+        "task": "task/portal-15-windows-full-desktop"
+      },
+      {
+        "commits": 1,
+        "result": "781c20f5452929511c29759759ffcd20dda549b6",
+        "source": "27da9eff2b13de7668e5a8c8d002685d6e4e6054",
+        "start": "a0a86ea2579f4a8c667ea7292ad6807e1a396c18",
+        "target": "a0a86ea2579f4a8c667ea7292ad6807e1a396c18",
+        "task": "task/portal-15-paired-pilots"
+      },
+      {
+        "commits": 1,
+        "result": "3ab2daa0a755d6b399d4084e18196100c7930e43",
+        "source": "61c5d5d6a2b234ee46328e8dd0139cf6085dfdf1",
+        "start": "781c20f5452929511c29759759ffcd20dda549b6",
+        "target": "781c20f5452929511c29759759ffcd20dda549b6",
+        "task": "task/portal-12-transfer-rehearsal"
+      },
+      {
+        "commits": 1,
+        "result": "752b5d00af91b924653ac8550fd0eb5a53ee6f69",
+        "source": "fd70a712eaa0928c6e2ff48d75a476cb247db78c",
+        "start": "3ab2daa0a755d6b399d4084e18196100c7930e43",
+        "target": "3ab2daa0a755d6b399d4084e18196100c7930e43",
+        "task": "task/portal-13-developer-manifest"
+      },
+      {
+        "commits": 1,
+        "result": "5784d32ed8c91dbf4e94589324cbccb0e1dd6e04",
+        "source": "2b42e4997ef880bd9bca1a1672508fe6caa9c0a9",
+        "start": "752b5d00af91b924653ac8550fd0eb5a53ee6f69",
+        "target": "752b5d00af91b924653ac8550fd0eb5a53ee6f69",
+        "task": "task/portal-14-installed-developer"
+      },
+      {
+        "commits": 1,
+        "result": "1b6bfcb8db5325331a3f8435e2c12f3a6fd0c4cc",
+        "source": "a88eec7c39b56d39b586cda950ab31aac7363f50",
+        "start": "5784d32ed8c91dbf4e94589324cbccb0e1dd6e04",
+        "target": "5784d32ed8c91dbf4e94589324cbccb0e1dd6e04",
+        "task": "task/portal-15-snapshot-recovery"
+      },
+      {
+        "commits": 1,
+        "result": "fa7496d05be21d047a89c327babe185080ee470b",
+        "source": "1ff255c9edb97c9d917c7608c73929165219d0a3",
+        "start": "1b6bfcb8db5325331a3f8435e2c12f3a6fd0c4cc",
+        "target": "1b6bfcb8db5325331a3f8435e2c12f3a6fd0c4cc",
+        "task": "task/portal-15-independent-recovery"
+      },
+      {
+        "commits": 1,
+        "result": "60695bb8bcb4a723ce1a3be85c30e9f5521c6fb2",
+        "source": "0b161aa6042630fadf4eed81c0f5f0c0d7005e05",
+        "start": "fa7496d05be21d047a89c327babe185080ee470b",
+        "target": "fa7496d05be21d047a89c327babe185080ee470b",
+        "task": "task/portal-15-direct-independent"
+      },
+      {
+        "commits": 1,
+        "result": "fa35e2b9a0b1d8aceaa3c787433ae359227f11b5",
+        "source": "028f1944f9da6c1260f72e50f11eba3da2118237",
+        "start": "60695bb8bcb4a723ce1a3be85c30e9f5521c6fb2",
+        "target": "60695bb8bcb4a723ce1a3be85c30e9f5521c6fb2",
+        "task": "task/portal-15-review-portal"
+      },
+      {
+        "commits": 1,
+        "result": "59bef72c32e184c20b10d283e147140c28472a81",
+        "source": "a4e7725f043fc422df0d569fe7877ecf3a81ba69",
+        "start": "fa35e2b9a0b1d8aceaa3c787433ae359227f11b5",
+        "target": "fa35e2b9a0b1d8aceaa3c787433ae359227f11b5",
+        "task": "task/portal-15-public-review"
+      },
+      {
+        "commits": 1,
+        "result": "c030ae3035735995c46a0ac1a6458ecbfc58f735",
+        "source": "aa9cb91f64f445fe5f86cddc88c01c3cb553bfa7",
+        "start": "59bef72c32e184c20b10d283e147140c28472a81",
+        "target": "59bef72c32e184c20b10d283e147140c28472a81",
+        "task": "task/portal-15-public-windows"
+      },
+      {
+        "commits": 1,
+        "result": "59f42a8c650b5dbc0a46513e03fba48263688a06",
+        "source": "cac49e59a4a15d68233abfe0e05e8373d1d050c5",
+        "start": "c030ae3035735995c46a0ac1a6458ecbfc58f735",
+        "target": "c030ae3035735995c46a0ac1a6458ecbfc58f735",
+        "task": "task/portal-15-desktop-background"
+      },
+      {
+        "commits": 1,
+        "result": "f6f79b90566e88d520a5f6e2cf0894d0ff04a175",
+        "source": "4c3b85048fc5c7df234df6403ccac6d76efbbac6",
+        "start": "59f42a8c650b5dbc0a46513e03fba48263688a06",
+        "target": "59f42a8c650b5dbc0a46513e03fba48263688a06",
+        "task": "task/portal-15-iris-reopen"
+      },
+      {
+        "commits": 1,
+        "result": "d17c4cdf3b4b4d467fccf435fbf8c354dcaff282",
+        "source": "c3b3cc63cd1b682e46a916ebee911562a351e9da",
+        "start": "f6f79b90566e88d520a5f6e2cf0894d0ff04a175",
+        "target": "f6f79b90566e88d520a5f6e2cf0894d0ff04a175",
+        "task": "task/portal-15-linux-designer"
+      }
+    ],
+    "Bin": [
+      {
+        "commits": 1,
+        "result": "5040185c621aec1fd773cbd43fd9799efa83658a",
+        "source": "8548961c6215911b9db51ca211e8ef7242610024",
+        "start": "4bc107c46bc7ecf49db10dfe73519f011d32b0d0",
+        "target": "4bc107c46bc7ecf49db10dfe73519f011d32b0d0",
+        "task": "task/portal-02-help"
+      },
+      {
+        "commits": 1,
+        "result": "8d5ad517c40889d22e23fe5f9fe4fb7f517c17b7",
+        "source": "c525473d7f6ce3e6c4bc0f2db8f0a749883595ca",
+        "start": "5040185c621aec1fd773cbd43fd9799efa83658a",
+        "target": "5040185c621aec1fd773cbd43fd9799efa83658a",
+        "task": "task/portal-11-manual"
+      },
+      {
+        "commits": 1,
+        "result": "f851120a8fc11a12db8b2d150d2a33ea945ac253",
+        "source": "98baf8b5b8755afb8acef777040d9de5c70c10ed",
+        "start": "8d5ad517c40889d22e23fe5f9fe4fb7f517c17b7",
+        "target": "8d5ad517c40889d22e23fe5f9fe4fb7f517c17b7",
+        "task": "task/portal-11-design-actions"
+      },
+      {
+        "commits": 1,
+        "result": "3a219ce1d54e117bccaf611c2a11589095962fc0",
+        "source": "ffd0d805222caf2aa80b8f86ef7cae1f5c7c0b78",
+        "start": "f851120a8fc11a12db8b2d150d2a33ea945ac253",
+        "target": "f851120a8fc11a12db8b2d150d2a33ea945ac253",
+        "task": "task/portal-11-neuron-help"
+      },
+      {
+        "commits": 1,
+        "result": "02739c378773890b8aa41f5bf690918c2aed2f7e",
+        "source": "654ab95e1dec6cee764b86301815938feb91daaf",
+        "start": "3a219ce1d54e117bccaf611c2a11589095962fc0",
+        "target": "3a219ce1d54e117bccaf611c2a11589095962fc0",
+        "task": "task/portal-11-training-help"
+      },
+      {
+        "commits": 1,
+        "result": "3235c10b6e5f99decd659666e16ab188cddc648a",
+        "source": "fcacec7a011c980369ac820833908194691b38bb",
+        "start": "02739c378773890b8aa41f5bf690918c2aed2f7e",
+        "target": "02739c378773890b8aa41f5bf690918c2aed2f7e",
+        "task": "task/portal-11-shared-help"
+      },
+      {
+        "commits": 1,
+        "result": "222e90b7d7adfffe27817e54348c5b10195d1244",
+        "source": "ea4fea6c91d2019a2028d002e1f04fb0ef87446d",
+        "start": "3235c10b6e5f99decd659666e16ab188cddc648a",
+        "target": "3235c10b6e5f99decd659666e16ab188cddc648a",
+        "task": "task/portal-11-diagram-help"
+      },
+      {
+        "commits": 1,
+        "result": "c7c3712f7481b9d18a209bb5f66f89f6693d7ec9",
+        "source": "54719fd166eb25b58e2790413e4775e4e8a92bb7",
+        "start": "222e90b7d7adfffe27817e54348c5b10195d1244",
+        "target": "222e90b7d7adfffe27817e54348c5b10195d1244",
+        "task": "task/portal-11-designer-tools"
+      },
+      {
+        "commits": 1,
+        "result": "567b5e4ecf4378bbad00124a9e02c535e8a56a9b",
+        "source": "abbc2224445b459ff9518aa63c2c380f8f23c540",
+        "start": "c7c3712f7481b9d18a209bb5f66f89f6693d7ec9",
+        "target": "c7c3712f7481b9d18a209bb5f66f89f6693d7ec9",
+        "task": "task/portal-11-command-coverage"
+      },
+      {
+        "commits": 1,
+        "result": "a4574b3fd2803cb2b61bf626516620dd2a2536ba",
+        "source": "c7e9f545d220c01770ebbca63ec0a7a4edcc4bd4",
+        "start": "567b5e4ecf4378bbad00124a9e02c535e8a56a9b",
+        "target": "567b5e4ecf4378bbad00124a9e02c535e8a56a9b",
+        "task": "task/portal-11-inspector-reference"
+      },
+      {
+        "commits": 1,
+        "result": "59a725e5756848f0676fa2c17cf6d03814a22795",
+        "source": "f5210c864794a101e03a554b5ecdd282ffa37835",
+        "start": "a4574b3fd2803cb2b61bf626516620dd2a2536ba",
+        "target": "a4574b3fd2803cb2b61bf626516620dd2a2536ba",
+        "task": "task/portal-11-inspector-and-tools"
+      },
+      {
+        "commits": 1,
+        "result": "627e005ba9975670cd7c419722d3ec11737094ab",
+        "source": "7247a6f2548b417d7a67603cd351aa6eee0f9228",
+        "start": "59a725e5756848f0676fa2c17cf6d03814a22795",
+        "target": "59a725e5756848f0676fa2c17cf6d03814a22795",
+        "task": "task/portal-11-startup-help"
+      },
+      {
+        "commits": 1,
+        "result": "00dd374518384a9024b397586e5fbed0e929836f",
+        "source": "72116060959ce83853f197d9259b3a0db3b7901b",
+        "start": "627e005ba9975670cd7c419722d3ec11737094ab",
+        "target": "627e005ba9975670cd7c419722d3ec11737094ab",
+        "task": "task/portal-11-project-descriptions"
+      },
+      {
+        "commits": 1,
+        "result": "c57a8f9a148a5f69214f3dd24898be57df8c77f0",
+        "source": "03c816ed3ba681e674819fef0528d9def95ed908",
+        "start": "00dd374518384a9024b397586e5fbed0e929836f",
+        "target": "00dd374518384a9024b397586e5fbed0e929836f",
+        "task": "task/portal-11-link-class-test-help"
+      },
+      {
+        "commits": 1,
+        "result": "a8a1594eb1d4fa6daf0eb66ed4082d961a70116d",
+        "source": "dac86b954c7c160d24543985a06778f5b88a6453",
+        "start": "c57a8f9a148a5f69214f3dd24898be57df8c77f0",
+        "target": "c57a8f9a148a5f69214f3dd24898be57df8c77f0",
+        "task": "task/portal-15-watch"
+      },
+      {
+        "commits": 1,
+        "result": "ff8428c53d6294b3df23e9e8641237e654ff53b5",
+        "source": "2b19e177573092fc41446c329d1660a8e80805ab",
+        "start": "a8a1594eb1d4fa6daf0eb66ed4082d961a70116d",
+        "target": "a8a1594eb1d4fa6daf0eb66ed4082d961a70116d",
+        "task": "task/portal-14-example-plots"
+      }
+    ],
+    "Libraries/Nmsdk-PulseLib": [
+      {
+        "commits": 1,
+        "result": "32e983109b75910c7f1d51bc0c5f605c3c56e260",
+        "source": "13a77154f9ed15a110d42e687069ffaaee4f349a",
+        "start": "ad0ab7c8f998a1fd2bec662383dbbb6fd42ebef7",
+        "target": "ad0ab7c8f998a1fd2bec662383dbbb6fd42ebef7",
+        "task": "task/portal-01-qt6"
+      },
+      {
+        "commits": 1,
+        "result": "155c7a6622b6f0864a8415ca2bdfba7921145d11",
+        "source": "a6609522ad62cbe581cd71fc1ad3600be6e73df3",
+        "start": "32e983109b75910c7f1d51bc0c5f605c3c56e260",
+        "target": "32e983109b75910c7f1d51bc0c5f605c3c56e260",
+        "task": "task/portal-06-lab-session"
+      },
+      {
+        "commits": 1,
+        "result": "e14e7091982974c1393c8b2a3c6f276142f89bf1",
+        "source": "1fc8f0d088f219dc3a415e999b438d7c2e40afa9",
+        "start": "155c7a6622b6f0864a8415ca2bdfba7921145d11",
+        "target": "155c7a6622b6f0864a8415ca2bdfba7921145d11",
+        "task": "task/portal-06-lab-control"
+      },
+      {
+        "commits": 1,
+        "result": "06554f6169e65554cf4b34f080227257fc7a74b1",
+        "source": "740ec0a57a96321372cc75ac077f53649a7d8f16",
+        "start": "e14e7091982974c1393c8b2a3c6f276142f89bf1",
+        "target": "e14e7091982974c1393c8b2a3c6f276142f89bf1",
+        "task": "task/portal-06-lab-exit"
+      },
+      {
+        "commits": 1,
+        "result": "4cb83df1f9c6950b36ccbd87272b83a885507782",
+        "source": "547b3539f291c90f99a6f18851ae108ae03aab9c",
+        "start": "06554f6169e65554cf4b34f080227257fc7a74b1",
+        "target": "06554f6169e65554cf4b34f080227257fc7a74b1",
+        "task": "task/portal-06-training-save"
+      },
+      {
+        "commits": 1,
+        "result": "b2c332062139a4e1f2a83fd0588eefe5027d0a6b",
+        "source": "a0bccc930c042d0272cea64e00db41130c329c9b",
+        "start": "4cb83df1f9c6950b36ccbd87272b83a885507782",
+        "target": "4cb83df1f9c6950b36ccbd87272b83a885507782",
+        "task": "task/portal-09-iris2022"
+      },
+      {
+        "commits": 1,
+        "result": "9fa278f1eb3eedd6ec69b5acba9d46f661ff1c3c",
+        "source": "bd1cdb62b6d05112fa576b500e811ca9e52a7cc5",
+        "start": "b2c332062139a4e1f2a83fd0588eefe5027d0a6b",
+        "target": "b2c332062139a4e1f2a83fd0588eefe5027d0a6b",
+        "task": "task/portal-09-iris2022-report"
+      },
+      {
+        "commits": 1,
+        "result": "568c7c6cdaa37860fe1e3e80881f5e034c30322b",
+        "source": "cef88064767ef07700431b781b80b02b3ac96d53",
+        "start": "9fa278f1eb3eedd6ec69b5acba9d46f661ff1c3c",
+        "target": "9fa278f1eb3eedd6ec69b5acba9d46f661ff1c3c",
+        "task": "task/portal-11-neuron-help"
+      },
+      {
+        "commits": 1,
+        "result": "27be3ce6537c67722c50816b9623081619a488be",
+        "source": "5b8436e1d7de9bd49a07713fd45b193fc790a8d7",
+        "start": "568c7c6cdaa37860fe1e3e80881f5e034c30322b",
+        "target": "568c7c6cdaa37860fe1e3e80881f5e034c30322b",
+        "task": "task/portal-11-training-help"
+      },
+      {
+        "commits": 1,
+        "result": "14a794d6f314aa543ae5654b8d4f916b4a99075c",
+        "source": "35eba3973242d662a7cdd2b7254269a91b24e9f2",
+        "start": "27be3ce6537c67722c50816b9623081619a488be",
+        "target": "27be3ce6537c67722c50816b9623081619a488be",
+        "task": "task/portal-12-confirm-desktop-practice"
+      },
+      {
+        "commits": 1,
+        "result": "f8cc6d8c5bb664d94a92f9b96df04db04d393d89",
+        "source": "292b7bb2edfef0110512d6fcd916e77e8b1f81a2",
+        "start": "14a794d6f314aa543ae5654b8d4f916b4a99075c",
+        "target": "14a794d6f314aa543ae5654b8d4f916b4a99075c",
+        "task": "task/portal-14-public-package-inputs"
+      },
+      {
+        "commits": 1,
+        "result": "4ec2ee09b4b45c300f896e7150173c46279c2077",
+        "source": "580b682464924f3edb8fa5148dbf32ba6a30753f",
+        "start": "f8cc6d8c5bb664d94a92f9b96df04db04d393d89",
+        "target": "f8cc6d8c5bb664d94a92f9b96df04db04d393d89",
+        "task": "task/portal-14-stdp"
+      }
+    ],
+    "Rdk": [
+      {
+        "commits": 1,
+        "result": "78c97800b59ef6730c919f47b9ac609a610875dc",
+        "source": "7567b3dd3968ad3643aa5206180d67bab743429a",
+        "start": "1a7e7899b56172f4076b67c1e7240bc8a8617e75",
+        "target": "1a7e7899b56172f4076b67c1e7240bc8a8617e75",
+        "task": "task/portal-02-cldesc"
+      },
+      {
+        "commits": 1,
+        "result": "e7400c3a6737af17b05aed1aa4f236f88eae56b6",
+        "source": "90b7ee38e7a82224f0b47117ee51a47deba0e7cc",
+        "start": "78c97800b59ef6730c919f47b9ac609a610875dc",
+        "target": "78c97800b59ef6730c919f47b9ac609a610875dc",
+        "task": "task/portal-06-copy"
+      },
+      {
+        "commits": 1,
+        "result": "f7c6e3f133ff8f0abf26b36eb605358cb6ddf4bb",
+        "source": "867a818ff71174c2dbad6c51aa7058d8399aa8ed",
+        "start": "e7400c3a6737af17b05aed1aa4f236f88eae56b6",
+        "target": "e7400c3a6737af17b05aed1aa4f236f88eae56b6",
+        "task": "task/portal-06-address"
+      },
+      {
+        "commits": 1,
+        "result": "0d65b92db3c7989b421bfd74771f6c1fe6427588",
+        "source": "c745d951b29a1622dc48d284aae4fad6d3f97a6c",
+        "start": "f7c6e3f133ff8f0abf26b36eb605358cb6ddf4bb",
+        "target": "f7c6e3f133ff8f0abf26b36eb605358cb6ddf4bb",
+        "task": "task/portal-06-disk-revision"
+      },
+      {
+        "commits": 1,
+        "result": "43684995734c46bc1b00dcb8122c42caec454681",
+        "source": "ec237e0239ef6cd6421c73eb28371462b028912a",
+        "start": "0d65b92db3c7989b421bfd74771f6c1fe6427588",
+        "target": "0d65b92db3c7989b421bfd74771f6c1fe6427588",
+        "task": "task/portal-06-save-command"
+      },
+      {
+        "commits": 1,
+        "result": "19eb03fe35966dcf0c6d31976e0e914aa58545eb",
+        "source": "9a3be63c3bef6f8ad6c8955fa01b7753439ebef2",
+        "start": "43684995734c46bc1b00dcb8122c42caec454681",
+        "target": "43684995734c46bc1b00dcb8122c42caec454681",
+        "task": "task/portal-06-training-save"
+      },
+      {
+        "commits": 1,
+        "result": "1baefee4282bcc603483b62d4c171d92e4ba68f3",
+        "source": "825b746f3ee6d281944cbc5e818f8071e0ef96cb",
+        "start": "19eb03fe35966dcf0c6d31976e0e914aa58545eb",
+        "target": "19eb03fe35966dcf0c6d31976e0e914aa58545eb",
+        "task": "task/portal-11-design-actions"
+      },
+      {
+        "commits": 1,
+        "result": "0cc1775f66697e7dc968dac3c3ec2575f2c2cfa5",
+        "source": "a53a2f656d379ef7b0ae525b2c33ecf0783bb7d6",
+        "start": "1baefee4282bcc603483b62d4c171d92e4ba68f3",
+        "target": "1baefee4282bcc603483b62d4c171d92e4ba68f3",
+        "task": "task/portal-11-shared-help"
+      },
+      {
+        "commits": 1,
+        "result": "1b7eb53ba3148ccc9b4842a1eea23ca285911176",
+        "source": "a614060562873650db4ac8829698f40a6ba29009",
+        "start": "0cc1775f66697e7dc968dac3c3ec2575f2c2cfa5",
+        "target": "0cc1775f66697e7dc968dac3c3ec2575f2c2cfa5",
+        "task": "task/portal-11-diagram-help"
+      },
+      {
+        "commits": 1,
+        "result": "1af782fc2ab5dff90f7be00012b404c40e9638e1",
+        "source": "e18ebcd7e923a99bf454e4cc391b51296b6d59bf",
+        "start": "1b7eb53ba3148ccc9b4842a1eea23ca285911176",
+        "target": "1b7eb53ba3148ccc9b4842a1eea23ca285911176",
+        "task": "task/portal-11-designer-tools"
+      },
+      {
+        "commits": 1,
+        "result": "31e12dcebf10838333bfd197e1fd409c64fbe812",
+        "source": "d124dbbea54a85b4304029225745575b82a44000",
+        "start": "1af782fc2ab5dff90f7be00012b404c40e9638e1",
+        "target": "1af782fc2ab5dff90f7be00012b404c40e9638e1",
+        "task": "task/portal-11-command-coverage"
+      },
+      {
+        "commits": 1,
+        "result": "3a4d379a2eaffe01234c45abca14db09e00f8d48",
+        "source": "baead4657a7d9feeeeca212a9916e6e9d2273aaa",
+        "start": "31e12dcebf10838333bfd197e1fd409c64fbe812",
+        "target": "31e12dcebf10838333bfd197e1fd409c64fbe812",
+        "task": "task/portal-11-inspector-reference"
+      },
+      {
+        "commits": 1,
+        "result": "ad999338d607c7c67a31c329d32000bd65c045aa",
+        "source": "205037cb6fdc6fbaf0c16779f677cca0d776169f",
+        "start": "3a4d379a2eaffe01234c45abca14db09e00f8d48",
+        "target": "3a4d379a2eaffe01234c45abca14db09e00f8d48",
+        "task": "task/portal-11-inspector-and-tools"
+      },
+      {
+        "commits": 1,
+        "result": "4495bddff5b6f10de55369603fc28c2434991462",
+        "source": "dfd20c9bf5de1267b71c4ef5d1552e95be554118",
+        "start": "ad999338d607c7c67a31c329d32000bd65c045aa",
+        "target": "ad999338d607c7c67a31c329d32000bd65c045aa",
+        "task": "task/portal-11-link-class-test-help"
+      },
+      {
+        "commits": 1,
+        "result": "8850ccff32d588754bf9484035f61d9ef4d4b68b",
+        "source": "d2792f7baa9dc33bd8674993bf6551ccd80f4551",
+        "start": "4495bddff5b6f10de55369603fc28c2434991462",
+        "target": "4495bddff5b6f10de55369603fc28c2434991462",
+        "task": "task/portal-12-confirm-desktop-practice"
+      },
+      {
+        "commits": 2,
+        "result": "db803ffe91f2b14275860c19670efdbee6b2b694",
+        "source": "51b3c9f276bf2b9eb5fc01a5bb1f8ee68cba73cb",
+        "start": "8850ccff32d588754bf9484035f61d9ef4d4b68b",
+        "target": "8850ccff32d588754bf9484035f61d9ef4d4b68b",
+        "task": "task/portal-14-relative-projects"
+      },
+      {
+        "commits": 1,
+        "result": "b7edd4a547f550e0cf2207cf790a8260a48f88b0",
+        "source": "338309902cb55aa8b8946bdb4ed64879a695c423",
+        "start": "db803ffe91f2b14275860c19670efdbee6b2b694",
+        "target": "db803ffe91f2b14275860c19670efdbee6b2b694",
+        "task": "task/portal-14-shutdown"
+      },
+      {
+        "commits": 1,
+        "result": "a21184dd2c11068d6fcc40d75bec3a9d669cc22e",
+        "source": "d743264b9b1a824ff3ee6301d922d84161c15b5b",
+        "start": "b7edd4a547f550e0cf2207cf790a8260a48f88b0",
+        "target": "b7edd4a547f550e0cf2207cf790a8260a48f88b0",
+        "task": "task/portal-14-matrix"
+      },
+      {
+        "commits": 1,
+        "result": "8f9735a51b7bb01814d719b754037162056aeacf",
+        "source": "c16ce060ac393dfdc63e14e5a8d3da149b8ffbc9",
+        "start": "a21184dd2c11068d6fcc40d75bec3a9d669cc22e",
+        "target": "a21184dd2c11068d6fcc40d75bec3a9d669cc22e",
+        "task": "task/portal-14-diagram"
+      },
+      {
+        "commits": 1,
+        "result": "0bfc3b9098b2f43b12fe1dcafecc667ab2e313c6",
+        "source": "aa35e061661b61ae5b89bbe1eb1d756a2ffbceb9",
+        "start": "8f9735a51b7bb01814d719b754037162056aeacf",
+        "target": "8f9735a51b7bb01814d719b754037162056aeacf",
+        "task": "task/portal-14-startsize"
+      },
+      {
+        "commits": 1,
+        "result": "fff558b701a70a003974f5c6cd5a0e64cdaad69c",
+        "source": "0b2c9cce0f5d592c39691bb721c196246cf57fdc",
+        "start": "0bfc3b9098b2f43b12fe1dcafecc667ab2e313c6",
+        "target": "0bfc3b9098b2f43b12fe1dcafecc667ab2e313c6",
+        "task": "task/portal-15-watch"
+      },
+      {
+        "commits": 1,
+        "result": "246da384f7f56634ba3513cf27b5b239f9d5b0f6",
+        "source": "95752276d8cca4504d60692e8c1d768250e8223a",
+        "start": "fff558b701a70a003974f5c6cd5a0e64cdaad69c",
+        "target": "fff558b701a70a003974f5c6cd5a0e64cdaad69c",
+        "task": "task/portal-15-wayland"
+      },
+      {
+        "commits": 1,
+        "result": "22c4efb35ca293632cd2d0012a023d6fe3c7949b",
+        "source": "1cb8792e270d1b4a2b6c185591bc450baed13208",
+        "start": "246da384f7f56634ba3513cf27b5b239f9d5b0f6",
+        "target": "246da384f7f56634ba3513cf27b5b239f9d5b0f6",
+        "task": "task/portal-15-watch-duplicates"
+      }
+    ]
+  },
+  "tips": {
+    ".": "d17c4cdf3b4b4d467fccf435fbf8c354dcaff282",
+    "Bin": "ff8428c53d6294b3df23e9e8641237e654ff53b5",
+    "Libraries/Nmsdk-PulseLib": "4ec2ee09b4b45c300f896e7150173c46279c2077",
+    "Rdk": "22c4efb35ca293632cd2d0012a023d6fe3c7949b"
+  }
+}
