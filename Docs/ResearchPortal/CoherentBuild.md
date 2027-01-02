@@ -43,12 +43,24 @@ cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake
 
 На портале, отдельно собранном после фиксации архивов, в Chromium и Firefox проверили переключение систем и версий, работу с клавиатуры и чтение четырёх рядов измерений. Для каждого варианта амплитуды использовали файлы консоли из Windows и Linux. При чтении локального файла сетевых запросов не было. При выдаче ресурсов порталом проверены 37 встроенных файлов и по 40 ответов для двух режимов запуска. При смене инструкции изменился ровно один из 95 файлов модульного содержимого. Команды установки из браузерного сценария не выполнялись.
 
+### Первичная установка Full в Linux
+
+В отдельном [испытании 2 января 2027 г.](LinuxDesktopFull.json) проверили путь исследователя от автономного архива до расчёта в Проектировщике. В Ubuntu 22.04.5 создали пустой каталог, отдельный домашний каталог и сетевое пространство только с локальным интерфейсом. Установили набор `desktop` из Full 0.0.0.21. В набор вошли Проектировщик и примеры. Установщик автоматически добавил консоль. Портал и Developer не устанавливались. Установщик получил из сети 0 байт.
+
+Для проверки запуска открыли новый изолированный сеанс без каталога носителя. Использовали установленный `NeuroModelerLauncher`, отдельную папку пользовательских данных и копию [варианта Fig5 с двумя сегментами](NetworkTrials.md). В виртуальном рабочем столе GNOME 1920 × 1080 при системном масштабе 125% Проектировщик выполнил расчёт длительностью 0,4 с и завершился с кодом 0. Контрольные суммы пяти файлов проекта не изменились. Для 3 200 тактов восстановили девять столбцов записи по трём файлам регистратора. Все 28 800 значений совпали с серверной записью.
+
+Проверили пути загруженных файлов по карте памяти процесса и сверили их с описью. Программа, 15 библиотек Qt и модуль `libqxcb.so` загружены из рабочей копии поставки. После выхода проверили по 2 479 файлов в каталоге версии и в рабочей копии. В последней дополнительно находились метка рабочего каталога, опись и два файла настроек.
+
+В первом запуске испытательной среды для XWayland не был подготовлен каталог сокетов. Затем GNOME Shell не смог запустить встроенную службу X11 без пользовательского сеанса systemd. В обоих случаях сбой произошёл до старта NeuroModeler. Для проверки запустили отдельный XWayland внутри виртуального сеанса Wayland. Установку не повторяли. Этот результат не подтверждает работу через нативный модуль Wayland, штатную интеграцию GNOME с systemd, физический экран или чистую ОС. Изменения в графиках Rdk после 0.0.0.21 [проверены отдельно](ResultChanges.md#что-изменилось-в-графиках).
+
 ### Границы проверки
 
 Последние [изменения переходов от статей к эксперименту](ArticleRoutes.md) внесены после фиксации исходников. Они проверялись отдельно. Встроенное в архивы занятие 10 содержит команды для носителей `0.0.0.20`. Они содержат контрольные суммы именно той версии. Для новой поставки используйте её собственные суммы и инструменты.
 
-На этой версии выполнена быстрая часть [согласованного порядка](InstallationChecks.md). Проверка `--check-config` читает конфигурацию без расчёта. Установок, обновлений и удалений для этих архивов не выполнялось. Следующую интеграционную проверку проводим на согласованной версии носителей. Испытания чистой Windows отложены. Архивы не публиковались. Научная и методическая приёмка остаётся отдельной задачей.
+На этой версии выполнена быстрая часть [согласованного порядка](InstallationChecks.md). Проверка `--check-config` читает конфигурацию без расчёта. Последующие испытания включают описанную выше первичную установку Full в Linux и [обновление копии в Windows](RegisteredUpgrade.md). Следующую интеграционную проверку проводим на согласованной версии носителей. Испытания чистой Windows отложены. Архивы не публиковались. Научная и методическая приёмка остаётся отдельной задачей.
 
 ## EN
+
+A [separate Linux Full trial](LinuxDesktopFull.json) installed the desktop preset into a new directory offline. The launcher started the Designer without access to the medium. All 2,479 distributed files matched in both trees after exit. All nine columns of the 3,200-tick Fig5 recording matched the server. The trial used standalone XWayland in a virtual GNOME Wayland session at 125% after integrated X11 startup failed in the isolated environment. It does not demonstrate a clean OS, native Wayland or a physical screen.
 
 Trial `0.0.0.21` records the source snapshot, program role and application version in native binaries. The source manifest, the desktop package and the twelve components are checked against one another. Lite and Full share the same index on each platform. Seven configurations were selected for a read-only check. The checks do not establish installation, upgrade, network delivery or release readiness. The embedded lesson still identifies its commands as intended for `0.0.0.20`. A separate build adds a version selector to the lesson. Chromium and Firefox switched between both editions and reviewed four local signal files without network requests. The updated article links were also tested separately.
