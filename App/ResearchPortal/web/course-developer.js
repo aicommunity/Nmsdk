@@ -185,16 +185,16 @@ function steps21(win,commands) {
   const wrap=(key,allowed,next)=>{
     const text=commands[key];
     if(win) {
-      const guard=allowed?`if ($NmStep21 -notin @(${allowed.join(',')})) { throw 'Проверьте предыдущий шаг 0.0.0.21' }\n`:'';
+      const guard=allowed?`if ($NmStep21 -notin @(${allowed.join(',')})) { throw 'Проверьте предыдущий шаг практикума' }\n`:'';
       commands[key]=`. {\n${guard}${next?'$NmStep21 = 0\n':''}${text}${next?'\n$NmStep21 = '+next:''}\n}`;
     } else {
       const guard=allowed?`if [[ \${NM_STEP21:-} =~ ^[${allowed.join('')}]$ ]]; then\n`:'';
-      commands[key]=`{\n${guard}${next?'NM_STEP21=0\n':''}${text}${next?' &&\n  NM_STEP21='+next:''}${allowed?'\nelse\n  echo "Проверьте предыдущий шаг 0.0.0.21" >&2\nfi':''}\n}`;
+      commands[key]=`{\n${guard}${next?'NM_STEP21=0\n':''}${text}${next?' &&\n  NM_STEP21='+next:''}${allowed?'\nelse\n  echo "Проверьте предыдущий шаг практикума" >&2\n  false\nfi':''}\n}`;
     }
   };
   wrap('check',null,1);
   wrap('run',[1],2);
-  for(const key of ['gui','shape']) wrap(key,[2,3,4]);
+  for(const key of ['gui','reopen','shape']) wrap(key,[2,3,4]);
   wrap('tools',[2],3);
   wrap('control',[3],4);
   wrap('half',[4]);
@@ -203,8 +203,8 @@ function steps21(win,commands) {
 
 // Terminal recipes only. The original guide stays byte-identical by default.
 export function installedCommands(win,version='0.0.0.20') {
-  if(version!=='0.0.0.20' && version!=='0.0.0.21') throw new RangeError('Developer version');
-  const current=version==='0.0.0.21';
+  if(!['0.0.0.20','0.0.0.21','manifest'].includes(version)) throw new RangeError('Developer version');
+  const current=version!=='0.0.0.20';
   const commands={
     check:win?`$NM = "$HOME\\NeuroModeler"
 $Media = 'C:\\Lab\\Full'
@@ -278,10 +278,10 @@ cmake -DCHECK_ONLY=ON -P Build.cmake${current?"\nif ($LASTEXITCODE -ne 0) { thro
 cmake "-DOUTPUT=$Lab/Control01" -P Build.cmake${current?"\nif ($LASTEXITCODE -ne 0) { throw 'control' }":''}
 Copy-Item "$Program\\Developer\\PulseExample\\NCoursePulse.h" "$Lab/NCoursePulse.h" -ErrorAction Stop`:`"$T" build "$PROGRAM" "$LAB/Control01"${current?' &&':''}
 cp "$PROGRAM/Developer/PulseExample/NCoursePulse.h" "$LAB/NCoursePulse.h"`,
-    half:win?`cmake "-DOUTPUT=$Lab/Half01" "-DCOMPONENT=$Lab/NCoursePulse.h" -P Build.cmake${current?"\nif ($LASTEXITCODE -ne 0) { throw 'half' }":''}
+    half:win?`${current?'Set-Location -LiteralPath "$Program\\Developer\\Rebuild" -ErrorAction Stop\n':''}cmake "-DOUTPUT=$Lab/Half01" "-DCOMPONENT=$Lab/NCoursePulse.h" -P Build.cmake${current?"\nif ($LASTEXITCODE -ne 0) { throw 'half' }":''}
 foreach ($Mode in 'Control01','Half01') {
     $Run = "$Lab/$Mode"
-    Set-Location "$Run/Build/runtime"
+    Set-Location ${current?'-LiteralPath ':''}"$Run/Build/runtime"${current?' -ErrorAction Stop':''}
     .\\PublicRegistryProbe.exe ..\\..\\Kit\\Assets
     if ($LASTEXITCODE -ne 0) { throw 'probe' }
     Copy-Item "$Run/Build/Example01" "$Run/Model01" -Recurse -ErrorAction Stop
@@ -305,7 +305,35 @@ foreach ($Mode in 'Control01','Half01') {
   done
 )`,
   };
-  return current?steps21(win,commands):commands;
+  if(!current) return commands;
+  commands.gui=win?`if (Test-Path -LiteralPath "$Lab/Model02" -ErrorAction Stop) { throw 'Model02' }
+Copy-Item "$Lab/Sample01/Example01" "$Lab/Model02" -Recurse -ErrorAction Stop`:
+    `if [[ ! -e "$LAB/Model02" && ! -L "$LAB/Model02" ]]; then
+  cp -R "$LAB/Sample01/Example01" "$LAB/Model02"
+else
+  echo "Model02 уже существует. Для открытия используйте следующий блок." >&2
+  false
+fi`;
+  commands.reopen=win?`if (!(Test-Path -LiteralPath "$Lab/Model02/project.ini" -PathType Leaf)) { throw 'Model02' }
+& $Launcher @Base developer-gui '--' --scenario designer --config "$Lab/Model02/project.ini"`:
+    `if [[ -f "$LAB/Model02/project.ini" ]]; then
+  "$LAUNCHER" "\${BASE[@]}" developer-gui -- --scenario designer --config "$LAB/Model02/project.ini"
+else
+  echo "Проверьте Model02/project.ini" >&2
+  false
+fi`;
+  commands.shape=win?`Set-Location -LiteralPath "$Lab/Sample01" -ErrorAction Stop
+cmake -S . -B build01 -DCMAKE_BUILD_TYPE=Release
+if ($LASTEXITCODE -ne 0) { throw 'configure' }
+cmake --build build01 --config Release
+if ($LASTEXITCODE -ne 0) { throw 'build' }
+Set-Location -LiteralPath build01 -ErrorAction Stop
+ctest -C Release --output-on-failure`:`cd "$LAB/Sample01" &&
+  cmake -S . -B build01 -DCMAKE_BUILD_TYPE=Release &&
+  cmake --build build01 --config Release &&
+  cd build01 &&
+  ctest -C Release --output-on-failure`;
+  return steps21(win,commands);
 }
 
 export function developer({el,attr,p,article,button,link,heading,fold,status,muted}) {
@@ -490,26 +518,26 @@ export function developer({el,attr,p,article,button,link,heading,fold,status,mut
 
   function installedBuild() {
     const body=attr(el('div'),'devInstalledSteps');
-    let win=true, current=false;
+    let win=true, current=true;
     const system=options('Система с установленным Developer',[['KitWindows','Windows'],['KitLinux','Linux']],i=>{
       win=i===0;
       render();
     });
-    const edition=options('Версия установленного Developer',[['Kit20','0.0.0.20'],['Kit21','0.0.0.21']],i=>{
-      current=i===1;
+    const edition=options('Инструкция для Developer',[['Kit21','По описи комплекта'],['Kit20','Архив 0.0.0.20']],i=>{
+      current=i===0;
       render();
     });
     function render() {
-      const commands=installedCommands(win,current?'0.0.0.21':'0.0.0.20');
+      const commands=installedCommands(win,current?'manifest':'0.0.0.20');
       const block=key=>el('pre','',code(commands[key]));
       body.replaceChildren(
         p('Откройте '+(win?'PowerShell. В примере уже создана папка C:\\Lab.':'Bash. Для окна потребуется X11 или Xwayland со шрифтами.')+
           ' Замените пути своими. Используйте одну сессию терминала и новую личную папку вне установки. При ошибке остановитесь.'),
         fold('1. Проверить состав установки',
-          p(current?'Для 0.0.0.21 возьмите из независимой проверенной описи своего комплекта SHA-256 файлов '+(win?'Full/layout.json, NeuroModelerLauncher.exe и CheckDeveloper.cmake.':'Full/Medium/layout.json, NeuroModelerLauncher и DeveloperTools.tar.gz.')+' Введите по запросу ровно 64 шестнадцатеричные цифры. Сначала проверьте сам носитель. Вставляйте каждый блок команд целиком. Если нет описи или проверка не прошла, остановитесь.':
+          p(current?'Эти команды проверены на 0.0.0.21. Для другой версии сначала сверьте по её документации имена файлов, команды и требования к инструментам. Возьмите из независимой проверенной описи своего комплекта SHA-256 файлов '+(win?'Full/layout.json, NeuroModelerLauncher.exe и CheckDeveloper.cmake.':'Full/Medium/layout.json, NeuroModelerLauncher и DeveloperTools.tar.gz.')+' Введите по запросу ровно 64 шестнадцатеричные цифры. Сначала проверьте сам носитель. Вставляйте каждый блок команд целиком. Если нет описи или проверка не прошла, остановитесь.':
             'Команды ниже рассчитаны на проверенный комплект 0.0.0.20. Для другого выпуска нужны его инструкция и контрольные суммы. Сверьте носитель и SHA-256 файла layout.json с независимой описью своей поставки.'),
           block('check'),
-          p('После успешной проверки найдите developer, designer и console в installed. Убедитесь, что developer равен true. Для следующего шага скопируйте activation без кавычек. После изменения состава повторите проверку.')),
+          p('Сверьте version с версией своего комплекта. После успешной проверки найдите developer, designer и console в installed. Убедитесь, что developer равен true. Для следующего шага скопируйте activation без кавычек. После изменения состава повторите проверку.')),
         fold('2. Получить ряд в учебной консоли',
           p('Введите activation при запросе. Скопируйте пример и рассчитайте 0,024 с при частоте 1 000 Гц. Роль developer-console подключает учебный класс.'),
           block('run'),
@@ -517,6 +545,7 @@ export function developer({el,attr,p,article,button,link,heading,fold,status,mut
         fold('3. Проверить результат в Проектировщике',
           p('Откройте вторую копию в роли developer-gui. Найдите связь Stimulus.Output с Recorder.InputMatrixData. Сверьте StartTick, PeriodTicks, WidthTicks и Amplitude с прогнозом.'),
           block('gui'),
+          ...(current?[p('Первый блок создаёт Model02 один раз. Для первого и последующих открытий этой копии выполняйте следующий блок.'),block('reopen')]:[]),
           p('В меню Calculate выполните Reset, затем Run N steps с числом шагов 24. Проверьте ряд Model02 в «Протоколе». Сохраните проект и закройте окно. Повторите только команду запуска окна с той же копией. Проверьте свойства, связь и ряд после сброса.')),
         fold('4. Проверить границу импульса на C++17',
           p('В папке Sample01 есть самостоятельный тест. Потребуются CMake и CTest от 3.16 и компилятор C++17. В Windows используйте среду Visual C++ для x64.'),
@@ -525,8 +554,8 @@ export function developer({el,attr,p,article,button,link,heading,fold,status,mut
           el('pre','',code('cmake --build . --config Release --clean-first\nctest -C Release --output-on-failure')),
           p('Ожидаемые коды CTest — 0, 8, 0. Объясните, почему при неверной границе добавляются такты 5, 13 и 21. Установленный класс при этом остаётся прежним.')),
         fold('5. Изменить выход компонента на C++20',
-          p(current?(win?'Для 0.0.0.21 нужны CMake от 3.21, MSVC 14.44.35207 x64, Windows SDK 10.0.26100.0 и английский вывод компоновщика. Поместите отдельный CheckDeveloper.cmake для 0.0.0.21 в папку практикума $Lab.':
-            'Поместите DeveloperTools.tar.gz для 0.0.0.21 в папку практикума $LAB. Нужны пользовательские пространства имён, право на выполнение файлов и чистое окружение загрузчика.'):
+          p(current?(win?'Возьмите версии компилятора и SDK из описания своей поставки. Например, для 0.0.0.21 нужны CMake от 3.21, MSVC 14.44.35207 x64, Windows SDK 10.0.26100.0 и английский вывод компоновщика. Поместите отдельный CheckDeveloper.cmake своего комплекта в папку практикума $Lab.':
+            'Поместите DeveloperTools.tar.gz своего комплекта в папку практикума $LAB. Нужны пользовательские пространства имён, право на выполнение файлов и чистое окружение загрузчика.'):
             win?'Нужны CMake от 3.21, MSVC 14.52.37025 x64, Windows SDK 10.0.26100.0 и английский вывод компоновщика. Выполните проверку из папки с отдельно полученным и проверенным CheckDeveloper.cmake. Нужен новый каталог Check01.':
             'Нужен отдельный проверенный архив DeveloperTools.tar.gz в папке практикума. В состав Lite и Full он не входит. Потребуются пользовательские пространства имён, право на выполнение файлов и чистое окружение загрузчика.'),
           block('tools'),
