@@ -81,7 +81,22 @@ cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake
 
 На этой версии выполнена быстрая часть [согласованного порядка](InstallationChecks.md). Проверка `--check-config` читает конфигурацию без расчёта. Последующие испытания включают описанную выше первичную установку Full в Linux и Windows и [обновление копии в Windows](RegisteredUpgrade.md). Следующую интеграционную проверку проводим на согласованной версии носителей. Испытания чистой Windows отложены. Архивы не публиковались. Научная и методическая приёмка остаётся отдельной задачей.
 
+### Автономные комплекты 0.0.0.24
+
+Для внутреннего испытания подготовлены два архива «Только NeuroModeler». На машине `10.245.1.8` откройте `D:\nm-portal-01\stage15\Standalone24`. В таблице приведены пути относительно этого каталога. Распакуйте выбранный архив целиком. В Windows точка входа — `NeuroModelerSetup.exe`, в Linux — `Standalone/StartNeuroModeler`. На стенде Linux L12 копия архива расположена в оперативной памяти и после перезагрузки исчезнет.
+
+| Система и файл | Байт | SHA-256 |
+| --- | ---: | --- |
+| `windows/verified/Standalone.zip` | 143952517 | `6dbfdc6e6863b19e32d503c111166e2b35faab0dbc93591af024fb8f3e7977ad` |
+| `linux/verified/Standalone.tar.gz` | 105101396 | `bc584f70ef5a16c36d774668dc72ae5c665b80101edec8ca8d9de2e19317bf2e` |
+
+Проектировщик, консоль, программа запуска и установщик для обеих систем собраны из снимка `fa35e2b9a0b1d8aceaa3c787433ae359227f11b5`. [Протокол](StandaloneBuild.json) фиксирует контрольные суммы снимка и восьми программ. Библиотеки взяты из проверенных архивов 0.0.0.20. При повторном чтении архивов проверены 2 410 файлов Windows и 2 479 файлов Linux. В устанавливаемом дереве относительно 0.0.0.21 изменились только три исполняемых файла каждой системы. Сам установщик расположен отдельно. Пакет с 340 проектами совпал побайтно в обеих системах и с предыдущей версией. Проекты MC0-RCN остались в репозитории. Python, портал, сервер и Developer в эти комплекты не входят.
+
+На W08 и L12 [консольная проверка](../../Packaging/check_desktop_sample.py) прочитала [семь выбранных проектов](InstallationChecks.md) без ошибок и предупреждений. У обеих систем совпали все 44 входных файла. Для повторной сверки используйте `python -I -B Packaging/check_desktop_sample.py --archive <файл> --archive-sha256 <сумма> --scratch <временный-каталог>` на соответствующей платформе. Python требуется только проверочному сценарию. Эта серия не включала установку и вычисление результатов. Lite и Full в этой серии не собирались. Архивы не публиковались.
+
 ## EN
+
+[Standalone 0.0.0.24](StandaloneBuild.json) contains the Designer, console, launcher, help, dependencies and 340 projects. The installer is separate from the installed tree. Independent archive readback checked all 2,410 Windows and 2,479 Linux files. Both consoles validated seven configurations with 44 identical inputs and no errors or warnings. The trial did not cover installation, simulation, Lite or Full. The archives remain private.
 
 The [installed Windows Full trial](InstalledDeveloperWindows.json) rebuilt three applications twice from 0.0.0.21. Console save, console reopen and automated Designer replay matched the engineering traces byte for byte for both amplitudes. Chromium and Firefox verified both pairs locally using lesson 10 from revision `752b5d00`. This trial did not cover the bundled lesson, a clean OS or human observation of the desktop.
 
