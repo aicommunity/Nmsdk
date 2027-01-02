@@ -27,6 +27,33 @@ class TestIndependentReview(unittest.TestCase):
         self.folder = Path(private.name) / "review"
         review.prepare(self.folder)
 
+    def test_participant_zip_matches_sheet_and_edition_without_launch(self):
+        archive = self.folder.parent / "kit.zip"
+        with zipfile.ZipFile(archive, "x") as z:
+            z.writestr("Task.md", (self.folder / "handouts/F/Participant-F.ru.md").read_bytes())
+            z.writestr("Service/NeuroModelerPortal.exe", b"fixture")
+        raw = archive.read_bytes()
+        pin = review.assets.sha(raw)
+        row = dict(bytes=len(raw), sha256=pin, files=2)
+        before = review.inspect(self.folder)
+        evidence = dict(revision=before["revision"], assets=review.assets.REVIEW,
+                        portal=review.assets.sha(b"fixture"), kits={"F": row, "G": row})
+        load = review.load
+        with patch.object(review, "load", side_effect=lambda p: evidence if p.name == "ParticipantKits.json" else load(p)), \
+                patch.object(review.assets, "verify_executable") as launch:
+            result = review.inspect_kit(self.folder, "F", archive)
+            self.assertEqual(result.pop("kit")["sha256"], pin)
+            self.assertEqual(result, before)
+            with self.assertRaises(ValueError):
+                review.inspect_kit(self.folder, "G", archive)
+            archive.write_bytes(raw[:-1] + bytes([raw[-1] ^ 1]))
+            with self.assertRaises(ValueError):
+                review.inspect_kit(self.folder, "F", archive)
+            evidence["revision"] = "0" * 64
+            with self.assertRaises(review.DifferentEdition):
+                review.inspect_kit(self.folder, "F", archive)
+            launch.assert_not_called()
+
     def test_scope_and_sources(self):
         self.assertEqual({k: len(v) for k, v in self.data.items()},
                          {"science": 64, "methods": 116, "course": 10})
