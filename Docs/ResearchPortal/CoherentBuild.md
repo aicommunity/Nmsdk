@@ -11,7 +11,13 @@
 | Windows x64 | 143 952 517 байт | 1 319 082 байта | 549 030 274 байта |
 | Linux x86-64 | 105 101 467 байт | 31 437 507 байт | 246 260 042 байта |
 
-На каждой платформе для обычного варианта и Developer пройдено по шесть проверок PublicProfile. Сверено происхождение 14 программ на каждой системе. Автономные архивы содержат 340 проектов. Контрольные суммы пакетов примеров совпали. В Lite и Full используется одна опись на платформу из 12 компонентов, включая Developer. В Full сверено содержимое всех компонентов, в Lite — установщик и опись. Загрузка через Lite, установка версии 0.0.0.25 и независимая приёмка этим протоколом не подтверждаются. Архивы предназначены для внутренних испытаний.
+На каждой платформе для обычного варианта и Developer пройдено по шесть проверок PublicProfile. Сверено происхождение 14 программ на каждой системе. Автономные архивы содержат 340 проектов. Контрольные суммы пакетов примеров совпали. В Lite и Full используется одна опись на платформу из 12 компонентов, включая Developer. В Full сверено содержимое всех компонентов, в Lite — установщик и опись. Архивы предназначены для внутренних испытаний.
+
+### Установка Full 0.0.0.25
+
+В [протоколе установки](FullInstall25.json) приведены результаты команд `install` и `check` на W08 и L12. В новых каталогах выбран полный состав с Developer. Установлено 2 612 файлов на Windows и 2 776 на Linux. Контрольные суммы файлов сверены с описью. Оба установщика зарегистрировали нулевой объём загрузки. На Linux использована изолированная среда без внешней сети. На Windows сеть оставалась доступной, распакованный установочный каталог перед запуском переименован. На Linux носитель при запуске не подключался.
+
+Через установленную программу запуска открыты диспетчер и портал. Проверены главная страница, данные курса, каталог публикаций и сценарий управления. Задание Fig5 принято на паузе, после возобновления получены 3 200 строк. [Сравнение с архивом](ResultChanges.md#граница-такта-в-штатной-записи-fig5) учитывает округление времени. При запуске оболочки Linux было предупреждение о незаданной переменной приглашения PS1. Обе команды установщика завершились успешно. Этот запуск не проверяет чистую систему, графический мастер, загрузку Lite или обновление.
 
 Внутренняя версия `0.0.0.21` нужна для проверки состава дистрибутивов. В [предыдущих испытаниях](InstalledLauncher.md) номер `0.0.0.20` относился к носителю, установщику и программе запуска. Внутри оставались программы других сборок. Это ограничивало выводы о том, какие исправления попадут к исследователю.
 
@@ -201,7 +207,7 @@ cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake
 
 ## EN
 
-[Candidate 0.0.0.25](Candidate25.json) records the six internal archives and their common source. Both standard and Developer passed six PublicProfile checks per platform. Archive readback covers 340 examples and all 12 Full components. Installation, Lite downloads and independent review remain separate.
+[Candidate 0.0.0.25](Candidate25.json) records the six internal archives and their common source. Both standard and Developer passed six PublicProfile checks per platform. Archive readback covers 340 examples and all 12 Full components. [Full installation](FullInstall25.json) passed in fresh directories on both build hosts, including the dispatcher and a paused then resumed Fig5 run. Clean systems, Lite downloads and independent review remain separate.
 
 [Lesson 10 terminal trial](TerminalPractice.json) used the displayed Full commands on both platforms. The new Linux offline boundary exercise passed, failed on a deliberately changed sample, then passed after restoration. Chromium and Firefox checked Windows and Linux records locally. The revised lesson was tested in a local portal build and is absent from the existing 0.0.0.24 archives.
 
