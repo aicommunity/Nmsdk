@@ -4,7 +4,7 @@
 
 Текущий план завершается на develop2. [Границы технической приёмки](TechnicalAcceptance.md).
 
-Принято **15 из 16 этапов**. Пройдено **46 из 48 проверок**. Доли отражают выполнение критериев. Трудоёмкость оставшихся работ по ним оценить нельзя.
+Принято **16 из 16 этапов**. Пройдено **48 из 48 проверок**. Доли отражают выполнение критериев. Трудоёмкость оставшихся работ по ним оценить нельзя.
 
 ### Состояние этапов
 
@@ -27,12 +27,7 @@
 | 13 | Раздел C++ и комплект Developer | да | 3/3 | [01/02/03](Developer.md) |
 | 14 | Новая установка и обновление | да | 3/3 | [01/02/03](TechnicalAcceptance.md) |
 | 15 | Приёмка на Windows и Linux | да | 3/3 | [01/02/03](TechnicalAcceptance.md) |
-| 16 | Слияние рабочих веток в develop2 | нет | 0/2 | — |
-
-### 16. Слияние рабочих веток в develop2
-
-- **16.01** Слияния подмодулей и Nmsdk в develop2 (запланировано). До приёмки сверены [255 слияний задач и 51 изменение указателей](FeatureHistory.md) в рабочих ветках по состоянию на d17c4cdf3b. Для 19bf398af1 [сверены удалённые ветки и семь указателей](FeatureHistory.md#проверка-перед-интеграцией-и-после-неё). Перед слиянием нужно заново зафиксировать вершины origin. Целевые ветки не изменялись.
-- **16.02** Повторная приёмка develop2 (запланировано).
+| 16 | Слияние рабочих веток в develop2 | да | 2/2 | [01/02](Develop2.md) |
 
 ### Вне текущего плана
 
@@ -56,4 +51,4 @@ python -B Scripts/ResearchPortal/overview.py --check
 
 ## EN
 
-The [ledger](plan.json) records 15 accepted stages out of 16 and 46 passed checks out of 48. The table links to the reports for completed checks. The remaining items are grouped by stage. Run the two commands above to verify the ledger and this page. The counts do not estimate remaining effort or grant release approval.
+The [ledger](plan.json) records 16 accepted stages out of 16 and 48 passed checks out of 48. The table links to the reports for completed checks. The remaining items are grouped by stage. Run the two commands above to verify the ledger and this page. The counts do not estimate remaining effort or grant release approval.
