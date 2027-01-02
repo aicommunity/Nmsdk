@@ -53,13 +53,23 @@ cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake
 
 В первом запуске испытательной среды для XWayland не был подготовлен каталог сокетов. Затем GNOME Shell не смог запустить встроенную службу X11 без пользовательского сеанса systemd. В обоих случаях сбой произошёл до старта NeuroModeler. Для проверки запустили отдельный XWayland внутри виртуального сеанса Wayland. Установку не повторяли. Этот результат не подтверждает работу через нативный модуль Wayland, штатную интеграцию GNOME с systemd, физический экран или чистую ОС. Изменения в графиках Rdk после 0.0.0.21 [проверены отдельно](ResultChanges.md#что-изменилось-в-графиках).
 
+### Первичная установка Full в Windows
+
+На рабочей машине W08 в пустой каталог установили все восемь компонентов версии 0.0.0.21 с параметром `--preset complete`. В [протоколе](WindowsDesktopFull.json) указаны нулевая загрузка и одна установленная версия. Сеть оставалась доступной. Перед запуском переименовали каталог распакованного носителя. После завершения проверок все 2 612 файлов в каталоге установки и рабочей копии совпали с описью.
+
+Обе консоли сообщили версию 0.0.0.21. Штатная консоль и Проектировщик по отдельности рассчитали скачанный Fig5 с Ns = 2. В каждом случае пять входных файлов остались неизменными. Из трёх журналов каждого запуска восстановили по 28 800 значений. Все совпали с серверной записью. Проектировщик работал с автоматическим выходом на отдельном рабочем столе. Видимое окно зарегистрировать не удалось.
+
+Через установленный портал прочитали курс, каталог публикаций и сценарий управления. Диспетчер принял штатный Fig5 на паузе, после команды продолжения завершил расчёт. Все 3 200 строк ответа совпали с двоичной записью. Разницу с архивом объясняет [округление времени](ResultChanges.md). Проверка относится к сборке до последних исправлений графиков.
+
 ### Границы проверки
 
 Последние [изменения переходов от статей к эксперименту](ArticleRoutes.md) внесены после фиксации исходников. Они проверялись отдельно. Встроенное в архивы занятие 10 содержит команды для носителей `0.0.0.20`. Они содержат контрольные суммы именно той версии. Для новой поставки используйте её собственные суммы и инструменты.
 
-На этой версии выполнена быстрая часть [согласованного порядка](InstallationChecks.md). Проверка `--check-config` читает конфигурацию без расчёта. Последующие испытания включают описанную выше первичную установку Full в Linux и [обновление копии в Windows](RegisteredUpgrade.md). Следующую интеграционную проверку проводим на согласованной версии носителей. Испытания чистой Windows отложены. Архивы не публиковались. Научная и методическая приёмка остаётся отдельной задачей.
+На этой версии выполнена быстрая часть [согласованного порядка](InstallationChecks.md). Проверка `--check-config` читает конфигурацию без расчёта. Последующие испытания включают описанную выше первичную установку Full в Linux и Windows и [обновление копии в Windows](RegisteredUpgrade.md). Следующую интеграционную проверку проводим на согласованной версии носителей. Испытания чистой Windows отложены. Архивы не публиковались. Научная и методическая приёмка остаётся отдельной задачей.
 
 ## EN
+
+The [Windows Full trial](WindowsDesktopFull.json) installed all eight components into a new directory on a networked workstation. Download count was zero bytes. After detaching the extracted medium, the installed console and Designer reproduced the downloaded Ns = 2 trace exactly. The GUI exited automatically without an observed visible window. The local portal resumed a paused stock Fig5 calculation. Only end-time rounding differed from the archive. Both trees retained all 2,612 distributed files.
 
 A [separate Linux Full trial](LinuxDesktopFull.json) installed the desktop preset into a new directory offline. The launcher started the Designer without access to the medium. All 2,479 distributed files matched in both trees after exit. All nine columns of the 3,200-tick Fig5 recording matched the server. The trial used standalone XWayland in a virtual GNOME Wayland session at 125% after integrated X11 startup failed in the isolated environment. It does not demonstrate a clean OS, native Wayland or a physical screen.
 
