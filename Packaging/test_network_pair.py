@@ -301,6 +301,50 @@ class Pairs(unittest.TestCase):
                 self.assertEqual(set(r["outputs"]),set(calculation(r["trace"])["outputs"]))
                 self.assertTrue(all(map(sha, r["outputs"].values())))
 
+    def test_same_source_network_build(self):
+        record = load(DOC/"NetworkBuild.json")
+        source = record["source"]
+        self.assertEqual(source["sha256"], "adb4dc8993a7691b816af0e97f89734af8e69d1e533454c97542014cbe98deb1")
+        self.assertEqual(source["base"], "fd1413128057424919583ef649816e48718a0993")
+        self.assertEqual((source["version"], source["count"]), ("0.0.0.22", 4355))
+        self.assertEqual(record["scope"], "build-test")
+        self.assertFalse(record["releaseAuthorized"])
+        previous = load(DOC/"CoherentBuild.json")["systems"]
+        systems = record["systems"]
+        self.assertEqual(set(systems), {"windows", "linux"})
+        for name, system in systems.items():
+            identity = system["identity"]
+            self.assertEqual((identity["system"], identity["version"], identity["snapshot"]),
+                             (name, source["version"], source["sha256"]))
+            self.assertEqual(system["librariesFromFull"], previous[name]["components"]["Full"]["sha256"])
+            self.assertEqual(len(identity["images"]), 14)
+            self.assertEqual(system["tests"], {p:["Paths","Portal","Registry","Rejections","Resources","Stdp"]
+                                               for p in ("standard","developer")})
+        self.assertEqual(set(record["direct"]), {"L11-L12", "W08-L12"})
+        runs = set()
+        designer = {item["platform"]:item["logs"] for item in load(DOC/"PauseResume.json")}
+        for route, pair in record["direct"].items():
+            self.assertEqual((pair["client"], pair["server"]), tuple(str(int(v[1:])) for v in route.split("-")))
+            self.assertTrue(pair["direct"])
+            self.assertFalse(pair["cleanSystem"] or pair["releaseAuthorized"])
+            self.assertEqual(pair["snapshot"], source["sha256"])
+            for role, host in zip(("client","serve"), route.split("-")):
+                system = systems["windows" if host=="W08" else "linux"]
+                info = pair["info"][role]
+                self.assertEqual(info["version"], source["version"])
+                images = system["identity"]["images"]
+                self.assertEqual(info["binaries"], {key:images["standard/NeuroModeler"+key.title()]["sha256"]
+                                                    for key in ("compute","console","dispatcher","portal")})
+                if host=="W08":
+                    self.assertEqual(info["privateImage"], system["manifest"])
+            validate(pair["info"], pair["reports"], build_only=True, transfer=True, nested=True)
+            platform = "win32" if route.startswith("W") else "linux"
+            calculation = pair["reports"]["client"]["calculation"]
+            for field in ("trace", "outputs"):
+                self.assertEqual(calculation[field], designer[platform][field])
+            runs.add(pair["reports"]["client"]["workspace"])
+        self.assertEqual(len(runs), 2)
+
     def test_nested_direct_records(self):
         record = self.evidence["nestedFig5"]
         self.assertEqual(set(record["direct"]), {"L12-L11","L11-L12","W08-L11","W08-L12"})

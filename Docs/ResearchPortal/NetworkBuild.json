@@ -1,0 +1,435 @@
+{
+  "direct": {
+    "L11-L12": {
+      "cleanSystem": false,
+      "client": "11",
+      "direct": true,
+      "info": {
+        "client": {
+          "binaries": {
+            "compute": "f35b3385d4c12e87dfe44816129ba7ae9b12ba21e311ae93b5eb2ba71fa13845",
+            "console": "742b9fa7732d00f463f737f5d4cc9689c95da51bdf02147e13d3a8ccd0641b59",
+            "dispatcher": "cf59b2e9b7853366412664ef3842f8b8b638a1829979b6d73b580d2ed714ad67",
+            "portal": "ba07ce88d5f9377bc14bb66ef6541855df47719da66612923c8a36c46f0b0091"
+          },
+          "files": 9,
+          "inputsSha256": "c6a6351a4459f6921c504fc276ab76bc7c8ed400ece615ad7b319a10f8501028",
+          "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "scope": "build-test",
+          "version": "0.0.0.22"
+        },
+        "serve": {
+          "binaries": {
+            "compute": "f35b3385d4c12e87dfe44816129ba7ae9b12ba21e311ae93b5eb2ba71fa13845",
+            "console": "742b9fa7732d00f463f737f5d4cc9689c95da51bdf02147e13d3a8ccd0641b59",
+            "dispatcher": "cf59b2e9b7853366412664ef3842f8b8b638a1829979b6d73b580d2ed714ad67",
+            "portal": "ba07ce88d5f9377bc14bb66ef6541855df47719da66612923c8a36c46f0b0091"
+          },
+          "files": 9,
+          "inputsSha256": "c6a6351a4459f6921c504fc276ab76bc7c8ed400ece615ad7b319a10f8501028",
+          "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "scope": "build-test",
+          "version": "0.0.0.22"
+        }
+      },
+      "releaseAuthorized": false,
+      "reports": {
+        "client": {
+          "calculation": {
+            "columns": 9,
+            "errors": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "maxError": 0.0,
+            "outputs": {
+              "CSNM.Output.txt": "49c30ad38b6cefe3d166991d0e89a8a66c4d8228b36c3701b3f5ad7a5daf9ce2",
+              "IaF.Output.txt": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+              "PGenerator.Output.txt": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4"
+            },
+            "rows": 3200,
+            "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+            "unchanged": true
+          },
+          "checked": true,
+          "columns": 9,
+          "command": "25ee04fe-0eda-4079-8576-833d6082be0d",
+          "commandsReused": true,
+          "filesSha256": "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+          "id": "3512865602568295921",
+          "local": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "profile": "7666d7535c2eeff6df63c0ce019a960f7d4e7a40e53b6f98b237127afdeb8549",
+          "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "receipt": "b1eaacec643e7481f7b9452b730f1f514a70e9327537a8a006194089dd91407a",
+          "received": {
+            "Data/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "Data/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "View/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "project.ini": "45b99835bf22de902804d452d47bd6cd689f404959f60f8654aff3a825090fe8"
+          },
+          "repeat": {
+            "engine": "742b9fa7732d00f463f737f5d4cc9689c95da51bdf02147e13d3a8ccd0641b59",
+            "id": "12809913557767736934",
+            "receipt": "87fbcfa577b110a84ae6195b8b0d1cb608c3eff4bdb0a4174822ca09d2967a75",
+            "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+            "workspace": "87441d9d-8713-4efe-b235-087c71bd58e2"
+          },
+          "resume": "8bc1ef98-fae5-41c9-ac83-defb7f1599f8",
+          "serverEngine": "742b9fa7732d00f463f737f5d4cc9689c95da51bdf02147e13d3a8ccd0641b59",
+          "ticks": 3200,
+          "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "unavailable": true,
+          "waitedSeconds": 0,
+          "workspace": "44d41506-611a-4d59-818e-de62891cc8fc"
+        },
+        "serve": {
+          "files": {
+            "inputs.json": "f711a48d32565ffc03a1c50409c404f82040e6c25b1d4bd5fdab3ee2b780d929",
+            "receipt.json": "b1eaacec643e7481f7b9452b730f1f514a70e9327537a8a006194089dd91407a",
+            "request.json": "ee06a3c76a871f5b9fbd2f91f0c5577c5a3b616a8096c9fe2d99c7ea7a83448c",
+            "snapshot/Data/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Data/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/View/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/project.ini": "45b99835bf22de902804d452d47bd6cd689f404959f60f8654aff3a825090fe8",
+            "submission.json": "a295b10656ccd4e947c080905a2f1119b6561f98b3dfef0e7a16bf567e901034"
+          },
+          "filesSha256": "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+          "id": "3512865602568295921",
+          "lock": "932890849a5c5bfcb876b59379cafeee056d0936e99bd7662b588ee7fd7aa379",
+          "marker": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "submissionPreserved": true,
+          "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "workerPreserved": true,
+          "workspace": "44d41506-611a-4d59-818e-de62891cc8fc"
+        }
+      },
+      "server": "12",
+      "snapshot": "adb4dc8993a7691b816af0e97f89734af8e69d1e533454c97542014cbe98deb1"
+    },
+    "W08-L12": {
+      "cleanSystem": false,
+      "client": "8",
+      "direct": true,
+      "info": {
+        "client": {
+          "binaries": {
+            "compute": "e64ac137512092163bcc27b071298ee3b2b71937eb4895d85e088fb4d61ec65d",
+            "console": "46e176a8f864806f32b85bb98c1fd0d92b63e117f02b64383e0b852f6c65edef",
+            "dispatcher": "6f9829b99173e74f8cf675417e3d9396e7713151d2a5ee42c41480f15e2dd386",
+            "portal": "034f47aa1527b0d883f789c72c0e458e5228862196e1fd8382a559ff3f4ba2c0"
+          },
+          "files": 9,
+          "inputsSha256": "8500702eb919ed5cba8ad3b677f3960705bed20ca57a55318df7d2e53cd0f353",
+          "privateImage": "2ed1ec4b35405bd40a0e9a6cc444e55fd5f6a2fc47ae55316e61beca0f706540",
+          "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "scope": "build-test",
+          "version": "0.0.0.22"
+        },
+        "serve": {
+          "binaries": {
+            "compute": "f35b3385d4c12e87dfe44816129ba7ae9b12ba21e311ae93b5eb2ba71fa13845",
+            "console": "742b9fa7732d00f463f737f5d4cc9689c95da51bdf02147e13d3a8ccd0641b59",
+            "dispatcher": "cf59b2e9b7853366412664ef3842f8b8b638a1829979b6d73b580d2ed714ad67",
+            "portal": "ba07ce88d5f9377bc14bb66ef6541855df47719da66612923c8a36c46f0b0091"
+          },
+          "files": 9,
+          "inputsSha256": "c6a6351a4459f6921c504fc276ab76bc7c8ed400ece615ad7b319a10f8501028",
+          "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "scope": "build-test",
+          "version": "0.0.0.22"
+        }
+      },
+      "releaseAuthorized": false,
+      "reports": {
+        "client": {
+          "calculation": {
+            "columns": 9,
+            "errors": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "maxError": 0.0,
+            "outputs": {
+              "CSNM.Output.txt": "9a6559bf54b048ee01d22e3a745c4f9a2257094255ad87a157ffaf3e1b5def45",
+              "IaF.Output.txt": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+              "PGenerator.Output.txt": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+            },
+            "rows": 3200,
+            "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+            "unchanged": true
+          },
+          "checked": true,
+          "columns": 9,
+          "command": "99ed1e88-861f-48c8-8257-8caacb66fe4b",
+          "commandsReused": true,
+          "filesSha256": "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+          "id": "4234723286260477051",
+          "local": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "profile": "7666d7535c2eeff6df63c0ce019a960f7d4e7a40e53b6f98b237127afdeb8549",
+          "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "receipt": "6fa1c89ad52d0d9a54a8593cedf90548ebd8a3e3cdc790be71927c909f9306af",
+          "received": {
+            "Data/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "Data/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "View/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "project.ini": "45b99835bf22de902804d452d47bd6cd689f404959f60f8654aff3a825090fe8"
+          },
+          "repeat": {
+            "engine": "46e176a8f864806f32b85bb98c1fd0d92b63e117f02b64383e0b852f6c65edef",
+            "id": "13462197134805137840",
+            "receipt": "f3f9fe635a7fd379fb0d7d2ab61ccec350f777ee01682fddefa7eceb5248283a",
+            "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+            "workspace": "b272acd7-26e3-4eee-8f20-e53f11446fe6"
+          },
+          "resume": "4cb6d3e7-3e61-4777-b246-040ec7ec1838",
+          "serverEngine": "742b9fa7732d00f463f737f5d4cc9689c95da51bdf02147e13d3a8ccd0641b59",
+          "ticks": 3200,
+          "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "unavailable": true,
+          "waitedSeconds": 2.0,
+          "workspace": "65177e4f-5984-430b-8b72-177b32c873af"
+        },
+        "serve": {
+          "files": {
+            "inputs.json": "90026205b3f8a9ac92981ab15db587d64d042d7d9a1b72df52340a60c15a8a8a",
+            "receipt.json": "6fa1c89ad52d0d9a54a8593cedf90548ebd8a3e3cdc790be71927c909f9306af",
+            "request.json": "cd008a5a9d38f835f4b0cbc7383305f79ba367aef0b361b4b86aef129b7ad720",
+            "snapshot/Data/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Data/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/View/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/project.ini": "45b99835bf22de902804d452d47bd6cd689f404959f60f8654aff3a825090fe8",
+            "submission.json": "29644225d56e8e5f6a694f139be35d16c20b8b92592a49ff4f8cd51a194807b9"
+          },
+          "filesSha256": "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+          "id": "4234723286260477051",
+          "lock": "932890849a5c5bfcb876b59379cafeee056d0936e99bd7662b588ee7fd7aa379",
+          "marker": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "submissionPreserved": true,
+          "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "workerPreserved": true,
+          "workspace": "65177e4f-5984-430b-8b72-177b32c873af"
+        }
+      },
+      "server": "12",
+      "snapshot": "adb4dc8993a7691b816af0e97f89734af8e69d1e533454c97542014cbe98deb1"
+    }
+  },
+  "manifestSha256": "e3727a76ce8bd490f7d512bc2fb1272e772cf3e222fc44b3076a17e07715dfa2",
+  "releaseAuthorized": false,
+  "scope": "build-test",
+  "source": {
+    "assets": [
+      2408,
+      2414
+    ],
+    "base": "fd1413128057424919583ef649816e48718a0993",
+    "bytes": 24070202,
+    "count": 4355,
+    "policyLF": "0e1403e00a3a448c0a67fee7f7d3507dc4fbf05096afe0a06640e9ae06a963ba",
+    "sha256": "adb4dc8993a7691b816af0e97f89734af8e69d1e533454c97542014cbe98deb1",
+    "submodules": {
+      "Bin": "ff8428c53d6294b3df23e9e8641237e654ff53b5",
+      "Libraries/Nmsdk-MotionControlLib": "6e822bcd16481a172a300dd24b9635e1eec90984",
+      "Libraries/Nmsdk-PulseLib": "4ec2ee09b4b45c300f896e7150173c46279c2077",
+      "Libraries/Rdk-BasicLib": "4b1d5c5010dec6e9f716a650c55aee743d7b2cf4",
+      "Libraries/Rdk-CvBasicLib": "1bdfbb499d06a6c849d62d2fc8ea761735be8f2f",
+      "Libraries/Rdk-HardwareLib": "4561d18d508f833dadbd6a6df6c2eb508a743de0",
+      "Rdk": "246da384f7f56634ba3513cf27b5b239f9d5b0f6"
+    },
+    "version": "0.0.0.22"
+  },
+  "systems": {
+    "linux": {
+      "identity": {
+        "images": {
+          "developer/NeuroModeler": {
+            "bytes": 37941120,
+            "sha256": "389f8de7aeb02a860e06153251a353501dc9b1eee3a17f429b93161cc94af6ee"
+          },
+          "developer/NeuroModelerCompute": {
+            "bytes": 1151936,
+            "sha256": "95c8160446ce7fe4f7c0ba28771452d1a5bb1b5c0a130481df82840db88bc718"
+          },
+          "developer/NeuroModelerConsole": {
+            "bytes": 20988192,
+            "sha256": "84e916b4649033997cedc98121e2e4a5c39d14929c9c839fa979f6ae96ced586"
+          },
+          "developer/NeuroModelerCourseCompute": {
+            "bytes": 636728,
+            "sha256": "7b0ece0ebb356eb92cbd7b9e1cf69126145c83a3d8e6ba836e994e0a6a87ad29"
+          },
+          "developer/NeuroModelerDispatcher": {
+            "bytes": 1302080,
+            "sha256": "21132451977fdd4373bbdc849a5005c2f778295c98e2154e7056e7f8a29a5575"
+          },
+          "developer/NeuroModelerPortal": {
+            "bytes": 4237528,
+            "sha256": "d39ab9e42b0b089d89cf149bf692d8e20d92f1417261353c2f0003ec8491be5e"
+          },
+          "installer/NeuroModelerSetup": {
+            "bytes": 795592,
+            "sha256": "f3bcc7507cace21f3a8d1d7cb61ddd443061b77ca906991f8e039cdfe6a4ab80"
+          },
+          "launcher/NeuroModelerLauncher": {
+            "bytes": 364152,
+            "sha256": "f73eb6157196cb6a4a2e0873c742e575e1db4151c4f71c11386fb20fd7054820"
+          },
+          "modular/NeuroModelerPortal": {
+            "bytes": 3515344,
+            "sha256": "b1fe3402b190ec03c33d28e0db23c6210f2bace2627dabd4c4318e7919783ed8"
+          },
+          "standard/NeuroModeler": {
+            "bytes": 37859304,
+            "sha256": "7a5a4980559167d6ddef7059b137b8f45ddcb289df289fcc91ba1f559f989948"
+          },
+          "standard/NeuroModelerCompute": {
+            "bytes": 1151936,
+            "sha256": "f35b3385d4c12e87dfe44816129ba7ae9b12ba21e311ae93b5eb2ba71fa13845"
+          },
+          "standard/NeuroModelerConsole": {
+            "bytes": 20910464,
+            "sha256": "742b9fa7732d00f463f737f5d4cc9689c95da51bdf02147e13d3a8ccd0641b59"
+          },
+          "standard/NeuroModelerDispatcher": {
+            "bytes": 1302080,
+            "sha256": "cf59b2e9b7853366412664ef3842f8b8b638a1829979b6d73b580d2ed714ad67"
+          },
+          "standard/NeuroModelerPortal": {
+            "bytes": 4237528,
+            "sha256": "ba07ce88d5f9377bc14bb66ef6541855df47719da66612923c8a36c46f0b0091"
+          }
+        },
+        "schema": 1,
+        "snapshot": "adb4dc8993a7691b816af0e97f89734af8e69d1e533454c97542014cbe98deb1",
+        "system": "linux",
+        "version": "0.0.0.22"
+      },
+      "librariesFromFull": "404cfd153e9d4b37496a388e1ce291da837e5551cb16c54458bceee5823dcf5c",
+      "manifest": "972cae39ec490cb3ec601b75b56058e37a6dfc730f42bdbd9ea51254c03e7700",
+      "summarySha256": "3593067d33c8a5682d2a5b4a1acd2764e508c3ad5d784ab1f610f275dd6563b5",
+      "tests": {
+        "developer": [
+          "Paths",
+          "Portal",
+          "Registry",
+          "Rejections",
+          "Resources",
+          "Stdp"
+        ],
+        "standard": [
+          "Paths",
+          "Portal",
+          "Registry",
+          "Rejections",
+          "Resources",
+          "Stdp"
+        ]
+      }
+    },
+    "windows": {
+      "identity": {
+        "images": {
+          "developer/NeuroModeler": {
+            "bytes": 17597952,
+            "sha256": "f74c64865e04f7aa98fcc4e187aad33b6a8765accef4923fefa283a43496a0c1"
+          },
+          "developer/NeuroModelerCompute": {
+            "bytes": 535040,
+            "sha256": "0c50e27fab2762bfd452b120558d3891932667a1c011ba3ac8f984ecb6e49edd"
+          },
+          "developer/NeuroModelerConsole": {
+            "bytes": 8928256,
+            "sha256": "4f57a11f33004b5112c6509ac9ef5ab0c73b2bc200e5d6681b53d7b373378cdd"
+          },
+          "developer/NeuroModelerCourseCompute": {
+            "bytes": 152064,
+            "sha256": "36b278528ce41fb4cb75b0b4d778571888885bb959601d08983a37f706b99475"
+          },
+          "developer/NeuroModelerDispatcher": {
+            "bytes": 753152,
+            "sha256": "460cd5618bc670010a39cfdf40f63e5b71c28e849b2137470f49b2990b8369d8"
+          },
+          "developer/NeuroModelerPortal": {
+            "bytes": 3727872,
+            "sha256": "f5f3fb0e1279956e11736437ddc078d3b41a5ee038edeb832c84d6b83389a8f2"
+          },
+          "installer/NeuroModelerSetup": {
+            "bytes": 817152,
+            "sha256": "d1186505e13a2d85fd47bcaf42f817d903a3b8df77dbc63432da624fb5a9f1a9"
+          },
+          "launcher/NeuroModelerLauncher": {
+            "bytes": 417792,
+            "sha256": "0bd97de20111be8944bf511a44e4274d69abce848d5c1ec1480fa1164e03739f"
+          },
+          "modular/NeuroModelerPortal": {
+            "bytes": 3013120,
+            "sha256": "b8318f13540a4a2958dc4864ecfe3649400a0308686aa418a78495289442f903"
+          },
+          "standard/NeuroModeler": {
+            "bytes": 17583616,
+            "sha256": "7db23512c1809f62697a197bd31201e42d4b45c0f45ff39c04412c4843f9d07c"
+          },
+          "standard/NeuroModelerCompute": {
+            "bytes": 535040,
+            "sha256": "e64ac137512092163bcc27b071298ee3b2b71937eb4895d85e088fb4d61ec65d"
+          },
+          "standard/NeuroModelerConsole": {
+            "bytes": 8913408,
+            "sha256": "46e176a8f864806f32b85bb98c1fd0d92b63e117f02b64383e0b852f6c65edef"
+          },
+          "standard/NeuroModelerDispatcher": {
+            "bytes": 753152,
+            "sha256": "6f9829b99173e74f8cf675417e3d9396e7713151d2a5ee42c41480f15e2dd386"
+          },
+          "standard/NeuroModelerPortal": {
+            "bytes": 3727872,
+            "sha256": "034f47aa1527b0d883f789c72c0e458e5228862196e1fd8382a559ff3f4ba2c0"
+          }
+        },
+        "schema": 1,
+        "snapshot": "adb4dc8993a7691b816af0e97f89734af8e69d1e533454c97542014cbe98deb1",
+        "system": "windows",
+        "version": "0.0.0.22"
+      },
+      "librariesFromFull": "605532c5746277a320057da926d91974ad9416e052b91bfaaccd343f31307a7c",
+      "manifest": "2ed1ec4b35405bd40a0e9a6cc444e55fd5f6a2fc47ae55316e61beca0f706540",
+      "summarySha256": "9a15b9802b3374cd8765bcefb03c549f77b765530c3df482f695ff5c1d332b98",
+      "tests": {
+        "developer": [
+          "Paths",
+          "Portal",
+          "Registry",
+          "Rejections",
+          "Resources",
+          "Stdp"
+        ],
+        "standard": [
+          "Paths",
+          "Portal",
+          "Registry",
+          "Rejections",
+          "Resources",
+          "Stdp"
+        ]
+      }
+    }
+  }
+}

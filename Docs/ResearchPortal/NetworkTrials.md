@@ -155,6 +155,19 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 
 В Chromium и Firefox на Windows после обновления списка удалось продолжить приостановленный расчёт без потери локальной правки. При имитации задержки второго ответа в сравнении график оставался скрытым. После обновления списка сохранилась выбранная пара. При повторном сравнении сверены обе записи по 3 200 тактов. При сообщении о смене сервера быстрый возврат к работе заблокирован.
 
+### Повтор Fig5 в сборке 0.0.0.22
+
+[Протоколы сборки и двух расчётов](NetworkBuild.json) относятся к одному архиву из 4 355 исходных файлов Nmsdk `fd14131280` и семи подмодулей. Для каждой системы сверены метки и контрольные суммы 14 программ. В стандартной сборке и Developer пройдено по шесть проверок PublicProfile. В сетевом испытании использованы консоль, портал, диспетчер и вычислительная служба стандартной сборки. Сторонние библиотеки и их настройки взяты из [Full 0.0.0.21](CoherentBuild.md). Установку не запускали.
+
+| Клиент → сервер | Состояние при остановке службы | После восстановления связи | Максимальное отклонение при пересчёте |
+| --- | --- | --- | ---: |
+| Linux L11 → Linux L12 | Пауза до первого такта | Завершены 3 200 тактов | 0 |
+| Windows W08 → Linux L12 | Пауза до первого такта | Завершены 3 200 тактов | 0 |
+
+В обоих случаях клиент обнаружил недоступность службы. После её перезапуска сохранились исходная заявка и процесс расчёта. Повтор команд не создал второе задание. Клиент получил все пять файлов варианта Fig5 с двумя сегментами и каталогами `Data` и `View`. Результат независимого локального запуска и пересчёт полученной копии совпали с серверной записью по всем 28 800 значениям. Проверка не моделирует перезагрузку компьютера или потерю процесса расчёта.
+
+Три текстовых файла регистратора на каждой системе совпали по SHA-256 с [записью Проектировщика](PauseResume.json) на той же платформе. Для проверки межплатформенной разницы взяли сохранённые файлы Windows с теми же суммами. Замена только 3 200 пар CRLF на LF в каждом файле дала соответствующие суммы Linux. Исходные файлы оставлены без изменений. Это сравнение относится к данному варианту Fig5. [Различия других экспериментов](ResultChanges.md) требуют отдельного анализа.
+
 ### Что остаётся проверить
 
 Нужны успешные прямые испытания с Windows в роли сервера, повторное прохождение на согласованных итоговых версиях, проверка графиков и самостоятельно открытого проекта на физических экранах. Пакеты испытывались без участия исследователя. Приёмка зависит от этапа 14.
@@ -162,6 +175,8 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 [Средства проверки](../../Packaging/Network.md) нужны для нового прогона. Команда `python -B -m unittest discover -s Packaging -p test_network_pair.py` сверяет уже зафиксированные протоколы и намеренные расхождения, без сетевых подключений.
 
 ## EN
+
+[Build 0.0.0.22](NetworkBuild.json) used one source snapshot for both systems. We checked 14 executables per system and six PublicProfile tests per standard and Developer build. With dependencies from Full 0.0.0.21, the Linux and Windows clients each resumed a paused job after the Linux service restarted. All five nested Fig5 files returned unchanged. All 28,800 values agreed with the server on each client. Converting CRLF to LF in a matching Windows recording reproduced all three Linux file digests. The worker survived the service restart. This does not cover machine failure, installation or a Windows server.
 
 On a separate Windows desktop a Qt 5 test build used the native Windows platform plugin, private settings and Qt Test input. Wait for the 3200-step completion message before inspecting both curves. A timed capture was premature. Both curves reached 0.399875 s and the reconstructed 3200-row recording matched the server byte for byte. Physical keyboard focus and the installed build were outside this test.
 
