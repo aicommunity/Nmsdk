@@ -600,6 +600,22 @@ if(NMSDK_PORTAL_LIVE_QT_TESTS)
             ${_dispatch_args} --gui "$<TARGET_FILE:NeuroModeler>"
             --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}")
     set_tests_properties(ResearchPortal.Native.Replay.Http PROPERTIES FIXTURES_REQUIRED LiveDesigner TIMEOUT 300)
+    if(NMSDK_PORTAL_BROWSER_PYTHON)
+        foreach(_sheet IN ITEMS F G)
+            if(_sheet STREQUAL "F")
+                set(_transfer_browser chromium)
+            else()
+                set(_transfer_browser firefox)
+            endif()
+            add_test(NAME ResearchPortal.Transfer.${_sheet}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                    "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/transfer_rehearsal.py" ${_dispatch_args}
+                    --sheet "${_sheet}" --browser "${_transfer_browser}"
+                    --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}")
+            set_tests_properties(ResearchPortal.Transfer.${_sheet} PROPERTIES
+                FIXTURES_REQUIRED LiveDesigner TIMEOUT 240 RUN_SERIAL TRUE)
+        endforeach()
+    endif()
     set(_application_args -B "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/application_run.py" ${_dispatch_args}
         --gui "$<TARGET_FILE:NeuroModeler>"
         --driver "${CMAKE_BINARY_DIR}/runtime/Release/GuiLayoutAuditLive01${CMAKE_EXECUTABLE_SUFFIX}")

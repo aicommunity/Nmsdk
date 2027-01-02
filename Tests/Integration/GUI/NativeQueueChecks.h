@@ -109,6 +109,48 @@ inline void nativeQueue(QWidget& window, const QDir& steps, Check check, Wait wa
     path->setText(QDir::toNativeSeparators(workspace));
     click("nmConnect");
     await("queue connected", [&] { return online() && button("nmPrepare")->isEnabled(); });
+    if (steps.exists("transfer.flag")) {
+        QFile request(steps.filePath("transfer.json"));
+        check(request.open(QIODevice::ReadOnly), "transfer reference");
+        const auto ref = QJsonDocument::fromJson(request.readAll()).object();
+        const auto id = ref.value("id").toString();
+        const auto digest = ref.value("receiptSha256").toString();
+        await("completed browser primary", [&] { return table->rowCount()==3 && status(id)=="completed"; });
+        auto* item = row(id);
+        check(item->text()==id && digest.size()==64 && item->data(Qt::UserRole+7).toString()==digest,
+              "selected receipt in queue");
+        table->scrollToItem(item);
+        const auto center = table->visualItemRect(item).center();
+        check(table->viewport()->rect().contains(center), "visible primary");
+        QTest::mouseClick(table->viewport(), Qt::LeftButton, Qt::NoModifier, center);
+        auto* pauseReplay = dialog->findChild<QCheckBox*>("nmReplayPaused");
+        auto* notice = dialog->findChild<QLabel*>("nmQueueNotice");
+        check(row(id) && row(id)->isSelected() && pauseReplay && pauseReplay->isVisible() &&
+              pauseReplay->isEnabled() && notice, "review replay controls");
+        if (!pauseReplay->isChecked()) QTest::keyClick(pauseReplay, Qt::Key_Space);
+        click("nmReplay");
+        check(state()=="replay" && notice->isVisible() && notice->text().contains(digest) &&
+              notice->text().contains(id) && pauseReplay->isChecked(), "verify run and receipt before replay");
+        record("31");
+        click("nmConfirmReplay");
+        await("paused replay", [&] {
+            return state()=="accepted" && status(text("acceptedId"))=="paused" && table->rowCount()==4;
+        });
+        const auto key = text("acceptedId");
+        auto* copy = row(key);
+        check(key!=id && copy->data(Qt::UserRole+6).toString()==id &&
+              copy->data(Qt::UserRole+9).toString()==digest, "replay of selected primary");
+        record("32");
+        announce("32-paused");
+        waitFor("33-resumed");
+        await("browser completed replay", [&] { return status(key)=="completed"; });
+        check(row(key)->data(Qt::UserRole+8).toString()=="match" &&
+              row(key)->data(Qt::UserRole+5).toInt()==2 && table->rowCount()==4, "matched two commands");
+        record("33");
+        check(true,"PASS");
+        announce("33-verified");
+        return;
+    }
     if (steps.exists("course08.flag")) {
         auto* interactive = dialog->findChild<QCheckBox*>("nmInteractive");
         check(interactive && !interactive->isChecked(), "fixed mode");
