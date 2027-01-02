@@ -38,6 +38,12 @@ void designerArt(QPainter& p,QRectF rect)
     block(25,15,"#197f86");block(25,97,"#197f86");block(142,56,"#3455af");block(240,56,"#955095");
     p.restore();
 }
+static QString modeHelp(const QString& owner)
+{
+    if(owner=="neuron-lab")return QStringLiteral("neuron-lab.html#mode");
+    if(owner=="structural-training")return QStringLiteral("training-controls.html#navigation");
+    return QStringLiteral("index.html#mode");
+}
 class ScenarioCardWidget final : public QAbstractButton {
     ScenarioDescriptor item;
 public:
@@ -93,10 +99,16 @@ ScenarioSelectionDialog::ScenarioSelectionDialog(const ScenarioRegistry& registr
     if(compactLayout)remember->setText(local("Запускать сразу","Start directly"));
     auto* open=new QPushButton(local("Открыть","Open"));open->setDefault(true);open->setMinimumHeight(36);
     open->setStyleSheet("QPushButton { min-width:100px; padding:4px 8px; font-size:14px; }");
+    // The chooser belongs to its caller, even if a different card is highlighted.
+    const auto topic=modeHelp(parent?active:QString{});
+    setProperty("helpTopic",topic);
+    open->setProperty("helpTopic",topic);
+    remember->setProperty("helpTopic",topic);
     row->addWidget(remember);row->addStretch();row->addWidget(open);layout->addLayout(row);
     connect(open,&QPushButton::clicked,this,&QDialog::accept);
     for(int i=0;i<items.size();++i){
         auto* card=new ScenarioCardWidget(items[i]);card->setParent(page);cards<<card;
+        card->setProperty("helpTopic",topic);
         if(items[i].id==active)index=i;
         card->installEventFilter(this);
         connect(card,&QAbstractButton::clicked,this,[this,i]{select(i,false);accept();});
@@ -138,9 +150,33 @@ bool ScenarioSelectionDialog::eventFilter(QObject* obj,QEvent* e){
     return false;
 }
 QMainWindow* ScenarioController::activeWindow(){return current.isEmpty()?nullptr:instances.at(current)->mainWindow();}
+#ifdef NMSDK_GUI_PRESENCE
+QJsonObject ScenarioController::windowSnapshot() const
+{
+    QJsonArray windows;
+    for(const auto& item:activatedWindows){
+        const auto* window=item.second.data();
+        if(!window)continue;
+        windows.append(QJsonObject{{"scenario",item.first},{"visible",window->isVisible()},
+                                   {"minimized",window->isMinimized()}});
+    }
+    return {{"active",current},{"switching",switching},{"windows",windows}};
+}
+#endif
 bool ScenarioController::canExit(){
-    for(auto& pair:instances)if(pair.second && !pair.second->canExit())return false;
-    return true;
+    // Exit prompts run nested event loops. Keep IPC on the last stable snapshot
+    // and reject another exit or scenario activation during the whole review.
+    if(switching)return false;
+    QScopedValueRollback<bool> lock(switching,true);
+    // The laboratory may stop an independent worker and commit its trace.
+    // Give the other scenarios a chance to veto before that irreversible step.
+    IScenario* lab=nullptr;
+    for(const auto& item:instances){
+        if(!item.second)continue;
+        if(item.first=="neuron-lab")lab=item.second.get();
+        else if(!item.second->canExit())return false;
+    }
+    return !lab || lab->canExit();
 }
 void ScenarioController::installMenu(IScenario* scenario,QString id){
     auto* window=scenario->mainWindow();
@@ -150,12 +186,15 @@ void ScenarioController::installMenu(IScenario* scenario,QString id){
         return design?QString::fromUtf8(en):local(ru,en);
     };
     auto* menu=new QMenu(label("Режим","Mode"),bar);
+    const auto topic=modeHelp(id);
     menu->setObjectName("scenarioMenu");
+    menu->menuAction()->setProperty("helpTopic",topic);
     if(auto* help=window->findChild<QMenu*>("menuAbout"))bar->insertMenu(help->menuAction(),menu);
     else bar->addMenu(menu);
     for(const auto& d:registry.items){
         auto* action=menu->addAction(design && !d.englishTitle.isEmpty()?d.englishTitle:d.title);
         action->setObjectName("switch-"+d.id);
+        action->setProperty("helpTopic",topic);
         action->setCheckable(true);
         action->setChecked(d.id==id);
         action->setEnabled(d.id!=id);
@@ -166,13 +205,16 @@ void ScenarioController::installMenu(IScenario* scenario,QString id){
     }
     menu->addSeparator();
     auto* chooser=menu->addAction(label("Выбрать режим…","Choose Mode…"),this,[this]{change();});
+    chooser->setProperty("helpTopic",topic);
     chooser->setShortcut(QKeySequence("Ctrl+Shift+F12"));
 
     auto* view=window->findChild<QMenu*>("workspaceView");
     if(!view)view=bar->addMenu(label("Вид","View"));
+    view->menuAction()->setProperty("helpTopic",topic);
     view->addSeparator();
     if(!design){
         auto* dark=view->addAction(label("Тёмная тема","Dark Theme"));
+        dark->setProperty("helpTopic",topic);
         dark->setCheckable(true);
         connect(view,&QMenu::aboutToShow,this,[dark]{dark->setChecked(UStyleManager::instance()->getThemeName()=="Modern Dark");});
         connect(dark,&QAction::triggered,this,[this](bool on){
@@ -182,9 +224,11 @@ void ScenarioController::installMenu(IScenario* scenario,QString id){
     }
     auto* startup=view->addMenu(label("При запуске","On Startup"));
     startup->setObjectName("startupMenu");
+    startup->menuAction()->setProperty("helpTopic",topic);
     auto* group=new QActionGroup(startup);
-    auto option=[this,startup,group](QString key,QString title){
+    auto option=[this,startup,group,topic](QString key,QString title){
         auto* action=startup->addAction(title);
+        action->setProperty("helpTopic",topic);
         group->addAction(action);action->setCheckable(true);
         connect(startup,&QMenu::aboutToShow,this,[this,action,key]{
             bool ask=settings.value("Startup/ShowScenarioSelector",true).toBool();
@@ -200,9 +244,11 @@ void ScenarioController::installMenu(IScenario* scenario,QString id){
 
     auto* langMenu=view->addMenu(label("Язык","Language"));
     langMenu->setObjectName("languageMenu");
+    langMenu->menuAction()->setProperty("helpTopic",topic);
     auto* langGroup=new QActionGroup(langMenu);
-    auto addLang=[window,langMenu,langGroup,label](QString code,QString title){
+    auto addLang=[window,langMenu,langGroup,label,topic](QString code,QString title){
         auto* action=langMenu->addAction(title);
+        action->setProperty("helpTopic",topic);
         langGroup->addAction(action);action->setCheckable(true);
         connect(langMenu,&QMenu::aboutToShow,langMenu,[action,code]{
             action->setChecked(QSettings("NeuroModeler","NeuroModeler").value("Startup/Language").toString()==code);
@@ -219,13 +265,14 @@ void ScenarioController::installMenu(IScenario* scenario,QString id){
     addLang("en",QStringLiteral("English"));
 }
 bool ScenarioController::start(QString id,QString config,bool force,bool persist,UComponentGuiContext component){
-    if(switching || registry.items.isEmpty())return false;
+    if(switching || registry.items.isEmpty() || (allowSwitch && !allowSwitch()))return false;
     QScopedValueRollback<bool> lock(switching,true);
     bool prompted=false,direct=false;
     if(!force && id.isEmpty() && !settings.value("Startup/ShowScenarioSelector",true).toBool())
         id=settings.value("Startup/DefaultScenario").toString();
     if(force||id.isEmpty()||!registry.factories.count(id)){
         ScenarioSelectionDialog dlg(registry,current.isEmpty()?settings.value("Startup/LastScenario").toString():current,activeWindow());
+        if(!dlg.parentWidget() && installStartupHelp)installStartupHelp(dlg);
         if(dlg.exec()!=QDialog::Accepted)return false;
         id=dlg.selection();direct=dlg.direct();prompted=true;
     }
@@ -242,12 +289,19 @@ bool ScenarioController::start(QString id,QString config,bool force,bool persist
             QMessageBox::warning(activeWindow(),local("Переход отменён","Switch cancelled"),QString::fromUtf8(e.what()));
             return false;
         }
-        ScenarioContext ctx{config,[this](QString target){change(target);},[this]{if(canExit())qApp->quit();},component};
+        ScenarioContext ctx{config,[this](QString target){change(target);},[this]{
+            if(requestExit)requestExit();
+            else if(canExit())qApp->quit();
+        },component};
         if(!next->activate(ctx)){
             if(prev)prev->activate({{},ctx.switchTo,ctx.exit});
             return false;
         }
         current=id;
+#ifdef NMSDK_GUI_PRESENCE
+        // A newly constructed scenario may fail to activate or the previous one may refuse suspension.
+        activatedWindows[id]=next->mainWindow();
+#endif
         auto field=lastFocus[id];
         if(config.isEmpty() && component.componentLongName.isEmpty() && field &&
            field->window()==next->mainWindow() && field->isEnabled() && field->isVisible())

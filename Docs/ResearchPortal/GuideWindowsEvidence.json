@@ -1,0 +1,562 @@
+{
+  "scope": "11.01",
+  "coverage": "partial",
+  "status": "passed",
+  "hosts": {
+    "W08": {
+      "qt": "5.15.2",
+      "msvc": "19.44.35230",
+      "cmake": "3.31.6-msvc6",
+      "networkOption": false,
+      "nmsdkVersion": "0.0.0.0 (unknown:unknown)",
+      "gui": "offscreen",
+      "python": "3.13.5",
+      "executables": {
+        "GuiLayoutAuditGuide01.exe": "97a42851a8228ab23a55de40dacd84a300547070545095466bda9bebcc8fac9c",
+        "NeuroModeler.exe": "9a7ad0326100e717b81fd2514cc1194407d4e88913621c9a8ac7710b97d75ee1",
+        "NeuroModelerConsole.exe": "dee67396d8ae838321eb779f523443503a5842af3c5a5d9beafef6c9ece2fe04",
+        "NeuroModelerDispatcher.exe": "136b8599e8836b5111baf882412c1a740ed03d1da73a503b3c8c7b3836b2d1a2",
+        "NeuroModelerPortal.exe": "fe3ea3849b5f45b6e3bb47d419b3f8fbd5f31b2e2814f325fc060ee9dd9a4f53",
+        "OtherToolsHelpTestGuide01.exe": "27899d2ae2471fa80e5e62c2aaae142a90f33efe3b4df0528addc3e5cf9655ca",
+        "ProxyHelpTestGuide01.exe": "6b821c6ce8f9a0ce6f308a7f011064d16f88aaeb179c6c46cb410819ccb4a644",
+        "ToolsHelpTestGuide01.exe": "5cec88f2166159b2b9f707c7d97839c9ef3dbeee52c8f7db96c1602eed93b9fb"
+      },
+      "priorBinaries": [],
+      "archive": "c040a30a6fbcb19c5051e90b780db7ba479deb1f00028f6890420c4987c3deb7",
+      "table": "33eb2436038ce7c6b607150b94e7a75d547ee9b83bdca622b2c2c931e8d924cf",
+      "summary": "c188df0d650547d13a29c0d533581a1c7dbeacba67084182240fca1bd73f1cd4",
+      "artifacts": 122,
+      "images": 42,
+      "checks": {
+        "chromium": {
+          "browser": "chromium",
+          "figures": {
+            "archive": [
+              2732,
+              1450
+            ],
+            "catalog": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ]
+          },
+          "guiKeys": 15,
+          "guideSha256": "c4ad45928e68c045c6aca0b0c06ca4e85d53f177d118ebf3bd8a9a914fad72ab",
+          "headings": 395,
+          "keys": 34,
+          "links": 163,
+          "optionTargets": 67,
+          "pages": 36,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "compact": "0c9ef47885a1325a9a832b4aad0cf3fca69782b68b290406c5103463668a8108",
+            "console": "b86a5c2d3f4555244ea31dfa734176665c8c3e09f94411779e6dd3df1d561b35",
+            "contents": "ff5d536a8da49e35feccc63e8d2fbe23c860db87a71d9b1fbc81c1a44e3cb58d",
+            "search": "eb8534ee3ef2ca16871aef42beac3012b0229955124d77254952fef1c3071212"
+          },
+          "serviceKeys": 13,
+          "status": "passed",
+          "uniqueKeys": 45
+        },
+        "component": {
+          "ru": {
+            "checks": 63,
+            "screens": 7,
+            "logSha256": "a90de59cadd9db58b62342385524151878de86e1f6ee7af2ade72c5fa67d2623"
+          },
+          "en": {
+            "checks": 63,
+            "screens": 7,
+            "logSha256": "3e295905b555e0b5c2da5dd3846a5a3edd128b920d45c18f88bc7d9d136c1886"
+          }
+        },
+        "console": {
+          "en": {
+            "events": {
+              "CSNM": [
+                817,
+                2417
+              ],
+              "IaF": [
+                820,
+                2420
+              ],
+              "PGenerator": []
+            },
+            "files": {
+              "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+              "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+              "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+            },
+            "options": 34,
+            "ticks": 3200
+          },
+          "keys": 34,
+          "ru": {
+            "events": {
+              "CSNM": [
+                817,
+                2417
+              ],
+              "IaF": [
+                820,
+                2420
+              ],
+              "PGenerator": []
+            },
+            "files": {
+              "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+              "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+              "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+            },
+            "options": 34,
+            "ticks": 3200
+          }
+        },
+        "design": {
+          "ru": {
+            "checks": 390,
+            "screens": 2,
+            "logSha256": "a51321d09f967c052d1c464adf8683f503d6af2118318a7f808584f01063404c"
+          },
+          "en": {
+            "checks": 390,
+            "screens": 2,
+            "logSha256": "e33b702828630eabae32e688244f87ce351a6f6242457a83048624432655ac3a"
+          }
+        },
+        "diagram": {
+          "en": 27,
+          "qt": "5.15.2",
+          "ru": 27
+        },
+        "gui": {
+          "ru": {
+            "checks": 158,
+            "screens": 7,
+            "logSha256": "3434a8addbc19ee47e87586d284005ee48a65b32ac4ffe0fba572d0baf4552c0"
+          },
+          "en": {
+            "checks": 158,
+            "screens": 7,
+            "logSha256": "708e99a92f9176b22ece8aa44eadfd6077b7251138cfeb9f7c4224b706e5fd87"
+          }
+        },
+        "other": {
+          "classFilesWritten": false,
+          "en": {
+            "disabled": 2,
+            "disabledHighlighted": 0,
+            "f1": 58,
+            "favoritesReleased": true,
+            "menus": 4,
+            "modalEditors": 5,
+            "releasedManuals": 6,
+            "unchangedLinks": true
+          },
+          "qt": "5.15.2",
+          "ru": {
+            "disabled": 2,
+            "disabledHighlighted": 0,
+            "f1": 58,
+            "favoritesReleased": true,
+            "menus": 4,
+            "modalEditors": 5,
+            "releasedManuals": 6,
+            "unchangedLinks": true
+          },
+          "unchangedProjectDuringF1": true
+        },
+        "startup": {
+          "conflicts": 2,
+          "control": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+          "desktop": {
+            "en": {
+              "files": {
+                "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+                "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+                "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+              },
+              "keys": 15,
+              "queries": 4,
+              "ticks": {
+                "CSNM": 3200,
+                "IaF": 3200,
+                "PGenerator": 3200
+              }
+            },
+            "ru": {
+              "files": {
+                "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+                "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+                "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+              },
+              "keys": 15,
+              "queries": 4,
+              "ticks": {
+                "CSNM": 3200,
+                "IaF": 3200,
+                "PGenerator": 3200
+              }
+            }
+          },
+          "exe": "9a7ad0326100e717b81fd2514cc1194407d4e88913621c9a8ac7710b97d75ee1",
+          "services": {
+            "Dispatcher": {
+              "exe": "136b8599e8836b5111baf882412c1a740ed03d1da73a503b3c8c7b3836b2d1a2",
+              "keys": 11,
+              "queries": 4
+            },
+            "Portal": {
+              "exe": "fe3ea3849b5f45b6e3bb47d419b3f8fbd5f31b2e2814f325fc060ee9dd9a4f53",
+              "keys": 7,
+              "queries": 4
+            }
+          }
+        },
+        "tools": {
+          "en": {
+            "actions": 39,
+            "f1": 65,
+            "modal": 10,
+            "releasedChartMenus": 11
+          },
+          "projectFiles": 0,
+          "qt": "5.15.2",
+          "ru": {
+            "actions": 39,
+            "f1": 65,
+            "modal": 10,
+            "releasedChartMenus": 11
+          },
+          "unchangedRegistry": true
+        },
+        "window": {
+          "ru": {
+            "checks": 220,
+            "screens": 3,
+            "logSha256": "f2c56ec6c60bd26d8e7e5f04e833307647a8e9e4e105fec5979293f7cc5bc6a5"
+          },
+          "en": {
+            "checks": 220,
+            "screens": 3,
+            "logSha256": "be123d169182803bdbcc35da9745195462b4d897bbba2736c60a157b3a05fec1"
+          }
+        }
+      }
+    },
+    "W15": {
+      "qt": "5.15.2",
+      "msvc": "19.40.33813",
+      "cmake": "3.28.3-msvc11",
+      "networkOption": false,
+      "nmsdkVersion": "0.0.0.0 (unknown:unknown)",
+      "gui": "offscreen",
+      "python": "3.13.17",
+      "executables": {
+        "GuiLayoutAuditGuide01.exe": "7966d07474a6806ce733cb2086c23aa1fe7e2624d5f165131c1f2712eec18d45",
+        "NeuroModeler.exe": "f1e54f313c382a6ce68564e4ffd5f9cb227632ec5d855db3606e2208f2330654",
+        "NeuroModelerConsole.exe": "b758fac05289d8c7a39877af8d741e7a1fd6dbeb972bd890ded5ce1b64a3af0e",
+        "NeuroModelerDispatcher.exe": "1c0d17b770f17ca1de69742743e0a0571aa8549d80289d9f68f6d9efc05a4377",
+        "NeuroModelerPortal.exe": "d4879795e0b3890c28f9232a70bd6fafe3cec8c7b9934c35ba67ef1f6378c931",
+        "OtherToolsHelpTestGuide01.exe": "76d9ec370fbfceb12f1556af8a93a7aa43d9d8818dbbb78dd0e131ddd02cab37",
+        "ProxyHelpTestGuide01.exe": "fe356ac1f5ad7bb580a070b4d6e5590e50c4c35fd509b594b0c9b47a18e29245",
+        "ToolsHelpTestGuide01.exe": "4840bc38894f43c4de807482e20ecc98ca409ccd775db2f69c204663da6e6ee7"
+      },
+      "priorBinaries": [],
+      "archive": "89eff17dfea5c4006f420e18f6d4ef8ca30082e35e4da5258e336f817a7ca70e",
+      "table": "cfe0d808aefa618ba43986e9538aeecc9ebb38ad992d92803495a0e6af385f4a",
+      "summary": "0c015754d88d6c387a4a927b183096e12b0ede39813d4bbb5f7ac5d75fcaa82f",
+      "artifacts": 112,
+      "images": 38,
+      "checks": {
+        "component": {
+          "ru": {
+            "checks": 63,
+            "screens": 7,
+            "logSha256": "a90de59cadd9db58b62342385524151878de86e1f6ee7af2ade72c5fa67d2623"
+          },
+          "en": {
+            "checks": 63,
+            "screens": 7,
+            "logSha256": "3e295905b555e0b5c2da5dd3846a5a3edd128b920d45c18f88bc7d9d136c1886"
+          }
+        },
+        "console": {
+          "en": {
+            "events": {
+              "CSNM": [
+                817,
+                2417
+              ],
+              "IaF": [
+                820,
+                2420
+              ],
+              "PGenerator": []
+            },
+            "files": {
+              "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+              "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+              "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+            },
+            "options": 34,
+            "ticks": 3200
+          },
+          "keys": 34,
+          "ru": {
+            "events": {
+              "CSNM": [
+                817,
+                2417
+              ],
+              "IaF": [
+                820,
+                2420
+              ],
+              "PGenerator": []
+            },
+            "files": {
+              "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+              "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+              "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+            },
+            "options": 34,
+            "ticks": 3200
+          }
+        },
+        "design": {
+          "ru": {
+            "checks": 390,
+            "screens": 2,
+            "logSha256": "a51321d09f967c052d1c464adf8683f503d6af2118318a7f808584f01063404c"
+          },
+          "en": {
+            "checks": 390,
+            "screens": 2,
+            "logSha256": "e33b702828630eabae32e688244f87ce351a6f6242457a83048624432655ac3a"
+          }
+        },
+        "diagram": {
+          "en": 27,
+          "qt": "5.15.2",
+          "ru": 27
+        },
+        "gui": {
+          "ru": {
+            "checks": 158,
+            "screens": 7,
+            "logSha256": "3434a8addbc19ee47e87586d284005ee48a65b32ac4ffe0fba572d0baf4552c0"
+          },
+          "en": {
+            "checks": 158,
+            "screens": 7,
+            "logSha256": "708e99a92f9176b22ece8aa44eadfd6077b7251138cfeb9f7c4224b706e5fd87"
+          }
+        },
+        "other": {
+          "classFilesWritten": false,
+          "en": {
+            "disabled": 2,
+            "disabledHighlighted": 0,
+            "f1": 58,
+            "favoritesReleased": true,
+            "menus": 4,
+            "modalEditors": 5,
+            "releasedManuals": 6,
+            "unchangedLinks": true
+          },
+          "qt": "5.15.2",
+          "ru": {
+            "disabled": 2,
+            "disabledHighlighted": 0,
+            "f1": 58,
+            "favoritesReleased": true,
+            "menus": 4,
+            "modalEditors": 5,
+            "releasedManuals": 6,
+            "unchangedLinks": true
+          },
+          "unchangedProjectDuringF1": true
+        },
+        "startup": {
+          "conflicts": 2,
+          "control": "a88cabeda92d1306e223a7fec1ae7b6cae523ff6ffc1f084483c9f0803e2495e",
+          "desktop": {
+            "en": {
+              "files": {
+                "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+                "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+                "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+              },
+              "keys": 15,
+              "queries": 4,
+              "ticks": {
+                "CSNM": 3200,
+                "IaF": 3200,
+                "PGenerator": 3200
+              }
+            },
+            "ru": {
+              "files": {
+                "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+                "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+                "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+              },
+              "keys": 15,
+              "queries": 4,
+              "ticks": {
+                "CSNM": 3200,
+                "IaF": 3200,
+                "PGenerator": 3200
+              }
+            }
+          },
+          "exe": "f1e54f313c382a6ce68564e4ffd5f9cb227632ec5d855db3606e2208f2330654",
+          "services": {
+            "Dispatcher": {
+              "exe": "1c0d17b770f17ca1de69742743e0a0571aa8549d80289d9f68f6d9efc05a4377",
+              "keys": 11,
+              "queries": 4
+            },
+            "Portal": {
+              "exe": "d4879795e0b3890c28f9232a70bd6fafe3cec8c7b9934c35ba67ef1f6378c931",
+              "keys": 7,
+              "queries": 4
+            }
+          }
+        },
+        "tools": {
+          "en": {
+            "actions": 39,
+            "f1": 65,
+            "modal": 10,
+            "releasedChartMenus": 11
+          },
+          "projectFiles": 0,
+          "qt": "5.15.2",
+          "ru": {
+            "actions": 39,
+            "f1": 65,
+            "modal": 10,
+            "releasedChartMenus": 11
+          },
+          "unchangedRegistry": true
+        },
+        "window": {
+          "ru": {
+            "checks": 220,
+            "screens": 3,
+            "logSha256": "f2c56ec6c60bd26d8e7e5f04e833307647a8e9e4e105fec5979293f7cc5bc6a5"
+          },
+          "en": {
+            "checks": 220,
+            "screens": 3,
+            "logSha256": "be123d169182803bdbcc35da9745195462b4d897bbba2736c60a157b3a05fec1"
+          }
+        }
+      }
+    }
+  },
+  "sources": {
+    "archive": "eb4a9ee0e682f5a55a9b7c225d3bf5cf9a995dcf0bba7564f428413344cd1db8",
+    "bindings": {
+      ".": {
+        "LF": 230,
+        "commit": "cd331b805d8d52ca1709cedd9a036bb99c45658d",
+        "exact": 76
+      },
+      "Bin": {
+        "LF": 445,
+        "commit": "c57a8f9a148a5f69214f3dd24898be57df8c77f0",
+        "exact": 95
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "LF": 86,
+        "commit": "6e822bcd16481a172a300dd24b9635e1eec90984",
+        "exact": 6
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "LF": 246,
+        "commit": "27be3ce6537c67722c50816b9623081619a488be",
+        "exact": 2
+      },
+      "Libraries/Rdk-BasicLib": {
+        "LF": 38,
+        "commit": "4b1d5c5010dec6e9f716a650c55aee743d7b2cf4",
+        "exact": 4
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "LF": 124,
+        "commit": "1bdfbb499d06a6c849d62d2fc8ea761735be8f2f",
+        "exact": 7
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "LF": 307,
+        "commit": "4561d18d508f833dadbd6a6df6c2eb508a743de0",
+        "exact": 4
+      },
+      "Rdk": {
+        "commit": "4495bddff5b6f10de55369603fc28c2434991462",
+        "exact": 1772
+      }
+    },
+    "checked": 3442,
+    "endings": 1476,
+    "exact": 1966,
+    "inputs": 3442,
+    "reference": "cd331b805d8d52ca1709cedd9a036bb99c45658d",
+    "unmatched": []
+  }
+}

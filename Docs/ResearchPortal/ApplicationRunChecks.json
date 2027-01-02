@@ -1,0 +1,613 @@
+{
+  "stage": "06.03",
+  "stage_status": "running",
+  "scope": "Fixed single-channel Fig5 in an open Designer. Both Qt and local portal can start and control the same calculation.",
+  "report": "ApplicationRun.md",
+  "report_sha256_lf": "7ae40bec0a96db2218b18473aa59f8bdb58fd538de020dbf650addcd970078e7",
+  "date": "2026-12-30",
+  "revision": "731083a801db0c385f35003c7899697589a76c77",
+  "rdk": "43684995734c46bc1b00dcb8122c42caec454681",
+  "export_patch_sha256": "dd6db3738490f99cdf94a2ada1a4cccbda6ed8eac5b3f65d5ee626004b25c1bb",
+  "source_sha256_lf": {
+    "App/NeuroModeler/ApplicationRunDialog.cpp": "1f9b80f6b426e090e36632b4636e3d43d3d830ed3cee3f9acbc91784da1fcd32",
+    "App/NeuroModeler/ApplicationRunDialog.h": "b001628c50583b3980639808c0c1f2e02b2f8c73b340a8e21fa5cac7c7ef9c61",
+    "App/NeuroModeler/CMakeLists.txt": "2dfaeae6766f91a001e8779ebdc8c635046b30bf6c61d6fa7bf8848a60588aa6",
+    "App/NeuroModeler/DesignerCommands.cpp": "3016d6f0c0af914361465df5f183fab91e9fe5e2f6039ab60113481e9f8dfef9",
+    "App/NeuroModeler/DesignerCommands.h": "0dbf0f9b49c77336c09abc2a8b0a108e052d73c627ac310086b54aba7e6266ea",
+    "App/NeuroModeler/ScenarioLauncher.cpp": "054222b82579dba37255baa992d77512ae080b4948a9444318c3a05ee1078f28",
+    "App/NeuroModeler/ScenarioLauncher.h": "d680d82dcae4a920f387410c4e5e29f6212c71822f1502c7b45d4288d540b2ef",
+    "App/NeuroModeler/main.cpp": "eb377ea7dd06deae71f960620f2ce12724602b45a1cd2b7a4e08bf74ebb97d34",
+    "App/ResearchPortal/ApplicationFiles.cpp": "c5e6ab407fe23d176b8f2e892ef542d2229883a7f011379d1c4a2f263ae00336",
+    "App/ResearchPortal/ApplicationFiles.h": "1dfee1f6d8d315ec2522f630b3776e1fa49b6211f558d0a594c1e5b25a912f74",
+    "App/ResearchPortal/CMakeLists.txt": "4c96a9225217ec3fe2d996d5fc84348150ee095255adfd2c2ecc387c362eff90",
+    "App/ResearchPortal/DesignerSource.h": "28935fa079ec203023d32ae8be8b6ab775bb4c6cef039f6270d9b4eca10c7424",
+    "App/ResearchPortal/DesktopPresence.protocol.h": "6512b0808998b3ce0fc69ec8de852a361b423ed4e36661993f3bd71346c13122",
+    "App/ResearchPortal/web/dispatch.js": "ace636f79c5e8dcba1a227b3ded41b50edeef5184ec72ab0f98d12f2cda978dd",
+    "App/ResearchPortal/web/index.html": "ea96dd6c2bab71f912d1f16dc2a200c02b03368807bb9332a54c5be52fe2a977",
+    "App/ResearchPortal/web/portal.css": "df163a9b7a80b09cd83cdf292e0a832d3d6ff74007125c83f7d7422c9050b269",
+    "Scripts/ResearchPortal/application_browser.py": "c28947beaea03ecbd8799f1b37fc3a6b54dbd9bc20bc5851671d576145bd2c5f",
+    "Scripts/ResearchPortal/application_run.py": "ab697a1a373e166b72ba1db3b6db78a4aa2387445855ed1a4aa2a179541fc665",
+    "Scripts/ResearchPortal/desktop_integration.py": "d4ecc67af21729106c0e8accf049fcb54be487eec7133222cc15fafeb40bee1d",
+    "Tests/Integration/GUI/ApplicationRunChecks.h": "a6a5213152d82ba2798bbe406399fc38ae6710ca31fafa2419ee60c71d686086",
+    "Tests/Integration/GUI/DesignerLiveChecks.h": "476b81e4f19dfba995b766d7de41fb2d362a30891e3f9d3f5684857b8d430626",
+    "Tests/Integration/ResearchPortal/ApplicationFilesTest.cpp": "cb41386bd425b5679d7630fb008e80db91367f3dbc75223c4ebd8627f40bbac2",
+    "Tests/Integration/ResearchPortal/CMakeLists.txt": "00c430ec253322ae73d22390e6bf1258518f712de1edf8fbeb7106e014c8064f",
+    "Tests/Integration/ResearchPortal/PortalServerTest.cpp": "9cebdf25f77a00ac1c50e1704c6ff9846e9b1ec38931d8869a6e9a56f9d11646"
+  },
+  "delivery": {
+    "source_files_changed": 24,
+    "transferred_files": 39,
+    "export_includes_unchanged_dependencies": true,
+    "first_package_sha256": "cf5213ea1d9d11827d5ac1663151c9d91cbd5986cfdfb937e2794c41cef90206",
+    "final_package_changes": [
+      "App/NeuroModeler/ApplicationRunDialog.cpp",
+      "Tests/Integration/GUI/ApplicationRunChecks.h"
+    ],
+    "host_scope": "Each designated host used a private incremental build. Identical source files were exported before committing. The workstation CTest build and the three retained workstation runs use the code commit. No installer or public network listener was involved."
+  },
+  "method": "Launch two isolated application processes per run. A Qt driver operates the controls of the first process. The second runs the regular executable. Send commands through the C++ HTTP server and dispatcher. Verify source hashes, project integrity, identity, control generations, receipts and recorded signals again from saved exports.",
+  "expected": "Half and original amplitudes must match their respective independent calculations. Stopping must retain exactly the accepted prefix of the 1.0 trace. Confirmed exit while initially paused has an empty trace and a cancellation receipt. No new job enters the independent queue.",
+  "observed": {
+    "verified_exports": 7,
+    "total_receipts": 28,
+    "result": "passed",
+    "sample_rate_hz": 8000,
+    "steps_per_full_run": 3200,
+    "trace_bytes_per_row": 72,
+    "matching_full_trace_sha256": {
+      "edited": "c05dff4d80f923ba12199ade27468426022374912a997eaf6439893dc3b4d692",
+      "original": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+    },
+    "half_amplitude_neuron_responses_sha256": "bf274e41f31163cf9c2dae42a43330c70ad7c168dd2456a53758c53c76d3feaf",
+    "original_max_abs_errors_in_column_order": [
+      0.0,
+      5.551115123125783e-17,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "partial_ticks_range": [
+      809,
+      811
+    ],
+    "exit_ticks": 0,
+    "same_trace_bytes_on_all_platforms_for_each_amplitude": true,
+    "project_model_files_unchanged": true
+  },
+  "checks": [
+    "two private GUI processes",
+    "explicit reset",
+    "stale window refused",
+    "window start at zero",
+    "close declined",
+    "exit declined with hidden designer",
+    "active project protected",
+    "independent second start",
+    "control isolation",
+    "receipt replay",
+    "command conflict",
+    "portal pause",
+    "stale resume refused",
+    "window resume",
+    "two completed traces",
+    "clean archive agreement",
+    "independent half-amplitude response",
+    "portal start",
+    "automatic dialog",
+    "window pause",
+    "declined cancellation",
+    "portal cancellation",
+    "exact cancelled prefix",
+    "immutable artifacts",
+    "no implicit save",
+    "empty queue",
+    "confirmed hidden exit",
+    "zero-tick cancellation receipt",
+    "second GUI survived",
+    "dispatcher restart"
+  ],
+  "browser_variation": "Browser runs replace the dispatcher restart with loss of a real HTTP reply after submission. All other scenario checks are shared.",
+  "platforms": {
+    "W1": {
+      "system": "Windows AMD64",
+      "qt": "5.15.2",
+      "reports_sha256": [
+        "9979991f4d9e4cc0101c4dc3bd328b935dd5b88e73238dc63b1d2090addb64bc",
+        "9c59f8840ea9b822c6d6cd9926f9d00422c91ce98c670827748129c911ad37de"
+      ],
+      "programs_sha256": {
+        "NeuroModelerConsole": "bb57735d40583b15a3e26d5ee2b197337b76324ef95d9ee26661cdf2a7f0d821",
+        "NeuroModelerPortal": "3552d3ce7b5bce8d605993f076ddda8129a41a143d524d26768a10e4d3a43961",
+        "NeuroModelerDispatcher": "7a2d5a6088fba02cc3a3e65c1b7170e6a51d40a1c11a24abb7ea29e4afd29b0b",
+        "NeuroModeler": "9eea2d79b6ebafd20a30ac5890c35e223e56f630d41cf9cc018c38531f9a18b0",
+        "ApplicationFilesTest": "268c7068a5f3e35a07ded7cd3a96bb5fc0902486b39a36c77c79552df3926eae",
+        "PortalServerTest": "8f0798235111cdf4cf5846092a40759ce46388fb612aee657cae2c92fee0c3bf",
+        "GuiLayoutAuditApp02": "efef00cd180d66bda074f679642f08d4ccf2c671961036a5539bac624be008e7"
+      }
+    },
+    "W2": {
+      "system": "Windows AMD64",
+      "qt": "5.15.2",
+      "reports_sha256": [
+        "4b671b51b6fae0ac666b8e8c36d7fc4e491f697ca7744edaca4864d74e28c11c",
+        "6315c8daf383d9ddbf1ded05b5430f55814981a13313629c9845205593547eed"
+      ],
+      "programs_sha256": {
+        "GuiLayoutAuditLive01": "5aa7c03415ab5274b114f778038d28dadd78e32b1b8e528b8e282da3aa44d03d",
+        "NeuroModeler": "004c1c0a85da5e44462bdbc8b6179bd7f795bbb21755fdf2679d64249b96bc9b",
+        "NeuroModelerConsole": "3d1d376d70688863b4da8f103934a800f285f06c9b2fe773122c7fc736593e93",
+        "NeuroModelerDispatcher": "fcb637025db48bd735c43d77a7f14778631a7c5875f78338b391a2c0164f3cb9",
+        "NeuroModelerPortal": "ce41e8c947e8be0fd275fe8a142ef4f67debbc5f0a4ea09cfbf9dbf0a83d281f"
+      }
+    },
+    "workstation": {
+      "system": "Windows AMD64",
+      "qt": "5.15.2",
+      "programs_sha256": {
+        "GuiLayoutAuditLive01": "0833af1143dccd38cb06c826bd15eefbee90cc82b96fbd2fa037ddbe4252f102",
+        "NeuroModeler": "3228c7d10e16bf9522af7b7f141aac38964ee21373451cf52082b53c4f80f669",
+        "NeuroModelerConsole": "7c74c89f89db499d1d23d53b0fdf79f30f63d935bd3a8fd094c391b9d3264d90",
+        "NeuroModelerDispatcher": "0aa65bf08e5c62fbb9c7fe30f37b43f99c6544cc0ab9161f24d6b15b4ff092ab",
+        "NeuroModelerPortal": "f477c2ed037a9a42a774034d0377414f9ae63ae746e09218c36b351f9266f8ad",
+        "PortalServerTest": "ffa41f55ad18bf186011e7cb1ed017b809a6ccbe5ad4fcad8d6bbe4df4a4c9bc",
+        "ApplicationFilesTest": "529fee7e6473d86326f3b3d2eb02f098bff6c8f799170e424ac8485e279a4d29"
+      }
+    },
+    "L1": {
+      "system": "Linux x86_64",
+      "qt": "5.15.3",
+      "programs_sha256": {
+        "PortalServerTest": "e6e481b3c089f0c7d0b7b68f45b988e96919b243932f70b6c72d987b00f03cad",
+        "ApplicationFilesTest": "8c54d5e9d0b0d6c1facf7847649df21fd920698bf683bf6b64b4cde473d3da1f",
+        "CanonicalFig5Test": "924ad37a20bf5e4628c46f181b0b87bec5e40b6d5de09f74bcf1ee733415746f",
+        "GuiLayoutAuditApp02": "d6f1458f86506cf83accfdb299dc0117924a0de6d0b05656b6823b1517530d28",
+        "NativeQueueTest": "8977f52afbd6c7355e555f5401335f2a0140a748d3ededaa74802c108b92eadd",
+        "ProjectCopyTest": "211d92e1d70198561956931dfd5d415427879c68755f96b9a403c8e9f4fad3a5",
+        "NeuroModeler": "c28ab68527df31d1a3c2c3e0e1485de9d057d0fd167cb0ceadef57125c655a37",
+        "NeuroModelerConsole": "cd53f8f64b39ea13d3580cd78c3b1437bfca0504efa86d1b7dc2373e34f8dbe9",
+        "NeuroModelerPortal": "625755a152ffdee19c629029399f89d2db3290f668fc1d2f9c02ff2d10ee8dbf",
+        "NeuroModelerDispatcher": "da60ff703ec1aef9320e7cecca8c0d8e5a5e9a502cc1d0fd85faa716bd0d2ef1",
+        "RunFilesTest": "77f4dc3270a112b554a5605b529927e227ecb4a0aef75a58f910a23731f6045e"
+      },
+      "reports_sha256": {
+        "ar02-Application.log": "3d5cc114f7661deda6d020d33e487a0c7412161ada5f5d4e8a9f7ad1f0237ba5",
+        "ar02-background_designer.log": "f24b00f78ae15756edfb400016151a5197ee48966eb6ce111ed935b9ccfd3698",
+        "ar02-Bridge.log": "f6b597acbc03b08fbcacdb34c746ab8cea2954502d9dd20ee02ceda077b5821f",
+        "ar02-Canonical.log": "521a3982f49e8774b2fa0b752725254c4373bfc60e35dc4ce4fcb0e8b67ddca3",
+        "ar02-Copy.log": "0af2c767c12b84ecb78c50207694eadacb523c2d3487969bd4ebc23d4db5e1ac",
+        "ar02-Designer.log": "c53dccf247e6f6e17c2513e3af0a6f53666b93d366efae366c4c18ef0caee7b3",
+        "ar02-digests.log": "a61c49cd40eab041d40c7d6cd66eee3a05821884451de02da8a00adb93b90950",
+        "ar02-Disk.log": "8e140e0c68a954e4c349defb5a286c2bbf72a9f4bb6d5ee246862faa1a9f73b3",
+        "ar02-Dispatch.log": "69ecab348d9af6c5b52b68fa255ecad42f7377f5815301ce3f1eefa71edddb56",
+        "ar02-Failures.log": "c4fa47b17e80106f5aea159567faaf90a8a726f9d44fabc176140f08c8a81572",
+        "ar02-Files.log": "66e7bc16a5673efce9ffc3c2bf3322eb5aa49e93b28ed42c87120e73b3573649",
+        "ar02-Inputs.log": "3403aaf4cfc1863d873ad4dc53672e9ff3ec99707c10c05e9626b43938916440",
+        "ar02-live.log": "0546df65bb9c1ab25b4f65b4b3a9cdf06d1fbd1e8941ce54b00db2e293efb60e",
+        "ar02-native.log": "2697346fe5c09496a8939c627465f1c9b6e2ef22d8f97baef1a1fa927c442171",
+        "ar02-probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ar02-Protocol.log": "8f1687ceb7bc2cd03e2e7913d19165de6282dfdaab405dbd4e77fbccad1f96f6",
+        "ar02-Receipts.log": "24d910ec1536932f0231b9df46d5533c14a4e69cec6ab2d60728deef90ee9499",
+        "ar02-Refusals.log": "5335deef6e0beb7efc880d99234a664c3870f0d0f3bb4a51697503b5e7515798",
+        "ar02-Reopen.log": "f94a8b4965367287278b1c76a53be418d68686cbee657f622f8743560652fcf7",
+        "ar02-save_designer.log": "01c6f99434a0827cecc04a409ad5ea6a26b5870627c7addd8a9f1f44a9d094f6",
+        "ar02-Steps.log": "4ef550e04e06365adc15185a4bfd1d771b29b27d28238bf7815d547db1cd3c81",
+        "ar02-Stimulus.log": "193edee32088dd457f608965a276157c4259f45473305afbada6ee2db187ad26",
+        "ar02-traces.log": "ca45ccc1590b184a2dd5fc918551af35b1fdf1c1561905c9c3d615886653513c"
+      }
+    },
+    "L2": {
+      "system": "Linux x86_64",
+      "qt": "6.2.4",
+      "programs_sha256": {
+        "PortalServerTest": "fbe5cbde58f1bcfb31f5be1522ad369f5fa7dd901996a06224a2ec092f723a4f",
+        "ApplicationFilesTest": "ebd9e140576d1b852f4a28abab0ddcdda0fcaf6cb144faf57c3df3b5d5765418",
+        "CanonicalFig5Test": "908c65a96bd0ea02eb1e3dfe66f88ca4b1adc7dd48f456cd764f0f7f40f2fe30",
+        "GuiLayoutAuditApp02": "4436688464fa785d9eacd7db982e1ead84c6be9be24769aebd780510ed220452",
+        "NativeQueueTest": "b1be06d42d5a2aa8cabe2f82252078783ba9bffa5047e29cacca27c8d618f1c9",
+        "ProjectCopyTest": "d686b038fa1d3cb919790030d9809a7c2b8c402a3059f582a22e1637a78f88c5",
+        "NeuroModeler": "78f88e6e6a78370f79084f207895c1ccb9e0faebca6a73c75df2019b5b4537c8",
+        "NeuroModelerConsole": "87efdc65dfdaf6da5f7471a4da9e29edc974092394a2904ceebd6f3c34a5bd42",
+        "NeuroModelerPortal": "e3a9d2a9c23ababbc270c44238d0f571c5405fd93d92f61475c5fb9e77096b3e",
+        "NeuroModelerDispatcher": "b21467408486c23ca0067486cfa3b9d56a162a2fa8733bc55e735756b3837d51",
+        "RunFilesTest": "147fa2fb23ca1a09700c8c517c54cc73c0625d60d041e8918dd12fa8c6e822f3"
+      },
+      "reports_sha256": {
+        "ar02-Application.log": "3087d82a0aa1eab624916dce7f8a51d1728074502cb8e8dbae032e2079669656",
+        "ar02-background_designer.log": "7506a2a94473413ddb42b173d6cdb16d0d2b11da6185dc6121bf5e981d05db3e",
+        "ar02-Bridge.log": "3840eafa29ed500cee26f69b229296d2da3f517c95a3091afa9e0f38e9a4b360",
+        "ar02-Canonical.log": "0321b78331c72af1d796a359a869590136a4277ff5213d2d6e844db32ba88826",
+        "ar02-Copy.log": "0af2c767c12b84ecb78c50207694eadacb523c2d3487969bd4ebc23d4db5e1ac",
+        "ar02-Designer.log": "e834ce03375db77fbd8e023fb1934ede8e72fd833ab3b28f448438b985718b1a",
+        "ar02-digests.log": "6afb8297d7cdbc5461e0280b9f098559cd120315e27eadc7e136aaa2c8f5b813",
+        "ar02-Disk.log": "072eca09d6eecf19e7a012caf5f58a62ff8fa7710a4afcc4967d3d9ef32b677e",
+        "ar02-Dispatch.log": "cb17f04e37574e42467f92eee3ec3b31525a83f7b49c305b5cd4df609124d883",
+        "ar02-Failures.log": "ab75973088df5a401c6067ce27ba3c0730c0e06ad504c109e695fdc9ab26d142",
+        "ar02-Files.log": "e315de1898fc19f16a6e47e3c964a31a0ba354e5c60aabc959a6b490872faf46",
+        "ar02-Inputs.log": "bc007f9c0bedd716c83229464e8c1e33f7a856826c516e3057643605fe49b619",
+        "ar02-live.log": "0546df65bb9c1ab25b4f65b4b3a9cdf06d1fbd1e8941ce54b00db2e293efb60e",
+        "ar02-native.log": "962c350de6d4c0524e697ae0463734d51ce484c4133536e0bca5d0dea7a6ab58",
+        "ar02-probe.log": "8d897d4690b8c4e589d924992c652184e9b628dfd5b8f7741dce6b2972e20db6",
+        "ar02-Protocol.log": "f20c2720120a520ab0207aec1ee8c6934fea078d0b89530f1badb4ba0d149e39",
+        "ar02-Receipts.log": "2a042606df0054f7db5a1d9799af13e7118a4fe90533371c9ac2afd9ab48bbf6",
+        "ar02-Refusals.log": "5335deef6e0beb7efc880d99234a664c3870f0d0f3bb4a51697503b5e7515798",
+        "ar02-Reopen.log": "f94a8b4965367287278b1c76a53be418d68686cbee657f622f8743560652fcf7",
+        "ar02-save_designer.log": "aece4cb507fc393bfb964c061f097a62d64703664d1a6e93e4d3588efe170d65",
+        "ar02-Steps.log": "bdf41bf2002c8b3f956f1503e3c186b43379bff2782f7e47bbd9ca97c0adcdd2",
+        "ar02-Stimulus.log": "db0937738719938b9a73e30876a1261be0b09e0e0a383c1b2b9a717517bc09d8",
+        "ar02-traces.log": "ca45ccc1590b184a2dd5fc918551af35b1fdf1c1561905c9c3d615886653513c"
+      }
+    }
+  },
+  "runs": {
+    "W1": {
+      "report_sha256": "1d6a6a12a753728fcce5b2b1af80673e38fe61ec097bfcedba2a63d4ad0f4da8",
+      "qt_log_sha256": "7b3660639d77bea7a6e77bc1a0a53893aede50afe652bf17db9992d06c3114b7",
+      "language": "ru",
+      "browser": null,
+      "qt_checks": 143,
+      "browser_images": 0,
+      "qt_images": 10,
+      "qt_completed_image_sha256": "2fc06fea01f873b666eb148e715acef71a213f998ddd5bd1f5d79aed39b944c0",
+      "qt_cancelled_image_sha256": "b9943bb797f58182aa6932ec70c3b764e87f16a8246de3566f2221873cf3dc25",
+      "series": {
+        "А": {
+          "runId": "11659214403727693748",
+          "ticks": 3200,
+          "outcome": "completed",
+          "trace_sha256": "c05dff4d80f923ba12199ade27468426022374912a997eaf6439893dc3b4d692"
+        },
+        "Б": {
+          "runId": "7449888185881323909",
+          "ticks": 3200,
+          "outcome": "completed",
+          "trace_sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+        },
+        "В": {
+          "runId": "2483844892296692827",
+          "ticks": 809,
+          "outcome": "cancelled",
+          "trace_sha256": "dce4a21170db4b01b57494b284e275ab042bff1c414829a29c14e549eee52b6d"
+        },
+        "Г": {
+          "runId": "7994465639227068936",
+          "ticks": 0,
+          "outcome": "cancelled",
+          "trace_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "W2": {
+      "report_sha256": "a2e350f68b4059a60870e711667dd9b5e92bdff84e1d1662fce7cc44c6f49f57",
+      "qt_log_sha256": "5b77ada6eb1ba036b8fdfd4ede9a287464ff2fb98a9ad9b2e43df304e6eec8c1",
+      "language": "ru",
+      "browser": null,
+      "qt_checks": 143,
+      "browser_images": 0,
+      "qt_images": 10,
+      "qt_completed_image_sha256": "b7192301fd359baa8583dd015c30dd9308f9f8c5a16f4aef3496508bb1ab0c11",
+      "qt_cancelled_image_sha256": "a20cf0c18f29c2de5e1c6227cfc4f273d50d957d188672299fe893880259dcbd",
+      "series": {
+        "А": {
+          "runId": "16252624656882875776",
+          "ticks": 3200,
+          "outcome": "completed",
+          "trace_sha256": "c05dff4d80f923ba12199ade27468426022374912a997eaf6439893dc3b4d692"
+        },
+        "Б": {
+          "runId": "14822895293213416331",
+          "ticks": 3200,
+          "outcome": "completed",
+          "trace_sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+        },
+        "В": {
+          "runId": "5256659597386402251",
+          "ticks": 810,
+          "outcome": "cancelled",
+          "trace_sha256": "267d4f7260725984fb866808d03c620c863d7cff9d5940ee0a8fc6f39f431263"
+        },
+        "Г": {
+          "runId": "1035297283291363885",
+          "ticks": 0,
+          "outcome": "cancelled",
+          "trace_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "workstation_http": {
+      "report_sha256": "ca11ba3f04d49ed402e21b687a245978eaf170b4b0cfa8ad2c3f7210a484a547",
+      "qt_log_sha256": "a641b24ec42714c650db0cd3c31805f9059f3281c4b51e75649e39efe134ba50",
+      "language": "ru",
+      "browser": null,
+      "qt_checks": 143,
+      "browser_images": 0,
+      "qt_images": 10,
+      "qt_completed_image_sha256": "ac6a72662fddfe90e3c1f401b924c5c3577c229fc4bfcc65b5791fface9e3de8",
+      "qt_cancelled_image_sha256": "974cd254084ec767ae6c03c650f79b9ba4ef1d183b0ffd03d57dd8fb8c53295a",
+      "series": {
+        "А": {
+          "runId": "16556393334951274772",
+          "ticks": 3200,
+          "outcome": "completed",
+          "trace_sha256": "c05dff4d80f923ba12199ade27468426022374912a997eaf6439893dc3b4d692"
+        },
+        "Б": {
+          "runId": "12921644218106331892",
+          "ticks": 3200,
+          "outcome": "completed",
+          "trace_sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+        },
+        "В": {
+          "runId": "11872512939610408446",
+          "ticks": 809,
+          "outcome": "cancelled",
+          "trace_sha256": "dce4a21170db4b01b57494b284e275ab042bff1c414829a29c14e549eee52b6d"
+        },
+        "Г": {
+          "runId": "28382925665625372",
+          "ticks": 0,
+          "outcome": "cancelled",
+          "trace_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "workstation_chromium": {
+      "report_sha256": "e589cb45f963914f6363de8ff2c1f2f15ec3b5b9fcd44ce5c7d8dc112666855b",
+      "qt_log_sha256": "16b6ab9a7ade1d493d866ec03ba9850b28c12d848654183630c88073b7e89c62",
+      "language": "ru",
+      "browser": "chromium",
+      "qt_checks": 143,
+      "browser_images": 19,
+      "qt_images": 10,
+      "qt_completed_image_sha256": "4364d7ed94687d44f5e7eec54b324c7be84617989e136c992740ed44219c6344",
+      "qt_cancelled_image_sha256": "284bac54be3d8ace946cd9762044e90836c4770d0a5bbdb9c653502b42b5b5ec",
+      "series": {
+        "А": {
+          "runId": "16444672978015102758",
+          "ticks": 3200,
+          "outcome": "completed",
+          "trace_sha256": "c05dff4d80f923ba12199ade27468426022374912a997eaf6439893dc3b4d692"
+        },
+        "Б": {
+          "runId": "11301645999655625869",
+          "ticks": 3200,
+          "outcome": "completed",
+          "trace_sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+        },
+        "В": {
+          "runId": "17466388157869998110",
+          "ticks": 809,
+          "outcome": "cancelled",
+          "trace_sha256": "dce4a21170db4b01b57494b284e275ab042bff1c414829a29c14e549eee52b6d"
+        },
+        "Г": {
+          "runId": "4644611594726726716",
+          "ticks": 0,
+          "outcome": "cancelled",
+          "trace_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "workstation_firefox": {
+      "report_sha256": "47a7304243205ead5de44ba3339b8df946d8ed58e152b5ab5dbe92cc85b63d1b",
+      "qt_log_sha256": "a94af5d35f51ed968c63e63c6b77b8131ba9b4e7ea0f134ccac4d6c30740da6c",
+      "language": "en",
+      "browser": "firefox",
+      "qt_checks": 143,
+      "browser_images": 19,
+      "qt_images": 10,
+      "qt_completed_image_sha256": "847be8f3d04f399f56c0f470e1d9e5eeb47db28a7ff106d74b12e2aaec786a3e",
+      "qt_cancelled_image_sha256": "d18bd8eb00ed9a5c696fa209513bac6f267738d51129e59720bbaadf8a97af20",
+      "series": {
+        "А": {
+          "runId": "13381501253236701762",
+          "ticks": 3200,
+          "outcome": "completed",
+          "trace_sha256": "c05dff4d80f923ba12199ade27468426022374912a997eaf6439893dc3b4d692"
+        },
+        "Б": {
+          "runId": "9882046329062623969",
+          "ticks": 3200,
+          "outcome": "completed",
+          "trace_sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+        },
+        "В": {
+          "runId": "10459467421715486066",
+          "ticks": 810,
+          "outcome": "cancelled",
+          "trace_sha256": "267d4f7260725984fb866808d03c620c863d7cff9d5940ee0a8fc6f39f431263"
+        },
+        "Г": {
+          "runId": "3499798512206229717",
+          "ticks": 0,
+          "outcome": "cancelled",
+          "trace_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "L1": {
+      "report_sha256": "3d5cc114f7661deda6d020d33e487a0c7412161ada5f5d4e8a9f7ad1f0237ba5",
+      "qt_log_sha256": "d278af9f3ba3a22b52eb860408d1dd0f34a80a7ee081c548da73dcacfbb02499",
+      "language": "ru",
+      "browser": null,
+      "qt_checks": 143,
+      "browser_images": 0,
+      "qt_images": 10,
+      "qt_completed_image_sha256": "d10861c2220000a12862138aea79d628e0acc5c693a6eaea2fdfeeb10b0df153",
+      "qt_cancelled_image_sha256": "3d226643ac77627be5baee0db34b834f6879d2cf68c7f329d0c7b962fb4ec6cb",
+      "series": {
+        "А": {
+          "runId": "14526375359069112052",
+          "ticks": 3200,
+          "outcome": "completed",
+          "trace_sha256": "c05dff4d80f923ba12199ade27468426022374912a997eaf6439893dc3b4d692"
+        },
+        "Б": {
+          "runId": "8862902407979519792",
+          "ticks": 3200,
+          "outcome": "completed",
+          "trace_sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+        },
+        "В": {
+          "runId": "624403817611275418",
+          "ticks": 810,
+          "outcome": "cancelled",
+          "trace_sha256": "267d4f7260725984fb866808d03c620c863d7cff9d5940ee0a8fc6f39f431263"
+        },
+        "Г": {
+          "runId": "15591505495397852728",
+          "ticks": 0,
+          "outcome": "cancelled",
+          "trace_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "L2": {
+      "report_sha256": "3087d82a0aa1eab624916dce7f8a51d1728074502cb8e8dbae032e2079669656",
+      "qt_log_sha256": "d3e088756ea9b0bf56cd4e65ad6d6e5dc2a2a30f8c42f7d5ad2564eed0c720fb",
+      "language": "ru",
+      "browser": null,
+      "qt_checks": 143,
+      "browser_images": 0,
+      "qt_images": 10,
+      "qt_completed_image_sha256": "81ee9f218e07a311b9062da28f3b7c371d624c71140caf7d1e48bf67c29c080b",
+      "qt_cancelled_image_sha256": "89d35be7385bd8910cc14d0892821e7ef45deaf463ae9a55dc061ebb4392e514",
+      "series": {
+        "А": {
+          "runId": "3841972195031018799",
+          "ticks": 3200,
+          "outcome": "completed",
+          "trace_sha256": "c05dff4d80f923ba12199ade27468426022374912a997eaf6439893dc3b4d692"
+        },
+        "Б": {
+          "runId": "18144073132194985743",
+          "ticks": 3200,
+          "outcome": "completed",
+          "trace_sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+        },
+        "В": {
+          "runId": "18407631697381622725",
+          "ticks": 811,
+          "outcome": "cancelled",
+          "trace_sha256": "b7ac90503d32d61643af79cecf36661e377f7b6f62d0ee840271e9bfd12e614a"
+        },
+        "Г": {
+          "runId": "9261282465524618343",
+          "ticks": 0,
+          "outcome": "cancelled",
+          "trace_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  },
+  "coverage": {
+    "on_all_hosts": "ApplicationFilesTest, PortalServerTest Bridge, application_run, native_queue, designer_steps and background_designer. All Qt windows used the offscreen platform. Each final application_run includes 50 checks of the height of visible labels.",
+    "windows_nodes": "W1 and W2 passed the common checks on the first package. After the Qt layout and test change both were rebuilt and the complete two-process application_run was repeated on each. Other Windows node checks were not repeated with the second package.",
+    "linux_nodes": "L1 and L2 repeated both packages. Also tested input validation, isolated copy, disk conflicts, reopening, fixed run files, native protocol, project saves and background dispatch.",
+    "workstation": "Windows CTest with Chromium and Firefox, including a real dropped response on each. The 106 offline tests are also included in the 73 groups."
+  },
+  "workstation_only": {
+    "passed_groups": [
+      "ProjectFileSet",
+      "PulseLib_IntervalScale",
+      "Rdk.FeedbackLinks.Errors",
+      "Rdk.FeedbackLinks.PeerError",
+      "Rdk.FeedbackLinks.Pool",
+      "Rdk.FeedbackLinks.Reconnect",
+      "ResearchPortal.Application.Files",
+      "ResearchPortal.Application.Http",
+      "ResearchPortal.Application.chromium",
+      "ResearchPortal.Application.firefox",
+      "ResearchPortal.ArchiveData",
+      "ResearchPortal.ArchiveMutations",
+      "ResearchPortal.Background.Http",
+      "ResearchPortal.Background.chromium",
+      "ResearchPortal.Background.firefox",
+      "ResearchPortal.Browser.chromium",
+      "ResearchPortal.Browser.firefox",
+      "ResearchPortal.DataReader",
+      "ResearchPortal.Designer.Instances",
+      "ResearchPortal.Designer.Steps",
+      "ResearchPortal.Designer.chromium",
+      "ResearchPortal.Designer.firefox",
+      "ResearchPortal.Desktop.Instances",
+      "ResearchPortal.Desktop.Lifecycle",
+      "ResearchPortal.Desktop.Schema",
+      "ResearchPortal.Desktop.Windows",
+      "ResearchPortal.Desktop.chromium",
+      "ResearchPortal.Desktop.firefox",
+      "ResearchPortal.Dispatch",
+      "ResearchPortal.DispatchBrowser.chromium",
+      "ResearchPortal.DispatchBrowser.firefox",
+      "ResearchPortal.Fig5Method",
+      "ResearchPortal.GuiCommands",
+      "ResearchPortal.Inventory",
+      "ResearchPortal.Ledger",
+      "ResearchPortal.Live.Build",
+      "ResearchPortal.Live.Http",
+      "ResearchPortal.Live.chromium",
+      "ResearchPortal.Live.firefox",
+      "ResearchPortal.Manual",
+      "ResearchPortal.Native.Http",
+      "ResearchPortal.Native.Protocol",
+      "ResearchPortal.Native.chromium",
+      "ResearchPortal.Native.firefox",
+      "ResearchPortal.PilotData",
+      "ResearchPortal.Project.CanonicalFig5",
+      "ResearchPortal.Project.Copy",
+      "ResearchPortal.Project.Disk",
+      "ResearchPortal.Project.Refusals",
+      "ResearchPortal.Project.Reopen",
+      "ResearchPortal.RecordAddresses",
+      "ResearchPortal.RecordConditions",
+      "ResearchPortal.RecordOutcome",
+      "ResearchPortal.RecordReplay",
+      "ResearchPortal.RecordRoundTrip",
+      "ResearchPortal.RecordSchema",
+      "ResearchPortal.RecordTimeline",
+      "ResearchPortal.RunFiles.Designer",
+      "ResearchPortal.RunFiles.Failures",
+      "ResearchPortal.RunFiles.Inputs",
+      "ResearchPortal.RunFiles.Receipts",
+      "ResearchPortal.RunFiles.Stimulus",
+      "ResearchPortal.Save.Http",
+      "ResearchPortal.Save.chromium",
+      "ResearchPortal.Save.firefox",
+      "ResearchPortal.Server.Boundaries",
+      "ResearchPortal.Server.Bridge",
+      "ResearchPortal.Server.Lifecycle",
+      "ResearchPortal.Server.Resources",
+      "ResearchPortal.Server.Timeout",
+      "ResearchPortal.Studies",
+      "ResearchPortal.Verifiers",
+      "WatchReliabilityTest"
+    ],
+    "ctest_sha256": "5bca5cb17ed80b0c3cf4cf3d42ca5c246cda43ed28f6cd00d74c490327e792e1",
+    "browsers": [
+      "chromium",
+      "firefox"
+    ]
+  },
+  "lesson": {
+    "source_sha256_lf": {
+      "test_application_lesson.py": "c48ffd1eabf3189e913e550fa1071291d806a305acc9329ec5c0c3e9f8b6e961"
+    },
+    "verifier_cases": 5,
+    "full_offline_suite": 106,
+    "suite_log_sha256": "284cca4c6276abfd766d9e0a9e582d4417373db351a3fb78b8475ed2d8a461e3",
+    "scope": "Check the self-assessment table and reject inconsistent runs. Each export is independently parsed, including all manifests, receipts, conditions and signals. This does not certify an individual participant."
+  },
+  "findings": [
+    "An early ApplicationFilesTest used the default Documents location for one test. Only its own newly created artifacts were moved into the test area. The corrected test uses isolated storage.",
+    "An initial offscreen Windows build terminated inside QMessageBox::showEvent on reset review. Replaced the generic prompt with a named action and a safe default to return. Both decline and accept are exercised.",
+    "First-package screenshots exposed clipping of receipt digests and button labels. The final package reserves space for wrapped labels and controls. The completed and cancelled states expose the full digest. Windows offscreen fonts render narrow Latin characters."
+  ],
+  "limits": [
+    "The endpoint controls one fixed Fig5 run per Designer and does not adopt an already running legacy continuous calculation.",
+    "Opening the application from the portal, the other workspaces and full stage 06 acceptance are still pending. Interactive stimulus changes and replay are separate.",
+    "No remote web control, forced-process recovery, visible desktop test, independent participant assessment or scientific acceptance is claimed."
+  ]
+}

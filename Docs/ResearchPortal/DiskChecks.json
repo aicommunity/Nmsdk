@@ -1,0 +1,200 @@
+{
+  "stage": "06.02",
+  "stage_status": "running",
+  "scope": "Conflict detection for open C++ projects on local filesystems and recovery after process interruption",
+  "report": "Disk.md",
+  "report_sha256_lf": "ff731eebc44408e6db834825e9dce6041955c0b7aa3fdaa33d62b0e42ae86011",
+  "nmsdk": "86c52e7656346cf715da43e9ef6c437e98214b11",
+  "rdk": "0d65b92db3c7989b421bfd74771f6c1fe6427588",
+  "export_sha256": {
+    "disk04": "b0956db003f1e4db69dbf401882e472bb29bcf04aaf0524acc0c3ff86fa10ef7",
+    "guiDisk07": "155c8bcd3930742d30259513fbeaa4d44e3b9e10e094fc01b572bd53baf7ad73"
+  },
+  "source_sha256_lf": {
+    "App/NeuroModeler/ScenarioLauncher.cpp": "cc71e04c749d5f536d2586096efc18e93ab75117408019c34c7ebdbad43bcb39",
+    "App/NeuroModeler/ScenarioLauncher.h": "7982429288e6ed3382c48e4d48546d455c473a61f1c76992bb7ecb6bf99b13de",
+    "App/NeuroModeler/main.cpp": "dff80cd57a880164cb75ee62fcc323ce036ce1a34796b047b2f190d75a027a23",
+    "Rdk/Core/Application/ProjectDisk.h": "bf0e7e7191da4b905aecd116e6ba7857ef87f18f14a44e8f2df43399147935ed",
+    "Rdk/Core/Application/ProjectDiskState.h": "7848196f647bd80f7743723cd4669c53db1801370a932d66cf82549cc65276db",
+    "Rdk/Core/Application/ProjectFileSet.h": "bfd93487fa4768022f267e60507de6e2ea0cc7f19de673cd089849c9faf03f88",
+    "Rdk/Core/Application/UApplication.cpp": "1b52bd52f51c37d9c647b2c4d0de0aa2e4ba5f1f0f8487b730ce850c7add8a73",
+    "Rdk/GUI/Qt/ProjectSaveFeedback.h": "2fc5f4ff25ef840d160b9f26853d9b67fd950f1a4c687cafebaed8b610e76832",
+    "Rdk/GUI/Qt/ProjectSettingsWriter.h": "50dc6080ce529ec007094e4b75099b36b32b48f407df012235852628d6f60bed",
+    "Rdk/GUI/Qt/UCreateConfigurationWizardWidget.cpp": "d05f8790c10b01c18813473c1f8c9c36d542ceb2cfb409ee2d306684a9dea387",
+    "Rdk/GUI/Qt/UCreateTestWidget.cpp": "71b3634dd5c14b38f5771780b4746904d326ab6456247ade6eca007385f3e7b5",
+    "Rdk/GUI/Qt/UCurlFtpClientTestWidget.cpp": "47af389b0d187520e6ba21a5cf12e5529e39a816bf012019e5c8fa6697e3cf0d",
+    "Rdk/GUI/Qt/UDrawEngineWidget.cpp": "69ad5d1209e7887bbe1963ee1099055430213d40379cab16467e924c6ce1673a",
+    "Rdk/GUI/Qt/UGEngineControlWidget.cpp": "20048292348bdcf87c9066dca4c12bbc4fe55662c441497e821fdd5e6e48d15b",
+    "Rdk/GUI/Qt/UModernDiagramViewportManager.cpp": "8c184f65a54aed502024b4ce37d331797e19926184e02e22a9083870fe826efa",
+    "Rdk/GUI/Qt/UModernDiagramWidget.cpp": "e139035b8bcd2357f893e99edd433e2a68bba15a66425c7309f734fee94e2640",
+    "Rdk/GUI/Qt/UProjectDescriptionWindow.cpp": "194a29d041ca1b06bc58d26e8e2253864cfc7698f314e67e44e8e22bf19944ea",
+    "Rdk/GUI/Qt/UStatusPanel.cpp": "6d163b5db699409a7b3a6c1d9d1c8b85eacda61b038a7d2f407488d69120be91",
+    "Rdk/GUI/Qt/UTcpServerControlWidget.cpp": "785e7a4af967472199bc93a0704cb238e4eb5c78d2ca640122b9b9239a20f633",
+    "Rdk/Tests/Unit/Test_ProjectFileSet.cpp": "fb569f512fc90a191beb418e5e3919c8553657c8be433584af45e58a5ae542cf",
+    "Scripts/ResearchPortal/disk_integration.py": "ee532a9e7a684380216edfc8c1b9df6c69a60d362dbe3ab977591a2f53abb33b",
+    "Scripts/StructuralTraining/design_checks.py": "eecb83d4471cbed2064e7f3374de6a7890936b6c8f6d45676474cd4fab60d26c",
+    "Tests/Integration/GUI/DesignerAddressChecks.h": "70d6ecd7f541dcfd2c03e9890ea09fe1067df331082aad968afd5686ba5b8961",
+    "Tests/Integration/GUI/DesignerProtectionChecks.h": "819b5a3c696807cf028ef1ba152e16fca88a19776b77978aa6e9e6d931ff5547",
+    "Tests/Integration/GUI/GuiLayoutAudit.h": "2832181db22655bd4117dcf1d140a4f34d8a140c31131318b1f54829e6327ead",
+    "Tests/Integration/ResearchPortal/CMakeLists.txt": "eae6ff7ae933a577ceb077511514ea1d3bae301e6e93067c2f510ffd37e752e0",
+    "Tests/Integration/ResearchPortal/ProjectCopyTest.cpp": "2eaf2e05f824bb4d58a1aabfbe2cc866d6f53aba437bc16b63597dd392244f43",
+    "Tests/Integration/ResearchPortal/ProjectDiskChecks.h": "65b41ee9e4516c89180cb0b9c4ea45dc75e39cccf40722ed5148a5174d59e401"
+  },
+  "cases_per_host": {
+    "cases": [
+      "same-project",
+      "shared-parameters",
+      "same-size-and-time",
+      "removed",
+      "new-history",
+      "empty-settings",
+      "readme"
+    ],
+    "paired": 2,
+    "independent_reopens": 2,
+    "ticks_per_reopen": 3200,
+    "other_groups": [
+      "Copy",
+      "Refusals",
+      "Reopen"
+    ],
+    "amplitude": {
+      "first_project": 0.5,
+      "independent": 0.75
+    },
+    "frequency_hz": 8000,
+    "nonzero_ticks_inclusive": [
+      [
+        800,
+        807
+      ],
+      [
+        2400,
+        2407
+      ]
+    ],
+    "signals": [
+      "PGenerator.Output",
+      "IaF.Output",
+      "CSNM.Output"
+    ]
+  },
+  "hosts": {
+    "L1": {
+      "platform": "Linux",
+      "qt": "5.15.3",
+      "groups_passed": true,
+      "gui": "offscreen",
+      "hashes": {
+        "disk04-Copy.log": "0af2c767c12b84ecb78c50207694eadacb523c2d3487969bd4ebc23d4db5e1ac",
+        "disk04-Disk.log": "b823df211e7c3dbc468060bc451c308a18756d098b75017089b36199becc38b2",
+        "disk04-Refusals.log": "96bfe84c51a2f2ac37b069e9865352be989f48dbb097f5af2119c787d3fe218c",
+        "disk04-Reopen.log": "2b62f947683eb73b9e726b0552c923a9140b112ad0518bab9da613b376e9403e",
+        "guiDisk07-address.log": "44119a834c4dcc1dbaa4e44d6133facd982418f8ce167ae525f5658200a355ac",
+        "guiDisk07-copy.log": "8dc0bb73218fa1118986ccad0d5a615305a4dc5ca1a03e8919b5dfc67ec7b7aa",
+        "guiDisk07-description.log": "c2a20f477cb8ba8091f66fd5ed0b2f2121acf9eb18b8ad92d58612c417c6af59",
+        "address.txt": "d94507965396f6a8cfe073e4e50839f4e9e4492a06b3a7c98ca618a1132420ef",
+        "snapshot.txt": "cb04bae39a4937f0ffc7e47cdaf6bc21fd03c42b552d6aa892e12960251af564",
+        "copy-reopen.txt": "970fc6f7a4003a33be9dd4390a41c650aec74d696a786dd39a0d73caeafb2b42",
+        "description.txt": "f07e0de5fbd5ae4a86bc103f2cba7497598cf6c35eaeb00b80de8db767229f01",
+        "GuiLayoutAudit": "84273cc8e2397992f6cddfa1a16a0822a033b831041c08f09f3f1d09e604c949",
+        "NeuroModeler": "7b0b291c9c813c554bafcdcfc257344b0cc02147b71b4fb6d4dc3b4fe4baa8f9",
+        "NeuroModelerConsole": "d5959479be9f06427247d0e63187a0014860fd0c59a7471407ee377e73ca57e6",
+        "ProjectCopyTest": "73c047ca0efd5af16e7e19498898447408b29c8847fff8752caa993337639d8a"
+      }
+    },
+    "L2": {
+      "platform": "Linux",
+      "qt": "6.2.4",
+      "groups_passed": true,
+      "gui": "offscreen",
+      "hashes": {
+        "disk04-Copy.log": "0af2c767c12b84ecb78c50207694eadacb523c2d3487969bd4ebc23d4db5e1ac",
+        "disk04-Disk.log": "11116c78c00576296dc13987834a7f4f34e8b7475f7ca66296c304904c70a147",
+        "disk04-Refusals.log": "96bfe84c51a2f2ac37b069e9865352be989f48dbb097f5af2119c787d3fe218c",
+        "disk04-Reopen.log": "2b62f947683eb73b9e726b0552c923a9140b112ad0518bab9da613b376e9403e",
+        "guiDisk07-address.log": "44119a834c4dcc1dbaa4e44d6133facd982418f8ce167ae525f5658200a355ac",
+        "guiDisk07-copy.log": "8dc0bb73218fa1118986ccad0d5a615305a4dc5ca1a03e8919b5dfc67ec7b7aa",
+        "guiDisk07-description.log": "c2a20f477cb8ba8091f66fd5ed0b2f2121acf9eb18b8ad92d58612c417c6af59",
+        "address.txt": "d94507965396f6a8cfe073e4e50839f4e9e4492a06b3a7c98ca618a1132420ef",
+        "snapshot.txt": "cb04bae39a4937f0ffc7e47cdaf6bc21fd03c42b552d6aa892e12960251af564",
+        "copy-reopen.txt": "970fc6f7a4003a33be9dd4390a41c650aec74d696a786dd39a0d73caeafb2b42",
+        "description.txt": "f07e0de5fbd5ae4a86bc103f2cba7497598cf6c35eaeb00b80de8db767229f01",
+        "GuiLayoutAudit": "516b45cc426bd1cdc8551257d5b25cf26eb0d4d278f9899edd91c22385c2687f",
+        "NeuroModeler": "f45a802012e620d0487eb69d63a31b820553ab2d4628a9f554bd008233be493d",
+        "NeuroModelerConsole": "2ac114dbcd4c86e4fb3a45c246438d55d714941ea96cbe5728c8b517616e9c8f",
+        "ProjectCopyTest": "3846124cacb1acac62fba7ee932fde8f6828ef607522b04aa1130c3453b49062"
+      }
+    },
+    "W1": {
+      "platform": "Windows",
+      "groups_passed": true,
+      "worker_sha256": "e728dfeabb4eddfce34504d88c08ca5e39ad83e92d423c1147f2eabd135ca069",
+      "report_sha256": "11dfdd31167bc8e89a8816e1f96d90e94d9ed8cf9e2d8ee0607853ccbfac91c4",
+      "summary_sha256": "8c13a627884745d1dfa164b613dae5386e0dab7f200e41eba539a1d16e3c6b06",
+      "gui": "not run",
+      "scope": "ProjectCopyTest only"
+    },
+    "W2": {
+      "platform": "Windows",
+      "qt": "5.15.2",
+      "groups_passed": true,
+      "worker_sha256": "ab184e8210da70d8a92bd416579eac2187de90ff2c0899900f53463bfe702766",
+      "report_sha256": "54c580662c29463c2076466a000616ac9e4788c75f5e4e21d9a1e2aa7000b27d",
+      "gui": "built only",
+      "unit_passed": 22
+    },
+    "local": {
+      "platform": "Windows",
+      "qt": "5.15.2",
+      "final_description_sha256": "f07e0de5fbd5ae4a86bc103f2cba7497598cf6c35eaeb00b80de8db767229f01",
+      "description_driver_sha256": "7354060bfd099964aa459182a808cb57902446aa45e862fc70d505bc016c962a",
+      "previous_gui_regressions_sha256": {
+        "cancel": "d7280bc97cf7839295869c85d80fdc142c09734af79e14de0d9262693318683a",
+        "keys": "5d5ac8fb763d7fe4712fb410ee62a1005da015ef3cb4e43b4c389fac4fd2ddcf",
+        "failed": "b600903d5fd40f75e277789d89586c9ea8025ab1a1a55d906eedc91843d1e6a6",
+        "save": "426840e50c1679c0f33e1b0f4fd6d8ec2d495fd01d59de7f11f254f8a2d120a3",
+        "reopen": "673443c11e06b76a44aeefff09bd807d7e7e5780eca6e5fa0c3cdab131d1d23c",
+        "discard": "426840e50c1679c0f33e1b0f4fd6d8ec2d495fd01d59de7f11f254f8a2d120a3",
+        "rename": "7e4af6fbb7f44d7b0b1fb345b6ae3affc37aefea27ff98055bf123a4f9c09937",
+        "snapshot": "cb04bae39a4937f0ffc7e47cdaf6bc21fd03c42b552d6aa892e12960251af564",
+        "copy-reopen": "970fc6f7a4003a33be9dd4390a41c650aec74d696a786dd39a0d73caeafb2b42",
+        "recovered": "450d68afa0952a945af42e0044d65a1f266adcc8433920805c7a4cec8b318d93",
+        "address": "d94507965396f6a8cfe073e4e50839f4e9e4492a06b3a7c98ca618a1132420ef",
+        "chain": "29e9edfbf0f5947b1e105cba23222bfec5d496eeb2531d5b82fe0d6bb1a8dd17",
+        "renamed": "9a7df8a0abf304b13607b9c289b3578ecb8750b2c53de1c4dac6e7c10074707d"
+      },
+      "groups_passed": true,
+      "worker_sha256": "c205ac392b26903b596fa3dcf01b17c35483fe4b8f3e840cb9d0402913aa28fc",
+      "ctest_groups": 55,
+      "ctest_sha256": "459c0320e52857b06f6ac717338435320a060fa548a6c42ff14538aea67d0ca5",
+      "unit_passed": 22,
+      "ledger_and_data_tests": 88,
+      "browsers": [
+        "Chromium",
+        "Firefox"
+      ],
+      "verifiers_rerun_with_lesson": 89,
+      "verifiers_rerun_sha256": "42b47f932ac42bafa8b8f47c46add928c01cd42ea025916173c86fe384f3f6ec",
+      "verifiers_lesson_sha256_lf": "70ee1abcd6f6c737c6ca83a480638c5b8f52476a83e8cf58a113bbfa18320779",
+      "lesson_ticks": [
+        799,
+        800,
+        807,
+        808
+      ],
+      "lesson_negative_controls": [
+        "shift both time columns",
+        "swap variants",
+        "missing impulse",
+        "wrong tick"
+      ]
+    }
+  },
+  "limits": [
+    "Local filesystems only. Power loss, network filesystems and unsynchronized third-party writers remain outside the guarantee.",
+    "Windows remote checks used incremental builds. W1 ran the test executable only. W2 also built the applications and ran the unit tests.",
+    "The final desktop exit and autosave opt-out test ran on local Windows and both Linux hosts. Earlier native GUI regression checks used the same application sources before extending the test driver.",
+    "No browser save commands, background handoff, all-project coverage or independent user acceptance in this record."
+  ]
+}

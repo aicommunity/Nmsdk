@@ -1,0 +1,289 @@
+[
+  {
+    "task": "01a",
+    "accepted": {
+      "last": "3199",
+      "started": "0"
+    },
+    "field": "last",
+    "unit": "номер такта",
+    "wrong": "3200",
+    "why": "Число строк принято за последний номер.",
+    "boundary": {
+      "accepted": "3199",
+      "rejected": "3199,000001"
+    }
+  },
+  {
+    "task": "01b",
+    "accepted": {
+      "covered": "0,125",
+      "missing": "3199"
+    },
+    "field": "covered",
+    "unit": "мс",
+    "wrong": "400",
+    "why": "План подставлен вместо результата.",
+    "boundary": {
+      "accepted": "0,125",
+      "rejected": "0,125001"
+    }
+  },
+  {
+    "task": "02a",
+    "accepted": {
+      "step": "0,125",
+      "start": "100",
+      "end": "100,125"
+    },
+    "field": "step",
+    "unit": "мс",
+    "wrong": "1,25",
+    "why": "Скорость показа изменила модельное время.",
+    "boundary": {
+      "accepted": "0,125",
+      "rejected": "0,125001"
+    }
+  },
+  {
+    "task": "02b",
+    "accepted": {
+      "count": "2001",
+      "lower": "250,125",
+      "upper": "250,25"
+    },
+    "field": "count",
+    "unit": "тактов",
+    "wrong": "2002",
+    "why": "Включён такт за правым краем.",
+    "boundary": {
+      "accepted": "2001",
+      "rejected": "2001,000001"
+    }
+  },
+  {
+    "task": "03a",
+    "accepted": {
+      "signals": "7",
+      "columns": "9"
+    },
+    "field": "signals",
+    "unit": "сигналов",
+    "wrong": "3",
+    "why": "Посчитаны источники вместо каналов измерения.",
+    "boundary": {
+      "accepted": "7",
+      "rejected": "7,000001"
+    }
+  },
+  {
+    "task": "03b",
+    "accepted": {
+      "index": "0",
+      "cs": "1",
+      "ia": "0"
+    },
+    "field": "index",
+    "unit": "индекс",
+    "wrong": "1",
+    "why": "Выбран маркер вместо потенциала.",
+    "boundary": {
+      "accepted": "0",
+      "rejected": "0,000001"
+    }
+  },
+  {
+    "task": "04a",
+    "accepted": {
+      "cs": "2,181",
+      "ia": "2,522"
+    },
+    "field": "cs",
+    "unit": "мс",
+    "wrong": "2,25",
+    "why": "Взята правая граница такта без смещения.",
+    "boundary": {
+      "accepted": "2,1800937127210058",
+      "rejected": "2,1800937127210057"
+    }
+  },
+  {
+    "task": "04b",
+    "accepted": {
+      "cs": "1",
+      "ia": "0"
+    },
+    "field": "ia",
+    "unit": "разрядов",
+    "wrong": "1",
+    "why": "Учтён ещё не завершившийся такт.",
+    "boundary": {
+      "accepted": "0",
+      "rejected": "0,000001"
+    }
+  },
+  {
+    "task": "05a",
+    "accepted": {
+      "changed": "6",
+      "fixed": "3",
+      "length": "1"
+    },
+    "field": "changed",
+    "unit": "объектов",
+    "wrong": "0",
+    "why": "Сравнены суммы вместо индивидуальных ответов.",
+    "boundary": {
+      "accepted": "6",
+      "rejected": "6,000001"
+    }
+  },
+  {
+    "task": "05b",
+    "accepted": {
+      "changed": "4",
+      "missed": "2",
+      "synapses": "1"
+    },
+    "field": "missed",
+    "unit": "объектов",
+    "wrong": "4",
+    "why": "Все изменения истолкованы как пропуски.",
+    "boundary": {
+      "accepted": "2",
+      "rejected": "2,000001"
+    }
+  },
+  {
+    "task": "06a",
+    "accepted": {
+      "cs": "114,25",
+      "ia": "115,625",
+      "delta": "1,375"
+    },
+    "field": "ia",
+    "unit": "мс",
+    "wrong": "115,5",
+    "why": "Взято начало такта.",
+    "boundary": {
+      "accepted": "115,625",
+      "rejected": "115,625001"
+    }
+  },
+  {
+    "task": "06b",
+    "accepted": {
+      "cs": "314,25",
+      "ia": "315,625",
+      "shift": "0,125",
+      "delta": "1,375"
+    },
+    "field": "shift",
+    "unit": "мс",
+    "wrong": "0",
+    "why": "Общий сдвиг пропущен из-за правильной разности.",
+    "boundary": {
+      "accepted": "0,125",
+      "rejected": "0,125001"
+    }
+  },
+  {
+    "task": "07a",
+    "accepted": {
+      "filled": "5",
+      "delay": "60",
+      "repeat": "2"
+    },
+    "field": "filled",
+    "unit": "точек",
+    "wrong": "6",
+    "why": "Дубликат посчитан дважды.",
+    "boundary": {
+      "accepted": "5",
+      "rejected": "5,000001"
+    }
+  },
+  {
+    "task": "07b",
+    "accepted": {
+      "grid": "18",
+      "pairs": "6",
+      "left": "4"
+    },
+    "field": "left",
+    "unit": "расчётов",
+    "wrong": "3",
+    "why": "Частичная точка принята за полную.",
+    "boundary": {
+      "accepted": "4",
+      "rejected": "4,000001"
+    }
+  },
+  {
+    "task": "08a",
+    "accepted": {
+      "runs": "1",
+      "desktop": "0",
+      "ticks": "3200"
+    },
+    "field": "desktop",
+    "unit": "запусков",
+    "wrong": "1",
+    "why": "Продолжение засчитано как новый запуск.",
+    "boundary": {
+      "accepted": "0",
+      "rejected": "0,000001"
+    }
+  },
+  {
+    "task": "08b",
+    "accepted": {
+      "queue": "2",
+      "total": "3",
+      "rows": "3200"
+    },
+    "field": "queue",
+    "unit": "расчётов",
+    "wrong": "3",
+    "why": "Одиночный процесс принят за задание диспетчера.",
+    "boundary": {
+      "accepted": "2",
+      "rejected": "2,000001"
+    }
+  },
+  {
+    "task": "09a",
+    "accepted": {
+      "levelD": "0,5",
+      "levelE": "1",
+      "eventsD": "0",
+      "eventsE": "2"
+    },
+    "field": "levelE",
+    "unit": "безразмерно",
+    "wrong": "0,5",
+    "why": "Параметр отождествлён с выходом уже начавшегося импульса.",
+    "boundary": {
+      "accepted": "1",
+      "rejected": "1,000001"
+    }
+  },
+  {
+    "task": "09b",
+    "accepted": {
+      "firstA": "0,75",
+      "firstC": "0,25",
+      "secondA": "0,5",
+      "eventsA": "2",
+      "eventsC": "0"
+    },
+    "field": "firstA",
+    "unit": "безразмерно",
+    "wrong": "0,25",
+    "why": "Потеряно второе назначение на такте 800.",
+    "boundary": {
+      "accepted": "0,75",
+      "rejected": "0,750001"
+    }
+  }
+]

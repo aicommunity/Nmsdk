@@ -1,0 +1,86 @@
+{
+  "after": "d736e2a298716849e4064fb668c0aac07159d63b62b6071dbe98577a866d67d6",
+  "before": "651b57d318050d86218eee1f533179eb8dd9c3b9a55d71715ef413ac041c8b24",
+  "browsers": {
+    "chromium": {
+      "keyboardPicker": true,
+      "localFilesOnly": true,
+      "signals": [
+        [
+          "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+          "fd5f9ffcbe0573bad3055b80693762096ff4d38e5c79d9290b51e4fecd8238b6"
+        ],
+        [
+          "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+          "66604b468b382593a8859352600afaac4196717fb75abe5b6972ed00f222e550"
+        ]
+      ],
+      "status": "passed",
+      "version": "161.0.8219.4",
+      "widths": [
+        320,
+        1360
+      ]
+    },
+    "firefox": {
+      "keyboardPicker": true,
+      "localFilesOnly": true,
+      "signals": [
+        [
+          "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+          "fd5f9ffcbe0573bad3055b80693762096ff4d38e5c79d9290b51e4fecd8238b6"
+        ],
+        [
+          "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+          "66604b468b382593a8859352600afaac4196717fb75abe5b6972ed00f222e550"
+        ]
+      ],
+      "status": "passed",
+      "version": "162.0.1",
+      "widths": [
+        320,
+        1360
+      ]
+    }
+  },
+  "commands": {
+    "linux": {
+      "blocks": {
+        "check": "b65fb6d8c6d7d13624a525e7e923b71483ca1ad590e861ed4f5afb069f117b78",
+        "gui": "f13efbad7b7eae4c8d016666baf878ff6469f4f480d35698e435040209bf9476",
+        "run": "a5631b6e9453f10620170e8c40d31420d8bd214127a386b62dbf746027789aad"
+      },
+      "boundary": {
+        "codes": [
+          0,
+          8,
+          0
+        ],
+        "failure": "different sample",
+        "log": "bce821b56e9d73852ce594cc4cd515774bb4ca14f2e62f238ac289b95ba81c50"
+      },
+      "copied": true,
+      "signal": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e"
+    },
+    "windows": {
+      "blocks": {
+        "check": "1f8cae671ebca6d507d552304cc7749f6f45f7c4fe7f955092817323f4f6e99a",
+        "gui": "1ecc1dbbed0ac17ee0654cab51026332050599ed18570115e9ffec286ff90a8a",
+        "run": "07c9621978d97402bf6b94aac1e0163e8d73f00ef7e3a88269df2f6827106e4e"
+      },
+      "copied": true,
+      "signal": "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa"
+    }
+  },
+  "manual": false,
+  "portal": {
+    "assets": "672d294a80f3233bb0ff7d710197c590201b8835ca6c90d24bbf8834046f8948",
+    "exeSha256": "b0f365c42afa948ea9ca749a34ef28fdcdf47fd56ab4fdb7428a22544b7a475f",
+    "requests": {
+      "default": 40,
+      "workspace": 40
+    }
+  },
+  "releaseAuthorized": false,
+  "revision": "6efdea9cd31b7a91a55048f21e636654314ed24440dc885e9c25f6f65c93f4d7"
+}

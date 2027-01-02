@@ -18,7 +18,14 @@ inline void studies(QWidget* window,RDK::UApplication& app){
     if(qEnvironmentVariableIsSet("STUDY_FONT")){QFont font=qApp->font();font.setPointSize(13);qApp->setFont(font);}
     auto watch=new QTimer(qApp);
     QObject::connect(watch,&QTimer::timeout,qApp,[]{
-        if(auto dialog=qobject_cast<QMessageBox*>(QApplication::activeModalWidget())){
+        auto* current=QApplication::activeModalWidget();
+        if(current && (current->objectName()=="trainingSaveQuestion" || current->objectName()=="designerSaveQuestion")){
+            auto* buttons=current->findChild<QDialogButtonBox*>();
+            check(buttons && buttons->button(QDialogButtonBox::Discard),"discard in test copy");
+            buttons->button(QDialogButtonBox::Discard)->click();
+            return;
+        }
+        if(auto dialog=qobject_cast<QMessageBox*>(current)){
             record("message "+dialog->text());
             if(auto discard=dialog->button(QMessageBox::Discard))discard->click();
             else check(false,"unexpected modal");
@@ -738,6 +745,210 @@ inline void studies(QWidget* window,RDK::UApplication& app){
         work=host->findChild<StructuralTrainingWorkspace*>();
         check(work && work->findChild<QComboBox*>("HistoricalCompatibility")->currentIndex()==1,"open order-only variant");
         shot("order");
+    }else if(mode=="course-iris"){
+        check(qApp->platformName()=="offscreen" && !qEnvironmentVariableIsEmpty("NMSDK_PORTAL_TEST_HOME") &&
+              key=="Iris2022" && work->results().empty(),"private Iris course workspace");
+        auto* panel=work->findChild<QWidget*>("studyComparison");
+        auto* views=work->findChild<QTabWidget*>("archiveViews");
+        auto* table=panel?panel->findChild<QTableWidget*>("comparisonRows"):nullptr;
+        auto* columns=panel?panel->findChild<QCheckBox*>("allComparisonColumns"):nullptr;
+        check(tabs && views && table && columns && table->rowCount()==14 && table->columnCount()>=17,
+              "practice comparison table");
+        check(host->courseEvidence().isEmpty(),"empty on opening");
+        QString id;
+        for(int i=1;i<=6;++i){
+            button("stepStage")->click();
+            check(status->property("state")=="running","stage started");
+            wait("paused",3600000);
+            check(work->results().size()==1,"single experiment");
+            const auto& run=work->results().front();
+            if(i==1)id=QString::fromStdString(run.result.id);
+            check(!id.isEmpty() && QString::fromStdString(run.result.id)==id &&
+                  !run.result.complete && run.result.config.compatibility==2 && run.console.isEmpty() &&
+                  run.study["name"]==key && run.study["fromUnit"].toBool() &&
+                  run.study["protocol"]==4 && run.study["primaryIterations"]==22 &&
+                  run.stages.size()==i && run.checks.size()==150*i &&
+                  int(run.result.history.size())==22+5*i,"historical accounting");
+            const auto actual=run.stages.at(i-1).toObject();
+            const auto reference=run.study["recorded"].toArray().at(i-1).toObject();
+            const auto bits=actual["bits"].toArray();
+            const auto expected=reference["bits"].toString();
+            check(actual["D"]==reference["D"] && actual["S"]==reference["S"] &&
+                  bits.size()==150 && expected.size()==150,"stage structure");
+            for(int j=0;j<150;++j)if(bits.at(j).toInt(-1)!=expected.at(j).digitValue() ||
+                                      run.checks.at((i-1)*150+j).isEmpty())check(false,"missing observed response");
+            check(host->courseEvidence().isEmpty(),"no credit from calculation alone");
+            writeFile(path()+"/observed.json",QJsonDocument(run.stages).toJson());
+            record("published stage"+QString::number(i));
+        }
+        tabs->setCurrentIndex(5);
+        views->setCurrentWidget(panel);
+        QTest::qWait(100);
+        check(columns->isVisible() && columns->isEnabled() && table->isVisible(),"comparison available");
+        if(!columns->isChecked())columns->click();
+        auto select=[&](int column,bool keyboard){
+            auto* item=table->item(5,column);
+            check(item && !table->isColumnHidden(column),"visible column "+QString::number(column));
+            table->setFocus();
+            table->setCurrentItem(item);
+            table->scrollToItem(item,QAbstractItemView::PositionAtCenter);
+            QTest::qWait(65);
+            if(keyboard) QTest::keyClick(table,Qt::Key_Return);
+            else QTest::mouseClick(table->viewport(),Qt::LeftButton,Qt::NoModifier,table->visualItemRect(item).center());
+        };
+        select(12,false);select(13,true);select(15,false);select(16,true);
+        check(host->courseEvidence().isEmpty(),"archive columns give no credit");
+        select(11,true);select(8,false);select(10,true);select(8,false);
+        check(host->courseEvidence().isEmpty(),"three distinct cells only");
+        select(9,false);
+        const auto evidence=host->courseEvidence();
+        check(evidence.size()==1 && evidence==work->courseEvidence() && evidence.at(0).toObject()["topic"]=="05",
+              "one stable Iris course observation");
+        shot("practice");
+        writeFile(path()+"/practice.json",QJsonDocument(evidence).toJson());
+        if(qEnvironmentVariable("NMSDK_COURSE_GATE")=="1"){
+            QElapsedTimer clock;
+            clock.start();
+            while(clock.elapsed()<120000 && !QFileInfo::exists(path()+"/verified"))QTest::qWait(25);
+            check(clock.elapsed()<120000,"explicit import confirmed");
+        }
+        button("stop")->click();wait("stopped",15000);
+        check(host->courseEvidence().isEmpty() && work->results().front().checks.size()==900 &&
+              !work->results().front().result.complete,"stopped before the seventh stage");
+        record("PASS");qApp->quit();return;
+    }else if(mode=="eremenko-portal"){
+        check(key=="Iris2022" && work->results().empty(),"fresh Iris2022 workspace");
+        auto* panel=work->findChild<QWidget*>("studyComparison");
+        auto* views=work->findChild<QTabWidget*>("archiveViews");
+        auto* table=panel?panel->findChild<QTableWidget*>("comparisonRows"):nullptr;
+        auto* profile=work->findChild<QPushButton*>("openIrisProfile");
+        check(tabs && views && table && profile && table->rowCount()==14 && table->columnCount()>=17,
+              "Iris comparison table");
+        auto advance=[&](QString command,QString expected,int ms){
+            button(command)->click();
+            check(status->property("state")=="running",command+" started");
+            wait(expected,ms);
+            check(work->results().size()==1 && (expected=="complete" || !profile->isEnabled()),
+                  "one continuous run with locked profile");
+        };
+        advance("step","paused",180000);
+        const auto& initial=work->results().front();
+        const auto uuid=QString::fromStdString(initial.result.id);
+        const auto refs=initial.study["recorded"].toArray();
+        check(!uuid.isEmpty() && initial.study["name"]==key && initial.study["protocol"].toInt()==4 &&
+              initial.study["fromUnit"].toBool() && initial.study["target"]=="51" &&
+              initial.study["additional"]=="61" && refs.size()==14,"cold start 51 then 61");
+        // The editor moves the two training rows to the front. The native
+        // evaluation still includes all 150 file rows in their original order.
+        const auto& patterns=initial.dataset.rows;
+        check(patterns.size()==150 && patterns[0].id=="51" && patterns[1].id=="61","training row order");
+        int nextId=1;
+        bool roles=true;
+        for(int i=0;i<150;++i){
+            if(nextId==51 || nextId==61)++nextId;
+            const int id=i<2?(i==0?51:61):nextId++;
+            const auto& p=patterns[i];
+            roles=roles && p.id==std::to_string(id) && p.label==std::to_string((id-1)/50+1) &&
+                  p.role==Role::Target && p.split==(i<2?Split::Train:Split::Test);
+        }
+        check(roles,"two training targets and 148 remaining rows with original IDs and classes");
+        auto values=[](const std::vector<int>& source){
+            QJsonArray out;
+            for(int n:source)out.append(n);
+            return out;
+        };
+        QJsonArray checkpoints;
+        const int errors[]={28,20,13,12,12,8,10,18,26,37,43,49,50,43};
+        auto checkpoint=[&](QString name,int stage,int answers){
+            const auto& run=work->results().front();
+            const auto& history=run.result.history;
+            const int count=answers==0?1:22+5*qMax(1,stage);
+            const bool complete=stage==14;
+            check(QString::fromStdString(run.result.id)==uuid && run.result.config.compatibility==2 &&
+                  run.result.complete==complete && run.console.isEmpty() && run.stages.size()==stage &&
+                  run.checks.size()==answers && int(history.size())==count &&
+                  run.study["primaryIterations"].toInt()==(answers?22:1),name+" counters and mode");
+            QJsonObject point{{"name",name},{"stage",stage},{"state",status->property("state").toString()},
+                              {"checks",answers},{"history",count},{"primaryIterations",answers?22:1}};
+            if(!answers){
+                check(history.front().structure.lengths==std::vector<int>(5,1) &&
+                      history.front().structure.synapses==std::vector<int>(5,1),"unit graph after first iteration");
+            }else if(!stage){
+                check(history[21].structure.lengths==std::vector<int>({6,11,9,10,1}) &&
+                      history[21].structure.synapses==std::vector<int>({13,21,18,20,1}),"learned Iris 51");
+                auto* trace=panel->findChild<QPushButton*>("epochTrace");
+                check(trace && !run.checks.front().isEmpty() && status->text().contains("1/150"),"first answer");
+                const QString expected=trText("Виджет ","Interactive ")+"0";
+                bool shown=false;
+                for(auto* label:trace->parentWidget()->findChildren<QLabel*>())
+                    shown|=label->text().endsWith(expected);
+                check(shown,"first native response is zero");
+                point["firstBit"]=0;
+            }else{
+                const auto actual=run.stages.at(stage-1).toObject();
+                const auto prior=refs.at(stage-1).toObject();
+                const auto bits=actual["bits"].toArray();
+                const auto archived=prior["bits"].toString();
+                check(actual["epoch"].toInt()==stage && bits.size()==150 && archived.size()==150 &&
+                      actual["D"]==prior["D"] && actual["S"]==prior["S"] &&
+                      actual["D"]==values(history.back().structure.lengths) &&
+                      actual["S"]==values(history.back().structure.synapses),name+" D and S");
+                int fp=0,fn=0;
+                for(int i=0;i<150;++i){
+                    const int bit=bits.at(i).toInt(-1);
+                    if((bit!=0 && bit!=1) || bit!=archived.at(i).digitValue() ||
+                       run.checks.at(150*(stage-1)+i).isEmpty())
+                        check(false,name+" wrong or missing response "+QString::number(i+1));
+                    if(i>=50 && i<100)fn+=1-bit;else fp+=bit;
+                }
+                const int oldResponse=bits.at(50).toInt(),newResponse=bits.at(60).toInt();
+                check(actual["51"].toInt(-1)==oldResponse && actual["61"].toInt(-1)==newResponse &&
+                      oldResponse==int(stage<=8) && newResponse==int(stage>=6) &&
+                      actual["fp"].toInt(-1)==fp && actual["fn"].toInt(-1)==fn &&
+                      actual["errors"].toInt(-1)==fp+fn && fp+fn==errors[stage-1],name+" FP FN 51 61");
+                auto cell=[&](int column,int value){
+                    const auto* item=table->item(stage-1,column);
+                    return item && item->text()==QString::number(value);
+                };
+                check(cell(0,stage) && cell(1,fp+fn) && cell(2,fp+fn) && cell(4,fp+fn) &&
+                      cell(6,fp) && cell(7,fn) && cell(8,oldResponse) && cell(9,newResponse) &&
+                      cell(15,oldResponse) && cell(16,newResponse),name+" comparison table");
+                point["fp"]=fp;point["fn"]=fn;point["errors"]=fp+fn;
+                point["response51"]=oldResponse;point["response61"]=newResponse;
+                if(complete){
+                    check(run.study["partial"].toArray().isEmpty() && status->text().contains("2100/2100") &&
+                          std::abs(run.study["modelSeconds"].toDouble()-1460.975)<1e-8 &&
+                          std::abs(run.result.seconds-61.318)<1e-8,"complete Iris clocks");
+                    point["modelSeconds"]=run.study["modelSeconds"];
+                    point["trainingSeconds"]=run.result.seconds;
+                }
+            }
+            if(stage==1 || stage==6 || stage==9 || complete){
+                tabs->setCurrentIndex(5);views->setCurrentWidget(panel);
+                table->setCurrentCell(stage-1,4);
+                table->scrollToItem(table->item(stage-1,4));
+                shot(name);
+            }else if(stage==0)shot(name);
+            QJsonArray training;
+            for(const auto& frame:history)
+                training.append(QJsonObject{{"D",values(frame.structure.lengths)},
+                                            {"S",values(frame.structure.synapses)},{"time",frame.time}});
+            // writeFile commits via QSaveFile. Publish the progress marker last.
+            writeFile(path()+"/training.json",QJsonDocument(training).toJson());
+            writeFile(path()+"/observed.json",QJsonDocument(run.stages).toJson());
+            checkpoints.append(point);
+            const QJsonObject progress{{"version",1},{"profile",key},{"protocol",4},{"compatibility",2},
+                                       {"runId",uuid},{"checkpoints",checkpoints}};
+            writeFile(path()+"/progress.json",QJsonDocument(progress).toJson());
+            record("published "+name);
+        };
+        checkpoint("primary",0,0);
+        advance("stepAnswer","paused",900000);
+        checkpoint("first-answer",0,1);
+        for(int stage=1;stage<=14;++stage){
+            advance("stepStage",stage==14?"complete":"paused",3600000);
+            checkpoint(QString("stage%1").arg(stage,2,10,QChar('0')),stage,150*stage);
+        }
     }else if(mode=="eremenko-step" || mode=="eremenko-mean" || mode=="eremenko-full"){
         auto step=button("step");
         auto geometry=step->geometry();

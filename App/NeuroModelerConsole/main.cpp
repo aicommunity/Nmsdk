@@ -1,4 +1,5 @@
 #include <QCoreApplication>
+#include "../LauncherProfile.h"
 #include <QCommandLineParser>
 #include <QTimer>
 #include <QDir>
@@ -16,6 +17,8 @@
 #include <boost/program_options/options_description.hpp>
 #include <boost/program_options/parsers.hpp>
 #include "ClDescGenerator.h"
+#include "ConsoleHelp.h"
+#include "ConsolePractice.h"
 #include "ModelTimeSaveSchedule.h"
 #include "../../../Rdk/Deploy/Include/rdk_cpp_initdll.h"
 #include "../../../Rdk/Core/Application/UAppCore.h"
@@ -34,6 +37,11 @@ using ConsoleControl = live::Control;
 using ConsoleControl = RDK::UEngineControl;
 #endif
 #include "NeuronLabWorker.h"
+#ifdef NMSDK_PORTAL_WORKER
+#include "PortalWorker.h"
+#include <QLockFile>
+#include <memory>
+#endif
 using namespace std;
 
 //namespace po = boost::program_options;
@@ -100,6 +108,70 @@ parser.addOption(clDescClassOption);
 parser.addOption(clDescForceOption);
 parser.addOption(checkConfigOption);
  parser.addOption(QCommandLineOption("neuron-lab","Read isolated lab commands from stdin."));
+#ifdef NMSDK_PORTAL_WORKER
+ const QCommandLineOption portalRun("portal-run", "Run one local Fig5 job in an absolute directory.", "directory");
+ const QCommandLineOption portalReplay("portal-replay", "Replay a verified local Fig5 run from an absolute approval file.", "file");
+ const QCommandLineOption portalReady("portal-replay-ready", "Execute a prepared queue replay. Supply its approval SHA-256 after the directory.", "directory");
+ parser.addOption(portalRun);
+ parser.addOption(portalReplay);
+ parser.addOption(portalReady);
+ parser.addOption(QCommandLineOption("portal-capabilities","Report registered Fig5 classes in an empty absolute directory.","directory"));
+ parser.addOption(QCommandLineOption("portal-iris2022","Run the private Iris2022 series prepared by the dispatcher."));
+ std::unique_ptr<QLockFile> irisLock;
+ QString irisDirectory;
+ // Isolate this entry point before Qt handles --help/--version or forwards any RDK flags.
+ const auto arguments = QCoreApplication::arguments();
+ for (int i = 1; i < arguments.size(); ++i)
+ {
+  const auto& argument = arguments.at(i);
+  if (argument == "--portal-capabilities" || argument.startsWith("--portal-capabilities="))
+  {
+   if (i != 1 || argument != "--portal-capabilities" || arguments.size() != 3 ||
+       !QDir::isAbsolutePath(arguments.at(2))) return 2;
+   return NMSDK::portal::portalCapabilities(QDir::cleanPath(arguments.at(2)));
+  }
+  if (argument == "--portal-iris2022" || argument.startsWith("--portal-iris2022="))
+  {
+   irisDirectory = QDir::current().canonicalPath();
+   const auto project = irisDirectory + "/Iris2022/project.ini";
+   if (i != 1 || irisDirectory.isEmpty() || QDir(irisDirectory).isRoot() ||
+       arguments.mid(1) != QStringList{"--portal-iris2022","--config",project,
+                                         "--start-calc","--calc-time","1462","--exit-after-calc"} ||
+       QString::fromLocal8Bit(project.toLocal8Bit()) != project ||
+       QFileInfo(project).canonicalFilePath() != project ||
+       !QFileInfo::exists("request.json") || !QFileInfo::exists("started.json") ||
+       QFileInfo::exists("receipt.json") || QFileInfo::exists("PortalIris.ini") ||
+       QFileInfo::exists("PortalIris.user.ini")) return 2;
+   irisLock = std::make_unique<QLockFile>(irisDirectory + "/console.lock");
+   irisLock->setStaleLockTime(0);
+   if (!irisLock->tryLock(0)) return 65;
+   break;
+  }
+  if (argument == "--portal-replay-ready" || argument.startsWith("--portal-replay-ready="))
+  {
+   if (i != 1 || argument != "--portal-replay-ready" || arguments.size() != 4 ||
+       !QDir::isAbsolutePath(arguments.at(2)))
+   {
+    qCritical() << "Expected --portal-replay-ready <absolute job directory> <approval SHA-256> alone.";
+    return 2;
+   }
+   return NMSDK::portal::queuedReplayWorker(QDir::cleanPath(arguments.at(2)), arguments.at(3));
+  }
+  const bool replay = argument == "--portal-replay" || argument.startsWith("--portal-replay=");
+  if (!replay && argument != "--portal-run" && !argument.startsWith("--portal-run="))
+   continue;
+  const auto& option = replay ? portalReplay : portalRun;
+  if (i != 1 || arguments.size() != (argument.contains('=') ? 2 : 3) ||
+      !parser.parse(arguments) || !QDir::isAbsolutePath(parser.value(option)))
+  {
+   qCritical() << "Expected --portal-run <absolute job directory> or --portal-replay <absolute approval file> alone.";
+   return 2;
+  }
+  const auto path = QDir::cleanPath(parser.value(option));
+  return replay ? NMSDK::portal::replayPortalWorker(path) : NMSDK::portal::runPortalWorker(path);
+ }
+#endif
+ console_help::beforeProcess(parser);
  parser.process(a);
 
  auto buildForwardArgs = [&parser]() {
@@ -129,7 +201,7 @@ parser.addOption(checkConfigOption);
   {
    const QString token = original[i];
    // Qt has already consumed the value in these single-token forms.
-  if(token=="--neuron-lab") continue;
+  if(token=="--neuron-lab" || token=="--portal-iris2022") continue;
   if(token.startsWith("--calc-time=") || (token.startsWith("-t") && token.size() > 2))
    continue;
   if(token == "--config" || token == "-c" ||
@@ -177,6 +249,7 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
   }
  }
 
+ console_practice::DirectFig5 courseProof;
  RDK::UAppCore<RDK::UApplication, ConsoleControl, RDK::UProject, RDK::UServerControl, RDK::UTestManager, RDK::URpcDispatcher, RDK::URpcDecoderInternal, RDK::URpcDecoderCommon, RDK::UServerTransportTcp, RDK::UProjectDeployer> AppCore;
 
  std::string default_user_name;
@@ -185,8 +258,24 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
      name = qgetenv("USERNAME");
  default_user_name = name.toLocal8Bit().constData();
 
- int init_res=AppCore.Init(QCoreApplication::applicationFilePath().toLocal8Bit().constData(), "NeuroModelerConsole.ini",
-               (QCoreApplication::applicationDirPath()+"/EventsLog/").toLocal8Bit().constData(), default_user_name,
+ QString logRoot = QCoreApplication::applicationDirPath();
+ QString iniName = "NeuroModelerConsole.ini";
+#ifdef NMSDK_PORTAL_WORKER
+ if (irisLock)
+ {
+  logRoot = irisDirectory;
+  iniName = "PortalIris.ini";
+  default_user_name = "IrisWorker";
+  AppCore.application.SetWorkDirectory((irisDirectory + "/").toLocal8Bit().constData());
+ }
+#endif
+ QString startupLog = logRoot+"/EventsLog/";
+ if (!NMSDK::launcher::apply(AppCore.application,iniName,startupLog)) {
+  qCritical() << "Invalid or inaccessible personal application profile.";
+  return 2;
+ }
+ int init_res=AppCore.Init(QCoreApplication::applicationFilePath().toLocal8Bit().constData(), iniName.toLocal8Bit().constData(),
+               startupLog.toLocal8Bit().constData(), default_user_name,
                forwardedArgc, forwardedArgv);
 
  if(init_res != 0)
@@ -278,6 +367,7 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
   }
   else
   {
+   courseProof.validated();
    return 0; // Всё в порядке
   }
  }
@@ -296,7 +386,20 @@ const QStringList cliClassFilters = parser.values(clDescClassOption);
   AppCore.exitAfterCalcFlag = 1;
 
  if(parser.isSet("neuron-lab") && cliConfigPath.isEmpty())return 62;
- AppCore.PostInit();
+#ifdef NMSDK_PORTAL_WORKER
+ if (irisLock)
+ {
+  AppCore.serverAutostartFlag = 0;
+  if (!AppCore.application.IsInit() || AppCore.PostInit() != 0 ||
+      !AppCore.application.GetProjectOpenFlag() || AppCore.application.GetNumChannels() != 1 ||
+      AppCore.application.GetProjectConfig().NumChannels != 1 ||
+      AppCore.application.GetProjectConfig().ProjectAutoSaveFlag ||
+      QFileInfo(QString::fromLocal8Bit((AppCore.application.GetProjectPath() +
+                AppCore.application.GetProjectFileName()).c_str())) != QFileInfo(cliConfigPath)) return 66;
+ }
+ else
+#endif
+  AppCore.PostInit();
 
  if(!cliConfigPath.isEmpty() && !AppCore.application.GetProjectOpenFlag())
  {
@@ -505,7 +608,14 @@ options.forceOverride = true;
  return 0;
 }
 
- return a.exec();
+ const auto result=a.exec();
+ if (result==0 && courseProof.running() && AppCore.application.GetProjectOpenFlag() &&
+     AppCore.application.GetNumChannels()==1 &&
+     QFileInfo(QString::fromLocal8Bit((AppCore.application.GetProjectPath()+
+         AppCore.application.GetProjectFileName()).c_str()))==QFileInfo(cliConfigPath) &&
+     std::abs(MModel_GetDoubleTime(0)-0.4)<=1e-12)
+  courseProof.calculated();
+ return result;
 
  /*
  RDK::UAppCore<RDK::UApplication, UEngineControlQt, RDK::UProject, RDK::UServerControl, RDK::UTestManager, RDK::URpcDispatcher, RDK::URpcDecoderInternal, RDK::URpcDecoderCommon, UServerTransportTcpQt, RDK::UProjectDeployerQt> AppCore;

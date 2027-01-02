@@ -1,0 +1,1765 @@
+{
+  "scope": "11.01",
+  "coverage": "partial",
+  "status": "passed",
+  "regression": {
+    "logSha256": "7eac54cbb8edca02a6a14e0b825549f8dc9845be806e6a1378fd3ca18d01bf6f",
+    "tests": [
+      "ResearchPortal.Browser.chromium",
+      "ResearchPortal.Browser.firefox",
+      "ResearchPortal.Guide.Console",
+      "ResearchPortal.Guide.DesignActions",
+      "ResearchPortal.Guide.Designer",
+      "ResearchPortal.Guide.NeuronLab",
+      "ResearchPortal.Guide.Source",
+      "ResearchPortal.Guide.Training",
+      "ResearchPortal.Guide.chromium",
+      "ResearchPortal.Guide.firefox",
+      "ResearchPortal.Iris2022.Http",
+      "ResearchPortal.Lab.Build",
+      "ResearchPortal.Ledger",
+      "ResearchPortal.Live.Build",
+      "ResearchPortal.Live.Http",
+      "ResearchPortal.Training.Archive",
+      "ResearchPortal.Training.Build",
+      "ResearchPortal.Training.Exit",
+      "ResearchPortal.Verifiers"
+    ],
+    "python": 328
+  },
+  "guideSha256": "1b4bdecddf0301b59c3e4d474494adb0eca428a20354322da311d3a26a81e29a",
+  "protocols": {
+    "ru": [
+      "ok selector",
+      "ok no startup project",
+      "ok tiles",
+      "ok last tile",
+      "ok first tile",
+      "ok arrow selection",
+      "ok selector",
+      "ok active window",
+      "ok training main",
+      "ok empty home",
+      "ok home",
+      "ok isolated training guide ru",
+      "ok empty catalog",
+      "ok ready training.html#catalog",
+      "ok actual focus training.html#catalog",
+      "ok unique local F1 owner training.html#catalog",
+      "ok ru F1 training.html#catalog",
+      "ok catalog-help",
+      "ok return from training.html#catalog",
+      "ok registered menu item training.html#create",
+      "ok active menu item training.html#create",
+      "ok ready training.html#create",
+      "ok unique local F1 owner training.html#create",
+      "ok ru F1 training.html#create",
+      "ok return from training.html#create",
+      "ok no action from menu help training.html#create",
+      "ok no project from help",
+      "ok inner training scope",
+      "ok Learner and Iris 22",
+      "ok ready training.html#files",
+      "ok actual focus training.html#files",
+      "ok unique local F1 owner training.html#files",
+      "ok ru F1 training.html#files",
+      "ok toolbar-help",
+      "ok return from training.html#files",
+      "ok toolbar left project unsaved",
+      "ok ready training-protocols.html#compare",
+      "ok actual focus training-protocols.html#compare",
+      "ok unique local F1 owner training-protocols.html#compare",
+      "ok ru F1 training-protocols.html#compare",
+      "ok protocol-help",
+      "ok en F1 training-protocols.html#compare",
+      "ok ru F1 training-protocols.html#compare",
+      "ok no recursive guide",
+      "ok return from training-protocols.html#compare",
+      "ok ready training-protocols.html#single",
+      "ok actual focus training-protocols.html#single",
+      "ok unique local F1 owner training-protocols.html#single",
+      "ok ru F1 training-protocols.html#single",
+      "ok return from training-protocols.html#single",
+      "ok visible datasetMenu",
+      "ok dataset menu",
+      "ok registered menu item training-data.html#encoding",
+      "ok active menu item training-data.html#encoding",
+      "ok ready training-data.html#encoding",
+      "ok unique local F1 owner training-data.html#encoding",
+      "ok ru F1 training-data.html#encoding",
+      "ok dataset-menu",
+      "ok return from training-data.html#encoding",
+      "ok no action from menu help training-data.html#encoding",
+      "ok visible more",
+      "ok three more commands",
+      "ok registered menu item training-controls.html#more",
+      "ok active menu item training-controls.html#more",
+      "ok ready training-controls.html#more",
+      "ok unique local F1 owner training-controls.html#more",
+      "ok ru F1 training-controls.html#more",
+      "ok return from training-controls.html#more",
+      "ok no action from menu help training-controls.html#more",
+      "ok coincident calibration spikes",
+      "ok two spike choices",
+      "ok registered menu item training-data.html#spikes",
+      "ok active menu item training-data.html#spikes",
+      "ok ready training-data.html#spikes",
+      "ok unique local F1 owner training-data.html#spikes",
+      "ok ru F1 training-data.html#spikes",
+      "ok overlap-help",
+      "ok return from training-data.html#spikes",
+      "ok no action from menu help training-data.html#spikes",
+      "ok no spike selected by F1",
+      "ok native pattern editor",
+      "ok ready training-data.html#spikes",
+      "ok actual focus training-data.html#spikes",
+      "ok unique local F1 owner training-data.html#spikes",
+      "ok ru F1 training-data.html#spikes",
+      "ok input-help",
+      "ok return from training-data.html#spikes",
+      "ok guide belongs to modal editor",
+      "ok unchanged inputs and no training",
+      "ok editor focus restored",
+      "ok visible train",
+      "ok ready training-controls.html#keys",
+      "ok actual focus training-controls.html#keys",
+      "ok unique local F1 owner training-controls.html#keys",
+      "ok ru F1 training-controls.html#keys",
+      "ok return from training-controls.html#keys",
+      "ok no training by F1",
+      "ok visible step",
+      "ok paused after a real iteration",
+      "ok visible pause",
+      "ok visible stop",
+      "ok ready training-controls.html#keys",
+      "ok actual focus training-controls.html#keys",
+      "ok unique local F1 owner training-controls.html#keys",
+      "ok ru F1 training-controls.html#keys",
+      "ok paused-help",
+      "ok return from training-controls.html#keys",
+      "ok ready training-controls.html#keys",
+      "ok actual focus training-controls.html#keys",
+      "ok unique local F1 owner training-controls.html#keys",
+      "ok ru F1 training-controls.html#keys",
+      "ok return from training-controls.html#keys",
+      "ok ready training-controls.html#keys",
+      "ok actual focus training-controls.html#keys",
+      "ok unique local F1 owner training-controls.html#keys",
+      "ok ru F1 training-controls.html#keys",
+      "ok return from training-controls.html#keys",
+      "ok wave selector",
+      "ok ready training-plots.html#signal1",
+      "ok actual focus training-plots.html#signal1",
+      "ok unique local F1 owner training-plots.html#signal1",
+      "ok ru F1 training-plots.html#signal1",
+      "ok wave-help",
+      "ok return from training-plots.html#signal1",
+      "ok visible signalLegend",
+      "ok ready training-plots.html#scale",
+      "ok actual focus training-plots.html#scale",
+      "ok unique local F1 owner training-plots.html#scale",
+      "ok ru F1 training-plots.html#scale",
+      "ok return from training-plots.html#scale",
+      "ok clock, graph and pause preserved",
+      "MODEL_US 667000",
+      "ok explicit stop only",
+      "ok review private training draft 1",
+      "ok cancel keeps draft open",
+      "ok review private training draft 2",
+      "ok explicit discard of private draft",
+      "PASS"
+    ],
+    "en": [
+      "ok selector",
+      "ok no startup project",
+      "ok tiles",
+      "ok last tile",
+      "ok first tile",
+      "ok arrow selection",
+      "ok selector",
+      "ok active window",
+      "ok training main",
+      "ok empty home",
+      "ok home",
+      "ok isolated training guide en",
+      "ok empty catalog",
+      "ok ready training.html#catalog",
+      "ok actual focus training.html#catalog",
+      "ok unique local F1 owner training.html#catalog",
+      "ok en F1 training.html#catalog",
+      "ok catalog-help",
+      "ok return from training.html#catalog",
+      "ok registered menu item training.html#create",
+      "ok active menu item training.html#create",
+      "ok ready training.html#create",
+      "ok unique local F1 owner training.html#create",
+      "ok en F1 training.html#create",
+      "ok return from training.html#create",
+      "ok no action from menu help training.html#create",
+      "ok no project from help",
+      "ok inner training scope",
+      "ok Learner and Iris 22",
+      "ok ready training.html#files",
+      "ok actual focus training.html#files",
+      "ok unique local F1 owner training.html#files",
+      "ok en F1 training.html#files",
+      "ok toolbar-help",
+      "ok return from training.html#files",
+      "ok toolbar left project unsaved",
+      "ok ready training-protocols.html#compare",
+      "ok actual focus training-protocols.html#compare",
+      "ok unique local F1 owner training-protocols.html#compare",
+      "ok en F1 training-protocols.html#compare",
+      "ok protocol-help",
+      "ok ru F1 training-protocols.html#compare",
+      "ok en F1 training-protocols.html#compare",
+      "ok no recursive guide",
+      "ok return from training-protocols.html#compare",
+      "ok ready training-protocols.html#single",
+      "ok actual focus training-protocols.html#single",
+      "ok unique local F1 owner training-protocols.html#single",
+      "ok en F1 training-protocols.html#single",
+      "ok return from training-protocols.html#single",
+      "ok visible datasetMenu",
+      "ok dataset menu",
+      "ok registered menu item training-data.html#encoding",
+      "ok active menu item training-data.html#encoding",
+      "ok ready training-data.html#encoding",
+      "ok unique local F1 owner training-data.html#encoding",
+      "ok en F1 training-data.html#encoding",
+      "ok dataset-menu",
+      "ok return from training-data.html#encoding",
+      "ok no action from menu help training-data.html#encoding",
+      "ok visible more",
+      "ok three more commands",
+      "ok registered menu item training-controls.html#more",
+      "ok active menu item training-controls.html#more",
+      "ok ready training-controls.html#more",
+      "ok unique local F1 owner training-controls.html#more",
+      "ok en F1 training-controls.html#more",
+      "ok return from training-controls.html#more",
+      "ok no action from menu help training-controls.html#more",
+      "ok coincident calibration spikes",
+      "ok two spike choices",
+      "ok registered menu item training-data.html#spikes",
+      "ok active menu item training-data.html#spikes",
+      "ok ready training-data.html#spikes",
+      "ok unique local F1 owner training-data.html#spikes",
+      "ok en F1 training-data.html#spikes",
+      "ok overlap-help",
+      "ok return from training-data.html#spikes",
+      "ok no action from menu help training-data.html#spikes",
+      "ok no spike selected by F1",
+      "ok native pattern editor",
+      "ok ready training-data.html#spikes",
+      "ok actual focus training-data.html#spikes",
+      "ok unique local F1 owner training-data.html#spikes",
+      "ok en F1 training-data.html#spikes",
+      "ok input-help",
+      "ok return from training-data.html#spikes",
+      "ok guide belongs to modal editor",
+      "ok unchanged inputs and no training",
+      "ok editor focus restored",
+      "ok visible train",
+      "ok ready training-controls.html#keys",
+      "ok actual focus training-controls.html#keys",
+      "ok unique local F1 owner training-controls.html#keys",
+      "ok en F1 training-controls.html#keys",
+      "ok return from training-controls.html#keys",
+      "ok no training by F1",
+      "ok visible step",
+      "ok paused after a real iteration",
+      "ok visible pause",
+      "ok visible stop",
+      "ok ready training-controls.html#keys",
+      "ok actual focus training-controls.html#keys",
+      "ok unique local F1 owner training-controls.html#keys",
+      "ok en F1 training-controls.html#keys",
+      "ok paused-help",
+      "ok return from training-controls.html#keys",
+      "ok ready training-controls.html#keys",
+      "ok actual focus training-controls.html#keys",
+      "ok unique local F1 owner training-controls.html#keys",
+      "ok en F1 training-controls.html#keys",
+      "ok return from training-controls.html#keys",
+      "ok ready training-controls.html#keys",
+      "ok actual focus training-controls.html#keys",
+      "ok unique local F1 owner training-controls.html#keys",
+      "ok en F1 training-controls.html#keys",
+      "ok return from training-controls.html#keys",
+      "ok wave selector",
+      "ok ready training-plots.html#signal1",
+      "ok actual focus training-plots.html#signal1",
+      "ok unique local F1 owner training-plots.html#signal1",
+      "ok en F1 training-plots.html#signal1",
+      "ok wave-help",
+      "ok return from training-plots.html#signal1",
+      "ok visible signalLegend",
+      "ok ready training-plots.html#scale",
+      "ok actual focus training-plots.html#scale",
+      "ok unique local F1 owner training-plots.html#scale",
+      "ok en F1 training-plots.html#scale",
+      "ok return from training-plots.html#scale",
+      "ok clock, graph and pause preserved",
+      "MODEL_US 667000",
+      "ok explicit stop only",
+      "ok review private training draft 1",
+      "ok cancel keeps draft open",
+      "ok review private training draft 2",
+      "ok explicit discard of private draft",
+      "PASS"
+    ]
+  },
+  "guideFiles": {
+    "ru": {
+      "training-controls.html": "79022163a20dbb72db0b1f555e2f6891edde2ba269a540a8abbd58281356fe92",
+      "training-data.html": "c0b4594f33fd44232df0b6e5bffedcfdd32e2ddb8c667b2d3eeaa6ff9e16115f",
+      "training-history.html": "65bed5386aea90d294bb0c50eadc31e20602e6875eec4e2ec6421e3a11dca984",
+      "training-parameters.html": "a4491c8e0be2009b5086b4823ac0c011796af023424dcf6118b04752072a985d",
+      "training-plots.html": "649819defcc514159889ac136be4ce24bedcdca330f1732647793ae24c46e59c",
+      "training-protocols.html": "d934def3c87f58dc396740659532a59a3eee014a6c0d332356aed720ec94cfc9",
+      "training-results.html": "006002ebc0c6aa47a4322f69e4db3f3f2030ac85a1462b0cac3189ba21b28b8b",
+      "training.html": "55810e4882d8b4bbe029f4358faf9fc82c83b302b5dd4be8ad3d8fb543954cf9"
+    },
+    "en": {
+      "training-controls.html": "c93e319da426c7a6df1337eb2353a14c05f4a540d939739454407d586048027d",
+      "training-data.html": "ae1a3600b0e88e71dfe0a0046f3986b8ea165810b05aa54c03785a646987e29d",
+      "training-history.html": "6f1aba49bca9d68a29216aed589cbd17dbd380a301fa2c39c81290235560dbe1",
+      "training-parameters.html": "9ea6df10a4c5b5c62b40c1ac0afb57206ff2809d496ccf1cc928a9bdc5262f2c",
+      "training-plots.html": "02d6142f5ee0588e0c5f8dcc1408886895c3626fa62ea127c4d9b63173b020b6",
+      "training-protocols.html": "dff388bd4ec1e1a7bbff42871460be837ac23cf0fd3fca97575e63086060c49d",
+      "training-results.html": "c3461881cb87977408ac7182bcd3450678a1f7865cd8c853162f1947fd33c17b",
+      "training.html": "f20dd6002ceb44ebcde05dd2082fc70d746ac8f7774fe2f0dc659b01a78d92bb"
+    }
+  },
+  "assignments": {
+    "stepStage": {
+      "topic": "training-history.html#steps",
+      "controls": [
+        "stepStage"
+      ]
+    },
+    "stepAnswer": {
+      "topic": "training-history.html#steps",
+      "controls": [
+        "stepAnswer"
+      ]
+    },
+    "consoleStudy": {
+      "topic": "training-history.html#control",
+      "controls": [
+        "consoleStudy"
+      ]
+    },
+    "freshStudy": {
+      "topic": "training-history.html#steps",
+      "controls": [
+        "freshStudy"
+      ]
+    },
+    "unlockExploration": {
+      "topic": "training-history.html#steps",
+      "controls": [
+        "unlockExploration"
+      ]
+    },
+    "referencePanel": {
+      "topic": "training-history.html#control",
+      "controls": [
+        "referencePanel"
+      ]
+    },
+    "openIrisProfile": {
+      "topic": "training-history.html#steps",
+      "controls": [
+        "openIrisProfile"
+      ]
+    },
+    "epochTrace": {
+      "topic": "training-history.html#steps",
+      "controls": [
+        "epochTrace"
+      ]
+    },
+    "addPattern": {
+      "topic": "training-data.html#rows",
+      "controls": [
+        "addPattern"
+      ]
+    },
+    "editPattern": {
+      "topic": "training-data.html#spikes",
+      "controls": [
+        "editPattern"
+      ]
+    },
+    "datasetMenu": {
+      "topic": "training-data.html#rows",
+      "controls": [
+        "datasetMenu"
+      ]
+    },
+    "applyDelay": {
+      "topic": "training-data.html#spikes",
+      "controls": [
+        "applyDelay"
+      ]
+    },
+    "PatternDatasetWidget::action/Открыть паттерны…": {
+      "topic": "training-data.html#encoding",
+      "controls": []
+    },
+    "PatternDatasetWidget::action/Загрузить Iris · 150": {
+      "topic": "training-data.html#rows",
+      "controls": []
+    },
+    "PatternDatasetWidget::action/Импорт признаков…": {
+      "topic": "training-data.html#encoding",
+      "controls": []
+    },
+    "PatternDatasetWidget::actEncode": {
+      "topic": "training-data.html#encoding",
+      "controls": []
+    },
+    "PatternDatasetWidget::actSplit": {
+      "topic": "training-data.html#encoding",
+      "controls": []
+    },
+    "PatternDatasetWidget::actSave": {
+      "topic": "training-data.html#encoding",
+      "controls": []
+    },
+    "PatternDatasetWidget::actCopy": {
+      "topic": "training-data.html#rows",
+      "controls": []
+    },
+    "PatternDatasetWidget::action/Вставить строки": {
+      "topic": "training-data.html#rows",
+      "controls": []
+    },
+    "PatternDatasetWidget::actUndo": {
+      "topic": "training-data.html#rows",
+      "controls": []
+    },
+    "PatternDatasetWidget::actDup": {
+      "topic": "training-data.html#rows",
+      "controls": []
+    },
+    "PatternDatasetWidget::actMean": {
+      "topic": "training-data.html#rows",
+      "controls": []
+    },
+    "PatternDatasetWidget::actJitter": {
+      "topic": "training-data.html#rows",
+      "controls": []
+    },
+    "PatternDatasetWidget::action/move": {
+      "topic": "training-data.html#rows",
+      "controls": []
+    },
+    "PatternDatasetWidget::actInputs": {
+      "topic": "training-data.html#rows",
+      "controls": []
+    },
+    "PatternDatasetWidget::actDel": {
+      "topic": "training-data.html#rows",
+      "controls": []
+    },
+    "PatternDatasetWidget::action/assign": {
+      "topic": "training-data.html#rows",
+      "controls": []
+    },
+    "PatternDatasetWidget::ids": {
+      "topic": "training-data.html#ticks",
+      "controls": []
+    },
+    "StructuralTrainingMainWindow::tile": {
+      "topic": "training.html#create",
+      "controls": [
+        "createLearner",
+        "createMC03Learner",
+        "createSpikeLearner"
+      ]
+    },
+    "quickIris": {
+      "topic": "training.html#catalog",
+      "controls": [
+        "quickIris"
+      ]
+    },
+    "quickMC": {
+      "topic": "training.html#catalog",
+      "controls": [
+        "quickMC"
+      ]
+    },
+    "openProject": {
+      "topic": "training.html#catalog",
+      "controls": [
+        "openProject"
+      ]
+    },
+    "openArchive": {
+      "topic": "training.html#catalog",
+      "controls": [
+        "openArchive"
+      ]
+    },
+    "currentProject": {
+      "topic": "training.html#catalog",
+      "controls": [
+        "currentProject"
+      ]
+    },
+    "research": {
+      "topic": "training.html#catalog",
+      "controls": [
+        "research"
+      ]
+    },
+    "trainingHomeAction": {
+      "topic": "training.html#catalog",
+      "controls": [
+        "trainingHomeAction"
+      ]
+    },
+    "openProjectAction": {
+      "topic": "training.html#files",
+      "controls": [
+        "openProjectAction"
+      ]
+    },
+    "openArchiveAction": {
+      "topic": "training.html#files",
+      "controls": [
+        "openArchiveAction"
+      ]
+    },
+    "saveTraining": {
+      "topic": "training.html#files",
+      "controls": [
+        "saveTraining"
+      ]
+    },
+    "exitTraining": {
+      "topic": "training.html#files",
+      "controls": [
+        "exitTraining"
+      ]
+    },
+    "StructuralTrainingMainWindow::add/wizard*": {
+      "topic": "training.html#create",
+      "controls": [
+        "wizardLearner",
+        "wizardMC03Learner",
+        "wizardSpikeLearner"
+      ]
+    },
+    "StructuralTrainingMainWindow::add/new*": {
+      "topic": "training.html#create",
+      "controls": [
+        "newLearner",
+        "newMC03Learner",
+        "newTrainer",
+        "newMC03Trainer",
+        "newSpikeLearner",
+        "newSpikeTrainer"
+      ]
+    },
+    "exportRuns": {
+      "topic": "training-results.html#archive",
+      "controls": [
+        "exportRuns"
+      ]
+    },
+    "trainingResearchFolder": {
+      "topic": "training.html#files",
+      "controls": [
+        "trainingResearchFolder"
+      ]
+    },
+    "toDesigner": {
+      "topic": "training.html#files",
+      "controls": [
+        "toDesigner"
+      ]
+    },
+    "trainingHelp": {
+      "topic": "training-controls.html#navigation",
+      "controls": [
+        "trainingHelp"
+      ]
+    },
+    "allGuides": {
+      "topic": "training-controls.html#navigation",
+      "controls": [
+        "allGuides"
+      ]
+    },
+    "trainingKeys": {
+      "topic": "training-controls.html#keys",
+      "controls": [
+        "trainingKeys"
+      ]
+    },
+    "trainingContext": {
+      "topic": "training-controls.html#navigation",
+      "controls": [
+        "trainingContext"
+      ]
+    },
+    "train": {
+      "topic": "training-controls.html#keys",
+      "controls": [
+        "train"
+      ]
+    },
+    "pause": {
+      "topic": "training-controls.html#keys",
+      "controls": [
+        "pause"
+      ]
+    },
+    "step": {
+      "topic": "training-controls.html#keys",
+      "controls": [
+        "step"
+      ]
+    },
+    "stop": {
+      "topic": "training-controls.html#keys",
+      "controls": [
+        "stop"
+      ]
+    },
+    "verify": {
+      "topic": "training-controls.html#keys",
+      "controls": [
+        "verify"
+      ]
+    },
+    "repeat": {
+      "topic": "training-controls.html#keys",
+      "controls": [
+        "repeat"
+      ]
+    },
+    "undoRebuild": {
+      "topic": "training-controls.html#keys",
+      "controls": [
+        "undoRebuild"
+      ]
+    },
+    "report": {
+      "topic": "training-controls.html#keys",
+      "controls": [
+        "report"
+      ]
+    },
+    "datasetTab": {
+      "topic": "training-controls.html#navigation",
+      "controls": [
+        "datasetTab"
+      ]
+    },
+    "more": {
+      "topic": "training-controls.html#more",
+      "controls": [
+        "more"
+      ]
+    },
+    "StructuralTrainingWorkspace::key/Ctrl+Return": {
+      "topic": "training-controls.html#keys",
+      "controls": [
+        "Ctrl+Return"
+      ]
+    },
+    "StructuralTrainingWorkspace::key/F10": {
+      "topic": "training-controls.html#keys",
+      "controls": [
+        "F10"
+      ]
+    },
+    "StructuralTrainingWorkspace::key/F8": {
+      "topic": "training-controls.html#keys",
+      "controls": [
+        "F8"
+      ]
+    },
+    "StructuralTrainingWorkspace::key/Shift+F8": {
+      "topic": "training-controls.html#keys",
+      "controls": [
+        "Shift+F8"
+      ]
+    },
+    "StructuralTrainingWorkspace::key/Ctrl+Shift+Return": {
+      "topic": "training-controls.html#keys",
+      "controls": [
+        "Ctrl+Shift+Return"
+      ]
+    },
+    "StructuralTrainingWorkspace::key/Ctrl+Shift+R": {
+      "topic": "training-controls.html#keys",
+      "controls": [
+        "Ctrl+Shift+R"
+      ]
+    },
+    "StructuralTrainingWorkspace::key/Ctrl+Shift+Z": {
+      "topic": "training-controls.html#keys",
+      "controls": [
+        "Ctrl+Shift+Z"
+      ]
+    },
+    "StructuralTrainingWorkspace::key/Ctrl+Alt+R": {
+      "topic": "training-controls.html#keys",
+      "controls": [
+        "Ctrl+Alt+R"
+      ]
+    },
+    "StructuralTrainingWorkspace::reset": {
+      "topic": "training-controls.html#more",
+      "controls": []
+    },
+    "StructuralTrainingWorkspace::read": {
+      "topic": "training-controls.html#more",
+      "controls": []
+    },
+    "StructuralTrainingWorkspace::open": {
+      "topic": "training-controls.html#more",
+      "controls": []
+    },
+    "calibrate": {
+      "topic": "training-results.html#threshold",
+      "controls": [
+        "calibrate"
+      ]
+    },
+    "applyThreshold": {
+      "topic": "training-results.html#threshold",
+      "controls": [
+        "applyThreshold"
+      ]
+    },
+    "testSplit": {
+      "topic": "training-results.html#threshold",
+      "controls": [
+        "testSplit"
+      ]
+    },
+    "restoreRun": {
+      "topic": "training-results.html#archive",
+      "controls": [
+        "restoreRun"
+      ]
+    },
+    "signalLegend": {
+      "topic": "training-plots.html#scale",
+      "controls": [
+        "signalLegend"
+      ]
+    },
+    "trainPrototype": {
+      "topic": "training-results.html#structure",
+      "controls": [
+        "trainPrototype"
+      ]
+    },
+    "TrainingPlot::addAction/select-point": {
+      "topic": "training-data.html#spikes",
+      "controls": []
+    }
+  },
+  "local": {
+    "windows": true,
+    "qt": "5.15.2",
+    "programs": {
+      "portal": "4ec624f3590418382920be8e030256078a3cd8f743e1954aeb4e192b5d2bf94a",
+      "driver": "0e193c6843698beb323b4d1f74db141e537136fe4488a9ab862a497f9ccef4fd",
+      "console": "4718b0ea2f3f73151f1051c8f4ef71fdca56e504f319613cb54c819a1ab7f58b",
+      "gui": "7ee53759b11ceb63ebd46370fb0f517f2f32db6b1034f06d8f7efaf347ef5758"
+    },
+    "console": {
+      "keys": 34,
+      "ru": {
+        "options": 34,
+        "files": {
+          "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c",
+          "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+          "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d"
+        },
+        "events": {
+          "PGenerator": [],
+          "CSNM": [
+            817,
+            2417
+          ],
+          "IaF": [
+            820,
+            2420
+          ]
+        },
+        "ticks": 3200
+      },
+      "en": {
+        "options": 34,
+        "files": {
+          "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c",
+          "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+          "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d"
+        },
+        "events": {
+          "PGenerator": [],
+          "CSNM": [
+            817,
+            2417
+          ],
+          "IaF": [
+            820,
+            2420
+          ]
+        },
+        "ticks": 3200
+      }
+    },
+    "dialogs": {
+      "ru": {
+        "language": "ru",
+        "model_time_us": 667000,
+        "topics": [
+          "training.html#catalog",
+          "training.html#create",
+          "training.html#files",
+          "training-protocols.html#compare",
+          "training-protocols.html#compare",
+          "training-protocols.html#single",
+          "training-data.html#encoding",
+          "training-controls.html#more",
+          "training-data.html#spikes",
+          "training-data.html#spikes",
+          "training-controls.html#keys",
+          "training-controls.html#keys",
+          "training-controls.html#keys",
+          "training-controls.html#keys",
+          "training-plots.html#signal1",
+          "training-plots.html#scale"
+        ],
+        "captures": [
+          "catalog-help",
+          "toolbar-help",
+          "protocol-help",
+          "dataset-menu",
+          "overlap-help",
+          "input-help",
+          "paused-help",
+          "wave-help"
+        ],
+        "pages": {
+          "training-controls.html": "79022163a20dbb72db0b1f555e2f6891edde2ba269a540a8abbd58281356fe92",
+          "training-data.html": "c0b4594f33fd44232df0b6e5bffedcfdd32e2ddb8c667b2d3eeaa6ff9e16115f",
+          "training-plots.html": "649819defcc514159889ac136be4ce24bedcdca330f1732647793ae24c46e59c",
+          "training-protocols.html": "d934def3c87f58dc396740659532a59a3eee014a6c0d332356aed720ec94cfc9",
+          "training.html": "55810e4882d8b4bbe029f4358faf9fc82c83b302b5dd4be8ad3d8fb543954cf9"
+        },
+        "driver_sha256": "0e193c6843698beb323b4d1f74db141e537136fe4488a9ab862a497f9ccef4fd",
+        "total": 136,
+        "logSha256": "e0aad1d3dbdc9b25f06aac195d6d77e964d7324e63e6800f7e41ca79b392de1e",
+        "screens": {
+          "catalog-help": "f0a2ac4cb71e71617b00de7c3c6f413a8b7c6a39c67362c92790c437fdb35d5c",
+          "dataset-menu": "01bb02856b177e9f70825d0ead7d24780becaa7d42d4eb47f68c66d561abc2aa",
+          "input-help": "6c2aa8f4dfd5826e905dd7a27abf81b4098e483e6a9194e35092fc3e1027c8d4",
+          "overlap-help": "6c2aa8f4dfd5826e905dd7a27abf81b4098e483e6a9194e35092fc3e1027c8d4",
+          "paused-help": "5e914585c6fdf4526421eeb37fbabdc81600f2ed5f47bc7b89c720f864929142",
+          "protocol-help": "58a9ffdb49b15054a8dcf260acaf796eee9b4adac6a23726196c00888c599908",
+          "toolbar-help": "66c024c1036a7de6a43e6056ee5e355b4203c05347bc31475fe673280ffaeb6f",
+          "wave-help": "1f3b9ba246993b058dd49191846864f60ef5415ee643dbbe2abef440fd7ce7c8"
+        }
+      },
+      "en": {
+        "language": "en",
+        "model_time_us": 667000,
+        "topics": [
+          "training.html#catalog",
+          "training.html#create",
+          "training.html#files",
+          "training-protocols.html#compare",
+          "training-protocols.html#compare",
+          "training-protocols.html#single",
+          "training-data.html#encoding",
+          "training-controls.html#more",
+          "training-data.html#spikes",
+          "training-data.html#spikes",
+          "training-controls.html#keys",
+          "training-controls.html#keys",
+          "training-controls.html#keys",
+          "training-controls.html#keys",
+          "training-plots.html#signal1",
+          "training-plots.html#scale"
+        ],
+        "captures": [
+          "catalog-help",
+          "toolbar-help",
+          "protocol-help",
+          "dataset-menu",
+          "overlap-help",
+          "input-help",
+          "paused-help",
+          "wave-help"
+        ],
+        "pages": {
+          "training-controls.html": "c93e319da426c7a6df1337eb2353a14c05f4a540d939739454407d586048027d",
+          "training-data.html": "ae1a3600b0e88e71dfe0a0046f3986b8ea165810b05aa54c03785a646987e29d",
+          "training-plots.html": "02d6142f5ee0588e0c5f8dcc1408886895c3626fa62ea127c4d9b63173b020b6",
+          "training-protocols.html": "dff388bd4ec1e1a7bbff42871460be837ac23cf0fd3fca97575e63086060c49d",
+          "training.html": "f20dd6002ceb44ebcde05dd2082fc70d746ac8f7774fe2f0dc659b01a78d92bb"
+        },
+        "driver_sha256": "0e193c6843698beb323b4d1f74db141e537136fe4488a9ab862a497f9ccef4fd",
+        "total": 136,
+        "logSha256": "419ebcda10bced8bb49335aac96d4c3302daef7b7496a452ad653d9c1db009f1",
+        "screens": {
+          "catalog-help": "52de2235b2203cb7f2683acb90db51d7dbe4f13557ac92f0012d82eeb244e846",
+          "dataset-menu": "a01bd20f37453c8cc65a0bff1ebe4711010a20fa664b63dd4f520e825785c6d7",
+          "input-help": "128d193d2138f7d07b12bb7759f5755665e9bc50c8df7c51b8f7f80fb6673a99",
+          "overlap-help": "79474bf3babff9c90fd05db56c520216659f43383f6963aa301c33f94c3053f8",
+          "paused-help": "7071b2508890e7001330306514b88bbcd6d66f37452422dd112247b3efffbda3",
+          "protocol-help": "d0bc7f770eb032c7cd35c6c162bcf7942ac11af80ee0b3eaeeb70bd38beff4f0",
+          "toolbar-help": "8e162f3d781356814814f9651d663de2999f98643a2581111c41a15a354dbff7",
+          "wave-help": "f5512c1f337275b2ca3b2a1e84b777f4e8aa14ef75c29922b8f5fdafce540dfc"
+        }
+      }
+    },
+    "browsers": {
+      "chromium": {
+        "browser": "chromium",
+        "status": "passed",
+        "pages": 34,
+        "figures": {
+          "catalog": [
+            2732,
+            1450
+          ],
+          "spikes": [
+            2732,
+            1450
+          ],
+          "initialStructure": [
+            2732,
+            1450
+          ],
+          "scale": [
+            2732,
+            1450
+          ],
+          "structure": [
+            2732,
+            1450
+          ],
+          "iterations": [
+            2732,
+            1450
+          ],
+          "recognition": [
+            2732,
+            1450
+          ],
+          "threshold": [
+            2732,
+            1450
+          ],
+          "archive": [
+            2732,
+            1450
+          ],
+          "steps": [
+            2732,
+            1450
+          ]
+        },
+        "headings": 384,
+        "keys": 34,
+        "links": 123,
+        "requests": [
+          "/",
+          "/archive/Fig5.json",
+          "/guide.css",
+          "/guide.js",
+          "/guide.json",
+          "/guide/archive.png",
+          "/guide/catalog.png",
+          "/guide/initialStructure.png",
+          "/guide/iterations.png",
+          "/guide/recognition.png",
+          "/guide/scale.png",
+          "/guide/spikes.png",
+          "/guide/steps.png",
+          "/guide/structure.png",
+          "/guide/threshold.png",
+          "/plot.js",
+          "/portal.css",
+          "/portal.js"
+        ],
+        "screens": {
+          "contents": "667baa812ea1c21938580a751182bac0e93523126b29ba75a7c3da067e4b8eb6",
+          "compact": "3499d465498ff8d7076bc341fa778b35a24d96059888ba275fb66a1942949dbd",
+          "console": "c7f522397a47ccb35dd1ec61ac89a10cef6e412224663772019017d80013a4a6",
+          "search": "4842b17f41dd4ceb53ea485df5aa9dca921b0a39cfa7d39403afa4b5fe5e1ee4"
+        },
+        "guideSha256": "1b4bdecddf0301b59c3e4d474494adb0eca428a20354322da311d3a26a81e29a"
+      },
+      "firefox": {
+        "browser": "firefox",
+        "status": "passed",
+        "pages": 34,
+        "figures": {
+          "catalog": [
+            2732,
+            1450
+          ],
+          "spikes": [
+            2732,
+            1450
+          ],
+          "initialStructure": [
+            2732,
+            1450
+          ],
+          "scale": [
+            2732,
+            1450
+          ],
+          "structure": [
+            2732,
+            1450
+          ],
+          "iterations": [
+            2732,
+            1450
+          ],
+          "recognition": [
+            2732,
+            1450
+          ],
+          "threshold": [
+            2732,
+            1450
+          ],
+          "archive": [
+            2732,
+            1450
+          ],
+          "steps": [
+            2732,
+            1450
+          ]
+        },
+        "headings": 384,
+        "keys": 34,
+        "links": 123,
+        "requests": [
+          "/",
+          "/archive/Fig5.json",
+          "/guide.css",
+          "/guide.js",
+          "/guide.json",
+          "/guide/archive.png",
+          "/guide/catalog.png",
+          "/guide/initialStructure.png",
+          "/guide/iterations.png",
+          "/guide/recognition.png",
+          "/guide/scale.png",
+          "/guide/spikes.png",
+          "/guide/steps.png",
+          "/guide/structure.png",
+          "/guide/threshold.png",
+          "/plot.js",
+          "/portal.css",
+          "/portal.js"
+        ],
+        "screens": {
+          "contents": "83bcbcdf8b7bd8b45901d65e2de919ced79ab371a02891a04f738623dc521d57",
+          "compact": "532185795be6482b50699f0f05b704dc0b30505d34e491e11cf79dc9c14b1a1c",
+          "console": "cb4f2ce885db137674f8dfb6a7938c988f44f07cd331193bf0b26931eb9715aa",
+          "search": "618fb59466ba3c489a77f88e6a8fc4c3a164e1659e4b53e87be9c35a2436e9f9"
+        },
+        "guideSha256": "1b4bdecddf0301b59c3e4d474494adb0eca428a20354322da311d3a26a81e29a"
+      }
+    }
+  },
+  "hosts": {
+    "L11": {
+      "windows": false,
+      "qt": "5.15.3",
+      "programs": {
+        "gui": "fb992fb0d1643021a32cf55c0b47fa6c103e93f54d128c8715ac9ecf86c7469f",
+        "console": "5393c5c378cc04c70fa57a72cfd207ccf348498ca9051be95ac06261da1123c1",
+        "driver": "4de6b0538bf728f603ba696d936416d37ae1b1662926e51e7f33f339daf3dd73",
+        "portal": "59b9983bd42369fff0010a6acf199d7a5c018ef11b94a30687be158283737f6a"
+      },
+      "console": {
+        "keys": 34,
+        "ru": {
+          "options": 33,
+          "files": {
+            "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4",
+            "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+            "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118"
+          },
+          "events": {
+            "PGenerator": [],
+            "CSNM": [
+              817,
+              2417
+            ],
+            "IaF": [
+              820,
+              2420
+            ]
+          },
+          "ticks": 3200
+        },
+        "en": {
+          "options": 33,
+          "files": {
+            "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4",
+            "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+            "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118"
+          },
+          "events": {
+            "PGenerator": [],
+            "CSNM": [
+              817,
+              2417
+            ],
+            "IaF": [
+              820,
+              2420
+            ]
+          },
+          "ticks": 3200
+        }
+      },
+      "dialogs": {
+        "ru": {
+          "language": "ru",
+          "model_time_us": 667000,
+          "topics": [
+            "training.html#catalog",
+            "training.html#create",
+            "training.html#files",
+            "training-protocols.html#compare",
+            "training-protocols.html#compare",
+            "training-protocols.html#single",
+            "training-data.html#encoding",
+            "training-controls.html#more",
+            "training-data.html#spikes",
+            "training-data.html#spikes",
+            "training-controls.html#keys",
+            "training-controls.html#keys",
+            "training-controls.html#keys",
+            "training-controls.html#keys",
+            "training-plots.html#signal1",
+            "training-plots.html#scale"
+          ],
+          "captures": [
+            "catalog-help",
+            "toolbar-help",
+            "protocol-help",
+            "dataset-menu",
+            "overlap-help",
+            "input-help",
+            "paused-help",
+            "wave-help"
+          ],
+          "pages": {
+            "training-controls.html": "79022163a20dbb72db0b1f555e2f6891edde2ba269a540a8abbd58281356fe92",
+            "training-data.html": "c0b4594f33fd44232df0b6e5bffedcfdd32e2ddb8c667b2d3eeaa6ff9e16115f",
+            "training-plots.html": "649819defcc514159889ac136be4ce24bedcdca330f1732647793ae24c46e59c",
+            "training-protocols.html": "d934def3c87f58dc396740659532a59a3eee014a6c0d332356aed720ec94cfc9",
+            "training.html": "55810e4882d8b4bbe029f4358faf9fc82c83b302b5dd4be8ad3d8fb543954cf9"
+          },
+          "driver_sha256": "4de6b0538bf728f603ba696d936416d37ae1b1662926e51e7f33f339daf3dd73",
+          "total": 136,
+          "logSha256": "e0aad1d3dbdc9b25f06aac195d6d77e964d7324e63e6800f7e41ca79b392de1e",
+          "screens": {
+            "catalog-help": "8d45e0a29d15d2813bc7954723d2fcb8947238b752489d28d814040795165081",
+            "dataset-menu": "25ada1d6baa467f07b8ad345eae087bed9d68e9440433cfa67025033b263ef42",
+            "input-help": "f597ce49a6f970088bd3c325045f6a0bffff28e719ef5e211fdb1b68f59c19c5",
+            "overlap-help": "6ea1ae6e4c0668c3b8a6c9e348d75c2a09f051f768de80c16c145222af10c04b",
+            "paused-help": "2cf5199a54d42cf28b977456de5304e1a82ac7ad3dbc5ee02342ea2fb0fa771f",
+            "protocol-help": "675b370726f6268b286f7ea77b6861eb0600ce902e07b625dd3d72eebdf8989a",
+            "toolbar-help": "ee9e491822da80199969b533e75cda3a2c52ff09d512d6df802db53605ccfd49",
+            "wave-help": "84d40395d4a3320c3a6b7ff16ae81052f139a017b730b54e9373d6c6b7ab8f60"
+          }
+        },
+        "en": {
+          "language": "en",
+          "model_time_us": 667000,
+          "topics": [
+            "training.html#catalog",
+            "training.html#create",
+            "training.html#files",
+            "training-protocols.html#compare",
+            "training-protocols.html#compare",
+            "training-protocols.html#single",
+            "training-data.html#encoding",
+            "training-controls.html#more",
+            "training-data.html#spikes",
+            "training-data.html#spikes",
+            "training-controls.html#keys",
+            "training-controls.html#keys",
+            "training-controls.html#keys",
+            "training-controls.html#keys",
+            "training-plots.html#signal1",
+            "training-plots.html#scale"
+          ],
+          "captures": [
+            "catalog-help",
+            "toolbar-help",
+            "protocol-help",
+            "dataset-menu",
+            "overlap-help",
+            "input-help",
+            "paused-help",
+            "wave-help"
+          ],
+          "pages": {
+            "training-controls.html": "c93e319da426c7a6df1337eb2353a14c05f4a540d939739454407d586048027d",
+            "training-data.html": "ae1a3600b0e88e71dfe0a0046f3986b8ea165810b05aa54c03785a646987e29d",
+            "training-plots.html": "02d6142f5ee0588e0c5f8dcc1408886895c3626fa62ea127c4d9b63173b020b6",
+            "training-protocols.html": "dff388bd4ec1e1a7bbff42871460be837ac23cf0fd3fca97575e63086060c49d",
+            "training.html": "f20dd6002ceb44ebcde05dd2082fc70d746ac8f7774fe2f0dc659b01a78d92bb"
+          },
+          "driver_sha256": "4de6b0538bf728f603ba696d936416d37ae1b1662926e51e7f33f339daf3dd73",
+          "total": 136,
+          "logSha256": "419ebcda10bced8bb49335aac96d4c3302daef7b7496a452ad653d9c1db009f1",
+          "screens": {
+            "catalog-help": "288bf1d8ae5e1744927c53615ed79a8f72d8160f274d6c683a014d7cfb8bde5b",
+            "dataset-menu": "7fdc55dcb9de30f5880d7039b339bcf2a304cf94517c9719217ef6d878161def",
+            "input-help": "617ee6b79c387f39dfb6ff290fd80b04303e3d59c328849da6c4f6a2bcb0651e",
+            "overlap-help": "a40327476249b49d70564e06f11fc58b4d9ba2c2844fd92852acadd8ad3a01be",
+            "paused-help": "b2df5e6592e59c22c10f5ab7ca5bc6a7d153f2ef10015f1e1cd0bd4af04cc9c5",
+            "protocol-help": "c8dd95ce0b7f789fb841e9014aecc7b80ffecbee2f1d2ec9544c3ebcaba65948",
+            "toolbar-help": "36024214361f891a78465cf12f5b18c5e68d327fdd51ad9c401b39083882b9c3",
+            "wave-help": "4d9dc5ca8f838d7a80cdf306299fdb00760196d168146df0f98e8f766afcbc4a"
+          }
+        }
+      },
+      "browserErrors": {
+        "chromium": "Unexpected pilot data directory or file type",
+        "firefox": "Unexpected pilot data directory or file type"
+      },
+      "pilotFiles": {
+        "data/Fig5.dat": "e7df9ac4ae9dc050b42a0226b72cf6d489fe98877ef28bfdeae2ee68aaee928f",
+        "data/Fig5.json": "503f91e82da5d13a3af512d93aa7b77015d6a25a829276c726b01ed00204f6c9",
+        "data/Iris2022.json": "fd4f6df3e8fceaaf2bc37eb3372c5e001a8d87f0ae4a00b6d84c801e987c383e"
+      },
+      "browsers": {
+        "chromium": {
+          "browser": "chromium",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 384,
+          "keys": 34,
+          "links": 123,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "b480f2d5ab8b5d9ab067e76e5daaad00ac435f4fbe88b641d4f020a04d85351f",
+            "compact": "bb93b351a2a59202b4f61eee2434b5f210cec6c8a0f4c40ca16f36c44da6c49d",
+            "console": "b8627f389665db2691f5bbb3ddaf9fdd75bd15ee56f097c887c351137a18ab42",
+            "search": "609955ec549ffcaf3299ca75e1783c0d37219e2c653437381b52a5a7a25f79d3"
+          },
+          "guideSha256": "1b4bdecddf0301b59c3e4d474494adb0eca428a20354322da311d3a26a81e29a"
+        },
+        "firefox": {
+          "browser": "firefox",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 384,
+          "keys": 34,
+          "links": 123,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "e71b8c22bb419066968514c6ee42000377014192a7f86efdfd00c2ef9e263c08",
+            "compact": "31875449eb28eb9f785e1f5501494edc6e55eec92a943e4204c33ec17e69ed98",
+            "console": "ec4812cd322ddcd279c137992f2ce69a4c6dfb7d55ac692075a694d3813ce9b0",
+            "search": "0699eb029d1ee05632a42938b34ad4f135ee516daa5f4edb63db3e3cf102c42e"
+          },
+          "guideSha256": "1b4bdecddf0301b59c3e4d474494adb0eca428a20354322da311d3a26a81e29a"
+        }
+      },
+      "reportsSha256": "b4bafa50e197e827b416ae9896ee056b3ebd30492ef3398d7b0c8789b3441663",
+      "inputsSha256": "b75da7fba433415dc0cb2419c794af41e3227d4ed45778f7d14ee874a79ce0a7",
+      "compilerSha256": "dcf48a91e141425ef4a21dd7f3c4f2555f789be43bc976c54a86657215b43568",
+      "initialInputsSha256": "5e5f1edd3a593ffb90fb2f6c9a89250a8f9bfb07b4cde928a5aa0570a2d2a2a9",
+      "donorsSha256": "84287f5ca91c0b2bc37137fcb930e28c356e3a1eb1cda55b8ad4d881dd122cdd",
+      "initial": {
+        "status": "passed",
+        "logSha256": "df0cab9c0f95edca61c7a994fc38eab22a0eb3de3da924d4b694be9985ed06ab",
+        "eventsSha256": "d0522226756b3d6765401a838dfecf3d4224b85a094753c2481527453b957615"
+      },
+      "builds": {
+        "NeuroModelerConsole": 2,
+        "NeuroModeler": 27
+      }
+    },
+    "L12": {
+      "windows": false,
+      "qt": "6.2.4",
+      "programs": {
+        "gui": "ae5be0b55c6068dc2aec979641527266eda960123b80a53249a61412ab59b25b",
+        "console": "6e9bb5d463d83eb7ec76d44b09c9e3a36393f1ed33152d9f0b999285751795ac",
+        "driver": "b57c463ab9706f47cfcf8710b74e10370b4ca738de8b19feb9ef50c2e6b5744b",
+        "portal": "e665325b28eebd938745a028d79b01accd33ba3090cec444c7f427bf6d72b9e2"
+      },
+      "console": {
+        "keys": 34,
+        "ru": {
+          "options": 33,
+          "files": {
+            "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4",
+            "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+            "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118"
+          },
+          "events": {
+            "PGenerator": [],
+            "CSNM": [
+              817,
+              2417
+            ],
+            "IaF": [
+              820,
+              2420
+            ]
+          },
+          "ticks": 3200
+        },
+        "en": {
+          "options": 33,
+          "files": {
+            "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4",
+            "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+            "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118"
+          },
+          "events": {
+            "PGenerator": [],
+            "CSNM": [
+              817,
+              2417
+            ],
+            "IaF": [
+              820,
+              2420
+            ]
+          },
+          "ticks": 3200
+        }
+      },
+      "dialogs": {
+        "ru": {
+          "language": "ru",
+          "model_time_us": 667000,
+          "topics": [
+            "training.html#catalog",
+            "training.html#create",
+            "training.html#files",
+            "training-protocols.html#compare",
+            "training-protocols.html#compare",
+            "training-protocols.html#single",
+            "training-data.html#encoding",
+            "training-controls.html#more",
+            "training-data.html#spikes",
+            "training-data.html#spikes",
+            "training-controls.html#keys",
+            "training-controls.html#keys",
+            "training-controls.html#keys",
+            "training-controls.html#keys",
+            "training-plots.html#signal1",
+            "training-plots.html#scale"
+          ],
+          "captures": [
+            "catalog-help",
+            "toolbar-help",
+            "protocol-help",
+            "dataset-menu",
+            "overlap-help",
+            "input-help",
+            "paused-help",
+            "wave-help"
+          ],
+          "pages": {
+            "training-controls.html": "79022163a20dbb72db0b1f555e2f6891edde2ba269a540a8abbd58281356fe92",
+            "training-data.html": "c0b4594f33fd44232df0b6e5bffedcfdd32e2ddb8c667b2d3eeaa6ff9e16115f",
+            "training-plots.html": "649819defcc514159889ac136be4ce24bedcdca330f1732647793ae24c46e59c",
+            "training-protocols.html": "d934def3c87f58dc396740659532a59a3eee014a6c0d332356aed720ec94cfc9",
+            "training.html": "55810e4882d8b4bbe029f4358faf9fc82c83b302b5dd4be8ad3d8fb543954cf9"
+          },
+          "driver_sha256": "b57c463ab9706f47cfcf8710b74e10370b4ca738de8b19feb9ef50c2e6b5744b",
+          "total": 136,
+          "logSha256": "e0aad1d3dbdc9b25f06aac195d6d77e964d7324e63e6800f7e41ca79b392de1e",
+          "screens": {
+            "catalog-help": "a5e81a17805b25168d51ea6ef39099746f5b5adb9a588de1ed34201c9d6e3c73",
+            "dataset-menu": "53626f14026f05d1632cab636b2cafcee8c3e281a351fd212355bbbbb3c755e8",
+            "input-help": "7d5893ac7d20d7943565b350a7e236cf075be7ef5b2e1a5666c3853e4928a1ff",
+            "overlap-help": "23ccf56945bf556350baf3ba77961364b19084a988916f0859883a9de752bf71",
+            "paused-help": "928ceb8083b5dd1eb58eac7406ad4f92e0dad24f7b76b000e32dcad07874f4ec",
+            "protocol-help": "e6e127de493b38cfe2dbc6b033ba6b1d5f521565dbe0ed79639f759857055f80",
+            "toolbar-help": "46ade11244b45b76fadd470caf84e6a3243e4ec892298ba063fad5ba7fd83e3d",
+            "wave-help": "e51403c642446fda8b0b4e0cb9231631cb83a3937e063d730f3f9a2531d911af"
+          }
+        },
+        "en": {
+          "language": "en",
+          "model_time_us": 667000,
+          "topics": [
+            "training.html#catalog",
+            "training.html#create",
+            "training.html#files",
+            "training-protocols.html#compare",
+            "training-protocols.html#compare",
+            "training-protocols.html#single",
+            "training-data.html#encoding",
+            "training-controls.html#more",
+            "training-data.html#spikes",
+            "training-data.html#spikes",
+            "training-controls.html#keys",
+            "training-controls.html#keys",
+            "training-controls.html#keys",
+            "training-controls.html#keys",
+            "training-plots.html#signal1",
+            "training-plots.html#scale"
+          ],
+          "captures": [
+            "catalog-help",
+            "toolbar-help",
+            "protocol-help",
+            "dataset-menu",
+            "overlap-help",
+            "input-help",
+            "paused-help",
+            "wave-help"
+          ],
+          "pages": {
+            "training-controls.html": "c93e319da426c7a6df1337eb2353a14c05f4a540d939739454407d586048027d",
+            "training-data.html": "ae1a3600b0e88e71dfe0a0046f3986b8ea165810b05aa54c03785a646987e29d",
+            "training-plots.html": "02d6142f5ee0588e0c5f8dcc1408886895c3626fa62ea127c4d9b63173b020b6",
+            "training-protocols.html": "dff388bd4ec1e1a7bbff42871460be837ac23cf0fd3fca97575e63086060c49d",
+            "training.html": "f20dd6002ceb44ebcde05dd2082fc70d746ac8f7774fe2f0dc659b01a78d92bb"
+          },
+          "driver_sha256": "b57c463ab9706f47cfcf8710b74e10370b4ca738de8b19feb9ef50c2e6b5744b",
+          "total": 136,
+          "logSha256": "419ebcda10bced8bb49335aac96d4c3302daef7b7496a452ad653d9c1db009f1",
+          "screens": {
+            "catalog-help": "11995fbbbe88b008ad746c9619af7bd9f674b7a3ebe8060e895e24f74f5d21e6",
+            "dataset-menu": "18e950fa7e4ab243e5dff2dc6cb6ada88ed3a9a1389a7f0dc4bed32aeace24a7",
+            "input-help": "21c121f3880d502cdd186fba5bcac445a76d8f79eac9b04e8c0b4c2f110723f4",
+            "overlap-help": "42a74437d08400fa1ab95776d0c03490e9f291a2da545d74d02484222c00bbfb",
+            "paused-help": "1582d882cbd778fc68d5f263d5c98ab7f759a50a0cc502278ba97b38de3e0ef1",
+            "protocol-help": "0b6e25c4063ad2b90e15bb0273118539c9754350ee7c9338cfed810cd84653ca",
+            "toolbar-help": "94bbac3ff275ee17b23b01c51f7034d58454630d1d28cb5d39fe645154391eb6",
+            "wave-help": "2ffb7683932ff86ab767b083341267ced91fb234e3969be3d8e18c4f44a75c1c"
+          }
+        }
+      },
+      "browserErrors": {
+        "chromium": "Unexpected pilot data directory or file type",
+        "firefox": "Unexpected pilot data directory or file type"
+      },
+      "pilotFiles": {
+        "data/Fig5.dat": "e7df9ac4ae9dc050b42a0226b72cf6d489fe98877ef28bfdeae2ee68aaee928f",
+        "data/Fig5.json": "503f91e82da5d13a3af512d93aa7b77015d6a25a829276c726b01ed00204f6c9",
+        "data/Iris2022.json": "fd4f6df3e8fceaaf2bc37eb3372c5e001a8d87f0ae4a00b6d84c801e987c383e"
+      },
+      "browsers": {
+        "chromium": {
+          "browser": "chromium",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 384,
+          "keys": 34,
+          "links": 123,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "b480f2d5ab8b5d9ab067e76e5daaad00ac435f4fbe88b641d4f020a04d85351f",
+            "compact": "bb93b351a2a59202b4f61eee2434b5f210cec6c8a0f4c40ca16f36c44da6c49d",
+            "console": "b8627f389665db2691f5bbb3ddaf9fdd75bd15ee56f097c887c351137a18ab42",
+            "search": "609955ec549ffcaf3299ca75e1783c0d37219e2c653437381b52a5a7a25f79d3"
+          },
+          "guideSha256": "1b4bdecddf0301b59c3e4d474494adb0eca428a20354322da311d3a26a81e29a"
+        },
+        "firefox": {
+          "browser": "firefox",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 384,
+          "keys": 34,
+          "links": 123,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "e71b8c22bb419066968514c6ee42000377014192a7f86efdfd00c2ef9e263c08",
+            "compact": "31875449eb28eb9f785e1f5501494edc6e55eec92a943e4204c33ec17e69ed98",
+            "console": "ec4812cd322ddcd279c137992f2ce69a4c6dfb7d55ac692075a694d3813ce9b0",
+            "search": "0699eb029d1ee05632a42938b34ad4f135ee516daa5f4edb63db3e3cf102c42e"
+          },
+          "guideSha256": "1b4bdecddf0301b59c3e4d474494adb0eca428a20354322da311d3a26a81e29a"
+        }
+      },
+      "reportsSha256": "cd7248a523dc3f5b4fc96adfade99391a422992a4f3d047c0823ade3a1dcbb97",
+      "inputsSha256": "b75da7fba433415dc0cb2419c794af41e3227d4ed45778f7d14ee874a79ce0a7",
+      "compilerSha256": "dcf48a91e141425ef4a21dd7f3c4f2555f789be43bc976c54a86657215b43568",
+      "initialInputsSha256": "5e5f1edd3a593ffb90fb2f6c9a89250a8f9bfb07b4cde928a5aa0570a2d2a2a9",
+      "donorsSha256": "55acb9df9aa8ad1ad67298dd94656bfc38ead812063792a3ad0348ce14c54e61",
+      "initial": {
+        "status": "timeout",
+        "logSha256": "00493e4715eb900f6f2a77da01812395c1d64d9bb68628a724e9d68694820516",
+        "eventsSha256": "d0522226756b3d6765401a838dfecf3d4224b85a094753c2481527453b957615"
+      },
+      "builds": {
+        "NeuroModelerConsole": 2,
+        "NeuroModeler": 27
+      }
+    }
+  }
+}

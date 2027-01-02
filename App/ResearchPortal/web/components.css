@@ -1,0 +1,64 @@
+#components{overflow-wrap:anywhere;--cpGap:clamp(14px,1.7vw,22px)}
+#componentsTitle:focus,#componentCount:focus{outline:none}
+#componentsBody,.cpLead,.cpLeft,.cpSummary,.cpGroup,.cpFilters,.cpCard,.cpProp,.cpPropertyList,.cpProps,.cpLimits{
+  display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;min-width:0
+}
+#componentsBody{margin-top:17px;gap:var(--cpGap)}
+#components .panel{padding:var(--cpGap);min-width:0}
+#components h2,#components h3{line-height:1.35}
+.cpLayout,.cpList,.cpFiltersRow{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr);gap:var(--cpGap);align-items:start}
+.cpLeft,.cpProps{gap:var(--cpGap)}
+.cpLead{gap:6px;max-width:83ch}
+.cpNote,.cpMeta,.cpUnit,.cpIds{font-size:14px;color:var(--muted)}
+.cpFiltersRow{grid-template-columns:1fr 1.2fr 2fr;gap:14px}
+.cpLabel{display:grid;min-width:0;gap:6px;font-size:14px;font-weight:600}
+.cpLabel input,.cpLabel select{font:400 16px/1.35 "Segoe UI",Arial,sans-serif;min-height:44px;width:100%;min-width:0;padding:8px 11px;background:white;color:var(--ink);border:1px solid #aebfba;border-radius:8px}
+.cpLabel input::placeholder{color:var(--muted)}
+.cpTools,.cpMeta,.cpHits,.cpUnit{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap}
+.cpTools a,.cpHits a,.cpAll{font-size:15px}
+.cpTools .cpLabel{flex:1 1 270px;max-width:560px}
+.cpTag{font-size:13px;font-weight:600;background:var(--mint);color:var(--strong);border-radius:6px;padding:4px 9px}
+.cpLimited{background:#fff0e7;color:#8e3816}
+.cpList{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.cpMeta{justify-content:space-between;font-weight:600}
+.cpCard{grid-template-rows:auto auto auto 1fr auto;gap:9px}
+.cpCard h2{font-size:19px}
+.cpCard h2 a,.cpProp h3 a{text-decoration:none}
+.cpCard h2 a:hover,.cpProp h3 a:hover{text-decoration:underline}
+.cpCard p:not(.cpNote){font-size:15px}
+.cpCard a,.cpProp a{width:fit-content;max-width:100%}
+.cpHits{border-top:1px solid var(--stroke);padding-top:10px;gap:6px 12px}
+.cpAll{align-self:end;margin-top:5px}
+.cpLimits{border-left:3px solid #86bbac;padding:3px 0 3px 13px;gap:5px}
+.cpLimits strong,.cpUnit strong{color:var(--strong);font-size:14px}
+.cpUnit{gap:7px}
+.cpUnit span{font-size:16px;color:var(--ink)}
+.cpIds{display:grid;grid-template-columns:1fr 1.3fr;gap:7px;margin:0;padding:13px 0;border-block:1px solid var(--stroke)}
+.cpIds dd{margin:0;color:var(--ink);font-weight:600}
+.cpGroup h2{font-size:18px}
+.cpPropertyList{gap:18px}
+.cpCount{font-weight:600;color:var(--strong);font-variant-numeric:tabular-nums}
+.cpChosen{display:block;color:var(--muted);font-size:14px;font-weight:400;margin-top:3px}
+#componentFamily{text-overflow:ellipsis}
+.cpProps{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+#componentSelected{border-top:4px solid var(--green)}
+#componentSelected a[aria-current]{color:var(--ink);text-decoration:none}
+#componentPages{justify-content:center}
+#componentPages a{text-decoration:none;min-width:100px}
+@media(max-width:980px){
+  .cpList{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cpFiltersRow{grid-template-columns:1fr 1fr}
+  .cpFiltersRow label:last-child{grid-column:1/-1}
+}
+@media(max-width:750px){
+  .cpLayout,.cpProps{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:570px){
+  .cpList,.cpFiltersRow{grid-template-columns:minmax(0,1fr)}
+  .cpCard{gap:8px}
+  .cpLabel select{font-size:15px;white-space:normal;height:auto;padding:8px 5px}
+  #components .panel{padding:14px}
+  #componentsTitle{font-size:26px}
+  .cpHits a,.cpAll,.cpTools a{padding:5px 0}
+  #componentPages a{padding:8px}
+}

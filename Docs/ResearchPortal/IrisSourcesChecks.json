@@ -1,0 +1,469 @@
+{
+  "status": "passed",
+  "checks": [
+    "09.01",
+    "09.02"
+  ],
+  "revision": "6ac90cc5ff5ddeaa3975fe9d91232c1bd07b17f9",
+  "report": "IrisSources.md",
+  "report_sha256": "8091002011b352b08ae957351f2e01f9ccb09266bc58f8e040f3a44fea22fc8f",
+  "sourceReportSha256": "1a63adde4a1c4b33f9ee1d001725040528113b795f1a50dad35498b189e74637",
+  "sourceCheck": {
+    "status": "passed",
+    "version": 1,
+    "experiment": "Iris2022",
+    "publication": {
+      "doi": "10.1088/1742-6596/2388/1/012036",
+      "page": 5,
+      "table": 1,
+      "sha256": "cfce6346eeebc7f9db8e23d2904e14dc801f31bde15173532948e376dbad2a74",
+      "publishedErrors": [
+        28,
+        20,
+        13,
+        12,
+        12,
+        8,
+        10,
+        18,
+        26,
+        37,
+        43,
+        49,
+        50,
+        43
+      ],
+      "meanPatternErrors": 20
+    },
+    "website": {
+      "sha256": "cd8823a6971eb939d1b3b0cda411c3c14217228833449d6e8bac705b6a832119",
+      "members": {
+        "Data/author-stages.json": "d77cfa94595b521441b6f6ac0d22d26cf72148f1f61a192b8f9a939a49c4e182",
+        "Data/IrisCompatibility/Iris2022.json": "09e8c40289110049973b10cab5eca704a990d00094519ba8f1eff9fa7e60d4c3"
+      },
+      "authorOrigin": "Bin/Configs/StructuralTraining/Catalog/catalog.json · Iris2022.recorded"
+    },
+    "reviewSha256": "532583b560f0c50e45a686e14768980c9725881fcbd074635fede51d179b9deb",
+    "recordsSha256": "79d93a191938afe9701306d75a9bb81fcd8c520249f149037dd83c675d310b31",
+    "profileSha256": "a31cdd026679f297deb594cadb10557544fca56b6063154b4b7d7efcb44814ab",
+    "reconstructionSha256": "33fa16bdd73334367f684102be27a9fcbf89dde24024a381097d66e2d243c57b",
+    "decisions": 2100,
+    "structures": 140,
+    "stages": [
+      {
+        "stage": 1,
+        "fp": 5,
+        "fn": 23,
+        "total": 28
+      },
+      {
+        "stage": 2,
+        "fp": 5,
+        "fn": 15,
+        "total": 20
+      },
+      {
+        "stage": 3,
+        "fp": 3,
+        "fn": 10,
+        "total": 13
+      },
+      {
+        "stage": 4,
+        "fp": 3,
+        "fn": 9,
+        "total": 12
+      },
+      {
+        "stage": 5,
+        "fp": 2,
+        "fn": 10,
+        "total": 12
+      },
+      {
+        "stage": 6,
+        "fp": 3,
+        "fn": 5,
+        "total": 8
+      },
+      {
+        "stage": 7,
+        "fp": 5,
+        "fn": 5,
+        "total": 10
+      },
+      {
+        "stage": 8,
+        "fp": 14,
+        "fn": 4,
+        "total": 18
+      },
+      {
+        "stage": 9,
+        "fp": 21,
+        "fn": 5,
+        "total": 26
+      },
+      {
+        "stage": 10,
+        "fp": 29,
+        "fn": 8,
+        "total": 37
+      },
+      {
+        "stage": 11,
+        "fp": 29,
+        "fn": 14,
+        "total": 43
+      },
+      {
+        "stage": 12,
+        "fp": 27,
+        "fn": 22,
+        "total": 49
+      },
+      {
+        "stage": 13,
+        "fp": 27,
+        "fn": 23,
+        "total": 50
+      },
+      {
+        "stage": 14,
+        "fp": 28,
+        "fn": 15,
+        "total": 43
+      }
+    ],
+    "newRun": false,
+    "conclusion": "Суммы ошибок на 14 этапах совпали с таблицей 1. Средний паттерн проверен отдельно.",
+    "scope": "Ответы и структура сверены по двум представлениям сохранённых данных. В таблице статьи приведены только суммы ошибок. Архив сайта содержит выдержку из каталога и отдельную запись реконструкции. Нового расчёта не было."
+  },
+  "consoleWindows": {
+    "actor": "console",
+    "profileSha256": "a31cdd026679f297deb594cadb10557544fca56b6063154b4b7d7efcb44814ab",
+    "inputs": {
+      "input_data.txt": "0567a0d512a8f0d9963dde5422152919c54ca9799da772e620146dc746947b37",
+      "Interface.xml": "f369c570dec6d97453a17f69fbb8ccadfd639436d1bf121493b9f089db8cbea6",
+      "Model_00.xml": "757a76cd5046ee301a11df3c95535dee95f5e94fba411890e0cd6cb6c0064816",
+      "Parameters_00.xml": "2cdeb87b1909c9e31614e082b1ad1f318ec00733014ca79b051e82ee2f5b48f4",
+      "project.ini": "c2ee6af3f74dba142d30063f0b1bb53c5c33287dc939adee82ad355854d26f4e",
+      "README.md": "02a9efbfe0e741a72b461e6fb7f5a9bf1ec04df3c15f7667a260fe79894731e3"
+    },
+    "outputs": {
+      "output_data1.txt": "7836c6982a5b8c248c73b1ed171aae46b1a3b7502050cf05fad53a46c361f321",
+      "output_data2.txt": "8c0086afef97d5fe0579c1a8c6b0cc5f5cd7d58f300cbe5807cbe70c1f5cd5e7",
+      "output_data3.txt": "6c063857766ec3b2a28022a5c2e749f9a157a160370609297422979ecf5b6e26",
+      "output_data4.txt": "0105d85a2e14cfc4817f5fe7ba02c40c1b6a276622a0c578fedf20b4f718229e",
+      "output_data5.txt": "607a7485f8a261a28b530851b53b82bd13efc4283b698788a64b6107d78baa36",
+      "output_data6.txt": "9ae3e22ef3956fa699be3b8880bbce70542f94aeb527ca667a9322da84077026",
+      "output_data7.txt": "5de288480dca6b5bcd924afb3510bb1a6db39b0f0ee48b2c95d4d6e35ad481b1",
+      "output_data8.txt": "49e3f0ed5901c3bcb26aa5527e2296516602a1d89c3f40e2e239bf1c36989d6a",
+      "output_data9.txt": "9f17908ccd1901ac088a3923e0736085eda9c4f260c583ffbea8ca0cd2a285f4",
+      "output_data10.txt": "c036073531979e360542eeec5e7c88ad531e7e201d8458e236bac3b4e4cc8cbe",
+      "output_data11.txt": "c6acc80f0bc2bd4dc8f7f55f3dd35ccc0758e3989684a7fa49631aab844ec06b",
+      "output_data12.txt": "c5c1afa2d59923b9f1f4747bcf74315fca519a406ff975c6f5de47e2a8e3ca15",
+      "output_data13.txt": "303336acb1f34309f0379358e209598fda0a53651299bd48dd276d8c2a6f87ef",
+      "output_data14.txt": "047272a5c8240a4286ef5189ab82f4acc536b263a1eedbd53462bddcdebab505"
+    },
+    "recordsSha256": "79d93a191938afe9701306d75a9bb81fcd8c520249f149037dd83c675d310b31",
+    "decisions": 2100,
+    "structures": 140,
+    "publishedErrors": [
+      28,
+      20,
+      13,
+      12,
+      12,
+      8,
+      10,
+      18,
+      26,
+      37,
+      43,
+      49,
+      50,
+      43
+    ],
+    "first61": 6,
+    "lost51": 9,
+    "equalTotals": {
+      "stages": [
+        4,
+        5
+      ],
+      "errors": 12,
+      "changed": [
+        54,
+        57,
+        73,
+        78,
+        94,
+        134
+      ]
+    },
+    "engine": "f6da852345b927f38cce99b761e559906df28d5a2a747112038c56c40fb669bd",
+    "exitCode": 0,
+    "summarySha256": "5caa0facfbf4937ff69150766d05563437838f11edf664f035b9d0761b07c3d3",
+    "elapsed": 1504.05
+  },
+  "guiWindows": {
+    "actor": "gui",
+    "runId": "20261231-000642-172",
+    "trainingSteps": 92,
+    "pauses": 15,
+    "files": {
+      "progress.json": "a44ba6a2ee0b662d7c4b5df674eb1f984e99a48558672fa9f6704ceed65c7095",
+      "observed.json": "4d5e6fcec9f108dd9852520e8a203288bf0da73f0868566581819dfa42c24f52",
+      "training.json": "0d4f198af0014413168e1c4984623a19f9ce7c8c957907e3a4086adb6a7d89fc"
+    },
+    "modelSeconds": 1460.975,
+    "trainingSeconds": 61.31800000000026,
+    "recordsSha256": "79d93a191938afe9701306d75a9bb81fcd8c520249f149037dd83c675d310b31",
+    "decisions": 2100,
+    "structures": 140,
+    "publishedErrors": [
+      28,
+      20,
+      13,
+      12,
+      12,
+      8,
+      10,
+      18,
+      26,
+      37,
+      43,
+      49,
+      50,
+      43
+    ],
+    "first61": 6,
+    "lost51": 9,
+    "equalTotals": {
+      "stages": [
+        4,
+        5
+      ],
+      "errors": 12,
+      "changed": [
+        54,
+        57,
+        73,
+        78,
+        94,
+        134
+      ]
+    },
+    "driver": "0cc66d7d08c755407cd4e7ed72e0da021cfea801eb931f1cd1adb3dadc7727b3",
+    "summarySha256": "8fd9ee47b76ffdd54d37d1f0f831c6d118bc1db5714da37ca1039dd75a797c17",
+    "exitCode": 0,
+    "elapsed": 853.05,
+    "roundTrips": 3,
+    "checks": 936,
+    "offscreen": true,
+    "checkpoints": [
+      {
+        "checks": 0,
+        "history": 1,
+        "name": "primary",
+        "primaryIterations": 1,
+        "stage": 0,
+        "state": "paused"
+      },
+      {
+        "checks": 1,
+        "firstBit": 0,
+        "history": 27,
+        "name": "first-answer",
+        "primaryIterations": 22,
+        "stage": 0,
+        "state": "paused"
+      },
+      {
+        "checks": 150,
+        "errors": 28,
+        "fn": 23,
+        "fp": 5,
+        "history": 27,
+        "name": "stage01",
+        "primaryIterations": 22,
+        "response51": 1,
+        "response61": 0,
+        "stage": 1,
+        "state": "paused"
+      },
+      {
+        "checks": 300,
+        "errors": 20,
+        "fn": 15,
+        "fp": 5,
+        "history": 32,
+        "name": "stage02",
+        "primaryIterations": 22,
+        "response51": 1,
+        "response61": 0,
+        "stage": 2,
+        "state": "paused"
+      },
+      {
+        "checks": 450,
+        "errors": 13,
+        "fn": 10,
+        "fp": 3,
+        "history": 37,
+        "name": "stage03",
+        "primaryIterations": 22,
+        "response51": 1,
+        "response61": 0,
+        "stage": 3,
+        "state": "paused"
+      },
+      {
+        "checks": 600,
+        "errors": 12,
+        "fn": 9,
+        "fp": 3,
+        "history": 42,
+        "name": "stage04",
+        "primaryIterations": 22,
+        "response51": 1,
+        "response61": 0,
+        "stage": 4,
+        "state": "paused"
+      },
+      {
+        "checks": 750,
+        "errors": 12,
+        "fn": 10,
+        "fp": 2,
+        "history": 47,
+        "name": "stage05",
+        "primaryIterations": 22,
+        "response51": 1,
+        "response61": 0,
+        "stage": 5,
+        "state": "paused"
+      },
+      {
+        "checks": 900,
+        "errors": 8,
+        "fn": 5,
+        "fp": 3,
+        "history": 52,
+        "name": "stage06",
+        "primaryIterations": 22,
+        "response51": 1,
+        "response61": 1,
+        "stage": 6,
+        "state": "paused"
+      },
+      {
+        "checks": 1050,
+        "errors": 10,
+        "fn": 5,
+        "fp": 5,
+        "history": 57,
+        "name": "stage07",
+        "primaryIterations": 22,
+        "response51": 1,
+        "response61": 1,
+        "stage": 7,
+        "state": "paused"
+      },
+      {
+        "checks": 1200,
+        "errors": 18,
+        "fn": 4,
+        "fp": 14,
+        "history": 62,
+        "name": "stage08",
+        "primaryIterations": 22,
+        "response51": 1,
+        "response61": 1,
+        "stage": 8,
+        "state": "paused"
+      },
+      {
+        "checks": 1350,
+        "errors": 26,
+        "fn": 5,
+        "fp": 21,
+        "history": 67,
+        "name": "stage09",
+        "primaryIterations": 22,
+        "response51": 0,
+        "response61": 1,
+        "stage": 9,
+        "state": "paused"
+      },
+      {
+        "checks": 1500,
+        "errors": 37,
+        "fn": 8,
+        "fp": 29,
+        "history": 72,
+        "name": "stage10",
+        "primaryIterations": 22,
+        "response51": 0,
+        "response61": 1,
+        "stage": 10,
+        "state": "paused"
+      },
+      {
+        "checks": 1650,
+        "errors": 43,
+        "fn": 14,
+        "fp": 29,
+        "history": 77,
+        "name": "stage11",
+        "primaryIterations": 22,
+        "response51": 0,
+        "response61": 1,
+        "stage": 11,
+        "state": "paused"
+      },
+      {
+        "checks": 1800,
+        "errors": 49,
+        "fn": 22,
+        "fp": 27,
+        "history": 82,
+        "name": "stage12",
+        "primaryIterations": 22,
+        "response51": 0,
+        "response61": 1,
+        "stage": 12,
+        "state": "paused"
+      },
+      {
+        "checks": 1950,
+        "errors": 50,
+        "fn": 23,
+        "fp": 27,
+        "history": 87,
+        "name": "stage13",
+        "primaryIterations": 22,
+        "response51": 0,
+        "response61": 1,
+        "stage": 13,
+        "state": "paused"
+      },
+      {
+        "checks": 2100,
+        "errors": 43,
+        "fn": 15,
+        "fp": 28,
+        "history": 92,
+        "modelSeconds": 1460.975,
+        "name": "stage14",
+        "primaryIterations": 22,
+        "response51": 0,
+        "response61": 1,
+        "stage": 14,
+        "state": "complete",
+        "trainingSeconds": 61.31800000000026
+      }
+    ]
+  }
+}

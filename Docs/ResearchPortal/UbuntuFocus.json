@@ -1,0 +1,40 @@
+{
+  "ubuntu": {
+    "22.04": {
+      "scale": 1,
+      "logical": "1920x1080",
+      "watch": "ec52d2a25261de50c85705df4189bac5bf86259c3bd8ad774b39e161de0b1a8d",
+      "designer": "11a904b1f8303f5172f9b8c03e0cb376b6b218bb4a79e3131283c05289e1d382",
+      "status": "8b43b5696bbc43aab298a9dd91b2d7485965470b8e86d72aa5eefa41eb763163",
+      "driver": "d4a60a5f88de423ed631a0c691bd5c5123e77146bf4bdfde16cba6ef6603bd54",
+      "desktop": "9fcaf871abd3121e7f8297f4aac9da31353ac1cb7cabe66c7cda4b1afc9f125d"
+    },
+    "24.04": {
+      "scale": 1.25,
+      "logical": "1536x864",
+      "watch": "2bb3bb1728207febf1917f1b0813e9a9bdb075a0e05cfaf218d761e56f70e344",
+      "designer": "19567349ae0b8254b81dbe19c320c395322246d5ce5fc04ef7f8b89bea4931a0",
+      "status": "98f2640a3db22c70080e9e6dcebad917e612850f1d8e5588c6577fe601484891",
+      "driver": "d4a60a5f88de423ed631a0c691bd5c5123e77146bf4bdfde16cba6ef6603bd54",
+      "desktop": "5fd28d6600a592140cc600f44e44c656aa251e26d4b5c8b5683d314da8f9208c"
+    },
+    "26.04": {
+      "scale": 1.5,
+      "logical": "1280x720",
+      "watch": "0d248cf2f3deabe2c82baf919b918b5beb93e3401d333486cd03513a3fdfb8a3",
+      "designer": "7a1c81cf1715381398da80f94370949ba0fc6592a1d5ce060883f7501746f31a",
+      "status": "a853935fc6885305e7d6f4b9267656595e7c7b4a2683b5000a9b620f42f891d4",
+      "driver": "d4a60a5f88de423ed631a0c691bd5c5123e77146bf4bdfde16cba6ef6603bd54",
+      "desktop": "410694f982f9c9681cfb411ff7f4170a31bff5e78da92b7de9c4d1ef85badc1f"
+    }
+  },
+  "runtime": "602e3efcf90e0b10f513d3e437439ebfca2fb52a0f4914c7a4e1505137de0c0d",
+  "manual": false,
+  "cleanSystem": false,
+  "sequence": [
+    "watch",
+    "designer",
+    "watch",
+    "designer"
+  ]
+}

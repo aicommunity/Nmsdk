@@ -1,0 +1,1423 @@
+{
+  "scope": "11.01",
+  "coverage": "partial",
+  "status": "passed",
+  "regression": {
+    "logSha256": "de477b074ff9594ba80f49a42b7064615723aa487f7f28697d57122ca09dbc74",
+    "tests": [
+      "ResearchPortal.Application.Http",
+      "ResearchPortal.Browser.chromium",
+      "ResearchPortal.Browser.firefox",
+      "ResearchPortal.Fig5.Pilot",
+      "ResearchPortal.Guide.Console",
+      "ResearchPortal.Guide.DesignActions",
+      "ResearchPortal.Guide.Designer",
+      "ResearchPortal.Guide.NeuronLab",
+      "ResearchPortal.Guide.Source",
+      "ResearchPortal.Guide.chromium",
+      "ResearchPortal.Guide.firefox",
+      "ResearchPortal.Lab.Build",
+      "ResearchPortal.Lab.Http",
+      "ResearchPortal.Lab.chromium",
+      "ResearchPortal.Lab.firefox",
+      "ResearchPortal.LabControl.Http",
+      "ResearchPortal.LabControl.chromium",
+      "ResearchPortal.LabControl.firefox",
+      "ResearchPortal.LabExit.Http",
+      "ResearchPortal.Ledger",
+      "ResearchPortal.Live.Build",
+      "ResearchPortal.Live.Http",
+      "ResearchPortal.Native.Http",
+      "ResearchPortal.Verifiers"
+    ],
+    "python": 323
+  },
+  "guideSha256": "6d604ec2845b6c3109fbfe04039200057dce17be24192fcbf716ccb2eff5c222",
+  "protocols": {
+    "ru": [
+      "OK scenario",
+      "OK private fixture",
+      "OK idle Fig5",
+      "OK window and workspace agree 00-ready",
+      "OK 00-ready",
+      "OK 01-help",
+      "OK isolated laboratory help",
+      "OK initial model view",
+      "OK ready for F1 model",
+      "OK actual focus model",
+      "OK unique local F1 owner model",
+      "OK ru F1 #model",
+      "OK return from help model",
+      "OK ready for F1 structure",
+      "OK actual focus structure",
+      "OK unique local F1 owner structure",
+      "OK ru F1 #structure",
+      "OK return from help structure",
+      "OK ready for F1 stimulus",
+      "OK actual focus stimulus",
+      "OK unique local F1 owner stimulus",
+      "OK ru F1 #stimulus",
+      "OK return from help stimulus",
+      "OK ready for F1 series-plan",
+      "OK actual focus series-plan",
+      "OK unique local F1 owner series-plan",
+      "OK ru F1 #series-plan",
+      "OK capture series",
+      "OK deep anchor visible",
+      "OK en F1 #series-plan",
+      "OK ru F1 #series-plan",
+      "OK no recursion inside the guide",
+      "OK return from help series-plan",
+      "OK unchanged series input",
+      "OK ready for F1 diagram",
+      "OK actual focus diagram",
+      "OK unique local F1 owner diagram",
+      "OK ru F1 #diagram",
+      "OK return from help diagram",
+      "OK menu button diagramMenu",
+      "OK open diagramMenu",
+      "OK available menu item layout",
+      "OK highlighted command layout",
+      "OK ready for F1 layout",
+      "OK unique local F1 owner layout",
+      "OK ru F1 #layout",
+      "OK capture diagram-menu",
+      "OK return from help layout",
+      "OK F1 dismissed menu without action layout",
+      "OK menu button plotLanes",
+      "OK open plotLanes",
+      "OK available menu item channel",
+      "OK highlighted command channel",
+      "OK ready for F1 channel",
+      "OK unique local F1 owner channel",
+      "OK ru F1 #channel",
+      "OK capture lanes-menu",
+      "OK return from help channel",
+      "OK F1 dismissed menu without action channel",
+      "OK menu button plotLanes",
+      "OK open plotLanes",
+      "OK available menu item channel",
+      "OK highlighted command channel",
+      "OK ready for F1 channel",
+      "OK unique local F1 owner channel",
+      "OK ru F1 #channel",
+      "OK return from help channel",
+      "OK F1 dismissed menu without action channel",
+      "OK channel dialog",
+      "OK editable unit",
+      "OK ready for F1 channel",
+      "OK actual focus channel",
+      "OK unique local F1 owner channel",
+      "OK ru F1 #channel",
+      "OK capture channel",
+      "OK return from help channel",
+      "OK unit preserved while help is open",
+      "OK modal guide released and reference unchanged",
+      "OK menu button exportMenu",
+      "OK open exportMenu",
+      "OK available menu item export",
+      "OK highlighted command export",
+      "OK ready for F1 export",
+      "OK unique local F1 owner export",
+      "OK ru F1 #export",
+      "OK return from help export",
+      "OK F1 dismissed menu without action export",
+      "OK help never started a calculation",
+      "OK one confirmed step",
+      "OK one real sample",
+      "OK first sample written",
+      "OK ready for F1 run",
+      "OK actual focus run",
+      "OK unique local F1 owner run",
+      "OK ru F1 #run",
+      "OK capture resume",
+      "OK return from help run",
+      "OK ready for F1 run",
+      "OK actual focus run",
+      "OK unique local F1 owner run",
+      "OK ru F1 #run",
+      "OK return from help run",
+      "OK menu button untilMenu",
+      "OK open untilMenu",
+      "OK two event commands",
+      "OK available menu item until",
+      "OK highlighted command until",
+      "OK ready for F1 until",
+      "OK unique local F1 owner until",
+      "OK ru F1 #until",
+      "OK capture until-menu",
+      "OK return from help until",
+      "OK F1 dismissed menu without action until",
+      "OK F1 preserved pause and single sample",
+      "OK running",
+      "OK pause available during calculation",
+      "OK ready for F1 run",
+      "OK actual focus run",
+      "OK unique local F1 owner run",
+      "OK ru F1 #run",
+      "OK capture pause",
+      "OK return from help run",
+      "OK F1 did not send Pause",
+      "OK manual pause",
+      "OK explicit pause",
+      "OK stopped",
+      "OK only the explicit Stop ended the run",
+      "OK window and workspace agree 01-checked",
+      "OK 01-checked",
+      "OK 02-exit",
+      "DONE help"
+    ],
+    "en": [
+      "OK scenario",
+      "OK private fixture",
+      "OK idle Fig5",
+      "OK window and workspace agree 00-ready",
+      "OK 00-ready",
+      "OK 01-help",
+      "OK isolated laboratory help",
+      "OK initial model view",
+      "OK ready for F1 model",
+      "OK actual focus model",
+      "OK unique local F1 owner model",
+      "OK en F1 #model",
+      "OK return from help model",
+      "OK ready for F1 structure",
+      "OK actual focus structure",
+      "OK unique local F1 owner structure",
+      "OK en F1 #structure",
+      "OK return from help structure",
+      "OK ready for F1 stimulus",
+      "OK actual focus stimulus",
+      "OK unique local F1 owner stimulus",
+      "OK en F1 #stimulus",
+      "OK return from help stimulus",
+      "OK ready for F1 series-plan",
+      "OK actual focus series-plan",
+      "OK unique local F1 owner series-plan",
+      "OK en F1 #series-plan",
+      "OK capture series",
+      "OK deep anchor visible",
+      "OK ru F1 #series-plan",
+      "OK en F1 #series-plan",
+      "OK no recursion inside the guide",
+      "OK return from help series-plan",
+      "OK unchanged series input",
+      "OK ready for F1 diagram",
+      "OK actual focus diagram",
+      "OK unique local F1 owner diagram",
+      "OK en F1 #diagram",
+      "OK return from help diagram",
+      "OK menu button diagramMenu",
+      "OK open diagramMenu",
+      "OK available menu item layout",
+      "OK highlighted command layout",
+      "OK ready for F1 layout",
+      "OK unique local F1 owner layout",
+      "OK en F1 #layout",
+      "OK capture diagram-menu",
+      "OK return from help layout",
+      "OK F1 dismissed menu without action layout",
+      "OK menu button plotLanes",
+      "OK open plotLanes",
+      "OK available menu item channel",
+      "OK highlighted command channel",
+      "OK ready for F1 channel",
+      "OK unique local F1 owner channel",
+      "OK en F1 #channel",
+      "OK capture lanes-menu",
+      "OK return from help channel",
+      "OK F1 dismissed menu without action channel",
+      "OK menu button plotLanes",
+      "OK open plotLanes",
+      "OK available menu item channel",
+      "OK highlighted command channel",
+      "OK ready for F1 channel",
+      "OK unique local F1 owner channel",
+      "OK en F1 #channel",
+      "OK return from help channel",
+      "OK F1 dismissed menu without action channel",
+      "OK channel dialog",
+      "OK editable unit",
+      "OK ready for F1 channel",
+      "OK actual focus channel",
+      "OK unique local F1 owner channel",
+      "OK en F1 #channel",
+      "OK capture channel",
+      "OK return from help channel",
+      "OK unit preserved while help is open",
+      "OK modal guide released and reference unchanged",
+      "OK menu button exportMenu",
+      "OK open exportMenu",
+      "OK available menu item export",
+      "OK highlighted command export",
+      "OK ready for F1 export",
+      "OK unique local F1 owner export",
+      "OK en F1 #export",
+      "OK return from help export",
+      "OK F1 dismissed menu without action export",
+      "OK help never started a calculation",
+      "OK one confirmed step",
+      "OK one real sample",
+      "OK first sample written",
+      "OK ready for F1 run",
+      "OK actual focus run",
+      "OK unique local F1 owner run",
+      "OK en F1 #run",
+      "OK capture resume",
+      "OK return from help run",
+      "OK ready for F1 run",
+      "OK actual focus run",
+      "OK unique local F1 owner run",
+      "OK en F1 #run",
+      "OK return from help run",
+      "OK menu button untilMenu",
+      "OK open untilMenu",
+      "OK two event commands",
+      "OK available menu item until",
+      "OK highlighted command until",
+      "OK ready for F1 until",
+      "OK unique local F1 owner until",
+      "OK en F1 #until",
+      "OK capture until-menu",
+      "OK return from help until",
+      "OK F1 dismissed menu without action until",
+      "OK F1 preserved pause and single sample",
+      "OK running",
+      "OK pause available during calculation",
+      "OK ready for F1 run",
+      "OK actual focus run",
+      "OK unique local F1 owner run",
+      "OK en F1 #run",
+      "OK capture pause",
+      "OK return from help run",
+      "OK F1 did not send Pause",
+      "OK manual pause",
+      "OK explicit pause",
+      "OK stopped",
+      "OK only the explicit Stop ended the run",
+      "OK window and workspace agree 01-checked",
+      "OK 01-checked",
+      "OK 02-exit",
+      "DONE help"
+    ]
+  },
+  "guideFiles": {
+    "ru": "1c3a2e20cda51afdd87d392efb0ff4ac026d982d94289f9741599a95166b803d",
+    "en": "7713acece74200e0626bb442c7b1442dd6e0637059229a4cc1d58db77f016c88"
+  },
+  "assignments": {
+    "undoModel": "neuron-lab.html#model",
+    "redoModel": "neuron-lab.html#model",
+    "Editors::resetAll": "neuron-lab.html#model",
+    "Editors::resetVal": "neuron-lab.html#model",
+    "applyStructure": "neuron-lab.html#structure",
+    "Editors::button/Добавить": "neuron-lab.html#stimulus",
+    "Editors::button/−": "neuron-lab.html#stimulus",
+    "Editors::button/Очистить": "neuron-lab.html#stimulus",
+    "Editors::button/CSV ↓": "neuron-lab.html#stimulus",
+    "Editors::button/CSV ↑": "neuron-lab.html#stimulus",
+    "undoStim": "neuron-lab.html#stimulus",
+    "applyStim": "neuron-lab.html#stimulus",
+    "upLevel": "neuron-lab.html#diagram",
+    "searchLevel": "neuron-lab.html#diagram",
+    "zoomOut": "neuron-lab.html#diagram",
+    "zoomActual": "neuron-lab.html#diagram",
+    "zoomIn": "neuron-lab.html#diagram",
+    "fitLevel": "neuron-lab.html#diagram",
+    "diagramMenu": "neuron-lab.html#diagram",
+    "NeuronLabDiagram::addAction/К выделению": "neuron-lab.html#diagram",
+    "NeuronLabDiagram::addAction/Вписать уровень": "neuron-lab.html#diagram",
+    "NeuronLabDiagram::addAction/Исходный размер": "neuron-lab.html#diagram",
+    "NeuronLabDiagram::pin": "neuron-lab.html#layout",
+    "NeuronLabDiagram::addAction/Развести наложения…": "neuron-lab.html#layout",
+    "NeuronLabDiagram::addAction/Упорядочить уровень…": "neuron-lab.html#layout",
+    "NeuronLabDiagram::undoMove": "neuron-lab.html#layout",
+    "NeuronLabDiagram::redoMove": "neuron-lab.html#layout",
+    "NeuronLabDiagram::actual": "neuron-lab.html#layout",
+    "NeuronLabDiagram::addAction/Найти компонент": "neuron-lab.html#diagram",
+    "diagramPlot": "neuron-lab.html#views",
+    "detachDiagram": "neuron-lab.html#views",
+    "NeuronLabDiagram::addAction/Сфокусировать параметры": "neuron-lab.html#model",
+    "NeuronLabDiagram::addAction/Показать сигнал на графике": "neuron-lab.html#signals",
+    "NeuronLabDiagram::addAction/Открыть содержимое": "neuron-lab.html#diagram",
+    "NeuronLabDiagram::addAction/Копировать блок": "neuron-lab.html#structure",
+    "NeuronLabDiagram::addAction/Удлинить / добавить ветвь": "neuron-lab.html#structure",
+    "NeuronLabDiagram::addAction/Добавить возбуждающий синапс": "neuron-lab.html#structure",
+    "NeuronLabDiagram::addAction/Добавить тормозной синапс": "neuron-lab.html#structure",
+    "NeuronLabDiagram::addAction/link-target": "neuron-lab.html#structure",
+    "NeuronLabDiagram::lock": "neuron-lab.html#layout",
+    "NeuronLabDiagram::addAction/Удалить элемент": "neuron-lab.html#structure",
+    "NeuronLabDiagram::key/QKeySequence::Find": "neuron-lab.html#diagram",
+    "NeuronLabDiagram::key/Alt+Up": "neuron-lab.html#diagram",
+    "NeuronLabDiagram::key/QKeySequence::Undo": "neuron-lab.html#diagram",
+    "NeuronLabDiagram::key/QKeySequence::Redo": "neuron-lab.html#diagram",
+    "NeuronLabDiagram::key/F": "neuron-lab.html#diagram",
+    "NeuronLabDiagram::key/Esc": "neuron-lab.html#diagram",
+    "NeuronLabMainWindow::addAction/Папка исследований": "neuron-lab.html#archive",
+    "NeuronLabMainWindow::addAction/Открыть архив или конфигурацию…": "neuron-lab.html#open",
+    "NeuronLabMainWindow::saveCopy": "neuron-lab.html#archive",
+    "NeuronLabMainWindow::exportArch": "neuron-lab.html#archive",
+    "NeuronLabMainWindow::toDesigner": "neuron-lab.html#designer",
+    "NeuronLabMainWindow::addAction/Нейронные эксперименты (F1)": "neuron-lab.html#help",
+    "NeuronLabMainWindow::addAction/Все разделы NeuroModeler": "neuron-lab.html#help",
+    "new": "neuron-lab.html#open",
+    "open": "neuron-lab.html#open",
+    "NeuronLabMainWindow::recentButton": "neuron-lab.html#archive",
+    "home": "neuron-lab.html#catalog",
+    "archive": "neuron-lab.html#archive",
+    "reset": "neuron-lab.html#run",
+    "run": "neuron-lab.html#run",
+    "pause": "neuron-lab.html#run",
+    "step": "neuron-lab.html#run",
+    "stop": "neuron-lab.html#run",
+    "untilMenu": "neuron-lab.html#until",
+    "NeuronLabWorkspace::addAction/Фронт входа": "neuron-lab.html#until",
+    "NeuronLabWorkspace::addAction/Разряд выбранного канала": "neuron-lab.html#until",
+    "exportMenu": "neuron-lab.html#export",
+    "NeuronLabWorkspace::addAction/export-format": "neuron-lab.html#export",
+    "togglePanel": "neuron-lab.html#views",
+    "showDiagram": "neuron-lab.html#views",
+    "articleReference": "neuron-lab.html#article",
+    "matlab": "neuron-lab.html#article",
+    "repeatArticle": "neuron-lab.html#article",
+    "plotLanes": "neuron-lab.html#lanes",
+    "configureLane": "neuron-lab.html#channel",
+    "NeuronLabWorkspace::toggle": "neuron-lab.html#lanes",
+    "NeuronLabWorkspace::a": "neuron-lab.html#lanes",
+    "NeuronLabWorkspace::addAction/Автоподбор дорожек": "neuron-lab.html#lanes",
+    "NeuronLabWorkspace::stable": "neuron-lab.html#lanes",
+    "pinReference": "neuron-lab.html#compare",
+    "chooseReference": "neuron-lab.html#compare",
+    "NeuronLabWorkspace::button/◀": "neuron-lab.html#signals",
+    "NeuronLabWorkspace::button/▶": "neuron-lab.html#signals",
+    "replayToggle": "neuron-lab.html#signals",
+    "NeuronLabWorkspace::button/↔": "neuron-lab.html#signals",
+    "Series::addAction/open-point": "neuron-lab.html#points",
+    "configureSeries": "neuron-lab.html#channel",
+    "startSeries": "neuron-lab.html#series",
+    "continueSeries": "neuron-lab.html#series",
+    "repeatPoint": "neuron-lab.html#points",
+    "neuronLabCopy": "neuron-lab.html#designer"
+  },
+  "local": {
+    "windows": true,
+    "qt": "5.15.2",
+    "programs": {
+      "portal": "a9b46333a22fc6b0f80180c70c90e5cba26543cacfd8d1684a5424974652f241",
+      "driver": "ce30bde78bc5c698b496760fd05332455bf6854a360464c1a86678a496907fee",
+      "console": "e64ea81e3cd3b497d4456b4bee78fe636840488dfb45e15cf13431d35158d8a2",
+      "gui": "8b854d25d6e32c2562838ae903a3f3ed22b0d673c354491eb70d5935b74cdd26"
+    },
+    "console": {
+      "keys": 34,
+      "ru": {
+        "options": 34,
+        "files": {
+          "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c",
+          "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+          "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d"
+        },
+        "events": {
+          "PGenerator": [],
+          "CSNM": [
+            817,
+            2417
+          ],
+          "IaF": [
+            820,
+            2420
+          ]
+        },
+        "ticks": 3200
+      },
+      "en": {
+        "options": 34,
+        "files": {
+          "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c",
+          "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+          "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d"
+        },
+        "events": {
+          "PGenerator": [],
+          "CSNM": [
+            817,
+            2417
+          ],
+          "IaF": [
+            820,
+            2420
+          ]
+        },
+        "ticks": 3200
+      }
+    },
+    "dialogs": {
+      "ru": {
+        "language": "ru",
+        "phase": "cancelled",
+        "ticks": 7,
+        "hz": 8000,
+        "trace_sha256": "88fb87dbe3e3600e2786736b8b1002e00079e4d30091d0d00581e440a8ebbdc2",
+        "guide_sha256": "1c3a2e20cda51afdd87d392efb0ff4ac026d982d94289f9741599a95166b803d",
+        "topics": [
+          "model",
+          "structure",
+          "stimulus",
+          "series-plan",
+          "series-plan",
+          "diagram",
+          "layout",
+          "channel",
+          "channel",
+          "channel",
+          "export",
+          "run",
+          "run",
+          "until",
+          "run"
+        ],
+        "captures": [
+          "series",
+          "diagram-menu",
+          "lanes-menu",
+          "channel",
+          "resume",
+          "until-menu",
+          "pause"
+        ],
+        "total": 130,
+        "counts": {
+          "unique local F1 owner": 14,
+          "ready for F1": 14,
+          "actual focus": 9,
+          "return from help": 14,
+          "F1 dismissed menu without action": 5,
+          "modal guide released and reference unchanged": 1,
+          "deep anchor visible": 1,
+          "no recursion inside the guide": 1,
+          "help never started a calculation": 1,
+          "one real sample": 1,
+          "F1 preserved pause and single sample": 1,
+          "F1 did not send Pause": 1,
+          "explicit pause": 1,
+          "only the explicit Stop ended the run": 1,
+          "window and workspace agree 01-checked": 1
+        },
+        "logSha256": "b92318250eab73dc755cd3c58b1ac7077f955833988bf20605acb223844bdad6",
+        "screens": {
+          "channel": "b99b950f1a324f79e55081520d1c209392846d78288b2918143335c69194bf28",
+          "diagram-menu": "6d23f63861188e03a316a6d6a0baffafb288c709da88a3dbc794224e1e598613",
+          "lanes-menu": "b99b950f1a324f79e55081520d1c209392846d78288b2918143335c69194bf28",
+          "pause": "a67889a36ae643fbe8a5175692a20e0b3977163e2149d41cedd6bde7e7f7838e",
+          "resume": "a67889a36ae643fbe8a5175692a20e0b3977163e2149d41cedd6bde7e7f7838e",
+          "series": "0207a9eafdb46cf61fc8e7dced048334637bf12e28dd9b8753673c810ba28803",
+          "until-menu": "f7f21291d347b47706200efec69355c93178c329d7c3d4ae9589964f40d9fca4"
+        }
+      },
+      "en": {
+        "language": "en",
+        "phase": "cancelled",
+        "ticks": 7,
+        "hz": 8000,
+        "trace_sha256": "88fb87dbe3e3600e2786736b8b1002e00079e4d30091d0d00581e440a8ebbdc2",
+        "guide_sha256": "7713acece74200e0626bb442c7b1442dd6e0637059229a4cc1d58db77f016c88",
+        "topics": [
+          "model",
+          "structure",
+          "stimulus",
+          "series-plan",
+          "series-plan",
+          "diagram",
+          "layout",
+          "channel",
+          "channel",
+          "channel",
+          "export",
+          "run",
+          "run",
+          "until",
+          "run"
+        ],
+        "captures": [
+          "series",
+          "diagram-menu",
+          "lanes-menu",
+          "channel",
+          "resume",
+          "until-menu",
+          "pause"
+        ],
+        "total": 130,
+        "counts": {
+          "unique local F1 owner": 14,
+          "ready for F1": 14,
+          "actual focus": 9,
+          "return from help": 14,
+          "F1 dismissed menu without action": 5,
+          "modal guide released and reference unchanged": 1,
+          "deep anchor visible": 1,
+          "no recursion inside the guide": 1,
+          "help never started a calculation": 1,
+          "one real sample": 1,
+          "F1 preserved pause and single sample": 1,
+          "F1 did not send Pause": 1,
+          "explicit pause": 1,
+          "only the explicit Stop ended the run": 1,
+          "window and workspace agree 01-checked": 1
+        },
+        "logSha256": "06c9308d1083f837768cdf17d2c56966bc42ed9c6d089a15b33dcc5c21062629",
+        "screens": {
+          "channel": "c9459d7d67136f1a3165411c19a566571aee8752339dc805cd6d0d2aa4d9b411",
+          "diagram-menu": "682faf3db6475dd9f247ffd64c09f1c289a635c6fd7f308ad4d7583b5164b6bf",
+          "lanes-menu": "c9459d7d67136f1a3165411c19a566571aee8752339dc805cd6d0d2aa4d9b411",
+          "pause": "a659aa266832026bc7524c2930d87db24c120089cecc1fa25e138daf66e68798",
+          "resume": "a659aa266832026bc7524c2930d87db24c120089cecc1fa25e138daf66e68798",
+          "series": "980928181a03281cbce4dca734c8c9d3f4857c2e500ba79127f3fc65a3d4140f",
+          "until-menu": "00c04dd75281c0509c994618013ca93c71ef4979ccd56e9af51aab202edcd83f"
+        }
+      }
+    },
+    "browsers": {
+      "chromium": {
+        "browser": "chromium",
+        "status": "passed",
+        "pages": 34,
+        "figures": {
+          "catalog": [
+            2732,
+            1450
+          ],
+          "spikes": [
+            2732,
+            1450
+          ],
+          "initialStructure": [
+            2732,
+            1450
+          ],
+          "scale": [
+            2732,
+            1450
+          ],
+          "structure": [
+            2732,
+            1450
+          ],
+          "iterations": [
+            2732,
+            1450
+          ],
+          "recognition": [
+            2732,
+            1450
+          ],
+          "threshold": [
+            2732,
+            1450
+          ],
+          "archive": [
+            2732,
+            1450
+          ],
+          "steps": [
+            2732,
+            1450
+          ]
+        },
+        "headings": 384,
+        "keys": 34,
+        "links": 122,
+        "requests": [
+          "/",
+          "/archive/Fig5.json",
+          "/guide.css",
+          "/guide.js",
+          "/guide.json",
+          "/guide/archive.png",
+          "/guide/catalog.png",
+          "/guide/initialStructure.png",
+          "/guide/iterations.png",
+          "/guide/recognition.png",
+          "/guide/scale.png",
+          "/guide/spikes.png",
+          "/guide/steps.png",
+          "/guide/structure.png",
+          "/guide/threshold.png",
+          "/plot.js",
+          "/portal.css",
+          "/portal.js"
+        ],
+        "screens": {
+          "contents": "667baa812ea1c21938580a751182bac0e93523126b29ba75a7c3da067e4b8eb6",
+          "compact": "3499d465498ff8d7076bc341fa778b35a24d96059888ba275fb66a1942949dbd",
+          "console": "c7f522397a47ccb35dd1ec61ac89a10cef6e412224663772019017d80013a4a6",
+          "search": "4842b17f41dd4ceb53ea485df5aa9dca921b0a39cfa7d39403afa4b5fe5e1ee4"
+        },
+        "guideSha256": "6d604ec2845b6c3109fbfe04039200057dce17be24192fcbf716ccb2eff5c222"
+      },
+      "firefox": {
+        "browser": "firefox",
+        "status": "passed",
+        "pages": 34,
+        "figures": {
+          "catalog": [
+            2732,
+            1450
+          ],
+          "spikes": [
+            2732,
+            1450
+          ],
+          "initialStructure": [
+            2732,
+            1450
+          ],
+          "scale": [
+            2732,
+            1450
+          ],
+          "structure": [
+            2732,
+            1450
+          ],
+          "iterations": [
+            2732,
+            1450
+          ],
+          "recognition": [
+            2732,
+            1450
+          ],
+          "threshold": [
+            2732,
+            1450
+          ],
+          "archive": [
+            2732,
+            1450
+          ],
+          "steps": [
+            2732,
+            1450
+          ]
+        },
+        "headings": 384,
+        "keys": 34,
+        "links": 122,
+        "requests": [
+          "/",
+          "/archive/Fig5.json",
+          "/guide.css",
+          "/guide.js",
+          "/guide.json",
+          "/guide/archive.png",
+          "/guide/catalog.png",
+          "/guide/initialStructure.png",
+          "/guide/iterations.png",
+          "/guide/recognition.png",
+          "/guide/scale.png",
+          "/guide/spikes.png",
+          "/guide/steps.png",
+          "/guide/structure.png",
+          "/guide/threshold.png",
+          "/plot.js",
+          "/portal.css",
+          "/portal.js"
+        ],
+        "screens": {
+          "contents": "83bcbcdf8b7bd8b45901d65e2de919ced79ab371a02891a04f738623dc521d57",
+          "compact": "532185795be6482b50699f0f05b704dc0b30505d34e491e11cf79dc9c14b1a1c",
+          "console": "cb4f2ce885db137674f8dfb6a7938c988f44f07cd331193bf0b26931eb9715aa",
+          "search": "618fb59466ba3c489a77f88e6a8fc4c3a164e1659e4b53e87be9c35a2436e9f9"
+        },
+        "guideSha256": "6d604ec2845b6c3109fbfe04039200057dce17be24192fcbf716ccb2eff5c222"
+      }
+    }
+  },
+  "hosts": {
+    "L11": {
+      "windows": false,
+      "qt": "5.15.3",
+      "programs": {
+        "gui": "7fa5f59eb90f9d03b7259010cbcf582de030b510d6fb84722c85223ab8ed069d",
+        "console": "7ba33125baf7e45f2ab4d58176c86c962a824e103e96f94fe7f572d4c90f6a94",
+        "driver": "77c973f757fb7d4994725597014694409d9a451a83f668bf0b9403ec5accd758",
+        "portal": "2b6027d9bc95f09d23d9805dd90e24886d9ff1009dac76a67088ea8ab4705fa9"
+      },
+      "console": {
+        "keys": 34,
+        "ru": {
+          "options": 33,
+          "files": {
+            "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4",
+            "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+            "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118"
+          },
+          "events": {
+            "PGenerator": [],
+            "CSNM": [
+              817,
+              2417
+            ],
+            "IaF": [
+              820,
+              2420
+            ]
+          },
+          "ticks": 3200
+        },
+        "en": {
+          "options": 33,
+          "files": {
+            "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4",
+            "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+            "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118"
+          },
+          "events": {
+            "PGenerator": [],
+            "CSNM": [
+              817,
+              2417
+            ],
+            "IaF": [
+              820,
+              2420
+            ]
+          },
+          "ticks": 3200
+        }
+      },
+      "dialogs": {
+        "ru": {
+          "language": "ru",
+          "phase": "cancelled",
+          "ticks": 7,
+          "hz": 8000,
+          "trace_sha256": "f1a85d0e0f706d296c9f157567cccfc06bc1235371fc35649a09c47006490921",
+          "guide_sha256": "1c3a2e20cda51afdd87d392efb0ff4ac026d982d94289f9741599a95166b803d",
+          "topics": [
+            "model",
+            "structure",
+            "stimulus",
+            "series-plan",
+            "series-plan",
+            "diagram",
+            "layout",
+            "channel",
+            "channel",
+            "channel",
+            "export",
+            "run",
+            "run",
+            "until",
+            "run"
+          ],
+          "captures": [
+            "series",
+            "diagram-menu",
+            "lanes-menu",
+            "channel",
+            "resume",
+            "until-menu",
+            "pause"
+          ],
+          "total": 130,
+          "counts": {
+            "unique local F1 owner": 14,
+            "ready for F1": 14,
+            "actual focus": 9,
+            "return from help": 14,
+            "F1 dismissed menu without action": 5,
+            "modal guide released and reference unchanged": 1,
+            "deep anchor visible": 1,
+            "no recursion inside the guide": 1,
+            "help never started a calculation": 1,
+            "one real sample": 1,
+            "F1 preserved pause and single sample": 1,
+            "F1 did not send Pause": 1,
+            "explicit pause": 1,
+            "only the explicit Stop ended the run": 1,
+            "window and workspace agree 01-checked": 1
+          },
+          "logSha256": "b92318250eab73dc755cd3c58b1ac7077f955833988bf20605acb223844bdad6",
+          "screens": {
+            "channel": "cd96e349ac850027ce0999a4338b575aac15888f2843b525d4dc13df04830237",
+            "diagram-menu": "8c69279fa75cdc5b5fa26d6413c520a6c2886d03ec531b155b1dd6ecabed83f8",
+            "lanes-menu": "cd96e349ac850027ce0999a4338b575aac15888f2843b525d4dc13df04830237",
+            "pause": "5ae2c5e6608650aec1332c1a8d72fa237fc6192c10326e3940e72d88885dbbdd",
+            "resume": "5ae2c5e6608650aec1332c1a8d72fa237fc6192c10326e3940e72d88885dbbdd",
+            "series": "bb4375f1d4ce89268f8a074b0239777d3311225531c0a2c33beb327309d947f7",
+            "until-menu": "6022935a1b1cf7a7943340d13ba5cfb87cbda9d26624a684ae207772fc8cb6a8"
+          }
+        },
+        "en": {
+          "language": "en",
+          "phase": "cancelled",
+          "ticks": 7,
+          "hz": 8000,
+          "trace_sha256": "f1a85d0e0f706d296c9f157567cccfc06bc1235371fc35649a09c47006490921",
+          "guide_sha256": "7713acece74200e0626bb442c7b1442dd6e0637059229a4cc1d58db77f016c88",
+          "topics": [
+            "model",
+            "structure",
+            "stimulus",
+            "series-plan",
+            "series-plan",
+            "diagram",
+            "layout",
+            "channel",
+            "channel",
+            "channel",
+            "export",
+            "run",
+            "run",
+            "until",
+            "run"
+          ],
+          "captures": [
+            "series",
+            "diagram-menu",
+            "lanes-menu",
+            "channel",
+            "resume",
+            "until-menu",
+            "pause"
+          ],
+          "total": 130,
+          "counts": {
+            "unique local F1 owner": 14,
+            "ready for F1": 14,
+            "actual focus": 9,
+            "return from help": 14,
+            "F1 dismissed menu without action": 5,
+            "modal guide released and reference unchanged": 1,
+            "deep anchor visible": 1,
+            "no recursion inside the guide": 1,
+            "help never started a calculation": 1,
+            "one real sample": 1,
+            "F1 preserved pause and single sample": 1,
+            "F1 did not send Pause": 1,
+            "explicit pause": 1,
+            "only the explicit Stop ended the run": 1,
+            "window and workspace agree 01-checked": 1
+          },
+          "logSha256": "06c9308d1083f837768cdf17d2c56966bc42ed9c6d089a15b33dcc5c21062629",
+          "screens": {
+            "channel": "f9eb49be38e6ed4f199fd000e021d384eec909e34a46c4bc097db7822dbe6ddf",
+            "diagram-menu": "6575651c4cc5153a5c49e22af59cc678754cfebe7d8b937ce79f98bc82a87444",
+            "lanes-menu": "f9eb49be38e6ed4f199fd000e021d384eec909e34a46c4bc097db7822dbe6ddf",
+            "pause": "50459119481e89e7a3744d6c75738e2d8a7bb266060ce831ee89bb3cc45fc91e",
+            "resume": "50459119481e89e7a3744d6c75738e2d8a7bb266060ce831ee89bb3cc45fc91e",
+            "series": "6338311a9ade7eb306a17bf2e1f2ca48936aaa76e71b090f0721de8da46ded7f",
+            "until-menu": "05218d93a7d3a781fc2c88afc34d2fae43a242e4740a701d7370402a0ea7df74"
+          }
+        }
+      },
+      "browsers": {
+        "chromium": {
+          "browser": "chromium",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 384,
+          "keys": 34,
+          "links": 122,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "b480f2d5ab8b5d9ab067e76e5daaad00ac435f4fbe88b641d4f020a04d85351f",
+            "compact": "bb93b351a2a59202b4f61eee2434b5f210cec6c8a0f4c40ca16f36c44da6c49d",
+            "console": "b8627f389665db2691f5bbb3ddaf9fdd75bd15ee56f097c887c351137a18ab42",
+            "search": "609955ec549ffcaf3299ca75e1783c0d37219e2c653437381b52a5a7a25f79d3"
+          },
+          "guideSha256": "6d604ec2845b6c3109fbfe04039200057dce17be24192fcbf716ccb2eff5c222"
+        },
+        "firefox": {
+          "browser": "firefox",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 384,
+          "keys": 34,
+          "links": 122,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "e71b8c22bb419066968514c6ee42000377014192a7f86efdfd00c2ef9e263c08",
+            "compact": "31875449eb28eb9f785e1f5501494edc6e55eec92a943e4204c33ec17e69ed98",
+            "console": "ec4812cd322ddcd279c137992f2ce69a4c6dfb7d55ac692075a694d3813ce9b0",
+            "search": "0699eb029d1ee05632a42938b34ad4f135ee516daa5f4edb63db3e3cf102c42e"
+          },
+          "guideSha256": "6d604ec2845b6c3109fbfe04039200057dce17be24192fcbf716ccb2eff5c222"
+        }
+      },
+      "reportsSha256": "373a217d7f316c74c989250c7a6bbc927e60140dd5c9df1453ae19d6b82008ad",
+      "inputsSha256": "b60b3fb2ca6ddd4850404490646eb4210735b5384eb701d116041ceb8c2a40c0",
+      "compilerSha256": "dcf48a91e141425ef4a21dd7f3c4f2555f789be43bc976c54a86657215b43568",
+      "builds": {
+        "NeuroModelerConsole": 2,
+        "NeuroModeler": 26
+      }
+    },
+    "L12": {
+      "windows": false,
+      "qt": "6.2.4",
+      "programs": {
+        "gui": "bd7c0a8bb38fb62b09423f9a949435975bce3b2c8c5ee7ce32cbb5689f2b5a7a",
+        "console": "2fd140d9686e92a9a54cb269c17f59769dfadc86af6693c7407165b900c8b906",
+        "driver": "717b43ef535ac2d755a7b525150707c45ef931b82ef2f202508353d06962bfb7",
+        "portal": "65ae918a1a81e33a070774f64c754e5863546d5f1a805da4fd1d5baebd3afbf1"
+      },
+      "console": {
+        "keys": 34,
+        "ru": {
+          "options": 33,
+          "files": {
+            "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4",
+            "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+            "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118"
+          },
+          "events": {
+            "PGenerator": [],
+            "CSNM": [
+              817,
+              2417
+            ],
+            "IaF": [
+              820,
+              2420
+            ]
+          },
+          "ticks": 3200
+        },
+        "en": {
+          "options": 33,
+          "files": {
+            "PGenerator": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4",
+            "CSNM": "1747dea182a351dd036b1192dd75f27296f0c3dda738f95fa369e64f7c583832",
+            "IaF": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118"
+          },
+          "events": {
+            "PGenerator": [],
+            "CSNM": [
+              817,
+              2417
+            ],
+            "IaF": [
+              820,
+              2420
+            ]
+          },
+          "ticks": 3200
+        }
+      },
+      "dialogs": {
+        "ru": {
+          "language": "ru",
+          "phase": "cancelled",
+          "ticks": 7,
+          "hz": 8000,
+          "trace_sha256": "f1a85d0e0f706d296c9f157567cccfc06bc1235371fc35649a09c47006490921",
+          "guide_sha256": "1c3a2e20cda51afdd87d392efb0ff4ac026d982d94289f9741599a95166b803d",
+          "topics": [
+            "model",
+            "structure",
+            "stimulus",
+            "series-plan",
+            "series-plan",
+            "diagram",
+            "layout",
+            "channel",
+            "channel",
+            "channel",
+            "export",
+            "run",
+            "run",
+            "until",
+            "run"
+          ],
+          "captures": [
+            "series",
+            "diagram-menu",
+            "lanes-menu",
+            "channel",
+            "resume",
+            "until-menu",
+            "pause"
+          ],
+          "total": 130,
+          "counts": {
+            "unique local F1 owner": 14,
+            "ready for F1": 14,
+            "actual focus": 9,
+            "return from help": 14,
+            "F1 dismissed menu without action": 5,
+            "modal guide released and reference unchanged": 1,
+            "deep anchor visible": 1,
+            "no recursion inside the guide": 1,
+            "help never started a calculation": 1,
+            "one real sample": 1,
+            "F1 preserved pause and single sample": 1,
+            "F1 did not send Pause": 1,
+            "explicit pause": 1,
+            "only the explicit Stop ended the run": 1,
+            "window and workspace agree 01-checked": 1
+          },
+          "logSha256": "b92318250eab73dc755cd3c58b1ac7077f955833988bf20605acb223844bdad6",
+          "screens": {
+            "channel": "3b0c4683279419b89f0b243bcb43a945a85eb0a899ccacac77b4de06174a1e00",
+            "diagram-menu": "ba10e051b794047198aa812536864844fa42ec7d1a77a48df4548c81aebf1d70",
+            "lanes-menu": "3b0c4683279419b89f0b243bcb43a945a85eb0a899ccacac77b4de06174a1e00",
+            "pause": "18b88ea9c573afec01c066d222d272575b7f94e6637c68de34744f27efeda7d1",
+            "resume": "18b88ea9c573afec01c066d222d272575b7f94e6637c68de34744f27efeda7d1",
+            "series": "850317bbb6e4d21669d8c57439d0d46a092ad8b16c0662febe206b7ef790f760",
+            "until-menu": "293a1406f0f6d5c50ea55f64e7255c42d5c2c667dcf4ec6ae8d76b4fe0c8f0f0"
+          }
+        },
+        "en": {
+          "language": "en",
+          "phase": "cancelled",
+          "ticks": 7,
+          "hz": 8000,
+          "trace_sha256": "f1a85d0e0f706d296c9f157567cccfc06bc1235371fc35649a09c47006490921",
+          "guide_sha256": "7713acece74200e0626bb442c7b1442dd6e0637059229a4cc1d58db77f016c88",
+          "topics": [
+            "model",
+            "structure",
+            "stimulus",
+            "series-plan",
+            "series-plan",
+            "diagram",
+            "layout",
+            "channel",
+            "channel",
+            "channel",
+            "export",
+            "run",
+            "run",
+            "until",
+            "run"
+          ],
+          "captures": [
+            "series",
+            "diagram-menu",
+            "lanes-menu",
+            "channel",
+            "resume",
+            "until-menu",
+            "pause"
+          ],
+          "total": 130,
+          "counts": {
+            "unique local F1 owner": 14,
+            "ready for F1": 14,
+            "actual focus": 9,
+            "return from help": 14,
+            "F1 dismissed menu without action": 5,
+            "modal guide released and reference unchanged": 1,
+            "deep anchor visible": 1,
+            "no recursion inside the guide": 1,
+            "help never started a calculation": 1,
+            "one real sample": 1,
+            "F1 preserved pause and single sample": 1,
+            "F1 did not send Pause": 1,
+            "explicit pause": 1,
+            "only the explicit Stop ended the run": 1,
+            "window and workspace agree 01-checked": 1
+          },
+          "logSha256": "06c9308d1083f837768cdf17d2c56966bc42ed9c6d089a15b33dcc5c21062629",
+          "screens": {
+            "channel": "3c9d569980eb419e3a372c06ece7568d6e8cb29a3ecb530d62f887bb8cd5dc5c",
+            "diagram-menu": "db930c34f7bb2919782031d63584ee63482704a870fa66ea088295556bfb0c61",
+            "lanes-menu": "3c9d569980eb419e3a372c06ece7568d6e8cb29a3ecb530d62f887bb8cd5dc5c",
+            "pause": "60bfddcadc20315757e1eb78520c9713ac200b9cf4b50e47a0ca75a51beb20e7",
+            "resume": "60bfddcadc20315757e1eb78520c9713ac200b9cf4b50e47a0ca75a51beb20e7",
+            "series": "5daa2e602863766f8b0a4bdb40673727b7de3fca7dcc7f230804e7e8a0b202dd",
+            "until-menu": "bef0c8881e48a060d20a12252148e2f64afaa5bc6a7576c78c4eee804631f515"
+          }
+        }
+      },
+      "browsers": {
+        "chromium": {
+          "browser": "chromium",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 384,
+          "keys": 34,
+          "links": 122,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "b480f2d5ab8b5d9ab067e76e5daaad00ac435f4fbe88b641d4f020a04d85351f",
+            "compact": "bb93b351a2a59202b4f61eee2434b5f210cec6c8a0f4c40ca16f36c44da6c49d",
+            "console": "b8627f389665db2691f5bbb3ddaf9fdd75bd15ee56f097c887c351137a18ab42",
+            "search": "609955ec549ffcaf3299ca75e1783c0d37219e2c653437381b52a5a7a25f79d3"
+          },
+          "guideSha256": "6d604ec2845b6c3109fbfe04039200057dce17be24192fcbf716ccb2eff5c222"
+        },
+        "firefox": {
+          "browser": "firefox",
+          "status": "passed",
+          "pages": 34,
+          "figures": {
+            "catalog": [
+              2732,
+              1450
+            ],
+            "spikes": [
+              2732,
+              1450
+            ],
+            "initialStructure": [
+              2732,
+              1450
+            ],
+            "scale": [
+              2732,
+              1450
+            ],
+            "structure": [
+              2732,
+              1450
+            ],
+            "iterations": [
+              2732,
+              1450
+            ],
+            "recognition": [
+              2732,
+              1450
+            ],
+            "threshold": [
+              2732,
+              1450
+            ],
+            "archive": [
+              2732,
+              1450
+            ],
+            "steps": [
+              2732,
+              1450
+            ]
+          },
+          "headings": 384,
+          "keys": 34,
+          "links": 122,
+          "requests": [
+            "/",
+            "/archive/Fig5.json",
+            "/guide.css",
+            "/guide.js",
+            "/guide.json",
+            "/guide/archive.png",
+            "/guide/catalog.png",
+            "/guide/initialStructure.png",
+            "/guide/iterations.png",
+            "/guide/recognition.png",
+            "/guide/scale.png",
+            "/guide/spikes.png",
+            "/guide/steps.png",
+            "/guide/structure.png",
+            "/guide/threshold.png",
+            "/plot.js",
+            "/portal.css",
+            "/portal.js"
+          ],
+          "screens": {
+            "contents": "e71b8c22bb419066968514c6ee42000377014192a7f86efdfd00c2ef9e263c08",
+            "compact": "31875449eb28eb9f785e1f5501494edc6e55eec92a943e4204c33ec17e69ed98",
+            "console": "ec4812cd322ddcd279c137992f2ce69a4c6dfb7d55ac692075a694d3813ce9b0",
+            "search": "0699eb029d1ee05632a42938b34ad4f135ee516daa5f4edb63db3e3cf102c42e"
+          },
+          "guideSha256": "6d604ec2845b6c3109fbfe04039200057dce17be24192fcbf716ccb2eff5c222"
+        }
+      },
+      "reportsSha256": "ceb632c752f18deb3c822ece1101e0cbcd9a9a5fc32b581182244c99f05d4cca",
+      "inputsSha256": "b60b3fb2ca6ddd4850404490646eb4210735b5384eb701d116041ceb8c2a40c0",
+      "compilerSha256": "dcf48a91e141425ef4a21dd7f3c4f2555f789be43bc976c54a86657215b43568",
+      "builds": {
+        "NeuroModelerConsole": 2,
+        "NeuroModeler": 26
+      }
+    }
+  }
+}

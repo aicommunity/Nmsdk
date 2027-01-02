@@ -1,0 +1,129 @@
+{
+  "stage": "06.02",
+  "stage_status": "running",
+  "scope": "Concurrent edits in the same live Qt editor and client",
+  "nmsdk_application": "82e1d80a34eb7a76b25a63586b907b46409d3c29",
+  "rdk": "f7c6e3f133ff8f0abf26b36eb605358cb6ddf4bb",
+  "report": "Live.md",
+  "report_sha256_lf": "acbaaf1e7852965b7880c7092f5a0f642e1235c47e180f618cf5a4d3e84bf134",
+  "test_sha256_lf": {
+    "Tests/Integration/GUI/DesignerLiveChecks.h": "1a97e33e6d013e0eabed9a107d64b26ee8b89b715222429c1ceb71d338d88500",
+    "Tests/Integration/GUI/GuiLayoutAudit.h": "93b3977b54457eb73a830f25ad6a2243a2760382cd129d7b937565ef4396d016",
+    "Scripts/ResearchPortal/desktop_integration.py": "1d2469274c45efa3174bafac47cac49a01258bc7567642dcdbcf9e8f794f519a",
+    "Scripts/ResearchPortal/live_designer.py": "67a94aa158684fa249ec3a303f08c8eb6447a6cf3a3e8d46aba57ed6d4bcf2d4",
+    "Tests/Integration/ResearchPortal/CMakeLists.txt": "35b9b1fdeef6cea48f22065c973f374d8758ed64361afd03f1e3c235b1ba7f3a",
+    "Scripts/StructuralTraining/probe.py": "4306e3fcc718ef60cd6e58a4921edf992170948cbb9fe173f838736cf7babd00",
+    "Scripts/ResearchPortal/designer_integration.py": "001cddcfbdaccdb7cedc4a06134758c619d05aa10eef99ce956e7cfd746d069e",
+    "Scripts/ResearchPortal/browser_instances.py": "800a3b5c024054afdb48569a5f24f7db57d5ad27c8a601315302abb9f70b4c10"
+  },
+  "http_checks": [
+    "independent designers",
+    "native editor busy",
+    "native commit visible",
+    "revision conflict",
+    "explicit refresh",
+    "portal edit acknowledged",
+    "native cell verified",
+    "dispatcher restart",
+    "second designer unchanged",
+    "no silent save",
+    "unchanged originals",
+    "empty queue"
+  ],
+  "native_log_sha256_lf": "a8b4437ceaba133cb1ffc1885acf96580e5217336ed2dc1b8615fada82937b15",
+  "hosts": {
+    "W1": {
+      "platform": "Windows",
+      "qt": "5.15.2",
+      "result_sha256": "0aa5f9a206f3a6ceb1292e56941e5f099e083408f38a4144437e809f9ac9071e",
+      "driver_sha256": "60b8090f991edcc80f6804e971cc87ec82adb19cbc06a5859a367fc3783af104",
+      "captures": {
+        "01-qt.png": "a43674189a04501336f196dfd15a0ade47a91b591d33bccb1830ab17d22b1703",
+        "02-qt.png": "19ff88d970e1fa70fa15581ca9634e3ff7d7776fb0ce65b706920c2717f5ce07",
+        "03-qt.png": "ec1d5ff2b0de7722a85ff8976b781525cca934fb12ac4983b5acb6e9c1d542b4",
+        "live.txt": "a8b4437ceaba133cb1ffc1885acf96580e5217336ed2dc1b8615fada82937b15"
+      }
+    },
+    "W2": {
+      "platform": "Windows",
+      "qt": "5.15.2",
+      "result_sha256": "cd8df5fdad6eddcebd6cd984c0b1d71657492d24546503181c6948fab9432cdf",
+      "driver_sha256": "f63c936456fa7a20ee953419be67ce30386c4953bc06b5798a25911b786b8da7",
+      "captures": {
+        "01-qt.png": "752760f34488ef293e4fb6c619f3c4998bac8d15dc09c22a6dd8c4c770601446",
+        "02-qt.png": "e197927a285405f43c2f9d5179957a9a767b8100b8872ffa40ecc73f4a06a21b",
+        "03-qt.png": "becea5fad8b4c5fe673440b01909efffe5061c54a199a95901b49e1357131d21",
+        "live.txt": "a8b4437ceaba133cb1ffc1885acf96580e5217336ed2dc1b8615fada82937b15"
+      }
+    },
+    "L1": {
+      "platform": "Linux",
+      "qt": "5.15.3",
+      "result_sha256": "14de82830375a04f80f63ea1d14e2799359c5ecfba0f68bf8d60b001b26a4a26",
+      "driver_sha256": "a163e5a3286cacbb19b586b5cd9eb58346ef9886e6e436dfaf31b2617a4dd542",
+      "captures": {
+        "01-qt.png": "893bd6c4d4a41017c406875628b2bfba1a3452cc4f0621c343911c4b45ef41bc",
+        "live.txt": "a8b4437ceaba133cb1ffc1885acf96580e5217336ed2dc1b8615fada82937b15",
+        "03-qt.png": "6b90d92d41219c414794c4118499d9fcb433842746d6edfd360cc61577676b24",
+        "02-qt.png": "e7c34b7c5076661c17a792d9a91d5dba0ae962651e77bf4be46bc1837fa91b8e"
+      }
+    },
+    "L2": {
+      "platform": "Linux",
+      "qt": "6.2.4",
+      "result_sha256": "a545c5cad0529b071019de85d80b9a9f137f783ed539a27c869f44660f00ef3c",
+      "driver_sha256": "7c652f5a4f8c59c306d110f0f8f471dc714ef0656ec16af6e154d1b12f08df8a",
+      "captures": {
+        "03-qt.png": "d8ea01aebbbd0fc57b10671c7f48ddb64aae6425c1a9f5a2db93bf4c6142a802",
+        "01-qt.png": "35efc8539ed092774cf1c7711bacb97cf24dd59768e1e34d8205d0b6973a7efd",
+        "live.txt": "a8b4437ceaba133cb1ffc1885acf96580e5217336ed2dc1b8615fada82937b15",
+        "02-qt.png": "738175bbc61400b207604d59bee508773b7fbe6f97b390e36e917cdf07c69c17"
+      }
+    }
+  },
+  "local": {
+    "platform": "Windows",
+    "qt": "5.15.2",
+    "native": "offscreen",
+    "browsers": {
+      "chromium": {
+        "checks": 14,
+        "result_sha256": "a836b99c14977617b8c5dca3e110c4e454912aecfba272f0f35ea0aa8b9accb6",
+        "gui_sha256": "ab01cc39ea44ebe7e03d4ef88f114250953201481b6c5d0821afd81b30e064c1",
+        "driver_sha256": "7a76e4e9e9f4e913728c9e92c4c7f1b077498bfad817876b49540b1f436d65f8",
+        "captures": {
+          "01-browser.png": "ee9575126d1a2da26cfad07eee9aef6cf014d719724725b20b9ebe9febc00f1d",
+          "01-qt.png": "752760f34488ef293e4fb6c619f3c4998bac8d15dc09c22a6dd8c4c770601446",
+          "02-browser.png": "b723c15d7d74c936daac775f42c9407a3eea50a34da62458da78f9293e087eef",
+          "02-qt.png": "e197927a285405f43c2f9d5179957a9a767b8100b8872ffa40ecc73f4a06a21b",
+          "03-browser.png": "e6522a5bd096c075661c25ee8971c607efd6469f275e1f70c23302dc1221f4ed",
+          "03-qt.png": "becea5fad8b4c5fe673440b01909efffe5061c54a199a95901b49e1357131d21",
+          "live.txt": "a8b4437ceaba133cb1ffc1885acf96580e5217336ed2dc1b8615fada82937b15"
+        }
+      },
+      "firefox": {
+        "checks": 14,
+        "result_sha256": "2bc6e3557e92874e10595070e38f07f9adf074a7ca160d3a3e66bc14b61554ae",
+        "gui_sha256": "ab01cc39ea44ebe7e03d4ef88f114250953201481b6c5d0821afd81b30e064c1",
+        "driver_sha256": "7a76e4e9e9f4e913728c9e92c4c7f1b077498bfad817876b49540b1f436d65f8",
+        "captures": {
+          "01-browser.png": "1b8f9a91353eba064f62be13e9863a5f0d026ce278eaa12a1179e32a3e216790",
+          "01-qt.png": "752760f34488ef293e4fb6c619f3c4998bac8d15dc09c22a6dd8c4c770601446",
+          "02-browser.png": "5e6070b1884c9eb47b4d34e61b2563da135530d8db7fe49427be01fd07bfa6be",
+          "02-qt.png": "e197927a285405f43c2f9d5179957a9a767b8100b8872ffa40ecc73f4a06a21b",
+          "03-browser.png": "70c45dd9cdb9a72fed9e41340e1948442662b365e347f60120c7bc5ef0ac10d0",
+          "03-qt.png": "becea5fad8b4c5fe673440b01909efffe5061c54a199a95901b49e1357131d21",
+          "live.txt": "a8b4437ceaba133cb1ffc1885acf96580e5217336ed2dc1b8615fada82937b15"
+        }
+      }
+    },
+    "ctest_passed": 54,
+    "ctest_sha256": "d019f8e6f9f13bab488d37a3319d9435fb729c205c41d52534167181d995656e",
+    "file_tests": 12,
+    "ledger_and_data_tests": 88
+  },
+  "limitations": [
+    "Qt windows ran offscreen. Browser checks were local only. Remote sessions used a direct HTTP client.",
+    "The driver and test harness are separate from the production build. No independent user acceptance, web save or run control is claimed."
+  ]
+}

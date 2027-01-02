@@ -6,6 +6,7 @@
 
 ### Быстрые ссылки
 
+- [Обучение, исследования и управление расчётами](ResearchPortal/README.md)
 - [Быстрый старт](Overview/QuickStart.md) - начало работы с проектом
 - [Обзор проекта](Overview/README.md) - общее описание проекта
 - [FAQ](FAQ.md) - часто задаваемые вопросы
@@ -174,6 +175,7 @@ Welcome to the documentation of **Nmsdk (Neuro Modeler SDK)** - SDK for neural n
 
 ### Quick Links
 
+- [Research portal development and verification](ResearchPortal/README.md)
 - [Quick Start](Overview/QuickStart.md) - getting started with the project
 - [Project Overview](Overview/README.md) - general project description
 - [FAQ](FAQ.md) - frequently asked questions

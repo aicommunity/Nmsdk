@@ -1,0 +1,360 @@
+{
+  "archiveSha256": "1743a77b807b4c4cc827ef3300fa213794e4b7f03aedd5258c077df7705b035a",
+  "cleanSystem": false,
+  "installed": {
+    "activation": "86026da57abaa498314fba7a6204647ac2af00b758e3425fe716d5ed24fa7a46d",
+    "archive": "605532c5746277a320057da926d91974ad9416e052b91bfaaccd343f31307a7c",
+    "build": "a5fd0aacb0a326e3c2649adac6348e0bab69c43e4e01b227c1e414373aa917ec",
+    "files": 2612,
+    "header": "ff6df5560f63da334c57af809175830559a9f4ef45d29ef3c80818472b826f89",
+    "kit": "designer,console,examples,course,publications,control,compute,developer",
+    "manifest": "775bd10bb0d52b3f45a259d24bf14a680d4cab61c443de92cffb5eecc7750701",
+    "probe": "f2ef4065076f8ab3d6c2ef8a35dbe2b3c3ebd390d278cef821f4cb632e9db904",
+    "version": "0.0.0.21"
+  },
+  "physicalScreen": false,
+  "portal": {
+    "browsers": {
+      "chromium": {
+        "localFilesOnly": true,
+        "signals": [
+          [
+            "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+            "fd5f9ffcbe0573bad3055b80693762096ff4d38e5c79d9290b51e4fecd8238b6"
+          ],
+          [
+            "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+            "fd5f9ffcbe0573bad3055b80693762096ff4d38e5c79d9290b51e4fecd8238b6"
+          ]
+        ],
+        "status": "passed",
+        "transport": "portal",
+        "version": "161.0.8219.4"
+      },
+      "firefox": {
+        "localFilesOnly": true,
+        "signals": [
+          [
+            "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+            "fd5f9ffcbe0573bad3055b80693762096ff4d38e5c79d9290b51e4fecd8238b6"
+          ],
+          [
+            "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+            "fd5f9ffcbe0573bad3055b80693762096ff4d38e5c79d9290b51e4fecd8238b6"
+          ]
+        ],
+        "status": "passed",
+        "transport": "portal",
+        "version": "162.0.1"
+      }
+    },
+    "executable": "791babb868bf97c38dbeac30b8ca61435693c20c4b70ed03531afe0a8393a0d9",
+    "review": "02ced658e14837aa07ff2d0aeb82d4dd2b1934101ecfcce5df1f5d1482efe86c",
+    "revision": "752b5d00af91b924653ac8550fd0eb5a53ee6f69"
+  },
+  "preflight": {
+    "binarySha256": "ff1632eb249ce87f9e9a447215b817f8475b56c2acdf67e769bedb44a174128d",
+    "compile": {
+      "exit": 0,
+      "logSha256": "3b1146358b6a3ec6293536943a3ec18fd8b31fd47cf28f68e2de0ea37505df46",
+      "responseSha256": "b8f65436b55f9b785ec5cd4817629fe890ba82d610e1de1130214cee0e0aff08"
+    },
+    "executed": false,
+    "implicit": 5,
+    "includes": 296,
+    "link": {
+      "exit": 0,
+      "logSha256": "1513fe16710cf4b14d1308a158a821e72411c7bc8a4d79a970fd522bc732b81c",
+      "responseSha256": "209c4a49eb392413ce40298be51c45330d2dd0e062a705c71ced9faf8897472a"
+    },
+    "msvc": "14.44.35207",
+    "recipe": "1f449a4b0df0c3af451561cd71ee406fde398f163a534823bc7d947ec6056220",
+    "sdk": "10.0.26100.0",
+    "searchedLibraries": 18,
+    "system": 13,
+    "tools": 4
+  },
+  "releaseAuthorized": false,
+  "variants": {
+    "control": {
+      "build": {
+        "builds": {
+          "NeuroModeler": {
+            "compile": {
+              "dependencySha256": "1582d10597809370bc7a45b8dbdd852ac90710526aae2ff4e355c9ff35891987",
+              "exit": 0,
+              "includes": 433,
+              "kitIncludes": 109,
+              "logSha256": "15822680d0cb1ef188209fa69005b26ec770dd3f735a6484f418d97cb807ebe3",
+              "objectSha256": "0dd1d3e4057658ff208138bf7996726e528343e7bbb3b0c6856b11cb456c73b2",
+              "responseSha256": "585d36bd6e6a694182fa9142d2e99ed02144a502f172069dc0d70625466698d7"
+            },
+            "link": {
+              "binarySha256": "1d2afd116f3297752392f0a38cfafdeef3ea35d772290468104880b2fd27050f",
+              "exit": 0,
+              "identity": "NMSDK.DISTRIBUTION.v1|NeuroModeler|developer|0.0.0.21|e72244fa3aa0ba6b696cfc512664fc065546de587b36ce45b1b897957b744c6b|",
+              "implicitLibraries": 5,
+              "inputs": 204,
+              "logSha256": "57ff04679a7c54f41877ca12f56c5096a82239d68e36a0e61ce148895eed9b96",
+              "resolvedSha256": "c87ff3c10cf58b110536ac792701cc3813c75df7c87e329b18b30a0897468570",
+              "responseSha256": "f275adf4e3275bb623a97c3ad471e4fffa3836ca8b0be5ea543acae0ac3687de",
+              "searchedLibraries": 52
+            }
+          },
+          "NeuroModelerConsole": {
+            "compile": {
+              "dependencySha256": "b419b064550d61b60db76d220093d18a716b8d586e27081854414f1dfbe73816",
+              "exit": 0,
+              "includes": 432,
+              "kitIncludes": 108,
+              "logSha256": "15822680d0cb1ef188209fa69005b26ec770dd3f735a6484f418d97cb807ebe3",
+              "objectSha256": "a4cac6168e91731b77622cbcd0d28567d63b839b9716ad1be1fc8c2072c41d16",
+              "responseSha256": "2f7abd6d08d01bf12e35eada5549857218c686b0932956bf6c52df8494b0ff3c"
+            },
+            "link": {
+              "binarySha256": "415aefe9dd3707946869c6c4feebe1a71162cd0b9719e9796d95a230b6198a92",
+              "exit": 0,
+              "identity": "NMSDK.DISTRIBUTION.v1|NeuroModelerConsole|developer|0.0.0.21|e72244fa3aa0ba6b696cfc512664fc065546de587b36ce45b1b897957b744c6b|",
+              "implicitLibraries": 5,
+              "inputs": 56,
+              "logSha256": "083f8b3d0dcbe81bccaade2fbb74846fe5e861c1d756b3c1556abb634b565fc8",
+              "resolvedSha256": "90c962e80fbc45c9213514701fedf2e94f7fa5e6b7a34f4fa0f883bfd7f567ed",
+              "responseSha256": "5090354db4509da38db88a85ae68142dee76a62499cd074b7c2a5791a311418a",
+              "searchedLibraries": 45
+            }
+          },
+          "PublicRegistryProbe": {
+            "compile": {
+              "dependencySha256": "b419b064550d61b60db76d220093d18a716b8d586e27081854414f1dfbe73816",
+              "exit": 0,
+              "includes": 432,
+              "kitIncludes": 108,
+              "logSha256": "15822680d0cb1ef188209fa69005b26ec770dd3f735a6484f418d97cb807ebe3",
+              "objectSha256": "96d4dbd977a256e4217eca6765843455f3922081f8d32a9d77ddc1e7fea968da",
+              "responseSha256": "9a716a0a1196fcf789c31e176f73fd253f93a3156b0aca1362d73627b5cf24e8"
+            },
+            "link": {
+              "binarySha256": "7eb44e131c48f95bb1bc63392d3424f9b5198b2862767665da3ce2978dd04240",
+              "exit": 0,
+              "implicitLibraries": 5,
+              "inputs": 54,
+              "logSha256": "b4225cc9dd1c299fdc3225690be2a2e14719bcd8f31890d345faa13b54d98713",
+              "resolvedSha256": "907e2b559d245b67c1f6fc40e7c06151dac51ec1ac852322e1714e5719f63c96",
+              "responseSha256": "e838b962122ecc782388042ff7150080f5072fb33bcc383e95e311ebc1dcd0b5",
+              "searchedLibraries": 45
+            }
+          }
+        },
+        "recipeSha256": "1f449a4b0df0c3af451561cd71ee406fde398f163a534823bc7d947ec6056220",
+        "release": "0.0.0.21",
+        "snapshot": "e72244fa3aa0ba6b696cfc512664fc065546de587b36ce45b1b897957b744c6b",
+        "sources": {
+          "DeveloperLibrary.h": "462c827cf83cb5e7b403f1b7afc21af84abd88f190c94f6dca9902711f55477f",
+          "Factory.cpp": "532d3ffd525adc862e516fae61ba290637c60c2b4af710023d08b5cdbc5bf4c9",
+          "Factory.h": "4d6c17b44ba19f9199f27bd677c757da25dc2d2428821e76ff64583f6afd921b",
+          "NCoursePulse.h": "ff6df5560f63da334c57af809175830559a9f4ef45d29ef3c80818472b826f89",
+          "PulseShape.h": "98ca1133902ad6a9f55aee0d94706e72caa53b48d3a427eb3c9e683c895184f1"
+        }
+      },
+      "gui": {
+        "exe": "1d2afd116f3297752392f0a38cfafdeef3ea35d772290468104880b2fd27050f",
+        "exit": 0,
+        "inputs": {
+          "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+          "Model_00.xml": "f1e6ac61817abb566dcd69b554154d225abac82893a279330568686e83316604",
+          "Parameters_00.xml": "08b35436b6d72575748fd0821410400c3f1890f051840a60b71f649ac2790108",
+          "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+          "project.ini": "d031f6b2c4cf204566fdeeadb52a2a47e83910a5e491c45dae1d5283b378dadf"
+        },
+        "signal": "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa"
+      },
+      "inputs": {
+        "designer": {
+          "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+          "Model_00.xml": "f1e6ac61817abb566dcd69b554154d225abac82893a279330568686e83316604",
+          "Parameters_00.xml": "08b35436b6d72575748fd0821410400c3f1890f051840a60b71f649ac2790108",
+          "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+          "project.ini": "d031f6b2c4cf204566fdeeadb52a2a47e83910a5e491c45dae1d5283b378dadf"
+        },
+        "reopen": {
+          "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+          "Model_00.xml": "f1e6ac61817abb566dcd69b554154d225abac82893a279330568686e83316604",
+          "Parameters_00.xml": "08b35436b6d72575748fd0821410400c3f1890f051840a60b71f649ac2790108",
+          "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+          "project.ini": "d031f6b2c4cf204566fdeeadb52a2a47e83910a5e491c45dae1d5283b378dadf"
+        },
+        "save": {
+          "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+          "Model_00.xml": "f1e6ac61817abb566dcd69b554154d225abac82893a279330568686e83316604",
+          "Parameters_00.xml": "08b35436b6d72575748fd0821410400c3f1890f051840a60b71f649ac2790108",
+          "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+          "project.ini": "d031f6b2c4cf204566fdeeadb52a2a47e83910a5e491c45dae1d5283b378dadf"
+        },
+        "source": {
+          "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+          "Model_00.xml": "e423f3f537a04adc822d7f424ea32668892bd5e894e2b11009b27e8134684dcb",
+          "Parameters_00.xml": "3cec599f4e1f88d3a818ab316ec861f8cf6b2b0dfcad1746e47140b3e1eba859",
+          "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+          "project.ini": "d5c0199bc7a8291cc463ead7f30ac746a3643431242b61bc582081adcc3b37dd"
+        }
+      },
+      "recording": "00000000 0 \t0\t\t\r\n00000001 0.001 \t0\t\t\r\n00000002 0.002 \t0.75\t\t\r\n00000003 0.0030000000000000001 \t0.75\t\t\r\n00000004 0.0040000000000000001 \t0.75\t\t\r\n00000005 0.0050000000000000001 \t0\t\t\r\n00000006 0.0060000000000000001 \t0\t\t\r\n00000007 0.0070000000000000001 \t0\t\t\r\n00000008 0.0080000000000000002 \t0\t\t\r\n00000009 0.0089999999999999993 \t0\t\t\r\n00000010 0.01 \t0.75\t\t\r\n00000011 0.010999999999999999 \t0.75\t\t\r\n00000012 0.012 \t0.75\t\t\r\n00000013 0.012999999999999999 \t0\t\t\r\n00000014 0.014 \t0\t\t\r\n00000015 0.014999999999999999 \t0\t\t\r\n00000016 0.016 \t0\t\t\r\n00000017 0.017000000000000001 \t0\t\t\r\n00000018 0.017999999999999999 \t0.75\t\t\r\n00000019 0.019 \t0.75\t\t\r\n00000020 0.02 \t0.75\t\t\r\n00000021 0.021000000000000001 \t0\t\t\r\n00000022 0.021999999999999999 \t0\t\t\r\n00000023 0.023 \t0\t\t\r\n",
+      "registry": "Verified 325 classes, 324 guide rows, 9648 property bindings and Qt resources",
+      "signals": {
+        "designer": "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+        "reopen": "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+        "save": "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa"
+      },
+      "validation": [
+        "Configuration validation results:",
+        "Model exists: Yes",
+        "Model empty: No",
+        "Components count per channel: [0]=2",
+        "Channels loaded: 1/1",
+        "Errors: 0",
+        "Warnings: 0",
+        "Configuration is VALID"
+      ]
+    },
+    "half": {
+      "build": {
+        "builds": {
+          "NeuroModeler": {
+            "compile": {
+              "dependencySha256": "6c684f4277590226eb85aff942a99d08b3742f8c7732a769619342a7697f00b4",
+              "exit": 0,
+              "includes": 433,
+              "kitIncludes": 109,
+              "logSha256": "15822680d0cb1ef188209fa69005b26ec770dd3f735a6484f418d97cb807ebe3",
+              "objectSha256": "a8295dad253acba293b2ad6357d86e585f635fd51a65cea7ccb89fa888d94a31",
+              "responseSha256": "6b426de6528d757cadca7163f9ff8ce8769e11af7f193cafb1801022c9a4e995"
+            },
+            "link": {
+              "binarySha256": "a410d275ea43a42aa30996f91bcf01936f9147f7a06aa01b9eb263fb21764263",
+              "exit": 0,
+              "identity": "NMSDK.DISTRIBUTION.v1|NeuroModeler|developer|0.0.0.21|e72244fa3aa0ba6b696cfc512664fc065546de587b36ce45b1b897957b744c6b|",
+              "implicitLibraries": 5,
+              "inputs": 204,
+              "logSha256": "4cafef1f27bf4a3b53e626c676fdfd40587e6967127cb8db07fa64e915b03730",
+              "resolvedSha256": "0440d0134bbbf53e86bceaf4f7c0cb2a21e9c1f95a071bf79a48dbef3269ec00",
+              "responseSha256": "91e721683f0d2594675ad5ebbdae965c7e3caf3297379b4e5d3fe048308430ab",
+              "searchedLibraries": 52
+            }
+          },
+          "NeuroModelerConsole": {
+            "compile": {
+              "dependencySha256": "a232a25c34b43d3041c830da66887e65c85adc70566c842efaef64f5df55dd8b",
+              "exit": 0,
+              "includes": 432,
+              "kitIncludes": 108,
+              "logSha256": "15822680d0cb1ef188209fa69005b26ec770dd3f735a6484f418d97cb807ebe3",
+              "objectSha256": "4ba25ade008d79c38caae79e0867a67952961a1dc4cbfde3f326ff453ac55e2f",
+              "responseSha256": "be11d2b9cc43a479b561207f86708f1e8d19f61793b405bffba76ae6d8536da1"
+            },
+            "link": {
+              "binarySha256": "ec20ea8be5b31cf7ed6e6b6dd6e074020c99385b3078fdc71fce14eae4ccff36",
+              "exit": 0,
+              "identity": "NMSDK.DISTRIBUTION.v1|NeuroModelerConsole|developer|0.0.0.21|e72244fa3aa0ba6b696cfc512664fc065546de587b36ce45b1b897957b744c6b|",
+              "implicitLibraries": 5,
+              "inputs": 56,
+              "logSha256": "f2d067d34e210eef124bcb0608486dcb1a2cf20f05795e2dceead5f97f9edd92",
+              "resolvedSha256": "d7789c228a5acc3b3d737dd9b2032b6f0b5a9f92d7ced359b32e345f9dcc4ed7",
+              "responseSha256": "04a22b0afe4c7974f000f54bf49fe1e4831c3e2d97bc2873e6ebaad0b469cc35",
+              "searchedLibraries": 45
+            }
+          },
+          "PublicRegistryProbe": {
+            "compile": {
+              "dependencySha256": "a232a25c34b43d3041c830da66887e65c85adc70566c842efaef64f5df55dd8b",
+              "exit": 0,
+              "includes": 432,
+              "kitIncludes": 108,
+              "logSha256": "15822680d0cb1ef188209fa69005b26ec770dd3f735a6484f418d97cb807ebe3",
+              "objectSha256": "f3ff3ebe695cb2f9ebb8da6a182a93805d8f52235c385caea4623feac2d8e7ae",
+              "responseSha256": "7264e0d5313ccb728045ce3b6abd0d82731cdd7876430a9d14ccc6452300d720"
+            },
+            "link": {
+              "binarySha256": "3d01d82149a439a143529e9e4efc5c87f87c4ba44bcc4c78537b506e7be17c2a",
+              "exit": 0,
+              "implicitLibraries": 5,
+              "inputs": 54,
+              "logSha256": "c7af15a3b75d1282552fde28240d1f1972e36be058db23811e268d16df77652a",
+              "resolvedSha256": "fc8d2951128900eeca9bbe3a8b70ceb3441b235375a7566e4f182d288836afbe",
+              "responseSha256": "cce139515979a129ff239feb07e3e0fd068b20e8ab0b7773a5a4d3bf9017cfa1",
+              "searchedLibraries": 45
+            }
+          }
+        },
+        "recipeSha256": "1f449a4b0df0c3af451561cd71ee406fde398f163a534823bc7d947ec6056220",
+        "release": "0.0.0.21",
+        "snapshot": "e72244fa3aa0ba6b696cfc512664fc065546de587b36ce45b1b897957b744c6b",
+        "sources": {
+          "DeveloperLibrary.h": "462c827cf83cb5e7b403f1b7afc21af84abd88f190c94f6dca9902711f55477f",
+          "Factory.cpp": "532d3ffd525adc862e516fae61ba290637c60c2b4af710023d08b5cdbc5bf4c9",
+          "Factory.h": "4d6c17b44ba19f9199f27bd677c757da25dc2d2428821e76ff64583f6afd921b",
+          "NCoursePulse.h": "7f3bb6adc9a3a88b5f5c0a6ae9f7b4d891b23bbd13458d1090f6a047cd714945",
+          "PulseShape.h": "98ca1133902ad6a9f55aee0d94706e72caa53b48d3a427eb3c9e683c895184f1"
+        }
+      },
+      "gui": {
+        "exe": "a410d275ea43a42aa30996f91bcf01936f9147f7a06aa01b9eb263fb21764263",
+        "exit": 0,
+        "inputs": {
+          "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+          "Model_00.xml": "f1e6ac61817abb566dcd69b554154d225abac82893a279330568686e83316604",
+          "Parameters_00.xml": "08b35436b6d72575748fd0821410400c3f1890f051840a60b71f649ac2790108",
+          "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+          "project.ini": "d031f6b2c4cf204566fdeeadb52a2a47e83910a5e491c45dae1d5283b378dadf"
+        },
+        "signal": "fd5f9ffcbe0573bad3055b80693762096ff4d38e5c79d9290b51e4fecd8238b6"
+      },
+      "inputs": {
+        "designer": {
+          "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+          "Model_00.xml": "f1e6ac61817abb566dcd69b554154d225abac82893a279330568686e83316604",
+          "Parameters_00.xml": "08b35436b6d72575748fd0821410400c3f1890f051840a60b71f649ac2790108",
+          "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+          "project.ini": "d031f6b2c4cf204566fdeeadb52a2a47e83910a5e491c45dae1d5283b378dadf"
+        },
+        "reopen": {
+          "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+          "Model_00.xml": "f1e6ac61817abb566dcd69b554154d225abac82893a279330568686e83316604",
+          "Parameters_00.xml": "08b35436b6d72575748fd0821410400c3f1890f051840a60b71f649ac2790108",
+          "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+          "project.ini": "d031f6b2c4cf204566fdeeadb52a2a47e83910a5e491c45dae1d5283b378dadf"
+        },
+        "save": {
+          "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+          "Model_00.xml": "f1e6ac61817abb566dcd69b554154d225abac82893a279330568686e83316604",
+          "Parameters_00.xml": "08b35436b6d72575748fd0821410400c3f1890f051840a60b71f649ac2790108",
+          "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+          "project.ini": "d031f6b2c4cf204566fdeeadb52a2a47e83910a5e491c45dae1d5283b378dadf"
+        },
+        "source": {
+          "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+          "Model_00.xml": "e423f3f537a04adc822d7f424ea32668892bd5e894e2b11009b27e8134684dcb",
+          "Parameters_00.xml": "3cec599f4e1f88d3a818ab316ec861f8cf6b2b0dfcad1746e47140b3e1eba859",
+          "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+          "project.ini": "d5c0199bc7a8291cc463ead7f30ac746a3643431242b61bc582081adcc3b37dd"
+        }
+      },
+      "recording": "00000000 0 \t0\t\t\r\n00000001 0.001 \t0\t\t\r\n00000002 0.002 \t0.375\t\t\r\n00000003 0.0030000000000000001 \t0.375\t\t\r\n00000004 0.0040000000000000001 \t0.375\t\t\r\n00000005 0.0050000000000000001 \t0\t\t\r\n00000006 0.0060000000000000001 \t0\t\t\r\n00000007 0.0070000000000000001 \t0\t\t\r\n00000008 0.0080000000000000002 \t0\t\t\r\n00000009 0.0089999999999999993 \t0\t\t\r\n00000010 0.01 \t0.375\t\t\r\n00000011 0.010999999999999999 \t0.375\t\t\r\n00000012 0.012 \t0.375\t\t\r\n00000013 0.012999999999999999 \t0\t\t\r\n00000014 0.014 \t0\t\t\r\n00000015 0.014999999999999999 \t0\t\t\r\n00000016 0.016 \t0\t\t\r\n00000017 0.017000000000000001 \t0\t\t\r\n00000018 0.017999999999999999 \t0.375\t\t\r\n00000019 0.019 \t0.375\t\t\r\n00000020 0.02 \t0.375\t\t\r\n00000021 0.021000000000000001 \t0\t\t\r\n00000022 0.021999999999999999 \t0\t\t\r\n00000023 0.023 \t0\t\t\r\n",
+      "registry": "Verified 325 classes, 324 guide rows, 9648 property bindings and Qt resources",
+      "signals": {
+        "designer": "fd5f9ffcbe0573bad3055b80693762096ff4d38e5c79d9290b51e4fecd8238b6",
+        "reopen": "fd5f9ffcbe0573bad3055b80693762096ff4d38e5c79d9290b51e4fecd8238b6",
+        "save": "fd5f9ffcbe0573bad3055b80693762096ff4d38e5c79d9290b51e4fecd8238b6"
+      },
+      "validation": [
+        "Configuration validation results:",
+        "Model exists: Yes",
+        "Model empty: No",
+        "Components count per channel: [0]=2",
+        "Channels loaded: 1/1",
+        "Errors: 0",
+        "Warnings: 0",
+        "Configuration is VALID"
+      ]
+    }
+  }
+}

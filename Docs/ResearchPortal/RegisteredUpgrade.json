@@ -1,0 +1,571 @@
+{
+  "schema": 1,
+  "legacy": {
+    "name": "Neuro Modeler",
+    "hive": "HKLM",
+    "view": 32,
+    "version": "1.2.2.0",
+    "registrationUnchanged": true,
+    "programsUnchanged": true,
+    "sourceUnchanged": true,
+    "backupUnchanged": true,
+    "layout": [
+      6,
+      8
+    ],
+    "imported": 12,
+    "openedOriginal": false,
+    "oldApplicationRun": false
+  },
+  "source": [
+    {
+      "sha": "32d4d5d3b5284c13daf00ad13c3ab5b9c78c7a74b83c4c66ac09a9e63e34eb95",
+      "files": 2616
+    },
+    {
+      "sha": "5048eb049775bbf09600e99a3b4e2fe52bd858ed1cd40aed18d62ef50fd32593",
+      "files": 2634
+    }
+  ],
+  "previous": {
+    "ok": true,
+    "operation": "check",
+    "status": "done",
+    "target": "win-x64-qt5",
+    "mode": "installed",
+    "confirmation": false,
+    "resumingRemoval": false,
+    "previous": "0.0.0.20",
+    "previousDeveloper": true,
+    "version": "0.0.0.20",
+    "developer": true,
+    "testPackage": true,
+    "pin": "101b4f75dade23f27d7fa0572a9d3c9fd4fe9dcbf3b6f37ad811c01d5ce48047",
+    "versionsBefore": 1,
+    "files": 2612,
+    "fileBytes": 542114104,
+    "candidateBytes": 0,
+    "runtimeBytes": 0,
+    "downloadBytes": 0,
+    "activation": "d2ee9aff023bf4561fe323e3d4ea2255e88b6499d6f4e06f8e1453fd42b62bb0d",
+    "requested": "designer,console,examples,course,publications,control,compute,developer",
+    "installed": "designer,console,examples,course,publications,control,compute,developer",
+    "automatic": "",
+    "portal": true
+  },
+  "busy": {
+    "code": 75,
+    "error": "busy"
+  },
+  "actions": [
+    {
+      "name": "08-update",
+      "protected": {
+        "marker": "b1b90e559e3b0f94d03dc4b8e708f22cf5cfd6dbf5bde40e6c088745b6d72c86",
+        "protected": "62786ec431a510a74c63403801e8008293af74b89e6985013eccfba2b3827362",
+        "counts": {
+          "Workspace": 0,
+          "Profile": 33,
+          "Results": 4
+        }
+      },
+      "operations": [
+        {
+          "ok": true,
+          "operation": "update",
+          "status": "plan",
+          "target": "win-x64-qt5",
+          "mode": "full",
+          "confirmation": true,
+          "resumingRemoval": false,
+          "previous": "0.0.0.20",
+          "previousDeveloper": true,
+          "version": "0.0.0.21",
+          "developer": true,
+          "testPackage": true,
+          "pin": "775bd10bb0d52b3f45a259d24bf14a680d4cab61c443de92cffb5eecc7750701",
+          "versionsBefore": 1,
+          "files": 2612,
+          "fileBytes": 541762640,
+          "candidateBytes": 541762640,
+          "runtimeBytes": 541762640,
+          "downloadBytes": 0,
+          "activation": "86026da57abaa498314fba7a6204647ac2af00b758e3425fe716d5ed24fa7a46d",
+          "requested": "designer,console,examples,course,publications,control,compute,developer",
+          "installed": "designer,console,examples,course,publications,control,compute,developer",
+          "automatic": "",
+          "portal": true
+        },
+        {
+          "ok": true,
+          "operation": "update",
+          "status": "done",
+          "target": "win-x64-qt5",
+          "mode": "full",
+          "confirmation": true,
+          "resumingRemoval": false,
+          "previous": "0.0.0.20",
+          "previousDeveloper": true,
+          "version": "0.0.0.21",
+          "developer": true,
+          "testPackage": true,
+          "pin": "775bd10bb0d52b3f45a259d24bf14a680d4cab61c443de92cffb5eecc7750701",
+          "versionsBefore": 1,
+          "files": 2612,
+          "fileBytes": 541762640,
+          "candidateBytes": 541762640,
+          "runtimeBytes": 541762640,
+          "downloadBytes": 0,
+          "activation": "86026da57abaa498314fba7a6204647ac2af00b758e3425fe716d5ed24fa7a46d",
+          "requested": "designer,console,examples,course,publications,control,compute,developer",
+          "installed": "designer,console,examples,course,publications,control,compute,developer",
+          "automatic": "",
+          "portal": true
+        },
+        {
+          "ok": true,
+          "operation": "check",
+          "status": "done",
+          "target": "win-x64-qt5",
+          "mode": "installed",
+          "confirmation": false,
+          "resumingRemoval": false,
+          "previous": "0.0.0.21",
+          "previousDeveloper": true,
+          "version": "0.0.0.21",
+          "developer": true,
+          "testPackage": true,
+          "pin": "775bd10bb0d52b3f45a259d24bf14a680d4cab61c443de92cffb5eecc7750701",
+          "versionsBefore": 2,
+          "files": 2612,
+          "fileBytes": 541762640,
+          "candidateBytes": 0,
+          "runtimeBytes": 0,
+          "downloadBytes": 0,
+          "activation": "86026da57abaa498314fba7a6204647ac2af00b758e3425fe716d5ed24fa7a46d",
+          "requested": "designer,console,examples,course,publications,control,compute,developer",
+          "installed": "designer,console,examples,course,publications,control,compute,developer",
+          "automatic": "",
+          "portal": true
+        }
+      ]
+    },
+    {
+      "name": "11-back",
+      "protected": {
+        "marker": "4e5a4daa4465af60a539b69ea8dd427a57f076b167b918b4f01ba15d5fb311ef",
+        "protected": "64ee3215f991ec4fe9c87083748c1074326064752de225d580a3b4ddb8e7be02",
+        "counts": {
+          "Workspace": 0,
+          "Profile": 39,
+          "Results": 4
+        }
+      },
+      "operations": [
+        {
+          "ok": true,
+          "operation": "rollback",
+          "status": "plan",
+          "target": "win-x64-qt5",
+          "mode": "installed",
+          "confirmation": true,
+          "resumingRemoval": false,
+          "previous": "0.0.0.21",
+          "previousDeveloper": true,
+          "version": "0.0.0.20",
+          "developer": true,
+          "testPackage": true,
+          "pin": "101b4f75dade23f27d7fa0572a9d3c9fd4fe9dcbf3b6f37ad811c01d5ce48047",
+          "versionsBefore": 2,
+          "files": 2612,
+          "fileBytes": 542114104,
+          "candidateBytes": 0,
+          "runtimeBytes": 542114104,
+          "downloadBytes": 0,
+          "activation": "d2ee9aff023bf4561fe323e3d4ea2255e88b6499d6f4e06f8e1453fd42b62bb0d",
+          "requested": "designer,console,examples,course,publications,control,compute,developer",
+          "installed": "designer,console,examples,course,publications,control,compute,developer",
+          "automatic": "",
+          "portal": true
+        },
+        {
+          "ok": true,
+          "operation": "rollback",
+          "status": "done",
+          "target": "win-x64-qt5",
+          "mode": "installed",
+          "confirmation": true,
+          "resumingRemoval": false,
+          "previous": "0.0.0.21",
+          "previousDeveloper": true,
+          "version": "0.0.0.20",
+          "developer": true,
+          "testPackage": true,
+          "pin": "101b4f75dade23f27d7fa0572a9d3c9fd4fe9dcbf3b6f37ad811c01d5ce48047",
+          "versionsBefore": 2,
+          "files": 2612,
+          "fileBytes": 542114104,
+          "candidateBytes": 0,
+          "runtimeBytes": 542114104,
+          "downloadBytes": 0,
+          "activation": "d2ee9aff023bf4561fe323e3d4ea2255e88b6499d6f4e06f8e1453fd42b62bb0d",
+          "requested": "designer,console,examples,course,publications,control,compute,developer",
+          "installed": "designer,console,examples,course,publications,control,compute,developer",
+          "automatic": "",
+          "portal": true
+        },
+        {
+          "ok": true,
+          "operation": "check",
+          "status": "done",
+          "target": "win-x64-qt5",
+          "mode": "installed",
+          "confirmation": false,
+          "resumingRemoval": false,
+          "previous": "0.0.0.20",
+          "previousDeveloper": true,
+          "version": "0.0.0.20",
+          "developer": true,
+          "testPackage": true,
+          "pin": "101b4f75dade23f27d7fa0572a9d3c9fd4fe9dcbf3b6f37ad811c01d5ce48047",
+          "versionsBefore": 2,
+          "files": 2612,
+          "fileBytes": 542114104,
+          "candidateBytes": 0,
+          "runtimeBytes": 0,
+          "downloadBytes": 0,
+          "activation": "d2ee9aff023bf4561fe323e3d4ea2255e88b6499d6f4e06f8e1453fd42b62bb0d",
+          "requested": "designer,console,examples,course,publications,control,compute,developer",
+          "installed": "designer,console,examples,course,publications,control,compute,developer",
+          "automatic": "",
+          "portal": true
+        }
+      ]
+    },
+    {
+      "name": "13-return",
+      "protected": {
+        "marker": "b1b90e559e3b0f94d03dc4b8e708f22cf5cfd6dbf5bde40e6c088745b6d72c86",
+        "protected": "64ee3215f991ec4fe9c87083748c1074326064752de225d580a3b4ddb8e7be02",
+        "counts": {
+          "Workspace": 0,
+          "Profile": 39,
+          "Results": 4
+        }
+      },
+      "operations": [
+        {
+          "ok": true,
+          "operation": "update",
+          "status": "plan",
+          "target": "win-x64-qt5",
+          "mode": "full",
+          "confirmation": true,
+          "resumingRemoval": false,
+          "previous": "0.0.0.20",
+          "previousDeveloper": true,
+          "version": "0.0.0.21",
+          "developer": true,
+          "testPackage": true,
+          "pin": "775bd10bb0d52b3f45a259d24bf14a680d4cab61c443de92cffb5eecc7750701",
+          "versionsBefore": 2,
+          "files": 2612,
+          "fileBytes": 541762640,
+          "candidateBytes": 0,
+          "runtimeBytes": 541762640,
+          "downloadBytes": 0,
+          "activation": "86026da57abaa498314fba7a6204647ac2af00b758e3425fe716d5ed24fa7a46d",
+          "requested": "designer,console,examples,course,publications,control,compute,developer",
+          "installed": "designer,console,examples,course,publications,control,compute,developer",
+          "automatic": "",
+          "portal": true
+        },
+        {
+          "ok": true,
+          "operation": "update",
+          "status": "done",
+          "target": "win-x64-qt5",
+          "mode": "full",
+          "confirmation": true,
+          "resumingRemoval": false,
+          "previous": "0.0.0.20",
+          "previousDeveloper": true,
+          "version": "0.0.0.21",
+          "developer": true,
+          "testPackage": true,
+          "pin": "775bd10bb0d52b3f45a259d24bf14a680d4cab61c443de92cffb5eecc7750701",
+          "versionsBefore": 2,
+          "files": 2612,
+          "fileBytes": 541762640,
+          "candidateBytes": 0,
+          "runtimeBytes": 541762640,
+          "downloadBytes": 0,
+          "activation": "86026da57abaa498314fba7a6204647ac2af00b758e3425fe716d5ed24fa7a46d",
+          "requested": "designer,console,examples,course,publications,control,compute,developer",
+          "installed": "designer,console,examples,course,publications,control,compute,developer",
+          "automatic": "",
+          "portal": true
+        },
+        {
+          "ok": true,
+          "operation": "check",
+          "status": "done",
+          "target": "win-x64-qt5",
+          "mode": "installed",
+          "confirmation": false,
+          "resumingRemoval": false,
+          "previous": "0.0.0.21",
+          "previousDeveloper": true,
+          "version": "0.0.0.21",
+          "developer": true,
+          "testPackage": true,
+          "pin": "775bd10bb0d52b3f45a259d24bf14a680d4cab61c443de92cffb5eecc7750701",
+          "versionsBefore": 2,
+          "files": 2612,
+          "fileBytes": 541762640,
+          "candidateBytes": 0,
+          "runtimeBytes": 0,
+          "downloadBytes": 0,
+          "activation": "86026da57abaa498314fba7a6204647ac2af00b758e3425fe716d5ed24fa7a46d",
+          "requested": "designer,console,examples,course,publications,control,compute,developer",
+          "installed": "designer,console,examples,course,publications,control,compute,developer",
+          "automatic": "",
+          "portal": true
+        }
+      ]
+    }
+  ],
+  "course": [
+    {
+      "step": "01",
+      "count": 2,
+      "browser": "161.0.8219.4",
+      "course": true,
+      "value": "429ad3a68646b3811552c95bf8b2b30160cd4a11f928959333a0289563d30fc2",
+      "errors": [],
+      "unsavedWhileBusy": true
+    },
+    {
+      "step": "02",
+      "count": 2,
+      "browser": "161.0.8219.4",
+      "course": true,
+      "value": "429ad3a68646b3811552c95bf8b2b30160cd4a11f928959333a0289563d30fc2",
+      "errors": []
+    },
+    {
+      "step": "03",
+      "count": 2,
+      "browser": "161.0.8219.4",
+      "course": true,
+      "value": "429ad3a68646b3811552c95bf8b2b30160cd4a11f928959333a0289563d30fc2",
+      "errors": []
+    },
+    {
+      "step": "04",
+      "count": 2,
+      "browser": "161.0.8219.4",
+      "course": true,
+      "value": "429ad3a68646b3811552c95bf8b2b30160cd4a11f928959333a0289563d30fc2",
+      "errors": []
+    }
+  ],
+  "historyValues": [
+    2,
+    5
+  ],
+  "configs": [
+    {
+      "label": "04-before-1",
+      "code": 2,
+      "report": "1fc8cd7aa0235cb2726cd4d50865138f9327e45ced9feed93db786d97476f60d",
+      "valid": true,
+      "errors": 0,
+      "warnings": [
+        "Description.rtf"
+      ]
+    },
+    {
+      "label": "04-before-2",
+      "code": 2,
+      "report": "6c81529b423397284203fb29c3dde2328e69bd7b41b3894ad6c0a6c76ae87d85",
+      "valid": true,
+      "errors": 0,
+      "warnings": [
+        "Description.rtf"
+      ]
+    },
+    {
+      "label": "09-after-1",
+      "code": 2,
+      "report": "1fc8cd7aa0235cb2726cd4d50865138f9327e45ced9feed93db786d97476f60d",
+      "valid": true,
+      "errors": 0,
+      "warnings": [
+        "Description.rtf"
+      ]
+    },
+    {
+      "label": "09-after-2",
+      "code": 2,
+      "report": "6c81529b423397284203fb29c3dde2328e69bd7b41b3894ad6c0a6c76ae87d85",
+      "valid": true,
+      "errors": 0,
+      "warnings": [
+        "Description.rtf"
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "LIF-Neuron": {
+        "ticks": 800,
+        "channels": 32,
+        "hz": 2000,
+        "varying": 26,
+        "metadata": "46b2fbf3eb159baafc7d4c4e07dc42b54bc864686e7400a2e17fe3fa12d84b50",
+        "trace": "a531f93d8ca9601659da8f9d82db1f88fa60fd852d81d2a94c539ef53fdc9878",
+        "version": "0.0.0.9",
+        "exe": "b3653ef0c16fb458d6902b3ea407dfbc7f0d8d9cafae9f5d7d9c726bcf5dfbfa"
+      },
+      "SpikingNeuron": {
+        "ticks": 800,
+        "channels": 193,
+        "hz": 2000,
+        "varying": 93,
+        "metadata": "05242af6709947384cab5665dfaaeb3d23acd428e97b53f2e2773f82f6cc9481",
+        "trace": "f9bc751ab8b11bd249801860cb78a0992b38c8a410b8454fdad0850c3cceb063",
+        "version": "0.0.0.9",
+        "exe": "b3653ef0c16fb458d6902b3ea407dfbc7f0d8d9cafae9f5d7d9c726bcf5dfbfa"
+      }
+    },
+    {
+      "LIF-Neuron": {
+        "ticks": 800,
+        "channels": 32,
+        "hz": 2000,
+        "varying": 26,
+        "metadata": "46b2fbf3eb159baafc7d4c4e07dc42b54bc864686e7400a2e17fe3fa12d84b50",
+        "trace": "a531f93d8ca9601659da8f9d82db1f88fa60fd852d81d2a94c539ef53fdc9878",
+        "version": "0.0.0.21",
+        "exe": "30a5d4932cc11d316977d12661b1a799c7c170fbe4cbd7ca2438796084804481"
+      },
+      "SpikingNeuron": {
+        "ticks": 800,
+        "channels": 193,
+        "hz": 2000,
+        "varying": 93,
+        "metadata": "05242af6709947384cab5665dfaaeb3d23acd428e97b53f2e2773f82f6cc9481",
+        "trace": "f9bc751ab8b11bd249801860cb78a0992b38c8a410b8454fdad0850c3cceb063",
+        "version": "0.0.0.21",
+        "exe": "30a5d4932cc11d316977d12661b1a799c7c170fbe4cbd7ca2438796084804481"
+      }
+    }
+  ],
+  "relocation": {
+    "02-before-1": {
+      "returncode": 65,
+      "sec": 1.061,
+      "exe": "b1e9efaffb780e2613eaa83983e0d9b6f7a5fe8bbe0c46b9a21aa559809b1e58",
+      "out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "err": "8d6fb54bdc73fd49df5aa9dea001e9f34949829b54d7ba6e2b9fd9897163e2a4"
+    },
+    "15-moved": {
+      "returncode": 65,
+      "sec": 1.1,
+      "exe": "ca06ddc20acca1da685c443f01bd7076676deaac9edb9228c2c471502d8dd04c",
+      "out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "err": "d9ccfe54ecfb9cb6104367d78bf87dc6819fdf973afa87bf1cacb23f16fd4912"
+    },
+    "16-original": {
+      "returncode": 0,
+      "sec": 1.408,
+      "exe": "ca06ddc20acca1da685c443f01bd7076676deaac9edb9228c2c471502d8dd04c",
+      "out": "3f6e2dab16627ccf2c20be6335dd1eeb318ce0b2adb1135f12359018a6e2aa30",
+      "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "cleanSystem": false,
+  "independentReview": false,
+  "releaseAuthorized": false,
+  "launcherSourceLf": {
+    "Packaging/Installer/Payload.cpp": "cdf4a1ef3e4f5af78af3afdbd261d2eeff63d656c4c848745d4195b483767185",
+    "Packaging/Launcher/tests/launch.py": "063ac10667d85cb7768e0bad4b3ad4c8662e6c9fb0143f63feefc954a85a799b"
+  },
+  "launcherTests": {
+    "windows": {
+      "target": "win-x64-qt5",
+      "qt": "5.15.2",
+      "checkCount": 24,
+      "synthetic": true,
+      "binaries": {
+        "LauncherFixture.exe": "dc18cee5e1522b04c73bc46ad1d00a3815a7544db0ea8a7a3071362ec4735ab4",
+        "LauncherProbe.exe": "70098264cc00bdd353fdcf2e1fcf35b3cd0bac4d2065486390def84994cc1974",
+        "NeuroModelerLauncher.exe": "ca06ddc20acca1da685c443f01bd7076676deaac9edb9228c2c471502d8dd04c"
+      },
+      "checks": [
+        "reject deep personal path before writing data",
+        "reject wrong role, uninstalled extension and overlapping profile",
+        "Unicode paths, relative input, literal arguments and separate writable profile",
+        "relocation rejects stale settings and preserves data with a fresh Runtime",
+        "offscreen settings preserve the installed GUI and console profile",
+        "direct launch from independent cwd and explicit work directory precedence",
+        "separate -c works and private files cannot select a linked working project",
+        "reject installed paths, arbitrary child paths and private command modes, forward exit code",
+        "only an empty RTlibs directory in the private copy can survive model startup",
+        "offscreen settings cannot bypass missing or corrupt runtime markers",
+        "missing marker and redirected .projecthist rejected",
+        "reject wrong marker, equal-length substitution and additional file",
+        "entry gui",
+        "entry console",
+        "entry dispatcher",
+        "entry compute",
+        "entry portal",
+        "entry developer-gui",
+        "entry developer-console",
+        "entry developer-compute",
+        "dispatcher paths, matching compute console and unchanged installed trees",
+        "detached child keeps application lease until its exit",
+        "new build reuses personal projects, history, logs and queue",
+        "uninstall leaves all personal data and execution copies untouched"
+      ]
+    },
+    "linux": {
+      "target": "linux-x64-qt6",
+      "qt": "6.2.4",
+      "checkCount": 24,
+      "synthetic": true,
+      "binaries": {
+        "LauncherFixture": "a1211b617884676d1775320766610df03b9ca06bf70b50fc9b60dd233d94d363",
+        "LauncherProbe": "ea28aeeac6f4dfc09a3e6bf67393b47d59a8c705ce5a1cb0ca2200a041f19a5e",
+        "NeuroModelerLauncher": "f73f5c65c8ecfab241ba57631d63309261bb5dfadd239ca8e5ae614fc7c549f1"
+      },
+      "checks": [
+        "reject wrong role, uninstalled extension and overlapping profile",
+        "Unicode paths, relative input, literal arguments and separate writable profile",
+        "relocation rejects stale settings and preserves data with a fresh Runtime",
+        "offscreen settings preserve the installed GUI and console profile",
+        "direct launch from independent cwd and explicit work directory precedence",
+        "separate -c works and private files cannot select a linked working project",
+        "reject installed paths, arbitrary child paths and private command modes, forward exit code",
+        "only an empty RTlibs directory in the private copy can survive model startup",
+        "offscreen settings cannot bypass missing or corrupt runtime markers",
+        "missing marker and redirected .projecthist rejected",
+        "reject wrong marker, equal-length substitution and additional file",
+        "entry gui",
+        "entry console",
+        "entry dispatcher",
+        "entry compute",
+        "entry portal",
+        "entry developer-gui",
+        "entry developer-console",
+        "entry developer-compute",
+        "dispatcher paths, matching compute console and unchanged installed trees",
+        "detached console loads modules from both verified directories",
+        "detached child keeps application lease until its exit",
+        "new build reuses personal projects, history, logs and queue",
+        "uninstall leaves all personal data and execution copies untouched"
+      ]
+    }
+  }
+}

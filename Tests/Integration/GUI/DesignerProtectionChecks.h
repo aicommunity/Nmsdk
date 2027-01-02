@@ -1,12 +1,17 @@
 #pragma once
 #include <QTest>
+#include <QDialogButtonBox>
 #include <QTemporaryDir>
 #include "ProjectFileChecks.h"
 #include "UGuiShellController.h"
 #include "UWatch.h"
+#include "UProjectDescriptionWindow.h"
 #include "../../../Rdk/Core/Application/ProjectFileSet.h"
+#include "../../../Rdk/Core/Application/ProjectDisk.h"
+#include "../../../Rdk/GUI/Qt/ProjectSettingsWriter.h"
 #include "UModernDiagramWidget.h"
 #include <QInputDialog>
+#include <QCheckBox>
 #include <QMenu>
 #include <QFileDialog>
 #include <QMimeData>
@@ -14,6 +19,7 @@
 #include <QDropEvent>
 #include <QSignalBlocker>
 #include <QTreeWidgetItemIterator>
+#include "DesignerAddressChecks.h"
 
 // Run only on a fresh Fig5 fixture. Do not exercise the failure path on a user project.
 namespace designer_test {
@@ -169,6 +175,220 @@ inline void checkProject(UGEngineControlWidget& w,RDK::UApplication& app,const Q
           QFileInfo::exists(out+"fixture.flag"),"isolated Fig5");
     w.showNormal();w.resize(1366,728);QTest::qWait(150);
     check(contains("CSNM") && contains("IaF"),"original cells");
+#ifdef NMSDK_GUI_PRESENCE
+    if(mode=="address"){
+        checkAddresses(w,app,project,check);
+        check(true,"PASS");
+        std::_Exit(0);
+    }
+#endif
+    if(mode=="description"){
+        const auto text=QStringLiteral("# Fig5\nИзменённая амплитуда\n");
+        QFile readme(project+"/README.md");
+        auto read=[&]{
+            check(readme.open(QIODevice::ReadOnly),"open README for verification");
+            const auto bytes=readme.readAll();
+            readme.close();
+            return bytes;
+        };
+        auto replace=[&](const QByteArray& bytes){
+            check(readme.open(QIODevice::WriteOnly|QIODevice::Truncate) && readme.write(bytes)==bytes.size(),
+                  "external README change on disposable copy");
+            readme.close();
+        };
+        const auto original=read();
+        const auto source=app.GetProjectConfig().ProjectDescription;
+        const auto signature=w.property("savedProjectSignature").toByteArray();
+        auto* action=w.findChild<QAction*>("actionProjectDescription");
+        check(action && action->isEnabled(),"description command enabled");
+        action->trigger();
+        QTest::qWait(100);
+        auto* dialog=w.findChild<UProjectDescriptionWindow*>();
+        auto* edit=dialog?dialog->findChild<QPlainTextEdit*>():nullptr;
+        check(edit && dialog->isVisible(),"open description editor");
+        auto invoke=[&](const char* name){
+            check(QMetaObject::invokeMethod(dialog,name,Qt::DirectConnection),name);
+        };
+        invoke("toggleEditMode");
+        edit->setPlainText(text);
+        invoke("toggleEditMode");
+        check(dialog->hasUnsavedChanges() && !edit->isVisible(),"preview unsaved text");
+        int warnings=0,questions=0;
+        QTimer timer;
+        QObject::connect(&timer,&QTimer::timeout,&w,[&]{
+            if(auto* box=qobject_cast<QMessageBox*>(QApplication::activeModalWidget())){
+                if(box->button(QMessageBox::Yes) && box->button(QMessageBox::Cancel)){
+                    ++questions;
+                    check(box->defaultButton()==box->button(QMessageBox::Cancel),"safe default for autosave");
+                    box->button(questions==2?QMessageBox::Yes:QMessageBox::Cancel)->click();
+                }else{
+                    ++warnings;
+                    box->reject();
+                }
+            }
+        });
+        timer.start(60);
+        replace("other author\n");
+        invoke("saveReadme");
+        dialog->AUpdateInterface();
+        check(warnings==1 && dialog->hasUnsavedChanges() && edit->toPlainText()==text &&
+              read()=="other author\n" && app.GetProjectConfig().ProjectDescription==source &&
+              RDK::project_files::lastSaveStatus(app)=="disk_conflict","external edit and draft preserved");
+        replace(original);
+        invoke("saveReadme");
+        check(warnings==1 && read()==text.toUtf8() && !dialog->hasUnsavedChanges() &&
+              app.GetProjectConfig().ProjectDescription==text.toUtf8().toStdString() &&
+              w.property("savedProjectSignature").toByteArray()==signature,"only README acknowledged");
+        check(dialog->close(),"close clean editor");
+        auto config=app.GetProjectConfig();
+        config.ProjectAutoSaveFlag=true;
+        check(app.SetProjectConfig(config) && app.SaveProjectConfig() && w.shellController(),
+              "enable autosave on isolated project");
+        replace("external revision\n");
+        auto* autosave=w.findChild<QCheckBox*>("checkBoxAutosaveProject");
+        check(autosave!=nullptr,"autosave control");
+        const auto ini=[&]{
+            QFile xml(project+"/project.ini");
+            check(xml.open(QIODevice::ReadOnly),"read configuration");
+            return xml.readAll();
+        };
+        const auto originalIni=ini();
+        autosave->setChecked(true);
+        autosave->setChecked(false);
+        check(questions==1 && autosave->isChecked() && app.GetProjectConfig().ProjectAutoSaveFlag,
+              "cancel keeps autosave enabled");
+        autosave->setChecked(false);
+        check(questions==2 && !autosave->isChecked() && !app.GetProjectConfig().ProjectAutoSaveFlag &&
+              ini()==originalIni && read()=="external revision\n","explicit opt-out changes memory only");
+        check(app.SetProjectConfig(config),"restore autosave to exercise exit");
+        autosave->setChecked(true);
+        auto* change=w.findChild<QAction*>("switch-neuron-lab");
+        check(change && change->isEnabled(),"laboratory available in mode menu");
+        change->trigger();
+        QTest::qWait(100);
+        QPointer<QWidget> lab;
+        for(auto* window:QApplication::topLevelWidgets()){
+            auto* labAction=window->findChild<QAction*>("switch-neuron-lab");
+            if(window->isVisible() && labAction && labAction->isChecked())lab=window;
+        }
+        check(lab && !w.isVisible(),"active laboratory and hidden Designer");
+        lab->close();
+        check(warnings==2 && !w.shellController()->isExiting() && app.GetProjectOpenFlag() &&
+              RDK::project_files::lastSaveStatus(app)=="disk_conflict" && read()=="external revision\n",
+              "hidden Designer cancels exit after an autosave conflict");
+        // Return to the application loop. A queued quit would skip the retry.
+        log.close();
+        QTimer::singleShot(150,&w,[&w,&app,lab,project,text,out]{
+            QFile events(out+"events.txt");
+            if(!events.open(QIODevice::Append))std::_Exit(2);
+            auto verify=[&](bool ok,const QByteArray& message){
+                events.write((ok?"OK ":"FAIL ")+message+"\n");
+                events.flush();
+                if(!ok)std::_Exit(3);
+            };
+            QFile file(project+"/README.md");
+            verify(lab && lab->isVisible() && !w.isVisible() && app.GetProjectOpenFlag() &&
+                   file.open(QIODevice::ReadOnly) && file.readAll()=="external revision\n",
+                   "laboratory stays responsive after the conflict");
+            file.close();
+            const auto accepted=text.toUtf8();
+            verify(file.open(QIODevice::Truncate|QIODevice::WriteOnly) && file.write(accepted)==accepted.size(),
+                   "restore accepted revision on disposable copy");
+            file.close();
+            lab->close();
+            verify(w.shellController()->isExiting() && !app.GetProjectOpenFlag() &&
+                   file.open(QIODevice::ReadOnly) && file.readAll()==accepted,
+                   "retry from the laboratory preserves the accepted description");
+            verify(true,"PASS");
+        });
+        return;
+    }
+    if(mode=="snapshot" || mode=="copy-reopen"){
+        auto* watch=w.findChild<UWatch*>();
+        check(watch && watch->watchTabCount()==2,"two Watch tabs");
+        auto* tab=watch->watchTabAt(0);
+        const auto inspect=[&]{
+            QStringList properties;
+            for(int i=0;i<watch->watchTabCount();++i){
+                const auto doc=watch->watchTabAt(i)->capturePlotDocument();
+                for(const auto& panel:doc.panels)
+                    for(const auto& series:panel.series){
+                        const auto& prop=series.binding.y.prop;
+                        properties.push_back(prop.component+"."+prop.property);
+                    }
+            }
+            properties.sort();
+            check(properties==QStringList({"CSNM.Output","IaF.Output","PGenerator.Output"}),
+                  "Fig5 live Watch bindings "+properties.join(", "));
+            const auto doc=tab->capturePlotDocument();
+            check(!doc.panels.empty() && doc.panels.front().title=="Snapshot panel","edited Watch title");
+        };
+        if(mode=="copy-reopen"){
+            inspect();
+            check(w.confirmProjectChange(),"reopened copy is clean");
+            check(true,"PASS");
+            std::_Exit(0);
+        }
+        check(!app.GetProjectConfig().ProjectAutoSaveFlag && tab &&
+              tab->renamePanel(0,"Snapshot panel"),"pending Watch edit");
+        const auto signature=w.property("savedProjectSignature").toByteArray();
+        const auto profile=[]{
+            auto prefs=NMSDK::Gui::preferences();
+            prefs.sync();
+            QVariantMap values;
+            for(const auto& key:prefs.allKeys())values.insert(key,prefs.value(key));
+            return values;
+        };
+        const auto preferences=profile();
+        const auto original=[&]{
+            QMap<QString,QByteArray> files;
+            for(const auto& name:QDir(project).entryList(QDir::Files|QDir::Hidden)){
+                QFile f(project+"/"+name);
+                check(f.open(QIODevice::ReadOnly),"read "+name);
+                files.insert(name,f.readAll());
+            }
+            return files;
+        };
+        const auto before=original();
+        const auto next=out+"Bin/Configs/Independent";
+        const auto path=next+"/project.ini";
+        {
+            struct BrokenPlot final:UVisualControllerWidget{
+                using UVisualControllerWidget::UVisualControllerWidget;
+                void ASaveParameters(RDK::USerStorageXML&) override {
+                    throw std::runtime_error("diagnostic: interrupted plot export");
+                }
+            } broken(&w,&app);
+            broken.setAccessibleName("InterruptedPlot");
+            check(!w.saveProjectCopy(path) && !QFileInfo::exists(next),"refuse incomplete layout");
+        }
+        check(original()==before && profile()==preferences,"failed export leaves files and preferences intact");
+        check(w.saveProjectCopy(path) && QFileInfo::exists(next+"/settings.qt"),"save live Designer");
+        check(original()==before && profile()==preferences,"success leaves files and preferences intact");
+        check(!signature.isEmpty() && signature==w.property("savedProjectSignature").toByteArray(),
+              "original saved signature retained");
+        inspect();
+        check(w.hasUnsavedModelChanges(),"original remains dirty");
+        // Qt 5 on Windows needs a native platform window to show QMessageBox.
+#ifdef Q_OS_WIN
+        if(QApplication::platformName()=="windows")
+#endif
+        {
+            int questions=0;
+            QTimer timer;
+            QObject::connect(&timer,&QTimer::timeout,&w,[&]{
+                if(auto* box=qobject_cast<QMessageBox*>(QApplication::activeModalWidget())){
+                    if(auto* cancel=box->button(QMessageBox::Cancel)){++questions;cancel->click();}
+                    else box->reject();
+                }
+            });
+            timer.start(50);
+            check(!w.confirmProjectChange() && questions==1 && app.GetProjectOpenFlag(),
+                  "original still prompts before discarding the Watch edit");
+        }
+        check(true,"PASS");
+        std::_Exit(0);
+    }
     if(mode=="interrupt"){
         // Use the real journal, but deliberately invalid replacement channels.
         // On startup only recovery before XML loading can open the original Fig5.
@@ -361,7 +581,17 @@ inline void checkProject(UGEngineControlWidget& w,RDK::UApplication& app,const Q
         QObject::connect(&timer,&QTimer::timeout,&w,[&]{
             QSignalBlocker block(&timer);
             auto* active=QApplication::activeModalWidget();
-            if(auto* box=qobject_cast<QMessageBox*>(active)){
+            if(active && active->objectName()=="designerSaveQuestion"){
+                ++prompts;
+                auto* buttons=active->findChild<QDialogButtonBox*>();
+                const auto decision=mode=="discard"?QDialogButtonBox::Discard:
+                                    mode=="cancel"?QDialogButtonBox::Cancel:QDialogButtonBox::Save;
+                check(buttons && buttons->button(decision),"designer save decision");
+                buttons->button(decision)->click();
+            }else if(active && active->objectName()=="designerSaveWarning"){
+                ++errors;
+                active->close();
+            }else if(auto* box=qobject_cast<QMessageBox*>(active)){
                 if(box->button(QMessageBox::Save)){
                     ++prompts;
                     auto choice=mode=="discard"?QMessageBox::Discard:mode=="cancel"?QMessageBox::Cancel:QMessageBox::Save;
@@ -442,7 +672,14 @@ inline void checkProject(UGEngineControlWidget& w,RDK::UApplication& app,const Q
                   originalSettings.write("[OtherController]\nPreserved=true\n")>0,"legacy settings fixture");
             originalSettings.close();
             invoke("actionCloseConfig");
-            check(prompts==3 && !app.GetProjectOpenFlag(),"retry save succeeds");
+            check(prompts==3 && errors==3 && app.GetProjectOpenFlag() && contains("ArticleNeuron") &&
+                  read()==original && RDK::project_files::lastSaveStatus(app)=="disk_conflict",
+                  "external settings change blocks a stale save without losing the diagram");
+            check(originalSettings.remove() && RDK::writeProjectSettings(&app,[](QSettings& s){
+                s.setValue("OtherController/Preserved",true);
+            }),"apply settings from this instance");
+            invoke("actionCloseConfig");
+            check(prompts==4 && !app.GetProjectOpenFlag(),"retry save succeeds");
             QSettings restored(settings,QSettings::IniFormat);
             check(restored.value("OtherController/Preserved").toBool() &&
                   restored.contains("UGEngineControllWidget/EnableComponentSpecialFormsQt"),

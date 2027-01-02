@@ -2,6 +2,7 @@
 #include "../../../Libraries/Nmsdk-PulseLib/GUI/Qt/PulseLibNeuronLearnerComponentControllerWidget.h"
 #include "../../../Libraries/Nmsdk-PulseLib/GUI/Qt/PulseLibNeuronTrainerComponentControllerWidget.h"
 #include <QTest>
+#include <QDialogButtonBox>
 #include "TrainingPanelChecks.h"
 #include "TrainingResearchChecks.h"
 #include <QSignalSpy>
@@ -86,7 +87,15 @@ inline void schedule(UGEngineControlWidget& window, RDK::UApplication& app)
             }
             QTimer watchdog;
             QObject::connect(&watchdog,&QTimer::timeout,&window,[&]{
-                if(auto* box=qobject_cast<QMessageBox*>(QApplication::activeModalWidget()))
+                auto* dialog=QApplication::activeModalWidget();
+                if(dialog && (dialog->objectName()=="trainingSaveQuestion" || dialog->objectName()=="designerSaveQuestion")){
+                    auto* buttons=dialog->findChild<QDialogButtonBox*>();
+                    if(scenario=="menu" && buttons && buttons->button(QDialogButtonBox::Discard))
+                        buttons->button(QDialogButtonBox::Discard)->click();
+                    else dialog->close();
+                    return;
+                }
+                if(auto* box=qobject_cast<QMessageBox*>(dialog))
                 {
                     report("modal "+box->text());
                     if(scenario=="menu" && box->standardButtons().testFlag(QMessageBox::Discard))

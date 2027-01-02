@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="ru" data-dispatch="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Восстановление потенциала · NeuroModeler</title>
+  <link rel="stylesheet" href="/portal.css">
+  <link rel="stylesheet" href="/guide.css">
+  <script type="module" src="/portal.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header><div class="wrap bar">
+  <a class="brand" href="#fig5" aria-label="NeuroModeler, разбор Fig5">
+    <svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true">
+      <rect width="42" height="42" rx="12" fill="#115c54"/>
+      <path d="M5 24h7l4-13 6 21 5-16 3 8h7" fill="none" stroke="#dcffe4" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>NeuroModeler
+  </a>
+  <nav aria-label="Основные разделы">
+    <a href="#course">Курс</a><a href="#fig5">Публикации</a>
+    <a href="#help">Справка</a><a href="#control">Управление</a>
+  </nav>
+  <span class="local"><i></i>Локально</span>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <p id="warning" role="alert" hidden></p>
+  <div id="papers" role="navigation" aria-label="Выбор публикации">
+    <a href="#fig5">Fig5 · Разряд нейрона</a>
+    <a href="#iris2022">Iris2022 · Дообучение</a>
+    <a href="#research">Все задания</a>
+  </div>
+  <section id="research" class="page" hidden aria-labelledby="researchTitle">
+    <h1 id="researchTitle">Разбор публикаций</h1>
+    <div id="researchBody"><p role="status">Открываем каталог…</p></div>
+  </section>
+  <section id="fig5" class="page">
+    <div class="trail"><span>Публикации</span><span>Бахшиев, Демчева · 2022</span><strong>Рис. 5</strong></div>
+    <div class="heading">
+      <div><h1>Восстановление потенциала</h1>
+        <p>В какой модели потенциал раньше достигает максимума после первого разряда?</p></div>
+      <button id="about" class="quiet"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg>Условия и источники</button>
+    </div>
+    <div class="lab">
+      <section class="panel chart" aria-labelledby="graphTitle">
+        <div class="panelHead"><h2 id="graphTitle">Потенциал мембраны</h2><span class="tag">Архив Fig5</span></div>
+        <div class="plotTools">
+          <div class="legend"><span><i class="teal"></i>CSNM</span><span><i class="rust"></i>IaF</span></div>
+          <div class="scales" role="group" aria-label="Интервал графика">
+            <button data-zoom="all">Вся запись</button><button data-zoom="window">105–200 мс</button>
+            <button data-zoom="detail" aria-pressed="true">Крупно</button>
+          </div>
+        </div>
+        <div id="canvasBox">
+          <svg id="plot" role="img" aria-labelledby="plotTitle plotDesc">
+            <title id="plotTitle">Кривые потенциала CSNM и IaF</title>
+            <desc id="plotDesc">Ось времени в миллисекундах. Вертикальная ось показывает потенциал в условных безразмерных единицах. Значения доступны под графиком.</desc>
+            <g id="drawing"></g>
+          </svg>
+          <p id="loading" role="status">Читаем архив…</p>
+        </div>
+        <div class="scrub">
+          <button id="earlier" aria-label="На один такт раньше">−</button>
+          <input type="range" min="863" max="999" value="895" step="1" id="cursor" aria-label="Выбор такта на графике" aria-describedby="hint">
+          <button id="later" aria-label="На один такт позже">+</button>
+        </div>
+        <div class="readings">
+          <div><span>Конец такта</span><strong id="moment">—</strong></div>
+          <div><span><i class="teal"></i>CSNM</span><strong id="csnm">—</strong></div>
+          <div><span><i class="rust"></i>IaF</span><strong id="iaf">—</strong></div>
+        </div>
+        <p id="hint">Нажмите на график или передвиньте указатель. Стрелки ← и → перемещают его на один такт, 0,125 мс.</p>
+      </section>
+      <aside class="panel practice" aria-labelledby="taskTitle">
+        <div class="panelHead"><h2 id="taskTitle">Измерение</h2><span id="count">0 из 2</span></div>
+        <p>В интервале <b>105–200 мс</b> найдите наибольшее значение каждой кривой. Отметьте время по концу такта.</p>
+        <button class="mark" data-mark="0"><span><i class="teal"></i>CSNM</span><strong>Отметить</strong></button>
+        <button class="mark" data-mark="1"><span><i class="rust"></i>IaF</span><strong>Отметить</strong></button>
+        <div class="delta"><span>Разность <span class="formula">t<sub>IaF</sub> − t<sub>CSNM</sub></span></span><strong id="delay">—</strong></div>
+        <button class="primary" id="check" disabled>Проверить измерение</button>
+        <div id="feedback" role="status" aria-live="polite"></div>
+        <div class="secondary"><button class="link" id="tips" aria-controls="tip" aria-expanded="false">Подсказка</button><button class="link" id="clear" disabled>Снять отметки</button></div>
+        <p id="tip" hidden>В режиме «Крупно» сравните значение с соседними отсчётами. Чем ближе отрицательное значение к нулю, тем оно больше. Чтобы заменить отметку, снова нажмите кнопку модели.</p>
+      </aside>
+    </div>
+    <div class="under">
+      <div><b>Как читать график</b><p>Сплошная линия показывает потенциал сегментной спайковой модели (CSNM), штриховая — интегратора с утечкой (IaF). Потенциал выражен в условных безразмерных единицах.</p></div>
+      <a href="#course" id="goCourse">К теме курса <span aria-hidden="true">→</span></a>
+    </div>
+    <section class="panel interpretation" aria-labelledby="interpret">
+      <h2 id="interpret">Какой вывод допускает запись?</h2>
+      <p>Чем ограничено сопоставление двух максимумов?</p>
+      <form id="question">
+        <label><input type="radio" name="claim" value="all">Оно устанавливает порядок восстановления для любых нейронов.</label>
+        <label><input type="radio" name="claim" value="record">Оно относится к двум моделям с выбранными параметрами в заданном интервале.</label>
+        <label><input type="radio" name="claim" value="spike">Оно определяет времена первых разрядов по вершинам восстановления.</label>
+        <button class="quiet" type="submit">Проверить вывод</button>
+      </form>
+      <p role="status" id="answer"></p>
+    </section>
+    <div class="under signalNext">
+      <div><b>Где произошёл разряд?</b>
+        <p>Проверьте оба импульса, найдите маркеры разряда и сопоставьте их с максимумами восстановления.</p></div>
+      <a id="openSignals" class="quiet" href="#fig5-signals">Исследовать сигналы →</a>
+    </div>
+    <aside class="under signalNext" data-fig-runs aria-label="Сверка с архивом Fig5">
+      <div><b>Сверка с архивом Fig5</b><p></p></div>
+    </aside>
+  </section>
+  <section id="fig5-signals" class="page" hidden>
+    <div class="trail"><span>Публикации</span><a href="#fig5">Рис. 5</a><strong>Сигналы</strong></div>
+    <div class="heading">
+      <div><h1>Разряд и максимум потенциала</h1>
+        <p>Когда после каждого импульса произошёл разряд и когда потенциал достиг максимума восстановления?</p></div>
+      <button class="quiet" id="signalAbout">Условия и источники</button>
+    </div>
+    <p id="signalLoading" role="status">Читаем архив Fig5…</p>
+    <div class="signalLab" id="signalLab" hidden>
+      <section class="panel" aria-labelledby="signalsTitle">
+        <div class="panelHead"><h2 id="signalsTitle">Вход и ответы моделей</h2><span class="tag">Архив Fig5</span></div>
+        <label class="signalSelect">Участок записи
+          <select id="signalView">
+            <option value="all">Вся запись · 0–400 мс</option>
+            <option value="first" selected>Первый импульс · 99–105 мс</option>
+            <option value="early">Восстановление · 105–200 мс</option>
+            <option value="second">Второй импульс · 299–305 мс</option>
+            <option value="late">Восстановление · 305–400 мс</option>
+          </select>
+        </label>
+        <svg id="signalPlot" role="img" aria-labelledby="signalsTitle signalLegend"></svg>
+        <p class="note" id="signalLegend">Прямоугольник показывает входной импульс. Линии показывают потенциал на общей шкале в условных единицах, ромб — момент разряда по маркеру и смещению. Нажмите на ромб, чтобы выбрать такт разряда. Вертикальная черта отмечает конец выбранного такта.</p>
+        <div class="scrub">
+          <button id="signalBack" aria-label="На один такт раньше">−</button>
+          <input type="range" min="791" max="839" value="799" step="1" id="signalSlider" aria-label="Такт в выбранном интервале" aria-describedby="signalHelp">
+          <button id="signalNext" aria-label="На один такт позже">+</button>
+        </div>
+        <form id="signalSeek">
+          <label for="signalTick">Такт</label>
+          <input id="signalTick" inputmode="numeric" autocomplete="off" aria-describedby="signalHelp signalIssue">
+          <button class="quiet">Перейти</button>
+        </form>
+        <p id="signalIssue" role="status"></p>
+        <p id="signalHelp" class="note">Выберите точку на графике или введите номер такта от 0 до 3199. Стрелки на ползунке смещают указатель на один такт, то есть на 0,125 мс.</p>
+        <div class="signalTimes">
+          <div>Начало t₀<strong id="signalT0"></strong></div>
+          <div>Конец t₁<strong id="signalT1"></strong></div>
+          <div>Вход<strong id="signalPulse"></strong></div>
+        </div>
+        <div class="signalModels">
+          <section aria-labelledby="signalCSNM"><h3 id="signalCSNM"><i class="teal"></i> CSNM</h3>
+            <dl><dt>Потенциал</dt><dd id="csnmPotential"></dd><dt>Маркер</dt><dd id="csnmMarker"></dd><dt>Смещение</dt><dd id="csnmOffset"></dd></dl>
+          </section>
+          <section aria-labelledby="signalIaF"><h3 id="signalIaF"><i class="rust"></i> IaF</h3>
+            <dl><dt>Потенциал</dt><dd id="iafPotential"></dd><dt>Маркер</dt><dd id="iafMarker"></dd><dt>Смещение</dt><dd id="iafOffset"></dd></dl>
+          </section>
+        </div>
+        <details id="signalRecord"><summary>Девять полей без округления</summary>
+          <p>В исходной строке время и смещение заданы в секундах. Служебное значение −1 означает отсутствие разряда. Для времени в миллисекундах умножьте значение в секундах на 1000.</p>
+          <pre id="signalRaw"></pre>
+        </details>
+      </section>
+      <section class="panel signalPractice" aria-labelledby="signalTaskTitle">
+        <div class="panelHead"><h2 id="signalTaskTitle">Проверка по записи</h2><span class="tag" id="signalCount">0 из 4</span></div>
+        <label class="signalSelect">Что проверяем
+          <select id="signalTask">
+            <option value="pulse">1. Входные импульсы</option>
+            <option value="event">2. Моменты разряда</option>
+            <option value="peak">3. Максимумы восстановления</option>
+            <option value="claim">4. Вывод по записи</option>
+          </select>
+        </label>
+        <form id="signalAnswers" autocomplete="off" novalidate>
+          <fieldset id="pulseStudy">
+            <legend>Два импульса одного генератора</legend>
+            <p>Найдите участки, где PGenerator.Output равен единице. Укажите начало первого ненулевого такта t₀ и длительность каждого импульса в миллисекундах. Для длительности вычтите это начало из t₁ последнего ненулевого такта.</p>
+            <div class="signalFields"></div>
+          </fieldset>
+          <fieldset id="eventStudy" hidden>
+            <legend>Первый разряд после начала каждого импульса</legend>
+            <p>Ищите маркер Output[1] = 1 отдельно у каждой модели, от начала импульса до следующего импульса или конца записи. Укажите номер такта и время разряда в мс с точностью до шестого знака после запятой.</p>
+            <p>Смещение Output[2] отсчитывается от начала такта. В показаниях под графиком оно уже приведено к миллисекундам.</p>
+            <p class="signalFormula">Время разряда = t₀ + смещение</p>
+            <div class="signalFields"></div>
+          </fieldset>
+          <fieldset id="peakStudy" hidden>
+            <legend>Время максимума потенциала</legend>
+            <p>В каждом интервале найдите первое достижение наибольшего значения Output[0]. Обе границы входят в интервал. Сравните с соседними отсчётами. Запишите время конца такта t₁ в мс.</p>
+            <div class="signalFields"></div>
+          </fieldset>
+          <fieldset id="claimStudy" hidden>
+            <legend>Можно ли установить факт разряда по одному максимуму потенциала?</legend>
+            <label><input type="radio" name="evidence" value="highest">Да, время максимума всегда совпадает со временем разряда.</label>
+            <label><input type="radio" name="evidence" value="marker">Нет. Нужно проверить маркер разряда, а для времени события учесть смещение в такте.</label>
+            <label><input type="radio" name="evidence" value="input">Да, если перед максимумом на вход поступил импульс.</label>
+          </fieldset>
+          <p class="note" id="signalFormat">Десятичный разделитель — запятая или точка. Единицы в поля вводить не нужно.</p>
+          <button class="primary" id="signalCheck">Проверить ответ</button>
+          <p id="signalFeedback" role="status" aria-atomic="true"></p>
+          <button type="button" class="link" id="signalContinue" hidden>Следующее задание →</button>
+        </form>
+      </section>
+    </div>
+    <aside class="under signalNext" data-fig-runs aria-label="Сверка с архивом Fig5">
+      <div><b>Сверка с архивом Fig5</b><p></p></div>
+    </aside>
+    <div class="under">
+      <a href="#fig5">← К первому упражнению</a>
+      <a href="#course" id="signalsCourse">Мои результаты →</a>
+    </div>
+  </section>
+  <section id="iris2022" class="page" hidden>
+    <div class="trail"><span>Публикации</span><span>Ерёменко, Корсаков, Бахшиев · 2022</span><strong>Iris2022</strong></div>
+    <div class="heading">
+      <div><h1>Что меняется при дообучении нейрона?</h1>
+        <p>Сначала нейрон обучили на объекте № 51, затем стали предъявлять № 61 того же класса. Проследим, когда появляется ответ на второй образ и как долго сохраняется ответ на первый.</p></div>
+    </div>
+    <details class="panel irisSources" id="irisSources">
+      <summary>Условия эксперимента, источники и ограничения</summary>
+      <p>Четыре признака цветка Iris представлены задержками входных импульсов. Пятый вход задаёт калибровочный импульс. В начале на каждой ветви один сегмент и один возбуждающий синапс. После обучения на № 51 каждый этап включает пять предъявлений № 61. В первом допускается изменение длин ветвей, в следующих четырёх длины закреплены.</p>
+      <p>В конце каждого этапа проверяли одни и те же 150 объектов, включая № 51 и № 61. В таблице 1 на с. 5 авторского экземпляра статьи приведено число ошибок для каждого из 14 этапов. Отдельный результат для среднего паттерна, 20 ошибок, относится к другому эксперименту. Он не продолжает эту последовательность.</p>
+      <p>Индивидуальные решения и структура в конце этапов взяты из сохранённых выдержек из дополнительных авторских протоколов. Здесь мы читаем сохранённые данные. Новый расчёт и обучение не запускаются.</p>
+      <p>Профиль Iris2022 соответствует протоколу 4, режиму исторической совместимости 2. При реконструкции сначала вычисляют сомы, затем ветви от сомы к входу. Шаг равен 0,5 мс, задержки при предъявлении округляют до 0,1 мс, окно содержит 1 333 такта. Эти условия подобраны по архиву. Совпадение результатов само по себе не доказывает единственности реконструкции.</p>
+      <p lang="en">Eremenko E. A., Korsakov A. M., Bakhshiev A. V. The incremental learning algorithm for compartmental spiking neuron model. Journal of Physics: Conference Series. 2022. Vol. 2388. 012036.</p>
+      <p><a href="https://doi.org/10.1088/1742-6596/2388/1/012036" rel="noopener noreferrer" target="_blank">Статья и таблица 1 ↗</a>
+        <a href="https://neuromodeler.ru/index.php?option=com_content&amp;view=article&amp;id=113&amp;lang=ru&amp;Itemid=974#iris-question" rel="noopener noreferrer" target="_blank">Разбор и протоколы на сайте NeuroModeler ↗</a></p>
+      <p class="note">Для внешних ссылок нужен доступ к сети. Упражнение работает локально.</p>
+    </details>
+    <p id="irisLoading" role="status">Читаем архив Iris2022…</p>
+    <p id="irisWarning" role="alert" hidden></p>
+    <div id="irisLesson" hidden>
+      <div class="irisLayout">
+        <div class="irisData">
+          <section class="panel" aria-labelledby="irisOverview">
+            <div class="panelHead"><h2 id="irisOverview">Ошибки по этапам</h2><span class="tag">Архив Iris2022</span></div>
+            <p>Нейрон должен отвечать единицей на объекты № 51–100 и нулём на остальные. Единица вне этого класса означает ложный отклик, ноль внутри класса — пропуск.</p>
+            <div class="irisLegend"><span>Ложные отклики</span><span>Пропуски</span></div>
+            <div id="irisStages" role="group" aria-label="Этапы дообучения" aria-describedby="irisChartHint"></div>
+            <p class="note" id="irisChartHint">Сверху указано число ошибок из 150, снизу — номер этапа. Выберите столбец мышью или клавишами ← и →. Home и End переходят к краям ряда.</p>
+            <div id="irisState" aria-live="polite" aria-atomic="true">
+              <h3 id="irisStage"></h3>
+              <dl class="irisTotals">
+                <div><dt>Таблица 1</dt><dd id="irisPublished"></dd></div>
+                <div><dt>По ответам</dt><dd id="irisTotal"></dd></div>
+                <div><dt>Ложные отклики</dt><dd id="irisFalse"></dd></div>
+                <div><dt>Пропуски</dt><dd id="irisMiss"></dd></div>
+              </dl>
+              <p class="irisPair"><strong id="iris51"></strong><strong id="iris61"></strong></p>
+            </div>
+            <table id="irisStructure">
+              <caption>Структура нейрона в конце этапа</caption>
+              <thead><tr><th scope="col">Вход</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+              <tbody><tr id="irisD"><th scope="row">D</th></tr><tr id="irisS"><th scope="row">S</th></tr></tbody>
+            </table>
+            <p class="note">D — длина дендритной ветви в сегментах. S — число возбуждающих синапсов. Вход 5 служит для калибровки.</p>
+          </section>
+          <section class="panel" aria-labelledby="irisIndividual">
+            <h2 id="irisIndividual">Как изменились отдельные ответы?</h2>
+            <div class="irisControls">
+              <label>С чем сравнить<select id="irisBefore"></select></label>
+              <label>Выбранный этап<select id="irisAfter"></select></label>
+              <button id="irisCompare45" type="button" class="quiet">Сравнить 4 и 5</button>
+              <button id="irisCompareOrder" type="button" class="quiet">Два режима на этапе 14</button>
+            </div>
+            <div class="note" id="irisOrderConditions" hidden>
+              <p>Слева в каждой паре показан сохранённый ответ IrisOrder, справа — Iris2022 на том же этапе. Меняйте этап, чтобы проследить различия. Таблица и диаграмма выше относятся к Iris2022.</p>
+              <p>Оба варианта используют исторический порядок вычисления. В IrisOrder сохранены исходные задержки и окно 1 334 такта. В Iris2022 задержки округлены до 0,1 мс, окно короче на один такт. По этому сравнению нельзя выделить вклад каждого из двух изменений.</p>
+              <p>Сравните № 62 и № 96. На каком объекте каждый вариант допускает пропуск? <a href="https://neuromodeler.ru/index.php?option=com_content&amp;view=article&amp;id=115&amp;lang=ru&amp;Itemid=974#iris-swap" target="_blank" rel="noopener noreferrer">Разбор на сайте ↗</a></p>
+            </div>
+            <div id="irisComparison" role="status" aria-atomic="true">
+              <p id="irisCompareTotals"></p>
+              <p id="irisChanges"></p>
+            </div>
+            <label class="irisRange">Номера объектов
+              <select id="irisRange">
+                <option value="1">1–50 · ожидается 0</option>
+                <option value="51" selected>51–100 · ожидается 1</option>
+                <option value="101">101–150 · ожидается 0</option>
+              </select>
+            </label>
+            <p class="note" id="irisObjectHint">Под номером объекта показаны два ответа в порядке сравнения. Рамкой отмечены изменения. Выберите объект, чтобы проверить тип решения. Стрелки перемещают выбор, Home и End ведут к границам группы.</p>
+            <div id="irisObjects" role="group" aria-label="Ответы на 50 объектов" aria-describedby="irisObjectHint"></div>
+            <p id="irisObject" role="status" aria-atomic="true"></p>
+          </section>
+        </div>
+        <section class="panel irisPractice" aria-labelledby="irisTasks">
+          <div class="panelHead"><h2 id="irisTasks">Проверка по архиву</h2><span class="tag" id="irisCount">0 из 4</span></div>
+          <label>Задание
+            <select id="irisTask">
+              <option value="minimum">1. Минимум и два образа</option>
+              <option value="errors">2. Состав ошибок</option>
+              <option value="changes">3. Изменения решений</option>
+              <option value="sample">4. Вывод о выборке</option>
+            </select>
+          </label>
+          <form id="irisForm" novalidate autocomplete="off">
+            <fieldset id="irisMinimumTask">
+              <legend>Когда ошибок меньше всего?</legend>
+              <p>Сопоставьте все 14 этапов. Проверьте ответы на оба обучающих примера перед минимумом и после него.</p>
+              <label>Этап с минимумом ошибок<input name="best" inputmode="numeric"></label>
+              <label>Число ошибок на нём<input name="total" inputmode="numeric"></label>
+              <label>Первый этап с ответом на № 61<input name="learned" inputmode="numeric"></label>
+              <label>Первый этап без ответа на № 51<input name="lost" inputmode="numeric"></label>
+            </fieldset>
+            <fieldset id="irisErrorsTask" hidden>
+              <legend>Какие ошибки участились?</legend>
+              <p>Сравните состав ошибок на шестом и последнем этапах. Проверьте, как изменилась каждая составляющая суммы.</p>
+              <label>Этап 6 · ложные отклики<input name="false06" inputmode="numeric"></label>
+              <label>Этап 6 · пропуски<input name="miss06" inputmode="numeric"></label>
+              <label>Этап 14 · ложные отклики<input name="false14" inputmode="numeric"></label>
+              <label>Этап 14 · пропуски<input name="miss14" inputmode="numeric"></label>
+            </fieldset>
+            <fieldset id="irisChangesTask" hidden>
+              <legend>Одинаковая сумма, одинаковые решения?</legend>
+              <p>Сравните этапы 4 и 5. Проверьте ответы № 54 и № 57. Отдельно укажите число изменившихся ответов среди всех 150 объектов.</p>
+              <label>Ошибок на каждом из двух этапов<input name="equal" inputmode="numeric"></label>
+              <label>Изменилось ответов<input name="changed" inputmode="numeric"></label>
+              <label>№ 54 на этапе 5<input name="object54" inputmode="numeric"></label>
+              <label>№ 57 на этапе 5<input name="object57" inputmode="numeric"></label>
+            </fieldset>
+            <fieldset id="irisSampleTask" hidden>
+              <legend>Что позволяют оценить 2 100 ответов?</legend>
+              <label><input type="radio" name="scope" value="independent">Точность на 2 100 независимых объектах, не использованных при обучении.</label>
+              <label><input type="radio" name="scope" value="sequence">Изменение решений на одних и тех же 150 объектах, включая обучающие примеры.</label>
+              <label><input type="radio" name="scope" value="optimal">Наилучший этап для любых новых объектов этого класса.</label>
+            </fieldset>
+            <button type="submit" class="primary" id="irisCheck">Проверить ответ</button>
+            <p id="irisFeedback" role="status" aria-atomic="true"></p>
+            <button type="button" class="link" id="irisNextTask" hidden>Следующее задание →</button>
+          </form>
+          <p class="note">Каждый навык проверяется отдельно. Подтверждённые результаты хранятся в этом браузере. Удалить их можно в разделе «Курс».</p>
+        </section>
+      </div>
+      <p class="note" id="irisAccess"></p>
+      <details class="panel irisSources" id="irisDesktop">
+        <summary>Как обучить нейрон на № 51 и № 61 в штатной программе</summary>
+        <p>Если установлена штатная программа с профилем Iris2022, откройте раздел структурного обучения и выберите этот профиль. Проверьте, что выбрана реконструкция 2022 года с исторической совместимостью 2. Выберите «Итерация», чтобы выполнить первое предъявление № 51. Команда «Один ответ» завершит оставшуюся часть обучения текущего этапа и покажет ответ на первый проверочный объект. Команда «Этап» доведёт проверку до 150 ответов. Повторяйте её для каждого следующего этапа. На вкладке «Сравнение» проследите изменение структуры и ответы на № 51 и № 61. Оба обучающих объекта входят в число проверочных.</p>
+        <p>Для отдельной сверки в штатной программе выберите «Контроль в консоли». Штатная программа и фоновый расчёт используют свои копии исходного профиля.</p>
+      </details>
+      <details class="panel irisSources" id="irisReproduce" hidden>
+        <summary>Последняя серия Iris2022 и условия нового запуска</summary>
+        <p>Здесь можно проверить состояние последней серии из браузера и сопоставить завершённую серию с архивом. Просмотр не запускает обучение.</p>
+        <p class="note" id="irisNoControl" hidden>Диспетчер не разрешает новый запуск. Для него нужен подключённый профиль Iris2022.</p>
+        <section id="irisLive" hidden aria-labelledby="irisLiveTitle">
+          <h2 id="irisLiveTitle">Независимая контрольная серия</h2>
+          <p>Начальные условия включают 150 объектов в исходном порядке, обучение на № 51 и 14 этапов дообучения на № 61. Протокол 4, частота 2 кГц, предел 1 462 с модельного времени.</p>
+          <p id="irisRunState" role="status">Ожидание диспетчера…</p>
+          <div id="irisRunData" hidden>
+            <p class="note">Последний запуск из браузера <code id="irisRunId"></code></p>
+            <progress id="irisProgress" max="2100" value="0" aria-label="Получено ответов в новой серии"></progress>
+            <p id="irisProgressLabel"></p>
+          </div>
+          <div class="irisActions">
+            <button type="button" class="primary" id="irisStart" aria-describedby="irisCost" hidden>Новая серия…</button>
+            <button type="button" class="quiet" id="irisStop" hidden>Остановить серию…</button>
+            <button type="button" class="quiet" id="irisRefresh">Обновить</button>
+            <button type="button" class="quiet" id="irisRetry" hidden>Повторить отправку</button>
+          </div>
+          <p class="note" id="irisCost" hidden>Новая серия требует подтверждения и может занять несколько часов. Переход на другую страницу не отменяет расчёт. Результаты архивного упражнения сохраняются отдельно.</p>
+          <div id="irisConfirm" hidden>
+            <p id="irisPlan" tabindex="-1"></p>
+            <div class="irisActions">
+              <button type="button" class="quiet" id="irisDismiss">Вернуться</button>
+              <button type="button" class="primary" id="irisCommit" aria-describedby="irisPlan">Подтвердить</button>
+            </div>
+          </div>
+          <p id="irisRunIssue" role="alert" hidden></p>
+          <section id="irisRunComparison" hidden aria-labelledby="irisCompareTitle">
+            <h3 id="irisCompareTitle">Новая серия и дополнительные протоколы</h3>
+            <p id="irisVerdict"></p>
+            <div id="irisRows"></div>
+            <details>
+              <summary>Контрольные суммы SHA-256</summary>
+              <p>Профиль с единым окончанием строк <code id="irisProfileHash"></code></p>
+              <p>Вычислительная программа <code id="irisEngineHash"></code></p>
+              <p>Квитанция <code id="irisReceiptHash"></code></p>
+            </details>
+          </section>
+        </section>
+      </details>
+    </div>
+    <div class="under">
+      <a href="#fig5">← К разбору Fig5</a>
+      <a href="#course" id="irisCourse">Мои результаты →</a>
+    </div>
+  </section>
+  <section id="course" class="page" hidden aria-labelledby="courseTitle">
+    <div class="trail" id="courseTrail"><span>Курс</span><span>Все темы</span></div>
+    <h1 id="courseTitle" tabindex="-1">Практикум исследователя</h1>
+    <p id="courseNotice" role="alert" hidden></p>
+    <div id="courseBody"><p role="status">Открываем темы…</p></div>
+    <div class="prose" id="courseArchive">
+    <h2>Работа с архивами</h2>
+    <article class="panel"><h2>Fig5. Сравнение двух моделей нейрона</h2>
+      <p>После возбуждения потенциал падает, затем возрастает и постепенно приближается к уровню покоя. На участке между стимулами определим, в какой модели максимум этой фазы наступает раньше. Для сравнения нужны два выхода одной записи и общая шкала времени.</p>
+      <p>На частоте 8 000 Гц один такт занимает 0,125 мс. Если такты нумеруются с нуля, время конца такта <i>n</i> в миллисекундах равно <span class="formula">1000 · (<i>n</i> + 1) / 8000</span>.</p>
+      <a class="primary" href="#fig5">Открыть упражнение Fig5 →</a>
+      <p><a id="courseSignals" href="#fig5-signals">Исследовать оба импульса и маркеры разряда →</a></p>
+    </article>
+    <article class="panel">
+      <h2>Iris2022. Дообучение нейрона</h2>
+      <p>Изучим, как меняются структура нейрона и его ответы на 150 объектов. Установим, когда он распознаёт оба обучающих примера и почему по одному числу ошибок нельзя восстановить все решения.</p>
+      <a id="courseIris" href="#iris2022">Сопоставить 14 этапов дообучения →</a>
+    </article>
+    <article class="panel"><h2>Мои результаты по архивам</h2>
+      <dl class="skills"><dt>Измерение в браузере</dt><dd id="skillMeasure">Ещё не проверено</dd>
+        <dt>Интерпретация</dt><dd id="skillInterpret">Ещё не проверено</dd>
+        <dt>Импульсы и длительность</dt><dd id="skillPulse">Ещё не проверено</dd>
+        <dt>Разряды и смещения</dt><dd id="skillEvent">Ещё не проверено</dd>
+        <dt>Максимумы в двух интервалах</dt><dd id="skillPeak">Ещё не проверено</dd>
+        <dt>Различение разряда и максимума</dt><dd id="skillClaim">Ещё не проверено</dd>
+        <dt>Разбор дообучения Iris2022</dt><dd id="skillIris">0 из 4</dd>
+        <dt>Запуск в штатной программе</dt><dd><a href="#course/08">Сверить практику в теме 08</a></dd></dl>
+      <p id="storeNote">Отметки и результаты хранятся в этом браузере для текущего локального адреса и порта.</p>
+      <button class="link" id="reset">Удалить результаты по архивам</button>
+    </article>
+    <article class="panel" id="signalPractice">
+      <h2>Как время команды влияет на второй импульс?</h2>
+      <p>Дополнительный эксперимент можно выполнить с локальным диспетчером. Оценки за работу с архивом от этого не зависят.</p>
+      <ol>
+        <li>В разделе «Управление» выберите интерактивный режим и запустите исходный Fig5. Во время паузы задайте амплитуду 0,5 перед тактом 2400. Продолжите расчёт.</li>
+        <li>Запустите исходный Fig5 заново. На этот раз задайте ту же амплитуду перед тактом 2401. До просмотра результатов предположите, как изменится сигнал генератора.</li>
+        <li>В каждом результате раскройте журнал. Сравните выход генератора на тактах 2399, 2400, 2401 и 2407. Затем выберите «Повторить расчёт…» и проверьте, совпал ли повтор со своим первичным расчётом.</li>
+      </ol>
+      <details>
+        <summary>Проверить объяснение</summary>
+        <p>Генератор запоминает амплитуду при начале импульса. На такте 2399 оба выхода равны нулю. На тактах 2400–2407 в первом расчёте выход равен 0,5, во втором — 1. Команда на такте 2401 отражена в журнале, хотя сигнал совпал с архивным. Совпадения кривых недостаточно для проверки журнала.</p>
+        <p>В первом расчёте после второго импульса разрядов нет. Максимумы потенциала в интервале 305–400 мс при этом есть. Откройте список «Разряды за 400 мс» под графиком. Для каждого разряда проверьте маркер и сопоставьте время события с концом выбранного такта.</p>
+      </details>
+      <p><a id="courseControl" href="#control">Перейти к управлению →</a></p>
+    </article>
+    </div>
+  </section>
+  <section id="components" class="page" hidden aria-labelledby="componentsTitle">
+    <div class="trail"><a href="#help">Справка</a><a href="#components">Справочник компонентов</a></div>
+    <h1 id="componentsTitle" tabindex="-1">Компоненты и свойства</h1>
+    <div id="componentsBody"><p role="status">Открываем справочник…</p></div>
+  </section>
+  <section id="help" class="page" hidden>
+    <div class="trail" id="guideTrail"><a href="#help">Справка</a><span id="guideBranch">Руководство</span></div>
+    <div class="guideHead">
+      <h1 id="guideTitle" tabindex="-1">Справка NeuroModeler</h1>
+      <form id="guideForm" role="search">
+        <label for="guideSearch">Поиск по руководству</label>
+        <div class="guideField">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/>
+          </svg>
+          <input type="search" id="guideSearch" placeholder="PGenerator.Delay" maxlength="96" autocomplete="off">
+          <button type="submit" class="primary">Найти</button>
+        </div>
+      </form>
+    </div>
+    <p id="guideComponentEntry"><a href="#components" id="guideComponents">Справочник компонентов и свойств</a></p>
+    <p id="guideStatus" class="note" role="status">Загружаем справку…</p>
+    <div id="guideContents" hidden></div>
+    <div id="guideResults" hidden></div>
+    <div id="guideReader" hidden>
+      <aside class="guideSidebar" aria-label="Разделы страницы">
+        <a id="guideBack" href="#help">← Все разделы</a>
+        <div id="guideOutline"></div>
+      </aside>
+      <article id="guideArticle" class="panel"></article>
+    </div>
+    <div id="guideFig5" hidden>
+      <a href="#help">← Все разделы</a>
+    <article class="panel"><h2>Как выбрать такт</h2>
+      <p>Откройте всю запись, чтобы увидеть оба ответа на стимулы. Для первого упражнения выберите 105–200 мс. Кнопка «Крупно» показывает участок 108–125 мс. Выбор сохраняется, пока он находится в новом интервале. Используйте ползунок, стрелки или кнопки «−» и «+».</p>
+      <p>При повторном выборе модели её отметка заменяется текущей. Снятие отметок позволяет повторить упражнение. Уже подтверждённый навык сохраняется.</p>
+      <h2>Что представлено на осях</h2>
+      <p>Время измеряется по концу такта. Потенциал в каналах CSNM.Output[0] и IaF.Output[0] выражен в условных единицах. Между отсчётами проведены линии для чтения графика. Для измерения доступны только записанные значения.</p>
+      <p>В упражнении <a href="#fig5-signals">«Разряд и максимум потенциала»</a> каждому такту соответствуют две метки времени. Для такта с номером n начало t₀ равно n / 8 мс, конец t₁ равен (n + 1) / 8 мс. Момент разряда определяется внутри этого такта. Нулевой маркер и смещение −1 означают, что в этом такте разряда нет.</p>
+      <a href="#fig5">Вернуться к Fig5 →</a>
+    </article>
+    </div>
+    <dialog id="guideFigure" aria-labelledby="guideCaption">
+      <div><h2 id="guideCaption"></h2><button class="quiet" type="button" id="guideDismiss">Закрыть</button></div>
+      <img id="guideBig" alt="">
+    </dialog>
+  </section>
+  <section id="control" class="page prose" hidden>
+    <div class="trail">Управление <span>Локальный сеанс</span></div>
+    <div class="sessionHeading">
+      <h1 id="sessionTitle">Состояние сеанса</h1>
+      <a id="openServers" class="quiet" href="#servers">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M6 6.5h2m-2 11h2M12 10v4"/></svg>
+        Серверы локальной сети <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <article class="panel" id="archiveOnly"><h2>Автономный просмотр</h2>
+      <dl class="skills"><dt>Источник данных</dt><dd id="archiveState">Проверка…</dd><dt>Сервис</dt><dd id="address"></dd><dt>Связь с вычислителем</dt><dd>Не подключён</dd></dl>
+      <p>Для чтения записи расчёт не запускается. В этой версии нет диспетчера. Состояние других экземпляров NeuroModeler не запрашивается.</p>
+      <a href="#fig5">Вернуться к архиву →</a>
+    </article>
+    <div id="dispatch" hidden>
+      <div class="dispatchBar">
+        <span id="connection" role="status" data-state="connecting">Подключение к диспетчеру…</span>
+        <button id="refreshRuns" class="link">Обновить очередь</button>
+      </div>
+      <p id="connectionNote" class="notice" role="status" hidden></p>
+      <section class="panel" aria-labelledby="experimentTitle">
+        <div class="setup">
+          <div>
+            <h2 id="experimentTitle">Исходный эксперимент Fig5</h2>
+            <p>Амплитуда 1 · 3 200 тактов · 8 кГц · 400 мс</p>
+          </div>
+          <div class="launch">
+            <label><input id="startInteractive" type="checkbox" aria-describedby="interactiveHint" disabled> Интерактивный режим</label>
+            <label><input id="startPaused" type="checkbox"> Начать с паузы</label>
+            <button type="button" class="primary" id="submitRun" disabled>Запустить исходный Fig5</button>
+          </div>
+        </div>
+        <p id="interactiveHint" class="note" hidden>Расчёт начнётся с паузы. В очереди можно задать амплитуду генератора для выбранного такта.</p>
+        <div class="commandBar">
+          <p id="commandNote" role="status" tabindex="-1"></p>
+          <button type="button" class="quiet" id="retryCommand" hidden>Повторить отправку</button>
+        </div>
+        <h3 id="queueTitle" tabindex="-1">Очередь и история<span id="queueSize"></span></h3>
+        <p id="noRuns" class="note">Запрашиваем список запусков…</p>
+        <ol id="runs" aria-labelledby="queueTitle"></ol>
+        <template id="runRow">
+          <li>
+            <div class="runName"><strong></strong><time></time></div>
+            <div class="runStatus">
+              <span class="runState" role="status"></span>
+              <span class="tickCount"></span>
+              <progress max="3200"></progress>
+            </div>
+            <div class="runActions" role="group">
+              <button type="button" class="quiet" data-action="pause">Пауза</button>
+              <button type="button" class="quiet" data-action="resume">Продолжить</button>
+              <button type="button" class="quiet" data-action="cancel">Отменить</button>
+              <button type="button" class="quiet" data-action="result" aria-controls="runResult">Открыть результат</button>
+              <button type="button" class="quiet" data-action="replay" aria-expanded="false" hidden>Повторить расчёт…</button>
+            </div>
+            <p class="runSource"></p>
+            <p class="runReplayStatus" hidden></p>
+            <p class="scheduleStatus" role="status" aria-atomic="true" hidden></p>
+            <p class="diagnostic" hidden></p>
+          </li>
+        </template>
+        <template id="queueReplayTemplate">
+          <div id="queueReplay" role="group" aria-labelledby="queueReplayTitle">
+            <strong id="queueReplayTitle"></strong>
+            <p id="queueReplayPlan"></p>
+            <p>SHA-256 первичной квитанции <code id="queueReplayReceipt"></code></p>
+            <div class="launch">
+              <label><input id="queueReplayPaused" type="checkbox" checked> Начать с паузы</label>
+              <button type="button" class="primary" id="queueReplayCommit">Запустить повтор</button>
+              <button type="button" class="quiet" id="queueReplayCancel">Вернуться</button>
+            </div>
+          </div>
+        </template>
+        <template id="stimulusTemplate">
+          <form class="stimulusForm" autocomplete="off">
+            <p>Задайте амплитуду перед выбранным тактом. Генератор запоминает её в начале каждого импульса, на тактах 800 и 2400.</p>
+            <label>Такт <input class="stimulusTick" type="text" inputmode="numeric" required></label>
+            <label>Амплитуда <input class="stimulusAmplitude" type="text" inputmode="decimal" placeholder="0–1" required></label>
+            <button type="submit" class="quiet" data-action="stimulate" disabled>Добавить команду</button>
+            <p class="stimulusIssue" role="status"></p>
+          </form>
+        </template>
+        <p id="resultNote" role="status"></p>
+      </section>
+      <section id="runResult" aria-labelledby="runTitle" hidden>
+        <div class="panelHead">
+          <h2 id="runTitle" tabindex="-1"></h2>
+          <button class="link" id="backToQueue">К очереди ↑</button>
+        </div>
+        <p id="runSource"></p>
+        <p id="runComparison" hidden></p>
+        <details id="runReceipts">
+          <summary>Контрольные суммы квитанций</summary>
+          <p>SHA-256 этого расчёта <code id="runReceipt"></code></p>
+          <p hidden>SHA-256 первичного расчёта <code id="runOriginalReceipt"></code></p>
+        </details>
+        <details id="runJournal" class="panel" hidden>
+          <summary>Журнал изменений амплитуды <span id="runChangeCount"></span></summary>
+          <p id="runJournalHint"></p>
+          <ol id="runChanges"></ol>
+        </details>
+        <div class="lab">
+          <div class="panel chart">
+            <div class="plotTools">
+              <div class="legend"><span><i class="teal"></i>CSNM</span><span><i class="rust"></i>IaF</span></div>
+              <div class="scales" role="group" aria-label="Интервал результата">
+                <button data-run-zoom="all">Вся запись</button><button data-run-zoom="window">105–200 мс</button>
+                <button data-run-zoom="detail">Крупно</button>
+              </div>
+            </div>
+            <svg id="runPlot" role="img" aria-label="Потенциал мембраны CSNM и IaF в новом расчёте. Значения доступны под графиком.">
+              <g id="runDrawing"></g>
+            </svg>
+            <div class="scrub">
+              <button id="runEarlier" aria-label="Предыдущий такт результата">−</button>
+              <input type="range" min="0" max="3199" step="1" id="runCursor" aria-label="Выбор такта результата" aria-describedby="runHint">
+              <button id="runLater" aria-label="Следующий такт результата">+</button>
+            </div>
+            <div class="readings">
+              <div><span>Конец такта</span><strong id="runMoment"></strong></div>
+              <div><span><i class="teal"></i>CSNM</span><strong id="runCsnm"></strong></div>
+              <div><span><i class="rust"></i>IaF</span><strong id="runIaf"></strong></div>
+            </div>
+            <div id="reference" class="readings" hidden>
+              <div>В архиве</div><div id="refCsnm"></div><div id="refIaf"></div>
+            </div>
+            <p id="runHint" class="note">Такт <strong id="runTick"></strong>. Сигнал генератора на этом такте — <strong id="runSignal"></strong>. Потенциал в условных единицах. Стрелки ← и → сдвигают указатель на один такт (0,125 мс).</p>
+            <p class="note">Маркеры разряда на выбранном такте для CSNM и IaF равны <strong id="runCsnmMarker"></strong> и <strong id="runIafMarker"></strong> соответственно.</p>
+            <details id="runEventPanel">
+              <summary>Разряды за 400 мс</summary>
+              <p class="note">В списке указано время от начала расчёта с учётом смещения внутри такта. Выберите событие, чтобы перейти к этому такту на графике.</p>
+              <p id="runNoEvents" hidden>За время расчёта ни один маркер разряда не принял значение 1.</p>
+              <ol id="runEvents"></ol>
+            </details>
+          </div>
+          <aside class="panel practice" aria-labelledby="peaksTitle">
+            <h3 id="peaksTitle">Максимумы потенциала</h3>
+            <p>Выберите модель, чтобы перейти к первому достижению максимума на участке <b>105–200 мс</b>.</p>
+            <button id="peakCsnm" class="mark" data-saved="true"><span><i class="teal"></i>CSNM</span><strong></strong></button>
+            <button id="peakIaf" class="mark" data-saved="true"><span><i class="rust"></i>IaF</span><strong></strong></button>
+            <div class="delta"><span>Разность <span class="formula">t<sub>IaF</sub> − t<sub>CSNM</sub></span></span><strong id="runDelay"></strong></div>
+            <h3>Сравнение с архивом Fig5</h3>
+            <p id="runMatch"></p>
+            <p class="note" id="runScope" hidden>Сравниваются только числа. Запуск из Проектировщика не подтверждает воспроизведение статьи и не меняет отметки в упражнении.</p>
+            <p id="referenceNote"></p>
+            <details class="note"><summary>Как проверено совпадение</summary>
+              <p>Диспетчер сравнил девять столбцов на каждом из 3 200 тактов. Для входа и дискретных выходов обеих моделей требуется точное совпадение. Для остальных сигналов и границ такта абсолютный допуск равен 10⁻¹². На графике числа округлены.</p>
+            </details>
+          </aside>
+        </div>
+      </section>
+      <section id="instancePanel" class="panel" data-state="loading" aria-labelledby="instanceTitle">
+        <div class="panelHead">
+          <h2 id="instanceTitle" tabindex="-1">Экземпляры NeuroModeler</h2>
+          <span class="tag">На этом компьютере</span>
+        </div>
+        <p id="instanceNote" class="note" role="status">Запрашиваем сведения об окнах…</p>
+        <section id="openPanel" aria-labelledby="openTitle" data-phase="idle">
+          <div class="storageHead">
+            <div>
+              <h3 id="openTitle" tabindex="-1">Копия Fig5 в новом окне</h3>
+              <p>Откройте исходный проект в отдельном Проектировщике. Расчёт начнётся только по вашей команде.</p>
+            </div>
+            <button type="button" class="quiet" id="openNew" aria-controls="openConfirmation">Открыть копию Fig5</button>
+          </div>
+          <div id="openConfirmation" role="group" aria-labelledby="openConfirmTitle" hidden>
+            <strong id="openConfirmTitle" tabindex="-1"></strong>
+            <p id="openScope"></p>
+            <div class="storageButtons">
+              <button type="button" class="quiet" id="openBack">Назад</button>
+              <button type="button" class="primary" id="openCommit" aria-describedby="openConfirmTitle openScope">Открыть в новом окне</button>
+            </div>
+          </div>
+          <div id="openDetails" hidden>
+            <label id="openHistoryLabel" hidden>Открытия в этой вкладке
+              <select id="openHistory"></select>
+            </label>
+            <p class="openToken">Команда <code id="openCommand"></code></p>
+            <p id="openNote" role="status" tabindex="-1" aria-atomic="true"></p>
+            <div class="storageButtons">
+              <button type="button" class="primary" id="openChoose" aria-controls="designerPanel" hidden>Перейти к параметрам копии</button>
+              <button type="button" class="quiet" id="openRetry" aria-controls="openConfirmation" hidden>Повторить ту же команду</button>
+              <button type="button" class="link" id="openCheck">Сверить состояние</button>
+            </div>
+          </div>
+        </section>
+        <ul id="instances" aria-labelledby="instanceTitle" hidden></ul>
+        <template id="instanceRow">
+          <li>
+            <div class="instanceIdentity">
+              <strong class="instanceStatus"></strong>
+              <span class="instanceId"></span>
+              <span class="instancePid"></span>
+            </div>
+            <ul class="instanceWindows" aria-label="Режимы и состояние окон"></ul>
+            <div class="instanceProject">
+              <span>Общий проект</span>
+              <strong class="projectLabel"></strong>
+              <span class="projectChannels"></span>
+              <button type="button" class="quiet" data-action="inspect" aria-controls="designerPanel" aria-expanded="false">Параметры</button>
+            </div>
+            <section class="instanceLab" hidden>
+              <div class="labHeader">
+                <h3>Нейронная лаборатория</h3>
+                <span class="labWindow"></span>
+                <strong class="labPhase" hidden></strong>
+              </div>
+              <p class="labWarning" hidden></p>
+              <div class="labOverview">
+                <div>
+                  <strong class="labProject"></strong>
+                  <p class="labOwner"></p>
+                </div>
+                <dl class="labMetrics" hidden>
+                  <div class="labSeries" hidden><dt>Точка серии</dt><dd class="labPoint"></dd></div>
+                  <div><dt>Подтверждённые такты</dt><dd class="labTicks"></dd></div>
+                  <div><dt class="labClock">Модельное время</dt><dd class="labTime"></dd></div>
+                  <div><dt>Частота</dt><dd class="labHz"></dd></div>
+                </dl>
+              </div>
+              <div class="labKeys" hidden>
+                <span>Открытие <code class="labOpening"></code></span>
+                <span hidden>Запуск <code class="labRun"></code></span>
+              </div>
+            </section>
+            <button type="button" class="quiet" data-action="lab" aria-controls="labControl" aria-expanded="false" hidden>Управление консолью</button>
+          </li>
+        </template>
+        <section id="labControl" aria-labelledby="labControlTitle" hidden>
+          <div class="panelHead">
+            <h3 id="labControlTitle" tabindex="-1">Консоль Нейронной лаборатории</h3>
+            <button type="button" class="link" id="labClose">Закрыть панель</button>
+          </div>
+          <p id="labTarget"></p>
+          <p id="labAddress"></p>
+          <div class="labKeys">
+            <span>Открытие <code id="labProjectId"></code></span>
+            <span>Запуск <code id="labRunId"></code></span>
+          </div>
+          <div id="labNow" hidden>
+            <strong id="labCurrent"></strong>
+            <span id="labActor"></span>
+          </div>
+          <p id="labIssue"></p>
+          <div class="storageButtons" id="labActions">
+            <button type="button" class="quiet" id="labStep">Шаг</button>
+            <button type="button" class="primary" id="labResume">Продолжить</button>
+            <button type="button" class="quiet" id="labPause">Пауза</button>
+            <button type="button" class="quiet" id="labCancel" aria-controls="labConfirmation">Стоп</button>
+            <button type="button" class="link" id="labRefresh">Сверить состояние</button>
+          </div>
+          <div id="labConfirmation" role="group" aria-labelledby="labConfirmTitle" hidden>
+            <strong id="labConfirmTitle" tabindex="-1">Остановить расчёт в лаборатории?</strong>
+            <p id="labScope"></p>
+            <p>Лаборатория примет последний блок и сохранит полученные отсчёты, если они есть. Продолжить этот запуск будет нельзя.</p>
+            <div class="storageButtons">
+              <button type="button" class="quiet" id="labBack">Назад</button>
+              <button type="button" class="primary" id="labCommit" aria-describedby="labScope">Остановить расчёт</button>
+            </div>
+          </div>
+          <p id="labNote" role="status" aria-atomic="true" tabindex="-1"></p>
+          <p id="labProof" hidden></p>
+          <div id="labRecovery" hidden>
+            <p>Запрос квитанции только читает ответ на прежнюю команду. Если квитанция недоступна, проверьте состояние в программе.</p>
+            <div class="storageButtons">
+              <button type="button" class="quiet" id="labReceipt">Запросить квитанцию</button>
+              <button type="button" class="link" id="labRelease" hidden>Завершить сверку без подтверждения</button>
+            </div>
+          </div>
+        </section>
+        <section id="designerPanel" aria-labelledby="designerTitle" hidden>
+          <div class="panelHead">
+            <h3 id="designerTitle" tabindex="-1">Амплитуда генератора</h3>
+            <button type="button" class="link" id="designerClose" aria-label="Закрыть параметры">Закрыть</button>
+          </div>
+          <p class="designerOwner">Проектировщик · <strong id="designerProject"></strong> <span id="designerInstance"></span></p>
+          <p id="designerDirty"></p>
+          <div class="designerFields">
+            <label>Канал<select id="designerChannel" disabled></select></label>
+            <div class="designerReading" aria-live="polite" aria-atomic="true">
+              <span id="designerReadingLabel">Текущее значение</span>
+              <strong id="designerCurrent">—</strong>
+            </div>
+            <label>Новое значение
+              <input id="designerValue" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"
+                     aria-describedby="designerHint designerNote" placeholder="Например, 0,5" disabled>
+            </label>
+            <button type="button" class="primary" id="designerApply" disabled>Применить</button>
+          </div>
+          <p id="designerHint">«Применить» меняет <code>PGenerator.Amplitude</code> только в выбранном канале. «Обновить» читает параметры из Проектировщика и сохраняет введённый текст.</p>
+          <p id="designerNote" role="status" aria-atomic="true" tabindex="-1"></p>
+          <div class="designerActions">
+            <button type="button" class="quiet" id="designerRefresh">Обновить</button>
+            <button type="button" class="link" id="designerReset" disabled>Сбросить ввод</button>
+          </div>
+          <section id="designerStorage" aria-labelledby="designerStorageTitle" data-state="idle">
+            <div class="storageHead">
+              <div>
+                <h3 id="designerStorageTitle" tabindex="-1">Файлы проекта</h3>
+                <p id="designerStorageHint"></p>
+              </div>
+              <div class="storageButtons" id="designerChoices">
+                <button type="button" class="quiet" id="designerSave" aria-controls="designerConfirmation" disabled>Сохранить проект</button>
+                <button type="button" class="quiet" id="designerCopy" aria-controls="designerConfirmation" disabled>Создать копию</button>
+              </div>
+            </div>
+            <div id="designerConfirmation" role="group" aria-labelledby="designerConfirmTitle" hidden>
+              <strong id="designerConfirmTitle" tabindex="-1"></strong>
+              <p id="designerScope"></p>
+              <p id="designerLocation" class="storagePath" hidden></p>
+              <div class="storageButtons">
+                <button type="button" class="quiet" id="designerCancel">Отмена</button>
+                <button type="button" class="primary" id="designerCommit" aria-describedby="designerConfirmTitle designerScope"></button>
+              </div>
+            </div>
+            <p id="designerStorageNote" role="status" aria-atomic="true" tabindex="-1"></p>
+            <div id="designerRecovery" hidden>
+              <p>Команда <code id="designerPendingId"></code></p>
+              <p id="designerPendingLocation" class="storagePath" hidden></p>
+              <div class="storageButtons">
+                <button type="button" class="quiet" id="designerReceipt">Проверить квитанцию</button>
+                <button type="button" class="link" id="designerRelease" hidden>Завершить сверку</button>
+              </div>
+            </div>
+            <details id="designerProof" hidden>
+              <summary>Квитанция Проектировщика</summary>
+              <dl>
+                <dt>Место записи</dt><dd id="designerDestination" class="storagePath"></dd>
+                <dt>Число файлов</dt><dd id="designerFiles"></dd>
+                <dt>SHA-256</dt><dd><code id="designerHash"></code></dd>
+                <dt>Команда</dt><dd><code id="designerProofCommand"></code></dd>
+                <dt>Исходная редакция</dt><dd><code id="designerProofRevision"></code></dd>
+                <dt>Амплитуда при записи</dt><dd><ul id="designerProofChannels"></ul></dd>
+              </dl>
+            </details>
+          </section>
+          <fieldset id="designerMode">
+            <legend>Где выполнить расчёт Fig5</legend>
+            <div>
+              <label><input type="radio" name="designerMode" id="designerBackground" aria-controls="designerRun" checked> В фоне по снимку</label>
+              <label><input type="radio" name="designerMode" id="designerApplication" aria-controls="applicationRun"> В окне Проектировщика</label>
+            </div>
+          </fieldset>
+          <section id="designerRun" aria-labelledby="designerRunTitle" data-state="idle">
+            <div class="storageHead">
+              <div>
+                <h3 id="designerRunTitle">Фоновый расчёт по снимку · Fig5</h3>
+                <p>Один канал · 3 200 тактов · 8 кГц · 400 мс</p>
+              </div>
+              <div class="launch" id="designerRunChoices">
+                <label><input id="designerRunInteractive" type="checkbox" aria-describedby="designerRunHint" disabled> Интерактивный режим</label>
+                <label><input id="designerRunPaused" type="checkbox" disabled> Начать с паузы</label>
+                <button type="button" class="primary" id="designerRunStart" aria-controls="designerRunConfirmation" aria-describedby="designerRunHint" disabled>Запустить по снимку</button>
+              </div>
+            </div>
+            <p id="designerRunHint">В исходном Fig5 можно изменить только амплитуду генератора от 0 до 1. Диспетчер возьмёт применённые параметры из Проектировщика без записи в исходные файлы.</p>
+            <p id="designerRunIssue"></p>
+            <div id="designerRunConfirmation" role="group" aria-labelledby="designerRunConfirmTitle" hidden>
+              <strong id="designerRunConfirmTitle" tabindex="-1"></strong>
+              <p id="designerRunScope"></p>
+              <p>После принятия запуска диспетчером окна можно закрыть. Расчёт выполняется отдельно.</p>
+              <div class="storageButtons">
+                <button type="button" class="quiet" id="designerRunCancel">Отмена</button>
+                <button type="button" class="primary" id="designerRunCommit" aria-describedby="designerRunConfirmTitle designerRunScope">Подтвердить запуск</button>
+              </div>
+            </div>
+            <p id="designerRunNote" role="status" aria-atomic="true" tabindex="-1"></p>
+            <button type="button" class="link" id="designerShowQueue" hidden>К очереди ↑</button>
+          </section>
+          <section id="applicationRun" aria-labelledby="applicationTitle" data-state="loading" hidden>
+            <div class="storageHead">
+              <div>
+                <h3 id="applicationTitle" tabindex="-1">Fig5 в открытом проекте</h3>
+                <p id="applicationAddress"></p>
+              </div>
+              <button type="button" class="quiet" id="applicationRefresh">Сверить состояние</button>
+            </div>
+            <div id="applicationView" hidden>
+              <div class="storageHead">
+                <div>
+                  <strong id="applicationPhase" role="status"></strong>
+                  <span id="applicationTicks"></span>
+                </div>
+                <div class="storageButtons" id="applicationActions">
+                  <button type="button" class="primary" id="applicationResume">Продолжить</button>
+                  <button type="button" class="primary" id="applicationPause">Пауза</button>
+                  <button type="button" class="quiet" id="applicationCancel" aria-controls="applicationConfirmation">Остановить</button>
+                </div>
+              </div>
+              <progress max="3200" id="applicationProgress" aria-label="Такт в Проектировщике"></progress>
+              <p id="applicationOrigin"></p>
+              <div id="applicationComparison" role="status" aria-atomic="true" hidden>
+                <strong id="applicationComparisonTitle"></strong>
+                <p id="applicationComparisonNote"></p>
+                <p id="applicationDifference" hidden></p>
+              </div>
+              <div id="applicationSchedule" hidden>
+                <p id="applicationCounts" role="status" aria-atomic="true"></p>
+                <p id="applicationUnconfirmed" role="status" hidden></p>
+                <form id="applicationStimulusForm" class="stimulusForm" aria-label="Амплитуда генератора в Проектировщике" autocomplete="off" hidden>
+                  <p>Команда задаёт амплитуду перед выбранным тактом. Генератор запоминает её в начале импульса, на тактах 800 и 2400.</p>
+                  <label>Такт <input id="applicationTick" type="text" inputmode="numeric" aria-describedby="applicationInputIssue" required></label>
+                  <label>Амплитуда <input id="applicationAmplitude" type="text" inputmode="decimal" placeholder="0–1" aria-describedby="applicationInputIssue" required></label>
+                  <button type="submit" class="quiet" id="applicationStimulate" disabled>Добавить команду</button>
+                  <p id="applicationInputIssue" class="stimulusIssue" role="status"></p>
+                  <div class="storageButtons" id="applicationDraft" hidden>
+                    <button type="button" class="quiet" id="applicationReview">Принять новое состояние</button>
+                    <button type="button" class="link" id="applicationClear">Сбросить ввод</button>
+                  </div>
+                </form>
+                <details id="applicationJournal" hidden>
+                  <summary>Журнал команд в порядке приёма</summary>
+                  <ol id="applicationChanges"></ol>
+                </details>
+              </div>
+              <details id="applicationProof">
+                <summary id="applicationSummary"></summary>
+                <dl>
+                  <dt>Проект</dt><dd id="applicationProject"></dd>
+                  <dt>Канал 0</dt><dd id="applicationChannel"></dd>
+                  <dt>Редакция запуска</dt><dd id="applicationRevision"></dd>
+                  <dt>Модель · SHA-256</dt><dd id="applicationModel"></dd>
+                  <dt>Команда запуска</dt><dd id="applicationSource"></dd>
+                  <dt>Последняя команда</dt><dd id="applicationCommand"></dd>
+                  <dt id="applicationHashLabel">Запись · SHA-256</dt><dd id="applicationHash"></dd>
+                  <dt id="applicationReceiptLabel">Квитанция · SHA-256</dt><dd id="applicationReceipt"></dd>
+                  <dt id="applicationOriginalReceiptLabel">Исходная квитанция · SHA-256</dt><dd id="applicationOriginalReceipt"></dd>
+                </dl>
+              </details>
+              <div id="applicationReplayPanel" class="storageHead" hidden>
+                <p id="applicationReplayHint"></p>
+                <button type="button" class="quiet" id="applicationReplay" aria-controls="applicationConfirmation"
+                        aria-describedby="applicationReplayHint" disabled>Повторить расчёт</button>
+              </div>
+            </div>
+            <div class="storageHead" id="applicationChoices">
+              <div>
+                <p>Один канал · 3 200 тактов · 8 кГц · 400 мс</p>
+                <p>Можно изменить только амплитуду генератора от 0 до 1. Проектировщик должен оставаться открытым.</p>
+              </div>
+              <div class="launch">
+                <label><input id="applicationInteractive" type="checkbox" disabled> Интерактивный режим</label>
+                <button type="button" class="primary" id="applicationStart" aria-controls="applicationConfirmation" disabled>Подготовить запуск</button>
+              </div>
+            </div>
+            <div id="applicationConfirmation" role="group" aria-labelledby="applicationConfirmTitle" hidden>
+              <strong id="applicationConfirmTitle" tabindex="-1"></strong>
+              <p id="applicationScope"></p>
+              <p id="applicationWarning"></p>
+              <div class="storageButtons">
+                <button type="button" class="quiet" id="applicationBack">Назад</button>
+                <button type="button" class="primary" id="applicationCommit" aria-describedby="applicationScope applicationWarning"></button>
+              </div>
+            </div>
+            <p id="applicationIssue"></p>
+            <p id="applicationNote" role="status" aria-atomic="true" tabindex="-1"></p>
+            <div id="applicationRecovery" hidden>
+              <p>Команда <code id="applicationPending"></code></p>
+              <div class="storageButtons">
+                <button type="button" class="quiet" id="applicationRetry" hidden>Повторить ту же команду</button>
+                <button type="button" class="link" id="applicationRelease" hidden>Завершить сверку</button>
+              </div>
+            </div>
+          </section>
+        </section>
+      </section>
+      <div class="under">
+        <p>Запуски и просмотр результатов не меняют ваши отметки в упражнении.</p>
+        <a href="#fig5">К архивному упражнению →</a>
+      </div>
+    </div>
+  </section>
+  <section id="servers" class="page" hidden aria-labelledby="serversTitle">
+    <div class="trail"><a href="#control">Управление</a><strong>Локальная сеть</strong></div>
+    <div class="heading">
+      <div>
+        <h1 id="serversTitle">Серверы локальной сети</h1>
+        <p>Проверьте, сможет ли выбранный сервер выполнить эксперимент Fig5.</p>
+      </div>
+    </div>
+    <div class="serverGrid">
+      <section class="panel" aria-labelledby="serverCheckTitle">
+        <h2 id="serverCheckTitle">Проверка совместимости</h2>
+        <div id="serverPicker" hidden>
+          <label for="serverSelect">Вычислительный сервер</label>
+          <select id="serverSelect" aria-describedby="serverHint" autocomplete="off"></select>
+          <p id="serverHint">Список хранится на этом компьютере. Подключение произойдёт только по нажатию кнопки.</p>
+          <button type="button" class="primary" id="inspectServer" disabled>Проверить совместимость</button>
+        </div>
+        <p id="serverStatus" role="status" aria-atomic="true" data-state="loading">Читаем список серверов…</p>
+        <button type="button" class="quiet" id="reloadServers" hidden>Обновить список</button>
+        <section id="serverResult" hidden aria-labelledby="serverName">
+          <h3 id="serverName"></h3>
+          <p id="serverComponents"></p>
+          <ul id="serverMissing" hidden></ul>
+          <dl class="serverFacts">
+            <dt>Система</dt><dd id="serverPlatform"></dd>
+            <dt>Номер машины</dt><dd id="serverMachine"></dd>
+            <dt>Мой номер участника</dt><dd id="serverMember"></dd>
+          </dl>
+          <details id="serverDetails">
+            <summary>Идентификаторы и контрольные суммы</summary>
+            <dl class="serverHashes">
+              <dt>Сервер в списке</dt><dd id="serverId"></dd>
+              <dt>Профиль сервера · SHA-256</dt><dd id="serverProfile"></dd>
+              <dt>Программа расчёта · SHA-256</dt><dd id="serverEngine"></dd>
+              <dt>Проект Fig5 · SHA-256</dt><dd id="serverProject"></dd>
+              <dt>Идентификатор привязки</dt><dd id="serverBinding"></dd>
+            </dl>
+          </details>
+          <button type="button" class="primary" id="openShared" hidden>Открыть общий проект</button>
+          <details id="courseServer" hidden>
+            <summary>Практика по теме 08</summary>
+            <div>Сверьте номер с настройками второго компьютера. Повторный запрос проверит совместимость без запуска расчёта. Проверка адреса сама по себе не устанавливает, где физически находится сервер.</div>
+            <form id="courseServerForm">
+              <label for="courseMachine">Номер машины из настроек сервера</label>
+              <input id="courseMachine" inputmode="numeric" maxlength="20" required autocomplete="off">
+              <label><input type="checkbox" id="courseSeparate" required> Я проверил, что сервер работает на другом компьютере.</label>
+              <button type="submit" class="quiet" id="courseInspect">Сверить и записать в тетрадь</button>
+              <div id="courseServerNote" role="status"></div>
+            </form>
+            <a href="#course/08">К теме 08</a>
+          </details>
+        </section>
+      </section>
+      <aside class="panel" aria-labelledby="serverProjectTitle">
+        <div class="panelHead"><h2 id="serverProjectTitle">Общий проект</h2><span class="tag">Fig5</span></div>
+        <p>Каждый исследователь работает со своей копией. В ней можно изменить число сегментов тела нейрона CSNM с одного на два или три. У модели IaF остаётся один сегмент.</p>
+        <h3>Какие данные передаются</h3>
+        <p>При обмене проектом передаются пять файлов Fig5. Личные результаты обучения остаются на вашем компьютере.</p>
+        <details>
+          <summary>Состав копии</summary>
+          <ul>
+            <li>Настройки · <code>project.ini</code></li>
+            <li>Модель · <code>Model_00.xml</code></li>
+            <li>Параметры · <code>Parameters_00.xml</code></li>
+            <li>Интерфейс · <code>Interface.xml</code></li>
+            <li>Описание · <code>README.md</code></li>
+          </ul>
+          <p>Пять файлов можно передать в одной папке или с подпапками. Во втором случае модель и параметры находятся в <code>Data</code>, интерфейс в <code>View</code>. В <code>project.ini</code> указаны пути к этим трём файлам.</p>
+        </details>
+        <p class="serverScope">Проверка совместимости не запускает расчёт. После неё откройте общий проект и выберите параметры своей копии.</p>
+      </aside>
+    </div>
+    <section id="sharedProject" hidden aria-labelledby="sharedTitle">
+      <div class="panel">
+        <div class="panelHead">
+          <h2 tabindex="-1" id="sharedTitle">Общий проект Fig5</h2>
+          <button type="button" class="quiet" id="sharedLeave">К выбору сервера</button>
+        </div>
+        <p id="sharedAddress"></p>
+        <p class="note">Укажите число сегментов тела нейрона CSNM в своей копии. Входные импульсы и модель IaF остаются прежними. Частота 8 кГц, длительность 400 мс, всего 3 200 тактов.</p>
+        <div class="sharedTools">
+          <label for="sharedNs">Число сегментов</label>
+          <select id="sharedNs"><option value="2">2</option><option value="3">3</option></select>
+          <label><input id="sharedPaused" type="checkbox"> Начать с паузы</label>
+          <label><input id="sharedTransfer" type="checkbox" aria-controls="sharedLayoutPicker" aria-describedby="sharedTransferHint"> Передать изменённую модель</label>
+          <label id="sharedLayoutPicker" hidden>Файлы проекта
+            <select id="sharedLayout" aria-describedby="sharedTransferHint">
+              <option value="files">В одной папке</option>
+              <option value="nested">С папками Data и View</option>
+            </select>
+          </label>
+          <button type="button" class="primary" id="sharedStart">Подготовить расчёт</button>
+        </div>
+        <p id="sharedTransferHint" class="note" aria-live="polite" aria-atomic="true"></p>
+        <p id="sharedStatus" role="status" aria-atomic="true"></p>
+        <div id="sharedRecovery" hidden>
+          <p id="sharedCommand"></p>
+          <div class="sharedTools">
+            <button type="button" class="quiet" id="sharedLookup">Сверить команду</button>
+            <button type="button" class="primary" id="sharedRetry" hidden>Повторить ту же команду</button>
+          </div>
+        </div>
+        <dialog id="sharedConfirmation" aria-labelledby="sharedQuestion" aria-describedby="sharedSummary">
+          <h2 id="sharedQuestion"></h2>
+          <p id="sharedSummary"></p>
+          <div class="sharedTools">
+            <button type="button" class="quiet" id="sharedBack" autofocus>Назад</button>
+            <button type="button" class="primary" id="sharedAccept">Запустить</button>
+          </div>
+        </dialog>
+      </div>
+      <section class="panel" aria-labelledby="sharedQueueTitle">
+        <div class="panelHead">
+          <h3 id="sharedQueueTitle">Эксперименты участников</h3>
+          <button type="button" class="quiet" id="sharedRefresh">Обновить список</button>
+        </div>
+        <p class="note">Управлять можно только своими расчётами. После завершения можно скачать модель или сравнить результаты. При повторе число сегментов берётся из выбранного расчёта, а способ передачи задаётся выше.</p>
+        <details>
+          <summary>Как проверить скачанную модель Fig5 в Проектировщике</summary>
+          <ol>
+            <li>Распакуйте весь архив в пустую папку. Откройте <code>project.ini</code>. В окне наблюдения выберите вкладку с потенциалами IaF и CSNM. Клавиша <kbd>F6</kbd> переключает окна наблюдения и схемы.</li>
+            <li>В окне схемы выполните <b>Reset</b>, затем <b>Calculate → Run N steps</b>. В диалоге <b>Run several steps</b> введите <code>3200</code> и нажмите Enter.</li>
+            <li>Дождитесь сообщения <b>Step run finished: 3200 model steps.</b> Если в строке состояния ещё меняется число шагов, график пока неполный. Нажмите <kbd>F6</kbd> и найдите отклики на импульсы в 0,1 и 0,3 с.</li>
+          </ol>
+          <p>В Проектировщике показаны IaF и CSNM одной модели, в браузере сравниваются CSNM двух расчётов. Сверяйте номер расчёта и число сегментов. Последняя точка в Проектировщике отмечает начало такта (0,399875 с), а в браузере — его конец (400 мс).</p>
+        </details>
+        <p id="sharedConnection" role="status" aria-atomic="true"></p>
+        <ol id="sharedRuns"></ol>
+        <div class="sharedTools" id="sharedPages" hidden>
+          <button type="button" class="quiet" id="sharedPrev">К новым</button>
+          <span id="sharedRange"></span>
+          <button type="button" class="quiet" id="sharedNext">К прежним</button>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="sharedCompareTitle">
+        <h3 id="sharedCompareTitle">Сравнение на одной машине</h3>
+        <p id="sharedChoice" role="status"></p>
+        <div class="sharedTools">
+          <button type="button" class="primary" id="sharedCompare" disabled>Сравнить результаты</button>
+          <button type="button" class="quiet" id="sharedClear" disabled>Сбросить выбор</button>
+        </div>
+        <p id="sharedReport" role="status"></p>
+        <div id="sharedComparison" hidden>
+          <h3 tabindex="-1" id="sharedPlotTitle">Потенциал тела нейрона CSNM</h3>
+          <div class="legend">
+            <span><i class="teal"></i><b id="sharedLegendA"></b></span>
+            <span><i class="rust"></i><b id="sharedLegendB"></b></span>
+          </div>
+          <div class="scales" aria-label="Интервал времени" role="group">
+            <button type="button" data-scale="all" aria-pressed="true">0–400 мс</button>
+            <button type="button" data-scale="window" aria-pressed="false">105–200 мс</button>
+          </div>
+          <svg id="sharedPlot" role="img" aria-labelledby="sharedPlotTitle" aria-describedby="sharedFinding"><g></g></svg>
+          <input type="range" id="sharedSample" aria-label="Конец такта на графике" step="1" min="0" max="3199">
+          <div class="readings">
+            <div><span>Конец такта</span><strong id="sharedTime"></strong></div>
+            <div><span>А, усл. ед.</span><strong id="sharedA"></strong></div>
+            <div><span>Б, усл. ед.</span><strong id="sharedB"></strong></div>
+          </div>
+          <p id="sharedFinding"></p>
+          <p class="note">Каждая точка показывает значение в конце такта. Выделен интервал 105–200 мс. Сравнение относится к этим двум экспериментам и не меняет отметок курса.</p>
+        </div>
+      </section>
+    </section>
+  </section>
+</main>
+<dialog id="source" aria-labelledby="sourceTitle">
+  <div class="panelHead"><h2 id="sourceTitle">Условия эксперимента</h2><button class="close" aria-label="Закрыть" id="dismiss">×</button></div>
+  <p>Общий генератор подаёт на обе модели два импульса длительностью 1 мс. Начало импульсов приходится на 100 и 300 мс. У каждой модели один вход и один участок тела. Коэффициент воздействия Gain равен 1 для IaF и 0,3 для CSNM.</p>
+  <p>В интеграторе с утечкой при достижении порога потенциал сбрасывается. В сегментной спайковой модели на мембрану продолжает действовать обратная связь генератора разряда. Сопоставление отражает поведение моделей при выбранных параметрах. Оно не позволяет отделить влияние механизма разряда от влияния Gain.</p>
+  <p>Архив NeuroModeler содержит 3 200 тактов за 400 мс при частоте 8 000 Гц. В упражнении выбирается первое достижение максимума в интервале 105–200 мс по концу такта. Этот максимум относится к восстановлению потенциала после разряда.</p>
+  <p>Условия сравнения описаны в § 2.1 статьи и в разборе на сайте. Во втором упражнении мы дополнительно выделяем такой же интервал после второго импульса, 305–400 мс. Времена событий и максимумов измеряем по архиву NeuroModeler. Эти границы выбраны для упражнения.</p>
+  <h3>Первоисточники</h3>
+  <p>Бахшиев А. В., Демчева А. А. Сегментная спайковая модель нейрона CSNM. Известия вузов. Прикладная нелинейная динамика. 2022. Т. 30, вып. 3. С. 299–310. Рис. 5.</p>
+  <a href="https://doi.org/10.18500/0869-6632-2022-30-3-299-310" target="_blank" rel="noopener noreferrer">Статья по DOI ↗</a>
+  <a href="https://neuromodeler.ru/index.php?Itemid=676&amp;id=72&amp;lang=ru&amp;option=com_content&amp;view=article" target="_blank" rel="noopener noreferrer">Разбор на сайте NeuroModeler ↗</a>
+  <p class="note">Внешние ссылки требуют подключения к сети. График и упражнение работают локально.</p>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle"><h2 id="confirmTitle">Удалить личные результаты?</h2>
+<p>Будут удалены отметки и результаты упражнений Fig5 и Iris2022 для этого адреса в текущем браузере. Сохранённые расчёты останутся в очереди.</p>
+<div class="secondary"><button class="quiet" id="cancel">Отмена</button><button class="primary" id="forget">Удалить</button></div></dialog>
+</body>
+</html>

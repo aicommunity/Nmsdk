@@ -6,10 +6,28 @@ target_include_directories(Test_WatchReliability PRIVATE "${CMAKE_SOURCE_DIR}/Rd
 target_link_libraries(Test_WatchReliability PRIVATE GTest::gtest Qt${QT_VERSION_MAJOR}::Widgets)
 add_test(NAME WatchReliabilityTest COMMAND Test_WatchReliability)
 set_tests_properties(WatchReliabilityTest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+if(WIN32)
+    # A deployed qt.conf selects the application plugins. The offscreen test
+    # requires the platform plugin from the same Qt used for compilation.
+    set_property(TEST WatchReliabilityTest APPEND PROPERTY ENVIRONMENT
+        "QT_QPA_PLATFORM_PLUGIN_PATH=$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>/../plugins/platforms"
+        "QT_QPA_FONTDIR=$ENV{SystemRoot}/Fonts")
+    get_target_property(_watch_gtest_type GTest::gtest TYPE)
+    if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.22 AND _watch_gtest_type STREQUAL "SHARED_LIBRARY")
+        set_property(TEST WatchReliabilityTest APPEND PROPERTY ENVIRONMENT_MODIFICATION
+            "PATH=path_list_prepend:$<TARGET_FILE_DIR:GTest::gtest>")
+    endif()
+endif()
 
 option(NMSDK_ENABLE_INTERACTIVE_GUI_TESTS
     "Build and run interactive/flaky GUI integration tests"
     OFF)
+
+option(NMSDK_ENABLE_DEPLOYED_QT_TESTS
+    "Check the platform plugin and executable in a private deployed tree" OFF)
+if(NMSDK_ENABLE_DEPLOYED_QT_TESTS OR NMSDK_ENABLE_INTERACTIVE_GUI_TESTS)
+    add_subdirectory(Deployment)
+endif()
 
 if(NOT NMSDK_ENABLE_INTERACTIVE_GUI_TESTS)
     message(STATUS "Interactive GUI integration tests are disabled (NMSDK_ENABLE_INTERACTIVE_GUI_TESTS=OFF)")
@@ -69,32 +87,6 @@ target_include_directories(Test_MenuBar PRIVATE
     ${CMAKE_SOURCE_DIR}/Rdk/Deploy/Include
 )
 
-# Test for plugin loading verification
-add_executable(Test_PluginLoading test_plugin_loading.cpp)
-set_target_properties(Test_PluginLoading PROPERTIES
-    AUTOMOC ON
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}"
-)
-if(QT_VERSION_MAJOR EQUAL 6)
-    target_link_libraries(Test_PluginLoading Qt6::Core Qt6::Test)
-else()
-    target_link_libraries(Test_PluginLoading Qt5::Core Qt5::Test)
-    target_compile_definitions(Test_PluginLoading PRIVATE QT_DLL)
-endif()
-
-# Test for application startup verification
-add_executable(Test_AppStartup test_app_startup.cpp)
-set_target_properties(Test_AppStartup PROPERTIES
-    AUTOMOC ON
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}"
-)
-if(QT_VERSION_MAJOR EQUAL 6)
-    target_link_libraries(Test_AppStartup Qt6::Core Qt6::Widgets Qt6::Gui Qt6::Test)
-else()
-    target_link_libraries(Test_AppStartup Qt5::Core Qt5::Widgets Qt5::Gui Qt5::Test)
-    target_compile_definitions(Test_AppStartup PRIVATE QT_DLL QT_WIDGETS_LIB)
-endif()
-
 # Test for QMessageBox style crash reproduction
 add_executable(Test_QMessageBoxStyleCrash test_qmessagebox_style_crash.cpp)
 set_target_properties(Test_QMessageBoxStyleCrash PROPERTIES
@@ -125,8 +117,6 @@ endif()
 add_test(NAME MenuBarTest COMMAND Test_MenuBar)
 add_test(NAME QMessageBoxTest COMMAND Test_QMessageBox)
 add_test(NAME QMessageBoxProductionTest COMMAND Test_QMessageBox_Production)
-add_test(NAME PluginLoadingTest COMMAND Test_PluginLoading)
-add_test(NAME AppStartupTest COMMAND Test_AppStartup)
 add_test(NAME QMessageBoxStyleCrashTest COMMAND Test_QMessageBoxStyleCrash)
 add_test(NAME QMessageBoxWithStylesTest COMMAND Test_QMessageBoxWithStyles)
 

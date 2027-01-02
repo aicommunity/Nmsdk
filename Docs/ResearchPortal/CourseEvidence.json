@@ -1,0 +1,523 @@
+{
+  "scope": "12.01",
+  "revision": "bc81ca92d058f7564aa1fae0ba3a1c51b3dd0fc9",
+  "resources": {
+    "course-model.js": "a80a8d7356858a3023207a4c1e494e0c835e37787b0e4d3297ef38c667f9db6e",
+    "course-proof.js": "2ee0846bdf7ee4ca17fd95a2c9441265cf068970d63e8c8af03e89e71938d9c7",
+    "course-starter.json": "99a59e8203385d81f68de80d1636ffa6f56207d9597118dd90b0df13e558917c",
+    "course.css": "461834f7144378de3e889554f9eb76619491c02c8f8cfbcc146698f1ad19bc72",
+    "course.js": "fe6ae18f0d6aab1533ecd2cca0adc8e0529e4adc6a34cfcae028d8a61cd848ab",
+    "course.json": "b542c36bcdde0959ddb75e639e1e14afe48e9680461323a844725fb5f294c26c"
+  },
+  "topics": [
+    {
+      "topic": "01",
+      "steps": 4,
+      "skills": [
+        "browser",
+        "desktop"
+      ],
+      "fields": [
+        2,
+        2
+      ],
+      "guide": 4,
+      "section": 1
+    },
+    {
+      "topic": "02",
+      "steps": 3,
+      "skills": [
+        "model",
+        "desktop"
+      ],
+      "fields": [
+        3,
+        3
+      ],
+      "guide": 2,
+      "section": 1
+    },
+    {
+      "topic": "03",
+      "steps": 8,
+      "skills": [
+        "desktop",
+        "model"
+      ],
+      "fields": [
+        2,
+        3
+      ],
+      "guide": 8,
+      "section": 1
+    },
+    {
+      "topic": "04",
+      "steps": 4,
+      "skills": [
+        "desktop",
+        "model"
+      ],
+      "fields": [
+        2,
+        2
+      ],
+      "guide": 2,
+      "section": 1
+    },
+    {
+      "topic": "05",
+      "steps": 4,
+      "skills": [
+        "desktop",
+        "browser",
+        "interpretation"
+      ],
+      "fields": [
+        3,
+        3
+      ],
+      "guide": 2,
+      "section": 1
+    },
+    {
+      "topic": "06",
+      "steps": 4,
+      "skills": [
+        "browser",
+        "desktop"
+      ],
+      "fields": [
+        3,
+        4
+      ],
+      "guide": 2,
+      "section": 2
+    },
+    {
+      "topic": "07",
+      "steps": 4,
+      "skills": [
+        "desktop",
+        "model"
+      ],
+      "fields": [
+        3,
+        3
+      ],
+      "guide": 3,
+      "section": 0
+    },
+    {
+      "topic": "08",
+      "steps": 5,
+      "skills": [
+        "browser",
+        "desktop",
+        "console",
+        "network"
+      ],
+      "fields": [
+        3,
+        3
+      ],
+      "guide": 6,
+      "section": 2
+    },
+    {
+      "topic": "09",
+      "steps": 5,
+      "skills": [
+        "browser",
+        "interpretation"
+      ],
+      "fields": [
+        4,
+        5
+      ],
+      "guide": 3,
+      "section": 2
+    }
+  ],
+  "hosts": {
+    "local": {
+      "browsers": {
+        "chromium": {
+          "engine": "161.0.8219.4",
+          "screens": {
+            "fig5.png": "fbd1960e30e8853f0ddc230792680f0d403fea3e0c45d27e711b3a76381f2207",
+            "index-small.png": "5d1aec9b6fd680dbe3cf6ed19488fa97403eb85529242a815dfb2e5009ba1265",
+            "index.png": "d9147c44331806e5ffbe4f9a1f791eca7f01d6a0279594a699b352ce0f00448f",
+            "iris-small.png": "e12614d138659833522b8d8792c0fc1fe4115f7c398f8a0e9e6ca89a5d19943a",
+            "series-small.png": "4ff64cb15d8597dbe1ccac5e0d827272102e099518ac8b3593c0958aa8872fcc",
+            "starter.png": "db46ec41daee80775de625bacaf8f3fd15256afe03c249535bd1d4b0d2257f7b",
+            "task-small.png": "dcfc956e106d163da4471fdfe5dc75aacd1b7869cb373401596c96be32da70e2",
+            "archive/topic-01.png": "30f120105c81677c3d70e09024147879bd7c66d69aa0f6dc8041def63de53305",
+            "archive/topic-05.png": "0ecc2247bbef6ba361feeb19a2e8a51dd40cbf4baace7725aacaf52c5be1f3f7",
+            "archive/topic-06.png": "9d6434e58ce95680071b9b6e7bf73cd8088499aa3e1f5d25be177541d9a7080d"
+          },
+          "reportSha256": "e3584b3ee988fd6b6d322055cb3ac432f7d305194ec19f978fd2afc2779c318b",
+          "layouts": 30,
+          "forms": 18,
+          "focusScreens": {
+            "chromium-1280.png": "d40dd13674eb2d27e18def955fe2fe078f9eb04ac35d31fdc36c88a71d32df4c",
+            "chromium-390.png": "23a039160140652371f5fb918296f40d7f8719b3004022a65ec24fd9e39634b8",
+            "chromium-measured.png": "d4ce956922d4878423a82998a6fa5e548cf0d1ced1018ae3de56c2bf06da5aa4",
+            "chromium-start.png": "b24f9b47963a5c8a7f6d500444ffc78a090ed932dee36aac301f64ff6931f2df"
+          }
+        },
+        "firefox": {
+          "engine": "162.0.1",
+          "screens": {
+            "fig5.png": "9ef47f979d3a0c4747a34455e8b47a2857c2aa3516c9266fe49e95aeab06ffa4",
+            "index-small.png": "f21cb57a2d239c7ef38eeecbb5251f643cde55492612a6e671adcf1e219a9696",
+            "index.png": "fffb9d4d5bdde64ea48ba8fc9084f1f8f84ae5aa4c35d38c4f881b7b3bfc0367",
+            "iris-small.png": "4c53c0a61b8accc47903736798d3748f27bd4725c6a034a1178c779e9c80c554",
+            "series-small.png": "74936cb40f65c409267b1fcb34d1f553117ffaaa5782dadb863371e97aea041e",
+            "starter.png": "634e84b338d2182dc8f3ea1f1f291a3cf98ae032fe1fb45647e1dbe46ed1c874",
+            "task-small.png": "5e13dad2b2ab621154c0cca076f0a8d23e484e8e56719316b153142d71b5aa2c",
+            "archive/topic-01.png": "99d6c8aaf8866b02e2453daff1f13725d0be5f6df2cf82de4ef4cba145cf7bcc",
+            "archive/topic-05.png": "289c914691bac608d5fa5d7b00270a4ce71d8e017f7ddf6c9f9e24f25240ba8f",
+            "archive/topic-06.png": "e2821d37a8f28a19b4822dc3e16b4a16ae32d3307de3b8f8886aa727af11eb43"
+          },
+          "reportSha256": "b56acdb84d573df98f6426f2ed3e7d9cac15cdd2fe108cbc1704f97ab03ae801",
+          "layouts": 30,
+          "forms": 18,
+          "focusScreens": {
+            "firefox-1280.png": "7ef4d56f23d49d8d5cc95e25487ef07046bd6292812578eae145f5f4fbcf7ef4",
+            "firefox-390.png": "089c971f2a36807480a1bca55f11297cfdc255fbfb42fc111befd9a51a58cc91",
+            "firefox-measured.png": "c2b67fd16ea6834de647edf6c1b7a009c6466def57552786ba648410430ed2e5",
+            "firefox-start.png": "52dc72d1a2568ae1b09b769b7466f4f271d9ddb0813aab1166dcc1a58fe8df85"
+          }
+        }
+      },
+      "exe": "c7781f9f9fb7dd7b75952989f2395a3985bcaf47b2f1a4ada5a2d74054eede11"
+    },
+    "W08": {
+      "browsers": {
+        "chromium": {
+          "engine": "161.0.8219.4",
+          "screens": {
+            "fig5.png": "fbd1960e30e8853f0ddc230792680f0d403fea3e0c45d27e711b3a76381f2207",
+            "index-small.png": "5d1aec9b6fd680dbe3cf6ed19488fa97403eb85529242a815dfb2e5009ba1265",
+            "index.png": "d9147c44331806e5ffbe4f9a1f791eca7f01d6a0279594a699b352ce0f00448f",
+            "iris-small.png": "e12614d138659833522b8d8792c0fc1fe4115f7c398f8a0e9e6ca89a5d19943a",
+            "series-small.png": "4ff64cb15d8597dbe1ccac5e0d827272102e099518ac8b3593c0958aa8872fcc",
+            "starter.png": "f02e78f7678dec046dec3fa15a7a50933f59e67960f65b6e0e0abcee28f7e8d8",
+            "task-small.png": "caacf6c3a8b417490e9b7c06918627a09085fe3a1cbe165b4ce158012eb0395e",
+            "archive/topic-01.png": "9c3da38cbfba6ace28b6c64c70a5d077c91faede328ac00f3396a3b4c6e50424",
+            "archive/topic-05.png": "0ecc2247bbef6ba361feeb19a2e8a51dd40cbf4baace7725aacaf52c5be1f3f7",
+            "archive/topic-06.png": "9d6434e58ce95680071b9b6e7bf73cd8088499aa3e1f5d25be177541d9a7080d"
+          },
+          "reportSha256": "e3584b3ee988fd6b6d322055cb3ac432f7d305194ec19f978fd2afc2779c318b",
+          "layouts": 30,
+          "forms": 18,
+          "focusScreens": {
+            "chromium-1280.png": "8043371801be5085ddf5f631cad1a4571de320664f72d5156f5163841854b061",
+            "chromium-390.png": "380e7e285fdbe48c6a52e14ce202c0901401749a9e61192b7431446d91d32490",
+            "chromium-measured.png": "8e10e55b12474219a610a216df8ead65649614c258fb7f79dbec384a6f8bab9d",
+            "chromium-start.png": "aae730fe8a56afae1796206a12163349e07e713745895f14a214437933fc930e"
+          }
+        }
+      },
+      "exe": "3f548aad00320feb4fe10a3bbe9460836175bfbab6db26c2a55856491a7f82e7",
+      "source": "64798af84164008c8db2e7e4cc171cd2c69a94585c72792a739017b10cea17ff",
+      "archive": "af9d8b544da28fded42fa1f187ca2126704acf4ac31a956f9760b13dbe34d65c",
+      "inputs": 111,
+      "qt": "5.15.2",
+      "assets": "af25a7afe577d304699201ced6e62784509ddc7c75a35808101e74cdd1b838d0",
+      "routes": {
+        "default": 39,
+        "workspace": 39
+      },
+      "review": "7f87fbb1da1ae1f3a04cbd9c1d0bbc5016f4fb59b6d0380f7f66724f91c1ac84"
+    },
+    "W15": {
+      "browsers": {},
+      "exe": "fcbdb86af96e16d714390f417ebf6cbda9a07b99f8409a042cd0ce0f46a09271",
+      "source": "64798af84164008c8db2e7e4cc171cd2c69a94585c72792a739017b10cea17ff",
+      "archive": "bf46ed20b073ce01686703a083d22c7e6c21c15f25be98d9638d2755bf1519a6",
+      "inputs": 111,
+      "qt": "5.15.2",
+      "assets": "73999095af0ca9ca8af11aef309d651a646f063f0e4f6d0fe8f32898ad48029b",
+      "routes": {
+        "default": 39,
+        "workspace": 39
+      },
+      "review": "7f87fbb1da1ae1f3a04cbd9c1d0bbc5016f4fb59b6d0380f7f66724f91c1ac84"
+    },
+    "L11": {
+      "browsers": {
+        "chromium": {
+          "engine": "161.0.8219.4",
+          "screens": {
+            "fig5.png": "175e442e5a60446c927d6473567a1ee988aec431df9113f73809a85f82b40dde",
+            "index-small.png": "e78996c707ac75ca5920f0cc53f0242917aa1a9d0e1a734f0e67a889cb660985",
+            "index.png": "fb86572e13df118a5ec627058f07f0e59b268e82227fd84eb05fd4d2605bafbf",
+            "iris-small.png": "706f5018889990419b8133cff6875739192becd989d7e266042f54bacf7e1fba",
+            "series-small.png": "e3f7092a31844305b4f3eeddf937499a7239156582a576242ee32e94cc843c72",
+            "starter.png": "b1be89028a8b1e97b14b22a5dcf9c840b20c4986e0df074423e3b579fe9ffb46",
+            "task-small.png": "0468417a9ca1adaa08eb2fee5450f2ce853997af9df293f145283af00331f317",
+            "archive/topic-01.png": "694d2de5d03d2e3621aa7e2e08043213c37551186c416030d9ea7d6e8ec59b34",
+            "archive/topic-05.png": "7ce0f2a5f09be3d4adb3cc69632cac67e7010c643137cdc522407103b2deef63",
+            "archive/topic-06.png": "ca35dcf44afd641fc08017cd77758ceb9dd829adb200079a38164aecd98d78ed"
+          },
+          "reportSha256": "3e21c4fea7233c00a39dd138b602de2efec138b1e820c269f33e5ddb12f2a51b",
+          "layouts": 30,
+          "forms": 18,
+          "focusScreens": {
+            "chromium-1280.png": "5e1cf9fb094ffee0f08eca4c05bd91d29d925a243749332f8a7542a235f57924",
+            "chromium-390.png": "0b8d475b2680def9a0b7d1dbf795c843e42f85732faaa07997498e627e10a0c4",
+            "chromium-measured.png": "369698b8363d153b2242f1e20653a9233f3623b863bd15702c9b17b3122add9d",
+            "chromium-start.png": "01e079a613401479bd58b64cfb3acf33c618752fa0df8f00258ec1b5302fa891"
+          }
+        },
+        "firefox": {
+          "engine": "162.0.1",
+          "screens": {
+            "fig5.png": "da4eabc7e1fb798703701697ac9140732f0261b171be8a77f3bc494c55c6a8f2",
+            "index-small.png": "7635924daa69a4236224f70f6a0d558f659c7370d5cbd94abca2902e74f498e5",
+            "index.png": "67aaffa3aacce18a482ce15c6b81849d62636cd267fb7fb281f759ce7aa898fa",
+            "iris-small.png": "a86ba4ee11c70f3e44d5e2f1c160740814b545b52e5ac732fd0e880f63bb75d9",
+            "series-small.png": "60ed50451cc7c0c74c7c5c180ca16c826f3aa95daef6bc4170d50d3351321282",
+            "starter.png": "64b164bd046a6c696799029461e6fe6650c87f530635303ab77d33fb6f7d1f53",
+            "task-small.png": "72da0ea4cd597a4919eaf500f49f25c9ec2081e2d3b7afa11c89a44f4dac0693",
+            "archive/topic-01.png": "1111e24133d337d776cfc5c6356c581438483984cd0ad3b05a5e96aa95b59d49",
+            "archive/topic-05.png": "7d2f88a719bce561ede8d5d4180994221dd65a10374251a4febea7a0afd42900",
+            "archive/topic-06.png": "7f3dfb4600e0622175527af6247190ccce379fd657e698fe3c07caf4a032ed69"
+          },
+          "reportSha256": "96a3e8decf5cafa9fefa5f54a64c426450923bd46e6ab767d80c987a49a9f123",
+          "layouts": 30,
+          "forms": 18,
+          "focusScreens": {
+            "firefox-1280.png": "09071431a07ca4748ecae647cbf335faf620ff7dd602f324cd7d04ccea505e25",
+            "firefox-390.png": "33a18318d612cc710b3a80845f69b5334778574afd357b4c8074bd5f53e25643",
+            "firefox-measured.png": "462f68845baacac619ca0fd97a8002aedecbc686ced09d609b5102a5331457e1",
+            "firefox-start.png": "a5f266e4996c0b0134c03a5bfcb141d579ab2fb954c6dc81c4d816ba7910472d"
+          }
+        }
+      },
+      "exe": "c8a927e7bf3c53190434c76f90888d7537f94753d437300ae6cfed6a6f575c30",
+      "source": "bddc2c6e36ace7a90207e077219d024a5be1fb11fcd7c91a5c4dc3003a83971b",
+      "archive": "14a7b420199215ed082b3e5800e4483d8f43985270dc8dfad90316c1a7acf5d1",
+      "inputs": 508,
+      "qt": "5.15.3"
+    },
+    "L12": {
+      "browsers": {
+        "chromium": {
+          "engine": "161.0.8219.4",
+          "screens": {
+            "fig5.png": "175e442e5a60446c927d6473567a1ee988aec431df9113f73809a85f82b40dde",
+            "index-small.png": "e78996c707ac75ca5920f0cc53f0242917aa1a9d0e1a734f0e67a889cb660985",
+            "index.png": "fb86572e13df118a5ec627058f07f0e59b268e82227fd84eb05fd4d2605bafbf",
+            "iris-small.png": "706f5018889990419b8133cff6875739192becd989d7e266042f54bacf7e1fba",
+            "series-small.png": "e3f7092a31844305b4f3eeddf937499a7239156582a576242ee32e94cc843c72",
+            "starter.png": "b1be89028a8b1e97b14b22a5dcf9c840b20c4986e0df074423e3b579fe9ffb46",
+            "task-small.png": "0468417a9ca1adaa08eb2fee5450f2ce853997af9df293f145283af00331f317",
+            "archive/topic-01.png": "694d2de5d03d2e3621aa7e2e08043213c37551186c416030d9ea7d6e8ec59b34",
+            "archive/topic-05.png": "7ce0f2a5f09be3d4adb3cc69632cac67e7010c643137cdc522407103b2deef63",
+            "archive/topic-06.png": "ca35dcf44afd641fc08017cd77758ceb9dd829adb200079a38164aecd98d78ed"
+          },
+          "reportSha256": "3e21c4fea7233c00a39dd138b602de2efec138b1e820c269f33e5ddb12f2a51b",
+          "layouts": 30,
+          "forms": 18,
+          "focusScreens": {
+            "chromium-1280.png": "5e1cf9fb094ffee0f08eca4c05bd91d29d925a243749332f8a7542a235f57924",
+            "chromium-390.png": "0b8d475b2680def9a0b7d1dbf795c843e42f85732faaa07997498e627e10a0c4",
+            "chromium-measured.png": "369698b8363d153b2242f1e20653a9233f3623b863bd15702c9b17b3122add9d",
+            "chromium-start.png": "01e079a613401479bd58b64cfb3acf33c618752fa0df8f00258ec1b5302fa891"
+          }
+        },
+        "firefox": {
+          "engine": "162.0.1",
+          "screens": {
+            "fig5.png": "da4eabc7e1fb798703701697ac9140732f0261b171be8a77f3bc494c55c6a8f2",
+            "index-small.png": "7635924daa69a4236224f70f6a0d558f659c7370d5cbd94abca2902e74f498e5",
+            "index.png": "67aaffa3aacce18a482ce15c6b81849d62636cd267fb7fb281f759ce7aa898fa",
+            "iris-small.png": "a86ba4ee11c70f3e44d5e2f1c160740814b545b52e5ac732fd0e880f63bb75d9",
+            "series-small.png": "60ed50451cc7c0c74c7c5c180ca16c826f3aa95daef6bc4170d50d3351321282",
+            "starter.png": "64b164bd046a6c696799029461e6fe6650c87f530635303ab77d33fb6f7d1f53",
+            "task-small.png": "72da0ea4cd597a4919eaf500f49f25c9ec2081e2d3b7afa11c89a44f4dac0693",
+            "archive/topic-01.png": "1111e24133d337d776cfc5c6356c581438483984cd0ad3b05a5e96aa95b59d49",
+            "archive/topic-05.png": "7d2f88a719bce561ede8d5d4180994221dd65a10374251a4febea7a0afd42900",
+            "archive/topic-06.png": "7f3dfb4600e0622175527af6247190ccce379fd657e698fe3c07caf4a032ed69"
+          },
+          "reportSha256": "96a3e8decf5cafa9fefa5f54a64c426450923bd46e6ab767d80c987a49a9f123",
+          "layouts": 30,
+          "forms": 18,
+          "focusScreens": {
+            "firefox-1280.png": "593e306094e11c23d5fd6e39434423bb566d2662a4fa2f0c0b144788b88b3c92",
+            "firefox-390.png": "2f7bc66df95d196cc10efba76d88fd2fdd82a894502fb74e890b1d785382df36",
+            "firefox-measured.png": "b23830b0dd3da83b509a153969427e5d595a10ba68dd2fae08042129ca5f3db3",
+            "firefox-start.png": "8bcde7d31c88e6485277a92330656de952f29b100862fbd74afee7f9cfbe12c3"
+          }
+        }
+      },
+      "exe": "fc3dbb03170285b6ef95100941694820bc3f076632d756e213f202cb3c9e3543",
+      "source": "bddc2c6e36ace7a90207e077219d024a5be1fb11fcd7c91a5c4dc3003a83971b",
+      "archive": "440050f3be1cf88779e2f5e70f2c4f74ce65706d852e92ae393d12b965bb7491",
+      "inputs": 508,
+      "qt": "6.2.4"
+    }
+  },
+  "trials": [
+    {
+      "failure": "Native.Protocol",
+      "logSha256": "38769e0f22a013b1732e67a78fd6a4e085d2f38131d3910bceefd93bd8c532e7"
+    },
+    {
+      "failure": "Browser.firefox",
+      "logSha256": "9f58cfc2a7a4d720e866776ee7cf751bdaf8fa2266a5cc7b2f0072a1200b520c"
+    }
+  ],
+  "control": {
+    "tests": [
+      "ResearchPortal.Native.Protocol",
+      "ResearchPortal.Queue.Replay.Http",
+      "ResearchPortal.Network.SharedBrowsers",
+      "ResearchPortal.Network.RecoveryBrowsers",
+      "ResearchPortal.Schedule.Delivery",
+      "ResearchPortal.Queue.Replay.chromium",
+      "ResearchPortal.Queue.Replay.firefox",
+      "ResearchPortal.Network.Shared",
+      "ResearchPortal.Network.Browsers",
+      "ResearchPortal.Network.Recovery",
+      "ResearchPortal.DispatchBrowser.firefox",
+      "ResearchPortal.Network.Selection",
+      "ResearchPortal.Dispatch",
+      "ResearchPortal.Network.Segments",
+      "ResearchPortal.Schedule.WindowsLock",
+      "ResearchPortal.DispatchBrowser.chromium",
+      "ResearchPortal.Network.Transport",
+      "ResearchPortal.Network.MissingClass",
+      "ResearchPortal.Network.LostReply",
+      "ResearchPortal.Live.Build",
+      "ResearchPortal.Native.chromium",
+      "ResearchPortal.Native.firefox",
+      "ResearchPortal.Native.Replay.Http",
+      "ResearchPortal.Schedule.firefox",
+      "ResearchPortal.Native.Http",
+      "ResearchPortal.Schedule.chromium",
+      "ResearchPortal.Schedule.Http"
+    ],
+    "logSha256": "51a7e54a31b2bb230e37ad7bba9f200c037cdcbf12fc8e8859039b722fab360e"
+  },
+  "suite": {
+    "tests": [
+      "ResearchPortal.Browser.firefox",
+      "ResearchPortal.Queue.Replay.chromium",
+      "ResearchPortal.Course.firefox",
+      "ResearchPortal.Queue.Replay.firefox",
+      "ResearchPortal.Components.firefox",
+      "ResearchPortal.Research.firefox",
+      "ResearchPortal.Iris2022.Archive.firefox",
+      "ResearchPortal.Course.chromium",
+      "ResearchPortal.Fig5.Signals.firefox",
+      "ResearchPortal.DispatchBrowser.firefox",
+      "ResearchPortal.Components.chromium",
+      "ResearchPortal.Guide.firefox",
+      "ResearchPortal.Research.chromium",
+      "ResearchPortal.Verifiers",
+      "ResearchPortal.DispatchBrowser.chromium",
+      "ResearchPortal.Guide.chromium",
+      "ResearchPortal.Iris2022.Order.firefox",
+      "ResearchPortal.Fig5.Signals.chromium",
+      "ResearchPortal.Browser.chromium",
+      "ResearchPortal.Iris2022.Archive.chromium",
+      "ResearchPortal.Course.Model",
+      "ResearchPortal.Ledger",
+      "ResearchPortal.Iris2022.Order.chromium",
+      "ResearchPortal.PublishedAssets"
+    ],
+    "logSha256": "651174358f82433926c7b12072a48473ed825603eef55a58a6200f181c1fcc79",
+    "python": 461
+  },
+  "pilots": {
+    "sets": 5,
+    "pairs": 20,
+    "traces": 40,
+    "observer": {
+      "tests": "course-proof",
+      "positive": [
+        "08:browser",
+        "09:browser",
+        "retry"
+      ],
+      "rejected": 35,
+      "deduplicated": true,
+      "actualDispatchValidators": true
+    },
+    "logSha256": "a323d9dc767ed71bb19e44877fcf68b134ecfc2e7bf4880fc00b766fd4b05e07"
+  },
+  "answerCases": "344f1f53f9bc32d51c8ba9688f480c1c9450eb36fc7d6c592b848674bc820d33",
+  "fresh": [
+    "09",
+    "08",
+    "07",
+    "06",
+    "05",
+    "04",
+    "03",
+    "02",
+    "01"
+  ],
+  "requests": [
+    "",
+    "ScienceCatalog.json",
+    "ScienceDecisions.json",
+    "archive/Fig5.json",
+    "archive/Iris2022.json",
+    "components.css",
+    "components.js",
+    "components/ComponentGuide.json",
+    "components/properties.json",
+    "course-model.js",
+    "course-proof.js",
+    "course-starter.json",
+    "course.css",
+    "course.js",
+    "course.json",
+    "guide.css",
+    "guide.js",
+    "guide.json",
+    "iris.css",
+    "iris.js",
+    "plot.js",
+    "portal.css",
+    "portal.js",
+    "research.css",
+    "research.js"
+  ],
+  "archive": {
+    "topics": [
+      "01",
+      "05",
+      "06"
+    ],
+    "rejected": [
+      "public exercises and restored answers are separate",
+      "open only",
+      "simulated identification",
+      "front without preceding sample",
+      "stimulus frequency instead of sampling rate",
+      "archive mistaken for own run",
+      "default object is not a selection",
+      "old Iris answers",
+      "different control protocol",
+      "simulated objects",
+      "answer fields entered for a previous pair",
+      "pre-filled peak times",
+      "old selections after reload",
+      "one tick early",
+      "synthetic seek",
+      "repeat view after reload",
+      "no reuse after deleting course history",
+      "replaced raw sample under unchanged metadata"
+    ],
+    "afterReset": [
+      "06"
+    ]
+  }
+}

@@ -1,0 +1,323 @@
+{
+  "externalDownload": false,
+  "installed": false,
+  "producer": "20bff801f0dc63e18a7631eeabecee2ff0b4b62474970b9e4d99290f1e270c77",
+  "releaseAuthorized": false,
+  "shared": "e86b180ec23964200912f8b32c9a6cca6a45e3b9ae99a9fe45aed8e5ec1f930f",
+  "source": "2238f8eb1cd69a2e00efc6132feea3d0fdea68c7658ed2cd3159f189db8ed06b",
+  "systems": {
+    "linux": {
+      "developer": {
+        "inputs": 1,
+        "members": 388,
+        "part": {
+          "path": "payload/developer.zip",
+          "sha256": "04132d7d088e324ca829547d2e733074c62f1f243a802ca411482516f4124b86",
+          "size": 249263911
+        },
+        "sdk": {
+          "applicationLabel": "0.0.0.24",
+          "designerInputs": [
+            "Bin/ClDesc/PulseLibrary/Naming.json",
+            "Bin/Help/ru/components/ComponentGuide.json",
+            "Bin/Help/ru/components/properties.json"
+          ],
+          "installedChecks": 131
+        }
+      },
+      "media": {
+        "archives": {
+          "Full": {
+            "bytes": 246266196,
+            "name": "Full.tar.gz",
+            "sha256": "86c0dd78bee972bbe28e4bb9d897b050a33e4322d1099e57a674c81973562b2f"
+          },
+          "Lite": {
+            "bytes": 31437477,
+            "name": "Lite.tar.gz",
+            "sha256": "9512c516057637e2dc077de34aee97f2d0b76a9966e91865a6f6657ca766d524"
+          }
+        },
+        "developer": "c7ee0ce3b1c9f8a7621c6ad1a1707845296b77f27afe253db29e3af2f6c41b7a",
+        "files": 2776,
+        "layout": "8cab8c4f92b38d71fc25ffc4c26eed0afe2884a550af68b86e0aab4c074b55fc",
+        "parts": 12,
+        "prepared": "cccd6001898e624858ac969f385e17b25b40c7c89977475d7c2717fb9d888c04",
+        "releaseAuthorized": false,
+        "schema": 1,
+        "scope": "local-test",
+        "snapshot": "2238f8eb1cd69a2e00efc6132feea3d0fdea68c7658ed2cd3159f189db8ed06b",
+        "standalone": "bc584f70ef5a16c36d774668dc72ae5c665b80101edec8ca8d9de2e19317bf2e",
+        "system": "linux",
+        "version": "0.0.0.24"
+      },
+      "readback": {
+        "archives": {
+          "Full": {
+            "bytes": 246266196,
+            "name": "Full.tar.gz",
+            "sha256": "86c0dd78bee972bbe28e4bb9d897b050a33e4322d1099e57a674c81973562b2f"
+          },
+          "Lite": {
+            "bytes": 31437477,
+            "name": "Lite.tar.gz",
+            "sha256": "9512c516057637e2dc077de34aee97f2d0b76a9966e91865a6f6657ca766d524"
+          }
+        },
+        "files": 2776,
+        "layout": "8cab8c4f92b38d71fc25ffc4c26eed0afe2884a550af68b86e0aab4c074b55fc",
+        "start": {
+          "Full": "a9882c27153e6e1f06b3d542dc5b368ad6abc6bced3dba78d0b87ad47a9ac509",
+          "Lite": "32f16ef642d4b2ea22928614a062c73fe42cb149b889155e3efc1721bdfe6751"
+        }
+      },
+      "relink": {
+        "index": "17acc8f379bd0ddf7b771ee85e7317ad9acf2661a04f11dbb49da9995c093c63",
+        "kit": "fad83920c165dd1cb80a928aa4f8250e143bff0a585300454588af807cf64b5a",
+        "measurements": {
+          "changed01": {
+            "images": {
+              "NeuroModeler": "4a2df22d9b5b32dee3d35e624a91785a7c5e25fa899f777d33ae845ef09c5cc1",
+              "NeuroModelerConsole": "097435ebc3e368a9433a617e5a0f83ae20db6d857e8ea996074ec393f47ad6d5",
+              "PublicRegistryProbe": "444efe6e07c284195705ed880e694323696cda81a27c7f2a6fe1c0a6b4b02006"
+            },
+            "readback": {
+              "different": [
+                1,
+                4,
+                9,
+                12,
+                17,
+                20
+              ],
+              "inputsUnchanged": true,
+              "originalCriterionPassed": false,
+              "rawSha256": "b32458286750bb0e0fe6142b41f4c6a86c253b381eed8ba1a1faf247b2fc0a98",
+              "samples": [
+                0.0,
+                0.75,
+                0.75,
+                0.75,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.75,
+                0.75,
+                0.75,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.75,
+                0.75,
+                0.75,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "trial": "3ec6ac58bbfce392d5980063c70e22327ff0e0dda3c2d9eef71c1bd24ec10a19"
+          },
+          "original01": {
+            "images": {
+              "NeuroModeler": "9c47e962d00d7038e681a5e906c1107ab7ad0d634c29f8d9b255cbc731be35d8",
+              "NeuroModelerConsole": "bb3f298570df1ae6235b19ace3caed2b6eebfcad53706241f396d3d9afed7be7",
+              "PublicRegistryProbe": "7ccdfafdeac8ca3f1274fd0883eb494b812afb2a2436a9ebcee68661d82945f7"
+            },
+            "readback": {
+              "different": [],
+              "inputsUnchanged": true,
+              "originalCriterionPassed": true,
+              "rawSha256": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+              "samples": [
+                0.0,
+                0.0,
+                0.75,
+                0.75,
+                0.75,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.75,
+                0.75,
+                0.75,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.75,
+                0.75,
+                0.75,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "trial": "d878a55dbcf23ce708368b5de83de8b0f6cedd9b5e4e1eab98675279f1a763bf"
+          },
+          "restored01": {
+            "images": {
+              "NeuroModeler": "9c47e962d00d7038e681a5e906c1107ab7ad0d634c29f8d9b255cbc731be35d8",
+              "NeuroModelerConsole": "bb3f298570df1ae6235b19ace3caed2b6eebfcad53706241f396d3d9afed7be7",
+              "PublicRegistryProbe": "7ccdfafdeac8ca3f1274fd0883eb494b812afb2a2436a9ebcee68661d82945f7"
+            },
+            "readback": {
+              "different": [],
+              "inputsUnchanged": true,
+              "originalCriterionPassed": true,
+              "rawSha256": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+              "samples": [
+                0.0,
+                0.0,
+                0.75,
+                0.75,
+                0.75,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.75,
+                0.75,
+                0.75,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.75,
+                0.75,
+                0.75,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "trial": "0d2e066ff0d3f699852803ca5e3720f61f87cd9fca5a1f3b66c73b9eaa81262d"
+          }
+        }
+      }
+    },
+    "windows": {
+      "developer": {
+        "inputs": 7,
+        "members": 375,
+        "part": {
+          "path": "payload/developer.zip",
+          "sha256": "1e67b7f1eb720bde269b1e4f009150759f9f6d85d90beb39805b102559b7c150",
+          "size": 381653567
+        },
+        "sdk": {
+          "applicationLabel": "0.0.0.24",
+          "designerInputs": [
+            "Bin/ClDesc/PulseLibrary/Naming.json",
+            "Bin/Help/ru/components/ComponentGuide.json",
+            "Bin/Help/ru/components/properties.json"
+          ],
+          "installedChecks": 70
+        }
+      },
+      "media": {
+        "archives": {
+          "Full": {
+            "bytes": 549024427,
+            "name": "Full.zip",
+            "sha256": "ee56411feee316d6738bffde08c7995161aa04727d5e51d12fa5339405528060"
+          },
+          "Lite": {
+            "bytes": 1319082,
+            "name": "Lite.zip",
+            "sha256": "9525484caa9cd2ff6242fa22b5a30822616d0956d74b3726fb505e6bf7412ed2"
+          }
+        },
+        "developer": "cdbf25ede8eeaaedfbaf4f945493a3a537e769ff4f9bbceee8f6a5c0988c1d99",
+        "files": 2612,
+        "layout": "55ad7d29d8c4e18c23f394384ffd4c5dcc88ca6eba0019774a1238fc0780ee9c",
+        "parts": 12,
+        "prepared": "e87d1b0cea01f04b176f510a1ac9b3d7318f91c5df656304cc10fa7ecede08f4",
+        "releaseAuthorized": false,
+        "schema": 1,
+        "scope": "local-test",
+        "snapshot": "2238f8eb1cd69a2e00efc6132feea3d0fdea68c7658ed2cd3159f189db8ed06b",
+        "standalone": "6dbfdc6e6863b19e32d503c111166e2b35faab0dbc93591af024fb8f3e7977ad",
+        "system": "windows",
+        "version": "0.0.0.24"
+      },
+      "readback": {
+        "archives": {
+          "Full": {
+            "bytes": 549024427,
+            "name": "Full.zip",
+            "sha256": "ee56411feee316d6738bffde08c7995161aa04727d5e51d12fa5339405528060"
+          },
+          "Lite": {
+            "bytes": 1319082,
+            "name": "Lite.zip",
+            "sha256": "9525484caa9cd2ff6242fa22b5a30822616d0956d74b3726fb505e6bf7412ed2"
+          }
+        },
+        "files": 2612,
+        "layout": "55ad7d29d8c4e18c23f394384ffd4c5dcc88ca6eba0019774a1238fc0780ee9c",
+        "start": {}
+      },
+      "relink": {
+        "builds": "b396be9b7b12b1efc62418bcadb59aef9c69d6bbecb1cec5f450fe46d1263197",
+        "index": "473af87911eb3669ce07fb21d70ffea521b1c7fd02fdacab9ad7293e1c10c2d7",
+        "kit": "0b097ce507ce35e26553e9aa7ddfa750712ffa99fdd8a0a8fdce05b009c7dc73",
+        "measurements": {
+          "control": {
+            "activeTicks": [
+              2,
+              3,
+              4,
+              10,
+              11,
+              12,
+              18,
+              19,
+              20
+            ],
+            "amplitude": 0.75,
+            "console": "74a5294b89716c023964fd90024fa90ffda4a51133c35ca7a753e9f775616ded",
+            "exitCode": 0,
+            "header": "ff6df5560f63da334c57af809175830559a9f4ef45d29ef3c80818472b826f89",
+            "inputsUnchanged": true,
+            "seconds": 2.212,
+            "ticks": 24,
+            "traceSha256": "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa"
+          },
+          "half": {
+            "activeTicks": [
+              2,
+              3,
+              4,
+              10,
+              11,
+              12,
+              18,
+              19,
+              20
+            ],
+            "amplitude": 0.375,
+            "console": "c2d6a1a6007807a0ec59c30a769d4e44ac66bc91df61ee95f3827823b177306e",
+            "exitCode": 0,
+            "header": "7f3bb6adc9a3a88b5f5c0a6ae9f7b4d891b23bbd13458d1090f6a047cd714945",
+            "inputsUnchanged": true,
+            "seconds": 2.182,
+            "ticks": 24,
+            "traceSha256": "fd5f9ffcbe0573bad3055b80693762096ff4d38e5c79d9290b51e4fecd8238b6"
+          }
+        },
+        "trial": "ac97dc1bf30f1528dc30535cff9014fbd7daaaef8b460a56f4aa8a584da82f9e"
+      }
+    }
+  },
+  "version": "0.0.0.24"
+}

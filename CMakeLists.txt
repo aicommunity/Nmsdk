@@ -21,6 +21,12 @@ endif()
 project(Nmsdk LANGUAGES C CXX)
 include("${CMAKE_SOURCE_DIR}/cmake/NmsdkCompiler.cmake")
 
+option(NMSDK_PUBLIC_PROFILE "Build a reviewed public component set and resource tree" OFF)
+if(NMSDK_PUBLIC_PROFILE)
+  set(RDK_LLM_BUILD_EMBEDDED OFF CACHE BOOL "Embedded model provider")
+  set(NMSDK_USE_WEBENGINE OFF CACHE BOOL "WebEngine integration")
+endif()
+
 # Select a single Qt provider before discovering any Qt components.
 set(NMSDK_QT_PROVIDER "local" CACHE STRING "Qt provider: local or vcpkg")
 set_property(CACHE NMSDK_QT_PROVIDER PROPERTY STRINGS local vcpkg)
@@ -97,6 +103,7 @@ endif()
 
 # Common definitions and dependencies (OpenCV/Boost/etc.)
 include(RdkDefines)
+include("${CMAKE_SOURCE_DIR}/cmake/PublicProfile.cmake")
 
 # Subprojects (gradual migration)
 add_subdirectory(Rdk) # rdk.static
@@ -113,6 +120,26 @@ add_subdirectory(Libraries/Nmsdk-PulseLib) # Nmsdk-PulseLib
 # Applications
 add_subdirectory(App/NeuroModeler)
 add_subdirectory(App/NeuroModelerConsole)
+add_subdirectory(App/ResearchPortal)
+option(NMSDK_DEVELOPER_EXAMPLE "Register the C++ course component in both applications" OFF)
+if(NMSDK_DEVELOPER_EXAMPLE)
+    option(NMSDK_DEVELOPER_TESTS "Build the course checks even without the full test suite" OFF)
+    if(NMSDK_DEVELOPER_TESTS)
+        enable_testing()
+    endif()
+    # Each consumer needs a factory compiled with its own flags and ABI.
+    function(nmsdk_enable_course_source target)
+        set(_example "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/Developer/PulseExample")
+        target_compile_definitions(${target} PRIVATE NMSDK_DEVELOPER_EXAMPLE)
+        target_sources(${target} PRIVATE
+            "${_example}/Factory.cpp" "${_example}/Factory.h"
+            "${_example}/DeveloperLibrary.h" "${_example}/NCoursePulse.h" "${_example}/PulseShape.h")
+    endfunction()
+    add_subdirectory(Developer/PulseExample)
+endif()
+if(NMSDK_PUBLIC_PROFILE)
+    nmsdk_public_checks()
+endif()
 # Default startup/run target for IDEs (VS / CMake Tools when supported)
 if(TARGET NeuroModeler)
   set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT NeuroModeler)

@@ -35,6 +35,9 @@
 #include <QScrollBar>
 #include <cmath>
 #include "DesignerProtectionChecks.h"
+#ifdef NMSDK_GUI_PRESENCE
+#include "DesignerLiveChecks.h"
+#endif
 
 namespace structural_test {
 inline void settle() {
@@ -76,8 +79,14 @@ inline QJsonArray buttons(QWidget& w) {
 inline void schedule(UGEngineControlWidget& w,RDK::UApplication& app) {
     QTimer::singleShot(300,&w,[&w,&app]{
         const auto out=qEnvironmentVariable("LAYOUT_OUT")+"/";
+#ifdef NMSDK_GUI_PRESENCE
+        if(qEnvironmentVariable("NMSDK_DESIGN_CHECK")=="live"){
+            designer_test::liveEditor(w,app,out);
+            return;
+        }
+#endif
         if(qEnvironmentVariableIsSet("NMSDK_DESIGN_CHECK"))
-            designer_test::checkProject(w,app,out);
+            return designer_test::checkProject(w,app,out);
         QSize size(qEnvironmentVariableIntValue("LAYOUT_W"),qEnvironmentVariableIntValue("LAYOUT_H"));
         using namespace NMSDK::Gui;
         const QString options=qEnvironmentVariable("LAYOUT_OPTIONS");

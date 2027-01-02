@@ -1,0 +1,213 @@
+{
+  "stage": "06.03",
+  "stage_status": "running",
+  "report": "Reopen.md",
+  "report_sha256_lf": "a32f154478e738a2ee7b64b34f4934321806d3c9e08a8dd7c91b7b3141de2c9a",
+  "date": "2026-12-30",
+  "revision": "1073a700c7a5624988879cfa2c095324f324c722",
+  "pulse_revision": "06554f6169e65554cf4b34f080227257fc7a74b1",
+  "scope": "End-to-end test of the existing local C++ Designer, portal, and dispatcher. This task adds private Qt and HTTP checks, a study exercise and an offline verifier. No product binary changes.",
+  "method": [
+    "Open two independent Designer processes with identical copies of Fig5. A third copy with the same label is available to the first process. Record SHA-256, modification time and file number for the inputs before changes.",
+    "In the first process open B from A and return to A, first with an intermediate read and then without one. Keep the process identity and verify that the opening, revision and channel identifiers change.",
+    "From each stale state submit a fresh edit, save, copy, applicationStart and background submit request. For each of the 20 rejected commands the original opening has changed.",
+    "Append a temporary channel and remove it. Reject the old channel address and five requests prepared before the temporary change. Apply 0.5 on the current revision. Insert an empty channel at index zero. Reject five more requests prepared before the insertion.",
+    "Apply 0.375 using the updated revision and the same surviving channel ID, now at index one. Read the amplitude through the native model and verify that the other instance and all inputs stayed unchanged. Verify that no copy, background job or application run was created.",
+    "Recheck all ten states, 31 rejected requests and both fresh edits independently from the JSON report. Reject 11 in-memory mutations without altering the source exports."
+  ],
+  "observed": [
+    "All five reports agree on the refusal counts, native channel movement and accepted amplitudes. Each includes 53 Qt checks. Independent live_designer.py regression used the same test driver on every remote host.",
+    "The workstation CTest suite includes the new address check, the laboratory exit check, the two real browser engines and the earlier regression groups."
+  ],
+  "limits": [
+    "Project changes use the native GUI method. Channel insertion and removal use RDK methods. This test does not automate the channel menu or a browser draft. The draft exercise is for manual practice.",
+    "The file check excludes EventsLog and two diagram cache entries. No research files or live user profiles were used.",
+    "All GUI tests used Qt offscreen. The remote binaries for the application, portal and dispatcher were verified against ex02. Only the test driver was rebuilt remotely. Stage 06.03 remains open for Structural Training."
+  ],
+  "source_sha256_lf": {
+    "Scripts/ResearchPortal/reopen_designer.py": "bdb95dfc8296729d55afb19a7e52d1c033550cae7798c00fc6ad55ea39926e15",
+    "Tests/Integration/GUI/DesignerLiveChecks.h": "7dcbf4a59ef814f534f6f13d89a31f81a1c15799367e91d78c31821d46e96909",
+    "Tests/Integration/GUI/DesignerReopenChecks.h": "c3a2d506fd6281d7fc6e2d1e38ae19994b42cc5bf145858d2bf82fc270738e5f",
+    "Tests/Integration/ResearchPortal/CMakeLists.txt": "e08cb640fff665fd1102e6963a39aa71b15544d00496d046e4baa3e9f00de12b"
+  },
+  "package": "ad01.tar.gz",
+  "package_sha256": "434631ce36a143f897941f6dbdbd1fc1f8377c81e09e35c05f7e0cf9fc98713c",
+  "package_files": 22,
+  "platforms": {
+    "workstation": {
+      "os": "Windows",
+      "qt": "5.15.2",
+      "report_sha256": "9d234833581285d9bedc87383d7107aa9c18ae330c09f2dc279dd825ab2d9e74",
+      "gui_sha256": "0d63d131167db4b5b49c8223299b0e065914a5355d5193a09259913447482d31",
+      "driver_sha256": "825dc2b400064da3a8c2f4006a21467d410c01dea535c82f00ed019a85ac82ae",
+      "portal_sha256": "0627745fb2b7fd47fdde4bdebd273b0f6b9a67168558344d36a647469ffd7724",
+      "dispatcher_sha256": "f8082454ab9ffd0970e596e52332eebfad572d9d339cdf79e4eedd136cd51ff3"
+    },
+    "W1": {
+      "os": "Windows",
+      "qt": "5.15.2",
+      "live_report_sha256": "ce4fe376f0404b7b7b708187e5aa1622a6a7476d79ee4798c5a79f78667887f5",
+      "report_sha256": "96d694e56b5bdf62a2a89b9ce774e4329ca08fafcb6befaa93850ca6c3cbf586",
+      "gui_sha256": "ca4bb071ff7ae4cb63618e641efb2545806b2e9e0cfe27e9f2c38705b6420dce",
+      "driver_sha256": "1453c0ecb2d77c28de3678c92d9f0e8f6d47e80da71e6f4b387f42b4175a2dd5",
+      "portal_sha256": "b47a810ea52dff24b8c2ecb428ff7383e24e3f4672087116d1b58118510e5238",
+      "dispatcher_sha256": "beda4127bd52d0a48ac15f742019378644d4add0e8415cd5ef51b5f6e141cd26"
+    },
+    "W2": {
+      "os": "Windows",
+      "qt": "5.15.2",
+      "live_report_sha256": "71457e71fae59210bf4f3e4f030ce37e9075c74dbe0f405e440f995f8f26ff74",
+      "report_sha256": "7f5be95f74b7330b01851f2317e6ce80d5d1beea331837c634c76db6835cac3c",
+      "gui_sha256": "5ebb304612ff065a849318ce494ef9dd5cad2ef2c06a90518f35a3fa62f5ec39",
+      "driver_sha256": "9dddd6870c8c42d6789e05fbed0594f50711c3016e05c90bbf1d050e49e2f3a6",
+      "portal_sha256": "25fafa49e95ef08c899f26b536f77baded60b924cf202b1a59ae44b87b01d67d",
+      "dispatcher_sha256": "3f70e2cc10dbbe30455bd9335b498d429614b66138e43e7e8fdfbd161c0af016"
+    },
+    "L1": {
+      "os": "Linux",
+      "qt": "5.15.3",
+      "live_report_sha256": "da4c28ee8b98291192bafce2415d405b4e05206b72812c9601c8c10b55b64385",
+      "report_sha256": "d37bff1bb7d657f7499227ce69f635419ba87162b25ec4f1893beac1accefa29",
+      "gui_sha256": "265a90e9f8ce49c725d8155b452bc4a0a31da1cb32ad9210b97baaa295877d6b",
+      "driver_sha256": "c8b55d859ef302a425b61788b590846ebb557c36d4573b05d7175858c951df48",
+      "portal_sha256": "c73f7ec755d451d78c1c9d3a2e3a7c4d6bedcda28b1b126c65ada435270616bf",
+      "dispatcher_sha256": "871db698b39bad4dcb33147affe3184558d3c3326955915a56697937e7a1160a"
+    },
+    "L2": {
+      "os": "Linux",
+      "qt": "6.2.4",
+      "live_report_sha256": "921756fc40ac383d834c051bb9bb3c8fd2e351326bf34b2f915cf26cdbe73e9a",
+      "report_sha256": "06c0e217f079aabbe47c8bc5a1c5f2f60700b59d7095aefedf12c01560afb3fe",
+      "gui_sha256": "edd14f17776d91bee452e3b9985b53b10c26e9ae7f4e5744506be98273abcf8e",
+      "driver_sha256": "cb35bf53eb370496a20f02b9885c27002015d9596ae0500642f612b3e471ffc4",
+      "portal_sha256": "81dc70daf4a412cc8ff6bf4a3bbdd8072d67e42458c2ca65ef698ef8611c8db8",
+      "dispatcher_sha256": "06c40cf50be84d8502d85fa15c5bca6fd5aa44683abf676e574cbeb2258ac1d2"
+    }
+  },
+  "measurements": {
+    "status": "passed",
+    "exports": 5,
+    "rejected": 11,
+    "refused": {
+      "project_changed": 20,
+      "channel_changed": 1,
+      "revision_conflict": 10
+    },
+    "accepted": [
+      0.5,
+      0.375
+    ],
+    "qt_checks": 53
+  },
+  "lesson": {
+    "source_sha256_lf": {
+      "test_reopen_lesson.py": "2bbf90941003c8b17f1de0dace14c0df3aaa99351a1053b97b8d8f1c4c9b5462"
+    },
+    "method_tests": 139,
+    "method_log_sha256": "1383715a939a0cdbb27f639446b5b9d76780696c09aa958466a920818b0a1ef9",
+    "recheck_log_sha256": "e91a5ca2fe2a7485cee395ac75af0485c74d83b38db92829982cc2cd93052de1"
+  },
+  "coverage": {
+    "workstation": {
+      "groups": [
+        "ProjectFileSet",
+        "PulseLib_IntervalScale",
+        "Rdk.FeedbackLinks.Errors",
+        "Rdk.FeedbackLinks.PeerError",
+        "Rdk.FeedbackLinks.Pool",
+        "Rdk.FeedbackLinks.Reconnect",
+        "ResearchPortal.Application.Files",
+        "ResearchPortal.Application.Http",
+        "ResearchPortal.Application.chromium",
+        "ResearchPortal.Application.firefox",
+        "ResearchPortal.ArchiveData",
+        "ResearchPortal.ArchiveMutations",
+        "ResearchPortal.Background.Http",
+        "ResearchPortal.Background.chromium",
+        "ResearchPortal.Background.firefox",
+        "ResearchPortal.Browser.chromium",
+        "ResearchPortal.Browser.firefox",
+        "ResearchPortal.DataReader",
+        "ResearchPortal.Designer.Instances",
+        "ResearchPortal.Designer.Reopen",
+        "ResearchPortal.Designer.Steps",
+        "ResearchPortal.Designer.chromium",
+        "ResearchPortal.Designer.firefox",
+        "ResearchPortal.Desktop.Instances",
+        "ResearchPortal.Desktop.Lab",
+        "ResearchPortal.Desktop.LabControl",
+        "ResearchPortal.Desktop.Lifecycle",
+        "ResearchPortal.Desktop.Opening",
+        "ResearchPortal.Desktop.Schema",
+        "ResearchPortal.Desktop.Windows",
+        "ResearchPortal.Desktop.chromium",
+        "ResearchPortal.Desktop.firefox",
+        "ResearchPortal.Dispatch",
+        "ResearchPortal.DispatchBrowser.chromium",
+        "ResearchPortal.DispatchBrowser.firefox",
+        "ResearchPortal.Fig5Method",
+        "ResearchPortal.GuiCommands",
+        "ResearchPortal.Inventory",
+        "ResearchPortal.Lab.Build",
+        "ResearchPortal.Lab.Http",
+        "ResearchPortal.Lab.chromium",
+        "ResearchPortal.Lab.firefox",
+        "ResearchPortal.LabControl.Http",
+        "ResearchPortal.LabControl.chromium",
+        "ResearchPortal.LabControl.firefox",
+        "ResearchPortal.LabExit.Http",
+        "ResearchPortal.Ledger",
+        "ResearchPortal.Live.Build",
+        "ResearchPortal.Live.Http",
+        "ResearchPortal.Live.chromium",
+        "ResearchPortal.Live.firefox",
+        "ResearchPortal.Manual",
+        "ResearchPortal.Native.Http",
+        "ResearchPortal.Native.Protocol",
+        "ResearchPortal.Native.chromium",
+        "ResearchPortal.Native.firefox",
+        "ResearchPortal.Open.Http",
+        "ResearchPortal.Open.chromium",
+        "ResearchPortal.Open.firefox",
+        "ResearchPortal.PilotData",
+        "ResearchPortal.Project.CanonicalFig5",
+        "ResearchPortal.Project.Copy",
+        "ResearchPortal.Project.Disk",
+        "ResearchPortal.Project.Refusals",
+        "ResearchPortal.Project.Reopen",
+        "ResearchPortal.RecordAddresses",
+        "ResearchPortal.RecordConditions",
+        "ResearchPortal.RecordOutcome",
+        "ResearchPortal.RecordReplay",
+        "ResearchPortal.RecordRoundTrip",
+        "ResearchPortal.RecordSchema",
+        "ResearchPortal.RecordTimeline",
+        "ResearchPortal.RunFiles.Designer",
+        "ResearchPortal.RunFiles.Failures",
+        "ResearchPortal.RunFiles.Inputs",
+        "ResearchPortal.RunFiles.Receipts",
+        "ResearchPortal.RunFiles.Stimulus",
+        "ResearchPortal.Save.Http",
+        "ResearchPortal.Save.chromium",
+        "ResearchPortal.Save.firefox",
+        "ResearchPortal.Server.Boundaries",
+        "ResearchPortal.Server.Bridge",
+        "ResearchPortal.Server.Lifecycle",
+        "ResearchPortal.Server.Resources",
+        "ResearchPortal.Server.Timeout",
+        "ResearchPortal.Studies",
+        "ResearchPortal.Verifiers",
+        "WatchReliabilityTest"
+      ],
+      "total": 88,
+      "ctest_sha256": "6cddd9fc293c20a1a92a8890db7c0a531045b5d8258a64d7a72f2858564bd602",
+      "build_sha256": "2249f2fa6d2357eb160db3539ed8d1cfdc2a718ac3547a951e5b2e6d48aa6406",
+      "python_in_ctest": 139
+    },
+    "remote": [
+      "GuiLayoutAudit --layout --tag Address01",
+      "reopen_designer.py",
+      "live_designer.py"
+    ]
+  }
+}

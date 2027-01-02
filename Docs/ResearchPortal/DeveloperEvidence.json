@@ -1,0 +1,1294 @@
+{
+  "versions": {
+    "base": "34d965030b0923d20fb001c2ca1f9f6172f039e7",
+    "palette": "6e1870313aea344e001cc02e6507b848ac35ea95"
+  },
+  "scope": [
+    "13.01",
+    "13.02",
+    "13.03"
+  ],
+  "reference": {
+    "hz": 1000,
+    "ticks": 24,
+    "parameters": {
+      "StartTick": 2,
+      "WidthTicks": 3,
+      "PeriodTicks": 8,
+      "Amplitude": 0.75
+    },
+    "samples": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1000,
+        0
+      ],
+      [
+        2,
+        2000,
+        0.75
+      ],
+      [
+        3,
+        3000,
+        0.75
+      ],
+      [
+        4,
+        4000,
+        0.75
+      ],
+      [
+        5,
+        5000,
+        0
+      ],
+      [
+        6,
+        6000,
+        0
+      ],
+      [
+        7,
+        7000,
+        0
+      ],
+      [
+        8,
+        8000,
+        0
+      ],
+      [
+        9,
+        9000,
+        0
+      ],
+      [
+        10,
+        10000,
+        0.75
+      ],
+      [
+        11,
+        11000,
+        0.75
+      ],
+      [
+        12,
+        12000,
+        0.75
+      ],
+      [
+        13,
+        13000,
+        0
+      ],
+      [
+        14,
+        14000,
+        0
+      ],
+      [
+        15,
+        15000,
+        0
+      ],
+      [
+        16,
+        16000,
+        0
+      ],
+      [
+        17,
+        17000,
+        0
+      ],
+      [
+        18,
+        18000,
+        0.75
+      ],
+      [
+        19,
+        19000,
+        0.75
+      ],
+      [
+        20,
+        20000,
+        0.75
+      ],
+      [
+        21,
+        21000,
+        0
+      ],
+      [
+        22,
+        22000,
+        0
+      ],
+      [
+        23,
+        23000,
+        0
+      ]
+    ],
+    "projectSha256": "603b8802cb35363f408d7bd70b36b35981555df5f83bb7eca3a47c618d393616",
+    "traceSha256": "9b6e656e408d4afbcc9eaa7421d96912c9bd49ccc04fe096bbdfb963df653aec"
+  },
+  "systems": {
+    "local": {
+      "qt": "5.15.2",
+      "project": {
+        "reportSha256": "80f374a53667b36c1e86658c7bb57ca8fca3da9d19fa033da9cb06481e177991",
+        "inputs": {
+          "project.ini": "945568918343e7aa65ae9ee445cfd3839b25bc44f079a999ca88ff0f723c8b26",
+          "Model_00.xml": "74d156ceb17d1af98479d410dd7d32e803ad3f5396dfb2d06f6735d9ab8656a8",
+          "Parameters_00.xml": "ef7dacc7510118b7eaeca228515f451ba72c5c0d8dee41230372a297ff9afa76",
+          "Interface.xml": "fd1638d8ac9076df9b7965f98ac3ac6ce57643340ccb987a93bd582545cb1bf5",
+          "README.md": "019079779e8e1681f15a5e231345c5187c87df925f0e0343e5e631bd723a8984"
+        },
+        "executables": {
+          "preflight": "be33e2d1d3946b00b6a546a95a8bf3e63faf4ae34a74317fc6d9054a105afca1",
+          "invalid-width": "be33e2d1d3946b00b6a546a95a8bf3e63faf4ae34a74317fc6d9054a105afca1",
+          "missing": "eccfd38889b0fa1dc2ee518a3c7c29feb20a607bfe76cab3796fc2c20d2e3d69",
+          "save": "be33e2d1d3946b00b6a546a95a8bf3e63faf4ae34a74317fc6d9054a105afca1",
+          "console": "be33e2d1d3946b00b6a546a95a8bf3e63faf4ae34a74317fc6d9054a105afca1",
+          "designer": "4f8f708d99f5e4df6377973b3cb12ac18f73fd031dd4e416d4837439403d4f6c"
+        },
+        "samples": {
+          "save": [
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "console": [
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "designer": [
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "standard": {
+          "code": 1,
+          "missing": "NCoursePulse"
+        },
+        "invalid_width": {
+          "check_config": 0,
+          "diagnostic": true,
+          "accepted_by_course": false
+        }
+      },
+      "browsers": [
+        {
+          "browser": "chromium",
+          "version": "161.0.8219.4",
+          "layout": [
+            1360,
+            1360,
+            1360,
+            1360,
+            320,
+            320,
+            320,
+            320
+          ],
+          "screens": {
+            "01-forecast.png": "3a719eae2bc356e1dc7dd8b8b001400fd8d3bd1429bde91957c8be0bd9157b05",
+            "02-steps.png": "6cfae0711a4be86b54a4b9a05fbfa2f8c57a0ce715be403716946f1a8430a2c2",
+            "03-linux.png": "af4645acc84fd547e3db90ece747b29d712d363789d59efb87cde16f63e19571",
+            "04-summary.png": "a2b45fbd5af0e50cfda802cd9f0c758a652a99cd765a73d98765050eef8d875a",
+            "05-mobile-forecast.png": "7458ba4557983e7e6ea602a84c66eac341a61476045ffa0bd417082005eea198",
+            "06-mobile-steps.png": "ddd7937855fdfc9bad1c2139e77bfd9bdc8fa6c692cf95416158edaa62441995",
+            "07-mobile-build.png": "45321aa2b97ce0a6f2e19ce243355058e6adc7a9baae23d4118191650c906aa9",
+            "08-mobile-report.png": "538bfdd26c5362588d0b0d82c750976d6a4322f92c9255247df70ef8e5ffede8"
+          },
+          "reportSha256": "c36cf4aa0812b5878ac3b4e71cfa3cbb180655191804233872fb7ad752ae1f3f"
+        },
+        {
+          "browser": "firefox",
+          "version": "162.0.1",
+          "layout": [
+            1360,
+            1360,
+            1360,
+            1360,
+            320,
+            320,
+            320,
+            320
+          ],
+          "screens": {
+            "01-forecast.png": "a73dacc552745c159e6c0025995c633783d41171a942ae9711e13b3ae973da22",
+            "02-steps.png": "e68e86d0ebb1454ac5a9ded9a2bebcc5d6c32e37a67489f927c43cb5552cac6f",
+            "03-linux.png": "49f4ac836ce9f121b58dc8a67517f5ab332516adbf8136339cdd28bb3bc8824f",
+            "04-summary.png": "8de878c0d8e29bffe7088781c50b7016d8a1f5cbe541fc458423d42a27d66a4f",
+            "05-mobile-forecast.png": "2256aa447005be64a21b2c3b99839cc14b21a60d2dc80b2b557c2c13bdfd2d0c",
+            "06-mobile-steps.png": "073f7379ff7c0938c2276c204e85745a4fa225538fc542cfe4142c3772928bf4",
+            "07-mobile-build.png": "3732639bf72bbc6e0a04a15787df1a3c4c2bcb7f51462cda791f89159b04aed3",
+            "08-mobile-report.png": "432a205f64013b9bf01116cf8a79b729d17c71ddfe7b5403182ff0d94588e2ee"
+          },
+          "reportSha256": "8c0da76a0726fe0ef0b1678bc4e16f490aa12baa2900ad0cb4cd89a6a86ab3b6"
+        }
+      ],
+      "loopback": {
+        "reportSha256": "b13584d66ded71a16a2118d470b79149ca82470eaf4feb197dccfce5bf2f59a2",
+        "outcomes": {
+          "developer": {
+            "seconds": 3.498,
+            "status": "verified"
+          },
+          "standard": {
+            "seconds": 1.061,
+            "status": "missing_component"
+          },
+          "timeout": {
+            "seconds": 11.086,
+            "status": "console_timeout"
+          },
+          "timeout_run": {
+            "seconds": 11.078,
+            "status": "console_timeout"
+          }
+        },
+        "restart": true,
+        "deduplication": true,
+        "wrongRecipient": "refused",
+        "wrongEngine": "refused"
+      },
+      "checks": 7,
+      "ctest": "faeee3d3f1b5e3176eff2877d73438dbb0a13e47b4edea862134ad77192fd7e5",
+      "images": "eefeef2605b1f2d61db8d3bc59f956140bc84bb13e7ee509ba65654bb40b0ac4"
+    },
+    "L11": {
+      "qt": "5.15.3",
+      "project": {
+        "reportSha256": "f72204b6b143b90630d4d53816d4a0536629dd69855893221cc9efe37d91cfe2",
+        "inputs": {
+          "project.ini": "d5c0199bc7a8291cc463ead7f30ac746a3643431242b61bc582081adcc3b37dd",
+          "Model_00.xml": "e423f3f537a04adc822d7f424ea32668892bd5e894e2b11009b27e8134684dcb",
+          "Parameters_00.xml": "3cec599f4e1f88d3a818ab316ec861f8cf6b2b0dfcad1746e47140b3e1eba859",
+          "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+          "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f"
+        },
+        "executables": {
+          "preflight": "97c75fdc63d40e21c651d3b1a261f5c0282281b2d8b256fc39c3815689f8a0b2",
+          "invalid-width": "97c75fdc63d40e21c651d3b1a261f5c0282281b2d8b256fc39c3815689f8a0b2",
+          "missing": "c9870eb4794511c3a0c10f4a4949597136e1c7520f15ab87a1c9e9f5e42656a6",
+          "save": "97c75fdc63d40e21c651d3b1a261f5c0282281b2d8b256fc39c3815689f8a0b2",
+          "console": "97c75fdc63d40e21c651d3b1a261f5c0282281b2d8b256fc39c3815689f8a0b2",
+          "designer": "981c0171ed99f0f00624fff257bc1d594c10afdd9f66c56a681610008de7f6d2"
+        },
+        "samples": {
+          "save": [
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "console": [
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "designer": [
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "standard": {
+          "code": 1,
+          "missing": "NCoursePulse"
+        },
+        "invalid_width": {
+          "check_config": 0,
+          "diagnostic": true,
+          "accepted_by_course": false
+        }
+      },
+      "browsers": [
+        {
+          "browser": "chromium",
+          "version": "161.0.8219.4",
+          "layout": [
+            1360,
+            1360,
+            1360,
+            1360,
+            320,
+            320,
+            320,
+            320
+          ],
+          "screens": {
+            "01-forecast.png": "62977efbbbc6347d8d2f3b11bd89179f043bfc1207ee86aab4f5dc1f1777019d",
+            "02-steps.png": "deca57d7e197a1710c767e8d585c70d769c44fc76ebfba2dbed4f1b48468cec6",
+            "03-linux.png": "7f2f9e387c5751be4591ca900af3a13b7e05e5aa9907061a5180fa761cdadd98",
+            "04-summary.png": "727f9baf8405793cd5349c43d0a1b65ea4f8f1331543a628c3e3aa7ea6d04a51",
+            "05-mobile-forecast.png": "56de40f29c175ee847aae7efd512d49f70e6504a69516e6fb621297d4ab1937d",
+            "06-mobile-steps.png": "5bf9aa60151df864ea1ad0a9bf16c765e5bd12ee6ccb49b499ea99fa69c42108",
+            "07-mobile-build.png": "15b1e80f07f52b1f7f82d359aa94359d20910e1c048d6e83086c7981f6729836",
+            "08-mobile-report.png": "c8a4e4114190ae8eed0303dd9ecd6604e811eeda56bc8a989e16f02f71060d5d"
+          },
+          "reportSha256": "a8e00fc4cbe248414011a1dce60affe14f22fb1f986faaa091f0568c467860d4"
+        },
+        {
+          "browser": "firefox",
+          "version": "162.0.1",
+          "layout": [
+            1360,
+            1360,
+            1360,
+            1360,
+            320,
+            320,
+            320,
+            320
+          ],
+          "screens": {
+            "01-forecast.png": "809504e5f0f31bb03fbbb18df9946eee5effbc5f4d81c73c4c42ad494c9b7162",
+            "02-steps.png": "d84cd368ed3e47ba542333d7191dc73c093f79bf77115363a3bcfef98b9888b4",
+            "03-linux.png": "876e698cec96d49c51bbf9a7518470acaf221a67c31d07253922fcba514643f7",
+            "04-summary.png": "fc776b0192ce047a9f9f2c0246e8ea2e4ed788aadcd80feb567cdd7d9f5499db",
+            "05-mobile-forecast.png": "11e9ac3cf80efde8f9bc12fea93185df6ccc83a88849d53f423272c379c46013",
+            "06-mobile-steps.png": "5971ac508324edf9951ff7962bb70230b05c165dbe163e6e7fb2a112ec3cfbaa",
+            "07-mobile-build.png": "db92ae6b559f0602f4c44ef8c646c39f09e4da8c578a6f1a8e48be2952f1712f",
+            "08-mobile-report.png": "c28bad760be14252052cf5a51bdc5cefd053996f9725205c651da726ba632bd7"
+          },
+          "reportSha256": "8e1c0a4d382f89f4cc92bfa6ab8746015ac81b928a0a60dc31599967a7b2ed09"
+        }
+      ],
+      "loopback": {
+        "reportSha256": "e312c0cd2280d74f050539fea84f3f71073a37beead96686e4fa714063df7276",
+        "outcomes": {
+          "developer": {
+            "seconds": 11.232,
+            "status": "verified"
+          },
+          "standard": {
+            "seconds": 11.529,
+            "status": "missing_component"
+          },
+          "timeout": {
+            "seconds": 12.881,
+            "status": "console_timeout"
+          },
+          "timeout_run": {
+            "seconds": 13.651,
+            "status": "console_timeout"
+          }
+        },
+        "restart": true,
+        "deduplication": true,
+        "wrongRecipient": "refused",
+        "wrongEngine": "refused"
+      },
+      "archive": "f379eebd66d20bae858e8b892e638132fbf64aec123956dcb625466802da8d9b",
+      "source": "1aa47e0822b675226cd93b6fc859b048d86051e31ca087a47e2c603eed8462c1",
+      "checks": 5,
+      "ctest": "e6d53c52725a15e5d56663634945fec8d88c404679fdf90ee97bebccafb7eba8"
+    },
+    "L12": {
+      "qt": "6.2.4",
+      "project": {
+        "reportSha256": "e29afd5f93eb9d3a29d468055ea5ffc95677b3caac2d588e628f63e75d484f22",
+        "inputs": {
+          "project.ini": "d5c0199bc7a8291cc463ead7f30ac746a3643431242b61bc582081adcc3b37dd",
+          "Model_00.xml": "e423f3f537a04adc822d7f424ea32668892bd5e894e2b11009b27e8134684dcb",
+          "Parameters_00.xml": "3cec599f4e1f88d3a818ab316ec861f8cf6b2b0dfcad1746e47140b3e1eba859",
+          "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+          "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f"
+        },
+        "executables": {
+          "preflight": "efa307eabf2d699006363504f413013ccd9a2a66186a4a757d785da6d666362b",
+          "invalid-width": "efa307eabf2d699006363504f413013ccd9a2a66186a4a757d785da6d666362b",
+          "missing": "30335ca74d3acbe7719b77af34ed2e091b999250403fbc965594970d82fcc2a4",
+          "save": "efa307eabf2d699006363504f413013ccd9a2a66186a4a757d785da6d666362b",
+          "console": "efa307eabf2d699006363504f413013ccd9a2a66186a4a757d785da6d666362b",
+          "designer": "326817bfdc823cf25cf392a851a25d66d2d0937816852d15320ebe298a22a5a0"
+        },
+        "samples": {
+          "save": [
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "console": [
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "designer": [
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "standard": {
+          "code": 1,
+          "missing": "NCoursePulse"
+        },
+        "invalid_width": {
+          "check_config": 0,
+          "diagnostic": true,
+          "accepted_by_course": false
+        }
+      },
+      "browsers": [
+        {
+          "browser": "chromium",
+          "version": "161.0.8219.4",
+          "layout": [
+            1360,
+            1360,
+            1360,
+            1360,
+            320,
+            320,
+            320,
+            320
+          ],
+          "screens": {
+            "01-forecast.png": "62977efbbbc6347d8d2f3b11bd89179f043bfc1207ee86aab4f5dc1f1777019d",
+            "02-steps.png": "deca57d7e197a1710c767e8d585c70d769c44fc76ebfba2dbed4f1b48468cec6",
+            "03-linux.png": "7f2f9e387c5751be4591ca900af3a13b7e05e5aa9907061a5180fa761cdadd98",
+            "04-summary.png": "727f9baf8405793cd5349c43d0a1b65ea4f8f1331543a628c3e3aa7ea6d04a51",
+            "05-mobile-forecast.png": "56de40f29c175ee847aae7efd512d49f70e6504a69516e6fb621297d4ab1937d",
+            "06-mobile-steps.png": "5bf9aa60151df864ea1ad0a9bf16c765e5bd12ee6ccb49b499ea99fa69c42108",
+            "07-mobile-build.png": "15b1e80f07f52b1f7f82d359aa94359d20910e1c048d6e83086c7981f6729836",
+            "08-mobile-report.png": "c8a4e4114190ae8eed0303dd9ecd6604e811eeda56bc8a989e16f02f71060d5d"
+          },
+          "reportSha256": "a8e00fc4cbe248414011a1dce60affe14f22fb1f986faaa091f0568c467860d4"
+        },
+        {
+          "browser": "firefox",
+          "version": "162.0.1",
+          "layout": [
+            1360,
+            1360,
+            1360,
+            1360,
+            320,
+            320,
+            320,
+            320
+          ],
+          "screens": {
+            "01-forecast.png": "809504e5f0f31bb03fbbb18df9946eee5effbc5f4d81c73c4c42ad494c9b7162",
+            "02-steps.png": "d84cd368ed3e47ba542333d7191dc73c093f79bf77115363a3bcfef98b9888b4",
+            "03-linux.png": "876e698cec96d49c51bbf9a7518470acaf221a67c31d07253922fcba514643f7",
+            "04-summary.png": "fc776b0192ce047a9f9f2c0246e8ea2e4ed788aadcd80feb567cdd7d9f5499db",
+            "05-mobile-forecast.png": "11e9ac3cf80efde8f9bc12fea93185df6ccc83a88849d53f423272c379c46013",
+            "06-mobile-steps.png": "5971ac508324edf9951ff7962bb70230b05c165dbe163e6e7fb2a112ec3cfbaa",
+            "07-mobile-build.png": "db92ae6b559f0602f4c44ef8c646c39f09e4da8c578a6f1a8e48be2952f1712f",
+            "08-mobile-report.png": "c28bad760be14252052cf5a51bdc5cefd053996f9725205c651da726ba632bd7"
+          },
+          "reportSha256": "8e1c0a4d382f89f4cc92bfa6ab8746015ac81b928a0a60dc31599967a7b2ed09"
+        }
+      ],
+      "loopback": {
+        "reportSha256": "339348ec54b0de0c2566356b7c099567cc33f4dc6bee3a347300f126bcac4368",
+        "outcomes": {
+          "developer": {
+            "seconds": 5.496,
+            "status": "verified"
+          },
+          "standard": {
+            "seconds": 2.19,
+            "status": "missing_component"
+          },
+          "timeout": {
+            "seconds": 11.072,
+            "status": "console_timeout"
+          },
+          "timeout_run": {
+            "seconds": 11.081,
+            "status": "console_timeout"
+          }
+        },
+        "restart": true,
+        "deduplication": true,
+        "wrongRecipient": "refused",
+        "wrongEngine": "refused"
+      },
+      "archive": "7cd1e12e38f10dcdee1d7659240fd921694d7c6853d4de0d096a4fb8eef7100e",
+      "source": "1201c68b6371a6d0c8ed94fabd5af783c5280b9bbbadd614ec17793e2c9043c8",
+      "checks": 5,
+      "ctest": "3fcf96ff7d42cd038f9c41204d9d3ca910fbc76d9e74ca9ffa5035ae368b0432"
+    },
+    "W15": {
+      "qt": "5.15.2",
+      "source": "9017644367185d01f8a83ba4db442631e3fef92762a4b2799e1af088282af4e4",
+      "archive": "eb8cc7cc47b59c00a1f4236c84e552997586d3f65550f4f7fd08df18668c76ac",
+      "checks": 6,
+      "ctest": "52c48546b82617521345d6f06881aee89e8af83145fded2911e4f6e82e570e6b",
+      "project": {
+        "reportSha256": "25c4c93a7750e3db2eab01de9fd0f29bc7902bc426b2213d27f87ff6a8af6b7b",
+        "inputs": {
+          "project.ini": "945568918343e7aa65ae9ee445cfd3839b25bc44f079a999ca88ff0f723c8b26",
+          "Model_00.xml": "74d156ceb17d1af98479d410dd7d32e803ad3f5396dfb2d06f6735d9ab8656a8",
+          "Parameters_00.xml": "ef7dacc7510118b7eaeca228515f451ba72c5c0d8dee41230372a297ff9afa76",
+          "Interface.xml": "fd1638d8ac9076df9b7965f98ac3ac6ce57643340ccb987a93bd582545cb1bf5",
+          "README.md": "019079779e8e1681f15a5e231345c5187c87df925f0e0343e5e631bd723a8984"
+        },
+        "executables": {
+          "preflight": "fea77a682537dc95bff6cb5cc125c459721cad320e9333b382050fa3f2de7f64",
+          "invalid-width": "fea77a682537dc95bff6cb5cc125c459721cad320e9333b382050fa3f2de7f64",
+          "missing": "8f6522110bbc56c1a8c33d5db1c0d3c85f2014c15e6ce2309dbe447f41fff118",
+          "save": "fea77a682537dc95bff6cb5cc125c459721cad320e9333b382050fa3f2de7f64",
+          "console": "fea77a682537dc95bff6cb5cc125c459721cad320e9333b382050fa3f2de7f64",
+          "designer": "8147cd3814a8fd1ed954f97a9433e5063137e514bdf00440291b6b3d71b4305d"
+        },
+        "samples": {
+          "save": [
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "console": [
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "designer": [
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "standard": {
+          "code": 1,
+          "missing": "NCoursePulse"
+        },
+        "invalid_width": {
+          "check_config": 0,
+          "diagnostic": true,
+          "accepted_by_course": false
+        }
+      },
+      "browsers": [],
+      "images": "08bb7eddc46194b0dde978ee9608cddcdcb0a275d6b146450f525bf9b9073a46"
+    },
+    "W08": {
+      "qt": "5.15.2",
+      "source": "9017644367185d01f8a83ba4db442631e3fef92762a4b2799e1af088282af4e4",
+      "archive": "f775b1bf37a4e05015b08f29eb45b1ab2a736cce2150aacbe38ce52a1b59fe25",
+      "checks": 6,
+      "ctest": "08f6efb7305dd589cd655e2647fc01b029d92f17ea28803d5651c57d542d85e1",
+      "project": {
+        "reportSha256": "a0c30681fc3fa38f4777d237bc6231c6dd3229c3c26d5ee29af128de1943d395",
+        "inputs": {
+          "project.ini": "945568918343e7aa65ae9ee445cfd3839b25bc44f079a999ca88ff0f723c8b26",
+          "Model_00.xml": "74d156ceb17d1af98479d410dd7d32e803ad3f5396dfb2d06f6735d9ab8656a8",
+          "Parameters_00.xml": "ef7dacc7510118b7eaeca228515f451ba72c5c0d8dee41230372a297ff9afa76",
+          "Interface.xml": "fd1638d8ac9076df9b7965f98ac3ac6ce57643340ccb987a93bd582545cb1bf5",
+          "README.md": "019079779e8e1681f15a5e231345c5187c87df925f0e0343e5e631bd723a8984"
+        },
+        "executables": {
+          "preflight": "8b3b82a1264e5d617c5b957b1503364e5ca0ff7c5511efe2b681306a899d6208",
+          "invalid-width": "8b3b82a1264e5d617c5b957b1503364e5ca0ff7c5511efe2b681306a899d6208",
+          "missing": "1ca6c5f46712d81dd83fce490fec758033d12f21a587d55269ef268806333514",
+          "save": "8b3b82a1264e5d617c5b957b1503364e5ca0ff7c5511efe2b681306a899d6208",
+          "console": "8b3b82a1264e5d617c5b957b1503364e5ca0ff7c5511efe2b681306a899d6208",
+          "designer": "9bfdf5128ee2fe90403442ab9bd0fa11254f0770ffd1dd6ff508a8a488854279"
+        },
+        "samples": {
+          "save": [
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "console": [
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "designer": [
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "standard": {
+          "code": 1,
+          "missing": "NCoursePulse"
+        },
+        "invalid_width": {
+          "check_config": 0,
+          "diagnostic": true,
+          "accepted_by_course": false
+        }
+      },
+      "browsers": [
+        {
+          "browser": "chromium",
+          "version": "161.0.8219.4",
+          "layout": [
+            1360,
+            1360,
+            1360,
+            1360,
+            320,
+            320,
+            320,
+            320
+          ],
+          "screens": {
+            "01-forecast.png": "3ad5c444f0f6d0cde2351ce0e27442366ac694b2345da609b84a91b8ec98efc1",
+            "02-steps.png": "5dc0e5ad72f6efb4b54462cf5795f423f12c8465371d115d44391e91b78890b8",
+            "03-linux.png": "c96032b1e0e44c176d11b168f0340404540ca6f027eebf4802cc3998c48cd07c",
+            "04-summary.png": "a2b45fbd5af0e50cfda802cd9f0c758a652a99cd765a73d98765050eef8d875a",
+            "05-mobile-forecast.png": "b217c75deaa8486c6f664d5a7bfefc4494bfb3e4cf64b70ab9b553800c762576",
+            "06-mobile-steps.png": "17d5974a593bff75141a6754e73a50c2b13b773fdd837a080a18a1e8d294faa0",
+            "07-mobile-build.png": "4ba8622730c59fffb37f6bf802ec9733acfd2f8e940a31df73dda12ae1a1ba12",
+            "08-mobile-report.png": "538bfdd26c5362588d0b0d82c750976d6a4322f92c9255247df70ef8e5ffede8"
+          },
+          "reportSha256": "c36cf4aa0812b5878ac3b4e71cfa3cbb180655191804233872fb7ad752ae1f3f"
+        }
+      ],
+      "images": "662db65290f667354376f368130ccf6c3cfc578052ac4e7bb715596f4091c319"
+    }
+  },
+  "debug": {
+    "local": {
+      "tool": "DbgEng",
+      "sameComponent": true,
+      "before": [
+        4,
+        0.75
+      ],
+      "after": [
+        0,
+        0
+      ],
+      "passes": [
+        [
+          0,
+          0,
+          0.75,
+          0.75
+        ],
+        [
+          0,
+          0,
+          0.75,
+          0.75,
+          0.75,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.75,
+          0.75,
+          0.75,
+          0,
+          0
+        ]
+      ],
+      "widthErrors": 5,
+      "restored": 0.75,
+      "exit": 0,
+      "reportSha256": "d928e15caa3ece06d37d50ef6aa9b821d608b700f210796eddd8f1c66a890391",
+      "stops": 133
+    },
+    "L11": {
+      "tool": "GDB",
+      "sameComponent": true,
+      "before": [
+        4,
+        0.75
+      ],
+      "after": [
+        0,
+        0
+      ],
+      "passes": [
+        [
+          0,
+          0,
+          0.75,
+          0.75
+        ],
+        [
+          0,
+          0,
+          0.75,
+          0.75,
+          0.75,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.75,
+          0.75,
+          0.75,
+          0,
+          0
+        ]
+      ],
+      "widthErrors": 5,
+      "restored": 0.75,
+      "exit": 0,
+      "reportSha256": "ad06ea0dbf72b0ce76b382bbe5d4c2a9157a14ca70fc9ef1d8e024fd2f359c28",
+      "archive": "d55a6ec2e83fa7e5f9fa269778e65464d4b7d27a784ad35fbc9be2f5f3dcf715"
+    },
+    "L12": {
+      "tool": "GDB",
+      "sameComponent": true,
+      "before": [
+        4,
+        0.75
+      ],
+      "after": [
+        0,
+        0
+      ],
+      "passes": [
+        [
+          0,
+          0,
+          0.75,
+          0.75
+        ],
+        [
+          0,
+          0,
+          0.75,
+          0.75,
+          0.75,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.75,
+          0.75,
+          0.75,
+          0,
+          0
+        ]
+      ],
+      "widthErrors": 5,
+      "restored": 0.75,
+      "exit": 0,
+      "reportSha256": "e0b657d1411bcb996a2d7fccb39fc8c696b45b7dbbb75e140ce477e55bd3828b",
+      "archive": "6a8fbdd0318b9d7debf3330b568fa02b52d580870b05f11565ab93fdf7b8b48e"
+    }
+  },
+  "palette": {
+    "local": {
+      "screenshot": "ac400cc459d40889f0f1bd345a1a038fb98cd492be3d9e0a7e20bebc3072ea90",
+      "reportSha256": "8882abc85bde2b81380f8b1d7985ec59214d0e93a3c6f49e10949cf09f26d969"
+    },
+    "L11": {
+      "node": "L11",
+      "screenshotSize": [
+        440,
+        304
+      ],
+      "files": 21,
+      "archiveSha256": "fb9b94f57a033212cc57cb38173dd77746976273dee02f862500344a443c5023",
+      "compiler": "11.4.0",
+      "qt": "5.15.3",
+      "assetsVerified": 172,
+      "reusedObjects": 150,
+      "tests": [
+        [
+          "Developer.Palette.Build",
+          "13.47"
+        ],
+        [
+          "Developer.Palette.Connect",
+          "53.05"
+        ]
+      ],
+      "driverSha256": "9726aa0a3e87d75782624f4936b0ae6f73db7bdd19a70c34ee831eb8ab083644",
+      "standardDriverSha256": "69fe42845ef37f21dc1e461306931714340be21639c8e7a4803a9ee03c583fb0",
+      "standardRegistrationObject": "2bc9cc61e3806a00b708e294e7c3121877b10325ace68e552a7565ddfcfc8630",
+      "courseRegistrationObject": "5432bdb06074bb78c03a1add9d24d77ad81a087b0626d53d81115f5e809035b1",
+      "control": "No NCoursePulse; UStatisticDoubleMatrix is listed",
+      "standardConsole": {
+        "code": 1,
+        "missing": "NCoursePulse"
+      },
+      "samples": "3 x 24, exact",
+      "controlKind": "recompiled registration without the example; standard console from practice02"
+    },
+    "L12": {
+      "node": "L12",
+      "screenshotSize": [
+        440,
+        300
+      ],
+      "files": 21,
+      "archiveSha256": "a4556c48965e2105b05b29f12b1abc9dc3af12697e47d5229eb50194c82e7156",
+      "compiler": "11.4.0",
+      "qt": "6.2.4",
+      "assetsVerified": 172,
+      "reusedObjects": 150,
+      "tests": [
+        [
+          "Developer.Palette.Build",
+          "15.59"
+        ],
+        [
+          "Developer.Palette.Connect",
+          "1.77"
+        ]
+      ],
+      "driverSha256": "da6f5cf18cabe4ec4cf4cabaf535bd4d3a88a6a7371262d4faa8ebb7a4b6ba87",
+      "standardDriverSha256": "126452985edad427cb2633a65c28b51971940c2e5038acbc10d2d81441c043fa",
+      "standardRegistrationObject": "2bc9cc61e3806a00b708e294e7c3121877b10325ace68e552a7565ddfcfc8630",
+      "courseRegistrationObject": "5432bdb06074bb78c03a1add9d24d77ad81a087b0626d53d81115f5e809035b1",
+      "control": "No NCoursePulse; UStatisticDoubleMatrix is listed",
+      "standardConsole": {
+        "code": 1,
+        "missing": "NCoursePulse"
+      },
+      "samples": "3 x 24, exact",
+      "controlKind": "recompiled registration without the example; standard console from practice02"
+    }
+  },
+  "network": [
+    {
+      "client": "L12",
+      "server": "L11",
+      "port": "dynamic",
+      "requests": 8,
+      "closed": true,
+      "trace": "9b6e656e408d4afbcc9eaa7421d96912c9bd49ccc04fe096bbdfb963df653aec",
+      "engine": "97c75fdc63d40e21c651d3b1a261f5c0282281b2d8b256fc39c3815689f8a0b2",
+      "missing": "NCoursePulse",
+      "reportSha256": "a0f1765da3aebd17be6d5aa86c8aacfc0c5bf04170fe807f05c57b90b26eed63",
+      "clientSha256": "c82679044ec0a15fd42149dc52081870ee9df82e954bdb7031cceadd8be65d69",
+      "serverSha256": "87cf3db3122df12355b3d392fde07be5af0c21c0659ee54b523425b98b187c0d"
+    },
+    {
+      "client": "L11",
+      "server": "L12",
+      "port": "same",
+      "requests": 8,
+      "closed": true,
+      "trace": "9b6e656e408d4afbcc9eaa7421d96912c9bd49ccc04fe096bbdfb963df653aec",
+      "engine": "efa307eabf2d699006363504f413013ccd9a2a66186a4a757d785da6d666362b",
+      "missing": "NCoursePulse",
+      "reportSha256": "339480dec02a984b38d8a25932373f412b489900a339f77d050fe590313cfd68",
+      "clientSha256": "d0a8a8756713a7afc272e71cde779cec5e6ea7f889351a2631e85700bf746b59",
+      "serverSha256": "82dff9499776f69659092aa8c6c2614e2e291dc15381d9b63636a3ba06e37207"
+    },
+    {
+      "client": "local",
+      "server": "L11",
+      "port": "same",
+      "requests": 8,
+      "closed": true,
+      "trace": "9b6e656e408d4afbcc9eaa7421d96912c9bd49ccc04fe096bbdfb963df653aec",
+      "engine": "97c75fdc63d40e21c651d3b1a261f5c0282281b2d8b256fc39c3815689f8a0b2",
+      "missing": "NCoursePulse",
+      "reportSha256": "5ff7e13bf8fe4850d5d49104bd54d3bd54254618299161b46faa8d2dd0e51bde",
+      "clientSha256": "7f96dc5c32623a6730dbf6c85dc114e4cfb16dc80c914604381b954ee8d332e8",
+      "serverSha256": "77c86b955a265f17ececc9c7b7f86472f3066db2009d64d95057d5fa446f8dca"
+    },
+    {
+      "client": "local",
+      "server": "L12",
+      "port": "same",
+      "requests": 8,
+      "closed": true,
+      "trace": "9b6e656e408d4afbcc9eaa7421d96912c9bd49ccc04fe096bbdfb963df653aec",
+      "engine": "efa307eabf2d699006363504f413013ccd9a2a66186a4a757d785da6d666362b",
+      "missing": "NCoursePulse",
+      "reportSha256": "c4545aacd641fb69de9a3276981053a461adffeb6161eb7226139947eb420507",
+      "clientSha256": "3946aabccef46f94e651c2c73e4e09117263ec709d436e502d74833dd22ad0a8",
+      "serverSha256": "82dff9499776f69659092aa8c6c2614e2e291dc15381d9b63636a3ba06e37207"
+    }
+  ],
+  "attempts": [
+    {
+      "sequence": "01",
+      "client": "L11",
+      "server": "L12",
+      "case": "developer",
+      "command": "status",
+      "exit": 3,
+      "clientSha256": "fa98bd11c25f5ec2be2e24560998172a9b1d4b935a9bda7ee31de17efffc09d9",
+      "serverSha256": "87cf3db3122df12355b3d392fde07be5af0c21c0659ee54b523425b98b187c0d"
+    },
+    {
+      "sequence": "02",
+      "client": "L11",
+      "server": "L12",
+      "case": "standard",
+      "command": "status",
+      "exit": 3,
+      "clientSha256": "aadcb7f0b65ff60eb906c830d87d8fcf9bea8bd1b1c721fffb98bc558a28b5f0",
+      "serverSha256": "87cf3db3122df12355b3d392fde07be5af0c21c0659ee54b523425b98b187c0d"
+    },
+    {
+      "sequence": "04",
+      "client": "L11",
+      "server": "L12",
+      "case": "standard",
+      "command": "status",
+      "exit": 3,
+      "clientSha256": "d0a8a8756713a7afc272e71cde779cec5e6ea7f889351a2631e85700bf746b59",
+      "serverSha256": "87cf3db3122df12355b3d392fde07be5af0c21c0659ee54b523425b98b187c0d"
+    },
+    {
+      "sequence": "05",
+      "client": "L11",
+      "server": "L12",
+      "case": "developer",
+      "command": "status",
+      "exit": 3,
+      "clientSha256": "d0a8a8756713a7afc272e71cde779cec5e6ea7f889351a2631e85700bf746b59",
+      "serverSha256": "37a934b1d1b6e035cefd7a8f7bcf10409c5abe3abd0a3f69dd37400c2ae082a9"
+    }
+  ],
+  "humanObservations": 0,
+  "expertApproval": false,
+  "web": {
+    "tests": [
+      "ResearchPortal.PublishedAssets",
+      "ResearchPortal.Ledger",
+      "ResearchPortal.Course.DeveloperModel",
+      "ResearchPortal.Course.Developer.chromium",
+      "ResearchPortal.Course.Developer.firefox"
+    ],
+    "logSha256": "a72b66a54df68d713694053c66a292b344e4f2ae28d6b5350c709506179e05d2"
+  },
+  "failures": [
+    {
+      "type": "generatedVersionSource",
+      "test": "developer01",
+      "configurationSha256": "40b99654721d6d0baac353fe7c0474aeac7c8e85da9029705a13cbaa25f73da9"
+    }
+  ]
+}

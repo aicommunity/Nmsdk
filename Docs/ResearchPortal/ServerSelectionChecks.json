@@ -1,0 +1,558 @@
+{
+  "status": "passed",
+  "checks": [
+    "10.01"
+  ],
+  "revision": "28e6daff94f882e7f9774ad80f3a927474ceec03",
+  "report": "ServerSelection.md",
+  "report_sha256": "81af1e6bd8ab5b414616daed91bc431d8b0dd9f4a5c48a7270b29b47a68bcce9",
+  "attachments": {
+    "ComputeEnvironment.md": "a6edff92a11c5e4aecdf3f011a882254542864ff3e5d7bbe488daaac2ba19069"
+  },
+  "hosts": {
+    "local": {
+      "selection": {
+        "win": {
+          "binding": "3595f06dd2d0e9358774480c9071e9e2d897abb734869bdb4aabd01c7ebaee84",
+          "compatible": true,
+          "engineSha256": "b768c51c03a0c62b03e4c0b29b0e6fba6c0956719f2e958265b417ca592edd33",
+          "machine": "31",
+          "member": "151",
+          "missing": [],
+          "ok": true,
+          "platform": "Windows",
+          "profileSha256": "88c8eb12501b43d33c99fe9b1df847279c47db22302328e8830cc62657889ae1",
+          "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "qt": "5.15.2",
+          "server": "win"
+        },
+        "partial": {
+          "binding": "106f410b2171fcf2814d08a89da24976356be6135ee175cb9a3dac49af8c3f92",
+          "compatible": false,
+          "engineSha256": "8542b73b1b06fa29cd3045f5d4ad596a15767e4e8ac6e173083b13e095f11abc",
+          "machine": "32",
+          "member": "151",
+          "missing": [
+            "NArticleNeuron"
+          ],
+          "ok": true,
+          "platform": "Windows",
+          "profileSha256": "57b27b626a4a1fadeb60396595791bea54bca997ba5eb1a2680a1f8bca73b651",
+          "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "qt": "5.15.2",
+          "server": "partial"
+        },
+        "absent": "server_unavailable",
+        "other": "unknown_server",
+        "unlisted": "server_unavailable",
+        "binaries": {
+          "console": "b768c51c03a0c62b03e4c0b29b0e6fba6c0956719f2e958265b417ca592edd33",
+          "partial": "8542b73b1b06fa29cd3045f5d4ad596a15767e4e8ac6e173083b13e095f11abc",
+          "compute": "d13228c1da8aec693dc9e7413e9879ff4850ff6ebb9f7573b837e83c002f483f",
+          "dispatcher": "be6c6b97f1b404d70098a031b45d05659fd5c426c1c982bd5b00dae4c57ec2f1",
+          "portal": "bbb955aae6af42887d0bee2cb0eedf68ce63507f4c6854a02a5c4e8e4b3afdd1"
+        }
+      },
+      "selectionSha256": "f2fa7840ac8645cc28bef137217b68daf2505736443542445117da0fc6cad6d2",
+      "browsers": {
+        "chromium": {
+          "commands": [
+            {
+              "action": "inspectServer",
+              "server": "win"
+            },
+            {
+              "action": "inspectServer",
+              "server": "partial"
+            },
+            {
+              "action": "inspectServer",
+              "server": "absent"
+            }
+          ],
+          "rejected": true,
+          "shots": {
+            "chromium-servers-selection-320.png": "6e45affb2bcc5ec7da78cfac6cad8300617af6572b5ea28caf3d678946da7961",
+            "chromium-servers-compatible-1280.png": "26fc6cf7f032f3279e869ffc3bb63b642c03f6abb5287fa9cb4e358b723754f1",
+            "chromium-servers-compatible-320.png": "9a9897a4947ba6372b5987c1305f775c1c1dfb1c50fc4e26b8979f83711bf00b",
+            "chromium-servers-missing-320.png": "99c1c6dc5214f198f5e81feaaf4f88d335d917484775eded3c9afb24a0f21d1c",
+            "chromium-servers-unavailable-960.png": "fb60d32247149154a5d64a0d462c9c65c9d377ecd378b1fd10c27a6c3ecd1436"
+          }
+        },
+        "firefox": {
+          "commands": [
+            {
+              "action": "inspectServer",
+              "server": "win"
+            },
+            {
+              "action": "inspectServer",
+              "server": "partial"
+            },
+            {
+              "action": "inspectServer",
+              "server": "absent"
+            }
+          ],
+          "rejected": true,
+          "shots": {
+            "firefox-servers-selection-320.png": "c30997b61981b3b7e4836daff6f89a10ac32889e3a50dbf5ccc4fe6bb33d08e3",
+            "firefox-servers-compatible-1280.png": "b7163a183971e79bf5c2fb2a5b85898e68b519d3e14ec7198714cf9e3834496f",
+            "firefox-servers-compatible-320.png": "70d84084110c9e05b5098e378926e329d8251917d257ed7a554b6029d76ed043",
+            "firefox-servers-missing-320.png": "212f3318323594c44205edb000acaaa8f71a10d070393bd2a2e4b5653be49ece",
+            "firefox-servers-unavailable-960.png": "358ed8f863b0fc71dffebba3f039515d0247e5becb18b1d134370a164f4f3e06"
+          }
+        }
+      },
+      "signals": {
+        "two": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+        "three": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb",
+        "difference": 0.00450076951791
+      },
+      "transport": {
+        "exchanges": 11,
+        "delivered": 5
+      },
+      "qt": "5.15.2",
+      "ssl": "3.6.5"
+    },
+    "L11": {
+      "selection": {
+        "win": {
+          "binding": "89b1f9cae661ff82e36d6eb2abd6c2c991d40b48abb60c6835ceba324dc44974",
+          "compatible": true,
+          "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+          "machine": "31",
+          "member": "151",
+          "missing": [],
+          "ok": true,
+          "platform": "Linux",
+          "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+          "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "qt": "5.15.3",
+          "server": "win"
+        },
+        "partial": {
+          "binding": "e6800f31d27a66d5becec8b4a0437ec7a6d3f0e9d30c33436bc36c8f36c96f98",
+          "compatible": false,
+          "engineSha256": "b78526879b201bef1fdeb048e7f53a953ef70c2c5c585b64d856eaa73d45c193",
+          "machine": "32",
+          "member": "151",
+          "missing": [
+            "NArticleNeuron"
+          ],
+          "ok": true,
+          "platform": "Linux",
+          "profileSha256": "305dea745737d4be55a86a7660897b66ed7b83b0ccf38ec710b8ac4696c3e67e",
+          "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "qt": "5.15.3",
+          "server": "partial"
+        },
+        "absent": "server_unavailable",
+        "other": "unknown_server",
+        "unlisted": "server_unavailable",
+        "binaries": {
+          "console": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+          "partial": "b78526879b201bef1fdeb048e7f53a953ef70c2c5c585b64d856eaa73d45c193",
+          "compute": "3ba2b7cbea4546ce4543f087e99ba143e581b4fddebf8853eabb8636dc188a02",
+          "dispatcher": "967b8719736f6eb0105a48dadc820b7f5bc4c9b0d70898f011c5b3a123d25314",
+          "portal": "296b0e6febcad1ec875eb5bd0f032f81dfe57316d13574addac2c6149c5993a1"
+        }
+      },
+      "selectionSha256": "7cc9e5d240d86489f70b09cfc803e96090a934461a3d25b9f159e84ac1c8a00d",
+      "browsers": {
+        "chromium": {
+          "commands": [
+            {
+              "action": "inspectServer",
+              "server": "win"
+            },
+            {
+              "action": "inspectServer",
+              "server": "partial"
+            },
+            {
+              "action": "inspectServer",
+              "server": "absent"
+            }
+          ],
+          "rejected": true,
+          "shots": {
+            "chromium-servers-selection-320.png": "243aedd0dca5c14c0010e41a12af76aeba7ef02a74fcdf2044246b6aee3fbda2",
+            "chromium-servers-compatible-1280.png": "f0818ab698f9c1a3bb5cbe9c154ca9c902850e5da509868b95511ee6cf7f5b96",
+            "chromium-servers-compatible-320.png": "9d0623962a73b5ca65c5340de5df83b6255dcd3e52436bfc52552607dfe03f7d",
+            "chromium-servers-missing-320.png": "3065abff3511c23b18a010aaf30aca027110948da6c81c3532e8659a7a26963c",
+            "chromium-servers-unavailable-960.png": "002d97adc7caa3dfc3e50cfb7ad1851039e756ac46e2dbfc0373b83e02a21b2a"
+          }
+        },
+        "firefox": {
+          "commands": [
+            {
+              "action": "inspectServer",
+              "server": "win"
+            },
+            {
+              "action": "inspectServer",
+              "server": "partial"
+            },
+            {
+              "action": "inspectServer",
+              "server": "absent"
+            }
+          ],
+          "rejected": true,
+          "shots": {
+            "firefox-servers-selection-320.png": "7ca6166e05f62ed16ab1429595189e6e6570c7d5a6f1d03fcbc8bda3713edd09",
+            "firefox-servers-compatible-1280.png": "75aae252dd384df69201555960ab6653eaf7c510462f94620d3647a31c3aac4e",
+            "firefox-servers-compatible-320.png": "45e058abf07e69a1605d38c3b1c6046b5bdaf45b59d3e4694346a503319d0f43",
+            "firefox-servers-missing-320.png": "c513aab2b91ef44222ddc0584cd33c58cbd63b9498630b3bb3cce8d8ca303288",
+            "firefox-servers-unavailable-960.png": "ddd607670997ca68c4a860448422ae96d6ede449f16fb50f73c6147a458ead26"
+          }
+        }
+      },
+      "signals": {
+        "two": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+        "three": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb",
+        "difference": 0.00450076951791
+      },
+      "transport": {
+        "exchanges": 11,
+        "delivered": 5
+      },
+      "qt": "5.15.3",
+      "ssl": "3.0.2",
+      "evidence": [
+        "88268e53be1a551fa395671b1b6eed7c6985848482b45213b3263a674da47ac6",
+        "f1e7a39ce2c1c09f4e23cafe3f97d0d4b5d8b3ab6964be79a09fa636f712e43d"
+      ]
+    },
+    "L12": {
+      "selection": {
+        "win": {
+          "binding": "f5110c2f5963408f5d987113450186e954882b373afd8f559b15b17040c66c7d",
+          "compatible": true,
+          "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+          "machine": "31",
+          "member": "151",
+          "missing": [],
+          "ok": true,
+          "platform": "Linux",
+          "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+          "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "qt": "6.2.4",
+          "server": "win"
+        },
+        "partial": {
+          "binding": "131fb58d21ab4abf9bbe09c447697f174bcc353424e2033d0720d5a9fcb560e8",
+          "compatible": false,
+          "engineSha256": "34691d2e46400b53d63a0dfd2ebf52e5c78965fdbe2c0310277d4db6195a7be5",
+          "machine": "32",
+          "member": "151",
+          "missing": [
+            "NArticleNeuron"
+          ],
+          "ok": true,
+          "platform": "Linux",
+          "profileSha256": "1ff0cb9ae2c083cf5c10f7d14417e0a1486145850969a0a4fc31eca7cbd35267",
+          "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "qt": "6.2.4",
+          "server": "partial"
+        },
+        "absent": "server_unavailable",
+        "other": "unknown_server",
+        "unlisted": "server_unavailable",
+        "binaries": {
+          "console": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+          "partial": "34691d2e46400b53d63a0dfd2ebf52e5c78965fdbe2c0310277d4db6195a7be5",
+          "compute": "8ee545b15eb1d156004351cc2912b9112e34ebddbbf16629f62b502c01e7be46",
+          "dispatcher": "911c6a6ff980a3b7449c276cee2bcddc73ddc0cc369cf88ed5c7f56c4417cc0e",
+          "portal": "eb2eb48304f6a9d6c3dfa3aef86449b540d8c24f62f448c7f3d403cd4ddd0db7"
+        }
+      },
+      "selectionSha256": "f86e9da571ad40097cd98e8c9d722b8c2633e5f6adf0a6174003fc8f5b92f9ac",
+      "browsers": {
+        "chromium": {
+          "commands": [
+            {
+              "action": "inspectServer",
+              "server": "win"
+            },
+            {
+              "action": "inspectServer",
+              "server": "partial"
+            },
+            {
+              "action": "inspectServer",
+              "server": "absent"
+            }
+          ],
+          "rejected": true,
+          "shots": {
+            "chromium-servers-selection-320.png": "243aedd0dca5c14c0010e41a12af76aeba7ef02a74fcdf2044246b6aee3fbda2",
+            "chromium-servers-compatible-1280.png": "25b10d9bacccca4b051e1a5e7cf841e98c48dd40259b31f2dfff1375b26e842f",
+            "chromium-servers-compatible-320.png": "5736ccd1181721b5735108bcde3ada2aa252ca0f8b750529bf619147038a10ee",
+            "chromium-servers-missing-320.png": "91f5062cf289672a6e44803f2be27347a116d20879c61b312d9fa3f62bff9ce3",
+            "chromium-servers-unavailable-960.png": "002d97adc7caa3dfc3e50cfb7ad1851039e756ac46e2dbfc0373b83e02a21b2a"
+          }
+        },
+        "firefox": {
+          "commands": [
+            {
+              "action": "inspectServer",
+              "server": "win"
+            },
+            {
+              "action": "inspectServer",
+              "server": "partial"
+            },
+            {
+              "action": "inspectServer",
+              "server": "absent"
+            }
+          ],
+          "rejected": true,
+          "shots": {
+            "firefox-servers-selection-320.png": "7ca6166e05f62ed16ab1429595189e6e6570c7d5a6f1d03fcbc8bda3713edd09",
+            "firefox-servers-compatible-1280.png": "413bfecbde086ef60a30254574f303941cf06888bdd2bf696ca6ff0a3b3de621",
+            "firefox-servers-compatible-320.png": "3b248f31055b11883c76918229ebcdbfcbd12a0ef8f3f264bbfcf9c043c36993",
+            "firefox-servers-missing-320.png": "30023ab8ed1a3a8466ec3a18e95527b881e0205e092385d9db97afb6eda82bd1",
+            "firefox-servers-unavailable-960.png": "ddd607670997ca68c4a860448422ae96d6ede449f16fb50f73c6147a458ead26"
+          }
+        }
+      },
+      "signals": {
+        "two": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+        "three": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb",
+        "difference": 0.00450076951791
+      },
+      "transport": {
+        "exchanges": 11,
+        "delivered": 5
+      },
+      "qt": "6.2.4",
+      "ssl": "3.0.2",
+      "evidence": [
+        "c933890ce7e791c49804996c6de370242c2bd06b2e6518429e0bcf109636b96c",
+        "14f860deeed7e6b2ebf6caa5a74a22e4fd351661b665be70d649d868fe1a266a"
+      ]
+    },
+    "W15": {
+      "selection": {
+        "win": {
+          "binding": "9de59f5249434247c55076055895b9fbe4c44ddeb865a28d9b3be6664da07576",
+          "compatible": true,
+          "engineSha256": "5c8ef1f6b35801ebe6f53befdfa6880f9448e1ba7d05416b7576d83c539b9fb0",
+          "machine": "31",
+          "member": "151",
+          "missing": [],
+          "ok": true,
+          "platform": "Windows",
+          "profileSha256": "ecaa8ed4411891db89e24c4f9519da40fa235fe5bec647d6619be5d0b2a59da0",
+          "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "qt": "5.15.2",
+          "server": "win"
+        },
+        "partial": {
+          "binding": "f791bdc5a37264abaacd5b8cbbee42fc607adbb6e67118bfb550cd73e462d13d",
+          "compatible": false,
+          "engineSha256": "2db49851e37f8d9bf1dbed9c34141ec89bd88ea6bf5a1a6edc5d19fc15cdf427",
+          "machine": "32",
+          "member": "151",
+          "missing": [
+            "NArticleNeuron"
+          ],
+          "ok": true,
+          "platform": "Windows",
+          "profileSha256": "c762f080cb81016ecc5c564e29e2e93e5162621c825a876f58f3b0286187bdd5",
+          "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "qt": "5.15.2",
+          "server": "partial"
+        },
+        "absent": "server_unavailable",
+        "other": "unknown_server",
+        "unlisted": "server_unavailable",
+        "binaries": {
+          "console": "5c8ef1f6b35801ebe6f53befdfa6880f9448e1ba7d05416b7576d83c539b9fb0",
+          "partial": "2db49851e37f8d9bf1dbed9c34141ec89bd88ea6bf5a1a6edc5d19fc15cdf427",
+          "compute": "247369409a202a62ee33101a78091b8c862e1852bde13db2dac1f10e49bf1369",
+          "dispatcher": "f259474c17ecd4dc2dd31d23f1772422f11de4bdc3516ca11a9ddf670c227140",
+          "portal": "907f7fdd8aac649a2e385cddb08d6430d4f5747c6d953ade031b493cc3ded29b"
+        }
+      },
+      "selectionSha256": "182f8fa7197aebb081d0e948693cb037d2db04c31ba45d7b0a899f830bbf3900",
+      "browsers": {},
+      "signals": {
+        "two": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+        "three": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb",
+        "difference": 0.00450076951791
+      },
+      "transport": {
+        "exchanges": 11,
+        "delivered": 5
+      },
+      "qt": "5.15.2",
+      "ssl": "3.6.5",
+      "evidence": [
+        "3e29e3d3a50916518c756d560eb791a1cf05b25f37c93d88b6f82c90565045f5",
+        "740af26d2834ee7fb0f41581c5f2f98796652c9bd6d009926d450a2dac75d2b8"
+      ]
+    }
+  },
+  "regression": {
+    "logSha256": "f32a5dc99ad7e365e4c90ba49c915994227ecd7e679857a9df79e6518f795e0c",
+    "tests": [
+      "ResearchPortal.Browser.chromium",
+      "ResearchPortal.Browser.firefox",
+      "ResearchPortal.DataReader",
+      "ResearchPortal.Dispatch",
+      "ResearchPortal.Fig5Compare",
+      "ResearchPortal.Fig5Journal",
+      "ResearchPortal.Fig5PulseTrace",
+      "ResearchPortal.Fig5Schedule",
+      "ResearchPortal.Iris2022.Archive.chromium",
+      "ResearchPortal.Iris2022.Archive.firefox",
+      "ResearchPortal.Iris2022.Order.chromium",
+      "ResearchPortal.Iris2022.Order.firefox",
+      "ResearchPortal.Ledger",
+      "ResearchPortal.Network.Browsers",
+      "ResearchPortal.Network.MissingClass",
+      "ResearchPortal.Network.Segments",
+      "ResearchPortal.Network.Selection",
+      "ResearchPortal.Network.Transport",
+      "ResearchPortal.RecordAddresses",
+      "ResearchPortal.RecordConditions",
+      "ResearchPortal.RecordOutcome",
+      "ResearchPortal.RecordReplay",
+      "ResearchPortal.RecordRoundTrip",
+      "ResearchPortal.RecordSchema",
+      "ResearchPortal.RecordTimeline",
+      "ResearchPortal.RunFiles.Designer",
+      "ResearchPortal.RunFiles.Failures",
+      "ResearchPortal.RunFiles.Inputs",
+      "ResearchPortal.RunFiles.Interactive",
+      "ResearchPortal.RunFiles.Receipts",
+      "ResearchPortal.RunFiles.Replay",
+      "ResearchPortal.RunFiles.Stimulus",
+      "ResearchPortal.Server.Boundaries",
+      "ResearchPortal.Server.Bridge",
+      "ResearchPortal.Server.IrisBridge",
+      "ResearchPortal.Server.Lifecycle",
+      "ResearchPortal.Server.Resources",
+      "ResearchPortal.Server.Timeout",
+      "ResearchPortal.Verifiers"
+    ],
+    "python": 299
+  },
+  "localOnly": {
+    "portal": "21e72df4319bde03b08fc6e237b9b2934fe7815903009ad98ca5e72bc539e488",
+    "dispatcher": "246d7407f2a95fe3ec5f62694148635b86c21a9aaf1f24eed8628715b0ae4bfe",
+    "selection": false,
+    "attemptDenied": true,
+    "queueEmpty": true
+  },
+  "crossHost": {
+    "dual01": {
+      "path": "Windows dispatcher -> two SSH loopback forwards -> independent Linux mTLS services",
+      "servers": {
+        "11": {
+          "report": {
+            "binding": "2793f184330d621d24bfa6cd488d2831724a5065fab1016239b5d2d71e1d1d38",
+            "compatible": true,
+            "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+            "machine": "11",
+            "member": "151",
+            "missing": [],
+            "ok": true,
+            "platform": "Linux",
+            "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "5.15.3",
+            "server": "l11"
+          },
+          "compute": "3ba2b7cbea4546ce4543f087e99ba143e581b4fddebf8853eabb8636dc188a02",
+          "serverCertificate": "73bf9d8e2f8ddf0c7edccb867d1ec4e86b72377d9f79f3e185f90a94ec13fc98"
+        },
+        "12": {
+          "report": {
+            "binding": "9cfaf8e139fb1d9921ca7baaed3ec987296997f6d0d5aa49b1130d968ea107bb",
+            "compatible": true,
+            "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+            "machine": "12",
+            "member": "151",
+            "missing": [],
+            "ok": true,
+            "platform": "Linux",
+            "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "6.2.4",
+            "server": "l12"
+          },
+          "compute": "8ee545b15eb1d156004351cc2912b9112e34ebddbbf16629f62b502c01e7be46",
+          "serverCertificate": "618d6477a5c7fcb273ba5b86a583c66a3d7a5c56bbdda6e4fd9c8021d8f2690a"
+        }
+      },
+      "series": [
+        "11",
+        "12",
+        "11"
+      ],
+      "unavailable": "server_unavailable",
+      "portal": "bbb955aae6af42887d0bee2cb0eedf68ce63507f4c6854a02a5c4e8e4b3afdd1",
+      "dispatcher": "be6c6b97f1b404d70098a031b45d05659fd5c426c1c982bd5b00dae4c57ec2f1",
+      "status": "passed",
+      "sha256": "b6764470d7e282a6ca5f89f19241d0fd787cdfec6001149bdd2147e6bfaa259e"
+    },
+    "direct01": {
+      "path": "Windows dispatcher -> independent Linux mTLS services directly on the LAN",
+      "servers": {
+        "11": {
+          "report": {
+            "binding": "2793f184330d621d24bfa6cd488d2831724a5065fab1016239b5d2d71e1d1d38",
+            "compatible": true,
+            "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+            "machine": "11",
+            "member": "151",
+            "missing": [],
+            "ok": true,
+            "platform": "Linux",
+            "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "5.15.3",
+            "server": "l11"
+          },
+          "compute": "3ba2b7cbea4546ce4543f087e99ba143e581b4fddebf8853eabb8636dc188a02",
+          "serverCertificate": "68178865540879886602801723f693d10405cd541feb05b5059a98ea4f22cdd9"
+        },
+        "12": {
+          "report": {
+            "binding": "9cfaf8e139fb1d9921ca7baaed3ec987296997f6d0d5aa49b1130d968ea107bb",
+            "compatible": true,
+            "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+            "machine": "12",
+            "member": "151",
+            "missing": [],
+            "ok": true,
+            "platform": "Linux",
+            "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "6.2.4",
+            "server": "l12"
+          },
+          "compute": "8ee545b15eb1d156004351cc2912b9112e34ebddbbf16629f62b502c01e7be46",
+          "serverCertificate": "0c4a1f7bf4d19ba19ac1acf7db90e6752764a5e2ba7aa72dd27c5302ef9bf46f"
+        }
+      },
+      "series": [
+        "11",
+        "12",
+        "11"
+      ],
+      "unavailable": "server_unavailable",
+      "portal": "bbb955aae6af42887d0bee2cb0eedf68ce63507f4c6854a02a5c4e8e4b3afdd1",
+      "dispatcher": "be6c6b97f1b404d70098a031b45d05659fd5c426c1c982bd5b00dae4c57ec2f1",
+      "status": "passed",
+      "sha256": "1a37554e8b1bd618c3704753ebf1b51e6576238fadd82d1b2590c88f86b3fb4a"
+    }
+  },
+  "scope": "Selection and compatibility only. Console variant calculations are independent of the two server selection series."
+}

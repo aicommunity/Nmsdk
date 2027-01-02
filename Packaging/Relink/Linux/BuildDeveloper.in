@@ -1,0 +1,80 @@
+#!/bin/bash -p
+set -euo pipefail
+umask 077
+export PATH=/usr/bin:/bin LC_ALL=C.UTF-8
+fail() { printf '%s\n' "$*" >&2; exit 65; }
+[[ -z ${LD_LIBRARY_PATH-} && -z ${LD_PRELOAD-} && -z ${LD_AUDIT-} ]] || fail 'Требуется чистое окружение загрузчика.'
+[[ $# -ge 3 && $# -le 4 ]] || fail 'BuildDeveloper check|shape|build PROGRAM NEW_DIRECTORY [HEADER]'
+here=$(dirname -- "$(realpath -e -- "$0")")
+program=$(realpath -e -- "$2")
+work=$(realpath -m -- "$3")
+[[ $here != *:* && $here != *';'* && $here != *'$'* && ! $here =~ [[:cntrl:]] ]] || fail 'Недопустимый путь к инструментам.'
+[[ ! -w $here && -d $program/Developer/Rebuild ]] || fail 'Нужны комплект только для чтения и установленный Developer.'
+case "$work/" in "$program/"*|"$here/"*) fail 'Выберите рабочую папку за пределами установки и комплекта.';; esac
+[[ -d $program && ! -e $work && ! -L $3 && -d $(dirname -- "$work") ]] || fail 'Требуются программа и новая рабочая папка.'
+(
+  cd -- "$here"
+  [[ -f tools.sha256 && ! -L tools.sha256 ]] || fail 'Требуется исходная опись.'
+  printf '%s  tools.sha256\n' '@TOOLS@' | sha256sum --strict -c --quiet -
+  extra=$(find usr host ! -type d ! -type f -print -quit)
+  [[ -z $extra ]] || fail 'В комплекте есть ссылка или специальный файл.'
+  count=$(find usr host -type f -printf .)
+  [[ ${#count} == @COUNT@ ]] || fail 'Изменилось число файлов в комплекте.'
+  sha256sum --strict -c --quiet tools.sha256
+)
+(
+  cd -- "$program/Developer"
+  sha256sum --strict --quiet -c - <<'EOF'
+d43809e6962b564e7a1740548cf2b56b18efb8e3ad79376db004ffbe548a4233  Rebuild/Build.cmake
+297c9a6314a26d7c01e272af06a0f9d3fc87e445ce64a2b8a13b122620412c7d  Rebuild/Platform.cmake
+5d7fe2ad026ec5177ea8a664664a3823a3ed4edc41c4d831493e8334d73df984  PulseExample/CMakeLists.txt
+5f2954ccae30f2cc151a31bc699b15805b40bd245e443db4b0eea2aaa4c9d558  PulseExample/tests/Shape.cpp
+d34113488f82647929aa70a4dcf7b0a00a8f6c9cac2eb7f95fdda501468150e0  PulseExample/PulseShape.h
+EOF
+)
+args=(--unshare-all --die-with-parent --new-session --clearenv
+  --ro-bind "$here/usr" /usr --symlink usr/bin /bin --symlink usr/lib /lib
+  --symlink usr/lib/x86_64-linux-gnu /lib64 --proc /proc --dev /dev --tmpfs /tmp
+  --ro-bind "$program" /course --bind "$work" /output --chdir /output
+  --setenv HOME /tmp --setenv LC_ALL C.UTF-8 --setenv PATH /usr/bin:/bin)
+command=(/usr/bin/cmake)
+case "$1" in
+  check) [[ $# == 3 ]] || fail 'Проверка не принимает заголовок.'
+         command+=(-DCHECK_ONLY=ON -P /course/Developer/Rebuild/Build.cmake);;
+  shape) command=(/bin/sh -eu -c '
+            cmake -S /course/Developer/PulseExample -B /output/Shape -DCMAKE_BUILD_TYPE=Release
+            cmake --build /output/Shape --config Release
+            ctest --test-dir /output/Shape -C Release -V
+          ');;
+  build) command+=(-DOUTPUT=/output/Run01)
+         if [[ $# == 4 ]]; then command+=(-DCOMPONENT=/input/NCoursePulse.h); fi
+         command+=(-P /course/Developer/Rebuild/Build.cmake);;
+  *) fail 'Выберите check, shape или build.';;
+esac
+if [[ $# == 4 ]]; then
+  [[ -f $4 && ! -L $4 ]] || fail 'Нужен собственный заголовочный файл.'
+  dest=/input/NCoursePulse.h
+  if [[ $1 == shape ]]; then dest=/course/Developer/PulseExample/PulseShape.h; fi
+  args+=(--ro-bind "$(realpath -e -- "$4")" "$dest")
+fi
+mkdir -m 700 -- "$work"
+LD_LIBRARY_PATH="$here/host" "$here/host/bwrap" "${args[@]}" "${command[@]}"
+
+if [[ $1 == build ]]; then
+  runtime=$program/Bin/Platform/Developer-Linux
+  out=$work/Run01
+  (
+    cd -- "$runtime"
+    sha256sum --strict --quiet -c "$here/host/runtime.sha256"
+  )
+  while read -r sha name; do
+    [[ -f $runtime/$name && ! -L $runtime/$name && ! -e $out/Build/bin/$name ]] || fail "Неожиданный файл $name"
+    cp -- "$runtime/$name" "$out/Build/bin/$name"
+  done < "$here/host/runtime.sha256"
+  (
+    cd -- "$out/Build/bin"
+    sha256sum --strict --quiet -c "$here/host/runtime.sha256"
+  )
+  cp -- "$here/host/RunDeveloper" "$out/RunDeveloper"
+  printf '%s\n' 'Среда запуска проверена. Запустите Run01/RunDeveloper из рабочей копии.'
+fi

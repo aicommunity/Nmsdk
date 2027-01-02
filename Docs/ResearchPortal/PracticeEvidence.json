@@ -1,0 +1,1026 @@
+{
+  "scope": "12.02",
+  "revision": "97ee35eeb50e1b43c7ab08566381b1e14d32cea8",
+  "stages": {
+    "actions": "1be27e3f4c2ea21a8415e17da8fcd58224dd485e",
+    "network": "66d6697c2543adb7a5aabce258c90a102ceecb7a",
+    "native": "71ce8b1dbfe658bb198e35aaecf1b468f3237b5f",
+    "console": "97ee35eeb50e1b43c7ab08566381b1e14d32cea8"
+  },
+  "review": "d74b6b4618d05ee42abcdfd4a9f9792c444db444e916ca5d9e53fcf5e80a023c",
+  "steps": 43,
+  "actions": {
+    "01:browser": "archive-source",
+    "05:browser": "archive-stages",
+    "06:browser": "archive-peaks",
+    "01:desktop": "first-step",
+    "02:desktop": "compare-tempo",
+    "03:desktop": "reopen-diagram",
+    "04:desktop": "amplitude",
+    "05:desktop": "iris-stage",
+    "06:desktop": "readback",
+    "07:desktop": "resume-series",
+    "08:browser": "submit",
+    "08:desktop": "resume",
+    "08:console": "direct",
+    "08:network": "compatibility",
+    "09:browser": "replay"
+  },
+  "independent": [
+    "02:model",
+    "03:model",
+    "04:model",
+    "05:interpretation",
+    "07:model",
+    "09:interpretation"
+  ],
+  "humanObservations": 0,
+  "expertApproval": false,
+  "checks": {
+    "cckeys02": {
+      "tests": [
+        "ResearchPortal.Live.Build",
+        "ResearchPortal.Queue.Replay.chromium",
+        "ResearchPortal.Queue.Replay.firefox",
+        "ResearchPortal.Course.firefox",
+        "ResearchPortal.Queue.Replay.Http",
+        "ResearchPortal.Native.Replay.Http",
+        "ResearchPortal.Native.Http",
+        "ResearchPortal.Native.chromium",
+        "ResearchPortal.Native.firefox",
+        "ResearchPortal.Schedule.Http",
+        "ResearchPortal.Course.chromium",
+        "ResearchPortal.DispatchBrowser.chromium",
+        "ResearchPortal.PublishedAssets",
+        "ResearchPortal.Course.Model",
+        "ResearchPortal.DispatchBrowser.firefox",
+        "ResearchPortal.Native.Protocol",
+        "ResearchPortal.Ledger",
+        "ResearchPortal.Verifiers",
+        "ResearchPortal.Course.Actions.chromium",
+        "ResearchPortal.Course.Actions.firefox"
+      ],
+      "logSha256": "b6ea1a1e9c0f26475c52a658f42d1872a09d6d2b8c432a9c5fade11cbb199a64"
+    },
+    "ccnet01": {
+      "tests": [
+        "ResearchPortal.Network.Recovery",
+        "ResearchPortal.Course.firefox",
+        "ResearchPortal.Network.SharedBrowsers",
+        "ResearchPortal.Network.RecoveryBrowsers",
+        "ResearchPortal.Network.Browsers",
+        "ResearchPortal.Network.Shared",
+        "ResearchPortal.Course.chromium",
+        "ResearchPortal.Server.IrisBridge",
+        "ResearchPortal.Network.Selection",
+        "ResearchPortal.Network.Segments",
+        "ResearchPortal.Network.LostReply",
+        "ResearchPortal.Server.Timeout",
+        "ResearchPortal.Network.MissingClass",
+        "ResearchPortal.Verifiers",
+        "ResearchPortal.PublishedAssets",
+        "ResearchPortal.Course.Model",
+        "ResearchPortal.Network.Transport",
+        "ResearchPortal.Ledger",
+        "ResearchPortal.Server.Resources",
+        "ResearchPortal.Server.Lifecycle",
+        "ResearchPortal.Server.Boundaries",
+        "ResearchPortal.Server.Bridge"
+      ],
+      "logSha256": "48f630ed180c22b7566df3032b1488f80c5fa7adcf101e4777c1b263cd60df8c"
+    },
+    "ccnative01": {
+      "tests": [
+        "ResearchPortal.Lab.Build",
+        "ResearchPortal.Training.Build",
+        "ResearchPortal.Live.Build",
+        "ResearchPortal.Native.Protocol",
+        "ResearchPortal.Desktop.LabControl",
+        "ResearchPortal.PublishedAssets",
+        "ResearchPortal.Server.Bridge"
+      ],
+      "logSha256": "86f39227420ea21821ed80edae0f4228910f1eba419a247ae72b24d27bd80a0a"
+    },
+    "ccnative03": {
+      "tests": [
+        "ResearchPortal.Course.chromium",
+        "ResearchPortal.Course.firefox",
+        "ResearchPortal.PublishedAssets",
+        "ResearchPortal.Course.IrisTable",
+        "ResearchPortal.Native.Protocol",
+        "ResearchPortal.Course.Model",
+        "ResearchPortal.Ledger",
+        "ResearchPortal.Desktop.LabControl",
+        "ResearchPortal.Server.Bridge",
+        "ResearchPortal.Verifiers",
+        "ResearchPortal.Lab.Build",
+        "ResearchPortal.DesignerPractice.Build",
+        "ResearchPortal.Course.Lab.course",
+        "ResearchPortal.Course.ImportLab.chromium",
+        "ResearchPortal.Course.ImportLab.firefox",
+        "ResearchPortal.Course.ImportSeries.chromium",
+        "ResearchPortal.Course.ImportSeries.firefox",
+        "ResearchPortal.Course.Lab.series",
+        "ResearchPortal.DesignerPractice.pass",
+        "ResearchPortal.DesignerPractice.post-file",
+        "ResearchPortal.DesignerPractice.port",
+        "ResearchPortal.DesignerPractice.extra",
+        "ResearchPortal.DesignerPractice.different",
+        "ResearchPortal.DesignerPractice.external",
+        "ResearchPortal.DesignerPractice.automatic",
+        "ResearchPortal.DesignerPractice.bad-load",
+        "ResearchPortal.Guide.NeuronLab",
+        "ResearchPortal.DesignerPractice.mode",
+        "ResearchPortal.DesignerPractice.cancel-load",
+        "ResearchPortal.DesignerPractice.missing",
+        "ResearchPortal.DesignerPractice.cancel-create",
+        "ResearchPortal.DesignerPractice.foreign-save",
+        "ResearchPortal.DesignerPractice.late",
+        "ResearchPortal.DesignerPractice.changed",
+        "ResearchPortal.DesignerPractice.gain",
+        "ResearchPortal.DesignerPractice.deviation",
+        "ResearchPortal.DesignerPractice.default",
+        "ResearchPortal.DesignerPractice.global"
+      ],
+      "logSha256": "d354eb10d3f0cbf9ee8af9d45bd32a30ad9fbd477c10e1cf6547f608c9df9b60"
+    },
+    "ccdirect02": {
+      "tests": [
+        "ResearchPortal.PublishedAssets",
+        "ResearchPortal.Course.firefox",
+        "ResearchPortal.Course.Console",
+        "ResearchPortal.Dispatch",
+        "ResearchPortal.Guide.Console",
+        "ResearchPortal.Verifiers",
+        "ResearchPortal.Course.chromium",
+        "ResearchPortal.Course.Console.firefox",
+        "ResearchPortal.Course.Model",
+        "ResearchPortal.Course.Console.chromium",
+        "ResearchPortal.Ledger",
+        "ResearchPortal.Server.Bridge",
+        "ResearchPortal.Live.Build",
+        "ResearchPortal.Course.Actions.chromium",
+        "ResearchPortal.Course.Actions.firefox"
+      ],
+      "logSha256": "22ad81c56358714608050f6793069cfe8b06cde1bac3bfed59b4a6ca61d15000"
+    }
+  },
+  "trials": [
+    {
+      "test": "ccnative02",
+      "failure": "Verifiers",
+      "logSha256": "d983d61490561bdd6c28dd4beb525cab885522326071eae632d1058aa774227e"
+    },
+    {
+      "test": "ccdirect01",
+      "failure": "PublishedAssets",
+      "logSha256": "ad0b9ca08ef8a0342727311e6888d82eeaaed8d58808b0e1b3291864d06766e5"
+    },
+    {
+      "test": "practicelab01",
+      "failure": "offscreen",
+      "logSha256": "3a3863853016fc03d8344fcb93ac7c7a28dbeaec4ca9b2775a0ea84ac5aa493a"
+    },
+    {
+      "test": "practicetrain01",
+      "failure": "offscreen",
+      "logSha256": "7ed471e63bae00cee8dfa97c942d9c28cd8840904cf88b6423ec7ba7435d950b"
+    },
+    {
+      "test": "L12-iris01",
+      "failure": "ambiguousPreview",
+      "logSha256": "cc3042a2ab0e8271e9b43647b0efc648d4a1b3bf2c8003186f7b771a413e2d7d"
+    }
+  ],
+  "queue": [
+    {
+      "topic": "08",
+      "browser": "chromium",
+      "requests": 2,
+      "runs": 2,
+      "checked": [
+        "pending-before-last-open",
+        "hashes",
+        "deduplication",
+        "reload",
+        "clear",
+        "read-only"
+      ],
+      "reportSha256": "7c52b9c636d25fa6b3faa36730afb606d1092105232360540efdf98fd47b69e9",
+      "nativeAction": "resume",
+      "trace": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+    },
+    {
+      "topic": "08",
+      "browser": "firefox",
+      "requests": 2,
+      "runs": 2,
+      "checked": [
+        "pending-before-last-open",
+        "hashes",
+        "deduplication",
+        "reload",
+        "clear",
+        "read-only"
+      ],
+      "reportSha256": "a08557f6334f08151dbaec3051ee30c0084e2507e50d48b48bba91bc16cfe4d3",
+      "nativeAction": "resume",
+      "trace": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+    },
+    {
+      "topic": "09",
+      "browser": "chromium",
+      "requests": 10,
+      "runs": 5,
+      "checked": [
+        "pending-before-last-open",
+        "hashes",
+        "deduplication",
+        "reload",
+        "clear",
+        "read-only"
+      ],
+      "reportSha256": "12ef3c86e0040f1ae7ae25413a2ed1e3613581d660dc8acdfb85f04b0449d061",
+      "cases": {
+        "D": {
+          "tick": 2400,
+          "difference": 2400,
+          "signal": 0.5,
+          "events": 2,
+          "trace": "86a4f35f7fbac6c292b58036d0a37f7e7b97c502dceb30478325eaae9a1870bc"
+        },
+        "E": {
+          "tick": 2401,
+          "difference": null,
+          "signal": 1,
+          "events": 4,
+          "trace": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+        }
+      }
+    },
+    {
+      "topic": "09",
+      "browser": "firefox",
+      "requests": 10,
+      "runs": 5,
+      "checked": [
+        "pending-before-last-open",
+        "hashes",
+        "deduplication",
+        "reload",
+        "clear",
+        "read-only"
+      ],
+      "reportSha256": "91d8b82472c37473b719c3601dff6771221656f6092f71e7ccb9ef04be931a35",
+      "cases": {
+        "D": {
+          "tick": 2400,
+          "difference": 2400,
+          "signal": 0.5,
+          "events": 2,
+          "trace": "86a4f35f7fbac6c292b58036d0a37f7e7b97c502dceb30478325eaae9a1870bc"
+        },
+        "E": {
+          "tick": 2401,
+          "difference": null,
+          "signal": 1,
+          "events": 4,
+          "trace": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+        }
+      }
+    }
+  ],
+  "network": [
+    {
+      "client": "local",
+      "server": "L11",
+      "engines": [
+        "chromium",
+        "firefox"
+      ],
+      "requests": 3,
+      "records": 1,
+      "calculations": 0,
+      "reportSha256": "511056e50506d1a769a7d27fa55203ad737603ea175058099ae91c5f258827d6"
+    },
+    {
+      "client": "local",
+      "server": "L12",
+      "engines": [
+        "chromium",
+        "firefox"
+      ],
+      "requests": 3,
+      "records": 1,
+      "calculations": 0,
+      "reportSha256": "47a7b2c872e4fbf7bb8519e1dc0197f7fef3871219b55b9a8edcf42562e8b3a3"
+    },
+    {
+      "client": "L12",
+      "server": "L11",
+      "engines": [
+        "chromium",
+        "firefox"
+      ],
+      "requests": 3,
+      "records": 1,
+      "calculations": 0,
+      "reportSha256": "8cbd78ad3c110934c3a92dc6187855016ea9b9435d12eeeab278c7dbbff1da70"
+    }
+  ],
+  "desktop": [
+    {
+      "group": "03",
+      "browser": "chromium",
+      "requests": 4,
+      "beforeWrite": "rejected",
+      "overlay": true,
+      "reportSha256": "39806ce6c443f14e4a277c319db3587682ff33b515b2adb552377910fddc1d6e"
+    },
+    {
+      "group": "03",
+      "browser": "firefox",
+      "requests": 4,
+      "beforeWrite": "rejected",
+      "overlay": true,
+      "reportSha256": "fba1b9ad27dc6e8aea567092d017adb86cbf579d635f6ad82e0eef2b3e603454"
+    },
+    {
+      "group": "laboratory",
+      "browser": "chromium",
+      "topics": [
+        "01",
+        "02",
+        "04",
+        "06"
+      ],
+      "previews": 2,
+      "explicitWrites": 1,
+      "repeatWrites": 0,
+      "automaticReads": 0,
+      "automaticWrites": 0,
+      "liveRequests": 3,
+      "rejected": [
+        "legacy",
+        "nonce",
+        "pid",
+        "source",
+        "private",
+        "duplicate",
+        "limit",
+        "order",
+        "changed",
+        "otherTabClear"
+      ],
+      "reportSha256": "07d5037184caea064c87a09712b1589744766a455a27e0016c446210a164e1a9"
+    },
+    {
+      "group": "laboratory",
+      "browser": "firefox",
+      "topics": [
+        "07"
+      ],
+      "previews": 2,
+      "explicitWrites": 1,
+      "repeatWrites": 0,
+      "automaticReads": 0,
+      "automaticWrites": 0,
+      "liveRequests": 3,
+      "rejected": [],
+      "reportSha256": "756cb918023b8b2e958fb51d866254df098cd088e72e40572c3d2dcfaeacd9f4"
+    }
+  ],
+  "iris": [
+    {
+      "system": "local",
+      "browser": "chromium",
+      "overlay": true,
+      "checks": 314,
+      "stages": 6,
+      "answers": 900,
+      "requests": 2,
+      "writes": 1,
+      "final": {
+        "epoch": 6,
+        "D": [
+          11,
+          16,
+          13,
+          14,
+          1
+        ],
+        "S": [
+          21,
+          27,
+          24,
+          25,
+          1
+        ],
+        "51": 1,
+        "61": 1,
+        "errors": 8
+      },
+      "reportSha256": "60ab13c62ddff88d76313d8c2fb1c0bebcfe8ca866666b3622745f963ef92495",
+      "auditSha256": "2661bfc4d01df1f2bed2d973238c0a5d3b756cf9db836ac1fece95640258b1a4"
+    },
+    {
+      "system": "local",
+      "browser": "firefox",
+      "overlay": false,
+      "checks": 314,
+      "stages": 6,
+      "answers": 900,
+      "requests": 2,
+      "writes": 1,
+      "final": {
+        "epoch": 6,
+        "D": [
+          11,
+          16,
+          13,
+          14,
+          1
+        ],
+        "S": [
+          21,
+          27,
+          24,
+          25,
+          1
+        ],
+        "51": 1,
+        "61": 1,
+        "errors": 8
+      },
+      "reportSha256": "335aa95113de49b1b2fe70d2b89cc13ff67fa9fba00cf14f0080ecb2811c252e",
+      "auditSha256": "68e0709df2296e37d1f23c39b929778e86fd40e29dff957b8aa8ee3a8ae2fcc3"
+    },
+    {
+      "system": "local",
+      "browser": "chromium",
+      "overlay": false,
+      "checks": 314,
+      "stages": 6,
+      "answers": 900,
+      "requests": 2,
+      "writes": 1,
+      "final": {
+        "epoch": 6,
+        "D": [
+          11,
+          16,
+          13,
+          14,
+          1
+        ],
+        "S": [
+          21,
+          27,
+          24,
+          25,
+          1
+        ],
+        "51": 1,
+        "61": 1,
+        "errors": 8
+      },
+      "reportSha256": "8b0225433979047a5d82108f569b4a770eb167d961141663f72f70e35c0f7c81",
+      "auditSha256": "396cbc035070ce740a69f4a654feca079656450fce354f14b71cb13fe9b02c81"
+    },
+    {
+      "system": "L11",
+      "browser": "firefox",
+      "overlay": false,
+      "checks": 314,
+      "stages": 6,
+      "answers": 900,
+      "requests": 2,
+      "writes": 1,
+      "final": {
+        "epoch": 6,
+        "D": [
+          11,
+          16,
+          13,
+          14,
+          1
+        ],
+        "S": [
+          21,
+          27,
+          24,
+          25,
+          1
+        ],
+        "51": 1,
+        "61": 1,
+        "errors": 8
+      },
+      "reportSha256": "6beb70b7826da53e1fad49224667d180730714c5c0e21b79b0b90916fe34db65",
+      "auditSha256": "070bd3434df8245901cbdb9642017158450cddaecc296bbc7cc668241dad32dc"
+    },
+    {
+      "system": "L11",
+      "browser": "firefox",
+      "overlay": false,
+      "checks": 314,
+      "stages": 6,
+      "answers": 900,
+      "requests": 2,
+      "writes": 1,
+      "final": {
+        "epoch": 6,
+        "D": [
+          11,
+          16,
+          13,
+          14,
+          1
+        ],
+        "S": [
+          21,
+          27,
+          24,
+          25,
+          1
+        ],
+        "51": 1,
+        "61": 1,
+        "errors": 8
+      },
+      "reportSha256": "f26cecc173c625ffa308ea161e5ab63c54e0ae93e3481e9a25bdfc6ebcd1a1ad",
+      "auditSha256": "8ecb681edabf8151576b534aaeb853a85ad4373944b194bcfd09fa1d5623b7b7"
+    },
+    {
+      "system": "L12",
+      "browser": "chromium",
+      "overlay": false,
+      "checks": 315,
+      "stages": 6,
+      "answers": 900,
+      "requests": 2,
+      "writes": 1,
+      "final": {
+        "epoch": 6,
+        "D": [
+          11,
+          16,
+          13,
+          14,
+          1
+        ],
+        "S": [
+          21,
+          27,
+          24,
+          25,
+          1
+        ],
+        "51": 1,
+        "61": 1,
+        "errors": 8
+      },
+      "reportSha256": "1527edd1c62a3fd5b6b68245b2d6cd1351f1fde726c01251114428ffae45f1d0",
+      "auditSha256": "825249cd7a6ea2de6cadb8caa7dbd4a92dd3ec6204a35f36fc8ec50539ffe7f9"
+    }
+  ],
+  "console": [
+    {
+      "browser": "chromium",
+      "rejected": [
+        "incomplete",
+        "swapped",
+        "other copy",
+        "altered",
+        "order",
+        "after clear"
+      ],
+      "reportSha256": "218c41eb425230c90a60ad67d3259c3563a3bb872eb40f493c535c4843883011"
+    },
+    {
+      "browser": "firefox",
+      "rejected": [
+        "incomplete",
+        "swapped",
+        "other copy",
+        "altered",
+        "order",
+        "after clear"
+      ],
+      "reportSha256": "770dd28cd19f069c14eef2921c3ef0ad61776a090c9463ae7cdecddbc3933acf"
+    }
+  ],
+  "systems": {
+    "L11": {
+      "qt": "5.15.3",
+      "source": "db4580f4ddb842b010bbc5c7f4e55933ef4907a52890ada172a350190710f3e8",
+      "archive": "b58adfae7f9a5ba0b0c6d49ee7086dbf2c52dd08bf38bb8dc71ccb2538096779",
+      "diagrams": {
+        "automatic": "0c222e649b8633e8d1742f48ca8d325bb8aefaca51593221947ef7270d6cbbe7",
+        "bad-load": "242f9458f214aa71d29ec0648e76017d5ce21efcb0f08a045012c82445009fb3",
+        "cancel-create": "371931f7d961d010f1c2a023695f4b9a96584c546b8139aa6a2d63f200faeed0",
+        "cancel-load": "92e3ddf4d3db3d99ce64a34b52c5d2594b567b625808aae2069b940c0dd59dfb",
+        "changed": "ad245dcfb5e1ebf4808e64b96683a579c247b29cd5a06c45dafea876d6347c59",
+        "default": "f07472b305b646f142a586ac43a9ba002ef7d8f49caff7b80bc76bf3bd2b645f",
+        "deviation": "d56b87181c475d8c755c6ae6a52830dcf262b4528dc1915d3dfda0100442e1c7",
+        "different": "8ea4af43dd9d5ead7a4d89213171aa7bbbec7ab9553d77f6e98b27ff3e1164dc",
+        "external": "1f9ce93ee790eb8b0c354effe23c65b2d61e13b8f9ae546f5f03f852da12cc13",
+        "extra": "bf205e22152e14a0ca5eea81f0cf97be7414e65987ff3f5beb33d539e9ca7059",
+        "foreign-save": "a3f69c6a5749fe683ff7e6fdba17c53631dfef2ece405f2d640495d02ca13d6c",
+        "gain": "98ef96fb52079773ed7faf00431aad95c60918c8b83fc766664004c7b7fc272f",
+        "global": "99a23a23f594884c99bb64bfdfed1a3e5f0bceee673299308e62ed1739f6ae7f",
+        "late": "c65de7261ebc360ec580a86c98baf33b332b96d49ebf8d870f1a5533384e6ec8",
+        "missing": "7f83e098541655e2c21cf9e14c7111fd5802f997600d2c22fb291343045b6718",
+        "mode": "d8610806c6bd493ed5fe60e7ed035dfbdcb3b11caee6480c99077fea1a699fbb",
+        "pass": "d3876511856de6f74201ff7cd1c2f20cc63732877aedaa5c79ab9bb3a8f6ccd8",
+        "port": "5e3eb1e4a9f390386606dec20466225e2fbf9574d49656150301f1b67768acf1",
+        "post-file": "3c1f09b1dd9c23cc8ddac438c303d7c08f4ca075f63f74655145bdfbfc7a3547"
+      },
+      "browsers": {
+        "chromium": {
+          "lab": "83711929db88518776ec6f7b886e4f4979af42e1f72632a8eb6ea3d10c84bbf4",
+          "series": "b9342ffd2c5e2fcb4e1f10573b020d4aba2258c695950ed79b3894865b1cde76",
+          "console": "44a27d5ddaeb597e297122469ef2606efc34ca80ca2b2dc4b56ec9d91ff7fad2"
+        },
+        "firefox": {
+          "lab": "2cdc710e10328942aac4d46248edf852768813e649bef8a7a2c549068d42a4d8",
+          "series": "f31105d299842dffdd03c2655e64a579f8a1ba3fe8128a6cda8b74a541f05cf3",
+          "console": "55046b151898ace84b228a8c44e35b030a201b88a0f80f65b498fdbca8d7b34e"
+        }
+      },
+      "desktop": {
+        "topics": [
+          "01",
+          "02",
+          "04",
+          "06",
+          "07"
+        ],
+        "lab": {
+          "01-reference": 0,
+          "02-mixed": 0,
+          "03-paused": 0,
+          "04-step": 1,
+          "05-slow": 1,
+          "06-fast": 2,
+          "07-edit": 2,
+          "08-half": 3,
+          "09-table": 3,
+          "10-copy": 3,
+          "11-read": 4
+        },
+        "rows": [
+          1,
+          1,
+          3200,
+          3200,
+          3200,
+          3200
+        ],
+        "series": {
+          "consoles": 8,
+          "afterStop": 1,
+          "resumedAt": 2,
+          "completed": 6,
+          "repeated": 3
+        },
+        "points": [
+          1280,
+          1280,
+          1280,
+          1280,
+          1280,
+          1280
+        ],
+        "repeat": 1280,
+        "seconds": 0.06
+      },
+      "console": "33b98a9f673596f2306218ac32acc4822c5e89bf64803fc3381cf083a2045708"
+    },
+    "L12": {
+      "qt": "6.2.4",
+      "source": "db4580f4ddb842b010bbc5c7f4e55933ef4907a52890ada172a350190710f3e8",
+      "archive": "c73f85b488192c5520025d3fd79f7f7523bb44cf5c7dbe74655341af0078eea6",
+      "diagrams": {
+        "automatic": "0c222e649b8633e8d1742f48ca8d325bb8aefaca51593221947ef7270d6cbbe7",
+        "bad-load": "466591ee54a8e581a7766d373d2dff93a74983c26ca9e03735ebf6c3b76b366d",
+        "cancel-create": "371931f7d961d010f1c2a023695f4b9a96584c546b8139aa6a2d63f200faeed0",
+        "cancel-load": "92e3ddf4d3db3d99ce64a34b52c5d2594b567b625808aae2069b940c0dd59dfb",
+        "changed": "ad245dcfb5e1ebf4808e64b96683a579c247b29cd5a06c45dafea876d6347c59",
+        "default": "f07472b305b646f142a586ac43a9ba002ef7d8f49caff7b80bc76bf3bd2b645f",
+        "deviation": "d56b87181c475d8c755c6ae6a52830dcf262b4528dc1915d3dfda0100442e1c7",
+        "different": "8ea4af43dd9d5ead7a4d89213171aa7bbbec7ab9553d77f6e98b27ff3e1164dc",
+        "external": "1f9ce93ee790eb8b0c354effe23c65b2d61e13b8f9ae546f5f03f852da12cc13",
+        "extra": "bf205e22152e14a0ca5eea81f0cf97be7414e65987ff3f5beb33d539e9ca7059",
+        "foreign-save": "46ef577603260dd39f29ff4bb1baeb7e4ac2aade8cb047749fe265fc5c1b5a3f",
+        "gain": "98ef96fb52079773ed7faf00431aad95c60918c8b83fc766664004c7b7fc272f",
+        "global": "99a23a23f594884c99bb64bfdfed1a3e5f0bceee673299308e62ed1739f6ae7f",
+        "late": "c65de7261ebc360ec580a86c98baf33b332b96d49ebf8d870f1a5533384e6ec8",
+        "missing": "7f83e098541655e2c21cf9e14c7111fd5802f997600d2c22fb291343045b6718",
+        "mode": "d8610806c6bd493ed5fe60e7ed035dfbdcb3b11caee6480c99077fea1a699fbb",
+        "pass": "c9c52d67b1f637777cf1db91beb01c52e662eae43e2caf2b94f235435fb5f100",
+        "port": "4ab014543fe9444f09d677cb320960d1e8bece73f845bcb22b874e54d3cd07e8",
+        "post-file": "3c1f09b1dd9c23cc8ddac438c303d7c08f4ca075f63f74655145bdfbfc7a3547"
+      },
+      "browsers": {
+        "chromium": {
+          "lab": "83711929db88518776ec6f7b886e4f4979af42e1f72632a8eb6ea3d10c84bbf4",
+          "series": "b9342ffd2c5e2fcb4e1f10573b020d4aba2258c695950ed79b3894865b1cde76",
+          "console": "da6e410c374c97b704c06d137c0200e6db888a0abf49ce7221946435e3f0f644"
+        },
+        "firefox": {
+          "lab": "2cdc710e10328942aac4d46248edf852768813e649bef8a7a2c549068d42a4d8",
+          "series": "f31105d299842dffdd03c2655e64a579f8a1ba3fe8128a6cda8b74a541f05cf3",
+          "console": "b1b76a859185d03bca627c69429555db81b783928b278f45be813bc7ce7f3039"
+        }
+      },
+      "desktop": {
+        "topics": [
+          "01",
+          "02",
+          "04",
+          "06",
+          "07"
+        ],
+        "lab": {
+          "01-reference": 0,
+          "02-mixed": 0,
+          "03-paused": 0,
+          "04-step": 1,
+          "05-slow": 1,
+          "06-fast": 2,
+          "07-edit": 2,
+          "08-half": 3,
+          "09-table": 3,
+          "10-copy": 3,
+          "11-read": 4
+        },
+        "rows": [
+          1,
+          1,
+          3200,
+          3200,
+          3200,
+          3200
+        ],
+        "series": {
+          "consoles": 8,
+          "afterStop": 1,
+          "resumedAt": 2,
+          "completed": 6,
+          "repeated": 3
+        },
+        "points": [
+          1280,
+          1280,
+          1280,
+          1280,
+          1280,
+          1280
+        ],
+        "repeat": 1280,
+        "seconds": 0.06
+      },
+      "console": "3cfea25ce3ab3816e9b0fb793c7f9005caa3d2101b9842f79211f43637a5a8b1"
+    },
+    "W15": {
+      "qt": "5.15.2",
+      "source": "0fb04b655618a7a5e716b793795ee0ebed73226316c2c6c93171be5a13c05243",
+      "archive": "f346f46ee477d52cf3e185e14b66cf849b9283e1b0e41062700024e9a4a3552d",
+      "diagrams": {
+        "automatic": "bb5880b775e3b840261ad9a4d87a7d6888b24a6732e4b2bb22c8d8d4eebf9e08",
+        "bad-load": "ba266ca86950c44927dc5f5f9e131c4c0cb84f8e91980690840d573acb2caa0d",
+        "cancel-create": "de7bd602d68d2b116c290a4d173723dcfaca0e47ef0825669359884310398cd0",
+        "cancel-load": "3f2cb2e1ca646de697f65c42f31be236433adeeb5b33d173e212117a2313ea57",
+        "changed": "044c3db164b5429cd858f612235174a3810c08f79805937fa5456c52e8b151cd",
+        "default": "9e543988791e1ff2c902decf315c373f71de6df491f9bca277f52211e980d058",
+        "deviation": "73604c81a831ccc8cfd66d4ffad962d1e0f7846bcdc3fbe723b095eec5ee7f40",
+        "different": "cc1432f73104cedb68f08edb21611df9dbc6238da2e6e2519a7217712d2af514",
+        "external": "a7b8e89782de934c7a89a7fd140cc1f09a57f8ed7a1ced640107217814258228",
+        "extra": "4520577039c17638afe485e71e39c6a21a88770ab0bca706a860b859ed68dc7f",
+        "foreign-save": "f2122fcb64b5ecf93c295ef16976336f6e7a7bd47f1837f669374ac4e318f521",
+        "gain": "e22f46a5270891c1b098811833e280d9c0a3194bf709189710f07cefa2c32d19",
+        "global": "0fcfc90934f0873a7774eba80e87a0abb528567edd5b7feffc549ef1a2a3d75d",
+        "late": "015ea15ef7413eaa369fc02ba4d058b8afe5a31434de40fd0dbff767a86c92d7",
+        "missing": "55f8d0ea0589da9025a98d46bf37efab2338dce200bc568622e429423c0d9331",
+        "mode": "0beda8791524d12e1b7730c6566d90f63237fad173f641c0c55e821b3cc2673a",
+        "pass": "5d7e99b117221f41b3e819f8a41275cfc7ddecb4d46f4c2caf2f775abdae8d32",
+        "port": "896e3cef6b243a3a07f611a9018e0511b77d6bc19fcdbf08d627a09fe454fcff",
+        "post-file": "680a8b0bdedef64a0ac4888cf6dc3a24270c2da666774f8e87db3ac6ffdd55a6"
+      },
+      "browsers": {},
+      "programs": {
+        "NeuroModeler.exe": "3568bece4a5ff861d0fdacb96ed87c8f138b5a874bd2acac63017a7311964f6c",
+        "NeuroModelerConsole.exe": "8f6522110bbc56c1a8c33d5db1c0d3c85f2014c15e6ce2309dbe447f41fff118",
+        "NeuroModelerPortal.exe": "ca745e58d0615a31cc368fc80774f3e03f34ecd7417487686d2cfa28fe4e55f0",
+        "NeuroModelerDispatcher.exe": "618bee401d83fff8619b761a101386a8366f742cb5ce97d56d443e38e68cefa0",
+        "NeuronLabProbePractice01.exe": "b70a637cc25c0afbaa90f0cc84e159c0e843923b9d1e8768a3776d3b8b18023d",
+        "DesignerPracticeTestPractice01.exe": "23e5b4d8cad8de53d65958b67fd80cd45ab6c00753ed6232d5ccfd5cd89fda57"
+      },
+      "book": "36ece50d5c52c390048e22abcd0e459e2ae12056a2e897f4d2b5cb8ac6a19f6b",
+      "desktop": {
+        "topics": [
+          "01",
+          "02",
+          "04",
+          "06",
+          "07"
+        ],
+        "lab": {
+          "01-reference": 0,
+          "02-mixed": 0,
+          "03-paused": 0,
+          "04-step": 1,
+          "05-slow": 1,
+          "06-fast": 2,
+          "07-edit": 2,
+          "08-half": 3,
+          "09-table": 3,
+          "10-copy": 3,
+          "11-read": 4
+        },
+        "rows": [
+          1,
+          1,
+          3200,
+          3200,
+          3200,
+          3200
+        ],
+        "series": {
+          "consoles": 8,
+          "afterStop": 1,
+          "resumedAt": 2,
+          "completed": 6,
+          "repeated": 3
+        },
+        "points": [
+          1280,
+          1280,
+          1280,
+          1280,
+          1280,
+          1280
+        ],
+        "repeat": 1280,
+        "seconds": 0.06
+      },
+      "console": "d33b9e006c12c62d2364f146d6040ce7f7490ac11be1059ce8ca5eeac930f1a7"
+    },
+    "W08": {
+      "qt": "5.15.2",
+      "source": "0fb04b655618a7a5e716b793795ee0ebed73226316c2c6c93171be5a13c05243",
+      "archive": "8bfec8d7318099f4c7eceeff1a1c030b669dda03419a3ddf53618aa7bb7d764a",
+      "diagrams": {
+        "automatic": "873c6e8af328bc79e8101c28bf2206c45e9060db06433c8bd80e5f038e2c6f17",
+        "bad-load": "f48279a4ba35ca8da9df04e5d9707292e51f6e3164af2bd45d937547e137daa3",
+        "cancel-create": "b6773f85b1db16345598fedc2899cfe49e49c65e0c23f1cd5d9b6e39876d56e4",
+        "cancel-load": "2e62f9a8cfb30b8f60ea5c8fe7f8da57b0fb427f48f841029ec05309cc1de50f",
+        "changed": "6ca0cfc43f1bf606f9eb3b67a9d3427fc8d64d6f8b36724ca382c6d60f0e9e35",
+        "default": "e119b47c3ba64d37918ad4841f69b379beb1a93c391d0d102211bcc8b59f1e0f",
+        "deviation": "713c2dc791a9952e27f9d9c48a51f62a0382c3d41fd366b80146f4114c3cd075",
+        "different": "3f83e881caa891bd5407fb3476bf1a90491ec2562246e2d3df1bb353986485ee",
+        "external": "8f9730e3a12b4a54e6d15e4ab45bcbe1c5a943a7177da6379fa98a4bd6e774a9",
+        "extra": "1256b755e03ed19afc08c05a2fb32e72b9ffa0c85c6730ee27c51cf61927dbdf",
+        "foreign-save": "727c2661197212ffc988a50c48e566f91c8a1f98d4febed7e0aa05358194aa06",
+        "gain": "03135698f1e0f201b04089791fd4f383267d6e5fbb9b57e62a208d71e185c8a4",
+        "global": "a90ae09c491b21bf412253b3e0eb5848169ec4d7a0c35e4baea4d2812d091b54",
+        "late": "0019e694d0c57876502657c035be392d535558e2a4b0770ef2a21e9af0b74e11",
+        "missing": "92cee08462136a3020993fb875da33dde4f7c2f84a32e0caa9a5ba0da55cc81f",
+        "mode": "ee2b3bd4acc396e78afdef5082e8266b34a141c7bdb217f87f02610032e973da",
+        "pass": "65f60b780b5519f4aa6f52488edc41154fe1338e598ea7c2db3bfb44b38f63e2",
+        "port": "cd3dbf1968e0583b9edfe85009ccca5f2fbe415c6ca97ad95fb8c401c5f29286",
+        "post-file": "0077769422199d01f553f06a66e3ea4a3bcecf1ea54149c9184e1d1a474baca4"
+      },
+      "browsers": {
+        "chromium": {
+          "lab": "07d5037184caea064c87a09712b1589744766a455a27e0016c446210a164e1a9",
+          "series": "f444234d968771b02f60f3a0206f1afc1bc98046d8c637ad388d2e0e54999699",
+          "console": "0257c5310d7c74763915fb200ac13714229af4c4aaa8a4fa64d1b321c3d29040"
+        }
+      },
+      "programs": {
+        "NeuroModeler.exe": "9f9c5db17669afc6f9bb46b8dbc55a16f20d12d33a8c933fb0ca1f94441e48b9",
+        "NeuroModelerConsole.exe": "1ca6c5f46712d81dd83fce490fec758033d12f21a587d55269ef268806333514",
+        "NeuroModelerPortal.exe": "fafa8da5ac638e89c86d968e50c3d5594f4a6154c74d9001346fa5d64cb5f770",
+        "NeuroModelerDispatcher.exe": "f68afa5821f717247cd72cbc7ee662787e6f7ac3a30ce73ad9c66f5a6c2d7bc6",
+        "NeuronLabProbePractice01.exe": "7050e5299e33cec751ea75db06172515f04b4066676b3cfd490590efe14d2bd3",
+        "DesignerPracticeTestPractice01.exe": "7d00dbd2ee0aa8dc32b97f7ad1784886dc566f15e8e421dc41d972f0afea99e9"
+      },
+      "book": "36ece50d5c52c390048e22abcd0e459e2ae12056a2e897f4d2b5cb8ac6a19f6b",
+      "desktop": {
+        "topics": [
+          "01",
+          "02",
+          "04",
+          "06",
+          "07"
+        ],
+        "lab": {
+          "01-reference": 0,
+          "02-mixed": 0,
+          "03-paused": 0,
+          "04-step": 1,
+          "05-slow": 1,
+          "06-fast": 2,
+          "07-edit": 2,
+          "08-half": 3,
+          "09-table": 3,
+          "10-copy": 3,
+          "11-read": 4
+        },
+        "rows": [
+          1,
+          1,
+          3200,
+          3200,
+          3200,
+          3200
+        ],
+        "series": {
+          "consoles": 8,
+          "afterStop": 1,
+          "resumedAt": 2,
+          "completed": 6,
+          "repeated": 3
+        },
+        "points": [
+          1280,
+          1280,
+          1280,
+          1280,
+          1280,
+          1280
+        ],
+        "repeat": 1280,
+        "seconds": 0.06
+      },
+      "console": "f18dc22ee27cc1353ae556729a3f84787efb4b1fca2bb113c25e6fc11989e7b2"
+    }
+  },
+  "replay": {
+    "observer": {
+      "tests": "course-proof",
+      "positive": [
+        "08:browser",
+        "08:desktop",
+        "09:browser",
+        "retry"
+      ],
+      "rejected": 42,
+      "deduplicated": true,
+      "actualDispatchValidators": true
+    },
+    "sets": 5,
+    "pairs": 20,
+    "logSha256": "6d0427f532fd54d5b87cf44a92179806850f022e23c482c83d1ae084546e5ccf"
+  },
+  "direct": {
+    "rows": 3200,
+    "rejected": [
+      "stale validation",
+      "stale run",
+      "changed input",
+      "normal check",
+      "malformed code",
+      "alias",
+      "normal run",
+      "queue check",
+      "capabilities",
+      "lab",
+      "fixed worker"
+    ],
+    "files": {
+      "PGenerator": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c",
+      "CSNM": "a37d054f21f3f6bb8fcc4464b686810840c6f524166e600d84ec5711449bd484",
+      "IaF": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d"
+    },
+    "reportSha256": "5e637982c72d98e07d44b2e5164690d18c2d632104434087703bcc1275be6f08"
+  },
+  "observer": {
+    "revision": "f02f42d38a15b865c5fa290217d0eefb85e0310c",
+    "sha256": "45d77619a8547489500137111a2cb4535d693289b61a65c41866730a568164e8",
+    "reruns": [
+      "local:chromium",
+      "L11:firefox",
+      "L12:chromium"
+    ],
+    "crossCheck": "ad2d44c231766f054d63388dc38f1dfcdcb913237dec89664a34e3a8983b5ec6",
+    "errors": [
+      28,
+      20,
+      13,
+      12,
+      12,
+      8
+    ],
+    "changed": [
+      54,
+      57,
+      73,
+      78,
+      94,
+      134
+    ]
+  }
+}

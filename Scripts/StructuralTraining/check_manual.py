@@ -10,17 +10,20 @@ src = root / 'Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining'
 help_dir = root / 'Bin/Help'
 groups = {
     'training#catalog': 'trainingHome trainingRecent trainingHomeAction',
-    'training#create': 'newExperiment new wizard*',
+    'training#create': 'newExperiment new wizard* trainingClassCount trainingDataSource trainingSamplesPerClass spikePrototypeHint',
     'training#files': 'menuAbout workspaceView structuralMain trainingTools openProjectAction saveTraining exitTraining openArchiveAction toDesigner trainingPanes trainingBody trainingResearchFolder',
     'training-controls#keys': 'train repeat pause step stop verify undoRebuild report trainingCommands trainingKeys',
     'training-controls#navigation': 'structuralTraining trainingHelp allGuides trainingContext datasetTab trainingTabs trainingSection structureViews recognitionViews archiveViews',
     'training-controls#more': 'more resetModel readModel openExperiment',
     'training-controls#status': 'experimentTitle trainingStatus',
     'training-data#spikes': 'detachPattern applyDelay delayUnit inputDelays individualRaster spikeEditor spikeInput spikePatternEditor spikeRow spikeDelay editPattern',
-    'training-data#rows': 'addPattern datasetMenu datasetStatus patternDataset patternRole patternSplit patterns',
+    'training-data#rows': 'inputCountChanged addPattern datasetMenu datasetStatus patternDataset patternRole patternSplit patterns',
+    'training-data#ticks': 'featureSplitPreview importPreview',
     'training-data#encoding': 'featureRanges featureEncoding',
     'training-protocols': 'protocol',
     'training-parameters': 'neuronParameters',
+    'training-parameters#RefinedSynapseLock': 'RefinedSynapseLock',
+    'training-parameters#UseDiscreteStart': 'UseDiscreteStart discreteStartHint',
     'training-parameters#network': 'NeuronTrainerClassName UseLateralInhibition',
     'training-parameters#trainer': 'AmplitudeNormalizationMode',
     'training-parameters#initialStructure': 'manualStructure',
@@ -33,8 +36,8 @@ groups = {
     'training-results#iterations': 'trainingHistory',
     'training-results#archive': 'exportRuns restoreRun experiments experimentsMenu fullTraces runMetrics runsComparison runsComparisonRows enlargeRunsComparison',
     'training-results#structure': 'inputStructure neuronStructure prototypeTree trainPrototype',
-    'training-results#recognition': 'confusion decisionRule recognitionRows',
-    'training-results#threshold': 'applyThreshold calibrate criterion maxFpr networkSweep sweepAxis sweepFactors testSplit thresholdSweep',
+    'training-results#recognition': 'confusion decisionRule recognitionRows testSummary',
+    'training-results#threshold': 'applyThreshold calibrate criterion maxFpr networkSweep sweepAxis sweepFactors testSplit thresholdSweep thresholdInfo',
 }
 mapping = {key: topic for topic, ids in groups.items() for key in ids.split()}
 for name in 'quickIris quickMC openProject openArchive currentProject research'.split():

@@ -1,6 +1,7 @@
 #include <QApplication>
 #include "UiDensity.h"
 #include <QCoreApplication>
+#include "../LauncherProfile.h"
 #include <QCommandLineParser>
 #include <QMessageBox>
 #include <QTimer>
@@ -21,6 +22,16 @@
 #include "../../../Rdk/Deploy/Include/rdk_cpp_initdll.h"
 
 #include "ScenarioLauncher.h"
+#include "UContextHelp.h"
+#include "UHelpWindow.h"
+#include <QUrl>
+#ifdef NMSDK_GUI_PRESENCE
+#include "DesktopPresence.h"
+#include "DesignerCommands.h"
+#include "DesignerPractice.h"
+#include "LabCommands.h"
+#include "NativeQueueDialog.h"
+#endif
 #include "../../Libraries/Nmsdk-PulseLib/GUI/Qt/StructuralTraining/StructuralTrainingMainWindow.h"
 #include "../../Libraries/Nmsdk-PulseLib/GUI/Qt/NeuronLab/NeuronLabMainWindow.h"
 #include "UGEngineControlWidget.h"
@@ -35,6 +46,9 @@
 #include "../../../Rdk/Core/Application/Qt/UProjectDeployerQt.h"
 #include "../../../Rdk/GUI/Qt/UGuiModelSnapshot.h"
 #include "../../../Rdk/GUI/Qt/Plot/WatchDebug.h"
+#ifdef NMSDK_GUI_PRESENCE
+#include "PortalOpening.h"
+#endif
 
 #ifdef NMSDK_EDUCATION_TEST
 #include "../../Scripts/Education/Capture.h"
@@ -69,6 +83,27 @@ public:
     }
     bool canExit() override {return !host || host->confirmProjectChange();}
 };
+#ifdef NMSDK_GUI_PRESENCE
+QString projectLabel(const RDK::UApplication& app)
+{
+    // Work on path components only. Reading presence must never access the project files.
+    const auto leaf=[](const std::string& path){
+        QString text=QString::fromLocal8Bit(path.c_str());
+        text.replace('\\','/');
+        const QString name=QDir::cleanPath(text).section('/',-1).section(':',-1);
+        return name=="." || name==".." ? QString() : name;
+    };
+    auto label=leaf(app.GetProjectFileName());
+    if(label.compare("project.ini",Qt::CaseInsensitive)==0){
+        const auto folder=leaf(app.GetProjectPath());
+        if(!folder.isEmpty())label=folder;
+    }
+    for(auto& ch:label)
+        if(ch.category()==QChar::Other_Control || ch.category()==QChar::Other_Format)ch=' ';
+    if(label.size()>100)label.truncate(label.at(99).isHighSurrogate()?99:100);
+    return label;
+}
+#endif
 }
 QProgressDialog* d(NULL);
 std::atomic<bool> g_cancelRequested(false);
@@ -131,6 +166,8 @@ void diagnoseQtPlugins()
         qWarning() << "qt.conf NOT found at:" << qtConfPath;
     }
 
+    qDebug() << "Qt platform:" << QGuiApplication::platformName();
+#ifdef Q_OS_WIN
     // Проверяем наличие критически важных плагинов
     QString pluginsDir = appDir + "/plugins";
     QStringList criticalPlugins = {
@@ -149,11 +186,14 @@ void diagnoseQtPlugins()
         }
     }
 
+#endif
+
     // Проверяем версию Qt
     QString qtVersion = QLibraryInfo::version().toString();
     qDebug() << "Qt version:" << qtVersion;
     qDebug() << "Qt location:" << QLibraryInfo::location(QLibraryInfo::PrefixPath);
 
+#ifdef Q_OS_WIN
     // Проверяем наличие debug плагинов (не должны быть в production)
     QDir pluginsDirObj(pluginsDir);
     if (pluginsDirObj.exists()) {
@@ -173,6 +213,7 @@ void diagnoseQtPlugins()
         }
     }
 
+#endif
     qDebug() << "=== End Plugin Diagnostics ===";
 }
 
@@ -193,6 +234,29 @@ int main(int argc, char *argv[])
 
     // Создаем QApplication
     QApplication a(argc, argv);
+#ifdef NMSDK_GUI_PRESENCE
+    // Dedicated offscreen integration profiles must never update a real desktop's settings.
+    if (qEnvironmentVariableIsSet("NMSDK_PORTAL_TEST_HOME")) {
+        const auto dir = QDir::fromNativeSeparators(qEnvironmentVariable("NMSDK_PORTAL_TEST_HOME"));
+        if (a.platformName() != "offscreen" || !QDir::isAbsolutePath(dir) || QDir(dir).isRoot() ||
+            dir.startsWith("//") || !QFileInfo(dir).isDir() || QFileInfo(dir).isSymLink() ||
+            QFileInfo(dir).isJunction()) return 2;
+        QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,dir + "/user");
+        QSettings::setPath(QSettings::IniFormat,QSettings::SystemScope,dir + "/system");
+        const auto file = dir + "/ui-test.ini";
+        a.setProperty("uiTestIni",file);
+        QSettings settings(file,QSettings::IniFormat);
+        settings.setValue("Portal/Offscreen",true);
+        settings.sync();
+        if (settings.status() != QSettings::NoError) return 2;
+    }
+    NMSDK::portal::PortalOpening opening;
+    if (!opening.prepare(a)) {
+        qCritical() << "Invalid or unavailable isolated Designer opening";
+        return 2;
+    }
+#endif
     a.setQuitOnLastWindowClosed(false);
     // Qt may call setlocale(LC_ALL, "") during QApplication init; keep numeric C
     // so strtod/printf and property paths always use '.' as decimal separator.
@@ -212,7 +276,15 @@ int main(int argc, char *argv[])
         styleManager->applySystemUiFonts(&a);
 
     QCommandLineParser parser;
-    parser.setApplicationDescription("NeuroModeler automation arguments");
+    QString description = QStringLiteral("NeuroModeler automation arguments");
+    const auto args = QCoreApplication::arguments();
+    if (args.contains("--help") || args.contains("--help-all") || args.contains("-h") || args.contains("-?")) {
+        const QFileInfo page(QDir(UHelpWindow::manualRoot(nullptr)),
+                             scenarios::local("ru/gui-start.html", "en/gui-start.html"));
+        if (page.isFile() && page.isReadable())
+            description += "\n" + QUrl::fromLocalFile(page.absoluteFilePath()).toString(QUrl::FullyEncoded);
+    }
+    parser.setApplicationDescription(description);
     parser.addHelpOption();
     const QCommandLineOption configOption(QStringList() << "c" << "config",
                                           "Path to project ini to open.",
@@ -233,6 +305,11 @@ int main(int argc, char *argv[])
     parser.addOption(watchDebugOption);
     parser.addOption(QCommandLineOption("scenario","Workspace to open (designer, structural-training or neuron-lab).","id"));
     parser.addOption(QCommandLineOption("select-scenario","Show the workspace chooser."));
+#ifdef NMSDK_GUI_PRESENCE
+    QCommandLineOption portalOpen("portal-open","Open a dispatcher-prepared Fig5 copy.","uuid");
+    portalOpen.setFlags(QCommandLineOption::HiddenFromHelp);
+    parser.addOption(portalOpen);
+#endif
     parser.process(a);
     a.setApplicationVersion(QString::fromLatin1(nmsdk::build_version()));
 
@@ -258,6 +335,9 @@ int main(int argc, char *argv[])
         for(int i=1; i<original.size(); ++i)
         {
             const QString token = original[i];
+#ifdef NMSDK_GUI_PRESENCE
+            if(token=="--portal-open"){++i;continue;}
+#endif
             if(token=="--scenario"){++i;continue;}
             if(token=="--select-scenario" || token.startsWith("--scenario=") ||
                token.startsWith("--config=") || token.startsWith("--calc-time="))continue;
@@ -391,8 +471,21 @@ int main(int argc, char *argv[])
     });
     eventTimer->start(50); // Обрабатывать события каждые 50 мс для обеспечения отзывчивости
 
-     int init_res=AppCore.Init(QApplication::applicationFilePath().toLocal8Bit().constData(), "NeuroModeler.ini",
-                  (QApplication::applicationDirPath()+"/EventsLog/").toLocal8Bit().constData(), default_user_name,
+    QString startupIni = "NeuroModeler.ini";
+    QString startupLog = QApplication::applicationDirPath()+"/EventsLog/";
+#ifdef NMSDK_GUI_PRESENCE
+    if (opening.enabled()) {
+        opening.isolate(AppCore.application,AppCore.serverControl);
+        startupIni = opening.profile()+"/NeuroModeler.ini";
+        startupLog = opening.profile()+"/EventsLog/";
+    }
+#endif
+    if (!NMSDK::launcher::apply(AppCore.application,startupIni,startupLog)) {
+        qCritical() << "Invalid or inaccessible personal application profile.";
+        return 2;
+    }
+     int init_res=AppCore.Init(QApplication::applicationFilePath().toLocal8Bit().constData(), startupIni.toLocal8Bit().constData(),
+                  startupLog.toLocal8Bit().constData(), default_user_name,
                   forwardedArgc, forwardedArgv);
 
      // Останавливаем таймер после завершения инициализации (включая случай отмены)
@@ -414,6 +507,32 @@ int main(int argc, char *argv[])
      if(init_res != 0)
       return init_res;
 
+    // Before a project opens, the diagram stores its cache under ConfigsMainPath.
+    // The launcher and the dispatcher use absolute startup INIs. Keep this
+    // writable fallback in their respective profiles, away from packaged assets.
+    if (QDir::isAbsolutePath(startupIni)) {
+        const auto work = QString::fromLocal8Bit(AppCore.application.GetWorkDirectory().c_str());
+        if (!QDir::isAbsolutePath(work)) {
+            qCritical() << "Missing personal Designer working directory.";
+            return 2;
+        }
+        const auto configs = QDir(work).absoluteFilePath("Configs/");
+        AppCore.application.SetConfigsMainPath(configs.toLocal8Bit().constData());
+    }
+
+#ifdef NMSDK_GUI_PRESENCE
+    if (opening.enabled()) {
+        if (!AppCore.application.IsInit() || AppCore.application.IsTestMode() ||
+            AppCore.application.GetProjectOpenFlag() || !AppCore.application.GetLastProjectsList().empty() ||
+            !AppCore.startProjectName.empty() || AppCore.autoexecLastProjectFlag ||
+            AppCore.autoStartProjectFlag || AppCore.exitAfterCalcFlag || AppCore.calcTimeIntervalSec != 0. ||
+            AppCore.hideAdminForm || AppCore.startMinimized || AppCore.serverAutostartFlag ||
+            AppCore.serverAddress != "127.0.0.1" || AppCore.serverPort != 0) {
+            qCritical() << "Unexpected startup configuration for isolated Designer";
+            return 2;
+        }
+    }
+#endif
     if(!cliConfigPath.isEmpty())
     {
         AppCore.startProjectName = cliConfigPath.toLocal8Bit().constData();
@@ -448,9 +567,29 @@ int main(int argc, char *argv[])
     AppCore.autoexecLastProjectFlag=0;
     if(int code=AppCore.PostInit())return code;
     d->hide();delete d;d=nullptr;
+#ifdef NMSDK_GUI_PRESENCE
+    // The local client and the IPC handler share a single revision history.
+    NMSDK::portal::DesignerCommands designerCommands;
+    NMSDK::portal::DesignerPractice designerPractice;
+    NMSDK::portal::LabCommands labCommands;
+    NMSDK::portal::DesktopPresence presence;
+    QPointer<NMSDK::lab::NeuronLabMainWindow> labHost;
+    QPointer<NMSDK::structural::ui::StructuralTrainingMainWindow> trainingHost;
+#endif
     scenarios::ScenarioController controller;
     using scenarios::local;
-    UGEngineControlWidget* designerHost=nullptr;
+    controller.installStartupHelp=[&application](QDialog& dialog){
+        new UContextHelp(&dialog,&application,"index.html",scenarios::local("ru","en"));
+    };
+    QPointer<UGEngineControlWidget> designerHost;
+    // Other scenarios can close while the designer is hidden. Keep the
+    // event loop alive if saving that project's files fails.
+    controller.requestExit=[&]{
+        if(designerHost && designerHost->shellController())
+            designerHost->shellController()->requestApplicationExit();
+        else if(controller.canExit())
+            qApp->quit();
+    };
     bool startup=true;
     controller.registry.add({"designer",local("Общий (Проектирование)","General (Design)"),
        local("Собирайте модели из компонентов, настраивайте связи и параметры. Запускайте расчёты и наблюдайте сигналы на графиках.",
@@ -466,6 +605,19 @@ int main(int argc, char *argv[])
         shell->setStrip(strip);
         strip->bindHost(&w);
         shell->installWindowMenuActions();
+#ifdef NMSDK_GUI_PRESENCE
+        designerPractice.install(w);
+        designerCommands.install(w,presence,[&]{return projectLabel(application);},[&]{
+            return designerHost && !controller.isSwitching() &&
+                   controller.activeWindow()==designerHost.data();
+        });
+        NMSDK::portal::installNativeQueue(w,presence,[&] {
+            if (!designerHost || controller.isSwitching() || controller.activeWindow()!=designerHost.data())
+                return QJsonObject{{"ok",false},{"error","designer_unavailable"}};
+            return designerCommands.handle(*designerHost,projectLabel(application),
+                                          {{"action","inspect"},{"id",presence.id()}});
+        });
+#endif
         w.setProperty("workspaceCaption"," · Design");
         NMSDK::structural::ui::routeTrainingComponents(w,[&controller](const UComponentGuiContext& component){
             controller.start("structural-training",{},false,true,component);
@@ -484,10 +636,23 @@ int main(int argc, char *argv[])
 #endif
 
 
+#ifdef NMSDK_GUI_PRESENCE
+        shell->confirmExit=[&]{
+            return designerCommands.confirmExit([&controller]{return controller.canExit();});
+        };
+        controller.allowSwitch=[&]{return !designerCommands.applicationActive();};
+#else
         shell->confirmExit=[&controller]{return controller.canExit();};
+#endif
         designer->shell=shell;
         designer->open=[&,shell](const QString& file){
             shell->applyStartupVisibility(startup && AppCore.hideAdminForm!=0,startup && AppCore.startMinimized!=0);
+#ifdef NMSDK_GUI_PRESENCE
+            if (opening.enabled() && startup) {
+                opening.open(application,file);
+                return;
+            }
+#endif
             if(application.GetProjectOpenFlag()){
                 RDK::UIVisualControllerStorage::AfterLoadProject();
             }else{
@@ -498,9 +663,19 @@ int main(int argc, char *argv[])
         return designer;
     });
     controller.registry.add(NMSDK::structural::ui::trainingScenario(),[&]{
-        return std::make_unique<NMSDK::structural::ui::StructuralTrainingMainWindow>(application);
+        auto training=std::make_unique<NMSDK::structural::ui::StructuralTrainingMainWindow>(application);
+#ifdef NMSDK_GUI_PRESENCE
+        trainingHost=training.get();
+#endif
+        return training;
     });
-    controller.registry.add(NMSDK::lab::labScenario(),[]{return std::make_unique<NMSDK::lab::NeuronLabMainWindow>();});
+    controller.registry.add(NMSDK::lab::labScenario(),[&]{
+        auto window=std::make_unique<NMSDK::lab::NeuronLabMainWindow>();
+#ifdef NMSDK_GUI_PRESENCE
+        labHost=window.get();
+#endif
+        return window;
+    });
     auto scenario=parser.value("scenario");
     bool choose=parser.isSet("select-scenario");
     const bool automation=cliStartCalc || cliExitAfterCalc || parser.isSet(calcTimeOption) ||
@@ -513,9 +688,14 @@ int main(int argc, char *argv[])
 #ifdef NMSDK_EDUCATION_TEST
     scenario="designer";choose=false;
 #endif
-    if(!controller.start(scenario,cliConfigPath,choose,!automation && cliConfigPath.isEmpty()))return 0;
+    if(!controller.start(scenario,cliConfigPath,choose,!automation && cliConfigPath.isEmpty())) {
+#ifdef NMSDK_GUI_PRESENCE
+        if (opening.enabled()) return 2;
+#endif
+        return 0;
+    }
     startup=false;
-    auto configureAutomation = [&AppCore]()
+    auto configureAutomation = [&]()
     {
         if(AppCore.calcTimeIntervalSec > 0.0 && AppCore.application.GetProjectOpenFlag())
         {
@@ -531,8 +711,11 @@ int main(int argc, char *argv[])
         if(AppCore.exitAfterCalcFlag)
         {
             QTimer* monitor = new QTimer(QApplication::instance());
-            QObject::connect(monitor, &QTimer::timeout, [&AppCore]()
+            QObject::connect(monitor, &QTimer::timeout, [&]()
             {
+#ifdef NMSDK_GUI_PRESENCE
+                if(designerCommands.applicationActive())return;
+#endif
                 if(!AppCore.application.GetProjectOpenFlag())
                     return;
                 const auto& cfg = AppCore.application.GetProjectConfig();
@@ -562,7 +745,87 @@ int main(int argc, char *argv[])
     else
         EducationTest::capture(AppCore.application, w);
 #endif
+#ifdef NMSDK_GUI_PRESENCE
+    if (opening.enabled() && (!designerHost || controller.activeWindow()!=designerHost.data() ||
+                              !opening.ready(application,*designerHost))) {
+        qCritical() << "Isolated Fig5 did not open in a stopped, visible Designer";
+        return 2;
+    }
+    const auto readDesktop=[&]{
+        auto state=controller.windowSnapshot();
+        // Keep the worker attached to its owning workspace while the user
+        // visits another scenario. A failed activation has no public row.
+        if(labHost){
+            const auto windows=state.value("windows").toArray();
+            for(const auto& item:windows){
+                if(item.toObject().value("scenario")=="neuron-lab"){
+                    state["lab"]=labHost->portalState();
+                    break;
+                }
+            }
+        }
+        const bool open=application.GetProjectOpenFlag();
+        state["project"]=QJsonObject{{"open",open},{"label",open?projectLabel(application):QStringLiteral("")},
+                                     {"channels",open?application.GetNumChannels():0}};
+        return state;
+    };
+    auto lastStable=readDesktop();
+    const bool registered = presence.start([&]() -> QJsonObject {
+        // A modal dialog can run a nested event loop between suspend() and activate().
+        if(controller.isSwitching()){
+            auto state=lastStable;
+            state["switching"]=true;
+            return state;
+        }
+        lastStable=readDesktop();
+        return lastStable;
+    },[&](const QJsonObject& command) -> QJsonObject {
+        if (NMSDK::portal::laboratory::validCommand(command)) {
+            return labCommands.handle(command,[&]() -> QJsonObject {
+                if (command.value("action")=="trainingEvidence") {
+                    if (!trainingHost || controller.isSwitching() || controller.activeWindow()!=trainingHost.data() ||
+                        !trainingHost->isVisible() || trainingHost->isMinimized())
+                        return {{"ok",false},{"error","lab_unavailable"}};
+                    if (QApplication::activeModalWidget() || QApplication::activePopupWidget())
+                        return {{"ok",false},{"error","editor_busy"}};
+                    return {{"ok",true},{"evidence",trainingHost->courseEvidence()}};
+                }
+                if (!labHost || controller.isSwitching())
+                    return {{"ok",false},{"error","lab_unavailable"}};
+                const bool readingPractice=command.value("action")=="labEvidence";
+                if (readingPractice || NMSDK::portal::laboratory::changesRun(command.value("action"))) {
+                    if (controller.activeWindow()!=labHost.data() || !labHost->isVisible() || labHost->isMinimized())
+                        return {{"ok",false},{"error","lab_unavailable"}};
+                    if (QApplication::activeModalWidget() || QApplication::activePopupWidget())
+                        return {{"ok",false},{"error","editor_busy"}};
+                }
+                if (readingPractice) return {{"ok",true},{"evidence",labHost->courseEvidence()}};
+                return labHost->portalCommand(command);
+            });
+        }
+        if(!designerHost || (command.value("action")!="receipt" &&
+            (controller.isSwitching() || controller.activeWindow()!=designerHost.data())))
+            return {{"ok",false},{"error","designer_unavailable"}};
+        if (command.value("action")=="designerEvidence") {
+            if (!designerHost->isVisible() || designerHost->isMinimized())
+                return {{"ok",false},{"error","designer_unavailable"}};
+            if (QApplication::activeModalWidget() || QApplication::activePopupWidget())
+                return {{"ok",false},{"error","editor_busy"}};
+            return {{"ok",true},{"operation","designerEvidence"},{"nonce",command.value("nonce")},
+                    {"evidence",designerPractice.courseEvidence()}};
+        }
+        return designerCommands.handle(*designerHost,projectLabel(application),command);
+    },[&]{ return opening.token(application); });
+    if (opening.enabled() && !registered) {
+        qCritical() << "Cannot register isolated Designer";
+        return 2;
+    }
+#endif
     const int result=a.exec();
+#ifdef NMSDK_GUI_PRESENCE
+    presence.stop();
+    designerCommands.shutdown();
+#endif
     if(application.GetProjectOpenFlag() && !application.CloseProject())
     {
         qCritical() << "Failed to close the project on exit. Check the project log for autosave errors.";

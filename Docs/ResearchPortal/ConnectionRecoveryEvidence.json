@@ -1,0 +1,2577 @@
+{
+  "status": "passed",
+  "revision": "6387486e772101231f86dfb6a2e4fcb771e16bf3",
+  "scope": "10.03",
+  "hosts": {
+    "local": {
+      "service": {
+        "status": "passed",
+        "runs": [
+          {
+            "created": "2026-12-30T22:58:29.157Z",
+            "desired": "cancel",
+            "id": "15181373038407033085",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "",
+            "state": "cancelled",
+            "ticks": 0
+          },
+          {
+            "created": "2026-12-30T22:58:12.147Z",
+            "desired": "run",
+            "id": "4640693373831019207",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "ed8e45f10b70e39346c49f83d1d098776680c339d8d48cb1a48c72b57da178dc",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "profiles": [
+          {
+            "binding": "8cb35a9d22142b7e4416009bf76b95034ddf55a3bc99effa13a5045864535a6b",
+            "compatible": true,
+            "engineSha256": "5742290324e3f55123004eab65d8a7392a3e471a8ce592b62f2d5cac1161b0a7",
+            "machine": "31",
+            "member": "151",
+            "missing": [],
+            "ok": true,
+            "platform": "Windows",
+            "profileSha256": "2fc0826eba11313eb6cb0a9c3fef7af33dcc890e35d7daaee30e65b1706eb4d3",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "5.15.2",
+            "server": "win",
+            "workspaceId": "0dc612c2-4787-420b-ad14-ed408d21751c"
+          },
+          {
+            "binding": "05385cfd581bd0fcd96a39347fcdb9a61e1a642fd571470c46040351f82de234",
+            "compatible": true,
+            "engineSha256": "5742290324e3f55123004eab65d8a7392a3e471a8ce592b62f2d5cac1161b0a7",
+            "machine": "31",
+            "member": "151",
+            "missing": [],
+            "ok": true,
+            "platform": "Windows",
+            "profileSha256": "2fc0826eba11313eb6cb0a9c3fef7af33dcc890e35d7daaee30e65b1706eb4d3",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "5.15.2",
+            "server": "win",
+            "workspaceId": "162a2a80-1346-45a8-9d69-4a83e901bd90"
+          },
+          {
+            "binding": "8cb35a9d22142b7e4416009bf76b95034ddf55a3bc99effa13a5045864535a6b",
+            "compatible": true,
+            "engineSha256": "5742290324e3f55123004eab65d8a7392a3e471a8ce592b62f2d5cac1161b0a7",
+            "machine": "31",
+            "member": "151",
+            "missing": [],
+            "ok": true,
+            "platform": "Windows",
+            "profileSha256": "2fc0826eba11313eb6cb0a9c3fef7af33dcc890e35d7daaee30e65b1706eb4d3",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "5.15.2",
+            "server": "win",
+            "workspaceId": "0dc612c2-4787-420b-ad14-ed408d21751c"
+          }
+        ],
+        "workerPid": 46688,
+        "start": {
+          "server": "win",
+          "binding": "8cb35a9d22142b7e4416009bf76b95034ddf55a3bc99effa13a5045864535a6b",
+          "action": "projectStart",
+          "command": "bc610584-6bd1-4d2c-b9d4-93d6eb5afffe",
+          "ns": 2,
+          "paused": true,
+          "parentOwner": "",
+          "parentRun": "",
+          "parentReceiptSha256": ""
+        },
+        "resume": {
+          "server": "win",
+          "binding": "8cb35a9d22142b7e4416009bf76b95034ddf55a3bc99effa13a5045864535a6b",
+          "action": "projectResume",
+          "id": "4640693373831019207",
+          "owner": "151",
+          "command": "c7deb112-c6a8-4162-8b9e-2bf5131c49bc"
+        },
+        "cancel": {
+          "server": "win",
+          "binding": "f7ed76176bf9ef4e4be752d38a01209494284be223667db307f611ec45e66eee",
+          "action": "projectCancel",
+          "id": "15181373038407033085",
+          "owner": "152",
+          "command": "f1d42a7c-bd1b-4e8f-ba8b-142c0c422f26"
+        },
+        "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+        "files": {
+          "submission.json": "1dabfa7091f2f5417f68f2d62e91d1189f5268c56dbbbd28392dd246118f98cc",
+          "request.json": "f758fbb8ec08a8ce3f3db58f3fdceead4c37c63efc1d120deee39bbf070afa3f",
+          "inputs.json": "46fb847cac5d44f38e9cd92f7aedf9b011d1d0517515723416c14e2952b50161",
+          "receipt.json": "ed8e45f10b70e39346c49f83d1d098776680c339d8d48cb1a48c72b57da178dc",
+          "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+          "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+          "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+          "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+          "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+        },
+        "unavailability": "server_unavailable",
+        "preservedWorker": true,
+        "separateClientKeys": true,
+        "rejected": [
+          "duplicateService",
+          "newMachine",
+          "newWorkspace",
+          "wrongStoreMachine",
+          "foreignLookup",
+          "foreignResume",
+          "missingCommand",
+          "changedSubmission",
+          "damagedIdentity"
+        ],
+        "binaries": {
+          "console": "5742290324e3f55123004eab65d8a7392a3e471a8ce592b62f2d5cac1161b0a7",
+          "compute": "8f4ca26ead2ddc0457cb76c44e84b008a85e6e20652b98075de38a820289ea19",
+          "dispatcher": "1ea302bd2e6e6134f19f4e06655ee14d97b95e0f2676b67b7a7f73fd3e4f514b",
+          "portal": "51dde8835bfd516f6e56aa3b52e7f437f69699112d0b613300802a1a9505c688"
+        },
+        "logSha256": "57451b484957852899733217b0892eed342bea2bfd555e6c6cb13d5dd97e4641"
+      },
+      "link": {
+        "status": "passed",
+        "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+        "records": [
+          {
+            "action": "projectStart",
+            "requestBytes": 33734,
+            "error": "outcome_unknown"
+          },
+          {
+            "action": "projectLookup",
+            "requestBytes": 33657,
+            "error": "server_unavailable"
+          },
+          {
+            "action": "projectPause",
+            "requestBytes": 33680,
+            "error": "outcome_unknown"
+          },
+          {
+            "action": "projectResume",
+            "requestBytes": 33681,
+            "error": "outcome_unknown"
+          },
+          {
+            "action": "projectCancel",
+            "requestBytes": 33681,
+            "error": "outcome_unknown"
+          }
+        ],
+        "offline": "server_unavailable",
+        "binaries": {
+          "dispatcher": "1ea302bd2e6e6134f19f4e06655ee14d97b95e0f2676b67b7a7f73fd3e4f514b",
+          "portal": "51dde8835bfd516f6e56aa3b52e7f437f69699112d0b613300802a1a9505c688",
+          "console": "5742290324e3f55123004eab65d8a7392a3e471a8ce592b62f2d5cac1161b0a7"
+        },
+        "logSha256": "067d707eaa80fff81e0239e859a6ab6762a72a151df59cec4d92711d47ac61a8"
+      },
+      "chromium": {
+        "status": "passed",
+        "browser": "chromium",
+        "runs": [
+          {
+            "created": "2026-12-30T22:58:25.682Z",
+            "desired": "run",
+            "id": "1066432808372850368",
+            "ns": 2,
+            "owner": "152",
+            "parentOwner": "151",
+            "parentReceiptSha256": "42397572e1c75e4868a9eb6c6a0b52b362acf681a3016b2afb585b960025df69",
+            "parentRun": "2207752345396905358",
+            "receiptSha256": "99bf34a6cae915bee818bae9f4d8ed56c090559eb157cb10c9b42d92f76e8cf3",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:58:22.066Z",
+            "desired": "run",
+            "id": "6083413570008373598",
+            "ns": 3,
+            "owner": "151",
+            "parentOwner": "152",
+            "parentReceiptSha256": "28eb6a7c9a621d0051e03dcad84a730a562922ff06fdb77866f7e919123b3b46",
+            "parentRun": "13762956311068566339",
+            "receiptSha256": "a4aaa566327a03410acc21e98c542745c8ceffd9e1bff0cb677c427c2e4db126",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:58:16.450Z",
+            "desired": "run",
+            "id": "13762956311068566339",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "28eb6a7c9a621d0051e03dcad84a730a562922ff06fdb77866f7e919123b3b46",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:58:13.390Z",
+            "desired": "run",
+            "id": "2207752345396905358",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "42397572e1c75e4868a9eb6c6a0b52b362acf681a3016b2afb585b960025df69",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "recovery": [
+          {
+            "owner": "151",
+            "command": "a56a7b94-bf64-47bc-8458-433bfac288db",
+            "id": "2207752345396905358",
+            "lookupStatus": 200,
+            "dropped": "response",
+            "bodySha256": "084304c2b71d896221d90dc4651b0cec3eeabdcba89a2c6448313773a753e6b0",
+            "explicitRetries": 0
+          },
+          {
+            "owner": "152",
+            "command": "4c8b6a9f-9c75-4265-80bd-67e3185ca448",
+            "id": "13762956311068566339",
+            "lookupStatus": 409,
+            "dropped": "request",
+            "bodySha256": "8acbe7332b508d852910bcb437520de7b9c11695e73c257a7ae1bd6c759f173a",
+            "explicitRetries": 1
+          }
+        ],
+        "personal": [
+          {
+            "measured": true,
+            "marks": [
+              913,
+              924
+            ],
+            "sha256": "7fd22a33c7e2613dfe98a3d690d4d039d6a4322fd19ea4546f652a9702175358"
+          },
+          {
+            "measured": false,
+            "marks": [
+              null,
+              895
+            ],
+            "sha256": "817bc02157b04e764c53a5a788a941937de3d8409b7e7d8d9070fad298633907"
+          }
+        ],
+        "commands": [
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "89658b20cc149f3770ae34c93543ddc28eec5acce0a16bf3d4febc64224dc548",
+            "command": "a56a7b94-bf64-47bc-8458-433bfac288db",
+            "ns": 2,
+            "paused": true,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectResume",
+            "server": "win",
+            "binding": "89658b20cc149f3770ae34c93543ddc28eec5acce0a16bf3d4febc64224dc548",
+            "owner": "151",
+            "id": "2207752345396905358",
+            "command": "30090ee6-310a-4e28-ab76-02c24689b592"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "89658b20cc149f3770ae34c93543ddc28eec5acce0a16bf3d4febc64224dc548",
+            "command": "33835b4f-6ea8-46dc-b6d7-2dc23c53f822",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "152",
+            "parentRun": "13762956311068566339",
+            "parentReceiptSha256": "28eb6a7c9a621d0051e03dcad84a730a562922ff06fdb77866f7e919123b3b46"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "06e722b58f26b20ff8766fc7ff07b32a6499b6fb7dc45f120abbdc77388e3a99",
+            "command": "4c8b6a9f-9c75-4265-80bd-67e3185ca448",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "06e722b58f26b20ff8766fc7ff07b32a6499b6fb7dc45f120abbdc77388e3a99",
+            "command": "4c8b6a9f-9c75-4265-80bd-67e3185ca448",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "06e722b58f26b20ff8766fc7ff07b32a6499b6fb7dc45f120abbdc77388e3a99",
+            "command": "17664c46-99a4-4c02-b596-2761c6b19b82",
+            "ns": 2,
+            "paused": false,
+            "parentOwner": "151",
+            "parentRun": "2207752345396905358",
+            "parentReceiptSha256": "42397572e1c75e4868a9eb6c6a0b52b362acf681a3016b2afb585b960025df69"
+          }
+        ],
+        "screenshots": {
+          "chromium-shared-recovery-unknown-320.png": "54ee2f7a925bcdf90286007647e81be1ab910f2e6801fbc508dab8e9cfbd7fd3",
+          "chromium-shared-recovery-missing-320.png": "9b3ed645bc08d3d916cafce0432ba8b833a1934a06c981054cc3e5d9b133f28d"
+        },
+        "files": {
+          "1066432808372850368": {
+            "submission.json": "6dcec36ad125c9f0b930ec0fe3acfedcbcec6ba2ebe1714124245fbc69299ca9",
+            "request.json": "60f84433f198c3dd30ef7ee44c54a3440b751a795438e23dde254d466b8635d4",
+            "inputs.json": "7f19c216e2294b26ccd13c25144b6d6e85f6aa5f28e2c49c3027ed757e322810",
+            "receipt.json": "99bf34a6cae915bee818bae9f4d8ed56c090559eb157cb10c9b42d92f76e8cf3",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "6083413570008373598": {
+            "submission.json": "279644744a06dccc894c3b273ac0c201e31acace6f1571c9164fdef0b42ca45a",
+            "request.json": "e284009d7bc89451b6a559b4e328e243096ebf174c96594bf01e5014b9b817ea",
+            "inputs.json": "36ad7d6b0f14fcbcf227d9238aa0bde8273bfeb557e95b1ac271e9705674bc11",
+            "receipt.json": "a4aaa566327a03410acc21e98c542745c8ceffd9e1bff0cb677c427c2e4db126",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "13762956311068566339": {
+            "submission.json": "e9b45e8618a94214139947a3a691ddd49b1208c659c8f60f61138133063f78cf",
+            "request.json": "4238e1e641b2c3b8589bb1bae30790990ff1e40449082d1d5b684ad11e733af4",
+            "inputs.json": "6c6ee173c2c6a7b541b845e9d014f02d95d296e9716459c3ea48caab50edbf50",
+            "receipt.json": "28eb6a7c9a621d0051e03dcad84a730a562922ff06fdb77866f7e919123b3b46",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "2207752345396905358": {
+            "submission.json": "47f12b96571bbd66b580ab3b0a181316b0eab6a8e1be8f19a67c79ed27e5e0e8",
+            "request.json": "8cae60bf317bad2745a94d36b2ba4ef489b25e67eab8e2367b3333be7048c305",
+            "inputs.json": "688d938aa49cb67c26329bab3c9647a2a08d856103da94c71a688d889f35049e",
+            "receipt.json": "42397572e1c75e4868a9eb6c6a0b52b362acf681a3016b2afb585b960025df69",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          }
+        },
+        "binaries": {
+          "console": "5742290324e3f55123004eab65d8a7392a3e471a8ce592b62f2d5cac1161b0a7",
+          "compute": "8f4ca26ead2ddc0457cb76c44e84b008a85e6e20652b98075de38a820289ea19",
+          "dispatcher": "1ea302bd2e6e6134f19f4e06655ee14d97b95e0f2676b67b7a7f73fd3e4f514b",
+          "portal": "51dde8835bfd516f6e56aa3b52e7f437f69699112d0b613300802a1a9505c688"
+        },
+        "logSha256": "71a0cc307f332a22f1800c72eea209c9f06fab6a7ba00b915e7bea9114e17834"
+      },
+      "firefox": {
+        "status": "passed",
+        "browser": "firefox",
+        "runs": [
+          {
+            "created": "2026-12-30T22:58:49.595Z",
+            "desired": "run",
+            "id": "7249243452155071253",
+            "ns": 2,
+            "owner": "152",
+            "parentOwner": "151",
+            "parentReceiptSha256": "4e6bde3a2dc06a5ba6985de05df661024ce2a54dabbad540d608d6934b013341",
+            "parentRun": "15626960568427847761",
+            "receiptSha256": "350eac356d2f3e24df2f47f958c04b514d7e320640fe502fea6284dca40dae05",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:58:45.950Z",
+            "desired": "run",
+            "id": "5331790957039538968",
+            "ns": 3,
+            "owner": "151",
+            "parentOwner": "152",
+            "parentReceiptSha256": "e350ffcc1f045faf87b75a978aabbbd511e965685997f1ba65e9fa470e904782",
+            "parentRun": "7124315707385396750",
+            "receiptSha256": "c1389b4fc77a717f51b83979b187958a7cc0c608c33ca8f3ce7389fe129b8d2d",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:58:38.623Z",
+            "desired": "run",
+            "id": "7124315707385396750",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "e350ffcc1f045faf87b75a978aabbbd511e965685997f1ba65e9fa470e904782",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T22:58:35.209Z",
+            "desired": "run",
+            "id": "15626960568427847761",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "4e6bde3a2dc06a5ba6985de05df661024ce2a54dabbad540d608d6934b013341",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "recovery": [
+          {
+            "owner": "151",
+            "command": "79cf2425-ba79-4b9b-9373-12e744b12b85",
+            "id": "15626960568427847761",
+            "lookupStatus": 200,
+            "dropped": "response",
+            "bodySha256": "1497414293559137201a2dd956c976ba981f13a7f7ec044a5c2af97730ca8dce",
+            "explicitRetries": 0
+          },
+          {
+            "owner": "152",
+            "command": "24f17f64-e5e2-414c-a98f-7f019784aa79",
+            "id": "7124315707385396750",
+            "lookupStatus": 409,
+            "dropped": "request",
+            "bodySha256": "78b049642bb1389fba656540d87b307609fde28591b6fe80f3b41dae95afd3cc",
+            "explicitRetries": 1
+          }
+        ],
+        "personal": [
+          {
+            "measured": true,
+            "marks": [
+              913,
+              924
+            ],
+            "sha256": "7fd22a33c7e2613dfe98a3d690d4d039d6a4322fd19ea4546f652a9702175358"
+          },
+          {
+            "measured": false,
+            "marks": [
+              null,
+              895
+            ],
+            "sha256": "817bc02157b04e764c53a5a788a941937de3d8409b7e7d8d9070fad298633907"
+          }
+        ],
+        "commands": [
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "e0abeca054827a9c35eaf22d89f2593a2baeb85b640aee3a7b7cf351e3bb90a4",
+            "command": "79cf2425-ba79-4b9b-9373-12e744b12b85",
+            "ns": 2,
+            "paused": true,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectResume",
+            "server": "win",
+            "binding": "e0abeca054827a9c35eaf22d89f2593a2baeb85b640aee3a7b7cf351e3bb90a4",
+            "owner": "151",
+            "id": "15626960568427847761",
+            "command": "40cbd2de-a827-4a3f-b0a0-d0d755486b49"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "e0abeca054827a9c35eaf22d89f2593a2baeb85b640aee3a7b7cf351e3bb90a4",
+            "command": "32f35689-efc7-4454-988b-ec5872ec1b3c",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "152",
+            "parentRun": "7124315707385396750",
+            "parentReceiptSha256": "e350ffcc1f045faf87b75a978aabbbd511e965685997f1ba65e9fa470e904782"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "31448657e3da6155daa0356b4162038943b4ab3b79b3a1fc6f59f05f6bec62ac",
+            "command": "24f17f64-e5e2-414c-a98f-7f019784aa79",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "31448657e3da6155daa0356b4162038943b4ab3b79b3a1fc6f59f05f6bec62ac",
+            "command": "24f17f64-e5e2-414c-a98f-7f019784aa79",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "31448657e3da6155daa0356b4162038943b4ab3b79b3a1fc6f59f05f6bec62ac",
+            "command": "fbf37131-654c-4d10-ad43-85c51bfd8d9d",
+            "ns": 2,
+            "paused": false,
+            "parentOwner": "151",
+            "parentRun": "15626960568427847761",
+            "parentReceiptSha256": "4e6bde3a2dc06a5ba6985de05df661024ce2a54dabbad540d608d6934b013341"
+          }
+        ],
+        "screenshots": {
+          "firefox-shared-recovery-unknown-320.png": "b172a1a892c4a9ade4be68249da5e7c620c4946db720a66fbfa70542fcf21ab8",
+          "firefox-shared-recovery-missing-320.png": "25aee15ac687d516f7f30944a508e25ea022e5c0b5d1082ca386445e5b76d6f7"
+        },
+        "files": {
+          "7249243452155071253": {
+            "submission.json": "3207a8e25ef0780a7cb932add2569c73434639697104686248d5f7f411428578",
+            "request.json": "4b8a6f29765430e9e2f0aafb11732f80cd4e918a2d3f2c1dff42fb6c55696666",
+            "inputs.json": "632a01fe2ed4696c9960e1a84650c11ee5a954f67f5cd9234936e924ce9226d8",
+            "receipt.json": "350eac356d2f3e24df2f47f958c04b514d7e320640fe502fea6284dca40dae05",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "5331790957039538968": {
+            "submission.json": "640f6eb695deb0b3f8b894a092e09b1abd65371fe221678cd2ca96d266e13208",
+            "request.json": "81ecae07adf2d0eb76177326280d72a22077abb5dd6881d00401693083bf4511",
+            "inputs.json": "a2161ee7250728a33dd621ad059b41c31acbf4f09d7ed2e325b168810edd2387",
+            "receipt.json": "c1389b4fc77a717f51b83979b187958a7cc0c608c33ca8f3ce7389fe129b8d2d",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "7124315707385396750": {
+            "submission.json": "262ad0d52ba0d84f3ac2f560f9de7a24a1e9b402c9a3b61650d96f482906e15a",
+            "request.json": "88d2df7fde3f1fc1d1423791e176c984cf49634d1677afa6d3407081901ae0e2",
+            "inputs.json": "e2b773411c8ebfaae1c7dda4e0cc039065b466b0d874157f57e66134cf838b34",
+            "receipt.json": "e350ffcc1f045faf87b75a978aabbbd511e965685997f1ba65e9fa470e904782",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "15626960568427847761": {
+            "submission.json": "63a7a44c41bc17d9766a8cd80ca992133b0b4f761569434b376ac08723c35256",
+            "request.json": "de6ff8a86ef023a0e53e35ac0e04076098d1d5b7feddcabc5e547b29a4e2e054",
+            "inputs.json": "9e53c6085714b1da4e636a4fc0cd53dd585bbd72b3d106e717b6d8789d14ed32",
+            "receipt.json": "4e6bde3a2dc06a5ba6985de05df661024ce2a54dabbad540d608d6934b013341",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          }
+        },
+        "binaries": {
+          "console": "5742290324e3f55123004eab65d8a7392a3e471a8ce592b62f2d5cac1161b0a7",
+          "compute": "8f4ca26ead2ddc0457cb76c44e84b008a85e6e20652b98075de38a820289ea19",
+          "dispatcher": "1ea302bd2e6e6134f19f4e06655ee14d97b95e0f2676b67b7a7f73fd3e4f514b",
+          "portal": "51dde8835bfd516f6e56aa3b52e7f437f69699112d0b613300802a1a9505c688"
+        },
+        "logSha256": "dc5819908f9569275a8f221c4944378dcab12cac00869986338d1075ccd9ee7a"
+      }
+    },
+    "W15": {
+      "service": {
+        "status": "passed",
+        "runs": [
+          {
+            "created": "2026-12-30T23:02:02.314Z",
+            "desired": "cancel",
+            "id": "9787096813318363839",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "",
+            "state": "cancelled",
+            "ticks": 0
+          },
+          {
+            "created": "2026-12-30T23:01:42.359Z",
+            "desired": "run",
+            "id": "15026930128860410580",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "acaf1393834cd7ca4ac4a80f56f4050553917a4d29530eb5502116a755cf0c40",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "profiles": [
+          {
+            "binding": "3e7a1d2b763cb51bdadc659844043f030c5fae632f6c8b0fc1cb080fe22d2535",
+            "compatible": true,
+            "engineSha256": "5c8ef1f6b35801ebe6f53befdfa6880f9448e1ba7d05416b7576d83c539b9fb0",
+            "machine": "31",
+            "member": "151",
+            "missing": [],
+            "ok": true,
+            "platform": "Windows",
+            "profileSha256": "ecaa8ed4411891db89e24c4f9519da40fa235fe5bec647d6619be5d0b2a59da0",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "5.15.2",
+            "server": "win",
+            "workspaceId": "fb297624-85ff-48f9-8c05-47ff6b165ec0"
+          },
+          {
+            "binding": "e2c4f3e5c6688fd19743f4fe1c6874ddd59986f081d64098b9dfedd4b9dac7bd",
+            "compatible": true,
+            "engineSha256": "5c8ef1f6b35801ebe6f53befdfa6880f9448e1ba7d05416b7576d83c539b9fb0",
+            "machine": "31",
+            "member": "151",
+            "missing": [],
+            "ok": true,
+            "platform": "Windows",
+            "profileSha256": "ecaa8ed4411891db89e24c4f9519da40fa235fe5bec647d6619be5d0b2a59da0",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "5.15.2",
+            "server": "win",
+            "workspaceId": "2d7d8428-44fc-4cd8-9ddc-c221d07a2b60"
+          },
+          {
+            "binding": "3e7a1d2b763cb51bdadc659844043f030c5fae632f6c8b0fc1cb080fe22d2535",
+            "compatible": true,
+            "engineSha256": "5c8ef1f6b35801ebe6f53befdfa6880f9448e1ba7d05416b7576d83c539b9fb0",
+            "machine": "31",
+            "member": "151",
+            "missing": [],
+            "ok": true,
+            "platform": "Windows",
+            "profileSha256": "ecaa8ed4411891db89e24c4f9519da40fa235fe5bec647d6619be5d0b2a59da0",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "5.15.2",
+            "server": "win",
+            "workspaceId": "fb297624-85ff-48f9-8c05-47ff6b165ec0"
+          }
+        ],
+        "workerPid": 18708,
+        "start": {
+          "server": "win",
+          "binding": "3e7a1d2b763cb51bdadc659844043f030c5fae632f6c8b0fc1cb080fe22d2535",
+          "action": "projectStart",
+          "command": "1de1ac36-51da-4f5f-8573-05da0d940892",
+          "ns": 2,
+          "paused": true,
+          "parentOwner": "",
+          "parentRun": "",
+          "parentReceiptSha256": ""
+        },
+        "resume": {
+          "server": "win",
+          "binding": "3e7a1d2b763cb51bdadc659844043f030c5fae632f6c8b0fc1cb080fe22d2535",
+          "action": "projectResume",
+          "id": "15026930128860410580",
+          "owner": "151",
+          "command": "4fe7b2ab-7543-4ce9-a29a-1bf0de42735c"
+        },
+        "cancel": {
+          "server": "win",
+          "binding": "912d411a00c6ed72e484da98e4f01930f7c9108a7757d010b7a5d072865d1ec9",
+          "action": "projectCancel",
+          "id": "9787096813318363839",
+          "owner": "152",
+          "command": "11abdeb6-ea0c-4ae4-a2f5-d8e57eeb6f96"
+        },
+        "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+        "files": {
+          "submission.json": "0f19c47c5b7a7f9af3c0133ce6987ec4d1dcc90751280cd163d490bcf9f5b7cb",
+          "request.json": "240bd285e1be50420c217610e2f7ff13668d95bbf7ab177de46af6a55d2622c3",
+          "inputs.json": "6a84883207cef7da0f5c08f3cb43ada595d6048463bfc94a07cd7ae6bd0e5240",
+          "receipt.json": "acaf1393834cd7ca4ac4a80f56f4050553917a4d29530eb5502116a755cf0c40",
+          "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+          "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+          "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+          "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+          "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+        },
+        "unavailability": "server_unavailable",
+        "preservedWorker": true,
+        "separateClientKeys": true,
+        "rejected": [
+          "duplicateService",
+          "newMachine",
+          "newWorkspace",
+          "wrongStoreMachine",
+          "foreignLookup",
+          "foreignResume",
+          "missingCommand",
+          "changedSubmission",
+          "damagedIdentity"
+        ],
+        "binaries": {
+          "console": "5c8ef1f6b35801ebe6f53befdfa6880f9448e1ba7d05416b7576d83c539b9fb0",
+          "compute": "55d1e45a23edae38350b0132bb5c85f25d450601a1035942c8daa49359a1fae7",
+          "dispatcher": "4ce08b6c86a8aad2ab1f8f693b3dfb9932410d858495c8cb752fea5a60cf6b71",
+          "portal": "a7735259c4b355acc6c7c2eaf412ba76599f0cee90f8e77de23539a71243339d"
+        },
+        "logSha256": "2c918ff87a9f2d1bfbdc329b0070c9cd843d76cd939fc4b949c89dd98f8080d2"
+      },
+      "link": {
+        "status": "passed",
+        "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+        "records": [
+          {
+            "action": "projectStart",
+            "requestBytes": 33734,
+            "error": "outcome_unknown"
+          },
+          {
+            "action": "projectLookup",
+            "requestBytes": 33657,
+            "error": "server_unavailable"
+          },
+          {
+            "action": "projectPause",
+            "requestBytes": 33680,
+            "error": "outcome_unknown"
+          },
+          {
+            "action": "projectResume",
+            "requestBytes": 33681,
+            "error": "outcome_unknown"
+          },
+          {
+            "action": "projectCancel",
+            "requestBytes": 33681,
+            "error": "outcome_unknown"
+          }
+        ],
+        "offline": "server_unavailable",
+        "binaries": {
+          "dispatcher": "4ce08b6c86a8aad2ab1f8f693b3dfb9932410d858495c8cb752fea5a60cf6b71",
+          "portal": "a7735259c4b355acc6c7c2eaf412ba76599f0cee90f8e77de23539a71243339d",
+          "console": "5c8ef1f6b35801ebe6f53befdfa6880f9448e1ba7d05416b7576d83c539b9fb0"
+        },
+        "logSha256": "2c96ddcfc599371f217b60b43b6eb7b057e9a63228e1dba81f728c8eae73997d"
+      }
+    },
+    "L11": {
+      "service": {
+        "status": "passed",
+        "runs": [
+          {
+            "created": "2026-12-30T23:01:05.781Z",
+            "desired": "cancel",
+            "id": "3100952904500258085",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "",
+            "state": "cancelled",
+            "ticks": 0
+          },
+          {
+            "created": "2026-12-30T23:00:54.392Z",
+            "desired": "run",
+            "id": "16774601190560784892",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "a2cfd7c551d9cced2ab406837f9835fb7ea6edda2c054c01d651ba438b22649c",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "profiles": [
+          {
+            "binding": "c428777dff04b0bd49244987ec990d88376110268dcf86e41950a329d199435d",
+            "compatible": true,
+            "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+            "machine": "31",
+            "member": "151",
+            "missing": [],
+            "ok": true,
+            "platform": "Linux",
+            "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "5.15.3",
+            "server": "win",
+            "workspaceId": "d1a1b8c2-59db-4152-bdd5-b252ffddf679"
+          },
+          {
+            "binding": "22dc83f7a3b5187a84e2dd03cfe6e0bf5ca95846cd451dfabdc0004848b57076",
+            "compatible": true,
+            "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+            "machine": "31",
+            "member": "151",
+            "missing": [],
+            "ok": true,
+            "platform": "Linux",
+            "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "5.15.3",
+            "server": "win",
+            "workspaceId": "c860153b-af62-4f3e-9d45-115014bb99d9"
+          },
+          {
+            "binding": "c428777dff04b0bd49244987ec990d88376110268dcf86e41950a329d199435d",
+            "compatible": true,
+            "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+            "machine": "31",
+            "member": "151",
+            "missing": [],
+            "ok": true,
+            "platform": "Linux",
+            "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "5.15.3",
+            "server": "win",
+            "workspaceId": "d1a1b8c2-59db-4152-bdd5-b252ffddf679"
+          }
+        ],
+        "workerPid": 118307,
+        "start": {
+          "server": "win",
+          "binding": "c428777dff04b0bd49244987ec990d88376110268dcf86e41950a329d199435d",
+          "action": "projectStart",
+          "command": "24dea00f-e5f5-4793-8427-dfd421ec7ef5",
+          "ns": 2,
+          "paused": true,
+          "parentOwner": "",
+          "parentRun": "",
+          "parentReceiptSha256": ""
+        },
+        "resume": {
+          "server": "win",
+          "binding": "c428777dff04b0bd49244987ec990d88376110268dcf86e41950a329d199435d",
+          "action": "projectResume",
+          "id": "16774601190560784892",
+          "owner": "151",
+          "command": "4cea3f52-564c-49b0-9176-adc69e103d03"
+        },
+        "cancel": {
+          "server": "win",
+          "binding": "6239774511f2f350adc6f424befa19201557f0f9db88a39c3ca0f28141e86c98",
+          "action": "projectCancel",
+          "id": "3100952904500258085",
+          "owner": "152",
+          "command": "19e555c8-0c36-491e-8017-2be71168740a"
+        },
+        "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+        "files": {
+          "submission.json": "4fa93df940d63b4595afcb5afb6f694947f31197e3562e42d0dde2591e7c386a",
+          "request.json": "a34df6c01f780ada5fbb70e21c1083f6db506836a88f2b830cf0761487f7d179",
+          "inputs.json": "53f3aa5abf44b60925b996d5889892da9a8368af85f446bb57786caad27a0d71",
+          "receipt.json": "a2cfd7c551d9cced2ab406837f9835fb7ea6edda2c054c01d651ba438b22649c",
+          "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+          "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+          "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+          "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+          "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+        },
+        "unavailability": "server_unavailable",
+        "preservedWorker": true,
+        "separateClientKeys": true,
+        "rejected": [
+          "duplicateService",
+          "newMachine",
+          "newWorkspace",
+          "wrongStoreMachine",
+          "foreignLookup",
+          "foreignResume",
+          "missingCommand",
+          "changedSubmission",
+          "damagedIdentity"
+        ],
+        "binaries": {
+          "console": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+          "compute": "c2856083b052d4143b7b9b06b4c9ce8cb1603c22fd974340de45b95da37e876a",
+          "dispatcher": "770e9b8e489f250f00850f1a62bf2c1f7572ffb789cb16e996c1c9d05687d15d",
+          "portal": "1c0dfbd5f851d1c8624829ddd9715db63c949609b7192e4a6d6a0e81532b7eb9"
+        },
+        "logSha256": "478fe8cf09d6d28309facd47d6edcd69ed5bd0161315bfe32da363192b5d9c61"
+      },
+      "link": {
+        "status": "passed",
+        "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+        "records": [
+          {
+            "action": "projectStart",
+            "requestBytes": 33734,
+            "error": "outcome_unknown"
+          },
+          {
+            "action": "projectLookup",
+            "requestBytes": 33657,
+            "error": "server_unavailable"
+          },
+          {
+            "action": "projectPause",
+            "requestBytes": 33680,
+            "error": "outcome_unknown"
+          },
+          {
+            "action": "projectResume",
+            "requestBytes": 33681,
+            "error": "outcome_unknown"
+          },
+          {
+            "action": "projectCancel",
+            "requestBytes": 33681,
+            "error": "outcome_unknown"
+          }
+        ],
+        "offline": "server_unavailable",
+        "binaries": {
+          "dispatcher": "770e9b8e489f250f00850f1a62bf2c1f7572ffb789cb16e996c1c9d05687d15d",
+          "portal": "1c0dfbd5f851d1c8624829ddd9715db63c949609b7192e4a6d6a0e81532b7eb9",
+          "console": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1"
+        },
+        "logSha256": "a1eed8bdda567798f753c256cd31f78b23c711ffd4143b29c7df14dd98a66451"
+      },
+      "chromium": {
+        "status": "passed",
+        "browser": "chromium",
+        "runs": [
+          {
+            "created": "2026-12-30T23:01:37.532Z",
+            "desired": "run",
+            "id": "2121320019767364712",
+            "ns": 2,
+            "owner": "152",
+            "parentOwner": "151",
+            "parentReceiptSha256": "35319a7e68a2a519cdc0bda864aac3219df8369e7f665d43c2f8ed71c0cb2794",
+            "parentRun": "7849001278249917289",
+            "receiptSha256": "1371f0d4f1ada5cf4e9d312d5ddfeefd4d38e815e6aaebc6faf189aede9fccc3",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T23:01:33.044Z",
+            "desired": "run",
+            "id": "10039016479708119542",
+            "ns": 3,
+            "owner": "151",
+            "parentOwner": "152",
+            "parentReceiptSha256": "c467303a3529ec251c67bd011c4f25583c83133b4b7198257d2edb428cbf035d",
+            "parentRun": "9316352890425777524",
+            "receiptSha256": "2836478b76262ae1434251a0e29cd2998dd442e5ef0b9773eb853178b8d8123b",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T23:01:25.835Z",
+            "desired": "run",
+            "id": "9316352890425777524",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "c467303a3529ec251c67bd011c4f25583c83133b4b7198257d2edb428cbf035d",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T23:01:21.343Z",
+            "desired": "run",
+            "id": "7849001278249917289",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "35319a7e68a2a519cdc0bda864aac3219df8369e7f665d43c2f8ed71c0cb2794",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "recovery": [
+          {
+            "owner": "151",
+            "command": "c63c6f17-9a47-41cd-8910-f98f44bd0dd6",
+            "id": "7849001278249917289",
+            "lookupStatus": 200,
+            "dropped": "response",
+            "bodySha256": "8764a98f33f05df82293f67b60910602930440bd358e2250157a3dcc18768c71",
+            "explicitRetries": 0
+          },
+          {
+            "owner": "152",
+            "command": "fb98a598-5348-4186-8dee-38da05393514",
+            "id": "9316352890425777524",
+            "lookupStatus": 409,
+            "dropped": "request",
+            "bodySha256": "54bc8da9c10f4fe7af0062daf96d517fdf983992f363d777f9ba217c40b85b2f",
+            "explicitRetries": 1
+          }
+        ],
+        "personal": [
+          {
+            "measured": true,
+            "marks": [
+              913,
+              924
+            ],
+            "sha256": "7fd22a33c7e2613dfe98a3d690d4d039d6a4322fd19ea4546f652a9702175358"
+          },
+          {
+            "measured": false,
+            "marks": [
+              null,
+              895
+            ],
+            "sha256": "817bc02157b04e764c53a5a788a941937de3d8409b7e7d8d9070fad298633907"
+          }
+        ],
+        "commands": [
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "6a798ae3ad37efecc330d1d4ea53a973d81d8825cd364cd7517314bf2b169e2a",
+            "command": "c63c6f17-9a47-41cd-8910-f98f44bd0dd6",
+            "ns": 2,
+            "paused": true,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectResume",
+            "server": "win",
+            "binding": "6a798ae3ad37efecc330d1d4ea53a973d81d8825cd364cd7517314bf2b169e2a",
+            "owner": "151",
+            "id": "7849001278249917289",
+            "command": "c8e2fa86-f40e-4a5b-ae53-627b7fb491a5"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "6a798ae3ad37efecc330d1d4ea53a973d81d8825cd364cd7517314bf2b169e2a",
+            "command": "edb04621-f90e-4faa-a4bd-1f2a1f9aefd5",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "152",
+            "parentRun": "9316352890425777524",
+            "parentReceiptSha256": "c467303a3529ec251c67bd011c4f25583c83133b4b7198257d2edb428cbf035d"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "82c81b27630901ae43da8c6f9fa7db642c410397163fbcc3fd732b9efdd4109e",
+            "command": "fb98a598-5348-4186-8dee-38da05393514",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "82c81b27630901ae43da8c6f9fa7db642c410397163fbcc3fd732b9efdd4109e",
+            "command": "fb98a598-5348-4186-8dee-38da05393514",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "82c81b27630901ae43da8c6f9fa7db642c410397163fbcc3fd732b9efdd4109e",
+            "command": "208cbb91-93ac-4c53-adb7-5e629de94128",
+            "ns": 2,
+            "paused": false,
+            "parentOwner": "151",
+            "parentRun": "7849001278249917289",
+            "parentReceiptSha256": "35319a7e68a2a519cdc0bda864aac3219df8369e7f665d43c2f8ed71c0cb2794"
+          }
+        ],
+        "screenshots": {
+          "chromium-shared-recovery-unknown-320.png": "fb2747fee313fa3a81ca868f58d68a1281ac0ad422ab200a640bcc92c7f92a69",
+          "chromium-shared-recovery-missing-320.png": "d2694a41fee47616db5518709caa4bed36313d4be3e11e0344e6aa0dec622d85"
+        },
+        "files": {
+          "2121320019767364712": {
+            "submission.json": "11afe3fcc7af1bda29c8cebce7b48326656f12a5ca185975200b46e6a40802ae",
+            "request.json": "8e5df576ff328bc00596f699b4621b5975f4227feca7ce8229822db295e49ac3",
+            "inputs.json": "8fe766b70eaea32c75cab8f66d67e806e38354defb02b47787cf6ecd95402d20",
+            "receipt.json": "1371f0d4f1ada5cf4e9d312d5ddfeefd4d38e815e6aaebc6faf189aede9fccc3",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "10039016479708119542": {
+            "submission.json": "6dfd6096d69da7c8314310de18c8a6da6131e05a2fde7b36d0378e7460ac91a7",
+            "request.json": "343261aa11282e189e1a5764520986911a53df1f1cefb9104215e8c48b832906",
+            "inputs.json": "1d89c77af010a2f03628bb8a0c3edb1a98703cae77ad860511b98a34f55d88e2",
+            "receipt.json": "2836478b76262ae1434251a0e29cd2998dd442e5ef0b9773eb853178b8d8123b",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "9316352890425777524": {
+            "submission.json": "792a8c5a5320f7f5c5254e2aedb08fb0307e912d3b65c4d9233ca299c0dcaaf2",
+            "request.json": "50d5d26a35b5fe4d7d64b144d0a36a153cb5b9dda7d4b806db8e5ba5bd7bb6c4",
+            "inputs.json": "381398ac4e74b1e6f12047cb423ec821767065915127e7960b67405c23c12f82",
+            "receipt.json": "c467303a3529ec251c67bd011c4f25583c83133b4b7198257d2edb428cbf035d",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "7849001278249917289": {
+            "submission.json": "08d538e786099d5e6e48c04c7c459618770123bc1ae2e5b419affb766a412b84",
+            "request.json": "ddc4d187b51729e019ed8a93f621427905317860a52b7d1501400019b21b22a2",
+            "inputs.json": "952c8d046f98da95ff4febf6c82ad88ca55a29548bc403ff12b04490343b6c1a",
+            "receipt.json": "35319a7e68a2a519cdc0bda864aac3219df8369e7f665d43c2f8ed71c0cb2794",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          }
+        },
+        "binaries": {
+          "console": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+          "compute": "c2856083b052d4143b7b9b06b4c9ce8cb1603c22fd974340de45b95da37e876a",
+          "dispatcher": "770e9b8e489f250f00850f1a62bf2c1f7572ffb789cb16e996c1c9d05687d15d",
+          "portal": "1c0dfbd5f851d1c8624829ddd9715db63c949609b7192e4a6d6a0e81532b7eb9"
+        },
+        "logSha256": "83a362c7923274d54f1d0cb3a5d57aba61e504ae9ec0bbd01a26bb5ea437f367"
+      },
+      "firefox": {
+        "status": "passed",
+        "browser": "firefox",
+        "runs": [
+          {
+            "created": "2026-12-30T23:02:07.143Z",
+            "desired": "run",
+            "id": "17701702279239268225",
+            "ns": 2,
+            "owner": "152",
+            "parentOwner": "151",
+            "parentReceiptSha256": "35a7154c7f574a8dd9ae9f5775367c0b094df0f0678face742bb341f9b76fccd",
+            "parentRun": "5192354465512525206",
+            "receiptSha256": "7d5d587487a50828ede62fec886704168587cbb858bd4be6c7d6ae3acd5417c4",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T23:02:02.567Z",
+            "desired": "run",
+            "id": "2483013884804308735",
+            "ns": 3,
+            "owner": "151",
+            "parentOwner": "152",
+            "parentReceiptSha256": "0073e1ddfa0ebe74a0688c5fc8660a839982020fd70c98a112e88fb9aa9cfc23",
+            "parentRun": "17277693772617501880",
+            "receiptSha256": "b7e9d8bb3cffd9d8228283bd842d2d322e816607d449ad8a56a8632be479ad68",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T23:01:54.902Z",
+            "desired": "run",
+            "id": "17277693772617501880",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "0073e1ddfa0ebe74a0688c5fc8660a839982020fd70c98a112e88fb9aa9cfc23",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T23:01:50.111Z",
+            "desired": "run",
+            "id": "5192354465512525206",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "35a7154c7f574a8dd9ae9f5775367c0b094df0f0678face742bb341f9b76fccd",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "recovery": [
+          {
+            "owner": "151",
+            "command": "ef889a72-e930-45ba-a94c-e41661dc0d72",
+            "id": "5192354465512525206",
+            "lookupStatus": 200,
+            "dropped": "response",
+            "bodySha256": "c8a12529a5ea0ccddc2649ab3f7794ae4fbc79f5a21db64ff323849c3f756f47",
+            "explicitRetries": 0
+          },
+          {
+            "owner": "152",
+            "command": "8bbcb73e-21b0-4470-bb78-793a67f95e49",
+            "id": "17277693772617501880",
+            "lookupStatus": 409,
+            "dropped": "request",
+            "bodySha256": "e6478303729bb236c97ab2bc68aa3e8b33dd3ca748bf278c6a6922b846b941dd",
+            "explicitRetries": 1
+          }
+        ],
+        "personal": [
+          {
+            "measured": true,
+            "marks": [
+              913,
+              924
+            ],
+            "sha256": "7fd22a33c7e2613dfe98a3d690d4d039d6a4322fd19ea4546f652a9702175358"
+          },
+          {
+            "measured": false,
+            "marks": [
+              null,
+              895
+            ],
+            "sha256": "817bc02157b04e764c53a5a788a941937de3d8409b7e7d8d9070fad298633907"
+          }
+        ],
+        "commands": [
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "8d8fec56bcf54d0b09f7535febd707bb1c67dc2476e557efdc6b40cd002b0b0c",
+            "command": "ef889a72-e930-45ba-a94c-e41661dc0d72",
+            "ns": 2,
+            "paused": true,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectResume",
+            "server": "win",
+            "binding": "8d8fec56bcf54d0b09f7535febd707bb1c67dc2476e557efdc6b40cd002b0b0c",
+            "owner": "151",
+            "id": "5192354465512525206",
+            "command": "9f538329-f162-4711-862d-2cdb0c37a419"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "8d8fec56bcf54d0b09f7535febd707bb1c67dc2476e557efdc6b40cd002b0b0c",
+            "command": "b0d159f9-6841-41e0-bec6-96503348fa03",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "152",
+            "parentRun": "17277693772617501880",
+            "parentReceiptSha256": "0073e1ddfa0ebe74a0688c5fc8660a839982020fd70c98a112e88fb9aa9cfc23"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "d67f87d12092264c741c121bdd9ffcef58c36220af528460688dc7ea1d0b71e8",
+            "command": "8bbcb73e-21b0-4470-bb78-793a67f95e49",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "d67f87d12092264c741c121bdd9ffcef58c36220af528460688dc7ea1d0b71e8",
+            "command": "8bbcb73e-21b0-4470-bb78-793a67f95e49",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "d67f87d12092264c741c121bdd9ffcef58c36220af528460688dc7ea1d0b71e8",
+            "command": "14bb079f-e9b8-4048-b5d9-32561f3cdc7a",
+            "ns": 2,
+            "paused": false,
+            "parentOwner": "151",
+            "parentRun": "5192354465512525206",
+            "parentReceiptSha256": "35a7154c7f574a8dd9ae9f5775367c0b094df0f0678face742bb341f9b76fccd"
+          }
+        ],
+        "screenshots": {
+          "firefox-shared-recovery-unknown-320.png": "2a07af60421f671d4e4c9bca31909b5a942abe82cda1355c006a2a680e17d20b",
+          "firefox-shared-recovery-missing-320.png": "f947c617b76c8e3991157c19e1f4c75f2fa24a6aba98ea825a44d6f468960f45"
+        },
+        "files": {
+          "17701702279239268225": {
+            "submission.json": "c4736cb0783600bfd8f5808960461490510df78a61f2fee8855f2da567cf3792",
+            "request.json": "5b160e3792b86b935b21fe90561bb424486eef6ae4dec55d29b26472e068d3bb",
+            "inputs.json": "84a97ced4b896aee79f4d8615cafab2388f39bcb97b9a8246894935cbdbcd769",
+            "receipt.json": "7d5d587487a50828ede62fec886704168587cbb858bd4be6c7d6ae3acd5417c4",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "2483013884804308735": {
+            "submission.json": "9385411f7bd51c2b2860aedee24c69545b3753ed6780e37cc4b88fd9517f21f0",
+            "request.json": "00a5aaf1fe1269dc1fd80f6532e1c3f63ae4d4763dfef77b89e27021b5a227c9",
+            "inputs.json": "7487327328f111c60772eaa7092e0176c82a59ec1298f60bca9cf6d3d4168241",
+            "receipt.json": "b7e9d8bb3cffd9d8228283bd842d2d322e816607d449ad8a56a8632be479ad68",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "17277693772617501880": {
+            "submission.json": "ab66a1e73b95d5a277d8e96234dbab0a028aa003342f6cab8f1faa4902e90516",
+            "request.json": "d5c26c67b4b6efcec975be950d7299cdf52271e86bc93651a5d64103b61354cf",
+            "inputs.json": "eb631b956c98d6a30d400fb8c564ed0eb53a41fa8345d60b30c7f4a76b955a27",
+            "receipt.json": "0073e1ddfa0ebe74a0688c5fc8660a839982020fd70c98a112e88fb9aa9cfc23",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "5192354465512525206": {
+            "submission.json": "8b16613a44a9386d16d7bc9836a0f8950b01b715f925bf50b22b8f66eba5ed87",
+            "request.json": "924352d88259f5aaa7318f44057d30d61662bb8ee53d116ee843b50c950999a5",
+            "inputs.json": "fdddba1570e3f979f2b108c6cc307e5509f6af5914216b7b61aa20322c1c6ff8",
+            "receipt.json": "35a7154c7f574a8dd9ae9f5775367c0b094df0f0678face742bb341f9b76fccd",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          }
+        },
+        "binaries": {
+          "console": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+          "compute": "c2856083b052d4143b7b9b06b4c9ce8cb1603c22fd974340de45b95da37e876a",
+          "dispatcher": "770e9b8e489f250f00850f1a62bf2c1f7572ffb789cb16e996c1c9d05687d15d",
+          "portal": "1c0dfbd5f851d1c8624829ddd9715db63c949609b7192e4a6d6a0e81532b7eb9"
+        },
+        "logSha256": "a5af4ced87c94ff2350d8349b245d5737447ee1de128b76311c4b41fb66ab66b"
+      }
+    },
+    "L12": {
+      "service": {
+        "status": "passed",
+        "runs": [
+          {
+            "created": "2026-12-30T23:01:23.838Z",
+            "desired": "cancel",
+            "id": "8317090356648781069",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "",
+            "state": "cancelled",
+            "ticks": 0
+          },
+          {
+            "created": "2026-12-30T23:01:07.543Z",
+            "desired": "run",
+            "id": "6954147249757566828",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "7035e83fe28d26ba28ba2c4f45e9342a6a86b53d39b072c4e05370d28a75f448",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "profiles": [
+          {
+            "binding": "692045c182406e8ecffe386ccf61a50c0cbace5c8374e77bd87ee4d5ce298c4b",
+            "compatible": true,
+            "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+            "machine": "31",
+            "member": "151",
+            "missing": [],
+            "ok": true,
+            "platform": "Linux",
+            "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "6.2.4",
+            "server": "win",
+            "workspaceId": "d508b1a3-51bc-4d4e-8bfd-5900d90180d0"
+          },
+          {
+            "binding": "77d4817bc21b735cdf25f19d7e10202ef50fab055f0db681f4ec33e7bdc8c53d",
+            "compatible": true,
+            "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+            "machine": "31",
+            "member": "151",
+            "missing": [],
+            "ok": true,
+            "platform": "Linux",
+            "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "6.2.4",
+            "server": "win",
+            "workspaceId": "c23df923-8be0-49e5-aca8-4448f2bb3817"
+          },
+          {
+            "binding": "692045c182406e8ecffe386ccf61a50c0cbace5c8374e77bd87ee4d5ce298c4b",
+            "compatible": true,
+            "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+            "machine": "31",
+            "member": "151",
+            "missing": [],
+            "ok": true,
+            "platform": "Linux",
+            "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "qt": "6.2.4",
+            "server": "win",
+            "workspaceId": "d508b1a3-51bc-4d4e-8bfd-5900d90180d0"
+          }
+        ],
+        "workerPid": 3920969,
+        "start": {
+          "server": "win",
+          "binding": "692045c182406e8ecffe386ccf61a50c0cbace5c8374e77bd87ee4d5ce298c4b",
+          "action": "projectStart",
+          "command": "65f2820f-dc02-4a1d-a88f-de8421bc50f9",
+          "ns": 2,
+          "paused": true,
+          "parentOwner": "",
+          "parentRun": "",
+          "parentReceiptSha256": ""
+        },
+        "resume": {
+          "server": "win",
+          "binding": "692045c182406e8ecffe386ccf61a50c0cbace5c8374e77bd87ee4d5ce298c4b",
+          "action": "projectResume",
+          "id": "6954147249757566828",
+          "owner": "151",
+          "command": "6c4a2280-3114-488e-b125-5ede16b297e5"
+        },
+        "cancel": {
+          "server": "win",
+          "binding": "1f2855229ce0c2314d58fdc1aff00b6f9209465d0a6af7569274053fecaef378",
+          "action": "projectCancel",
+          "id": "8317090356648781069",
+          "owner": "152",
+          "command": "42bed8fb-33d5-41b2-8423-15fb0e3d0755"
+        },
+        "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+        "files": {
+          "submission.json": "4a696772c77f90bc35b9c5e42df1b9662bd58267a9b198266e133db4e4bc3a3c",
+          "request.json": "61870448d0b43365848257b7c024365529cf94352852fed1007126b82b3f79c5",
+          "inputs.json": "1ba822c7ce443e6b8cd67b97612e89c7029beac4224ac9a6052d97b7046dea5f",
+          "receipt.json": "7035e83fe28d26ba28ba2c4f45e9342a6a86b53d39b072c4e05370d28a75f448",
+          "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+          "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+          "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+          "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+          "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+        },
+        "unavailability": "server_unavailable",
+        "preservedWorker": true,
+        "separateClientKeys": true,
+        "rejected": [
+          "duplicateService",
+          "newMachine",
+          "newWorkspace",
+          "wrongStoreMachine",
+          "foreignLookup",
+          "foreignResume",
+          "missingCommand",
+          "changedSubmission",
+          "damagedIdentity"
+        ],
+        "binaries": {
+          "console": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+          "compute": "c1e9debb4569823615c6225f9f3da5dcf453f3d758b30d2a140087f1b8f48552",
+          "dispatcher": "4281f5d211c0f7a513b5df3568c82e5f0bbdceba7b68d0c76e434f249c27cb53",
+          "portal": "cd0e419cbb102f52b05258ddf996416c3c065ac4f2753a00864f8b56a735dd4a"
+        },
+        "logSha256": "f149fb410ebc73a69b54d04cbe6c7e1e933ded43605ee4ead516520e0119dc94"
+      },
+      "link": {
+        "status": "passed",
+        "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+        "records": [
+          {
+            "action": "projectStart",
+            "requestBytes": 33734,
+            "error": "outcome_unknown"
+          },
+          {
+            "action": "projectLookup",
+            "requestBytes": 33657,
+            "error": "server_unavailable"
+          },
+          {
+            "action": "projectPause",
+            "requestBytes": 33680,
+            "error": "outcome_unknown"
+          },
+          {
+            "action": "projectResume",
+            "requestBytes": 33681,
+            "error": "outcome_unknown"
+          },
+          {
+            "action": "projectCancel",
+            "requestBytes": 33681,
+            "error": "outcome_unknown"
+          }
+        ],
+        "offline": "server_unavailable",
+        "binaries": {
+          "dispatcher": "4281f5d211c0f7a513b5df3568c82e5f0bbdceba7b68d0c76e434f249c27cb53",
+          "portal": "cd0e419cbb102f52b05258ddf996416c3c065ac4f2753a00864f8b56a735dd4a",
+          "console": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6"
+        },
+        "logSha256": "e12ca9ed117110944034ae1264d86dc0c05fa9f0183d4e71caa9242a093fe81b"
+      },
+      "chromium": {
+        "status": "passed",
+        "browser": "chromium",
+        "runs": [
+          {
+            "created": "2026-12-30T23:02:06.079Z",
+            "desired": "run",
+            "id": "11541040668316433840",
+            "ns": 2,
+            "owner": "152",
+            "parentOwner": "151",
+            "parentReceiptSha256": "c0657394c709497f48a3d7913eb7a2830d71da37f339d6f940e8e173b422c79b",
+            "parentRun": "9671833059968669071",
+            "receiptSha256": "8574fa63ca0c349d903b8e97ce9c109cb319850aa1df8b2d2ca1d4a745808d20",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T23:02:01.423Z",
+            "desired": "run",
+            "id": "5325669423431992885",
+            "ns": 3,
+            "owner": "151",
+            "parentOwner": "152",
+            "parentReceiptSha256": "a57e40217aac3ad62458fc3c2701abaa70f13aa31e127043c8deb07ad5daf825",
+            "parentRun": "1443683914674185168",
+            "receiptSha256": "4115312b15b94fe31766f9f7507d792f076b942d5a4e139e86c70e6cf1c5819d",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T23:01:53.076Z",
+            "desired": "run",
+            "id": "1443683914674185168",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "a57e40217aac3ad62458fc3c2701abaa70f13aa31e127043c8deb07ad5daf825",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T23:01:45.315Z",
+            "desired": "run",
+            "id": "9671833059968669071",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "c0657394c709497f48a3d7913eb7a2830d71da37f339d6f940e8e173b422c79b",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "recovery": [
+          {
+            "owner": "151",
+            "command": "dc3cd3e7-4540-47f3-a21c-ac376bb7677b",
+            "id": "9671833059968669071",
+            "lookupStatus": 200,
+            "dropped": "response",
+            "bodySha256": "9f37915927e7396258b2fff782dd9bc38cb552e7caabb82e6401c30a788b41bb",
+            "explicitRetries": 0
+          },
+          {
+            "owner": "152",
+            "command": "0de35a89-1a9e-4167-8aa2-8bf2d8d21ef2",
+            "id": "1443683914674185168",
+            "lookupStatus": 409,
+            "dropped": "request",
+            "bodySha256": "aa4aa6bd7c776c0f4b3a51a2b4b67238fb5c09636583a1efd0a4b56e6cdcb611",
+            "explicitRetries": 1
+          }
+        ],
+        "personal": [
+          {
+            "measured": true,
+            "marks": [
+              913,
+              924
+            ],
+            "sha256": "7fd22a33c7e2613dfe98a3d690d4d039d6a4322fd19ea4546f652a9702175358"
+          },
+          {
+            "measured": false,
+            "marks": [
+              null,
+              895
+            ],
+            "sha256": "817bc02157b04e764c53a5a788a941937de3d8409b7e7d8d9070fad298633907"
+          }
+        ],
+        "commands": [
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "7eb568a74a5b76742b589f718fbaf306eebade1aa05fc1b2d64f154bfecdcbf2",
+            "command": "dc3cd3e7-4540-47f3-a21c-ac376bb7677b",
+            "ns": 2,
+            "paused": true,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectResume",
+            "server": "win",
+            "binding": "7eb568a74a5b76742b589f718fbaf306eebade1aa05fc1b2d64f154bfecdcbf2",
+            "owner": "151",
+            "id": "9671833059968669071",
+            "command": "53694af0-682e-4085-a92f-584509f7819c"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "7eb568a74a5b76742b589f718fbaf306eebade1aa05fc1b2d64f154bfecdcbf2",
+            "command": "a3b6a06a-afeb-47b9-b9b1-53f8eab37b6a",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "152",
+            "parentRun": "1443683914674185168",
+            "parentReceiptSha256": "a57e40217aac3ad62458fc3c2701abaa70f13aa31e127043c8deb07ad5daf825"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "c59f20366e7f8afbe7744889cd28532d2408a067d409ec8de745be7a3173e300",
+            "command": "0de35a89-1a9e-4167-8aa2-8bf2d8d21ef2",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "c59f20366e7f8afbe7744889cd28532d2408a067d409ec8de745be7a3173e300",
+            "command": "0de35a89-1a9e-4167-8aa2-8bf2d8d21ef2",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "c59f20366e7f8afbe7744889cd28532d2408a067d409ec8de745be7a3173e300",
+            "command": "fb0a7e6d-dce3-4f94-8c4b-dcfe280a0484",
+            "ns": 2,
+            "paused": false,
+            "parentOwner": "151",
+            "parentRun": "9671833059968669071",
+            "parentReceiptSha256": "c0657394c709497f48a3d7913eb7a2830d71da37f339d6f940e8e173b422c79b"
+          }
+        ],
+        "screenshots": {
+          "chromium-shared-recovery-unknown-320.png": "d3173767404530ae3242ae5c11ea85a068e0a0b92dcdb8434ac20164f9d5bd72",
+          "chromium-shared-recovery-missing-320.png": "f995053af506cb7433222e2b11c019e0837deb778eb1812a78c85e88cf6c83fe"
+        },
+        "files": {
+          "11541040668316433840": {
+            "submission.json": "243ab6558f4b328bc3ed994817dd46e7d08ba50ef628cfdd8a9c722185cc6569",
+            "request.json": "e69c594c6f74530101cedc1f501ea537df3ea34b603d5236fc1b6c95749c2fca",
+            "inputs.json": "db326d86d583bb7dd4ce4b37b4f0db4965ae3ec1306b9fb4637c648cf005c02d",
+            "receipt.json": "8574fa63ca0c349d903b8e97ce9c109cb319850aa1df8b2d2ca1d4a745808d20",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "5325669423431992885": {
+            "submission.json": "90f5074dc24dc88f01882a83e7c1c8bb1bdbde397f200504c2a6099398e1b38b",
+            "request.json": "044db086ebbb85697ca1f9f6733e4142251b43306627dc6376629d1432a71d67",
+            "inputs.json": "12911cdfc22653dba5bcc48ee6b91ba5ef5db615ef6315ba11019a330b6442f3",
+            "receipt.json": "4115312b15b94fe31766f9f7507d792f076b942d5a4e139e86c70e6cf1c5819d",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "1443683914674185168": {
+            "submission.json": "62e77bffd8063eb898faeff0f5209d84cdf1880c23343fc2ca122da3c52cfa3b",
+            "request.json": "b62c07538e5a7413fb241a5750a307bbefd035e69ef834596534132cb660eddf",
+            "inputs.json": "fab121903b72c7ddce2ed0d843e379add93b44db207b768712ba4882727536d4",
+            "receipt.json": "a57e40217aac3ad62458fc3c2701abaa70f13aa31e127043c8deb07ad5daf825",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "9671833059968669071": {
+            "submission.json": "c3e6767ccf0c099836f0fbe46349d79f6bd81041712f7f7d27f40a69405ef610",
+            "request.json": "f4469938bcaead4f02fc252a217c38d909ec454c42d5f1b34d16e207f13c3908",
+            "inputs.json": "56bf343afaf4cc2ab5d195144e63e53b1ec4a5b034d0b84c3839e65b6632b58e",
+            "receipt.json": "c0657394c709497f48a3d7913eb7a2830d71da37f339d6f940e8e173b422c79b",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          }
+        },
+        "binaries": {
+          "console": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+          "compute": "c1e9debb4569823615c6225f9f3da5dcf453f3d758b30d2a140087f1b8f48552",
+          "dispatcher": "4281f5d211c0f7a513b5df3568c82e5f0bbdceba7b68d0c76e434f249c27cb53",
+          "portal": "cd0e419cbb102f52b05258ddf996416c3c065ac4f2753a00864f8b56a735dd4a"
+        },
+        "logSha256": "14a817a76dc81a8a52b8fd390092af3c60b95d83e76112132d297e9aafa89953"
+      },
+      "firefox": {
+        "status": "passed",
+        "browser": "firefox",
+        "runs": [
+          {
+            "created": "2026-12-30T23:02:44.993Z",
+            "desired": "run",
+            "id": "17141130053591279177",
+            "ns": 2,
+            "owner": "152",
+            "parentOwner": "151",
+            "parentReceiptSha256": "a3960b3795241ed81b32e94b56fcf40f86e5d80a5460b70fc166d3f37aee4361",
+            "parentRun": "6885836292350445475",
+            "receiptSha256": "4f7851abf5ede8da1aaf7f93531c848fe4034dc6b463f6d594e4b55aa420cdbd",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T23:02:40.015Z",
+            "desired": "run",
+            "id": "13249544854335681205",
+            "ns": 3,
+            "owner": "151",
+            "parentOwner": "152",
+            "parentReceiptSha256": "c7f65fc21d6461ecad0cc503d6a26fccab5144e4f4c35a16d06406cb6af8d620",
+            "parentRun": "11899444030764422033",
+            "receiptSha256": "1e8b0460fbdd4916be28976a50521d7df799e4a098214279e6dafe2bbb3724e8",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T23:02:31.674Z",
+            "desired": "run",
+            "id": "11899444030764422033",
+            "ns": 3,
+            "owner": "152",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "c7f65fc21d6461ecad0cc503d6a26fccab5144e4f4c35a16d06406cb6af8d620",
+            "state": "completed",
+            "ticks": 3200
+          },
+          {
+            "created": "2026-12-30T23:02:23.183Z",
+            "desired": "run",
+            "id": "6885836292350445475",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "a3960b3795241ed81b32e94b56fcf40f86e5d80a5460b70fc166d3f37aee4361",
+            "state": "completed",
+            "ticks": 3200
+          }
+        ],
+        "recovery": [
+          {
+            "owner": "151",
+            "command": "a2cec68b-74ef-40d2-8c63-82c3522acced",
+            "id": "6885836292350445475",
+            "lookupStatus": 200,
+            "dropped": "response",
+            "bodySha256": "7e0025217c5f4e2f903d81d709f38e0440e9d858cd1a5b5c08421ff325b41186",
+            "explicitRetries": 0
+          },
+          {
+            "owner": "152",
+            "command": "9bda907e-341c-45a0-b12c-05c3875adb27",
+            "id": "11899444030764422033",
+            "lookupStatus": 409,
+            "dropped": "request",
+            "bodySha256": "0667b4f155e593920028a95ace888c1f61caa9620d5e5bf31c386479a148046f",
+            "explicitRetries": 1
+          }
+        ],
+        "personal": [
+          {
+            "measured": true,
+            "marks": [
+              913,
+              924
+            ],
+            "sha256": "7fd22a33c7e2613dfe98a3d690d4d039d6a4322fd19ea4546f652a9702175358"
+          },
+          {
+            "measured": false,
+            "marks": [
+              null,
+              895
+            ],
+            "sha256": "817bc02157b04e764c53a5a788a941937de3d8409b7e7d8d9070fad298633907"
+          }
+        ],
+        "commands": [
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "613f48e0f8543ba1e9f4cb18538590e2f332182dbaddf7f010bc2193d3e8d963",
+            "command": "a2cec68b-74ef-40d2-8c63-82c3522acced",
+            "ns": 2,
+            "paused": true,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectResume",
+            "server": "win",
+            "binding": "613f48e0f8543ba1e9f4cb18538590e2f332182dbaddf7f010bc2193d3e8d963",
+            "owner": "151",
+            "id": "6885836292350445475",
+            "command": "5653c942-1f85-497b-aab4-5a80b4830b8a"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "613f48e0f8543ba1e9f4cb18538590e2f332182dbaddf7f010bc2193d3e8d963",
+            "command": "769bf027-d6a7-45ae-a9e5-afae81d7c37b",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "152",
+            "parentRun": "11899444030764422033",
+            "parentReceiptSha256": "c7f65fc21d6461ecad0cc503d6a26fccab5144e4f4c35a16d06406cb6af8d620"
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "4e2f273c268fd1d873aba716ef16e379605675f90b58e38c72914144491c67f5",
+            "command": "9bda907e-341c-45a0-b12c-05c3875adb27",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "4e2f273c268fd1d873aba716ef16e379605675f90b58e38c72914144491c67f5",
+            "command": "9bda907e-341c-45a0-b12c-05c3875adb27",
+            "ns": 3,
+            "paused": false,
+            "parentOwner": "",
+            "parentRun": "",
+            "parentReceiptSha256": ""
+          },
+          {
+            "action": "projectStart",
+            "server": "win",
+            "binding": "4e2f273c268fd1d873aba716ef16e379605675f90b58e38c72914144491c67f5",
+            "command": "e9298108-82a7-421c-afe0-8165eff71434",
+            "ns": 2,
+            "paused": false,
+            "parentOwner": "151",
+            "parentRun": "6885836292350445475",
+            "parentReceiptSha256": "a3960b3795241ed81b32e94b56fcf40f86e5d80a5460b70fc166d3f37aee4361"
+          }
+        ],
+        "screenshots": {
+          "firefox-shared-recovery-unknown-320.png": "deb84a6e54550721904f2434c4cbfa2129c3d9ba458bb2217e8013b8b7d5aeaa",
+          "firefox-shared-recovery-missing-320.png": "8b22eded31669788bb54f172efd509072883587c3d881e772ee6e684f9d4c227"
+        },
+        "files": {
+          "17141130053591279177": {
+            "submission.json": "455814e28566314a5313ab2683c7e3fe3ef05c9f47c419fa3263226331a728b3",
+            "request.json": "e00453519a5288fcd4bdfa95b7db22039727b2dc5567ab265814b3d74acba00c",
+            "inputs.json": "e58b4c4c5b1cc30b3fb8fff3f0bf7800e247e9a0082e14130e40e3108c1e1561",
+            "receipt.json": "4f7851abf5ede8da1aaf7f93531c848fe4034dc6b463f6d594e4b55aa420cdbd",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "13249544854335681205": {
+            "submission.json": "3fc78ffabc8b607ddf5e8bf7f9b1c0c9d4f7252a102d598dae02c1d771d0b2e8",
+            "request.json": "0b94ee0770e33c1a1949425869361cf3daff2c8751dee6295a2321a95cd6d06e",
+            "inputs.json": "706ff1372d86546adcc4641fb2c2c11d3b75aa4756e80b3f8ed040ce53bce0b9",
+            "receipt.json": "1e8b0460fbdd4916be28976a50521d7df799e4a098214279e6dafe2bbb3724e8",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "11899444030764422033": {
+            "submission.json": "f6f4b459ac4b2c582f3b54f5fc4a2fb2307fd446a6f4c09c0b3c4fd5225b095b",
+            "request.json": "7db4a0646d96bf212c948442b02a3d301c2041e93dacae6730cd3e3590cc1fe6",
+            "inputs.json": "355fa98488cbe4b3c9e31d35b89ee5ae1858d0c6a92da2a799f068686c2d373b",
+            "receipt.json": "c7f65fc21d6461ecad0cc503d6a26fccab5144e4f4c35a16d06406cb6af8d620",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+            "snapshot/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          },
+          "6885836292350445475": {
+            "submission.json": "2e4b76e230d0f5e89057c8c1bc4830a792242c915e5239a3ab17812aacef2a4c",
+            "request.json": "93c8f404ff0bd16982158f166c813fe8d9d035650aeb6176ccfdfc493644673a",
+            "inputs.json": "d4f1b5104f9a92d828c7902700060ca0944e00f24f79ccfac673b0d5cc7607f6",
+            "receipt.json": "a3960b3795241ed81b32e94b56fcf40f86e5d80a5460b70fc166d3f37aee4361",
+            "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+          }
+        },
+        "binaries": {
+          "console": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+          "compute": "c1e9debb4569823615c6225f9f3da5dcf453f3d758b30d2a140087f1b8f48552",
+          "dispatcher": "4281f5d211c0f7a513b5df3568c82e5f0bbdceba7b68d0c76e434f249c27cb53",
+          "portal": "cd0e419cbb102f52b05258ddf996416c3c065ac4f2753a00864f8b56a735dd4a"
+        },
+        "logSha256": "78895d4ea72d7793a4cbd230d78c7df1afcfde8eabb4886eed115fa515e86c79"
+      }
+    }
+  },
+  "transitions": [
+    {
+      "server": "11",
+      "client": "12",
+      "profile": {
+        "binding": "1e7694fe6fb64bd8b13dfec4e0f3b0b48fff83d9e2f77c0afac523c937829c2e",
+        "compatible": true,
+        "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+        "machine": "11",
+        "member": "151",
+        "missing": [],
+        "ok": true,
+        "platform": "Linux",
+        "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+        "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+        "qt": "5.15.3",
+        "server": "win",
+        "workspaceId": "74e71315-b1bd-4e21-8ff3-b9429585157f"
+      },
+      "paused": {
+        "created": "2026-12-30T23:02:10.022Z",
+        "desired": "pause",
+        "id": "12630100665220690934",
+        "ns": 2,
+        "owner": "151",
+        "parentOwner": "",
+        "parentReceiptSha256": "",
+        "parentRun": "",
+        "receiptSha256": "",
+        "state": "paused",
+        "ticks": 0
+      },
+      "pid": 119944,
+      "start": {
+        "server": "win",
+        "binding": "1e7694fe6fb64bd8b13dfec4e0f3b0b48fff83d9e2f77c0afac523c937829c2e",
+        "action": "projectStart",
+        "command": "ac41d9da-60eb-4e8a-8603-601c14f2a572",
+        "ns": 2,
+        "paused": true,
+        "parentOwner": "",
+        "parentRun": "",
+        "parentReceiptSha256": ""
+      },
+      "second": {
+        "profile": {
+          "binding": "1e7694fe6fb64bd8b13dfec4e0f3b0b48fff83d9e2f77c0afac523c937829c2e",
+          "compatible": true,
+          "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+          "machine": "11",
+          "member": "151",
+          "missing": [],
+          "ok": true,
+          "platform": "Linux",
+          "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+          "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "qt": "5.15.3",
+          "server": "win",
+          "workspaceId": "74e71315-b1bd-4e21-8ff3-b9429585157f"
+        },
+        "paused": {
+          "created": "2026-12-30T23:02:10.022Z",
+          "desired": "pause",
+          "id": "12630100665220690934",
+          "ns": 2,
+          "owner": "151",
+          "parentOwner": "",
+          "parentReceiptSha256": "",
+          "parentRun": "",
+          "receiptSha256": "",
+          "state": "paused",
+          "ticks": 0
+        },
+        "resume": {
+          "server": "win",
+          "binding": "1e7694fe6fb64bd8b13dfec4e0f3b0b48fff83d9e2f77c0afac523c937829c2e",
+          "action": "projectResume",
+          "id": "12630100665220690934",
+          "owner": "151",
+          "command": "e8e2e333-70aa-4151-8a4c-fbcca67c185a"
+        },
+        "final": {
+          "created": "2026-12-30T23:02:10.022Z",
+          "desired": "run",
+          "id": "12630100665220690934",
+          "ns": 2,
+          "owner": "151",
+          "parentOwner": "",
+          "parentReceiptSha256": "",
+          "parentRun": "",
+          "receiptSha256": "35cc4e495b2ddf19920b39643b12c6b27902b85e9161fe0906ab592f5d573343",
+          "state": "completed",
+          "ticks": 3200
+        },
+        "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+        "portal": "cd0e419cbb102f52b05258ddf996416c3c065ac4f2753a00864f8b56a735dd4a",
+        "dispatcher": "4281f5d211c0f7a513b5df3568c82e5f0bbdceba7b68d0c76e434f249c27cb53",
+        "clientProject": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f"
+      },
+      "final": {
+        "created": "2026-12-30T23:02:10.022Z",
+        "desired": "run",
+        "id": "12630100665220690934",
+        "ns": 2,
+        "owner": "151",
+        "parentOwner": "",
+        "parentReceiptSha256": "",
+        "parentRun": "",
+        "receiptSha256": "35cc4e495b2ddf19920b39643b12c6b27902b85e9161fe0906ab592f5d573343",
+        "state": "completed",
+        "ticks": 3200
+      },
+      "records": {
+        "submission.json": {
+          "id": "12630100665220690934",
+          "requestSha256": "269f2973c21add1d342d710800f3b12a979dd9161b9f23d073ae03514b90edf0",
+          "submission": {
+            "action": "submit",
+            "command": "ac41d9da-60eb-4e8a-8603-601c14f2a572",
+            "experiment": "project:variant:Fig5Segments",
+            "ns": 2,
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "paused": true
+          },
+          "version": 1
+        },
+        "request.json": {
+          "changeCount": "0",
+          "changes": [],
+          "channels": [
+            {
+              "channelId": "1",
+              "controls": [],
+              "frequencyHz": 8000,
+              "targetTicks": "3200"
+            }
+          ],
+          "format": "NeuroModeler.Experiment/1",
+          "initial": {
+            "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+            "experiment": "project:variant:Fig5Segments",
+            "snapshotSha256": "b410fb4581c50a1eb7bbc00fa6cebbedd95b6986534308e7f7816d219375b32d",
+            "source": {
+              "amplitude": 1,
+              "ns": 2,
+              "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+              "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+              "revision": "12630100665220690934"
+            }
+          },
+          "run": {
+            "execution": "background",
+            "initiatedBy": "browser",
+            "instanceId": "13883715600127142542",
+            "machineId": "11",
+            "mode": "fixed",
+            "ownerId": "151",
+            "projectId": "5",
+            "revision": "12630100665220690934",
+            "runId": "12630100665220690934"
+          }
+        },
+        "inputs.json": {
+          "files": [
+            {
+              "bytes": 6306,
+              "path": "Interface.xml",
+              "sha256": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2"
+            },
+            {
+              "bytes": 5415,
+              "path": "Model_00.xml",
+              "sha256": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4"
+            },
+            {
+              "bytes": 4682,
+              "path": "Parameters_00.xml",
+              "sha256": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338"
+            },
+            {
+              "bytes": 6635,
+              "path": "README.md",
+              "sha256": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"
+            },
+            {
+              "bytes": 1759,
+              "path": "project.ini",
+              "sha256": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+            }
+          ],
+          "source": {
+            "amplitude": 1,
+            "ns": 2,
+            "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "revision": "12630100665220690934"
+          },
+          "version": 3
+        },
+        "receipt.json": {
+          "changeCount": "0",
+          "changes": [],
+          "channels": [
+            {
+              "channelId": "1",
+              "controls": [],
+              "frequencyHz": 8000,
+              "targetTicks": "3200"
+            }
+          ],
+          "format": "NeuroModeler.Experiment/1",
+          "initial": {
+            "engineSha256": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1",
+            "experiment": "project:variant:Fig5Segments",
+            "snapshotSha256": "b410fb4581c50a1eb7bbc00fa6cebbedd95b6986534308e7f7816d219375b32d",
+            "source": {
+              "amplitude": 1,
+              "ns": 2,
+              "profileSha256": "9adb0d9a1da1a50f325704dbfb18c61ac5fa71b73fabeae7c83a1f525348ad77",
+              "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+              "revision": "12630100665220690934"
+            }
+          },
+          "result": {
+            "artifactSha256": "ed39bf073bd30af307319e7ff9b1893f7b6a31482c78856262f86ff43d6aca7e",
+            "channels": [
+              {
+                "channelId": "1",
+                "completedTicks": "3200"
+              }
+            ],
+            "outcome": "completed",
+            "runId": "12630100665220690934"
+          },
+          "run": {
+            "execution": "background",
+            "initiatedBy": "browser",
+            "instanceId": "13883715600127142542",
+            "machineId": "11",
+            "mode": "fixed",
+            "ownerId": "151",
+            "projectId": "5",
+            "revision": "12630100665220690934",
+            "runId": "12630100665220690934"
+          }
+        }
+      },
+      "files": {
+        "submission.json": "0b91039399dbef160343d3d33ac4809e717f2a445cb3d1f31c5a2c0c7a6279c5",
+        "request.json": "269f2973c21add1d342d710800f3b12a979dd9161b9f23d073ae03514b90edf0",
+        "inputs.json": "b410fb4581c50a1eb7bbc00fa6cebbedd95b6986534308e7f7816d219375b32d",
+        "receipt.json": "35cc4e495b2ddf19920b39643b12c6b27902b85e9161fe0906ab592f5d573343",
+        "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+        "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+        "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+        "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+        "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+      },
+      "clients": [
+        "12f7951fc5505838de0096981db5cb76a3d5f216381ae49793755ee428a2cec5",
+        "90ed431f97a1f1145c9697f12e6cab5fdba6352e3327eae9e8ab62bb593d80f1"
+      ],
+      "binaries": {
+        "portal": "51dde8835bfd516f6e56aa3b52e7f437f69699112d0b613300802a1a9505c688",
+        "dispatcher": "1ea302bd2e6e6134f19f4e06655ee14d97b95e0f2676b67b7a7f73fd3e4f514b",
+        "compute": "c2856083b052d4143b7b9b06b4c9ce8cb1603c22fd974340de45b95da37e876a",
+        "console": "1d1ec871a571d288296685c814680b7b14b8e268cfd3130af5d46fecda13b2a1"
+      },
+      "status": "passed",
+      "logSha256": "0e03997ffecef3afca0e27a8fd26273fe6bb1bb57788249a830ee2e4f1c4f34d"
+    },
+    {
+      "server": "12",
+      "client": "11",
+      "profile": {
+        "binding": "6474f7c464def3641cd45d5e1cb99328453add47448c4a45d85357a91d493a0c",
+        "compatible": true,
+        "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+        "machine": "12",
+        "member": "151",
+        "missing": [],
+        "ok": true,
+        "platform": "Linux",
+        "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+        "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+        "qt": "6.2.4",
+        "server": "win",
+        "workspaceId": "0abd47c9-ced4-4c4d-8972-ff881f604639"
+      },
+      "paused": {
+        "created": "2026-12-30T23:02:14.052Z",
+        "desired": "pause",
+        "id": "7706591052853713095",
+        "ns": 2,
+        "owner": "151",
+        "parentOwner": "",
+        "parentReceiptSha256": "",
+        "parentRun": "",
+        "receiptSha256": "",
+        "state": "paused",
+        "ticks": 0
+      },
+      "pid": 3923668,
+      "start": {
+        "server": "win",
+        "binding": "6474f7c464def3641cd45d5e1cb99328453add47448c4a45d85357a91d493a0c",
+        "action": "projectStart",
+        "command": "eea687c3-f18b-4333-959e-31e4b59ae33e",
+        "ns": 2,
+        "paused": true,
+        "parentOwner": "",
+        "parentRun": "",
+        "parentReceiptSha256": ""
+      },
+      "second": {
+        "profile": {
+          "binding": "6474f7c464def3641cd45d5e1cb99328453add47448c4a45d85357a91d493a0c",
+          "compatible": true,
+          "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+          "machine": "12",
+          "member": "151",
+          "missing": [],
+          "ok": true,
+          "platform": "Linux",
+          "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+          "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "qt": "6.2.4",
+          "server": "win",
+          "workspaceId": "0abd47c9-ced4-4c4d-8972-ff881f604639"
+        },
+        "paused": {
+          "created": "2026-12-30T23:02:14.052Z",
+          "desired": "pause",
+          "id": "7706591052853713095",
+          "ns": 2,
+          "owner": "151",
+          "parentOwner": "",
+          "parentReceiptSha256": "",
+          "parentRun": "",
+          "receiptSha256": "",
+          "state": "paused",
+          "ticks": 0
+        },
+        "resume": {
+          "server": "win",
+          "binding": "6474f7c464def3641cd45d5e1cb99328453add47448c4a45d85357a91d493a0c",
+          "action": "projectResume",
+          "id": "7706591052853713095",
+          "owner": "151",
+          "command": "62e72830-0e1c-44ec-ae2f-cda2396b1d71"
+        },
+        "final": {
+          "created": "2026-12-30T23:02:14.052Z",
+          "desired": "run",
+          "id": "7706591052853713095",
+          "ns": 2,
+          "owner": "151",
+          "parentOwner": "",
+          "parentReceiptSha256": "",
+          "parentRun": "",
+          "receiptSha256": "2add3e5320a452592d0d485a3908a3e5b2f04763cf3086c204a0addbb3dacdf8",
+          "state": "completed",
+          "ticks": 3200
+        },
+        "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+        "portal": "1c0dfbd5f851d1c8624829ddd9715db63c949609b7192e4a6d6a0e81532b7eb9",
+        "dispatcher": "770e9b8e489f250f00850f1a62bf2c1f7572ffb789cb16e996c1c9d05687d15d",
+        "clientProject": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f"
+      },
+      "final": {
+        "created": "2026-12-30T23:02:14.052Z",
+        "desired": "run",
+        "id": "7706591052853713095",
+        "ns": 2,
+        "owner": "151",
+        "parentOwner": "",
+        "parentReceiptSha256": "",
+        "parentRun": "",
+        "receiptSha256": "2add3e5320a452592d0d485a3908a3e5b2f04763cf3086c204a0addbb3dacdf8",
+        "state": "completed",
+        "ticks": 3200
+      },
+      "records": {
+        "submission.json": {
+          "id": "7706591052853713095",
+          "requestSha256": "d17038127ea736e6cf9fd68c3e7165fe0e950812b3e4fda5bc7e2e03987cc578",
+          "submission": {
+            "action": "submit",
+            "command": "eea687c3-f18b-4333-959e-31e4b59ae33e",
+            "experiment": "project:variant:Fig5Segments",
+            "ns": 2,
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "paused": true
+          },
+          "version": 1
+        },
+        "request.json": {
+          "changeCount": "0",
+          "changes": [],
+          "channels": [
+            {
+              "channelId": "1",
+              "controls": [],
+              "frequencyHz": 8000,
+              "targetTicks": "3200"
+            }
+          ],
+          "format": "NeuroModeler.Experiment/1",
+          "initial": {
+            "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+            "experiment": "project:variant:Fig5Segments",
+            "snapshotSha256": "1b74f66900fb901120f8b94dd3993b8abe4ddeef221eac2f641a5d208d35baa3",
+            "source": {
+              "amplitude": 1,
+              "ns": 2,
+              "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+              "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+              "revision": "7706591052853713095"
+            }
+          },
+          "run": {
+            "execution": "background",
+            "initiatedBy": "browser",
+            "instanceId": "5199377667454399244",
+            "machineId": "12",
+            "mode": "fixed",
+            "ownerId": "151",
+            "projectId": "5",
+            "revision": "7706591052853713095",
+            "runId": "7706591052853713095"
+          }
+        },
+        "inputs.json": {
+          "files": [
+            {
+              "bytes": 6306,
+              "path": "Interface.xml",
+              "sha256": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2"
+            },
+            {
+              "bytes": 5415,
+              "path": "Model_00.xml",
+              "sha256": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4"
+            },
+            {
+              "bytes": 4682,
+              "path": "Parameters_00.xml",
+              "sha256": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338"
+            },
+            {
+              "bytes": 6635,
+              "path": "README.md",
+              "sha256": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213"
+            },
+            {
+              "bytes": 1759,
+              "path": "project.ini",
+              "sha256": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+            }
+          ],
+          "source": {
+            "amplitude": 1,
+            "ns": 2,
+            "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+            "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+            "revision": "7706591052853713095"
+          },
+          "version": 3
+        },
+        "receipt.json": {
+          "changeCount": "0",
+          "changes": [],
+          "channels": [
+            {
+              "channelId": "1",
+              "controls": [],
+              "frequencyHz": 8000,
+              "targetTicks": "3200"
+            }
+          ],
+          "format": "NeuroModeler.Experiment/1",
+          "initial": {
+            "engineSha256": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6",
+            "experiment": "project:variant:Fig5Segments",
+            "snapshotSha256": "1b74f66900fb901120f8b94dd3993b8abe4ddeef221eac2f641a5d208d35baa3",
+            "source": {
+              "amplitude": 1,
+              "ns": 2,
+              "profileSha256": "490f988cfe0be237eae9a9be9914b3b2674b2cd4a8d909c90d5673bf8d83b1bd",
+              "projectSha256": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+              "revision": "7706591052853713095"
+            }
+          },
+          "result": {
+            "artifactSha256": "340dd05dd60d21824cdda4e0a4af2a9abdb9fa10451a2e34ee1bcfe9cbe376cb",
+            "channels": [
+              {
+                "channelId": "1",
+                "completedTicks": "3200"
+              }
+            ],
+            "outcome": "completed",
+            "runId": "7706591052853713095"
+          },
+          "run": {
+            "execution": "background",
+            "initiatedBy": "browser",
+            "instanceId": "5199377667454399244",
+            "machineId": "12",
+            "mode": "fixed",
+            "ownerId": "151",
+            "projectId": "5",
+            "revision": "7706591052853713095",
+            "runId": "7706591052853713095"
+          }
+        }
+      },
+      "files": {
+        "submission.json": "01ffbc7f491176feca4d1b82f48fa279ddd5eb3aecdadab1c37eed4cc54c9750",
+        "request.json": "d17038127ea736e6cf9fd68c3e7165fe0e950812b3e4fda5bc7e2e03987cc578",
+        "inputs.json": "1b74f66900fb901120f8b94dd3993b8abe4ddeef221eac2f641a5d208d35baa3",
+        "receipt.json": "2add3e5320a452592d0d485a3908a3e5b2f04763cf3086c204a0addbb3dacdf8",
+        "snapshot/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+        "snapshot/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+        "snapshot/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+        "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+        "snapshot/project.ini": "8259fda32d15566671c135374a268e6afbe65b67f92f4c1c6023289a76b83ad7"
+      },
+      "clients": [
+        "6d71a91a7b1b86731d0c48a1c82003e1b258ae7ef051caf0d73668bd72b25b25",
+        "f0e4481a96bf34ddb49f1c10782e29623b1f90eae8a5ac5f40b008d236b96752"
+      ],
+      "binaries": {
+        "portal": "51dde8835bfd516f6e56aa3b52e7f437f69699112d0b613300802a1a9505c688",
+        "dispatcher": "1ea302bd2e6e6134f19f4e06655ee14d97b95e0f2676b67b7a7f73fd3e4f514b",
+        "compute": "c1e9debb4569823615c6225f9f3da5dcf453f3d758b30d2a140087f1b8f48552",
+        "console": "93b1334e14ceb19e61f1bd7fd1541e1f50b28ce72be219389ce1f5f3175409b6"
+      },
+      "status": "passed",
+      "logSha256": "97f62fe3f6298df93a8f63a87c03fc555b9153e641316986a23176b400f723d5"
+    }
+  ]
+}

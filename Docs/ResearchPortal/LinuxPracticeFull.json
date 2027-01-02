@@ -1,0 +1,498 @@
+{
+  "activation": "1e8dee356b24be4d7047a99e5e054ed695e2d78e6c8ecdc6c8dd6bcf2099a391d",
+  "cases": {
+    "Control": {
+      "approved": {
+        "NeuroModeler": true,
+        "NeuroModelerConsole": true,
+        "PublicRegistryProbe": true
+      },
+      "binaries": {
+        "NeuroModeler": "9c47e962d00d7038e681a5e906c1107ab7ad0d634c29f8d9b255cbc731be35d8",
+        "NeuroModelerConsole": "bb3f298570df1ae6235b19ace3caed2b6eebfcad53706241f396d3d9afed7be7",
+        "PublicRegistryProbe": "7ccdfafdeac8ca3f1274fd0883eb494b812afb2a2436a9ebcee68661d82945f7"
+      },
+      "build": "bdd91c3547a89384be63eef14ff725a4f085cdd285bce6fea6413466e8dcde73",
+      "console": {
+        "inputs": {
+          "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+          "Model_00.xml": "5007ffd34072198904401d17503410fd066f5b5268d51a28dbde9abdd8ca7fd7",
+          "Parameters_00.xml": "9592566d2451c19c78eb2709cc5571a680af73352aa68ddd52349d56961d06f3",
+          "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+          "project.ini": "d031f6b2c4cf204566fdeeadb52a2a47e83910a5e491c45dae1d5283b378dadf"
+        },
+        "signal": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e"
+      },
+      "exit": 0,
+      "gui": {
+        "inputs": {
+          "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+          "Model_00.xml": "5007ffd34072198904401d17503410fd066f5b5268d51a28dbde9abdd8ca7fd7",
+          "Parameters_00.xml": "9592566d2451c19c78eb2709cc5571a680af73352aa68ddd52349d56961d06f3",
+          "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+          "project.ini": "d031f6b2c4cf204566fdeeadb52a2a47e83910a5e491c45dae1d5283b378dadf"
+        },
+        "signal": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e"
+      },
+      "header": "ff6df5560f63da334c57af809175830559a9f4ef45d29ef3c80818472b826f89",
+      "mapped": {
+        "lib/libQt6Charts.so.6": "73a4ee6d440982f34db30822a0f56549ce10df38fa00be8efc86e03647063c2e",
+        "lib/libQt6Core.so.6": "1a31b98c8c8c05f6cd94836c77cc5cc4fa321d2d7458f0427a40d032266bf9bc",
+        "lib/libQt6Core5Compat.so.6": "ee50ccc82d70e861cbb5459c4a523b09759ac559a1b64489e1a22fe2a0a1c34a",
+        "lib/libQt6DBus.so.6": "f434f01a7554ad22ec1a1e341789ac45747076f1eef8e89bcc83fad807528cba",
+        "lib/libQt6Gui.so.6": "f7608581911f2c0e5cbe59fe141df29c511eb1c5c856d5d678e78f9306b54771",
+        "lib/libQt6Network.so.6": "c5885e37a8aa62ed81512af619c60406274258f2a81d8b3d28b9684e8bdcf06d",
+        "lib/libQt6OpenGL.so.6": "89f1a412aa72bdda59da959ad12b120015bc5bf6ddd598a0483688341078f65e",
+        "lib/libQt6OpenGLWidgets.so.6": "d5b05c26612f9e755a7de7f8d536746ac786083a64eec8b833af9aa0d52c623f",
+        "lib/libQt6SerialPort.so.6": "d2eec9d24061ede24212876936b896a5b0ac2eedea30d6e5885f96d08ecb0381",
+        "lib/libQt6Sql.so.6": "cdca31ede1868e9ad838f59ce26bfe4f09b3cb37544eb5e77be606e4fbc4dbf6",
+        "lib/libQt6Svg.so.6": "b8c9203de2d8a0d0da9fd33f0d48ea58dfd14e135bad7b08e64e0582357a3786",
+        "lib/libQt6SvgWidgets.so.6": "8338c9c8b5f1a5151d93b69562fa45cedbacb4e09aac9c2947c8b35433111969",
+        "lib/libQt6Widgets.so.6": "2cdfeb48346e2d7c0f8b07991e32d9a41b6df31dd4a2200f8d8d78a6fb275de4",
+        "lib/libQt6XcbQpa.so.6": "a6647cabe4e127de6baf3aeb473c565901d9a9b1890c50cb919138c24c2e6be7",
+        "lib/libQt6Xml.so.6": "6124af32596f6f3f8ab9e28f0740883c93cb9ee9c94f4ebfb4b14c4a617dae57",
+        "plugins/platforms/libqxcb.so": "a12034e45fac9597cd8f0a0ea0f314c24b0d72786f39c8525b95d06c610e2137"
+      },
+      "save": {
+        "samples": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.001,
+            0.0
+          ],
+          [
+            2.0,
+            0.002,
+            0.75
+          ],
+          [
+            3.0,
+            0.003,
+            0.75
+          ],
+          [
+            4.0,
+            0.004,
+            0.75
+          ],
+          [
+            5.0,
+            0.005,
+            0.0
+          ],
+          [
+            6.0,
+            0.006,
+            0.0
+          ],
+          [
+            7.0,
+            0.007,
+            0.0
+          ],
+          [
+            8.0,
+            0.008,
+            0.0
+          ],
+          [
+            9.0,
+            0.009,
+            0.0
+          ],
+          [
+            10.0,
+            0.01,
+            0.75
+          ],
+          [
+            11.0,
+            0.011,
+            0.75
+          ],
+          [
+            12.0,
+            0.012,
+            0.75
+          ],
+          [
+            13.0,
+            0.013,
+            0.0
+          ],
+          [
+            14.0,
+            0.014,
+            0.0
+          ],
+          [
+            15.0,
+            0.015,
+            0.0
+          ],
+          [
+            16.0,
+            0.016,
+            0.0
+          ],
+          [
+            17.0,
+            0.017,
+            0.0
+          ],
+          [
+            18.0,
+            0.018,
+            0.75
+          ],
+          [
+            19.0,
+            0.019,
+            0.75
+          ],
+          [
+            20.0,
+            0.02,
+            0.75
+          ],
+          [
+            21.0,
+            0.021,
+            0.0
+          ],
+          [
+            22.0,
+            0.022,
+            0.0
+          ],
+          [
+            23.0,
+            0.023,
+            0.0
+          ]
+        ],
+        "sha256": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e"
+      },
+      "saved": {
+        "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+        "Model_00.xml": "5007ffd34072198904401d17503410fd066f5b5268d51a28dbde9abdd8ca7fd7",
+        "Parameters_00.xml": "9592566d2451c19c78eb2709cc5571a680af73352aa68ddd52349d56961d06f3",
+        "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+        "project.ini": "d031f6b2c4cf204566fdeeadb52a2a47e83910a5e491c45dae1d5283b378dadf"
+      },
+      "source": {
+        "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+        "Model_00.xml": "e423f3f537a04adc822d7f424ea32668892bd5e894e2b11009b27e8134684dcb",
+        "Parameters_00.xml": "3cec599f4e1f88d3a818ab316ec861f8cf6b2b0dfcad1746e47140b3e1eba859",
+        "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+        "project.ini": "d5c0199bc7a8291cc463ead7f30ac746a3643431242b61bc582081adcc3b37dd"
+      }
+    },
+    "Half": {
+      "approved": {
+        "NeuroModeler": false,
+        "NeuroModelerConsole": false,
+        "PublicRegistryProbe": false
+      },
+      "binaries": {
+        "NeuroModeler": "8b7ffd7574fc33dd4f67ce082c6bd1242177c97ce698d583be97e08dd327b990",
+        "NeuroModelerConsole": "63a6108b9e306e54563bd3fa6033c4151beb2efaebc42c789415c3ca44a47623",
+        "PublicRegistryProbe": "e087ce4172f2282f8c720b773daf8f0a06ec7c67b57413cc33a856c2ae58f840"
+      },
+      "build": "0b0dcfc6b9f351b17955ce05a21d31fea4893099dbc77021861eccd5ed433587",
+      "console": {
+        "inputs": {
+          "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+          "Model_00.xml": "5007ffd34072198904401d17503410fd066f5b5268d51a28dbde9abdd8ca7fd7",
+          "Parameters_00.xml": "9592566d2451c19c78eb2709cc5571a680af73352aa68ddd52349d56961d06f3",
+          "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+          "project.ini": "d031f6b2c4cf204566fdeeadb52a2a47e83910a5e491c45dae1d5283b378dadf"
+        },
+        "signal": "66604b468b382593a8859352600afaac4196717fb75abe5b6972ed00f222e550"
+      },
+      "exit": 0,
+      "gui": {
+        "inputs": {
+          "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+          "Model_00.xml": "5007ffd34072198904401d17503410fd066f5b5268d51a28dbde9abdd8ca7fd7",
+          "Parameters_00.xml": "9592566d2451c19c78eb2709cc5571a680af73352aa68ddd52349d56961d06f3",
+          "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+          "project.ini": "d031f6b2c4cf204566fdeeadb52a2a47e83910a5e491c45dae1d5283b378dadf"
+        },
+        "signal": "66604b468b382593a8859352600afaac4196717fb75abe5b6972ed00f222e550"
+      },
+      "header": "7f3bb6adc9a3a88b5f5c0a6ae9f7b4d891b23bbd13458d1090f6a047cd714945",
+      "mapped": {
+        "lib/libQt6Charts.so.6": "73a4ee6d440982f34db30822a0f56549ce10df38fa00be8efc86e03647063c2e",
+        "lib/libQt6Core.so.6": "1a31b98c8c8c05f6cd94836c77cc5cc4fa321d2d7458f0427a40d032266bf9bc",
+        "lib/libQt6Core5Compat.so.6": "ee50ccc82d70e861cbb5459c4a523b09759ac559a1b64489e1a22fe2a0a1c34a",
+        "lib/libQt6DBus.so.6": "f434f01a7554ad22ec1a1e341789ac45747076f1eef8e89bcc83fad807528cba",
+        "lib/libQt6Gui.so.6": "f7608581911f2c0e5cbe59fe141df29c511eb1c5c856d5d678e78f9306b54771",
+        "lib/libQt6Network.so.6": "c5885e37a8aa62ed81512af619c60406274258f2a81d8b3d28b9684e8bdcf06d",
+        "lib/libQt6OpenGL.so.6": "89f1a412aa72bdda59da959ad12b120015bc5bf6ddd598a0483688341078f65e",
+        "lib/libQt6OpenGLWidgets.so.6": "d5b05c26612f9e755a7de7f8d536746ac786083a64eec8b833af9aa0d52c623f",
+        "lib/libQt6SerialPort.so.6": "d2eec9d24061ede24212876936b896a5b0ac2eedea30d6e5885f96d08ecb0381",
+        "lib/libQt6Sql.so.6": "cdca31ede1868e9ad838f59ce26bfe4f09b3cb37544eb5e77be606e4fbc4dbf6",
+        "lib/libQt6Svg.so.6": "b8c9203de2d8a0d0da9fd33f0d48ea58dfd14e135bad7b08e64e0582357a3786",
+        "lib/libQt6SvgWidgets.so.6": "8338c9c8b5f1a5151d93b69562fa45cedbacb4e09aac9c2947c8b35433111969",
+        "lib/libQt6Widgets.so.6": "2cdfeb48346e2d7c0f8b07991e32d9a41b6df31dd4a2200f8d8d78a6fb275de4",
+        "lib/libQt6XcbQpa.so.6": "a6647cabe4e127de6baf3aeb473c565901d9a9b1890c50cb919138c24c2e6be7",
+        "lib/libQt6Xml.so.6": "6124af32596f6f3f8ab9e28f0740883c93cb9ee9c94f4ebfb4b14c4a617dae57",
+        "plugins/platforms/libqxcb.so": "a12034e45fac9597cd8f0a0ea0f314c24b0d72786f39c8525b95d06c610e2137"
+      },
+      "save": {
+        "samples": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.001,
+            0.0
+          ],
+          [
+            2.0,
+            0.002,
+            0.375
+          ],
+          [
+            3.0,
+            0.003,
+            0.375
+          ],
+          [
+            4.0,
+            0.004,
+            0.375
+          ],
+          [
+            5.0,
+            0.005,
+            0.0
+          ],
+          [
+            6.0,
+            0.006,
+            0.0
+          ],
+          [
+            7.0,
+            0.007,
+            0.0
+          ],
+          [
+            8.0,
+            0.008,
+            0.0
+          ],
+          [
+            9.0,
+            0.009,
+            0.0
+          ],
+          [
+            10.0,
+            0.01,
+            0.375
+          ],
+          [
+            11.0,
+            0.011,
+            0.375
+          ],
+          [
+            12.0,
+            0.012,
+            0.375
+          ],
+          [
+            13.0,
+            0.013,
+            0.0
+          ],
+          [
+            14.0,
+            0.014,
+            0.0
+          ],
+          [
+            15.0,
+            0.015,
+            0.0
+          ],
+          [
+            16.0,
+            0.016,
+            0.0
+          ],
+          [
+            17.0,
+            0.017,
+            0.0
+          ],
+          [
+            18.0,
+            0.018,
+            0.375
+          ],
+          [
+            19.0,
+            0.019,
+            0.375
+          ],
+          [
+            20.0,
+            0.02,
+            0.375
+          ],
+          [
+            21.0,
+            0.021,
+            0.0
+          ],
+          [
+            22.0,
+            0.022,
+            0.0
+          ],
+          [
+            23.0,
+            0.023,
+            0.0
+          ]
+        ],
+        "sha256": "66604b468b382593a8859352600afaac4196717fb75abe5b6972ed00f222e550"
+      },
+      "saved": {
+        "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+        "Model_00.xml": "5007ffd34072198904401d17503410fd066f5b5268d51a28dbde9abdd8ca7fd7",
+        "Parameters_00.xml": "9592566d2451c19c78eb2709cc5571a680af73352aa68ddd52349d56961d06f3",
+        "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+        "project.ini": "d031f6b2c4cf204566fdeeadb52a2a47e83910a5e491c45dae1d5283b378dadf"
+      },
+      "source": {
+        "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+        "Model_00.xml": "e423f3f537a04adc822d7f424ea32668892bd5e894e2b11009b27e8134684dcb",
+        "Parameters_00.xml": "3cec599f4e1f88d3a818ab316ec861f8cf6b2b0dfcad1746e47140b3e1eba859",
+        "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+        "project.ini": "d5c0199bc7a8291cc463ead7f30ac746a3643431242b61bc582081adcc3b37dd"
+      }
+    }
+  },
+  "classes": 322,
+  "completed": true,
+  "events": [
+    {
+      "file": "shots/Control-gui.png",
+      "focus": "_NET_ACTIVE_WINDOW:  not found.",
+      "name": "Control-gui",
+      "sha256": "e995a3277aeaae92c9ddebc7f54408c0078b1fc56dc2197825f538c343f57fad"
+    },
+    {
+      "file": "shots/Half-gui.png",
+      "focus": "_NET_ACTIVE_WINDOW:  not found.",
+      "name": "Half-gui",
+      "sha256": "b65fb5c94069c4a4778543eb86fac1c2b50450dc5b66dad9e025251d2439e8cd"
+    }
+  ],
+  "excluded": [
+    "UFileDataset",
+    "UMatrixSourceFileSep",
+    "UUMatrixSourceFile"
+  ],
+  "files": 2776,
+  "finalCode": 0,
+  "guide": "190a5fa2938b4be42088e4290dfad660290a4fa023f6fe1df662b76fad114573",
+  "layout": "8cab8c4f92b38d71fc25ffc4c26eed0afe2884a550af68b86e0aab4c074b55fc",
+  "manual": false,
+  "nativeWayland": false,
+  "physicalScale": 1.25,
+  "releaseAuthorized": false,
+  "shape": "8c7956b872604a282e77aba831a71a1005e15b9f18860d333466d5297eaab9fc",
+  "tools": {
+    "archive": "e637a28d546ade3feae030c45975cc67ed4f678941790e4323120477fc14a2ad",
+    "bytes": 48320686,
+    "wrapper": "da53db14e24bf622b134ecf1da8fd5fc34d9a99efc73f9b48f893ae399414551"
+  },
+  "version": "0.0.0.24",
+  "xml": {
+    "Model_00.xml": {
+      "changes": [
+        {
+          "count": 3,
+          "linux": "MVector&lt;d&gt;",
+          "windows": "MVector&lt;double&gt;"
+        },
+        {
+          "count": 15,
+          "linux": "b",
+          "windows": "bool"
+        },
+        {
+          "count": 2,
+          "linux": "d",
+          "windows": "double"
+        },
+        {
+          "count": 9,
+          "linux": "i",
+          "windows": "int"
+        },
+        {
+          "count": 3,
+          "linux": "j",
+          "windows": "unsigned int"
+        },
+        {
+          "count": 6,
+          "linux": "x",
+          "windows": "__int64"
+        }
+      ],
+      "withoutType": "eb1f4b644555b3ba7b6e47805cfc08d6dedfb0c0b79d6e2e921ca09193ca4596"
+    },
+    "Parameters_00.xml": {
+      "changes": [
+        {
+          "count": 3,
+          "linux": "MVector&lt;d&gt;",
+          "windows": "MVector&lt;double&gt;"
+        },
+        {
+          "count": 15,
+          "linux": "b",
+          "windows": "bool"
+        },
+        {
+          "count": 2,
+          "linux": "d",
+          "windows": "double"
+        },
+        {
+          "count": 9,
+          "linux": "i",
+          "windows": "int"
+        },
+        {
+          "count": 3,
+          "linux": "j",
+          "windows": "unsigned int"
+        },
+        {
+          "count": 6,
+          "linux": "x",
+          "windows": "__int64"
+        }
+      ],
+      "withoutType": "ab44652b54ff97b4390098a6ef44c1aad66ba2f0d1a076a54705e21263a2c54d"
+    }
+  },
+  "xwayland": "standalone"
+}

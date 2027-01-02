@@ -1,0 +1,488 @@
+{
+  "stage": "07.02",
+  "stage_status": "running",
+  "date": "2026-12-30",
+  "scope": "Isolated console worker with fixed and interactive Fig5 requests and simulated origins",
+  "report": "WorkerSchedule.md",
+  "report_sha256_lf": "3831f371caf9fe24a4e5c782cf2e70cd4c516117bc0f305836cb844db05b4c67",
+  "revision": "e86533a3da37ffd43f571e813e9896dea727e570",
+  "source_sha256_lf": {
+    "App/NeuroModeler/Fig5Recording.h": "13057d414b31c9009c1e11e45ef8b5aebfd3736c62f6e2ed1efb2727d0e5530f",
+    "App/NeuroModelerConsole/PortalWorker.cpp": "085e25619ab08e4bd1d21fc3376b859049c90ecea16a71d0245570fe81c5e420",
+    "App/ResearchPortal/ApplicationFiles.cpp": "c5e6ab407fe23d176b8f2e892ef542d2229883a7f011379d1c4a2f263ae00336",
+    "App/ResearchPortal/ApplicationFiles.h": "1dfee1f6d8d315ec2522f630b3776e1fa49b6211f558d0a594c1e5b25a912f74",
+    "App/ResearchPortal/CanonicalFig5.h": "c41fa8c218882d08567fc5f871aea99e63f22ee639aad3d9725b5a8eb6989366",
+    "App/ResearchPortal/CMakeLists.txt": "a706fa3796dc7dc2dbef66464ce4be42c776aa182c19861e47d37a41d5f3e854",
+    "App/ResearchPortal/DesignerSource.h": "28935fa079ec203023d32ae8be8b6ab775bb4c6cef039f6270d9b4eca10c7424",
+    "App/ResearchPortal/DesktopPresence.protocol.h": "6512b0808998b3ce0fc69ec8de852a361b423ed4e36661993f3bd71346c13122",
+    "App/ResearchPortal/ExperimentRecord.cpp": "00b397c00a5a8fc5fa34b94bc00dbd5bbcfc370a161548e24ecab835ccb851d4",
+    "App/ResearchPortal/ExperimentRecord.h": "1c1d22ea005904a1a563fcfcd444e98eb4d62a2916df8d423aaf4ec587c2d3e5",
+    "App/ResearchPortal/Fig5Amplitude.h": "cbeb2db27fc1fb0cfe6b51c49531bd0235b9b8719916e2d06e6bf4062bfe0342",
+    "App/ResearchPortal/Fig5Journal.cpp": "b6135cb7e20be3d3661525312cf6920be5a692a97568cb8561f864cfbe4184f3",
+    "App/ResearchPortal/Fig5Journal.h": "4ca08b199f51640f6f0c35f4c847802d0327bb1d28baba9b3e01dc83e858f6ac",
+    "App/ResearchPortal/Fig5Model.h": "d477932c8c60450fac1b161b69c58f944952b1e6e84411accbda04aa81b1570f",
+    "App/ResearchPortal/Fig5Schedule.cpp": "2ae829934ae7ac9cf2377a4c9f417fc20757f4f2ebc6cd34629c1e3c03f184fd",
+    "App/ResearchPortal/Fig5Schedule.h": "d17c44825fcfeeedbad98c615fd48e29b23ee32bf1c4435be0947c350de6d158",
+    "App/ResearchPortal/Fig5Stimulus.h": "0590c719aea64815f43864314f04126d18720e44d02969a4a6124ae4539ee19e",
+    "App/ResearchPortal/RunFiles.cpp": "32ade370fa682fed2bdb30970af233080b26598b679caf399ff86f1d0cd3dc11",
+    "App/ResearchPortal/RunFiles.h": "e5ca0668e170541e1ce46a44e068be682d7faaa750f0047f1a887af9ec02bd75",
+    "Scripts/ResearchPortal/worker_interactive.py": "debeadffc3946d5fec029260ccd7f7347d9edf52c97c06f8354e0a473c5ab005",
+    "Tests/Integration/ResearchPortal/CanonicalFig5Test.cpp": "5565ed2e51ee46186e580ff5ce925daa5a92aba7b54343b4227bf9110c478373",
+    "Tests/Integration/ResearchPortal/CMakeLists.txt": "16f02db59cd3c0ad81e5dc3999ab3e8edeccde06070b20e4b5787f7f4e10c5c1",
+    "Tests/Integration/ResearchPortal/ExperimentRecordTest.cpp": "1f50effb7d1ac399067363adbfeb38e33e70ee043c56d65f9065d0e8cfb48bb8",
+    "Tests/Integration/ResearchPortal/Fig5JournalTest.cpp": "da808eb30b8c50bc1b1166bd89c7c1c0adf47a0034a66e54993439dc4b96b914",
+    "Tests/Integration/ResearchPortal/Fig5NativePulseTest.cpp": "52b23b00779f6b0ae6317d407c2695d01207296f587e1ef4e1a671c8a0ca9add",
+    "Tests/Integration/ResearchPortal/Fig5PulseTraceTest.cpp": "20d20d22f8cf8730538acc77867df77b188c29648c63255a36765af656ce5132",
+    "Tests/Integration/ResearchPortal/Fig5ScheduleTest.cpp": "3990b4877dd93be132f2c9612b3b7ce3432e44b74d96b1f4c27e3a8e0ccb185f",
+    "Tests/Integration/ResearchPortal/RunFilesTest.cpp": "91b715eb2d61d1b3148d9c1cd87dfc3f9b1b9ffea718b6d87eba41a7094eafbf"
+  },
+  "export_patch_sha256": "ba800998e472b892a18f8258bbfa37783b39e70480a75b5009aa18a1dc021a02",
+  "cpp_tests": [
+    "Fig5ScheduleTest",
+    "RunFilesTest Inputs",
+    "RunFilesTest Receipts",
+    "RunFilesTest Failures",
+    "RunFilesTest Stimulus",
+    "RunFilesTest Designer",
+    "RunFilesTest Interactive"
+  ],
+  "platforms": {
+    "10.245.1.11": {
+      "binaries": {
+        "Fig5ScheduleTest": "4e55193cf4a76a3febe1876c366533ada2ddc6e14da950fbc89c7153da1c52f1",
+        "RunFilesTest": "8bfcb54d12f20f17a194e44ce195d48edb8cf4d4b4fa300cf5dc9f98accd8f24",
+        "NeuroModelerConsole": "0a8340bfcc8128a878519a17a5822346ce08813efc66c53089588d1b333daf12"
+      },
+      "report_sha256": "d5a80bbc4c576a0c516217e7296bdbd50f883a7e29a69a52bc2b6f50a8255c31"
+    },
+    "10.245.1.12": {
+      "binaries": {
+        "Fig5ScheduleTest": "a18329b08cd592ea9152db3231e3119c8d25243d104837ecd793903875adecfc",
+        "RunFilesTest": "5695fcb27feea3bee06a93778a4149034672239b8b422aa7e467e3717f688919",
+        "NeuroModelerConsole": "9c6c29d7c6665238471c12646712e52b79038b36f5049134c5c4b5070c6cb346"
+      },
+      "report_sha256": "6fdd73b5854a6bae0f6fd4418c932f140ed5ffac8b0207e7acae4bcbe512afbb"
+    },
+    "10.245.1.8": {
+      "binaries": {
+        "Fig5ScheduleTest": "f9e6f8551eac6796bc113cfe58cddc26334fa35874ea82fb6316387fea391875",
+        "RunFilesTest": "5c8d123fd09346cf0e112706c78b6801e1aefca8802c53e8388fda6677751729",
+        "NeuroModelerConsole": "052e028ce7951176157c2e1e53cea9033fc04374857c02a8d5472b3a18fccd42"
+      },
+      "report_sha256": "833013b7459693fc46ff4787c727aa93f32fbabab52b7cebe7d8da3aae5b86ab"
+    },
+    "10.245.1.15": {
+      "binaries": {
+        "Fig5ScheduleTest": "35acb3fcda2876a398117a774a961e502c732a3208c0f855e4ee4986d8ac6f57",
+        "NeuroModelerConsole": "d3e3afb457f782ee5bb886c209fc498e48b206b7c4fa632b0d93c14f93a6b297",
+        "RunFilesTest": "874a8a7c18f07602884f00afb91c56ab82b1ae9d4a2732e57c3ddedcff612efe"
+      },
+      "report_sha256": "aaf4714d6f5217337e648be7af5465b8f45bfe94cbe98c24f2e12c309315214c"
+    },
+    "local": {
+      "binaries": {
+        "Fig5ScheduleTest": "0f9d1a24e53169553c38ba746c460dc67e13eb8a5965b2b3444e57d1fee76f4b",
+        "RunFilesTest": "f12cb1809753ab5892b6690fd81bf36d1220706a78b3115b59783650063b5633",
+        "NeuroModelerConsole": "78670e970610ef2e5370c08bba6144c657fbbd859417502902b6147f6edaa5c3"
+      },
+      "report_sha256": "c3a1ed5d30ea05c53e36fbb079c4ddbcc38134643e1361c00c52acad2f871a3e"
+    }
+  },
+  "shared": {
+    "cases": {
+      "cancel": {
+        "changes": [],
+        "exitCode": 0,
+        "initialPause": {
+          "applied": 0,
+          "channelId": "1",
+          "instanceId": "4",
+          "runId": "7",
+          "scheduleSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scheduled": 0,
+          "seconds": 0,
+          "state": "paused",
+          "ticks": 0,
+          "version": 1
+        },
+        "ok": true,
+        "outcome": "cancelled",
+        "scheduled": 4,
+        "scheduledPause": {
+          "applied": 0,
+          "channelId": "1",
+          "instanceId": "4",
+          "runId": "7",
+          "scheduleSha256": "a9b87e937b51b14b57ca93d366322138af5eef3003eadd4c469c6df9386901f1",
+          "scheduled": 4,
+          "seconds": 0,
+          "state": "paused",
+          "ticks": 0,
+          "version": 1
+        },
+        "signalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ticks": "0",
+        "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cancelAppend": {
+        "changes": [],
+        "diagnostic": "Cannot add Fig5 commands while cancelling",
+        "exitCode": 66,
+        "initialPause": {
+          "applied": 0,
+          "channelId": "1",
+          "instanceId": "4",
+          "runId": "14",
+          "scheduleSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scheduled": 0,
+          "seconds": 0,
+          "state": "paused",
+          "ticks": 0,
+          "version": 1
+        },
+        "ok": true,
+        "outcome": "failed",
+        "scheduled": 0,
+        "signalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ticks": "0",
+        "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "changed": {
+        "changes": [],
+        "diagnostic": "Changed Fig5 command or submission order",
+        "exitCode": 66,
+        "initialPause": {
+          "applied": 0,
+          "channelId": "1",
+          "instanceId": "4",
+          "runId": "11",
+          "scheduleSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scheduled": 0,
+          "seconds": 0,
+          "state": "paused",
+          "ticks": 0,
+          "version": 1
+        },
+        "ok": true,
+        "outcome": "failed",
+        "scheduled": 4,
+        "scheduledPause": {
+          "applied": 0,
+          "channelId": "1",
+          "instanceId": "4",
+          "runId": "11",
+          "scheduleSha256": "537aa0ae45cc66c251e236d5165d1ad9aedf494fdf364b18d30176a924cf2285",
+          "scheduled": 4,
+          "seconds": 0,
+          "state": "paused",
+          "ticks": 0,
+          "version": 1
+        },
+        "signalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ticks": "0",
+        "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "duplicate": {
+        "changes": [],
+        "diagnostic": "Repeated Fig5 command 94 at tick 800",
+        "exitCode": 66,
+        "initialPause": {
+          "applied": 0,
+          "channelId": "1",
+          "instanceId": "4",
+          "runId": "8",
+          "scheduleSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scheduled": 0,
+          "seconds": 0,
+          "state": "paused",
+          "ticks": 0,
+          "version": 1
+        },
+        "ok": true,
+        "outcome": "failed",
+        "scheduled": 0,
+        "signalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ticks": "0",
+        "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "early": {
+        "changes": [],
+        "diagnostic": "New Fig5 commands require a confirmed pause",
+        "exitCode": 66,
+        "ok": true,
+        "outcome": "failed",
+        "scheduled": 0,
+        "signalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ticks": "0",
+        "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixed": {
+        "changes": [],
+        "exitCode": 0,
+        "ok": true,
+        "outcome": "completed",
+        "scheduled": 0,
+        "signalSha256": "6117c9bcee7279ed7dd229ea7ca1371b7fe50a866468ca9a10a4f44073fe89e7",
+        "ticks": "3200",
+        "traceSha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+      },
+      "foreign": {
+        "changes": [],
+        "diagnostic": "Forbidden Fig5 target or actor 93 at tick 802",
+        "exitCode": 66,
+        "initialPause": {
+          "applied": 0,
+          "channelId": "1",
+          "instanceId": "4",
+          "runId": "9",
+          "scheduleSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scheduled": 0,
+          "seconds": 0,
+          "state": "paused",
+          "ticks": 0,
+          "version": 1
+        },
+        "ok": true,
+        "outcome": "failed",
+        "scheduled": 0,
+        "signalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ticks": "0",
+        "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "interactive": {
+        "changes": [
+          {
+            "accepted": 0.25,
+            "actor": "window",
+            "channelId": "1",
+            "commandId": "94",
+            "completedTicks": "800",
+            "modelTimeSeconds": 0.1,
+            "order": "0",
+            "previous": 1,
+            "runId": "6",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.75,
+            "actor": "browser",
+            "channelId": "1",
+            "commandId": "91",
+            "completedTicks": "800",
+            "modelTimeSeconds": 0.1,
+            "order": "1",
+            "previous": 0.25,
+            "runId": "6",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.5,
+            "actor": "window",
+            "channelId": "1",
+            "commandId": "92",
+            "completedTicks": "801",
+            "modelTimeSeconds": 0.100125,
+            "order": "0",
+            "previous": 0.75,
+            "runId": "6",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.5,
+            "actor": "browser",
+            "channelId": "1",
+            "commandId": "93",
+            "completedTicks": "802",
+            "modelTimeSeconds": 0.10025,
+            "order": "0",
+            "previous": 0.5,
+            "runId": "6",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          }
+        ],
+        "exitCode": 0,
+        "initialPause": {
+          "applied": 0,
+          "channelId": "1",
+          "instanceId": "4",
+          "runId": "6",
+          "scheduleSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scheduled": 0,
+          "seconds": 0,
+          "state": "paused",
+          "ticks": 0,
+          "version": 1
+        },
+        "ok": true,
+        "outcome": "completed",
+        "scheduled": 4,
+        "scheduledPause": {
+          "applied": 0,
+          "channelId": "1",
+          "instanceId": "4",
+          "runId": "6",
+          "scheduleSha256": "12c75aa2c801dc37deff1bee4ec815ee0d92acbe8247df7b3ae1b437ed1f0fde",
+          "scheduled": 4,
+          "seconds": 0,
+          "state": "paused",
+          "ticks": 0,
+          "version": 1
+        },
+        "signalSha256": "f8c47bbcc404878c30a53dabf9019f3f532c59e15289b47754cb192d01d13300",
+        "ticks": "3200",
+        "traceSha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f"
+      },
+      "resume": {
+        "changes": [
+          {
+            "accepted": 0.25,
+            "actor": "window",
+            "channelId": "1",
+            "commandId": "94",
+            "completedTicks": "800",
+            "modelTimeSeconds": 0.1,
+            "order": "0",
+            "previous": 1,
+            "runId": "10",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.75,
+            "actor": "browser",
+            "channelId": "1",
+            "commandId": "91",
+            "completedTicks": "800",
+            "modelTimeSeconds": 0.1,
+            "order": "1",
+            "previous": 0.25,
+            "runId": "10",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.5,
+            "actor": "window",
+            "channelId": "1",
+            "commandId": "92",
+            "completedTicks": "801",
+            "modelTimeSeconds": 0.100125,
+            "order": "0",
+            "previous": 0.75,
+            "runId": "10",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          },
+          {
+            "accepted": 0.5,
+            "actor": "browser",
+            "channelId": "1",
+            "commandId": "93",
+            "completedTicks": "802",
+            "modelTimeSeconds": 0.10025,
+            "order": "0",
+            "previous": 0.5,
+            "runId": "10",
+            "target": {
+              "object": "PGenerator",
+              "parameter": "Amplitude",
+              "unit": "1"
+            }
+          }
+        ],
+        "exitCode": 0,
+        "initialPause": {
+          "applied": 0,
+          "channelId": "1",
+          "instanceId": "4",
+          "runId": "10",
+          "scheduleSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scheduled": 0,
+          "seconds": 0,
+          "state": "paused",
+          "ticks": 0,
+          "version": 1
+        },
+        "ok": true,
+        "outcome": "completed",
+        "scheduled": 4,
+        "signalSha256": "f8c47bbcc404878c30a53dabf9019f3f532c59e15289b47754cb192d01d13300",
+        "ticks": "3200",
+        "traceSha256": "04c0bfcf0896812bb9bdff202a3e3924a16002f82a951c036e586b4f14bd714f"
+      },
+      "shrink": {
+        "changes": [],
+        "diagnostic": "Incomplete Fig5 schedule",
+        "exitCode": 66,
+        "initialPause": {
+          "applied": 0,
+          "channelId": "1",
+          "instanceId": "4",
+          "runId": "12",
+          "scheduleSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "scheduled": 0,
+          "seconds": 0,
+          "state": "paused",
+          "ticks": 0,
+          "version": 1
+        },
+        "ok": true,
+        "outcome": "failed",
+        "scheduled": 4,
+        "scheduledPause": {
+          "applied": 0,
+          "channelId": "1",
+          "instanceId": "4",
+          "runId": "12",
+          "scheduleSha256": "d03d4b12735eabd7322d2b0997e5f0626837acefd43e724b7083b09941a68821",
+          "scheduled": 4,
+          "seconds": 0,
+          "state": "paused",
+          "ticks": 0,
+          "version": 1
+        },
+        "signalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ticks": "0",
+        "traceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "firstChangeFromFixed": {
+      "actual": -0.06991661276105107,
+      "column": "CSNM.Output[0]",
+      "reference": -0.06988803859107938,
+      "tick": 800
+    },
+    "firstDifference": null,
+    "ok": true
+  },
+  "limitations": [
+    "No live queue delivery in this test",
+    "No interactive Designer run or automatic replay yet",
+    "No independent user evaluation"
+  ]
+}

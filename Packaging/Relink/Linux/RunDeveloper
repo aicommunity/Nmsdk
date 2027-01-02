@@ -1,0 +1,20 @@
+#!/bin/bash -p
+# Run only your own reviewed local build. Leave the host Qt and loader settings intact.
+set -euo pipefail
+export PATH=/usr/bin:/bin
+[[ $# -ge 1 && -z ${LD_LIBRARY_PATH-} && -z ${LD_PRELOAD-} && -z ${LD_AUDIT-} ]] || exit 65
+top=$(dirname -- "$(realpath -e -- "$0")")
+bin=$top/Build/bin
+[[ $bin != *:* && $bin != *';'* && $bin != *'$'* && ! $bin =~ [[:cntrl:]] ]] || exit 65
+case "$1" in
+  console) image=NeuroModelerConsole;;
+  gui) image=NeuroModeler;;
+  probe) [[ $# == 1 ]] || exit 65
+         image=PublicRegistryProbe
+         set -- probe "$top/Kit/Assets";;
+  *) printf '%s\n' 'RunDeveloper probe|console|gui [arguments]' >&2; exit 65;;
+esac
+shift
+unset QT_PLUGIN_PATH QT_QPA_PLATFORM_PLUGIN_PATH QML2_IMPORT_PATH
+export LD_LIBRARY_PATH="$bin/lib" FONTCONFIG_FILE="$bin/fonts.conf"
+exec "$bin/$image" "$@"

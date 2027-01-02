@@ -1,5 +1,8 @@
 #pragma once
 #include <QTest>
+#include <QDialogButtonBox>
+#include <QCryptographicHash>
+#include <QXmlStreamReader>
 #include "TrainingPanelChecks.h"
 namespace scenario_test {
 using namespace NMSDK::structural;
@@ -21,7 +24,84 @@ inline void capture(QWidget* widget,QString file){
 }
 }
 #include "ExperimentCatalogChecks.h"
+#include "TrainingHelpChecks.h"
 namespace scenario_test {
+inline void archiveRetry(QMainWindow* window,RDK::UApplication& app,StructuralTrainingWorkspace* work)
+{
+    const auto root=QDir(path()+"/Users/StructuralTraining").canonicalPath();
+    const QDir folder(QDir(QString::fromLocal8Bit(app.GetProjectPath().c_str())).canonicalPath());
+    check(!root.isEmpty() && folder.path().startsWith(root+"/") && !folder.exists("Experiments"),
+          "isolated learner directory without previous archives");
+    auto* save=window->findChild<QAction*>("saveTraining");
+    check(save && save->isEnabled() && work->results().size()==1 &&
+          work->results().front().path.isEmpty(),"one pending archive");
+    const auto id=work->results().front().result.id;
+    int questions=0,warnings=0;
+    QTimer timer;
+    QObject::connect(&timer,&QTimer::timeout,window,[&]{
+        auto* panel=QApplication::activeModalWidget();
+        if(!panel)return;
+        auto* controls=panel->findChild<QDialogButtonBox*>();
+        auto* label=panel->findChild<QLabel*>();
+        check(qobject_cast<QDialog*>(panel) && panel->parentWidget()==window && controls && label,
+              "training dialog in active window");
+        if(!questions && panel->objectName()=="designerSaveQuestion" &&
+           controls->standardButtons()==(QDialogButtonBox::Save|QDialogButtonBox::Discard|QDialogButtonBox::Cancel)){
+            check(controls->button(QDialogButtonBox::Cancel)->isDefault(),"cancel hidden Designer exit by default");
+            ++questions;
+            controls->button(QDialogButtonBox::Cancel)->click();
+            return;
+        }
+        check(questions==1 && !warnings && panel->objectName()=="trainingSaveWarning" &&
+              controls->standardButtons()==QDialogButtonBox::Ok && label->text().startsWith(trText(
+              "Проект сохранён. Не удалось завершить запись архивов. Повторите сохранение.",
+              "Project saved. Some archives could not be written. Retry saving.")),
+              "project saved but archive pending");
+        ++warnings;
+        controls->button(QDialogButtonBox::Ok)->click();
+    });
+    timer.start(50);
+    window->close();
+    check(questions==1 && window->isVisible() && app.GetProjectOpenFlag(),"cancel close");
+    QFile block(folder.filePath("Experiments"));
+    const QByteArray marker("reserved by ScenarioProbe");
+    check(block.open(QIODevice::NewOnly|QIODevice::WriteOnly) && block.write(marker)==marker.size() &&
+          block.flush(),"reserve private archive name");
+    block.close();
+    save->trigger();
+    check(warnings==1 && work->results().size()==1 && work->results().front().result.id==id &&
+          work->results().front().path.isEmpty() && save->isEnabled(),"failed archive remains pending");
+    const auto published=[&]{
+        QList<QPair<QByteArray,qint64>> files;
+        for(const auto* name:{"History.xml","training-settings.json","patterns.json"}){
+            QFile file(folder.filePath(name));
+            check(file.open(QIODevice::ReadOnly) && file.size()>0,"read project document "+QString(name));
+            const auto bytes=file.readAll();
+            record(QString(name)+" "+QString::fromLatin1(QCryptographicHash::hash(bytes,QCryptographicHash::Sha256).toHex()));
+            files.append(qMakePair(bytes,QFileInfo(file).lastModified().toMSecsSinceEpoch()));
+        }
+        return files;
+    };
+    const auto before=published();
+    QXmlStreamReader history(before[0].first);
+    check(history.readNextStartElement() && history.name().toString()=="History" &&
+          history.attributes().value("Size").toString().toInt()==1,"single project save point");
+    const auto* patterns=work->findChild<PatternDatasetWidget*>();
+    check(patterns && QJsonDocument::fromJson(before[1].first).object()==work->projectSettings() &&
+          QJsonDocument::fromJson(before[2].first).object()==encodeDataset(patterns->data()),
+          "project settings and patterns committed before archive retry");
+    check(block.open(QIODevice::ReadOnly) && block.readAll()==marker,"private archive blocker intact");
+    block.close();
+    check(block.remove(),"remove only the private blocker");
+    QTest::qWait(50);
+    save->trigger();
+    timer.stop();
+    check(warnings==1 && published()==before,"retry preserved history and both JSON documents");
+    check(work->results().size()==1 && work->results().front().result.id==id &&
+          QFileInfo::exists(work->results().front().path+"/experiment.json") &&
+          QDir(folder.filePath("Experiments")).entryList(QDir::Dirs|QDir::NoDotAndDotDot).size()==1,
+          "retry saved exactly the pending experiment");
+}
 inline void before(scenarios::ScenarioController& controller,RDK::UApplication& app){
     app.SetConfigsMainPath(path().toStdString()+"/");
     qputenv("NMSDK_TRAINING_USER_DIR",(path()+"/Users/StructuralTraining").toUtf8());
@@ -91,6 +171,10 @@ inline void after(scenarios::ScenarioController& controller,RDK::UApplication& a
         if(mode()!="cli"){
             check(home && home->isVisible() && !app.GetProjectOpenFlag(),"empty home");
             capture(window,"home");
+            if(mode()=="training-help"){
+                trainingHelp(window,app);
+                record("PASS");return;
+            }
             if(mode()=="wizard"){
                 QTimer::singleShot(150,qApp,[]{
                     auto* prompt=QApplication::activeModalWidget();
@@ -112,7 +196,14 @@ inline void after(scenarios::ScenarioController& controller,RDK::UApplication& a
         }
         auto modal=new QTimer(qApp);
         QObject::connect(modal,&QTimer::timeout,qApp,[]{
-            if(auto* box=qobject_cast<QMessageBox*>(QApplication::activeModalWidget())){
+            auto* dialog=QApplication::activeModalWidget();
+            if(dialog && (dialog->objectName()=="trainingSaveQuestion" || dialog->objectName()=="designerSaveQuestion")){
+                auto* buttons=dialog->findChild<QDialogButtonBox*>();
+                check(buttons && buttons->button(QDialogButtonBox::Cancel),"cancel training confirmation available");
+                buttons->button(QDialogButtonBox::Cancel)->click();
+                return;
+            }
+            if(auto* box=qobject_cast<QMessageBox*>(dialog)){
                 record("modal "+box->text());
                 if(box->button(QMessageBox::Cancel))box->button(QMessageBox::Cancel)->click();else box->reject();
             }
@@ -198,11 +289,11 @@ inline void after(scenarios::ScenarioController& controller,RDK::UApplication& a
                     result.finalStructure.synapses==std::vector<int>{3,2,4,4,1},"Iris baseline");
                 check(result.responses.front().outputs[0].rises==Values{.3},"spike at 300ms");
                 capture(window,"trained");
-                window->close();check(window->isVisible(),"cancel close");
-                window->findChild<QAction*>("saveTraining")->trigger();
-                check(!result.id.empty() && !work->results().back().path.isEmpty(),"experiment saved");
+                modal->stop();
+                archiveRetry(window,app,work);
+                check(!work->results().back().result.id.empty() && !work->results().back().path.isEmpty(),"experiment saved");
                 auto archive=work->results().back().path;
-                auto id=result.id;
+                auto id=work->results().back().result.id;
                 QFile xml(archive+"/final/Interface.xml");
                 check(xml.open(QIODevice::ReadOnly) && xml.readAll().trimmed()=="<Interfaces />","archive interface");
                 xml.close();
@@ -218,6 +309,27 @@ inline void after(scenarios::ScenarioController& controller,RDK::UApplication& a
                 app.CloseProject();
                 controller.change("structural-training");
                 check(home->isVisible() && !work->ready(),"detached on close");
+                // The last model change left a draft. Close the visible window
+                // through the product controller and explicitly discard it.
+                QTimer finish;
+                int choices=0;
+                QObject::connect(&finish,&QTimer::timeout,window,[&]{
+                    auto* panel=QApplication::activeModalWidget();
+                    if(!panel)return;
+                    auto* box=panel->findChild<QDialogButtonBox*>();
+                    check(++choices==1 && panel->objectName()=="trainingSaveQuestion" &&
+                          panel->parentWidget()==window && box && box->button(QDialogButtonBox::Discard),
+                          "review detached draft at final exit");
+                    box->button(QDialogButtonBox::Discard)->click();
+                });
+                finish.start(40);
+                window->close();
+                finish.stop();
+                check(choices==1 && !app.GetProjectOpenFlag(),"discard detached draft");
+                record("exit confirmed");
+                QTimer::singleShot(8000,qApp,[]{check(false,"exit after confirmed review");});
+                record("PASS");
+                return;
             }
         }
         record("PASS");qApp->quit();

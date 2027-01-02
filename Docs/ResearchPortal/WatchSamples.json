@@ -1,0 +1,568 @@
+{
+  "rdk": "22c4efb35ca293632cd2d0012a023d6fe3c7949b",
+  "reference": "246da384f7f56634ba3513cf27b5b239f9d5b0f6",
+  "cases": {
+    "nested02": {
+      "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+      "files": "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+      "before": [
+        {
+          "driver": "d9e6dc35f3dcc3a381ec9f8f2b249e324b401879be9d1680426faefb56234e6e",
+          "files": "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+          "measurements": {
+            "IaF-0-1600": {
+              "signal": "8d1c1b398332b0bab02d223f2a3401603f74072780eaabc1878deabbf807993b",
+              "points": 3200
+            },
+            "CSNM-0-1600": {
+              "signal": "ace03a24c5c20da1f50c915f500e2c8e1d3f9c0b212332f0e0f380d55b7f7bc7",
+              "points": 3200
+            },
+            "IaF-0-3200": {
+              "signal": "0814287ecab920bcb1e46242e2b0af39c8f936ee74b40b4ef30d0d03bd45fd11",
+              "points": 6400
+            },
+            "CSNM-0-3200": {
+              "signal": "ce3803284e834d02e45fd3d42ccb0dcdb0a7d902ffd2621dd351845a43b76120",
+              "points": 6400
+            },
+            "IaF-1-1600": {
+              "signal": "8d1c1b398332b0bab02d223f2a3401603f74072780eaabc1878deabbf807993b",
+              "points": 3200
+            },
+            "CSNM-1-1600": {
+              "signal": "ace03a24c5c20da1f50c915f500e2c8e1d3f9c0b212332f0e0f380d55b7f7bc7",
+              "points": 3200
+            },
+            "IaF-1-3200": {
+              "signal": "0814287ecab920bcb1e46242e2b0af39c8f936ee74b40b4ef30d0d03bd45fd11",
+              "points": 6400
+            },
+            "CSNM-1-3200": {
+              "signal": "ce3803284e834d02e45fd3d42ccb0dcdb0a7d902ffd2621dd351845a43b76120",
+              "points": 6400
+            },
+            "PGenerator-0-1600": {
+              "signal": "e90a7d12930db7cd814c8564cdf89a5d170658e964d7828b51734867428c1c70",
+              "points": 3200
+            },
+            "PGenerator-0-3200": {
+              "signal": "2639707b42d8a92065888819141f1604e47c4678b649560048ad16adcf40a494",
+              "points": 6400
+            },
+            "PGenerator-1-1600": {
+              "signal": "e90a7d12930db7cd814c8564cdf89a5d170658e964d7828b51734867428c1c70",
+              "points": 3200
+            },
+            "PGenerator-1-3200": {
+              "signal": "2639707b42d8a92065888819141f1604e47c4678b649560048ad16adcf40a494",
+              "points": 6400
+            }
+          }
+        },
+        {
+          "driver": "eedd85008cca961d6b9468b12dad8da8b11201da56e2e4fbb5e9c149eec766b0",
+          "files": "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+          "measurements": {
+            "IaF-0-1600": {
+              "signal": "8d1c1b398332b0bab02d223f2a3401603f74072780eaabc1878deabbf807993b",
+              "points": 3200
+            },
+            "CSNM-0-1600": {
+              "signal": "ace03a24c5c20da1f50c915f500e2c8e1d3f9c0b212332f0e0f380d55b7f7bc7",
+              "points": 3200
+            },
+            "IaF-0-3200": {
+              "signal": "0814287ecab920bcb1e46242e2b0af39c8f936ee74b40b4ef30d0d03bd45fd11",
+              "points": 6400
+            },
+            "CSNM-0-3200": {
+              "signal": "ce3803284e834d02e45fd3d42ccb0dcdb0a7d902ffd2621dd351845a43b76120",
+              "points": 6400
+            },
+            "IaF-1-1600": {
+              "signal": "8d1c1b398332b0bab02d223f2a3401603f74072780eaabc1878deabbf807993b",
+              "points": 3200
+            },
+            "CSNM-1-1600": {
+              "signal": "ace03a24c5c20da1f50c915f500e2c8e1d3f9c0b212332f0e0f380d55b7f7bc7",
+              "points": 3200
+            },
+            "IaF-1-3200": {
+              "signal": "0814287ecab920bcb1e46242e2b0af39c8f936ee74b40b4ef30d0d03bd45fd11",
+              "points": 6400
+            },
+            "CSNM-1-3200": {
+              "signal": "ce3803284e834d02e45fd3d42ccb0dcdb0a7d902ffd2621dd351845a43b76120",
+              "points": 6400
+            },
+            "PGenerator-0-1600": {
+              "signal": "e90a7d12930db7cd814c8564cdf89a5d170658e964d7828b51734867428c1c70",
+              "points": 3200
+            },
+            "PGenerator-0-3200": {
+              "signal": "2639707b42d8a92065888819141f1604e47c4678b649560048ad16adcf40a494",
+              "points": 6400
+            },
+            "PGenerator-1-1600": {
+              "signal": "e90a7d12930db7cd814c8564cdf89a5d170658e964d7828b51734867428c1c70",
+              "points": 3200
+            },
+            "PGenerator-1-3200": {
+              "signal": "2639707b42d8a92065888819141f1604e47c4678b649560048ad16adcf40a494",
+              "points": 6400
+            }
+          }
+        }
+      ],
+      "after": [
+        {
+          "driver": "6a7d05a31ae6172e20d52a6bc8f418a190a1e3017c35fc55f708ed6dce941750",
+          "files": "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+          "measurements": {
+            "IaF-0-1600": {
+              "signal": "8d1c1b398332b0bab02d223f2a3401603f74072780eaabc1878deabbf807993b",
+              "points": 1600
+            },
+            "CSNM-0-1600": {
+              "signal": "ace03a24c5c20da1f50c915f500e2c8e1d3f9c0b212332f0e0f380d55b7f7bc7",
+              "points": 1600
+            },
+            "IaF-0-3200": {
+              "signal": "0814287ecab920bcb1e46242e2b0af39c8f936ee74b40b4ef30d0d03bd45fd11",
+              "points": 3200
+            },
+            "CSNM-0-3200": {
+              "signal": "ce3803284e834d02e45fd3d42ccb0dcdb0a7d902ffd2621dd351845a43b76120",
+              "points": 3200
+            },
+            "IaF-1-1600": {
+              "signal": "8d1c1b398332b0bab02d223f2a3401603f74072780eaabc1878deabbf807993b",
+              "points": 1600
+            },
+            "CSNM-1-1600": {
+              "signal": "ace03a24c5c20da1f50c915f500e2c8e1d3f9c0b212332f0e0f380d55b7f7bc7",
+              "points": 1600
+            },
+            "IaF-1-3200": {
+              "signal": "0814287ecab920bcb1e46242e2b0af39c8f936ee74b40b4ef30d0d03bd45fd11",
+              "points": 3200
+            },
+            "CSNM-1-3200": {
+              "signal": "ce3803284e834d02e45fd3d42ccb0dcdb0a7d902ffd2621dd351845a43b76120",
+              "points": 3200
+            },
+            "PGenerator-0-1600": {
+              "signal": "e90a7d12930db7cd814c8564cdf89a5d170658e964d7828b51734867428c1c70",
+              "points": 1600
+            },
+            "PGenerator-0-3200": {
+              "signal": "2639707b42d8a92065888819141f1604e47c4678b649560048ad16adcf40a494",
+              "points": 3200
+            },
+            "PGenerator-1-1600": {
+              "signal": "e90a7d12930db7cd814c8564cdf89a5d170658e964d7828b51734867428c1c70",
+              "points": 1600
+            },
+            "PGenerator-1-3200": {
+              "signal": "2639707b42d8a92065888819141f1604e47c4678b649560048ad16adcf40a494",
+              "points": 3200
+            }
+          }
+        },
+        {
+          "driver": "ea14e2642b2fe475916bcc0459cd181ada183f454ebaa1925d97452f7aa5949b",
+          "files": "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+          "measurements": {
+            "IaF-0-1600": {
+              "signal": "8d1c1b398332b0bab02d223f2a3401603f74072780eaabc1878deabbf807993b",
+              "points": 1600
+            },
+            "CSNM-0-1600": {
+              "signal": "ace03a24c5c20da1f50c915f500e2c8e1d3f9c0b212332f0e0f380d55b7f7bc7",
+              "points": 1600
+            },
+            "IaF-0-3200": {
+              "signal": "0814287ecab920bcb1e46242e2b0af39c8f936ee74b40b4ef30d0d03bd45fd11",
+              "points": 3200
+            },
+            "CSNM-0-3200": {
+              "signal": "ce3803284e834d02e45fd3d42ccb0dcdb0a7d902ffd2621dd351845a43b76120",
+              "points": 3200
+            },
+            "IaF-1-1600": {
+              "signal": "8d1c1b398332b0bab02d223f2a3401603f74072780eaabc1878deabbf807993b",
+              "points": 1600
+            },
+            "CSNM-1-1600": {
+              "signal": "ace03a24c5c20da1f50c915f500e2c8e1d3f9c0b212332f0e0f380d55b7f7bc7",
+              "points": 1600
+            },
+            "IaF-1-3200": {
+              "signal": "0814287ecab920bcb1e46242e2b0af39c8f936ee74b40b4ef30d0d03bd45fd11",
+              "points": 3200
+            },
+            "CSNM-1-3200": {
+              "signal": "ce3803284e834d02e45fd3d42ccb0dcdb0a7d902ffd2621dd351845a43b76120",
+              "points": 3200
+            },
+            "PGenerator-0-1600": {
+              "signal": "e90a7d12930db7cd814c8564cdf89a5d170658e964d7828b51734867428c1c70",
+              "points": 1600
+            },
+            "PGenerator-0-3200": {
+              "signal": "2639707b42d8a92065888819141f1604e47c4678b649560048ad16adcf40a494",
+              "points": 3200
+            },
+            "PGenerator-1-1600": {
+              "signal": "e90a7d12930db7cd814c8564cdf89a5d170658e964d7828b51734867428c1c70",
+              "points": 1600
+            },
+            "PGenerator-1-3200": {
+              "signal": "2639707b42d8a92065888819141f1604e47c4678b649560048ad16adcf40a494",
+              "points": 3200
+            }
+          }
+        }
+      ]
+    },
+    "flat03": {
+      "trace": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb",
+      "files": "508700eb4c456c8bc7b6ee3735ffa950f84b762ff9e98316f7d462e851e30fb3",
+      "before": [
+        {
+          "driver": "d9e6dc35f3dcc3a381ec9f8f2b249e324b401879be9d1680426faefb56234e6e",
+          "files": "508700eb4c456c8bc7b6ee3735ffa950f84b762ff9e98316f7d462e851e30fb3",
+          "measurements": {
+            "IaF-0-1600": {
+              "signal": "8d1c1b398332b0bab02d223f2a3401603f74072780eaabc1878deabbf807993b",
+              "points": 3200
+            },
+            "CSNM-0-1600": {
+              "signal": "c5c749302c00fe2cce8c41a95c5138a155fc8dad50ae7279915b843b885759bf",
+              "points": 3200
+            },
+            "IaF-0-3200": {
+              "signal": "0814287ecab920bcb1e46242e2b0af39c8f936ee74b40b4ef30d0d03bd45fd11",
+              "points": 6400
+            },
+            "CSNM-0-3200": {
+              "signal": "eced05fa2b7477c37374ca4a8080f27d4771c7cde4fe4228f72f6431d15a4d09",
+              "points": 6400
+            },
+            "IaF-1-1600": {
+              "signal": "8d1c1b398332b0bab02d223f2a3401603f74072780eaabc1878deabbf807993b",
+              "points": 3200
+            },
+            "CSNM-1-1600": {
+              "signal": "c5c749302c00fe2cce8c41a95c5138a155fc8dad50ae7279915b843b885759bf",
+              "points": 3200
+            },
+            "IaF-1-3200": {
+              "signal": "0814287ecab920bcb1e46242e2b0af39c8f936ee74b40b4ef30d0d03bd45fd11",
+              "points": 6400
+            },
+            "CSNM-1-3200": {
+              "signal": "eced05fa2b7477c37374ca4a8080f27d4771c7cde4fe4228f72f6431d15a4d09",
+              "points": 6400
+            },
+            "PGenerator-0-1600": {
+              "signal": "e90a7d12930db7cd814c8564cdf89a5d170658e964d7828b51734867428c1c70",
+              "points": 3200
+            },
+            "PGenerator-0-3200": {
+              "signal": "2639707b42d8a92065888819141f1604e47c4678b649560048ad16adcf40a494",
+              "points": 6400
+            },
+            "PGenerator-1-1600": {
+              "signal": "e90a7d12930db7cd814c8564cdf89a5d170658e964d7828b51734867428c1c70",
+              "points": 3200
+            },
+            "PGenerator-1-3200": {
+              "signal": "2639707b42d8a92065888819141f1604e47c4678b649560048ad16adcf40a494",
+              "points": 6400
+            }
+          }
+        },
+        {
+          "driver": "eedd85008cca961d6b9468b12dad8da8b11201da56e2e4fbb5e9c149eec766b0",
+          "files": "508700eb4c456c8bc7b6ee3735ffa950f84b762ff9e98316f7d462e851e30fb3",
+          "measurements": {
+            "IaF-0-1600": {
+              "signal": "8d1c1b398332b0bab02d223f2a3401603f74072780eaabc1878deabbf807993b",
+              "points": 3200
+            },
+            "CSNM-0-1600": {
+              "signal": "c5c749302c00fe2cce8c41a95c5138a155fc8dad50ae7279915b843b885759bf",
+              "points": 3200
+            },
+            "IaF-0-3200": {
+              "signal": "0814287ecab920bcb1e46242e2b0af39c8f936ee74b40b4ef30d0d03bd45fd11",
+              "points": 6400
+            },
+            "CSNM-0-3200": {
+              "signal": "eced05fa2b7477c37374ca4a8080f27d4771c7cde4fe4228f72f6431d15a4d09",
+              "points": 6400
+            },
+            "IaF-1-1600": {
+              "signal": "8d1c1b398332b0bab02d223f2a3401603f74072780eaabc1878deabbf807993b",
+              "points": 3200
+            },
+            "CSNM-1-1600": {
+              "signal": "c5c749302c00fe2cce8c41a95c5138a155fc8dad50ae7279915b843b885759bf",
+              "points": 3200
+            },
+            "IaF-1-3200": {
+              "signal": "0814287ecab920bcb1e46242e2b0af39c8f936ee74b40b4ef30d0d03bd45fd11",
+              "points": 6400
+            },
+            "CSNM-1-3200": {
+              "signal": "eced05fa2b7477c37374ca4a8080f27d4771c7cde4fe4228f72f6431d15a4d09",
+              "points": 6400
+            },
+            "PGenerator-0-1600": {
+              "signal": "e90a7d12930db7cd814c8564cdf89a5d170658e964d7828b51734867428c1c70",
+              "points": 3200
+            },
+            "PGenerator-0-3200": {
+              "signal": "2639707b42d8a92065888819141f1604e47c4678b649560048ad16adcf40a494",
+              "points": 6400
+            },
+            "PGenerator-1-1600": {
+              "signal": "e90a7d12930db7cd814c8564cdf89a5d170658e964d7828b51734867428c1c70",
+              "points": 3200
+            },
+            "PGenerator-1-3200": {
+              "signal": "2639707b42d8a92065888819141f1604e47c4678b649560048ad16adcf40a494",
+              "points": 6400
+            }
+          }
+        }
+      ],
+      "after": [
+        {
+          "driver": "6a7d05a31ae6172e20d52a6bc8f418a190a1e3017c35fc55f708ed6dce941750",
+          "files": "508700eb4c456c8bc7b6ee3735ffa950f84b762ff9e98316f7d462e851e30fb3",
+          "measurements": {
+            "IaF-0-1600": {
+              "signal": "8d1c1b398332b0bab02d223f2a3401603f74072780eaabc1878deabbf807993b",
+              "points": 1600
+            },
+            "CSNM-0-1600": {
+              "signal": "c5c749302c00fe2cce8c41a95c5138a155fc8dad50ae7279915b843b885759bf",
+              "points": 1600
+            },
+            "IaF-0-3200": {
+              "signal": "0814287ecab920bcb1e46242e2b0af39c8f936ee74b40b4ef30d0d03bd45fd11",
+              "points": 3200
+            },
+            "CSNM-0-3200": {
+              "signal": "eced05fa2b7477c37374ca4a8080f27d4771c7cde4fe4228f72f6431d15a4d09",
+              "points": 3200
+            },
+            "IaF-1-1600": {
+              "signal": "8d1c1b398332b0bab02d223f2a3401603f74072780eaabc1878deabbf807993b",
+              "points": 1600
+            },
+            "CSNM-1-1600": {
+              "signal": "c5c749302c00fe2cce8c41a95c5138a155fc8dad50ae7279915b843b885759bf",
+              "points": 1600
+            },
+            "IaF-1-3200": {
+              "signal": "0814287ecab920bcb1e46242e2b0af39c8f936ee74b40b4ef30d0d03bd45fd11",
+              "points": 3200
+            },
+            "CSNM-1-3200": {
+              "signal": "eced05fa2b7477c37374ca4a8080f27d4771c7cde4fe4228f72f6431d15a4d09",
+              "points": 3200
+            },
+            "PGenerator-0-1600": {
+              "signal": "e90a7d12930db7cd814c8564cdf89a5d170658e964d7828b51734867428c1c70",
+              "points": 1600
+            },
+            "PGenerator-0-3200": {
+              "signal": "2639707b42d8a92065888819141f1604e47c4678b649560048ad16adcf40a494",
+              "points": 3200
+            },
+            "PGenerator-1-1600": {
+              "signal": "e90a7d12930db7cd814c8564cdf89a5d170658e964d7828b51734867428c1c70",
+              "points": 1600
+            },
+            "PGenerator-1-3200": {
+              "signal": "2639707b42d8a92065888819141f1604e47c4678b649560048ad16adcf40a494",
+              "points": 3200
+            }
+          }
+        },
+        {
+          "driver": "ea14e2642b2fe475916bcc0459cd181ada183f454ebaa1925d97452f7aa5949b",
+          "files": "508700eb4c456c8bc7b6ee3735ffa950f84b762ff9e98316f7d462e851e30fb3",
+          "measurements": {
+            "IaF-0-1600": {
+              "signal": "8d1c1b398332b0bab02d223f2a3401603f74072780eaabc1878deabbf807993b",
+              "points": 1600
+            },
+            "CSNM-0-1600": {
+              "signal": "c5c749302c00fe2cce8c41a95c5138a155fc8dad50ae7279915b843b885759bf",
+              "points": 1600
+            },
+            "IaF-0-3200": {
+              "signal": "0814287ecab920bcb1e46242e2b0af39c8f936ee74b40b4ef30d0d03bd45fd11",
+              "points": 3200
+            },
+            "CSNM-0-3200": {
+              "signal": "eced05fa2b7477c37374ca4a8080f27d4771c7cde4fe4228f72f6431d15a4d09",
+              "points": 3200
+            },
+            "IaF-1-1600": {
+              "signal": "8d1c1b398332b0bab02d223f2a3401603f74072780eaabc1878deabbf807993b",
+              "points": 1600
+            },
+            "CSNM-1-1600": {
+              "signal": "c5c749302c00fe2cce8c41a95c5138a155fc8dad50ae7279915b843b885759bf",
+              "points": 1600
+            },
+            "IaF-1-3200": {
+              "signal": "0814287ecab920bcb1e46242e2b0af39c8f936ee74b40b4ef30d0d03bd45fd11",
+              "points": 3200
+            },
+            "CSNM-1-3200": {
+              "signal": "eced05fa2b7477c37374ca4a8080f27d4771c7cde4fe4228f72f6431d15a4d09",
+              "points": 3200
+            },
+            "PGenerator-0-1600": {
+              "signal": "e90a7d12930db7cd814c8564cdf89a5d170658e964d7828b51734867428c1c70",
+              "points": 1600
+            },
+            "PGenerator-0-3200": {
+              "signal": "2639707b42d8a92065888819141f1604e47c4678b649560048ad16adcf40a494",
+              "points": 3200
+            },
+            "PGenerator-1-1600": {
+              "signal": "e90a7d12930db7cd814c8564cdf89a5d170658e964d7828b51734867428c1c70",
+              "points": 1600
+            },
+            "PGenerator-1-3200": {
+              "signal": "2639707b42d8a92065888819141f1604e47c4678b649560048ad16adcf40a494",
+              "points": 3200
+            }
+          }
+        }
+      ]
+    }
+  },
+  "desktop": [
+    {
+      "exe": "42c0e286643df289da27fe4d1de70dbcbd34182f748dfce1a8a52ddc771bc143",
+      "screens": [
+        "01-open 1.25 6 0 1371 835 0 0 1433 864 1",
+        "02-menu 1.25 113 57 215 208 0 0 1433 864 1",
+        "03-steps 1.25 590 355 202 108 0 0 1433 864 1",
+        "04-finished 1.25 6 0 1371 835 0 0 1433 864 1",
+        "05-plot 1.25 0 50 1433 755 0 0 1433 864 1",
+        "06-return 1.25 6 0 1371 835 0 0 1433 864 1"
+      ],
+      "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+      "plot": "1898aa4cd5c2388a9690406894c1678a3fb36214e0bccff56a2de85785186dc5"
+    },
+    {
+      "exe": "42c0e286643df289da27fe4d1de70dbcbd34182f748dfce1a8a52ddc771bc143",
+      "screens": [
+        "01-open 1.5625 140 48 866 573 0 0 1146 691 1",
+        "02-menu 1.5625 247 99 215 208 0 0 1146 691 1",
+        "03-steps 1.5625 472 275 202 102 0 0 1146 691 1",
+        "04-finished 1.5625 140 48 866 573 0 0 1146 691 1",
+        "05-plot 1.5625 0 0 1146 691 0 0 1146 691 1",
+        "06-return 1.5625 140 48 866 573 0 0 1146 691 1"
+      ],
+      "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+      "plot": "5988da5f604a1ac42bdd2cd9af32febbedb9a8799c4fd1a51b388c74973f39e6"
+    }
+  ],
+  "pause": [
+    {
+      "segments": 2,
+      "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+      "files": "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+      "driver": "6a7d05a31ae6172e20d52a6bc8f418a190a1e3017c35fc55f708ed6dce941750",
+      "ticks": 3200,
+      "curves": {
+        "IaF-1004": "b96a8db64886f5b3e3a2fb2d74aef793846148df3a69f0e6acc00d1faff3f816",
+        "CSNM-1004": "218b3eb69a1e836125640a8983d3032773a7af01c8a682b25a189be7cc902c43",
+        "IaF-1005": "940dc839e8ce0fc3b02411c5b4d470d9ed59dde94d835c7bda011f6b55d71538",
+        "CSNM-1005": "0ba79f45e17592f6b0210d12027ad130337afa8b1073199c724b9320a1d3fd5e",
+        "IaF-3200": "0814287ecab920bcb1e46242e2b0af39c8f936ee74b40b4ef30d0d03bd45fd11",
+        "CSNM-3200": "ce3803284e834d02e45fd3d42ccb0dcdb0a7d902ffd2621dd351845a43b76120"
+      },
+      "requested": 1004,
+      "stopped": 1004,
+      "remaining": 2195,
+      "pauseUs": 7274.8,
+      "logs": {
+        "rows": 3200,
+        "columns": 9,
+        "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+        "maxError": 0.0,
+        "errors": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outputs": {
+          "CSNM.Output.txt": "9a6559bf54b048ee01d22e3a745c4f9a2257094255ad87a157ffaf3e1b5def45",
+          "IaF.Output.txt": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+          "PGenerator.Output.txt": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+        }
+      },
+      "platform": "win32"
+    },
+    {
+      "segments": 2,
+      "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+      "files": "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+      "driver": "ea14e2642b2fe475916bcc0459cd181ada183f454ebaa1925d97452f7aa5949b",
+      "ticks": 3200,
+      "curves": {
+        "IaF-1003": "de46d66a52a8ae0da83f582bbbaa2316f68811df35806e74c04a935a15fa918c",
+        "CSNM-1003": "05c8779b835bfe3a237f79207703022934d811956ff7371969c5f7cbb9156f5b",
+        "IaF-1004": "b96a8db64886f5b3e3a2fb2d74aef793846148df3a69f0e6acc00d1faff3f816",
+        "CSNM-1004": "218b3eb69a1e836125640a8983d3032773a7af01c8a682b25a189be7cc902c43",
+        "IaF-3200": "0814287ecab920bcb1e46242e2b0af39c8f936ee74b40b4ef30d0d03bd45fd11",
+        "CSNM-3200": "ce3803284e834d02e45fd3d42ccb0dcdb0a7d902ffd2621dd351845a43b76120"
+      },
+      "requested": 1003,
+      "stopped": 1003,
+      "remaining": 2196,
+      "pauseUs": 10385.856,
+      "logs": {
+        "rows": 3200,
+        "columns": 9,
+        "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+        "maxError": 0.0,
+        "errors": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outputs": {
+          "CSNM.Output.txt": "49c30ad38b6cefe3d166991d0e89a8a66c4d8228b36c3701b3f5ad7a5daf9ce2",
+          "IaF.Output.txt": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+          "PGenerator.Output.txt": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4"
+        }
+      },
+      "platform": "linux"
+    }
+  ]
+}

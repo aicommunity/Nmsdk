@@ -1,0 +1,303 @@
+{
+  "after": {
+    "log": "2d99f72a50b2d4ed11dc5b2f4bf4a65ab5b5ed207e2c1dbb1b87cfc537ce032e",
+    "mediumMounted": false,
+    "routes": {
+      "/": {
+        "sha256": "88a5b0580fea71eb3c50d360597dca10d63282285099f7d1961b8f68be351c30",
+        "status": 200
+      },
+      "/ScienceCatalog.json": {
+        "sha256": "5099d27284c2257d2983450585cbd4bede6475519755508047e213d985cbc7c9",
+        "status": 404
+      },
+      "/api/runs": {
+        "sha256": "5099d27284c2257d2983450585cbd4bede6475519755508047e213d985cbc7c9",
+        "status": 404
+      },
+      "/course.json": {
+        "sha256": "d29ede9cf76a0a86703fd9e68baa17f7c94a61f639549aa43d8304bd592fee43",
+        "status": 200
+      },
+      "/dispatch.js": {
+        "sha256": "5099d27284c2257d2983450585cbd4bede6475519755508047e213d985cbc7c9",
+        "status": 404
+      }
+    },
+    "samples": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.001,
+        0.0
+      ],
+      [
+        2.0,
+        0.002,
+        0.75
+      ],
+      [
+        3.0,
+        0.003,
+        0.75
+      ],
+      [
+        4.0,
+        0.004,
+        0.75
+      ],
+      [
+        5.0,
+        0.005,
+        0.0
+      ],
+      [
+        6.0,
+        0.006,
+        0.0
+      ],
+      [
+        7.0,
+        0.007,
+        0.0
+      ],
+      [
+        8.0,
+        0.008,
+        0.0
+      ],
+      [
+        9.0,
+        0.009,
+        0.0
+      ],
+      [
+        10.0,
+        0.01,
+        0.75
+      ],
+      [
+        11.0,
+        0.011,
+        0.75
+      ],
+      [
+        12.0,
+        0.012,
+        0.75
+      ],
+      [
+        13.0,
+        0.013,
+        0.0
+      ],
+      [
+        14.0,
+        0.014,
+        0.0
+      ],
+      [
+        15.0,
+        0.015,
+        0.0
+      ],
+      [
+        16.0,
+        0.016,
+        0.0
+      ],
+      [
+        17.0,
+        0.017,
+        0.0
+      ],
+      [
+        18.0,
+        0.018,
+        0.75
+      ],
+      [
+        19.0,
+        0.019,
+        0.75
+      ],
+      [
+        20.0,
+        0.02,
+        0.75
+      ],
+      [
+        21.0,
+        0.021,
+        0.0
+      ],
+      [
+        22.0,
+        0.022,
+        0.0
+      ],
+      [
+        23.0,
+        0.023,
+        0.0
+      ]
+    ],
+    "source": {
+      "Interface.xml": "3170df51b32416a9fad1e4f0f77117c6335a96058906c36e8ac88fb1250ee34e",
+      "Model_00.xml": "e423f3f537a04adc822d7f424ea32668892bd5e894e2b11009b27e8134684dcb",
+      "Parameters_00.xml": "3cec599f4e1f88d3a818ab316ec861f8cf6b2b0dfcad1746e47140b3e1eba859",
+      "README.md": "bf714a4cbac11e01f71a704a5d7d42ee8d3bd8f8134d8b05a0f5ad1257c39e4f",
+      "project.ini": "d5c0199bc7a8291cc463ead7f30ac746a3643431242b61bc582081adcc3b37dd"
+    }
+  },
+  "archive": {
+    "bytes": 31437477,
+    "name": "Lite.tar.gz",
+    "sha256": "9512c516057637e2dc077de34aee97f2d0b76a9966e91865a6f6657ca766d524"
+  },
+  "check": {
+    "activation": "de02040517392ab1956c5f57dcb68dfae29c553c8ec5a56f330182b5b23c1c19d",
+    "automatic": "designer,console",
+    "candidateBytes": 0,
+    "confirmation": false,
+    "developer": true,
+    "downloadBytes": 0,
+    "fileBytes": 484597769,
+    "files": 746,
+    "installed": "designer,console,course,developer",
+    "mode": "installed",
+    "ok": true,
+    "operation": "check",
+    "pin": "8cab8c4f92b38d71fc25ffc4c26eed0afe2884a550af68b86e0aab4c074b55fc",
+    "portal": true,
+    "previous": "0.0.0.24",
+    "previousDeveloper": true,
+    "requested": "course,developer",
+    "resumingRemoval": false,
+    "runtimeBytes": 0,
+    "status": "done",
+    "target": "linux-x64-qt6",
+    "testPackage": true,
+    "version": "0.0.0.24",
+    "versionsBefore": 2
+  },
+  "cleanSystem": false,
+  "client": "unmodified Lite",
+  "external": false,
+  "layout": "8cab8c4f92b38d71fc25ffc4c26eed0afe2884a550af68b86e0aab4c074b55fc",
+  "loopback": true,
+  "releaseAuthorized": false,
+  "setup": "59023e7b05b4a638759bbc1ece52663bb23159bda6b748aeb26a0d8e498bd32b",
+  "steps": [
+    {
+      "reply": {
+        "activation": "5c774eda8b6cbe50a798161008a65c60c0af4a71025226cb55d75dee80231bbfb",
+        "automatic": "",
+        "candidateBytes": 65926281,
+        "confirmation": true,
+        "developer": false,
+        "downloadBytes": 65573861,
+        "fileBytes": 65562129,
+        "files": 74,
+        "installed": "course",
+        "mode": "lite",
+        "ok": true,
+        "operation": "install",
+        "pin": "8cab8c4f92b38d71fc25ffc4c26eed0afe2884a550af68b86e0aab4c074b55fc",
+        "portal": true,
+        "previous": "",
+        "previousDeveloper": false,
+        "requested": "course",
+        "resumingRemoval": false,
+        "runtimeBytes": 65562129,
+        "status": "done",
+        "target": "linux-x64-qt6",
+        "testPackage": true,
+        "version": "0.0.0.24",
+        "versionsBefore": 0
+      },
+      "requests": [
+        {
+          "bytes": 366693,
+          "path": "/trial/payload/common.zip",
+          "sha256": "c29fdb5ccce044338a21a2c61263cba711d5b16c2cc1c9d827669cce39bf87bc",
+          "tls": "TLSv1.3"
+        },
+        {
+          "bytes": 268040,
+          "path": "/trial/payload/course.zip",
+          "sha256": "fdac3a3d1a63a8da39942f225dee4f1b487d583ec1a8c68d7ce54cc63f79dc09",
+          "tls": "TLSv1.3"
+        },
+        {
+          "bytes": 7145823,
+          "path": "/trial/payload/portal.zip",
+          "sha256": "bc1c8b933c4b90fa8b12abebc98d83bcf96b942421cea048ccfdd857f46f8a76",
+          "tls": "TLSv1.3"
+        },
+        {
+          "bytes": 57793305,
+          "path": "/trial/payload/services.zip",
+          "sha256": "9bed7a68392e5b9ac2735f0d7e25d069f2fe0955e9f6c4560bfa74dbc4e1e8ce",
+          "tls": "TLSv1.3"
+        }
+      ],
+      "verified": 74
+    },
+    {
+      "reply": {
+        "activation": "de02040517392ab1956c5f57dcb68dfae29c553c8ec5a56f330182b5b23c1c19d",
+        "automatic": "designer,console",
+        "candidateBytes": 484597769,
+        "confirmation": true,
+        "developer": true,
+        "downloadBytes": 419157046,
+        "fileBytes": 484597769,
+        "files": 746,
+        "installed": "designer,console,course,developer",
+        "mode": "lite",
+        "ok": true,
+        "operation": "change",
+        "pin": "8cab8c4f92b38d71fc25ffc4c26eed0afe2884a550af68b86e0aab4c074b55fc",
+        "portal": true,
+        "previous": "0.0.0.24",
+        "previousDeveloper": false,
+        "requested": "course,developer",
+        "resumingRemoval": false,
+        "runtimeBytes": 484597769,
+        "status": "done",
+        "target": "linux-x64-qt6",
+        "testPackage": true,
+        "version": "0.0.0.24",
+        "versionsBefore": 1
+      },
+      "requests": [
+        {
+          "bytes": 83879818,
+          "path": "/trial/payload/console.zip",
+          "sha256": "387c1a493215e082519a5d50b3b3725ee80a072bdaa0aaab2a2f8fc9cfb542f3",
+          "tls": "TLSv1.3"
+        },
+        {
+          "bytes": 86013317,
+          "path": "/trial/payload/designer.zip",
+          "sha256": "301f9096b767b1333ab98b1f320b78b5aab79b9dce95041e840b1ee4a8e30696",
+          "tls": "TLSv1.3"
+        },
+        {
+          "bytes": 249263911,
+          "path": "/trial/payload/developer.zip",
+          "sha256": "04132d7d088e324ca829547d2e733074c62f1f243a802ca411482516f4124b86",
+          "tls": "TLSv1.3"
+        }
+      ],
+      "verified": 746
+    }
+  ],
+  "systemTrustChanged": false,
+  "trust": "private mount"
+}
