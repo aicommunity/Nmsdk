@@ -252,6 +252,21 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 
 Команда `python -B -m unittest discover -s Packaging -p "test_public_review*.py"` сверяет записи обеих систем без запуска сервера.
 
+### Два открытых проекта Fig5 и фоновая очередь Windows
+
+На W08 проверили, какую редакцию модели использует фоновый расчёт, если после постановки в очередь продолжить редактирование проекта. На отдельном рабочем столе Windows запустили два штатных Проектировщика 0.0.0.24 с разными копиями Fig5. Только затем запустили диспетчер и портал. Программный клиент обратился к локальному интерфейсу портала. При одинаковых названиях проектов у окон различались процессы, идентификаторы открытых проектов и каналов.
+
+| Окно | Амплитуда в очереди | Амплитуда перед закрытием | Такты разрядов CSNM | Такты разрядов IaF |
+| --- | ---: | ---: | --- | --- |
+| Первое, с несохранённой правкой | 0,5 | 0,25 | Нет | Нет |
+| Второе, исходная модель | 1 | 0,75 | 817 и 2 417 | 820 и 2 420 |
+
+Первый расчёт оставили на паузе до первого такта. Второй ожидал очереди. После перезапуска диспетчера повтор команды установки 0,5 вернул прежнюю квитанцию. В первом окне сохранилось более позднее значение 0,25. Оба окна завершили и переименовали каталоги с проектами. Исходные файлы остались без изменений. Повторная отправка заявок вернула те же два номера. После снятия паузы выключили портал и вновь запустили его после получения второй квитанции.
+
+В [протоколе](WindowsDesignerQueue.json) для каждого расчёта приведены исходная редакция, отсчёты ненулевого входа и такты разрядов. В обоих рядах амплитуда на тактах 800–807 и 2 400–2 407 соответствует моменту постановки в очередь. Контрольные суммы обоих рядов совпали с [предыдущей проверкой](BackgroundChecks.json). В данном эксперименте отсутствие разрядов объясняется изменением амплитуды. По двум значениям нельзя установить точный порог. Повторная отправка команды здесь проверяет сохранение уже принятой заявки, отдельного повторного эксперимента она не создаёт.
+
+Проверка выполнялась без участия исследователя и без наблюдения на физическом экране. Библиотеки взяты из Full 0.0.0.21. Для сверки сохранённых записей выполните `python -B -m unittest discover -s Packaging -p test_windows_designer_queue.py`.
+
 ### Что остаётся проверить
 
 Нужны успешные прямые испытания с Windows в роли сервера, повторное прохождение на согласованных итоговых версиях, проверка графиков и самостоятельно открытого проекта на физических экранах. Пакеты испытывались без участия исследователя. Приёмка зависит от этапа 14.
@@ -259,6 +274,8 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 [Средства проверки](../../Packaging/Network.md) нужны для нового прогона. Команда `python -B -m unittest discover -s Packaging -p test_network_pair.py` сверяет уже зафиксированные протоколы и намеренные расхождения, без сетевых подключений.
 
 ## EN
+
+Two independent [Windows Designer instances](WindowsDesignerQueue.json) opened identically named Fig5 projects before the dispatcher and portal started. Background jobs retained the submitted amplitudes of 0.5 and 1 despite later edits to 0.25 and 0.75, dispatcher restart and termination of both designers. Resubmission returned the existing job IDs. Both traces matched the earlier Fig5 checks. This local HTTP trial used a private desktop and did not assess physical displays or human interaction.
 
 The [Windows 0.0.0.24 trial](PublicReviewWindows.json) used the same source archive as Linux. All four portals matched the review materials across 320 responses. W08 recovered the project from L11 and reproduced all 28,800 values. Text file hashes matched 0.0.0.23 on each respective platform. Both Fig5 replays matched. All 2,100 Iris2022 decisions and 140 structural values matched the reference across 14 stages. Runtime libraries and recorded C++ lesson inputs came from 0.0.0.21. These checks cover neither a clean installation nor independent user acceptance.
 
