@@ -1,0 +1,77 @@
+{
+  "before": {
+    "target": "develop2",
+    "tips": {
+      ".": {
+        "develop2": "82e3b681dfa4e1d2bab7af6d856df8d33d6b8011",
+        "feature/neuromodeler-research-portal": "0998523627e72d6d5b4e12f7560b79ece7c443e4"
+      },
+      "Bin": {
+        "develop2": "4bc107c46bc7ecf49db10dfe73519f011d32b0d0",
+        "feature/neuromodeler-research-portal": "ff8428c53d6294b3df23e9e8641237e654ff53b5"
+      },
+      "Libraries/Nmsdk-MotionControlLib": {
+        "develop2": "6e822bcd16481a172a300dd24b9635e1eec90984",
+        "master": "6e822bcd16481a172a300dd24b9635e1eec90984"
+      },
+      "Libraries/Nmsdk-PulseLib": {
+        "develop2": "ad0ab7c8f998a1fd2bec662383dbbb6fd42ebef7",
+        "feature/neuromodeler-research-portal": "4ec2ee09b4b45c300f896e7150173c46279c2077"
+      },
+      "Libraries/Rdk-BasicLib": {
+        "develop2": "4b1d5c5010dec6e9f716a650c55aee743d7b2cf4",
+        "master": "4b1d5c5010dec6e9f716a650c55aee743d7b2cf4"
+      },
+      "Libraries/Rdk-CvBasicLib": {
+        "develop2": "1bdfbb499d06a6c849d62d2fc8ea761735be8f2f",
+        "master": "1bdfbb499d06a6c849d62d2fc8ea761735be8f2f"
+      },
+      "Libraries/Rdk-HardwareLib": {
+        "develop2": "4561d18d508f833dadbd6a6df6c2eb508a743de0",
+        "master": "4561d18d508f833dadbd6a6df6c2eb508a743de0"
+      },
+      "Rdk": {
+        "develop2": "1a7e7899b56172f4076b67c1e7240bc8a8617e75",
+        "feature/neuromodeler-research-portal": "22c4efb35ca293632cd2d0012a023d6fe3c7949b"
+      }
+    }
+  },
+  "merges": {
+    "Bin": "02e21dfb6d7dced2a19839cd20f477d73ef67a14",
+    "Libraries/Nmsdk-PulseLib": "1142f53b80aece5acc7a6e1a71e00b18e202121a",
+    "Rdk": "27af6a6b60157d66c8b2dbbb26aefcb3ddc22dd0",
+    ".": "9407cec64177918962b9b2fc2eb09e66cad17e99"
+  },
+  "ctest": [
+    "ResearchPortal.Fig5PulseTrace",
+    "ResearchPortal.Fig5Journal",
+    "ResearchPortal.Fig5Schedule",
+    "ResearchPortal.Fig5Compare",
+    "ResearchPortal.Course.Model",
+    "ResearchPortal.Course.DeveloperModel",
+    "ResearchPortal.Server.Resources",
+    "ResearchPortal.Server.IrisBridge",
+    "ResearchPortal.PublishedAssets",
+    "ResearchPortal.Iris2022.Protocol",
+    "ResearchPortal.Iris2022.Http",
+    "ResearchPortal.Iris2022.Readback",
+    "ResearchPortal.Project.CanonicalFig5",
+    "ResearchPortal.Project.Fig5NativePulse",
+    "ResearchPortal.Worker.Replay"
+  ],
+  "unittest": {
+    "content": 71,
+    "package": 52
+  },
+  "irisReadback": {
+    "runId": "336045c0-a22d-416d-8791-014aac285b9a",
+    "recordsSha256": "79d93a191938afe9701306d75a9bb81fcd8c520249f149037dd83c675d310b31",
+    "decisions": 2100,
+    "structures": 140,
+    "receiptSha256": "c17b23a8f63eeb6e84ba81ad0853523ef2d9672ef0a74120ed372ac00d7c4b51",
+    "reportSha256": "1e95d829a52dfd571894a09e5647cbc385a648931e8cf9aa7629fa49c919bd8c"
+  },
+  "newFullTraining": false,
+  "newInstallation": false,
+  "releaseAuthorized": false
+}
