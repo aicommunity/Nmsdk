@@ -13,9 +13,21 @@ python -B Scripts/ResearchPortal/independent_review.py --prepare ../review-priva
 python -B Scripts/ResearchPortal/independent_review.py --inspect ../review-private01
 ```
 
-Первая команда сверяет версию портала, архивы и ссылки на научные результаты. Она создаёт отдельные материалы и формы. Вторая повторяет сверку и выводит сводные числа, условные признаки расхождений и контрольную сумму редакции материалов. Успешный код возврата означает, что файлы согласованы. Нулевое число записей допустимо. Ответы людей и автоматические отчёты храните отдельно. Ничего из личного каталога не добавляйте в исходное дерево, установщики или журнал курса.
+Первая команда сверяет исходные веб-ресурсы портала, архивы и ссылки на научные результаты. Она создаёт отдельные материалы и формы. Вторая повторяет сверку и выводит сводные числа, условные признаки расхождений и контрольную сумму редакции материалов. Успешный код возврата означает, что файлы согласованы. Нулевое число записей допустимо. Ответы людей и автоматические отчёты храните отдельно. Ничего из личного каталога не добавляйте в исходное дерево, установщики или журнал курса.
 
 В файле `Manifest.json` поле `originals` указывает пути от корня Nmsdk к протоколам, методике и отчётам. Памятка и протоколы для наблюдения скопированы в раздел `observer` с сохранением прямых ссылок. Остальные источники читайте в дереве соответствующей версии. Суммы материалов проверяются после приведения переводов строк к LF. В комплект не входят экземпляры статей. Для проверки оригинала потребуется доступ к указанной редакции. В каждой роли материалы для чтения находятся в `Materials.json`, строки формы связаны с ними по ключу. Менять разрешается только частные копии `Review.json`, `Course.json` и `Record.json`. Не добавляйте другие файлы или ссылки в комплект. Дополнительные записи храните отдельно. Перед выдачей листа и после возврата форм выполните `--inspect`. Повторную проверку прежней формы выполняйте на сохранённой редакции материалов и сценария проверки.
+
+### Сверка программы перед выдачей материалов
+
+Перед началом работы проверьте именно ту полную сборку портала, которую откроет исследователь. К команде `--inspect` добавьте `--portal` с путём к проверенному исполняемому файлу. Например, для локальной сборки Windows из корня Nmsdk выполните
+
+```text
+python -B Scripts/ResearchPortal/independent_review.py --inspect ../review-private01 --portal ../b/portal/Release/NeuroModelerPortal.exe
+```
+
+В Linux укажите путь к NeuroModelerPortal без расширения. Сценарий сначала проверяет комплект и формы. Затем он дважды запускает программу на локальном адресе, один раз без рабочей области и один раз с новой временной областью. Сверяются выдаваемые страницы, сценарии и данные обоих пилотов. В сводке `portal` указываются контрольные суммы редакции ресурсов и программы, а также число запросов в каждом режиме. Сохраните сводку отдельно от комплекта. Без параметра `--portal` проверяются только материалы и формы.
+
+Если редакции ресурсов различаются, сохраните прежний комплект и подготовьте новый в другом каталоге. При отказе проверки программы проверьте путь, наличие библиотек и каталога `data`, затем уточните редакцию программы. Сверка программы не заменяет оценку участника и не заполняет формы.
 
 ### Как обозначить сборку
 
@@ -56,5 +68,7 @@ python -B Scripts/ResearchPortal/independent_review.py --inspect ../review-priva
 `pending` обозначает незаполненные строки, `unavailable` — явные ограничения. Открытые замечания, различия измерений и разные версии сборок разберите по исходным формам. Перед приёмкой проверьте независимость участников, соответствие исходников сборке, исправления и повторные наблюдения. Программа проверяет структуру записей и различает условные коды. Личность, качество обоснования и согласие она установить не может. Изменение реестра и решение о приёмке выполняются отдельно.
 
 ## EN
+
+Before handing out materials, use `--inspect <folder> --portal <trusted executable>` to verify the full local portal in both temporary modes. Keep the summary outside the private folder. A different edition requires a separate folder. A successful software check gives no reviewer or participant credit.
 
 Run the two commands above from the Nmsdk root with a new private directory outside the repository. The tool verifies reviewed portal assets and source references, prepares separate scientific and teaching review forms, and records coverage without assigning credit. Researchers receive only one task sheet each. Review the installed Developer instructions, both recorded outputs, their changes at boundary ticks and the invalid width diagnostic separately. In task 30.05, check input timing within each pair, the distinction between disagreement and classification error, and the provenance of the saved console runs. Compare recognition and recognitionLinux by object number, branch length and synapse count. Observers should start with `observer/Docs/ResearchPortal/Transfer/Session.ru.md` and rehearse in a disposable profile. Use fresh application and browser profiles and a new personal directory for each participant. Keep worksheets, human decisions and automated results separate. In a review or course form, use the Nmsdk version and configuration separated by a space. In a transfer record, enter these separately in `setup.Nmsdk` and `setup.build`. The summary counts distinct declarations, flags unknown or mixed versions and modes, and compares each recorded transfer with the corresponding course form. It omits private labels. Matching labels cannot establish binary identity. Obtain consent before making a pseudonymous observation. Use the original build and sources for each review. The checker cannot establish consent, identity, independence or the validity of a claim. Unavailable material, adverse findings and unobserved tasks remain open. No files are sent and the acceptance ledger is never changed.

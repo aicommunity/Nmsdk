@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import stat
+import subprocess
 import sys
 
 import portal_assets as assets
@@ -288,9 +289,16 @@ def compare_builds(course, transfer):
     return "same-version-mode" if course[1] == transfer[1] else "different-mode"
 
 
+class DifferentEdition(ValueError):
+    """The supplied pack was prepared for different reviewed assets."""
+
+
 def inspect(folder):
     files, data, revision = materials()
     check_tree(folder, set(files) | set(editable(files, data, revision)))
+    manifest = load(folder / "Manifest.json")
+    if isinstance(manifest, dict) and manifest.get("schema") == SCHEMA and manifest.get("assets") != assets.REVIEW:
+        raise DifferentEdition("different material edition")
     for name, raw in files.items():
         need((folder / name).read_bytes() == raw, "different material " + name)
     reports, reviewers, participants, builds = {}, set(), set(), set()
@@ -333,15 +341,49 @@ def inspect(folder):
             "reports": reports}
 
 
+class PortalMismatch(ValueError):
+    """The executable or its resources did not pass the live check."""
+
+
+def inspect_portal(folder, exe):
+    # Check the kit first. Never choose an executable from a worksheet or its manifest.
+    summary = inspect(folder)
+    try:
+        verified = assets.verify_executable(exe, *assets.sources(ROOT))
+    except assets.ResourceMismatch:
+        raise
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError, subprocess.SubprocessError) as exc:
+        raise PortalMismatch("portal verification failed") from exc
+    summary["portal"] = {"assets": assets.REVIEW, "exeSha256": verified["exeSha256"],
+                         "requests": {k: len(v) for k, v in verified["served"].items()}}
+    return summary
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--prepare", type=Path, help="create a new private directory outside the source tree")
     mode.add_argument("--inspect", type=Path, help="count entries only, including pending and adverse findings")
+    parser.add_argument("--portal", type=Path, help="with --inspect, run the selected portal in two temporary modes")
     args = parser.parse_args()
+    if args.portal and not args.inspect:
+        parser.error("--portal requires --inspect")
     try:
-        result = prepare(args.prepare) if args.prepare else inspect(args.inspect)
-    except (ValueError, KeyError, TypeError, OSError) as exc:
+        if args.portal:
+            result = inspect_portal(args.inspect, args.portal)
+        else:
+            result = prepare(args.prepare) if args.prepare else inspect(args.inspect)
+    except assets.ResourceMismatch as exc:
+        print("Portal resource differs from the reviewed edition: " + exc.route, file=sys.stderr)
+        return 1
+    except PortalMismatch:
+        print("Portal verification failed. Check the program, its data folder and the reviewed edition.",
+              file=sys.stderr)
+        return 1
+    except DifferentEdition:
+        print("Review assets differ. Keep existing forms and prepare a new folder for this edition.", file=sys.stderr)
+        return 1
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError) as exc:
         # Private worksheets can contain quotations or identifying details.
         print("Review input failed verification (" + type(exc).__name__ + ").", file=sys.stderr)
         return 1

@@ -169,6 +169,14 @@ def routes(files, data, workspace):
     return table
 
 
+class ResourceMismatch(ValueError):
+    """Only carry a public route from the local inventory, never the received contents."""
+
+    def __init__(self, path):
+        self.route = path
+        super().__init__(f'{path} • содержимое ответа не совпадает с исходным файлом')
+
+
 def response(path, expected, raw, status, mime, body):
     if expected is None:
         require(status == 404 and body == b'404 Not Found\n', 'dispatch.js • режим без диспетчера')
@@ -177,8 +185,8 @@ def response(path, expected, raw, status, mime, body):
             f'{path} • статус или тип ресурса')
     if path == '/archive/Fig5.json':
         check_fig5(body, decode(expected), raw)
-    else:
-        require(body == expected, f'{path} • содержимое ответа не совпадает с исходным файлом')
+    elif body != expected:
+        raise ResourceMismatch(path)
 
 def negatives():
     """Reject synthetic local mutations only. Nothing here is sent to the running portal."""
@@ -269,6 +277,21 @@ def exercise(exe, files, data, raw, workspace):
     return seen
 
 
+def verify_executable(exe, files, data, raw):
+    """Check the selected build in both modes without opening a participant workspace."""
+    exe = exe.resolve(strict=True)
+    folder = exe.parent / 'data'
+    require({p.name for p in folder.iterdir()} == DATA and
+            all((folder / k).is_file() and (folder / k).read_bytes() == v for k, v in data.items()),
+            'В поставленной папке data должны быть ровно три проверенных файла')
+    pin = sha(exe.read_bytes())
+    served = {}
+    for workspace in (False, True):
+        served['workspace' if workspace else 'default'] = exercise(exe, files, data, raw, workspace)
+    require(sha(exe.read_bytes()) == pin, 'Программа портала изменилась во время проверки')
+    return dict(exeSha256=pin, served=served)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -279,14 +302,7 @@ def main():
     report = dict(review=REVIEW, embedded=len(files), illustrations=len(IMAGES), data={k: sha(b) for k,b in data.items()},
                   negative=negatives(), fig5Samples=len(raw)//8, irisStages=14, served={})
     if args.exe:
-        exe = args.exe.resolve(strict=True)
-        folder = exe.parent / 'data'
-        require({p.name for p in folder.iterdir()} == DATA and
-                all((folder / k).is_file() and (folder / k).read_bytes() == v for k,v in data.items()),
-                'В поставленной папке data должны быть ровно три проверенных файла')
-        report['exeSha256'] = sha(exe.read_bytes())
-        for workspace in (False, True):
-            report['served']['workspace' if workspace else 'default'] = exercise(exe, files, data, raw, workspace)
+        report.update(verify_executable(args.exe, files, data, raw))
     print(json.dumps(report, indent=2, sort_keys=True))
 
 
