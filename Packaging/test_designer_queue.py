@@ -10,19 +10,18 @@ ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "Docs/ResearchPortal"
 
 
-class WindowsDesignerQueue(unittest.TestCase):
+class DesignerQueueChecks:
     @classmethod
     def setUpClass(cls):
-        cls.record = load(DOC / "WindowsDesignerQueue.json")
+        cls.record = load(DOC / (cls.system + "DesignerQueue.json"))
 
     def test_build_and_inputs(self):
         record = self.record
-        public = load(DOC / "PublicReviewWindows.json")
+        public = load(DOC / ("PublicReview" + self.system + ".json"))
         self.assertEqual(record["gui"], public["identity"]["images"]["standard/NeuroModeler"]["sha256"])
-        self.assertEqual(record["image"], public["manifest"])
-        self.assertEqual(record["layout"], load(DOC / "WindowsDesktopFull.json")["installation"]["pin"])
-        self.assertEqual(record["qt"], "3333ba244c97264e3bd19db5953efa80a6e47aaced9d337ac3287ec718162b85")
-        self.assertEqual((record["workstation"], record["scope"]), ("W08", "build-test"))
+        installed = load(DOC / (self.system + "DesktopFull.json"))
+        self.assertEqual(record["layout"], installed["installation"]["pin"])
+        self.assertEqual((record["workstation"], record["scope"]), (self.station, "build-test"))
         for key in ("physicalScreen", "cleanSystem", "releaseAuthorized", "humanObservation"):
             self.assertIs(record[key], False)
         project = ROOT / "Bin/Configs/SpikeSamples/NM-Neurons/Article2022/Fig5"
@@ -70,3 +69,37 @@ class WindowsDesignerQueue(unittest.TestCase):
             markers = {"CSNM": [817, 2417], "IaF": [820, 2420]} if key == "clean" else {"CSNM": [], "IaF": []}
             self.assertEqual(run["markers"], markers)
         self.assertEqual(right["sha256"], load(DOC / "WindowsDesktopFull.json")["web"]["trace"])
+
+
+class WindowsDesignerQueue(DesignerQueueChecks, unittest.TestCase):
+    system, station = "Windows", "W08"
+
+    def test_windows_runtime(self):
+        self.assertEqual(self.record["image"], load(DOC / "PublicReviewWindows.json")["manifest"])
+        self.assertEqual(self.record["qt"], "3333ba244c97264e3bd19db5953efa80a6e47aaced9d337ac3287ec718162b85")
+
+
+class LinuxDesignerQueue(DesignerQueueChecks, unittest.TestCase):
+    system, station = "Linux", "L12"
+
+    def test_both_qt_runtimes(self):
+        record = self.record
+        self.assertEqual((record["display"], record["scale"]), ("Xwayland", 1.25))
+        self.assertEqual(record["image"], "f85018cc80bdd39121572bdff34398490f0daea62fedb9a9f6ca2096cbbe9f59")
+        self.assertTrue(sha(record["screenshot"]))
+        prefix = "Bin/Platform/Linux/"
+        installed = load(DOC / "LinuxDesktopFull.json")["mapped"]
+        modules = {name.removeprefix(prefix): pin for name, pin in installed.items()
+                   if name != prefix + "NeuroModeler"}
+        self.assertEqual(len(modules), 16)
+        self.assertIn("lib/libQt6XcbQpa.so.6", modules)
+        self.assertEqual(record["qt"], modules["plugins/platforms/libqxcb.so"])
+        self.assertEqual(record["mapped"], [modules, modules])
+
+    def test_numeric_results_across_platforms(self):
+        windows = load(DOC / "WindowsDesignerQueue.json")
+        self.assertEqual(self.record["inputs"], windows["inputs"])
+        for linux, win in zip(self.record["results"], windows["results"], strict=True):
+            for field in ("amplitude", "ticks", "input", "markers", "sha256", "responses_sha256",
+                          "max_abs_errors", "matchesArchive"):
+                self.assertEqual(linux[field], win[field], field)

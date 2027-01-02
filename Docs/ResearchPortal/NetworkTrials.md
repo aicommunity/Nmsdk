@@ -267,7 +267,15 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 
 В [протоколе](WindowsDesignerQueue.json) для каждого расчёта приведены исходная редакция, отсчёты ненулевого входа и такты разрядов. В обоих рядах амплитуда на тактах 800–807 и 2 400–2 407 соответствует моменту постановки в очередь. Контрольные суммы обоих рядов совпали с [предыдущей проверкой](BackgroundChecks.json). В данном эксперименте отсутствие разрядов объясняется изменением амплитуды. По двум значениям нельзя установить точный порог. Повторная отправка команды здесь проверяет сохранение уже принятой заявки, отдельного повторного эксперимента она не создаёт.
 
-Проверка выполнялась без участия исследователя и без наблюдения на физическом экране. Библиотеки взяты из Full 0.0.0.21. Для сверки сохранённых записей выполните `python -B -m unittest discover -s Packaging -p test_windows_designer_queue.py`.
+Проверка выполнялась без участия исследователя и без наблюдения на физическом экране. Библиотеки взяты из Full 0.0.0.21. Для сверки сохранённых записей выполните `python -B -m unittest discover -s Packaging -p test_designer_queue.py`.
+
+### Очередь Fig5 на Linux и сравнение с Windows
+
+На L12 повторили [проверку двух Проектировщиков](LinuxDesignerQueue.json) в обычной сборке 0.0.0.24. Рабочий стол GNOME с виртуальным экраном 1 920 × 1 080 работал при масштабе 125 %. Окна были открыты через XWayland. Проектировщики запустили до диспетчера. Клиент управлял ими через локальный интерфейс HTTP.
+
+В первой попытке при прямом запуске исполняемого файла модуль XCB загрузил системную библиотеку `libQt6XcbQpa.so.6`. Эту попытку остановили до постановки расчётов в очередь. Во второй попытке для дочерних процессов задали пути к библиотекам в порядке [штатного загрузчика](../../Packaging/Launcher/README.md). В каждом окне сверили пути и контрольные суммы 15 загруженных библиотек Qt и модуля `libqxcb.so` с поставкой Full 0.0.0.21. В этой проверке загрузчик самостоятельно не запускался.
+
+После перезапуска диспетчера и закрытия обоих окон завершились две исходные заявки. Для каждого значения амплитуды, 0,5 и 1, сравнили двоичные записи на L12 и W08. Оба файла по 3 200 строк и девять столбцов совпали побайтно с соответствующими файлами Windows. Такты разрядов и входные сигналы приведены в таблице выше. Сверка `test_designer_queue.py` охватывает обе платформы.
 
 ### Что остаётся проверить
 
@@ -276,6 +284,8 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 [Средства проверки](../../Packaging/Network.md) нужны для нового прогона. Команда `python -B -m unittest discover -s Packaging -p test_network_pair.py` сверяет уже зафиксированные протоколы и намеренные расхождения, без сетевых подключений.
 
 ## EN
+
+The [Linux dual Designer trial](LinuxDesignerQueue.json) used XWayland at 125% on a virtual GNOME display. A direct launch initially loaded a system XCB library. With the launcher's library search order, both processes loaded all 16 checked Qt modules from the private runtime. The two traces matched their Windows counterparts byte for byte.
 
 Two independent [Windows Designer instances](WindowsDesignerQueue.json) opened identically named Fig5 projects before the dispatcher and portal started. Background jobs retained the submitted amplitudes of 0.5 and 1 despite later edits to 0.25 and 0.75, dispatcher restart and termination of both designers. Resubmission returned the existing job IDs. Both traces matched the earlier Fig5 checks. This local HTTP trial used a private desktop and did not assess physical displays or human interaction.
 
