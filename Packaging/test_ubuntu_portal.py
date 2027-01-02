@@ -27,6 +27,13 @@ class UbuntuPortal(unittest.TestCase):
         fields = ("profile", "snapshot", "policy", "version", "exeSha256")
         self.assertEqual(record["build"], {k: reference[k] for k in fields})
         expected = load(ROOT / "Packaging/Inputs.json")["embedded"]
+        # The Ubuntu HTTP run predates the offline boundary lesson. Compare its
+        # exact historical response to the matching immutable distribution.
+        shared = load(DOC / "SharedBuild.json")
+        self.assertEqual(shared["source"], reference["snapshot"])
+        archived = shared["webChanges"]["Portal/Content/course/course-developer.js"]
+        self.assertEqual(archived, "651b57d318050d86218eee1f533179eb8dd9c3b9a55d71715ef413ac041c8b24")
+        expected["/course-developer.js"] = archived
         html = (ROOT / "App/ResearchPortal/web/index.html").read_bytes().replace(b"\r\n", b"\n")
         self.assertEqual(sha256(html).hexdigest(), expected["/index.html"])
         online = html.replace(b'data-dispatch="off"', b'data-dispatch="on"')

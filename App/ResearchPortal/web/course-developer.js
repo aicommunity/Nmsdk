@@ -201,9 +201,25 @@ function steps21(win,commands) {
   return commands;
 }
 
+export function repeatBoundary(win) {
+  return win?`& {
+    $ErrorActionPreference = 'Stop'
+    cmake --build . --config Release --clean-first
+    if ($LASTEXITCODE -ne 0) { throw 'build' }
+    ctest -C Release --output-on-failure
+    Write-Output "CTest = $LASTEXITCODE"
+}`:`cmake --build . --config Release --clean-first &&
+  (result=0; ctest -C Release --output-on-failure || result=$?; echo "CTest = $result"; exit "$result")`;
+}
+
+export function offlineBoundary(restored) {
+  return `[[ \${NM_STEP21:-} == 3 ]] &&
+  "$T" shape "$PROGRAM" "$LAB/Shape0${restored?3:2}" "$LAB/Sample01/PulseShape.h"`;
+}
+
 // Terminal recipes only. The original guide stays byte-identical by default.
 export function installedCommands(win,version='0.0.0.20') {
-  if(!['0.0.0.20','0.0.0.21','manifest'].includes(version)) throw new RangeError('Developer version');
+  if(!['0.0.0.20','0.0.0.21','0.0.0.24','manifest'].includes(version)) throw new RangeError('Developer version');
   const current=version!=='0.0.0.20';
   const commands={
     check:win?`$NM = "$HOME\\NeuroModeler"
@@ -534,7 +550,7 @@ export function developer({el,attr,p,article,button,link,heading,fold,status,mut
         p('Откройте '+(win?'PowerShell. В примере уже создана папка C:\\Lab.':'Bash. Для окна потребуется X11 или Xwayland со шрифтами.')+
           ' Замените пути своими. Используйте одну сессию терминала и новую личную папку вне установки. При ошибке остановитесь.'),
         fold('1. Проверить состав установки',
-          p(current?'Эти команды проверены на 0.0.0.21. Для другой версии сначала сверьте по её документации имена файлов, команды и требования к инструментам. Возьмите из независимой проверенной описи своего комплекта SHA-256 файлов '+(win?'Full/layout.json, NeuroModelerLauncher.exe и CheckDeveloper.cmake.':'Full/Medium/layout.json, NeuroModelerLauncher и DeveloperTools.tar.gz.')+' Введите по запросу ровно 64 шестнадцатеричные цифры. Сначала проверьте сам носитель. Вставляйте каждый блок команд целиком. Если нет описи или проверка не прошла, остановитесь.':
+          p(current?'Команды рассчитаны на 0.0.0.21 и 0.0.0.24. Для другой версии сначала сверьте по её документации имена файлов, команды и требования к инструментам. Возьмите из независимой проверенной описи своего комплекта SHA-256 файлов '+(win?'Full/layout.json, NeuroModelerLauncher.exe и CheckDeveloper.cmake.':'Full/Medium/layout.json, NeuroModelerLauncher и DeveloperTools.tar.gz.')+' Введите по запросу ровно 64 шестнадцатеричные цифры. Сначала проверьте сам носитель. Вставляйте каждый блок команд целиком. Если нет описи или проверка не прошла, остановитесь.':
             'Команды ниже рассчитаны на проверенный комплект 0.0.0.20. Для другого выпуска нужны его инструкция и контрольные суммы. Сверьте носитель и SHA-256 файла layout.json с независимой описью своей поставки.'),
           block('check'),
           p('Сверьте version с версией своего комплекта. После успешной проверки найдите developer, designer и console в installed. Убедитесь, что developer равен true. Для следующего шага скопируйте activation без кавычек. После изменения состава повторите проверку.')),
@@ -549,12 +565,22 @@ export function developer({el,attr,p,article,button,link,heading,fold,status,mut
           p('В меню Calculate выполните Reset, затем Run N steps с числом шагов 24. Проверьте ряд Model02 в «Протоколе». Сохраните проект и закройте окно. Повторите только команду запуска окна с той же копией. Проверьте свойства, связь и ряд после сброса.')),
         fold('4. Проверить границу импульса на C++17',
           p('В папке Sample01 есть самостоятельный тест. Потребуются CMake и CTest от 3.16 и компилятор C++17. В Windows используйте среду Visual C++ для x64.'),
+          ...(!win&&current?[p('Если в Linux нет системного CMake, перейдите к варианту с автономными инструментами ниже. Пропустите команды для build01.')]:[]),
           block('shape'),
-          p('В копии Sample01/PulseShape.h замените < static_cast<unsigned>(width) на <= static_cast<unsigned>(width). Из build01 выполните обе команды. Затем восстановите строгую границу и повторите их.'),
-          el('pre','',code('cmake --build . --config Release --clean-first\nctest -C Release --output-on-failure')),
+          p('В копии Sample01/PulseShape.h замените < static_cast<unsigned>(width) на <= static_cast<unsigned>(width). Из build01 выполните следующий блок целиком. Затем восстановите строгую границу и повторите их.'),
+          el('pre','',code(repeatBoundary(win))),
+          p('Если сборка завершилась ошибкой, исправьте её. Результат предыдущей программы не проверяет изменённый код.'),
+          ...(!win&&current?[
+            bold('Вариант с автономными инструментами Linux'),
+            p('Выполните первый блок шага 5 один раз. Он проверит комплект и исходную границу в Shape01. После успешного теста вернитесь сюда. В своей копии Sample01/PulseShape.h замените < static_cast<unsigned>(width) на <= static_cast<unsigned>(width).'),
+            el('pre','',code(offlineBoundary(false))),
+            p('В Shape02 проверьте, что сборка прошла и именно тест границы не прошёл. Восстановите строгую границу < в том же файле.'),
+            el('pre','',code(offlineBoundary(true))),
+            p('После успешной проверки в Shape03 продолжайте со второго блока шага 5. Повторно распаковывать комплект не требуется.')
+          ]:[]),
           p('Ожидаемые коды CTest — 0, 8, 0. Объясните, почему при неверной границе добавляются такты 5, 13 и 21. Установленный класс при этом остаётся прежним.')),
         fold('5. Изменить выход компонента на C++20',
-          p(current?(win?'Возьмите версии компилятора и SDK из описания своей поставки. Например, для 0.0.0.21 нужны CMake от 3.21, MSVC 14.44.35207 x64, Windows SDK 10.0.26100.0 и английский вывод компоновщика. Поместите отдельный CheckDeveloper.cmake своего комплекта в папку практикума $Lab.':
+          p(current?(win?'Возьмите версии компилятора и SDK из описания своей поставки. Для 0.0.0.21 и 0.0.0.24 нужны CMake от 3.21, MSVC 14.44.35207 x64, Windows SDK 10.0.26100.0 и английский вывод компоновщика. Поместите отдельный CheckDeveloper.cmake своего комплекта в папку практикума $Lab.':
             'Поместите DeveloperTools.tar.gz своего комплекта в папку практикума $LAB. Нужны пользовательские пространства имён, право на выполнение файлов и чистое окружение загрузчика.'):
             win?'Нужны CMake от 3.21, MSVC 14.52.37025 x64, Windows SDK 10.0.26100.0 и английский вывод компоновщика. Выполните проверку из папки с отдельно полученным и проверенным CheckDeveloper.cmake. Нужен новый каталог Check01.':
             'Нужен отдельный проверенный архив DeveloperTools.tar.gz в папке практикума. В состав Lite и Full он не входит. Потребуются пользовательские пространства имён, право на выполнение файлов и чистое окружение загрузчика.'),

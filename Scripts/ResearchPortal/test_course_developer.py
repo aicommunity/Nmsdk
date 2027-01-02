@@ -107,6 +107,7 @@ for(const half of [false,true]) {
   assert.throws(()=>m.installedCommands(!half,'0.0.0.22'),RangeError);
   const c=m.installedCommands(!half,'0.0.0.21');
   assert.deepEqual(c,m.installedCommands(!half,'manifest'));
+  assert.deepEqual(c,m.installedCommands(!half,'0.0.0.24'));
   assert.deepEqual(Object.keys(c),[...Object.keys(commands),'reopen']);
   assert.doesNotMatch(c.gui,/developer-gui/);
   assert.doesNotMatch(c.reopen,/Copy-Item|cp -R/);
