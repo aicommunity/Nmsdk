@@ -46,7 +46,13 @@ Set-Location Designer
 
 В пробной серии программный клиент отправил вторую команду до подтверждения первой и получил `schedule_pending`. В итоговой серии клиент ждал подтверждения каждой команды на начальной паузе. Из каждого архива выполнены контроль, два интерактивных расчёта и повтор второго по квитанции через локальный интерфейс HTTP. Во всех восьми записях проверены 3 200 тактов, сигнал и маркеры разрядов. Оба повтора совпали с первичными записями по девяти столбцам с допусками [проверки](../../Scripts/ResearchPortal/transfer_reference.py). Отдельно в каждом комплекте проверены два окна Проектировщика на изолированном рабочем столе, два фоновых расчёта и перезапуск диспетчера и портала. Ручной запуск по инструкции и действия участника ещё предстоит проверить.
 
-Описи и протоколы в `C:\nm-portal\stage15\coherent24\windows` хранятся в файлах `media01.json`, `measure01.json`, `measure02.json`, `trial01.json` и `trial02.json`. Они содержат контрольные данные и предназначены для организатора.
+### Запуск из распакованных архивов на Windows
+
+В дополнительной серии проверены именно два ZIP из таблицы. В каждом сверены все 91 файл. Текст `Task.md` совпал с листом из `reviewFinal11` после приведения переводов строк к LF. Для каждого варианта использована новая папка `Разбор Fig5`. Сценарий запустил программы с указанными выше аргументами на изолированном рабочем столе. Портал обнаружил самостоятельно запущенный Проектировщик с проектом Fig5 и пустую очередь. В подготовительной попытке сценарий преждевременно остановил диспетчер во время проверки входных файлов. Эту попытку исключили. В итоговой серии сценарий дожидался завершения расчёта.
+
+В Chromium для F и Firefox для G через элементы управления выполнены контроль и два интерактивных расчёта. В каждом из шести результатов совпали все 3 200 строк по девять значений в ответе портала и в `trace.bin`. На экране сверены журнал, показания в окрестности обоих импульсов и переходы по маркерам разряда. Записи Fa и Ga побайтно совпали с контролем. При возврате на один такт позже в Fb высота первого импульса составила 0,25, в Gb высота второго составила 0,375. Это ожидаемое следствие изменения условий эксперимента. Повтор из окна Проектировщика проверялся отдельно в технической репетиции. В этой серии участника не было.
+
+Описи и протоколы в `C:\nm-portal\stage15\coherent24\windows` хранятся в файлах `media01.json`, `measure01.json`, `measure02.json`, `trial01.json`, `trial02.json`, `issue-F.json` и `issue-G.json`. Они содержат контрольные данные и предназначены для организатора.
 
 ### Задержка подтверждения в браузере
 
@@ -90,7 +96,7 @@ ctest --test-dir <build> -C Release -R "ResearchPortal[.]Transfer[.][FG]$" --no-
 
 The Schedule.Delay tests in Chromium and Firefox delay only the displayed acknowledgement count. A second client submits the first command while the browser retains a draft. The tests verify control availability, the actual two-command journal and the Fig5 pulse and spike measurements over 3,200 ticks.
 
-Two internal Windows kits contain identical binaries and a single distinct worksheet each. Each archive passed four HTTP runs including a replay, plus a separate two-window queue restart test. The manual setup and the participant study are pending.
+Two internal Windows kits contain identical binaries and a single distinct worksheet each. Each archive passed four HTTP runs including a replay, plus a separate two-window queue restart test. In a separate automated trial, Chromium (F) and Firefox (G) used the extracted kits in folders containing spaces and Cyrillic characters. Each browser found the independently started Designer and an empty queue. All 28,800 values per run matched the local traces across six primary runs. Manual setup and the participant study are pending.
 
 The [technical rehearsal](TransferRehearsal.json) checks both worksheets in separate empty queues. Chromium and Firefox submit the runs. A Qt offscreen test build of the Designer confirms the selected receipt and requests a paused replay. The browser resumes the replay and checks the comparison with the primary run separately from the publication archive. No participant was observed or credited.
 
