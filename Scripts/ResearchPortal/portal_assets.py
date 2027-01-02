@@ -22,7 +22,7 @@ import iris_protocol as iris
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / 'Docs/ResearchPortal/PortalAssets.json'
 # SHA-256 of canonical [PortalAssets, PilotData]. No automatic approval on rebuild.
-REVIEW = '672d294a80f3233bb0ff7d710197c590201b8835ca6c90d24bbf8834046f8948'
+REVIEW = '738360151edd637a1b97a3e2acaa3b88f3d1d5f1fa79a6281cfaa0d2113ea380'
 WEB = ('index.html portal.css portal.js dispatch.js plot.js '
        'course.js course-model.js course.css course.json course-starter.json course-proof.js course-developer.js '
        'iris.js iris.css network.js network.css '

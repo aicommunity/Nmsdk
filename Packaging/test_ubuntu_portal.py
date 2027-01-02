@@ -34,6 +34,10 @@ class UbuntuPortal(unittest.TestCase):
         archived = shared["webChanges"]["Portal/Content/course/course-developer.js"]
         self.assertEqual(archived, "651b57d318050d86218eee1f533179eb8dd9c3b9a55d71715ef413ac041c8b24")
         expected["/course-developer.js"] = archived
+        # The recorded .24 response predates direct tick navigation.
+        dispatch = load(ROOT / "Packaging/WebTrial.json")["source"]["dispatch.js"]
+        self.assertEqual(dispatch, "70302b946a4b107ab2356639aadc947175a11a2ae99110354d405d4147e8b8cf")
+        expected["/dispatch.js"] = dispatch
         html = (ROOT / "App/ResearchPortal/web/index.html").read_bytes().replace(b"\r\n", b"\n")
         self.assertEqual(sha256(html).hexdigest(), expected["/index.html"])
         online = html.replace(b'data-dispatch="off"', b'data-dispatch="on"')

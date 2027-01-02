@@ -10,6 +10,14 @@
 
 Для записи скопируйте [пустую форму](Transfer/Record.json) в личный рабочий каталог. Порядок заполнения приведён в [описании полей](Transfer/Record.ru.md). Доступ к [пояснению для наблюдателя](Transfer/Observer.ru.md) и [контрольным измерениям](Transfer/Reference.json) во время выполнения задания изменит условия наблюдения. При знакомстве участника с ответами заранее отразите это в форме. Не помещайте частные записи участников в репозиторий.
 
+### Как перейти к заданному такту
+
+В текущей сборке портала откройте результат Fig5. Под ползунком в поле «Номер такта» введите целое число от 0 до 3199 и нажмите Enter или «Перейти». Если выбранный такт лежит вне видимого интервала, откроется вся запись. Указатель перейдёт к заданному такту. Стрелками можно сразу проверить соседние значения. На графике указано время конца такта, в журнале команда относится к его началу. Перемещение указателя не меняет команды и не запускает расчёт.
+
+В сборке Windows с контрольной суммой программы `d3fe771b6d3cbe6dda97af7480a749f825a1c6bbc37fc89f58e8e9b3d84ac6eb` [сценарий проверки](../../Scripts/ResearchPortal/browser_dispatch.py) прошёл в Chromium и Firefox. На такте 800 показана единичная амплитуда, после перехода стрелкой на 799 показан нуль. Проверены обе границы записи, сохранение масштаба, пять недопустимых значений и ширина окна от 320 до 1360 пикселей. Для этой редакции подготовлен комплект `C:\nm-portal\stage15\teacher01\reviewFinal12`. Проверены 40 ресурсов без диспетчера и 40 с подключённой очередью. Оценки участников отсутствуют.
+
+В ранее собранных ZIP ниже поля «Номер такта» ещё нет. Там выберите «Вся запись», установите ползунок рядом с нужным тактом и уточните положение стрелками.
+
 ### Комплекты для наблюдения на Windows
 
 На Windows 08 в `D:\nm-portal-01\stage15\Media24-01` подготовлены два внутренних комплекта. Передайте только выбранный ZIP. В соседних каталогах есть контрольные данные. В каждом архиве 91 файл, различается только `Task.md`. Включены Проектировщик, консоль, диспетчер и портал 0.0.0.24, библиотеки из Full 0.0.0.21 и две копии исходного Fig5. Python участнику не нужен.
@@ -95,6 +103,8 @@ ctest --test-dir <build> -C Release -R "ResearchPortal[.]Transfer[.][FG]$" --no-
 ## EN
 
 The Schedule.Delay tests in Chromium and Firefox delay only the displayed acknowledgement count. A second client submits the first command while the browser retains a draft. The tests verify control availability, the actual two-command journal and the Fig5 pulse and spike measurements over 3,200 ticks.
+
+In the current build, enter a tick from 0 to 3199 below the Fig5 result slider and press Enter. The slider takes focus for single-tick adjustments. The plot retains its scale when the tick is visible and switches to the full recording otherwise. Chromium and Firefox passed the live dispatcher test. The earlier kits below still use the slider alone.
 
 Two internal Windows kits contain identical binaries and a single distinct worksheet each. Each archive passed four HTTP runs including a replay, plus a separate two-window queue restart test. In a separate automated trial, Chromium (F) and Firefox (G) used the extracted kits in folders containing spaces and Cyrillic characters. Each browser found the independently started Designer and an empty queue. All 28,800 values per run matched the local traces across six primary runs. Manual setup and the participant study are pending.
 
