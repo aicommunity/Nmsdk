@@ -7,6 +7,7 @@ import re
 import stat
 import subprocess
 import sys
+import zipfile
 
 import portal_assets as assets
 import test_science_sources as sources
@@ -345,16 +346,56 @@ class PortalMismatch(ValueError):
     """The executable or its resources did not pass the live check."""
 
 
-def inspect_portal(folder, exe):
+def public_resources(exe, snapshot, files):
+    """Match the two generated reference books and their reader to the public policy."""
+    sys.path[:0] = [str(ROOT / "Scripts/Distribution"), str(ROOT / "Packaging")]
+    try:
+        import distribution_identity as identity
+        import public_profile as profile
+    finally:
+        del sys.path[:2]
+    lock = load(ROOT / "Packaging/Inputs.json")
+    policy = profile.read_policy()
+    need(profile.content_id("public_inputs.json", profile.POLICY.read_bytes()) == lock["profileSha256"] and
+         profile.content_id("public_profile.py", Path(profile.__file__).read_bytes()) == lock["toolSha256"],
+         "different distribution policy")
+    archive = assets.sha(snapshot.read_bytes())
+    binary = exe.read_bytes()
+    marker = re.search(re.escape(identity.PREFIX) +
+                       rb"NeuroModelerPortal\|(standard|developer)\|([0-9.]+)\|", binary)
+    need(marker is not None, "expected the complete public portal")
+    kind, version = (s.decode("ascii") for s in marker.groups())
+    identity.check_bytes(binary, "NeuroModelerPortal", kind, version, archive)
+    with zipfile.ZipFile(snapshot) as source:
+        need(assets.sha(source.read("Scripts/Distribution/public_inputs.json")) == lock["profileSha256"],
+             "snapshot policy mismatch")
+        generated = profile.dictionaries(policy, source.read)
+    public = dict(files)
+    public["/components.js"] = generated[profile.SCRIPT]
+    for name in profile.DOCS:
+        public["/components/" + name] = generated[profile.GUIDE + name]
+    need({k: assets.sha(v) for k, v in public.items()} == lock["embedded"], "public asset inventory mismatch")
+    return public, dict(snapshot=archive, profile=kind, version=version, policy=lock["profileSha256"],
+                        exeSha256=assets.sha(binary))
+
+
+def inspect_portal(folder, exe, snapshot=None):
     # Check the kit first. Never choose an executable from a worksheet or its manifest.
     summary = inspect(folder)
     try:
-        verified = assets.verify_executable(exe, *assets.sources(ROOT))
+        files, data, raw = assets.sources(ROOT)
+        distribution = {}
+        if snapshot is not None:
+            files, distribution = public_resources(exe, snapshot, files)
+        verified = assets.verify_executable(exe, files, data, raw)
+        if distribution:
+            need(distribution["exeSha256"] == verified["exeSha256"], "changed public executable")
     except assets.ResourceMismatch:
         raise
-    except (ValueError, KeyError, TypeError, OSError, RuntimeError, subprocess.SubprocessError) as exc:
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError, subprocess.SubprocessError,
+            zipfile.BadZipFile) as exc:
         raise PortalMismatch("portal verification failed") from exc
-    summary["portal"] = {"assets": assets.REVIEW, "exeSha256": verified["exeSha256"],
+    summary["portal"] = {**distribution, "assets": assets.REVIEW, "exeSha256": verified["exeSha256"],
                          "requests": {k: len(v) for k, v in verified["served"].items()}}
     return summary
 
@@ -365,12 +406,16 @@ def main():
     mode.add_argument("--prepare", type=Path, help="create a new private directory outside the source tree")
     mode.add_argument("--inspect", type=Path, help="count entries only, including pending and adverse findings")
     parser.add_argument("--portal", type=Path, help="with --inspect, run the selected portal in two temporary modes")
+    parser.add_argument("--public-snapshot", type=Path,
+                        help="source ZIP used to build the standard or Developer public portal")
     args = parser.parse_args()
+    if args.public_snapshot and not args.portal:
+        parser.error("--public-snapshot requires --portal")
     if args.portal and not args.inspect:
         parser.error("--portal requires --inspect")
     try:
         if args.portal:
-            result = inspect_portal(args.inspect, args.portal)
+            result = inspect_portal(args.inspect, args.portal, args.public_snapshot)
         else:
             result = prepare(args.prepare) if args.prepare else inspect(args.inspect)
     except assets.ResourceMismatch as exc:

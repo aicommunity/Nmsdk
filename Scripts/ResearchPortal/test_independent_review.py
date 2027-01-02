@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+import zipfile
 from unittest.mock import patch
 
 import independent_review as review
@@ -118,6 +119,38 @@ class TestIndependentReview(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "изменилась"):
                 review.assets.verify_executable(exe, {}, data, b"")
             self.assertEqual([call.args[-1] for call in check.call_args_list], [False, True])
+
+    def test_public_portal_requires_matching_identity_and_all_reviewed_assets(self):
+        archive = self.folder.parent / "source.zip"
+        exe = self.folder.parent / "portal"
+        with zipfile.ZipFile(archive, "x") as source:
+            for name in ("Scripts/Distribution/public_inputs.json", "Bin/ClDesc/PulseLibrary/Naming.json",
+                         "App/ResearchPortal/web/components.js", "Bin/Help/ru/components/ComponentGuide.json",
+                         "Bin/Help/ru/components/properties.json"):
+                source.writestr(name, review.assets.lf((review.ROOT / name).read_bytes()))
+        pin = review.assets.sha(archive.read_bytes())
+        files = review.assets.sources(review.ROOT)[0]
+        for kind in ("standard", "developer", "modular"):
+            exe.write_bytes(f"NMSDK.DISTRIBUTION.v1|NeuroModelerPortal|{kind}|0.0.0.24|{pin}|\0".encode())
+            if kind == "modular":
+                with self.assertRaises(ValueError):
+                    review.public_resources(exe, archive, files)
+                continue
+            public, info = review.public_resources(exe, archive, files)
+            self.assertEqual(info["snapshot"], pin)
+            self.assertEqual(info["profile"], kind)
+            self.assertEqual(info["version"], "0.0.0.24")
+            self.assertEqual({k for k in files if files[k] != public[k]},
+                             {"/components.js", "/components/properties.json", "/components/ComponentGuide.json"})
+            with self.assertRaises(ValueError):
+                review.public_resources(exe, archive, {**files, "/network.js": b"old version"})
+            with self.assertRaises(ValueError):
+                review.public_resources(exe, archive, {k: v for k, v in files.items() if k != "/guide.json"})
+            exe.write_bytes(exe.read_bytes().replace(pin.encode(), b"0" * 64))
+            with patch.object(review.assets, "verify_executable") as start:
+                with self.assertRaises(review.PortalMismatch):
+                    review.inspect_portal(self.folder, exe, archive)
+                start.assert_not_called()
 
     def test_protect_existing_folder_and_sources(self):
         with self.assertRaises(FileExistsError):
