@@ -35,7 +35,17 @@
 cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake
 ```
 
-В Windows для новой версии подтверждены четыре инструмента и 18 системных библиотек. Тестовая программа скомпилирована и скомпонована без запуска. Из отдельных входов Developer собрали Проектировщик, консоль и программу проверки реестра с исходным классом и с изменённой амплитудой. В обоих расчётах консоль записала 24 ожидаемых значения. На тактах 2–4, 10–12 и 18–20 получили 0,75 и 0,375 соответственно. Пять файлов проекта совпали с Linux и не изменились после расчётов. Для этого испытания Windows использован инженерный комплект до упаковки. Повторную сборку из установленного пакета и графический запуск этих вариантов ещё предстоит проверить.
+В Windows для новой версии подтверждены четыре инструмента и 18 системных библиотек. Тестовая программа скомпилирована и скомпонована без запуска. Из отдельных входов Developer собрали Проектировщик, консоль и программу проверки реестра с исходным классом и с изменённой амплитудой. В обоих расчётах консоль записала 24 ожидаемых значения. На тактах 2–4, 10–12 и 18–20 получили 0,75 и 0,375 соответственно. Пять файлов проекта совпали с Linux и не изменились после расчётов. Для этого испытания Windows использован инженерный комплект до упаковки. Результаты служат базой для сравнения с установленным комплектом.
+
+### Сборка учебного класса из установленного Full в Windows
+
+2 января 2027 г. на рабочей машине W08 использовали ранее установленный Full 0.0.0.21 со всеми восемью компонентами. До и после испытания проверили контрольные суммы 2 612 файлов. В отдельном каталоге проверили инструменты через CheckDeveloper.cmake и выполнили `cmake -DCHECK_ONLY=ON -P Build.cmake`. Затем командой `cmake -DOUTPUT=C:/Lab/Control -P Build.cmake` собрали Проектировщик, консоль и программу проверки реестра. Для второго варианта указали другой каталог вывода и `-DCOMPONENT=C:/Lab/Half/NCoursePulse.h`. Пути приведены для примера. В копии заголовка изменили только присваивание `Output(0, 0) = 0.5 * output;`. Оба варианта прошли проверку реестра и конфигурации без ошибок и предупреждений.
+
+Для каждого варианта консоль выполнила расчёт с сохранением проекта. Изменились файлы Model_00.xml, Parameters_00.xml и project.ini. Консоль и Проектировщик получили отдельные копии пяти сохранённых файлов. Проектировщик запускали на отдельном рабочем столе Windows с модулем qwindows и параметрами `--scenario designer --config <проект> --start-calc --calc-time 0.024 --exit-after-calc`. Видимость окна на физическом экране не проверяли.
+
+Все 144 отсчёта шести расчётов совпали с соответствующими контрольными рядами до упаковки. В [протоколе](InstalledDeveloperWindows.json) сохранено по одному ряду на вариант и контрольные суммы всех записей. [Автопроверка](../../Packaging/test_installed_developer_windows.py) сверяет каждый такт и происхождение программ. Запуск из корня проекта — `python -B -m unittest discover -s Packaging -p test_installed_developer_windows.py`.
+
+На машине проверки Chromium и Firefox открыли обновлённое занятие 10 из версии исходников `752b5d00` через локальный портал. Каждый браузер проверил две пары локальных файлов, сначала из консоли, затем из Проектировщика. Этот результат относится к новой редакции занятия. Встроенное в 0.0.0.21 занятие осталось прежним.
 
 ### Занятие 10 после фиксации версии
 
@@ -72,6 +82,8 @@ cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake
 На этой версии выполнена быстрая часть [согласованного порядка](InstallationChecks.md). Проверка `--check-config` читает конфигурацию без расчёта. Последующие испытания включают описанную выше первичную установку Full в Linux и Windows и [обновление копии в Windows](RegisteredUpgrade.md). Следующую интеграционную проверку проводим на согласованной версии носителей. Испытания чистой Windows отложены. Архивы не публиковались. Научная и методическая приёмка остаётся отдельной задачей.
 
 ## EN
+
+The [installed Windows Full trial](InstalledDeveloperWindows.json) rebuilt three applications twice from 0.0.0.21. Console save, console reopen and automated Designer replay matched the engineering traces byte for byte for both amplitudes. Chromium and Firefox verified both pairs locally using lesson 10 from revision `752b5d00`. This trial did not cover the bundled lesson, a clean OS or human observation of the desktop.
 
 The [Windows Full trial](WindowsDesktopFull.json) installed all eight components into a new directory on a networked workstation. Download count was zero bytes. After detaching the extracted medium, the installed console and Designer reproduced the downloaded Ns = 2 trace exactly. The GUI exited automatically without an observed visible window. The local portal resumed a paused stock Fig5 calculation. Only end-time rounding differed from the archive. Both trees retained all 2,612 distributed files.
 
