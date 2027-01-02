@@ -43,7 +43,7 @@ def measurements(reply, row):
 
 
 class Participant:
-    def __init__(self, page, url, output):
+    def __init__(self, page, url, output, server="win"):
         self.page, self.find, self.output = page, page.locator, output
         self.browser = page.context.browser.browser_type.name
         self.home = url.rstrip("/") + "/"
@@ -51,8 +51,12 @@ class Participant:
         self.errors, self.posts, self.shots, self.downloads = [], [], [], []
         self.rejected_downloads = 0
         self.profile = None
-        page.on("pageerror", self.error)
-        page.on("request", self.request)
+        self.server = server
+        self.listen()
+
+    def listen(self):
+        self.page.on("pageerror", self.error)
+        self.page.on("request", self.request)
 
     def close(self):
         self.page.remove_listener("pageerror", self.error)
@@ -77,14 +81,14 @@ class Participant:
             button.press("Enter")
         reply = event.value
         body = reply.json()
-        require(reply.status == 200 and body['ok'] and body['server'] == 'win', body)
+        require(reply.status == 200 and body['ok'] and body['server'] == self.server, body)
         if self.profile:
             require(body['binding'] == self.profile['binding'], "Changed binding")
         return reply.request.post_data_json, body
 
     def open(self):
         self.page.goto(self.home + '#servers')
-        self.find('#serverSelect').select_option('win')
+        self.find('#serverSelect').select_option(self.server)
         _, profile = self.response('inspectServer', '#inspectServer')
         require(profile['compatible'] and (self.profile is None or profile == self.profile), "Profile changed on re-entry")
         self.profile = profile
@@ -158,7 +162,7 @@ class Participant:
                     expect(self.find('#sharedRefresh')).to_be_enabled()
                     expect(self.find('#sharedConnection')).to_contain_text('Обновить список')
             require(not downloads and self.posts[first:] == [dict(
-                action='projectSnapshot', server='win', binding=self.profile['binding'],
+                action='projectSnapshot', server=self.server, binding=self.profile['binding'],
                 owner=run['owner'], id=run['id'], receiptSha256=run['receiptSha256'])],
                 'Unexpected download, request or retry')
             self.rejected_downloads += 1
@@ -180,7 +184,7 @@ class Participant:
     def download(self, run, layout):
         row = self.observe(run, 'completed')
         observed = dict(run, state=row.get_attribute('data-state'), ticks=int(row.get_attribute('data-ticks')))
-        link = dict(server='win', binding=self.profile['binding'])
+        link = dict(server=self.server, binding=self.profile['binding'])
         request = dict(link, action='projectSnapshot', owner=run['owner'], id=run['id'],
                        receiptSha256=run['receiptSha256'])
         name = f"Fig5-Ns{run['ns']}-{run['id']}.zip"
@@ -237,7 +241,7 @@ class Participant:
         if parent:
             expect(self.find('#sharedSummary')).to_contain_text(parent['id'])
         cmd, result = self.response('projectStart', '#sharedAccept')
-        expected = dict(params, action='projectStart', server='win', binding=self.profile['binding'],
+        expected = dict(params, action='projectStart', server=self.server, binding=self.profile['binding'],
                         command=cmd['command'])
         if transfer:
             expected['transfer'] = transfer
@@ -335,7 +339,7 @@ class Participant:
                 "Unexpected snapshot request")
         require([r['action'] for r in self.writes()] == actions, "Unexpected mutation or automatic retry")
         for r in self.posts:
-            require(r['server'] == 'win' and (r['action'] == 'inspectServer' or
+            require(r['server'] == self.server and (r['action'] == 'inspectServer' or
                     r['binding'] == self.profile['binding']), "Unexpected target")
             if r['action'] in ('projectResume', 'projectCancel', 'projectPause'):
                 require(r['owner'] == self.owner, "Controlled a colleague's experiment")

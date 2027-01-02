@@ -58,15 +58,19 @@ def uid():
 
 
 class Researcher:
-    def __init__(self, base, args, pair, keys, member, certificate, stack):
+    def __init__(self, base, args, pair, keys, member, certificate, stack, extra=None):
         folder = base / ("member-"+member)
         folder.mkdir()
         self.id = member
         self.client = Session(folder, args.portal, args.dispatcher, args.console, args.project)
         self.s = self.client
         stack.callback(self.s.close)
+        servers = [dict(pair, id="win", title=api.TITLES["win"], member=member)]
+        if extra:
+            servers.append(dict(extra, id="other", title="Проект 02", member=member))
+            servers.append(dict(pair, id="alias", title="Проект 01 (копия адреса)", member=member))
         config = api.export(folder/"client.json", dict(version=1, identity=api.identity(keys, certificate),
-            servers=[dict(pair, id="win", title=api.TITLES["win"], member=member)]))
+                                                     servers=servers))
         self.s.manager_args += ["--servers", config]
         self.s.start_manager()
         self.s.start_web()
@@ -367,7 +371,7 @@ def cleanup(a, b):
     until(lambda: all(item["state"] in FINAL for item in a.rows()), 30)
 
 
-def trial(args, base, browser=None, exercise=None):
+def trial(args, base, browser=None, exercise=None, *, independent=False):
     keys = base/"certificates"
     keys.mkdir()
     pins = api.provision(args.openssl, keys)
@@ -376,7 +380,10 @@ def trial(args, base, browser=None, exercise=None):
     session = Session(base, args.portal, args.dispatcher, args.console, args.project)
     with ExitStack() as stack:
         pair = stack.enter_context(api.service(session, args, service, keys, pins, args.console))
-        a, b = [Researcher(base, args, pair, keys, member, certificate, stack)
+        extra = None
+        if independent:
+            extra = stack.enter_context(api.service(session, args, base/"other", keys, pins, args.console, "32"))
+        a, b = [Researcher(base, args, pair, keys, member, certificate, stack, extra)
                 for member, certificate in (("151", "member"), ("152", "colleague"))]
         stack.callback(cleanup, a, b)
         if browser:
@@ -391,6 +398,20 @@ def trial(args, base, browser=None, exercise=None):
                     result = exercise(proc.new_page(), proc.new_page(), a.s.url, b.s.url, args.out or base/"screens")
                 finally:
                     proc.close()
+            if independent:
+                info = api.inspect(a.s, "other")
+                api.check(info, "other", extra["engineSha256"], api.project_id(a.s.project), a.id, extra["machine"])
+                link = dict(server="other", binding=info["binding"])
+                listing = api.call(a.s, dict(link, action="projectRuns", offset=0))
+                row, = listing["runs"]
+                require(row["owner"] == a.id and row["id"] == result["independent"]["id"] and
+                        row["ns"] == 3 and row["state"] == "completed", "Unexpected independent queue")
+                trace = api.call(a.s, dict(link, action="projectResult", owner=a.id, id=row["id"],
+                                           receiptSha256=row["receiptSha256"]))
+                require(trace["receiptSha256"] == row["receiptSha256"] and
+                        sha256(base64.b64decode(trace["trace"], validate=True)).hexdigest() ==
+                        trace["traceSha256"] == TRACES[3], "Independent calculation differed")
+                result["independent"]["traceSha256"] = trace["traceSha256"]
             rows = a.rows()
             require(len(rows) == 4 and all(row["state"] == "completed" for row in rows), "Browser work incomplete")
             for row in rows:

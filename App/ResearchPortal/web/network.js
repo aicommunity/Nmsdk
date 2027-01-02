@@ -363,13 +363,37 @@ function words(cmd) {
     ' · '+(cmd.transfer?'передать '+layouts.get(cmd.transfer).summary:'изменить копию на сервере')+
     (cmd.parentRun?' · по расчёту № '+cmd.parentRun+' участника '+cmd.parentOwner:'');
 }
+// Keep the original single-command format whenever only one entry remains.
+// A renamed server or a replacement machine must not bypass a pending command.
+function pendingCommands(report) {
+  const raw=sessionStorage.getItem(storageKey);
+  if(raw===null) return {others:[]};
+  const value=JSON.parse(raw);
+  const records=Array.isArray(value)?value:[value];
+  const machines=new Set(), servers=new Set(), others=[];
+  let record;
+  if(!records.length) throw Error();
+  for(const entry of records) {
+    if(!exact(entry,['member','machine','body']) || !id(entry.member) || !id(entry.machine) ||
+       typeof entry.body!=='string') throw Error();
+    const cmd=JSON.parse(entry.body);
+    if(typeof cmd?.server!=='string' || !/^[a-z][a-z0-9_-]{0,31}$/.test(cmd.server) ||
+       !digest(cmd.binding) || machines.has(entry.machine) || servers.has(cmd.server)) throw Error();
+    machines.add(entry.machine);
+    servers.add(cmd.server);
+    if(entry.machine===report.machine || cmd.server===report.server) {
+      if(record) throw Error();
+      record=entry;
+    } else others.push(entry);
+  }
+  return {record,others};
+}
 function recover(w) {
   try {
-    const record=JSON.parse(sessionStorage.getItem(storageKey));
-    if(record===null) return;
-    const cmd=typeof record.body==='string' && JSON.parse(record.body);
-    if(!exact(record,['member','machine','body']) || record.member!==w.report.member ||
-       record.machine!==w.report.machine || !canSend(w,cmd)) {
+    const {record}=pendingCommands(w.report);
+    if(!record) return;
+    const cmd=JSON.parse(record.body);
+    if(record.member!==w.report.member || record.machine!==w.report.machine || !canSend(w,cmd)) {
       w.locked=true;
       notice('error','В этой вкладке осталась команда для другого подключения. Сверьте её на исходном сервере с прежними правами.');
       return;
@@ -641,14 +665,13 @@ dialog.onclose=()=>{ if(shared) poll(shared); };
 // The only retry path follows an explicit lookup of this exact UUID.
 function persist(w,body) {
   try {
-    const key=storageKey;
-    const saved=sessionStorage.getItem(key);
+    const {record,others}=pendingCommands(w.report);
     if(w.body) {
-      const old=JSON.parse(saved);
-      if(old?.body!==w.body || old.member!==w.report.member || old.machine!==w.report.machine) return false;
-    } else if(saved!==null) return false;
-    if(body) sessionStorage.setItem(key,JSON.stringify({member:w.report.member,machine:w.report.machine,body}));
-    else sessionStorage.removeItem(key);
+      if(record?.body!==w.body || record.member!==w.report.member || record.machine!==w.report.machine) return false;
+    } else if(record) return false;
+    if(body) others.push({member:w.report.member,machine:w.report.machine,body});
+    if(others.length) sessionStorage.setItem(storageKey,JSON.stringify(others.length===1?others[0]:others));
+    else sessionStorage.removeItem(storageKey);
     w.body=body;
     return true;
   } catch { return false; }

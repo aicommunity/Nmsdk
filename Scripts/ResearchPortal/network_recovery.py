@@ -191,7 +191,7 @@ def restore(args, base):
 def trial(args, base, browser):
     if browser:
         from browser_recovery import exercise
-        return shared.trial(args, base, browser, exercise)
+        return shared.trial(args, base, browser, exercise, independent=True)
     return restore(args, base)
 
 
