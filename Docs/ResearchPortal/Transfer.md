@@ -24,7 +24,9 @@
 
 ### Комплекты с переходом по номеру такта
 
-Для нового наблюдения на Windows используйте один из двух ZIP на Windows 08 в `D:\nm-portal-01\stage15\Participant12-01`. Рабочий комплект организатора находится в `C:\nm-portal\stage15\teacher01\reviewFinal12`. Исследователю передайте только выбранный архив. Каждый содержит один лист `Task.md` и программы. В комплекте сохранены консоль, диспетчер и Проектировщик 0.0.0.24. Из 91 файла заменена только программа портала. Она собрана отдельно для испытания из исходников `74194455a6` со справочниками публичного профиля. Это внутренняя сборка без метки дистрибутива. В протоколе укажите версию Nmsdk `0.0.0.24` и режим `Release`, а в журнале организатора сохраните контрольную сумму ZIP.
+Для нового наблюдения на Windows используйте один из двух ZIP на Windows 08 в `D:\nm-portal-01\stage15\Participant12-01`. Рабочий комплект организатора находится в `C:\nm-portal\stage15\teacher01\reviewFinal13`. Исследователю передайте только выбранный архив. Каждый содержит один лист `Task.md` и программы. В комплекте сохранены консоль, диспетчер и Проектировщик 0.0.0.24. Из 91 файла заменена только программа портала. Она собрана отдельно для испытания из исходников `74194455a6` со справочниками публичного профиля. Это внутренняя сборка без метки дистрибутива. В протоколе укажите версию Nmsdk `0.0.0.24` и режим `Release`, а в журнале организатора сохраните контрольную сумму ZIP.
+
+В комплекте организатора `reviewFinal13` обновлена контрольная сумма [инструкции по сравнению соседних стадий Iris2022](IrisPairs.md). Листы F и G, программы и задания Fig5 остались прежними. Для новых наблюдений берите формы из этого комплекта. Ранее заполненные формы сохраняйте вместе с их исходной редакцией.
 
 | Вариант | Файл | Байт | SHA-256 |
 | --- | --- | ---: | --- |
@@ -34,7 +36,7 @@
 Перед выдачей проверьте с компьютера организатора выбранный ZIP и редакцию форм. Из корня исходного дерева для варианта F выполните следующую команду с фактическим путём к архиву. Для G измените и букву, и путь.
 
 ```powershell
-python -B -X utf8 Scripts/ResearchPortal/independent_review.py --inspect ../stage15/teacher01/reviewFinal12 --participant-kit F "C:\папка\Fig5-F.zip"
+python -B -X utf8 Scripts/ResearchPortal/independent_review.py --inspect ../stage15/teacher01/reviewFinal13 --participant-kit F "C:\папка\Fig5-F.zip"
 ```
 
 Команда проверяет [опись](ParticipantKits.json), контрольные суммы ZIP и программы, количество файлов и соответствие задания листу участника. Она не запускает программы из архива. При несовпадении не выдавайте комплект. Для запуска обоих вариантов используйте команды ниже.
@@ -141,6 +143,8 @@ ctest --test-dir <build> -C Release -R "ResearchPortal[.]Transfer[.][FG]$" --no-
 The Schedule.Delay tests in Chromium and Firefox delay only the displayed acknowledgement count. A second client submits the first command while the browser retains a draft. The tests verify control availability, the actual two-command journal and the Fig5 pulse and spike measurements over 3,200 ticks.
 
 In the current build, enter a tick from 0 to 3199 below the Fig5 result slider and press Enter. The slider takes focus for single-tick adjustments. The plot retains its scale when the tick is visible and switches to the full recording otherwise. Chromium and Firefox passed the live dispatcher test. Firefox 162 on Ubuntu 22.04.5 also passed direct navigation, invalid input and keyboard checks on a freshly built Qt 6 portal. The single 3,200-tick trace matched Windows byte for byte. The Participant12-01 Windows ZIPs use a separately built portal with public dictionaries. Check one selected ZIP against reviewFinal12 with the command above before handing it out. Six traces matched the earlier kits, which still use the slider alone. In a separate run, both shipped Designer windows submitted paused replays after receipt verification. Chromium and Firefox resumed them. Each trace matched its own primary run byte for byte and differed from the unmodified Fig5 archive. No human observations were recorded.
+
+For new observations use the reviewFinal13 organizer folder. Only the IrisPairs.md source digest changed in the manifest. The Fig5 worksheets and both archives remain unchanged.
 
 Two internal Windows kits contain identical binaries and a single distinct worksheet each. Each archive passed four HTTP runs including a replay, plus a separate two-window queue restart test. In a separate automated trial, Chromium (F) and Firefox (G) used the extracted kits in folders containing spaces and Cyrillic characters. Each browser found the independently started Designer and an empty queue. All 28,800 values per run matched the local traces across six primary runs. Manual setup and the participant study are pending.
 
