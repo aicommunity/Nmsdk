@@ -167,7 +167,22 @@ cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake
 
 В отдельном сеансе GNOME с XWayland выполнили сохранение из консоли и повторное открытие в консоли и Проектировщике. В каждой серии все три журнала совпали побайтно. Расчёты выполнялись без доступа к установочному носителю. Сверка после занятия подтвердила сохранность всех 2 776 файлов установленной программы. Оба ряда совпали с [сериями Windows](WindowsPracticeFull.json) по номеру такта, времени и значению. Снимки подтверждают наличие окон. Фокус клавиатуры и самостоятельное прохождение задания участником в этом испытании не оценивали.
 
+### Курс и Developer в Lite 0.0.0.24 на Linux
+
+На L12 проверили переход от чтения курса к практикуму C++ в одной установке. В [протоколе](LinuxLiteTrial.json) приведены ответы штатного установщика и каждый запрос к временному серверу HTTPS. На носителе Lite в каталоге Medium были только программа установки и опись. Сервер получил пакеты по каналу ввода из проверенного Full. Клиент мог получить их только по сети внутри изолированной среды с единственным интерфейсом обратной связи. Системное хранилище доверия машины не менялось. Для испытания использовали отдельный каталог сертификатов внутри среды.
+
+| Действие | Полученные пакеты | Загружено, байт | Сверено файлов после действия |
+| --- | --- | ---: | ---: |
+| Установить курс | common, course, portal, services | 65 573 861 | 74 |
+| Сохранить курс и добавить Developer | console, designer, developer | 419 157 046 | 746 |
+
+Проектировщик и консоль добавлены автоматически. Общие файлы курса повторно не загружались. Все семь ответов получены по TLS 1.3. После проверки установки запустили портал без носителя и временного сервера. Стартовая страница и данные курса открылись. Запросы к каталогу публикаций, сценарию управления и списку расчётов получили код 404. Контрольная сумма данных курса совпала с Full.
+
+Установленная консоль Developer проверила конфигурацию и рассчитала 24 такта примера занятия 10. Совпали пять исходных файлов, все значения и контрольная сумма журнала с [контрольным запуском Full](LinuxPracticeFull.json). Это испытание не подтверждает доступность внешнего сервера, установку на чистой системе или работу клиента Windows.
+
 ## EN
+
+[Linux Lite trial](LinuxLiteTrial.json) used the stock 0.0.0.24 client with isolated loopback HTTPS and temporary trust. Adding Developer to a course installation fetched only the console, Designer and Developer packages. With the medium detached, the portal served the course and returned 404 for the unselected sections tested. All 24 pulse samples matched Full. External hosting, clean systems and Windows were outside this trial.
 
 [Installed Linux lesson 10](LinuxPracticeFull.json) used a separate offline toolchain on L12. All three original binaries matched the prepackaging build. The edited header halved nine samples. Console save, console reopen and Designer reopen agreed within each series. Both 24-tick series matched Windows numerically. All 2,776 installed files remained intact. The GNOME/XWayland run did not measure keyboard focus or independent human performance.
 
