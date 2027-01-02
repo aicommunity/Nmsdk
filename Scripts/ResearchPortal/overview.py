@@ -71,6 +71,10 @@ def reports(stage, folder):
 
 
 def render(index, folder=progress.DOC):
+    excluded = [c for stage in index.values() for c in stage["checks"] if progress.deferred(c)]
+    if excluded:
+        index = {k:dict(stage, checks=[c for c in stage["checks"] if not progress.deferred(c)])
+                 for k,stage in index.items() if not all(progress.deferred(c) for c in stage["checks"])}
     counts = Counter(item["status"] for stage in index.values() for item in stage["checks"])
     accepted = sum(bool(stage.get("accepted")) for stage in index.values())
     nt = sum(counts.values())
@@ -81,6 +85,8 @@ def render(index, folder=progress.DOC):
              "Номера в последнем столбце ведут к отчётам пройденных проверок внутри этапа. "
              "В [реестре](plan.json) приведены условия приёмки и ссылки на протоколы.", "",
              "| № | Этап | Принят | Проверок пройдено | Отчёты |", "| --- | --- | --- | ---: | --- |"]
+    if excluded:
+        lines[4:4] = ["Текущий план завершается на develop2. [Границы технической приёмки](TechnicalAcceptance.md).", ""]
     for sid, stage in sorted(index.items()):
         ok = "да" if stage.get("accepted") else "нет"
         done = sum(c["status"] == "passed" for c in stage["checks"])
@@ -101,6 +107,10 @@ def render(index, folder=progress.DOC):
             reason = link_reports(item.get("reason", "").strip(), folder)
             detail = " " + reason if reason else ""
             lines.append(f"- **{item['id']}** {item['name']} ({STATUS[item['status']]}).{detail}")
+    if excluded:
+        lines += ["", "### Вне текущего плана", "",
+                  "Испытания на чистых системах отложены. Исключённые пункты не засчитаны как пройденные.", ""]
+        lines.extend(f"- **{c['id']}** {c['name']}. {c['reason']}" for c in excluded)
     lines += ["", "### Как проверить сводку", "",
               "Из корня Nmsdk запустите следующие команды.", "",
               "```sh", "python -B Scripts/ResearchPortal/progress.py --sources",

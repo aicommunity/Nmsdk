@@ -96,6 +96,15 @@ class LedgerTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing"):
             self.validate()
 
+    def test_only_agreed_exclusions(self):
+        for key in ("12.03", "15.04", "17.01", "17.02"):
+            item = dict(id=key, status="skipped", scope="outside-develop2")
+            self.assertTrue(progress.deferred(item))
+            self.assertFalse(progress.deferred(dict(item, scope="")))
+            self.assertFalse(progress.deferred(dict(item, status="failed")))
+        for key in ("12.02", "14.03", "15.03", "16.02"):
+            self.assertFalse(progress.deferred(dict(id=key, status="skipped", scope="outside-develop2")))
+
     def test_skip_is_not_acceptance(self):
         self.complete_checks(self.first)
         self.first["accepted"] = True
