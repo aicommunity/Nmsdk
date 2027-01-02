@@ -14,6 +14,47 @@ def report(name):
 
 
 class WindowsDesktopFull(unittest.TestCase):
+    def test_installed_lesson24(self):
+        full = report("FullTrials")["systems"]["windows"]
+        trial = report("WindowsPracticeFull")
+        paired = report("PairedBuild")
+        install = trial["installed"]
+        self.assertEqual(install["archive"], full["archive"]["sha256"])
+        for key in ("activation", "version", "files"):
+            self.assertEqual(install[key], full["installation"][key])
+        self.assertEqual(install["manifest"], full["installation"]["pin"])
+        self.assertFalse(trial["releaseAuthorized"] or trial["serviceVisible"])
+        self.assertEqual(trial["focusSource"], "installed-copy-rebased")
+        self.assertEqual(trial["focus"]["exe"], report("WindowsFocus")["designer"])
+        self.assertEqual([v["kind"] for v in trial["focus"]["views"]], ["watch", "designer"] * 2)
+        cases = trial["cases"]
+        original = cases["control"]
+        self.assertEqual(original["sources"]["NCoursePulse.h"], install["header"])
+        for key in ("control", "half"):
+            case = cases[key]
+            prior = paired["systems"]["windows"]["relink"]["measurements"][key]
+            self.assertEqual(case["recipe"], trial["probe"]["recipe"])
+            self.assertEqual(case["sources"], dict(original["sources"], **{"NCoursePulse.h": prior["header"]}))
+            self.assertEqual(set(case["builds"]), {"NeuroModeler", "NeuroModelerConsole", "PublicRegistryProbe"})
+            for name, result in case["builds"].items():
+                self.assertEqual((result["compile"], result["link"]), (0, 0))
+                if name != "PublicRegistryProbe":
+                    self.assertEqual(result["identity"], f'NMSDK.DISTRIBUTION.v1|{name}|developer|0.0.0.24|{paired["source"]}|')
+            self.assertEqual(case["gui"]["exe"], case["builds"]["NeuroModeler"]["binary"])
+            self.assertEqual(case["gui"]["exit"], 0)
+            self.assertEqual(case["source"], original["source"])
+            self.assertNotEqual(case["source"], case["saved"])
+            for project in (case["saved"], case["reopened"], case["gui"]["inputs"]):
+                self.assertEqual(project, original["saved"])
+            self.assertEqual(case["logs"], dict.fromkeys(("save", "reopen", "designer"), prior["traceSha256"]))
+            self.assertEqual(case["gui"]["signal"], prior["traceSha256"])
+            self.assertEqual(len(case["samples"]), 24)
+            for i, (tick, time, value) in enumerate(case["samples"]):
+                self.assertEqual(tick, i)
+                self.assertAlmostEqual(time, i / 1000, delta=1e-12)
+                amp = 0.75 if key == "control" else 0.375
+                self.assertEqual(value, amp if (i - 2) % 8 < 3 else 0)
+
     def test_complete(self):
         build = report("CoherentBuild")["systems"]["windows"]
         trial = report("WindowsDesktopFull")
