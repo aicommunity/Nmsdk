@@ -307,6 +307,19 @@ class Pairs(unittest.TestCase):
         self.assertEqual(source["sha256"], "adb4dc8993a7691b816af0e97f89734af8e69d1e533454c97542014cbe98deb1")
         self.assertEqual(source["base"], "fd1413128057424919583ef649816e48718a0993")
         self.assertEqual((source["version"], source["count"]), ("0.0.0.22", 4355))
+        self.check_same_source_network_build(record)
+
+    def test_candidate_network_build(self):
+        record = load(DOC/"CandidateBuild.json")
+        source = record["source"]
+        self.assertEqual(source["sha256"], "9166c16f72a14bdcd17b7d782fa93bad702de36dc9f8ae1f718f18aba5799af2")
+        self.assertEqual(source["base"], "a0a86ea2579f4a8c667ea7292ad6807e1a396c18")
+        self.assertEqual(source["submodules"]["Rdk"], "22c4efb35ca293632cd2d0012a023d6fe3c7949b")
+        self.assertEqual((source["version"], source["count"]), ("0.0.0.23", 4355))
+        self.check_same_source_network_build(record)
+
+    def check_same_source_network_build(self, record):
+        source = record["source"]
         self.assertEqual(record["scope"], "build-test")
         self.assertFalse(record["releaseAuthorized"])
         previous = load(DOC/"CoherentBuild.json")["systems"]
