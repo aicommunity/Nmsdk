@@ -73,6 +73,52 @@ class TestIndependentReview(unittest.TestCase):
             self.assertEqual(summary["reports"]["transfer-" + sheet]["observations"], 0)
         self.assertNotIn("accepted", json.dumps(summary))
 
+    def test_stale_review_stops_before_portal_start(self):
+        path = self.folder / "Manifest.json"
+        previous = review.load(path)
+        previous["assets"] = "0" * 64
+        path.write_bytes(review.encode(previous))
+        with patch.object(review.assets, "verify_executable") as start:
+            with self.assertRaises(review.DifferentEdition):
+                review.inspect_portal(self.folder, Path("portal"))
+            start.assert_not_called()
+
+    def test_running_portal_does_not_grant_credit_or_change_pack(self):
+        before = review.inspect(self.folder)
+        pin = "f" * 64
+        result = dict(exeSha256=pin, served={"default": {"/": {}}, "workspace": {"/": {}}})
+        with patch.object(review.assets, "verify_executable", return_value=result) as start:
+            report = review.inspect_portal(self.folder, Path("portal"))
+            self.assertEqual(start.call_args.args[0], Path("portal"))
+        self.assertEqual(report.pop("portal"), dict(assets=review.assets.REVIEW, exeSha256=pin,
+                                                    requests={"default": 1, "workspace": 1}))
+        self.assertEqual(report, before)
+        self.assertEqual(review.inspect(self.folder), before)
+
+    def test_different_lesson_names_only_the_public_route(self):
+        path = "/course-developer.js"
+        with self.assertRaises(review.assets.ResourceMismatch) as error:
+            review.assets.response(path, b"reviewed", b"", 200, review.assets.MIME[".js"], b"old-content")
+        self.assertEqual(error.exception.route, path)
+        self.assertNotIn("old-content", str(error.exception))
+
+    def test_reject_other_executable_and_mid_check_change(self):
+        exe = self.folder.parent / "portal"
+        exe.write_bytes(b"first")
+        folder = exe.parent / "data"
+        folder.mkdir()
+        _, data, _ = review.assets.sources(review.ROOT)
+        with patch.object(review.assets, "exercise") as check:
+            with self.assertRaises(review.PortalMismatch):
+                review.inspect_portal(self.folder, exe)
+            check.assert_not_called()
+            for name, raw in data.items():
+                (folder / name).write_bytes(raw)
+            check.side_effect = lambda *args: exe.write_bytes(b"second")
+            with self.assertRaisesRegex(ValueError, "изменилась"):
+                review.assets.verify_executable(exe, {}, data, b"")
+            self.assertEqual([call.args[-1] for call in check.call_args_list], [False, True])
+
     def test_protect_existing_folder_and_sources(self):
         with self.assertRaises(FileExistsError):
             review.prepare(self.folder)
