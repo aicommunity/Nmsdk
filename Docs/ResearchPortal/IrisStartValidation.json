@@ -1,0 +1,93 @@
+{
+  "scope": "Iris2022 start record validation",
+  "human": false,
+  "distribution": false,
+  "readback": {
+    "Windows": {
+      "status": "passed",
+      "synthetic": true,
+      "starts": 0,
+      "partialSnapshots": 30,
+      "rejected": [
+        "activeStartParent",
+        "startParent",
+        "startEmpty",
+        "startExtra",
+        "startMissing",
+        "truncated",
+        "extra",
+        "header",
+        "invalidAnswer",
+        "answer51",
+        "sameTotal",
+        "D",
+        "S",
+        "Model_00.xml",
+        "Parameters_00.xml",
+        "receiptStage",
+        "receiptFile",
+        "receiptParent",
+        "request",
+        "anchor"
+      ],
+      "dispatcher": "e57ad0c10d04aa6994bbcb083497ebebd11113bac36dfb3e83782c0553927609",
+      "portal": "f3f1e55aa030c94641d2aa6e2c93f9a03d5eaf2140888841f68349275a1a2778"
+    },
+    "Linux": {
+      "status": "passed",
+      "synthetic": true,
+      "starts": 0,
+      "partialSnapshots": 30,
+      "rejected": [
+        "activeStartParent",
+        "startParent",
+        "startEmpty",
+        "startExtra",
+        "startMissing",
+        "truncated",
+        "extra",
+        "header",
+        "invalidAnswer",
+        "answer51",
+        "sameTotal",
+        "D",
+        "S",
+        "Model_00.xml",
+        "Parameters_00.xml",
+        "receiptStage",
+        "receiptFile",
+        "receiptParent",
+        "request",
+        "anchor"
+      ],
+      "dispatcher": "2b6c4ed4d93a04d169bbd69e6cccf7e92650c897f23cb7e8ade207a597fccb4b",
+      "portal": "ad110dfff6981658005fb4eef01dd455f6f10e16987725b163885c3e27b0bf9c"
+    }
+  },
+  "windowsSaved": {
+    "id": "336045c0-a22d-416d-8791-014aac285b9a",
+    "receiptSha256": "c17b23a8f63eeb6e84ba81ad0853523ef2d9672ef0a74120ed372ac00d7c4b51",
+    "portal": "d7dbde3ec76e3bc3134625f705915bdd841fa38ef2859b1c6679ff038f0045b3",
+    "dispatcher": "e57ad0c10d04aa6994bbcb083497ebebd11113bac36dfb3e83782c0553927609",
+    "browsers": [
+      {
+        "browser": "chromium",
+        "version": "161.0.8219.4",
+        "unchanged": true,
+        "offlineHidden": true,
+        "solverEnabled": false,
+        "files": 27,
+        "reload": true
+      },
+      {
+        "browser": "firefox",
+        "version": "162.0.1",
+        "unchanged": true,
+        "offlineHidden": true,
+        "solverEnabled": false,
+        "files": 27,
+        "reload": true
+      }
+    ]
+  }
+}

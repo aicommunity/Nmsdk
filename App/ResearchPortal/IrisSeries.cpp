@@ -63,6 +63,11 @@ QJsonObject readProfile(const QString& folder,bool clean,const QString& copy={})
     return digest(canonical)==iris::profileHash ? hashes : QJsonObject{};
 }
 
+bool validStart(const QString& dir,const QString& hash)
+{
+    return readLimited(dir+"/started.json",1024)==compact(QJsonObject{{"requestSha256",hash}});
+}
+
 struct Observation {
     QJsonArray stages;
     QJsonObject files;
@@ -237,13 +242,14 @@ QJsonObject IrisSeries::latest() const
         state=receipt.value("state").toString();
         if (payload!=compact(receipt)) return reject("iris_storage");
         if (state=="completed") {
-            if (job.value("inputs").toObject()!=readProfile(project,false) ||
+            if (!validStart(dir,hash) || job.value("inputs").toObject()!=readProfile(project,false) ||
                 !observe(project,true,observed)) return reject("iris_storage");
             receiptSha=digest(payload);
         } else if (state!="failed" && state!="cancelled") return reject("iris_storage");
         if (receipt!=result(id,state,hash,observed)) return reject("iris_storage");
     } else {
         const bool started=QFileInfo::exists(dir+"/started.json");
+        if (started && !validStart(dir,hash)) return reject("iris_storage");
         state=QFileInfo::exists(dir+"/cancel.json") ? "cancelling" : started ? "running" : "starting";
         if (!observe(project,false,observed)) return reject("iris_storage");
         const auto age=QDateTime::currentMSecsSinceEpoch()-job.value("createdMs").toString().toLongLong();
@@ -393,7 +399,8 @@ int IrisSeries::supervise(const QString& dir,const QString& executable,const QSt
     Observation observed;
     if (console.exitStatus()!=QProcess::NormalExit || console.exitCode()!=0 ||
         fileDigest(executable)!=request.value("engineSha256").toString() ||
-        readObject(dir+"/request.json")!=request || readProfile(project,false)!=request.value("inputs").toObject() ||
+        !validStart(dir,hash) || readObject(dir+"/request.json")!=request ||
+        readProfile(project,false)!=request.value("inputs").toObject() ||
         !observe(project,true,observed)) return terminate("failed");
     return recordTerminal(dir,id,"completed",hash,observed) ? 0 : 67;
 }

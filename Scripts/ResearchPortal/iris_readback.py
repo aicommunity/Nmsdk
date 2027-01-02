@@ -55,6 +55,14 @@ def check(s, profile):
                 row["receiptSha256"] is None, "Partial records were counted as complete")
 
     incomplete(0, 0)
+    started = folder / "started.json"
+    saved = started.read_bytes()
+    started.write_bytes(pack(dict(requestSha256="0"*64)))
+    try:
+        require(api(s, expected=409)["error"] == "iris_storage", "Wrong active start record")
+    finally:
+        started.write_bytes(saved)
+    incomplete(0, 0)
     for n, row in enumerate(rows, 1):
         output = project / f"output_data{n}.txt"
         data = record(row)
@@ -84,6 +92,17 @@ def check(s, profile):
             file.write_bytes(old)
         require(snapshot() == baseline, f"Cannot restore {name}")
 
+    damaged("startParent", started, pack(dict(requestSha256="0"*64)))
+    damaged("startEmpty", started, b"")
+    damaged("startExtra", started, pack(dict(requestSha256=digest, extra=True)))
+    started.unlink()
+    try:
+        require(api(s, expected=409)["error"] == "iris_storage", "Accepted missing start record")
+        rejected.append("startMissing")
+    finally:
+        started.write_bytes(saved)
+    require(snapshot() == baseline, "Cannot restore start record")
+
     corrupt = project / "output_data4.txt"
     original = corrupt.read_bytes()
     split = original.splitlines(keepends=True)
@@ -111,7 +130,7 @@ def check(s, profile):
     damaged("request", folder/"request.json", pack(dict(job, seconds=1461)))
     damaged("anchor", home/"latest.json", pack(dict(id=key, requestSha256="c"*64)))
     require(not (folder/"console.log").exists() and not (folder/"supervisor.lock").exists(), "Unexpected solver")
-    return dict(status="passed", synthetic=True, starts=0, partialSnapshots=29, rejected=rejected,
+    return dict(status="passed", synthetic=True, starts=0, partialSnapshots=30, rejected=["activeStartParent", *rejected],
                 dispatcher=sha(s.dispatcher), portal=sha(s.portal))
 
 
