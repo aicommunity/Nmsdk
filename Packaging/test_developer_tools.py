@@ -41,6 +41,62 @@ class DeveloperTools(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Wrong runtime input"):
             fresh.rebind(wrapper, files, runtime)
 
+    def test_installed_linux_lesson24(self):
+        from Relink.Linux import offline_snapshot as fresh
+        linux = proof.read(proof.DOCS/"LinuxPracticeFull.json")
+        windows = proof.read(proof.DOCS/"WindowsPracticeFull.json")
+        paired = proof.read(proof.DOCS/"PairedBuild.json")["systems"]["linux"]
+        full = proof.read(proof.DOCS/"FullTrials.json")["systems"]["linux"]["installation"]
+        self.assertEqual(fresh.WRAPPERS[paired["media"]["developer"]], linux["tools"]["wrapper"])
+        self.assertNotEqual(fresh.WRAPPER, linux["tools"]["wrapper"])
+        self.assertEqual(linux["layout"], full["pin"])
+        for k in ("activation", "files", "version"):
+            self.assertEqual(linux[k], full[k])
+        self.assertTrue(linux["completed"])
+        self.assertFalse(linux["releaseAuthorized"] or linux["manual"] or linux["nativeWayland"])
+        self.assertEqual(linux["finalCode"], 0)
+        self.assertEqual([x["name"] for x in linux["events"]], ["Control-gui", "Half-gui"])
+        self.assertEqual(linux["classes"], 322)
+        self.assertEqual(linux["excluded"], ["UFileDataset", "UMatrixSourceFileSep", "UUMatrixSourceFile"])
+        control = linux["cases"]["Control"]
+        self.assertEqual(control["binaries"], paired["relink"]["measurements"]["original01"]["images"])
+        for mode in ("Control", "Half"):
+            case = linux["cases"][mode]
+            win = windows["cases"][mode.lower()]
+            self.assertEqual(case["header"], win["sources"]["NCoursePulse.h"])
+            self.assertEqual(case["source"], control["source"])
+            self.assertNotEqual(case["source"], case["saved"])
+            self.assertEqual(case["saved"], control["saved"])
+            self.assertEqual(case["exit"], 0)
+            self.assertIn("plugins/platforms/libqxcb.so", case["mapped"])
+            for name, image in case["binaries"].items():
+                self.assertEqual(case["approved"][name], mode == "Control")
+                self.assertEqual(image == control["binaries"][name], mode == "Control")
+            for key in ("gui", "console"):
+                self.assertEqual(case[key]["signal"], case["save"]["sha256"])
+                self.assertEqual(case[key]["inputs"], case["saved"])
+            self.assertEqual(case["save"]["samples"], win["samples"])
+            self.assertEqual(len(case["save"]["samples"]), 24)
+            self.assertEqual({k for k, v in case["saved"].items() if v != win["saved"][k]},
+                             {"Model_00.xml", "Parameters_00.xml"})
+        for name in ("Model_00.xml", "Parameters_00.xml"):
+            changes = linux["xml"][name]["changes"]
+            self.assertEqual(sum(row["count"] for row in changes), 38)
+            self.assertEqual({r["linux"]:r["windows"] for r in changes},
+                             {"b":"bool", "i":"int", "j":"unsigned int", "x":"__int64",
+                              "d":"double", "MVector&lt;d&gt;":"MVector&lt;double&gt;"})
+
+    def test_wrong_developer_index(self):
+        from Relink.Linux import offline_snapshot as fresh
+        with tempfile.TemporaryDirectory() as work:
+            folder = Path(work)
+            index = folder/"developer.json"
+            index.write_bytes(b"{}")
+            output = folder/"tools.tar.gz"
+            with self.assertRaisesRegex(ValueError, "Wrong tools or Developer"):
+                fresh.compose(folder/"developer.json", index, output)
+            self.assertFalse(output.exists())
+
     def test_staging_rejects_unexpected_paths(self):
         with tempfile.TemporaryDirectory() as work:
             for i, bad in enumerate(("usr/../stray", "/host/file", "bin/cc", "usr/x\ny", "usr/./x", "usr")):

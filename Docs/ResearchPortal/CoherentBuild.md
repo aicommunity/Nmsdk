@@ -142,7 +142,34 @@ cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake
 
 В служебном сеансе W08 при открытии Fig5 зарегистрированы окна схемы и графиков без признака видимости. Два диагностических запуска без автоматического выхода завершены по тайм-ауту. Для отдельной проверки на рабочей станции скопировали из рабочего каталога установленной программы файлы Проектировщика, описания классов и настройки графиков. Сверили их с описью и заменили корневой путь в четырёх строках локальной копии ini. На отдельном рабочем столе при 120 точках на дюйм проверили видимость окон, четыре снимка и три переключения клавишей F6 в проекте Fig5 с двумя сегментами. Запуск выполнялся напрямую. Эта проверка не подтверждает видимость окон через программу запуска на W08.
 
+### Занятие 10 из установленного Full 0.0.0.24 в Linux
+
+В [установке на L12](FullTrials.json) нет системного CMake. Для занятия использовали отдельный архив DeveloperTools.tar.gz размером 48 320 686 байт. Его SHA-256 равна `e637a28d546ade3feae030c45975cc67ed4f678941790e4323120477fc14a2ad`. [Сборщик](../../Packaging/Relink/Linux/offline_snapshot.py) сопоставляет опись Developer с версией BuildDeveloper. Сборка из проверенных входов повторно дала те же байты для комплектов 0.0.0.21 и 0.0.0.24 по отдельности. Смешивать архивы инструментов этих версий нельзя.
+
+Для воспроизведения укажите в `PROGRAM` каталог `versions/<activation>/program` из проверенной установки, в `T` абсолютный путь к распакованному BuildDeveloper и в `LAB` новую рабочую папку вне установки. Сохраните права доступа архива, включая запрет записи в каталог инструментов. Команды выполняйте от обычного пользователя.
+
+```bash
+(
+  set -eu
+  mkdir -m 700 -- "$LAB"
+  "$T" check "$PROGRAM" "$LAB/Check"
+  "$T" shape "$PROGRAM" "$LAB/Shape"
+  "$T" build "$PROGRAM" "$LAB/Control"
+  sed 's/Output(0, 0) = output;/Output(0, 0) = 0.5 * output;/' \
+    "$PROGRAM/Developer/PulseExample/NCoursePulse.h" > "$LAB/NCoursePulse.h"
+  "$T" build "$PROGRAM" "$LAB/Half" "$LAB/NCoursePulse.h"
+)
+```
+
+Далее используйте команды [занятия 10](InstalledPractice.md) для RunDeveloper с каталогами Control и Half вместо Control01 и Half01. Применяйте контрольные суммы только для своего выпуска.
+
+[Протокол Linux](LinuxPracticeFull.json) включает обе серии по 24 такта. В контрольном варианте все три исполняемых файла побайтно совпали со сборкой до упаковки. В изменённом варианте все три изменились. Проверка реестра охватила 322 класса, 324 строки справочника и 9 648 связей свойств. Для UFileDataset, UMatrixSourceFileSep и UUMatrixSourceFile справочник указывает отсутствие поддержки Linux. Эти три класса не входили в проверку реестра Linux.
+
+В отдельном сеансе GNOME с XWayland выполнили сохранение из консоли и повторное открытие в консоли и Проектировщике. В каждой серии все три журнала совпали побайтно. Расчёты выполнялись без доступа к установочному носителю. Сверка после занятия подтвердила сохранность всех 2 776 файлов установленной программы. Оба ряда совпали с [сериями Windows](WindowsPracticeFull.json) по номеру такта, времени и значению. Снимки подтверждают наличие окон. Фокус клавиатуры и самостоятельное прохождение задания участником в этом испытании не оценивали.
+
 ## EN
+
+[Installed Linux lesson 10](LinuxPracticeFull.json) used a separate offline toolchain on L12. All three original binaries matched the prepackaging build. The edited header halved nine samples. Console save, console reopen and Designer reopen agreed within each series. Both 24-tick series matched Windows numerically. All 2,776 installed files remained intact. The GNOME/XWayland run did not measure keyboard focus or independent human performance.
 
 [Installed Windows lesson 10](WindowsPracticeFull.json) rebuilt three programs twice from Full 0.0.0.24. Both variants saved identical projects. All 24 samples survived console and Designer reopening. Nine pulse samples halved as expected. Logs matched the prepackaging tests, but console binaries differed. A rebased copy of the installed Designer passed three F6 transitions on a separate workstation. Window visibility in the W08 service session remains unconfirmed.
 
