@@ -78,6 +78,20 @@
 
 Клиентом служил сценарий Bash, а независимую сверку выполнили вне проверяемой системы. Отображение страниц в браузере внутри Ubuntu Base здесь не проверялось. Для сопоставления записей выполните `python -B -m unittest discover -s Packaging -p test_ubuntu_portal.py`.
 
+### Клавиатура и масштабирование
+
+Проверили переход между графиками и Проектировщиком в версии 0.0.0.24 на проекте Fig5. В каждом сеансе сначала активно окно графиков. После первого нажатия F6 фокус переходит к схеме модели, после второго возвращается к графикам, после третьего снова к схеме. Фокус ввода X11 сверяли с активным окном оконного менеджера. Для каждого окна сравнили два снимка всего экрана. В шести парах снимки при возврате совпали побайтно.
+
+| Ubuntu Base | Масштаб GNOME | Логический размер рабочего стола | Переходы |
+| --- | ---: | --- | ---: |
+| 22.04.5 | 100 % | 1920 × 1080 | 3 из 3 |
+| 24.04.5 | 125 % | 1536 × 864 | 3 из 3 |
+| 26.04.1 | 150 % | 1280 × 720 | 3 из 3 |
+
+На машине L12 использовали общее ядро и отдельный виртуальный экран GNOME 1920 × 1080. Программа работала в среде Ubuntu Base через XWayland. В первом пробном сеансе без оконного менеджера фокус оставался у корневого окна. Для испытания в изолированном окружении запустили JWM 2.4.0-2 из архива Ubuntu. В оконном режиме XWayland при 150 % панель GNOME смещала нижнюю строку Проектировщика за край экрана. В полноэкранном режиме того же стенда строка состояния видна целиком. В таблицу вошли только полноэкранные сеансы. Отдельно проверять все сочетания версий и масштабов не стали.
+
+[Протокол](UbuntuFocus.json) связан с [проверенной программой и проектом](UbuntuRuntime.json). Из корня Nmsdk на машине с сохранёнными материалами выполните `python -B Scripts/ResearchPortal/ubuntu_focus.py C:/nm-portal/stage15/coherent24/linux/base`. В каталогах `key2205`, `key2405`, `key2605` находятся сценарии, журналы и снимки. Проверка охватывает переключение окон до расчёта. Ручная оценка удобства, другие сочетания клавиш и приёмка итогового комплекта на чистой системе остаются открытыми.
+
 ### Повторение на сборочном стенде
 
 Требуются проверенные архивы Full.zip и Lite.zip 0.0.0.18, Standalone.zip 0.0.0.7, библиотечный каталог Ubuntu 22.04 x86-64 с точными версиями из описи, Python 3 на сборочном стенде и bubblewrap. Путь BASES должен содержать подкаталоги 22.04/rootfs, 24.04/rootfs и 26.04/rootfs. Вызовите команды из корня репозитория под обычной учётной записью. Каталоги вывода должны быть новыми. Проверки требуют места для трёх полных и трёх автономных установок с рабочими копиями.
@@ -94,6 +108,8 @@ python3 -I -B Packaging/LinuxFull/check_base.py --media "$WORK/media" \
 Впереди проверка установленных Ubuntu Desktop, прямого Wayland, работы без носителя, штатной загрузки Lite, сборки в Developer и замены библиотек при обновлении. Отдельно нужны уведомления о сторонних компонентах, выбор поставляемого шрифта либо понятная проверка его наличия и испытания на других процессорах.
 
 ## EN
+
+[Keyboard focus](UbuntuFocus.json) followed three F6 transitions between Watch and Designer on each virtual GNOME desktop with full-screen XWayland and JWM. Ubuntu Base 22.04, 24.04 and 26.04 ran at 100%, 125% and 150% respectively. The 12 captures verify repeated views before calculation. The shared kernel and automated keyboard input limit the scope of this test.
 
 The [portal trial](UbuntuPortal.json) exercised 40 HTTP resources and an original Fig5 run in each of the three Ubuntu Base environments without Python. A paused submission, resume and late resubmission produced one completed job per environment. All three binary traces were identical. Only the interval end time differed from the archive, by at most 5.55 × 10⁻¹⁷ s. This was an HTTP client test, with no browser rendering inside the guests.
 
