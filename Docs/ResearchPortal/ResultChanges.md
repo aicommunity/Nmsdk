@@ -110,6 +110,12 @@
 | [Передача Fig5](NetworkTrials.md), Nmsdk `ba2c4d420e` | Сохранены вложенные пути проекта с двумя сегментами при передаче и возврате | В четырёх направлениях локальный повтор совпал с ответом сервера. В восьми проверках скачанных копий в Проектировщике совпали 3 200 строк по девять величин для соответствующей структуры |
 | [LIF-Neuron и SpikingNeuron](RegisteredUpgrade.md) | Обновление Full 0.0.0.20 → 0.0.0.21, консоль 0.0.0.9 → 0.0.0.21 | Для двух проектов за 0,4 с совпали побайтно все 176 800 отсчётов сигналов и столбцы времени. Из установленной 1.2.2.0 взяты только проекты. Её исполняемые файлы в расчёте не участвовали |
 
+### Раздельная проверка модели и результата Fig5
+
+В [проверке очереди 0.0.0.24](NetworkTrials.md#очередь-fig5-на-linux-и-сравнение-с-windows) сопоставлены [Linux](LinuxDesignerQueue.json) и [Windows](WindowsDesignerQueue.json). Для каждой амплитуды совпали пять исходных файлов и весь числовой ряд, включая время, шесть выходов моделей и входной сигнал. При амплитуде 1 зарегистрированы по два разряда каждой модели, при 0,5 разрядов нет. Изменение амплитуды после постановки заявки не повлияло на уже подготовленный расчёт.
+
+При этом значения поля `model` у соответствующих заявок на двух системах различны. [Процедура сравнения](../../App/ResearchPortal/Fig5Model.h) вычисляет контрольную сумму сериализованной модели и дерева параметров. На каждой машине Проектировщик и рабочий процесс согласовали эту сумму. Причина межплатформенного различия сериализации здесь не установлена. Связь с расхождениями в 22 проектах не проверялась.
+
 ### Граница такта в штатной записи Fig5
 
 В [расчёте через установленный портал](WindowsDesktopFull.json) версии 0.0.0.21 отличаются 822 из 3 200 значений второго столбца. При нумерации тактов с нуля архив хранит конец такта как `i / 8000 + 1 / 8000`, текущая запись использует `(i + 1) / 8000`. Разница из-за округления не превышает 5,56 × 10⁻¹⁷ с. Замена только этого поля во всём архиве даёт точную контрольную сумму нового файла. Остальные восемь столбцов совпадают побитно. Это различие представления времени воспроизводится без установки и без пересчёта модели в [автопроверке](../../Packaging/test_windows_desktop_full.py). Отнести его к конкретному изменению установщика оснований нет.
@@ -133,6 +139,8 @@ Rdk `1cb8792e` removes adjacent bit-identical time and value pairs before applyi
 This record separates measured effects of fixes from differences due to inputs, tools, or saved state. It covers the portal branch from Nmsdk `82e3b681dfa4` through `dc06194e322a` and explicitly identifies an older PulseLib change. The entries link to the original protocols. This is a handoff for a separate study outside the 17 stages.
 
 Correcting relative paths made a migrated Fig5 runnable. Restoring three Watch bindings made existing signals visible in CableModelTest and PCAReplay. These observations do not establish altered neuronal dynamics. Matched comparisons of the feedback fix, the discrete plasticity diagnostic modes and the Windows Full update found no numerical change within their stated scope. Iris comparisons with different inputs and Fig5 stimulus changes have separate controls in the table above.
+
+In the [0.0.0.24 Fig5 queue comparison](NetworkTrials.md#очередь-fig5-на-linux-и-сравнение-с-windows), both pairs of Windows and Linux traces were byte-identical despite different serialized model digests. The cause of the digest difference and any relation to the 22 projects remain unverified.
 
 The [CSV](SavedDifferences.csv) contains all 634 unequal numeric pairs in 610 saved properties across 22 of 340 projects. The columns give the project, property path, one-based element, Windows and Linux values, Linux minus Windows, and absolute difference divided by the greater magnitude. Windows and Linux used different console builds. In all 22 projects the 10 ms run ended before any of the five sources was due to fire. Automatic initialization was enabled and discrete initialization disabled. For each of 11 configurations the differing entries in B and C were identical. The peak relative difference of 3.1395871421181476 × 10⁻¹³ occurs in the third preset resistance and 12 corresponding segments of configuration 61 in each variant. This is not a classification error rate.
 
