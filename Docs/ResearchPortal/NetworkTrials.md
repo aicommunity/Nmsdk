@@ -155,6 +155,18 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 
 В Chromium и Firefox на Windows после обновления списка удалось продолжить приостановленный расчёт без потери локальной правки. При имитации задержки второго ответа в сравнении график оставался скрытым. После обновления списка сохранилась выбранная пара. При повторном сравнении сверены обе записи по 3 200 тактов. При сообщении о смене сервера быстрый возврат к работе заблокирован.
 
+### Если не удалось скачать модель
+
+При скачивании модели завершённого расчёта прежний интерфейс показывал ошибку, но после тайм-аута по-прежнему позволял подготовить новый расчёт по устаревшему списку. Отказ воспроизведён в Chromium. Теперь способ продолжения зависит от ответа сервера.
+
+| Событие | Действие исследователя |
+|---|---|
+| Истекло время ожидания или сервер временно недоступен | Нажмите «Обновить список» после восстановления связи. До успешного обновления новый запуск, повтор и скачивание недоступны. |
+| Изменились настройки сервера | Вернитесь к выбору сервера и повторите проверку совместимости. Простое обновление списка недоступно. |
+| Недоступен только запрошенный результат | Остальные расчёты остаются доступны. Обновите список и проверьте выбранный результат. |
+
+В [браузерном сценарии](../../Scripts/ResearchPortal/browser_shared.py) первый участник скачивает проект второго. Для трёх указанных случаев подставляются ответы на запрос модели. Проверяются блокировка команд, отсутствие автоматических повторов и сохранение номера и квитанции расчёта. После восстановления оба участника скачивают все четыре проекта через работающий портал. В каждом браузере проверяются восемь архивов, включая проекты с подкаталогами. Это испытание на одной машине. Оно не подтверждает доступность сервера Windows с других компьютеров.
+
 ### Повтор Fig5 в сборке 0.0.0.22
 
 [Протоколы сборки и двух расчётов](NetworkBuild.json) относятся к одному архиву из 4 355 исходных файлов Nmsdk `fd14131280` и семи подмодулей. Для каждой системы сверены метки и контрольные суммы 14 программ. В стандартной сборке и Developer пройдено по шесть проверок PublicProfile. В сетевом испытании использованы консоль, портал, диспетчер и вычислительная служба стандартной сборки. Сторонние библиотеки и их настройки взяты из [Full 0.0.0.21](CoherentBuild.md). Установку не запускали.
@@ -203,6 +215,8 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 [Средства проверки](../../Packaging/Network.md) нужны для нового прогона. Команда `python -B -m unittest discover -s Packaging -p test_network_pair.py` сверяет уже зафиксированные протоколы и намеренные расхождения, без сетевых подключений.
 
 ## EN
+
+After a model download timeout, refresh the shared list before submitting another run. A changed server requires an explicit compatibility check. An unavailable individual result leaves other runs accessible. The Chromium and Firefox scenario uses simulated error responses and real recovery reads, followed by verified downloads by both participants.
 
 [Build 0.0.0.23](CandidateBuild.json) used one snapshot for both platforms. Each of the four standard and Developer builds passed six profile checks. Direct transfers from a Linux server to Linux and Windows clients reproduced all 28,800 values after service restart. Chromium repeated the two Fig5 interventions exactly. The interruption trial retained the failed job and one distinct successful job. Chromium and Firefox flagged missing confirmation despite a full tick count. Tests used libraries from Full 0.0.0.21 on provisioned systems. After Fig5, a full Firefox Iris2022 series matched the 14 published error totals and the supplementary records for 2,100 decisions and 140 structural values. The same data were used for reconstruction.
 

@@ -741,6 +741,7 @@ async function saveProject(w,row) {
   w.controller=new AbortController();
   w.busy=true;
   render(w);
+  let verified=false;
   message('sharedReport','loading','Сверяем файлы модели и квитанцию расчёта…');
   try {
     const {owner,id,ns,receiptSha256}=row;
@@ -759,6 +760,7 @@ async function saveProject(w,row) {
     const sha=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
     if(w!==shared) return;
     if(Array.from(sha,n=>n.toString(16).padStart(2,'0')).join('')!==result.filesSha256) throw Error(bad);
+    verified=true;
     const link=document.createElement('a');
     link.download='Fig5-Ns'+ns+'-'+id+'.zip';
     const url=URL.createObjectURL(projectZip(ordered,schema.names));
@@ -769,7 +771,13 @@ async function saveProject(w,row) {
     message('sharedReport','ready','Подготовлен '+link.download+' · '+schema.summary+
       '. Распакуйте архив целиком в пустую папку и откройте project.ini в Проектировщике.');
   } catch(e) {
-    if(w===shared) message('sharedReport','error','Не удалось получить модель. '+(messages.get(e.message) || messages.get(bad)));
+    if(w!==shared) return;
+    if(verified) {
+      message('sharedReport','error','Модель проверена, но не удалось подготовить загрузку архива в браузере. Повторите скачивание.');
+      return;
+    }
+    message('sharedReport','error','Не удалось получить модель. '+(messages.get(e.message) || messages.get(bad)));
+    if(e.message!=='result_unavailable') interrupted(w,e.message);
   } finally {
     if(w===shared) {
       w.busy=false;

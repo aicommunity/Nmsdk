@@ -49,6 +49,7 @@ class Participant:
         self.home = url.rstrip("/") + "/"
         self.endpoint = self.home + "api/servers"
         self.errors, self.posts, self.shots, self.downloads = [], [], [], []
+        self.rejected_downloads = 0
         self.profile = None
         page.on("pageerror", self.error)
         page.on("request", self.request)
@@ -123,6 +124,58 @@ class Participant:
             with (folder / name).open('xb') as f:
                 require(f.write(raw) == len(raw), "Short browser evidence write")
         return sha256(raw).hexdigest()
+
+    def interrupt_download(self, run, error):
+        """One synthetic read refusal against a real, completed experiment."""
+        first = len(self.posts)
+        downloads = []
+
+        def interrupt(route):
+            if route.request.method == 'POST' and route.request.post_data_json['action'] == 'projectSnapshot':
+                route.fulfill(status=409, json=dict(ok=False, error=error))
+            else:
+                route.fallback()
+
+        capture = downloads.append
+        self.page.on('download', capture)
+        self.page.route(self.endpoint, interrupt)
+        button = self.row(run).locator('[data-action="snapshot"]')
+        try:
+            button.press('Enter')
+            expect(self.find('#sharedReport')).to_contain_text('Не удалось получить модель')
+            expect(self.find('#sharedStatus')).not_to_have_attribute('data-state', 'busy')
+            if error == 'result_unavailable':
+                expect(self.find('#sharedStart')).to_be_enabled()
+                expect(button).to_be_enabled()
+            else:
+                expect(self.find('#sharedStart')).to_be_disabled()
+                expect(button).to_be_disabled()
+                expect(self.row(run).locator('[data-action="repeat"]')).to_be_disabled()
+                if error == 'server_changed':
+                    expect(self.find('#sharedRefresh')).to_be_disabled()
+                    expect(self.find('#sharedConnection')).to_contain_text('повторите проверку совместимости')
+                else:
+                    expect(self.find('#sharedRefresh')).to_be_enabled()
+                    expect(self.find('#sharedConnection')).to_contain_text('Обновить список')
+            require(not downloads and self.posts[first:] == [dict(
+                action='projectSnapshot', server='win', binding=self.profile['binding'],
+                owner=run['owner'], id=run['id'], receiptSha256=run['receiptSha256'])],
+                'Unexpected download, request or retry')
+            self.rejected_downloads += 1
+        finally:
+            self.page.unroute(self.endpoint, interrupt)
+            self.page.remove_listener('download', capture)
+        if error == 'server_changed':
+            self.find('#sharedLeave').press('Enter')
+            rows = self.open()
+        elif error == 'server_timeout':
+            _, listing = self.response('projectRuns', '#sharedRefresh')
+            rows = listing['runs']
+        else:
+            return
+        expect(button).to_be_enabled()
+        require(len(rows) == 4 and any(r['id'] == run['id'] and r['receiptSha256'] == run['receiptSha256']
+                                       for r in rows), 'Recovery changed the calculation or receipt')
 
     def download(self, run, layout):
         row = self.observe(run, 'completed')
@@ -278,7 +331,7 @@ class Participant:
 
     def check(self, actions):
         require(not self.errors, self.errors)
-        require(sum(r['action'] == 'projectSnapshot' for r in self.posts) == len(self.downloads),
+        require(sum(r['action'] == 'projectSnapshot' for r in self.posts) == len(self.downloads) + self.rejected_downloads,
                 "Unexpected snapshot request")
         require([r['action'] for r in self.writes()] == actions, "Unexpected mutation or automatic retry")
         for r in self.posts:
@@ -398,6 +451,9 @@ def exercise(first, second, url1, url2, output, *, project):
             require(len(person.open()) == 4, 'Unexpected run count after re-entry')
             expect(person.find('#sharedTransfer')).not_to_be_checked()
             expect(person.find('#sharedLayout')).to_be_hidden()
+            if person is one:
+                for error in ('result_unavailable', 'server_timeout', 'server_changed'):
+                    person.interrupt_download(b, error)
             for run in runs:
                 person.download(run, 'files' if run['parentRun'] else 'nested')
         one.shot('reentry', 1280)
