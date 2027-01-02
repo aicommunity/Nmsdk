@@ -49,6 +49,29 @@ def nested_fixture(record):
 
 
 class SharedRestart(unittest.TestCase):
+    def test_full25_hosts(self):
+        linux = load(DOC/"SharedDisk25.json")
+        win = load(DOC/"SharedWindows25.json")
+        self.assertEqual(win["nodes"], {"server":"8", "151":"15", "152":"12"})
+        self.assertEqual(linux["nodes"], {"server":"11", "151":"8", "152":"12"})
+        self.assertEqual(win["source"], linux["source"])
+        self.assertEqual(win["info"]["server"], linux["info"]["151"])
+        self.assertEqual(linux["info"]["server"], win["info"]["152"])
+        for owner in ("151", "152"):
+            self.assertEqual(win["info"][owner], linux["info"][owner])
+            self.assertEqual(win["reports"][owner]["offline"], "server_timeout")
+            self.assertEqual(win["reports"][owner]["repeat"], linux["reports"][owner]["repeat"])
+            for trial in (win, linux):
+                reports = trial["reports"]
+                user = reports[owner]
+                self.assertEqual(user["restored"], {k: reports[k]["initial"] for k in ("151","152")})
+                self.assertEqual(user["rows"], reports["server"]["rows"])
+                row = user["rows"][owner]
+                self.assertEqual((row["id"], row["state"], row["ticks"]),
+                                 (user["initial"]["id"], "completed", 3200))
+                self.assertEqual(user["repeat"]["errors"], [0.0]*9)
+                self.assertEqual(user["repeat"]["rows"], 3200)
+
     def test_two_remote_owners(self):
         record = load(DOC/"SharedRestart.json")
         self.assertEqual(record["nodes"], {"server":"11", "151":"8", "152":"12"})
