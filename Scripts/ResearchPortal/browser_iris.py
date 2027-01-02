@@ -28,6 +28,45 @@ def verify_reference(data):
     return rows
 
 
+def inspect_objects(find, previous, n, left, bits):
+    for start in (1, 51, 101):
+        find("#irisRange").select_option(str(start))
+        seen = find("#irisObjects button").evaluate_all("""buttons => buttons.map(b => [
+            Number(b.firstElementChild.textContent), b.lastElementChild.textContent, b.dataset.changed==='true'
+        ])""")
+        for number, (i, pair, changed) in enumerate(seen, start):
+            a, b = left[number-1], bits[number-1]
+            check(i == number and pair == f"{a}→{b}" and changed == (a != b),
+                  f"Stages {previous} to {n}, object {number}: {pair}")
+        check(len(seen) == 50, f"Missing responses at stage {n} in group {start}")
+
+
+def inspect_transitions(page, rows):
+    """Compare adjacent stages, including changes hidden by equal error totals."""
+    find = page.locator
+    transitions = []
+    for n, (left, right) in enumerate(zip(rows, rows[1:]), 1):
+        a, b = left["bits"], right["bits"]
+        find("#irisBefore").select_option(str(n))
+        find("#irisAfter").select_option(str(n+1))
+        inspect_objects(find, n, n+1, a, b)
+        changed = [i for i in range(1, 151) if a[i-1] != b[i-1]]
+        fixed = [i for i in changed if int(b[i-1]) == int(51 <= i <= 100)]
+        new = [i for i in changed if i not in fixed]
+        check(TABLE[n-1] + len(new) - len(fixed) == TABLE[n], f"Wrong error balance at {n}")
+        text = f"Изменилось ответов — {len(changed)} из 150."
+        if 0 < len(changed) <= 10:
+            text += " Объекты № " + ", ".join(map(str, changed)) + "."
+        expect(find("#irisChanges")).to_have_text(text)
+        if n == 5:
+            find("#irisRange").select_option("51")
+            find("#irisObjects [value='61']").click()
+            expect(find("#irisObject")).to_contain_text("Этап 5 — 0 (пропуск). Этап 6 — 1 (верно).")
+        transitions.append(dict(before=n, after=n+1, fixed=fixed, new=new))
+    find("#irisBefore").select_option("1")
+    return transitions
+
+
 def inspect_stages(page, rows):
     find = page.locator
     find("#irisBefore").select_option("1")
@@ -50,16 +89,7 @@ def inspect_stages(page, rows):
         }""")
         check(values == dict(stage=n, chart=TABLE[n-1], total=fp+fn, published=TABLE[n-1], fp=fp, fn=fn,
                              D=row["D"], S=row["S"], responses=[bits[50], bits[60]]), f"Stage {n}: {values}")
-        for start in (1, 51, 101):
-            find("#irisRange").select_option(str(start))
-            seen = find("#irisObjects button").evaluate_all("""buttons => buttons.map(b => [
-                Number(b.firstElementChild.textContent), b.lastElementChild.textContent, b.dataset.changed==='true'
-            ])""")
-            for number, (i, pair, changed) in enumerate(seen, start):
-                a, b = rows[0]["bits"][number-1], bits[number-1]
-                check(i == number and pair == f"{a}→{b}" and changed == (a != b),
-                      f"Stage {n}, object {number}: {pair}")
-            check(len(seen) == 50, f"Missing responses at stage {n} in group {start}")
+        inspect_objects(find, 1, n, rows[0]["bits"], bits)
         summary.append(values)
     return summary
 
@@ -174,6 +204,7 @@ def check_browser(engine, url, output):
         expect(find("#irisSources")).to_contain_text("среднего паттерна")
         press("#irisSources summary")
         stages = inspect_stages(page, rows)
+        transitions = inspect_transitions(page, rows)
         press("#irisStages [aria-pressed=true]", "Home")
         expect(find("#irisAfter")).to_have_value("1")
         press("#irisStages [aria-pressed=true]", "ArrowRight")
@@ -253,7 +284,7 @@ def check_browser(engine, url, output):
     check(set(requests) == COURSE_INDEX | {"/", "/portal.js", "/portal.css", "/guide.css", "/plot.js", "/archive/Fig5.json",
                             "/iris.js", "/iris.css", ARCHIVE}, f"Unexpected requests: {set(requests)}")
     return dict(status="passed", browser=engine, canonical=CANONICAL, stages=stages,
-                responses=150*len(stages), structure=10*len(stages), rejected=rejected,
+                transitions=transitions, responses=150*len(stages), structure=10*len(stages), rejected=rejected,
                 skills=["changes", "minimum", "errors", "sample"], requests=sorted(set(requests)),
                 viewports=viewports, screenshots=screenshots)
 
