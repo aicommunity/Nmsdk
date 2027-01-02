@@ -1,0 +1,374 @@
+{
+  "build": {
+    "exeSha256": "ad110dfff6981658005fb4eef01dd455f6f10e16987725b163885c3e27b0bf9c",
+    "policy": "af1c284065d2aaa08bc1d89e6696deeb004c6ec392319810f336c4c43fc953bb",
+    "profile": "standard",
+    "snapshot": "2238f8eb1cd69a2e00efc6132feea3d0fdea68c7658ed2cd3159f189db8ed06b",
+    "version": "0.0.0.24"
+  },
+  "cleanSystem": false,
+  "image": "f85018cc80bdd39121572bdff34398490f0daea62fedb9a9f6ca2096cbbe9f59",
+  "imageFiles": 57,
+  "installed": false,
+  "releaseAuthorized": false,
+  "resources": {
+    "/": "835cde3f894ef8eb40d312992cff56ab4b393edc077056f7197187571937faec",
+    "/ScienceCatalog.json": "dc15134c7182db308bfdeb96eb4acfd0b9fd22fecf5eab3789407012ed49aff2",
+    "/ScienceDecisions.json": "9b0effeb3d44a6608428509a2da2ad3de508ca974ea682d856cc77dc7544f7ef",
+    "/archive/Fig5.json": "06de9d528202532f6307088fc1b9650b6dcbe8720d690e8ea2cfe519fa1d00cf",
+    "/archive/Iris2022.json": "fd4f6df3e8fceaaf2bc37eb3372c5e001a8d87f0ae4a00b6d84c801e987c383e",
+    "/components.css": "ad33a180132ccc5a60af06ddddcdc0c022566d93f50ecb0d2fea4808b680a8a3",
+    "/components.js": "2f5bb861da89cff15dedb91bbf43f8bbd3af2d1722ceadc04d161054ed5e57d9",
+    "/components/ComponentGuide.json": "190a5fa2938b4be42088e4290dfad660290a4fa023f6fe1df662b76fad114573",
+    "/components/properties.json": "61de41d191266ffb82e8cea53f52976fdb1a4adb5f590f8a5be1d81b7531baf2",
+    "/course-developer.js": "651b57d318050d86218eee1f533179eb8dd9c3b9a55d71715ef413ac041c8b24",
+    "/course-model.js": "5e36a104384a2908bdc0a2e6e3fb7ae6d84644d20fc24b815be7ffd3ff0260c6",
+    "/course-proof.js": "9ab4a8d1448923b123889d277827725e5098c17e1a1d1618896286a5a5849e51",
+    "/course-starter.json": "99a59e8203385d81f68de80d1636ffa6f56207d9597118dd90b0df13e558917c",
+    "/course.css": "2b4657158c5e37e3d68c0f77cbf2892a7bf6f2f55d1ea447e1b226792c20db62",
+    "/course.js": "7cd188a2f43e750df6fcbc64a2f3e66db8c52576ee4adc50a2be1f729e832050",
+    "/course.json": "d29ede9cf76a0a86703fd9e68baa17f7c94a61f639549aa43d8304bd592fee43",
+    "/dispatch.js": "70302b946a4b107ab2356639aadc947175a11a2ae99110354d405d4147e8b8cf",
+    "/guide.css": "bbb230e8066dfd53552b0e442ec5bdfd7f4bd7b4b46b6de59ae01d7c46908c20",
+    "/guide.js": "0b45e63567d7ac58ad80a429fd703f6159da60b32ba337d8d4ff3766654f8dc2",
+    "/guide.json": "dc5d82f28ee99c7f637c94cf71a0f92774db6395feb2c98291a8d358cc9d4c52",
+    "/guide/archive.png": "11ff4bf36da3464458c2d785eab6f93961b186651cf8928d8f944260368c30cf",
+    "/guide/catalog.png": "82106b34a1273b3786e984532f7995f836c46fec8222b8a5959b593f126ba025",
+    "/guide/initialStructure.png": "ceaf058a47f8c637f85013dbd50c20d43fc29c12285f9a4a15d2ab7bed8ad095",
+    "/guide/iterations.png": "8b415a753732bc7e7c6260b8cde955752ceb40abaa7b2e958e24fb0c56cca9e7",
+    "/guide/recognition.png": "5f73fb60735ca383794895355cc5c163db30c59d16df80b1dd9e29fc68c04e12",
+    "/guide/scale.png": "90ad2cbd027e4f30df8af66191369ee0544856f8fe7d3402bd7460310dd8d864",
+    "/guide/spikes.png": "963a660a21cefdc874b9bf39f6be1ddc1bdab8b822fcfedf3b73cde8463188a1",
+    "/guide/steps.png": "d540bc0211c11d7608878ffd5099fa759f658d247bf161a2bf0e65ab3397ed92",
+    "/guide/structure.png": "6cedcdba794c57e99088a5a14ceb6ef3ec1ed294fd6d73b82e8565c4f88c74e5",
+    "/guide/threshold.png": "a744dbe6ac105fcc857b40bec1372ca6ee0cf9a005817f85a49b6733384f4b32",
+    "/index.html": "835cde3f894ef8eb40d312992cff56ab4b393edc077056f7197187571937faec",
+    "/iris.css": "d8eabe84289ab49f6524d85a170aafd0567f9acf59e976fa1d8d99d42f4d2844",
+    "/iris.js": "f1bd6c5872835094570ac66b33999f75ee454b01606d14d14e9ad6e4d1f896db",
+    "/network.css": "e4dcb41cd168ea9aa9ff9d5b861b44e8e9c704f266a22fcfc76c0cb15be7eecd",
+    "/network.js": "aa6abe091b7ad1d33a3e17b7a2750e52aff9f6e2f72d873afa88fbdd8efbe113",
+    "/plot.js": "e588abeec41edf56b155472634d21d47a6d171e9d7fc043150ae6135f0b09949",
+    "/portal.css": "b066ebb69a6b149f44cd247ff52027d56c9dcd2ab367937c7514c99116fea3d3",
+    "/portal.js": "12f41092c6791ec6dc758a34f867c1dcac940e615e5d52b6b881216aac959b0b",
+    "/research.css": "1d7b2aabeaa20b9271cdfb5f18a3393be7c79bb2bf5b4bace40ba04527b4e832",
+    "/research.js": "f77bf550da99823e2eb2eeebb73f3c5b8bf11aa5e9756349866cb2fe9c378b9d"
+  },
+  "scope": "runtime",
+  "ubuntu": {
+    "22.04": {
+      "archive": "242cd8898b33ea806ef5f13b1076ed7c76f9f989d18384452f7166692438ff1a",
+      "command": {
+        "action": "submit",
+        "command": "8538545a-68fa-4bf2-accd-756237e17cfe",
+        "experiment": "neuron:variant:Fig5",
+        "paused": true,
+        "queue": "328ec99eaaf2291b40a49ab93edb72bf05abf830119b9f84a394fec15b65132b"
+      },
+      "glibc": "glibc 2.35",
+      "network": "loopback-only",
+      "proceed": {
+        "action": "resume",
+        "command": "a52e9604-ad1a-4e22-98af-32c03c23d417",
+        "id": "9248634544458173577",
+        "queue": "328ec99eaaf2291b40a49ab93edb72bf05abf830119b9f84a394fec15b65132b"
+      },
+      "python": false,
+      "responses": {
+        "again": {
+          "id": "9248634544458173577",
+          "ok": true
+        },
+        "done": {
+          "ok": true,
+          "queue": "328ec99eaaf2291b40a49ab93edb72bf05abf830119b9f84a394fec15b65132b",
+          "runs": [
+            {
+              "created": "2027-01-02T04:20:11.544Z",
+              "diagnostic": "",
+              "experiment": "neuron:variant:Fig5",
+              "id": "9248634544458173577",
+              "receiptSha256": "51963cfb7d22cc451dd81c2dd9efe169f6e958b8b0263b70809475e96d172646",
+              "state": "completed",
+              "targetTicks": 3200,
+              "ticks": 3200
+            }
+          ]
+        },
+        "empty": {
+          "ok": true,
+          "queue": "328ec99eaaf2291b40a49ab93edb72bf05abf830119b9f84a394fec15b65132b",
+          "runs": []
+        },
+        "final": {
+          "ok": true,
+          "queue": "328ec99eaaf2291b40a49ab93edb72bf05abf830119b9f84a394fec15b65132b",
+          "runs": [
+            {
+              "created": "2027-01-02T04:20:11.544Z",
+              "diagnostic": "",
+              "experiment": "neuron:variant:Fig5",
+              "id": "9248634544458173577",
+              "receiptSha256": "51963cfb7d22cc451dd81c2dd9efe169f6e958b8b0263b70809475e96d172646",
+              "state": "completed",
+              "targetTicks": 3200,
+              "ticks": 3200
+            }
+          ]
+        },
+        "paused": {
+          "ok": true,
+          "queue": "328ec99eaaf2291b40a49ab93edb72bf05abf830119b9f84a394fec15b65132b",
+          "runs": [
+            {
+              "created": "2027-01-02T04:20:11.544Z",
+              "diagnostic": "",
+              "experiment": "neuron:variant:Fig5",
+              "id": "9248634544458173577",
+              "state": "paused",
+              "targetTicks": 3200,
+              "ticks": 0
+            }
+          ]
+        },
+        "resume": {
+          "id": "9248634544458173577",
+          "ok": true
+        },
+        "submit": {
+          "id": "9248634544458173577",
+          "ok": true
+        }
+      },
+      "signals": {
+        "engine_sha256": "f2dd74ba7537ccb9ae2039f4c615958d2b944a50eda74e6638f722574fcf3ab1",
+        "max_abs_errors": [
+          0.0,
+          5.551115123125783e-17,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "peak_ticks": [
+          913,
+          924
+        ],
+        "sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+        "ticks": 3200
+      }
+    },
+    "24.04": {
+      "archive": "e77b6f10c2590cef872b33ee9f635a0e3fd1f57fb074c0e52b5c7f56147a0c86",
+      "command": {
+        "action": "submit",
+        "command": "d7b15ac7-8cbe-40b4-8181-a31712e070bc",
+        "experiment": "neuron:variant:Fig5",
+        "paused": true,
+        "queue": "647edf1b5746522692697bd10be1470c39ba820b621e2f61e697b0c6774635da"
+      },
+      "glibc": "glibc 2.39",
+      "network": "loopback-only",
+      "proceed": {
+        "action": "resume",
+        "command": "fc21dfc8-3cf8-42f4-ab9e-f9480b276375",
+        "id": "7762688570967793995",
+        "queue": "647edf1b5746522692697bd10be1470c39ba820b621e2f61e697b0c6774635da"
+      },
+      "python": false,
+      "responses": {
+        "again": {
+          "id": "7762688570967793995",
+          "ok": true
+        },
+        "done": {
+          "ok": true,
+          "queue": "647edf1b5746522692697bd10be1470c39ba820b621e2f61e697b0c6774635da",
+          "runs": [
+            {
+              "created": "2027-01-02T04:20:21.581Z",
+              "diagnostic": "",
+              "experiment": "neuron:variant:Fig5",
+              "id": "7762688570967793995",
+              "receiptSha256": "051719aa7c222b8ce19ae90f1ff6db4ad933f8868ecfcc866bbb260dacd8504c",
+              "state": "completed",
+              "targetTicks": 3200,
+              "ticks": 3200
+            }
+          ]
+        },
+        "empty": {
+          "ok": true,
+          "queue": "647edf1b5746522692697bd10be1470c39ba820b621e2f61e697b0c6774635da",
+          "runs": []
+        },
+        "final": {
+          "ok": true,
+          "queue": "647edf1b5746522692697bd10be1470c39ba820b621e2f61e697b0c6774635da",
+          "runs": [
+            {
+              "created": "2027-01-02T04:20:21.581Z",
+              "diagnostic": "",
+              "experiment": "neuron:variant:Fig5",
+              "id": "7762688570967793995",
+              "receiptSha256": "051719aa7c222b8ce19ae90f1ff6db4ad933f8868ecfcc866bbb260dacd8504c",
+              "state": "completed",
+              "targetTicks": 3200,
+              "ticks": 3200
+            }
+          ]
+        },
+        "paused": {
+          "ok": true,
+          "queue": "647edf1b5746522692697bd10be1470c39ba820b621e2f61e697b0c6774635da",
+          "runs": [
+            {
+              "created": "2027-01-02T04:20:21.581Z",
+              "diagnostic": "",
+              "experiment": "neuron:variant:Fig5",
+              "id": "7762688570967793995",
+              "state": "paused",
+              "targetTicks": 3200,
+              "ticks": 0
+            }
+          ]
+        },
+        "resume": {
+          "id": "7762688570967793995",
+          "ok": true
+        },
+        "submit": {
+          "id": "7762688570967793995",
+          "ok": true
+        }
+      },
+      "signals": {
+        "engine_sha256": "f2dd74ba7537ccb9ae2039f4c615958d2b944a50eda74e6638f722574fcf3ab1",
+        "max_abs_errors": [
+          0.0,
+          5.551115123125783e-17,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "peak_ticks": [
+          913,
+          924
+        ],
+        "sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+        "ticks": 3200
+      }
+    },
+    "26.04": {
+      "archive": "a496a960472ce474a59590b8987d3a1135d3cbef1991f3b1abe8cacfea8bf85a",
+      "command": {
+        "action": "submit",
+        "command": "1e830bea-bdaf-4de1-991e-b4a340fea6e7",
+        "experiment": "neuron:variant:Fig5",
+        "paused": true,
+        "queue": "6fd4a75d4e21f501a9e6721f31a9a5fe3eaa24c241c65c3a9905bb092021c0c6"
+      },
+      "glibc": "glibc 2.43",
+      "network": "loopback-only",
+      "proceed": {
+        "action": "resume",
+        "command": "3694591f-5241-46d8-8e72-d93e6e786a65",
+        "id": "5777698352014081827",
+        "queue": "6fd4a75d4e21f501a9e6721f31a9a5fe3eaa24c241c65c3a9905bb092021c0c6"
+      },
+      "python": false,
+      "responses": {
+        "again": {
+          "id": "5777698352014081827",
+          "ok": true
+        },
+        "done": {
+          "ok": true,
+          "queue": "6fd4a75d4e21f501a9e6721f31a9a5fe3eaa24c241c65c3a9905bb092021c0c6",
+          "runs": [
+            {
+              "created": "2027-01-02T04:20:26.403Z",
+              "diagnostic": "",
+              "experiment": "neuron:variant:Fig5",
+              "id": "5777698352014081827",
+              "receiptSha256": "247daf7d44d03ea02170c00ef228ace813af4f7bbc50295a0ebebc43e861deae",
+              "state": "completed",
+              "targetTicks": 3200,
+              "ticks": 3200
+            }
+          ]
+        },
+        "empty": {
+          "ok": true,
+          "queue": "6fd4a75d4e21f501a9e6721f31a9a5fe3eaa24c241c65c3a9905bb092021c0c6",
+          "runs": []
+        },
+        "final": {
+          "ok": true,
+          "queue": "6fd4a75d4e21f501a9e6721f31a9a5fe3eaa24c241c65c3a9905bb092021c0c6",
+          "runs": [
+            {
+              "created": "2027-01-02T04:20:26.403Z",
+              "diagnostic": "",
+              "experiment": "neuron:variant:Fig5",
+              "id": "5777698352014081827",
+              "receiptSha256": "247daf7d44d03ea02170c00ef228ace813af4f7bbc50295a0ebebc43e861deae",
+              "state": "completed",
+              "targetTicks": 3200,
+              "ticks": 3200
+            }
+          ]
+        },
+        "paused": {
+          "ok": true,
+          "queue": "6fd4a75d4e21f501a9e6721f31a9a5fe3eaa24c241c65c3a9905bb092021c0c6",
+          "runs": [
+            {
+              "created": "2027-01-02T04:20:26.403Z",
+              "diagnostic": "",
+              "experiment": "neuron:variant:Fig5",
+              "id": "5777698352014081827",
+              "state": "paused",
+              "targetTicks": 3200,
+              "ticks": 0
+            }
+          ]
+        },
+        "resume": {
+          "id": "5777698352014081827",
+          "ok": true
+        },
+        "submit": {
+          "id": "5777698352014081827",
+          "ok": true
+        }
+      },
+      "signals": {
+        "engine_sha256": "f2dd74ba7537ccb9ae2039f4c615958d2b944a50eda74e6638f722574fcf3ab1",
+        "max_abs_errors": [
+          0.0,
+          5.551115123125783e-17,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "peak_ticks": [
+          913,
+          924
+        ],
+        "sha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e",
+        "ticks": 3200
+      }
+    }
+  }
+}
