@@ -49,6 +49,57 @@ def check_disagreement(page, status):
     expect(page.locator("#irisRunState")).to_contain_text("остановлена")
 
 
+def check_completed_restart(page, s, row, message):
+    """Check that the last verdict disappears offline and returns for the original receipt."""
+    find = page.locator
+    key = row["id"]
+    root = s.home / "iris2022"
+    folder = root / key
+    require(row["state"] == "completed" and message["command"] == key and
+            read(folder / "request.json")["command"] == message, "Unexpected completed series")
+
+    def snapshot():
+        return {p.relative_to(root).as_posix(): (sha(p), p.stat().st_mtime_ns)
+                for p in root.rglob("*") if p.is_file()}
+
+    def confirmed():
+        expect(find("#irisRunComparison")).to_be_visible(timeout=32000)
+        expect(find("#irisRunId")).to_have_text(key)
+        expect(find("#irisRows > details[data-match=true]")).to_have_count(14)
+        expect(find("#irisVerdict")).to_contain_text("Совпали все 14")
+        for field in ("profile", "engine", "receipt"):
+            expect(find("#iris" + field.title() + "Hash")).to_have_text(row[field + "Sha256"])
+
+    confirmed()
+    until(lambda: not (folder / "supervisor.lock").exists() and not (folder / "console.lock").exists(), 20)
+    before = snapshot()
+    require(before[key + "/receipt.json"][0] == row["receiptSha256"], "Unexpected receipt")
+    stop(s.manager)
+    find("#irisRefresh").click()
+    expect(find("#irisRunIssue")).to_be_visible(timeout=32000)
+    expect(find("#irisRunComparison")).to_be_hidden()
+    expect(find("#irisRunData")).to_be_hidden()
+    expect(find("#irisRunState")).to_contain_text("не подтверждено")
+    expect(find("#irisStart")).to_be_hidden()
+    expect(find("#irisRetry")).to_be_hidden()
+    s.start_manager()
+    find("#irisRefresh").click()
+    confirmed()
+    ack = api(s, message)
+    require(ack == dict(ok=True, queue=message["queue"], id=key), "Late submission lost its ID")
+    require(api(s)["run"] == row, "Restart or duplicate submission changed the series")
+    page.reload()
+    expect(find("#irisLesson")).to_be_visible()
+    if not find("#irisReproduce").evaluate("n=>n.open"):
+        find("#irisReproduce > summary").click()
+    confirmed()
+    require(snapshot() == before, "Restart or duplicate submission changed the stored files")
+    return dict(id=key, receiptSha256=row["receiptSha256"], offlineHidden=True, unchanged=True,
+                reload=True, files=len(before), acknowledgement=ack,
+                outputs={name: before[key + "/Iris2022/" + name][0]
+                         for name in (f"output_data{i}.txt" for i in range(1, 15))})
+
+
 def check(session, args):
     s = session
     s.manager_args.extend(["--iris2022", args.profile.resolve()])
@@ -177,6 +228,7 @@ def check(session, args):
             find("#irisRunComparison > details > summary").click()
             capture(320, "result")
             capture(1360, "result")
+            report["completedRestart"] = check_completed_restart(page, s, row, messages[0])
             require(len(messages) == 2, "Unrequested launch")
             report.update(elapsed=time.monotonic()-start, run=row)
         else:

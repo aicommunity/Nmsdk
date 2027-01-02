@@ -55,6 +55,23 @@ class PublicReviewWindows(PilotChecks, unittest.TestCase):
         for key in ("trace", "ticks", "columns"):
             self.assertEqual(trial["reports"]["client"][key], self.linux["direct"]["reports"]["client"][key])
 
+    def test_reopen_completed_iris(self):
+        record = read(DOC / "IrisReopenWindows.json")
+        series = self.runs["iris"]
+        self.assertEqual((record["scope"], record["version"]), ("reopen", self.proof["source"]["version"]))
+        self.assertEqual(record["outputs"], series["measurement"]["outputs"])
+        self.assertEqual(set(record["browsers"]), {"chromium", "firefox"})
+        for disabled, enabled in record["browsers"].values():
+            self.assertIs(disabled["solverEnabled"], False)
+            self.assertEqual(enabled, dict(disabled, solverEnabled=True,
+                                           acknowledgement=dict(ok=True, queue=series["queue"], id=series["id"])))
+            self.assertEqual(disabled["id"], series["id"])
+            self.assertEqual(disabled["receiptSha256"], series["measurement"]["receiptSha256"])
+            self.assertEqual(disabled["files"], 27)
+            for key in ("unchanged", "reload", "offlineHidden"):
+                self.assertIs(disabled[key], True)
+            self.assertIs(disabled["automaticCredit"], False)
+
     def test_developer_lesson(self):
         variants = read(DOC / "InstalledDeveloperWindows.json")["variants"]
         expected = [[variants[k]["signals"][run] for k in ("control", "half")] for run in ("save", "designer")]
