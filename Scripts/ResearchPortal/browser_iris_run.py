@@ -187,8 +187,24 @@ def check(session, args):
         until(lambda: (folder/"EventsLog").is_dir() and (folder/"console.lock").exists(), 20)
         print("Browser confirmed", key, flush=True)
         capture(320, "live")
+        find("#irisStop").click()
+        expect(find("#irisConfirm")).to_be_visible()
+        before = int(find("#irisProgress").get_attribute("value"))
         stop(s.manager)
+        find("#irisRefresh").click()
+        expect(find("#irisRunIssue")).to_be_visible(timeout=32000)
+        expect(find("#irisRunState")).to_contain_text("не подтверждено")
+        for suffix in ("RunData", "RunComparison", "Confirm", "Start", "Stop", "Retry"):
+            expect(find("#iris" + suffix)).to_be_hidden()
         s.start_manager()
+        # The same page must recover through polling, without a click or resubmission.
+        expect(find("#irisStop")).to_be_visible(timeout=32000)
+        expect(find("#irisRunId")).to_have_text(key)
+        expect(find("#irisRunData")).to_be_visible()
+        for suffix in ("RunIssue", "RunComparison", "Confirm"):
+            expect(find("#iris" + suffix)).to_be_hidden()
+        after = int(find("#irisProgress").get_attribute("value"))
+        require(before <= after < 2100 and len(messages) == 2, "Lost progress or unsolicited command")
         page.reload()
         expect(find("#irisLesson")).to_be_visible()
         if not find("#irisReproduce").evaluate("n=>n.open"):
@@ -200,6 +216,7 @@ def check(session, args):
         require(len(messages) == 2 and api(s)["run"]["state"] == "running", "Dismissal stopped job")
         capture(1360, "live")
         report = dict(browser=args.browser, id=key, queue=messages[0]["queue"], messages=messages,
+                      liveReconnect=dict(before=before, after=after, confirmationCleared=True),
                       dispatcher=sha(s.dispatcher), portal=sha(s.portal), engine=sha(s.console), screenshots=shots)
         if args.full:
             start = time.monotonic()

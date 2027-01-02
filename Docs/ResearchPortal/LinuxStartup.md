@@ -84,6 +84,12 @@
 
 Две подготовительные попытки закончились до первого расчёта. Проверка исходных файлов предполагала два окна, затем пыталась прочитать каталог журнала как файл. В итоговой серии проверялись пять исходных файлов одного проекта. Сценарий `pair.py` и копии квитанций, запросов, описаний и записей в `records` находятся в `C:\nm-portal\stage15\coherent24\linux\desktop\modes03`. Контрольные суммы и измерения сверяет [тест](../../Scripts/ResearchPortal/test_transfer_check.py).
 
+### Восстановление связи во время Iris2022
+
+На L12 в Firefox 162 открыли подтверждение остановки серии, не отправляя команду. При 234 ответах завершили только дополнительный процесс портала 0.0.0.24. После обновления состояния браузер скрыл счётчик, сравнение и кнопки управления, снял подтверждение остановки. Диспетчер и консоль продолжали работать. После запуска портала на прежнем порту без перезагрузки страницы появился тот же идентификатор серии и 236 ответов. Итоговое сравнение осталось скрытым. В [записи проверки](IrisLiveReconnect.json) значение счётчика в скрытом элементе страницы при разрыве связи не является подтверждением результата.
+
+В [штатной проверке](../../Scripts/ResearchPortal/browser_iris_run.py) на Windows останавливается диспетчер при работающем портале. Chromium и Firefox восстановили состояние без повторной команды ещё до первого ответа. Затем в каждой короткой проверке серию остановили отдельной подтверждённой командой. Эти проверки не оценивают итог исследования и самостоятельное прохождение занятия.
+
 ### Портал и очередь в Ubuntu Base
 
 В тех же трёх корневых системах [проверили работу портала и диспетчера](UbuntuPortal.json) версии 0.0.0.24. Каждая программа работала в среде без Python и внешней сети. Для испытания скопировали 57 файлов одного комплекта с программами 0.0.0.24 и библиотеками Full 0.0.0.21. После завершения сверили их контрольные суммы. Первый запуск стенда остановился до запуска программ из-за отсутствия точки монтирования внутри корня только для чтения. Во временной файловой системе подготовили каталог для подключения входных данных и повторили проверку.
@@ -124,6 +130,8 @@ python3 -I -B Packaging/LinuxFull/check_base.py --media "$WORK/media" \
 Впереди проверка установленных Ubuntu Desktop, прямого Wayland, работы без носителя, штатной загрузки Lite, сборки в Developer и замены библиотек при обновлении. Отдельно нужны уведомления о сторонних компонентах, выбор поставляемого шрифта либо понятная проверка его наличия и испытания на других процессорах.
 
 ## EN
+
+[Live recovery](IrisLiveReconnect.json) covers a Linux viewer restart during an active series (234 to 236 responses) and a Windows dispatcher restart in two short trials before the first response. The unsubmitted stop confirmation was cleared and the original run reappeared automatically. No final comparison or participant assessment is implied.
 
 On Ubuntu 22.04.5 the 0.0.0.24 portal HTTP client ran a fixed control and four interactive Fig5 schedules both in the live Designer and through an independent worker. All five trace pairs matched their corresponding Windows kit traces byte for byte. Ten receipts were distinct. This is an automated execution check.
 
