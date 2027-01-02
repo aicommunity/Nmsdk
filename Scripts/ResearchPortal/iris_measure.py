@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import re
+from uuid import UUID
 
 from iris_protocol import (ARCHIVE, CATALOG, CONTROL, FILES, PROFILE, PROFILE_SHA, RECORDS_SHA,
                            digest, fields, read_json, require, structure, verify)
@@ -61,15 +62,33 @@ def dispatcher(folder, reference):
     progress = console(folder / "Iris2022", reference)
     request = read_json(folder / "request.json", "request")
     receipt = read_json(folder / "receipt.json", "receipt")
-    command = request["command"]
+    # Match the saved C++ job, not just the numerical output of a console run.
+    def valid_id(value):
+        if not isinstance(value, str):
+            return False
+        try:
+            key = UUID(value)
+        except ValueError:
+            return False
+        return key.int != 0 and str(key) == value
+
+    command = request.get("command")
+    created = request.get("createdMs")
+    require(len(request) == 8 and isinstance(created, str) and
+            re.fullmatch("[1-9][0-9]{0,18}", created) and int(created) < 2**63, "Invalid job timestamp or fields")
+    require(isinstance(command, dict) and len(command) == 4 and valid_id(folder.name) and
+            (command.get("after") == "" or valid_id(command.get("after")) and command["after"] != folder.name),
+            "Invalid command or previous series")
     fields(request, "job", version=1, seconds=1462, actor="browser", profileSha256=PROFILE_SHA, inputs=progress["inputs"])
     fields(command, "command", action="irisStart", command=folder.name)
     request_sha = digest((folder / "request.json").read_bytes())
-    fields(read_json(folder / "started.json", "started"), "start", requestSha256=request_sha)
+    started = read_json(folder / "started.json", "started")
+    require(started == {"requestSha256": request_sha}, "Invalid start record")
+    require(len(receipt) == 7 and isinstance(receipt.get("stages"), list), "Invalid receipt fields")
     fields(receipt, "receipt", version=1, id=folder.name, state="completed", partial=0,
            requestSha256=request_sha, files=progress["outputs"])
-    require(re.fullmatch("[0-9a-f]{64}", request["engineSha256"]) and
-            re.fullmatch("[0-9a-f]{64}", command["queue"]), "Invalid binding")
+    for value in (request.get("engineSha256"), command.get("queue")):
+        require(isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value), "Invalid binding")
     require(compare(receipt["stages"], reference)["recordsSha256"] == progress["recordsSha256"], "Wrong receipt")
     progress.update(actor="browser", runId=folder.name, engineSha256=request["engineSha256"],
                     requestSha256=request_sha, receiptSha256=digest((folder / "receipt.json").read_bytes()))

@@ -118,20 +118,56 @@ class IrisMeasurement(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "GUI step 32"):
             measurement.gui(self.root, self.reference)
 
-    def test_detached_request_and_receipt(self):
+    def dispatched(self):
+        self.root /= "11111111-1111-4111-8111-111111111111"
+        self.root.mkdir()
         project = self.console()
         base = measurement.console(project, self.reference)
-        job = dict(command=dict(action="irisStart", command=self.root.name, queue="a"*64), version=1, seconds=1462,
+        job = dict(command=dict(action="irisStart", command=self.root.name, queue="a"*64, after=""),
+                   createdMs="1798859772613", version=1, seconds=1462,
                    actor="browser", profileSha256=iris.PROFILE_SHA, inputs=base["inputs"], engineSha256="b"*64)
+        return job, base
+
+    def save_dispatch(self, job, base):
         write(self.root/"request.json", job)
         sha = iris.digest((self.root/"request.json").read_bytes())
         write(self.root/"started.json", dict(requestSha256=sha))
         receipt = dict(version=1, id=self.root.name, state="completed", partial=0, files=base["outputs"],
                        stages=self.archive, requestSha256=sha)
         write(self.root/"receipt.json", receipt)
+        return receipt
+
+    def test_incomplete_dispatch_metadata_with_matching_digests(self):
+        job, base = self.dispatched()
+        previous = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+        job["command"]["after"] = previous
+        self.save_dispatch(job, base)
+        self.assertEqual(measurement.dispatcher(self.root, self.reference)["runId"], self.root.name)
+        for key, value in (("after", None), ("after", self.root.name), ("after", previous.upper()),
+                           ("after", "00000000-0000-0000-0000-000000000000"), ("queue", 2),
+                           ("createdMs", None), ("createdMs", "0"), ("createdMs", str(2**63)),
+                           ("extra", True), ("engineSha256", False)):
+            with self.subTest(key=key, value=value):
+                changed = deepcopy(job)
+                target = changed["command"] if key in ("after", "queue") else changed
+                if value is None:
+                    del target[key]
+                else:
+                    target[key] = value
+                self.save_dispatch(changed, base)
+                with self.assertRaises(ValueError):
+                    measurement.dispatcher(self.root, self.reference)
+
+    def test_detached_request_and_receipt(self):
+        job, base = self.dispatched()
+        receipt = self.save_dispatch(job, base)
         self.assertEqual(measurement.dispatcher(self.root, self.reference)["actor"], "browser")
+        write(self.root/"started.json", dict(requestSha256=receipt["requestSha256"], extra=True))
+        with self.assertRaisesRegex(ValueError, "start"):
+            measurement.dispatcher(self.root, self.reference)
+        self.save_dispatch(job, base)
         for mutation in (dict(id="different"), dict(requestSha256="c"*64), dict(files={}),
-                         dict(state="cancelled"), dict(partial=1)):
+                         dict(state="cancelled"), dict(partial=1), dict(extra=True), dict(stages=None)):
             write(self.root/"receipt.json", dict(receipt, **mutation))
             with self.assertRaisesRegex(ValueError, "receipt"):
                 measurement.dispatcher(self.root, self.reference)
