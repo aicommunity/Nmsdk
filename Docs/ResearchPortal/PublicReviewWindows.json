@@ -1,0 +1,906 @@
+{
+  "cleanSystem": false,
+  "direct": {
+    "cleanSystem": false,
+    "client": "8",
+    "direct": true,
+    "info": {
+      "client": {
+        "binaries": {
+          "compute": "5810580042a7841e650b487cf7d835d67027317b0f6718732e3251805c5858c4",
+          "console": "75c465c24db7f69a740e73db06d70a8e77030166ec6914f37390d8f22c138052",
+          "dispatcher": "98ae851bd3d8b844c440d0423a94962337dda833065435ed1f3a9df30745d7b9",
+          "portal": "d7dbde3ec76e3bc3134625f705915bdd841fa38ef2859b1c6679ff038f0045b3"
+        },
+        "files": 9,
+        "inputsSha256": "f5c93fa24a11072a00d05316ecac598bda3569371d605a90ec57552120dc4a7c",
+        "privateImage": "bebbac9b1087ced6e2e0c9d2e9a9f0db7457178c6219a0715b1b8b9213cd47ff",
+        "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+        "scope": "build-test",
+        "version": "0.0.0.24"
+      },
+      "serve": {
+        "binaries": {
+          "compute": "07b6687acfa4e4063c24d326559d8f5b3941e815bd4ade25a41430c194e9596f",
+          "console": "f2dd74ba7537ccb9ae2039f4c615958d2b944a50eda74e6638f722574fcf3ab1",
+          "dispatcher": "8f68b7ad95babaf2ad750381e24d982182d9713d6978216e579136d6a7017f33",
+          "portal": "ad110dfff6981658005fb4eef01dd455f6f10e16987725b163885c3e27b0bf9c"
+        },
+        "files": 9,
+        "inputsSha256": "a93ce6d1f84365bfe0b4814e8b5e97319416d7e1575d7a76983d71796ebbe19e",
+        "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+        "scope": "build-test",
+        "version": "0.0.0.24"
+      }
+    },
+    "releaseAuthorized": false,
+    "reports": {
+      "client": {
+        "calculation": {
+          "columns": 9,
+          "errors": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxError": 0.0,
+          "outputs": {
+            "CSNM.Output.txt": "9a6559bf54b048ee01d22e3a745c4f9a2257094255ad87a157ffaf3e1b5def45",
+            "IaF.Output.txt": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+            "PGenerator.Output.txt": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+          },
+          "rows": 3200,
+          "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "unchanged": true
+        },
+        "checked": true,
+        "columns": 9,
+        "command": "d709e25a-c3f8-48ae-ab00-8fba27754709",
+        "commandsReused": true,
+        "filesSha256": "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+        "id": "4953575631636414745",
+        "local": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+        "profile": "4430a3181d00f1fdaf372c1816a65121a93c865ff6058fbc4e7d0c36467b6850",
+        "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+        "receipt": "ff4f5ccdff809407345c2237f1048130f77529cf872db971525bf84ee963ae3d",
+        "received": {
+          "Data/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+          "Data/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+          "README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+          "View/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+          "project.ini": "45b99835bf22de902804d452d47bd6cd689f404959f60f8654aff3a825090fe8"
+        },
+        "repeat": {
+          "engine": "75c465c24db7f69a740e73db06d70a8e77030166ec6914f37390d8f22c138052",
+          "id": "12770947625992572527",
+          "receipt": "a5ee51ca3d6e380c4120a69f84a9a8a8b88b09833f43f085cee6c1d3a72cabfd",
+          "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "workspace": "7a89d188-0e85-41bc-9b40-82e3e19f6d27"
+        },
+        "resume": "c939d8c3-e7b3-4a55-a46b-e5b55f2a087d",
+        "serverEngine": "f2dd74ba7537ccb9ae2039f4c615958d2b944a50eda74e6638f722574fcf3ab1",
+        "ticks": 3200,
+        "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+        "unavailable": true,
+        "waitedSeconds": 8.5,
+        "workspace": "abfa88bc-7094-480a-a883-a42ce0c927ff"
+      },
+      "serve": {
+        "files": {
+          "inputs.json": "55d34b8e59ca61d38b5cfead0f3e2141ca30db04bfed8530316a69579b5393fe",
+          "receipt.json": "ff4f5ccdff809407345c2237f1048130f77529cf872db971525bf84ee963ae3d",
+          "request.json": "def30a3df5da9b362a4c14a2cafddd8ec0a23f8d0052a079a7b7afea7183c284",
+          "snapshot/Data/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+          "snapshot/Data/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+          "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+          "snapshot/View/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+          "snapshot/project.ini": "45b99835bf22de902804d452d47bd6cd689f404959f60f8654aff3a825090fe8",
+          "submission.json": "bbc984d7454a93ac44b7948b9a0a4e356f360ba1f310d19b689619c9a7664905"
+        },
+        "filesSha256": "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+        "id": "4953575631636414745",
+        "lock": "4d24e9bf7731999de83c94d78e081a0cecd1d44697a9cc227463709dffaf2fe6",
+        "marker": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "submissionPreserved": true,
+        "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+        "workerPreserved": true,
+        "workspace": "abfa88bc-7094-480a-a883-a42ce0c927ff"
+      }
+    },
+    "server": "11",
+    "snapshot": "2238f8eb1cd69a2e00efc6132feea3d0fdea68c7658ed2cd3159f189db8ed06b"
+  },
+  "identity": {
+    "images": {
+      "developer/NeuroModeler": {
+        "bytes": 17598464,
+        "sha256": "2b873b559ca9aa5a89abf3a3534585c47c2ec5632cf04c2aa0fa13d3b2bb8ccb"
+      },
+      "developer/NeuroModelerCompute": {
+        "bytes": 535040,
+        "sha256": "60be1c4d7cb303ecf38e1ff0708688e3530539a0956197666699e9483a1c160a"
+      },
+      "developer/NeuroModelerConsole": {
+        "bytes": 8928256,
+        "sha256": "e719c25f01932362e03a5c998ade94fba86b19f2059881ff9d0af342456d1bb1"
+      },
+      "developer/NeuroModelerCourseCompute": {
+        "bytes": 152064,
+        "sha256": "706f2af42a5411661c66cae46eb8758eccdaa0c462d90c3653aa73043248740b"
+      },
+      "developer/NeuroModelerDispatcher": {
+        "bytes": 753152,
+        "sha256": "4eb92eca72f1005d787ff0eb9cad6d1992bb042c26908933407c7b9aa384edb9"
+      },
+      "developer/NeuroModelerPortal": {
+        "bytes": 3731968,
+        "sha256": "0abd9e7c51dcb2d6b134030684d0538f9e67405e0013a834e7a585cf62c1f240"
+      },
+      "installer/NeuroModelerSetup": {
+        "bytes": 817152,
+        "sha256": "39f4a2d9e4d2d776bdfe40513a0e3a3355f9a05d9049508adccce1a160c5b726"
+      },
+      "launcher/NeuroModelerLauncher": {
+        "bytes": 417792,
+        "sha256": "5727ce6d0ce0bcc5928b285d581419db7e8e4e2978e00c307bf6fbcf5a269145"
+      },
+      "modular/NeuroModelerPortal": {
+        "bytes": 3013120,
+        "sha256": "60c1a12da09a30cf167c6ed8cc588b2be0af434b37742f08f2b608ae9c36a633"
+      },
+      "standard/NeuroModeler": {
+        "bytes": 17583616,
+        "sha256": "5389b8d41938ab06eb6c1d28c38cf594e25544be32737a78b4d8e282b5e0c0ff"
+      },
+      "standard/NeuroModelerCompute": {
+        "bytes": 535040,
+        "sha256": "5810580042a7841e650b487cf7d835d67027317b0f6718732e3251805c5858c4"
+      },
+      "standard/NeuroModelerConsole": {
+        "bytes": 8913408,
+        "sha256": "75c465c24db7f69a740e73db06d70a8e77030166ec6914f37390d8f22c138052"
+      },
+      "standard/NeuroModelerDispatcher": {
+        "bytes": 753152,
+        "sha256": "98ae851bd3d8b844c440d0423a94962337dda833065435ed1f3a9df30745d7b9"
+      },
+      "standard/NeuroModelerPortal": {
+        "bytes": 3731968,
+        "sha256": "d7dbde3ec76e3bc3134625f705915bdd841fa38ef2859b1c6679ff038f0045b3"
+      }
+    },
+    "schema": 1,
+    "snapshot": "2238f8eb1cd69a2e00efc6132feea3d0fdea68c7658ed2cd3159f189db8ed06b",
+    "system": "windows",
+    "version": "0.0.0.24"
+  },
+  "lesson": {
+    "chromium": {
+      "keyboardPicker": true,
+      "localFilesOnly": true,
+      "signals": [
+        [
+          "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+          "fd5f9ffcbe0573bad3055b80693762096ff4d38e5c79d9290b51e4fecd8238b6"
+        ],
+        [
+          "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+          "fd5f9ffcbe0573bad3055b80693762096ff4d38e5c79d9290b51e4fecd8238b6"
+        ]
+      ],
+      "status": "passed",
+      "topics": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "transport": "portal",
+      "version": "161.0.8219.4"
+    },
+    "firefox": {
+      "keyboardPicker": true,
+      "localFilesOnly": true,
+      "signals": [
+        [
+          "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+          "fd5f9ffcbe0573bad3055b80693762096ff4d38e5c79d9290b51e4fecd8238b6"
+        ],
+        [
+          "24d08eac13ed6048f0cc46ac783164f0052f75abe124092e8edb848a75adbbfa",
+          "fd5f9ffcbe0573bad3055b80693762096ff4d38e5c79d9290b51e4fecd8238b6"
+        ]
+      ],
+      "status": "passed",
+      "topics": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "transport": "portal",
+      "version": "162.0.1"
+    }
+  },
+  "librariesFromFull": "605532c5746277a320057da926d91974ad9416e052b91bfaaccd343f31307a7c",
+  "manifest": "bebbac9b1087ced6e2e0c9d2e9a9f0db7457178c6219a0715b1b8b9213cd47ff",
+  "manifestSha256": "b0718c4aaccd37bc346552a8d066733994d5fde665a8970e3d25cb4d94e8a4bd",
+  "pilots": {
+    "fig5": {
+      "binaries": {
+        "compute": "5810580042a7841e650b487cf7d835d67027317b0f6718732e3251805c5858c4",
+        "console": "75c465c24db7f69a740e73db06d70a8e77030166ec6914f37390d8f22c138052",
+        "dispatcher": "98ae851bd3d8b844c440d0423a94962337dda833065435ed1f3a9df30745d7b9",
+        "portal": "d7dbde3ec76e3bc3134625f705915bdd841fa38ef2859b1c6679ff038f0045b3"
+      },
+      "browser": "chromium",
+      "cases": {
+        "D": {
+          "primary": {
+            "actor": "browser",
+            "changeTick": 2400,
+            "events": [
+              {
+                "model": "CSNM",
+                "tick": 817,
+                "timeMs": 102.180593712721
+              },
+              {
+                "model": "IaF",
+                "tick": 820,
+                "timeMs": 102.52247006841934
+              }
+            ],
+            "id": "10106381427417566085",
+            "matchesArchive": false,
+            "receiptSha256": "d9dc4f0fa42aead460acfa48f613d76fbf9b6550af0adde218d3ce0d2bcde57b",
+            "signals": {
+              "2399": 0,
+              "2400": 0.5,
+              "2401": 0.5,
+              "2402": 0.5,
+              "2403": 0.5,
+              "2404": 0.5,
+              "2405": 0.5,
+              "2406": 0.5,
+              "2407": 0.5,
+              "2408": 0
+            },
+            "traceSha256": "86a4f35f7fbac6c292b58036d0a37f7e7b97c502dceb30478325eaae9a1870bc"
+          },
+          "replay": {
+            "actor": "replay",
+            "changeTick": 2400,
+            "comparison": "match",
+            "events": [
+              {
+                "model": "CSNM",
+                "tick": 817,
+                "timeMs": 102.180593712721
+              },
+              {
+                "model": "IaF",
+                "tick": 820,
+                "timeMs": 102.52247006841934
+              }
+            ],
+            "id": "12155676494518336407",
+            "matchesArchive": false,
+            "receiptSha256": "4c942faa3ac8a5a8f2314f660a732af73b566d0bcd256bdafe1744a4e4277a09",
+            "replayOf": "10106381427417566085",
+            "signals": {
+              "2399": 0,
+              "2400": 0.5,
+              "2401": 0.5,
+              "2402": 0.5,
+              "2403": 0.5,
+              "2404": 0.5,
+              "2405": 0.5,
+              "2406": 0.5,
+              "2407": 0.5,
+              "2408": 0
+            },
+            "traceSha256": "86a4f35f7fbac6c292b58036d0a37f7e7b97c502dceb30478325eaae9a1870bc"
+          }
+        },
+        "E": {
+          "primary": {
+            "actor": "browser",
+            "changeTick": 2401,
+            "events": [
+              {
+                "model": "CSNM",
+                "tick": 817,
+                "timeMs": 102.180593712721
+              },
+              {
+                "model": "IaF",
+                "tick": 820,
+                "timeMs": 102.52247006841934
+              },
+              {
+                "model": "CSNM",
+                "tick": 2417,
+                "timeMs": 302.1804257827461
+              },
+              {
+                "model": "IaF",
+                "tick": 2420,
+                "timeMs": 302.5222595089581
+              }
+            ],
+            "id": "7270509819429328282",
+            "matchesArchive": true,
+            "receiptSha256": "6f0ff8d1f3fe4e12d5ce408a52d11258fc11529c10a38d8f23ca5a4f00ca42da",
+            "signals": {
+              "2399": 0,
+              "2400": 1,
+              "2401": 1,
+              "2402": 1,
+              "2403": 1,
+              "2404": 1,
+              "2405": 1,
+              "2406": 1,
+              "2407": 1,
+              "2408": 0
+            },
+            "traceSha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+          },
+          "replay": {
+            "actor": "replay",
+            "changeTick": 2401,
+            "comparison": "match",
+            "events": [
+              {
+                "model": "CSNM",
+                "tick": 817,
+                "timeMs": 102.180593712721
+              },
+              {
+                "model": "IaF",
+                "tick": 820,
+                "timeMs": 102.52247006841934
+              },
+              {
+                "model": "CSNM",
+                "tick": 2417,
+                "timeMs": 302.1804257827461
+              },
+              {
+                "model": "IaF",
+                "tick": 2420,
+                "timeMs": 302.5222595089581
+              }
+            ],
+            "id": "7894843605365217339",
+            "matchesArchive": true,
+            "receiptSha256": "f9ea868101e1b1a89500b1f18a639ed846dfef3ac9b19710b098128273731a01",
+            "replayOf": "7270509819429328282",
+            "signals": {
+              "2399": 0,
+              "2400": 1,
+              "2401": 1,
+              "2402": 1,
+              "2403": 1,
+              "2404": 1,
+              "2405": 1,
+              "2406": 1,
+              "2407": 1,
+              "2408": 0
+            },
+            "traceSha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+          }
+        }
+      },
+      "status": "passed"
+    },
+    "iris": {
+      "browser": "firefox",
+      "dispatcher": "98ae851bd3d8b844c440d0423a94962337dda833065435ed1f3a9df30745d7b9",
+      "elapsed": 1721.6719999997877,
+      "engine": "75c465c24db7f69a740e73db06d70a8e77030166ec6914f37390d8f22c138052",
+      "id": "336045c0-a22d-416d-8791-014aac285b9a",
+      "measurement": {
+        "actor": "browser",
+        "decisions": 2100,
+        "engineSha256": "75c465c24db7f69a740e73db06d70a8e77030166ec6914f37390d8f22c138052",
+        "equalTotals": {
+          "changed": [
+            54,
+            57,
+            73,
+            78,
+            94,
+            134
+          ],
+          "errors": 12,
+          "stages": [
+            4,
+            5
+          ]
+        },
+        "first61": 6,
+        "inputs": {
+          "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+          "Model_00.xml": "91d1aee3487423cc0946adf4a27097b4c8720363e261ce46cd900983048c224f",
+          "Parameters_00.xml": "7f999ab0d81f5c804327d66d606147dd31edf540a64ddb526105ff55035de4ef",
+          "README.md": "5a16e9374ea94c61043dff8f543a146265e0bed2de7b38707737e1aa57e6b5a4",
+          "input_data.txt": "6d159c091b6d4c0c7f5345d303bb04f194bbff076af4f66ce6e056d05e154e75",
+          "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1"
+        },
+        "lost51": 9,
+        "outputs": {
+          "output_data1.txt": "7836c6982a5b8c248c73b1ed171aae46b1a3b7502050cf05fad53a46c361f321",
+          "output_data10.txt": "c036073531979e360542eeec5e7c88ad531e7e201d8458e236bac3b4e4cc8cbe",
+          "output_data11.txt": "c6acc80f0bc2bd4dc8f7f55f3dd35ccc0758e3989684a7fa49631aab844ec06b",
+          "output_data12.txt": "c5c1afa2d59923b9f1f4747bcf74315fca519a406ff975c6f5de47e2a8e3ca15",
+          "output_data13.txt": "303336acb1f34309f0379358e209598fda0a53651299bd48dd276d8c2a6f87ef",
+          "output_data14.txt": "047272a5c8240a4286ef5189ab82f4acc536b263a1eedbd53462bddcdebab505",
+          "output_data2.txt": "8c0086afef97d5fe0579c1a8c6b0cc5f5cd7d58f300cbe5807cbe70c1f5cd5e7",
+          "output_data3.txt": "6c063857766ec3b2a28022a5c2e749f9a157a160370609297422979ecf5b6e26",
+          "output_data4.txt": "0105d85a2e14cfc4817f5fe7ba02c40c1b6a276622a0c578fedf20b4f718229e",
+          "output_data5.txt": "607a7485f8a261a28b530851b53b82bd13efc4283b698788a64b6107d78baa36",
+          "output_data6.txt": "9ae3e22ef3956fa699be3b8880bbce70542f94aeb527ca667a9322da84077026",
+          "output_data7.txt": "5de288480dca6b5bcd924afb3510bb1a6db39b0f0ee48b2c95d4d6e35ad481b1",
+          "output_data8.txt": "49e3f0ed5901c3bcb26aa5527e2296516602a1d89c3f40e2e239bf1c36989d6a",
+          "output_data9.txt": "9f17908ccd1901ac088a3923e0736085eda9c4f260c583ffbea8ca0cd2a285f4"
+        },
+        "profileSha256": "a31cdd026679f297deb594cadb10557544fca56b6063154b4b7d7efcb44814ab",
+        "publishedErrors": [
+          28,
+          20,
+          13,
+          12,
+          12,
+          8,
+          10,
+          18,
+          26,
+          37,
+          43,
+          49,
+          50,
+          43
+        ],
+        "receiptSha256": "c17b23a8f63eeb6e84ba81ad0853523ef2d9672ef0a74120ed372ac00d7c4b51",
+        "recordsSha256": "79d93a191938afe9701306d75a9bb81fcd8c520249f149037dd83c675d310b31",
+        "requestSha256": "cdff159d17ad814a166ece959e33ddb974ecc3765e72d331e21c3183bb695421",
+        "runId": "336045c0-a22d-416d-8791-014aac285b9a",
+        "structures": 140
+      },
+      "messages": [
+        {
+          "action": "irisStart",
+          "after": "",
+          "command": "336045c0-a22d-416d-8791-014aac285b9a",
+          "queue": "d02a37753e892af24d2902ae44d2601f0a1541225bb7f8fee427e3ae1658a8e6"
+        },
+        {
+          "action": "irisStart",
+          "after": "",
+          "command": "336045c0-a22d-416d-8791-014aac285b9a",
+          "queue": "d02a37753e892af24d2902ae44d2601f0a1541225bb7f8fee427e3ae1658a8e6"
+        }
+      ],
+      "portal": "d7dbde3ec76e3bc3134625f705915bdd841fa38ef2859b1c6679ff038f0045b3",
+      "queue": "d02a37753e892af24d2902ae44d2601f0a1541225bb7f8fee427e3ae1658a8e6",
+      "run": {
+        "actor": "browser",
+        "engineSha256": "75c465c24db7f69a740e73db06d70a8e77030166ec6914f37390d8f22c138052",
+        "id": "336045c0-a22d-416d-8791-014aac285b9a",
+        "partial": 0,
+        "profileSha256": "a31cdd026679f297deb594cadb10557544fca56b6063154b4b7d7efcb44814ab",
+        "receiptSha256": "c17b23a8f63eeb6e84ba81ad0853523ef2d9672ef0a74120ed372ac00d7c4b51",
+        "stages": [
+          {
+            "D": [
+              6,
+              11,
+              9,
+              10,
+              1
+            ],
+            "S": [
+              13,
+              21,
+              18,
+              20,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000001110111010010101100011011111100000111010010001110000000000000000000000000001000101010000000100000000"
+          },
+          {
+            "D": [
+              7,
+              12,
+              10,
+              11,
+              1
+            ],
+            "S": [
+              15,
+              22,
+              20,
+              21,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000001110111011010111110001111111100010111110011011110100000000000000000100000000000101010000000100000000"
+          },
+          {
+            "D": [
+              8,
+              13,
+              11,
+              12,
+              1
+            ],
+            "S": [
+              17,
+              24,
+              21,
+              22,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000001110111011011111110101111111111010101111111011110100000000000000000100000000000001010000000000000000"
+          },
+          {
+            "D": [
+              9,
+              14,
+              12,
+              13,
+              1
+            ],
+            "S": [
+              18,
+              25,
+              22,
+              24,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000001110111111011111010101111111111110001111111011111100000000000000000100000000000001010000000000000000"
+          },
+          {
+            "D": [
+              10,
+              15,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              20,
+              26,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000001111110111011111010101011110111110001111111111111100000000000000000100000000000001000000000000000000"
+          },
+          {
+            "D": [
+              11,
+              16,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              21,
+              27,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111110001111111111111100000000000000000100000001000001000000000000000000"
+          },
+          {
+            "D": [
+              12,
+              17,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              22,
+              28,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111110001111111111111100000000000000000100000001000101010000000000000000"
+          },
+          {
+            "D": [
+              13,
+              18,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              24,
+              29,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111111001111111111111100100000001010001100000111100101010001010000000000"
+          },
+          {
+            "D": [
+              14,
+              19,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              25,
+              30,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000000111111111111111011101111111111111001111111111111100110000011110001100100111110100010001110001000100"
+          },
+          {
+            "D": [
+              15,
+              20,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              26,
+              31,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000000011110111111110011101111111111111001111111111111100111100111110001101100111111100011001110001001101"
+          },
+          {
+            "D": [
+              16,
+              21,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              27,
+              32,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000000001110101111110011101110001111111000111111111111101111000111110001001100111111000111001110011001101"
+          },
+          {
+            "D": [
+              17,
+              22,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              28,
+              33,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000000001010101101110011100100001111111000101101110101101111000101110001001100110111000111001110011001101"
+          },
+          {
+            "D": [
+              18,
+              21,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              29,
+              32,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000000001010101101110110100100000111111100001101110101101111000011110001001100110111000111001110011001101"
+          },
+          {
+            "D": [
+              17,
+              21,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              28,
+              32,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000000001110101111110111101110001111111000111111110101101111000111110001001100110111000111001110011001101"
+          }
+        ],
+        "state": "completed"
+      },
+      "screenshots": {
+        "consent-320.png": "670fb57ce21d0ba3766c431d039a0516a984f97c830d558f834336e02dfb0f69",
+        "live-1360.png": "b46758bc884ae3e961a1a1f5b554c6eee8f6aea3234dc880cef311a5c5ffb2da",
+        "live-320.png": "ec3f0c90a41bfd89be7b4a92eba186e879b369304f97f7ea38eb98499cbcae54",
+        "result-1360.png": "6fd065328c1b3d8cc825fdcc88a6bb6e8225d7a731d44f83a09d1cf463e96648",
+        "result-320.png": "a4dc15346fcd85eab51dcdb8747e93e1a9816aaba6fbbda36e982a932a140cfd"
+      },
+      "status": "passed"
+    },
+    "missingReceipt": {
+      "chromium": {
+        "binaries": {
+          "compute": "5810580042a7841e650b487cf7d835d67027317b0f6718732e3251805c5858c4",
+          "console": "75c465c24db7f69a740e73db06d70a8e77030166ec6914f37390d8f22c138052",
+          "dispatcher": "98ae851bd3d8b844c440d0423a94962337dda833065435ed1f3a9df30745d7b9",
+          "portal": "d7dbde3ec76e3bc3134625f705915bdd841fa38ef2859b1c6679ff038f0045b3"
+        },
+        "runs": [
+          {
+            "created": "2027-01-02T03:18:50.902Z",
+            "desired": "run",
+            "id": "13377430461769627474",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "",
+            "state": "failed",
+            "ticks": 3200
+          }
+        ],
+        "status": "passed",
+        "views": [
+          {
+            "member": "151",
+            "text": "Мой расчёт · 2 сегмента\n02.01.2027, 06:18:50\n№ 13377430461769627474\nОшибка\n3200 / 3 200 тактов · 400,000 мс. Результат не подтверждён. Продолжить этот расчёт нельзя. Для нового запуска проверьте параметры и нажмите «Подготовить расчёт».",
+            "width": 320
+          },
+          {
+            "member": "152",
+            "text": "Участник 151 · 2 сегмента\n02.01.2027, 06:18:50\n№ 13377430461769627474\nОшибка\n3200 / 3 200 тактов · 400,000 мс. Результат не подтверждён. Продолжить этот расчёт нельзя.",
+            "width": 1360
+          }
+        ]
+      },
+      "firefox": {
+        "binaries": {
+          "compute": "5810580042a7841e650b487cf7d835d67027317b0f6718732e3251805c5858c4",
+          "console": "75c465c24db7f69a740e73db06d70a8e77030166ec6914f37390d8f22c138052",
+          "dispatcher": "98ae851bd3d8b844c440d0423a94962337dda833065435ed1f3a9df30745d7b9",
+          "portal": "d7dbde3ec76e3bc3134625f705915bdd841fa38ef2859b1c6679ff038f0045b3"
+        },
+        "runs": [
+          {
+            "created": "2027-01-02T03:18:58.309Z",
+            "desired": "run",
+            "id": "4657378966521563892",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "",
+            "state": "failed",
+            "ticks": 3200
+          }
+        ],
+        "status": "passed",
+        "views": [
+          {
+            "member": "151",
+            "text": "Мой расчёт · 2 сегмента\n02.01.2027, 06:18:58\n№ 4657378966521563892\nОшибка\n3200 / 3 200 тактов · 400,000 мс. Результат не подтверждён. Продолжить этот расчёт нельзя. Для нового запуска проверьте параметры и нажмите «Подготовить расчёт».",
+            "width": 320
+          },
+          {
+            "member": "152",
+            "text": "Участник 151 · 2 сегмента\n02.01.2027, 06:18:58\n№ 4657378966521563892\nОшибка\n3200 / 3 200 тактов · 400,000 мс. Результат не подтверждён. Продолжить этот расчёт нельзя.",
+            "width": 1360
+          }
+        ]
+      }
+    }
+  },
+  "releaseAuthorized": false,
+  "review": {
+    "developer": {
+      "assets": "a79f167c17c30741dcd0d9f1b2b2dc34c8b1ee3ee115ca9ed77a3aba201b8c24",
+      "exeSha256": "0abd9e7c51dcb2d6b134030684d0538f9e67405e0013a834e7a585cf62c1f240",
+      "policy": "af1c284065d2aaa08bc1d89e6696deeb004c6ec392319810f336c4c43fc953bb",
+      "profile": "developer",
+      "requests": {
+        "default": 40,
+        "workspace": 40
+      },
+      "revision": "694857801da5c50f84e7d6e8ebe96fe764e11ed54b7c77a55b9d422cd183a989",
+      "snapshot": "2238f8eb1cd69a2e00efc6132feea3d0fdea68c7658ed2cd3159f189db8ed06b",
+      "version": "0.0.0.24"
+    },
+    "standard": {
+      "assets": "a79f167c17c30741dcd0d9f1b2b2dc34c8b1ee3ee115ca9ed77a3aba201b8c24",
+      "exeSha256": "d7dbde3ec76e3bc3134625f705915bdd841fa38ef2859b1c6679ff038f0045b3",
+      "policy": "af1c284065d2aaa08bc1d89e6696deeb004c6ec392319810f336c4c43fc953bb",
+      "profile": "standard",
+      "requests": {
+        "default": 40,
+        "workspace": 40
+      },
+      "revision": "694857801da5c50f84e7d6e8ebe96fe764e11ed54b7c77a55b9d422cd183a989",
+      "snapshot": "2238f8eb1cd69a2e00efc6132feea3d0fdea68c7658ed2cd3159f189db8ed06b",
+      "version": "0.0.0.24"
+    }
+  },
+  "scope": "build-test",
+  "source": {
+    "assets": [
+      2408,
+      2414
+    ],
+    "base": "fa35e2b9a0b1d8aceaa3c787433ae359227f11b5",
+    "bytes": 24075629,
+    "count": 4355,
+    "policyLF": "af1c284065d2aaa08bc1d89e6696deeb004c6ec392319810f336c4c43fc953bb",
+    "sha256": "2238f8eb1cd69a2e00efc6132feea3d0fdea68c7658ed2cd3159f189db8ed06b",
+    "submodules": {
+      "Bin": "ff8428c53d6294b3df23e9e8641237e654ff53b5",
+      "Libraries/Nmsdk-MotionControlLib": "6e822bcd16481a172a300dd24b9635e1eec90984",
+      "Libraries/Nmsdk-PulseLib": "4ec2ee09b4b45c300f896e7150173c46279c2077",
+      "Libraries/Rdk-BasicLib": "4b1d5c5010dec6e9f716a650c55aee743d7b2cf4",
+      "Libraries/Rdk-CvBasicLib": "1bdfbb499d06a6c849d62d2fc8ea761735be8f2f",
+      "Libraries/Rdk-HardwareLib": "4561d18d508f833dadbd6a6df6c2eb508a743de0",
+      "Rdk": "22c4efb35ca293632cd2d0012a023d6fe3c7949b"
+    },
+    "version": "0.0.0.24"
+  },
+  "summarySha256": "ee5fab6c064430551730cefeae8834806ee9783d8f80c9041242d26080318df7",
+  "tests": {
+    "developer": [
+      "Paths",
+      "Portal",
+      "Registry",
+      "Rejections",
+      "Resources",
+      "Stdp"
+    ],
+    "standard": [
+      "Paths",
+      "Portal",
+      "Registry",
+      "Rejections",
+      "Resources",
+      "Stdp"
+    ]
+  }
+}

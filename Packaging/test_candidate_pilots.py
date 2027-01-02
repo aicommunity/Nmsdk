@@ -11,13 +11,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-class CandidatePilots(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.build = read(DOC / "CandidateBuild.json")
-        cls.runs = cls.build["pilots"]
-        cls.programs = cls.build["direct"]["W08-L12"]["info"]["client"]["binaries"]
-
+class PilotChecks:
     def test_fig5_practice(self):
         trial = self.runs["fig5"]
         self.assertEqual(trial["status"], "passed")
@@ -64,6 +58,26 @@ class CandidatePilots(unittest.TestCase):
             errors.append(sum(a != b for a,b in zip(stage["bits"], expected)))
         self.assertEqual(errors, archive["publishedErrors"])
 
+    def test_receipt_required(self):
+        for browser in ("chromium", "firefox"):
+            trial = self.runs["missingReceipt"][browser]
+            self.assertEqual(trial["binaries"], self.programs)
+            self.assertEqual(trial["status"], "passed")
+            run, = trial["runs"]
+            self.assertEqual((run["ticks"], run["state"], run["receiptSha256"]), (3200, "failed", ""))
+            self.assertEqual([v["width"] for v in trial["views"]], [320, 1360])
+            for view in trial["views"]:
+                self.assertIn("Результат не подтверждён", view["text"])
+                self.assertEqual("Подготовить расчёт" in view["text"], view["member"] == run["owner"])
+
+
+class CandidatePilots(PilotChecks, unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.build = read(DOC / "CandidateBuild.json")
+        cls.runs = cls.build["pilots"]
+        cls.programs = cls.build["direct"]["W08-L12"]["info"]["client"]["binaries"]
+
     def test_interrupted_worker(self):
         trial = self.runs["interrupted"]
         direct = self.build["direct"]["L11-L12"]
@@ -76,15 +90,3 @@ class CandidatePilots(unittest.TestCase):
         self.assertEqual((old["state"], old["receiptSha256"]), ("failed", ""))
         self.assertEqual((fresh["state"], fresh["ticks"]), ("completed", 3200))
         self.assertTrue(fresh["receiptSha256"])
-
-    def test_receipt_required(self):
-        for browser in ("chromium", "firefox"):
-            trial = self.runs["missingReceipt"][browser]
-            self.assertEqual(trial["binaries"], self.programs)
-            self.assertEqual(trial["status"], "passed")
-            run, = trial["runs"]
-            self.assertEqual((run["ticks"], run["state"], run["receiptSha256"]), (3200, "failed", ""))
-            self.assertEqual([v["width"] for v in trial["views"]], [320, 1360])
-            for view in trial["views"]:
-                self.assertIn("Результат не подтверждён", view["text"])
-                self.assertEqual("Подготовить расчёт" in view["text"], view["member"] == run["owner"])

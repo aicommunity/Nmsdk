@@ -240,6 +240,18 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 
 Сверка с [материалами независимой приёмки](IndependentReview.md) охватывает содержимое программы. Записи участников при этой проверке не создаются. Для повторной проверки сохранённых результатов выполните `python -B -m unittest discover -s Packaging -p test_public_review_linux.py`.
 
+### Проверка Windows 0.0.0.24 и сравнение с Linux
+
+[Сборку Windows](PublicReviewWindows.json) получили на W08 из того же архива, что и Linux. На каждой платформе сверили метки 14 программ. Обычная версия и Developer прошли по шесть проверок PublicProfile. На каждой платформе в каждом из двух вариантов проверили по 40 ответов портала без рабочей области и по 40 с ней. Все 320 ответов соответствуют одной редакции материалов для независимой проверки.
+
+Клиент W08 передал проект Fig5 серверу L11. После перерыва в работе службы клиент получил проект с данными и настройками графиков и выполнил расчёт локально. На обоих клиентах, W08 и L12, максимальная абсолютная разность с сервером равна нулю для каждого из девяти столбцов по 3 200 строк. Контрольные суммы текстовых файлов Windows и Linux различны. На каждой платформе они совпадают с результатом этой же платформы в 0.0.0.23. Для сравнения между системами используем числовые ряды.
+
+В Chromium выполнили варианты D и E эксперимента Fig5. В обоих случаях повтор воспроизвёл зарегистрированные воздействия и сигналы. Затем в Firefox выполнили Iris2022. При потере первого ответа браузер повторил команду с тем же идентификатором. Получена одна законченная серия. По 14 выходным файлам и квитанции независимо от отображения в браузере сверили с авторскими данными 2 100 ответов и 140 показателей структуры. Расхождений нет.
+
+В Chromium и Firefox проверили, что отсутствие квитанции даже после 3 200 тактов не позволяет принять результат. В занятии 10 повторили проверку двух пар рядов для контрольного и изменённого компонентов после сохранения и в Проектировщике. Портал версии 0.0.0.24 читал ранее полученные данные установленного Developer 0.0.0.21. Для запуска программ использовали библиотеки Full 0.0.0.21. Чистой установки 0.0.0.24 и независимого прохождения здесь не было.
+
+Команда `python -B -m unittest discover -s Packaging -p "test_public_review*.py"` сверяет записи обеих систем без запуска сервера.
+
 ### Что остаётся проверить
 
 Нужны успешные прямые испытания с Windows в роли сервера, повторное прохождение на согласованных итоговых версиях, проверка графиков и самостоятельно открытого проекта на физических экранах. Пакеты испытывались без участия исследователя. Приёмка зависит от этапа 14.
@@ -247,6 +259,8 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 [Средства проверки](../../Packaging/Network.md) нужны для нового прогона. Команда `python -B -m unittest discover -s Packaging -p test_network_pair.py` сверяет уже зафиксированные протоколы и намеренные расхождения, без сетевых подключений.
 
 ## EN
+
+The [Windows 0.0.0.24 trial](PublicReviewWindows.json) used the same source archive as Linux. All four portals matched the review materials across 320 responses. W08 recovered the project from L11 and reproduced all 28,800 values. Text file hashes matched 0.0.0.23 on each respective platform. Both Fig5 replays matched. All 2,100 Iris2022 decisions and 140 structural values matched the reference across 14 stages. Runtime libraries and recorded C++ lesson inputs came from 0.0.0.21. These checks cover neither a clean installation nor independent user acceptance.
 
 The [Linux 0.0.0.24 trial](PublicReviewLinux.json) recorded two TCP connection timeouts from L11 to L12. In the reverse direction, all five files and 28,800 values matched after service recovery. A separate interrupted worker remained failed without a receipt. A fresh calculation reproduced the trace.
 
