@@ -3,7 +3,7 @@ from copy import deepcopy
 from io import BytesIO
 import unittest
 
-from transfer_check import PENDING, check_record, expected, load
+from transfer_check import DOC, PENDING, check_record, expected, load
 from transfer_reference import equivalent, measure
 
 
@@ -37,6 +37,36 @@ def fake_trace():
         level = .25 if 800 <= t < 808 else 1 if 2400 <= t < 2408 else 0
         trace.append([t / 8000, (t + 1) / 8000, -.1, c, .00001 if c else -1, -.1, i, 0 if i else -1, level])
     return trace
+
+
+class TestRehearsal(unittest.TestCase):
+    def test_browser_to_designer(self):
+        rehearsal = load(DOC.parent / "TransferRehearsal.json")
+        candidate = load(DOC.parent / "CandidateBuild.json")
+        programs = candidate["direct"]["W08-L12"]["info"]["client"]["binaries"]
+        self.assertEqual(rehearsal["F"]["binaries"], rehearsal["G"]["binaries"])
+        for sheet, browser, order in (("F", "chromium", ["Fa", "Fb"]), ("G", "firefox", ["Gb", "Ga"])):
+            trial = rehearsal[sheet]
+            self.assertIs(trial["humanObservation"], False)
+            self.assertIs(trial["automaticCredit"], False)
+            self.assertEqual((trial["sheet"], trial["browser"]), (sheet, browser))
+            for program in ("console", "portal", "dispatcher"):
+                self.assertEqual(trial["binaries"][program], programs[program])
+            runs = trial["runs"]
+            self.assertEqual(list(runs), ["fixed", *order, "replay"])
+            self.assertEqual(len({r["id"] for r in runs.values()}), 4)
+            self.assertEqual(len({r["receiptSha256"] for r in runs.values()}), 4)
+            primary = runs[sheet + "b"]
+            for name, run in runs.items():
+                repeat = name == "replay"
+                plan = expected()[sheet + "b" if repeat else name]
+                for field in ("CSNM", "IaF", "heights", "matchesArchive"):
+                    self.assertEqual(run[field], plan[field])
+                self.assertEqual(run["actor"], "window" if repeat else "browser")
+                self.assertEqual(run["replayOf"], primary["id"] if repeat else None)
+                self.assertEqual(run["originalReceipt"], primary["receiptSha256"] if repeat else None)
+                self.assertEqual(run["trace"] == runs["fixed"]["trace"], plan["matchesArchive"])
+            self.assertEqual(runs["replay"]["trace"], primary["trace"])
 
 
 class TestObservation(unittest.TestCase):
