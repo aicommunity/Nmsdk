@@ -155,6 +155,14 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 
 В Chromium и Firefox на Windows после обновления списка удалось продолжить приостановленный расчёт без потери локальной правки. При имитации задержки второго ответа в сравнении график оставался скрытым. После обновления списка сохранилась выбранная пара. При повторном сравнении сверены обе записи по 3 200 тактов. При сообщении о смене сервера быстрый возврат к работе заблокирован.
 
+### Независимая работа на другой машине
+
+Если связь с первой машиной потеряна, можно в той же вкладке открыть другой настроенный сервер и провести там отдельный эксперимент. Выберите его в списке, проверьте совместимость и сверьте номер машины. Команда первой машины остаётся в хранилище вкладки. На второй машине она не отправляется. Для сверки первой команды вернитесь к исходному серверу и откройте общий проект под тем же номером участника.
+
+Если исходный сервер переименован или под его прежним именем появилась другая машина, портал сохраняет режим просмотра до сверки через исходное подключение. Это исключает случайный повтор под другим именем. Для разных машин и разных имён можно хранить несколько неподтверждённых команд одновременно. Когда остаётся одна команда, её запись имеет прежний формат.
+
+В [проверке восстановления](../../Scripts/ResearchPortal/browser_recovery.py) две службы NeuroModelerCompute работают на одном компьютере с разными каталогами и номерами машин 31 и 32. В первой очереди расчёт с двумя сегментами принят на паузе, но ответ до браузера не дошёл. Во второй очереди прерывается передача команды запуска с тремя сегментами. После перезагрузки вкладки исследователь сверяет вторую команду и повторяет её с прежним идентификатором только после того, как служба сообщит об отсутствии команды. Вернувшись к первой очереди, он получает номер уже принятого расчёта. [Проверка результата](../../Scripts/ResearchPortal/network_shared.py) сверяет контрольную сумму второго ряда с эталоном для трёх сегментов.
+
 ### Если не удалось скачать модель
 
 При скачивании модели завершённого расчёта прежний интерфейс показывал ошибку, но после тайм-аута по-прежнему позволял подготовить новый расчёт по устаревшему списку. Отказ воспроизведён в Chromium. Теперь способ продолжения зависит от ответа сервера.
@@ -215,6 +223,8 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 [Средства проверки](../../Packaging/Network.md) нужны для нового прогона. Команда `python -B -m unittest discover -s Packaging -p test_network_pair.py` сверяет уже зафиксированные протоколы и намеренные расхождения, без сетевых подключений.
 
 ## EN
+
+A pending submission on one machine no longer prevents a separate experiment on another machine in the same tab. Return to the original connection to reconcile the first command. A second alias for the same machine or a replacement under the original name remains read-only. The browser test uses two independent compute services on one host.
 
 After a model download timeout, refresh the shared list before submitting another run. A changed server requires an explicit compatibility check. An unavailable individual result leaves other runs accessible. The Chromium and Firefox scenario uses simulated error responses and real recovery reads, followed by verified downloads by both participants.
 
