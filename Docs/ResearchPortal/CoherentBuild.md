@@ -13,6 +13,12 @@
 
 На каждой платформе для обычного варианта и Developer пройдено по шесть проверок PublicProfile. Сверено происхождение 14 программ на каждой системе. Автономные архивы содержат 340 проектов. Контрольные суммы пакетов примеров совпали. В Lite и Full используется одна опись на платформу из 12 компонентов, включая Developer. В Full сверено содержимое всех компонентов, в Lite — установщик и опись. Архивы предназначены для внутренних испытаний.
 
+### Выбор курса в Lite 0.0.0.25
+
+В [проверке на L12](LiteInstall25.json) через командную строку выбрали только курс. В отдельной среде с единственным сетевым интерфейсом обратной связи установщик получил по HTTPS четыре пакета (`common`, `course`, `portal`, `services`). Загружено 65 575 971 байт. Контрольные суммы всех 74 установленных файлов совпали с описью. Команда `check` подтвердила активную версию.
+
+После отключения носителя и локального источника загрузки через штатную программу запуска открыли портал. Главная страница и данные курса доступны. Файл `course.json` совпадает с полученным из Full на Windows и Linux. Для каталога публикаций, сценария управления и списка расчётов портал вернул HTTP 404. Публикации и управление не выбирались. Сервер испытания выдавал пакеты из проверенного Full. Внешний сервер распространения, Windows Lite и графический мастер в этой проверке не использовались.
+
 ### Установка Full 0.0.0.25
 
 В [протоколе установки](FullInstall25.json) приведены результаты команд `install` и `check` на W08 и L12. В новых каталогах выбран полный состав с Developer. Установлено 2 612 файлов на Windows и 2 776 на Linux. Контрольные суммы файлов сверены с описью. Оба установщика зарегистрировали нулевой объём загрузки. На Linux использована изолированная среда без внешней сети. На Windows сеть оставалась доступной, распакованный установочный каталог перед запуском переименован. На Linux носитель при запуске не подключался.
@@ -207,7 +213,7 @@ cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake
 
 ## EN
 
-[Candidate 0.0.0.25](Candidate25.json) records the six internal archives and their common source. Both standard and Developer passed six PublicProfile checks per platform. Archive readback covers 340 examples and all 12 Full components. [Full installation](FullInstall25.json) passed in fresh directories on both build hosts, including the dispatcher and a paused then resumed Fig5 run. Clean systems, Lite downloads and independent review remain separate.
+[Candidate 0.0.0.25](Candidate25.json) records the six internal archives and their common source. Both standard and Developer passed six PublicProfile checks per platform. Archive readback covers 340 examples and all 12 Full components. [Full installation](FullInstall25.json) passed in fresh directories on both build hosts, including the dispatcher and a paused then resumed Fig5 run. [Linux Lite](LiteInstall25.json) downloaded only the four packages required for the course from an isolated loopback HTTPS source. Clean systems, external distribution and independent review remain separate.
 
 [Lesson 10 terminal trial](TerminalPractice.json) used the displayed Full commands on both platforms. The new Linux offline boundary exercise passed, failed on a deliberately changed sample, then passed after restoration. Chromium and Firefox checked Windows and Linux records locally. The revised lesson was tested in a local portal build and is absent from the existing 0.0.0.24 archives.
 
