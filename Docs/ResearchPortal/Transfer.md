@@ -16,6 +16,12 @@
 
 В сборке Windows с контрольной суммой программы `d3fe771b6d3cbe6dda97af7480a749f825a1c6bbc37fc89f58e8e9b3d84ac6eb` [сценарий проверки](../../Scripts/ResearchPortal/browser_dispatch.py) прошёл в Chromium и Firefox. На такте 800 показана единичная амплитуда, после перехода стрелкой на 799 показан нуль. Проверены обе границы записи, сохранение масштаба, пять недопустимых значений и ширина окна от 320 до 1360 пикселей. Для этой редакции подготовлен комплект `C:\nm-portal\stage15\teacher01\reviewFinal12`. Проверены 40 ресурсов без диспетчера и 40 с подключённой очередью. Оценки участников отсутствуют.
 
+### Проверка перехода на Linux
+
+На Ubuntu 22.04.5 LTS из коммита `8b390b79a1131ae36b5961e66c039330f96c685a` отдельно собраны портал и диспетчер Qt 6 в режиме Release с поддержкой сети. Использована копия консоли 0.0.0.24 с путями к справочникам сборки на этой машине. В Firefox 162.0 с новым профилем сценарий WebDriver запустил контроль из пустой очереди и открыл результат №16635064425065972699. При переходе на 900 и последующем вводе 3200 указатель остался на такте 900, появилось сообщение об ошибке. Проверены границы 0 и 3199. На тактах 2400 и 800 получено значение 1. Стрелка влево после перехода на 800 изменила номер в поле на 799. В очереди остался один расчёт.
+
+Контрольная сумма записи из 3 200 тактов совпала с Windows. Сверка 80 ответов с комплектом `reviewFinal12` пройдена. [Различия представления JSON](ResultChanges.md#представление-архива-fig5-в-браузере) не меняют числовых значений. Протоколы и сценарии находятся в `C:\nm-portal\stage15\coherent24\tick12`. Контрольная сумма программы портала на Linux равна `495fbbcbfe6cc3710bef0c15165a952ae338ed7c81b90a7f5850271fd0e0036b`. Это техническая проверка отдельной сборки без установки и участия исследователя.
+
 В ранее собранных ZIP ниже поля «Номер такта» ещё нет. Там выберите «Вся запись», установите ползунок рядом с нужным тактом и уточните положение стрелками.
 
 ### Комплекты для наблюдения на Windows
@@ -104,7 +110,7 @@ ctest --test-dir <build> -C Release -R "ResearchPortal[.]Transfer[.][FG]$" --no-
 
 The Schedule.Delay tests in Chromium and Firefox delay only the displayed acknowledgement count. A second client submits the first command while the browser retains a draft. The tests verify control availability, the actual two-command journal and the Fig5 pulse and spike measurements over 3,200 ticks.
 
-In the current build, enter a tick from 0 to 3199 below the Fig5 result slider and press Enter. The slider takes focus for single-tick adjustments. The plot retains its scale when the tick is visible and switches to the full recording otherwise. Chromium and Firefox passed the live dispatcher test. The earlier kits below still use the slider alone.
+In the current build, enter a tick from 0 to 3199 below the Fig5 result slider and press Enter. The slider takes focus for single-tick adjustments. The plot retains its scale when the tick is visible and switches to the full recording otherwise. Chromium and Firefox passed the live dispatcher test. Firefox 162 on Ubuntu 22.04.5 also passed direct navigation, invalid input and keyboard checks on a freshly built Qt 6 portal. The single 3,200-tick trace matched Windows byte for byte. The earlier kits still use the slider alone.
 
 Two internal Windows kits contain identical binaries and a single distinct worksheet each. Each archive passed four HTTP runs including a replay, plus a separate two-window queue restart test. In a separate automated trial, Chromium (F) and Firefox (G) used the extracted kits in folders containing spaces and Cyrillic characters. Each browser found the independently started Designer and an empty queue. All 28,800 values per run matched the local traces across six primary runs. Manual setup and the participant study are pending.
 
