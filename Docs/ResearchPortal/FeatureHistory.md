@@ -41,6 +41,30 @@ python -B Scripts/ResearchPortal/sync_feature.py
 
 Средняя команда заново определяет вершины задач по локальным веткам. Чтобы сохранить результат, добавьте `--save` и путь к новому файлу. Последняя команда сверяет текущее состояние с origin. Эти команды не выполняют слияния и не публикуют изменения. Проверка рассчитана на текущую схему слияния отдельных задач. При самостоятельном слиянии накопившихся изменений из develop2 потребуется отдельно указать источник и проверить этот переход.
 
+### Проверка перед интеграцией и после неё
+
+Перед приёмкой сверены удалённые ссылки восьми репозиториев для Nmsdk `19bf398af1`. К этому моменту в рабочих ветках было 274 слияния задач и 51 изменение указателей. В Nmsdk и трёх изменяемых подмодулях удалённая `master` была предком `develop2`, а `develop2` входила в историю рабочей ветки. Указатели Nmsdk в каждой ветке совпали с соответствующими удалёнными вершинами. В четырёх остальных подмодулях обе целевые ветки указывали на закреплённые версии. При такой истории конфликта содержимого не ожидается. Ссылки на три новых коммита слияния в подмодулях потребуется явно включить в коммит слияния Nmsdk.
+
+Используйте фактическое состояние `origin`. На момент проверки локальная `develop2` в Nmsdk и PulseLib отставала на восемь коммитов, в Rdk на шесть. В рабочей копии Bin локальной `develop2` не было. Перед интеграцией получите свежие объекты во всех репозиториях и убедитесь, что исходные вершины соответствуют принятой версии. Для каждой операции сохраняйте отдельную запись вне исходного дерева.
+
+После приёмки этапа 15 и перед первым слиянием подмодуля выполните
+
+```sh
+python -B Scripts/ResearchPortal/integration_check.py develop2 --save ../before-develop2.json
+```
+
+Команда читает удалённые ветки и локальную базу объектов. Она не обновляет ветки. При расхождении историй или указателей остановитесь, разберите изменения и повторно проверьте затронутые результаты. После слияний с `--no-ff` сначала в подмодулях, затем в Nmsdk и отправки всех четырёх веток выполните
+
+```sh
+python -B Scripts/ResearchPortal/integration_check.py develop2 --verify ../before-develop2.json
+```
+
+Сценарий сверяет первого и второго родителей с сохранёнными вершинами, неизменность содержимого подмодулей относительно проверенного источника и точные ссылки на их коммиты слияния. В корневом дереве допускается только замена этих трёх ссылок. Сохраните отчёт приёмки отдельно от коммита слияния. Проверка не подтверждает порядок отправки по времени. Сборку и испытания чистой копии проводят отдельно.
+
+Только после повторной приёмки `develop2` используйте тот же порядок с аргументом `master` и новым файлом `../before-master.json`. Предварительные снимки веток, сделанные во время разработки, для итоговой проверки не подходят.
+
 ## EN
+
+Run the read-only origin check above immediately before each approved handoff and verify the published merges against that saved record. Use a new record for master after develop2 acceptance. The check requires the recorded target and source parents in order, unchanged submodule content and exactly three updated root gitlinks to the new merges. It does not certify publication order, builds or acceptance.
 
 The [ledger](FeatureHistory.json) covers the feature branches through Nmsdk `d17c4cdf3b`. It records 255 task merges and 51 submodule pin changes. Three tasks branched before other work landed. The check distinguishes their fork points from the actual first parents. Use `--verify` to replay the stored commit history without local task references. A fresh export needs those references. This audit grants no acceptance or release approval.
