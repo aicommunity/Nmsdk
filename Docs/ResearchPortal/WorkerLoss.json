@@ -1,0 +1,145 @@
+{
+  "linux": {
+    "status": "passed",
+    "runs": [
+      {
+        "created": "2027-01-02T00:20:50.377Z",
+        "desired": "run",
+        "id": "6168498608917775807",
+        "ns": 2,
+        "owner": "151",
+        "parentOwner": "",
+        "parentReceiptSha256": "",
+        "parentRun": "",
+        "receiptSha256": "bc1084578c8843ded2d4add246a6e04db057b01b9f0ad45aa03535218c71c7b3",
+        "state": "completed",
+        "ticks": 3200
+      },
+      {
+        "created": "2027-01-02T00:20:43.398Z",
+        "desired": "pause",
+        "id": "14243085071109347180",
+        "ns": 2,
+        "owner": "151",
+        "parentOwner": "",
+        "parentReceiptSha256": "",
+        "parentRun": "",
+        "receiptSha256": "",
+        "state": "failed",
+        "ticks": 0
+      }
+    ],
+    "request": "7c5d2901296c93f94b1f60496a58c9d8b6cc9d2ec828971749ebe99019b61b71",
+    "calculation": {
+      "rows": 3200,
+      "columns": 9,
+      "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+      "maxError": 0.0,
+      "errors": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "outputs": {
+        "CSNM.Output.txt": "49c30ad38b6cefe3d166991d0e89a8a66c4d8228b36c3701b3f5ad7a5daf9ce2",
+        "IaF.Output.txt": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+        "PGenerator.Output.txt": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4"
+      },
+      "unchanged": true
+    },
+    "rejected": [
+      "server_unavailable",
+      "run_already_finished",
+      "result_unavailable"
+    ],
+    "restarts": 2,
+    "original": "14243085071109347180",
+    "replacement": "6168498608917775807",
+    "binaries": {
+      "console": "742b9fa7732d00f463f737f5d4cc9689c95da51bdf02147e13d3a8ccd0641b59",
+      "compute": "f35b3385d4c12e87dfe44816129ba7ae9b12ba21e311ae93b5eb2ba71fa13845",
+      "dispatcher": "cf59b2e9b7853366412664ef3842f8b8b638a1829979b6d73b580d2ed714ad67",
+      "portal": "ba07ce88d5f9377bc14bb66ef6541855df47719da66612923c8a36c46f0b0091"
+    }
+  },
+  "windows": {
+    "chromium": {
+      "status": "passed",
+      "runs": [
+        {
+          "created": "2027-01-02T00:19:51.593Z",
+          "desired": "run",
+          "id": "1367888754473379578",
+          "ns": 2,
+          "owner": "151",
+          "parentOwner": "",
+          "parentReceiptSha256": "",
+          "parentRun": "",
+          "receiptSha256": "",
+          "state": "failed",
+          "ticks": 3200
+        }
+      ],
+      "views": [
+        {
+          "member": "151",
+          "width": 320,
+          "text": "Мой расчёт · 2 сегмента\n02.01.2027, 03:19:51\n№ 1367888754473379578\nОшибка\n3200 / 3 200 тактов · 400,000 мс. Результат не подтверждён. Продолжить этот расчёт нельзя. Для нового запуска проверьте параметры и нажмите «Подготовить расчёт»."
+        },
+        {
+          "member": "152",
+          "width": 1360,
+          "text": "Участник 151 · 2 сегмента\n02.01.2027, 03:19:51\n№ 1367888754473379578\nОшибка\n3200 / 3 200 тактов · 400,000 мс. Результат не подтверждён. Продолжить этот расчёт нельзя."
+        }
+      ],
+      "binaries": {
+        "console": "4bd79f646d8603fddf4a7a2c137577ba5b3592d87318de057e80fa5e0d77736b",
+        "compute": "13dfe7d6dd4e98370f6e005e3003ffcc64732ab819d795b4494ac13f11426d04",
+        "dispatcher": "1fba2c17c7b363323e78badf061ce954e5a981e4cdbc7df3780a23eee90d1206",
+        "portal": "b0a345c6a62a2221c0883d6043d1543b60f7739dc55d9897dfec5865598042a6"
+      }
+    },
+    "firefox": {
+      "status": "passed",
+      "runs": [
+        {
+          "created": "2027-01-02T00:19:59.621Z",
+          "desired": "run",
+          "id": "15535187354894526537",
+          "ns": 2,
+          "owner": "151",
+          "parentOwner": "",
+          "parentReceiptSha256": "",
+          "parentRun": "",
+          "receiptSha256": "",
+          "state": "failed",
+          "ticks": 3200
+        }
+      ],
+      "views": [
+        {
+          "member": "151",
+          "width": 320,
+          "text": "Мой расчёт · 2 сегмента\n02.01.2027, 03:19:59\n№ 15535187354894526537\nОшибка\n3200 / 3 200 тактов · 400,000 мс. Результат не подтверждён. Продолжить этот расчёт нельзя. Для нового запуска проверьте параметры и нажмите «Подготовить расчёт»."
+        },
+        {
+          "member": "152",
+          "width": 1360,
+          "text": "Участник 151 · 2 сегмента\n02.01.2027, 03:19:59\n№ 15535187354894526537\nОшибка\n3200 / 3 200 тактов · 400,000 мс. Результат не подтверждён. Продолжить этот расчёт нельзя."
+        }
+      ],
+      "binaries": {
+        "console": "4bd79f646d8603fddf4a7a2c137577ba5b3592d87318de057e80fa5e0d77736b",
+        "compute": "13dfe7d6dd4e98370f6e005e3003ffcc64732ab819d795b4494ac13f11426d04",
+        "dispatcher": "1fba2c17c7b363323e78badf061ce954e5a981e4cdbc7df3780a23eee90d1206",
+        "portal": "b0a345c6a62a2221c0883d6043d1543b60f7739dc55d9897dfec5865598042a6"
+      }
+    }
+  }
+}
