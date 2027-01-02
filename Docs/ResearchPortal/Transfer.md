@@ -48,6 +48,14 @@ Set-Location Designer
 
 Описи и протоколы в `C:\nm-portal\stage15\coherent24\windows` хранятся в файлах `media01.json`, `measure01.json`, `measure02.json`, `trial01.json` и `trial02.json`. Они содержат контрольные данные и предназначены для организатора.
 
+### Задержка подтверждения в браузере
+
+Пока исполнитель не подтвердил команду, редактор амплитуды скрыт, продолжение и отмена временно недоступны. После подтверждения проверьте число команд в расписании. Если другую команду добавили из соседнего окна, в редакторе останутся введённые вами значения. Если число команд изменилось неожиданно, уточните у другого исследователя, какую команду он добавил, прежде чем отправлять свою.
+
+Для проверки этого случая используйте `ctest --test-dir <build> -C Release -R "ResearchPortal[.]Schedule[.]Delay[.]" --no-tests=error --output-on-failure`. Нужен настроенный `NMSDK_PORTAL_BROWSER_PYTHON` с Chromium и Firefox. [Сценарий](../../Scripts/ResearchPortal/schedule_delay.py) задерживает только отображение счётчика подтверждений. Диспетчер, консоль, команды и результаты настоящие. Первый клиент задаёт уменьшение амплитуды, пока в браузере введён момент возврата. Затем из браузера отправляют сохранённую команду и продолжают расчёт.
+
+В Windows на версии 0.0.0.24 в обоих браузерах проверены блокировка до подтверждения каждой команды, сохранение черновика и точное исполнение двух воздействий. Для варианта Fb высоты импульсов составили 0,25 и 1. За 3 200 тактов зарегистрировано по одному разряду, у CSNM на такте 2 417, у IaF на такте 2 420. Это инженерная проверка, без участия исследователя.
+
 ### Воспроизводимая проверка
 
 Из корня исходного дерева первую команду выполняют для проверки согласованности материалов и начального состояния формы. Вторая запускает тесты. В третьей укажите путь к заполненной копии.
@@ -79,6 +87,8 @@ ctest --test-dir <build> -C Release -R "ResearchPortal[.]Transfer[.][FG]$" --no-
 Не показывайте протокол и тестовые каталоги участнику. Сценарий не заполняет формы, не проверяет объяснение исследователя и не засчитывает навык. Физический экран и взаимодействие человека с интерфейсом здесь не оценивались.
 
 ## EN
+
+The Schedule.Delay tests in Chromium and Firefox delay only the displayed acknowledgement count. A second client submits the first command while the browser retains a draft. The tests verify control availability, the actual two-command journal and the Fig5 pulse and spike measurements over 3,200 ticks.
 
 Two internal Windows kits contain identical binaries and a single distinct worksheet each. Each archive passed four HTTP runs including a replay, plus a separate two-window queue restart test. The manual setup and the participant study are pending.
 

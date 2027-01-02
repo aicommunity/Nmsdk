@@ -340,6 +340,11 @@ if(TARGET NeuroModelerConsole AND NOT NMSDK_EDUCATION_TEST AND NOT NMSDK_CONTROL
     endif()
     if(NMSDK_PORTAL_BROWSER_PYTHON)
         foreach(browser IN ITEMS chromium firefox)
+            add_test(NAME ResearchPortal.Schedule.Delay.${browser}
+                COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
+                        "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/schedule_delay.py"
+                        ${_dispatch_args} --browser "${browser}")
+            set_tests_properties(ResearchPortal.Schedule.Delay.${browser} PROPERTIES TIMEOUT 150)
             add_test(NAME ResearchPortal.DispatchBrowser.${browser}
                 COMMAND "${NMSDK_PORTAL_BROWSER_PYTHON}" -B
                         "${CMAKE_SOURCE_DIR}/Scripts/ResearchPortal/browser_dispatch.py"
