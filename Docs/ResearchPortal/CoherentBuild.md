@@ -2,6 +2,12 @@
 
 ## RU
 
+### Материалы для рецензирования 0.0.0.25
+
+В личной папке организатора `C:\nm-portal\stage15\teacher01\issue13` подготовлены два независимых архива Windows x64. Научному рецензенту предназначен `science.zip` с 64 позициями, методисту предназначен `methods.zip` со 116 позициями. Перед выдачей сверьте [контрольные суммы](ReviewerKits25.json). В каждый архив входят инструкция, материалы одной роли, пустая форма и полная программа портала standard. Для проверки действий в штатном приложении или запуска расчётов потребуется соответствующее рабочее место. Первичные тексты статей в архивы не входят.
+
+У программы проверена привязка к исходному архиву 0.0.0.25. Сверены 40 ресурсов без рабочей области и 40 с рабочей областью. Для сбора заключений сохраните оригинал каждой возвращённой формы отдельно. Для сводки используйте [инструкцию](IndependentReview.md) и копию комплекта `reviewFinal13` с формами в соответствующих каталогах. На момент подготовки передач и оценок не было. Архивы не предназначены для публикации или выдачи участникам заданий F и G.
+
 ### Комплекты для приёмки 0.0.0.25
 
 2 января 2027 г. из редакции Nmsdk `da87527cb2` и семи подмодулей подготовлен [единый комплект для Windows и Linux](Candidate25.json). В исходном архиве 4 355 файлов. В него вошли исправления проверки записи о запуске Iris2022, перехода к такту на графике и команд учебного раздела C++. Контрольные суммы комплектов Developer добавлены в [упаковщик](../../Packaging/developer_payload.py) после сборки.
@@ -212,6 +218,8 @@ cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake
 В локальной сборке портала проверили по 40 ресурсов в двух режимах. Chromium и Firefox приняли журналы из обеих систем, распознали девять изменённых отсчётов, отклонили повтор исходной записи вместо изменённой. При чтении журналов браузеры не выполняли сетевых запросов. Проверены размеры области просмотра по ширине 320 и 1 360 пикселей. Уже созданные архивы 0.0.0.24 остались без изменений. Для независимой проверки этой редакции требуется новый комплект форм.
 
 ## EN
+
+[Private Windows review packages](ReviewerKits25.json) contain the verified standard 0.0.0.25 portal and separate blank forms for the scientific and teaching reviews. The initial inventory records no delivery or reviewer decisions.
 
 [Candidate 0.0.0.25](Candidate25.json) records the six internal archives and their common source. Both standard and Developer passed six PublicProfile checks per platform. Archive readback covers 340 examples and all 12 Full components. [Full installation](FullInstall25.json) passed in fresh directories on both build hosts, including the dispatcher and a paused then resumed Fig5 run. [Linux Lite](LiteInstall25.json) downloaded only the four packages required for the course from an isolated loopback HTTPS source. Clean systems, external distribution and independent review remain separate.
 
