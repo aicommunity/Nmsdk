@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 import paired_snapshot as pair
+from developer_payload import BUILD21, BUILD24
 from layout import digest, document, zip_stream
 
 
@@ -26,6 +27,20 @@ class PairedMedia(unittest.TestCase):
                       sdk=dict(applicationLabel=pair.VERSION))
         self.desktop = dict(version=pair.VERSION, target='linux-x64-qt6', qt='6.2.4', distribution='standalone',
                             setup=self.p['setup'], schema=2, files={k: row('examples') for k in pair.common.DESKTOP})
+
+    def test_shared_and_developer_must_use_the_same_reviewed_snapshot(self):
+        for build, other in ((BUILD21, BUILD24), (BUILD24, BUILD21)):
+            desktop = dict(self.desktop, version=build.version)
+            prepared = dict(self.p, version=build.version, snapshot=build.snapshot)
+            dev = dict(self.d, version=build.version, snapshot=build.snapshot,
+                       prepared=digest(document(prepared)), sdk=dict(applicationLabel=build.version))
+            self.assertEqual(pair.merge(prepared, dev, desktop)['version'], build.version)
+            with self.assertRaisesRegex(ValueError, 'Different build'):
+                pair.merge(prepared, dict(dev, snapshot=other.snapshot), desktop)
+            # Even consistent local metadata cannot authorize an unknown version/hash pair.
+            mixed = dict(prepared, snapshot=other.snapshot)
+            with self.assertRaisesRegex(ValueError, 'Unreviewed version'):
+                pair.merge(mixed, dict(dev, snapshot=other.snapshot, prepared=digest(document(mixed))), desktop)
 
     def test_three_desktop_groups_can_split(self):
         index = pair.merge(self.p, self.d, self.desktop)
