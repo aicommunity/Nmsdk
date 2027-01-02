@@ -15,12 +15,44 @@ EXPORT = """
 import {readFileSync} from "node:fs";
 const js=readFileSync(process.argv[1]).toString("base64");
 const m=await import("data:text/javascript;base64,"+js);
-console.log(JSON.stringify(m.installedCommands(process.argv[2]==="win","manifest")));
+const win=process.argv[2]==="win";
+console.log(JSON.stringify({...m.installedCommands(win,"manifest"), repeat:m.repeatBoundary(win)}));
 """
 
 
 @unittest.skipUnless(NODE, "Node.js is needed to read the lesson commands")
 class DeveloperCommands(unittest.TestCase):
+    def test_terminal_practice(self):
+        from hashlib import sha256
+        docs = ROOT / "Docs/ResearchPortal"
+        data = json.loads((docs/"TerminalPractice.json").read_bytes())
+        self.assertFalse(data["manual"] or data["releaseAuthorized"])
+        self.assertEqual(data["before"], json.loads((docs/"SharedBuild.json").read_bytes())["webChanges"]
+                         ["Portal/Content/course/course-developer.js"])
+        self.assertEqual(data["after"], json.loads((docs/"PortalAssets.json").read_bytes())["files"]
+                         ["/course-developer.js"])
+        self.assertEqual(data["commands"]["linux"]["boundary"]["codes"], [0, 8, 0])
+        signals = []
+        for system in ("windows", "linux"):
+            history = json.loads((docs/(system.title()+"PracticeFull.json")).read_bytes())["cases"]
+            log = lambda k: (history[k]["gui"]["signal"] if system == "windows"
+                             else history[k.title()]["gui"]["signal"])
+            signals.append([log("control"), log("half")])
+            actual = data["commands"][system]
+            self.assertTrue(actual["copied"])
+            self.assertEqual(actual["signal"], log("control"))
+            blocks = json.loads(subprocess.check_output(
+                [NODE, "--input-type=module", "-e", EXPORT, ROOT/"App/ResearchPortal/web/course-developer.js",
+                 "win" if system == "windows" else "linux"]))
+            self.assertEqual(actual["blocks"], {k:sha256(blocks[k].encode()).hexdigest()
+                                                for k in ("check", "run", "gui")})
+        for browser in ("chromium", "firefox"):
+            review = data["browsers"][browser]
+            self.assertEqual(review["status"], "passed")
+            self.assertEqual(review["signals"], signals)
+            self.assertEqual(review["widths"], [320, 1360])
+            self.assertTrue(review["keyboardPicker"] and review["localFilesOnly"])
+
     def exercise(self, platform, shell, program):
         commands = json.loads(subprocess.check_output(
             [NODE, "--input-type=module", "-e", EXPORT, ROOT/"App/ResearchPortal/web/course-developer.js", platform]))
@@ -54,6 +86,13 @@ foreach ($file in Get-ChildItem -Filter '*.ps1') {
     [void][System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$null, [ref]$errors)
     if ($errors) { throw $errors[0] }
 }
+function cmake { $global:LASTEXITCODE = $script:buildStatus }
+function ctest { Add-Content -LiteralPath 'tested' -Value 'yes'; $global:LASTEXITCODE = 8 }
+$script:buildStatus = 2
+try { . ./repeat.ps1; throw 'missed build failure' } catch { if ($_.Exception.Message -ne 'build') { throw } }
+if (Test-Path tested) { throw 'ran stale program' }
+$script:buildStatus = 0
+if ((. ./repeat.ps1) -ne 'CTest = 8' -or !(Test-Path tested)) { throw 'lost CTest result' }
 $Lab = (Get-Location).Path
 $Base = @('test')
 $Launcher = {
@@ -77,6 +116,15 @@ try { . ./gui.ps1; throw 'duplicate copy' } catch { if ($_.Exception.Message -ne
     def test_bash(self):
         self.exercise("linux", [BASH, "--noprofile", "--norc"], r"""
 set -eu
+cmake() { return "$build"; }
+ctest() { echo yes >> tested; return 8; }
+build=2
+if source repeat.sh; then exit 7; fi
+[[ ! -e tested ]]
+build=0
+rc=0
+source repeat.sh >status || rc=$?
+[[ $rc == 8 && $(cat status) == "CTest = 8" && $(cat tested) == yes ]]
 LAB=$PWD
 BASE=(test)
 LAUNCHER=observe_launch

@@ -180,7 +180,17 @@ cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake
 
 Установленная консоль Developer проверила конфигурацию и рассчитала 24 такта примера занятия 10. Совпали пять исходных файлов, все значения и контрольная сумма журнала с [контрольным запуском Full](LinuxPracticeFull.json). Это испытание не подтверждает доступность внешнего сервера, установку на чистой системе или работу клиента Windows.
 
+### Проверка команд из занятия 10 на двух системах
+
+В [протоколе](TerminalPractice.json) разделены исходная редакция Full 0.0.0.24 и новая редакция урока. В PowerShell на W08 и Bash на L12 выполнили блоки проверки установки, первого расчёта и создания Model02 из занятия. Заменили пути на фактические и передали на стандартный ввод проверенные суммы и идентификатор установки. Блоки совпадают в обеих редакциях урока. В каждой системе журнал из Model01 совпал с контрольным журналом пересобранной программы, а пять файлов Model02 с исходным примером. Ручное открытие и сохранение в окне в эту проверку не входят.
+
+Новая редакция позволяет пройти шаг 4 на Linux без системного CMake. После первого блока шага 5 проверка в Shape01 прошла. В личной копии заголовка заменили строгое сравнение на нестрогое. В Shape02 сборка прошла, но тест сообщил `different sample` и вернул код 8. После восстановления исходной границы в Shape03 получили код 0. Автопроверки PowerShell и Bash отдельно подтверждают, что после ошибки повторной сборки CTest не запускается.
+
+В локальной сборке портала проверили по 40 ресурсов в двух режимах. Chromium и Firefox приняли журналы из обеих систем, распознали девять изменённых отсчётов, отклонили повтор исходной записи вместо изменённой. При чтении журналов браузеры не выполняли сетевых запросов. Проверены размеры области просмотра по ширине 320 и 1 360 пикселей. Уже созданные архивы 0.0.0.24 остались без изменений. Для независимой проверки этой редакции требуется новый комплект форм.
+
 ## EN
+
+[Lesson 10 terminal trial](TerminalPractice.json) used the displayed Full commands on both platforms. The new Linux offline boundary exercise passed, failed on a deliberately changed sample, then passed after restoration. Chromium and Firefox checked Windows and Linux records locally. The revised lesson was tested in a local portal build and is absent from the existing 0.0.0.24 archives.
 
 [Linux Lite trial](LinuxLiteTrial.json) used the stock 0.0.0.24 client with isolated loopback HTTPS and temporary trust. Adding Developer to a course installation fetched only the console, Designer and Developer packages. With the medium detached, the portal served the course and returned 404 for the unselected sections tested. All 24 pulse samples matched Full. External hosting, clean systems and Windows were outside this trial.
 
