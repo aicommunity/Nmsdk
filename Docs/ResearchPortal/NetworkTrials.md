@@ -296,7 +296,9 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 
 Оба клиента напрямую подключились к L11. После остановки и запуска Compute сохранились два задания на паузе с прежними идентификаторами. L12 завершил свой расчёт при остановленном на паузе задании W08. Затем W08 завершил второй расчёт. Каждая сторона получила модель другого участника и повторила её локально. Совпали все 57 600 чисел. Контрольные суммы обеих записей и шести текстовых файлов локальных повторов совпали с [0.0.0.24](SharedRestart.json).
 
-При подготовке стенда портал отклонил копию без описи и маркера запуска. Затем на дисковом хранилище W08 получил `server_timeout`, а L12 получил `outcome_unknown`. Причина тайм-аута не установлена. После переноса рабочих файлов L11 во временное хранилище журнал проверки конфигурации показал отсутствие корректного личного профиля. После восстановления структуры профиля и настроек консоли обе конфигурации прошли проверку без ошибок и предупреждений. Успешный запуск использовал временное хранилище L11 в памяти. Сохранность при перезагрузке компьютера и работа при длительных задержках диска не проверены.
+При подготовке стенда портал отклонил копию без описи и маркера запуска. Затем на дисковом хранилище W08 получил `server_timeout`, а L12 получил `outcome_unknown`. Причина тайм-аута не установлена. После переноса рабочих файлов L11 во временное хранилище журнал проверки конфигурации показал отсутствие корректного личного профиля. После восстановления структуры профиля и настроек консоли обе конфигурации прошли проверку без ошибок и предупреждений. Первый успешный запуск использовал временное хранилище L11 в памяти.
+
+В [контрольном запуске на диске](SharedDisk25.json) заменили только расположение временной рабочей папки сервера. Для неё выбрали раздел ext4 на /dev/sda3. Состав программ, настройки профиля и сценарий остались прежними. Оба новых задания сохранились при перезапуске службы и завершились по отдельности. Для каждого клиента совпали контрольные суммы полученной модели, локальной записи и трёх файлов выходных сигналов с предыдущим запуском в памяти. Тайм-аут не повторился. Эти данные не позволяют установить его причину или судить о работе при длительных задержках диска и перезагрузке компьютера.
 
 ### Что остаётся проверить
 
@@ -306,7 +308,7 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 
 ## EN
 
-[Full 0.0.0.25 components](SharedRestart25.json) on W08 and L12 connected directly to L11. Both paused jobs survived a service restart and both peer replays matched all 57,600 values. The test used private runtime copies with the launcher profile layout and memory-backed server storage. An earlier disk-backed trial timed out for an undetermined reason. Windows hosting remains open.
+[Full 0.0.0.25 components](SharedRestart25.json) on W08 and L12 connected directly to L11. Both paused jobs survived a service restart and both peer replays matched all 57,600 values. The test used private runtime copies with the launcher profile layout and memory-backed server storage. A [second run on ext4](SharedDisk25.json) kept the corrected profile and produced identical peer snapshots, traces and output files. The earlier timeout did not recur and its cause remains undetermined. Windows hosting remains open.
 
 [Two remote participants](SharedRestart.json) submitted two paused Fig5 variants to L11 from Windows and Linux. Both workers survived a Compute service restart. The three-segment run finished while the two-segment run stayed paused. The clients then exchanged project snapshots through the server and independently reproduced all 28,800 values per model. The two histories agreed. This trial did not cover a machine reboot or Windows hosting.
 
