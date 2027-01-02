@@ -46,6 +46,9 @@ class WindowsDesktopFull(unittest.TestCase):
 
     def test_portal_archive_time_boundaries(self):
         web = report("WindowsDesktopFull")["web"]
+        self.check_archive(web)
+
+    def check_archive(self, web):
         self.assertEqual(set(web["routes"]), {"/", "/course.json", "/ScienceCatalog.json", "/dispatch.js"})
         self.assertTrue(web["matchesArchive"])
         self.assertEqual(web["states"], ["paused", "completed"])
@@ -64,3 +67,40 @@ class WindowsDesktopFull(unittest.TestCase):
         self.assertEqual(web["changed"], [0, sum(bool(x) for x in errors)] + [0]*7)
         self.assertEqual(web["errors"], [0, max(errors)] + [0]*7)
         self.assertEqual(sha256(trace).hexdigest(), web["trace"])
+
+    def test_installed_full24(self):
+        trials = report("FullTrials")
+        paired = (ROOT / "Docs/ResearchPortal/PairedBuild.json").read_bytes()
+        self.assertEqual(trials["paired"], sha256(paired).hexdigest())
+        self.assertFalse(any(trials[k] for k in ("releaseAuthorized", "cleanSystem", "externalDownload")))
+        both = trials["systems"]
+        ref = report("WindowsDesktopFull")
+        for system in ("windows", "linux"):
+            trial = both[system]
+            media = report("PairedBuild")["systems"][system]["media"]
+            self.assertEqual(trial["archive"], media["archives"]["Full"])
+            self.assertFalse(trial["mediumMountedDuringLaunch"] or trial["releaseAuthorized"] or trial["cleanSystem"])
+            self.assertEqual(trial["networkDisconnected"], system == "linux")
+            initial = trial["installation"]
+            self.assertEqual((initial["mode"], initial["previous"]), ("full", ""))
+            for key, op, count in (("installation", "install", 0), ("check", "check", 1)):
+                row = trial[key]
+                self.assertTrue(row["ok"] and row["portal"] and row["developer"] and row["testPackage"])
+                self.assertEqual((row["operation"], row["versionsBefore"]), (op, count))
+                self.assertEqual(row["installed"], ref["installation"]["installed"])
+                self.assertEqual((row["pin"], row["activation"]), (media["layout"], initial["activation"]))
+                self.assertEqual((row["version"], row["files"], row["downloadBytes"]), ("0.0.0.24", media["files"], 0))
+            self.assertEqual(trial["trees"]["installed"], dict(verified=media["files"], extra=[]))
+            self.assertEqual(trial["trees"]["runtime"]["verified"], media["files"])
+            self.assertEqual(trial["versions"], ["NeuroModelerConsole 0.0.0.24"] * 2)
+            self.assertEqual(trial["source"], ref["source"])
+            # Text logs retain native line endings. Compare file hashes within each OS.
+            expected = ref["ConsoleFig5"] if system == "windows" else report("LinuxDesktopFull")["signals"]
+            for name in ("console", "designer"):
+                self.assertEqual(trial["signals"][name], expected)
+            self.check_archive(trial["web"])
+        self.assertEqual(both["windows"]["gui"]["exit"], 0)
+        gui = both["linux"]["gui"]
+        self.assertTrue(gui["completed"] and gui["screenshots"] and gui["mapped"])
+        self.assertEqual((gui["exitCode"], gui["finalCode"]), (0, 0))
+        self.assertEqual(both["linux"]["web"]["routes"], both["windows"]["web"]["routes"])

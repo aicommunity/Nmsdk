@@ -122,9 +122,21 @@ cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake
 * На W08 перед записью выхода умножили вычисленное значение на 0,5. Амплитуда стала равна 0,375 на тех же девяти тактах. Остальные 15 отсчётов сохранили нулевые значения.
 * На L12 вместо `nextTick` в функцию вычисления сигнала передали `nextTick + 1`. Каждый импульс начался и закончился на шаг раньше. Изменились значения на тактах 1, 4, 9, 12, 17 и 20. После восстановления кода и переноса комплекта в другой каталог все три программы побайтно совпали с исходными, а ряд вернулся к исходному виду.
 
-Это две разные преднамеренные правки учебного класса. По ним нельзя судить о расхождении моделей между платформами. Результаты после установки архивов 0.0.0.24 ещё предстоит проверить. [Проверка протокола](../../Packaging/test_paired_build.py) сопоставляет серии, а [сборщик](../../Packaging/developer_payload.py) выбирает проверенные комплекты по паре из номера версии и контрольной суммы снимка. Наборы 0.0.0.21 и 0.0.0.24 проверяются раздельно.
+Это две разные преднамеренные правки учебного класса. По ним нельзя судить о расхождении моделей между платформами. Пересборка изменённого учебного класса из установленного комплекта 0.0.0.24 ещё не проверена. [Проверка протокола](../../Packaging/test_paired_build.py) сопоставляет серии, а [сборщик](../../Packaging/developer_payload.py) выбирает проверенные комплекты по паре из номера версии и контрольной суммы снимка. Наборы 0.0.0.21 и 0.0.0.24 проверяются раздельно.
+
+### Расчёты после установки Full 0.0.0.24
+
+2 января 2027 г. на W08 и L12 по одному разу установили полный набор из восьми компонентов в новые каталоги. [Протокол](FullTrials.json) связывает архивы с [описями сборок](PairedBuild.json). Установщик загрузил 0 байт. В Linux сеть была изолирована, в Windows оставалась доступной. После установки убрали носитель из среды запуска. В установленном и рабочем каталогах совпали с описью все 2 612 поставляемых файлов Windows и 2 776 файлов Linux.
+
+Консоль и Проектировщик рассчитали вариант Fig5 с двумя сегментами за 0,4 с модельного времени. В каждом из четырёх запусков по трём журналам восстановили 3 200 строк по девять значений. Все 28 800 значений совпали с контрольной записью для этого варианта. Журналы двух платформ совпадают побайтно после замены CRLF на LF. В GNOME с отдельным XWayland подтверждены окно, снимок и загрузка библиотек из рабочего каталога. В Windows программа завершилась с кодом 0 и записала сигналы, наблюдатель в служебном сеансе видимое окно не зарегистрировал.
+
+Для штатного Fig5 через локальный HTTP-интерфейс открыли материалы курса и каталог публикаций, поставили задание на паузу и продолжили расчёт. Ответ проверили по файлу и квитанции. Двоичные записи Windows и Linux одинаковы. От архива отличается только округление времени окончания 822 тактов. [Автопроверка](../../Packaging/test_windows_desktop_full.py) воспроизводит контрольную сумму заменой одного поля, как в [предыдущей серии](ResultChanges.md).
+
+Проверка не охватывает чистую Windows, независимое прохождение курса, установку Lite и публикацию.
 
 ## EN
+
+[Full 0.0.0.24 trials](FullTrials.json) installed all eight options once per platform. All shipped files matched in the installation and runtime trees. The console and Designer reproduced the two-segment reference in four runs. Windows service-session window visibility was unconfirmed. The stock Fig5 HTTP runs produced identical binary traces across platforms. Only 822 tick end times differed from the archive by rounding. These trials exclude clean Windows, Lite downloads, participant review and release.
 
 [Lite and Full 0.0.0.24](PairedBuild.json) share a twelve-package index per platform. Readback verified 2,612 files on Windows and 2,776 on Linux. Before packaging, the Windows example halved pulse amplitude. A separate Linux edit advanced the signal by one tick. Restoring the Linux source reproduced all three original binaries. These trials exclude installation, external Lite downloads and release approval.
 
