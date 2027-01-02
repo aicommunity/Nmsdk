@@ -48,6 +48,46 @@ def nested_fixture(record):
     return reports
 
 
+class SharedRestart(unittest.TestCase):
+    def test_two_remote_owners(self):
+        record = load(DOC/"SharedRestart.json")
+        self.assertEqual(record["nodes"], {"server":"11", "151":"8", "152":"12"})
+        self.assertTrue(record["direct"])
+        self.assertFalse(record["releaseAuthorized"] or record["cleanSystem"])
+        server = record["reports"]["server"]
+        self.assertEqual(set(server["rows"]), {"151", "152"})
+        self.assertNotEqual(server["markers"]["151"]["started"], server["markers"]["152"]["started"])
+        self.assertNotEqual(server["rows"]["151"]["receiptSha256"], server["rows"]["152"]["receiptSha256"])
+        for owner, system, ns, peer in (("151","Windows",2,"152"), ("152","Linux",3,"151")):
+            prior = load(DOC/("PublicReview"+system+".json"))
+            self.assertEqual(record["source"], prior["source"]["sha256"])
+            self.assertEqual(record["version"], prior["source"]["version"])
+            self.assertEqual(record["info"][owner], prior["direct"]["info"]["client"])
+            self.assertEqual(record["info"]["server"], prior["direct"]["info"]["serve"])
+            user = record["reports"][owner]
+            self.assertEqual(user["owner"], owner)
+            self.assertEqual(user["rows"], server["rows"])
+            self.assertEqual(user["restored"], {k:record["reports"][k]["initial"] for k in (owner,peer)})
+            final = server["rows"][owner]
+            self.assertEqual((final["owner"], final["ns"], final["state"], final["ticks"]),
+                             (owner, ns, "completed", 3200))
+            self.assertEqual(user["initial"], dict(final, desired="pause", state="paused", ticks=0, receiptSha256=""))
+            saved = server["files"][owner]
+            self.assertEqual(final["receiptSha256"], saved["receipt.json"])
+            for name in ("request.json", "inputs.json", "submission.json"):
+                self.assertEqual(saved[name], server["markers"][owner][name])
+            model = variant_bytes(ns, nested=True)
+            self.assertEqual({k:v for k,v in saved.items() if k.startswith("snapshot/")},
+                             {"snapshot/"+k:digest(v) for k,v in model.items()})
+            remote = record["reports"][peer]
+            self.assertEqual(remote["peerSnapshot"], shared.snapshot_digest(model))
+            repeat = remote["repeat"]
+            self.assertEqual((repeat["trace"], repeat["rows"], repeat["columns"]), (shared.TRACES[ns], 3200, 9))
+            self.assertEqual(repeat["errors"], [0.]*9)
+            self.assertTrue(repeat["unchanged"])
+            self.assertAlmostEqual(user["difference"], .004500769517913637, delta=1e-14)
+
+
 class Pairs(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
