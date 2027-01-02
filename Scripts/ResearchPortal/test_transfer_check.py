@@ -40,6 +40,30 @@ def fake_trace():
 
 
 class TestRehearsal(unittest.TestCase):
+    def test_linux_designer_and_queue_against_windows_kits(self):
+        trial = load(DOC.parent / "LinuxFig5Modes.json")
+        kits = load(DOC.parent / "ParticipantKits.json")["kits"]
+        build = load(DOC.parent / "UbuntuPortal.json")["build"]
+        self.assertIs(trial["human"], False)
+        self.assertEqual(trial["version"], build["version"])
+        self.assertEqual(trial["programs"]["NeuroModelerPortal"], build["exeSha256"])
+        self.assertEqual(trial["programs"]["NeuroModeler"], load(DOC.parent / "LinuxDesignerQueue.json")["gui"])
+        plans = expected()
+        self.assertEqual(set(trial["runs"]), set(plans))
+        ids, receipts = set(), set()
+        for case, plan in plans.items():
+            entry = trial["runs"][case]
+            self.assertEqual(entry["commands"], plan["commands"])
+            self.assertEqual(entry["measurements"], {k: plan[k] for k in ("CSNM", "IaF", "heights")})
+            for name in ("designer", "queue"):
+                row = entry[name]
+                ids.add(row["id"])
+                receipts.add(row["receipt"])
+                self.assertEqual(row["ticks"], 3200)
+                for sheet in ("FG" if case == "fixed" else case[0]):
+                    self.assertEqual(row["trace"], kits[sheet]["nativeTrial"]["runs"][case]["trace"])
+        self.assertEqual((len(ids), len(receipts)), (10, 10))
+
     def test_browser_to_designer(self):
         rehearsal = load(DOC.parent / "TransferRehearsal.json")
         candidate = load(DOC.parent / "CandidateBuild.json")
