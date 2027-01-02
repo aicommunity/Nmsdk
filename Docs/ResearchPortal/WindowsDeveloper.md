@@ -4,7 +4,28 @@
 
 [Занятие 10](InstalledPractice.md) · [Результаты Windows](WindowsDeveloper.json) · [Три выпуска Ubuntu](DeveloperTools.md) · [Сводка этапов](Progress.md)
 
-### Перед распаковкой комплекта C++20
+### Проверка перед занятием 10 в версии 0.0.0.25
+
+Для изменения класса на Windows x64 нужны CMake 3.21 или новее, MSVC 14.44.35207 с англоязычной диагностикой и Windows SDK 10.0.26100.0. Это версии, с которыми собран [Developer 0.0.0.25](CoherentBuild.md#комплекты-для-приёмки-00025). Один и тот же пакет `payload/developer.zip` размером 381 654 742 байта используется в Lite и Full. Проверить инструменты можно до загрузки этого пакета.
+
+Вместе с комплектом организатор передаёт отдельный файл `CheckDeveloper.cmake` из каталога сборки `Standalone25/windows/developer`. В PowerShell перейдите в папку с этим файлом и выберите новое имя для каталога результата. В примере используется CMake из Visual Studio 2022 Community. Если CMake есть в PATH, в первой строке достаточно указать `$cmake = "cmake"`.
+
+```powershell
+$cmake = "$env:ProgramFiles\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
+$scriptPath = (Resolve-Path -LiteralPath .\CheckDeveloper.cmake).Path
+$expected = "e37ddb778c72d98dae10e12b29691a39f0b7cedd6ad794dc4ab882a4e2f117c5"
+if ((Get-FileHash -LiteralPath $scriptPath -Algorithm SHA256).Hash -ne $expected) {
+    throw "Нужен файл проверки из сборки 0.0.0.25"
+}
+$outputDir = Join-Path (Get-Location).Path "DevCheck25"
+& $cmake "-DOUTPUT=$outputDir" -P $scriptPath
+if ($LASTEXITCODE -ne 0) { throw "Проверьте сообщения CMake" }
+Get-Content -LiteralPath (Join-Path $outputDir "check.json") -Raw
+```
+
+В [протоколе W08](DeveloperCheck25.json) проверены четыре инструмента и 18 библиотек. При сборке примера прочитано 296 заголовков. Коды возврата компилятора и компоновщика равны нулю. Значение `executed: false` означает, что собранный пример не запускали. Проверка не устанавливает компилятор и не засчитывает практикум. Для нестандартных каталогов передайте перед `-P` параметры `-DVC` и `-DSDK` с путями к папке 14.44.35207 и корню Windows Kits/10 соответственно.
+
+### Перед распаковкой прежнего комплекта C++20 версии 0.0.0.20
 
 При установке Developer можно сразу открыть учебный проект и выполнить расчёт. Для изменения кода источника импульсов понадобится компилятор. При одинаковой версии языка библиотеки и средства компоновки могут различаться. Поэтому до распаковки комплекта размером 2 542 609 055 байт проверьте средства разработки. Проверка относится к испытательной поставке 0.0.0.20 для Windows x64, где используется рецепт приложений 0.0.0.9.
 
@@ -47,6 +68,8 @@ Get-Content -LiteralPath C:/Lab/Check01/check.json -Raw
 ---
 
 ## EN
+
+For [0.0.0.25](DeveloperCheck25.json), use the matching standalone CheckDeveloper.cmake with MSVC 14.44.35207, English diagnostics and Windows SDK 10.0.26100.0. The PowerShell example above checks the file hash before use. W08 compiled and linked the sample without running it. The older 14.52 recipe below applies only to 0.0.0.20.
 
 [Lesson 10](InstalledPractice.md) · [Windows evidence](WindowsDeveloper.json) · [Ubuntu trials](DeveloperTools.md)
 
