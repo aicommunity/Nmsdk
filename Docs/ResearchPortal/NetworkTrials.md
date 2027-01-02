@@ -168,6 +168,16 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 
 Три текстовых файла регистратора на каждой системе совпали по SHA-256 с [записью Проектировщика](PauseResume.json) на той же платформе. Для проверки межплатформенной разницы взяли сохранённые файлы Windows с теми же суммами. Замена только 3 200 пар CRLF на LF в каждом файле дала соответствующие суммы Linux. Исходные файлы оставлены без изменений. Это сравнение относится к данному варианту Fig5. [Различия других экспериментов](ResultChanges.md) требуют отдельного анализа.
 
+### Если служба вернулась, а расчёт прервался
+
+При сообщении «Нет связи с программой» последнее показание счётчика может устареть. Дождитесь подтверждения состояния. Повторный запуск в этот момент может создать второй расчёт. Если появилась «Ошибка», продолжить эту запись нельзя. Проверьте параметры, в том числе число сегментов и выбор передаваемой модели, и при необходимости нажмите «Подготовить расчёт». Новый эксперимент получит собственный номер.
+
+[Проверены два разных случая](WorkerLoss.json). В Linux на одном узле с программами 0.0.0.22 остановили службу, затем принудительно завершили тестовую консоль в состоянии паузы до первого такта. После восстановления службы поиск и повтор команды вернули прежний номер. Возобновление, чтение результата и получение модели были отклонены. Новая заявка завершилась успешно, пересчёт совпал с эталоном Fig5. После второго перезапуска в истории остались обе записи.
+
+В отдельной локальной сборке Windows проверили противоположный случай. В копии хранилища сохранили все 3 200 тактов завершённого расчёта, исключив из копии файл подтверждения. И автор при ширине окна 320 пикселей, и коллега при 1 360 пикселях получили предупреждение без кнопок сравнения и загрузки. Подсказка о новом запуске показана автору. Сценарий выполнен в Chromium и Firefox. Это проверка представления ошибки на одной машине. Она не подтверждает доступ к службе Windows с другой машины.
+
+В CTest за потерю процесса отвечает `ResearchPortal.Network.WorkerLoss` (Linux с поддержкой pidfd), за отсутствие подтверждения — `ResearchPortal.Network.MissingReceiptBrowsers` (Playwright).
+
 ### Что остаётся проверить
 
 Нужны успешные прямые испытания с Windows в роли сервера, повторное прохождение на согласованных итоговых версиях, проверка графиков и самостоятельно открытого проекта на физических экранах. Пакеты испытывались без участия исследователя. Приёмка зависит от этапа 14.
@@ -175,6 +185,8 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 [Средства проверки](../../Packaging/Network.md) нужны для нового прогона. Команда `python -B -m unittest discover -s Packaging -p test_network_pair.py` сверяет уже зафиксированные протоколы и намеренные расхождения, без сетевых подключений.
 
 ## EN
+
+[Worker loss and missing receipts](WorkerLoss.json) were tested separately. On Linux, loss of a paused console while the service was down left a failed job. Replaying its command returned the original ID. A new submission completed, and both records survived another restart. On Windows, Chromium and Firefox showed a warning and no result actions for a 3,200-tick job in a copied store without its receipt. A full tick count alone does not establish a verified result.
 
 [Build 0.0.0.22](NetworkBuild.json) used one source snapshot for both systems. We checked 14 executables per system and six PublicProfile tests per standard and Developer build. With dependencies from Full 0.0.0.21, the Linux and Windows clients each resumed a paused job after the Linux service restarted. All five nested Fig5 files returned unchanged. All 28,800 values agreed with the server on each client. Converting CRLF to LF in a matching Windows recording reproduced all three Linux file digests. The worker survived the service restart. This does not cover machine failure, installation or a Windows server.
 

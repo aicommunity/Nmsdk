@@ -554,7 +554,13 @@ function renderRows(w) {
     main.children[1].textContent=new Date(r.created).toLocaleString('ru-RU');
     main.lastChild.textContent='№ '+r.id+(r.parentRun?' · по расчёту № '+r.parentRun+' участника '+r.parentOwner:'');
     state.firstChild.textContent=phases.get(r.state);
-    state.lastChild.textContent=r.ticks+' / 3 200 тактов · '+fmt(r.ticks/8)+' мс';
+    const progress=r.ticks+' / 3 200 тактов · '+fmt(r.ticks/8)+' мс';
+    state.lastChild.textContent=r.state==='failed'
+      ? progress+'. Результат не подтверждён. Продолжить этот расчёт нельзя.'+
+        (own?' Для нового запуска проверьте параметры и нажмите «Подготовить расчёт».':'')
+      : r.state==='disconnected'
+        ? progress+'. Дождитесь подтверждения состояния программы. Не запускайте расчёт повторно.'
+        : progress;
     const selected=w.picks.findIndex(p=>key(p)===k);
     for(const button of tools.children) {
       const action=button.dataset.action;

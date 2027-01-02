@@ -157,6 +157,28 @@ def validate(data):
 
 
 class RecoveryEvidence(unittest.TestCase):
+    def test_worker_loss_and_missing_receipt(self):
+        data = json.loads((DOC/"WorkerLoss.json").read_bytes())
+        pair = json.loads((DOC/"NetworkBuild.json").read_bytes())["direct"]["L11-L12"]
+        linux = data["linux"]
+        self.assertEqual(linux["binaries"], pair["info"]["serve"]["binaries"])
+        self.assertEqual(linux["restarts"], 2)
+        self.assertEqual(linux["calculation"], pair["reports"]["client"]["calculation"])
+        self.assertEqual(len(linux["runs"]), 2)
+        by_id = {r["id"]:r for r in linux["runs"]}
+        self.assertNotEqual(linux["original"], linux["replacement"])
+        check_run(by_id[linux["original"]], "151", 2, "failed")
+        check_run(by_id[linux["replacement"]], "151", 2, "completed")
+        self.assertEqual(set(data["windows"]), {"chromium", "firefox"})
+        for trial in data["windows"].values():
+            row, = trial["runs"]
+            self.assertEqual((row["state"], row["ticks"], row["receiptSha256"]), ("failed", 3200, ""))
+            self.assertEqual([(v["member"], v["width"]) for v in trial["views"]], [("151",320), ("152",1360)])
+            for view in trial["views"]:
+                self.assertIn("Результат не подтверждён", view["text"])
+                self.assertEqual("Подготовить расчёт" in view["text"], view["member"] == row["owner"])
+
+
     def setUp(self):
         self.data = json.loads((DOC/"ConnectionRecoveryEvidence.json").read_bytes())
 
