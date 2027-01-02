@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 import paired_snapshot as pair
-from developer_payload import BUILD21, BUILD24
+from developer_payload import REVIEWED_BUILDS
 from layout import digest, document, zip_stream
 
 
@@ -29,7 +29,7 @@ class PairedMedia(unittest.TestCase):
                             setup=self.p['setup'], schema=2, files={k: row('examples') for k in pair.common.DESKTOP})
 
     def test_shared_and_developer_must_use_the_same_reviewed_snapshot(self):
-        for build, other in ((BUILD21, BUILD24), (BUILD24, BUILD21)):
+        for build, other in zip(REVIEWED_BUILDS, REVIEWED_BUILDS[1:] + REVIEWED_BUILDS[:1]):
             desktop = dict(self.desktop, version=build.version)
             prepared = dict(self.p, version=build.version, snapshot=build.snapshot)
             dev = dict(self.d, version=build.version, snapshot=build.snapshot,

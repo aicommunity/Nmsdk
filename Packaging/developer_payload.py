@@ -51,10 +51,21 @@ BUILD24 = Build(
     '0b097ce507ce35e26553e9aa7ddfa750712ffa99fdd8a0a8fdce05b009c7dc73',
     '473af87911eb3669ce07fb21d70ffea521b1c7fd02fdacab9ad7293e1c10c2d7',
 )
+BUILD25 = Build(
+    '0.0.0.25',
+    '2300915c521e2454e4ac1adc9d3dad362e3245b8cee2bc5b954d3f466e71264f',
+    '4ed177c8a67d28398ef0f6fa19ed15c375067b2070f0cd13d26d3660961ef5ce',
+    'a3e868e974c5ff7ae2034f035fb63ebc9b960118f1bd2e6d6d4e82d64b274d9c',
+    'f98a0f3be24fe4cb4d7839b097bd51b2645b5222f8e7c2db09567737ff6ef3ec',
+    '1b509a00a0a38fc5f23060c428bc017ad15abb563ae008b197512fc186e2d789',
+    'bfaea193d7df92be99ca088fdd2cb31b92435b48a8fe21d432fb2d1170d03a5c',
+)
+
+REVIEWED_BUILDS = (BUILD21, BUILD24, BUILD25)
 
 
 def reviewed_build(prepared):
-    for build in (BUILD21, BUILD24):
+    for build in REVIEWED_BUILDS:
         if prepared['version'] == build.version and prepared['snapshot'] == build.snapshot:
             return build
     raise ValueError('Unreviewed version or source snapshot')
