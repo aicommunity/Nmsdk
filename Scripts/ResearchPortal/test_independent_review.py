@@ -27,6 +27,27 @@ class TestIndependentReview(unittest.TestCase):
         self.folder = Path(private.name) / "review"
         review.prepare(self.folder)
 
+    def test_issued_kit_native_replays(self):
+        evidence = review.load(review.DOC / "ParticipantKits.json")
+        for sheet in review.SHEETS:
+            kit = evidence["kits"][sheet]
+            trial = kit["nativeTrial"]
+            self.assertIs(trial["human"], False)
+            rows = trial["runs"]
+            self.assertEqual(set(rows), {"fixed", sheet + "a", sheet + "b", "replay"})
+            self.assertEqual(len({r["id"] for r in rows.values()}), 4)
+            self.assertEqual(len({r["receiptSha256"] for r in rows.values()}), 4)
+            for key, stamp in kit["traces"].items():
+                self.assertEqual((rows[key]["actor"], rows[key]["trace"]), ("browser", stamp))
+            primary, replay = rows[sheet + "b"], rows["replay"]
+            self.assertEqual(replay["actor"], "window")
+            self.assertEqual(replay["replayOf"], primary["id"])
+            self.assertEqual(replay["originalReceipt"], primary["receiptSha256"])
+            for key in ("trace", "heights", "CSNM", "IaF"):
+                self.assertEqual(replay[key], primary[key])
+            self.assertIs(replay["matchesArchive"], False)
+            self.assertNotEqual(replay["trace"], rows["fixed"]["trace"])
+
     def test_participant_zip_matches_sheet_and_edition_without_launch(self):
         archive = self.folder.parent / "kit.zip"
         with zipfile.ZipFile(archive, "x") as z:
