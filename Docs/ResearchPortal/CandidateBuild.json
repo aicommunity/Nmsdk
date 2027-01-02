@@ -1,0 +1,1096 @@
+{
+  "direct": {
+    "L11-L12": {
+      "cleanSystem": false,
+      "client": "11",
+      "direct": true,
+      "info": {
+        "client": {
+          "binaries": {
+            "compute": "7fd2338508f3936e1a22f88743b4911e663302abb605610958dee24a87c2d4ee",
+            "console": "769ff2c44f0d60602878dcc267287af9d1737616f5ddd7b9d93e63e07424526d",
+            "dispatcher": "4a4f92fc14c0d43f6da334467bdbc3f7be9c1f9a87c4a6953170f0d8a8bf2c0f",
+            "portal": "2f870f70613ddb380c30ccec6e91a688c06cfb615dfbf20f90906bb2f71356ea"
+          },
+          "files": 9,
+          "inputsSha256": "c588091ff17949c4c035faa326508d88b38feba8ff7d766913c56b195be5a2cc",
+          "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "scope": "build-test",
+          "version": "0.0.0.23"
+        },
+        "serve": {
+          "binaries": {
+            "compute": "7fd2338508f3936e1a22f88743b4911e663302abb605610958dee24a87c2d4ee",
+            "console": "769ff2c44f0d60602878dcc267287af9d1737616f5ddd7b9d93e63e07424526d",
+            "dispatcher": "4a4f92fc14c0d43f6da334467bdbc3f7be9c1f9a87c4a6953170f0d8a8bf2c0f",
+            "portal": "2f870f70613ddb380c30ccec6e91a688c06cfb615dfbf20f90906bb2f71356ea"
+          },
+          "files": 9,
+          "inputsSha256": "c588091ff17949c4c035faa326508d88b38feba8ff7d766913c56b195be5a2cc",
+          "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "scope": "build-test",
+          "version": "0.0.0.23"
+        }
+      },
+      "releaseAuthorized": false,
+      "reports": {
+        "client": {
+          "calculation": {
+            "columns": 9,
+            "errors": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "maxError": 0.0,
+            "outputs": {
+              "CSNM.Output.txt": "49c30ad38b6cefe3d166991d0e89a8a66c4d8228b36c3701b3f5ad7a5daf9ce2",
+              "IaF.Output.txt": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+              "PGenerator.Output.txt": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4"
+            },
+            "rows": 3200,
+            "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+            "unchanged": true
+          },
+          "checked": true,
+          "columns": 9,
+          "command": "e640fa25-a03b-4037-ba8c-a0ca9869a69a",
+          "commandsReused": true,
+          "filesSha256": "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+          "id": "13370278322901415785",
+          "local": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "profile": "18693729dc7e10a4e2ac41c8edaf46f71a9013a270b46a5eae59a8ba95bc075f",
+          "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "receipt": "a47b9221c023300a5bdca7e617fb982f9b2a65b0ac43b3faee483a8e95249c8c",
+          "received": {
+            "Data/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "Data/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "View/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "project.ini": "45b99835bf22de902804d452d47bd6cd689f404959f60f8654aff3a825090fe8"
+          },
+          "repeat": {
+            "engine": "769ff2c44f0d60602878dcc267287af9d1737616f5ddd7b9d93e63e07424526d",
+            "id": "5073333163968428536",
+            "receipt": "3df54916c0f3291f47ed3e42df355724ac27d6f8bba8dc1ed2ea7817cb8496d1",
+            "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+            "workspace": "67a377e9-d827-42b1-bf8d-4368d1cfa3db"
+          },
+          "resume": "bce7ffa6-15e4-4203-b33a-3be2bdd3c4d6",
+          "serverEngine": "769ff2c44f0d60602878dcc267287af9d1737616f5ddd7b9d93e63e07424526d",
+          "ticks": 3200,
+          "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "unavailable": true,
+          "waitedSeconds": 0,
+          "workspace": "2deedadc-cc5c-4749-8b21-f0b92a176f4e"
+        },
+        "serve": {
+          "files": {
+            "inputs.json": "7a88d5aaeca384947b8acfc3fd23c426cff1406c65b853c8e99fdc6ccc699bbc",
+            "receipt.json": "a47b9221c023300a5bdca7e617fb982f9b2a65b0ac43b3faee483a8e95249c8c",
+            "request.json": "d0ce18508999498b1b859318dd30d07b42ca285b1d9e518c512706ba0dd587e8",
+            "snapshot/Data/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Data/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/View/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/project.ini": "45b99835bf22de902804d452d47bd6cd689f404959f60f8654aff3a825090fe8",
+            "submission.json": "8db2eecfa0e56b6e4de73336b687215893878be68b9aeb1ed9528e4e8784d0f2"
+          },
+          "filesSha256": "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+          "id": "13370278322901415785",
+          "lock": "932890849a5c5bfcb876b59379cafeee056d0936e99bd7662b588ee7fd7aa379",
+          "marker": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "submissionPreserved": true,
+          "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "workerPreserved": true,
+          "workspace": "2deedadc-cc5c-4749-8b21-f0b92a176f4e"
+        }
+      },
+      "server": "12",
+      "snapshot": "9166c16f72a14bdcd17b7d782fa93bad702de36dc9f8ae1f718f18aba5799af2"
+    },
+    "W08-L12": {
+      "cleanSystem": false,
+      "client": "8",
+      "direct": true,
+      "info": {
+        "client": {
+          "binaries": {
+            "compute": "164da0a3dd8f4362b8c37da8d1cb7118d4106b2c811511400071aa9943bf921a",
+            "console": "73305290ebc7f3408b2b682062be7200f1f0dfbd4b5b972f744e21d1cf9518db",
+            "dispatcher": "41d48fb2ffd27423f72e7925be6a84f52ae409dd744e1184de3b3342d69c2562",
+            "portal": "61b285717814fadf1aa4b56f07d16ee4563398181bce67999bb350d54aa6b69b"
+          },
+          "files": 9,
+          "inputsSha256": "b30aa5d26bafcd6be33193f8da6ff998304d2914a0d517be49403dffb8545b9c",
+          "privateImage": "d2cc7b8827889048c108ac2b70efca709ec7c3e3beeb928552ba27b70f267114",
+          "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "scope": "build-test",
+          "version": "0.0.0.23"
+        },
+        "serve": {
+          "binaries": {
+            "compute": "7fd2338508f3936e1a22f88743b4911e663302abb605610958dee24a87c2d4ee",
+            "console": "769ff2c44f0d60602878dcc267287af9d1737616f5ddd7b9d93e63e07424526d",
+            "dispatcher": "4a4f92fc14c0d43f6da334467bdbc3f7be9c1f9a87c4a6953170f0d8a8bf2c0f",
+            "portal": "2f870f70613ddb380c30ccec6e91a688c06cfb615dfbf20f90906bb2f71356ea"
+          },
+          "files": 9,
+          "inputsSha256": "c588091ff17949c4c035faa326508d88b38feba8ff7d766913c56b195be5a2cc",
+          "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "scope": "build-test",
+          "version": "0.0.0.23"
+        }
+      },
+      "releaseAuthorized": false,
+      "reports": {
+        "client": {
+          "calculation": {
+            "columns": 9,
+            "errors": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "maxError": 0.0,
+            "outputs": {
+              "CSNM.Output.txt": "9a6559bf54b048ee01d22e3a745c4f9a2257094255ad87a157ffaf3e1b5def45",
+              "IaF.Output.txt": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+              "PGenerator.Output.txt": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+            },
+            "rows": 3200,
+            "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+            "unchanged": true
+          },
+          "checked": true,
+          "columns": 9,
+          "command": "0005dfc7-2823-4dbf-b206-34c75c0adb76",
+          "commandsReused": true,
+          "filesSha256": "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+          "id": "7142952042974768963",
+          "local": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "profile": "18693729dc7e10a4e2ac41c8edaf46f71a9013a270b46a5eae59a8ba95bc075f",
+          "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+          "receipt": "1ed2b39a5adcccb4a0c26421a15b432d565a6614196fdfc9bad91e04da8cec26",
+          "received": {
+            "Data/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "Data/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "View/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "project.ini": "45b99835bf22de902804d452d47bd6cd689f404959f60f8654aff3a825090fe8"
+          },
+          "repeat": {
+            "engine": "73305290ebc7f3408b2b682062be7200f1f0dfbd4b5b972f744e21d1cf9518db",
+            "id": "18035750348155907677",
+            "receipt": "1cd1145d5fc1c16403c64036598f9fba2b0b07dc64f4bd899fb466515a674bd7",
+            "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+            "workspace": "2a5cf4b8-a2f1-4e9d-b34d-42002054e662"
+          },
+          "resume": "7af38151-857d-49e4-bbe7-69c2a25a1817",
+          "serverEngine": "769ff2c44f0d60602878dcc267287af9d1737616f5ddd7b9d93e63e07424526d",
+          "ticks": 3200,
+          "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "unavailable": true,
+          "waitedSeconds": 2.0,
+          "workspace": "0b8ec362-c4cb-4ced-b75f-53d6714961ee"
+        },
+        "serve": {
+          "files": {
+            "inputs.json": "19c39f5203f81136ec250ccdd8b1551cc64b4caa848bdb5aca2f0806129e2f4e",
+            "receipt.json": "1ed2b39a5adcccb4a0c26421a15b432d565a6614196fdfc9bad91e04da8cec26",
+            "request.json": "8f41d76d151078905ab3a715202ea98833c5d16828989895307ee1cb9b7c2104",
+            "snapshot/Data/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+            "snapshot/Data/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+            "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+            "snapshot/View/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+            "snapshot/project.ini": "45b99835bf22de902804d452d47bd6cd689f404959f60f8654aff3a825090fe8",
+            "submission.json": "61771de3b1a9c560ed70913db1a953619ed069aa02e0d50d0b4e62383ece55a8"
+          },
+          "filesSha256": "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+          "id": "7142952042974768963",
+          "lock": "932890849a5c5bfcb876b59379cafeee056d0936e99bd7662b588ee7fd7aa379",
+          "marker": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "submissionPreserved": true,
+          "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+          "workerPreserved": true,
+          "workspace": "0b8ec362-c4cb-4ced-b75f-53d6714961ee"
+        }
+      },
+      "server": "12",
+      "snapshot": "9166c16f72a14bdcd17b7d782fa93bad702de36dc9f8ae1f718f18aba5799af2"
+    }
+  },
+  "manifestSha256": "73ceaea3e1d04b1c91d6442633358c9fcbf7c7c002e895dc2c4a07461285d229",
+  "pilots": {
+    "fig5": {
+      "binaries": {
+        "compute": "164da0a3dd8f4362b8c37da8d1cb7118d4106b2c811511400071aa9943bf921a",
+        "console": "73305290ebc7f3408b2b682062be7200f1f0dfbd4b5b972f744e21d1cf9518db",
+        "dispatcher": "41d48fb2ffd27423f72e7925be6a84f52ae409dd744e1184de3b3342d69c2562",
+        "portal": "61b285717814fadf1aa4b56f07d16ee4563398181bce67999bb350d54aa6b69b"
+      },
+      "browser": "chromium",
+      "cases": {
+        "D": {
+          "primary": {
+            "actor": "browser",
+            "changeTick": 2400,
+            "events": [
+              {
+                "model": "CSNM",
+                "tick": 817,
+                "timeMs": 102.180593712721
+              },
+              {
+                "model": "IaF",
+                "tick": 820,
+                "timeMs": 102.52247006841934
+              }
+            ],
+            "id": "1543645496789109656",
+            "matchesArchive": false,
+            "receiptSha256": "71bc438c12f41c2b3b6235700b75ad1785b45a1df55f053271fdc386795ddeb5",
+            "signals": {
+              "2399": 0,
+              "2400": 0.5,
+              "2401": 0.5,
+              "2402": 0.5,
+              "2403": 0.5,
+              "2404": 0.5,
+              "2405": 0.5,
+              "2406": 0.5,
+              "2407": 0.5,
+              "2408": 0
+            },
+            "traceSha256": "86a4f35f7fbac6c292b58036d0a37f7e7b97c502dceb30478325eaae9a1870bc"
+          },
+          "replay": {
+            "actor": "replay",
+            "changeTick": 2400,
+            "comparison": "match",
+            "events": [
+              {
+                "model": "CSNM",
+                "tick": 817,
+                "timeMs": 102.180593712721
+              },
+              {
+                "model": "IaF",
+                "tick": 820,
+                "timeMs": 102.52247006841934
+              }
+            ],
+            "id": "10025950740510214084",
+            "matchesArchive": false,
+            "receiptSha256": "13c38b7e0f9a73db86e6dd6062a1e52effd29a538f70c41b57b5f9051c79f23b",
+            "replayOf": "1543645496789109656",
+            "signals": {
+              "2399": 0,
+              "2400": 0.5,
+              "2401": 0.5,
+              "2402": 0.5,
+              "2403": 0.5,
+              "2404": 0.5,
+              "2405": 0.5,
+              "2406": 0.5,
+              "2407": 0.5,
+              "2408": 0
+            },
+            "traceSha256": "86a4f35f7fbac6c292b58036d0a37f7e7b97c502dceb30478325eaae9a1870bc"
+          }
+        },
+        "E": {
+          "primary": {
+            "actor": "browser",
+            "changeTick": 2401,
+            "events": [
+              {
+                "model": "CSNM",
+                "tick": 817,
+                "timeMs": 102.180593712721
+              },
+              {
+                "model": "IaF",
+                "tick": 820,
+                "timeMs": 102.52247006841934
+              },
+              {
+                "model": "CSNM",
+                "tick": 2417,
+                "timeMs": 302.1804257827461
+              },
+              {
+                "model": "IaF",
+                "tick": 2420,
+                "timeMs": 302.5222595089581
+              }
+            ],
+            "id": "6447198652714130301",
+            "matchesArchive": true,
+            "receiptSha256": "75e98d7b485070fd4d8584794c4b7808eac2ce03fb635300c367ebb175be2c42",
+            "signals": {
+              "2399": 0,
+              "2400": 1,
+              "2401": 1,
+              "2402": 1,
+              "2403": 1,
+              "2404": 1,
+              "2405": 1,
+              "2406": 1,
+              "2407": 1,
+              "2408": 0
+            },
+            "traceSha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+          },
+          "replay": {
+            "actor": "replay",
+            "changeTick": 2401,
+            "comparison": "match",
+            "events": [
+              {
+                "model": "CSNM",
+                "tick": 817,
+                "timeMs": 102.180593712721
+              },
+              {
+                "model": "IaF",
+                "tick": 820,
+                "timeMs": 102.52247006841934
+              },
+              {
+                "model": "CSNM",
+                "tick": 2417,
+                "timeMs": 302.1804257827461
+              },
+              {
+                "model": "IaF",
+                "tick": 2420,
+                "timeMs": 302.5222595089581
+              }
+            ],
+            "id": "10856990454275952148",
+            "matchesArchive": true,
+            "receiptSha256": "3249f74483a89fc6b77ce0f9866e74dcf6befc294ce7a9f33abc91234d3f57fb",
+            "replayOf": "6447198652714130301",
+            "signals": {
+              "2399": 0,
+              "2400": 1,
+              "2401": 1,
+              "2402": 1,
+              "2403": 1,
+              "2404": 1,
+              "2405": 1,
+              "2406": 1,
+              "2407": 1,
+              "2408": 0
+            },
+            "traceSha256": "11c241ac9a77db662b52a97567887f9e600edad032de2a85b508b11292f5f17e"
+          }
+        }
+      },
+      "status": "passed"
+    },
+    "interrupted": {
+      "binaries": {
+        "compute": "7fd2338508f3936e1a22f88743b4911e663302abb605610958dee24a87c2d4ee",
+        "console": "769ff2c44f0d60602878dcc267287af9d1737616f5ddd7b9d93e63e07424526d",
+        "dispatcher": "4a4f92fc14c0d43f6da334467bdbc3f7be9c1f9a87c4a6953170f0d8a8bf2c0f",
+        "portal": "2f870f70613ddb380c30ccec6e91a688c06cfb615dfbf20f90906bb2f71356ea"
+      },
+      "calculation": {
+        "columns": 9,
+        "errors": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "outputs": {
+          "CSNM.Output.txt": "49c30ad38b6cefe3d166991d0e89a8a66c4d8228b36c3701b3f5ad7a5daf9ce2",
+          "IaF.Output.txt": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+          "PGenerator.Output.txt": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4"
+        },
+        "rows": 3200,
+        "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+        "unchanged": true
+      },
+      "original": "7102724206267050207",
+      "rejected": [
+        "server_unavailable",
+        "run_already_finished",
+        "result_unavailable"
+      ],
+      "replacement": "5429813852318206347",
+      "request": "486d4995013dcbd205c79ae482271c415204f445e131c3083de6ca93d2693832",
+      "restarts": 2,
+      "runs": [
+        {
+          "created": "2027-01-02T01:04:27.646Z",
+          "desired": "run",
+          "id": "5429813852318206347",
+          "ns": 2,
+          "owner": "151",
+          "parentOwner": "",
+          "parentReceiptSha256": "",
+          "parentRun": "",
+          "receiptSha256": "68442da4a2e4c162af28a13820fc6927c37c61c42782e29d6f86074ae42b39a4",
+          "state": "completed",
+          "ticks": 3200
+        },
+        {
+          "created": "2027-01-02T01:04:20.148Z",
+          "desired": "pause",
+          "id": "7102724206267050207",
+          "ns": 2,
+          "owner": "151",
+          "parentOwner": "",
+          "parentReceiptSha256": "",
+          "parentRun": "",
+          "receiptSha256": "",
+          "state": "failed",
+          "ticks": 0
+        }
+      ],
+      "status": "passed"
+    },
+    "iris": {
+      "browser": "firefox",
+      "dispatcher": "41d48fb2ffd27423f72e7925be6a84f52ae409dd744e1184de3b3342d69c2562",
+      "elapsed": 1722.2649999998976,
+      "engine": "73305290ebc7f3408b2b682062be7200f1f0dfbd4b5b972f744e21d1cf9518db",
+      "id": "37f8b88d-2129-4c0f-acf5-91ade9039e59",
+      "measurement": {
+        "actor": "browser",
+        "decisions": 2100,
+        "engineSha256": "73305290ebc7f3408b2b682062be7200f1f0dfbd4b5b972f744e21d1cf9518db",
+        "equalTotals": {
+          "changed": [
+            54,
+            57,
+            73,
+            78,
+            94,
+            134
+          ],
+          "errors": 12,
+          "stages": [
+            4,
+            5
+          ]
+        },
+        "first61": 6,
+        "inputs": {
+          "Interface.xml": "82e0e8b57dd5027bb5f23e5c75e7f3795c8ed965a7d49f7e08b648d41c19a5dc",
+          "Model_00.xml": "91d1aee3487423cc0946adf4a27097b4c8720363e261ce46cd900983048c224f",
+          "Parameters_00.xml": "7f999ab0d81f5c804327d66d606147dd31edf540a64ddb526105ff55035de4ef",
+          "README.md": "5a16e9374ea94c61043dff8f543a146265e0bed2de7b38707737e1aa57e6b5a4",
+          "input_data.txt": "6d159c091b6d4c0c7f5345d303bb04f194bbff076af4f66ce6e056d05e154e75",
+          "project.ini": "f4dff4d2567d0273e7113850ff9c13aea9d035f73d2b1c055ad0ee8fef251ff1"
+        },
+        "lost51": 9,
+        "outputs": {
+          "output_data1.txt": "7836c6982a5b8c248c73b1ed171aae46b1a3b7502050cf05fad53a46c361f321",
+          "output_data10.txt": "c036073531979e360542eeec5e7c88ad531e7e201d8458e236bac3b4e4cc8cbe",
+          "output_data11.txt": "c6acc80f0bc2bd4dc8f7f55f3dd35ccc0758e3989684a7fa49631aab844ec06b",
+          "output_data12.txt": "c5c1afa2d59923b9f1f4747bcf74315fca519a406ff975c6f5de47e2a8e3ca15",
+          "output_data13.txt": "303336acb1f34309f0379358e209598fda0a53651299bd48dd276d8c2a6f87ef",
+          "output_data14.txt": "047272a5c8240a4286ef5189ab82f4acc536b263a1eedbd53462bddcdebab505",
+          "output_data2.txt": "8c0086afef97d5fe0579c1a8c6b0cc5f5cd7d58f300cbe5807cbe70c1f5cd5e7",
+          "output_data3.txt": "6c063857766ec3b2a28022a5c2e749f9a157a160370609297422979ecf5b6e26",
+          "output_data4.txt": "0105d85a2e14cfc4817f5fe7ba02c40c1b6a276622a0c578fedf20b4f718229e",
+          "output_data5.txt": "607a7485f8a261a28b530851b53b82bd13efc4283b698788a64b6107d78baa36",
+          "output_data6.txt": "9ae3e22ef3956fa699be3b8880bbce70542f94aeb527ca667a9322da84077026",
+          "output_data7.txt": "5de288480dca6b5bcd924afb3510bb1a6db39b0f0ee48b2c95d4d6e35ad481b1",
+          "output_data8.txt": "49e3f0ed5901c3bcb26aa5527e2296516602a1d89c3f40e2e239bf1c36989d6a",
+          "output_data9.txt": "9f17908ccd1901ac088a3923e0736085eda9c4f260c583ffbea8ca0cd2a285f4"
+        },
+        "profileSha256": "a31cdd026679f297deb594cadb10557544fca56b6063154b4b7d7efcb44814ab",
+        "publishedErrors": [
+          28,
+          20,
+          13,
+          12,
+          12,
+          8,
+          10,
+          18,
+          26,
+          37,
+          43,
+          49,
+          50,
+          43
+        ],
+        "receiptSha256": "9122625f55e508f7a432f20568aca31adf875c6c7c6e000ac7e5fffb4e1dbf8f",
+        "recordsSha256": "79d93a191938afe9701306d75a9bb81fcd8c520249f149037dd83c675d310b31",
+        "requestSha256": "9e47ea7823b118d171fdc18640b5dd2c6d64e6bba8e4f5abdec93421dc63bdde",
+        "runId": "37f8b88d-2129-4c0f-acf5-91ade9039e59",
+        "structures": 140
+      },
+      "messages": [
+        {
+          "action": "irisStart",
+          "after": "",
+          "command": "37f8b88d-2129-4c0f-acf5-91ade9039e59",
+          "queue": "77a2ca87f79ac6ab9feee075c91fb829cfbb226739a2e53b34217112e1a30d10"
+        },
+        {
+          "action": "irisStart",
+          "after": "",
+          "command": "37f8b88d-2129-4c0f-acf5-91ade9039e59",
+          "queue": "77a2ca87f79ac6ab9feee075c91fb829cfbb226739a2e53b34217112e1a30d10"
+        }
+      ],
+      "portal": "61b285717814fadf1aa4b56f07d16ee4563398181bce67999bb350d54aa6b69b",
+      "queue": "77a2ca87f79ac6ab9feee075c91fb829cfbb226739a2e53b34217112e1a30d10",
+      "run": {
+        "actor": "browser",
+        "engineSha256": "73305290ebc7f3408b2b682062be7200f1f0dfbd4b5b972f744e21d1cf9518db",
+        "id": "37f8b88d-2129-4c0f-acf5-91ade9039e59",
+        "partial": 0,
+        "profileSha256": "a31cdd026679f297deb594cadb10557544fca56b6063154b4b7d7efcb44814ab",
+        "receiptSha256": "9122625f55e508f7a432f20568aca31adf875c6c7c6e000ac7e5fffb4e1dbf8f",
+        "stages": [
+          {
+            "D": [
+              6,
+              11,
+              9,
+              10,
+              1
+            ],
+            "S": [
+              13,
+              21,
+              18,
+              20,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000001110111010010101100011011111100000111010010001110000000000000000000000000001000101010000000100000000"
+          },
+          {
+            "D": [
+              7,
+              12,
+              10,
+              11,
+              1
+            ],
+            "S": [
+              15,
+              22,
+              20,
+              21,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000001110111011010111110001111111100010111110011011110100000000000000000100000000000101010000000100000000"
+          },
+          {
+            "D": [
+              8,
+              13,
+              11,
+              12,
+              1
+            ],
+            "S": [
+              17,
+              24,
+              21,
+              22,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000001110111011011111110101111111111010101111111011110100000000000000000100000000000001010000000000000000"
+          },
+          {
+            "D": [
+              9,
+              14,
+              12,
+              13,
+              1
+            ],
+            "S": [
+              18,
+              25,
+              22,
+              24,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000001110111111011111010101111111111110001111111011111100000000000000000100000000000001010000000000000000"
+          },
+          {
+            "D": [
+              10,
+              15,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              20,
+              26,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000001111110111011111010101011110111110001111111111111100000000000000000100000000000001000000000000000000"
+          },
+          {
+            "D": [
+              11,
+              16,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              21,
+              27,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111110001111111111111100000000000000000100000001000001000000000000000000"
+          },
+          {
+            "D": [
+              12,
+              17,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              22,
+              28,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111110001111111111111100000000000000000100000001000101010000000000000000"
+          },
+          {
+            "D": [
+              13,
+              18,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              24,
+              29,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000001111111111111111011101111111111111001111111111111100100000001010001100000111100101010001010000000000"
+          },
+          {
+            "D": [
+              14,
+              19,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              25,
+              30,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000000111111111111111011101111111111111001111111111111100110000011110001100100111110100010001110001000100"
+          },
+          {
+            "D": [
+              15,
+              20,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              26,
+              31,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000000011110111111110011101111111111111001111111111111100111100111110001101100111111100011001110001001101"
+          },
+          {
+            "D": [
+              16,
+              21,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              27,
+              32,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000000001110101111110011101110001111111000111111111111101111000111110001001100111111000111001110011001101"
+          },
+          {
+            "D": [
+              17,
+              22,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              28,
+              33,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000000001010101101110011100100001111111000101101110101101111000101110001001100110111000111001110011001101"
+          },
+          {
+            "D": [
+              18,
+              21,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              29,
+              32,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000000001010101101110110100100000111111100001101110101101111000011110001001100110111000111001110011001101"
+          },
+          {
+            "D": [
+              17,
+              21,
+              13,
+              14,
+              1
+            ],
+            "S": [
+              28,
+              32,
+              24,
+              25,
+              1
+            ],
+            "bits": "000000000000000000000000000000000000000000000000000001110101111110111101110001111111000111111110101101111000111110001001100110111000111001110011001101"
+          }
+        ],
+        "state": "completed"
+      },
+      "screenshots": {
+        "consent-320.png": "670fb57ce21d0ba3766c431d039a0516a984f97c830d558f834336e02dfb0f69",
+        "live-1360.png": "d14c613b266b9f4b45b2fc3c7cb7a1c7f02f5b018aa3baada5d5f33f8eb23044",
+        "live-320.png": "26647daee0c7257c8c5ad9e7720ba98a926054bacbf422721287ac24847ab4eb",
+        "result-1360.png": "ce981a262e70152a88f4ad7629bf73861bc730404365b475bba8319d435e7896",
+        "result-320.png": "e98ce189230c9264f27612507874e12ffc7dd63d78dd7c05d3ac7965f3db3fc0"
+      },
+      "status": "passed"
+    },
+    "missingReceipt": {
+      "chromium": {
+        "binaries": {
+          "compute": "164da0a3dd8f4362b8c37da8d1cb7118d4106b2c811511400071aa9943bf921a",
+          "console": "73305290ebc7f3408b2b682062be7200f1f0dfbd4b5b972f744e21d1cf9518db",
+          "dispatcher": "41d48fb2ffd27423f72e7925be6a84f52ae409dd744e1184de3b3342d69c2562",
+          "portal": "61b285717814fadf1aa4b56f07d16ee4563398181bce67999bb350d54aa6b69b"
+        },
+        "runs": [
+          {
+            "created": "2027-01-02T01:21:46.270Z",
+            "desired": "run",
+            "id": "9259225166482612602",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "",
+            "state": "failed",
+            "ticks": 3200
+          }
+        ],
+        "status": "passed",
+        "views": [
+          {
+            "member": "151",
+            "text": "\u041c\u043e\u0439 \u0440\u0430\u0441\u0447\u0451\u0442 \u00b7 2 \u0441\u0435\u0433\u043c\u0435\u043d\u0442\u0430\n02.01.2027, 04:21:46\n\u2116 9259225166482612602\n\u041e\u0448\u0438\u0431\u043a\u0430\n3200 / 3 200 \u0442\u0430\u043a\u0442\u043e\u0432 \u00b7 400,000 \u043c\u0441. \u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u043d\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043d. \u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u044c \u044d\u0442\u043e\u0442 \u0440\u0430\u0441\u0447\u0451\u0442 \u043d\u0435\u043b\u044c\u0437\u044f. \u0414\u043b\u044f \u043d\u043e\u0432\u043e\u0433\u043e \u0437\u0430\u043f\u0443\u0441\u043a\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u044b \u0438 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 \u00ab\u041f\u043e\u0434\u0433\u043e\u0442\u043e\u0432\u0438\u0442\u044c \u0440\u0430\u0441\u0447\u0451\u0442\u00bb.",
+            "width": 320
+          },
+          {
+            "member": "152",
+            "text": "\u0423\u0447\u0430\u0441\u0442\u043d\u0438\u043a 151 \u00b7 2 \u0441\u0435\u0433\u043c\u0435\u043d\u0442\u0430\n02.01.2027, 04:21:46\n\u2116 9259225166482612602\n\u041e\u0448\u0438\u0431\u043a\u0430\n3200 / 3 200 \u0442\u0430\u043a\u0442\u043e\u0432 \u00b7 400,000 \u043c\u0441. \u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u043d\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043d. \u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u044c \u044d\u0442\u043e\u0442 \u0440\u0430\u0441\u0447\u0451\u0442 \u043d\u0435\u043b\u044c\u0437\u044f.",
+            "width": 1360
+          }
+        ]
+      },
+      "firefox": {
+        "binaries": {
+          "compute": "164da0a3dd8f4362b8c37da8d1cb7118d4106b2c811511400071aa9943bf921a",
+          "console": "73305290ebc7f3408b2b682062be7200f1f0dfbd4b5b972f744e21d1cf9518db",
+          "dispatcher": "41d48fb2ffd27423f72e7925be6a84f52ae409dd744e1184de3b3342d69c2562",
+          "portal": "61b285717814fadf1aa4b56f07d16ee4563398181bce67999bb350d54aa6b69b"
+        },
+        "runs": [
+          {
+            "created": "2027-01-02T01:21:53.920Z",
+            "desired": "run",
+            "id": "7593713349451138288",
+            "ns": 2,
+            "owner": "151",
+            "parentOwner": "",
+            "parentReceiptSha256": "",
+            "parentRun": "",
+            "receiptSha256": "",
+            "state": "failed",
+            "ticks": 3200
+          }
+        ],
+        "status": "passed",
+        "views": [
+          {
+            "member": "151",
+            "text": "\u041c\u043e\u0439 \u0440\u0430\u0441\u0447\u0451\u0442 \u00b7 2 \u0441\u0435\u0433\u043c\u0435\u043d\u0442\u0430\n02.01.2027, 04:21:53\n\u2116 7593713349451138288\n\u041e\u0448\u0438\u0431\u043a\u0430\n3200 / 3 200 \u0442\u0430\u043a\u0442\u043e\u0432 \u00b7 400,000 \u043c\u0441. \u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u043d\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043d. \u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u044c \u044d\u0442\u043e\u0442 \u0440\u0430\u0441\u0447\u0451\u0442 \u043d\u0435\u043b\u044c\u0437\u044f. \u0414\u043b\u044f \u043d\u043e\u0432\u043e\u0433\u043e \u0437\u0430\u043f\u0443\u0441\u043a\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u044b \u0438 \u043d\u0430\u0436\u043c\u0438\u0442\u0435 \u00ab\u041f\u043e\u0434\u0433\u043e\u0442\u043e\u0432\u0438\u0442\u044c \u0440\u0430\u0441\u0447\u0451\u0442\u00bb.",
+            "width": 320
+          },
+          {
+            "member": "152",
+            "text": "\u0423\u0447\u0430\u0441\u0442\u043d\u0438\u043a 151 \u00b7 2 \u0441\u0435\u0433\u043c\u0435\u043d\u0442\u0430\n02.01.2027, 04:21:53\n\u2116 7593713349451138288\n\u041e\u0448\u0438\u0431\u043a\u0430\n3200 / 3 200 \u0442\u0430\u043a\u0442\u043e\u0432 \u00b7 400,000 \u043c\u0441. \u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u043d\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043d. \u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u044c \u044d\u0442\u043e\u0442 \u0440\u0430\u0441\u0447\u0451\u0442 \u043d\u0435\u043b\u044c\u0437\u044f.",
+            "width": 1360
+          }
+        ]
+      }
+    }
+  },
+  "releaseAuthorized": false,
+  "scope": "build-test",
+  "source": {
+    "assets": [
+      2408,
+      2414
+    ],
+    "base": "a0a86ea2579f4a8c667ea7292ad6807e1a396c18",
+    "bytes": 24071247,
+    "count": 4355,
+    "policyLF": "c9b6d1d74c46eb310de15173b517c737967af3349a73742c980648bb5862665d",
+    "sha256": "9166c16f72a14bdcd17b7d782fa93bad702de36dc9f8ae1f718f18aba5799af2",
+    "submodules": {
+      "Bin": "ff8428c53d6294b3df23e9e8641237e654ff53b5",
+      "Libraries/Nmsdk-MotionControlLib": "6e822bcd16481a172a300dd24b9635e1eec90984",
+      "Libraries/Nmsdk-PulseLib": "4ec2ee09b4b45c300f896e7150173c46279c2077",
+      "Libraries/Rdk-BasicLib": "4b1d5c5010dec6e9f716a650c55aee743d7b2cf4",
+      "Libraries/Rdk-CvBasicLib": "1bdfbb499d06a6c849d62d2fc8ea761735be8f2f",
+      "Libraries/Rdk-HardwareLib": "4561d18d508f833dadbd6a6df6c2eb508a743de0",
+      "Rdk": "22c4efb35ca293632cd2d0012a023d6fe3c7949b"
+    },
+    "version": "0.0.0.23"
+  },
+  "systems": {
+    "linux": {
+      "identity": {
+        "images": {
+          "developer/NeuroModeler": {
+            "bytes": 37941088,
+            "sha256": "f15b376fe421489954f139750a945e725e707b55f29e27b11c6de7cab33f8987"
+          },
+          "developer/NeuroModelerCompute": {
+            "bytes": 1151936,
+            "sha256": "0a2846bb4817d274b8c32a97dd0abb4e231eaeaf064c606c79b36a9868366524"
+          },
+          "developer/NeuroModelerConsole": {
+            "bytes": 20988192,
+            "sha256": "f134d636e94c12995336dbb978a31df5a8eac445e7df6e8f712e1c1f7011c762"
+          },
+          "developer/NeuroModelerCourseCompute": {
+            "bytes": 636728,
+            "sha256": "7c6c32c7c6976d1b627894539ddd830c19a1d55b1dcd6bc49a12178b88d26a39"
+          },
+          "developer/NeuroModelerDispatcher": {
+            "bytes": 1302080,
+            "sha256": "2230dd039ed8d43d54a672f19bb176b76a439c802b1d2b48fa8ed57cf5d6dcbc"
+          },
+          "developer/NeuroModelerPortal": {
+            "bytes": 4237528,
+            "sha256": "7cd66f318ea861bb412176ae8c52e937b6d12d2e1f5e8457126f57ec0ac46a29"
+          },
+          "installer/NeuroModelerSetup": {
+            "bytes": 795592,
+            "sha256": "08a119511506ee8730b57052887ef0cbd91a7736c5112b1311f7fc46ba46c158"
+          },
+          "launcher/NeuroModelerLauncher": {
+            "bytes": 364152,
+            "sha256": "36fbb813dda2ea9100cfd3f094461873a58b7ea2958049f8352a453029bd0bb5"
+          },
+          "modular/NeuroModelerPortal": {
+            "bytes": 3515344,
+            "sha256": "869fbbe07f65dc6bc475e1178b76d4bc3cff54b0ec59240397b8696a4ffe2fc2"
+          },
+          "standard/NeuroModeler": {
+            "bytes": 37859272,
+            "sha256": "f0498a327ddd398e2ee824e1e6e4b017422da3247a039d6043469c372cd1e5e4"
+          },
+          "standard/NeuroModelerCompute": {
+            "bytes": 1151936,
+            "sha256": "7fd2338508f3936e1a22f88743b4911e663302abb605610958dee24a87c2d4ee"
+          },
+          "standard/NeuroModelerConsole": {
+            "bytes": 20910464,
+            "sha256": "769ff2c44f0d60602878dcc267287af9d1737616f5ddd7b9d93e63e07424526d"
+          },
+          "standard/NeuroModelerDispatcher": {
+            "bytes": 1302080,
+            "sha256": "4a4f92fc14c0d43f6da334467bdbc3f7be9c1f9a87c4a6953170f0d8a8bf2c0f"
+          },
+          "standard/NeuroModelerPortal": {
+            "bytes": 4237528,
+            "sha256": "2f870f70613ddb380c30ccec6e91a688c06cfb615dfbf20f90906bb2f71356ea"
+          }
+        },
+        "schema": 1,
+        "snapshot": "9166c16f72a14bdcd17b7d782fa93bad702de36dc9f8ae1f718f18aba5799af2",
+        "system": "linux",
+        "version": "0.0.0.23"
+      },
+      "librariesFromFull": "404cfd153e9d4b37496a388e1ce291da837e5551cb16c54458bceee5823dcf5c",
+      "manifest": "e7b7ce5aee30ce9a8bb71a4ae29a286170ae1470e568074562605711aecc6af5",
+      "summarySha256": "1b9acd9e37bf7bce6088d909182da96871630689939ab0bcf9f2e15bed9cfda9",
+      "tests": {
+        "developer": [
+          "Paths",
+          "Portal",
+          "Registry",
+          "Rejections",
+          "Resources",
+          "Stdp"
+        ],
+        "standard": [
+          "Paths",
+          "Portal",
+          "Registry",
+          "Rejections",
+          "Resources",
+          "Stdp"
+        ]
+      }
+    },
+    "windows": {
+      "identity": {
+        "images": {
+          "developer/NeuroModeler": {
+            "bytes": 17598464,
+            "sha256": "5cf4a1a3b58e4707391da2b192d673233e4c03b39becd4699dfff13b8e805c01"
+          },
+          "developer/NeuroModelerCompute": {
+            "bytes": 535040,
+            "sha256": "eb856fb3998540b4a6f7a28482e8a1cd33f60372804293bde0e96e87ab20bcee"
+          },
+          "developer/NeuroModelerConsole": {
+            "bytes": 8928256,
+            "sha256": "34a5a6958489d9c218a1cdc7df69b8a8d6a699d2a13960eae07098a91de25538"
+          },
+          "developer/NeuroModelerCourseCompute": {
+            "bytes": 152064,
+            "sha256": "ceb2b4c7cc488eee5ed53e1fd85b3714818ab64afcf5a41ea79175e0f9f88c01"
+          },
+          "developer/NeuroModelerDispatcher": {
+            "bytes": 753152,
+            "sha256": "6be9666bb5d3648a08918009b66209cbd1690a2e9813903aa1ac250a9ce453bd"
+          },
+          "developer/NeuroModelerPortal": {
+            "bytes": 3728384,
+            "sha256": "ca755e08f5352b4341bb7a9cda7928f6cede9e767bf87bbf4098cb084c068ac3"
+          },
+          "installer/NeuroModelerSetup": {
+            "bytes": 817152,
+            "sha256": "b3abffb05461944ca997127bb4dfced0a67c0efe44aca3bfc419f78ec19a23db"
+          },
+          "launcher/NeuroModelerLauncher": {
+            "bytes": 417792,
+            "sha256": "1290c7a89f9d1b5c7e6899380597008ac23ecc4d6ad0ecfbdcb443e6134d9bad"
+          },
+          "modular/NeuroModelerPortal": {
+            "bytes": 3013120,
+            "sha256": "68ccb2d4863af8e968b33b45c2e021631efece6c5eafdb5065308baea6f8af60"
+          },
+          "standard/NeuroModeler": {
+            "bytes": 17583616,
+            "sha256": "6c135fe23ba7b39ea01608ba5a0d610071df2030dc22bb990a182458b4d4efa2"
+          },
+          "standard/NeuroModelerCompute": {
+            "bytes": 535040,
+            "sha256": "164da0a3dd8f4362b8c37da8d1cb7118d4106b2c811511400071aa9943bf921a"
+          },
+          "standard/NeuroModelerConsole": {
+            "bytes": 8913408,
+            "sha256": "73305290ebc7f3408b2b682062be7200f1f0dfbd4b5b972f744e21d1cf9518db"
+          },
+          "standard/NeuroModelerDispatcher": {
+            "bytes": 753152,
+            "sha256": "41d48fb2ffd27423f72e7925be6a84f52ae409dd744e1184de3b3342d69c2562"
+          },
+          "standard/NeuroModelerPortal": {
+            "bytes": 3728384,
+            "sha256": "61b285717814fadf1aa4b56f07d16ee4563398181bce67999bb350d54aa6b69b"
+          }
+        },
+        "schema": 1,
+        "snapshot": "9166c16f72a14bdcd17b7d782fa93bad702de36dc9f8ae1f718f18aba5799af2",
+        "system": "windows",
+        "version": "0.0.0.23"
+      },
+      "librariesFromFull": "605532c5746277a320057da926d91974ad9416e052b91bfaaccd343f31307a7c",
+      "manifest": "d2cc7b8827889048c108ac2b70efca709ec7c3e3beeb928552ba27b70f267114",
+      "summarySha256": "ef876f81a95917b9a163f404b7e8405ca2665a7e3ff9338be4332addfc9ff671",
+      "tests": {
+        "developer": [
+          "Paths",
+          "Portal",
+          "Registry",
+          "Rejections",
+          "Resources",
+          "Stdp"
+        ],
+        "standard": [
+          "Paths",
+          "Portal",
+          "Registry",
+          "Rejections",
+          "Resources",
+          "Stdp"
+        ]
+      }
+    }
+  }
+}

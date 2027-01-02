@@ -182,6 +182,20 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 
 Ранее приведённые числа 6 400 относятся к исходным проверкам. После изменения Rdk `1cb8792e` [сверили по 3 200 точек](ResultChanges.md#что-изменилось-в-графиках) каждой кривой без предварительного объединения пар. На Windows использовали Qt 5. На Linux с Qt 6 пересобрали адаптер графика с новым заголовком и связали проверочную программу с остальными объектными файлами 0.0.0.22. Проверки выполнены вне экрана. Отдельно в закрытом рабочем столе Windows через меню задали 3 200 шагов, перешли к графикам и вернулись по F6. Обе кривые закончились на 0,399875 с. При коэффициентах Qt 1,25 и 1,5625 все шесть снятых рамок окон в каждом запуске находились в границах рабочей области. Коэффициент 1,5625 получен дополнительным множителем 1,25 при системном масштабе 125%.
 
+### Сквозная проверка версии 0.0.0.23
+
+Два экспорта коммита `a0a86ea257` дали одинаковый архив из 4 355 файлов. В него вошли исправления графиков Rdk и уведомления о результате без подтверждения. На W08 и L12 сверили метки 14 программ для каждой платформы. В каждой из четырёх сборок (обычная и Developer на двух платформах) прошли по шесть проверок PublicProfile. В журналах сборки Windows остались 90 строк с предупреждениями для обычной версии, 91 для Developer и 14 для модульного портала. В Linux в каждом журнале PublicImages зарегистрировано 50 предупреждений, ещё два при настройке.
+
+В [протоколе](CandidateBuild.json) поля `direct` и `pilots` разделяют прямую передачу и локальные эксперименты. В сетевых проверках и браузере использовали программы обычной версии из нового архива, библиотеки и настройки из Full 0.0.0.21. Эти проверки не заменяют установку итоговой версии.
+
+1. На L11 и W08 получили с L12 проект Fig5 с двумя сегментами. После перезапуска службы и повторного запуска скачанной модели на обоих клиентах точно совпали все 3 200 строк по девять значений. Входные файлы остались без изменений.
+2. При прерывании консоли в Linux исходный расчёт сохранился со статусом ошибки. После двух перезапусков службы в истории остались ровно две записи. Новый расчёт завершился и совпал с сетевой записью. В Windows через Chromium и Firefox проверили копию проекта без подтверждения результата. Даже при 3 200 выполненных тактах оба участника увидели ошибку. Подсказку о новом запуске получил только владелец.
+3. Из курса в Chromium запустили [варианты D и E](Fig5Pilot.md). При изменении амплитуды на такте 2 400 второй импульс имел амплитуду 0,5. На такте 2 401 команда пришла после начала импульса, его амплитуда осталась равной 1. В первом случае обе модели ответили только на первый импульс, во втором каждая ответила на оба. Повтор каждого варианта воспроизвёл его двоичную запись.
+
+4. После Fig5 в Firefox провели все 14 этапов [Iris2022](IrisPilot.md) за 28 мин 42 с с момента начала наблюдения за вычислением. После потери первого ответа повторили тот же запрос и получили один расчёт. Для каждого этапа прочитали выходной файл и сверили его с квитанцией диспетчера. Совпали 14 итогов из таблицы статьи, 2 100 ответов и 140 значений структуры из дополнительных протоколов. Это проверка реконструкции на тех же данных. Для оценки обобщения нужна независимая выборка.
+
+Из корня репозитория выполните `python -B -m unittest discover -s Packaging -p test_candidate_pilots.py` и `python -B -m unittest discover -s Packaging -p test_network_pair.py`. Первая команда сопоставляет сохранённые результаты с опорными данными и проверяет обработку прерываний. Вторая связывает сетевые протоколы с версиями программ. Обе команды работают без запуска расчётов.
+
 ### Что остаётся проверить
 
 Нужны успешные прямые испытания с Windows в роли сервера, повторное прохождение на согласованных итоговых версиях, проверка графиков и самостоятельно открытого проекта на физических экранах. Пакеты испытывались без участия исследователя. Приёмка зависит от этапа 14.
@@ -189,6 +203,8 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 [Средства проверки](../../Packaging/Network.md) нужны для нового прогона. Команда `python -B -m unittest discover -s Packaging -p test_network_pair.py` сверяет уже зафиксированные протоколы и намеренные расхождения, без сетевых подключений.
 
 ## EN
+
+[Build 0.0.0.23](CandidateBuild.json) used one snapshot for both platforms. Each of the four standard and Developer builds passed six profile checks. Direct transfers from a Linux server to Linux and Windows clients reproduced all 28,800 values after service restart. Chromium repeated the two Fig5 interventions exactly. The interruption trial retained the failed job and one distinct successful job. Chromium and Firefox flagged missing confirmation despite a full tick count. Tests used libraries from Full 0.0.0.21 on provisioned systems. After Fig5, a full Firefox Iris2022 series matched the 14 published error totals and the supplementary records for 2,100 decisions and 140 structural values. The same data were used for reconstruction.
 
 [Worker loss and missing receipts](WorkerLoss.json) were tested separately. On Linux, loss of a paused console while the service was down left a failed job. Replaying its command returned the original ID. A new submission completed, and both records survived another restart. On Windows, Chromium and Firefox showed a warning and no result actions for a 3,200-tick job in a copied store without its receipt. A full tick count alone does not establish a verified result.
 
