@@ -1,0 +1,334 @@
+{
+  "cleanSystem": false,
+  "direct": true,
+  "info": {
+    "151": {
+      "binaries": {
+        "compute": "108456c7fb87e273002d7af475073f527d11a9d315423d0096d971f9677886c7",
+        "console": "f56b1f5587711b8f782e0d906c932aabd3f0a6a3440d106a9c644fe18cfb0ec4",
+        "dispatcher": "74c59320c6949c666499c671edde5a3ef8bcc415990d9ec2a9a215bf2240a1ea",
+        "portal": "cfbda9c8f812618e92b547e971807e4be2ef3981e86ed853005d0b6af573b2ac"
+      },
+      "files": 142,
+      "manifestSha256": "5b21080264ea2296b41edd77a598120fdae00fcde73b90971e280979cee92084",
+      "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+      "scope": "Full component copy",
+      "version": "0.0.0.25"
+    },
+    "152": {
+      "binaries": {
+        "compute": "0f136a8dcfab23f18431c473a078da2c4580582c513e49e5bb124aaa5955ce5f",
+        "console": "066fdd5fbdb6134d1d7ba2e10827cbdbfaeabe817a127177ff3845ea2b64951e",
+        "dispatcher": "282391e5f449dad54038341545f4aa3a39efba4c45ac56d1b34ea6c71d119459",
+        "portal": "008bbdfbb54cc9f7ca3aefa9550f3c6230c58c6c640e1f262587d4265bee8277"
+      },
+      "files": 173,
+      "manifestSha256": "60843cb22f46f426c2fbf70ef5c72e88cb31b1512e9892ab0b9d80c4bd58a1f4",
+      "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+      "scope": "Full component copy",
+      "version": "0.0.0.25"
+    },
+    "server": {
+      "binaries": {
+        "compute": "108456c7fb87e273002d7af475073f527d11a9d315423d0096d971f9677886c7",
+        "console": "f56b1f5587711b8f782e0d906c932aabd3f0a6a3440d106a9c644fe18cfb0ec4",
+        "dispatcher": "74c59320c6949c666499c671edde5a3ef8bcc415990d9ec2a9a215bf2240a1ea",
+        "portal": "cfbda9c8f812618e92b547e971807e4be2ef3981e86ed853005d0b6af573b2ac"
+      },
+      "files": 142,
+      "manifestSha256": "5b21080264ea2296b41edd77a598120fdae00fcde73b90971e280979cee92084",
+      "project": "2c1429c6cd74845bb2eb481381e53670c7573cb3eafcfd892d377351df20279f",
+      "scope": "Full component copy",
+      "version": "0.0.0.25"
+    }
+  },
+  "nodes": {
+    "151": "15",
+    "152": "12",
+    "server": "8"
+  },
+  "releaseAuthorized": false,
+  "reports": {
+    "151": {
+      "difference": 0.004500769517913637,
+      "initial": {
+        "created": "2027-01-02T10:35:01.027Z",
+        "desired": "pause",
+        "id": "4573793086498441120",
+        "ns": 2,
+        "owner": "151",
+        "parentOwner": "",
+        "parentReceiptSha256": "",
+        "parentRun": "",
+        "receiptSha256": "",
+        "state": "paused",
+        "ticks": 0
+      },
+      "offline": "server_timeout",
+      "owner": "151",
+      "peerSnapshot": "b5f10fc9d534bbbdb366b4da6bb75e73fb44700e7fd09af8a8053f3a88237619",
+      "repeat": {
+        "columns": 9,
+        "errors": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "outputs": {
+          "CSNM.Output.txt": "d49ffe495bb8d2b539350c18ef8d40da5e7dfe00508e0848e9984ea6b6b04f14",
+          "IaF.Output.txt": "5c99416194aa23462aedca551c7bd6c2221113de798cf7b94995578b2ad3fc5d",
+          "PGenerator.Output.txt": "b0dbe7408937dcde673a84732e57dd973eb5dcff890861cd21719384cff6e92c"
+        },
+        "rows": 3200,
+        "trace": "08e67e530272d6be02201eccbd5b97e1043adaef58bb16b6df43906df99b8dcb",
+        "unchanged": true
+      },
+      "restored": {
+        "151": {
+          "created": "2027-01-02T10:35:01.027Z",
+          "desired": "pause",
+          "id": "4573793086498441120",
+          "ns": 2,
+          "owner": "151",
+          "parentOwner": "",
+          "parentReceiptSha256": "",
+          "parentRun": "",
+          "receiptSha256": "",
+          "state": "paused",
+          "ticks": 0
+        },
+        "152": {
+          "created": "2027-01-02T10:35:00.772Z",
+          "desired": "pause",
+          "id": "7279332686958074440",
+          "ns": 3,
+          "owner": "152",
+          "parentOwner": "",
+          "parentReceiptSha256": "",
+          "parentRun": "",
+          "receiptSha256": "",
+          "state": "paused",
+          "ticks": 0
+        }
+      },
+      "rows": {
+        "151": {
+          "created": "2027-01-02T10:35:01.027Z",
+          "desired": "run",
+          "id": "4573793086498441120",
+          "ns": 2,
+          "owner": "151",
+          "parentOwner": "",
+          "parentReceiptSha256": "",
+          "parentRun": "",
+          "receiptSha256": "f8ce805ae905026d7942e6dc40042bfa9195805aa359d6a024251cab9201ca3c",
+          "state": "completed",
+          "ticks": 3200
+        },
+        "152": {
+          "created": "2027-01-02T10:35:00.772Z",
+          "desired": "run",
+          "id": "7279332686958074440",
+          "ns": 3,
+          "owner": "152",
+          "parentOwner": "",
+          "parentReceiptSha256": "",
+          "parentRun": "",
+          "receiptSha256": "3bb381681826875aa71ba6c13a8bfcf1d18dc28176e125ad98bcc180f5e022af",
+          "state": "completed",
+          "ticks": 3200
+        }
+      }
+    },
+    "152": {
+      "difference": 0.004500769517913637,
+      "initial": {
+        "created": "2027-01-02T10:35:00.772Z",
+        "desired": "pause",
+        "id": "7279332686958074440",
+        "ns": 3,
+        "owner": "152",
+        "parentOwner": "",
+        "parentReceiptSha256": "",
+        "parentRun": "",
+        "receiptSha256": "",
+        "state": "paused",
+        "ticks": 0
+      },
+      "offline": "server_timeout",
+      "owner": "152",
+      "peerSnapshot": "c9f38e8f753610f26d94f91ebc3dbfc077f1657da7925a3d51e47d0d45519f62",
+      "repeat": {
+        "columns": 9,
+        "errors": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxError": 0.0,
+        "outputs": {
+          "CSNM.Output.txt": "49c30ad38b6cefe3d166991d0e89a8a66c4d8228b36c3701b3f5ad7a5daf9ce2",
+          "IaF.Output.txt": "d6b8da04ef4f2df090849cc9cf93d2fda9ec9e1ca00e84a5e783acca9cb54118",
+          "PGenerator.Output.txt": "aadb00d177dbd80711a8f39c8bee4ecf76b7c75dc9c11bcb0ea0199dbcdac4f4"
+        },
+        "rows": 3200,
+        "trace": "4ae0aae86e4acb5244ce8b69def03608ef7f4659ab8bf3238ac1b9574b0a5f4e",
+        "unchanged": true
+      },
+      "restored": {
+        "151": {
+          "created": "2027-01-02T10:35:01.027Z",
+          "desired": "pause",
+          "id": "4573793086498441120",
+          "ns": 2,
+          "owner": "151",
+          "parentOwner": "",
+          "parentReceiptSha256": "",
+          "parentRun": "",
+          "receiptSha256": "",
+          "state": "paused",
+          "ticks": 0
+        },
+        "152": {
+          "created": "2027-01-02T10:35:00.772Z",
+          "desired": "pause",
+          "id": "7279332686958074440",
+          "ns": 3,
+          "owner": "152",
+          "parentOwner": "",
+          "parentReceiptSha256": "",
+          "parentRun": "",
+          "receiptSha256": "",
+          "state": "paused",
+          "ticks": 0
+        }
+      },
+      "rows": {
+        "151": {
+          "created": "2027-01-02T10:35:01.027Z",
+          "desired": "run",
+          "id": "4573793086498441120",
+          "ns": 2,
+          "owner": "151",
+          "parentOwner": "",
+          "parentReceiptSha256": "",
+          "parentRun": "",
+          "receiptSha256": "f8ce805ae905026d7942e6dc40042bfa9195805aa359d6a024251cab9201ca3c",
+          "state": "completed",
+          "ticks": 3200
+        },
+        "152": {
+          "created": "2027-01-02T10:35:00.772Z",
+          "desired": "run",
+          "id": "7279332686958074440",
+          "ns": 3,
+          "owner": "152",
+          "parentOwner": "",
+          "parentReceiptSha256": "",
+          "parentRun": "",
+          "receiptSha256": "3bb381681826875aa71ba6c13a8bfcf1d18dc28176e125ad98bcc180f5e022af",
+          "state": "completed",
+          "ticks": 3200
+        }
+      }
+    },
+    "server": {
+      "files": {
+        "151": {
+          "inputs.json": "3d1dab1d30e20c8a48817332a19501ddd1aa06beefdf78e3cd64a93db6519124",
+          "receipt.json": "f8ce805ae905026d7942e6dc40042bfa9195805aa359d6a024251cab9201ca3c",
+          "request.json": "fb5b4c9f00b2f2ad32b2cbb174322e2cb7e4b21836864b50f938fbfd74d9da17",
+          "snapshot/Data/Model_00.xml": "b16b47d1df3022e8ab209354519a6ecc08c8e2867c2fe6fb0bf13223b3d2eec4",
+          "snapshot/Data/Parameters_00.xml": "791a52521fc1dfb3c0ccf70baaf0da9a33f4ecff14aa6c37f2922fbf6b335338",
+          "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+          "snapshot/View/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+          "snapshot/project.ini": "45b99835bf22de902804d452d47bd6cd689f404959f60f8654aff3a825090fe8",
+          "submission.json": "5b171f33024a9755b9c7064038a7513dd60047602baea02b3588c61d14918708"
+        },
+        "152": {
+          "inputs.json": "1481457833c0e6fc4143522a4d67aaf6093416f29ceb504ce1fbbfd950eb8983",
+          "receipt.json": "3bb381681826875aa71ba6c13a8bfcf1d18dc28176e125ad98bcc180f5e022af",
+          "request.json": "29683ada784341bf3771abf878ebd25091adfa2d07c06581c5af43430df66fcb",
+          "snapshot/Data/Model_00.xml": "8afec9327f5329e72c0ff28eb2e8e5e7826b062b74682caf9d728436b564462e",
+          "snapshot/Data/Parameters_00.xml": "2b79a024dbd7a7bb5d50204c7134a7bc8558518e130972c7461a53d24a587716",
+          "snapshot/README.md": "83187fc1ef983dbef507c9e434c7792755f4f55c69dde6aae4625a4b22495213",
+          "snapshot/View/Interface.xml": "02c12ba466c76c0cd91cd1e73074b1ffeaa3ae9f6b7b4204feda852d5a3daeb2",
+          "snapshot/project.ini": "45b99835bf22de902804d452d47bd6cd689f404959f60f8654aff3a825090fe8",
+          "submission.json": "895e9422709665236fcdbde7094157b549d3d89306e9bd8c05c876f97418c0b9"
+        }
+      },
+      "markers": {
+        "151": {
+          "inputs.json": "3d1dab1d30e20c8a48817332a19501ddd1aa06beefdf78e3cd64a93db6519124",
+          "request.json": "fb5b4c9f00b2f2ad32b2cbb174322e2cb7e4b21836864b50f938fbfd74d9da17",
+          "started": "1f4d8d70f8b200adad1523cd1116d3f690a0bd5cf70c73e0b6af69d0838c86eb",
+          "submission.json": "5b171f33024a9755b9c7064038a7513dd60047602baea02b3588c61d14918708",
+          "worker.lock": "26d7cbfdf1b17090881af8695d51e0de214218791bc5a894e8007ce3f9eac24a"
+        },
+        "152": {
+          "inputs.json": "1481457833c0e6fc4143522a4d67aaf6093416f29ceb504ce1fbbfd950eb8983",
+          "request.json": "29683ada784341bf3771abf878ebd25091adfa2d07c06581c5af43430df66fcb",
+          "started": "002253ca2ecdc71cdf1a2582c447bf5f0c3649f03561b09b19f3bf059af130d5",
+          "submission.json": "895e9422709665236fcdbde7094157b549d3d89306e9bd8c05c876f97418c0b9",
+          "worker.lock": "70b7866af98865fa2b2008e1b4b3b4b68465f8dfce3536246fee907c099e846f"
+        }
+      },
+      "rows": {
+        "151": {
+          "created": "2027-01-02T10:35:01.027Z",
+          "desired": "run",
+          "id": "4573793086498441120",
+          "ns": 2,
+          "owner": "151",
+          "parentOwner": "",
+          "parentReceiptSha256": "",
+          "parentRun": "",
+          "receiptSha256": "f8ce805ae905026d7942e6dc40042bfa9195805aa359d6a024251cab9201ca3c",
+          "state": "completed",
+          "ticks": 3200
+        },
+        "152": {
+          "created": "2027-01-02T10:35:00.772Z",
+          "desired": "run",
+          "id": "7279332686958074440",
+          "ns": 3,
+          "owner": "152",
+          "parentOwner": "",
+          "parentReceiptSha256": "",
+          "parentRun": "",
+          "receiptSha256": "3bb381681826875aa71ba6c13a8bfcf1d18dc28176e125ad98bcc180f5e022af",
+          "state": "completed",
+          "ticks": 3200
+        }
+      }
+    }
+  },
+  "source": "2300915c521e2454e4ac1adc9d3dad362e3245b8cee2bc5b954d3f466e71264f",
+  "version": "0.0.0.25",
+  "temporaryRule": {
+    "host": "8",
+    "protocol": "TCP",
+    "port": 38125,
+    "profile": "Private",
+    "clients": [
+      "12",
+      "15"
+    ],
+    "exeSha256": "108456c7fb87e273002d7af475073f527d11a9d315423d0096d971f9677886c7",
+    "removed": true,
+    "absentActiveStore": true
+  }
+}

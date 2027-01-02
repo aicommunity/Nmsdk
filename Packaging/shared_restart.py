@@ -96,8 +96,10 @@ def participant(args, root):
         paused = actor.wait(key, "paused")
         require(paused["owner"] == member and paused["ticks"] == 0, "Initial pause failed")
         send("paused", id=key)
-        receive("offline")
-        actor.send(actor.lookup(request), "server_unavailable")
+        # A stopped host can drop packets instead of refusing a connection.
+        offline = receive("offline").get("expected", "server_unavailable")
+        require(offline in ("server_unavailable", "server_timeout"), "Invalid offline expectation")
+        actor.send(actor.lookup(request), offline)
         send("disconnected")
         receive("resumed")
         require(actor.send(actor.lookup(request))["id"] == actor.send(request)["id"] == key,
@@ -125,11 +127,11 @@ def participant(args, root):
         require(not actor.s.api()["runs"], "Unexpected local queue")
         send("compared")
         receive("release")
-        return dict(owner=member, initial=paused, restored=by_owner, rows=expected,
+        return dict(owner=member, offline=offline, initial=paused, restored=by_owner, rows=expected,
                     peerSnapshot=pin, repeat=repeat, difference=delta)
 
 
-def coordinate(server, first, second):
+def coordinate(server, first, second, *, expected_offline="server_unavailable"):
     """Relay only control frames. Both portals communicate directly with Compute."""
     clients = {"151":first, "152":second}
     workers = dict(clients, server=server)
@@ -159,7 +161,7 @@ def coordinate(server, first, second):
         barrier("begin")
         write(server, "paused", runs={k:v["id"] for k,v in collect("paused").items()})
         read_frame(server, "offline")
-        barrier("offline")
+        barrier("offline", expected=expected_offline)
         collect("disconnected")
         write(server, "disconnected")
         read_frame(server, "resumed")
