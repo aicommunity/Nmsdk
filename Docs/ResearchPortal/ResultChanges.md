@@ -134,7 +134,11 @@ python -B Packaging/saved_differences.py --windows "$Win" --linux "$Linux" --out
 
 В [занятии 10 из Full 0.0.0.24 в Windows](WindowsPracticeFull.json) контрольные суммы исходных и сохранённых проектов попарно совпали между вариантами. Замена `Output(0, 0) = output;` на `Output(0, 0) = 0.5 * output;` уменьшила девять ненулевых отсчётов с 0,75 до 0,375. Положение и ширина импульсов сохранились. Это намеренное изменение учебного класса. Различие контрольных сумм исполняемых файлов консоли до упаковки и после пересборки из установки не сопровождалось изменением этих рядов.
 
+В [Linux 0.0.0.24 после установки](LinuxPracticeFull.json) повторили ту же правку амплитуды, что и в Windows. Номер такта, время и выход совпали в обеих парах рядов по 24 отсчёта. Это отдельная проверка от сдвига импульса на один такт до упаковки. В пределах одной системы обе версии класса сохранили одинаковые файлы проекта. Между системами различались только `Model_00.xml` и `Parameters_00.xml`. Прямое сравнение контрольных файлов показало по 38 различий атрибута `Type` в каждом. После исключения этих атрибутов байты совпали. Например, для одного и того же свойства Linux записал `d`, а Windows — `double`. Сохранённые файлы не редактировали. Результат ограничен данным проектом и не устанавливает причину различий в других экспериментах.
+
 ## EN
+
+For the installed Linux and Windows pulse example, both pairs of 24 samples agreed. The two differing XML files each contained 38 differing Type attributes. Removing those attributes in memory yielded identical bytes. This observation applies only to this example.
 
 For the installed stock Fig5 run, substituting the next tick boundary for the sum of start time and step reproduces the exact trace digest. Only 822 end times differ from the archive, by at most 5.56 × 10⁻¹⁷ s.
 
