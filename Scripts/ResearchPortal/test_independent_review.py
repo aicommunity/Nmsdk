@@ -29,6 +29,8 @@ class TestIndependentReview(unittest.TestCase):
 
     def test_issued_kit_native_replays(self):
         evidence = review.load(review.DOC / "ParticipantKits.json")
+        self.assertEqual(evidence["revision"], self.revision)
+        self.assertEqual(evidence["assets"], review.assets.REVIEW)
         for sheet in review.SHEETS:
             kit = evidence["kits"][sheet]
             trial = kit["nativeTrial"]
