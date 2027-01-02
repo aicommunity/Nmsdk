@@ -243,7 +243,7 @@ def local_repeat(args, base, remote):
                     workspace=profile["workspaceId"], engine=profile["engineSha256"])
 
 
-def client(args, root):
+def connect_client(args, root):
     keys = root/"keys"
     keys.mkdir(mode=0o700)
     tool(args, keys, "req", "-new", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1", "-nodes",
@@ -267,6 +267,11 @@ def client(args, root):
             require(sha256(link.getpeercert(binary_form=True)).hexdigest()==endpoint["certificateSha256"],
                     "Compute certificate mismatch")
             print("Direct TLS identity confirmed", file=sys.stderr, flush=True)
+    return keys, endpoint
+
+
+def client(args, root):
+    keys, endpoint = connect_client(args, root)
     with ExitStack() as stack:
         def connect(name, pair):
             directory = root/name

@@ -277,6 +277,19 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 
 После перезапуска диспетчера и закрытия обоих окон завершились две исходные заявки. Для каждого значения амплитуды, 0,5 и 1, сравнили двоичные записи на L12 и W08. Оба файла по 3 200 строк и девять столбцов совпали побайтно с соответствующими файлами Windows. Такты разрядов и входные сигналы приведены в таблице выше. Сверка `test_designer_queue.py` охватывает обе платформы.
 
+### Два удалённых участника и перезапуск общего сервера
+
+В [испытании 0.0.0.24](SharedRestart.json) рабочие места W08 и L12 одновременно подключились к L11. Использовали те же программы и библиотеки, что в отдельных проверках [Windows](PublicReviewWindows.json) и [Linux](PublicReviewLinux.json). Каждый клиент работал через собственный портал и диспетчер. Соединения с вычислительной службой шли напрямую. Оба участника использовали проект Fig5 с отдельными каталогами Data и View.
+
+| Участник | Своя модель | Пока служба остановлена | После восстановления | Чужая модель, пересчитанная локально |
+| --- | --- | --- | --- | --- |
+| 151, Windows | 2 сегмента | Запрос вернул server_unavailable | Сохранилась пауза до завершения варианта 152, затем выполнено 3 200 тактов | 3 сегмента, совпали 28 800 значений |
+| 152, Linux | 3 сегмента | Запрос вернул server_unavailable | Выполнено 3 200 тактов при сохранённой паузе варианта 151 | 2 сегмента, совпали 28 800 значений |
+
+Оба расчёта до остановки находились на паузе до первого такта. Службу перезапустили без завершения рабочих процессов. Для каждого расчёта сверили маркеры процесса, исходную команду и опись входных данных. После повторной отправки исходных команд сохранились оба номера. В каталоге сервера остались ровно две заявки и две квитанции. Оба клиента получили одинаковую историю.
+
+При одинаковых входных импульсах и сигнале IaF наибольшая абсолютная разность потенциала тела CSNM для двух вариантов составила 0,004500769517913637. Это различие условий [эксперимента](SharedProject.md). В каждой паре «сервер и локальный повтор той же модели» максимальная абсолютная ошибка равна нулю. Проверка охватывает остановку службы при работающих процессах. Перезагрузка машины и сервер Windows остаются за её пределами.
+
 ### Что остаётся проверить
 
 Нужны успешные прямые испытания с Windows в роли сервера и повторное прохождение на согласованных итоговых версиях. По [критериям этапа 15](https://chatgpt.com/space/page_94d81bd608608191bbe181c24560b5af) требуется проверить окна, управление с клавиатуры и масштабирование. В протоколе указываем фактическую среду отображения. Физический монитор отдельно не требуется. Пакеты испытывались без участия исследователя. Приёмка зависит от этапа 14.
@@ -284,6 +297,8 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 [Средства проверки](../../Packaging/Network.md) нужны для нового прогона. Команда `python -B -m unittest discover -s Packaging -p test_network_pair.py` сверяет уже зафиксированные протоколы и намеренные расхождения, без сетевых подключений.
 
 ## EN
+
+[Two remote participants](SharedRestart.json) submitted two paused Fig5 variants to L11 from Windows and Linux. Both workers survived a Compute service restart. The three-segment run finished while the two-segment run stayed paused. The clients then exchanged project snapshots through the server and independently reproduced all 28,800 values per model. The two histories agreed. This trial did not cover a machine reboot or Windows hosting.
 
 The [Linux dual Designer trial](LinuxDesignerQueue.json) used XWayland at 125% on a virtual GNOME display. A direct launch initially loaded a system XCB library. With the launcher's library search order, both processes loaded all 16 checked Qt modules from the private runtime. The two traces matched their Windows counterparts byte for byte.
 

@@ -51,6 +51,7 @@ def main():
     parser.add_argument("--address", type=private_ip, required=True)
     parser.add_argument("--port", type=int, default=0)
     parser.add_argument("--version", required=True)
+    parser.add_argument("--shared-role", choices=("server", "151", "152"))
     parser.add_argument("--nested", action="store_true", help="Transfer and run the nested Fig5 copy")
     parser.add_argument("--inputs-sha256", required=True)
     parser.add_argument("--lib", type=Path, action="append", default=[])
@@ -95,7 +96,13 @@ def main():
         send("installed", role=args.role, info=dict(scope="build-test", version=args.version,
              files=len(before["binaries"])+len(api.NAMES), inputsSha256=args.inputs_sha256, **edition, **before))
         try:
-            result = (serve if args.role=="serve" else client)(args, root)
+            if args.shared_role:
+                from shared_restart import serve_pair, participant
+                require(args.nested and (args.shared_role == "server") == (args.role == "serve"),
+                        "Invalid shared role or layout")
+                result = (serve_pair if args.role == "serve" else participant)(args, root)
+            else:
+                result = (serve if args.role=="serve" else client)(args, root)
             require(before==inputs(args.execs)==inputs(source) and not list(root.rglob("worker.lock")), "Runtime changed or busy")
         finally:
             if os.name=="nt":

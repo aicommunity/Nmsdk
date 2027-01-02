@@ -56,7 +56,15 @@ write_new(Path("PairReport.json"), document(result))
 
 После получения снимка по квитанции клиент дополнительно выполняет расчёт длительностью 0,4 с из возвращённой копии. В `reports.client.calculation` входят контрольные суммы трёх файлов сигналов, число строк и столбцов, ошибки по столбцам и признак неизменности входов. Для всех 3 200 тактов две метки времени и семь сигналов должны точно воспроизвести двоичный ряд сервера. Независимый повтор из исходной модели остаётся в `reports.client.repeat`. Автономные проверки `test_network_pair.py` используют синтетические записи для этого режима и сами по себе не подтверждают передачу между машинами.
 
+### Совместная проверка на трёх машинах
+
+Для тестовых программ одного снимка используйте [accept_build_network.py](accept_build_network.py) с параметром `--nested`. На каждой машине дополнительно нужны [shared_restart.py](shared_restart.py) и [coordinate_network.py](coordinate_network.py) в каталоге Packaging. Для процесса `serve` передайте `--shared-role server`, а для двух процессов `client` соответственно `--shared-role 151` и `--shared-role 152`. Во всех трёх командах укажите адрес одной испытательной службы. Каждому процессу требуется своя пустая рабочая область.
+
+Вызовите `shared_restart.coordinate(server, first, second)` с тремя объектами Popen в указанном порядке, двоичными каналами stdin и stdout и отдельными журналами stderr. Управляющая программа согласует моменты отправки команд, остановки службы и продолжения расчётов. Передача проектов и сигналов идёт между рабочими местами и службой. Не сохраняйте промежуточный обмен. Для сверки [записанного результата](../Docs/ResearchPortal/SharedRestart.json) выполните из Packaging команду `python -B -m unittest test_network_pair.SharedRestart`.
+
 ## EN
+
+For a three-host build trial, add `--nested` and `--shared-role server`, `--shared-role 151` and `--shared-role 152` to the server and two client workers respectively. Pass their binary pipes to `shared_restart.coordinate(server, first, second)`. Keep stderr separate. Both workstations contact Compute directly.
 
 Use `--transfer` on both Full workers and `transfer=True` on the coordinator for the modified Fig5 copy. The separate `accept_build_network.py` worker takes pinned build inputs and requires `build_only=True, transfer=True`. On Windows, pass a trusted file manifest and its SHA-256 using `--image` and `--image-sha256` to prepare a private runtime copy. This trial provides no installer evidence.
 
