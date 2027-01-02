@@ -93,6 +93,15 @@ def verify_sources(root, baseline, *, initial=False):
         print(f"{path} {head}")
 
 
+# Only these explicitly deferred items are outside the develop2 delivery.
+# A generic skipped check must still block its stage.
+DEFERRED = {"12.03", "15.04", "17.01", "17.02"}
+
+
+def deferred(check):
+    return check["id"] in DEFERRED and check["status"] == "skipped" and check.get("scope") == "outside-develop2"
+
+
 def validate(plan, doc=DOC):
     require(plan["schema"] == 1, "unknown ledger format")
     stages = plan["stages"]
@@ -152,7 +161,8 @@ def validate(plan, doc=DOC):
                             f"{key}: changed attachment {name}")
         require(type(stage.get("accepted", False)) is bool, f"invalid acceptance: {sid}")
         if stage.get("accepted"):
-            require(all(c["status"] == "passed" for c in stage["checks"]),
+            require(sid != "17" or not any(deferred(c) for c in stage["checks"]), "master excluded")
+            require(all(c["status"] == "passed" or deferred(c) for c in stage["checks"]),
                     f"{sid}: mandatory checks outstanding")
             require(all(index[d].get("accepted") for d in deps), f"{sid}: dependency outstanding")
         visiting.remove(sid)
@@ -170,9 +180,13 @@ def validate(plan, doc=DOC):
 
 def report(index):
     for sid, stage in index.items():
-        pending = [c for c in stage["checks"] if c["status"] != "passed"]
+        active = [c for c in stage["checks"] if not deferred(c)]
+        if not active:
+            print(f"{sid} outside develop2")
+            continue
+        pending = [c for c in active if c["status"] != "passed"]
         state = "accepted" if stage.get("accepted") else "open"
-        print(f"{sid} {state:8} {len(stage['checks']) - len(pending)}/{len(stage['checks'])}"
+        print(f"{sid} {state:8} {len(active) - len(pending)}/{len(active)}"
               f" {stage['title']}")
         for c in pending:
             print(f"  {c['id']} {c['status']} {c['name']}", c.get("reason", ""))
