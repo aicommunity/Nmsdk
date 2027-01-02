@@ -228,6 +228,18 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 
 Из корня репозитория выполните `python -B -m unittest discover -s Packaging -p test_candidate_pilots.py` и `python -B -m unittest discover -s Packaging -p test_network_pair.py`. Первая команда сопоставляет сохранённые результаты с опорными данными и проверяет обработку прерываний. Вторая связывает сетевые протоколы с версиями программ. Обе команды работают без запуска расчётов.
 
+### Проверка портала и сетевого расчёта в Linux 0.0.0.24
+
+Для [испытаний на Linux](PublicReviewLinux.json) взяли редакцию `fa35e2b9a0`. В неё вошли правки занятия 10, обработка разрыва при скачивании и раздельное хранение неподтверждённых команд. Два экспорта с семью подмодулями дали одинаковые описи и одинаковые архивы из 4 355 файлов. При сетевом запуске использовали четыре новые программы с библиотеками из проверенного Full 0.0.0.21.
+
+На L12 сверили метки всех 14 программ. Обычная сборка и Developer прошли по шесть проверок PublicProfile. В каждой сборке сверили по 40 ответов портала с рабочей областью и без неё, всего 160 ответов. Оба портала соответствуют одной редакции комплекта. При сборке каждой версии зарегистрировано по 50 строк с предупреждениями, при настройке ещё две. В этих журналах не появилось новых предупреждений по сравнению с 0.0.0.23.
+
+При двух попытках соединения с L11 на L12 истекло время ожидания подключения TCP до передачи команды расчёта. Причина не установлена. Для проверки обратного направления использовали тот же комплект программ и поменяли роли машин. На L12 выбрали сервер L11 и передали Fig5 с двумя сегментами и подкаталогами Data и View. После перезапуска службы сохранился расчётный процесс. При возвращении проекта на L12 совпали пять файлов. В расчёте возвращённой копии совпали все 28 800 значений. Успех в этом направлении не устраняет замечание о тайм-аутах.
+
+Отдельно на L12 проверили потерю расчётного процесса. После двух перезапусков службы исходный расчёт сохранил состояние ошибки без квитанции. Новый расчёт с теми же условиями получил отдельный номер и дал тот же ряд, что и при передаче между машинами.
+
+Сверка с [материалами независимой приёмки](IndependentReview.md) охватывает содержимое программы. Записи участников при этой проверке не создаются. Для повторной проверки сохранённых результатов выполните `python -B -m unittest discover -s Packaging -p test_public_review_linux.py`.
+
 ### Что остаётся проверить
 
 Нужны успешные прямые испытания с Windows в роли сервера, повторное прохождение на согласованных итоговых версиях, проверка графиков и самостоятельно открытого проекта на физических экранах. Пакеты испытывались без участия исследователя. Приёмка зависит от этапа 14.
@@ -235,6 +247,8 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 [Средства проверки](../../Packaging/Network.md) нужны для нового прогона. Команда `python -B -m unittest discover -s Packaging -p test_network_pair.py` сверяет уже зафиксированные протоколы и намеренные расхождения, без сетевых подключений.
 
 ## EN
+
+The [Linux 0.0.0.24 trial](PublicReviewLinux.json) recorded two TCP connection timeouts from L11 to L12. In the reverse direction, all five files and 28,800 values matched after service recovery. A separate interrupted worker remained failed without a receipt. A fresh calculation reproduced the trace.
 
 In the [direct two-server trial](DirectRecovery.json), the Windows client completed and replayed the three-segment calculation on L12 while the L11 service was stopped. After restart the original paused worker resumed on L11. In Chromium and Firefox all four Windows replays matched 28,800 server values each. Some preliminary connections to L12 timed out for an undetermined reason. Both servers used Linux 0.0.0.23 and the Windows portal included later changes.
 
