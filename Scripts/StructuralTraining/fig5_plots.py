@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ResearchPortal"))
 from network_shared import check_signals, NESTED_SNAPSHOTS, SNAPSHOTS, TRACES, snapshot_digest, snapshot_layout
 
 
-def compare(mode, report, rows, measurements=None):
+def compare(mode, report, rows, measurements=None, *, historical=False):
     columns = [("PGenerator", 8)] if mode == "watch-fig5-input" else [("IaF", 5), ("CSNM", 2)]
     require(report["test"] == mode and len(report["evidence"]) == 4, "expected two openings")
     for number, item in enumerate(report["evidence"]):
@@ -26,6 +26,8 @@ def compare(mode, report, rows, measurements=None):
         graph, = item["graphs"]
         require(len(graph["series"]) == len(columns), "wrong number of curves")
         for (name, col), series in zip(columns, graph["series"]):
+            if not historical:
+                require(len(series["samples"]) == count, f"{name}: expected one chart point per tick")
             samples = trace(graph, series, (name, "Output", 0), 8000, count, 0)
             for k, value in enumerate(samples):
                 require(value == rows[k][col], f"{name}, opening {opening}, tick {k}: {value} vs {rows[k][col]}")
@@ -57,7 +59,7 @@ def compare_saved(reference, first, second):
         measurements = {}
         for mode in ("watch-fig5", "watch-fig5-input"):
             report = json.loads((directory / (mode + ".json")).read_bytes())
-            require(compare(mode, report, rows, measurements) == record["curves"][mode], "wrong labels")
+            require(compare(mode, report, rows, measurements, historical=True) == record["curves"][mode], "wrong labels")
             for opening in (0, 1):
                 name = f"{mode}-{opening}.png"
                 image = (directory / name).read_bytes()
@@ -135,6 +137,7 @@ def verify_pause(report, rows):
         graph = trial[key]
         require(len(graph["series"]) == 2, "wrong Watch series count")
         for series, (name, col) in zip(graph["series"], (("IaF", 5), ("CSNM", 2))):
+            require(len(series["samples"]) == n, f"{key}: expected one chart point per tick for {name}")
             values = trace(graph, series, (name, "Output", 0), 8000, n, 0)
             raw = struct.pack(f"<{n}d", *values)
             require(raw == struct.pack(f"<{n}d", *(r[col] for r in rows[:n])), f"{key}: changed {name}")

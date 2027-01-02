@@ -53,6 +53,11 @@ class RecorderCost(unittest.TestCase):
                            ("pausedGraph", chart(1002)), ("graph", chart(3199))):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 verify_pause(dict(report, evidence=[dict(trial, **{key: value})]), rows)
+        duplicate = chart(1002)
+        samples = duplicate["series"][0]["samples"]
+        samples.insert(1, samples[0])
+        with self.assertRaisesRegex(ValueError, "one chart point per tick"):
+            verify_pause(dict(report, evidence=[dict(trial, stepGraph=duplicate)]), rows)
         trial["stepGraph"]["series"][1]["samples"][-1][1] += 1
         with self.assertRaisesRegex(ValueError, "stepGraph: changed CSNM"):
             verify_pause(report, rows)
@@ -72,6 +77,36 @@ class RecorderCost(unittest.TestCase):
             self.assertEqual((logs["rows"], logs["columns"], logs["trace"]), (3200, 9, TRACES[2]))
             self.assertEqual(logs["errors"], [0] * 9)
             self.assertEqual(logs["maxError"], 0)
+
+    def test_watch_samples_before_and_after(self):
+        data = json.loads((ROOT / "Docs/ResearchPortal/WatchSamples.json").read_bytes())
+        self.assertEqual(set(data["cases"]), {"nested02", "flat03"})
+        for key, ns in (("nested02", 2), ("flat03", 3)):
+            case = data["cases"][key]
+            self.assertEqual(case["trace"], TRACES[ns])
+            expected = {f"{name}-{opening}-{n}" for name in ("IaF", "CSNM", "PGenerator")
+                        for opening in (0, 1) for n in (1600, 3200)}
+            signals = {}
+            for phase, factor in (("before", 2), ("after", 1)):
+                self.assertEqual(len(case[phase]), 2)
+                for build in case[phase]:
+                    self.assertEqual(build["files"], case["files"])
+                    self.assertEqual(set(build["measurements"]), expected)
+                    for label, item in build["measurements"].items():
+                        self.assertEqual(item["points"], factor * int(label.split("-")[-1]))
+                        self.assertEqual(item["signal"], signals.setdefault(label, item["signal"]))
+        self.assertEqual([r["platform"] for r in data["pause"]], ["win32", "linux"])
+        for trial in data["pause"]:
+            self.assertEqual(trial["logs"]["trace"], TRACES[2])
+            self.assertEqual(trial["stopped"] + 1 + trial["remaining"], 3200)
+            for name in ("CSNM", "IaF"):
+                ref = data["cases"]["nested02"]["after"][0]["measurements"][name+"-1-3200"]
+                self.assertEqual(trial["curves"][name+"-3200"], ref["signal"])
+        self.assertEqual(len(data["desktop"]), 2)
+        for trial in data["desktop"]:
+            self.assertEqual(trial["trace"], TRACES[2])
+            self.assertEqual(len(trial["screens"]), 6)
+            self.assertTrue(all(row.endswith(" 1") for row in trial["screens"]))
 
     def test_paired_runs(self):
         reports = json.loads((ROOT / "Docs/ResearchPortal/RecorderCost.json").read_bytes())
