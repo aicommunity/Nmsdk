@@ -2736,6 +2736,46 @@ let view='detail', index=895;
 const scales=[...document.querySelectorAll('[data-run-zoom]')];
 const peakButtons=[$('peakCsnm'),$('peakIaf')];
 
+// The recording spans more ticks than the slider has pixels on most screens.
+function bindTickJump() {
+  const form=document.createElement('form'), label=document.createElement('label');
+  const input=document.createElement('input'), button=document.createElement('button');
+  const issue=document.createElement('p');
+  form.className='stimulusForm';
+  form.autocomplete='off';
+  input.id='runJump';
+  input.type='text';
+  input.inputMode='numeric';
+  input.placeholder='0–3199';
+  issue.id='runJumpIssue';
+  issue.className='stimulusIssue';
+  issue.setAttribute('role','alert');
+  input.setAttribute('aria-describedby',issue.id);
+  label.append('Номер такта',input);
+  button.className='quiet';
+  button.type='submit';
+  button.textContent='Перейти';
+  form.append(label,button,issue);
+  $('runCursor').parentElement.after(form);
+  input.oninput=()=>{
+    issue.textContent='';
+    input.removeAttribute('aria-invalid');
+  };
+  form.onsubmit=event=>{
+    event.preventDefault();
+    const text=input.value.trim(), tick=Number(text);
+    if(!/^[0-9]+$/.test(text) || tick>views.all.hi) {
+      input.setAttribute('aria-invalid','true');
+      issue.textContent='Введите целый номер такта от 0 до 3199.';
+      input.focus();
+      return;
+    }
+    const {lo,hi}=views[view];
+    zoom(tick<lo || tick>hi ? 'all' : view,tick);
+    $('runCursor').focus();
+  };
+}
+
 function select(i) {
   const {lo,hi}=views[view];
   index=limit(i,lo,hi);
@@ -2744,6 +2784,9 @@ function select(i) {
   $('runCursor').min=lo;
   $('runCursor').max=hi;
   $('runCursor').value=index;
+  $('runJump').value=index;
+  $('runJump').removeAttribute('aria-invalid');
+  $('runJumpIssue').textContent='';
   const a=result[index][3], b=result[index][6];
   $('runTick').textContent=index;
   $('runCsnmMarker').textContent=a;
@@ -2965,6 +3008,7 @@ export function start(archiveReady) {
     if(values) send({action:'stimulate',id:row.lastRun.id,command:crypto.randomUUID(),queue:queueId,...values});
   };
   $('backToQueue').onclick=()=>$('queueTitle').focus();
+  bindTickJump();
   $('runCursor').oninput=e=>select(Number(e.target.value));
   $('runEarlier').onclick=()=>select(index-1);
   $('runLater').onclick=()=>select(index+1);
