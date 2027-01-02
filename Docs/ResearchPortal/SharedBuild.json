@@ -1,0 +1,182 @@
+{
+  "complete": false,
+  "missing": [
+    "developer"
+  ],
+  "producer": "672576183cbe773b3bef8d1ed8a333c1cff1abeee1a555d839f3039a1e78c726",
+  "releaseAuthorized": false,
+  "source": "2238f8eb1cd69a2e00efc6132feea3d0fdea68c7658ed2cd3159f189db8ed06b",
+  "systems": {
+    "linux": {
+      "changedPrograms": [
+        "Bin/Platform/Linux/NeuroModeler",
+        "Bin/Platform/Linux/NeuroModelerConsole",
+        "NeuroModelerLauncher",
+        "Portal/Linux/NeuroModelerCompute",
+        "Portal/Linux/NeuroModelerDispatcher",
+        "Portal/Linux/NeuroModelerPortal"
+      ],
+      "developerImages": {
+        "Bin/Platform/Developer-Linux/NeuroModeler": "9c47e962d00d7038e681a5e906c1107ab7ad0d634c29f8d9b255cbc731be35d8",
+        "Bin/Platform/Developer-Linux/NeuroModelerConsole": "bb3f298570df1ae6235b19ace3caed2b6eebfcad53706241f396d3d9afed7be7",
+        "Portal/Developer-Linux/NeuroModelerCourseCompute": "bc8301afbed304d7fe9ff3c1cf3df1b6b4c54f736f395115001aaa2c734b1763"
+      },
+      "files": 2607,
+      "parts": {
+        "common": {
+          "path": "payload/common.zip",
+          "sha256": "c29fdb5ccce044338a21a2c61263cba711d5b16c2cc1c9d827669cce39bf87bc",
+          "size": 366693
+        },
+        "compute": {
+          "path": "payload/compute.zip",
+          "sha256": "4e71429fb3fab2013814d4d07094a089f8b47ed282b4f7f5884d954465f11cc7",
+          "size": 1152114
+        },
+        "console": {
+          "path": "payload/console.zip",
+          "sha256": "387c1a493215e082519a5d50b3b3725ee80a072bdaa0aaab2a2f8fc9cfb542f3",
+          "size": 83879818
+        },
+        "control": {
+          "path": "payload/control.zip",
+          "sha256": "e4fc14efc4773ab2bb272ae7efefb5bba75c7eefd1703e8f3f983860c0227a97",
+          "size": 1587073
+        },
+        "course": {
+          "path": "payload/course.zip",
+          "sha256": "fdac3a3d1a63a8da39942f225dee4f1b487d583ec1a8c68d7ce54cc63f79dc09",
+          "size": 268040
+        },
+        "designer": {
+          "path": "payload/designer.zip",
+          "sha256": "301f9096b767b1333ab98b1f320b78b5aab79b9dce95041e840b1ee4a8e30696",
+          "size": 86013317
+        },
+        "examples": {
+          "path": "payload/examples.zip",
+          "sha256": "18b147252025bc819f25ac30bf020969d4f0b2009e60fe412d37f580e82b62a9",
+          "size": 45690188
+        },
+        "portal": {
+          "path": "payload/portal.zip",
+          "sha256": "bc1c8b933c4b90fa8b12abebc98d83bcf96b942421cea048ccfdd857f46f8a76",
+          "size": 7145823
+        },
+        "profiles": {
+          "path": "payload/profiles.zip",
+          "sha256": "12621f4c9176fcbf5e0f1eba3dc3a7bb0aba13c59795d60892bfea02ab5c4f8f",
+          "size": 54915
+        },
+        "publications": {
+          "path": "payload/publications.zip",
+          "sha256": "08d64430da868300e71efe20c5b6e6346aa04cb423fbdd930c27121bdbc45016",
+          "size": 396895
+        },
+        "services": {
+          "path": "payload/services.zip",
+          "sha256": "9bed7a68392e5b9ac2735f0d7e25d069f2fe0955e9f6c4560bfa74dbc4e1e8ce",
+          "size": 57793305
+        }
+      },
+      "prepared": "cccd6001898e624858ac969f385e17b25b40c7c89977475d7c2717fb9d888c04",
+      "standalone": "bc584f70ef5a16c36d774668dc72ae5c665b80101edec8ca8d9de2e19317bf2e"
+    },
+    "windows": {
+      "changedPrograms": [
+        "Bin/Platform/Win/NeuroModeler.exe",
+        "Bin/Platform/Win/NeuroModelerConsole.exe",
+        "NeuroModelerLauncher.exe",
+        "Portal/Win/NeuroModelerCompute.exe",
+        "Portal/Win/NeuroModelerDispatcher.exe",
+        "Portal/Win/NeuroModelerPortal.exe"
+      ],
+      "developerImages": {
+        "Bin/Platform/Developer-Win/NeuroModeler.exe": "2b873b559ca9aa5a89abf3a3534585c47c2ec5632cf04c2aa0fa13d3b2bb8ccb",
+        "Bin/Platform/Developer-Win/NeuroModelerConsole.exe": "e719c25f01932362e03a5c998ade94fba86b19f2059881ff9d0af342456d1bb1",
+        "Portal/Developer-Win/NeuroModelerCourseCompute.exe": "706f2af42a5411661c66cae46eb8758eccdaa0c462d90c3653aa73043248740b"
+      },
+      "files": 2522,
+      "parts": {
+        "common": {
+          "path": "payload/common.zip",
+          "sha256": "cea3ba509ab8260c841a19ffd253b62db2d1669100bece529e62ce3b3118c555",
+          "size": 420341
+        },
+        "compute": {
+          "path": "payload/compute.zip",
+          "sha256": "77c0c43f03e4cc5f8d1e27f927af7149dfdf19922ea9451b44b452f84ec089c3",
+          "size": 535222
+        },
+        "console": {
+          "path": "payload/console.zip",
+          "sha256": "1728f2a675c8ed09671ab88be921b6dfdc8674b2b3e878d410dd61e55d3d2316",
+          "size": 21003374
+        },
+        "control": {
+          "path": "payload/control.zip",
+          "sha256": "1c81c840e211bb742c8e2402c752f0242834cb492ad4f866de78fa7983558655",
+          "size": 1038149
+        },
+        "course": {
+          "path": "payload/course.zip",
+          "sha256": "fdac3a3d1a63a8da39942f225dee4f1b487d583ec1a8c68d7ce54cc63f79dc09",
+          "size": 268040
+        },
+        "designer": {
+          "path": "payload/designer.zip",
+          "sha256": "0c85400342ce610d80558aeb056a93fe897f78d6f0bf6e34062e2535d31178c5",
+          "size": 75499719
+        },
+        "examples": {
+          "path": "payload/examples.zip",
+          "sha256": "18b147252025bc819f25ac30bf020969d4f0b2009e60fe412d37f580e82b62a9",
+          "size": 45690188
+        },
+        "portal": {
+          "path": "payload/portal.zip",
+          "sha256": "46ec47b6e16d8bcee0d066cbb21ba32b51433fd934367a9e60bbd0ea416fabea",
+          "size": 6643591
+        },
+        "profiles": {
+          "path": "payload/profiles.zip",
+          "sha256": "12621f4c9176fcbf5e0f1eba3dc3a7bb0aba13c59795d60892bfea02ab5c4f8f",
+          "size": 54915
+        },
+        "publications": {
+          "path": "payload/publications.zip",
+          "sha256": "08d64430da868300e71efe20c5b6e6346aa04cb423fbdd930c27121bdbc45016",
+          "size": 396895
+        },
+        "services": {
+          "path": "payload/services.zip",
+          "sha256": "b67a7e2ad7fd332b5651487be316e2d361d72a962a9b56989ff39e897a49b145",
+          "size": 14499768
+        }
+      },
+      "prepared": "e87d1b0cea01f04b176f510a1ac9b3d7318f91c5df656304cc10fa7ecede08f4",
+      "standalone": "6dbfdc6e6863b19e32d503c111166e2b35faab0dbc93591af024fb8f3e7977ad"
+    }
+  },
+  "version": "0.0.0.24",
+  "webChanges": {
+    "Portal/Content/control/dispatch.part": "38c4b961a00abef43551ee9d3746373e0b373c520e98893c9f8d3f2780191cf0",
+    "Portal/Content/control/iris.part": "aa7dbd4c8b4360bb97484d705066c65a3d9be7cbd234af3d4eaaa82f749a9eb2",
+    "Portal/Content/control/network.js": "aaa603bd62825cf842c2b6d7ebbeaae9f9b7c5a3a4ebd83e12ad3241ef36fabd",
+    "Portal/Content/control/page.part": "b48a694d7be7b05c6125184b3c7f30293ef586022048cae04bf24c999ce0dd48",
+    "Portal/Content/control/series.part": "9a66cc81c7d7aa5129ea0a7ea5d2a8fd760bb487056353cf56447572bc6d5550",
+    "Portal/Content/course/course-developer.js": "651b57d318050d86218eee1f533179eb8dd9c3b9a55d71715ef413ac041c8b24",
+    "Portal/Content/course/course-model.js": "5e36a104384a2908bdc0a2e6e3fb7ae6d84644d20fc24b815be7ffd3ff0260c6",
+    "Portal/Content/course/course-proof.js": "9ab4a8d1448923b123889d277827725e5098c17e1a1d1618896286a5a5849e51",
+    "Portal/Content/course/course.css": "2b4657158c5e37e3d68c0f77cbf2892a7bf6f2f55d1ea447e1b226792c20db62",
+    "Portal/Content/course/course.js": "b8326bce0c9f1b958ca65ab21877c3835891564fd8ecebb905fcbee95f352037",
+    "Portal/Content/course/course.json": "d29ede9cf76a0a86703fd9e68baa17f7c94a61f639549aa43d8304bd592fee43",
+    "Portal/Content/publications/ScienceCatalog.json": "dc15134c7182db308bfdeb96eb4acfd0b9fd22fecf5eab3789407012ed49aff2",
+    "Portal/Content/publications/ScienceDecisions.json": "9b0effeb3d44a6608428509a2da2ad3de508ca974ea682d856cc77dc7544f7ef",
+    "Portal/Content/publications/fig.part": "d98e16e6af1fd95e2fb6d271e728bda9f3a9d3a063497c8bcd100f86f00f71bd",
+    "Portal/Content/publications/iris.js": "c8d27cd4f7f4d925ac268324e64ae8067e35960a1bb7022069e017f009820248",
+    "Portal/Content/publications/readers.part": "0525801913e7cea985be1aa57b221e55c592eca97158f3aec6c110102aab9194",
+    "Portal/Content/publications/research.js": "f77bf550da99823e2eb2eeebb73f3c5b8bf11aa5e9756349866cb2fe9c378b9d"
+  },
+  "webResources": 95
+}

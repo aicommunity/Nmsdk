@@ -94,7 +94,17 @@ cmake '-DOUTPUT=C:/Lab/Check01' -P CheckDeveloper.cmake
 
 На W08 и L12 [консольная проверка](../../Packaging/check_desktop_sample.py) прочитала [семь выбранных проектов](InstallationChecks.md) без ошибок и предупреждений. У обеих систем совпали все 44 входных файла. Для повторной сверки используйте `python -I -B Packaging/check_desktop_sample.py --archive <файл> --archive-sha256 <сумма> --scratch <временный-каталог>` на соответствующей платформе. Python требуется только проверочному сценарию. Эта серия не включала установку и вычисление результатов. Lite и Full в этой серии не собирались. Архивы не публиковались.
 
+### Общие пакеты Lite и Full 0.0.0.24
+
+После автономной сборки подготовлены [11 общих пакетов](SharedBuild.json) на каждой платформе. На машине W08 они находятся в `D:\nm-portal-01\stage15\Standalone24` в подкаталогах `windows\shared\payload` и `linux\shared\payload`. Сборщик сопоставил файлы с автономным комплектом и проверил содержимое каждого ZIP после записи. Состав устанавливаемого дерева без Developer включает 2 522 файла Windows и 2 607 файлов Linux.
+
+Сверены 95 ресурсов модульного портала. Их имена, размеры, распределение между разделами и контрольные суммы совпали на двух платформах. Относительно 0.0.0.21 в каждой системе изменились шесть программ и 17 ресурсов. Из них шесть относятся к курсу, шесть к публикациям и пять к управлению. Пакеты курса, публикаций, примеров и профилей совпадают побайтно между платформами. В пакет управления входит также диспетчер соответствующей системы.
+
+Файл `prepared.json` фиксирует промежуточный результат. Для завершения Lite и Full нужен двенадцатый пакет Developer. Контрольные суммы трёх новых программ Developer уже зафиксированы для каждой системы, но комплект объектных файлов и сценарий сборки учебного класса версии 0.0.0.21 нельзя смешивать с текущими программами. [Автопроверка](../../Packaging/test_shared_build.py) сверяет запись об общих пакетах с протоколом автономной сборки.
+
 ## EN
+
+[Shared payloads 0.0.0.24](SharedBuild.json) cover eleven packages on each platform. The 95 modular web resources matched across platforms. The Developer kit is pending. The intermediate index cannot be used as a Lite or Full installer.
 
 [Standalone 0.0.0.24](StandaloneBuild.json) contains the Designer, console, launcher, help, dependencies and 340 projects. The installer is separate from the installed tree. Independent archive readback checked all 2,410 Windows and 2,479 Linux files. Both consoles validated seven configurations with 44 identical inputs and no errors or warnings. The trial did not cover installation, simulation, Lite or Full. The archives remain private.
 
