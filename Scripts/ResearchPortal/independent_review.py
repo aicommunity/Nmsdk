@@ -1,6 +1,7 @@
 """Prepare separate offline review materials and check coverage. Never grant acceptance."""
 import argparse
 from collections import Counter
+import io
 import json
 from pathlib import Path
 import re
@@ -400,6 +401,24 @@ def inspect_portal(folder, exe, snapshot=None):
     return summary
 
 
+def inspect_kit(folder, sheet, archive):
+    """Match the exact tested ZIP and its worksheet without extracting or running any file."""
+    summary = inspect(folder)
+    evidence = load(DOC / "ParticipantKits.json")
+    if summary["revision"] != evidence["revision"] or evidence["assets"] != assets.REVIEW:
+        raise DifferentEdition("participant kit")
+    kit = evidence["kits"][sheet]
+    need(archive.is_file() and archive.stat().st_size == kit["bytes"], "unexpected ZIP size")
+    raw = archive.read_bytes()
+    need(assets.sha(raw) == kit["sha256"], "unexpected participant kit")
+    worksheet = folder / "handouts" / sheet / f"Participant-{sheet}.ru.md"
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        need(len(z.namelist()) == kit["files"] and assets.lf(z.read("Task.md")) == worksheet.read_bytes(),
+             "wrong worksheet")
+        need(assets.sha(z.read("Service/NeuroModelerPortal.exe")) == evidence["portal"], "wrong portal")
+    return dict(summary, kit=dict(sheet=sheet, sha256=kit["sha256"], portal=evidence["portal"]))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -408,13 +427,20 @@ def main():
     parser.add_argument("--portal", type=Path, help="with --inspect, run the selected portal in two temporary modes")
     parser.add_argument("--public-snapshot", type=Path,
                         help="source ZIP used to build the standard or Developer public portal")
+    parser.add_argument("--participant-kit", nargs=2, metavar=("SHEET", "ZIP"),
+                        help="with --inspect, match the tested Windows participant archive to F or G")
     args = parser.parse_args()
+    if args.participant_kit and (not args.inspect or args.portal or args.participant_kit[0] not in SHEETS):
+        parser.error("--participant-kit needs --inspect, sheet F or G and a ZIP, without --portal")
     if args.public_snapshot and not args.portal:
         parser.error("--public-snapshot requires --portal")
     if args.portal and not args.inspect:
         parser.error("--portal requires --inspect")
     try:
-        if args.portal:
+        if args.participant_kit:
+            sheet, archive = args.participant_kit
+            result = inspect_kit(args.inspect, sheet, Path(archive))
+        elif args.portal:
             result = inspect_portal(args.inspect, args.portal, args.public_snapshot)
         else:
             result = prepare(args.prepare) if args.prepare else inspect(args.inspect)
@@ -428,9 +454,12 @@ def main():
     except DifferentEdition:
         print("Review assets differ. Keep existing forms and prepare a new folder for this edition.", file=sys.stderr)
         return 1
-    except (ValueError, KeyError, TypeError, OSError, RuntimeError) as exc:
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError, zipfile.BadZipFile) as exc:
         # Private worksheets can contain quotations or identifying details.
-        print("Review input failed verification (" + type(exc).__name__ + ").", file=sys.stderr)
+        if args.participant_kit:
+            print("Check the selected F or G worksheet, ZIP checksum and review folder.", file=sys.stderr)
+        else:
+            print("Review input failed verification (" + type(exc).__name__ + ").", file=sys.stderr)
         return 1
     print(json.dumps(result, indent=2))
     return 0

@@ -22,11 +22,28 @@
 
 Контрольная сумма записи из 3 200 тактов совпала с Windows. Сверка 80 ответов с комплектом `reviewFinal12` пройдена. [Различия представления JSON](ResultChanges.md#представление-архива-fig5-в-браузере) не меняют числовых значений. Протоколы и сценарии находятся в `C:\nm-portal\stage15\coherent24\tick12`. Контрольная сумма программы портала на Linux равна `495fbbcbfe6cc3710bef0c15165a952ae338ed7c81b90a7f5850271fd0e0036b`. Это техническая проверка отдельной сборки без установки и участия исследователя.
 
-В ранее собранных ZIP ниже поля «Номер такта» ещё нет. Там выберите «Вся запись», установите ползунок рядом с нужным тактом и уточните положение стрелками.
+### Комплекты с переходом по номеру такта
 
-### Комплекты для наблюдения на Windows
+Для нового наблюдения на Windows используйте один из двух ZIP на Windows 08 в `D:\nm-portal-01\stage15\Participant12-01`. Рабочий комплект организатора находится в `C:\nm-portal\stage15\teacher01\reviewFinal12`. Исследователю передайте только выбранный архив. Каждый содержит один лист `Task.md` и программы. В комплекте сохранены консоль, диспетчер и Проектировщик 0.0.0.24. Из 91 файла заменена только программа портала. Она собрана отдельно для испытания из исходников `74194455a6` со справочниками публичного профиля. Это внутренняя сборка без метки дистрибутива. В протоколе укажите версию Nmsdk `0.0.0.24` и режим `Release`, а в журнале организатора сохраните контрольную сумму ZIP.
 
-На Windows 08 в `D:\nm-portal-01\stage15\Media24-01` подготовлены два внутренних комплекта. Передайте только выбранный ZIP. В соседних каталогах есть контрольные данные. В каждом архиве 91 файл, различается только `Task.md`. Включены Проектировщик, консоль, диспетчер и портал 0.0.0.24, библиотеки из Full 0.0.0.21 и две копии исходного Fig5. Python участнику не нужен.
+| Вариант | Файл | Байт | SHA-256 |
+| --- | --- | ---: | --- |
+| F | Fig5-F.zip | 44137640 | `8a2291aea708da5ce5cceebe124a3efc2b139346c53ed0d92ac0ea6b3e4e6353` |
+| G | Fig5-G.zip | 44137642 | `475691a8ce9c5b21c077a2ea666092a0b878877c4ddb012ec920506bc228d508` |
+
+Перед выдачей проверьте с компьютера организатора выбранный ZIP и редакцию форм. Из корня исходного дерева для варианта F выполните следующую команду с фактическим путём к архиву. Для G измените и букву, и путь.
+
+```powershell
+python -B -X utf8 Scripts/ResearchPortal/independent_review.py --inspect ../stage15/teacher01/reviewFinal12 --participant-kit F "C:\папка\Fig5-F.zip"
+```
+
+Команда проверяет [опись](ParticipantKits.json), контрольные суммы ZIP и программы, количество файлов и соответствие задания листу участника. Она не запускает программы из архива. При несовпадении не выдавайте комплект. Для запуска обоих вариантов используйте команды ниже.
+
+В обоих ZIP сверены все файлы. После распаковки проверены 80 ответов программы по составу публичных ресурсов. Процесс загрузил Qt, библиотеки среды выполнения Visual C++ и z.dll из папки Service. Экземпляр z.dll в архиве отличается от файла в каталоге сборки портала, поэтому сверка ответов повторена именно с библиотекой из ZIP. Все ответы совпали. Проверка проводилась на рабочей системе Windows. Из новых комплектов в Chromium для F и Firefox для G выполнены контроль и по два интерактивных расчёта. В каждом проверены десять переходов по номеру такта в окрестности двух импульсов. Все шесть записей побайтно совпали с предыдущими. Это техническая проверка без участия исследователя. Повтор из штатного окна для этих ZIP отдельно не проверялся. Локальные протоколы хранятся в `C:\nm-portal\stage15\coherent24\windows\participant12`.
+
+### Прежние комплекты и общий порядок запуска
+
+На Windows 08 в `D:\nm-portal-01\stage15\Media24-01` сохранены два прежних комплекта без поля «Номер такта». В них выберите «Вся запись» и уточните положение ползунка стрелками. В соседних каталогах есть контрольные данные. В каждом архиве 91 файл, различается только `Task.md`. Включены Проектировщик, консоль, диспетчер и портал 0.0.0.24, библиотеки из Full 0.0.0.21 и две копии исходного Fig5. Python участнику не нужен.
 
 | Файл | Байт | SHA-256 |
 | --- | ---: | --- |
@@ -110,7 +127,7 @@ ctest --test-dir <build> -C Release -R "ResearchPortal[.]Transfer[.][FG]$" --no-
 
 The Schedule.Delay tests in Chromium and Firefox delay only the displayed acknowledgement count. A second client submits the first command while the browser retains a draft. The tests verify control availability, the actual two-command journal and the Fig5 pulse and spike measurements over 3,200 ticks.
 
-In the current build, enter a tick from 0 to 3199 below the Fig5 result slider and press Enter. The slider takes focus for single-tick adjustments. The plot retains its scale when the tick is visible and switches to the full recording otherwise. Chromium and Firefox passed the live dispatcher test. Firefox 162 on Ubuntu 22.04.5 also passed direct navigation, invalid input and keyboard checks on a freshly built Qt 6 portal. The single 3,200-tick trace matched Windows byte for byte. The earlier kits still use the slider alone.
+In the current build, enter a tick from 0 to 3199 below the Fig5 result slider and press Enter. The slider takes focus for single-tick adjustments. The plot retains its scale when the tick is visible and switches to the full recording otherwise. Chromium and Firefox passed the live dispatcher test. Firefox 162 on Ubuntu 22.04.5 also passed direct navigation, invalid input and keyboard checks on a freshly built Qt 6 portal. The single 3,200-tick trace matched Windows byte for byte. The Participant12-01 Windows ZIPs use a separately built portal with public dictionaries. Check one selected ZIP against reviewFinal12 with the command above before handing it out. Six traces matched the earlier kits, which still use the slider alone. No human observations were recorded.
 
 Two internal Windows kits contain identical binaries and a single distinct worksheet each. Each archive passed four HTTP runs including a replay, plus a separate two-window queue restart test. In a separate automated trial, Chromium (F) and Firefox (G) used the extracted kits in folders containing spaces and Cyrillic characters. Each browser found the independently started Designer and an empty queue. All 28,800 values per run matched the local traces across six primary runs. Manual setup and the participant study are pending.
 
