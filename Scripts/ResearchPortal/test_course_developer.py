@@ -106,7 +106,11 @@ for(const half of [false,true]) {
   assert.deepEqual(m.installedCommands(!half,'0.0.0.20'),commands);
   assert.throws(()=>m.installedCommands(!half,'0.0.0.22'),RangeError);
   const c=m.installedCommands(!half,'0.0.0.21');
-  assert.deepEqual(Object.keys(c),Object.keys(commands));
+  assert.deepEqual(c,m.installedCommands(!half,'manifest'));
+  assert.deepEqual(Object.keys(c),[...Object.keys(commands),'reopen']);
+  assert.doesNotMatch(c.gui,/developer-gui/);
+  assert.doesNotMatch(c.reopen,/Copy-Item|cp -R/);
+  assert.match(c.reopen,/Model02\/project.ini/);
   const all=Object.values(c).join('\n');
   assert.doesNotMatch(all,/[0-9a-f]{64}|python|0\.0\.0\.20/i);
   assert.match(c.check,/SHA-256 из отдельной описи/);
@@ -124,6 +128,11 @@ for(const half of [false,true]) {
     before(c.run,'Confirm-CourseFile21 $Launcher','& $Launcher');
     before(c.tools,'Confirm-CourseFile21 $Probe','cmake "-DOUTPUT');
     assert.match(c.tools,/CheckDeveloper\.cmake/);
+    before(c.gui,'Test-Path','Copy-Item');
+    before(c.half,'Set-Location -LiteralPath "$Program','cmake "-DOUTPUT');
+    before(c.half,'Set-Location -LiteralPath "$Run/Build/runtime" -ErrorAction Stop','PublicRegistryProbe.exe');
+    before(c.shape,"throw 'configure'","cmake --build");
+    before(c.shape,"throw 'build'","ctest -C");
     for(const key of ['run','gui','shape','tools','control','half'])
       assert(c[key].startsWith('. {\nif ($NmStep21 -notin '));
   } else {
@@ -134,11 +143,13 @@ for(const half of [false,true]) {
     before(c.run,'confirm_course_file21 "$LAUNCHER" >/dev/null &&','"$LAUNCHER" "\u0024{BASE[@]}"');
     before(c.tools,'confirm_course_file21 "$LAB/DeveloperTools.tar.gz" >/dev/null &&','tar -C');
     before(c.tools,'tar -C','"$T" check');
+    before(c.gui,'! -L','cp -R');
+    assert.match(c.shape,/cd "\$LAB\/Sample01" &&/);
     for(const key of ['run','gui','shape','tools','control','half'])
       assert(c[key].startsWith('{\nif [[ \u0024{NM_STEP21:-} =~ '));
   }
   assert.match(c.run,/developer-console/);
-  assert.match(c.gui,/developer-gui/);
+  assert.match(c.reopen,/developer-gui/);
   assert.match(c.half,/NCoursePulse.h/);
 }
 const half=row.map(x=>x/2);
