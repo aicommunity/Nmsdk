@@ -163,6 +163,18 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 
 В [проверке восстановления](../../Scripts/ResearchPortal/browser_recovery.py) две службы NeuroModelerCompute работают на одном компьютере с разными каталогами и номерами машин 31 и 32. В первой очереди расчёт с двумя сегментами принят на паузе, но ответ до браузера не дошёл. Во второй очереди прерывается передача команды запуска с тремя сегментами. После перезагрузки вкладки исследователь сверяет вторую команду и повторяет её с прежним идентификатором только после того, как служба сообщит об отсутствии команды. Вернувшись к первой очереди, он получает номер уже принятого расчёта. [Проверка результата](../../Scripts/ResearchPortal/network_shared.py) сверяет контрольную сумму второго ряда с эталоном для трёх сегментов.
 
+### Прямое восстановление на двух серверах Linux
+
+2 января 2027 г. проверили [работу одной вкладки с двумя очередями](DirectRecovery.json) с рабочего места Windows. Для каждого браузера создали отдельные каталоги служб на L11 и L12. Обе машины использовали проверенные программы Linux 0.0.0.23. На рабочем месте использовали локальную сборку с новой редакцией портала из `fa7496d05b`. В протоколе `win` и `other` обозначают имена подключений к L11 и L12. Команды портала шли к службам напрямую. Сеансы SSH использовались для подготовки, остановки и запуска испытательных служб и сверки их файлов.
+
+1. На L11 расчёт Fig5 с двумя сегментами приняли на паузе. Браузерный сценарий прервал доставку подтверждения. Остановили только службу NeuroModelerCompute и получили от диспетчера `server_unavailable`. Консоль с расчётом осталась запущенной.
+2. На L12 выбрали три сегмента. Первую отправку прервали в браузере до передачи диспетчеру. После перезагрузки вкладки служба подтвердила отсутствие команды. Повтор с исходным номером и теми же параметрами дал ровно один расчёт. Модель скачали и пересчитали в Windows при остановленной службе L11.
+3. Вернули службу L11 на тот же порт и в тот же каталог. Сверили процесс консоли, файл блокировки и записи исходной команды. В исходной очереди нашли расчёт по номеру команды и продолжили его. Повторного запуска не было. Скачанную модель пересчитали в Windows.
+
+В Chromium 161 и Firefox 162 прошли все три шага. В каждом из четырёх повторов совпали 3 200 строк по девять значений, включая обе границы интервала. Проверили все пять файлов каждого проекта и квитанции обеих очередей. [Автопроверка протокола](../../Scripts/ResearchPortal/test_direct_recovery.py) независимо восстанавливает входные файлы и сверяет команды, привязки и контрольные суммы. Для запуска из корня проекта выполните `python -B -m unittest discover -s Scripts/ResearchPortal -p test_direct_recovery.py`.
+
+В предварительных запусках L12 иногда не отвечал за отведённое время, в том числе до остановки L11. Причина тайм-аутов не установлена. При подготовке стенда исправили передачу номера расчёта в проверку паузы и исключили служебный каталог RTlibs из подсчёта расчётов. В протокол включены только два завершённых прогона. Серверы Windows, физические экраны и итоговые дистрибутивы здесь не проверялись.
+
 ### Если не удалось скачать модель
 
 При скачивании модели завершённого расчёта прежний интерфейс показывал ошибку, но после тайм-аута по-прежнему позволял подготовить новый расчёт по устаревшему списку. Отказ воспроизведён в Chromium. Теперь способ продолжения зависит от ответа сервера.
@@ -223,6 +235,8 @@ python -B Scripts/StructuralTraining/fig5_plots.py TRACE.bin WINDOWS_OUTPUT LINU
 [Средства проверки](../../Packaging/Network.md) нужны для нового прогона. Команда `python -B -m unittest discover -s Packaging -p test_network_pair.py` сверяет уже зафиксированные протоколы и намеренные расхождения, без сетевых подключений.
 
 ## EN
+
+In the [direct two-server trial](DirectRecovery.json), the Windows client completed and replayed the three-segment calculation on L12 while the L11 service was stopped. After restart the original paused worker resumed on L11. In Chromium and Firefox all four Windows replays matched 28,800 server values each. Some preliminary connections to L12 timed out for an undetermined reason. Both servers used Linux 0.0.0.23 and the Windows portal included later changes.
 
 A pending submission on one machine no longer prevents a separate experiment on another machine in the same tab. Return to the original connection to reconcile the first command. A second alias for the same machine or a replacement under the original name remains read-only. The browser test uses two independent compute services on one host.
 
